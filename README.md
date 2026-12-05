@@ -61,7 +61,7 @@ no packages.
 
 ## Add a generator
 
-Read `CONTRIBUTING.md` first. In short: one generator per pull request, every dimension cited to the manufacturer's
+Open an issue first to check it fits (issue #1 explains why), then read `CONTRIBUTING.md`. In short: one generator per pull request, every dimension cited to the manufacturer's
 published catalogue, `tools/check` passing on the current SolidCraft release with its `checks/` results committed, the
 preview, provenance and index regenerated, and a row added to the table above.
 

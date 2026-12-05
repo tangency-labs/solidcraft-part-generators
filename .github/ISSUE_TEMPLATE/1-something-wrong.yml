@@ -1,0 +1,51 @@
+name: Something is wrong with a part
+description: A defect. The part does not match the catalogue, or its geometry is broken.
+title: "<generator id>: <what is wrong> for <ordering code>"
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Which one is this?** The part is *wrong* (does not match the catalogue, or is broken): this template. The part is right but *simplified*, or you want another option: use "I'd like more (or different) detail" instead.
+  - type: input
+    id: code
+    attributes:
+      label: Ordering code
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Generator version or release
+      placeholder: e.g. misumi.hfs.extrusion v0.2.1, or the parts-library release
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of problem
+      options:
+        - A dimension does not match the catalogue
+        - The ordering code builds the wrong part
+        - A feature the catalogue shows is missing, or one is extra
+        - Broken geometry (will not open, not solid, fails in SolidCraft)
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is wrong
+      description: The value or feature the part has, and what the catalogue gives.
+    validations:
+      required: true
+  - type: textarea
+    id: citation
+    attributes:
+      label: Catalogue page and table
+      description: Catalogue title and edition, page and table that show the right value. Please don't attach catalogue page images or manufacturer CAD files.
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshot
+      description: If the problem is visual, a screenshot of the part in SolidCraft.

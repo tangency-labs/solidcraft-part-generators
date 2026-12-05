@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: SolidCraft itself (bugs and ideas in the app)
+    url: https://github.com/tangency-labs/solidcraft/issues
+    about: This repository is only for the part generators.
