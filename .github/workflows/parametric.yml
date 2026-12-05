@@ -1,0 +1,87 @@
+name: parametric
+# The parametric form of each generator (vendors/<v>/<s>/<g>/parametric/: one .sc + configuration table + field template + Rhai)
+# against its Python generator, for every code in codes.txt: parametric/ci.sh OUTDIR writes faithfulness.json and
+# tools/parametric-verdict decides. One job per generator. Pull requests: the generators they touch (all when runtime/ or tools/
+# change); pushes to main and manual runs: all.
+on:
+  # The whole matrix runs nightly on main and by hand; pull requests get quick.yml (their checks/ results come committed).
+  schedule:
+    - cron: "47 2 * * *"
+  workflow_dispatch:
+concurrency:
+  group: parametric-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs:
+      gens: ${{ steps.l.outputs.gens }}
+      sc_vers: ${{ steps.l.outputs.sc_vers }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: l
+        run: |
+          python3 - <<'PYVERS' >> "$GITHUB_OUTPUT"
+          import json
+          versions = ["0.50.0", "0.51.1", "0.52.0", "0.53.0"]
+          print("sc_vers=" + json.dumps(versions))
+          PYVERS
+          # No pipes whose failure could hide: each command that can fail runs on its own, so bash -e stops the job.
+          all=""
+          for c in vendors/*/*/*/parametric/ci.sh; do [ -f "$c" ] && all="$all $(dirname "$(dirname "$c")")"; done
+          [ -n "$all" ] || { echo "no parametric generators yet"; echo "gens=[]" >> "$GITHUB_OUTPUT"; exit 0; }
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            base=$(git merge-base origin/${{ github.base_ref }} HEAD)
+            changed=$(git diff --name-only "$base" HEAD)
+            if grep -qE '^(runtime|tools)/|^\.github/workflows/parametric\.yml$' <<<"$changed"; then sel="$all"; else
+              sel=""; for g in $all; do if grep -q "^$g/" <<<"$changed"; then sel="$sel $g"; fi; done; fi
+          else sel="$all"; fi
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            # a file shared by a series (vendors/<vendor>/<series>/<file>) re-runs every generator of that series
+            for series in $(grep -oE '^vendors/[^/]+/[^/]+/[^/]+$' <<<"$changed" | xargs -r -n1 dirname | sort -u); do
+              for g in $all; do case "$g" in "$series"/*) sel="$sel $g" ;; esac; done
+            done
+          fi
+          gens=$(python3 -c 'import json,sys; print(json.dumps(sorted(set(sys.argv[1:]))))' $sel)
+          echo "gens=$gens" >> "$GITHUB_OUTPUT"
+  faithfulness:
+    needs: list
+    if: needs.list.outputs.gens != '[]'
+    runs-on: ubuntu-latest
+    env:
+      SC_VER: ${{ matrix.sc_ver }}
+    strategy:
+      fail-fast: false
+      matrix:
+        gen: ${{ fromJson(needs.list.outputs.gens) }}
+        sc_ver: ${{ fromJson(needs.list.outputs.sc_vers) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/cache@v4
+        with:
+          path: ~/rhai-target
+          key: rhai-run-${{ hashFiles('runtime/rhai-run/**') }}
+      - name: SolidCraft CLI and the Rhai host
+        run: |
+          mkdir -p "$RUNNER_TEMP/sc"
+          gh release download "v${SC_VER}" --repo tangency-labs/solidcraft --pattern "solidcraft-${SC_VER}-linux-x86_64.tar.gz" --dir "$RUNNER_TEMP/sc"
+          tar -xzf "$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
+          echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
+          (cd runtime/rhai-run && CARGO_TARGET_DIR=~/rhai-target cargo build --release --quiet)
+          echo "RHAI_RUN=$HOME/rhai-target/release/rhai-run" >> "$GITHUB_ENV"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SC_VER: ${{ matrix.sc_ver }}
+      - name: Every code both ways
+        run: bash ${{ matrix.gen }}/parametric/ci.sh "$RUNNER_TEMP/out"
+      - name: Verdict
+        shell: bash   # -eo pipefail: without it the tee below hides the verdict's exit status
+        run: tools/parametric-verdict "$RUNNER_TEMP/out/faithfulness.json" | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: faithfulness-${{ strategy.job-index }}
+          path: ${{ runner.temp }}/out/*.json

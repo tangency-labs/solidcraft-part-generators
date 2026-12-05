@@ -1,0 +1,80 @@
+name: generator
+# Nightly on main, or by hand on any branch: every generator on every supported SolidCraft release (pull requests run quick.yml).
+on:
+  # The whole matrix runs nightly on main and by hand; pull requests get quick.yml (their checks/ results come committed).
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+concurrency:
+  group: generator-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  check:
+    name: spec check (SC ${{ matrix.sc_ver }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sc_ver: ["0.50.0", "0.51.1", "0.52.0", "0.53.0"]
+    env:
+      SC_VER: ${{ matrix.sc_ver }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: SolidCraft CLI
+        # the official release tarball for $SC_VER (bin/solidcraft-cli inside)
+        run: |
+          gh release download "v${SC_VER}" --repo tangency-labs/solidcraft --pattern "solidcraft-${SC_VER}-linux-x86_64.tar.gz" --dir "$RUNNER_TEMP/sc"
+          tar -xzf "$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
+          echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Changed generators
+        id: changed
+        run: |
+          if [ "${{ github.event_name }}" != "pull_request" ]; then echo "dirs=" >> "$GITHUB_OUTPUT"; exit 0; fi
+          base=$(git merge-base origin/${{ github.base_ref }} HEAD)
+          changed=$(git diff --name-only "$base" HEAD)   # on its own so bash -e stops the job if it fails
+          if grep -qE '^(runtime|schema|tools)/|^\.github/workflows/generator\.yml$' <<<"$changed"; then dirs=$(find vendors -mindepth 3 -maxdepth 3 -type d | sort); else
+            dirs=$(python3 -c 'import re,sys; print(" ".join(sorted({"/".join(l.split("/")[:4]) for l in sys.argv[1].splitlines() if re.match(r"^vendors/[^/]+/[^/]+/[^/]+/", l)})))' "$changed"); fi
+          # a file shared by a series (vendors/<vendor>/<series>/<file>) re-checks every generator of that series
+          for series in $(grep -oE '^vendors/[^/]+/[^/]+/[^/]+$' <<<"$changed" | xargs -r -n1 dirname | sort -u); do
+            for manifest in "$series"/*/generator.toml; do [ -f "$manifest" ] && dirs="$dirs ${manifest%/generator.toml}"; done
+          done
+          echo "dirs=$(echo $dirs)" >> "$GITHUB_OUTPUT"
+      - name: Version bump (a pull request that changes a generator's files raises its generator.toml version)
+        if: github.event_name == 'pull_request'
+        run: tools/versions check "origin/${{ github.base_ref }}"
+      - name: Parametric runtime contracts
+        run: |
+          mkdir -p .lane/pycache
+          PYTHONPYCACHEPREFIX="$PWD/.lane/pycache" python3 -m compileall -q runtime vendors
+          python3 tools/test-parametric-runtime
+      - run: tools/check ${{ steps.changed.outputs.dirs }}
+      - name: Spec check reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: spec-checks-sc-${{ matrix.sc_ver }}
+          path: vendors/*/*/*/checks/${{ matrix.sc_ver }}/
+          if-no-files-found: error
+      - run: tools/provenance --check
+      - run: tools/lint
+      - run: tools/build-index --check
+      - run: tools/workshop --check
+      - run: tools/test-workshop
+      # Generator packages (docs/generator-package.md): the committed packages must be what tools/export-package writes, and each must give the
+      # Python generator's commands for every code (no SolidCraft needed); changed generators that have a package are also built both ways.
+      - run: tools/export-package --check
+      - run: tools/package-equiv
+      - name: Package build equivalence (changed generators that have a package)
+        run: |
+          dirs="${{ steps.changed.outputs.dirs }}"
+          [ -n "$dirs" ] || dirs=$(find vendors -mindepth 3 -maxdepth 3 -type d | sort)
+          with_pkg=""
+          for d in $dirs; do
+            id=${d#vendors/}; id=${id%/}; id=${id//\//-}
+            [ -f "packages/$id.generator.json" ] && with_pkg="$with_pkg $d"
+          done
+          if [ -n "$with_pkg" ]; then tools/package-equiv --build $with_pkg; else echo "no changed generator has a package"; fi

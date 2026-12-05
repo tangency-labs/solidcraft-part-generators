@@ -1,0 +1,70 @@
+# The parts-library release (SolidCraft parts index, Workshop)
+
+SolidCraft's Parts Library panel and the Workshop (workshop.solidcraft.io) list parts libraries from the community index
+`tangency-labs/solidcraft-parts`. A library there is a GitHub release `.zip` in the author's own public repository plus one manifest
+file in the index (`libraries/<publisher>/<library>.json`); the Workshop reads the index every hour and lists the library under
+`/part/<publisher>/<library>`. It does not copy the zip: clients download the release asset and check its SHA-256.
+
+This repository ships such a release. The generators themselves (Python, host-side) never go in it: the index allows parts,
+pictures and notes only, never programs or scripts. What goes in is their output, every valid code of every Checked generator's
+`codes.txt`, as a native design and a STEP file, each spec-checked on the file shipped.
+
+## Make a release
+
+```
+tools/release                 # -> dist/part-generators-<version>.zip, .zip.sha256, dist/tangency-labs/part-generators.json
+tools/release --keep          # also keep the unpacked folder to look at
+```
+
+- `library.toml` holds the library's id (`tangency-labs.part-generators`), name, licence, description, tags and `version`.
+  Bump `version` for every release; the tag is `v<version>`.
+- `tools/release` refuses when any packed code fails its spec check, when no generator is Checked, when the folder breaks the
+  index's rules (no scripts, no symbolic links, at least one part), or when the manifest does not match
+  `schema/parts-library.schema.json` (a copy of the index's schema).
+- The zip is reproducible: sorted entries, the commit time as every timestamp.
+- `min_solidcraft` is the SolidCraft release the designs were built and checked with (`SC_VER`).
+- `.github/workflows/release.yml` does the same on a pushed tag and attaches the zip, its `.sha256` and the manifest to the
+  GitHub release.
+
+Layout of the zip:
+
+```
+part-generators-0.1.0.zip
+└── Catalogue parts/
+    ├── README.md  LICENSE
+    └── <Vendor>/<series> <generator>/   <code>.sc  <code>.step  ...  README.md (its PROVENANCE.md)  preview.png
+```
+
+## List it
+
+The repository is created under `raykholo` and transferred to the `tangency-labs` organisation before anything is listed.
+The index's CI checks that `repo` is a public repository owned by `publisher`, and a library's id (`<publisher>.<library>`)
+never changes once listed, so `library.toml` already names `tangency-labs`: the id is `tangency-labs.part-generators`.
+Once the transfer is done and at least one generator is Checked:
+
+1. Push tag `v<version>`; the release workflow publishes the release.
+2. Fork `tangency-labs/solidcraft-parts`, add the release's `part-generators.json` as
+   `libraries/tangency-labs/part-generators.json`, open a pull request. CI there downloads the asset and checks its hash and
+   contents; a maintainer reviews the provenance.
+3. Every later release: bump `version`, tag, and open a pull request that changes `release` in the manifest.
+
+## Move to tangency-labs
+
+**Who does what**
+- The repository owner starts the transfer (Settings, Transfer ownership, new owner `tangency-labs`).
+- An owner of the `tangency-labs` organisation accepts it. The organisation must allow repositories to be transferred in,
+  and the transferring account needs permission to create repositories there.
+
+**What changes**: nothing in the files. `library.toml` already names `tangency-labs` as publisher and
+`tangency-labs/solidcraft-part-generators` as repo and homepage, and the release workflow reads both from it.
+
+**What carries over by itself**
+- Issues, pull requests, releases, tags and Actions history move with the repository. GitHub redirects the old URLs and
+  `git` remotes; update local remotes anyway.
+- The workflows use only the built-in `github.token`; there are no repository secrets to recreate.
+
+**What to set up after**
+- Branch protection on `main`: require the `quick` and `privacy` checks, and turn on "Require review from Code Owners".
+- `.github/CODEOWNERS`: add the organisation's maintainers or a team.
+- Run the release workflow once on a test tag before the first real `v<version>` tag (it refuses while no generator is
+  Checked).
