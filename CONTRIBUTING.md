@@ -1,5 +1,14 @@
 # Contributing
 
+## Open an issue first
+
+Before building a new generator, manufacturer or series, or changing how all generators work (`runtime/`, `schema/`, `tools/`,
+workflows, the rules on this page), open an issue with the matching template and wait until a maintainer agrees that it fits.
+That way we agree the approach before anyone spends time on it. A wrong dimension is an issue too, with its catalogue page and
+table. Small fixes to docs and tools can go straight to a pull request.
+
+Pull requests only: nothing is pushed to `main` directly. Coding agents read `AGENTS.md`.
+
 ## Clean-room and sources (the rules that cannot be broken)
 
 - **Only the vendor's own published catalogue pages.** No vendor CAD (STEP, IGES, native files), no logos, no photos, in the repository or its history.
@@ -12,13 +21,13 @@
 - **Appearance is separate and labelled.** Anything not in the catalogue (groove shapes, caps, colours, screws) is tagged "appearance, approximate" in the part
   and listed under `not_guaranteed` in `generator.toml`; it never gets a dimension check.
 - **No personal paths or addresses** in any file (`tools/lint`, inflate-aware: PNG chunks are scanned too).
-- English everywhere: code, comments, commit messages, docs.
+- English everywhere (UK spelling: catalogue, aluminium, licence): code, comments, commit messages, docs.
 
 ## Pull request checklist
 
 How the repository is organised (commit subjects, versions and tags, CI scope, owners): `docs/repository-layout.md`.
 
-1. One generator (or one data change) per pull request. Commits that touch only that generator start with its id (`misumi.hfs.extrusion: ...`), and the PR raises its `generator.toml` `version`.
+1. One generator (or one data change) per pull request, agreed in an issue first if it is new. Commits that touch only that generator start with its id (`misumi.hfs.extrusion: ...`), and the PR raises its `generator.toml` `version`.
 2. `tools/check <your generator folder>` passes on the current SolidCraft release; commit the new `checks/<version>/` files.
 3. `tools/preview <dir>` (rendered, never a vendor image) and `tools/provenance <dir>`; commit `preview.png` and `PROVENANCE.md`.
 4. `tools/lint` and `tools/build-index --check` pass; commit `index/catalog.json` only if CI is not yet generating it.
