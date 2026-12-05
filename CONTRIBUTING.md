@@ -4,8 +4,14 @@
 
 Before building a new generator, manufacturer or series, or changing how all generators work (`runtime/`, `schema/`, `tools/`,
 workflows, the rules on this page), open an issue with the matching template and wait until a maintainer agrees that it fits.
-That way we agree the approach before anyone spends time on it. A wrong dimension is an issue too, with its catalogue page and
-table. Small fixes to docs and tools can go straight to a pull request.
+That way we agree the approach before anyone spends time on it.
+
+Problems with a part come in two kinds, with a template each, and both are welcome: **something is wrong** (a dimension that
+does not match the catalogue, the wrong part for a code, a missing or extra feature, broken geometry) is a defect and fixed
+first; **more (or different) detail** (the part is correct but simplified, or you want another option) is a request, weighed
+against file size and speed. Parts are simplified on purpose where that does not change fit or function.
+
+Small fixes to docs and tools can go straight to a pull request.
 
 Pull requests only: nothing is pushed to `main` directly. Coding agents read `AGENTS.md`.
 

@@ -23,6 +23,9 @@ coding agents, and those two files win if they ever disagree.
    tool or AI attribution lines. Use a GitHub noreply address as the commit email.
 8. **UK English** in docs, messages and comments (catalogue, aluminium, licence), matching SolidCraft.
 9. Python 3.11 or newer, standard library only.
+10. **Defect or detail.** A part that does not match the catalogue or is broken is a defect (`bug`, fixed first). A part that
+    is correct but simplified, or a wish for another option, is a request (`enhancement`). Parts are simplified on purpose
+    where that does not change fit or function; do not add detail the catalogue does not give.
 
 ## Before you push
 

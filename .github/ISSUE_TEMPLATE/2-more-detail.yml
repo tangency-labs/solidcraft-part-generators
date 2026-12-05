@@ -1,0 +1,31 @@
+name: I'd like more (or different) detail
+description: A request. The part matches the catalogue, but you'd like more detail or another option.
+title: "<generator id>: more detail for <ordering code>: <what>"
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Which one is this?** The part is right but *simplified*, or you want another option, size or variant: this template. The part is *wrong* (does not match the catalogue, or is broken): use "Something is wrong with a part" instead.
+
+        Our parts are simplified on purpose wherever that does not change fit or function. That is not a defect, but we are glad to hear where more detail would help. We weigh each request against file size and speed.
+  - type: input
+    id: code
+    attributes:
+      label: Ordering code
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: What detail or option you'd like
+      placeholder: e.g. modelled threads, chamfers on small edges, true ball grooves, another length or variant
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What you are doing with the part
+      placeholder: e.g. rendering, FEA, interference checks
+    validations:
+      required: true
