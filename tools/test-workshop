@@ -19,9 +19,6 @@ loader.exec_module(w)
 
 class WorkshopTest(unittest.TestCase):
     def setUp(self):
-        self.tmp = tempfile.TemporaryDirectory(dir=ROOT/'.lane')
-        self.addCleanup(self.tmp.cleanup)
-        self.base = Path(self.tmp.name)
         # the first package whose model is committed (not built at release); none yet in an empty repository
         pkgs = []
         for toml in sorted(ROOT.glob('vendors/*/*/*/parametric/*/generator.toml')):
@@ -31,6 +28,10 @@ class WorkshopTest(unittest.TestCase):
         if not pkgs:
             self.skipTest('no generator with a committed parametric package model yet')
         pkg, m = pkgs[0]
+        (ROOT/'.lane').mkdir(exist_ok=True)
+        self.tmp = tempfile.TemporaryDirectory(dir=ROOT/'.lane')
+        self.addCleanup(self.tmp.cleanup)
+        self.base = Path(self.tmp.name)
         self.pid, self.model = m['id'], m['model']
         self.g = w.registry.Generator(pkg.parents[1])
         self.folder = self.base/pkg.name
