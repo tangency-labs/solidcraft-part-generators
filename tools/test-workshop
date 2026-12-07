@@ -19,14 +19,15 @@ loader.exec_module(w)
 
 class WorkshopTest(unittest.TestCase):
     def setUp(self):
-        # the first package whose model is committed (not built at release); none yet in an empty repository
+        # the first design (a package folder with a recipe); none in an empty repository. The model is never committed and
+        # these checks run no SolidCraft, so the copy gets a stand-in model file.
         pkgs = []
         for toml in sorted(ROOT.glob('vendors/*/*/*/parametric/*/generator.toml')):
             m = w.tomllib.loads(toml.read_text())
-            if (toml.parent/m['model']).is_file():
+            if (toml.parent/(Path(m['model']).stem + '.recipe.json')).is_file():
                 pkgs.append((toml.parent, m))
         if not pkgs:
-            self.skipTest('no generator with a committed parametric package model yet')
+            self.skipTest('no generator design yet')
         pkg, m = pkgs[0]
         (ROOT/'.lane').mkdir(exist_ok=True)
         self.tmp = tempfile.TemporaryDirectory(dir=ROOT/'.lane')
@@ -37,6 +38,7 @@ class WorkshopTest(unittest.TestCase):
         self.folder = self.base/pkg.name
         self.fname = pkg.name
         shutil.copytree(pkg, self.folder)
+        (self.folder/self.model).write_bytes(b'stand-in model: these checks do not run SolidCraft')
 
     def test_archive(self):
         lib = w.tomllib.loads((ROOT/'library.toml').read_text())
@@ -53,7 +55,8 @@ class WorkshopTest(unittest.TestCase):
             z.extractall(self.base/'extract')
         m, files = w.validate(self.base/'extract'/self.fname)
         self.assertEqual(m['id'], self.pid)
-        self.assertIn('tables/blocks.csv', files)
+        self.assertTrue(any(f.startswith('tables/') for f in files))
+        self.assertFalse(any(f.endswith('.recipe.json') for f in files))   # the recipe is the source, not shipped
         self.assertTrue(m['rows'])
         self.assertTrue((self.base/'extract'/self.fname/'sources.toml').is_file())
 
@@ -70,26 +73,28 @@ class WorkshopTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'size limit'):
             w.validate(self.folder)
 
-    def test_model_built_at_release(self):
-        # A package whose model parametric/build.py builds at release time passes the check without it; any other
-        # package must commit its model.
+    def test_model_built_from_recipe(self):
+        # The model is never committed: the check passes without it, but never without its recipe.
         (self.folder/self.model).unlink()
-        m, files = w.validate(self.folder, built_at_release=True)
+        m, files = w.validate(self.folder, source=True)
         self.assertNotIn(self.model, files)
         self.assertIn('generator.toml', files)
         with self.assertRaisesRegex(ValueError, 'missing or escaping package file'):
             w.validate(self.folder)
+        recipe = self.folder/(Path(self.model).stem + '.recipe.json')
+        recipe.unlink()
+        with self.assertRaisesRegex(ValueError, 'recipe.json'):
+            w.validate(self.folder, source=True)
         manifest = self.folder/'generator.toml'
         manifest.write_text(manifest.read_text().replace(f'model = "{self.model}"', 'model = "../outside.sc"'))
         with self.assertRaisesRegex(ValueError, 'unsafe package path'):
-            w.validate(self.folder, built_at_release=True)
+            w.validate(self.folder, source=True)
 
-    def test_every_package_has_a_build_step(self):
-        # A release builds each package's model with the generator's own ci.sh build step, so every packaged generator needs one.
-        missing = [g.id for g in w.registry.generators()
-                   if list(g.dir.glob('parametric/*/generator.toml')) and w.builder(g) is None]
-        self.assertEqual(missing, [])
-        self.assertRegex(w.builder(self.g).splitlines()[-1], r'build[\w-]*\.py')
+    def test_no_committed_model(self):
+        # tools/check and a release build every model from its recipe; a committed .sc would be a second, unchecked source.
+        tracked = w.subprocess.run(['git', 'ls-files', 'vendors/*/*/*/parametric/*.sc', 'vendors/*/*/*/parametric/*/*.sc'],
+                                   cwd=ROOT, capture_output=True, text=True).stdout.split()
+        self.assertEqual(tracked, [])
 
 
 if __name__ == '__main__':

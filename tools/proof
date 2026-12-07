@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Proof of one part against its source, for a maintainer to read before a generator is merged (skills/prove-a-part).
+
+    tools/proof CODE [--out DIR] [--skip-build] [--no-shots]
+        inserts CODE in SolidCraft the way a user gets it (generator.insert of the generator's design, its model built from the
+        recipe; needs SC_CLI or SC_VER), pictures it with solidcraft-cli snapshot, reads the source drawing named by the
+        generator's src/proof.py, and writes DIR/index.html (default .proof/<CODE>/, which git ignores). --skip-build reuses
+        DIR/build.json (no SolidCraft needed: page only). Reading the PDF needs pypdf (BSD licence: pip install pypdf).
+    tools/proof strokes PDF PAGE X0,Y0,X1,Y1
+        the line widths drawn inside a clip of a PDF page (points, top-left origin), to find a drawing's outline width.
+
+The proof folder holds the vendor's PDF and a picture of its drawing: it never goes into the repository or a pull request.
+"""
+import argparse, json, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+
+def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "strokes":
+        from runtime.proof import drawing as dr
+        ap = argparse.ArgumentParser(prog="tools/proof strokes"); ap.add_argument("pdf"); ap.add_argument("page", type=int); ap.add_argument("clip")
+        a = ap.parse_args(sys.argv[2:])
+        for g in dr.strokes(Path(a.pdf), a.page, [float(v) for v in a.clip.split(",")]):
+            print(json.dumps(g))
+        return
+    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    ap.add_argument("code"); ap.add_argument("--out"); ap.add_argument("--skip-build", action="store_true"); ap.add_argument("--no-shots", action="store_true")
+    a = ap.parse_args()
+    from runtime import registry
+    from runtime.proof import build as bd, section as sec, drawing as dr, compare as cp, page as pg
+    code = a.code.strip().upper()
+    try:
+        gen = registry.find(code)
+    except ValueError as ex:
+        raise SystemExit(str(ex))
+    out = Path(a.out or ROOT / ".proof" / code); out.mkdir(parents=True, exist_ok=True)
+    if a.skip_build:
+        b = json.loads((out / "build.json").read_text())
+    else:
+        b = bd.build(code, out)
+        if not a.no_shots:
+            b["shots"] = bd.shots(code, Path(b["host"]), out); (out / "build.json").write_text(json.dumps(b, indent=1, default=str))
+    hook = gen.module("proof")
+    d = hook.drawing(code)
+    props = sec.properties(b["edges"], d.get("plane", "x"), d.get("at", 0.0))
+    pdf = dr.fetch(d["url"], ROOT / ".proof" / "sources")
+    drw = dr.outline(pdf, d["page"], d["clip"], d["stroke_pt"], d["size_mm"], d.get("origin_mm", (0.0, 0.0)))
+    png = out / "source.png"
+    has_png = dr.raster(pdf, d["page"], d["clip"], png)
+    cmpd = cp.outline_distance(drw, props, d.get("exclude", ()))
+    rows = hook.dimensions(code, props, drw); ind = hook.independent(code, props, b); notes = hook.notes(code, props, drw)
+    summary = {k: v for k, v in props.items() if k != "loops"}
+    (out / "proof.json").write_text(json.dumps({"section": summary, "compare": cmpd, "dimensions": rows, "independent": ind, "notes": notes,
+                                                "drawing": {k: v for k, v in drw.items() if k not in ("segments", "all_paths_mm")}}, indent=1, default=str))
+    p = pg.write(out, b, props, drw, cmpd, rows, ind, notes, d, png if has_png else None, b.get("shots", []), d.get("zoom"))
+    print(p)
+
+main()

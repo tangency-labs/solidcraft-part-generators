@@ -1,0 +1,76 @@
+# Designs: what a generator is made of
+
+A generator is a SolidCraft design you insert: type the ordering code, get the part. This page is the format. The how-to, for a
+person or an AI agent adding one part, is `skills/prove-a-part/SKILL.md`.
+
+```
+vendors/<vendor>/<series>/<generator>/
+  generator.toml            what the generator is: id, version, the codes it declares, the guarantee, the checker's entry points
+  data/*.csv  sources.toml  every catalogue number, with its source and page
+  codes.txt                 the codes tools/check inserts (and the `!CODE`s it must see refused)
+  parametric/<design>/      one folder per design: exactly what SolidCraft's generator.insert takes
+    generator.toml          format solidcraft-generator/2: the code template, the parameters, the configuration rows
+    generator.rhai          the code reader
+    tables/*.csv            the catalogue rows the code reader looks up (tools/tables writes them from data/ through
+                            src/tables.py; never typed by hand, and CI fails when they drift)
+    <design>.recipe.json    the recipe: the SolidCraft commands that make the model
+    <design>.sc             the model, built from the recipe (never committed)
+  src/                      the checker (Python): parse, check, shots, proof
+  checks/<SolidCraft version>/  what tools/check measured on every code
+```
+
+## The ordering code picks a design, a row and parameter values
+
+```
+HFS5-2020-500  ->  code reader  ->  design hfs-extrusion, row 2020, {length: 500 mm, type: HFS5, ...}  ->  generator.insert
+```
+
+The code reader is SolidCraft's: `generator.toml` holds the code template (fields, separators, allowed values), and
+`generator.rhai` turns the fields into a configuration row and parameter values, or refuses with a message. It runs inside
+SolidCraft's sandbox, with the tables in `tables/` as its only data. `solidcraft-cli` runs it with the `generator.parse`
+command (the reading alone) and `generator.insert` (the reading, then the part, inserted into the open design).
+
+**Several designs.** A design covers every shape its configuration table can drive: one sketch per profile, features suppressed
+or not by rules, dimensions set by parameters. A shape that needs a different topology, one that no row of the design can reach,
+is a second design folder next to the first, with its own recipe, code template and code reader. For one ordering code exactly
+one design's reader accepts it; `runtime/model.py` asks each design in turn and `tools/check` fails when two accept the same
+code. A user, a release and the parts index see one generator either way.
+
+## The recipe is the source; the model is built
+
+`<design>.recipe.json` is `{"commands": [{"command": "...", "params": {...}}, ...]}`, the command list `solidcraft-cli run`
+takes. It holds the whole parametric model: parameters, sketches, features, the configuration rows and their rules (rules name
+features by name). `tools/model` runs it once and writes `<design>.sc` next to it:
+
+- **On your machine**: `tools/model`, `tools/check`, `tools/gen` and `tools/proof` build it when the recipe or the SolidCraft
+  release changed. Git ignores it.
+- **On a pull request**: `quick.yml` builds the models of the changed designs and uploads them as the run's `models-sc-<version>`
+  artifact. Reviewers open that file in SolidCraft.
+- **On a release**: `release.yml` builds every model again, runs the spec check on every code, and attaches each design's
+  package (with its model) to the GitHub release with its SHA-256 (`docs/workshop.md`).
+
+A design changed in SolidCraft's window or over MCP goes back into the recipe with `tools/model --from my.sc
+parametric/<design>/` (SolidCraft's `script` export of the design history; it leaves out the configuration table, so the
+`config.*` commands already in the recipe are kept). The recipe, not a saved `.sc`, is what is reviewed and shipped.
+
+## The checker is separate on purpose
+
+`src/` reads `data/*.csv` itself, never the design's `tables/`, and reads the code itself (entry `parse`). `tools/check` inserts
+each code with SolidCraft and runs the check (entry `check`) on the inserted body: faces, edges, holes, bounding box and
+section, against the printed numbers. A mistake in the recipe or the code reader shows up as a failed row; it can't be copied
+into the check, because the check never sees them. `tools/proof` goes one step further, to the catalogue drawing itself
+(`skills/prove-a-part/SKILL.md`).
+
+Entry points in the generator's `generator.toml`:
+
+```toml
+[entry]
+parse = "ext:parse"        # code -> the part the check expects (raises ValueError for a code the generator refuses)
+check = "check:check"      # (part, inserted design, scratch folder) -> the spec-check rows
+shots = "shots"            # views(part): camera positions; extras(code): optional shots-only commands (never in the part)
+```
+
+## Supported SolidCraft releases
+
+0.55.0 and newer: the first release with `generator.parse`, `generator.insert`, and configuration rules that name features.
+`generator.yml` checks every generator on each supported release nightly.

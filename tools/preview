@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """tools/preview [GENERATOR_DIR ...]: render preview.png of each generator from its reference code (generator.toml preview_code) with
-solidcraft-cli snapshot, using the generator's first view (src/shots.py `preview(code)` if it has one, else `scene(code)`). Never a vendor image."""
+solidcraft-cli snapshot of the part SolidCraft's generator.insert makes, from the generator's first view (src/shots.py `views`).
+Never a vendor image."""
 import argparse, json, subprocess, sys, tempfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from runtime import registry, sc
+from runtime import registry, sc, model
 
 ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 ap.add_argument("dirs", nargs="*"); ap.add_argument("--width", type=int, default=640); ap.add_argument("--height", type=int, default=400)
@@ -17,10 +18,10 @@ if a.dirs:
 for g in gens:
     code = g.manifest["preview_code"]
     sm = g.module("shots")
-    part, cmds = getattr(sm, "preview", sm.scene)(code)      # a generator may show the part alone (no shots-only extras)
+    part = g.parse(code)
     cam = sm.views(part)[0][1]
     with tempfile.TemporaryDirectory() as td:
-        path, _ = sc.run_script(cmds, td, sc.slug(code))
+        path, _ = g.insert(code, td, sc.slug(code))       # the part alone, as a user gets it
         r = subprocess.run([sc.CLI, "snapshot", "--in", path, "--out", str(g.dir / "preview.png"), "--width", str(a.width),
                             "--height", str(a.height), "--camera", json.dumps(cam)], capture_output=True, text=True)
     if r.returncode:

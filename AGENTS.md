@@ -1,7 +1,9 @@
 # solidcraft-part-generators: instructions for agents
 
-Catalogue part generators for SolidCraft: an ordering code in, a native SolidCraft design out, every dimension cited to the
-manufacturer's published catalogue. Humans start at `README.md` and `CONTRIBUTING.md`; this file is the short form for
+Catalogue part generators for SolidCraft. A generator is a SolidCraft design you insert: type the ordering code, get the part.
+Its parametric model is committed as a recipe (SolidCraft commands), a Rhai code reader picks the row and parameter values, and
+a Python checker measures the inserted part against the cited catalogue tables. Every dimension is cited to the manufacturer's
+published catalogue. **To add or prove a part, follow `skills/prove-a-part/SKILL.md`.** Humans start at `README.md` and `CONTRIBUTING.md`; this file is the short form for
 coding agents, and those two files win if they ever disagree.
 
 ## Hard rules
@@ -23,7 +25,9 @@ coding agents, and those two files win if they ever disagree.
 7. **Nothing private in files or commits**: no personal paths or addresses, no development-session links or trailers, no
    tool or AI attribution lines. Use a GitHub noreply address as the commit email.
 8. **UK English** in docs, messages and comments (catalogue, aluminium, licence), matching SolidCraft.
-9. Python 3.11 or newer, standard library only.
+9. **Geometry is made by SolidCraft only**, from the design's recipe (`docs/designs.md`). Never build a part in Python, never
+   commit or hand-edit a `.sc` model. The checker (Python 3.11 or newer, standard library only; `tools/proof` alone uses
+   `pypdf`) reads the catalogue tables on its own and never reads the design's tables.
 10. **Defect or detail.** A part that does not match the catalogue or is broken is a defect (`bug`, fixed first). A part that
     is correct but simplified, or a wish for another option, is a request (`enhancement`). Parts are simplified on purpose
     where that does not change fit or function; do not add detail the catalogue does not give.
@@ -32,13 +36,16 @@ coding agents, and those two files win if they ever disagree.
 
 ```
 git config core.hooksPath tools/hooks        # once per clone: lint, privacy and commit-scope on every push
-tools/check vendors/<vendor>/<series>/<generator>   # a generator change: commit the new checks/<version>/
+tools/tables <dir>                             # the design tables, from data/
+tools/model <dir>                              # build the design(s) from the recipe(s)
+tools/check <dir>                              # a generator change: commit the new checks/<version>/
+tools/proof <code>                             # the proof page; its summary goes in the pull request, the page stays local
 tools/preview <dir> && tools/provenance <dir>
-tools/lint && tools/provenance --check && tools/build-index --check && tools/export-package --check
+tools/lint && tools/provenance --check && tools/build-index --check && tools/workshop --check
 ```
 
 ## Where things are
 
 `docs/repository-layout.md` (folders, versions, tags, CI), `docs/review.md` (the Reviewed level), `docs/grammar.md`
-(ordering-code fields per generator), `docs/parametric-runtime.md`, `docs/generator-package.md`, `docs/workshop.md`,
-`docs/parts-library.md`.
+(ordering-code fields per generator), `docs/designs.md` (designs, recipes, code readers, checkers), `docs/workshop.md`,
+`docs/parts-library.md`, `skills/prove-a-part/SKILL.md` (adding and proving one part).

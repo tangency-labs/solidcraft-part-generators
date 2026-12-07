@@ -1,8 +1,10 @@
 name: quick
-# Pull requests get the quick whole-tree checks only (no SolidCraft, a few minutes). The full spec-check and faithfulness
-# matrix across every supported SolidCraft release is not run on pull requests: a generator change arrives with its
-# checks/<version>/ results already committed (run on our own build machines; tools/lint and tools/build-index refuse a
-# generator without them), and generator.yml / parametric.yml run the whole matrix on main every night.
+# Pull requests get the quick whole-tree checks (no SolidCraft, a few minutes) and, when they touch a generator, its models: each
+# design's model built from its recipe with one SolidCraft release and uploaded as a workflow artifact, so a reviewer can open
+# exactly the design a user would insert (models are never committed). The full spec check across every supported SolidCraft
+# release is not run on pull requests: a generator change arrives with its checks/<version>/ results already committed (run on
+# our own build machines; tools/lint and tools/build-index refuse a generator without them), and generator.yml runs the whole
+# matrix on main every night.
 on:
   pull_request:
   workflow_dispatch:
@@ -22,9 +24,40 @@ jobs:
         run: tools/versions check "origin/${{ github.base_ref }}"
       - run: tools/provenance --check
       - run: tools/lint
+      - run: tools/tables --check
       - run: tools/build-index --check
-      - run: tools/export-package --check
-      - run: tools/package-equiv
-      - run: tools/test-parametric-runtime
       - run: tools/workshop --check
       - run: tools/test-workshop
+  models:
+    runs-on: ubuntu-latest
+    env:
+      SC_VER: "0.57.0"
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Changed designs
+        id: changed
+        run: |
+          base=$(git merge-base "origin/${{ github.base_ref || 'main' }}" HEAD)
+          changed=$(git diff --name-only "$base" HEAD)   # on its own so bash -e stops the job if it fails
+          dirs=$(python3 -c 'import re,sys; print(" ".join(sorted({"/".join(l.split("/")[:4]) for l in sys.argv[1].splitlines() if re.match(r"^vendors/[^/]+/[^/]+/[^/]+/", l)})))' "$changed")
+          echo "dirs=$dirs" >> "$GITHUB_OUTPUT"
+      - name: SolidCraft CLI
+        if: steps.changed.outputs.dirs != ''
+        run: |
+          gh release download "v${SC_VER}" --repo tangency-labs/solidcraft --pattern "solidcraft-${SC_VER}-linux-x86_64.tar.gz" --dir "$RUNNER_TEMP/sc"
+          tar -xzf "$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
+          echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Build each design's model from its recipe
+        if: steps.changed.outputs.dirs != ''
+        run: tools/model ${{ steps.changed.outputs.dirs }}
+      - name: Models
+        if: steps.changed.outputs.dirs != ''
+        uses: actions/upload-artifact@v4
+        with:
+          name: models-sc-${{ env.SC_VER }}
+          path: vendors/*/*/*/parametric/*/*.sc
+          if-no-files-found: error

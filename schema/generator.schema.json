@@ -45,12 +45,12 @@
     "entry": {
       "type": "object",
       "required": [
-        "build",
+        "parse",
         "check",
         "shots"
       ],
       "properties": {
-        "build": {
+        "parse": {
           "type": "string",
           "pattern": "^[a-z_]+(:[a-z_]+)?$"
         },
@@ -62,7 +62,9 @@
           "type": "string",
           "pattern": "^[a-z_]+(:[a-z_]+)?$"
         }
-      }
+      },
+      "description": "The generator's checker, in src/: `parse` reads an ordering code into the part the spec check expects (it builds nothing; SolidCraft's generator.insert of the design makes the part), `check` runs the spec check on the inserted part, `shots` gives the camera views (and optional shots-only extras).",
+      "additionalProperties": false
     },
     "declares": {
       "type": "object",

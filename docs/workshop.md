@@ -1,9 +1,11 @@
 # Workshop generator releases
 
-`tools/workshop` builds each Checked (or higher) generator with a
-`parametric/<id>/generator.toml` package. It does not run SolidCraft or vendor
-build scripts. The committed parametric model and tables must already exist.
-Missing required files refuse the release, rather than silently omitting a family.
+`tools/workshop` packs each design (`parametric/<design>/generator.toml`) of each
+Checked (or higher) generator. The model is never committed: when a release is
+packed, `runtime/model.py` builds it from the design's recipe with solidcraft-cli
+(`docs/designs.md`), and `tools/workshop --check` checks every other file without
+SolidCraft (the recipe must be there). Missing required files refuse the release,
+rather than silently omitting a family. The recipe itself is not shipped.
 
 Outputs in `dist/workshop/` are `<id>-<generator-version>.zip`, its `.zip.sha256`,
 `<id>.json`, and the repository `index.json`. Each zip contains one `<id>/` folder

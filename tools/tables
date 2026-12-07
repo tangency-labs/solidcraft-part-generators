@@ -1,0 +1,47 @@
+#!/usr/bin/env python3
+"""tools/tables [GENERATOR_DIR ...] [--check]: write each design's tables (parametric/<design>/tables/*.csv, what the code reader
+looks up) from the generator's data/*.csv, through the generator's src/tables.py `tables(design) -> {file name: rows}` (the first
+row is the header). The tables are never typed by hand: --check fails when a committed table differs from what data/ gives."""
+import argparse, csv, io, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from runtime import registry, model
+
+ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+ap.add_argument("dirs", nargs="*"); ap.add_argument("--check", action="store_true")
+a = ap.parse_args()
+gens = registry.generators()
+if a.dirs:
+    want = {Path(d).resolve() for d in a.dirs}
+    gens = [g for g in gens if g.dir.resolve() in want]
+bad = 0
+for g in gens:
+    try:
+        hook = g.module("tables")
+    except ModuleNotFoundError:
+        hook = None
+    try:
+        pkgs = model.package_dirs(g)
+    except model.ModelError as ex:
+        print(f"FAIL  {ex}"); bad += 1; continue
+    for pkg in pkgs:
+        have = sorted((pkg / "tables").glob("*.csv"))
+        if hook is None:
+            if have:
+                print(f"FAIL  {g.id}/{pkg.name}: has tables/ but no src/tables.py to make them from data/"); bad += 1
+            continue
+        want_tables = hook.tables(pkg.name)
+        for name, rows in sorted(want_tables.items()):
+            buf = io.StringIO(); csv.writer(buf, lineterminator="\n").writerows(rows)
+            f = pkg / "tables" / name
+            if a.check:
+                if not f.is_file() or f.read_text() != buf.getvalue():
+                    print(f"FAIL  {f.relative_to(ROOT)}: not what data/ gives (run tools/tables)"); bad += 1
+            else:
+                f.parent.mkdir(parents=True, exist_ok=True); f.write_text(buf.getvalue()); print(f"wrote {f.relative_to(ROOT)}")
+        for f in have:
+            if f.name not in want_tables:
+                print(f"FAIL  {f.relative_to(ROOT)}: no longer made from data/ (delete it)"); bad += 1
+print(("tables match data/" if a.check else "tables written") if not bad else f"{bad} problem(s)")
+sys.exit(1 if bad else 0)

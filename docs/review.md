@@ -14,7 +14,7 @@ reviewer = "who reviewed (a person, or an AI review lane named as such)"
 author = "who wrote the generator"
 date = "2026-11-27"
 commit = "<the commit reviewed>"
-sources_hash = "sha256:..."          # python3 -c 'from runtime import registry, provenance; ...' or PROVENANCE.md's recipe block
+sources_hash = "sha256:..."          # python3 -c 'from runtime import registry, provenance; ...' or PROVENANCE.md's stamp block
 method = "Re-read each row against the cited page image; re-derived each table value; spot-built codes."
 
 [[row]]

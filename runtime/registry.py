@@ -38,9 +38,15 @@ class Generator:
         mod, fn = self.manifest["entry"][key].split(":")
         return getattr(self.module(mod), fn)
 
-    def build(self, code: str, **opts):
-        """-> (part, command list). Raises ValueError (CodeError / NotModelled) for an invalid code."""
-        return self.entry("build")(code, **opts)
+    def parse(self, code: str, **opts):
+        """The checker's own reading of `code` (entry `parse`): the part the spec check expects. Nothing is built. Raises
+        ValueError for a code the generator does not model."""
+        return self.entry("parse")(code, **opts)
+
+    def insert(self, code: str, out_dir, name=None, step=None):
+        """Build `code` the way a user gets it: SolidCraft's generator.insert of the package (runtime/model.py)."""
+        from runtime import model
+        return model.insert(self, code, out_dir, name, step)
 
     def check(self, part, sc_path, out_dir):
         return self.entry("check")(part, sc_path, out_dir)
@@ -80,6 +86,3 @@ def find(code: str) -> Generator:
     if len(hits) > 1:
         raise ValueError(f"{code!r} is claimed by several generators: {', '.join(g.id for g in hits)}")
     return hits[0]
-
-def build(code: str, **opts):
-    return find(code).build(code, **opts)

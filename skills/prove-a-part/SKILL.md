@@ -1,0 +1,162 @@
+---
+name: prove-a-part
+description: Add one part (one profile, one size series) to solidcraft-part-generators as a SolidCraft design a user inserts by ordering code, and prove it matches its public source - pick the source, author the design and its recipe in SolidCraft, write the code reader and the checker, run tools/proof, and open a one-part pull request with the proof summary. Use when asked to add, model, check or prove a catalogue part.
+---
+
+# Prove a part
+
+This skill is for any contributor's AI agent. It takes **one part** from "the maker sells it" to "a pull request a maintainer can
+check in two minutes". Read `CONTRIBUTING.md` ("What counts as correct") and `AGENTS.md` first: they win if this file disagrees.
+
+One part per pull request. "One part" means one profile or one size of one generator, for example the MISUMI 5-series 2020
+extrusion. It doesn't mean a whole catalogue page.
+
+## 0. What a generator is
+
+A generator is a **SolidCraft design you insert**: type the ordering code, get the part. It has four pieces:
+
+| Piece | File | Who runs it |
+|---|---|---|
+| The design | `parametric/<design>/<design>.recipe.json`: the SolidCraft command list that makes the parametric model (sketches, features, parameters, the configuration table) | SolidCraft (`tools/model` builds `<design>.sc` from it; the `.sc` is never committed) |
+| The code reader | `parametric/<design>/generator.toml` (code template, parameters, rows) and `generator.rhai`, reading `tables/*.csv` | SolidCraft (`generator.parse`, `generator.insert`) |
+| The sources | `data/*.csv` (every number, with its page) and `sources.toml` | everyone |
+| The checker | `src/` in Python: its own reading of the code (`parse`), the spec check (`check.py`), camera views (`shots.py`), proof hooks (`proof.py`) | `tools/check`, `tools/proof` |
+
+The Python never builds the part. It checks the part SolidCraft made against the catalogue tables, independently of the design.
+
+**One design or several.** One design covers every shape its configuration table can drive: a sketch per profile, features
+switched on by row or by parameter. When a shape needs a different topology that no row of the design can reach (1-slot against
+2-slot profiles, say), add a second design folder next to the first, with its own recipe and code reader. Each code reader
+accepts only its own codes; for any ordering code exactly one design accepts it, and that design plus its row and parameter
+values is the part. `tools/check` fails if two designs accept the same code.
+
+## 1. Pick the part and its source
+
+1. Open an issue first if the generator or the manufacturer is new (`CONTRIBUTING.md`, "Open an issue first").
+2. Find the best **public** source, in this order:
+   1. The maker's CAD model. Use it only if its licence allows comparing against it. MISUMI's never does, so MISUMI parts use
+      the catalogue.
+   2. The maker's drawing, datasheet or catalogue page.
+   3. The standard the part is made to.
+   4. A reseller's page, only when nothing above publishes the number.
+3. Write the source in the generator's `sources.toml`: catalogue name, edition, URL and page. Download nothing into the
+   repository. `tools/proof` fetches the PDF into `.proof/sources/`, which git ignores.
+4. Check the licence once more before you compare against any maker CAD. If in doubt, don't compare.
+
+## 2. Sort every feature into a tier
+
+1. **Printed** (`sources.toml` status `labelled` / `published`): a number on the drawing or in a table. The model must match it.
+2. **Drawn, not dimensioned** (`measured`): measure it from the drawing at the drawing's own scale (`tools/proof strokes`, step
+   5, gives you that scale). Mark it "measured from the drawing; not a printed dimension" in `sources.toml`, in `generator.toml`
+   `not_guaranteed`, and in the part's description text.
+3. **Not shown** (`approximate`): a reasonable shape, or leave it out. Name it "(appearance, approximate)" and list it in
+   `not_guaranteed`.
+
+Every number of every tier is a row in `data/*.csv` with a source id and page. The design's `tables/*.csv` are written from
+those rows by `tools/tables` (through the generator's `src/tables.py`; never typed by hand, and CI fails when they drift), so
+the code reader and the checker read the same catalogue numbers.
+
+## 3. Author the design in SolidCraft
+
+Build the parametric model **in SolidCraft**, with its own commands: over MCP, in the app window, or as a command list you run
+with `solidcraft-cli run`. Never hand-write geometry in Python and never edit a `.sc` file by hand.
+
+1. Make every catalogue number a **parameter** (`parameters.add`), and drive sketches and features from parameters, not
+   literals. Name features after what they are (`Profile2020`, `TapLeft`): the configuration rules and the checker refer to
+   them by name.
+2. One configuration **row** per shape the code can select (one per profile), with **rules** that set parameters and switch
+   features on or off (`config.row`, `config.rule`; rules name features by their names).
+3. Keep the part at the origin, along the axis the checker expects, as one body named after the shape.
+4. Save the recipe as `parametric/<design>/<design>.recipe.json` (`{"commands": [...]}`):
+   - If you wrote the commands yourself, that list *is* the recipe.
+   - If you worked in the app or over MCP, save the design and run `tools/model --from my.sc parametric/<design>/`.
+     It exports the design history with `solidcraft-cli script`. SolidCraft's export leaves out the configuration table, so
+     the tool keeps the `config.*` commands from the recipe already there. Write those by hand the first time.
+5. `tools/model <generator folder>` builds `<design>.sc` from the recipe. Open it in SolidCraft and look at it.
+
+## 4. Write the code reader and the checker
+
+- **Code reader** (`generator.toml` + `generator.rhai`): the template of the ordering code, the parameters it sets, the row it
+  picks. Every code the catalogue sells but the design doesn't model is **refused with a message** ("valid type, but not
+  modelled"), never built as the wrong part. Put those codes in `codes.txt` as `!CODE` lines.
+- **Part text:** the description names the source page and links the maker's product page. It ends with "Not made, endorsed or
+  checked by <maker>.", and it names every tier-2 feature.
+- **Checker** (`src/`): `parse(code)` reads the code into what the part must be, straight from `data/*.csv` (not from the
+  design's tables); `check(part, design, out)` measures the inserted body (faces, edges, bounding box, holes) and compares every
+  printed number; `views(part)` gives camera positions. Copy an existing generator's `src/` as the pattern.
+- **Proof hooks** (`src/proof.py`, the MISUMI extrusion's is the example):
+  - `drawing(code)`: the PDF URL, the page index, a clip rectangle in page points, the outline's line width, the printed overall
+    size the scale comes from, and the section plane (`plane`, `at`).
+  - `dimensions(code, section, drawing)`: one row per dimension, with its tier, the printed value, the value measured on the
+    drawing, ours, and the tolerance.
+  - `independent(code, section, build)`: values the source publishes that the design was **not built from**. Examples:
+    - extrusions: area, mass per metre, second moments of area;
+    - bearings: the published mass, or the envelope against a second table;
+    - motors: published mass, or flange against frame size.
+    If the source publishes nothing independent, say so in `notes`. Never invent a check.
+  - `notes(code, section, drawing)`: every difference and gap, in plain words: tier-2 features, numbers read from the same
+    drawing (not independent), assumed constants such as density, and anything the source doesn't publish.
+
+Then `tools/check <generator folder>`: every code in `codes.txt` is inserted through SolidCraft's `generator.insert` and passes
+the spec check, and every `!CODE` is refused by SolidCraft and by the checker.
+
+## 5. Run the proof
+
+Find the clip and the outline's line width first:
+
+```
+tools/proof strokes .proof/sources/<file>.pdf <page index> <x0,y0,x1,y1>
+```
+
+It lists every line width drawn in that rectangle with its box. The part outline is the group whose box is the part's printed
+size; dimension and centre lines are thinner. Start with a generous rectangle around the drawing and narrow it down.
+
+```
+SC_CLI=<solidcraft-cli> tools/proof <CODE>
+```
+
+Use a real ordering code, such as `HFS5-2020-500`. Reading the PDF needs `pypdf` (`pip install pypdf`). The command:
+
+1. Inserts the code in SolidCraft through the generator's design (`generator.insert`), the way a user gets it.
+2. Runs the generator's spec check on that inserted part.
+3. Reads the section face's exact edges and computes area, centroid, second moments and section moduli.
+4. Fetches the source PDF, reads the drawing's vector outline and scales it so the outline has the printed overall size.
+5. Measures the distance between the two outlines, both ways.
+6. Pictures the part with SolidCraft's own renderer (`solidcraft-cli snapshot`; `--no-shots` skips it).
+7. Writes `.proof/<CODE>/index.html`.
+
+`--skip-build` rebuilds only the page from a saved `build.json`. Use it when you change `src/proof.py`.
+
+Read the page yourself before anyone else does:
+
+- **Verdict:** it must say everything matches, or name what doesn't.
+- **Dimension table:** every tier-1 row must say "match".
+- **Independent checks:** each must be within its stated tolerance. That tolerance comes from the precision the source prints;
+  never widen it to make a row pass.
+- **Outline distance:** it should be under half the drawing's line width. A larger distance at one spot is a feature you
+  missed (a groove, a chamfer, a notch). Zoom in on it, decide its tier, model it or list it, and run again.
+- **Pictures:** the part looks like the catalogue picture and sits at the origin.
+
+If something doesn't match, fix the design or list the difference in `notes`. Nothing is hidden. A row that fails stays
+visible on the page.
+
+## 6. What stays local and what goes in the pull request
+
+| Stays on your computer (git-ignored) | Goes in the pull request |
+|---|---|
+| The vendor PDF, the rendered drawing, `.proof/<CODE>/index.html` (it shows the vendor's drawing) | The recipe, the code reader and its tables, `data/`, `sources.toml`, the checker (`src/`), `codes.txt`, `checks/<version>/` |
+| The built model `<design>.sc` (CI builds it from the recipe and attaches it to the run; a release attaches it with its SHA-256) | A **summary** of the proof in the PR text: the dimension table, the independent checks, the outline distance and the notes, as text with the source links |
+| Maker CAD files (never committed, never copied from) | Your own screenshots (`shots/`) and `preview.png`, made by `tools/shots` and `tools/preview` |
+
+Never upload the proof page or a picture of a vendor drawing anywhere: not the PR, an issue, a gist or a chat. A maintainer who
+wants the page runs `tools/proof` themselves; it is reproducible from the repository and the public PDF.
+
+## 7. One part per pull request
+
+1. One part (one profile or one size) per pull request. Its commits start with the generator id, and it raises the
+   generator's `version`.
+2. Run the checklist in `CONTRIBUTING.md` (`tools/model`, `tools/check`, `tools/provenance`, `tools/build-index --check`,
+   `tools/lint`).
+3. The PR text holds the proof summary (step 6) and the exact command that reproduces the page.
+4. A maintainer opens the model CI built, reruns `tools/proof <CODE>`, reads the page and checks the part in SolidCraft by hand.
+   The PR is merged only after that. The next part waits for this one.

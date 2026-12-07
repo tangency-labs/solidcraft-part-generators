@@ -1,0 +1,57 @@
+#!/usr/bin/env python3
+"""tools/model [GENERATOR_DIR ...] [--force]: build each design's model (parametric/<design>/<model>.sc) from its recipe with
+solidcraft-cli. The model is never committed: this is how it comes to exist, on your machine, in CI and in a release.
+
+tools/model --from DESIGN.sc parametric/<design>/: write that design's recipe from a design you made or changed in SolidCraft's
+window or over MCP (solidcraft-cli script, the design history as commands). SolidCraft's export leaves out the configuration table
+(rows, rules); those commands are kept from the recipe already there, after the history, and the tool says so. Rebuild with
+tools/model and run tools/check afterwards: the recipe, not your .sc, is what is reviewed and shipped."""
+import argparse, json, subprocess, sys, tempfile
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from runtime import registry, sc, model
+
+ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+ap.add_argument("dirs", nargs="*", help="generator folders (default: all); with --from, the one design folder")
+ap.add_argument("--force", action="store_true", help="rebuild even when the model is up to date")
+ap.add_argument("--from", dest="src", help="a SolidCraft design to export as the design's recipe")
+a = ap.parse_args()
+
+CONFIG = ("config.",)            # commands SolidCraft's script export leaves out (the configuration table)
+
+if a.src:
+    if len(a.dirs) != 1 or not (Path(a.dirs[0]) / "generator.toml").is_file():
+        raise SystemExit("--from needs exactly one design folder (parametric/<design>/ with generator.toml)")
+    pkg = Path(a.dirs[0]); rec = model.recipe_path(pkg)
+    with tempfile.TemporaryDirectory() as d:
+        out = Path(d) / "script.json"
+        r = subprocess.run([sc.CLI, "script", a.src, "--out", str(out)], capture_output=True, text=True)
+        if r.returncode:
+            raise SystemExit("solidcraft-cli script failed: " + (r.stderr or r.stdout)[-1500:])
+        new = json.loads(out.read_text())["commands"]
+    old = json.loads(rec.read_text())["commands"] if rec.is_file() else []
+    kept = [c for c in old if c["command"].startswith(CONFIG)]
+    exported = [c for c in new if not c["command"].startswith(CONFIG)]
+    rec.write_text(json.dumps({"commands": exported + kept}, indent=1) + "\n")
+    print(f"wrote {rec}: {len(exported)} history commands from {a.src}" +
+          (f", {len(kept)} configuration commands kept from the previous recipe (SolidCraft's export leaves them out)" if kept else ""))
+    if r.stderr.strip():
+        print(r.stderr.strip())
+    sys.exit(0)
+
+gens = registry.generators()
+if a.dirs:
+    want = {Path(d).resolve() for d in a.dirs}
+    gens = [g for g in gens if g.dir.resolve() in want]
+    if not gens:
+        raise SystemExit("no generator folder matches " + ", ".join(a.dirs))
+bad = 0
+for g in gens:
+    for pkg in model.package_dirs(g):
+        try:
+            out = model.build_design(pkg, a.force)
+            print(f"built {out.relative_to(ROOT)}")
+        except model.ModelError as ex:
+            print(f"FAIL  {g.id}/{pkg.name}: {ex}"); bad += 1
+sys.exit(1 if bad else 0)

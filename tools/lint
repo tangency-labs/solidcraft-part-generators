@@ -106,16 +106,40 @@ for g in registry.generators():
                     bad(f"{rel}/data/{csvf.name}:{i}: page and status are required")
     if (g.dir / "PROVENANCE.md").is_file() and (g.dir / "PROVENANCE.md").read_text() != provenance.render(g):
         bad(f"{rel}/PROVENANCE.md: out of date (run tools/provenance)")
-import json
-# packages/*.generator.json: the SolidCraft generator packages (tools/export-package) against the package schema and the package rules
-from runtime.package import Package, PackageError
-_pk_schema = json.loads((ROOT / "schema" / "generator-package.schema.json").read_text())
-for pf in sorted((ROOT / "packages").glob("*.generator.json")) if (ROOT / "packages").is_dir() else []:
-    try:
-        if pf.stat().st_size > 1 << 20: bad(f"packages/{pf.name}: over 1 MiB")
-        for err in Package(pf).validate(_pk_schema): bad(f"packages/{pf.name}: {err}")
-    except (PackageError, ValueError, KeyError) as ex:
-        bad(f"packages/{pf.name}: {ex}")
+import json, tomllib
+# designs: parametric/<design>/ with generator.toml (solidcraft-generator/2), the recipe <model stem>.recipe.json (a SolidCraft
+# command list, {"commands": [{"command": ..., "params": {...}}]}) and never a committed model (runtime/model.py builds it)
+for g in registry.generators():
+    rel = g.dir.relative_to(ROOT)
+    designs = [t.parent for t in sorted((g.dir / "parametric").glob("*/generator.toml"))]
+    if not designs:
+        bad(f"{rel}: no design (parametric/<design>/generator.toml)")
+    for d in designs:
+        try:
+            m = tomllib.loads((d / "generator.toml").read_text())
+        except tomllib.TOMLDecodeError as ex:
+            bad(f"{rel}/parametric/{d.name}/generator.toml: {ex}"); continue
+        if m.get("format") != "solidcraft-generator/2":
+            bad(f"{rel}/parametric/{d.name}/generator.toml: format must be solidcraft-generator/2")
+        model = m.get("model", "")
+        if not model.endswith(".sc") or "/" in model:
+            bad(f"{rel}/parametric/{d.name}/generator.toml: model must be a .sc file name in the design folder"); continue
+        rec = d / (model[:-3] + ".recipe.json")
+        try:
+            r = json.loads(rec.read_text())
+            cmds = r["commands"]
+            if not isinstance(cmds, list) or not cmds: raise ValueError("`commands` must be a non-empty list")
+            for i, c in enumerate(cmds):
+                if not (isinstance(c, dict) and isinstance(c.get("command"), str) and isinstance(c.get("params", {}), dict)):
+                    raise ValueError(f"command {i}: needs `command` (text) and `params` (object)")
+        except FileNotFoundError:
+            bad(f"{rel}/parametric/{d.name}: no recipe {rec.name} (the source the model is built from)")
+        except (ValueError, KeyError, TypeError) as ex:
+            bad(f"{rel}/parametric/{d.name}/{rec.name}: {ex}")
+    for sc_file in sorted((g.dir / "parametric").rglob("*.sc")):
+        tracked = subprocess.run(["git", "ls-files", "--error-unmatch", str(sc_file)], cwd=ROOT, capture_output=True).returncode == 0
+        if tracked:
+            bad(f"{sc_file.relative_to(ROOT)}: a model is never committed; it is built from its recipe")
 # library.toml (only in a repository that packs a parts-library release) must make a manifest the parts index accepts
 if (ROOT / "library.toml").is_file():
     import json, tomllib
