@@ -12,8 +12,8 @@ from runtime.check import Rows, run_measure, cyl_groups, uniq, find_key
 from runtime.sc import slug
 from . import ext, profiles as pr
 
-POLAR_MAX_L = 1000.0     # mm: SolidCraft's inertia tensor of a long bar drifts from the section's polar moment as L grows (2040 on 0.57.0:
-                         # -0.6 % at 1000 mm, -2.1 % at 4000 mm; the A L^2 / 12 term is 10^3 times the section's), so the row is made up to here
+POLAR_MAX_L = 1000.0     # mm: SolidCraft's inertia tensor of a long bar drifts from the section's polar moment as L grows (on 0.57.0:
+                         # 2020 -1.4 % at 1500 mm and -3.3 % at 4000 mm, 2040 -2.1 % at 4000 mm), so the row is made up to here
 
 def _dist(B, p, q):
     return {"command": "inspect.measure", "params": {"items": [{"type": "face", "body": B, "point": p}, {"type": "face", "body": B, "point": q}]}}

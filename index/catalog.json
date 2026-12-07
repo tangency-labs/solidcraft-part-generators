@@ -4,7 +4,7 @@
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminium extrusions, 5 series 2020 and 2040",
-   "version": "0.2.0",
+   "version": "0.3.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
