@@ -6,9 +6,10 @@ coding agents, and those two files win if they ever disagree.
 
 ## Hard rules
 
-1. **Clean room.** Numbers come only from the manufacturer's published catalogue pages. Never download, open, compare
-   against or describe manufacturer CAD (STEP, IGES, native files), and never copy a number from a distributor, a forum,
-   another CAD program or another parts library. No manufacturer logos, photos or page images in the repository.
+1. **Clean room.** Numbers come from the public sources ranked in `CONTRIBUTING.md` "What counts as correct". Manufacturer
+   CAD (STEP, IGES, native files) is never committed or copied from, and compared against only where its licence allows it
+   (never MISUMI's). Never copy a number from a forum, another CAD program or another parts library; a reseller's page is
+   the last resort. No manufacturer logos, photos or page images in the repository.
 2. **Every dimension cites its source**: page and table in `sources.toml`, a source id on every `data/*.csv` row. A number
    with no citation is "approximate" and appearance only; it never gets a dimension check.
 3. **Issue first** for a new generator, manufacturer or series, and for any change to how all generators work (`runtime/`,

@@ -17,17 +17,74 @@ Pull requests only: nothing is pushed to `main` directly. Coding agents read `AG
 
 ## Clean-room and sources (the rules that cannot be broken)
 
-- **Only the vendor's own published catalogue pages.** No vendor CAD (STEP, IGES, native files), no logos, no photos, in the repository or its history.
+- **Only public sources, ranked as in "What counts as correct" below.** No vendor CAD (STEP, IGES, native files), no logos, no photos, in the repository or its history.
   `tools/lint` fails on CAD files, on images outside `icon.svg` / `preview.png` / `shots/`, and on `<image>` inside an svg.
-- **No other CAD program or generator's code or data** was consulted. Do not copy a number from a distributor, a forum or another library: read it from the vendor page.
-- **No comparison against vendor CAD.** MISUMI's CAD terms of use do not clearly allow analysing downloaded CAD data, so this repository has no tool for it and a dimension is never checked against vendor CAD.
-  A dimension is only ever set or fixed from the published catalogue.
+- **No other CAD program or generator's code or data** was consulted. Do not copy a number from a forum or another library. A reseller's page is the last source in the ranking and is used only when nothing higher publishes the number.
+- **Comparing against maker CAD only where its licence allows it.** MISUMI's CAD terms of use do not clearly allow analysing downloaded CAD data, so a MISUMI part is never checked against MISUMI CAD.
+  Its dimensions are only ever set or fixed from the published catalogue.
 - **Every dimension cites a source**: `data/*.csv` rows carry a source id and page; `sources.toml` gives catalogue, edition, URL, page, and whether the
   number is printed ("labelled" / "published") or measured from the vector drawing ("measured"). A number that is neither is "approximate" and is shown as appearance only.
 - **Appearance is separate and labelled.** Anything not in the catalogue (groove shapes, caps, colours, screws) is tagged "appearance, approximate" in the part
   and listed under `not_guaranteed` in `generator.toml`; it never gets a dimension check.
 - **No personal paths or addresses** in any file (`tools/lint`, inflate-aware: PNG chunks are scanned too).
 - English everywhere (UK spelling: catalogue, aluminium, licence): code, comments, commit messages, docs.
+
+## What counts as correct
+
+A generated part is correct when it matches the best public source it names. Every generator names its sources, and every part it makes is checked against them.
+
+### Which source wins
+
+When sources disagree, the higher one in this list wins:
+
+1. The maker's own STEP or other CAD model.
+2. The maker's drawing, datasheet or catalogue page.
+3. The standard the part is made to (ISO, DIN, JIS, ANSI, NEMA and so on).
+4. A reseller's page.
+
+Name the source you used, with a link. If you used a lower source while a higher one exists, say why: for example, the maker's CAD licence does not allow comparing against it.
+
+### Interface features must match
+
+These are the dimensions another part fits against. They must match the source exactly, within the tolerance the source prints:
+
+- the envelope (overall size);
+- mounting holes and their pattern;
+- the shaft, the pilot and any other locating feature;
+- any other dimension the source prints for fitting the part.
+
+### Three tiers: printed, drawn, not shown
+
+Each feature of the part falls into one of three tiers:
+
+1. **Printed in the source.** The dimension is a number on the drawing or in a table. The model must match it.
+2. **Drawn but not dimensioned.** The feature appears in the source drawing but has no number. Measure it from the drawing at
+   the drawing's own scale, and mark it "measured from the drawing; not a printed dimension" in the generator's sources and
+   in the part's text.
+3. **Not shown.** The source shows nothing (a cosmetic chamfer, an inner pocket, a logo recess). Use a reasonable shape or
+   leave the feature out, and mark it approximate in the part's description and in the generator's list of features it does
+   not guarantee.
+
+An unmarked guess counts as a claim, and the source has to back it up.
+
+### Proof in the pull request
+
+Each pull request carries:
+
+- a table with one row per dimension: the source value, the model's measured value, the difference, and the source link and page;
+- where the maker publishes a STEP model and its licence allows comparison: the output of a script that compares the envelope, the mounting holes and the shaft automatically.
+
+Maker STEP files are only compared against. Never commit them, and never copy their geometry into the generator.
+
+### When a part is rejected
+
+A part is rejected for only three reasons:
+
+1. **No source:** the generator names no public source.
+2. **It contradicts its source:** a dimension the source prints does not match.
+3. **Wrong interface:** an envelope, hole, shaft or pilot dimension is wrong.
+
+Disagreements about style, approximation choices or unpublished details are review comments, not reasons to reject the part.
 
 ## Pull request checklist
 
