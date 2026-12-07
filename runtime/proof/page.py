@@ -1,0 +1,122 @@
+"""The proof page: one self-contained HTML file a maintainer reads in two minutes. It shows the vendor's drawing, so it stays in
+the local proof folder: never commit it, never publish it."""
+from __future__ import annotations
+import base64, html, math
+from pathlib import Path
+from . import drawing as dr, section as sec
+
+def _b64(p: Path) -> str:
+    return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode()
+
+def _fmt(v, nd=4):
+    if v is None: return "-"
+    if isinstance(v, str): return html.escape(v)
+    return f"{v:.{nd}f}".rstrip("0").rstrip(".") if abs(v) < 1e5 else f"{v:.0f}"
+
+def _path_d(segments):
+    out = []
+    for k, p in segments:
+        if k == "l": out.append(f"M{p[0][0]:.4f},{-p[0][1]:.4f}L{p[1][0]:.4f},{-p[1][1]:.4f}")
+        else: out.append(f"M{p[0][0]:.4f},{-p[0][1]:.4f}C" + " ".join(f"{x:.4f},{-y:.4f}" for x, y in p[1:]))
+    return "".join(out)
+
+def _loops_d(loops):
+    d = ""
+    for lp in loops:
+        pts = sec.polyline(lp, 0.02)
+        d += "M" + "L".join(f"{x:.4f},{-y:.4f}" for x, y in pts) + "Z"
+    return d
+
+def evaluate(row):
+    """A dimension row: compare ours with the printed value (tier 1), else with the drawing (tier 2). -> (diff, ok or None)."""
+    ref = row.get("printed") if isinstance(row.get("printed"), (int, float)) else row.get("drawing")
+    if not isinstance(ref, (int, float)) or not isinstance(row.get("ours"), (int, float)): return None, None
+    d = row["ours"] - ref
+    return d, abs(d) <= row.get("tol", 0.005) + 1e-12
+
+def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, rows: list, indep: list, notes: list,
+          meta: dict, raster: Path | None, shots: list[str], zoom=None) -> Path:
+    W = 560
+    parts = []
+    svg_side = svg_over = svg_zoom = ""
+    if drw:
+        (u0, v1), (u1, v0) = drw["clip_mm"]
+        vb = f"{u0:.3f} {-v1:.3f} {u1 - u0:.3f} {v1 - v0:.3f}"; H = W * (v1 - v0) / (u1 - u0)
+        if raster:
+            back = f'<image href="{_b64(raster)}" x="{u0:.4f}" y="{-v1:.4f}" width="{u1 - u0:.4f}" height="{v1 - v0:.4f}" preserveAspectRatio="none"/>'
+            back_note = "the vendor's page, rendered"
+        else:
+            back = "".join(f'<path d="{_path_d(segs)}" fill="{"#0002" if op == "fill" else "none"}" stroke="#222" stroke-width="{max(w, 0.05):.3f}"/>'
+                           for op, w, segs in drw["all_paths_mm"])
+            back_note = "the vendor's drawing redrawn from its vector paths (no lettering: install pdftoppm for the rendered page)"
+        ours_fill = f'<path d="{_loops_d(props["loops"])}" fill="#d9dde2" fill-rule="evenodd" stroke="#c0392b" stroke-width="{drw["stroke_mm"]/2:.3f}"/>'
+        svg_side = (f'<figure><svg viewBox="{vb}" width="{W}" height="{H:.0f}" style="background:#fff;border:1px solid #ccc">{back}</svg>'
+                    f'<figcaption>Source: {back_note}.</figcaption></figure>'
+                    f'<figure><svg viewBox="{vb}" width="{W}" height="{H:.0f}" style="background:#fff;border:1px solid #ccc">{ours_fill}</svg>'
+                    f'<figcaption>Ours: the section face of the built part from its exact edges, same scale and place.</figcaption></figure>')
+        ours_line = f'<path d="{_loops_d(props["loops"])}" fill="none" stroke="#e01e1e" stroke-width="{drw["stroke_mm"]/3:.3f}"/>'
+        svg_over = f'<figure><svg viewBox="{vb}" width="{W}" height="{H:.0f}" style="background:#fff;border:1px solid #ccc">{back}{ours_line}</svg><figcaption>Overlay: ours in red on the source.</figcaption></figure>'
+        if zoom:
+            z0, zv0, z1, zv1 = zoom
+            cat = f'<path d="{_path_d(drw["segments"])}" fill="none" stroke="#111" stroke-opacity="0.35" stroke-width="{drw["stroke_mm"]:.3f}"/>'
+            ol = f'<path d="{_loops_d(props["loops"])}" fill="none" stroke="#e01e1e" stroke-width="{(z1 - z0) / 400:.4f}"/>'
+            svg_zoom = (f'<figure><svg viewBox="{z0} {-zv1} {z1 - z0} {zv1 - zv0}" width="{W}" height="{W * (zv1 - zv0) / (z1 - z0):.0f}" style="background:#fff;border:1px solid #ccc">{cat}{ol}</svg>'
+                        f'<figcaption>Zoom, mm: grey = the source outline at its real line width ({drw["stroke_mm"]:.2f} mm), red = ours.</figcaption></figure>')
+    dim_html = ""; bad = []
+    for r in rows:
+        d, ok = evaluate(r)
+        cls = "warn" if ok is False or r.get("difference") else ("dep" if r.get("not_independent") else "")
+        if ok is False: bad.append(r["item"])
+        dim_html += (f'<tr class="{cls}"><td>{html.escape(r["item"])}</td><td>{r.get("tier", "")}</td><td>{_fmt(r.get("printed"))}</td>'
+                     f'<td>{_fmt(r.get("drawing"), 3)}</td><td>{_fmt(r.get("ours"))}</td><td>{_fmt(r.get("measured"))}</td>'
+                     f'<td>{"" if d is None else f"{d:+.3f}"}</td><td>{_fmt(r.get("tol"), 3)}</td>'
+                     f'<td>{"" if ok is None else ("match" if ok else "OUTSIDE")}</td><td>{html.escape(r.get("note", ""))}</td></tr>')
+    ind_html = ""
+    for r in indep:
+        pct = (r["ours"] / r["published"] - 1) * 100; ok = abs(pct) <= r["tol_pct"] + 1e-9
+        if not ok: bad.append(r["item"])
+        ind_html += (f'<tr class="{"" if ok else "warn"}"><td>{html.escape(r["item"])}</td><td>{r["published"]:g}</td><td>{_fmt(r["ours"], 3)}</td>'
+                     f'<td>{pct:+.2f} %</td><td>&plusmn;{r["tol_pct"]:g} %</td><td>{"match" if ok else "OUTSIDE"}</td><td>{html.escape(r.get("how", ""))}</td></tr>')
+    spec = b["spec_rows"]; sfail = [r for r in spec if not r[0]]
+    spec_html = "".join(f'<tr class="{"" if r[0] else "warn"}"><td>{"PASS" if r[0] else "FAIL"}</td>' + "".join(f"<td>{html.escape(str(c))}</td>" for c in r[1:6]) + "</tr>" for r in spec)
+    dist = ""
+    if cmpd:
+        ex = f' leaving out {len(cmpd["excluded"])} listed place(s) (with them: max {cmpd["max"]:.3f} mm)' if cmpd["excluded"] else ""
+        dist = (f'<p>Outline distance over {cmpd["samples"]} points of the source outline to ours: <b>max {cmpd["max_kept"]:.3f} mm, 95 % within '
+                f'{cmpd["p95_kept"]:.3f} mm, mean {cmpd["mean_kept"]:.4f} mm</b>{ex}. Ours to the source: max {cmpd["reverse_max"]:.3f} mm. '
+                f'The source line is {cmpd["stroke_mm"]:.2f} mm wide.</p>')
+        if cmpd["max_kept"] > cmpd["stroke_mm"] / 2: bad.append(f"outline distance {cmpd['max_kept']:.3f} mm is more than half the drawing's line width")
+    notes_html = "".join(f"<li>{html.escape(n)}</li>" for n in notes) or "<li>None.</li>"
+    verdict = ("Everything checked matches within its stated tolerance." if not bad and not sfail else
+               "NOT all matching: " + "; ".join(html.escape(x) for x in bad + [r[1] for r in sfail]) + ".")
+    shots_html = "".join(f'<img class="shot" src="{_b64(out / s)}">' for s in shots)
+    page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proof: {html.escape(b["code"])}</title><style>
+body{{font:15px/1.45 system-ui,sans-serif;max-width:1180px;margin:24px auto;padding:0 16px;color:#1b1f24}} h1{{font-size:24px;margin:0 0 4px}}
+h2{{font-size:19px;margin:30px 0 8px;border-bottom:1px solid #ddd;padding-bottom:4px}} table{{border-collapse:collapse;width:100%;font-size:13.5px}}
+td,th{{border:1px solid #d6d9dd;padding:4px 7px;text-align:left;vertical-align:top}} th{{background:#f2f4f6}} tr.warn td{{background:#fff3cd}}
+tr.dep td{{background:#eef2f7}} .verdict{{border:1px solid #9ccc9c;background:#e8f5e9;padding:10px 14px;border-radius:6px}} .verdict.bad{{border-color:#e0a800;background:#fff3cd}}
+.row{{display:flex;gap:18px;flex-wrap:wrap}} figure{{margin:0}} figcaption{{font-size:13px;color:#555;max-width:{W}px}} img.shot{{width:100%;border:1px solid #ccc;margin-top:8px}}
+code{{background:#f2f4f6;padding:0 3px}}</style></head><body>
+<h1>Proof: {html.escape(b["code"])}</h1>
+<p>Generator <code>{b["generator"]}</code> {b["generator_version"]}, {html.escape(b["solidcraft"])}; inserted by {html.escape(b["inserted_by"].split(" (")[0])}.
+Source: {meta.get("source_html", "")}. This page shows the vendor's drawing for review only: it stays on this computer and is never committed or published.</p>
+<div class="verdict{'' if not bad and not sfail else ' bad'}"><b>Verdict.</b> {verdict} Listed differences and gaps: {len(notes)} (section 6).</div>
+<h2>1. Source drawing next to ours, same scale</h2><div class="row">{svg_side}</div>
+<h2>2. Overlay</h2><div class="row">{svg_over}{svg_zoom}</div>{dist}
+<h2>3. Dimension by dimension</h2>
+<table><tr><th>Dimension (mm)</th><th>Tier</th><th>Printed</th><th>Drawing, measured from its vectors</th><th>Ours, exact geometry</th><th>Ours, SolidCraft measure</th><th>Diff</th><th>Tol</th><th>Result</th><th>Note</th></tr>{dim_html}</table>
+<p>Tier 1 = printed: must match. Tier 2 = drawn, not dimensioned: measured from the drawing and marked so in the part. Tier 3 = not shown: approximate or left out, marked. Blue rows were read from this same drawing when the generator was written: agreeing again only shows they were carried over correctly.</p>
+<h2>4. Independent checks: values the source publishes that the model was not built from</h2>
+<table><tr><th>Quantity</th><th>Published</th><th>Ours</th><th>Diff</th><th>Tolerance</th><th>Result</th><th>How</th></tr>{ind_html}</table>
+<p>Section of the built part: area {props["area"]:.3f} mm2, Iu {props["Iu"]:.1f} mm4, Iv {props["Iv"]:.1f} mm4, Zu {props["Zu"]:.1f} mm3, Zv {props["Zv"]:.1f} mm3
+(exact integrals over {props["lines"]} lines and {props["arcs"]} arcs, about the centroid ({props["centroid"][0]:.2e}, {props["centroid"][1]:.2e})).</p>
+<h2>5. The part in SolidCraft</h2>{shots_html}
+<h2>6. Differences and gaps (none hidden)</h2><ol>{notes_html}</ol>
+<h2>7. The generator's own spec check on the inserted part ({len(spec) - len(sfail)} of {len(spec)} pass)</h2>
+<table><tr><th></th><th>Check</th><th>Spec</th><th>Got</th><th>Tol</th><th>Source</th></tr>{spec_html}</table>
+<p style="color:#666;font-size:13px">Made by <code>tools/proof</code>. Section properties: Green's theorem over the face's loops; each arc is fixed by the
+start, middle and end point SolidCraft reports, and its length is checked against SolidCraft's. Drawing: the vendor PDF's own vector
+paths, scaled so the outline has the printed overall size{f' ({drw["pt_per_mm"]:.4f} pt/mm, x/y scale ratio {drw["scale_x_vs_y"]:.5f})' if drw else ''}.</p>
+</body></html>"""
+    p = out / "index.html"; p.write_text(page); return p

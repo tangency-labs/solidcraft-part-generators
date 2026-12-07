@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
-"""tools/check [GENERATOR_DIR ...] [--code CODE] [--ver X] [--out DIR]: build every code in codes.txt with solidcraft-cli and run the
-spec check. Writes checks/<solidcraft version>/<code>.txt in each generator folder, prints PASS/FAIL per code, exit 1 on any failure.
-`!CODE` lines in codes.txt must be rejected with a message (recorded in checks/<ver>/_invalid.txt)."""
-import argparse, contextlib, io, os, sys
+"""tools/check [GENERATOR_DIR ...] [--code CODE] [--ver X] [--out DIR]: insert every code of codes.txt with SolidCraft's
+generator.insert of the generator's package and run the generator's spec check on the inserted part. Writes
+checks/<solidcraft version>/<code>.txt in each generator folder, prints PASS/FAIL per code, exits 1 on any failure.
+`!CODE` lines must be refused by SolidCraft's generator.parse with a message (recorded in checks/<ver>/_invalid.txt), and the
+checker's own reading of the code must refuse them too."""
+import argparse, contextlib, io, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from runtime import registry, sc
+from runtime import registry, sc, model
 
 ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
 ap.add_argument("dirs", nargs="*", help="generator folders (default: all)")
@@ -27,26 +29,37 @@ for g in gens:
     cdir.mkdir(parents=True, exist_ok=True)
     invalid_lines = []
     print(f"## {g.id}")
+    try:
+        model.build(g)
+    except model.ModelError as ex:
+        print(f"FAIL  {g.id}: {ex}"); bad += 1; continue
     for c in g.codes():
         if a.code and c.code != a.code:
             continue
         if not c.valid:
+            _, msg = model.parse(g, c.code)
             try:
-                g.build(c.code, **c.opts)
-                print(f"FAIL  !{c.code}: accepted but listed as invalid"); bad += 1
+                g.parse(c.code); own = None
             except ValueError as ex:
-                invalid_lines.append(f"{c.code}\t{type(ex).__name__}: {ex}")
-                print(f"PASS  !{c.code}: rejected ({type(ex).__name__})")
+                own = f"{type(ex).__name__}: {ex}"
+            if msg is None:
+                print(f"FAIL  !{c.code}: SolidCraft accepted it, but it is listed as invalid"); bad += 1
+            elif own is None:
+                print(f"FAIL  !{c.code}: the checker's reading accepts it, but SolidCraft refused it ({msg})"); bad += 1
+            else:
+                invalid_lines.append(f"{c.code}\t{msg}")
+                print(f"PASS  !{c.code}: refused ({msg[:80]})")
             continue
         try:
-            part, cmds = g.build(c.code, **c.opts)
-            path, _ = sc.run_script(cmds, a.out, c.name)
+            part = g.parse(c.code, **c.opts)
+            host, _ = g.insert(c.code, a.out, c.name)
+            body = model.first_body(host, a.out)
             buf = io.StringIO()
             with contextlib.redirect_stdout(buf):
                 print(f"== {c.code}")
-                R = g.check(part, path, a.out)
+                R = model.spec_check(g, part, host, a.out, body, c.code)
                 ok = R.print()
-        except (ValueError, SystemExit) as ex:
+        except (ValueError, SystemExit, model.ModelError) as ex:
             print(f"FAIL  {c.code}: {ex}"); bad += 1
             continue
         (cdir / (c.name + ".txt")).write_text(buf.getvalue())

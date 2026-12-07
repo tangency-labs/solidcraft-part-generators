@@ -16,9 +16,10 @@ ever has to) moved on its own. The folder is the unit; the repository only share
 4. **Pull requests get the quick checks; the full matrix runs nightly.** A pull request that changes a generator commits the results of
    `tools/check` for every supported SolidCraft release (`checks/<version>/`, run on the contributor's or our own machines) and the `PROVENANCE.md`
    that `tools/provenance` writes from them. On the pull request, `quick.yml` runs the whole-tree checks without SolidCraft: the version bump,
-   provenance, lint, index and packages (`tools/lint` and `tools/build-index` refuse a generator whose checks are missing). `generator.yml` (spec
-   checks) and `parametric.yml` (faithfulness of the parametric forms) run every generator on every supported release nightly on main, and by hand
-   (workflow_dispatch) on any branch.
+   provenance, lint, index and Workshop packages (`tools/lint` and `tools/build-index` refuse a generator whose checks are missing). It also builds
+   the models of the designs the pull request changes from their recipes and uploads them as a workflow artifact (`models-sc-<version>`), so a
+   reviewer opens exactly what a user would insert. `generator.yml` (spec checks through SolidCraft's `generator.insert`) runs every generator on
+   every supported release nightly on main, and by hand (workflow_dispatch) on any branch.
 5. **Owners per folder.** `.github/CODEOWNERS` lists the vendor folders with their maintainers, so GitHub asks them to review changes to their generators. The
    file explains how to add one.
 

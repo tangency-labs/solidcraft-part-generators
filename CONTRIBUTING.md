@@ -71,7 +71,9 @@ An unmarked guess counts as a claim, and the source has to back it up.
 
 Each pull request carries:
 
-- a table with one row per dimension: the source value, the model's measured value, the difference, and the source link and page;
+- a table with one row per dimension: the source value, the model's measured value, the difference, and the source link and page
+  (`tools/proof <code>` writes it, with independent checks against published values and the distance to the catalogue drawing's
+  outline; the summary goes in the pull request, the page itself, which shows the vendor's drawing, stays on your computer);
 - where the maker publishes a STEP model and its licence allows comparison: the output of a script that compares the envelope, the mounting holes and the shaft automatically.
 
 Maker STEP files are only compared against. Never commit them, and never copy their geometry into the generator.
@@ -88,16 +90,23 @@ Disagreements about style, approximation choices or unpublished details are revi
 
 ## Pull request checklist
 
+A generator is a SolidCraft design you insert: its recipe (SolidCraft commands), its code reader and its checker
+(`docs/designs.md`). Adding one part step by step, for a person or an AI agent: `skills/prove-a-part/SKILL.md`.
+
 How the repository is organised (commit subjects, versions and tags, CI scope, owners): `docs/repository-layout.md`.
 
 1. One generator (or one data change) per pull request, agreed in an issue first if it is new. Commits that touch only that generator start with its id (`misumi.hfs.extrusion: ...`), and the PR raises its `generator.toml` `version`.
-2. `tools/check <your generator folder>` passes on the current SolidCraft release; commit the new `checks/<version>/` files.
+2. The design is committed as its recipe, never as a `.sc` (`tools/model <dir>` builds it), and its tables are what
+   `tools/tables <dir>` writes from `data/`. `tools/check <dir>` passes on the
+   current SolidCraft release: every code inserted through SolidCraft passes the spec check and every `!CODE` is refused;
+   commit the new `checks/<version>/` files.
 3. `tools/preview <dir>` (rendered, never a vendor image) and `tools/provenance <dir>`; commit `preview.png` and `PROVENANCE.md`.
 4. `tools/lint` and `tools/build-index --check` pass; commit `index/catalog.json` only if CI is not yet generating it.
 5. The PR text says what was checked and what was not (the "Not guaranteed" list). Reviewers: re-read each dimension against the cited page and sign off in
-   the PR; that sign-off is what raises a generator from Checked to Reviewed (`review.toml`).
+   the PR; that sign-off is what raises a generator from Checked to Reviewed (`review.toml`). The PR text holds the proof
+   summary and the `tools/proof` command that reproduces it.
 
-6. A maintainer checks the generator by hand before it is merged: the parts themselves in SolidCraft and a sample of
+6. A maintainer checks the generator by hand before it is merged: the parts themselves in SolidCraft (the models CI built from the recipe), the proof page and a sample of
    dimensions against the cited pages. No generator is merged on CI alone, and pull requests are taken one generator at a
    time.
 

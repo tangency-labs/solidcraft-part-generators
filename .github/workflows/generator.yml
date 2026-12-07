@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sc_ver: ["0.50.0", "0.51.1", "0.52.0", "0.53.0"]
+        sc_ver: ["0.55.0", "0.57.0"]   # 0.55.0: the first release with generator.parse / generator.insert
     env:
       SC_VER: ${{ matrix.sc_ver }}
     steps:
@@ -46,11 +46,10 @@ jobs:
       - name: Version bump (a pull request that changes a generator's files raises its generator.toml version)
         if: github.event_name == 'pull_request'
         run: tools/versions check "origin/${{ github.base_ref }}"
-      - name: Parametric runtime contracts
+      - name: Python compiles
         run: |
           mkdir -p .lane/pycache
           PYTHONPYCACHEPREFIX="$PWD/.lane/pycache" python3 -m compileall -q runtime vendors
-          python3 tools/test-parametric-runtime
       - run: tools/check ${{ steps.changed.outputs.dirs }}
       - name: Spec check reports
         if: always()
@@ -61,20 +60,7 @@ jobs:
           if-no-files-found: warn   # none while the repository has no generators
       - run: tools/provenance --check
       - run: tools/lint
+      - run: tools/tables --check
       - run: tools/build-index --check
       - run: tools/workshop --check
       - run: tools/test-workshop
-      # Generator packages (docs/generator-package.md): the committed packages must be what tools/export-package writes, and each must give the
-      # Python generator's commands for every code (no SolidCraft needed); changed generators that have a package are also built both ways.
-      - run: tools/export-package --check
-      - run: tools/package-equiv
-      - name: Package build equivalence (changed generators that have a package)
-        run: |
-          dirs="${{ steps.changed.outputs.dirs }}"
-          [ -n "$dirs" ] || dirs=$(find vendors -mindepth 3 -maxdepth 3 -type d | sort)
-          with_pkg=""
-          for d in $dirs; do
-            id=${d#vendors/}; id=${id%/}; id=${id//\//-}
-            [ -f "packages/$id.generator.json" ] && with_pkg="$with_pkg $d"
-          done
-          if [ -n "$with_pkg" ]; then tools/package-equiv --build $with_pkg; else echo "no changed generator has a package"; fi

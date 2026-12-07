@@ -4,9 +4,9 @@
     tools/shots CODE [CODE ...] [--out-dir DIR] [--langs en,de]
     tools/shots --all                       every generator's preview_code (generator.toml)
 
-Writes <generator>/shots/<code>[-<view>]-<lang>.png (or into --out-dir). Each generator's src/shots.py gives `scene(code)` (the part
-and command list to show; shots-only extras such as a base plate belong there, never in the part) and `views(part)` (camera per
-shot). Needs the SolidCraft desktop binary (SC_APP / SC_RELEASES), Xvfb and ImageMagick `import` (SC_SHOTS_TOOLS=<prefix> adds
+Writes <generator>/shots/<code>[-<view>]-<lang>.png (or into --out-dir). The part is SolidCraft's generator.insert of the code (runtime/model.py); the
+generator's src/shots.py gives `views(part)` (camera per shot) and may give `extras(code)`, shots-only commands such as a base plate
+added after the part (never in it). Needs the SolidCraft desktop binary (SC_APP / SC_RELEASES), Xvfb and ImageMagick `import` (SC_SHOTS_TOOLS=<prefix> adds
 <prefix>/bin to PATH and <prefix>/lib64 to LD_LIBRARY_PATH). HOME=/tmp/demo keeps paths neutral; Donate and Discord buttons are
 hidden through ui.prefs (show_donate_button, show_discord_button = false). One run at a time: a lock file serialises them.
 """
@@ -14,7 +14,7 @@ import argparse, fcntl, json, os, shutil, signal, socket, subprocess, sys, time
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from runtime import registry, sc
+from runtime import registry, sc, model
 
 TOKEN = "p1" + "ab12cd34" * 7 + "ef"
 PORT, DISP = 47381, ":281"
@@ -75,8 +75,8 @@ def main():
         for code in a.codes:
             g = registry.find(code)
             sm = g.module("shots")
-            part, cmds = sm.scene(code)
-            path, _ = sc.run_script(cmds, f"{DEMO}/designs", sc.slug(code))
+            part, path = model.scene(g, code, f"{DEMO}/designs")
+            path = str(path)
             outdir = Path(a.out_dir) if a.out_dir else g.dir / "shots"
             outdir.mkdir(parents=True, exist_ok=True)
             for lang in langs:

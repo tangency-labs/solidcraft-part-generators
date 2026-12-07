@@ -27,8 +27,7 @@ class Rows:
         return bad == 0
 
 def run_measure(sc_path, cmds, out_dir, name):
-    # The pid keeps names unique when a process pool shares out_dir (the faithfulness harness measures every
-    # code's parametric part as "legacy-names" in one chk-param folder; workers truncated each other's script).
+    # The pid keeps names unique when several processes measure into one out_dir (else they truncate each other's script).
     script = os.path.join(out_dir, f"{name}.{os.getpid()}.measure.json")
     res = os.path.join(out_dir, f"{name}.{os.getpid()}.measure.res.json")
     with open(script, "w") as f:

@@ -166,9 +166,9 @@ def render(g: Generator) -> str:
              "checked against a catalogue dimension:\n")
     for item in m.get("guarantee", {}).get("not_guaranteed", []):
         L.append(f"- {item}")
-    L.append("\n## Recipe stored on a placed part\n")
+    L.append("\n## Stamp stored on a placed part\n")
     L.append("```json\n" + json.dumps({"generator": g.id, "version": m["version"], "code": "<the ordering code>",
                                       "sources_hash": sources_hash(g)}, indent=2) + "\n```")
-    L.append("\n(`schema/recipe.schema.json`). SolidCraft can show which generator and which datasheet edition made a part and warn when a newer "
+    L.append("\n(`schema/part-stamp.schema.json`). SolidCraft can show which generator and which datasheet edition made a part and warn when a newer "
              "verified version exists.\n")
     return "\n".join(L)

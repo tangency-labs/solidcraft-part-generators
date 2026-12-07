@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """tools/release [--out DIR] [--tag TAG] [--commit SHA] [--keep]: pack the parts-library release described in library.toml.
 
-For every generator at the Checked level or above, every valid code in its codes.txt is built with solidcraft-cli (SC_VER) into a
-native design (.sc) and a STEP file, and the generator's own spec check is run on that very design: a code that fails is not
+For every generator at the Checked level or above, every valid code in its codes.txt is inserted with SolidCraft's generator.insert
+of the generator's design (its model built from the recipe, solidcraft-cli SC_VER) into a native design (.sc) and a STEP file, and
+the generator's own spec check is run on that very design: a code that fails is not
 packed and the release is refused. Out come, in DIR (default dist/):
   <library>-<version>.zip         the "folder" format, version 1, of the SolidCraft parts index (docs/library-format.md there):
                                   <folder>/<Vendor>/<SERIES generator>/<code>.sc|.step, each generator's README.md (its
@@ -16,7 +17,7 @@ import argparse, contextlib, datetime, hashlib, io, json, os, re, shutil, subpro
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from runtime import registry, provenance, sc
+from runtime import registry, provenance, sc, model
 from runtime.schema import validate
 
 # The parts index's own rules for a "folder" asset (tangency-labs/solidcraft-parts scripts/check.py), checked before writing.
@@ -66,13 +67,14 @@ for g in registry.generators():
         opts = sorted(k for k, v in c.opts.items() if v is True)
         fname = sc.slug(c.code) + "".join(f" ({o})" for o in opts)
         try:
-            part, cmds = g.build(c.code, **c.opts)
+            part = g.parse(c.code, **c.opts)
             step = work / (c.name + ".step")
-            path, _ = sc.run_script(cmds, work, c.name, ["--out", str(step)])
+            path, _ = g.insert(c.code, work, c.name, step)
+            body = model.first_body(path, work)
             with contextlib.redirect_stdout(io.StringIO()) as buf:
-                R = g.check(part, path, str(work))
+                R = model.spec_check(g, part, path, work, body, c.code)
                 ok = R.print()
-        except (ValueError, SystemExit) as ex:
+        except (ValueError, SystemExit, model.ModelError) as ex:
             problems.append(f"{g.id} {c.code}: {ex}"); continue
         last = buf.getvalue().strip().splitlines()[-1] if buf.getvalue().strip() else ""
         if not ok:
