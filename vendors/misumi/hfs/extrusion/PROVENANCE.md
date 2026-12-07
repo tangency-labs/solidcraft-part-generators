@@ -80,7 +80,7 @@ Sources hash: `sha256:cb02ca1d5d141d54f460fbe249211818a9c06b5ddebfda1e91323aca4d
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.57.0: 1702 of 1702 dimension rows match, over 64 codes.
+   - SolidCraft 0.57.0: 1837 of 1837 dimension rows match, over 64 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
@@ -104,51 +104,51 @@ Sources hash: `sha256:cb02ca1d5d141d54f460fbe249211818a9c06b5ddebfda1e91323aca4d
    | `CAF5-2040-200-SC` | - | 34/34 | `checks/0.57.0/CAF5-2040-200-SC.txt` |
    | `KHFS5-2040-1000` | - | 34/34 | `checks/0.57.0/KHFS5-2040-1000.txt` |
    | `KHFS5-2040-4000` | - | 33/33 | `checks/0.57.0/KHFS5-2040-4000.txt` |
-   | `HFS5-2020-100` | - | 24/24 | `checks/0.57.0/HFS5-2020-100.txt` |
-   | `HFS5-2020-150` | - | 24/24 | `checks/0.57.0/HFS5-2020-150.txt` |
-   | `HFS5-2020-200` | - | 24/24 | `checks/0.57.0/HFS5-2020-200.txt` |
-   | `HFS5-2020-250` | - | 24/24 | `checks/0.57.0/HFS5-2020-250.txt` |
-   | `HFS5-2020-300` | - | 24/24 | `checks/0.57.0/HFS5-2020-300.txt` |
-   | `HFS5-2020-350` | - | 24/24 | `checks/0.57.0/HFS5-2020-350.txt` |
-   | `HFS5-2020-400` | - | 24/24 | `checks/0.57.0/HFS5-2020-400.txt` |
-   | `HFS5-2020-450` | - | 24/24 | `checks/0.57.0/HFS5-2020-450.txt` |
-   | `HFS5-2020-600` | - | 24/24 | `checks/0.57.0/HFS5-2020-600.txt` |
-   | `HFS5-2020-700` | - | 24/24 | `checks/0.57.0/HFS5-2020-700.txt` |
-   | `HFS5-2020-800` | - | 24/24 | `checks/0.57.0/HFS5-2020-800.txt` |
-   | `HFS5-2020-900` | - | 24/24 | `checks/0.57.0/HFS5-2020-900.txt` |
-   | `HFS5-2020-1000` | - | 24/24 | `checks/0.57.0/HFS5-2020-1000.txt` |
-   | `HFS5-2020-1200` | - | 23/23 | `checks/0.57.0/HFS5-2020-1200.txt` |
-   | `HFS5-2020-1500` | - | 23/23 | `checks/0.57.0/HFS5-2020-1500.txt` |
-   | `HFS5-2020-2000` | - | 23/23 | `checks/0.57.0/HFS5-2020-2000.txt` |
-   | `HFS5-2020-2500` | - | 23/23 | `checks/0.57.0/HFS5-2020-2500.txt` |
-   | `HFS5-2020-3000` | - | 23/23 | `checks/0.57.0/HFS5-2020-3000.txt` |
-   | `HFS5-2020-4000` | - | 23/23 | `checks/0.57.0/HFS5-2020-4000.txt` |
-   | `HFSB5-2020-100` | - | 24/24 | `checks/0.57.0/HFSB5-2020-100.txt` |
-   | `HFSB5-2020-150` | - | 24/24 | `checks/0.57.0/HFSB5-2020-150.txt` |
-   | `HFSB5-2020-200` | - | 24/24 | `checks/0.57.0/HFSB5-2020-200.txt` |
-   | `HFSB5-2020-250` | - | 24/24 | `checks/0.57.0/HFSB5-2020-250.txt` |
-   | `HFSB5-2020-300` | - | 24/24 | `checks/0.57.0/HFSB5-2020-300.txt` |
-   | `HFSB5-2020-350` | - | 24/24 | `checks/0.57.0/HFSB5-2020-350.txt` |
-   | `HFSB5-2020-400` | - | 24/24 | `checks/0.57.0/HFSB5-2020-400.txt` |
-   | `HFSB5-2020-450` | - | 24/24 | `checks/0.57.0/HFSB5-2020-450.txt` |
-   | `HFSB5-2020-500` | - | 24/24 | `checks/0.57.0/HFSB5-2020-500.txt` |
-   | `HFSB5-2020-600` | - | 24/24 | `checks/0.57.0/HFSB5-2020-600.txt` |
-   | `HFSB5-2020-700` | - | 24/24 | `checks/0.57.0/HFSB5-2020-700.txt` |
-   | `HFSB5-2020-800` | - | 24/24 | `checks/0.57.0/HFSB5-2020-800.txt` |
-   | `HFSB5-2020-900` | - | 24/24 | `checks/0.57.0/HFSB5-2020-900.txt` |
-   | `HFSB5-2020-1000` | - | 24/24 | `checks/0.57.0/HFSB5-2020-1000.txt` |
-   | `HFSB5-2020-1200` | - | 23/23 | `checks/0.57.0/HFSB5-2020-1200.txt` |
-   | `HFSB5-2020-1500` | - | 23/23 | `checks/0.57.0/HFSB5-2020-1500.txt` |
-   | `HFSB5-2020-2000` | - | 23/23 | `checks/0.57.0/HFSB5-2020-2000.txt` |
-   | `HFSB5-2020-2500` | - | 23/23 | `checks/0.57.0/HFSB5-2020-2500.txt` |
-   | `HFSB5-2020-3000` | - | 23/23 | `checks/0.57.0/HFSB5-2020-3000.txt` |
-   | `HFSB5-2020-4000` | - | 23/23 | `checks/0.57.0/HFSB5-2020-4000.txt` |
-   | `HFS5-2020-200-TPW` | - | 27/27 | `checks/0.57.0/HFS5-2020-200-TPW.txt` |
-   | `HFS5-2020-300-TPW` | - | 27/27 | `checks/0.57.0/HFS5-2020-300-TPW.txt` |
-   | `HFS5-2020-400-TPW` | - | 27/27 | `checks/0.57.0/HFS5-2020-400-TPW.txt` |
-   | `HFS5-2020-500-TPW` | - | 27/27 | `checks/0.57.0/HFS5-2020-500-TPW.txt` |
-   | `HFS5-2020-1000-TPW` | - | 27/27 | `checks/0.57.0/HFS5-2020-1000-TPW.txt` |
-   | `KHFS5-2020-4000` | - | 23/23 | `checks/0.57.0/KHFS5-2020-4000.txt` |
+   | `HFS5-2020-100` | - | 27/27 | `checks/0.57.0/HFS5-2020-100.txt` |
+   | `HFS5-2020-150` | - | 27/27 | `checks/0.57.0/HFS5-2020-150.txt` |
+   | `HFS5-2020-200` | - | 27/27 | `checks/0.57.0/HFS5-2020-200.txt` |
+   | `HFS5-2020-250` | - | 27/27 | `checks/0.57.0/HFS5-2020-250.txt` |
+   | `HFS5-2020-300` | - | 27/27 | `checks/0.57.0/HFS5-2020-300.txt` |
+   | `HFS5-2020-350` | - | 27/27 | `checks/0.57.0/HFS5-2020-350.txt` |
+   | `HFS5-2020-400` | - | 27/27 | `checks/0.57.0/HFS5-2020-400.txt` |
+   | `HFS5-2020-450` | - | 27/27 | `checks/0.57.0/HFS5-2020-450.txt` |
+   | `HFS5-2020-600` | - | 27/27 | `checks/0.57.0/HFS5-2020-600.txt` |
+   | `HFS5-2020-700` | - | 27/27 | `checks/0.57.0/HFS5-2020-700.txt` |
+   | `HFS5-2020-800` | - | 27/27 | `checks/0.57.0/HFS5-2020-800.txt` |
+   | `HFS5-2020-900` | - | 27/27 | `checks/0.57.0/HFS5-2020-900.txt` |
+   | `HFS5-2020-1000` | - | 27/27 | `checks/0.57.0/HFS5-2020-1000.txt` |
+   | `HFS5-2020-1200` | - | 26/26 | `checks/0.57.0/HFS5-2020-1200.txt` |
+   | `HFS5-2020-1500` | - | 26/26 | `checks/0.57.0/HFS5-2020-1500.txt` |
+   | `HFS5-2020-2000` | - | 26/26 | `checks/0.57.0/HFS5-2020-2000.txt` |
+   | `HFS5-2020-2500` | - | 26/26 | `checks/0.57.0/HFS5-2020-2500.txt` |
+   | `HFS5-2020-3000` | - | 26/26 | `checks/0.57.0/HFS5-2020-3000.txt` |
+   | `HFS5-2020-4000` | - | 26/26 | `checks/0.57.0/HFS5-2020-4000.txt` |
+   | `HFSB5-2020-100` | - | 27/27 | `checks/0.57.0/HFSB5-2020-100.txt` |
+   | `HFSB5-2020-150` | - | 27/27 | `checks/0.57.0/HFSB5-2020-150.txt` |
+   | `HFSB5-2020-200` | - | 27/27 | `checks/0.57.0/HFSB5-2020-200.txt` |
+   | `HFSB5-2020-250` | - | 27/27 | `checks/0.57.0/HFSB5-2020-250.txt` |
+   | `HFSB5-2020-300` | - | 27/27 | `checks/0.57.0/HFSB5-2020-300.txt` |
+   | `HFSB5-2020-350` | - | 27/27 | `checks/0.57.0/HFSB5-2020-350.txt` |
+   | `HFSB5-2020-400` | - | 27/27 | `checks/0.57.0/HFSB5-2020-400.txt` |
+   | `HFSB5-2020-450` | - | 27/27 | `checks/0.57.0/HFSB5-2020-450.txt` |
+   | `HFSB5-2020-500` | - | 27/27 | `checks/0.57.0/HFSB5-2020-500.txt` |
+   | `HFSB5-2020-600` | - | 27/27 | `checks/0.57.0/HFSB5-2020-600.txt` |
+   | `HFSB5-2020-700` | - | 27/27 | `checks/0.57.0/HFSB5-2020-700.txt` |
+   | `HFSB5-2020-800` | - | 27/27 | `checks/0.57.0/HFSB5-2020-800.txt` |
+   | `HFSB5-2020-900` | - | 27/27 | `checks/0.57.0/HFSB5-2020-900.txt` |
+   | `HFSB5-2020-1000` | - | 27/27 | `checks/0.57.0/HFSB5-2020-1000.txt` |
+   | `HFSB5-2020-1200` | - | 26/26 | `checks/0.57.0/HFSB5-2020-1200.txt` |
+   | `HFSB5-2020-1500` | - | 26/26 | `checks/0.57.0/HFSB5-2020-1500.txt` |
+   | `HFSB5-2020-2000` | - | 26/26 | `checks/0.57.0/HFSB5-2020-2000.txt` |
+   | `HFSB5-2020-2500` | - | 26/26 | `checks/0.57.0/HFSB5-2020-2500.txt` |
+   | `HFSB5-2020-3000` | - | 26/26 | `checks/0.57.0/HFSB5-2020-3000.txt` |
+   | `HFSB5-2020-4000` | - | 26/26 | `checks/0.57.0/HFSB5-2020-4000.txt` |
+   | `HFS5-2020-200-TPW` | - | 30/30 | `checks/0.57.0/HFS5-2020-200-TPW.txt` |
+   | `HFS5-2020-300-TPW` | - | 30/30 | `checks/0.57.0/HFS5-2020-300-TPW.txt` |
+   | `HFS5-2020-400-TPW` | - | 30/30 | `checks/0.57.0/HFS5-2020-400-TPW.txt` |
+   | `HFS5-2020-500-TPW` | - | 30/30 | `checks/0.57.0/HFS5-2020-500-TPW.txt` |
+   | `HFS5-2020-1000-TPW` | - | 30/30 | `checks/0.57.0/HFS5-2020-1000-TPW.txt` |
+   | `KHFS5-2020-4000` | - | 26/26 | `checks/0.57.0/KHFS5-2020-4000.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 15.
 
