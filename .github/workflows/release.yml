@@ -2,14 +2,14 @@ name: release
 # On a tag v<version> (library.toml's version): re-check every generator, pack the parts-library zip (tools/release builds every
 # valid code, runs its spec check on the shipped file, and refuses on any failure), and attach the zip, its .sha256 and the
 # parts-index manifest to the GitHub release. Listing it in tangency-labs/solidcraft-parts stays a manual pull request
-# (docs/parts-library.md). NOT RUN YET: the repository is private and nothing is listed.
+# (docs/parts-library.md).
 on:
   push:
     tags: ["v*"]
 permissions:
   contents: write
 env:
-  SC_VER: "0.50.0"
+  SC_VER: "0.57.0"
 jobs:
   release:
     runs-on: ubuntu-latest

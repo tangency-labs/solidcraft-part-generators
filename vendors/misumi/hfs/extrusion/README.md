@@ -101,6 +101,10 @@ from the public catalogue. The summary below is what it found.
 | Mass, kg/m (area × 2.70 g/cm³) | 0.5 | 0.49 | | half a unit of the printed digit |
 | Ix = Iy, mm⁴ | 7420 | 7427 | +0.10 % | 1 % |
 | Ix + Iy from SolidCraft's own inertia tensor, mm⁴ | 14840 | 14789 | −0.34 % | 1 % |
+
+The row above is made only for bars up to 1000 mm: SolidCraft's inertia tensor of a longer bar drifts from the section's
+polar moment (2020 on 0.57.0: −1.4 % at 1500 mm, −3.3 % at 4000 mm). The band stays 1 %; Ix and Iy from the exact section
+are checked at every length.
 | Slot mouth, cavity, lip, depth, core, bore, corner radius | printed | equal | 0.000 | 0.005 mm |
 | Cavity wall end, floor half width, groove depth and width | drawn, not printed | equal to the drawing's reading | ≤ 0.001 mm | (not independent: read from this drawing) |
 
