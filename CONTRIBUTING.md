@@ -53,9 +53,19 @@ These are the dimensions another part fits against. They must match the source e
 - the shaft, the pilot and any other locating feature;
 - any other dimension the source prints for fitting the part.
 
-### Anything else may be approximate
+### Three tiers: printed, drawn, not shown
 
-Where the source gives no number (a cosmetic chamfer, an inner pocket, a logo recess), the model may use a reasonable shape. Mark it approximate in the part's description and in the generator's list of features it does not guarantee. An unmarked guess counts as a claim, and the source has to back it up.
+Each feature of the part falls into one of three tiers:
+
+1. **Printed in the source.** The dimension is a number on the drawing or in a table. The model must match it.
+2. **Drawn but not dimensioned.** The feature appears in the source drawing but has no number. Measure it from the drawing at
+   the drawing's own scale, and mark it "measured from the drawing; not a printed dimension" in the generator's sources and
+   in the part's text.
+3. **Not shown.** The source shows nothing (a cosmetic chamfer, an inner pocket, a logo recess). Use a reasonable shape or
+   leave the feature out, and mark it approximate in the part's description and in the generator's list of features it does
+   not guarantee.
+
+An unmarked guess counts as a claim, and the source has to back it up.
 
 ### Proof in the pull request
 
