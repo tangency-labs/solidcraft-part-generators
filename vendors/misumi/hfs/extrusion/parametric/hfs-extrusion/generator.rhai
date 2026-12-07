@@ -37,7 +37,7 @@ fn check_type(fields) {           // -> series ("5"); refuses
     let typ = fields.part_type.to_upper();
     let last = ch(typ, typ.len() - 1);
     if last == "6" {
-        refuse("not_modelled", `${typ}: a 6 series type; this generator models the 5 series 2020 only (so far)`);
+        refuse("not_modelled", `${typ}: a 6 series type; this generator models the 5 series 2020 and 2040 only (so far)`);
     }
     if last != "5" {
         let shown = code_template(fields);
@@ -64,6 +64,11 @@ fn check_profile(typ, prof, series) {
     if !(prof in profs) {
         refuse("invalid", `profile '${prof}' not available for ${typ} here; modelled for the ${series} series: ${pl}`);
     }
+    let sold = sorted_list(split_bar(param("types_" + prof)));
+    if !(typ in sold) {
+        let sl = pylist(sold);
+        refuse("invalid", `${typ}-${prof}: ${typ} is not sold in the ${prof} profile (S1 p.530 lists ${sl})`);
+    }
 }
 fn check_length(fields) {         // -> length (float); refuses
     if fields.length == () { refuse("invalid", "a length is required: the last number before the alterations, in mm"); }
@@ -89,11 +94,11 @@ fn check_length(fields) {         // -> length (float); refuses
 fn is_wrench(a) {
     a.len() == 3 && (ch(a, 0) in ["L", "R"]) && (ch(a, 1) in ["C", "W", "E"]) && (ch(a, 2) in ["H", "V", "P"])
 }
-fn parse_alts(alts, length, fixed) {     // -> #{tap_l, tap_r, wrench, xdia, tolerance, notes, seen}
+fn parse_alts(alts, length, fixed, wrench_ok, prof) {     // -> #{tap_l, tap_r, wrench, xdia, tolerance, notes, seen}
     if alts.len() > 0 && fixed {
         refuse("invalid", "alterations apply to configurable-length extrusions only (fixed-length K types have none)");
     }
-    let r = #{ tap_l: false, tap_r: false, wrench: #{}, xdia: (), tolerance: 0.5, notes: [], seen: [] };
+    let r = #{ tap_l: false, tap_r: false, wrench: #{}, xdia: (), tolerance: 0.5, notes: [], seen: [], wrench_ok: wrench_ok, prof: prof };
     for a in alts {
         if a in r.seen { refuse("invalid", `alteration ${a} given twice`); }
         r.seen.push(a);
@@ -101,10 +106,16 @@ fn parse_alts(alts, length, fixed) {     // -> #{tap_l, tap_r, wrench, xdia, tol
     }
     r
 }
+fn wrench_refused(a, prof) {
+    refuse("not_modelled", `${a}: wrench access holes: valid, but not modelled yet on the ${prof} profile (S3 p.759)`);
+}
 fn parse_one(a, r, length) {              // early returns keep the if-chain flat (sandbox: expression depth 16 per function)
     if a == "LTP" || a == "RTP" || a == "TPW" { return tap(a, r); }
     if a == "LHP" || a == "RHP" || a == "HPW" { refuse("not_modelled", `${a}: heli-coil end tapping: parsed, not modelled`); }
-    if is_wrench(a) { return wrench_option(a, r); }
+    if is_wrench(a) {
+        if !r.wrench_ok { wrench_refused(a, r.prof); }
+        return wrench_option(a, r);
+    }
     if a.len() == 2 && ch(a, 0) == "X" && (ch(a, 1) in ["5", "8"]) { r.xdia = parse_float(ch(a, 1)); return r; }
     if a == "FL" || a == "FR" { return r; }
     if a == "SC" { return high_precision(r, length); }
@@ -195,6 +206,8 @@ fn describe_part(ptype, prof, surface, material, length, r, d, tap_thread, tap_d
     let page = table("sections", prof, "page");
     let gd = table("sections", prof, "groove_d");
     let groove = if gd != () && gd != "" && num(gd) > 0.0 { "; the slot-floor centre groove is measured from the drawing, not a printed dimension" } else { "" };
+    let vh = table("sections", prof, "void_hw");
+    if vh != () && vh != "" { groove += "; the central cavity (its width, shoulder height and rounds) is measured from the drawing, not a printed dimension"; }
     desc + `. Generated from the published catalogue dimensions (MISUMI FA catalogue ${page})${groove}. Product page: https://us.misumi-ec.com/vona2/result/?Keyword=${ptype}-${prof}. Not made, endorsed or checked by MISUMI.`
 }
 
@@ -216,7 +229,8 @@ fn resolve(fields) {
 
     let alts = [];
     if fields.alts != () { let raw_alts = fields.alts.to_upper(); alts = nonempty(raw_alts.split("-")); }
-    let r = parse_alts(alts, length, fields.fixed);
+    let wrench_ok = num(table("sections", prof, "wrench_modelled")) > 0.5;
+    let r = parse_alts(alts, length, fields.fixed, wrench_ok, prof);
     let d = wrench_diameter(r, wrench_d);
     r = shifts(r);
     if (r.tap_l || r.tap_r) && 2.0 * tap_depth > length { refuse("invalid", "tapped holes overlap"); }

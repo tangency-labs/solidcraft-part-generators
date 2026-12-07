@@ -1,4 +1,4 @@
-"""The checker's own reading of a MISUMI aluminium extrusion ordering code (5 series 2020): what the part must be.
+"""The checker's own reading of a MISUMI aluminium extrusion ordering code (5 series 2020 and 2040): what the part must be.
 
 SolidCraft makes the part (the design hfs-extrusion and its code reader, generator.rhai). This reading is independent of both: it
 reads data/*.csv itself, and tools/check compares the part SolidCraft inserted with it. Every dimension is cited in sources.toml
@@ -22,10 +22,14 @@ _TYPE_ROWS = read_csv(DATA / "types.csv")
 TYPES5 = {_r["type"]: (_r["material"], _r["surface"]) for _r in _TYPE_ROWS if _r["series"] == "5"}
 TYPE_BY_PROFILE = {(_r["type"], _pf): (_r["material"], _r["surface"]) for _r in _TYPE_ROWS for _pf in _r["profiles"].split("|") if _pf}
 TYPES = dict(TYPES5)
+GENERIC_TYPES = {_r["type"] for _r in _TYPE_ROWS if not _r["profiles"]}     # sold in every profile modelled
+def types_for(profile: str) -> list:
+    """The types the catalogue sells in this profile: those with a row for it, and the generic ones (S1 p.529 / p.530 type tables)."""
+    return sorted(t for t in TYPES5 if (t, profile) in TYPE_BY_PROFILE or t in GENERIC_TYPES)
 # Valid catalogue types of those series whose cross-section is not drawn here.
 OTHER_TYPES = {"NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", "HFSC5", "HFSR5"}
-PROFILES = {5: {"2020"}}                   # profiles modelled: their drawing was read and proved (one pull request each)
-NOT_YET = {5: {"2040", "4040"}}            # valid profiles of the same pages (S1 p.530), not modelled yet
+PROFILES = {5: {"2020", "2040"}}           # profiles modelled: their drawing was read and proved (one pull request each)
+NOT_YET = {5: {"4040"}}                    # valid profiles of the same pages (S1 p.530), not modelled yet
 _PARAMS = {_r["name"]: _r["value"] for _r in read_csv(DATA / "params.csv")}
 FIXED_LENGTHS = {int(v) for v in _PARAMS["fixed_lengths"].split("|")}   # S1, S10
 L_MIN, L_MAX, L_STEP = (float(_PARAMS[k]) for k in ("l_min", "l_max", "l_step"))   # S1, S10: 50-4000 mm, 0.5 mm steps
@@ -71,6 +75,8 @@ class Extrusion:
         for side, w in sorted(self.wrench.items()):
             d += f", {side.lower() == 'l' and 'left' or 'right'} wrench access holes x{w['rows']} {w['axis_name']} d{self.wrench_d:g}"
         groove = ("; the slot-floor centre groove is measured from the drawing, not a printed dimension" if self.spec.slot.groove_d else "")
+        groove += ("; the central cavity (its width, shoulder height and rounds) is measured from the drawing, not a printed dimension"
+                   if self.spec.void else "")
         page = self.spec.page.split(" ", 1)[1]
         return (d + f". Generated from the published catalogue dimensions (MISUMI FA catalogue {page}){groove}. Product page: "
                 f"https://us.misumi-ec.com/vona2/result/?Keyword={self.type}-{self.profile}. Not made, endorsed or checked by MISUMI.")
@@ -86,7 +92,7 @@ def parse(code: str) -> Extrusion:
     k, typ, prof, length_s, alts_s = m.groups()
     series = int(typ[-1])
     if series == 6:
-        raise NotModelled(f"{typ}: a 6 series type; this generator models the 5 series 2020 only (so far)")
+        raise NotModelled(f"{typ}: a 6 series type; this generator models the 5 series 2020 and 2040 only (so far)")
     if typ in OTHER_TYPES:
         raise NotModelled(f"{typ}: valid {series} series type, but only {sorted(t for t in TYPES if t.endswith(str(series)))} are drawn")
     if typ not in TYPES:
@@ -95,6 +101,8 @@ def parse(code: str) -> Extrusion:
         raise NotModelled(f"{typ}-{prof}: valid profile (S1 p.530), not modelled yet; modelled: {sorted(PROFILES[series])}")
     if prof not in PROFILES[series]:
         raise CodeError(f"profile {prof!r} not available for {typ} here; modelled for the {series} series: {sorted(PROFILES[series])}")
+    if typ not in types_for(prof):
+        raise CodeError(f"{typ}-{prof}: {typ} is not sold in the {prof} profile (S1 p.530 lists {types_for(prof)})")
     if length_s is None:
         raise CodeError("a length is required: the last number before the alterations, in mm")
     length = float(length_s)
@@ -127,6 +135,8 @@ def parse(code: str) -> Extrusion:
         elif a in HELI_TAP:
             raise NotModelled(f"{a}: heli-coil end tapping: parsed, not modelled")
         elif WRENCH.match(a):
+            if not sp.wrench_modelled:
+                raise NotModelled(f"{a}: wrench access holes: valid, but not modelled yet on the {prof} profile (S3 p.759)")
             side, rows, orient = WRENCH.match(a).groups()
             if orient == "P":
                 raise NotModelled(f"{a}: crisscross (P) layout is ambiguous in the catalogue text; use H or V")

@@ -1,4 +1,4 @@
-"""Spec check for the MISUMI 5 series 2020 extrusion: measures the part SolidCraft inserted with
+"""Spec check for the MISUMI 5 series 2020 and 2040 extrusions: measures the part SolidCraft inserted with
 SolidCraft's inspect commands and compares every dimension with the catalogue value (sources.toml ids).
 
 Section properties against the printed table (sources.toml rows 1900-1999): the cross-section area is the end-face area measured
@@ -12,9 +12,8 @@ from runtime.check import Rows, run_measure, cyl_groups, uniq, find_key
 from runtime.sc import slug
 from . import ext, profiles as pr
 
-ASSUMED_DENSITY = 2.71   # g/cm3: aluminium extrusion alloys (A6063, A6N01); the catalogue prints none (sources.toml row 1904)
-POLAR_MAX_L = 1000.0     # mm: SolidCraft's inertia tensor of a long bar drifts from the section's polar moment as L grows (2020 on 0.57.0:
-                         # -1.4 % at 1500 mm, -3.3 % at 4000 mm; the A L^2 / 12 term dwarfs the section's), so the row is made up to here
+POLAR_MAX_L = 1000.0     # mm: SolidCraft's inertia tensor of a long bar drifts from the section's polar moment as L grows (on 0.57.0:
+                         # 2020 -1.4 % at 1500 mm and -3.3 % at 4000 mm, 2040 -2.1 % at 4000 mm), so the row is made up to here
 
 def _dist(B, p, q):
     return {"command": "inspect.measure", "params": {"items": [{"type": "face", "body": B, "point": p}, {"type": "face", "body": B, "point": q}]}}
@@ -47,9 +46,32 @@ def probes(e, x):
     out.append(("slot cavity width", s.cavity, f"{src} '{s.cavity:g}'", _dist(B, sp_(side, off, -w, (s.lip + s.d0) / 2), sp_(side, off, w, (s.lip + s.d0) / 2))))
     out.append(("lip thickness", s.lip, f"{src} '{s.lip:g}'", _dist(B, sp_(side, off, m + 1.5, 0.0), sp_(side, off, m + 1.5, s.lip))))
     u = (s.floor_half + s.groove_w / 2) / 2 if s.groove_d else 0.0     # beside the centre groove when there is one
-    out.append(("core width (slot floor to floor)", sp.h - 2 * s.depth, f"{src} core",
+    if sp.void is None:
+        out.append(("core width (slot floor to floor)", sp.h - 2 * s.depth, f"{src} core",
+                    _dist(B, sp_("T", off, u, s.depth), sp_("B", sp.slots["B"][0], -u, s.depth))))
+        return out
+    # two bore cores around a central cavity (2040): the printed core 8 runs from a slot floor to the cavity's roof (or floor); the
+    # cavity itself is drawn, not dimensioned (sources.toml row 2005): measured from the drawing, marked tier 2
+    v = sp.void; vl = lambda a, b: _w(x, (a, b)); tag = "measured from the drawing, not printed"
+    out.append(("distance between opposite slot floors (T to B)", sp.h - 2 * s.depth, f"{src} derived: height less two slot depths",
                 _dist(B, sp_("T", off, u, s.depth), sp_("B", sp.slots["B"][0], -u, s.depth))))
+    out.append(("core (slot floor to central cavity)", sp.core, f"{src} core '{sp.core:g}'", _dist(B, sp_("T", off, u, s.depth), vl(-u, v.hh))))
+    out.append(("central cavity width (wall to wall)", 2 * v.hw, f"{src} drawing, {tag}", _dist(B, vl(-v.hw, 0.0), vl(v.hw, 0.0))))
+    out.append(("central cavity height (roof to floor)", 2 * v.hh, f"{src} drawing, {tag}; roof = bore centre less half the core", _dist(B, vl(0.0, v.hh), vl(0.0, -v.hh))))
+    out.append(("central cavity wall length (shoulder to shoulder)", 2 * v.sh, f"{src} drawing, {tag}", _dist(B, vl(v.hw - 0.5, v.sh), vl(v.hw - 0.5, -v.sh))))
     return out
+
+def _slot_depth(sp, side, off, faces):
+    """Depth of one slot: its planar floor (a piece of it, the groove splits the floor) against the side's outer face, from model.faces."""
+    n, t, c, _ = pr.side_frame(sp, side)
+    fy, fz = pr.slot_point(sp, side, off, 0.0, sp.slot.depth)         # the floor's centre in the section (world Y, Z)
+    ax = 1 if n[0] else 2                                             # the world axis the floor's normal lies along
+    fl = [f for f in faces if f.get("plane_normal") and abs(abs(f["plane_normal"][ax]) - 1) < 1e-6
+          and abs(f["centroid"][3 - ax] - (fz if ax == 1 else fy)) < sp.slot.floor_half and abs(f["centroid"][ax] - (fy if ax == 1 else fz)) < 0.01]
+    if not fl:
+        return None
+    cen = fl[0]["centroid"]
+    return c[0] * n[0] + c[1] * n[1] - (cen[1] * n[0] + cen[2] * n[1])
 
 def check(e, sc, out):
     sp = e.spec; s = sp.slot; B = e.code; L = e.length; src = sp.page
@@ -80,8 +102,10 @@ def check(e, sc, out):
         R.num(label, spec, res["distance_mm"], 0.005, sid)
     # slot depth: the planar floor face of the first top slot against the outer face (from model.faces)
     fp = pr.slot_point(sp, "T", sp.slots["T"][0], 0.0, s.depth)
-    fl = [f for f in faces if f.get("plane_normal") and abs(f["plane_normal"][2] - 1) < 1e-6 and abs(f["centroid"][1] - fp[0]) < s.floor_half and abs(f["centroid"][2] - fp[1]) < 0.01]
-    R.num("slot depth (outer face to floor)", s.depth, (sp.h / 2 - fl[0]["centroid"][2]) if fl else None, 0.005, f"{src} depth '{s.depth:g}'")
+    for side in pr.SIDES:
+        for k, off in enumerate(sorted(sp.slots.get(side, []))):
+            R.num("slot depth (outer face to floor)" if (side, k) == ("T", 0) else f"slot depth, {side} slot {k + 1} (outer face to floor)", s.depth,
+                  _slot_depth(sp, side, off, faces), 0.005, f"{src} depth '{s.depth:g}'")
     if s.groove_d:
         # centre V-groove of the top slot's floor: two 45 degree planes (a wrench hole may cut each into pieces). Any piece's centroid
         # lies on its plane, so the planes are known exactly; their intersection is the groove bottom, their crossings of the floor
@@ -107,8 +131,9 @@ def check(e, sc, out):
           "published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)")
     pm = sp.published_mass
     half = 0.05 if abs(pm * 10 - round(pm * 10)) < 1e-9 else 0.005
-    R.num(f"mass per metre vs published {pm:g} kg/m", pm, endface * ASSUMED_DENSITY * 1e-3, half, tsrc,
-          f"area x {ASSUMED_DENSITY:g} g/cm3 (aluminium extrusion alloy, not printed); band is half a unit of the printed digit")
+    R.num(f"mass per metre vs published {pm:g} kg/m (consistency)", pm, endface * pr.DENSITY * 1e-3, half, tsrc,
+          f"area x {pr.DENSITY:g} g/cm3, back-solved from the printed masses of every modelled profile (none is printed; "
+          f"sources.toml row 1904): not independent; band is half a unit of the printed digit")
     ix, iy = pr.expected_moments(sp)
     got = sorted((ix, iy)); pub = sorted(sp.published_i)
     for lab, g_, p_ in (("smaller", got[0], pub[0]), ("larger", got[1], pub[1])):
@@ -133,7 +158,11 @@ def check(e, sc, out):
         R.eq(f"bores O{2 * rr:g} (count)", cnt, got_n, src)
     R.eq(f"outer corners R{sp.corner_r:g} (count)", 4, len([1 for o, a in g.get(round(sp.corner_r, 3), []) if abs(abs(a[0]) - 1) < 1e-6]), src, f"'4-R{sp.corner_r:g}'")
     n_tips = 2 * sum(len(v) for v in sp.slots.values())
+    if sp.void and round(sp.void.r, 3) == round(s.tip_r, 3):
+        n_tips += 8                                                  # the eight rounds of the central cavity have the same radius
     R.at_least(f"lip-tip rounds R{s.tip_r:g} (count)", n_tips, len(g.get(round(s.tip_r, 3), [])), f"{src} drawing", "measured; R0.3 printed on S5 p.756")
+    if sp.void and round(sp.void.r, 3) != round(s.tip_r, 3):
+        R.at_least(f"central cavity rounds R{sp.void.r:g} (count)", 8, len(g.get(round(sp.void.r, 3), [])), f"{src} drawing", "measured from the drawing, not printed")
     if not e.end_tap and not e.wrench:
         R.num("volume = area x L", ea * L, body["volume_mm3"], 0.001 * L * 2, "derived")
     thread, depth = sp.tap

@@ -55,7 +55,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 
 | Generator | Codes (examples) | Folder |
 |-----------|------------------|--------|
-| MISUMI aluminium extrusions, 5 series 2020 | `HFS5-2020-500`, `HFS5-2020-497.5-TPW-LEV-REH`, `KHFS5-2020-1000` | `vendors/misumi/hfs/extrusion` |
+| MISUMI aluminium extrusions, 5 series 2020 and 2040 | `HFS5-2020-500`, `HFS5-2040-1000-LTP-RTP`, `KHFS5-2020-1000` | `vendors/misumi/hfs/extrusion` |
 <!-- generators:end -->
 
 Each generator's `PROVENANCE.md` (generated, never hand-edited) states where its numbers come from and how they were checked.

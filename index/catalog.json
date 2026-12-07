@@ -3,8 +3,8 @@
  "generators": [
   {
    "id": "misumi.hfs.extrusion",
-   "name": "MISUMI aluminium extrusions, 5 series 2020",
-   "version": "0.2.0",
+   "name": "MISUMI aluminium extrusions, 5 series 2020 and 2040",
+   "version": "0.3.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -13,7 +13,8 @@
     "T-slot profile",
     "Aluminum profile",
     "HFS5",
-    "2020"
+    "2020",
+    "2040"
    ],
    "keywords": [
     "slot profile",
@@ -27,7 +28,7 @@
     {
      "id": "hfs5-2020",
      "generator": "extrusion",
-     "pattern": "^K?(?:NFS|NFSB|HFS|HFSB|CAF|HFSY)5-(?P<profile>2020)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
+     "pattern": "^K?(?:NFS|NFSB|HFS|HFSB|CAF|HFSY)5-(?P<profile>2020|2040)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
      "flags": "i",
      "confidence": "exact",
      "params": {
@@ -38,11 +39,13 @@
       "HFS5-2020-120-LTP-RTP-LCH",
       "KHFS5-2020-1000",
       "NFSB5-2020-250",
-      "HFS5-2020-497.5-TPW-LEV-REH"
+      "HFS5-2020-497.5-TPW-LEV-REH",
+      "HFS5-2040-500-TPW",
+      "KHFS5-2040-4000"
      ],
      "negative_examples": [
       "HFS5-2020",
-      "HFS5-2040-100",
+      "HFS5-4040-100",
       "HFS6-3030-100",
       "MGN12H2R300Z0C"
      ]
@@ -50,7 +53,7 @@
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
-   "sources_hash": "sha256:6ed2c627f264c732b514dc2b257bb62da0cc51e2576d88d194b2dd0ad749e1d8"
+   "sources_hash": "sha256:cb02ca1d5d141d54f460fbe249211818a9c06b5ddebfda1e91323aca4d8b8dc0"
   }
  ]
 }
