@@ -1,0 +1,22 @@
+"""The design's tables (parametric/hfs-extrusion/tables/*.csv), written from data/*.csv by tools/tables: the rows the code reader
+(generator.rhai) looks up. data/ is the single source of every number; these tables are never typed by hand."""
+from __future__ import annotations
+from runtime.table import read_csv
+from . import ext
+from .profiles import DATA
+
+def tables(design: str) -> dict:
+    prof = read_csv(DATA / "profiles.csv")
+    cols = [c for c in prof[0] if c not in ("key", "cite", "note")]
+    sections = [["key"] + cols + ["source", "page", "status"]] + [
+        [r["key"]] + [r[c] for c in cols] + [r["cite"].split(" ", 1)[0], r["cite"].split(" ", 1)[1], "verified"] for r in prof]
+    types = [["key", "type", "series", "material", "surface", "source", "page", "status"]]
+    for r in read_csv(DATA / "types.csv"):
+        keys = [f'{r["type"]}:{p}' for p in r["profiles"].split("|")] if r["profiles"] else [r["type"]]
+        types += [[k, r["type"], r["series"], r["material"], r["surface"], r["source"], r["page"], r["status"]] for k in keys]
+    params = [["name", "value", "unit", "source", "page", "status"]]
+    params += [[r["name"], r["value"], r["unit"], r["source"], r["page"], r["status"]] for r in read_csv(DATA / "params.csv")]
+    derived = [("types5", sorted(ext.TYPES5)), ("other_types", sorted(ext.OTHER_TYPES)), ("profiles5", sorted(ext.PROFILES[5])),
+               ("not_yet5", sorted(ext.NOT_YET[5]))]
+    params += [[n, "|".join(v), "", "S1", "p.529 / p.530", "labelled"] for n, v in derived]
+    return {"sections.csv": sections, "types.csv": types, "params.csv": params}
