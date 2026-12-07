@@ -51,12 +51,19 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
     if drw:
         (ua, va), (ub, vb_) = drw["clip_mm"]
         u0, u1 = sorted((ua, ub)); v0, v1 = sorted((va, vb_))      # the clip's corners, in either order
+        # one frame for every panel: the profile's box plus the same margin on each side (room for the dimension lettering),
+        # inside the clip, so source, ours and overlay line up exactly
+        pts = [q for lp in props["loops"] for q in sec.polyline(lp, 0.05)]
+        bu0, bu1 = min(x for x, _ in pts), max(x for x, _ in pts); bv0, bv1 = min(y for _, y in pts), max(y for _, y in pts)
+        m = min(0.55 * max(bu1 - bu0, bv1 - bv0), bu0 - u0, u1 - bu1, bv0 - v0, v1 - bv1)   # same margin on all four sides
+        m = max(m, 0.0)
+        cu0, cu1, cv0, cv1 = u0, u1, v0, v1                          # the clip the raster covers
+        u0, u1, v0, v1 = max(u0, bu0 - m), min(u1, bu1 + m), max(v0, bv0 - m), min(v1, bv1 + m)
         vb = f"{u0:.3f} {-v1:.3f} {u1 - u0:.3f} {v1 - v0:.3f}"; H = W * (v1 - v0) / (u1 - u0)
         if raster:
-            back = f'<image href="{_b64(raster)}" x="{u0:.4f}" y="{-v1:.4f}" width="{u1 - u0:.4f}" height="{v1 - v0:.4f}" preserveAspectRatio="none"/>'
+            back = f'<image href="{_b64(raster)}" x="{cu0:.4f}" y="{-cv1:.4f}" width="{cu1 - cu0:.4f}" height="{cv1 - cv0:.4f}" preserveAspectRatio="none"/>'
             back_note = "the vendor's page as it prints (lettering included)"
-            src_fig = (f'<figure><img src="{_b64(raster)}" width="{W}" height="{H:.0f}" style="border:1px solid #ccc">'
-                       f'<figcaption>Source: {back_note}.</figcaption></figure>')
+            src_fig = panel("source", back, vb, W, H, f"Source: {back_note}.")
         else:
             back = "".join(f'<path d="{_path_d(segs)}" fill="{"#0002" if op == "fill" else "none"}" stroke="#222" stroke-width="{max(w, 0.05):.3f}"/>'
                            for op, w, segs in drw["all_paths_mm"])

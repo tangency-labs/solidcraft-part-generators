@@ -49,7 +49,15 @@ def main():
     pdf = dr.fetch(d["url"], ROOT / ".proof" / "sources")
     drw = dr.outline(pdf, d["page"], d["clip"], d["stroke_pt"], d["size_mm"], d.get("origin_mm", (0.0, 0.0)))
     png = out / "source.png"
-    has_png = dr.raster(pdf, d["page"], d["clip"], png)
+    # the picture covers more than the outline clip, so the dimension lettering around the profile shows; the outline is
+    # still read from the clip alone. Clamped to the page; page.py crops every panel to one frame centred on the profile.
+    from pypdf import PdfReader
+    box = PdfReader(str(pdf)).pages[d["page"]].mediabox
+    x0, y0, x1, y1 = d["clip"]; pad = 1.0 * max(x1 - x0, y1 - y0); s = drw["pt_per_mm"]
+    view = [max(0.0, x0 - pad), max(0.0, y0 - pad), min(float(box.width), x1 + pad), min(float(box.height), y1 + pad)]
+    (cu0, cv0), (cu1, cv1) = drw["clip_mm"]           # (left, bottom), (right, top): page y runs down, v runs up
+    drw["clip_mm"] = [(cu0 - (x0 - view[0]) / s, cv0 - (view[3] - y1) / s), (cu1 + (view[2] - x1) / s, cv1 + (y0 - view[1]) / s)]
+    has_png = dr.raster(pdf, d["page"], view, png)
     cmpd = cp.outline_distance(drw, props, d.get("exclude", ()))
     rows = hook.dimensions(code, props, drw); ind = hook.independent(code, props, b); notes = hook.notes(code, props, drw)
     summary = {k: v for k, v in props.items() if k != "loops"}
