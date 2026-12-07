@@ -150,8 +150,8 @@ visible on the page.
 
 | Stays on your computer (git-ignored) | Goes in the pull request |
 |---|---|
-| The vendor PDF, the rendered drawing, `.proof/<CODE>/index.html` (it shows the vendor's drawing) | The recipe, the code reader and its tables, `data/`, `sources.toml`, the checker (`src/`), `codes.txt`, `checks/<version>/` |
-| The built model `<design>.sc` (CI builds it from the recipe and attaches it to the run; a release attaches it with its SHA-256) | A **summary** of the proof in the PR text: the dimension table, the independent checks, the outline distance and the notes, as text with the source links |
+| The vendor PDF, the rendered drawing, `.proof/<CODE>/` (`index.html`, `proof.pdf`, `proof.png`: they show the vendor's drawing) | The recipe, the code reader and its tables, `data/`, `sources.toml`, the checker (`src/`), `codes.txt`, `checks/<version>/` |
+| The built model `<design>.sc` (CI builds it from the recipe and attaches it to the run; a release attaches it with its SHA-256) | The drawing-free proof, `PROOF.md` and `shots/proof-*.png`, written by `tools/proof <CODE> --public`: every number, the notes, the spec check, our own section picture and SolidCraft's pictures, and the command that regenerates the full page. Its text also goes in the PR description |
 | Maker CAD files (never committed, never copied from) | Your own screenshots (`shots/`) and `preview.png`, made by `tools/shots` and `tools/preview` |
 
 Never upload the proof page or a picture of a vendor drawing anywhere: not the PR, an issue, a gist or a chat. A maintainer who

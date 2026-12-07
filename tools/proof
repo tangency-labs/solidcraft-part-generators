@@ -8,6 +8,8 @@
         DIR/build.json (no SolidCraft needed: page only). Writes index.html (every picture an inline PNG), proof.pdf (the page
         printed by a headless Chromium: what goes to the reviewer) and proof.png (the whole page as one picture). Needs
         `pip install pypdf pypdfium2 pillow` and a Chromium or Chrome (CHROME=<path>; runtime/proof/render.py).
+        --public also writes the drawing-free proof (PROOF.md, shots/proof-*.png) into the generator folder: the numbers,
+        our own pictures and this command, never the vendor's drawing. That is what is committed and shown in the PR.
     tools/proof strokes PDF PAGE X0,Y0,X1,Y1
         the line widths drawn inside a clip of a PDF page (points, top-left origin), to find a drawing's outline width.
 
@@ -28,6 +30,7 @@ def main():
         return
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("code"); ap.add_argument("--out"); ap.add_argument("--skip-build", action="store_true"); ap.add_argument("--no-shots", action="store_true")
+    ap.add_argument("--public", action="store_true", help="also write the drawing-free proof into the generator folder: PROOF.md and shots/proof-*.png (committed; what the pull request shows)")
     a = ap.parse_args()
     from runtime import registry
     from runtime.proof import build as bd, section as sec, drawing as dr, compare as cp, page as pg
@@ -68,5 +71,9 @@ def main():
     from runtime.proof import render
     pdf = render.page_pdf(p, out / "proof.pdf"); print(pdf)          # what goes to the reviewer
     print(render.pdf_png(pdf, out / "proof.png"))                   # the whole page as one picture, to look at before sending
+    if a.public:
+        from runtime.proof import public
+        cmd = f"SC_CLI=<solidcraft-cli> tools/proof {code}    # writes .proof/{code}/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)"
+        print(public.write(gen.dir, out, b, props, cmpd, rows, ind, notes, d, cmd))
 
 main()
