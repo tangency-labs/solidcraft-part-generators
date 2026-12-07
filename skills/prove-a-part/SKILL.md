@@ -115,7 +115,8 @@ size; dimension and centre lines are thinner. Start with a generous rectangle ar
 SC_CLI=<solidcraft-cli> tools/proof <CODE>
 ```
 
-Use a real ordering code, such as `HFS5-2020-500`. Reading the PDF needs `pypdf` (`pip install pypdf`). The command:
+Use a real ordering code, such as `HFS5-2020-500`. It needs `pip install pypdf pypdfium2 pillow` (BSD, Apache-2.0, HPND: never
+PyMuPDF, which is AGPL) and a Chromium or Chrome (`CHROME=<path>`, else one on PATH or Playwright's cached browser). The command:
 
 1. Inserts the code in SolidCraft through the generator's design (`generator.insert`), the way a user gets it.
 2. Runs the generator's spec check on that inserted part.
@@ -123,11 +124,16 @@ Use a real ordering code, such as `HFS5-2020-500`. Reading the PDF needs `pypdf`
 4. Fetches the source PDF, reads the drawing's vector outline and scales it so the outline has the printed overall size.
 5. Measures the distance between the two outlines, both ways.
 6. Pictures the part with SolidCraft's own renderer (`solidcraft-cli snapshot`; `--no-shots` skips it).
-7. Writes `.proof/<CODE>/index.html`.
+7. Writes `.proof/<CODE>/index.html`, with every picture an inline PNG: the vendor page rendered with its lettering
+   (pypdfium2), and our panels drawn and screenshotted by Chromium. No inline SVG is left to depend on the viewer.
+8. Prints the page to `proof.pdf` (headless Chromium) and stacks its pages into `proof.png`. **The PDF is what goes to the
+   reviewer.**
 
 `--skip-build` rebuilds only the page from a saved `build.json`. Use it when you change `src/proof.py`.
 
-Read the page yourself before anyone else does:
+Read the page yourself before anyone else does, **in the PDF, not the HTML**: render each page of `proof.pdf` to a picture
+and look at every section. Section 1 must show the source drawing with its lettering beside ours; section 2 the overlay and
+the zoom; section 5 SolidCraft's pictures. A blank panel or a note saying a renderer is missing means the page is not ready.
 
 - **Verdict:** it must say everything matches, or name what doesn't.
 - **Dimension table:** every tier-1 row must say "match".

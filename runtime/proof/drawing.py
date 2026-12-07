@@ -55,15 +55,10 @@ def outline(pdf: Path, page: int, clip, stroke_pt: float, size_mm, origin_mm=(0.
             "clip_mm": [tr((clip[0], clip[3])), tr((clip[2], clip[1]))]}
 
 def raster(pdf: Path, page: int, clip, out_png: Path, dpi=864) -> bool:
-    """A picture of the clip (pdftoppm, if it is installed) for the side-by-side view. False when there is no renderer: the page
-    then redraws the drawing's vector paths instead (lines only, no lettering)."""
-    exe = shutil.which("pdftoppm")
-    if not exe: return False
-    k = dpi / 72
-    x, y, w, h = int(clip[0] * k), int(clip[1] * k), int((clip[2] - clip[0]) * k), int((clip[3] - clip[1]) * k)
-    r = subprocess.run([exe, "-png", "-singlefile", "-r", str(dpi), "-f", str(page + 1), "-l", str(page + 1), "-x", str(x), "-y", str(y),
-                        "-W", str(w), "-H", str(h), str(pdf), str(out_png.with_suffix(""))], capture_output=True)
-    return r.returncode == 0 and out_png.exists()
+    """A picture of the clip as the page prints, lettering included (render.clip_png: pypdfium2, else pdftoppm). False when
+    neither is installed: the page then redraws the drawing's vector paths (lines only, no lettering) and says so."""
+    from .render import clip_png
+    return clip_png(pdf, page, clip, out_png, dpi)
 
 def bezier(p, u):
     a = 1 - u

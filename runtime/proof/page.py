@@ -3,7 +3,7 @@ the local proof folder: never commit it, never publish it."""
 from __future__ import annotations
 import base64, html, math
 from pathlib import Path
-from . import drawing as dr, section as sec
+from . import drawing as dr, section as sec, render
 
 def _b64(p: Path) -> str:
     return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode()
@@ -39,29 +39,39 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
     W = 560
     parts = []
     svg_side = svg_over = svg_zoom = ""
+    def panel(name, inner, viewbox, w, h, caption):
+        """A figure as an inline PNG (rendered with Chromium); inline SVG only when no Chromium is found."""
+        svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{viewbox}" width="{w}" height="{h:.0f}" style="display:block;background:#fff">{inner}</svg>'
+        try:
+            img = render.svg_png(svg, out / f"fig-{name}.png", w, int(round(h)))
+            body = f'<img src="{_b64(img)}" width="{w}" height="{h:.0f}" style="border:1px solid #ccc">'
+        except RuntimeError as ex:
+            body = f'<div style="border:1px solid #ccc">{svg}</div>'; caption += f" (inline SVG: {html.escape(str(ex))})"
+        return f"<figure>{body}<figcaption>{caption}</figcaption></figure>"
     if drw:
-        (u0, v1), (u1, v0) = drw["clip_mm"]
+        (ua, va), (ub, vb_) = drw["clip_mm"]
+        u0, u1 = sorted((ua, ub)); v0, v1 = sorted((va, vb_))      # the clip's corners, in either order
         vb = f"{u0:.3f} {-v1:.3f} {u1 - u0:.3f} {v1 - v0:.3f}"; H = W * (v1 - v0) / (u1 - u0)
         if raster:
             back = f'<image href="{_b64(raster)}" x="{u0:.4f}" y="{-v1:.4f}" width="{u1 - u0:.4f}" height="{v1 - v0:.4f}" preserveAspectRatio="none"/>'
-            back_note = "the vendor's page, rendered"
+            back_note = "the vendor's page as it prints (lettering included)"
+            src_fig = (f'<figure><img src="{_b64(raster)}" width="{W}" height="{H:.0f}" style="border:1px solid #ccc">'
+                       f'<figcaption>Source: {back_note}.</figcaption></figure>')
         else:
             back = "".join(f'<path d="{_path_d(segs)}" fill="{"#0002" if op == "fill" else "none"}" stroke="#222" stroke-width="{max(w, 0.05):.3f}"/>'
                            for op, w, segs in drw["all_paths_mm"])
-            back_note = "the vendor's drawing redrawn from its vector paths (no lettering: install pdftoppm for the rendered page)"
+            back_note = "the vendor's drawing redrawn from its vector paths (no lettering: pip install pypdfium2 to render the page)"
+            src_fig = panel("source", back, vb, W, H, f"Source: {back_note}.")
         ours_fill = f'<path d="{_loops_d(props["loops"])}" fill="#d9dde2" fill-rule="evenodd" stroke="#c0392b" stroke-width="{drw["stroke_mm"]/2:.3f}"/>'
-        svg_side = (f'<figure><svg viewBox="{vb}" width="{W}" height="{H:.0f}" style="background:#fff;border:1px solid #ccc">{back}</svg>'
-                    f'<figcaption>Source: {back_note}.</figcaption></figure>'
-                    f'<figure><svg viewBox="{vb}" width="{W}" height="{H:.0f}" style="background:#fff;border:1px solid #ccc">{ours_fill}</svg>'
-                    f'<figcaption>Ours: the section face of the built part from its exact edges, same scale and place.</figcaption></figure>')
+        svg_side = src_fig + panel("ours", ours_fill, vb, W, H, "Ours: the section face of the inserted part from its exact edges, same scale and place.")
         ours_line = f'<path d="{_loops_d(props["loops"])}" fill="none" stroke="#e01e1e" stroke-width="{drw["stroke_mm"]/3:.3f}"/>'
-        svg_over = f'<figure><svg viewBox="{vb}" width="{W}" height="{H:.0f}" style="background:#fff;border:1px solid #ccc">{back}{ours_line}</svg><figcaption>Overlay: ours in red on the source.</figcaption></figure>'
+        svg_over = panel("overlay", back + ours_line, vb, W, H, "Overlay: ours in red on the source.")
         if zoom:
             z0, zv0, z1, zv1 = zoom
             cat = f'<path d="{_path_d(drw["segments"])}" fill="none" stroke="#111" stroke-opacity="0.35" stroke-width="{drw["stroke_mm"]:.3f}"/>'
             ol = f'<path d="{_loops_d(props["loops"])}" fill="none" stroke="#e01e1e" stroke-width="{(z1 - z0) / 400:.4f}"/>'
-            svg_zoom = (f'<figure><svg viewBox="{z0} {-zv1} {z1 - z0} {zv1 - zv0}" width="{W}" height="{W * (zv1 - zv0) / (z1 - z0):.0f}" style="background:#fff;border:1px solid #ccc">{cat}{ol}</svg>'
-                        f'<figcaption>Zoom, mm: grey = the source outline at its real line width ({drw["stroke_mm"]:.2f} mm), red = ours.</figcaption></figure>')
+            svg_zoom = panel("zoom", cat + ol, f"{z0} {-zv1} {z1 - z0} {zv1 - zv0}", W, W * (zv1 - zv0) / (z1 - z0),
+                             f"Zoom, mm: grey = the source outline at its real line width ({drw['stroke_mm']:.2f} mm), red = ours.")
     dim_html = ""; bad = []
     for r in rows:
         d, ok = evaluate(r)
@@ -97,7 +107,9 @@ h2{{font-size:19px;margin:30px 0 8px;border-bottom:1px solid #ddd;padding-bottom
 td,th{{border:1px solid #d6d9dd;padding:4px 7px;text-align:left;vertical-align:top}} th{{background:#f2f4f6}} tr.warn td{{background:#fff3cd}}
 tr.dep td{{background:#eef2f7}} .verdict{{border:1px solid #9ccc9c;background:#e8f5e9;padding:10px 14px;border-radius:6px}} .verdict.bad{{border-color:#e0a800;background:#fff3cd}}
 .row{{display:flex;gap:18px;flex-wrap:wrap}} figure{{margin:0}} figcaption{{font-size:13px;color:#555;max-width:{W}px}} img.shot{{width:100%;border:1px solid #ccc;margin-top:8px}}
-code{{background:#f2f4f6;padding:0 3px}}</style></head><body>
+code{{background:#f2f4f6;padding:0 3px}} figure,tr,.verdict{{break-inside:avoid}} img.shot{{break-inside:avoid}}
+.row{{flex-wrap:nowrap}} .row figure{{flex:1 1 0;min-width:0}} .row figure img{{width:100%;height:auto}}
+@media print{{body{{margin:0;max-width:none;font-size:12px}} h2{{break-after:avoid}} img.shot{{max-height:420px;object-fit:contain}}}}</style></head><body>
 <h1>Proof: {html.escape(b["code"])}</h1>
 <p>Generator <code>{b["generator"]}</code> {b["generator_version"]}, {html.escape(b["solidcraft"])}; inserted by {html.escape(b["inserted_by"].split(" (")[0])}.
 Source: {meta.get("source_html", "")}. This page shows the vendor's drawing for review only: it stays on this computer and is never committed or published.</p>
