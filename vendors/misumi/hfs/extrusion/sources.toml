@@ -1,0 +1,391 @@
+# Where every number of this generator comes from. One [[source]] per vendor document, one [[dimension]] per cited item.
+# status: labelled / published = printed in the catalogue; measured = read from the vertex coordinates of the published vector
+# drawing; derived = computed from labelled numbers; approximate = an estimate (appearance or an illustration choice); none.
+# source = [] is allowed only for approximate / none rows.
+
+[meta]
+clean_room = "Clean-room: only public catalogue pages and PDFs from the manufacturers' own sites. No vendor CAD (STEP/IGES/...) was downloaded or used, no other CAD program or generator was consulted. Where a value is not printed as a number, the table says how it was obtained. current web catalogue may differ; see \"Open questions\" in README.md."
+edition_note = "Catalogue edition: the MISUMI PDFs below are the 2014 FA catalogue, \"2nd\" edition pages (P.529, 755-760). The"
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA catalogue, \"5 Series Aluminum Extrusions 20, 25, 40mm Square\""
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_529.pdf"
+pages = "2-529 (1 Slot: HFS5-2020 drawing and table)"
+
+[[source]]
+id = "S2"
+catalogue = "MISUMI FA catalogue, \"Tapping\" (end tapping LTP/RTP/TPW, LHP/RHP/HPW)"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_757.pdf"
+pages = "2-757 (and 2-758: High Precision Cut SC, 45 degree cut)"
+
+[[source]]
+id = "S3"
+catalogue = "MISUMI FA catalogue, \"Fastening Location Wrench Access Hole Alterations\""
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_759.pdf"
+pages = "2-759 (hole position and size table, code method), 2-760 (FL/FR)"
+
+[[source]]
+id = "S5"
+catalogue = "MISUMI FA catalogue, \"Alterations for Aluminum Extrusions - Overview\""
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_513_755.pdf"
+pages = "2-755, 2-756 (code list, position convention, CW, labeling ZZZ, R0.3 / 5-R1 drawing)"
+
+[[source]]
+id = "S22"
+catalogue = "MISUMI FA catalogue, \"5 Series Aluminum Extrusions 20, 25, 40mm Square\": the product tables (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4) under the drawings"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_529.pdf"
+pages = "2-529 (table 2020): \"Configurable Length Extrusions\" (mass, area, lx, ly) and the two \"Fixed Length Extrusion\" tables (area, lx, ly again, same values)"
+
+[[dimension]]
+id = 1
+item = "Overall width and height"
+value = "20 x 20"
+source = ["S1"]
+source_text = "S1 p.529 drawing and table \"2020\""
+page = "p.529 drawing and table \"2020\""
+status = "labelled"
+note = "labelled"
+
+[[dimension]]
+id = 2
+item = "Slot opening (mouth)"
+value = "6"
+source = ["S1"]
+source_text = "S1 p.529"
+page = "p.529"
+status = "labelled"
+note = "labelled"
+
+[[dimension]]
+id = 3
+item = "Slot cavity width"
+value = "12"
+source = ["S1"]
+source_text = "S1 p.529"
+page = "p.529"
+status = "labelled"
+note = "labelled"
+
+[[dimension]]
+id = 4
+item = "Core (centre block) width"
+value = "8"
+source = ["S1"]
+source_text = "S1 p.529 (bottom dimension row 2 / 4 / 8)"
+page = "p.529 (bottom dimension row 2 / 4 / 8)"
+status = "labelled"
+note = "labelled"
+
+[[dimension]]
+id = 5
+item = "Outer leg thickness / first dimension of slot depth"
+value = "2"
+source = ["S1"]
+source_text = "S1 p.529"
+page = "p.529"
+status = "labelled"
+note = "labelled"
+
+[[dimension]]
+id = 6
+item = "Slot side to core"
+value = "4"
+source = ["S1"]
+source_text = "S1 p.529"
+page = "p.529"
+status = "labelled"
+note = "labelled"
+
+[[dimension]]
+id = 7
+item = "Slot depth (outer face to slot floor)"
+value = "6 (=2+4)"
+source = ["S1"]
+source_text = "S1 p.529"
+page = "p.529"
+status = "derived"
+note = "derived from 5 + 6; also drawn"
+
+[[dimension]]
+id = 8
+item = "Centre bore diameter"
+value = "4.2"
+source = ["S1"]
+source_text = "S1 p.529 \"O4.2\""
+page = "p.529 \"O4.2\""
+status = "labelled"
+note = "labelled"
+
+[[dimension]]
+id = 9
+item = "Outer corner radius"
+value = "R1 (4x)"
+source = ["S1"]
+source_text = "S1 p.529 \"4-R1\""
+page = "p.529 \"4-R1\""
+status = "labelled"
+note = "labelled"
+
+[[dimension]]
+id = 10
+item = "Lip thickness (outer face to cavity roof)"
+value = "2.0"
+source = ["S1"]
+source_text = "S1 p.529 drawing"
+page = "p.529 drawing"
+status = "measured"
+note = "measured"
+
+[[dimension]]
+id = 11
+item = "Depth where the 12 mm cavity ends and the 45 degree flank starts"
+value = "2.93"
+source = ["S1"]
+source_text = "S1 p.529 drawing"
+page = "p.529 drawing"
+status = "measured"
+note = "measured to 0.01 mm from the vertex coordinates of the drawing (the cavity wall is 0.94 long below the lip, so about 2.94; set to 2.93 so that the 45 degree flank closes exactly on the floor half width 2.93, row 12; within the 0.05 mm measuring accuracy); earlier revisions rounded it to 3.0, which left the section 1 % light against the printed area (row 1900)"
+
+[[dimension]]
+id = 12
+item = "Flank angle"
+value = "45 degrees (slot floor half width 2.93, cavity 12 wide down to depth 2.93)"
+source = ["S1"]
+source_text = "S1 p.529 drawing"
+page = "p.529 drawing"
+status = "measured"
+note = "measured to 0.01 mm (floor half width 2.93; the drawn flank rise 3.06 against run 3.07 is 45 degrees within the measuring accuracy); closes exactly on dimensions 3, 4, 7 with row 11"
+
+[[dimension]]
+id = 13
+item = "Lip-tip outer corner radius"
+value = "R0.3 (8x)"
+source = ["S1", "S5"]
+source_text = "S1 p.529 drawing (arcs); R0.3 is labelled on a 5 series section in S5 p.756"
+page = "p.529 drawing (arcs); R0.3 is labelled on a 5 series section in S5 p.756"
+status = "measured"
+note = "measured, S5 confirms the value"
+
+[[dimension]]
+id = 14
+item = "Section area"
+value = "183 mm2 (published)"
+source = ["S1"]
+source_text = "S1 p.529 table \"Sectional Area\""
+page = "p.529 table \"Sectional Area\""
+status = "published"
+note = "published; checked against the built end face within 0.3 % (rows 1900, 1904); the model gives 182.8 (drawing-derived value before the 2.93 / 2.93 measurement: 181.13)"
+
+[[dimension]]
+id = 15
+item = "Moment of inertia Ix = Iy"
+value = "0.742 x 10^4 mm4"
+source = ["S1"]
+source_text = "S1 p.529 table"
+page = "p.529 table"
+status = "published"
+note = "published; checked within 1 % (rows 1900, 1904); the model gives 7430"
+
+[[dimension]]
+id = 16
+item = "Configurable length range and step"
+value = "50-4000 mm, 0.5 mm increment"
+source = ["S1"]
+source_text = "S1"
+page = "p.529 \"Configurable Length Extrusions\" table, column \"L / 0.5mm increment\""
+status = "published"
+note = ""
+
+[[dimension]]
+id = 17
+item = "Fixed lengths (K prefix)"
+value = "1000 mm; 4000 mm (effective length)"
+source = ["S1"]
+source_text = "S1"
+page = "p.529 \"Fixed Length Extrusion\" tables"
+status = "published"
+note = ""
+
+[[dimension]]
+id = 18
+item = "Type codes of the 5 series 20/25/40 square, 1 slot (four-slot)"
+value = "NFS5, NFSB5, HFS5, HFSB5, CAF5, HFSY5 (K prefix = fixed length)"
+source = ["S1"]
+source_text = "S1"
+page = "p.529 type table"
+status = "published"
+note = ""
+
+[[dimension]]
+id = 19
+item = "Material and surface per type"
+value = "NFS: A6063S-T5 on 2020 (p.529); HFS/CAF/HFSY: A6N01SS-T5; clear anodize, black anodize (B), clear coating (CAF), baked yellow paint (Y)"
+source = ["S1"]
+source_text = "S1"
+page = "p.529 \"Material\" and \"Surface Treatment\" columns"
+status = "published"
+note = ""
+
+[[dimension]]
+id = 20
+item = "Ordering example"
+value = "\"HFS5-2020 - 800\", \"KHFS5-2020 - 1000\""
+source = ["S1"]
+source_text = "S1"
+page = "p.529 \"Ordering Example\""
+status = "published"
+note = ""
+
+[[dimension]]
+id = 21
+item = "Alteration code list (LTP/RTP/TPW, LHP/RHP/HPW, SC, L_T45/R_T45, LWP/RWP, FL/FR, CW, ZZZ ...)"
+value = "see GRAMMAR.md"
+source = ["S5"]
+source_text = "S5"
+page = "p.755-756 table"
+status = "published"
+note = ""
+
+[[dimension]]
+id = 22
+item = "Alteration order in a code"
+value = "`<part number>-<L>-<alt>-<alt>`: the Ordering Example boxes print the part number, then L, then each alteration code, separated by hyphens"
+source = ["S2", "S3", "S5"]
+source_text = "S2, S3, S5"
+page = "\"Ordering Example\" boxes, p.757 / 759 / 758 / 756"
+status = "published"
+note = ""
+
+[[dimension]]
+id = 23
+item = "End tapping, HFS5-2020"
+value = "M5, depth 15, 1 hole per end (centre bore), LTP left / RTP right / TPW both"
+source = ["S2"]
+source_text = "S2"
+page = "p.757 table, row HFS5/NFS5/CAF5/HFSY5 2020, column Tap Shape"
+status = "published"
+note = ""
+
+[[dimension]]
+id = 24
+item = "Heli-coil end tapping LHP/RHP/HPW, 2020"
+value = "M3 depth 6"
+source = ["S2"]
+source_text = "S2"
+page = "p.757 table (parsed, not modelled)"
+status = "published"
+note = ""
+
+[[dimension]]
+id = 25
+item = "Wrench access hole position, HFS5"
+value = "H = 10, J = 20, K = 20"
+source = ["S3"]
+source_text = "S3"
+page = "p.759 \"Hole Position and Size\""
+status = "published"
+note = ""
+
+[[dimension]]
+id = 26
+item = "Wrench access hole diameter, HFS5"
+value = "d = 7.35"
+source = ["S3"]
+source_text = "S3"
+page = "p.759 same table"
+status = "published"
+note = ""
+
+[[dimension]]
+id = 27
+item = "Wrench hole code method"
+value = "1st L/R, 2nd C/W/E = 1/2/3 lines, 3rd H/V/P"
+source = ["S3"]
+source_text = "S3"
+page = "p.759 \"Alteration Code Specification Method\""
+status = "published"
+note = ""
+
+[[dimension]]
+id = 28
+item = "FL / FR (move the hole 3 mm toward the end cap side)"
+value = "3 mm"
+source = ["S3"]
+source_text = "S3"
+page = "p.760 \"Available Alteration Combinations\""
+status = "published"
+note = ""
+
+[[dimension]]
+id = 29
+item = "High Precision Cut SC"
+value = "length tolerance L +-0.5 becomes L +-0.2, L <= 1500"
+source = ["S5", "S2"]
+source_text = "S5, S2"
+page = "p.755 table, p.758"
+status = "published"
+note = ""
+
+[[dimension]]
+id = 30
+item = "End face C chamfer CW"
+value = "thread chamfer C0.2-0.3 (not modelled)"
+source = ["S5"]
+source_text = "S5"
+page = "p.756"
+status = "published"
+note = ""
+
+[[dimension]]
+id = 1900
+item = "HFS5-2020 table values: mass per metre, sectional area, moments of inertia"
+value = "0.5 kg/m; 183 mm2; lx = ly = 0.742 x 10^4 mm4"
+source = ["S22"]
+source_text = "S22 p.529 table \"Configurable Length Extrusions\", row 2020 (NFS5 / NFSB5 / HFS5 / HFSB5 / CAF5 / HFSY5): Mass kg/m 0.5, Sectional Area 183, lx 0.742x10^4, ly 0.742x10^4"
+page = "p.529 table \"Configurable Length Extrusions\" row 2020; repeated in the two Fixed Length tables (183, 0.742x10^4)"
+status = "published"
+note = "published; area and moments to 3 figures, mass to 1 decimal. Before: model area 181.13 (-1.0 %), Ix = Iy 7386 (-0.5 %, moment of the outline with the round-offs; 7476 without them). After: 182.8 (-0.09 %), 7430 (+0.13 %). With the slot-floor centre groove (row 1906, generator 0.3.0): 182.47 (-0.29 %), 7427 (+0.10 %). Checked by check.py: area within 0.3 % (never below half a unit, 0.5 mm2), moments within 1 %"
+
+[[dimension]]
+id = 1904
+item = "Tolerance of the section-property check (area, mass, Ix / Iy)"
+value = "area: 0.3 % of the printed value, never below 0.5 mm2; Ix, Iy: 1 %; mass: half a unit of the last printed digit"
+source = ["S22"]
+source_text = "S22 p.529 table"
+page = "table of row 1900"
+status = "derived"
+note = "The tables round: area to 3 figures (183 stands for 182.5 to 183.5, 0.27 %), moments to 3 figures (0.742 = 7415 to 7425), mass to 1 decimal. The area band 0.3 % is therefore at the printed precision, and the check uses the larger of 0.3 % and half a unit (0.5 mm2; 0.3 % of 183 is 0.55 mm2, the larger). The 1 % moment band absorbs the 3-figure rounding and the approximate tip round R0.3 (about 0.1 %). Mass is compared as area x 2.71 g/cm3 (aluminium extrusion alloy density: A6063 / A6N01 are 2.69 to 2.72; the catalogue prints no density) and only to half a unit of the printed digit (0.05 kg/m for the printed 0.5). SolidCraft's inertia tensor of the plain bar gives the polar moment Ix + Iy (I_xx / (rho L), planar faces exact) and is checked against the sum of the printed moments; Ix and Iy separately cannot be read from the tensor of a long bar (the A L^2 / 12 term is 10^3 times larger), so they are computed from the profile geometry in check.py (profiles.expected_moments: outline, voids, bores, and the corner and lip-tip round-offs)"
+
+[[dimension]]
+id = 1905
+item = "Tapped end holes: what is modelled (tap drill and nominal thread)"
+value = "the printed pilot bore O4.2 is the modelled hole; a cosmetic thread of the catalogue's nominal size (M5 depth 15) is laid on it"
+source = ["S2", "S1"]
+source_text = "S2 p.757 tapping table (M5 Depth 15, M8 Depth 24; note: \"the number of pilot hole for tapping in the end\", \"Heli-coil is inserted into the pilot holes\"); S1 p.529 \"O4.2\""
+page = "p.757 table and notes; p.529 drawing"
+status = "derived"
+note = "The catalogue calls the profile bores pilot holes for end tapping: O4.2 is the ISO tap drill of M5 (5 - 0.8). Convention used (same as SolidCraft's own tapped hole, solid.hole with thread, which takes the tap drill): the geometry is the printed pilot bore, never the nominal diameter; the thread is cosmetic (solid.thread, extent length, listed by model.threads) with the nominal designation and the catalogue depth, starting at the end face. check.py checks that the cylinder carrying each thread has the printed pilot diameter, that the thread designation is the catalogue's and that its depth is the printed depth (interrupted only by a wrench hole). Heli-coil LHP / RHP / HPW (M3 depth 6) are not modelled"
+
+
+[[dimension]]
+id = 1906
+item = "Slot-floor centre groove (2020): a 90 degree V at the centre of each slot floor"
+value = "0.3 deep x 0.6 wide at the floor (4 slots)"
+source = ["S1"]
+source_text = "S1 p.529 drawing HFS5-2020: drawn, not dimensioned"
+page = "p.529 drawing"
+status = "measured"
+note = "measured from the vector drawing at its own scale (outline 20 mm = 37.906 pt, 1.8953 pt/mm): the floor line stops 0.30 mm either side of the slot centre and two 45 degree lines meet 0.30 mm below it (0.300 / 0.600 to 0.001 mm). Not a printed dimension: the part text says so. Modelled since generator 0.3.0 (owner's decision 2026-12-07: a feature shown in the source drawing but not dimensioned is taken from the drawing's scale and marked). Effect: area -0.36 mm2 (182.83 -> 182.47 against the printed 183), Ix = Iy -3 mm4."
+
+[[note]]
+text = "\"Labelled\" = printed as a number on the drawing. \"Measured\" = read from the vertex coordinates of the"
+
+[[note]]
+text = "vector outline of that same drawing (public page, no CAD file), accuracy about 0.05 mm, rounded to the"
+
+[[note]]
+text = "nearest 0.1 mm that is consistent with the labelled dimensions."
+
+[[note]]
+text = "Source count for the MISUMI generator: 30 rows (5 documents counting S4 below)."

@@ -1,0 +1,11 @@
+HFS5-2020-49-LTP	length 49 mm outside 50-4000 mm
+KHFS5-2020-800	fixed-length (K) extrusions come only in [1000, 4000] mm, not 800
+HFS5-2020-100-LTP-LTP	alteration LTP given twice
+HFS5-2020-100-ZZZ	unknown or unsupported alteration 'ZZZ'
+HFS5-2020-100.3	length 100.3 mm is not a multiple of 0.5 mm
+HFS5-2020-100-LCH-X5	X5/X8 (wrench hole diameter) applies to the 6 series; the 5 series hole is d7.35
+HFS5-2020-50-LEH	wrench holes at [10.0, 30.0, 50.0] do not fit in a 50 mm length
+HFS5-2020-100-LHP	LHP: heli-coil end tapping: parsed, not modelled
+HFS5-2040-300	HFS5-2040: valid profile (S1 p.530), not modelled yet; modelled: ['2020']
+HFS5-4040-300-TPW	HFS5-4040: valid profile (S1 p.530), not modelled yet; modelled: ['2020']
+HFS6-3030-500	HFS6: a 6 series type; this generator models the 5 series 2020 only (so far)

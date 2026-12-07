@@ -16,8 +16,8 @@ Each generator is:
 4. **A checker**: Python that reads the same catalogue tables on its own and measures the part SolidCraft inserted
    (`tools/check`), and a proof page against the catalogue drawing for the maintainer (`tools/proof`).
 
-**No generators yet.** This repository holds the shared runtime, schemas, tools and CI. Generators are added one at a time,
-one pull request each, and each is merged only after a maintainer has read its proof and checked it by hand.
+Generators are added one at a time, one pull request each, and each is merged only after a maintainer has read its proof
+and checked it by hand.
 
 ## Trademarks and affiliation
 
@@ -38,7 +38,7 @@ README.md  CONTRIBUTING.md  AGENTS.md  LICENSE  NOTICE  library.toml
 schema/      generator, part-stamp, sources and parts-library schemas
 runtime/     shared library: model (build a design from its recipe, parse and insert codes through SolidCraft), sc (run
              solidcraft-cli), check (spec-check harness), registry, provenance, privacy, fieldtemplate, proof/ (proof pages)
-vendors/<vendor>/<series>/<generator>/      (none yet)
+vendors/<vendor>/<series>/<generator>/
              generator.toml  icon.svg  preview.png  PROVENANCE.md (generated)
              parametric/<design>/  generator.toml  generator.rhai  tables/  <design>.recipe.json   (<design>.sc: built)
              src/ (the checker)  data/  sources.toml  codes.txt  review.toml  checks/<SolidCraft version>/
@@ -55,6 +55,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 
 | Generator | Codes (examples) | Folder |
 |-----------|------------------|--------|
+| MISUMI aluminium extrusions, 5 series 2020 | `HFS5-2020-500`, `HFS5-2020-497.5-TPW-LEV-REH`, `KHFS5-2020-1000` | `vendors/misumi/hfs/extrusion` |
 <!-- generators:end -->
 
 Each generator's `PROVENANCE.md` (generated, never hand-edited) states where its numbers come from and how they were checked.
