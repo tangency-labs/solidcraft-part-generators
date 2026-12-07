@@ -1,4 +1,4 @@
-"""MISUMI aluminium extrusion cross-sections (5 series 2020): the catalogue dimensions and the outline they give, for the checker.
+"""MISUMI aluminium extrusion cross-sections (5 series 2020 and 2040): the catalogue dimensions and the outline they give, for the checker.
 
 Every number is cited in sources.toml: "labelled" = printed on the catalogue drawing, "measured" = read from the vertex
 coordinates of the vector drawing in the catalogue PDF (accuracy about 0.05 mm), "approximate" = not printed and not
@@ -30,6 +30,17 @@ class SlotDim:
         assert abs((self.depth - self.d0) - run) < 0.06, (self.depth, self.d0, run)
 
 @dataclass(frozen=True)
+class Void:
+    """The closed central cavity of the two-bore profiles (2040): drawn between the two bore cores, not dimensioned (measured from
+    the drawing). Symmetric about both axes: flat roof and floor 2 * hh apart, 45 degree flanks down to the shoulder at +-sh, the
+    straight walls at +-hw, and a round of radius r on each of its eight corners at the shoulders."""
+    hw: float           # half width: the wall at +-hw
+    hh: float           # half height of the flat roof / floor (= pitch / 2 - core / 2, both printed)
+    sh: float           # shoulder height: the walls run between +-sh
+    r: float            # round on the shoulder corners (eight, drawn)
+    fh: float           # half width of the flat roof / floor (the slot floor half width: the same 45 degree flank)
+
+@dataclass(frozen=True)
 class Profile:
     key: str                 # "2020"
     series: int              # 5 or 6
@@ -47,6 +58,10 @@ class Profile:
     wrench_hjk: tuple = (10.0, 20.0, 20.0)
     wrench_d: tuple = (7.35,)
     published_mass: float = 0.0   # catalogue mass per metre, kg/m
+    core: float = 0.0             # printed 8: slot floor to the next cavity or slot floor (2020: floor to floor)
+    pitch: float = 0.0            # printed 20 on the 2040: bore to bore (and the side slots' centre distance)
+    void: Void | None = None      # the central cavity (2040), None when the section has none
+    wrench_modelled: bool = True  # wrench access holes modelled for this profile (S3 p.759)
 
 # ---- one row per profile in data/profiles.csv (S1 p.529). The 45 degree flank is checked at load.
 
@@ -62,12 +77,18 @@ for _r in read_csv(DATA / "profiles.csv"):
                   floor_half=num(_r["floor_half"]), depth=num(_r["depth"]), tip_r=num(_r["tip_r"]),
                   groove_d=num(_r["groove_d"]) or 0.0, groove_w=num(_r["groove_w"]) or 0.0)
     _sd.check()
+    _void = None
+    if _r["void_hw"]:
+        _void = Void(num(_r["void_hw"]), num(_r["void_hh"]), num(_r["void_sh"]), num(_r["void_r"]), _sd.floor_half)
+        # the roof is the bore core's underside: bore centre minus half the printed core (8), both printed
+        assert abs(_void.hh - (num(_r["pitch"]) / 2 - num(_r["core"]) / 2)) < 1e-9, _r["key"]
     P[_r["key"]] = Profile(_r["key"], int(_r["series"]), num(_r["w"]), num(_r["h"]), num(_r["corner_r"]), _sd, _slots(_r["slots"]),
                            _bores(_r["bores"]),
                            (_r["tap_thread"], num(_r["tap_depth"])), num(_r["published_area"]),
                            (num(_r["published_ix"]), num(_r["published_iy"])), _r["cite"],
                            (num(_r["wrench_h"]), num(_r["wrench_j"]), num(_r["wrench_k"])),
-                           tuple(num(d) for d in _r["wrench_d"].split("|")), num(_r["published_mass"]))
+                           tuple(num(d) for d in _r["wrench_d"].split("|")), num(_r["published_mass"]),
+                           num(_r["core"]), num(_r["pitch"]) or 0.0, _void, bool(num(_r["wrench_modelled"])))
 
 # ---- geometry -----------------------------------------------------------------------------
 SIDES = "RTLB"   # CCW: right (+x) first, then top (+y), left, bottom
@@ -107,6 +128,34 @@ def outline(p: Profile):
                 pts.append((c[0] + uu * t[0] - v * n[0], c[1] + uu * t[1] - v * n[1], tag))
     return pts
 
+def void_outline(p: Profile):
+    """The central cavity's outline, counter-clockwise: list of (x, y, rounded). The eight shoulder corners are rounded (R void.r)."""
+    v = p.void
+    if v is None:
+        return []
+    f, fx = v.fh, v.fh + (v.hh - v.sh)          # roof half width; where the 45 degree flank meets the shoulder line
+    return [(v.hw, -v.sh, True), (v.hw, v.sh, True), (fx, v.sh, True), (f, v.hh, False), (-f, v.hh, False), (-fx, v.sh, True),
+            (-v.hw, v.sh, True), (-v.hw, -v.sh, True), (-fx, -v.sh, True), (-f, -v.hh, False), (f, -v.hh, False), (fx, -v.sh, True)]
+
+def _round_area(interior: float, r: float) -> float:
+    """Area between a sharp corner of the given interior angle (radians) and its round of radius r."""
+    return r * r * (1 / math.tan(interior / 2) - (math.pi - interior) / 2)
+
+def _corner_angles(poly):
+    """Per vertex of a counter-clockwise polygon: (angle between the two edges, True when the vertex is convex). At a reflex vertex
+    (an inward step of the void) the material's corner is the sharp one: rounding it takes material away."""
+    out = []
+    for i, (x, y) in enumerate(poly):
+        ax, ay = poly[i - 1]; bx, by = poly[(i + 1) % len(poly)]
+        a = math.atan2(ay - y, ax - x); b = math.atan2(by - y, bx - x)
+        d = abs(a - b) % (2 * math.pi)
+        out.append((min(d, 2 * math.pi - d), (x - ax) * (by - y) - (y - ay) * (bx - x) > 0))
+    return out
+
+def _round_gain(ang, convex, r):
+    """Area the void gains (+) or loses (-) when the corner is rounded: a convex corner of the hole gives material back, a reflex one takes it."""
+    return _round_area(ang, r) if convex else -_round_area(ang, r)
+
 def _shoelace(poly):
     return sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1]
                for i in range(len(poly))) / 2
@@ -119,6 +168,13 @@ def expected_area(p: Profile) -> float:
     a -= n_slots * 2 * p.slot.tip_r ** 2 * (1 - math.pi / 4)
     for _, _, d in p.bores:
         a -= math.pi * (d / 2) ** 2
+    vo = void_outline(p)
+    if vo:
+        poly = [(x, y) for x, y, _ in vo]
+        a -= abs(_shoelace(poly))
+        for (x, y, rd), (ang, cvx) in zip(vo, _corner_angles(poly)):    # a convex corner of the cavity gives material back, a reflex one takes it
+            if rd:
+                a += _round_gain(ang, cvx, p.void.r)
     return a
 
 def all_bores(p: Profile):
@@ -161,6 +217,23 @@ def expected_moments(p: Profile):
         r = d / 2; ar = math.pi * r * r
         ix -= math.pi * r ** 4 / 4 + ar * by * by
         iy -= math.pi * r ** 4 / 4 + ar * bx * bx
+    vo = void_outline(p)
+    if vo:
+        poly = [(x, y) for x, y, _ in vo]
+        vx, vy = _poly_moments(poly)[1:]
+        sv = 1 if _shoelace(poly) > 0 else -1
+        ix -= vx * sv; iy -= vy * sv                     # the cavity is a hole
+        # material given back by the shoulder rounds: a spandrel whose centroid lies about 0.2234 r from the corner along the
+        # bisector of its two edges (exact for the 90 degree corners; the 135 degree ones weigh 0.002 mm2 each, far below 0.01 %)
+        for i, ((x, y, rd), (ang, cvx)) in enumerate(zip(vo, _corner_angles(poly))):
+            if not rd:
+                continue
+            ax, ay = poly[i - 1]; bx, by = poly[(i + 1) % len(poly)]
+            ul = math.hypot(ax - x, ay - y); vl = math.hypot(bx - x, by - y)
+            cx = x + 0.2234 * p.void.r * ((ax - x) / ul + (bx - x) / vl)
+            cy = y + 0.2234 * p.void.r * ((ay - y) / ul + (by - y) / vl)
+            sa = _round_gain(ang, cvx, p.void.r)
+            ix += sa * cy * cy; iy += sa * cx * cx
     return ix, iy
 
 if __name__ == "__main__":
@@ -168,3 +241,23 @@ if __name__ == "__main__":
         ea = expected_area(p); ix, iy = expected_moments(p)
         print(k, "area", round(ea, 2), "published", p.published_area, f"{(ea/p.published_area-1)*100:+.2f}%",
               "I", round(ix), round(iy), "published", p.published_i)
+
+# ---- density -------------------------------------------------------------------------------
+def back_solved_density() -> tuple[float, float, float]:
+    """The catalogue prints no density (searched: the extrusion pages, the technical pages 2-753 to 2-761, the selection pages
+    2-513 to 2-525, the metal table). So one density is back-solved from every modelled profile's printed mass per metre:
+    each printed mass m (half a unit of its last printed digit either way) and our exact section area A allow rho in
+    [m_lo / A, m_hi / A]; the profiles' ranges are intersected and the midpoint, to 0.01 g/cm3, is used everywhere.
+    -> (density g/cm3, range low, range high). The mass rows are therefore not independent evidence: they agree by construction
+    to within the intersection, and a profile whose range missed the others' would make this raise."""
+    lo, hi = 0.0, float("inf")
+    for r in read_csv(DATA / "profiles.csv"):
+        txt = r["published_mass"].strip()
+        half = 0.5 * 10 ** -(len(txt.split(".")[1]) if "." in txt else 0)
+        a = expected_area(P[r["key"]])
+        lo, hi = max(lo, (num(txt) - half) / a * 1e3), min(hi, (num(txt) + half) / a * 1e3)
+    if lo > hi:
+        raise ValueError("the printed masses of the modelled profiles allow no single density: check the areas")
+    return round((lo + hi) / 2, 2), lo, hi
+
+DENSITY, DENSITY_LO, DENSITY_HI = back_solved_density()

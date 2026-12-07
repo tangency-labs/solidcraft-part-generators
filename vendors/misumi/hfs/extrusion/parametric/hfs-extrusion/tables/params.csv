@@ -5,5 +5,7 @@ l_max,4000.0,mm,S1,p.529,labelled
 l_step,0.5,mm,S1,p.529,labelled
 types5,CAF5|HFS5|HFSB5|HFSY5|NFS5|NFSB5,,S1,p.529 / p.530,labelled
 other_types,HFSC5|HFSF5|HFSFB5|HFSH5|HFSR5|HFST5|HFSTB5|NFSF5|NFST5,,S1,p.529 / p.530,labelled
-profiles5,2020,,S1,p.529 / p.530,labelled
-not_yet5,2040|4040,,S1,p.529 / p.530,labelled
+profiles5,2020|2040,,S1,p.529 / p.530,labelled
+not_yet5,4040,,S1,p.529 / p.530,labelled
+types_2020,CAF5|HFS5|HFSB5|HFSY5|NFS5|NFSB5,,S1,p.529 / p.530,labelled
+types_2040,CAF5|HFS5|HFSB5|NFS5|NFSB5,,S1,p.529 / p.530,labelled

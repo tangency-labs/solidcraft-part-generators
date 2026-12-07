@@ -1,12 +1,15 @@
-# misumi.hfs.extrusion: MISUMI aluminium extrusions, 5 series 2020
+# misumi.hfs.extrusion: MISUMI aluminium extrusions, 5 series 2020 and 2040
 
 Type the ordering code, get the part: `HFS5-2020-497.5-TPW-LEV-REH` inserts a 497.5 mm MISUMI 5 series 2020 extrusion, tapped
 at both ends, with three vertical wrench access holes at the left end and three horizontal ones at the right, as a native,
-parametric SolidCraft design. Every number comes from the MISUMI FA catalogue (2014, page 2-529 and the alteration pages
-2-755 to 2-760) and is cited in `sources.toml`.
+parametric SolidCraft design. `HFS5-2040-1000-LTP-RTP` inserts the two-slot 2040 profile, tapped at both ends (two M5 holes per
+end). Every number comes from the MISUMI FA catalogue (2014, pages 2-529 and 2-530 and the alteration pages 2-755 to 2-760) and
+is cited in `sources.toml`.
 
-This generator models the **2020 profile only**. The 2040 and 4040 (page 2-530) are valid profiles that it refuses with "not
-modelled yet"; each will be added in its own pull request with its own proof. The 6 series is refused as not modelled.
+This generator models the **2020 and 2040 profiles**. The 4040 (page 2-530) is a valid profile that it refuses with "not
+modelled yet"; it will be added in its own pull request with its own proof. The 6 series is refused as not modelled. On the
+2040, wrench access holes are valid alterations that are refused as not modelled (the catalogue shows where they go on a one-slot
+section only), and `HFSY5` is refused because p.530 does not list it.
 
 The generator has four pieces. Read them in this order.
 
@@ -20,19 +23,19 @@ The generator has four pieces. Read them in this order.
 ## 1. The ordering code and its reader
 
 ```
-[K]<type>5-2020[-<length>][-<alteration>]...
+[K]<type>5-<2020|2040>[-<length>][-<alteration>]...
 ```
 
 | Field | Allowed values | Source |
 |---|---|---|
 | `K` prefix | fixed length: 1000 or 4000 mm, no alterations | S1 p.529 |
-| type | `NFS5` `NFSB5` `HFS5` `HFSB5` `CAF5` `HFSY5`: material and finish only, the section is the same. Other 5 series types of the catalogue (`NFSF5`, `HFST5`, `HFSR5` ...) are different sections and are refused as not modelled | S1 p.529 |
+| type | `NFS5` `NFSB5` `HFS5` `HFSB5` `CAF5` `HFSY5` (2020 only: p.530 lists no `HFSY5`): material and finish only, the section is the same. Other 5 series types of the catalogue (`NFSF5`, `HFST5`, `HFSR5` ...) are different sections and are refused as not modelled | S1 p.529 |
 | length | 50 to 4000 mm in 0.5 mm steps; tolerance ±0.5, or ±0.2 with `SC` (L ≤ 1500) | S1 p.529, S5 |
-| `LTP` / `RTP` / `TPW` | end tapping, left / right / both ends: M5, depth 15, in the centre bore | S2 p.757 |
+| `LTP` / `RTP` / `TPW` | end tapping, left / right / both ends: M5, depth 15, in each bore (one on the 2020, two on the 2040) | S2 p.757 |
 | `<L\|R><C\|W\|E><H\|V>` | wrench access holes at the left or right end: one, two or three holes, horizontal or vertical. First hole 10 mm from the end, then 20, then 20; diameter 7.35 | S3 p.759 |
 | `FL` / `FR` | moves that end's wrench holes 3 mm toward the end (the table lists the 6 and 8 series only, so this is unverified on the 5 series and says so) | S3 p.760 |
 | `SC` | high precision cut: tolerance only, no geometry | S5, S2 |
-| refused, with a message | `LHP` / `RHP` / `HPW` heli-coil tapping, `CW` chamfer, `P` (crisscross) wrench holes, 45 degree cuts and the other S5 alterations; 2040 / 4040 (not modelled yet); the 6 series | S2, S3, S5 |
+| refused, with a message | `LHP` / `RHP` / `HPW` heli-coil tapping, `CW` chamfer, `P` (crisscross) wrench holes, 45 degree cuts and the other S5 alterations; wrench codes on the 2040; 4040 (not modelled yet); the 6 series | S2, S3, S5 |
 
 `generator.toml` holds the code template, `[K:fixed]{part_type}-{profile}[-{length}][-{alts}]`. `generator.rhai`
 (`resolve`) checks the fields against `tables/` and returns the configuration row (`2020`) and the parameter values: `length`,
@@ -42,7 +45,7 @@ are measured from the drawing. `tables/` is written from `data/` by `tools/table
 
 ## 2. The design
 
-`hfs-extrusion.recipe.json` is 73 SolidCraft commands, one per line:
+`hfs-extrusion.recipe.json` is 99 SolidCraft commands, one per line:
 
 1. **Parameters.** The section (`w`, `h`, `corner_r`, `tip_r`, `mouth`, `lip`, `cavity`, `d0`, `floor_half`, `depth`), each with
    a comment saying what it is and where it comes from; the code's values (`length`, `tap_l` ...); the wrench hole positions
@@ -57,6 +60,11 @@ are measured from the drawing. `tables/` is written from `data/` by `tools/table
    holes on from the parameters (`tap_l = 1` unsuppresses `TapL2020_1`; `wl_rows ≥ 2` with `wl_dir = 0` unsuppresses
    `WrenchL2H` ...), and keep `length` in 50 to 4000 mm, `K` lengths at 1000 or 4000 mm, and `wh_d` at 7.35 mm.
 
+3b. **Profile2040 / Extrusion2040.** The two-slot profile is a second sketch in the same design: six slots, the central cavity as a
+   second loop, two bores, built from `h2 = pitch + core + 2 * depth` so that it is valid at the parameter defaults (the sketches
+   of every row are built, even suppressed ones). Taps `Tap<L|R>2040_<1|2>`, one per bore and end. The `2040` row sets
+   `h = 40`, `pitch`, the cavity values and swaps which profile's features are suppressed.
+
 Another profile is another sketch, another extrusion and another row in this same design. A profile with a different topology
 would get a second design folder beside this one, with its own recipe and reader (`docs/designs.md`).
 
@@ -68,9 +76,14 @@ on the page, **measured** from the drawing at its own scale, or **derived**.
 
 Not guaranteed (also listed in `generator.toml`):
 
-- Two section values measured from the vector drawing rather than printed: where the slot cavity wall ends (`d0` 2.93) and the
-  slot-floor half width (2.93), to 0.01 mm (rows 11, 12).
-- The slot-floor centre groove, 0.3 deep × 0.6 wide: drawn on p.529 but not dimensioned, measured from the drawing (row 1906).
+- Two section values measured from the vector drawing rather than printed: where the slot cavity wall ends (`d0` 2.93 on the 2020,
+  2.94 on the 2040) and the slot-floor half width (the same), to 0.01 mm (rows 11, 12, 2006).
+- The slot-floor centre groove, 0.3 deep × 0.6 wide: drawn on p.529 and p.530 but not dimensioned, measured from the drawing
+  (rows 1906, 2007).
+- 2040: the central cavity between the two bore cores (walls at ±8, shoulders at ±2, R0.3 rounds), drawn but not dimensioned,
+  measured from the drawing (row 2005); its roof and floor follow from the printed bore pitch 20 and core 8 (row 2004). The 2040
+  drawing shows the lip tips sharp; the model rounds them with R0.3 as on the 2020 and in S5 p.756 (0.12 mm at most).
+- 2040: wrench access holes (refused as not modelled).
 - Wrench access hole depth (modelled through the whole section).
 - The M5 end thread is cosmetic; its designation and depth are printed (row 1905).
 - `FL` / `FR` on the 5 series (the catalogue table lists the 6 and 8 series only).
@@ -83,8 +96,11 @@ convention as SolidCraft's own tapped hole.
 `src/ext.py` reads the code into what the part must be, from `data/` only; it shares nothing with the reader or the design.
 `src/check.py` measures the part SolidCraft inserted: the bounding box; slot mouth, cavity, lip, depth and core; the groove's
 two 45 degree planes, depth and width; the bores, the corner and lip-tip rounds; each thread's designation, depth and pilot
-diameter; each wrench hole's diameter and position; and the section area, mass per metre and moments against the printed
-table (area within 0.3 %, moments within 1 %, mass within half a unit of the printed digit). `tools/check` runs it on every
+diameter; each wrench hole's diameter and position; on the 2040 also the core, the cavity's width, height and wall length and the
+depth of all six slots; and the section area, mass per metre and moments against the printed
+table (area within 0.3 %, moments within 1 %, mass within half a unit of the printed digit). SolidCraft's own inertia tensor of a plain
+bar is compared with the printed moments up to 1000 mm only: for longer bars it drifts (on 0.57.0, 2040: -0.6 % at 1000 mm, -2.1 % at
+4000 mm). `tools/check` runs it on every
 code in `codes.txt` and checks that every `!CODE` is refused by both SolidCraft and the checker.
 
 ## Proof
@@ -98,7 +114,7 @@ from the public catalogue. The summary below is what it found.
 |---|---|---|---|---|
 | Outline against the p.529 drawing (both ways) | drawn, line 0.30 mm | max 0.007 mm apart | | half the line width |
 | Sectional area, mm² | 183 (printed) | 182.47 (exact integral of the inserted end face) | −0.29 % | 0.3 % (3 printed figures) |
-| Mass, kg/m (area × 2.70 g/cm³) | 0.5 | 0.49 | | half a unit of the printed digit |
+| Mass, kg/m (area × 2.72 g/cm³, back-solved: not independent) | 0.5 | 0.496 | | half a unit of the printed digit |
 | Ix = Iy, mm⁴ | 7420 | 7427 | +0.10 % | 1 % |
 | Ix + Iy from SolidCraft's own inertia tensor, mm⁴ | 14840 | 14789 | −0.34 % | 1 % |
 | Slot mouth, cavity, lip, depth, core, bore, corner radius | printed | equal | 0.000 | 0.005 mm |
@@ -107,8 +123,27 @@ from the public catalogue. The summary below is what it found.
 The printed area moved the wrong way with the groove: 183 is a whole number, so it means 182.5 to 183.5. Without the groove
 the section is 182.83 (inside); with the four grooves (0.36 mm² in all) it is 182.47, just outside. MISUMI's printed area may
 not include the groove, or the groove is smaller than drawn; it stays modelled from the drawing and marked, and the area is
-within the 0.3 % band. The catalogue prints no section modulus and no density; the mass uses 2.70 g/cm³ here (2.71 in `src/check.py`, both inside
-the A6063 / A6N01 range). `tools/check` passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
+within the 0.3 % band. The catalogue prints no section modulus and no density. The mass uses 2.72 g/cm³, back-solved from every modelled
+profile's printed mass against our exact areas (`src/profiles.py`, sources.toml row 1904), so it is a consistency check, not
+independent evidence. `tools/check` passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
+
+### HFS5-2040-500 (p.530)
+
+`tools/proof HFS5-2040-500` against the p.530 drawing (`.proof/HFS5-2040-500/proof.pdf`, local only):
+
+| Check | Catalogue | This part | Difference | Band |
+|---|---|---|---|---|
+| Outline against the p.530 drawing (both ways) | drawn, line 0.35 mm | max 0.125 mm to ours, 0.088 mm back, 95 % within 0.001 mm | | half the line width (0.176 mm) |
+| Sectional area, mm² | 324 (printed) | 323.87 (exact integral of the inserted end face) | −0.04 % | 0.3 % |
+| Mass, kg/m (area × 2.72 g/cm³, back-solved: not independent) | 0.88 | 0.881 | +0.10 % | half a unit of the printed digit (0.005) |
+| lx, mm⁴ (smaller) | 13580 | 13565 | −0.11 % | 1 % |
+| ly, mm⁴ (larger) | 51300 | 51231 | −0.13 % | 1 % |
+| Ix + Iy from SolidCraft's own inertia tensor, mm⁴ | 64880 | 64607 | −0.42 % | 1 % |
+| Slot mouth, cavity, lip, depth, core 8, bore, bore pitch 20, corner radius | printed | equal | ≤ 0.001 mm | 0.005 mm |
+| Cavity width and wall length, d0, floor half width, groove | drawn, not printed | equal to the drawing's reading | ≤ 0.002 mm | (not independent) |
+
+The 0.125 mm is the lip tips: this drawing shows them sharp, the model rounds them with R0.3 (see not guaranteed). `tools/check`
+passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
 
 ## Run
 

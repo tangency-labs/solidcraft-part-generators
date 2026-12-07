@@ -11,6 +11,15 @@ KHFS5-2020-1000
 NFSB5-2020-250
 NFS5-2020-300  # NFS on 2020: A6063S-T5 (p.529)
 CAF5-2020-200-SC
+HFS5-2040-500
+HFS5-2040-1000-LTP-RTP
+HFS5-2040-120-TPW
+HFSB5-2040-497.5-RTP
+NFS5-2040-300
+NFSB5-2040-250-LTP
+CAF5-2040-200-SC
+KHFS5-2040-1000
+KHFS5-2040-4000
 !HFS5-2020-49-LTP  # length 49 mm outside 50-4000 mm
 !KHFS5-2020-800  # fixed-length (K) extrusions come only in [1000, 4000] mm, not 800
 !HFS5-2020-100-LTP-LTP  # alteration LTP given twice
@@ -19,6 +28,10 @@ CAF5-2020-200-SC
 !HFS5-2020-100-LCH-X5  # X5/X8 is a 6 series option
 !HFS5-2020-50-LEH  # three wrench holes (10, 30, 50 mm) do not fit in 50 mm
 !HFS5-2020-100-LHP  # heli-coil tapping: valid, not modelled
-!HFS5-2040-300  # valid profile (p.530), not modelled yet
+!HFS5-2040-49-LTP  # length 49 mm outside 50-4000 mm
+!KHFS5-2040-2000  # fixed-length (K) extrusions come only in [1000, 4000] mm, not 2000
+!HFS5-2040-100-RTP-TPW  # end tapping given twice for the right end
+!HFSY5-2040-300  # HFSY5 is a 1 slot type: p.530 lists no HFSY5 in 2040
+!HFS5-2040-300-LCH  # wrench access holes: valid, not modelled yet on 2040
 !HFS5-4040-300-TPW  # valid profile (p.530), not modelled yet
 !HFS6-3030-500  # 6 series: not modelled
