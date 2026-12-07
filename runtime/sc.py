@@ -1,6 +1,6 @@
 """Run solidcraft-cli on a command list, and find the SolidCraft binaries (shared by tools/ and the generators' checks).
 
-SC_VER (default 0.53.0) picks the release; SC_CLI / SC_APP name the binaries; SC_RELEASES is a folder holding
+SC_VER picks the release (default: the version the SolidCraft binary reports, so results are filed under the right one); SC_CLI / SC_APP name the binaries; SC_RELEASES is a folder holding
 <ver>/solidcraft-<ver>-linux-x86_64/bin/; otherwise `solidcraft-cli` and `solidcraft` are looked up on PATH.
 """
 from __future__ import annotations
@@ -8,7 +8,7 @@ import json, os, shutil, subprocess, sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-VER = os.environ.get("SC_VER", "0.53.0")
+VER = os.environ.get("SC_VER", "")
 
 def _find(binary: str, env: str, ver: str = VER) -> str:
     if os.environ.get(env):
@@ -20,8 +20,20 @@ def _find(binary: str, env: str, ver: str = VER) -> str:
             return str(p)
     return shutil.which(binary) or binary
 
-CLI = _find("solidcraft-cli", "SC_CLI")
-APP = _find("solidcraft", "SC_APP")
+def _binary_version(cli: str) -> str | None:
+    try:
+        out = subprocess.run([cli, "--version"], capture_output=True, text=True, timeout=60).stdout
+    except (OSError, subprocess.SubprocessError):
+        return None
+    m = __import__("re").search(r"\d+\.\d+\.\d+", out)
+    return m.group(0) if m else None
+
+if VER:
+    CLI = _find("solidcraft-cli", "SC_CLI", VER)
+else:
+    CLI = _find("solidcraft-cli", "SC_CLI", "0.57.0")
+    VER = (_binary_version(CLI) if shutil.which(CLI) or Path(CLI).exists() else None) or "0.57.0"
+APP = _find("solidcraft", "SC_APP", VER)
 
 def slug(code: str) -> str:
     return "".join(ch if ch.isalnum() or ch in "-_." else "_" for ch in code.strip())

@@ -40,17 +40,25 @@ values is the part. `tools/check` fails if two designs accept the same code.
    3. The standard the part is made to.
    4. A reseller's page, only when nothing above publishes the number.
 3. Write the source in the generator's `sources.toml`: catalogue name, edition, URL and page. Download nothing into the
-   repository. `tools/proof` fetches the PDF into `.proof/sources/`, which git ignores.
+   repository: `tools/proof fetch <URL>` puts the PDF in `.proof/sources/` (git-ignored) and prints its page count. One PDF can
+   hold two catalogue pages (MISUMI's `p2_529.pdf` is the spread 2-529 / 2-530, page index 0): the page index picks the PDF page,
+   the clip picks the drawing on it, and `sources.toml` names the catalogue page the number is printed on.
 4. Check the licence once more before you compare against any maker CAD. If in doubt, don't compare.
 
 ## 2. Sort every feature into a tier
 
 1. **Printed** (`sources.toml` status `labelled` / `published`): a number on the drawing or in a table. The model must match it.
-2. **Drawn, not dimensioned** (`measured`): measure it from the drawing at the drawing's own scale (`tools/proof strokes`, step
-   5, gives you that scale). Mark it "measured from the drawing; not a printed dimension" in `sources.toml`, in `generator.toml`
+2. **Drawn, not dimensioned** (`measured`): measure it from the drawing at the drawing's own scale. `tools/proof strokes <pdf>
+   <page> <clip>` lists the line widths in a clip; `tools/proof strokes <pdf> <page> <clip> --dump <outline width> --size W,H`
+   prints the outline's segments in mm at the printed scale, centred: read every tier-2 value from those numbers. Mark it "measured from the drawing; not a printed dimension" in `sources.toml`, in `generator.toml`
    `not_guaranteed`, and in the part's description text.
 3. **Not shown** (`approximate`): a reasonable shape, or leave it out. Name it "(appearance, approximate)" and list it in
    `not_guaranteed`.
+
+**Constants the source does not print** (density is the usual one): use the value the maker prints, on any page of the same
+catalogue, and cite it. If it prints none, back-solve **one** value from every modelled series' printed figure (for density:
+printed mass per metre against our exact section areas), use that single value everywhere (checker and proof), cite the
+calculation, and say "back-solved" wherever it is used. Never pick the value that makes a row pass.
 
 Every number of every tier is a row in `data/*.csv` with a source id and page. The design's `tables/*.csv` are written from
 those rows by `tools/tables` (through the generator's `src/tables.py`; never typed by hand, and CI fails when they drift), so
@@ -74,16 +82,46 @@ with `solidcraft-cli run`. Never hand-write geometry in Python and never edit a 
      the tool keeps the `config.*` commands from the recipe already there. Write those by hand the first time.
 5. `tools/model <generator folder>` builds `<design>.sc` from the recipe. Open it in SolidCraft and look at it.
 
+### Adding a profile (or a shape) to an existing design
+
+Most parts after the first are a new row in a design that already exists. The design must stay valid for every row:
+
+1. **New parameters, a new sketch and new features**, named after the profile (`Profile2040`, `Tap2040L`). Add the features to
+   the `config.configure` feature list.
+2. **Every sketch must be valid at the parameters' defaults and on every row.** A suppressed feature's sketch is still rebuilt,
+   and the defaults are the first profile's. Build each sketch from numbers that keep it valid everywhere: the 2040 sketch takes
+   its height from `pitch + core + 2*depth`, not from the shared `h`, whose default is 20. A sketch that is invalid at the
+   defaults fails quietly: `solid.extrude` drops its inner loops (the 2040 came out with area 494 instead of 324) and a later
+   feature fails with "the reference ... no longer exists". A row that zeroes a parameter the other sketch reads fails with
+   "zero-length line". Give every row valid values for every sketch.
+3. **The new row suppresses every other profile's features, and every old row suppresses the new ones** (`suppress:` in the
+   row). Rules written for one profile are keyed on it (`profile == 2020`): read the existing `config.rule` commands in the recipe
+   and add the new profile's own.
+4. Without the app or MCP, edit the recipe with a short script: keep one command per line, then `tools/model --force` and
+   `tools/check` on a build machine.
+5. The code reader runs inside SolidCraft's script limits: expressions nest at most 32 deep (16 inside a function), strings hold
+   at most 4096 characters, a script runs at most 100 000 operations. Write small functions.
+
 ## 4. Write the code reader and the checker
 
 - **Code reader** (`generator.toml` + `generator.rhai`): the template of the ordering code, the parameters it sets, the row it
   picks. Every code the catalogue sells but the design doesn't model is **refused with a message** ("valid type, but not
-  modelled"), never built as the wrong part. Put those codes in `codes.txt` as `!CODE` lines.
+  modelled"), never built as the wrong part, and every code the catalogue does **not** sell (a type not listed for that
+  profile) is refused as not sold. Put those codes in `codes.txt` as `!CODE` lines. Which type is sold in which profile lives in
+  `data/types.csv`, and three readers must agree on it: the checker (`src/`), the code reader (through `tools/tables`) and
+  `codes.txt`.
 - **Part text:** the description names the source page and links the maker's product page. It ends with "Not made, endorsed or
   checked by <maker>.", and it names every tier-2 feature.
 - **Checker** (`src/`): `parse(code)` reads the code into what the part must be, straight from `data/*.csv` (not from the
   design's tables); `check(part, design, out)` measures the inserted body (faces, edges, bounding box, holes) and compares every
-  printed number; `views(part)` gives camera positions. Copy an existing generator's `src/` as the pattern.
+  printed number; `views(part)` gives camera positions. Copy an existing generator's `src/` as the pattern, then go through
+  every place it assumes the first part's shape. For the extrusion that was: how many bores and where, how many slots per side,
+  which slot the depth and core rows probe, closed cavities in the expected area and moments, and the proof hook's bore finder.
+- **Expected values are exact.** The checker computes its expected area, moments and volumes exactly from the tables (every
+  round and chamfer included). Bands are for comparing with what the source prints, never for the checker's own arithmetic: a
+  `volume = area x L` row fails at 0.002 mm2, and that is how a wrong-signed corner correction gets caught.
+- **A row that fails for the tool's reason, not the part's** (SolidCraft's mesh-based inertia drifts on a 4 m bar): never
+  widen its band. Limit where the row applies, write why next to it in `check.py` and in the README, and tell the reviewer.
 - **Proof hooks** (`src/proof.py`, the MISUMI extrusion's is the example):
   - `drawing(code)`: the PDF URL, the page index, a clip rectangle in page points, the outline's line width, the printed overall
     size the scale comes from, and the section plane (`plane`, `at`).
@@ -98,13 +136,25 @@ with `solidcraft-cli run`. Never hand-write geometry in Python and never edit a 
     drawing (not independent), assumed constants such as density, and anything the source doesn't publish.
 
 Then `tools/check <generator folder>`: every code in `codes.txt` is inserted through SolidCraft's `generator.insert` and passes
-the spec check, and every `!CODE` is refused by SolidCraft and by the checker.
+the spec check, and every `!CODE` is refused by SolidCraft and by the checker. It files its results under
+`checks/<the version SolidCraft reports>/` (set `SC_VER` only to pick a release from `SC_RELEASES`; a mismatch with the binary
+fails). A failing code's failing rows are printed; the full table is in `checks/<version>/<code>.txt`. A code reader that does
+not run (a Rhai error) fails every `!CODE` too, rather than looking like a refusal.
+
+### Where each step runs
+
+Everything that runs SolidCraft (`tools/model`, `tools/check`, `tools/gen`, `tools/shots`, `tools/preview`, and `tools/proof`
+without `--skip-build`) runs where SolidCraft is installed: fetch a release from its GitHub releases, set `SC_CLI`, and check
+on the generator's minimum version and the newest. `tools/proof` there writes `build.json` and SolidCraft's pictures; the page
+half (`--skip-build`) needs only Python with `pypdf pypdfium2 pillow` and a Chromium, and can run anywhere. Delete scratch
+files (job scripts, wheels, outputs) from the repository folder before `tools/lint`: it reads untracked files too.
 
 ## 5. Run the proof
 
 Find the clip and the outline's line width first:
 
 ```
+tools/proof fetch <PDF URL>
 tools/proof strokes .proof/sources/<file>.pdf <page index> <x0,y0,x1,y1>
 ```
 
@@ -151,7 +201,7 @@ visible on the page.
 | Stays on your computer (git-ignored) | Goes in the pull request |
 |---|---|
 | The vendor PDF, the rendered drawing, `.proof/<CODE>/` (`index.html`, `proof.pdf`, `proof.png`: they show the vendor's drawing) | The recipe, the code reader and its tables, `data/`, `sources.toml`, the checker (`src/`), `codes.txt`, `checks/<version>/` |
-| The built model `<design>.sc` (CI builds it from the recipe and attaches it to the run; a release attaches it with its SHA-256) | The drawing-free proof, `PROOF.md` and `shots/proof-*.png`, written by `tools/proof <CODE> --public`: every number, the notes, the spec check, our own section picture and SolidCraft's pictures, and the command that regenerates the full page. Its text also goes in the PR description |
+| The built model `<design>.sc` (CI builds it from the recipe and attaches it to the run; a release attaches it with its SHA-256) | The drawing-free proof, `PROOF-<CODE>.md` and `shots/proof-<code>-*.png`, written by `tools/proof <CODE> --public` (one file per proved code; a new profile adds its own and leaves the earlier ones): every number, the notes, the spec check, our own section picture and SolidCraft's pictures, and the command that regenerates the full page. Its text also goes in the PR description |
 | Maker CAD files (never committed, never copied from) | Your own screenshots (`shots/`) and `preview.png`, made by `tools/shots` and `tools/preview` |
 
 Never upload the proof page or a picture of a vendor drawing anywhere: not the PR, an issue, a gist or a chat. A maintainer who

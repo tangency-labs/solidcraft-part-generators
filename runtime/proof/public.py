@@ -2,7 +2,8 @@
 section picture and SolidCraft's pictures of the part, and the command that regenerates the full page. No vendor imagery: the
 page with the vendor's drawing stays on the reviewer's computer.
 
-Writes <generator>/PROOF.md and <generator>/shots/proof-*.png (lint allows images only under shots/)."""
+Writes <generator>/PROOF-<CODE>.md and <generator>/shots/proof-<code>-*.png (lint allows images only under shots/). One file per
+proved code, so each profile of a generator keeps its own reviewed proof; rerunning a code replaces only that code's files."""
 from __future__ import annotations
 import html, re, shutil
 from pathlib import Path
@@ -32,12 +33,13 @@ def section_png(props: dict, out_png: Path, W: int = 520) -> Path:
 def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | None, rows: list, indep: list, notes: list, meta: dict,
           command: str) -> Path:
     shots = gen_dir / "shots"; shots.mkdir(exist_ok=True)
-    for old in shots.glob("proof-*.png"):
+    tag = "proof-" + re.sub(r"[^a-z0-9.]+", "-", b["code"].lower()).strip("-")
+    for old in shots.glob(f"{tag}-*.png"):
         old.unlink()
-    pics = [section_png(props, shots / "proof-section.png").name]
+    pics = [section_png(props, shots / f"{tag}-section.png").name]
     for s in b.get("shots", []):
         if (proof_dir / s).exists():
-            dst = shots / ("proof-" + s.removeprefix("shot-")); shutil.copyfile(proof_dir / s, dst); pics.append(dst.name)
+            dst = shots / f"{tag}-{s.removeprefix('shot-')}"; shutil.copyfile(proof_dir / s, dst); pics.append(dst.name)
     bad = []
     L = [f"# Proof: {b['code']}", "",
          f"Generator `{b['generator']}` {b['generator_version']}, {b['solidcraft']}; the part is made by "
@@ -82,5 +84,5 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
           *[f"| {'PASS' if r[0] else 'FAIL'} | " + " | ".join(_f(str(c)) for c in r[1:6]) + " |" for r in spec], "",
           "## Pictures (ours only)", "",
           *[f"![{p}](shots/{p})" for p in pics], "",
-          "`proof-section.png`: the end face of the inserted part from its exact edges. The others: SolidCraft's own renderer.", ""]
-    p = gen_dir / "PROOF.md"; p.write_text("\n".join(L)); return p
+          f"`{pics[0]}`: the end face of the inserted part from its exact edges. The others: SolidCraft's own renderer.", ""]
+    p = gen_dir / f"PROOF-{b['code']}.md"; p.write_text("\n".join(L)); return p

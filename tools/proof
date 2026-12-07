@@ -8,10 +8,16 @@
         DIR/build.json (no SolidCraft needed: page only). Writes index.html (every picture an inline PNG), proof.pdf (the page
         printed by a headless Chromium: what goes to the reviewer) and proof.png (the whole page as one picture). Needs
         `pip install pypdf pypdfium2 pillow` and a Chromium or Chrome (CHROME=<path>; runtime/proof/render.py).
-        --public also writes the drawing-free proof (PROOF.md, shots/proof-*.png) into the generator folder: the numbers,
+        --public also writes the drawing-free proof (PROOF-<CODE>.md, shots/proof-<code>-*.png) into the generator folder: the numbers,
         our own pictures and this command, never the vendor's drawing. That is what is committed and shown in the PR.
-    tools/proof strokes PDF PAGE X0,Y0,X1,Y1
-        the line widths drawn inside a clip of a PDF page (points, top-left origin), to find a drawing's outline width.
+    tools/proof fetch URL
+        downloads a catalogue PDF into .proof/sources/ (git-ignored) and prints its path and page count. One PDF can hold two
+        catalogue pages (a spread, e.g. p2_529.pdf holds 2-529 and 2-530 on page index 0): the clip, not the page index, picks
+        the drawing.
+    tools/proof strokes PDF PAGE X0,Y0,X1,Y1 [--dump WIDTH_PT --size W,H]
+        the line widths drawn inside a clip of a PDF page (points, top-left origin), to find a drawing's outline width. With
+        --dump, the outline of that width as segments in mm at the printed scale (W x H mm = the outline's printed overall
+        size, origin at its centre): read every drawn-but-not-dimensioned value from these numbers.
 
 The proof folder holds the vendor's PDF and a picture of its drawing: it never goes into the repository or a pull request.
 """
@@ -21,16 +27,31 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 def main():
+    if len(sys.argv) > 1 and sys.argv[1] == "fetch":
+        from runtime.proof import drawing as dr
+        from pypdf import PdfReader
+        f = dr.fetch(sys.argv[2], ROOT / ".proof" / "sources")
+        print(f"{f}  ({len(PdfReader(str(f)).pages)} page(s); page indexes start at 0)")
+        return
     if len(sys.argv) > 1 and sys.argv[1] == "strokes":
         from runtime.proof import drawing as dr
         ap = argparse.ArgumentParser(prog="tools/proof strokes"); ap.add_argument("pdf"); ap.add_argument("page", type=int); ap.add_argument("clip")
+        ap.add_argument("--dump", type=float, help="outline stroke width in pt: print its segments in mm"); ap.add_argument("--size")
         a = ap.parse_args(sys.argv[2:])
+        if a.dump is not None:
+            if not a.size: raise SystemExit("--dump needs --size W,H (the outline's printed overall size in mm)")
+            o = dr.outline(Path(a.pdf), a.page, [float(v) for v in a.clip.split(",")], a.dump, [float(v) for v in a.size.split(",")])
+            print(f"# {o['pt_per_mm']:.4f} pt/mm, x/y scale ratio {o['scale_x_vs_y']:.5f}, line {o['stroke_mm']:.3f} mm; "
+                  f"l = line, c = cubic (start, 2 controls, end); mm from the outline's centre, y up")
+            for k, pts in o["segments"]:
+                print(k, "  ".join(f"{x:8.3f},{y:8.3f}" for x, y in pts))
+            return
         for g in dr.strokes(Path(a.pdf), a.page, [float(v) for v in a.clip.split(",")]):
             print(json.dumps(g))
         return
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("code"); ap.add_argument("--out"); ap.add_argument("--skip-build", action="store_true"); ap.add_argument("--no-shots", action="store_true")
-    ap.add_argument("--public", action="store_true", help="also write the drawing-free proof into the generator folder: PROOF.md and shots/proof-*.png (committed; what the pull request shows)")
+    ap.add_argument("--public", action="store_true", help="also write the drawing-free proof into the generator folder: PROOF-<CODE>.md and shots/proof-<code>-*.png (committed; what the pull request shows)")
     a = ap.parse_args()
     from runtime import registry
     from runtime.proof import build as bd, section as sec, drawing as dr, compare as cp, page as pg
