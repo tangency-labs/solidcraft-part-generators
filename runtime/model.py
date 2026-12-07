@@ -49,6 +49,11 @@ def recipe_path(pkg: Path) -> Path:
 def model_path(pkg: Path) -> Path:
     return pkg / manifest(pkg)["model"]
 
+def write_recipe(path: Path, commands: list) -> None:
+    """Write a recipe one command per line, so it reads top to bottom and a change shows as the lines it touches."""
+    lines = [json.dumps(c, ensure_ascii=False, separators=(", ", ": ")) for c in commands]
+    Path(path).write_text('{"commands": [\n' + ",\n".join(lines) + "\n]}\n")
+
 def _stamp(pkg: Path) -> str:
     """What the built model depends on: the recipe and the SolidCraft build that ran it."""
     ver = subprocess.run([sc.CLI, "--version"], capture_output=True, text=True).stdout.strip()

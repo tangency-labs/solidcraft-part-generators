@@ -33,7 +33,7 @@ if a.src:
     old = json.loads(rec.read_text())["commands"] if rec.is_file() else []
     kept = [c for c in old if c["command"].startswith(CONFIG)]
     exported = [c for c in new if not c["command"].startswith(CONFIG)]
-    rec.write_text(json.dumps({"commands": exported + kept}, indent=1) + "\n")
+    model.write_recipe(rec, exported + kept)
     print(f"wrote {rec}: {len(exported)} history commands from {a.src}" +
           (f", {len(kept)} configuration commands kept from the previous recipe (SolidCraft's export leaves them out)" if kept else ""))
     if r.stderr.strip():
