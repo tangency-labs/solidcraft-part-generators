@@ -27,7 +27,7 @@ coding agents, and those two files win if they ever disagree.
 8. **UK English** in docs, messages and comments (catalogue, aluminium, licence), matching SolidCraft.
 9. **Geometry is made by SolidCraft only**, from the design's recipe (`docs/designs.md`). Never build a part in Python, never
    commit or hand-edit a `.sc` model. The checker (Python 3.11 or newer, standard library only; `tools/proof` alone uses
-   `pypdf`) reads the catalogue tables on its own and never reads the design's tables.
+   `pypdf`, `pypdfium2`, `pillow` and a headless Chromium) reads the catalogue tables on its own and never reads the design's tables.
 10. **Defect or detail.** A part that does not match the catalogue or is broken is a defect (`bug`, fixed first). A part that
     is correct but simplified, or a wish for another option, is a request (`enhancement`). Parts are simplified on purpose
     where that does not change fit or function; do not add detail the catalogue does not give.

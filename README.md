@@ -73,8 +73,8 @@ tools/provenance && tools/lint && tools/build-index
 In SolidCraft itself, a generator's design folder is what `generator.insert` takes: the app inserts the part from the code.
 
 `SC_VER` picks the SolidCraft release (0.55.0 or newer: the first with `generator.parse` and `generator.insert`); `SC_CLI`,
-`SC_APP`, `SC_RELEASES` say where the binaries are. Python 3.11 or newer, no packages (`tools/proof` alone reads PDFs with
-`pypdf`).
+`SC_APP`, `SC_RELEASES` say where the binaries are. Python 3.11 or newer, no packages (`tools/proof` alone needs `pypdf`,
+`pypdfium2` and `pillow`, plus a Chromium or Chrome for its PNG pictures, `proof.pdf` and `proof.png`).
 
 ## Add a generator
 
