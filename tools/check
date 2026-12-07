@@ -4,7 +4,7 @@ generator.insert of the generator's package and run the generator's spec check o
 checks/<solidcraft version>/<code>.txt in each generator folder, prints PASS/FAIL per code, exits 1 on any failure.
 `!CODE` lines must be refused by SolidCraft's generator.parse with a message (recorded in checks/<ver>/_invalid.txt), and the
 checker's own reading of the code must refuse them too."""
-import argparse, contextlib, io, sys
+import argparse, contextlib, io, re, shutil, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -23,6 +23,7 @@ if a.dirs:
     gens = [g for g in gens if g.dir.resolve() in want]
     if not gens:
         raise SystemExit("no generator folder matches " + ", ".join(a.dirs))
+SCRIPT_ERROR = re.compile(r"generator script:|script does not parse|\(line \d+, position \d+\)|[Ss]yntax error|exceeds maximum|[Ff]unction not found|[Vv]ariable not found")
 bad = 0
 for g in gens:
     cdir = g.dir / "checks" / a.ver
@@ -33,7 +34,12 @@ for g in gens:
         model.build(g)
     except model.ModelError as ex:
         print(f"FAIL  {g.id}: {ex}"); bad += 1; continue
-    for c in g.codes():
+    reader_runs = False         # set once SolidCraft's reader accepts a valid code: a reader that cannot run refuses everything
+    real_v = sc._binary_version(sc.CLI) if (shutil.which(sc.CLI) or Path(sc.CLI).exists()) else None
+    if real_v and real_v != a.ver:
+        print(f"FAIL  {g.id}: results would be filed under checks/{a.ver} but {sc.CLI} is SolidCraft {real_v}: set SC_VER={real_v}")
+        bad += 1; continue
+    for c in sorted(g.codes(), key=lambda c: not c.valid):     # valid codes first, so the refusals know the reader runs
         if a.code and c.code != a.code:
             continue
         if not c.valid:
@@ -42,7 +48,11 @@ for g in gens:
                 g.parse(c.code); own = None
             except ValueError as ex:
                 own = f"{type(ex).__name__}: {ex}"
-            if msg is None:
+            if msg is not None and SCRIPT_ERROR.search(msg):
+                print(f"FAIL  !{c.code}: the code reader itself failed, which is not a refusal ({msg[:160]})"); bad += 1
+            elif msg is not None and not reader_runs and not a.code:
+                print(f"FAIL  !{c.code}: refused, but no valid code was accepted, so the reader may not run at all ({msg[:120]})"); bad += 1
+            elif msg is None:
                 print(f"FAIL  !{c.code}: SolidCraft accepted it, but it is listed as invalid"); bad += 1
             elif own is None:
                 print(f"FAIL  !{c.code}: the checker's reading accepts it, but SolidCraft refused it ({msg})"); bad += 1
@@ -52,6 +62,8 @@ for g in gens:
             continue
         try:
             part = g.parse(c.code, **c.opts)
+            if model.parse(g, c.code)[0] is not None:
+                reader_runs = True
             host, _ = g.insert(c.code, a.out, c.name)
             body = model.first_body(host, a.out)
             buf = io.StringIO()
@@ -64,6 +76,10 @@ for g in gens:
             continue
         (cdir / (c.name + ".txt")).write_text(buf.getvalue())
         print(f"{'PASS' if ok else 'FAIL'}  {c.code} {' '.join(c.opts)}  {buf.getvalue().splitlines()[-1]}")
+        if not ok:      # the failing rows here too, not only in checks/<ver>/<code>.txt
+            for line in buf.getvalue().splitlines():
+                if line.lstrip().startswith("FAIL"):
+                    print("      " + line.strip())
         bad += 0 if ok else 1
     if invalid_lines and not a.code:
         (cdir / "_invalid.txt").write_text("\n".join(invalid_lines) + "\n")

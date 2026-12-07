@@ -90,7 +90,7 @@ code in `codes.txt` and checks that every `!CODE` is refused by both SolidCraft 
 ## Proof
 
 `tools/proof HFS5-2020-500 --public` compares the inserted part with the catalogue drawing on p.529. The full proof, with every
-dimension row, the spec check and our own pictures, is [PROOF.md](PROOF.md); it holds no vendor imagery. The page with MISUMI's
+dimension row, the spec check and our own pictures, is [PROOF-HFS5-2020-500.md](PROOF-HFS5-2020-500.md); it holds no vendor imagery. The page with MISUMI's
 drawing, the overlay and the zoom stays local: `tools/proof HFS5-2020-500` regenerates it as `.proof/HFS5-2020-500/proof.pdf`
 from the public catalogue. The summary below is what it found.
 
