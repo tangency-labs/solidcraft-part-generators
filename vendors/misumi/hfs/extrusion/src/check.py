@@ -13,6 +13,8 @@ from runtime.sc import slug
 from . import ext, profiles as pr
 
 ASSUMED_DENSITY = 2.71   # g/cm3: aluminium extrusion alloys (A6063, A6N01); the catalogue prints none (sources.toml row 1904)
+POLAR_MAX_L = 1000.0     # mm: SolidCraft's inertia tensor of a long bar drifts from the section's polar moment as L grows (2020 on 0.57.0:
+                         # -1.4 % at 1500 mm, -3.3 % at 4000 mm; the A L^2 / 12 term dwarfs the section's), so the row is made up to here
 
 def _dist(B, p, q):
     return {"command": "inspect.measure", "params": {"items": [{"type": "face", "body": B, "point": p}, {"type": "face", "body": B, "point": q}]}}
@@ -112,7 +114,7 @@ def check(e, sc, out):
     for lab, g_, p_ in (("smaller", got[0], pub[0]), ("larger", got[1], pub[1])):
         R.num(f"moment of inertia ({lab}) of the profile vs published", p_, g_, 0.01 * p_, tsrc,
               "computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures")
-    if not e.end_tap and not e.wrench:
+    if not e.end_tap and not e.wrench and L <= POLAR_MAX_L:
         tot = props.get("total", props) if isinstance(props, dict) else {}
         tens = tot.get("inertia_g_mm2")
         vol, mass = body["volume_mm3"], body.get("mass_g") or m["total"].get("mass_g")
