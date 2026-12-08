@@ -122,6 +122,18 @@ class BuildIndex(unittest.TestCase):
         self.gen(pattern=r"^(A)\1B-(?P<n>\d+)$", examples=("AAB-1",))
         self.assertIn("lookaround or backreference", self.run_().stdout)
 
+    def test_bad_regex_refused(self):
+        self.gen(pattern="^AB-(")
+        self.assertIn("m1: bad pattern", self.run_().stdout)
+
+    def test_bad_regex_is_reported_not_a_crash_even_beside_a_good_generator(self):
+        self.gen("g", pattern="^AB-(")
+        self.gen("h")
+        r = self.run_()
+        self.assertEqual(r.returncode, 1)
+        self.assertNotIn("Traceback", r.stderr)
+        self.assertIn("t.s.g: m1: bad pattern", self.refused(r)[0] if self.refused(r) else "")
+
     def test_param_naming_a_missing_capture_is_refused(self):
         self.gen()
         p = self.root / "vendors/t/s/g/generator.toml"
