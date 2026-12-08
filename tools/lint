@@ -7,7 +7,7 @@
   - no personal paths, development-session text or (locally) private words in any file (runtime/privacy.py), inflate-aware: PNG
     chunks and their zlib streams are scanned too.
 Exit 1 when anything is found."""
-import csv, json, re, struct, sys, tomllib, zlib
+import csv, json, re, struct, subprocess, sys, tomllib, zlib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -22,7 +22,6 @@ def bad(msg): problems.append(msg)
 def files():
     """What the repository holds: git's tracked plus untracked-not-ignored files (so a file about to be committed is linted, and a
     downloaded tool or build output that .gitignore or the CI temp dir keeps out is not). Without git: every file."""
-    import subprocess
     r = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z", "--cached", "--others", "--exclude-standard"], capture_output=True)
     if r.returncode == 0:
         for rel in sorted(set(x for x in r.stdout.decode().split("\0") if x)):

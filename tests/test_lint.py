@@ -127,6 +127,17 @@ source = ["S1", "S5"]
         _, ps = self.lint()
         self.has(ps, "no recipe x.recipe.json")
 
+    def test_a_tracked_model_is_refused_but_an_untracked_one_is_not(self):
+        write(self.root, f"{D}/parametric/d/generator.toml", 'format = "solidcraft-generator/2"\nmodel = "x.sc"\n')
+        write(self.root, f"{D}/parametric/d/x.sc", "model")
+        toolrepo.git(self.root, "init", "-q")
+        toolrepo.git(self.root, "add", f"{D}/parametric/d/x.sc")
+        _, ps = self.lint()
+        self.has(ps, "x.sc: a model is never committed")
+        toolrepo.git(self.root, "rm", "-q", "--cached", f"{D}/parametric/d/x.sc")
+        _, ps = self.lint()
+        self.assertFalse([p for p in ps if "a model is never committed" in p], ps)
+
     def test_recipe_shape(self):
         write(self.root, f"{D}/parametric/d/generator.toml", 'format = "solidcraft-generator/2"\nmodel = "x.sc"\n')
         write(self.root, f"{D}/parametric/d/x.recipe.json", '{"commands": []}')
