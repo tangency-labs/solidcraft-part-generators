@@ -1,0 +1,8 @@
+type,profiles,lengths,source,page,status,note
+HFS5,2020|2040,1000|4000,S22,"p.529 / p.530 ""Fixed Length Extrusion (1000mm)"" and ""(Effective Length 4000mm)"" tables",labelled,the 1000 mm tables list KHFS5 2020 (p.529) and KHFS5 2040 (p.530) only
+HFS5,4040,4000,S22,"p.530 ""Fixed Length Extrusion (Effective Length 4000mm)"" table",labelled,p.530's 1000 mm table lists the 2040 only: KHFS5-4040-1000 is not sold
+HFSB5,2020|2040|4040,4000,S22,p.529 / p.530 4000 mm tables,labelled,
+CAF5,2020|2040|4040,4000,S22,p.529 / p.530 4000 mm tables,labelled,
+NFS5,2020|2040|4040,4000,S22,p.529 / p.530 4000 mm tables,labelled,
+NFSB5,2020|2040|4040,4000,S22,p.529 / p.530 4000 mm tables,labelled,
+HFSY5,2020,4000,S22,p.529 4000 mm table,labelled,

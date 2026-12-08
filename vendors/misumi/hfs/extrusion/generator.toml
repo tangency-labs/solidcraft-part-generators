@@ -1,6 +1,6 @@
 id = "misumi.hfs.extrusion"
 name = "MISUMI aluminium extrusions, 5 series 2020, 2040 and 4040"
-version = "0.4.0"
+version = "0.4.2"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "HFS5-2020-120-LTP-RTP-LCH"
@@ -22,7 +22,7 @@ pattern    = '^K?(?:NFS|NFSB|HFS|HFSB|CAF|HFSY)5-(?P<profile>2020|2040|4040)-(?P
 flags      = "i"
 confidence = "exact"
 params     = { profile = "{profile}", length_mm = "{length}" }
-examples          = ["HFS5-2020-120-LTP-RTP-LCH", "KHFS5-2020-1000", "NFSB5-2020-250", "HFS5-2020-497.5-TPW-LEV-REH", "HFS5-2040-500-TPW", "KHFS5-2040-4000", "HFS5-4040-500-TPW", "KHFS5-4040-1000"]
+examples          = ["HFS5-2020-120-LTP-RTP-LCH", "KHFS5-2020-1000", "NFSB5-2020-250", "HFS5-2020-497.5-TPW-LEV-REH", "HFS5-2040-500-TPW", "KHFS5-2040-4000", "HFS5-4040-500-TPW", "KHFS5-4040-4000"]
 negative_examples = ["HFS5-2020", "HFS5-4040", "HFS6-3030-100", "MGN12H2R300Z0C"]
 
 [inputs]

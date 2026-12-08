@@ -138,6 +138,8 @@ Most parts after the first are a new row in a design that already exists. The de
   profile) is refused as not sold. Put those codes in `codes.txt` as `!CODE` lines. Which type is sold in which profile lives in
   `data/types.csv`, and three readers must agree on it: the checker (`src/`), the code reader (through `tools/tables`) and
   `codes.txt`.
+  The same goes for every option that is sold per type and profile, such as fixed lengths: read each product table row
+  by row (a 1000 mm table that lists one profile does not make the length valid for the others) and keep it in `data/`.
 - **Part text:** the description names the source page and links the maker's product page. It ends with "Not made, endorsed or
   checked by <maker>.", and it names every tier-2 feature.
 - **Checker** (`src/`): `parse(code)` reads the code into what the part must be, straight from `data/*.csv` (not from the

@@ -489,7 +489,7 @@ id = 2011
 item = "Length range and fixed lengths, HFS5-2040"
 value = "50-4000 mm in 0.5 mm steps; fixed lengths (K): 1000 mm and 4000 mm (effective length)"
 source = ["S1"]
-source_text = "S1 p.530 tables: Configurable Length 50~4000 (0.5mm increment); Fixed Length 1000; Fixed Length (Effective Length 4000mm)"
+source_text = "S1 p.530 tables: Configurable Length 50~4000 (0.5mm increment); Fixed Length (1000mm): KHFS5 2040 only; Fixed Length (Effective Length 4000mm): 2040 and 4040"
 page = "p.530 tables"
 status = "published"
 note = "the same as the 2020 (rows 16, 17)"
@@ -607,12 +607,12 @@ note = "the bores are the printed pilot bores O4.2 (row 1905); on this profile e
 [[dimension]]
 id = 3011
 item = "Length range and fixed lengths, HFS5-4040"
-value = "50-4000 mm in 0.5 mm steps; fixed lengths (K): 1000 mm and 4000 mm (effective length)"
+value = "50-4000 mm in 0.5 mm steps; fixed length (K): 4000 mm (effective length) only"
 source = ["S1"]
-source_text = "S1 p.530 tables: Configurable Length 50~4000 (0.5mm increment); Fixed Length 1000; Fixed Length (Effective Length 4000mm)"
+source_text = "S1 p.530 tables: Configurable Length 50~4000 (0.5mm increment); Fixed Length (1000mm): KHFS5 2040 only; Fixed Length (Effective Length 4000mm): 2040 and 4040"
 page = "p.530 tables"
 status = "published"
-note = "the same as the 2020 and 2040 (rows 16, 17, 2011)"
+note = "p.530's Fixed Length (1000mm) table lists KHFS5 2040 only, so the 4040 comes in the 4000 mm fixed length only (KHFS5, KHFSB5, KCAF5, KNFS5, KNFSB5); which K type is sold in which length and profile is data/fixed.csv"
 
 [[dimension]]
 id = 3012
