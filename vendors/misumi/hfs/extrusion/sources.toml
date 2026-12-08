@@ -750,6 +750,126 @@ page = "p.759"
 status = "published"
 note = "as the 2040 (row 2012): where a hole goes in a multi-slot section is not shown, so no hole is modelled and every wrench code on these profiles is refused with a message. SC changes the tolerance only (S2 p.757 / 758 list 2060 and 2080)"
 
+[[dimension]]
+id = 5001
+item = "HFS5-4060 and HFS5-4080: overall size, bores, bore pitch, core, leg, web"
+value = "4060: 40 x 60, 4-O4.2 (10 from the centre line, 20 pitch), core 8, web 1.5 between the two cavities, lip 2 over the arm; 4080: 40 x 80, 8-O4.2, core 8, leg 3.5; 4-R1 on both"
+source = ["S31"]
+source_text = "S31 p.2688 drawings HFS5-4060 and HFS5-4080: 40, 10 / 20 / 10 across the top, 60 (4060) and 80 (4080) down the right, bore positions 10 / 20 / 20 / 10 (4060) and 10 / 20 / 20 / 20 / 10 (4080), the 8, 8, 2 and 1.5 of the 4060, the 3.5 of the 4080, 4-R1, 4-O4.2 (4060) and 8-O4.2 (4080)"
+page = "p.2688 drawings HFS5-4060 and HFS5-4080"
+status = "labelled"
+note = "labelled. Each section is 40 wide with two slots on each short face (the 4060's top and bottom; the 4080's) and 3 (4060) or 4 (4080) on each long face, level with the bores. The 4060's four bores are at (+-10, +-20); the 4080's eight are at (+-10, +-30) and (+-10, +-10), the middle four open into the central cavity. The height is two slot depths 12 + the 8 core + (bore rows - 1) x the pitch 20, which gives the printed 60 and 80. The 8 x 8 core around each bore, the 1.5 web between the 4060's two cavities, the lip 2 over its arms and the 3.5 leg of the 4080 are printed on the drawings"
+
+[[dimension]]
+id = 5002
+item = "HFS5-4060 and HFS5-4080: slot dimensions and the slot-floor groove"
+value = "mouth 6, cavity 12, lip 2, depth 6 (2 + 4); groove 0.3 deep, 120 degrees included angle (a width at the floor of 2 x 0.3 x tan 60 = 1.0392)"
+source = ["S31"]
+source_text = "S31 p.2688 Slot Details (Common to All Series): 6, 12, 4, 2; Slot Bottom Details (HFS, CAF, HFSY Series): 120 degrees, 0.3"
+page = "p.2688 Slot Details and Slot Bottom Details"
+status = "published"
+note = "as rows 4002 and 4005: the same slot, and the printed groove depth and angle, are used for these two profiles. The section drawings of these two profiles draw the groove as on the 2060 and 2080 (0.3 deep, 0.6 wide, 90 degrees), 0.22 mm in half width from the printed 120 degrees, under half the drawing's line width; the printed values are used. The 2020, 2040 and 4040 are not changed by this row"
+
+[[dimension]]
+id = 5003
+item = "HFS5-4060 and HFS5-4080: where the slot cavity wall ends (d0) and the slot floor half width"
+value = "2.94 and 2.94"
+source = ["S31"]
+source_text = "S31 p.2688 drawings HFS5-4060 and HFS5-4080: the slots"
+page = "p.2688 drawings HFS5-4060 and HFS5-4080"
+status = "measured"
+note = "measured from the vertex coordinates of the two drawings (outline 40 mm at about 1.36 pt/mm): the same 2.94 as the 2060 and 2080 (row 4003) and the 2014 profiles. Not printed: the part text says so"
+
+[[dimension]]
+id = 5004
+item = "HFS5-4060 and HFS5-4080: the cavities (arm width, rounds, chamfer, keyhole openings, web between cavities of the 4080)"
+value = "4060: arm half width 2, R0.3 on the arm corners, R2 on the inner corner of each 8 x 8 core, 0.69 chamfer on each end of the web; 4080: R1 on the cavity corners, R2 on the core corners, the middle bores open over +-30 degrees about the diagonal with R0.5 where the sides meet the core faces, 1.5 web between the central and an outer cavity"
+source = ["S31"]
+source_text = "S31 p.2688 drawings HFS5-4060 (two cavities) and HFS5-4080 (an outer cavity at each end and a central cavity holding the four middle bores), vector outlines"
+page = "p.2688 drawings HFS5-4060 and HFS5-4080"
+status = "measured"
+note = "measured from the vertex coordinates of the drawings at their own scale (1.357 pt/mm), re-measured at 0.01 mm. Drawn but not dimensioned, except the printed 8 x 8 core, the 1.5 web and the lip 2 of the 4060 and the leg 3.5 of the 4080 (row 5001), which place the cavity walls, roofs and webs. Matching the drawing again is not independent evidence: the independent evidence is the printed area and moments (rows 5008, 5009). Not printed: the part text and the generator's not_guaranteed say so"
+
+[[dimension]]
+id = 5005
+item = "HFS5-4060: the web between a slot flank and the cavity flank, back-solved from the printed area"
+value = "drawn 1.500; model 1.576 (+0.076), back-solved within the drawing's uncertainty +-0.209"
+source = ["S31"]
+source_text = "S31 p.2688 drawing HFS5-4060: the 45 degree flank beside each slot and the cavity flank behind it; table row HFS5 4060: sectional area 665"
+page = "p.2688 drawing HFS5-4060 and table row 4060"
+status = "derived"
+note = "Method (ruling for a printed value the drawn dimensions cannot reach): (1) re-measure the drawn-only dimensions at higher precision; (2) back-solve ONE drawn-only dimension from the printed value, only within its measurement uncertainty u, and check the other printed values stay in band; (3) only beyond u is a row a declared conflict. Here: the line is 0.567 pt = 0.418 mm wide, so u = 0.209 mm. The drawing's outline gives a web of 1.500 and, with every other measured feature, an area of 659.9 mm2 (the drawing's own filled outline, measured separately, gives 660.3 to 660.6), -0.77 % of the printed 665 (outside the 0.3 % band). Back-solving the web alone to the printed 665 needs 1.576, +0.076 mm, inside u. Every other drawn-only feature alone needs more than u or is impossible (row 5007). The moments then are 126253 against 126300 (-0.04 %) and 271526 against 270000 (+0.57 %, inside the 1 % band; 1026 beyond the printed rounding of +-500). The same dimension is drawn 1.500 on both profiles but back-solves to +0.076 here and -0.047 on the 4080 (row 5006): the model follows each page figure within the drawing's uncertainty. No conflict declared"
+
+[[dimension]]
+id = 5006
+item = "HFS5-4080: the web between a slot flank and the cavity flank, back-solved from the printed area"
+value = "drawn 1.500; model 1.453 (-0.047), back-solved within the drawing's uncertainty +-0.209"
+source = ["S31"]
+source_text = "S31 p.2688 drawing HFS5-4080: the 45 degree flank beside each slot and the cavity flank behind it; table row HFS5 4080: sectional area 994"
+page = "p.2688 drawing HFS5-4080 and table row 4080"
+status = "derived"
+note = "Method as row 5005, u = 0.209 mm. The drawing's outline gives a web of 1.500 and an area of 997.8 mm2 (the drawing's filled outline gives 998.6), +0.38 % of the printed 994 (outside the 0.3 % band). Back-solving the web alone to 994 needs 1.453, -0.047 mm, inside u. The web between the central and an outer cavity (drawn 1.5) would also fit inside u (-0.066), but gives worse moments (634086 / 183475 against 633000 / 182900); the other drawn-only features need more than u or are impossible (row 5007). Moments then: 633122 against 633000 (+0.02 %) and 183119 against 182900 (+0.12 %, 169 beyond the printed rounding of +-50, inside the 1 % band). No conflict declared"
+
+[[dimension]]
+id = 5007
+item = "HFS5-4060 and HFS5-4080: sweep of each drawn-only feature against the printed area"
+value = "alone, to reach the printed area: 4060: arm half width 2 to 1.597, core round R2 to R0.5, chamfer 0.69 to 2.55, arm round impossible; 4080: core round R2 to R3.1, cavity round R1 to a negative radius, opening 30 to 35.2 degrees, notch round impossible"
+source = ["S31"]
+source_text = "S31 p.2688 drawings HFS5-4060 and HFS5-4080 and the printed sectional areas 665 and 994"
+page = "p.2688 drawings and table rows 4060, 4080"
+status = "derived"
+note = "each drawn-only dimension moved alone from its measured value until the exact area (Green's theorem over the loops of lines and arcs) equals the printed one, with the web between a slot flank and the cavity flank at its drawn 1.5: 4060 area at the drawn values 659.87; arm half width needs -0.403 (beyond u 0.209), R2 core round needs -1.495, chamfer +1.860, arm round impossible, slot floor half width (the same slot on every profile of this generator, measured to 0.01 on each drawing, rows 4003 and 5003): -0.19 on the 4060 would also be inside u, +0.22 on the 4080 is just beyond it; it is not used, because the slot is common to all the profiles and a per-profile slot would contradict those measurements (and move the 2060 and 2080); 4080 area at the drawn values 997.79: core round +1.104, cavity round -1.297 (impossible), opening +5.2 degrees, notch round impossible, web between the cavities -0.066 (inside u, worse moments, row 5006). The web between a slot flank and the cavity flank is the one that fits inside u on both and keeps the moments best, which is why it carries the back-solve"
+
+[[dimension]]
+id = 5008
+item = "HFS5-4060 table values: mass per metre, sectional area, moments of inertia"
+value = "1.8 kg/m; 665 mm2; lx = 12.63 x 10^4, ly = 27.0 x 10^4 mm4"
+source = ["S31"]
+source_text = "S31 p.2688 table Configurable Length Extrusions, row HFS5 4060: Mass kg/m 1.8, Sectional Area 665, lx 12.63 x 10^4, ly 27.0 x 10^4"
+page = "p.2688 table row 4060; repeated in the Fixed Length table"
+status = "published"
+note = "published; area and moments to 3 figures (the area 665 stands for 664.5 to 665.5). Ours: area 665.00 (back-solved, row 5005), smaller moment 126253 (-0.04 %, inside the printed rounding 126250 to 126350) and larger 271526 (+0.57 %, 1026 beyond the printed rounding 269500 to 270500, inside the 1 % band). Not a declared conflict: every row is inside its band. The printed lx and ly are compared as the smaller and the larger. Tolerances as row 5010"
+
+[[dimension]]
+id = 5009
+item = "HFS5-4080 table values: mass per metre, sectional area, moments of inertia"
+value = "2.69 kg/m; 994 mm2; lx = 18.29 x 10^4, ly = 63.3 x 10^4 mm4"
+source = ["S31"]
+source_text = "S31 p.2688 table Configurable Length Extrusions, row HFS5 4080: Mass kg/m 2.69, Sectional Area 994, lx 18.29 x 10^4, ly 63.3 x 10^4"
+page = "p.2688 table row 4080; repeated in the Fixed Length table"
+status = "published"
+note = "published; area and moments to 3 figures. Ours: area 994.00 (back-solved, row 5006), smaller moment 183119 (+0.12 %, 169 beyond the printed rounding 182850 to 182950, inside the 1 % band) and larger 633122 (+0.02 %, inside 632500 to 633500). Not a declared conflict: every row is inside its band. Tolerances as row 5010"
+
+[[dimension]]
+id = 5010
+item = "Tolerance of the section-property check and the density of the four profiles on p.2688"
+value = "area: 0.3 % of the printed value, never below 0.5 mm2; Ix, Iy: 1 %; mass: half a unit of the last printed digit; density 2.71 g/cm3 for A6N01SS-T5 or 6005A-T5"
+source = ["S31"]
+source_text = "S31 p.2688 type table: material A6N01SS-T5 or 6005A-T5 Aluminum Alloy"
+page = "p.2688 type table and product tables"
+status = "derived"
+note = "as row 4008, with the four profiles of this material now in the back-solve (data/materials.csv): 2060 (1.26 / 464), 2080 (1.64 / 605), 4060 (1.8 / 665) and 4080 (2.69 / 994), each plus or minus half a unit of its last digit, intersected: 2.704 to 2.711 g/cm3, midpoint 2.71. Never the value that makes a row pass. The mass rows compare area x density with the printed mass: a check of our area against the printed area, not independent evidence"
+
+[[dimension]]
+id = 5011
+item = "Types, material and fixed lengths in the 4060 and 4080 profiles"
+value = "HFS5 and KHFS5 (A6N01SS-T5 or 6005A-T5, clear anodize); KHFS5 fixed length 4000 mm only; no NFS5, HFSB5, CAF5 or HFSY5"
+source = ["S31"]
+source_text = "S31 p.2688 type table and tables: the Configurable Length table lists HFS5 2060, 2080, 4060, 4080, 2525, 2550; the Fixed Length table (Effective Length 4,000 mm) lists KHFS5 including 4060 and 4080"
+page = "p.2688 type table and product tables"
+status = "published"
+note = "as rows 4009 and 4011: HFSB5, NFS5, CAF5 and HFSY5 in these profiles are refused as not sold; KHFS5-4060-4000 and KHFS5-4080-4000 are valid; KHFS5-4060-1000, KHFS5-4080-1000 and every other fixed length are refused (data/fixed.csv, data/types.csv)"
+
+[[dimension]]
+id = 5012
+item = "End tapping, wrench holes and cut alterations on the 4060 and 4080"
+value = "M5, depth 15, 4 holes per end, LTP / RTP / TPW; wrench holes valid, refused as not modelled; SC accepted; heli-coil refused as not modelled"
+source = ["S2"]
+source_text = "S2 p.757 table, rows HFS5 / NFS5 / CAF5 / HFSY5 4060 and 4080 (P.531): M5 Depth 15, number of tapped holes per end 4 (one merged cell, confirmed on the page image because the text layer of that table is garbled)"
+page = "p.757 table, rows 4060 and 4080 (P.531), column Number of Tapped Holes"
+status = "published"
+note = "as rows 4010 and 4012. The 2019 alteration pages that p.2688 names (P.2862 and following) are not published as PDFs on MISUMI's catalogue server (HTTP 404 on 2026-12-07), so the 2014 table is the tapping source and nothing in 2019 confirms it. The 4080 has eight bores; the table's 4 tapped holes per end are modelled in the four outer bores, which bore (+-10, +-30): the table does not say which four. Wrench holes: where they go in a multi-slot section is not shown (as row 2012)"
+
 [[note]]
 text = "\"Labelled\" = printed as a number on the drawing. \"Measured\" = read from the vertex coordinates of the"
 
@@ -760,4 +880,4 @@ text = "vector outline of that same drawing (public page, no CAD file), accuracy
 text = "nearest 0.1 mm that is consistent with the labelled dimensions."
 
 [[note]]
-text = "Source count for the MISUMI generator: 70 dimension rows (6 documents counting S4 below)."
+text = "Source count for the MISUMI generator: 82 dimension rows (6 documents counting S4 below)."

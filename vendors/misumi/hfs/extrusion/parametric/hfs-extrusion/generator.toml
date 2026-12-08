@@ -1,6 +1,6 @@
 format = "solidcraft-generator/2"
 id = "hfs-extrusion"
-name = "MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060 and 2080"
+name = "MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080"
 license = "CC0-1.0"
 model = "hfs-extrusion.sc"
 
@@ -47,3 +47,15 @@ source = "MISUMI FA catalogue S31 (sources.toml), 2019 (US) p.2688"
 page = "p.2688"
 status = "verified"
 note = "the shoulders and rounds of the central cavities, the cavity wall, the slot flank and the slot floor half width are read from the drawing, not printed; the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
+
+[rows."4060"]
+source = "MISUMI FA catalogue S31 (sources.toml), 2019 (US) p.2688"
+page = "p.2688"
+status = "verified"
+note = "the cavities (arm width, rounds, chamfer), the cavity wall, the slot flank and the slot floor half width are read from the drawing, not printed; the web between a slot flank and the cavity flank is back-solved from the printed area within the drawing's uncertainty; the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
+
+[rows."4080"]
+source = "MISUMI FA catalogue S31 (sources.toml), 2019 (US) p.2688"
+page = "p.2688"
+status = "verified"
+note = "the cavities (rounds, the opening of the middle bores, the web between them), the cavity wall, the slot flank and the slot floor half width are read from the drawing, not printed; the web between a slot flank and the cavity flank is back-solved from the printed area within the drawing's uncertainty; the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"

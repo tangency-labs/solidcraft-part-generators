@@ -5,7 +5,7 @@ import base64, html, math
 from pathlib import Path
 from . import drawing as dr, section as sec, render
 
-from .status import CONFLICT, indep_status, spec_label   # pure helpers (no PDF libraries), shared with public.py and the tests
+from .status import CONFLICT, indep_status, spec_label, beyond_rounding, verdict_beyond   # pure helpers (no PDF libraries), shared with public.py and the tests
 
 def _b64(p: Path) -> str:
     return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode()
@@ -90,13 +90,15 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
                      f'<td>{_fmt(r.get("drawing"), 3)}</td><td>{_fmt(r.get("ours"))}</td><td>{_fmt(r.get("measured"))}</td>'
                      f'<td>{"" if d is None else f"{d:+.3f}"}</td><td>{_fmt(r.get("tol"), 3)}</td>'
                      f'<td>{"" if ok is None else ("match" if ok else "OUTSIDE")}</td><td>{html.escape(r.get("note", ""))}</td></tr>')
-    ind_html = ""; conflicts = []
+    ind_html = ""; conflicts = []; wide = []
     for r in indep:
         pct, st = indep_status(r)
+        if st == "match" and beyond_rounding(r):
+            wide.append((r["item"], pct, r["rounding"])); st = f"match, beyond the printed rounding ±{r['rounding']:g}"
         if st in ("OUTSIDE", "STALE CONFLICT"): bad.append(r["item"])
         if st == CONFLICT: conflicts.append(r["item"])
         how = r.get("how", "") + (f" SOURCE CONFLICT: {r['conflict']}" if r.get("conflict") else "")
-        ind_html += (f'<tr class="{"" if st == "match" else "warn"}"><td>{html.escape(r["item"])}</td><td>{r["published"]:g}</td><td>{_fmt(r["ours"], 3)}</td>'
+        ind_html += (f'<tr class="{"" if st.startswith("match") else "warn"}"><td>{html.escape(r["item"])}</td><td>{r["published"]:g}</td><td>{_fmt(r["ours"], 3)}</td>'
                      f'<td>{pct:+.2f} %</td><td>&plusmn;{r["tol_pct"]:g} %</td><td>{st}</td><td>{html.escape(how)}</td></tr>')
     spec = b["spec_rows"]; sfail = [r for r in spec if not r[0]]; sconf = [r for r in spec if r[0] == CONFLICT]
     spec_html = "".join(f'<tr class="{"" if r[0] is True else "warn"}"><td>{spec_label(r[0])}</td>' + "".join(f"<td>{html.escape(str(c))}</td>" for c in r[1:6]) + "</tr>" for r in spec)
@@ -114,6 +116,8 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
         verdict = verdict.replace("Everything checked", "Everything else checked", 1)
         verdict += (" Declared source conflicts (the source's own printed values contradict each other; shown, not counted as matching): "
                     + "; ".join(html.escape(str(x)) for x in conflicts + [r[1] for r in sconf]) + ".")
+    if wide and not bad and not sfail:
+        verdict = verdict.replace("matches within its stated tolerance.", "is within its stated tolerance.", 1) + html.escape(verdict_beyond(wide))
     shots_html = "".join(f'<img class="shot" src="{_b64(out / s)}">' for s in shots)
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proof: {html.escape(b["code"])}</title><style>

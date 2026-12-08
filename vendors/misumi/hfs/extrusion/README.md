@@ -1,16 +1,16 @@
-# misumi.hfs.extrusion: MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060 and 2080
+# misumi.hfs.extrusion: MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080
 
 Type the ordering code, get the part: `HFS5-2020-497.5-TPW-LEV-REH` inserts a 497.5 mm MISUMI 5 series 2020 extrusion, tapped
 at both ends, with three vertical wrench access holes at the left end and three horizontal ones at the right, as a native,
 parametric SolidCraft design. `HFS5-2040-1000-LTP-RTP` inserts the two-slot 2040 profile, tapped at both ends (two M5 holes per
 end), `HFS5-4040-500-TPW` the 40 x 40 profile with two slots on each side and four bores (four M5 holes per end), and
-`HFS5-2060-500` / `HFS5-2080-500` the 20 x 60 and 20 x 80 profiles (three and four slots on each long face, three and four bores).
+`HFS5-2060-500` / `HFS5-2080-500` the 20 x 60 and 20 x 80 profiles (three and four slots on each long face, three and four bores), and `HFS5-4060-500` / `HFS5-4080-500` the 40 x 60 and 40 x 80 profiles (two cavities and four bores; three cavities and eight bores).
 Every number comes from the MISUMI FA catalogue (2014, pages 2-529 and 2-530 and the alteration pages 2-755 to 2-760; for the
-2060 and 2080, the 2019 US edition, page 2688) and is cited in `sources.toml`.
+2060, 2080, 4060 and 4080, the 2019 US edition, page 2688) and is cited in `sources.toml`.
 
-This generator models the **2020, 2040, 4040, 2060 and 2080 profiles**. The 6 series is refused as not modelled. On the 2040, 4040,
-2060 and 2080, wrench access holes are valid alterations that are refused as not modelled (the catalogue shows where they go on a one-slot section
-only), and `HFSY5` is refused because p.530 does not list it. The 2060 and 2080 are sold as `HFS5` and `KHFS5` only (page 2688
+This generator models the **2020, 2040, 4040, 2060, 2080, 4060 and 4080 profiles**. The 6 series is refused as not modelled. On the 2040, 4040,
+2060, 2080, 4060 and 4080, wrench access holes are valid alterations that are refused as not modelled (the catalogue shows where they go on a one-slot section
+only), and `HFSY5` is refused because p.530 does not list it. The 2060, 2080, 4060 and 4080 are sold as `HFS5` and `KHFS5` only (page 2688
 lists no other type for them: `HFSB5`, `NFS5` and `CAF5` are refused as not sold). **The 4040 carries a declared source conflict:** MISUMI's printed area (472 mm²) cannot be reached
 with its printed dimensions and printed moments at once. The part follows the dimensions and moments. The area and mass rows show as
 `CONFLICT`, are never counted as passes, and fail if the conflict ever stops being real (`data/conflicts.csv`, the 4040 proof).
@@ -27,15 +27,15 @@ The generator has four pieces. Read them in this order.
 ## 1. The ordering code and its reader
 
 ```
-[K]<type>5-<2020|2040|4040|2060|2080>[-<length>][-<alteration>]...
+[K]<type>5-<2020|2040|4040|2060|2080|4060|4080>[-<length>][-<alteration>]...
 ```
 
 | Field | Allowed values | Source |
 |---|---|---|
 | `K` prefix | fixed length: 1000 or 4000 mm, no alterations | S1 p.529 |
-| type | `NFS5` `NFSB5` `HFS5` `HFSB5` `CAF5` `HFSY5` (2020 only: p.530 lists no `HFSY5`; 2060 and 2080: `HFS5` only, p.2688): material and finish only, the section is the same. Other 5 series types of the catalogue (`NFSF5`, `HFST5`, `HFSR5` ...) are different sections and are refused as not modelled | S1 p.529 |
+| type | `NFS5` `NFSB5` `HFS5` `HFSB5` `CAF5` `HFSY5` (2020 only: p.530 lists no `HFSY5`; 2060, 2080, 4060 and 4080: `HFS5` only, p.2688): material and finish only, the section is the same. Other 5 series types of the catalogue (`NFSF5`, `HFST5`, `HFSR5` ...) are different sections and are refused as not modelled | S1 p.529 |
 | length | 50 to 4000 mm in 0.5 mm steps; tolerance ±0.5, or ±0.2 with `SC` (L ≤ 1500) | S1 p.529, S5 |
-| `LTP` / `RTP` / `TPW` | end tapping, left / right / both ends: M5, depth 15, in each bore (one on the 2020, two on the 2040, four on the 4040, three on the 2060, four on the 2080) | S2 p.757 |
+| `LTP` / `RTP` / `TPW` | end tapping, left / right / both ends: M5, depth 15, in each bore (one on the 2020, two on the 2040, four on the 4040, three on the 2060, four on the 2080, four on the 4060, four on the 4080) | S2 p.757 |
 | `<L\|R><C\|W\|E><H\|V>` | wrench access holes at the left or right end: one, two or three holes, horizontal or vertical. First hole 10 mm from the end, then 20, then 20; diameter 7.35 | S3 p.759 |
 | `FL` / `FR` | moves that end's wrench holes 3 mm toward the end (the table lists the 6 and 8 series only, so this is unverified on the 5 series and says so) | S3 p.760 |
 | `SC` | high precision cut: tolerance only, no geometry | S5, S2 |
@@ -84,6 +84,14 @@ are measured from the drawing. `tables/` is written from `data/` by `tools/table
    `Tap<L|R>2060_<1-3>` and `Tap<L|R>2080_<1-4>`, one per bore and end. The two rows set `groove_w` to 1.0392 (the printed 0.3 deep
    at 120 degrees) where the older rows keep the 0.6 measured from the 2014 drawings.
 
+3e. **Profile4060 / Extrusion4060 and Profile4080 / Extrusion4080.** The 40 x 60 and 40 x 80 profiles from the same page. The 4060 has
+   two closed cavities (one each side of the printed 1.5 web, its ends chamfered) around four bore cores; the 4080 has an outer cavity at
+   each end and a central cavity holding the four middle bores, which open into it. Each cavity wall sits a web `fweb` from the slot flank
+   it follows; the other cavity values are the new parameters `mweb`, `core_r`, `cav_r`, `cham` and `leg`, and the derived `c60_*`, `c80_*`
+   and `kh_*` lengths place the 45 degree flanks and the keyhole openings. Taps `Tap<L|R>4060_<1-4>` and `Tap<L|R>4080_<1-4>`.
+   `fweb` is drawn 1.500 on both pages but is back-solved from each page's printed sectional area, within the drawing's uncertainty
+   (rows 5005 to 5007), so each row sets its own value.
+
 Another profile is another sketch, another extrusion and another row in this same design. A profile with a different topology
 would get a second design folder beside this one, with its own recipe and reader (`docs/designs.md`).
 
@@ -109,7 +117,13 @@ Not guaranteed (also listed in `generator.toml`):
   drawings, which print no angle (row 4005). End tapping (3 holes on the 2060, 4 on the 2080) comes from the 2014 tapping table
   (S2 p.757): the 2019 alteration pages (P.2862 on) are not published as PDFs (row 4010). The 2019 fixed-length table prints 4000 only;
   the generator also accepts 1000 for every profile (row 4011).
-- 2040, 4040, 2060 and 2080: wrench access holes (refused as not modelled).
+- 4060 and 4080 (S31 p.2688): the cavities are drawn, not dimensioned, apart from the printed 8 x 8 core, the 4060's 1.5 web and lip 2, and
+  the 4080's leg 3.5: the arm width, rounds, chamfer and keyhole openings are measured (row 5004). The web between a slot flank and the
+  cavity flank is drawn 1.500 but is back-solved from each page's printed area within the drawing's uncertainty (+-0.209 mm): 1.576 on the
+  4060, 1.453 on the 4080 (rows 5005 to 5007). The area therefore matches by construction; the moments are the independent evidence (4060
+  larger +0.57 %, 4080 smaller +0.12 %, both inside the 1 % band and beyond the printed rounding). End tapping (4 holes per end; the
+  table does not say which four of the 4080's eight bores) comes from the 2014 table (row 5012).
+- 2040, 4040, 2060, 2080, 4060 and 4080: wrench access holes (refused as not modelled).
 - Wrench access hole depth (modelled through the whole section).
 - The M5 end thread is cosmetic; its designation and depth are printed (row 1905).
 - `FL` / `FR` on the 5 series (the catalogue table lists the 6 and 8 series only).
@@ -155,7 +169,7 @@ the section is 182.83 (inside); with the four grooves (0.36 mm² in all) it is 1
 not include the groove, or the groove is smaller than drawn; it stays modelled from the drawing and marked, and the area is
 within the 0.3 % band. The catalogue prints no section modulus and no density. Density is set per stated material (`data/materials.csv`,
 `src/profiles.py density`): a printed value first; else one back-solved from that material's own printed mass and printed area
-(A6N01SS-T5 and A6063SS-T5: 2.72 g/cm³ from the 2020 and 2040 rows; the 4040 is left out, see its conflict; A6N01SS-T5 or 6005A-T5, the 2060 and 2080 of the 2019 page: 2.71 g/cm³ from their own two rows, range 2.704 to 2.719, never pooled with the 2014 rows); else, when the printed
+(A6N01SS-T5 and A6063SS-T5: 2.72 g/cm³ from the 2020 and 2040 rows; the 4040 is left out, see its conflict; A6N01SS-T5 or 6005A-T5, the 2060, 2080, 4060 and 4080 of the 2019 page: 2.71 g/cm³ from their own four rows, range 2.704 to 2.711, never pooled with the 2014 rows); else, when the printed
 figures are too coarse (A6063S-T5: the 2020's one-decimal mass allows 2.46 to 3.01), the alloy's published nominal value (2.70 g/cm³,
 Hydro's EN AW-6063 data sheet, S30). Never another alloy's value. The mass row is therefore a check of our area against the printed
 area, not independent evidence. `tools/check` passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
