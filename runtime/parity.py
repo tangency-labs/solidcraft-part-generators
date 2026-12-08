@@ -40,11 +40,13 @@ def _parse_batch(pkg, codes):
         for c, rep in zip(codes, out):
             if rep is None or (isinstance(rep, dict) and rep.get("ok") is False):
                 res[c] = (None, str((rep or {}).get("message") or rep))
-            else:
+            elif isinstance(rep, dict):
                 res[c] = (rep, None)
+            else:
+                res[c] = (None, "reader execution failed: malformed reply")
         return res
     if len(codes) == 1:
-        return {codes[0]: (None, str(err or "no reply"))}
+        return {codes[0]: (None, "reader execution failed: " + str(err or "no reply"))}
     mid = len(codes) // 2
     return {**_parse_batch(pkg, codes[:mid]), **_parse_batch(pkg, codes[mid:])}
 
@@ -74,7 +76,7 @@ def _norm(v):
     if isinstance(v, (list, tuple)):
         return [_norm(x) for x in v]
     if isinstance(v, bool):
-        return "1" if v else "0"
+        return 1.0 if v else 0.0
     s = str(v).strip()
     if s.endswith(" mm"):
         s = s[:-3]
@@ -89,9 +91,13 @@ def _pick(rep, *names):
             return rep[n]
     return None
 
-def compare(res: Result, expected):
+def compare(res: Result, expected=None):
     """Fill res.verdict / res.detail from the two readings."""
-    if res.rhai_msg is not None and SCRIPT_ERROR.search(res.rhai_msg):
+    res.detail = []
+    if res.py_msg and res.py_msg.startswith("CRASH "):
+        res.verdict = "reader-failed"; res.detail = [res.py_msg[:300]]; return
+    if res.rhai_msg is not None and (SCRIPT_ERROR.search(res.rhai_msg) or
+            res.rhai_msg.startswith(("reader execution failed:", "accepted by several designs:"))):
         res.verdict = "reader-failed"; res.detail = [res.rhai_msg[:300]]; return
     if res.rhai is not None and res.py is None:
         res.verdict = "rhai-accepts-python-refuses"; res.detail = [f"python: {res.py_msg}"]; return
@@ -99,18 +105,19 @@ def compare(res: Result, expected):
         res.verdict = "python-accepts-rhai-refuses"; res.detail = [f"rhai: {res.rhai_msg}"]; return
     if res.rhai is None:
         # a code that fits none of the design's templates is refused by SolidCraft before the script runs: not the script's text
-        template = res.rhai_msg.startswith("`") and model.NO_MATCH in res.rhai_msg.split(":")[0]
+        template = (res.rhai_msg or "").startswith("`") and model.NO_MATCH in res.rhai_msg.split(":")[0]
         res.verdict = "both-refuse" if template or _norm(res.rhai_msg) == _norm(res.py_msg) else "both-refuse-text-differs"
         if res.verdict != "both-refuse":
             res.detail = [f"rhai:   {res.rhai_msg}", f"python: {res.py_msg}"]
         return
     diffs = []
     rc = _pick(res.rhai, "configuration", "row", "config")
-    if rc is not None and _norm(rc) != _norm(res.py["configuration"]):
+    if rc is None or _norm(rc) != _norm(res.py["configuration"]):
         diffs.append(f"configuration: rhai {rc!r}, python {res.py['configuration']!r}")
     for part, label in (("parameters", ("parameters", "params")), ("properties", ("properties",))):
         theirs = _pick(res.rhai, *label)
         if not isinstance(theirs, dict):
+            diffs.append(f"{part}: rhai has no mapping")
             continue
         for k, want in res.py[part].items():
             if k not in theirs:
@@ -129,6 +136,8 @@ def run(gen, n=8, only=None) -> list[Result]:
     items = mk.codes(gen, n)
     if only:
         items = [(c, k) for c, k in items if only in k]
+    if not items:
+        raise ValueError("no codes selected for parity")
     rh = rhai_side(gen, [c for c, _ in items])
     results = []
     for code, kind in items:
@@ -153,7 +162,7 @@ def report(gen, results, ver) -> str:
     cnt = Counter(r.verdict for r in results)
     kinds = Counter(r.kind.split(":")[0] for r in results)
     L = [f"# Reader parity: {gen.id} (SolidCraft {ver})", "",
-         f"{len(results)} codes ({kinds['valid']} valid by construction, {kinds['invalid']} targeted invalid). "
+         f"{len(results)} codes ({kinds['valid']} valid by construction, {kinds['invalid']} targeted invalid, {kinds['candidate']} boundary/alteration probes). "
          f"The Rhai reader is SolidCraft's generator.parse; the other is the checker's `parse` entry.", "",
          "| Result | Codes |", "|---|---|"]
     for v in ("agree", "both-refuse", *BAD, "both-refuse-text-differs"):

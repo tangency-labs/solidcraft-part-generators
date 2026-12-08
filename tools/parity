@@ -15,6 +15,8 @@ ap.add_argument("--n", type=int, default=8, help="random lengths per profile and
 ap.add_argument("--out", default=str(ROOT / "out" / "parity"), help="folder for parity.md and parity.json")
 ap.add_argument("--only", help="only codes whose kind contains this text, e.g. 'invalid'")
 a = ap.parse_args()
+if a.n < 0:
+    ap.error("--n must be non-negative")
 want = Path(a.dir).resolve()
 gens = [g for g in registry.generators() if g.dir.resolve() == want]
 if not gens:
@@ -22,7 +24,10 @@ if not gens:
 g = gens[0]
 if not (shutil.which(sc.CLI) or Path(sc.CLI).exists()):
     raise SystemExit(f"{sc.CLI} not found: set SC_CLI to solidcraft-cli (0.55.0 or newer)")
-results = parity.run(g, a.n, a.only)
+try:
+    results = parity.run(g, a.n, a.only)
+except ValueError as ex:
+    ap.error(str(ex))
 text = parity.report(g, results, sc.VER)
 out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
 (out / "parity.md").write_text(text)

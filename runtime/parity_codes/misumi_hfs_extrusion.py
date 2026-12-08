@@ -1,8 +1,8 @@
 """Codes for tools/parity on misumi.hfs.extrusion, made from its data/*.csv: every type x profile x a spread of lengths x each
-alteration (valid by construction), then targeted invalid ones."""
+alteration (including boundary probes), then targeted invalid ones."""
 from __future__ import annotations
 import random
-from runtime.table import read_csv, num
+from runtime.table import read_csv
 
 TAP = ["LTP", "RTP", "TPW"]
 HELI = ["LHP", "RHP", "HPW"]
@@ -16,9 +16,11 @@ def _sold(types, profile):
 def _fmt(x):
     return f"{x:g}" if x == int(x) else repr(x)
 
-def codes(gen, n):
+def codes(gen, n, seed=20261208):
+    if n < 0:
+        raise ValueError("n must be non-negative")
     d = gen.dir / "data"
-    rng = random.Random(20261208)
+    rng = random.Random(seed)
     types = read_csv(d / "types.csv")
     profiles = read_csv(d / "profiles.csv")
     fixed = read_csv(d / "fixed.csv")
@@ -36,34 +38,32 @@ def codes(gen, n):
 
     for p in profiles:
         prof = p["key"]
-        series = p["series"]
         sold = _sold(types, prof)
-        wrench_ok = bool(num(p["wrench_modelled"]))
         tapd = float(p["tap_depth"])
         spread = [lmin, lmin + step, 2 * tapd, 2 * tapd + step, 120.0, 500.0, 1500.0, 1500.5, lmax - step, lmax]
         spread += [length() for _ in range(n)]
         for t in sold:
             for L in spread:
-                add(f"{t}-{prof}-{_fmt(L)}", "valid")
+                add(f"{t}-{prof}-{_fmt(L)}", "valid" if lmin <= L <= lmax else "invalid: length out of range")
             for L in (2 * tapd - step, 30.0):
-                add(f"{t}-{prof}-{_fmt(L)}-TPW", "valid")
+                add(f"{t}-{prof}-{_fmt(L)}-TPW", "candidate")
         t0 = sold[0]
         every = TAP + HELI + WRENCH + OTHER_ALT
         for a in every:           # each alteration alone, on a short, a middle and a long part
             for L in (60.0, 250.0, 500.0, 1000.0, 1600.0, 4000.0):
-                add(f"{t0}-{prof}-{_fmt(L)}-{a}", "valid")
+                add(f"{t0}-{prof}-{_fmt(L)}-{a}", "candidate")
         for a in every:           # each alteration after the others that make it legal
             for b in TAP + ["LCH", "RCH", "LWV", "REH"]:
-                add(f"{t0}-{prof}-800-{b}-{a}", "valid")
+                add(f"{t0}-{prof}-800-{b}-{a}", "candidate")
         for _ in range(4 * n):    # random combinations, every type
             alts = rng.sample(every, rng.randint(1, 5))
             t = rng.choice(sold)
             L = rng.choice([60.0, 120.0, 250.0, 300.0, 500.0, 1000.0, 1500.0, 2000.0, length()])
-            add(f"{t}-{prof}-{_fmt(L)}-" + "-".join(alts), "valid")
+            add(f"{t}-{prof}-{_fmt(L)}-" + "-".join(alts), "candidate")
         for t in sold:            # wrench holes against a length that just fits, and one that does not, with and without FL / FR
             for L in (60.0, 80.0, 100.0, 110.0, 120.0, 130.0, 140.0):
                 for combo in ("LEH", "REV-FR", "LEH-REH-FL-FR", "LWH-RWV"):
-                    add(f"{t}-{prof}-{_fmt(L)}-{combo}", "valid")
+                    add(f"{t}-{prof}-{_fmt(L)}-{combo}", "candidate")
         # targeted invalid codes
         notsold = [t for t in alltypes if t not in sold]
         for t in notsold:

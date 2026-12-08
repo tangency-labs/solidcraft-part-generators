@@ -83,7 +83,7 @@ tools/parity vendors/<vendor>/<series>/<generator> [--n N] [--out DIR] [--only i
 ```
 
 Per generator, `runtime/parity_codes/<id, with _ for . and ->.py` makes the codes from the generator's own `data/*.csv` (every type
-x profile x a spread of lengths x each alteration, valid by construction, then targeted invalid ones: a type not sold in the
+x profile x a spread of lengths, plus alteration/boundary probes that may be refused, then targeted invalid ones: a type not sold in the
 profile, a length out of range or off the step, a fixed length not sold, an unknown or doubled alteration) and says how to put the
 checker's reading in the shape of SolidCraft's `generator.parse` reply. It writes `parity.md` and `parity.json` and exits 1 on any
 code where:
