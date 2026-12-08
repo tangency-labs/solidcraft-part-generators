@@ -73,7 +73,7 @@ Each pull request carries:
 
 - a table with one row per dimension: the source value, the model's measured value, the difference, and the source link and page
   (`tools/proof <code>` writes it, with independent checks against published values and the distance to the catalogue drawing's
-  outline; the summary goes in the pull request, the page itself, which shows the vendor's drawing, stays on your computer);
+  outline; `tools/proof <code> --public` also writes the drawing-free `PROOF-<CODE>.md` and `shots/proof-<code>-*.png` into the generator folder: commit those, and put their summary in the pull request; the page itself, which shows the vendor's drawing, stays on your computer);
 - where the maker publishes a STEP model and its licence allows comparison: the output of a script that compares the envelope, the mounting holes and the shaft automatically.
 
 Maker STEP files are only compared against. Never commit them, and never copy their geometry into the generator.
@@ -100,7 +100,7 @@ How the repository is organised (commit subjects, versions and tags, CI scope, o
    `tools/tables <dir>` writes from `data/`. `tools/check <dir>` passes on the
    current SolidCraft release: every code inserted through SolidCraft passes the spec check and every `!CODE` is refused;
    commit the new `checks/<version>/` files.
-3. `tools/preview <dir>` (rendered, never a vendor image) and `tools/provenance <dir>`; commit `preview.png` and `PROVENANCE.md`.
+3. `tools/preview <dir>` (rendered, never a vendor image) and `tools/provenance <dir>`; commit `preview.png` and `PROVENANCE.md`, and the `PROOF-<CODE>.md` that `tools/proof <code> --public` writes.
 4. `tools/lint` and `tools/build-index --check` pass; commit `index/catalog.json` only if CI is not yet generating it.
 5. The PR text says what was checked and what was not (the "Not guaranteed" list). Reviewers: re-read each dimension against the cited page and sign off in
    the PR; that sign-off is what raises a generator from Checked to Reviewed (`review.toml`). The PR text holds the proof

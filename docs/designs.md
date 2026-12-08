@@ -6,7 +6,8 @@ person or an AI agent adding one part, is `skills/prove-a-part/SKILL.md`.
 ```
 vendors/<vendor>/<series>/<generator>/
   generator.toml            what the generator is: id, version, the codes it declares, the guarantee, the checker's entry points
-  data/*.csv  sources.toml  every catalogue number, with its source and page
+  data/*.csv  sources.toml  every catalogue number, with its source and page; data/conflicts.csv declares a printed value
+                            that contradicts the source's own others, data/materials.csv a density per stated material
   codes.txt                 the codes tools/check inserts (and the `!CODE`s it must see refused)
   parametric/<design>/      one folder per design: exactly what SolidCraft's generator.insert takes
     generator.toml          format solidcraft-generator/2: the code template, the parameters, the configuration rows
@@ -17,6 +18,7 @@ vendors/<vendor>/<series>/<generator>/
     <design>.sc             the model, built from the recipe (never committed)
   src/                      the checker (Python): parse, check, shots, proof
   checks/<SolidCraft version>/  what tools/check measured on every code
+  PROOF-<CODE>.md  shots/   the drawing-free proof of a code (tools/proof <code> --public) and our own pictures
 ```
 
 ## The ordering code picks a design, a row and parameter values
