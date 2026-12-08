@@ -88,8 +88,8 @@ are measured from the drawing. `tables/` is written from `data/` by `tools/table
    slot outlines on the fixed square `s25` (= `c25` + two slot depths) and height `h25`, four corner hollows and, in place of the O4.2
    circles, one closed loop per O6.8 bore (four bore arcs, necks and four lobes); the 2550 adds the central cavity. The hollow and lobe
    coordinates are literal in the sketch (they come from `data/profiles.csv` through `src/profiles.py`, and the checker compares the
-   built face with them); the slot values are the shared ones. Taps `Tap<L|R>2525_1` and `Tap<L|R>2550_<1-2>`: M8 depth 24 on the four
-   arcs of the bore.
+   built face with them); the slot values are the shared ones. Taps `Tap<L|R>2525_1_<1-4>` and `Tap<L|R>2550_<1-2>_<1-4>`: M8 depth 24, one thread feature on each of the four
+   arcs of a bore (a thread takes one face).
 
 3e. **Profile4060 / Extrusion4060 and Profile4080 / Extrusion4080.** The 40 x 60 and 40 x 80 profiles from the same page. The 4060 has
    two closed cavities (one each side of the printed 1.5 web, its ends chamfered) around four bore cores; the 4080 has an outer cavity at

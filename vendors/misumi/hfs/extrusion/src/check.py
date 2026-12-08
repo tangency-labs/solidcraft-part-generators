@@ -274,7 +274,9 @@ def check(e, sc, out):
                   "S1 drawing, S2 p.757", "tap drill, not the nominal thread diameter")
     for side in e.end_tap:
         sel =[t for t in th if (t["start"] < 1 if side == "L" else t["end"] > L - 1) and t["designation"] == thread]
-        R.eq(f"tap {side}: {thread} threads present", len(tapped), len(sel), "S2 p.757", f"{len(tapped)} tapped hole(s) per end")
+        arcs = 4 if sp.lobes else 1                                  # the lobed bore is four arcs between its lobes, one thread feature on each
+        R.eq(f"tap {side}: {thread} threads present", len(tapped) * arcs, len(sel), "S2 p.757",
+             f"{len(tapped)} tapped hole(s) per end" + (f", {arcs} thread features on the arcs of each bore" if arcs > 1 else ""))
         if sel:
             lens = [t["end"] - t["start"] for t in sel]
             if side in e.wrench:

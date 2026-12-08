@@ -954,7 +954,7 @@ source = ["S2"]
 source_text = "S2 p.757 table row \"HFS5/NFS5/CAF5/HFSY5 2525: M8 Depth 24, 1 tapped hole per end; 2550: M8 Depth 24, 2 tapped holes\"; the notes table: 5 series square 25 standard tap depth 24"
 page = "2014 p.2-757 tapping table"
 status = "published"
-note = "from the 2014 catalogue (read as an image); the 2019 alteration pages P.2862 to 2875 are not published as PDFs (HTTP 404), so no 2019 page confirms it. M8 is consistent with the printed O6.8 pilot bore (the tap drill). Heli-coil (M5 depth 10) is not modelled. The modelled hole is the printed pilot bore whose four arcs between the lobes carry the thread; the thread itself is cosmetic. Wrench holes: where they go on a 25 section is not shown, so they are refused as not modelled"
+note = "from the 2014 catalogue (read as an image); the 2019 alteration pages P.2862 to 2875 are not published as PDFs (HTTP 404), so no 2019 page confirms it. M8 is consistent with the printed O6.8 pilot bore (the tap drill). Heli-coil (M5 depth 10) is not modelled. The modelled hole is the printed pilot bore; each of its four arcs between the lobes carries one thread feature (solid.thread takes one face with single_face_selection); the thread itself is cosmetic. Wrench holes: where they go on a 25 section is not shown, so they are refused as not modelled"
 
 [[note]]
 text = "\"Labelled\" = printed as a number on the drawing. \"Measured\" = read from the vertex coordinates of the"

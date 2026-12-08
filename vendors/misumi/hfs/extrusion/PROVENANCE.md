@@ -132,7 +132,7 @@ Data tables (every row cites a source id and page):
 - `data/profiles.csv`: 9 rows
 - `data/types.csv`: 10 rows
 
-Sources hash: `sha256:1c3059a9aec90c92211e749c9ff0cd18639bc827a7de8506814a535651a1ffd5` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:e7a6d69995c1e44e627a64bce1add670dd1065ddd49f11d492956a37bb88a8a2` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -520,7 +520,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - 2525 and 2550 (source S31, MISUMI FA catalogue 2019 US p.2688): the corner hollows (skin 1.3, outer round R1.5, lobe-tip rounds R0.5, the wing line, the arm half width 1 with its semicircular end), the four lobes of each O6.8 bore (R1.3, 5.19 from the bore axis, necks 0.88 either side of the diagonal) and, on the 2550, the central cavity (width 22.4, roof half width 7.9, 45 degree chamfers, no rounds) are drawn, not dimensioned; they are measured from the vector drawings to 0.001 mm and are one value for both profiles because both drawings show them alike (sources.toml rows 6003, 6004, 6006). Printed there: the 25 x 25 and 25 x 50 outline, the 6 / 12 slot chain, the core 13, the 4-R1 corners, the O6.8 bore and the 25 bore pitch of the 2550
 - 2525: the printed sectional area 320 mm2 and mass 0.81 kg/m do not agree with the section drawn on the same page and with the page's printed moments: the drawing gives 302.9 mm2 (-5.3 %) while the moments, 1.71 x 10^4 each, are met to 0.4 % (17179 against 17100, 29 above the printed rounding). Reaching 320 takes at least 16.6 mm2 more material, which would raise Ix + Iy by at least 192 mm4 when ours is already 58 above the highest sum the printed moments allow; no drawn-only dimension closes it within the drawing's uncertainty (0.225 mm). Declared in data/conflicts.csv (area, mass, moments) and shown as CONFLICT, not counted as a match; the 2525 is left out of the density back-solve (sources.toml rows 6005 to 6007)
 - 2550: the area (503) is met by construction: the drawn central cavity's shoulder height 5.2 is back-solved to 5.364 within the drawing's uncertainty (+-0.224 mm, half the line width), the one dimension drawn only on this profile; the drawn value alone gives 504.7 mm2, outside the 0.3 % band. The independent evidence is the moments: smaller 29577 against 29700 (-0.41 %), larger 127917 against 127400 (+0.41 %), inside the 1 % band and beyond the printed rounding (sources.toml row 6006)
-- 2525 and 2550: end tapping (M8 depth 24; one tapped hole per end on the 2525, two on the 2550; heli-coil M5 depth 10 is not modelled) comes from the 2014 catalogue's tapping table (S2 p.757); the 2019 alteration pages (P.2862 and following) are not published as PDFs, so no 2019 page confirms it (sources.toml row 6008). The modelled hole is the printed O6.8 pilot bore, whose four arcs between the lobes carry one thread. Wrench access holes are refused as not modelled; NFS5, CAF5 and HFSY5 are refused as not sold (p.2688 lists HFS5, HFSB5, KHFS5 and KHFSB5 for these two profiles); fixed length only 4000
+- 2525 and 2550: end tapping (M8 depth 24; one tapped hole per end on the 2525, two on the 2550; heli-coil M5 depth 10 is not modelled) comes from the 2014 catalogue's tapping table (S2 p.757); the 2019 alteration pages (P.2862 and following) are not published as PDFs, so no 2019 page confirms it (sources.toml row 6008). The modelled hole is the printed O6.8 pilot bore, whose four arcs between the lobes each carry one thread feature (a thread feature takes one face). Wrench access holes are refused as not modelled; NFS5, CAF5 and HFSY5 are refused as not sold (p.2688 lists HFS5, HFSB5, KHFS5 and KHFSB5 for these two profiles); fixed length only 4000
 
 ## Stamp stored on a placed part
 
@@ -529,7 +529,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hfs.extrusion",
   "version": "0.9.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:1c3059a9aec90c92211e749c9ff0cd18639bc827a7de8506814a535651a1ffd5"
+  "sources_hash": "sha256:e7a6d69995c1e44e627a64bce1add670dd1065ddd49f11d492956a37bb88a8a2"
 }
 ```
 
