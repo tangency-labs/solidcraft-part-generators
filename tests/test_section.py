@@ -271,13 +271,14 @@ class EdgeChecks(Case):
         es["edges"][1]["length"] *= 1 + 1e-9
         self.close(properties(es)["area"], PI * 100 / 4)
 
-    def test_line_with_a_wrong_length_divides_by_zero(self):
-        # Current behaviour, probably a defect: a straight edge whose reported length disagrees with its end points is taken
-        # for an arc, and its collinear middle point makes the circle through the three points degenerate. The caller gets
-        # ZeroDivisionError rather than the ValueError an arc with a wrong length gets.
+    def test_line_with_a_wrong_length_is_refused(self):
+        # A straight edge whose reported length disagrees with its end points is neither a line nor an arc (its middle point is
+        # collinear, so no circle passes through the three points). It is refused with the same ValueError as an arc with a
+        # wrong length, naming the edge, not a ZeroDivisionError.
         es = reply(poly(rect_pts(0, 0, 10, 5)))
         es["edges"][0]["length"] = 11.0
-        with self.assertRaises(ZeroDivisionError):
+        es["edges"][0]["name"] = "side1"
+        with self.assertRaisesRegex(ValueError, "side1.*not a line or a circular arc"):
             properties(es)
 
     def test_error_names_the_edge(self):
