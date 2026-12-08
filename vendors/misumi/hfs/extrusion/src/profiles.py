@@ -60,6 +60,28 @@ class Cross:
     bore_r: float       # printed O4.2 / 2
 
 @dataclass(frozen=True)
+class Hollow:
+    """The cavities of the two-column profiles with closed bore cores (4060 and 4080): drawn, only partly dimensioned. Each is one closed
+    loop of lines and arcs. `kind` "two" (4060): two cavities, one above and one below the web (`mweb`, printed 1.5), each wrapping the two
+    bore cores of its half (core 8 x 8 about each bore, inner corner round `core_r`), with an arm of half width `arm_hw` at the middle of
+    each outer face (the lip 2 over it, printed) and a flank `fweb` from each slot's flank. `kind` "three" (4080): an outer cavity at each
+    end (wall `leg` from the face, printed 3.5) with the two corner bores' cores in it, and a central cavity (the web `mweb` from the outer
+    ones) into which the four middle bores open: each a circle opened over +-`notch_deg` about the direction away from the nearest slot row,
+    its two sides straight and radial, round `notch_r` where they meet the circle. Corner rounds: `arm_r` (the 4060's arm and nook corners),
+    `cav_r` (the 4080's cavity corners)."""
+    kind: str
+    arm_hw: float       # half width of the arm / nook (4060): measured
+    arm_r: float        # round on the arm and nook corners (4060): measured
+    fweb: float         # web between a slot flank and the cavity's flank, square to both: drawn, not printed (the back-solved dimension, see sources.toml)
+    mweb: float         # web between two cavities: printed (4060 1.5) or measured (4080)
+    core_r: float       # round on the inner corner of each bore core: measured
+    cham: float         # 4060: leg of the 45 degree chamfer on each end of the web between the cavities: measured
+    cav_r: float        # 4080: round on the cavity corners: measured
+    notch_deg: float    # 4080: half angle of each middle bore's opening: measured
+    notch_r: float      # 4080: round where an opening's sides meet the bore circle: measured
+    leg: float          # 4080: face to the outer cavity's wall (printed 3.5); the roof of its top arm is the same distance in
+
+@dataclass(frozen=True)
 class Profile:
     key: str                 # "2020"
     series: int              # 5 or 6
@@ -86,6 +108,7 @@ class Profile:
     groove_angle: float = 0.0     # included angle of the slot-floor groove when the source prints it (120 degrees on S31 p.2688), else 0 (measured)
     void_hw_printed: bool = False  # the cavity's wall distance is printed (the 2 on S31 p.2688), not measured
     edition: str = ""             # how the part text names the catalogue edition of this row's source ("" = the 2014 pages)
+    hollow: "Hollow | None" = None   # the cavities of the 4060 / 4080 (closed loops of lines and arcs), None on the other profiles
 
 # ---- one row per profile in data/profiles.csv (S1 p.529). The 45 degree flank is checked at load.
 
@@ -122,6 +145,9 @@ for _r in read_csv(DATA / "profiles.csv"):
         _fc = (_c - _sd.floor_half) + (num(_r["h"]) / 2 - _sd.depth) - num(_r["cross_web"]) * math.sqrt(2)
         _cross = Cross(_hh, num(_r["h"]) / 2 - _sd.lip, num(_r["cross_arm_hw"]), num(_r["cross_web"]), _fc, num(_r["cross_arm_r"]),
                        num(_r["cross_notch_deg"]), num(_r["cross_notch_r"]), _c, _b[2] / 2)
+    _hollow = None
+    if _r.get("hollow"):
+        _hollow = Hollow(_r["hollow"], *(num(_r[c]) or 0.0 for c in ("arm_hw", "arm_r", "fweb", "mweb", "core_r", "cham", "cav_r", "notch_deg", "notch_r", "leg")))
     P[_r["key"]] = Profile(_r["key"], int(_r["series"]), num(_r["w"]), num(_r["h"]), num(_r["corner_r"]), _sd, _slots(_r["slots"]),
                            _bores(_r["bores"]),
                            (_r["tap_thread"], num(_r["tap_depth"])), num(_r["published_area"]),
@@ -130,7 +156,7 @@ for _r in read_csv(DATA / "profiles.csv"):
                            tuple(num(d) for d in _r["wrench_d"].split("|")), num(_r["published_mass"]),
                            num(_r["core"]), num(_r["pitch"]) or 0.0, _void, bool(num(_r["wrench_modelled"])), _cross,
                            tuple(num(v) for v in _r["void_at"].split("|")) if _r.get("void_at") else (0.0,), _ga,
-                           bool(_r.get("void_hw_printed")), EDITION.get(_r["cite"].split(" ", 1)[0], ""))
+                           bool(_r.get("void_hw_printed")), EDITION.get(_r["cite"].split(" ", 1)[0], ""), _hollow)
 
 # ---- geometry -----------------------------------------------------------------------------
 SIDES = "RTLB"   # CCW: right (+x) first, then top (+y), left, bottom
@@ -243,6 +269,79 @@ def cross_loop(p: Profile):
         out += [_rot_seg(s, k) for s in chain] + [_rot_seg(arc, k)]
     return out
 
+# ---- the 4060 / 4080 cavities: closed loops of lines and arcs, built from half and quarter chains by symmetry --------------------
+def _map_seg(s, f, det):
+    """A segment under the point map `f` (a reflection or a rotation by half a turn; det its determinant, -1 for a reflection)."""
+    if s[0] == "L": return ("L", f(s[1]), f(s[2]))
+    c, r, a0 = s[1], s[2], s[3]
+    st = f((c[0] + r * math.cos(a0), c[1] + r * math.sin(a0))); c2 = f(c)
+    return ("A", c2, r, math.atan2(st[1] - c2[1], st[0] - c2[0]), s[4] * det)
+
+def _rev_seg(s):
+    return ("L", s[2], s[1]) if s[0] == "L" else ("A", s[1], s[2], s[3] + s[4], -s[4])
+
+def _rev(chain):
+    return [_rev_seg(s) for s in reversed(chain)]
+
+_MX = (lambda q: (-q[0], q[1]), -1); _MY = (lambda q: (q[0], -q[1]), -1); _R2 = (lambda q: (-q[0], -q[1]), 1)
+def _xf(chain, m):
+    return [_map_seg(s, *m) for s in chain]
+
+def hollow_loops(p: Profile):
+    """The closed cavities of the 4060 / 4080, each counter-clockwise (the cavity on the left): a list of loops of ("L", p, q) and
+    ("A", centre, r, a0, sweep). Every straight edge is placed from printed numbers (the slot, the core 8, the bore pitch 20, the lip 2,
+    the leg 3.5, the web 1.5 between the cavities) and the web `fweb` from each slot's 45 degree flank; the rest is measured (Hollow)."""
+    h = p.hollow
+    if h is None: return []
+    s = p.slot; hx, hy, pt = p.w / 2, p.h / 2, p.pitch / 2; fh, dep, k = s.floor_half, s.depth, h.fweb * math.sqrt(2)
+    if h.kind == "two":
+        mw, xw = h.mweb / 2, pt + fh                           # the web's half thickness; the wall beside its ends (pitch / 2 + slot floor half width)
+        c_top = (pt - fh) + (hy - dep) - k                     # x + y of the flank beside a top slot's left flank
+        c_side = (hx - dep) + (2 * pt - fh) - k                # x + y of the flank beside the lower flank of the right slot at y = pitch
+        c_mid = fh - (hx - dep) + k                            # y - x of the flank beside the upper flank of the right slot at y = 0
+        ln, un, yb, xc = pt - h.arm_hw, pt + h.arm_hw, 2 * pt - p.core / 2, pt - p.core / 2
+        pts = [(0, mw), (xw - h.cham, mw), (xw, mw + h.cham), (xw, xw + c_mid), (ln - c_mid, ln), (hx - s.lip, ln), (hx - s.lip, un), (c_side - un, un),
+               (c_side - yb, yb), (xc, yb), (xc, c_top - xc), (h.arm_hw, c_top - h.arm_hw), (h.arm_hw, hy - s.lip), (0, hy - s.lip)]
+        rad = [0, 0, 0, 0, h.arm_r, h.arm_r, h.arm_r, h.arm_r, 0, h.core_r, 0, h.arm_r, h.arm_r, 0]
+        half = _fillet_chain(pts, rad)
+        up = half + _rev(_xf(half, _MX))
+        return [up, _rev(_xf(up, _MY))]
+    # "three": the outer cavity at the top end, the central cavity, the outer cavity at the bottom end
+    rh = pt + p.core / 2                                       # the central cavity's roof (the top of the middle bores' cores)
+    sh_ = pt - p.core / 2                                      # its shelf and the wall beside it (the foot of the middle bores' cores)
+    s0 = rh + h.mweb                                           # the outer cavity's floor
+    c_lo = (pt + fh) - (hx - dep) + k                          # y - x of the outer cavity's flank beside the upper flank of the right slot at y = pitch / 2
+    c_hi = (hx - dep) + (3 * pt - fh) - k                      # x + y of its flank beside the lower flank of the right slot at y = 3 pitch / 2
+    c_in = (hx - dep) + (pt - fh) - k                          # x + y of the central cavity's flank beside the lower flank of that slot
+    yb, xc, wl, rf = 3 * pt - p.core / 2, pt - p.core / 2, hx - h.leg, hy - h.leg
+    pts = [(0, s0), (s0 - c_lo, s0), (wl, wl + c_lo), (wl, c_hi - wl), (c_hi - yb, yb), (xc, yb), (xc, c_hi - xc), (c_hi - rf, rf), (0, rf)]
+    rad = [0, h.cav_r, h.cav_r, h.cav_r, h.cav_r, h.core_r, h.cav_r, h.cav_r, 0]
+    half = _fillet_chain(pts, rad)
+    top = half + _rev(_xf(half, _MX))
+    # the central cavity: the first quadrant's chain from the middle of the wall (wl, 0) to the middle of the roof (0, rh), past the opening of the
+    # bore at (pt, pt): its two sides are radial from the bore centre, at +-notch_deg about straight down, and each meets the circle through a round
+    R, r, a, B = p.bores[0][2] / 2, h.notch_r, math.radians(h.notch_deg), (pt, pt)
+    d_o = (math.sin(a), -math.cos(a)); d_i = (-math.sin(a), -math.cos(a))      # the outer and the inner side's direction away from the bore centre
+    t_t = math.sqrt((R + r) ** 2 - r ** 2)                                      # along a side, from the bore centre to where the round touches it
+    T_o = (B[0] + t_t * d_o[0], B[1] + t_t * d_o[1]); T_i = (B[0] + t_t * d_i[0], B[1] + t_t * d_i[1])
+    n_o = (-d_o[1], d_o[0]); n_i = (d_i[1], -d_i[0])                            # towards the material
+    F_o = (T_o[0] + r * n_o[0], T_o[1] + r * n_o[1]); F_i = (T_i[0] + r * n_i[0], T_i[1] + r * n_i[1])
+    ang = lambda c, q: math.atan2(q[1] - c[1], q[0] - c[0])
+    P_o = (B[0] + R * math.cos(ang(B, F_o)), B[1] + R * math.sin(ang(B, F_o)))
+    P_i = (B[0] + R * math.cos(ang(B, F_i)), B[1] + R * math.sin(ang(B, F_i)))
+    t_a = (c_in - 2 * pt) / (d_o[0] + d_o[1])                                   # along the outer side to the flank x + y = c_in
+    V_a = (B[0] + t_a * d_o[0], B[1] + t_a * d_o[1])
+    t_w = (B[1] - sh_) / -d_i[1]; W = (B[0] + t_w * d_i[0], B[1] + t_w * d_i[1])  # where the inner side meets the shelf
+    c1 = _fillet_chain([(wl, 0), (wl, c_in - wl), V_a, T_o], [0, h.cav_r, 0, 0])
+    two_pi = 2 * math.pi
+    mid = [("A", F_o, r, ang(F_o, T_o), -((ang(F_o, T_o) - ang(F_o, P_o)) % two_pi)),
+           ("A", B, R, ang(B, F_o), (ang(B, F_i) - ang(B, F_o)) % two_pi),
+           ("A", F_i, r, ang(F_i, P_i), -((ang(F_i, P_i) - ang(F_i, T_i)) % two_pi))]
+    c2 = _fillet_chain([T_i, W, (xc, sh_), (xc, rh), (0, rh)], [0, r, r, h.cav_r, 0])
+    Q = c1 + mid + c2
+    cen = Q + _rev(_xf(Q, _MX)) + _xf(Q, _R2) + _rev(_xf(Q, _MY))
+    return [top, cen, _rev(_xf(top, _MY))]
+
 def nearest_material_r(p: Profile, n: int = 400) -> float:
     """The smallest distance from the section's centre to any of its material (on the four-bore profile: the central loop, sampled
     n points per segment; the material nearest the centre lies on that loop)."""
@@ -331,6 +430,8 @@ def expected_area(p: Profile) -> float:
             a -= math.pi * (d / 2) ** 2
     else:
         a -= loop_integrals(cross_loop(p))[0]
+    for lp in hollow_loops(p):
+        a -= loop_integrals(lp)[0]
     for vcy in (p.void_at if p.void else ()):
         vo = void_outline(p, vcy)
         poly = [(x, y) for x, y, _ in vo]
@@ -340,8 +441,27 @@ def expected_area(p: Profile) -> float:
                 a += _round_gain(ang, cvx, p.void.r)
     return a
 
+def expected_area_with_fweb(p: Profile, fweb: float) -> float:
+    """The section's area with a different web between a slot flank and the cavity flank (the drawn 1.5 against the back-solved value)."""
+    import dataclasses
+    return expected_area(dataclasses.replace(p, hollow=dataclasses.replace(p.hollow, fweb=fweb)))
+
 def all_bores(p: Profile):
-    return list(p.bores)
+    """Every Ø4.2 hole of the section: the separate circles, and on the 4080 the four middle ones that open into the central cavity (part of that loop)."""
+    out = list(p.bores)
+    if p.hollow and p.hollow.kind == "three":
+        d = p.bores[0][2]; pt = p.pitch / 2
+        out += [(sx * pt, sy * pt, d) for sx in (1, -1) for sy in (1, -1)]
+    return out
+
+def hollow_arc_counts(p: Profile) -> dict:
+    """{radius (3 places): number of arcs} over the hollow loops (rounds and keyhole bores); {} when the section has no hollow."""
+    out = {}
+    for lp in (hollow_loops(p) if p.hollow else []):
+        for seg in lp:
+            if seg[0] == "A":
+                k = round(seg[2], 3); out[k] = out.get(k, 0) + 1
+    return out
 
 def _poly_moments(poly):
     """(area, Ix, Iy) of a polygon about the origin (Ix = integral y^2 dA, Iy = integral x^2 dA), signed by orientation."""
@@ -384,6 +504,9 @@ def expected_moments(p: Profile):
     else:
         _, cx_, cy_ = loop_integrals(cross_loop(p))
         ix -= cx_; iy -= cy_
+    for lp in hollow_loops(p):
+        _, hx_, hy_ = loop_integrals(lp)
+        ix -= hx_; iy -= hy_
     for vcy in (p.void_at if p.void else ()):
         vo = void_outline(p, vcy)
         poly = [(x, y) for x, y, _ in vo]

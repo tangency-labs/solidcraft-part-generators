@@ -1,4 +1,4 @@
-"""The checker's own reading of a MISUMI aluminium extrusion ordering code (5 series 2020, 2040, 4040, 2060 and 2080): what the part must be.
+"""The checker's own reading of a MISUMI aluminium extrusion ordering code (5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080): what the part must be.
 
 SolidCraft makes the part (the design hfs-extrusion and its code reader, generator.rhai). This reading is independent of both: it
 reads data/*.csv itself, and tools/check compares the part SolidCraft inserted with it. Every dimension is cited in sources.toml
@@ -28,7 +28,7 @@ def types_for(profile: str) -> list:
     return sorted(t for t in TYPES5 if (t, profile) in TYPE_BY_PROFILE or t in GENERIC_TYPES)
 # Valid catalogue types of those series whose cross-section is not drawn here.
 OTHER_TYPES = {"NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", "HFSC5", "HFSR5"}
-PROFILES = {5: {"2020", "2040", "4040", "2060", "2080"}}           # profiles modelled: their drawing was read and proved (one pull request each)
+PROFILES = {5: {"2020", "2040", "4040", "2060", "2080", "4060", "4080"}}           # profiles modelled: their drawing was read and proved (one pull request each)
 NOT_YET = {5: set()}                       # valid profiles of the same pages (S1 p.529 / p.530) not modelled yet: none at the moment
 _PARAMS = {_r["name"]: _r["value"] for _r in read_csv(DATA / "params.csv")}
 # Fixed-length (K) codes the product tables sell: (type, profile) -> lengths (data/fixed.csv, S22 p.529 / p.530).
@@ -84,6 +84,11 @@ class Extrusion:
             groove += "; the central cavities (their shoulder height and rounds) are measured from the drawing, not a printed dimension"
         elif self.spec.void:
             groove += "; the central cavity (its width, shoulder height and rounds) is measured from the drawing, not a printed dimension"
+        if self.spec.hollow:
+            groove += ("; the two cavities (their rounds, the chamfered web ends and the web between a slot flank and the cavity flank, back-solved from the printed sectional area) are drawn, not printed"
+                       if self.spec.hollow.kind == "two" else
+                       "; the three cavities (their rounds, the keyhole openings of the middle bores, the web between them and the web between a slot flank and the cavity flank, "
+                       "back-solved from the printed sectional area) are drawn, not printed")
         groove += ("; the central cavity (its arm width, the opening of each bore, and rounds) is measured from the drawing, not a printed dimension"
                    if self.spec.cross else "")
         if (self.profile, "area") in CONFLICTS:
@@ -104,7 +109,7 @@ def parse(code: str) -> Extrusion:
     k, typ, prof, length_s, alts_s = m.groups()
     series = int(typ[-1])
     if series == 6:
-        raise NotModelled(f"{typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060 and 2080 only (so far)")
+        raise NotModelled(f"{typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080 only (so far)")
     if typ in OTHER_TYPES:
         raise NotModelled(f"{typ}: valid {series} series type, but only {sorted(t for t in TYPES if t.endswith(str(series)))} are drawn")
     if typ not in TYPES:

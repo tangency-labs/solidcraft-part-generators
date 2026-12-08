@@ -1,4 +1,4 @@
-"""Spec check for the MISUMI 5 series 2020, 2040, 4040, 2060 and 2080 extrusions: measures the part SolidCraft inserted with
+"""Spec check for the MISUMI 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080 extrusions: measures the part SolidCraft inserted with
 SolidCraft's inspect commands and compares every dimension with the catalogue value (sources.toml ids).
 
 Section properties against the printed table (sources.toml rows 1900-1999): the cross-section area is the end-face area measured
@@ -14,6 +14,12 @@ from . import ext, profiles as pr
 
 POLAR_MAX_L = 1000.0     # mm: SolidCraft's inertia tensor of a long bar drifts from the section's polar moment as L grows (on 0.57.0:
                          # 2020 -1.4 % at 1500 mm and -3.3 % at 4000 mm, 2040 -2.1 % at 4000 mm), so the row is made up to here
+
+def facing(sp, off):
+    """The bottom slot facing the top slot at `off`. The outline runs CCW, so the top side's tangent points -x and the bottom's +x:
+    the slot straight below the top one at `off` sits at -off along the bottom side (the 4060/4080 have two slots per face)."""
+    assert -off in sp.slots["B"], f"no bottom slot faces the top slot at {off}"
+    return -off
 
 def _dist(B, p, q):
     return {"command": "inspect.measure", "params": {"items": [{"type": "face", "body": B, "point": p}, {"type": "face", "body": B, "point": q}]}}
@@ -64,15 +70,17 @@ def probes(e, x):
         out.append(("central cavity arm width (tip, wall to wall)", 2 * c.arm_hw, f"{src} drawing, {tag}",
                     _dist(B, _w(x, (-c.arm_hw, (c.flank_c - c.arm_hw + c.end) / 2)), _w(x, (c.arm_hw, (c.flank_c - c.arm_hw + c.end) / 2)))))
         return out
+    if sp.hollow:
+        return out + hollow_probes(sp, x, sp_, u, src, B)
     if sp.void is None:
         out.append(("core width (slot floor to floor)", sp.h - 2 * s.depth, f"{src} core",
-                    _dist(B, sp_("T", off, u, s.depth), sp_("B", sp.slots["B"][0], -u, s.depth))))
+                    _dist(B, sp_("T", off, u, s.depth), sp_("B", facing(sp, off), -u, s.depth))))
         return out
     # two bore cores around a central cavity (2040): the printed core 8 runs from a slot floor to the cavity's roof (or floor); the
     # cavity itself is drawn, not dimensioned (sources.toml row 2005): measured from the drawing, marked tier 2
     v = sp.void; cy = max(sp.void_at); vl = lambda a, b: _w(x, (a, b + cy)); tag = "measured from the drawing, not printed"
     out.append(("distance between opposite slot floors (T to B)", sp.h - 2 * s.depth, f"{src} derived: height less two slot depths",
-                _dist(B, sp_("T", off, u, s.depth), sp_("B", sp.slots["B"][0], -u, s.depth))))
+                _dist(B, sp_("T", off, u, s.depth), sp_("B", facing(sp, off), -u, s.depth))))
     out.append(("core (slot floor to central cavity)", sp.core, f"{src} core '{sp.core:g}'", _dist(B, sp_("T", off, u, s.depth), vl(-u, v.hh))))
     if len(sp.void_at) > 1:      # two cavities apart by the bore pitch: the core between them is the printed 8 as well (cavity floor to the next cavity's roof)
         lo = sorted(sp.void_at)[-2]
@@ -83,6 +91,36 @@ def probes(e, x):
                 _dist(B, vl(-v.hw, 0.0), vl(v.hw, 0.0))))
     out.append(("central cavity height (roof to floor)", 2 * v.hh, f"{src} drawing, {tag}; roof = bore centre less half the core", _dist(B, vl(0.0, v.hh), vl(0.0, -v.hh))))
     out.append(("central cavity wall length (shoulder to shoulder)", 2 * v.sh, f"{src} drawing, {tag}", _dist(B, vl(v.hw - 0.5, v.sh), vl(v.hw - 0.5, -v.sh))))
+    return out
+
+def hollow_probes(sp, x, sp_, u, src, B):
+    """The 4060 and 4080: the printed core 8, the printed webs and legs, and the drawn web between a slot flank and the cavity flank (sources.toml
+    rows 5001-5012). Point pairs lie on two faces; the distance is square to both."""
+    s = sp.slot; hl = sp.hollow; out = []; tag = "measured from the drawing, not printed"
+    p = sp.pitch; H = sp.h / 2; Wd = sp.w / 2; fd = hl.fweb * math.sqrt(2)
+    off = sp.slots["T"][0]
+    out.append(("distance between opposite slot floors (T to B)", sp.h - 2 * s.depth, f"{src} derived: height less two slot depths",
+                _dist(B, sp_("T", off, u, s.depth), sp_("B", facing(sp, off), -u, s.depth))))
+    y0 = p if hl.kind == "two" else p / 2                      # the bore row whose core is probed: its slot floor and the cavity wall beside it
+    out.append(("core (slot floor to cavity wall)", sp.core, f"{src} core '{sp.core:g}'",
+                _dist(B, _w(x, (Wd - s.depth, y0 + u)), _w(x, (Wd - s.depth - sp.core, y0)))))
+    if hl.kind == "two":
+        out.append(("web between the two cavities", hl.mweb, f"{src} '{hl.mweb:g}'", _dist(B, _w(x, (0.0, hl.mweb / 2)), _w(x, (0.0, -hl.mweb / 2)))))
+        out.append(("lip over the arm tip (outer face to cavity roof)", s.lip, f"{src} '{s.lip:g}'", _dist(B, _w(x, (0.0, H)), _w(x, (0.0, H - s.lip)))))
+        cm = s.floor_half - Wd + s.depth + fd                  # the cavity flank beside the right slot's upper flank lies on y - x = cm
+        xw = p / 2 + s.floor_half; ln = p / 2 - hl.arm_hw
+        m = ((xw + ln - cm) / 2, (xw + cm + ln) / 2)             # the middle of that flank
+    else:
+        out.append(("web between the central and an outer cavity", hl.mweb, f"{src} drawing, {tag}",
+                    _dist(B, _w(x, (0.0, p / 2 + sp.core / 2)), _w(x, (0.0, p / 2 + sp.core / 2 + hl.mweb)))))
+        out.append(("leg (outer face to cavity roof)", hl.leg, f"{src} '{hl.leg:g}'", _dist(B, _w(x, (0.0, H)), _w(x, (0.0, H - hl.leg)))))
+        s0 = p / 2 + sp.core / 2 + hl.mweb; clo = p / 2 + s.floor_half - Wd + s.depth + fd; wl = Wd - hl.leg
+        chi = Wd - s.depth + 1.5 * p - s.floor_half - fd; yw = (clo + chi) / 2          # the middle of the outer cavity's wall
+        out.append(("leg (outer face to cavity wall)", hl.leg, f"{src} '{hl.leg:g}'", _dist(B, _w(x, (Wd, yw)), _w(x, (wl, yw)))))
+        m = ((s0 - clo + wl) / 2, (s0 + wl + clo) / 2)
+    # the foot of that point on the right slot's 45 degree flank (the printed-to-drawn web, square to both faces)
+    foot = (m[0] + hl.fweb / math.sqrt(2), m[1] - hl.fweb / math.sqrt(2))
+    out.append(("web between a slot flank and the cavity flank", hl.fweb, f"{src} drawing, {tag}", _dist(B, _w(x, foot), _w(x, m))))
     return out
 
 def flank_pt(sp, which):
@@ -200,21 +238,31 @@ def check(e, sc, out):
     for rr, cnt in sorted(n_bore.items()):
         got_n = len({(round(o[1], 2), round(o[2], 2)) for o, a in g.get(rr, []) if abs(abs(a[0]) - 1) < 1e-6})
         R.eq(f"bores O{2 * rr:g} (count)", cnt, got_n, src)
-    R.eq(f"outer corners R{sp.corner_r:g} (count)", 4, len([1 for o, a in g.get(round(sp.corner_r, 3), []) if abs(abs(a[0]) - 1) < 1e-6]), src, f"'4-R{sp.corner_r:g}'")
+    hc = pr.hollow_arc_counts(sp)
+    n_corner = len([1 for o, a in g.get(round(sp.corner_r, 3), []) if abs(abs(a[0]) - 1) < 1e-6])
+    if hc.get(round(sp.corner_r, 3)):
+        R.at_least(f"outer corners R{sp.corner_r:g} (count, with the cavity rounds of the same radius)", 4 + hc[round(sp.corner_r, 3)], n_corner, src, f"'4-R{sp.corner_r:g}'")
+    else:
+        R.eq(f"outer corners R{sp.corner_r:g} (count)", 4, n_corner, src, f"'4-R{sp.corner_r:g}'")
     n_tips = 2 * sum(len(v) for v in sp.slots.values())
     if sp.void and round(sp.void.r, 3) == round(s.tip_r, 3):
         n_tips += 8 * len(sp.void_at)                                # the eight rounds of each central cavity have the same radius
+    n_tips += hc.get(round(s.tip_r, 3), 0)                            # the hollow's rounds of the tip radius (4060 arms)
     if sp.cross and round(sp.cross.arm_r, 3) == round(s.tip_r, 3):
         n_tips += 8                                                  # so have the eight rounds of the arm tips
     R.at_least(f"lip-tip rounds R{s.tip_r:g} (count)", n_tips, len(g.get(round(s.tip_r, 3), [])), f"{src} drawing", "measured; R0.3 printed on S5 p.756")
     if sp.void and round(sp.void.r, 3) != round(s.tip_r, 3):
         R.at_least(f"central cavity rounds R{sp.void.r:g} (count)", 8 * len(sp.void_at), len(g.get(round(sp.void.r, 3), [])), f"{src} drawing", "measured from the drawing, not printed")
+    for rr, cnt in sorted(hc.items()):
+        if rr in (round(s.tip_r, 3), round(sp.corner_r, 3)) or rr * 2 in {round(d, 3) for *_, d in pr.all_bores(sp)}:
+            continue                                                   # counted above, or a bore
+        R.at_least(f"cavity rounds R{rr:g} (count)", cnt, len(g.get(rr, [])), f"{src} drawing", "measured from the drawing, not printed")
     if sp.cross:
         R.at_least(f"opening rounds R{sp.cross.notch_r:g} (count)", 8, len(g.get(round(sp.cross.notch_r, 3), [])), f"{src} drawing", "measured from the drawing, not printed")
     if not e.end_tap and not e.wrench:
         R.num("volume = area x L", ea * L, body["volume_mm3"], 0.001 * L * 2, "derived")
     thread, depth = sp.tap
-    tapped = pr.all_bores(sp)
+    tapped = list(sp.bores)                                         # the printed number of tapped holes per end (S2 p.757): 4 on the 4060 and 4080 (the four outer bores)
     if e.end_tap:
         # the modelled hole of a tapped end is the printed pilot bore (the ISO tap drill), the thread on it is cosmetic: sources.toml row 1905
         for bx, by, d in tapped:
