@@ -67,6 +67,8 @@ Each feature of the part falls into one of three tiers:
 
 An unmarked guess counts as a claim, and the source has to back it up.
 
+If the source's own printed figures contradict each other, see "Declared source conflicts" in `docs/review.md`.
+
 ### Proof in the pull request
 
 Each pull request carries:
