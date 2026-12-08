@@ -1,4 +1,4 @@
-// MISUMI aluminium extrusions, 5 series 2020, 2040 and 4040: the code reader. SolidCraft runs it to turn an ordering code into the configuration row
+// MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060 and 2080: the code reader. SolidCraft runs it to turn an ordering code into the configuration row
 // and parameter values of the design hfs-extrusion (or a refusal that says why).
 // Interface: docs/formats/generator.md (SolidCraft generator interface v2): resolve(fields) -> #{configuration, parameters} or refuse(kind, message).
 // Everything numeric comes from tables/*.csv (generated from data/*.csv, each row cites its source id and page); this script only reads them.
@@ -37,7 +37,7 @@ fn check_type(fields) {           // -> series ("5"); refuses
     let typ = fields.part_type.to_upper();
     let last = ch(typ, typ.len() - 1);
     if last == "6" {
-        refuse("not_modelled", `${typ}: a 6 series type; this generator models the 5 series 2020, 2040 and 4040 only (so far)`);
+        refuse("not_modelled", `${typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060 and 2080 only (so far)`);
     }
     if last != "5" {
         let shown = code_template(fields);
@@ -67,7 +67,7 @@ fn check_profile(typ, prof, series) {
     let sold = sorted_list(split_bar(param("types_" + prof)));
     if !(typ in sold) {
         let sl = pylist(sold);
-        refuse("invalid", `${typ}-${prof}: ${typ} is not sold in the ${prof} profile (S1 p.530 lists ${sl})`);
+        refuse("invalid", `${typ}-${prof}: ${typ} is not sold in the ${prof} profile (the catalogue's type table for ${prof} lists ${sl})`);
     }
 }
 fn check_length(fields) {         // -> length (float); refuses
@@ -208,9 +208,16 @@ fn describe_part(ptype, prof, surface, material, length, r, d, tap_thread, tap_d
     }
     let page = table("sections", prof, "page");
     let gd = table("sections", prof, "groove_d");
-    let groove = if gd != () && gd != "" && num(gd) > 0.0 { "; the slot-floor centre groove is measured from the drawing, not a printed dimension" } else { "" };
+    let ga = table("sections", prof, "groove_angle");
+    let groove = "";
+    if ga != () && ga != "" { let gg = g(num(gd)); let gaa = g(num(ga)); groove = `; the slot-floor centre groove follows the page's printed depth ${gg} and ${gaa} degree angle (its section drawing shows it smaller)`; }
+    else if gd != () && gd != "" && num(gd) > 0.0 { groove = "; the slot-floor centre groove is measured from the drawing, not a printed dimension"; }
     let vh = table("sections", prof, "void_hw");
-    if vh != () && vh != "" { groove += "; the central cavity (its width, shoulder height and rounds) is measured from the drawing, not a printed dimension"; }
+    let vp = table("sections", prof, "void_hw_printed");
+    if vh != () && vh != "" {
+        if vp == "1" { groove += "; the central cavities (their shoulder height and rounds) are measured from the drawing, not a printed dimension"; }
+        else { groove += "; the central cavity (its width, shoulder height and rounds) is measured from the drawing, not a printed dimension"; }
+    }
     let cw = table("sections", prof, "cross_web");
     if cw != () && cw != "" { groove += "; the central cavity (its arm width, the opening of each bore, and rounds) is measured from the drawing, not a printed dimension"; }
     let sc = table("sections", prof, "source_conflict");

@@ -29,6 +29,18 @@ NFSB5-4040-250-LTP
 CAF5-4040-200-SC
 !KHFS5-4040-1000  # not sold: p.530's 1000 mm fixed-length table lists the 2040 only
 KHFS5-4040-4000
+HFS5-2060-500
+HFS5-2060-1000-LTP-RTP
+HFS5-2060-120-TPW
+HFS5-2060-497.5-RTP
+HFS5-2060-300-SC
+KHFS5-2060-4000
+HFS5-2080-500
+HFS5-2080-1000-LTP-RTP
+HFS5-2080-120-TPW
+HFS5-2080-497.5-RTP
+HFS5-2080-300-SC
+KHFS5-2080-4000
 
 # Stock lengths for the parts library (round lengths: every 50 mm to 500, every 100 mm to 1000, then 1200 to 4000)
 HFS5-2020-100
@@ -76,6 +88,54 @@ HFS5-2020-400-TPW
 HFS5-2020-500-TPW
 HFS5-2020-1000-TPW
 KHFS5-2020-4000
+HFS5-2060-100
+HFS5-2060-150
+HFS5-2060-200
+HFS5-2060-250
+HFS5-2060-300
+HFS5-2060-350
+HFS5-2060-400
+HFS5-2060-450
+HFS5-2060-600
+HFS5-2060-700
+HFS5-2060-800
+HFS5-2060-900
+HFS5-2060-1000
+HFS5-2060-1200
+HFS5-2060-1500
+HFS5-2060-2000
+HFS5-2060-2500
+HFS5-2060-3000
+HFS5-2060-4000
+HFS5-2060-200-TPW
+HFS5-2060-300-TPW
+HFS5-2060-400-TPW
+HFS5-2060-500-TPW
+HFS5-2060-1000-TPW
+HFS5-2080-100
+HFS5-2080-150
+HFS5-2080-200
+HFS5-2080-250
+HFS5-2080-300
+HFS5-2080-350
+HFS5-2080-400
+HFS5-2080-450
+HFS5-2080-600
+HFS5-2080-700
+HFS5-2080-800
+HFS5-2080-900
+HFS5-2080-1000
+HFS5-2080-1200
+HFS5-2080-1500
+HFS5-2080-2000
+HFS5-2080-2500
+HFS5-2080-3000
+HFS5-2080-4000
+HFS5-2080-200-TPW
+HFS5-2080-300-TPW
+HFS5-2080-400-TPW
+HFS5-2080-500-TPW
+HFS5-2080-1000-TPW
 
 !HFS5-2020-49-LTP  # length 49 mm outside 50-4000 mm
 !KHFS5-2020-800  # fixed-length (K) extrusions come only in [1000, 4000] mm, not 800
@@ -95,6 +155,28 @@ KHFS5-2020-4000
 !HFS5-4040-100-RTP-TPW  # end tapping given twice for the right end
 !HFSY5-4040-300  # HFSY5 is a 1 slot type: p.530 lists no HFSY5 in 4040
 !HFS5-4040-300-LCH  # wrench access holes: valid, not modelled yet on 4040
+!HFS5-2060-49-LTP  # length 49 mm outside 50-4000 mm
+!KHFS5-2060-2000  # KHFS5-2060 comes only in [4000] mm (p.2688)
+!KHFS5-2060-1000  # not sold: p.2688 has no 1000 mm fixed-length table
+!HFS5-2060-100-RTP-TPW  # end tapping given twice for the right end
+!HFS5-2060-100.3  # length 100.3 mm is not a multiple of 0.5 mm
+!HFSB5-2060-300  # HFSB5 is listed for 2525 and 2550 only on p.2688: not sold in 2060
+!NFS5-2060-300  # NFS5 is not listed on p.2688 for 2060: not sold
+!CAF5-2060-300  # CAF5 is not listed on p.2688 for 2060: not sold
+!HFSY5-2060-300  # HFSY5 is a 1 slot type: not sold in 2060
+!HFS5-2060-300-LCH  # wrench access holes: valid, not modelled on 2060
+!HFS5-2060-100-LHP  # heli-coil tapping: valid, not modelled
+!HFS5-2080-49-LTP  # length 49 mm outside 50-4000 mm
+!KHFS5-2080-2000  # KHFS5-2080 comes only in [4000] mm (p.2688)
+!KHFS5-2080-1000  # not sold: p.2688 has no 1000 mm fixed-length table
+!HFS5-2080-100-RTP-TPW  # end tapping given twice for the right end
+!HFS5-2080-100.3  # length 100.3 mm is not a multiple of 0.5 mm
+!HFSB5-2080-300  # HFSB5 is listed for 2525 and 2550 only on p.2688: not sold in 2080
+!NFS5-2080-300  # NFS5 is not listed on p.2688 for 2080: not sold
+!CAF5-2080-300  # CAF5 is not listed on p.2688 for 2080: not sold
+!HFSY5-2080-300  # HFSY5 is a 1 slot type: not sold in 2080
+!HFS5-2080-300-LCH  # wrench access holes: valid, not modelled on 2080
+!HFS5-2080-100-LHP  # heli-coil tapping: valid, not modelled
 !HFS6-3030-500  # 6 series: not modelled
 
 # Stock lengths, 2040 (as the 2020)

@@ -1,4 +1,4 @@
-"""Spec check for the MISUMI 5 series 2020, 2040 and 4040 extrusions: measures the part SolidCraft inserted with
+"""Spec check for the MISUMI 5 series 2020, 2040, 4040, 2060 and 2080 extrusions: measures the part SolidCraft inserted with
 SolidCraft's inspect commands and compares every dimension with the catalogue value (sources.toml ids).
 
 Section properties against the printed table (sources.toml rows 1900-1999): the cross-section area is the end-face area measured
@@ -70,11 +70,17 @@ def probes(e, x):
         return out
     # two bore cores around a central cavity (2040): the printed core 8 runs from a slot floor to the cavity's roof (or floor); the
     # cavity itself is drawn, not dimensioned (sources.toml row 2005): measured from the drawing, marked tier 2
-    v = sp.void; vl = lambda a, b: _w(x, (a, b)); tag = "measured from the drawing, not printed"
+    v = sp.void; cy = max(sp.void_at); vl = lambda a, b: _w(x, (a, b + cy)); tag = "measured from the drawing, not printed"
     out.append(("distance between opposite slot floors (T to B)", sp.h - 2 * s.depth, f"{src} derived: height less two slot depths",
                 _dist(B, sp_("T", off, u, s.depth), sp_("B", sp.slots["B"][0], -u, s.depth))))
     out.append(("core (slot floor to central cavity)", sp.core, f"{src} core '{sp.core:g}'", _dist(B, sp_("T", off, u, s.depth), vl(-u, v.hh))))
-    out.append(("central cavity width (wall to wall)", 2 * v.hw, f"{src} drawing, {tag}", _dist(B, vl(-v.hw, 0.0), vl(v.hw, 0.0))))
+    if len(sp.void_at) > 1:      # two cavities apart by the bore pitch: the core between them is the printed 8 as well (cavity floor to the next cavity's roof)
+        lo = sorted(sp.void_at)[-2]
+        out.append(("core between two central cavities", sp.core, f"{src} core '{sp.core:g}'", _dist(B, vl(-u, -v.hh), _w(x, (-u, lo + v.hh)))))
+    if sp.void_hw_printed:
+        out.append(("leg (outer face to central cavity wall)", sp.w / 2 - v.hw, f"{src} '2'", _dist(B, _w(x, (-sp.w / 2, cy)), _w(x, (-v.hw, cy)))))
+    out.append(("central cavity width (wall to wall)", 2 * v.hw, f"{src} drawing, {tag}" if not sp.void_hw_printed else f"{src} '2' (outer face to wall)",
+                _dist(B, vl(-v.hw, 0.0), vl(v.hw, 0.0))))
     out.append(("central cavity height (roof to floor)", 2 * v.hh, f"{src} drawing, {tag}; roof = bore centre less half the core", _dist(B, vl(0.0, v.hh), vl(0.0, -v.hh))))
     out.append(("central cavity wall length (shoulder to shoulder)", 2 * v.sh, f"{src} drawing, {tag}", _dist(B, vl(v.hw - 0.5, v.sh), vl(v.hw - 0.5, -v.sh))))
     return out
@@ -137,23 +143,27 @@ def check(e, sc, out):
         # centre V-groove of the top slot's floor: two 45 degree planes (a wrench hole may cut each into pieces). Any piece's centroid
         # lies on its plane, so the planes are known exactly; their intersection is the groove bottom, their crossings of the floor
         # plane its edges.
-        gv = [f for f in faces if f.get("plane_normal") and abs(abs(f["plane_normal"][1]) - 0.5 ** 0.5) < 1e-6
+        sl = math.atan2(s.groove_d, s.groove_w / 2)           # the flank's slope against the floor (45 degrees for the 0.3 x 0.6 groove, 30 for the printed 120)
+        gv = [f for f in faces if f.get("plane_normal") and abs(abs(f["plane_normal"][1]) - math.sin(sl)) < 1e-6
               and abs(f["centroid"][1] - fp[0]) < s.groove_w / 2 and fp[1] - s.groove_d < f["centroid"][2] < fp[1]]
         planes = {}
         for f in gv:
             n = f["plane_normal"]; planes.setdefault((round(n[1], 6), round(n[2], 6)), (n[1], n[2], n[1] * f["centroid"][1] + n[2] * f["centroid"][2]))
-        R.eq("slot-floor centre groove: 45 degree planes in the top slot", 2, len(planes), f"{src} drawing", "measured from the drawing, not printed")
+        gsrc, gnote = ((f"{src} Slot Bottom Details '{s.groove_d:g}', '{sp.groove_angle:g} deg'", "printed depth and angle; the width follows") if sp.groove_angle
+                       else (f"{src} drawing", "measured from the drawing, not printed"))
+        R.eq("slot-floor centre groove: two flank planes in the top slot" if sp.groove_angle else "slot-floor centre groove: 45 degree planes in the top slot",
+             2, len(planes), gsrc, gnote)
         if len(planes) == 2:
             (a1, b1, d1), (a2, b2, d2) = planes.values()
             det = a1 * b2 - a2 * b1
             z_apex = (a1 * d2 - a2 * d1) / det
             ys = sorted((d - b * fp[1]) / a for a, b, d in ((a1, b1, d1), (a2, b2, d2)))
-            R.num("slot-floor centre groove depth", s.groove_d, fp[1] - z_apex, 0.005, f"{src} drawing", "measured from the drawing, not printed")
-            R.num("slot-floor centre groove width", s.groove_w, ys[1] - ys[0], 0.005, f"{src} drawing", "measured from the drawing, not printed")
+            R.num("slot-floor centre groove depth", s.groove_d, fp[1] - z_apex, 0.005, gsrc, gnote)
+            R.num("slot-floor centre groove width", s.groove_w, ys[1] - ys[0], 0.005, gsrc, gnote)
     ea = pr.expected_area(sp)
     R.num("cross-section area vs drawing", ea, endface, 0.001 * ea, f"{src} drawing", "area from the dimensions")
     pa = sp.published_area
-    tsrc = "S22 " + src.split(" ", 1)[1]      # the product table, S22 p.529
+    tsrc = pr.TABLE_SRC.get(sp.page.split(" ", 1)[0], sp.page.split(" ", 1)[0]) + " " + src.split(" ", 1)[1]      # the product table: S22 p.529 / p.530 for the 2014 pages, S31 p.2688 for its own
     area_row = (f"cross-section area vs published {pa:g}", pa, endface, max(0.003 * pa, 0.5), tsrc)
     if (sp.key, "area") in pr.CONFLICTS:
         R.conflict(*area_row, pr.CONFLICTS[(sp.key, "area")] + " (data/conflicts.csv)")
@@ -193,12 +203,12 @@ def check(e, sc, out):
     R.eq(f"outer corners R{sp.corner_r:g} (count)", 4, len([1 for o, a in g.get(round(sp.corner_r, 3), []) if abs(abs(a[0]) - 1) < 1e-6]), src, f"'4-R{sp.corner_r:g}'")
     n_tips = 2 * sum(len(v) for v in sp.slots.values())
     if sp.void and round(sp.void.r, 3) == round(s.tip_r, 3):
-        n_tips += 8                                                  # the eight rounds of the central cavity have the same radius
+        n_tips += 8 * len(sp.void_at)                                # the eight rounds of each central cavity have the same radius
     if sp.cross and round(sp.cross.arm_r, 3) == round(s.tip_r, 3):
         n_tips += 8                                                  # so have the eight rounds of the arm tips
     R.at_least(f"lip-tip rounds R{s.tip_r:g} (count)", n_tips, len(g.get(round(s.tip_r, 3), [])), f"{src} drawing", "measured; R0.3 printed on S5 p.756")
     if sp.void and round(sp.void.r, 3) != round(s.tip_r, 3):
-        R.at_least(f"central cavity rounds R{sp.void.r:g} (count)", 8, len(g.get(round(sp.void.r, 3), [])), f"{src} drawing", "measured from the drawing, not printed")
+        R.at_least(f"central cavity rounds R{sp.void.r:g} (count)", 8 * len(sp.void_at), len(g.get(round(sp.void.r, 3), [])), f"{src} drawing", "measured from the drawing, not printed")
     if sp.cross:
         R.at_least(f"opening rounds R{sp.cross.notch_r:g} (count)", 8, len(g.get(round(sp.cross.notch_r, 3), [])), f"{src} drawing", "measured from the drawing, not printed")
     if not e.end_tap and not e.wrench:

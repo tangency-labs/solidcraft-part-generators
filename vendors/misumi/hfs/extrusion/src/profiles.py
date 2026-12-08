@@ -82,6 +82,10 @@ class Profile:
     void: Void | None = None      # the central cavity (2040), None when the section has none
     wrench_modelled: bool = True  # wrench access holes modelled for this profile (S3 p.759)
     cross: Cross | None = None    # the central cavity of the four-bore profile (4040); its bores are part of that loop, not separate circles
+    void_at: tuple = (0.0,)       # centres (y) of the closed central cavities: one on the 2040, two on the 2060, three on the 2080 (data/profiles.csv void_at)
+    groove_angle: float = 0.0     # included angle of the slot-floor groove when the source prints it (120 degrees on S31 p.2688), else 0 (measured)
+    void_hw_printed: bool = False  # the cavity's wall distance is printed (the 2 on S31 p.2688), not measured
+    edition: str = ""             # how the part text names the catalogue edition of this row's source ("" = the 2014 pages)
 
 # ---- one row per profile in data/profiles.csv (S1 p.529). The 45 degree flank is checked at load.
 
@@ -91,12 +95,19 @@ def _slots(txt):
 def _bores(txt):
     return tuple(tuple(num(v) for v in b.split(":")) for b in txt.split("|")) if txt else ()
 
+# how the part text names a source's catalogue edition ("" = the 2014 pages, the generator's first source); and the source whose
+# product table (mass, area, moments) a profile's published figures come from (S22 for the 2014 pages' tables; the 2019 page holds its own)
+EDITION = {"S31": "2019 (US) "}
+TABLE_SRC = {"S1": "S22"}
 P = {}
 for _r in read_csv(DATA / "profiles.csv"):
     _sd = SlotDim(mouth=num(_r["mouth"]), lip=num(_r["lip"]), cavity=num(_r["cavity"]), d0=num(_r["d0"]),
                   floor_half=num(_r["floor_half"]), depth=num(_r["depth"]), tip_r=num(_r["tip_r"]),
                   groove_d=num(_r["groove_d"]) or 0.0, groove_w=num(_r["groove_w"]) or 0.0)
     _sd.check()
+    _ga = num(_r["groove_angle"]) if _r.get("groove_angle") else 0.0
+    if _ga:        # printed included angle and depth: the width follows (the table's groove_w is that derived value, checked here)
+        assert abs(_sd.groove_w - 2 * _sd.groove_d * math.tan(math.radians(_ga / 2))) < 1e-6, (_r["key"], _sd.groove_w)
     _void = None
     if _r["void_hw"]:
         _void = Void(num(_r["void_hw"]), num(_r["void_hh"]), num(_r["void_sh"]), num(_r["void_r"]), _sd.floor_half)
@@ -117,7 +128,9 @@ for _r in read_csv(DATA / "profiles.csv"):
                            (num(_r["published_ix"]), num(_r["published_iy"])), _r["cite"],
                            (num(_r["wrench_h"]), num(_r["wrench_j"]), num(_r["wrench_k"])),
                            tuple(num(d) for d in _r["wrench_d"].split("|")), num(_r["published_mass"]),
-                           num(_r["core"]), num(_r["pitch"]) or 0.0, _void, bool(num(_r["wrench_modelled"])), _cross)
+                           num(_r["core"]), num(_r["pitch"]) or 0.0, _void, bool(num(_r["wrench_modelled"])), _cross,
+                           tuple(num(v) for v in _r["void_at"].split("|")) if _r.get("void_at") else (0.0,), _ga,
+                           bool(_r.get("void_hw_printed")), EDITION.get(_r["cite"].split(" ", 1)[0], ""))
 
 # ---- geometry -----------------------------------------------------------------------------
 SIDES = "RTLB"   # CCW: right (+x) first, then top (+y), left, bottom
@@ -157,14 +170,16 @@ def outline(p: Profile):
                 pts.append((c[0] + uu * t[0] - v * n[0], c[1] + uu * t[1] - v * n[1], tag))
     return pts
 
-def void_outline(p: Profile):
-    """The central cavity's outline, counter-clockwise: list of (x, y, rounded). The eight shoulder corners are rounded (R void.r)."""
+def void_outline(p: Profile, cy: float = 0.0):
+    """The outline of the central cavity centred at height cy, counter-clockwise: list of (x, y, rounded). The eight shoulder corners
+    are rounded (R void.r)."""
     v = p.void
     if v is None:
         return []
     f, fx = v.fh, v.fh + (v.hh - v.sh)          # roof half width; where the 45 degree flank meets the shoulder line
-    return [(v.hw, -v.sh, True), (v.hw, v.sh, True), (fx, v.sh, True), (f, v.hh, False), (-f, v.hh, False), (-fx, v.sh, True),
-            (-v.hw, v.sh, True), (-v.hw, -v.sh, True), (-fx, -v.sh, True), (-f, -v.hh, False), (f, -v.hh, False), (fx, -v.sh, True)]
+    o = [(v.hw, -v.sh, True), (v.hw, v.sh, True), (fx, v.sh, True), (f, v.hh, False), (-f, v.hh, False), (-fx, v.sh, True),
+         (-v.hw, v.sh, True), (-v.hw, -v.sh, True), (-fx, -v.sh, True), (-f, -v.hh, False), (f, -v.hh, False), (fx, -v.sh, True)]
+    return [(x, y + cy, r) for x, y, r in o]
 
 # ---- the four-bore profile's cavity: an exact closed loop of lines and arcs ------------------------------------------------------
 def _fillet_chain(pts, radii):
@@ -316,8 +331,8 @@ def expected_area(p: Profile) -> float:
             a -= math.pi * (d / 2) ** 2
     else:
         a -= loop_integrals(cross_loop(p))[0]
-    vo = void_outline(p)
-    if vo:
+    for vcy in (p.void_at if p.void else ()):
+        vo = void_outline(p, vcy)
         poly = [(x, y) for x, y, _ in vo]
         a -= abs(_shoelace(poly))
         for (x, y, rd), (ang, cvx) in zip(vo, _corner_angles(poly)):    # a convex corner of the cavity gives material back, a reflex one takes it
@@ -369,8 +384,8 @@ def expected_moments(p: Profile):
     else:
         _, cx_, cy_ = loop_integrals(cross_loop(p))
         ix -= cx_; iy -= cy_
-    vo = void_outline(p)
-    if vo:
+    for vcy in (p.void_at if p.void else ()):
+        vo = void_outline(p, vcy)
         poly = [(x, y) for x, y, _ in vo]
         vx, vy = _poly_moments(poly)[1:]
         sv = 1 if _shoelace(poly) > 0 else -1
