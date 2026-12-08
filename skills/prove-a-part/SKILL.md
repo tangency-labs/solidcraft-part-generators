@@ -214,6 +214,7 @@ PyMuPDF, which is AGPL) and a Chromium or Chrome (`CHROME=<path>`, else one on P
    reviewer.**
 
 `--skip-build` rebuilds only the page from a saved `build.json`. Use it when you change `src/proof.py`.
+`--public` also writes the drawing-free `PROOF-<CODE>.md` and `shots/proof-<code>-*.png` into the generator folder (section 6).
 
 Read the page yourself before anyone else does, **in the PDF, not the HTML**: render each page of `proof.pdf` to a picture
 and look at every section. Section 1 must show the source drawing with its lettering beside ours; section 2 the overlay and

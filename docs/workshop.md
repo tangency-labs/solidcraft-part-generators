@@ -32,7 +32,7 @@ The structural validator ports the upstream reader's id, paths, required files,
 manifest/script/table byte caps, counts, parameter ranges, row statuses and pages.
 It uses the repository's Python template parser. It does not compile Rhai, evaluate
 the model, or prove engine equivalence; those remain engine validation tasks.
-The whole-tree generator workflow runs the structural check and unit test; the
+The `quick` and `generator` workflows run the structural check and unit test; the
 release workflow attaches archives, digests and JSON manifests alongside the
 existing parts-library artifacts.
 
@@ -56,8 +56,6 @@ constant to confirm when the first engine-bearing release is known. The engine
 currently reads folders, not zip archives: extract the id folder into the engine's
 generators directory or pass its folder path. Workshop downloading, archive
 installation and the final generator listing schema still need upstream support.
-The current tree also lacks `qe-guideway.sc` referenced by the QE package; the
-whole-tree check and release intentionally fail until that model is supplied.
 
 Once the repository and release assets are public and the engine release and
 listing schema are confirmed, publish a version tag, then submit each listing

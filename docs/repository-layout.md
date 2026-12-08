@@ -11,7 +11,7 @@ ever has to) moved on its own. The folder is the unit; the repository only share
 3. **Versions and tags per generator.** The `version` in a generator's `generator.toml` (x.Y.Z) is that generator's own. A pull request that changes a
    generator's files must raise it (`tools/versions check origin/main`, run by `quick.yml`): patch for a fix, minor for a new code or feature.
    Needing no bump: `checks/` (a re-check on a new SolidCraft release), `PROVENANCE.md`, `review.toml`, the folder's `README.md`, `preview.png`, `shots/`.
-   After the merge, the `tag` workflow creates the tag `<id>/v<version>` (for example `misumi.hnt.t-nut/v0.1.1`) for each generator whose version changed.
+   After the merge, the `tag` workflow creates the tag `<id>/v<version>` (for example `misumi.hfs.extrusion/v0.1.1`) for each generator whose version changed.
    The tag is made by the workflow, never by hand. A fix bumps only that generator; the others keep their version and tag.
 4. **Pull requests get the quick checks; the full matrix runs nightly.** A pull request that changes a generator commits the results of
    `tools/check` for every supported SolidCraft release (`checks/<version>/`, run on the contributor's or our own machines) and the `PROVENANCE.md`
@@ -33,7 +33,7 @@ generator is touched.
 ## Moving a generator out
 
 Nothing ties a folder to this repository. `git subtree split --prefix vendors/<vendor>/<series>/<generator> -b <branch>` writes a branch whose root is
-the generator folder and whose history is exactly the commits that touched it (for `vendors/misumi/hnt/t-nut`: 3 commits, with their original authors and dates). Push the
+the generator folder and whose history is exactly the commits that touched it (with their original authors and dates). Push the
 branch to a new repository's `main` and that generator has its own repository; copy `runtime/`, `schema/` and `tools/` beside it as the other generators do.
 `git subtree` ships with git's contrib files; some distributions package it separately.
 

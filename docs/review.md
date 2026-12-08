@@ -28,3 +28,40 @@ citation, `tools/check` re-run, and the row marked `corrected`; then `sources_ha
 Every generator page (PROVENANCE.md) carries a **Verified by** line built from this file: an AI review reads "independent AI re-read of every
 dimension row against the cited pages (cell by cell, <date>); not reviewed by a person". A page never implies a person checked it
 unless `reviewer_kind = "person"`.
+
+## Declared source conflicts
+
+Sometimes a catalogue contradicts itself. The printed dimensions, the printed area (or mass) and the printed moments cannot all be
+true of one shape. A **declared source conflict** says so in the open instead of bending the model to fit one of them.
+`skills/prove-a-part/SKILL.md` ("When the source contradicts itself") is the rule; this section is what a contributor does and what a
+reviewer checks.
+
+**The evidence it needs.** Numbers anyone can redo, shown in the `why` text before the claim is made. The worked case is HFS5-4040
+(`vendors/misumi/hfs/extrusion/data/conflicts.csv`): the printed area is 472 mm2, but all material lies at least 11.08 mm from the
+centre. Taking out the 4.83 mm2 or more that 472 needs would lower Ix + Iy by at least 4.83 x 11.08^2 = 593 mm4. The printed moments
+(8.89 x 10^4 each) allow a drop of at most 119. So no shape fits. The model follows the drawing and the moments, and the printed mass
+agrees with the printed area, not with the section, so the mass row is declared too. Also sweep each drawn-only feature, and never
+move one to close the gap.
+
+**How to declare it.**
+
+1. Add a row to the generator's `data/conflicts.csv`: `profile,row,why,source,page,status`.
+2. Have `src/check.py` call `Rows.conflict(...)` for that row, passing the `why` text.
+3. Leave that profile out of any back-solve that uses the conflicting figure.
+4. Put the argument in the proof notes, and mark the part text.
+
+**What CONFLICT does.**
+
+- `tools/check`: the row is shown as CONFLICT, is not counted as a pass, and does not fail the code. The summary counts conflicts
+  separately.
+- `PROVENANCE.md`: a "Declared source conflicts" list gives each row and its reason.
+- The proof page and its summary: the row reads CONFLICT, the verdict names it, and it is never counted as a match.
+
+**It fails once the value is back in band.** If the measured value comes within its tolerance, the row FAILS (`STALE CONFLICT` on
+the proof) and says to remove the declaration. A stale declaration cannot hide anything.
+
+**Reviewers.** Redo the arithmetic against the cited page. Check that the declaration covers only the rows that truly conflict and
+that nothing was moved to make a row pass.
+
+**A printed dimension stops the work.** A conflict in a printed-dimensioned feature, not just a printed total, is not declared.
+Stop and report it to the reviewer.
