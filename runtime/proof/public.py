@@ -63,7 +63,7 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
         if st in ("OUTSIDE", "STALE CONFLICT"): bad.append(r["item"])
         if st == pg.CONFLICT: conflicts.append(r["item"])
         how = r.get("how", "") + (f" SOURCE CONFLICT: {r['conflict']}" if r.get("conflict") else "")
-        ind.append(f"| {_f(r['item'])} | {r['published']:g} | {_f(r['ours'], 3)} | {pct:+.2f} % | ±{r['tol_pct']:g} % | "
+        ind.append(f"| {_f(r['item'])} | {r['published']:g} | {_f(r['ours'], 3)} | {pct:+.2f} % | ±{r['tol_pct']:.3g} % | "
                    f"{st if st.startswith('match') else '**' + st + '**'} | {_f(how)} |")
     spec = b["spec_rows"]; sfail = [r for r in spec if not r[0]]; sconf = [r for r in spec if r[0] == pg.CONFLICT]
     if cmpd and cmpd["max_kept"] > cmpd["stroke_mm"] / 2: bad.append("outline distance")

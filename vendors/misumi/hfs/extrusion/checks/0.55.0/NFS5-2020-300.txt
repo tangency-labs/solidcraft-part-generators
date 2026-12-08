@@ -11,19 +11,19 @@ PASS      slot depth, R slot 1 (outer face to floor)                     spec   
 PASS      slot depth (outer face to floor)                               spec         6  got     6.0000  +-0.005  [S1 p.529 depth '6']
 PASS      slot depth, L slot 1 (outer face to floor)                     spec         6  got     6.0000  +-0.005  [S1 p.529 depth '6']
 PASS      slot depth, B slot 1 (outer face to floor)                     spec         6  got     6.0000  +-0.005  [S1 p.529 depth '6']
-PASS      slot-floor centre groove: 45 degree planes in the top slot     spec         2  got          2           [S1 p.529 drawing] measured from the drawing, not printed
-PASS      slot-floor centre groove depth                                 spec       0.3  got     0.3000  +-0.005  [S1 p.529 drawing] measured from the drawing, not printed
-PASS      slot-floor centre groove width                                 spec       0.6  got     0.6000  +-0.005  [S1 p.529 drawing] measured from the drawing, not printed
-PASS      cross-section area vs drawing                                  spec     182.5  got   182.4723  +-0.182472 [S1 p.529 drawing] area from the dimensions
-PASS      cross-section area vs published 183                            spec       183  got   182.4723  +-0.549  [S22 p.529] published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)
-PASS      mass per metre vs published 0.5 kg/m (consistency)             spec       0.5  got     0.4927  +-0.05   [S22 p.529] area x 2.70 g/cm3 for A6063S-T5: the alloy's published nominal density (S30 p.2 physical properties table) (this material's only printed mass allows 2.46 to 3.01, too wide to fix it) (data/materials.csv): a check of our area against the printed area, not independent of it; band is half a unit of the printed digit
-PASS      moment of inertia (smaller) of the profile vs published        spec      7420  got  7427.1703  +-74.2   [S22 p.529] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
-PASS      moment of inertia (larger) of the profile vs published         spec      7420  got  7427.1703  +-74.2   [S22 p.529] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
-PASS      polar moment Ix + Iy vs published (SolidCraft inertia tensor)  spec 1.484e+04  got 14817.0795  +-148.4  [S22 p.529] I_xx / (rho L) from component.properties; mesh integral, planar faces exact, bores within 0.1 %
+PASS      slot-floor centre groove: two flank planes in the top slot     spec         2  got          2           [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor centre groove depth                                 spec       0.3  got     0.3000  +-0.005  [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor centre groove width                                 spec     1.039  got     1.0392  +-0.005  [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      cross-section area vs drawing                                  spec     182.9  got   182.9491  +-0.182949 [S1 p.529 drawing] area from the dimensions
+PASS      cross-section area vs published 183                            spec       183  got   182.9491  +-0.549  [S22 p.529] published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)
+PASS      mass per metre vs published 0.5 kg/m (consistency)             spec       0.5  got     0.4940  +-0.05   [S22 p.529] area x 2.70 g/cm3 for A6063S-T5: the alloy's published nominal density (S30 p.2 physical properties table) (this material's only printed mass allows 2.46 to 3.01, too wide to fix it) (data/materials.csv): a check of our area against the printed area, not independent of it; band is half a unit of the printed digit
+PASS      moment of inertia (smaller) of the profile vs published        spec      7420  got  7444.4692  +-74.2   [S22 p.529] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
+PASS      moment of inertia (larger) of the profile vs published         spec      7420  got  7444.4692  +-74.2   [S22 p.529] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
+PASS      polar moment Ix + Iy vs published (SolidCraft inertia tensor)  spec 1.484e+04  got 14851.6824  +-148.4  [S22 p.529] I_xx / (rho L) from component.properties; mesh integral, planar faces exact, bores within 0.1 %
 PASS      bore O4.2 at (0, 0)                                            spec       yes  got        yes           [S1 p.529]
 PASS      bores O4.2 (count)                                             spec         1  got          1           [S1 p.529]
 PASS      outer corners R1 (count)                                       spec         4  got          4           [S1 p.529] '4-R1'
 PASS      lip-tip rounds R0.3 (count)                                    spec       >=8  got          8           [S1 p.529 drawing] measured; R0.3 printed on S5 p.756
-PASS      volume = area x L                                              spec 5.474e+04  got 54741.6767  +-0.6    [derived]
+PASS      volume = area x L                                              spec 5.488e+04  got 54884.7352  +-0.6    [derived]
 PASS      part number metadata                                           spec NFS5-2020-300  got NFS5-2020-300           [-]
 27/27 passed

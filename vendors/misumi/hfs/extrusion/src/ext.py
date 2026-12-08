@@ -7,7 +7,7 @@ reads data/*.csv itself, and tools/check compares the part SolidCraft inserted w
 from __future__ import annotations
 import re
 from dataclasses import dataclass, field
-from .profiles import P, DATA, CONFLICTS
+from .profiles import P, DATA, CONFLICTS, GROOVE_SRC
 from runtime.table import read_csv, num
 
 class CodeError(ValueError):
@@ -76,8 +76,10 @@ class Extrusion:
         for side, w in sorted(self.wrench.items()):
             d += f", {side.lower() == 'l' and 'left' or 'right'} wrench access holes x{w['rows']} {w['axis_name']} d{self.wrench_d:g}"
         if self.spec.groove_angle:
-            groove = (f"; the slot-floor centre groove follows the page's printed depth {self.spec.slot.groove_d:g} and "
-                      f"{self.spec.groove_angle:g} degree angle (its section drawing shows it smaller)")
+            gpage = GROOVE_SRC[self.spec.page.split(" ", 1)[0]][1]       # "" when the profile's own page prints it
+            whose = f"the {gpage} " if gpage else "the page's "
+            groove = (f"; the slot-floor centre groove follows the printed depth {self.spec.slot.groove_d:g} and "
+                      f"{self.spec.groove_angle:g} degree angle of {whose}Slot Bottom Details (this page's section drawing shows it smaller)")
         else:
             groove = ("; the slot-floor centre groove is measured from the drawing, not a printed dimension" if self.spec.slot.groove_d else "")
         if self.spec.void and self.spec.void_hw_printed:
