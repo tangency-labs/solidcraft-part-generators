@@ -24,6 +24,8 @@ jobs:
         run: tools/versions check "origin/${{ github.base_ref }}"
       - run: tools/provenance --check
       - run: tools/lint
+      - name: Unit tests of the shared runtime (no SolidCraft)
+        run: python3 -m unittest discover -s tests
       - run: tools/tables --check
       - run: tools/build-index --check
       - run: tools/workshop --check

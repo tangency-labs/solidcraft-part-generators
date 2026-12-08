@@ -9,6 +9,11 @@ from runtime.sc import CLI
 
 CONFLICT = "CONFLICT"
 
+def within(got, spec, tol) -> bool:
+    """got lies in spec +- tol. A value exactly on the edge passes even when float error puts it a hair outside
+    (10.05 against 10.0 +- 0.05): the allowance is 1e-9 of the tolerance, or 1e-12 absolute, whichever is larger."""
+    return got is not None and abs(got - spec) <= tol + max(abs(tol) * 1e-9, 1e-12)
+
 def label(ok) -> str:
     """A row's status word: PASS, FAIL, or CONFLICT (a declared source conflict: shown, never counted as a pass)."""
     return CONFLICT if ok == CONFLICT else ("PASS" if ok else "FAIL")
@@ -19,17 +24,17 @@ class Rows:
         """A row whose printed value contradicts the source's own other printed values (declared in the generator's data, with the
         reason). It is shown as CONFLICT, is not counted as a pass, and does not fail the code. If the measured value comes within the
         band after all, the declaration no longer holds and the row FAILS, so a stale declaration cannot hide anything."""
-        within = got is not None and abs(got - spec) <= tol
-        self.rows.append((False if within else CONFLICT, name, f"{spec:.4g}", "-" if got is None else f"{got:.4f}", f"+-{tol:g}", src,
-                          ("declared source conflict no longer holds (the value is within its band): remove the declaration" if within
+        within_ = within(got, spec, tol)
+        self.rows.append((False if within_ else CONFLICT, name, f"{spec:.4g}", "-" if got is None else f"{got:.4f}", f"+-{tol:g}", src,
+                          ("declared source conflict no longer holds (the value is within its band): remove the declaration" if within_
                            else "SOURCE CONFLICT: " + why)))
     def num(self, name, spec, got, tol, src, note=""):
-        ok = got is not None and abs(got - spec) <= tol
+        ok = within(got, spec, tol)
         self.rows.append((ok, name, f"{spec:.4g}", "-" if got is None else f"{got:.4f}", f"+-{tol:g}", src, note))
     def true(self, name, cond, src, note=""):
         self.rows.append((bool(cond), name, "yes", "yes" if cond else "no", "", src, note))
     def at_least(self, name, spec, got, src, note=""):
-        self.rows.append((got >= spec, name, f">={spec}", str(got), "", src, note))
+        self.rows.append((got is not None and got >= spec, name, f">={spec}", "-" if got is None else str(got), "", src, note))
     def eq(self, name, spec, got, src, note=""):
         self.rows.append((spec == got, name, str(spec), str(got), "", src, note))
     def print(self):
