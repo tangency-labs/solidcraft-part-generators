@@ -22,7 +22,9 @@ def codes(gen, n, seed=20261208):
     d = gen.dir / "data"
     rng = random.Random(seed)
     types = read_csv(d / "types.csv")
-    profiles = read_csv(d / "profiles.csv")
+    # the merged rows the design reads (data/profiles.csv plus data/series-common.csv, written by tools/tables): a shared value such as
+    # tap_depth lives only in series-common.csv
+    profiles = read_csv(gen.dir / "parametric" / "hfs-extrusion" / "tables" / "sections.csv")
     fixed = read_csv(d / "fixed.csv")
     par = {r["name"]: float(r["value"]) for r in read_csv(d / "params.csv")}
     lmin, lmax, step = par["l_min"], par["l_max"], par["l_step"]
