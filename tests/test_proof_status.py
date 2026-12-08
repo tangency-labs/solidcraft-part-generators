@@ -1,7 +1,7 @@
 """runtime.proof.page: indep_status() and spec_label(). Pure functions; the page's heavier imports are not exercised."""
 import os, sys, unittest
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from runtime.proof.page import indep_status, spec_label, CONFLICT
+from runtime.proof.status import indep_status, spec_label, CONFLICT
 
 
 def row(ours, published=100.0, tol_pct=1.0, **kw):
