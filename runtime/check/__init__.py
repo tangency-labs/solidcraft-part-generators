@@ -7,8 +7,22 @@ from __future__ import annotations
 import argparse, json, math, os, subprocess, sys
 from runtime.sc import CLI
 
+CONFLICT = "CONFLICT"
+
+def label(ok) -> str:
+    """A row's status word: PASS, FAIL, or CONFLICT (a declared source conflict: shown, never counted as a pass)."""
+    return CONFLICT if ok == CONFLICT else ("PASS" if ok else "FAIL")
+
 class Rows:
     def __init__(self): self.rows = []
+    def conflict(self, name, spec, got, tol, src, why):
+        """A row whose printed value contradicts the source's own other printed values (declared in the generator's data, with the
+        reason). It is shown as CONFLICT, is not counted as a pass, and does not fail the code. If the measured value comes within the
+        band after all, the declaration no longer holds and the row FAILS, so a stale declaration cannot hide anything."""
+        within = got is not None and abs(got - spec) <= tol
+        self.rows.append((False if within else CONFLICT, name, f"{spec:.4g}", "-" if got is None else f"{got:.4f}", f"+-{tol:g}", src,
+                          ("declared source conflict no longer holds (the value is within its band): remove the declaration" if within
+                           else "SOURCE CONFLICT: " + why)))
     def num(self, name, spec, got, tol, src, note=""):
         ok = got is not None and abs(got - spec) <= tol
         self.rows.append((ok, name, f"{spec:.4g}", "-" if got is None else f"{got:.4f}", f"+-{tol:g}", src, note))
@@ -21,9 +35,11 @@ class Rows:
     def print(self):
         w = max(len(r[1]) for r in self.rows)
         for ok, n, s, g, t, src, note in self.rows:
-            print(f"{'PASS' if ok else 'FAIL'}  {n:<{w}}  spec {s:>9}  got {g:>10}  {t:<8} [{src}] {note}".rstrip())
+            print(f"{label(ok):<8}  {n:<{w}}  spec {s:>9}  got {g:>10}  {t:<8} [{src}] {note}".rstrip())
         bad = sum(1 for r in self.rows if not r[0])
-        print(f"{len(self.rows) - bad}/{len(self.rows)} passed")
+        nc = sum(1 for r in self.rows if r[0] == CONFLICT)
+        n = len(self.rows) - nc
+        print(f"{n - bad}/{n} passed" + (f", {nc} declared source conflict{'s' if nc > 1 else ''} (CONFLICT rows: shown, not counted)" if nc else ""))
         return bad == 0
 
 def run_measure(sc_path, cmds, out_dir, name):

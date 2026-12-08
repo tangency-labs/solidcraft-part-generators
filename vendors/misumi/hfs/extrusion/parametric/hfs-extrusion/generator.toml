@@ -1,6 +1,6 @@
 format = "solidcraft-generator/2"
 id = "hfs-extrusion"
-name = "MISUMI aluminium extrusions, 5 series 2020 and 2040"
+name = "MISUMI aluminium extrusions, 5 series 2020, 2040 and 4040"
 license = "CC0-1.0"
 model = "hfs-extrusion.sc"
 
@@ -29,3 +29,9 @@ source = "MISUMI FA catalogue S1 (sources.toml), p.530"
 page = "p.530"
 status = "verified"
 note = "the slot-floor grooves and the central cavity are read from the drawing, not printed: see the generator README, not guaranteed"
+
+[rows."4040"]
+source = "MISUMI FA catalogue S1 (sources.toml), p.530"
+page = "p.530"
+status = "verified"
+note = "the slot-floor grooves and the central cavity (arm width, the opening of each bore, rounds) are read from the drawing, not printed: see the generator README, not guaranteed"

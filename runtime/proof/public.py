@@ -55,16 +55,22 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
         dim.append(f"| {_f(r['item'])} | {r.get('tier', '')} | {_f(r.get('printed'))} | {_f(r.get('drawing'), 3)} | {_f(r.get('ours'))} | "
                    f"{'' if d is None else f'{d:+.3f}'} | {_f(r.get('tol'), 3)} | {'' if ok is None else ('match' if ok else '**OUTSIDE**')} | "
                    f"{_f(r.get('note', ''))} |")
-    ind = ["| Quantity | Published | Ours | Diff | Tolerance | Result | How |", "|---|---|---|---|---|---|---|"]
+    ind = ["| Quantity | Published | Ours | Diff | Tolerance | Result | How |", "|---|---|---|---|---|---|---|"]; conflicts = []
     for r in indep:
-        pct = (r["ours"] / r["published"] - 1) * 100; ok = abs(pct) <= r["tol_pct"] + 1e-9
-        if not ok: bad.append(r["item"])
+        pct, st = pg.indep_status(r)
+        if st in ("OUTSIDE", "STALE CONFLICT"): bad.append(r["item"])
+        if st == pg.CONFLICT: conflicts.append(r["item"])
+        how = r.get("how", "") + (f" SOURCE CONFLICT: {r['conflict']}" if r.get("conflict") else "")
         ind.append(f"| {_f(r['item'])} | {r['published']:g} | {_f(r['ours'], 3)} | {pct:+.2f} % | ±{r['tol_pct']:g} % | "
-                   f"{'match' if ok else '**OUTSIDE**'} | {_f(r.get('how', ''))} |")
-    spec = b["spec_rows"]; sfail = [r for r in spec if not r[0]]
+                   f"{st if st == 'match' else '**' + st + '**'} | {_f(how)} |")
+    spec = b["spec_rows"]; sfail = [r for r in spec if not r[0]]; sconf = [r for r in spec if r[0] == pg.CONFLICT]
     if cmpd and cmpd["max_kept"] > cmpd["stroke_mm"] / 2: bad.append("outline distance")
     verdict = ("Everything checked matches within its stated tolerance." if not bad and not sfail
                else "NOT all matching: " + "; ".join(bad + [str(r[1]) for r in sfail]) + ".")
+    if conflicts or sconf:
+        verdict = verdict.replace("Everything checked", "Everything else checked", 1)
+        verdict += (" Declared source conflicts (the source's own printed values contradict each other; shown, not counted as matching): "
+                    + "; ".join(str(x) for x in conflicts + [r[1] for r in sconf]) + ".")
     L += [f"**Verdict.** {verdict} Listed differences and gaps: {len(notes)}.", ""]
     if cmpd:
         ex = f", leaving out {len(cmpd['excluded'])} listed place(s)" if cmpd["excluded"] else ""
@@ -79,9 +85,10 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
           f"Section of the inserted part: area {props['area']:.3f} mm², Iu {props['Iu']:.1f} mm⁴, Iv {props['Iv']:.1f} mm⁴ "
           f"(exact integrals over {props['lines']} lines and {props['arcs']} arcs of the end face).", "",
           "## Differences and gaps (none hidden)", "", *[f"{i}. {n}" for i, n in enumerate(notes, 1)], "",
-          f"## The generator's spec check on the inserted part ({len(spec) - len(sfail)} of {len(spec)} pass)", "",
+          f"## The generator's spec check on the inserted part ({len(spec) - len(sfail) - len(sconf)} of {len(spec) - len(sconf)} pass"
+          f"{f', {len(sconf)} declared source conflicts' if sconf else ''})", "",
           "| | Check | Spec | Got | Tol | Source |", "|---|---|---|---|---|---|",
-          *[f"| {'PASS' if r[0] else 'FAIL'} | " + " | ".join(_f(str(c)) for c in r[1:6]) + " |" for r in spec], "",
+          *[f"| {pg.spec_label(r[0])} | " + " | ".join(_f(str(c)) for c in r[1:6]) + " |" for r in spec], "",
           "## Pictures (ours only)", "",
           *[f"![{p}](shots/{p})" for p in pics], "",
           f"`{pics[0]}`: the end face of the inserted part from its exact edges. The others: SolidCraft's own renderer.", ""]

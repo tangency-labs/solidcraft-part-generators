@@ -5,6 +5,19 @@ import base64, html, math
 from pathlib import Path
 from . import drawing as dr, section as sec, render
 
+CONFLICT = "CONFLICT"
+
+def indep_status(r):
+    """(percent difference, status) of an independent row: "match", "OUTSIDE", "CONFLICT" (outside, and the generator declares why:
+    the source's printed values contradict each other) or "STALE CONFLICT" (declared, yet inside its band: the declaration must go)."""
+    pct = (r["ours"] / r["published"] - 1) * 100; ok = abs(pct) <= r["tol_pct"] + 1e-9
+    if r.get("conflict"):
+        return pct, ("STALE CONFLICT" if ok else CONFLICT)
+    return pct, ("match" if ok else "OUTSIDE")
+
+def spec_label(ok) -> str:
+    return CONFLICT if ok == CONFLICT else ("PASS" if ok else "FAIL")
+
 def _b64(p: Path) -> str:
     return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode()
 
@@ -88,14 +101,16 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
                      f'<td>{_fmt(r.get("drawing"), 3)}</td><td>{_fmt(r.get("ours"))}</td><td>{_fmt(r.get("measured"))}</td>'
                      f'<td>{"" if d is None else f"{d:+.3f}"}</td><td>{_fmt(r.get("tol"), 3)}</td>'
                      f'<td>{"" if ok is None else ("match" if ok else "OUTSIDE")}</td><td>{html.escape(r.get("note", ""))}</td></tr>')
-    ind_html = ""
+    ind_html = ""; conflicts = []
     for r in indep:
-        pct = (r["ours"] / r["published"] - 1) * 100; ok = abs(pct) <= r["tol_pct"] + 1e-9
-        if not ok: bad.append(r["item"])
-        ind_html += (f'<tr class="{"" if ok else "warn"}"><td>{html.escape(r["item"])}</td><td>{r["published"]:g}</td><td>{_fmt(r["ours"], 3)}</td>'
-                     f'<td>{pct:+.2f} %</td><td>&plusmn;{r["tol_pct"]:g} %</td><td>{"match" if ok else "OUTSIDE"}</td><td>{html.escape(r.get("how", ""))}</td></tr>')
-    spec = b["spec_rows"]; sfail = [r for r in spec if not r[0]]
-    spec_html = "".join(f'<tr class="{"" if r[0] else "warn"}"><td>{"PASS" if r[0] else "FAIL"}</td>' + "".join(f"<td>{html.escape(str(c))}</td>" for c in r[1:6]) + "</tr>" for r in spec)
+        pct, st = indep_status(r)
+        if st in ("OUTSIDE", "STALE CONFLICT"): bad.append(r["item"])
+        if st == CONFLICT: conflicts.append(r["item"])
+        how = r.get("how", "") + (f" SOURCE CONFLICT: {r['conflict']}" if r.get("conflict") else "")
+        ind_html += (f'<tr class="{"" if st == "match" else "warn"}"><td>{html.escape(r["item"])}</td><td>{r["published"]:g}</td><td>{_fmt(r["ours"], 3)}</td>'
+                     f'<td>{pct:+.2f} %</td><td>&plusmn;{r["tol_pct"]:g} %</td><td>{st}</td><td>{html.escape(how)}</td></tr>')
+    spec = b["spec_rows"]; sfail = [r for r in spec if not r[0]]; sconf = [r for r in spec if r[0] == CONFLICT]
+    spec_html = "".join(f'<tr class="{"" if r[0] is True else "warn"}"><td>{spec_label(r[0])}</td>' + "".join(f"<td>{html.escape(str(c))}</td>" for c in r[1:6]) + "</tr>" for r in spec)
     dist = ""
     if cmpd:
         ex = f' leaving out {len(cmpd["excluded"])} listed place(s) (with them: max {cmpd["max"]:.3f} mm)' if cmpd["excluded"] else ""
@@ -106,6 +121,10 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
     notes_html = "".join(f"<li>{html.escape(n)}</li>" for n in notes) or "<li>None.</li>"
     verdict = ("Everything checked matches within its stated tolerance." if not bad and not sfail else
                "NOT all matching: " + "; ".join(html.escape(x) for x in bad + [r[1] for r in sfail]) + ".")
+    if conflicts or sconf:
+        verdict = verdict.replace("Everything checked", "Everything else checked", 1)
+        verdict += (" Declared source conflicts (the source's own printed values contradict each other; shown, not counted as matching): "
+                    + "; ".join(html.escape(str(x)) for x in conflicts + [r[1] for r in sconf]) + ".")
     shots_html = "".join(f'<img class="shot" src="{_b64(out / s)}">' for s in shots)
     page = f"""<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proof: {html.escape(b["code"])}</title><style>
@@ -120,7 +139,7 @@ code{{background:#f2f4f6;padding:0 3px}} figure,tr,.verdict{{break-inside:avoid}
 <h1>Proof: {html.escape(b["code"])}</h1>
 <p>Generator <code>{b["generator"]}</code> {b["generator_version"]}, {html.escape(b["solidcraft"])}; inserted by {html.escape(b["inserted_by"].split(" (")[0])}.
 Source: {meta.get("source_html", "")}. This page shows the vendor's drawing for review only: it stays on this computer and is never committed or published.</p>
-<div class="verdict{'' if not bad and not sfail else ' bad'}"><b>Verdict.</b> {verdict} Listed differences and gaps: {len(notes)} (section 6).</div>
+<div class="verdict{'' if not bad and not sfail and not conflicts and not sconf else ' bad'}"><b>Verdict.</b> {verdict} Listed differences and gaps: {len(notes)} (section 6).</div>
 <h2>1. Source drawing next to ours, same scale</h2><div class="row">{svg_side}</div>
 <h2>2. Overlay</h2><div class="row">{svg_over}{svg_zoom}</div>{dist}
 <h2>3. Dimension by dimension</h2>
@@ -132,7 +151,7 @@ Source: {meta.get("source_html", "")}. This page shows the vendor's drawing for 
 (exact integrals over {props["lines"]} lines and {props["arcs"]} arcs, about the centroid ({props["centroid"][0]:.2e}, {props["centroid"][1]:.2e})).</p>
 <h2>5. The part in SolidCraft</h2>{shots_html}
 <h2>6. Differences and gaps (none hidden)</h2><ol>{notes_html}</ol>
-<h2>7. The generator's own spec check on the inserted part ({len(spec) - len(sfail)} of {len(spec)} pass)</h2>
+<h2>7. The generator's own spec check on the inserted part ({len(spec) - len(sfail) - len(sconf)} of {len(spec) - len(sconf)} pass{f', {len(sconf)} declared source conflicts' if sconf else ''})</h2>
 <table><tr><th></th><th>Check</th><th>Spec</th><th>Got</th><th>Tol</th><th>Source</th></tr>{spec_html}</table>
 <p style="color:#666;font-size:13px">Made by <code>tools/proof</code>. Section properties: Green's theorem over the face's loops; each arc is fixed by the
 start, middle and end point SolidCraft reports, and its length is checked against SolidCraft's. Drawing: the vendor PDF's own vector

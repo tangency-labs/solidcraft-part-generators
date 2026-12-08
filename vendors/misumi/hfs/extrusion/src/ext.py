@@ -1,4 +1,4 @@
-"""The checker's own reading of a MISUMI aluminium extrusion ordering code (5 series 2020 and 2040): what the part must be.
+"""The checker's own reading of a MISUMI aluminium extrusion ordering code (5 series 2020, 2040 and 4040): what the part must be.
 
 SolidCraft makes the part (the design hfs-extrusion and its code reader, generator.rhai). This reading is independent of both: it
 reads data/*.csv itself, and tools/check compares the part SolidCraft inserted with it. Every dimension is cited in sources.toml
@@ -7,7 +7,7 @@ reads data/*.csv itself, and tools/check compares the part SolidCraft inserted w
 from __future__ import annotations
 import re
 from dataclasses import dataclass, field
-from .profiles import P, DATA
+from .profiles import P, DATA, CONFLICTS
 from runtime.table import read_csv, num
 
 class CodeError(ValueError):
@@ -28,8 +28,8 @@ def types_for(profile: str) -> list:
     return sorted(t for t in TYPES5 if (t, profile) in TYPE_BY_PROFILE or t in GENERIC_TYPES)
 # Valid catalogue types of those series whose cross-section is not drawn here.
 OTHER_TYPES = {"NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", "HFSC5", "HFSR5"}
-PROFILES = {5: {"2020", "2040"}}           # profiles modelled: their drawing was read and proved (one pull request each)
-NOT_YET = {5: {"4040"}}                    # valid profiles of the same pages (S1 p.530), not modelled yet
+PROFILES = {5: {"2020", "2040", "4040"}}           # profiles modelled: their drawing was read and proved (one pull request each)
+NOT_YET = {5: set()}                       # valid profiles of the same pages (S1 p.529 / p.530) not modelled yet: none at the moment
 _PARAMS = {_r["name"]: _r["value"] for _r in read_csv(DATA / "params.csv")}
 FIXED_LENGTHS = {int(v) for v in _PARAMS["fixed_lengths"].split("|")}   # S1, S10
 L_MIN, L_MAX, L_STEP = (float(_PARAMS[k]) for k in ("l_min", "l_max", "l_step"))   # S1, S10: 50-4000 mm, 0.5 mm steps
@@ -77,6 +77,11 @@ class Extrusion:
         groove = ("; the slot-floor centre groove is measured from the drawing, not a printed dimension" if self.spec.slot.groove_d else "")
         groove += ("; the central cavity (its width, shoulder height and rounds) is measured from the drawing, not a printed dimension"
                    if self.spec.void else "")
+        groove += ("; the central cavity (its arm width, the opening of each bore, and rounds) is measured from the drawing, not a printed dimension"
+                   if self.spec.cross else "")
+        if (self.profile, "area") in CONFLICTS:
+            groove += ("; the catalogue's printed sectional area and mass disagree with its own printed dimensions and moments, so this "
+                       "part follows the dimensions and moments (a declared source conflict, see the generator's PROVENANCE)")
         page = self.spec.page.split(" ", 1)[1]
         return (d + f". Generated from the published catalogue dimensions (MISUMI FA catalogue {page}){groove}. Product page: "
                 f"https://us.misumi-ec.com/vona2/result/?Keyword={self.type}-{self.profile}. Not made, endorsed or checked by MISUMI.")
@@ -92,7 +97,7 @@ def parse(code: str) -> Extrusion:
     k, typ, prof, length_s, alts_s = m.groups()
     series = int(typ[-1])
     if series == 6:
-        raise NotModelled(f"{typ}: a 6 series type; this generator models the 5 series 2020 and 2040 only (so far)")
+        raise NotModelled(f"{typ}: a 6 series type; this generator models the 5 series 2020, 2040 and 4040 only (so far)")
     if typ in OTHER_TYPES:
         raise NotModelled(f"{typ}: valid {series} series type, but only {sorted(t for t in TYPES if t.endswith(str(series)))} are drawn")
     if typ not in TYPES:

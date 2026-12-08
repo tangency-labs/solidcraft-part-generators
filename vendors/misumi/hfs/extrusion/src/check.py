@@ -1,4 +1,4 @@
-"""Spec check for the MISUMI 5 series 2020 and 2040 extrusions: measures the part SolidCraft inserted with
+"""Spec check for the MISUMI 5 series 2020, 2040 and 4040 extrusions: measures the part SolidCraft inserted with
 SolidCraft's inspect commands and compares every dimension with the catalogue value (sources.toml ids).
 
 Section properties against the printed table (sources.toml rows 1900-1999): the cross-section area is the end-face area measured
@@ -46,6 +46,24 @@ def probes(e, x):
     out.append(("slot cavity width", s.cavity, f"{src} '{s.cavity:g}'", _dist(B, sp_(side, off, -w, (s.lip + s.d0) / 2), sp_(side, off, w, (s.lip + s.d0) / 2))))
     out.append(("lip thickness", s.lip, f"{src} '{s.lip:g}'", _dist(B, sp_(side, off, m + 1.5, 0.0), sp_(side, off, m + 1.5, s.lip))))
     u = (s.floor_half + s.groove_w / 2) / 2 if s.groove_d else 0.0     # beside the centre groove when there is one
+    if sp.cross:
+        # four bore cores around a central cavity (4040). Printed: the core 8 (slot floor to the cavity wall), the cavity 12 between its
+        # walls, the lip 2 over the arm's tip, the web 1.5; measured from the drawing (tier 2): the arm's width
+        c = sp.cross; tag = "measured from the drawing, not printed"
+        yy = (off_L := sp.slots["L"][0])                          # a left slot; its floor beside the groove, on the side away from the bore's opening
+        out.append(("distance between opposite slot floors (T to B)", sp.h - 2 * s.depth, f"{src} derived: height less two slot depths",
+                    _dist(B, sp_("T", off, u, s.depth), sp_("B", -off, -u, s.depth))))
+        out.append(("core (slot floor to central cavity wall)", sp.core, f"{src} core '{sp.core:g}'",
+                    _dist(B, sp_("L", off_L, -u, s.depth), _w(x, (-c.wall, -(off_L - u))))))
+        out.append(("central cavity width (wall to wall)", 2 * c.wall, f"{src} '12'",
+                    _dist(B, _w(x, (-c.wall, -(off_L - u))), _w(x, (c.wall, -(off_L - u))))))
+        out.append(("lip over the arm tip (outer face to cavity roof)", sp.slot.lip, f"{src} '{sp.slot.lip:g}'",
+                    _dist(B, _w(x, (0.0, sp.h / 2)), _w(x, (0.0, c.end)))))
+        out.append(("web between a slot flank and the cavity flank", c.web, f"{src} '{c.web:g}'",
+                    _dist(B, _w(x, flank_pt(sp, "slot")), _w(x, flank_pt(sp, "cavity")))))
+        out.append(("central cavity arm width (tip, wall to wall)", 2 * c.arm_hw, f"{src} drawing, {tag}",
+                    _dist(B, _w(x, (-c.arm_hw, (c.flank_c - c.arm_hw + c.end) / 2)), _w(x, (c.arm_hw, (c.flank_c - c.arm_hw + c.end) / 2)))))
+        return out
     if sp.void is None:
         out.append(("core width (slot floor to floor)", sp.h - 2 * s.depth, f"{src} core",
                     _dist(B, sp_("T", off, u, s.depth), sp_("B", sp.slots["B"][0], -u, s.depth))))
@@ -60,6 +78,15 @@ def probes(e, x):
     out.append(("central cavity height (roof to floor)", 2 * v.hh, f"{src} drawing, {tag}; roof = bore centre less half the core", _dist(B, vl(0.0, v.hh), vl(0.0, -v.hh))))
     out.append(("central cavity wall length (shoulder to shoulder)", 2 * v.sh, f"{src} drawing, {tag}", _dist(B, vl(v.hw - 0.5, v.sh), vl(v.hw - 0.5, -v.sh))))
     return out
+
+def flank_pt(sp, which):
+    """A point in the middle of the flank of the +y slot at x = +pitch / 2 (`slot`: its left flank) or of the cavity's flank beside it
+    (`cavity`), in the section's coordinates: the two are parallel, the printed web 1.5 apart."""
+    s = sp.slot; c = sp.cross; y0 = sp.h / 2 - s.depth
+    if which == "slot":
+        return (c.bore_c - s.floor_half - (s.depth - s.d0) / 2, y0 + (s.depth - s.d0) / 2)
+    xa, xb = c.wall, c.arm_hw
+    return ((xa + xb) / 2, c.flank_c - (xa + xb) / 2)
 
 def _slot_depth(sp, side, off, faces):
     """Depth of one slot: its planar floor (a piece of it, the groove splits the floor) against the side's outer face, from model.faces."""
@@ -127,13 +154,20 @@ def check(e, sc, out):
     R.num("cross-section area vs drawing", ea, endface, 0.001 * ea, f"{src} drawing", "area from the dimensions")
     pa = sp.published_area
     tsrc = "S22 " + src.split(" ", 1)[1]      # the product table, S22 p.529
-    R.num(f"cross-section area vs published {pa:g}", pa, endface, max(0.003 * pa, 0.5), tsrc,
-          "published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)")
+    area_row = (f"cross-section area vs published {pa:g}", pa, endface, max(0.003 * pa, 0.5), tsrc)
+    if (sp.key, "area") in pr.CONFLICTS:
+        R.conflict(*area_row, pr.CONFLICTS[(sp.key, "area")] + " (data/conflicts.csv)")
+    else:
+        R.num(*area_row, "published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)")
     pm = sp.published_mass
     half = 0.05 if abs(pm * 10 - round(pm * 10)) < 1e-9 else 0.005
-    R.num(f"mass per metre vs published {pm:g} kg/m (consistency)", pm, endface * pr.DENSITY * 1e-3, half, tsrc,
-          f"area x {pr.DENSITY:g} g/cm3, back-solved from the printed masses of every modelled profile (none is printed; "
-          f"sources.toml row 1904): not independent; band is half a unit of the printed digit")
+    dn = pr.density(e.material)
+    mass_row = (f"mass per metre vs published {pm:g} kg/m (consistency)", pm, endface * dn.value * 1e-3, half, tsrc)
+    if (sp.key, "mass") in pr.CONFLICTS:
+        R.conflict(*mass_row, pr.CONFLICTS[(sp.key, "mass")] + " (data/conflicts.csv)")
+    else:
+        R.num(*mass_row, f"area x {pr.density_text(dn)} (data/materials.csv): a check of our area against the printed area, not "
+                         f"independent of it; band is half a unit of the printed digit")
     ix, iy = pr.expected_moments(sp)
     got = sorted((ix, iy)); pub = sorted(sp.published_i)
     for lab, g_, p_ in (("smaller", got[0], pub[0]), ("larger", got[1], pub[1])):
@@ -160,9 +194,13 @@ def check(e, sc, out):
     n_tips = 2 * sum(len(v) for v in sp.slots.values())
     if sp.void and round(sp.void.r, 3) == round(s.tip_r, 3):
         n_tips += 8                                                  # the eight rounds of the central cavity have the same radius
+    if sp.cross and round(sp.cross.arm_r, 3) == round(s.tip_r, 3):
+        n_tips += 8                                                  # so have the eight rounds of the arm tips
     R.at_least(f"lip-tip rounds R{s.tip_r:g} (count)", n_tips, len(g.get(round(s.tip_r, 3), [])), f"{src} drawing", "measured; R0.3 printed on S5 p.756")
     if sp.void and round(sp.void.r, 3) != round(s.tip_r, 3):
         R.at_least(f"central cavity rounds R{sp.void.r:g} (count)", 8, len(g.get(round(sp.void.r, 3), [])), f"{src} drawing", "measured from the drawing, not printed")
+    if sp.cross:
+        R.at_least(f"opening rounds R{sp.cross.notch_r:g} (count)", 8, len(g.get(round(sp.cross.notch_r, 3), [])), f"{src} drawing", "measured from the drawing, not printed")
     if not e.end_tap and not e.wrench:
         R.num("volume = area x L", ea * L, body["volume_mm3"], 0.001 * L * 2, "derived")
     thread, depth = sp.tap

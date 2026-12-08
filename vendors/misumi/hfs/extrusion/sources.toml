@@ -32,6 +32,12 @@ url = "https://in.misumi-ec.com/pdf/fa/2014/p2_513_755.pdf"
 pages = "2-755, 2-756 (code list, position convention, CW, labeling ZZZ, R0.3 / 5-R1 drawing)"
 
 [[source]]
+id = "S30"
+catalogue = "Hydro Extrusions, alloy data sheet \"Alloy EN AW-6063 [AlMg0.7Si]\", Rev.4 03/2023 (typical physical properties at 20 C)"
+url = "https://hydro.com/globalassets/08-about-hydro/hydro-worldwide/austria/nenzing/alloy-data-sheets/hydro-en-aw-6063.pdf"
+pages = "p.2 (physical properties: density 2.70 g/cm3)"
+
+[[source]]
 id = "S22"
 catalogue = "MISUMI FA catalogue, \"5 Series Aluminum Extrusions 20, 25, 40mm Square\": the product tables (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4) under the drawings"
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_529.pdf"
@@ -355,7 +361,7 @@ source = ["S22"]
 source_text = "S22 p.529 table"
 page = "table of row 1900"
 status = "derived"
-note = "The tables round: area to 3 figures (183 stands for 182.5 to 183.5, 0.27 %), moments to 3 figures (0.742 = 7415 to 7425), mass to 1 decimal. The area band 0.3 % is therefore at the printed precision, and the check uses the larger of 0.3 % and half a unit (0.5 mm2; 0.3 % of 183 is 0.55 mm2, the larger). The 1 % moment band absorbs the 3-figure rounding and the approximate tip round R0.3 (about 0.1 %). Mass is compared as area x 2.72 g/cm3, a density back-solved from the printed masses (the catalogue prints none: the extrusion pages, technical pages 2-753 to 2-761, selection pages 2-513 to 2-525 and the metal table were searched). Each modelled profile's printed mass per metre, plus or minus half a unit of its last digit, divided by our exact section area gives a range (2020: 2.466 to 3.014; 2040: 2.702 to 2.733); the ranges meet at 2.702 to 2.733 and the midpoint 2.72 is used everywhere (src/profiles.py back_solved_density). The mass rows are therefore a consistency check, not independent evidence, and only to half a unit of the printed digit (0.05 kg/m for the printed 0.5). SolidCraft's inertia tensor of the plain bar gives the polar moment Ix + Iy (I_xx / (rho L), planar faces exact) and is checked against the sum of the printed moments; Ix and Iy separately cannot be read from the tensor of a long bar (the A L^2 / 12 term is 10^3 times larger), so they are computed from the profile geometry in check.py (profiles.expected_moments: outline, voids, bores, and the corner and lip-tip round-offs)"
+note = "The tables round: area to 3 figures (183 stands for 182.5 to 183.5, 0.27 %), moments to 3 figures (0.742 = 7415 to 7425), mass to 1 or 2 decimals. The area band 0.3 % is at the printed precision, never below half a unit (0.5 mm2). The 1 % moment band absorbs the 3-figure rounding and the approximate tip round R0.3 (about 0.1 %). Density: the catalogue prints none (the extrusion pages, technical pages 2-753 to 2-761, selection pages 2-513 to 2-525 and the metal table were searched), so it is set per stated material in data/materials.csv (src/profiles.py density): a printed value; else back-solved from THAT material's printed mass per metre and printed sectional area (each plus or minus half a unit of its last digit, intersected over the profiles whose table row lists a type of the material: A6N01SS-T5 2.700 to 2.732 from the 2020 and 2040, midpoint 2.72; A6063SS-T5 the same from the 2040); else, when that range is wider than 1 % either way, the alloy's published nominal value (A6063S-T5: the 2020's 0.5 kg/m allows 2.46 to 3.01, so 2.70 g/cm3 from S30). Never another alloy's value, never the value that makes a row pass. A profile with a declared area conflict (data/conflicts.csv: the 4040) is left out. The mass rows compare area x density with the printed mass: a check of our area against the printed area, not independent evidence. SolidCraft's inertia tensor of the plain bar gives the polar moment Ix + Iy (I_xx / (rho L), planar faces exact) and is checked against the sum of the printed moments up to 1000 mm; Ix and Iy separately are computed from the profile geometry in check.py (profiles.expected_moments)"
 
 [[dimension]]
 id = 1905
@@ -498,6 +504,125 @@ page = "p.759"
 status = "published"
 note = "where the hole goes in a two-slot section is not shown, so no hole is modelled and every wrench code on the 2040 is refused with a message"
 
+[[dimension]]
+id = 3001
+item = "HFS5-4040: overall width and height"
+value = "40 x 40"
+source = ["S1"]
+source_text = "S1 p.530 drawing HFS5-4040: 40 along the bottom, 40 on the left"
+page = "p.530 drawing HFS5-4040"
+status = "labelled"
+note = "labelled: 40 along the bottom and 40 down the left side; drawn square"
+
+[[dimension]]
+id = 3002
+item = "HFS5-4040: slot mouth, cavity width, lip, depth, outer corner radius"
+value = "mouth 6, cavity 12, lip 2, depth 6 (2 + 4), 4-R1"
+source = ["S1"]
+source_text = "S1 p.530 drawing HFS5-4040: 4-R1, the dimension chains 6 / 8 / 12 / 8 / 6, 2"
+page = "p.530 drawing HFS5-4040"
+status = "labelled"
+note = "the slot is the 2020 and 2040 slot (rows 2 to 9, 2002); this drawing prints 4-R1 and the chains 6 / 8 / 12 / 8 / 6 along the bottom and the right side, whose 6 is the slot depth, and 2 at the top centre (the lip). The 6 mouth and 12 cavity of a slot are printed on the 2040 drawing of the same page and drawn here at the same scale (measured on this drawing: mouth 6.00, cavity 12.00)"
+
+[[dimension]]
+id = 3003
+item = "HFS5-4040: four bores and eight slots"
+value = "4-O4.2 at (+-10, +-10); two slots in each side, 10 / 20 / 10 apart"
+source = ["S1"]
+source_text = "S1 p.530 drawing HFS5-4040: 4-O4.2, 10 / 20 / 10 and 40"
+page = "p.530 drawing HFS5-4040"
+status = "labelled"
+note = "labelled: 4-O4.2, the chains 10 / 20 / 10 along the top and the left side (40 in all). The slots of a side share the centre lines of the bores"
+
+[[dimension]]
+id = 3004
+item = "HFS5-4040: core and central cavity width"
+value = "core 8 (slot floor to cavity wall); 12 between the cavity walls (walls at +-6)"
+source = ["S1"]
+source_text = "S1 p.530 drawing HFS5-4040: 6 / 8 / 12 / 8 / 6"
+page = "p.530 drawing HFS5-4040"
+status = "labelled"
+note = "labelled: the chain 6 / 8 / 12 / 8 / 6 along the bottom and the right side. 6 = the slot depth, 8 = the core, 12 = the cavity between its walls; 6 + 8 + 12 + 8 + 6 = 40. The wall lies 10 - 8 / 2 = 6 from the centre line (bore pitch 20 and core 8, both printed)"
+
+[[dimension]]
+id = 3005
+item = "HFS5-4040: lip over the arm tip, and the web beside a slot flank"
+value = "2 (face to cavity roof); 1.5 (web between a slot flank and the cavity flank)"
+source = ["S1"]
+source_text = "S1 p.530 drawing HFS5-4040: 2 at the top, 1.5 on the leader to the diagonal web"
+page = "p.530 drawing HFS5-4040"
+status = "labelled"
+note = "labelled: the 2 at the top centre and the 1.5 on the diagonal leader. The 1.5 is the distance square to the two parallel 45 degree lines; it fixes the cavity flank from the slot flank: x + y = 18.94 in the first quadrant. The drawing agrees to 0.02 mm (flank corners read at (5.99, 12.94) and (1.99, 16.97); the two lines are 1.506 apart)"
+
+[[dimension]]
+id = 3006
+item = "HFS5-4040: the central cavity: arm width, the opening of each bore, rounds"
+value = "arm half width 2 (tip walls at +-2, from the flank end 1.06 below the roof up to the roof at 18); each bore opens toward the centre over +-30 degrees about the diagonal, the two sides straight and radial from the bore centre (15 degrees off the axes) out to the core faces at 6, rounded R0.5 where they meet them; R0.3 on the eight tip corners of the arms"
+source = ["S1"]
+source_text = "S1 p.530 drawing HFS5-4040"
+page = "p.530 drawing HFS5-4040"
+status = "measured"
+note = "measured from the vertex coordinates of the vector drawing at its own scale (outline 40 mm = 63.49 pt, 1.5873 pt/mm): arm walls at x = 1.99 to 2.00, roof at 17.99 to 18.05, flank end (1.99, 16.97); the bore circle (r 2.095 about (10, 10)) is drawn as a C open between 195.0 and about 255 degrees (a 60 degree opening), its sides lie on lines through the bore centre (slope 0.29 against 0.27 for 15 degrees) and meet the faces x = 6 and y = 6 at 8.9, where the corners round with about R0.5; the arm tip corners round with R0.3. Not printed: the part text says so. The bores are not separate circles here: each is part of the one inner loop of the section"
+
+[[dimension]]
+id = 3007
+item = "HFS5-4040: where the slot cavity wall ends (d0), the slot floor half width, the groove, the lip tips"
+value = "2.94 and 2.94; groove 0.3 deep x 0.6 wide at the floor (8 slots); R0.3 lip tips"
+source = ["S1"]
+source_text = "S1 p.530 drawing HFS5-4040: the eight slots"
+page = "p.530 drawing HFS5-4040"
+status = "measured"
+note = "measured to 0.01 mm from the vertex coordinates of this drawing: the cavity wall ends 2.94 below the face, the floor half width is 2.939 (7.061 to 12.939 about a slot centre at 10), the groove is 0.3 x 0.6 (the floor line stops 0.30 either side of the slot centre, two 45 degree lines meet 0.30 below it). Unlike the 2040 drawing this one draws the lip tips rounded (R0.3 arcs at the slot mouth), as the 2020 does. Not printed: the part text says so"
+
+[[dimension]]
+id = 3008
+item = "HFS5-4040 table values: mass per metre, sectional area, moments of inertia"
+value = "1.28 kg/m; 472 mm2; lx = ly = 8.89 x 10^4 mm4"
+source = ["S22"]
+source_text = "S22 p.530 table row 4040 (NFS5 / NFSB5 / HFS5 / HFSB5 / CAF5): Mass kg/m 1.28, Sectional Area 472, lx 8.89x10^4, ly 8.89x10^4"
+page = "p.530 table \"Configurable Length Extrusions\" row 4040; repeated in the two Fixed Length tables"
+status = "published"
+note = "published; mass to 2 decimals, area to 3 figures, lx = ly to 3 figures. Tolerances as rows 1904 and 2008. DECLARED SOURCE CONFLICT (data/conflicts.csv): the printed area 472 mm2 cannot be reached with the printed dimensions and the printed moments at once. Ours is 477.33 mm2 with Ix + Iy 177819 mm4; the printed 8.89 x 10^4 each allow 177700 to 177900 for the sum. Reaching 472.5 takes out at least 4.83 mm2, and no material lies nearer the centre than 11.08 mm, so Ix + Iy would drop by at least 4.83 x 11.08^2 = 593 mm4 against at most 119 allowed. The printed mass agrees with the printed area (2.71 g/cm3), so it conflicts for the same reason. The area and mass rows show as CONFLICT (not counted as passes, and they fail if the value ever comes within its band); the moments are checked as usual and match (+0.01 %). The 2019 US catalogue p.2686 prints the same 472 / 1.28 / 8.89 x 10^4 with the same dimensions"
+
+[[dimension]]
+id = 3009
+item = "Types and material in the 4040 profile"
+value = "NFS5, NFSB5 (A6063SS-T5), HFS5, HFSB5, CAF5 (A6N01SS-T5); HFSY5 is not listed"
+source = ["S1"]
+source_text = "S1 p.530 type table (2 Slots)"
+page = "p.530 type table"
+status = "published"
+note = "the same table as the 2040 (row 2009); HFSY5 is on the 1 slot page only, so HFSY5-4040 is refused as not sold"
+
+[[dimension]]
+id = 3010
+item = "End tapping, HFS5-4040"
+value = "M5, depth 15, 4 holes per end (the four bores), LTP left / RTP right / TPW both"
+source = ["S2"]
+source_text = "S2 p.757 table, row HFS5 / NFS5 / CAF5 / HFSY5 4040 (P.530), M5 Depth 15, number of tapped holes per end: 4"
+page = "p.757 table, row 4040 (P.530), column Number of Tapped Holes"
+status = "published"
+note = "the bores are the printed pilot bores O4.2 (row 1905); on this profile each is open to the cavity over its 60 degree opening (row 3006), so the thread is laid on the remaining 300 degrees of its wall"
+
+[[dimension]]
+id = 3011
+item = "Length range and fixed lengths, HFS5-4040"
+value = "50-4000 mm in 0.5 mm steps; fixed lengths (K): 1000 mm and 4000 mm (effective length)"
+source = ["S1"]
+source_text = "S1 p.530 tables: Configurable Length 50~4000 (0.5mm increment); Fixed Length 1000; Fixed Length (Effective Length 4000mm)"
+page = "p.530 tables"
+status = "published"
+note = "the same as the 2020 and 2040 (rows 16, 17, 2011)"
+
+[[dimension]]
+id = 3012
+item = "Wrench access holes on the 4040"
+value = "valid alterations; refused as not modelled yet"
+source = ["S3"]
+source_text = "S3 p.759"
+page = "p.759"
+status = "published"
+note = "as the 2040 (row 2012): the position table is per series and the pictures show a one-slot section only, so no hole is modelled and every wrench code on the 4040 is refused with a message"
 
 [[note]]
 text = "\"Labelled\" = printed as a number on the drawing. \"Measured\" = read from the vertex coordinates of the"
@@ -509,4 +634,4 @@ text = "vector outline of that same drawing (public page, no CAD file), accuracy
 text = "nearest 0.1 mm that is consistent with the labelled dimensions."
 
 [[note]]
-text = "Source count for the MISUMI generator: 30 rows (5 documents counting S4 below)."
+text = "Source count for the MISUMI generator: 58 dimension rows (5 documents counting S4 below)."
