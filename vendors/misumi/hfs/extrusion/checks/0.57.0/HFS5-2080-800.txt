@@ -39,6 +39,6 @@ PASS      bore O4.2 at (0, -30)                                          spec   
 PASS      bores O4.2 (count)                                             spec         4  got          4           [S31 p.2688]
 PASS      outer corners R1 (count)                                       spec         4  got          4           [S31 p.2688] '4-R1'
 PASS      lip-tip rounds R0.3 (count)                                    spec      >=44  got         44           [S31 p.2688 drawing] measured; R0.3 printed on S5 p.756
-PASS      volume = area x L                                              spec 4.852e+05  got 485202.6429  +-1.6    [derived]
+PASS      volume = area x L                                              spec 4.852e+05  got 485202.6428  +-1.6    [derived]
 PASS      part number metadata                                           spec HFS5-2080-800  got HFS5-2080-800           [-]
 42/42 passed

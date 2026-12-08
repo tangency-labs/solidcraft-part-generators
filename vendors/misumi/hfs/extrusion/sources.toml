@@ -49,6 +49,12 @@ catalogue = "MISUMI FA catalogue 2019 (US), \"Aluminum Extrusions (HFS5 Series) 
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2688.pdf"
 pages = "2688 (3 or more slots: drawings, type table, Configurable and Fixed Length tables, Slot Bottom Details; the PDF is the two-page spread 2688 / 2689, page index 0, and page 2689 is the Other Shapes page, not used here)"
 
+[[source]]
+id = "S32"
+catalogue = "MISUMI FA catalogue 2019 (US), \"Aluminum Extrusions (HFS5 Series)\" 1 Slot and 2 Slots (20, 25, 40 mm Square): the drawings of HFS5-2020, 2040 and 4040, their product tables (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4) and the Slot Bottom Details (HFS, CAF Series, Common to All Series)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2686.pdf"
+pages = "2686 (1 slot: HFS5-2020 and the Slot Bottom Details \"0.3, 120 degrees\", common to all series) and 2687 (2 slots: HFS5-2040 and HFS5-4040); the PDF is the two-page spread 2686 / 2687, page index 0. Its product tables repeat the 2014 values (2020: 183, 2040: 324, 4040: 472 mm2, the same moments)"
+
 [[dimension]]
 id = 1
 item = "Overall width and height"
@@ -152,22 +158,22 @@ note = "measured"
 [[dimension]]
 id = 11
 item = "Depth where the 12 mm cavity ends and the 45 degree flank starts"
-value = "2.93"
+value = "2.90"
 source = ["S1"]
 source_text = "S1 p.529 drawing"
 page = "p.529 drawing"
-status = "measured"
-note = "measured to 0.01 mm from the vertex coordinates of the drawing (the cavity wall is 0.94 long below the lip, so about 2.94; set to 2.93 so that the 45 degree flank closes exactly on the floor half width 2.93, row 12; within the 0.05 mm measuring accuracy); earlier revisions rounded it to 3.0, which left the section 1 % light against the printed area (row 1900)"
+status = "derived"
+note = "the drawn-only slot floor, back-solved from the printed area by RULING (D) (solidcraft, 2026-12-08). Re-measured at higher precision from the 2014 vector drawing (outline 20 mm = 37.9064 pt, 1.89532 pt/mm, bore centre = outline centre): the cavity wall ends 2.9395 below the face (7.0605 against the face at 10), the floor half width is 2.9391 (2.9386 and 2.9396 at its two ends), the flank rises 3.0613 over a run of 3.0602 (45 degrees within 0.001). That reading (2.94 to 0.01 mm, as the 2040 and 4040) gives 181.96 mm2 with the printed 120 degree groove, 0.49 below the lower edge of the checker's band (182.451 for the printed 183) and 0.54 below the printed value. Drawn-only slot dimensions: d0 and the floor half width (one value, as the flank closes at 45 degrees on the printed cavity 12 and depth 6: d0 = floor half width); the lip 2, the mouth 6, the cavity 12 and the depth 6 are printed, the tip round R0.3 is printed on S5 p.756, the groove is printed (row 1906). The re-measure does not close the gap, so ONE dimension is back-solved from the printed area 183: the floor half width, with d0 following. 2.90 gives 182.95 mm2 (-0.05 against 183). Drawn-only floor half width back-solved from printed area, within the drawing's uncertainty (+-0.15 mm, half the drawn line width: stroke 0.567 pt = 0.299 mm at 1.8953 pt/mm); the shift from the reading is 0.039 mm (2.939 -> 2.90). Other printed values stay in band: Ix = Iy 7444 (+0.33 %, band 1 %), mass 0.4976 at 2.72 g/cm3 (printed 0.5, half a unit 0.05). Earlier revisions used 2.93 (a rounding of the reading chosen so that the flank closes; area 182.21 with the printed groove, which FAILS the band). Not a conflict: the change needed (0.039) is under u (0.15). u = 0.15 mm, half the drawn line width: the vertex precision says what was drawn, not how accurately it was drawn (solidcraft, 2026-12-08); the 0.039 mm shift would pass even a third of it (0.05 mm)."
 
 [[dimension]]
 id = 12
 item = "Flank angle"
-value = "45 degrees (slot floor half width 2.93, cavity 12 wide down to depth 2.93)"
+value = "45 degrees (slot floor half width 2.90, cavity 12 wide down to depth 2.90)"
 source = ["S1"]
 source_text = "S1 p.529 drawing"
 page = "p.529 drawing"
-status = "measured"
-note = "measured to 0.01 mm (floor half width 2.93; the drawn flank rise 3.06 against run 3.07 is 45 degrees within the measuring accuracy); closes exactly on dimensions 3, 4, 7 with row 11"
+status = "derived"
+note = "the drawn flank is 45 degrees to 0.001 (rise 3.0613 against run 3.0602, higher-precision re-measure, row 11); with the printed cavity 12 and depth 6 the flank closes on d0 = floor half width, so the one back-solved floor half width (2.90, row 11) fixes both; closes exactly on dimensions 3, 4, 7"
 
 [[dimension]]
 id = 13
@@ -357,7 +363,7 @@ source = ["S22"]
 source_text = "S22 p.529 table \"Configurable Length Extrusions\", row 2020 (NFS5 / NFSB5 / HFS5 / HFSB5 / CAF5 / HFSY5): Mass kg/m 0.5, Sectional Area 183, lx 0.742x10^4, ly 0.742x10^4"
 page = "p.529 table \"Configurable Length Extrusions\" row 2020; repeated in the two Fixed Length tables (183, 0.742x10^4)"
 status = "published"
-note = "published; area and moments to 3 figures, mass to 1 decimal. Before: model area 181.13 (-1.0 %), Ix = Iy 7386 (-0.5 %, moment of the outline with the round-offs; 7476 without them). After: 182.8 (-0.09 %), 7430 (+0.13 %). With the slot-floor centre groove (row 1906, generator 0.3.0): 182.47 (-0.29 %), 7427 (+0.10 %). Checked by check.py: area within 0.3 % (never below half a unit, 0.5 mm2), moments within 1 %"
+note = "published; area and moments to 3 figures, mass to 1 decimal. History: model area 181.13 (-1.0 %) before the slot floor was measured, 182.8 with it, 182.47 with the 0.3 x 0.6 groove measured from the 2014 drawing (row 1906, generator 0.3.0); with the printed 120 degree groove (2019 p.2686) and the measured floor half width 2.93 it is 182.21 (-0.43 %, outside the 0.3 % band: the band's lower edge is 182.451). RULING (D): the floor half width is back-solved from the printed area (row 11): now 182.95 (-0.03 %), Ix = Iy 7444 (+0.33 %), mass 0.4976 kg/m. Checked by check.py: area within 0.3 % (never below half a unit, 0.5 mm2), moments within 1 %. The 2019 US catalogue p.2686 prints the same 183 / 0.742 x 10^4 / 0.5"
 
 [[dimension]]
 id = 1904
@@ -382,13 +388,13 @@ note = "The catalogue calls the profile bores pilot holes for end tapping: O4.2 
 
 [[dimension]]
 id = 1906
-item = "Slot-floor centre groove (2020): a 90 degree V at the centre of each slot floor"
-value = "0.3 deep x 0.6 wide at the floor (4 slots)"
-source = ["S1"]
-source_text = "S1 p.529 drawing HFS5-2020: drawn, not dimensioned"
-page = "p.529 drawing"
-status = "measured"
-note = "measured from the vector drawing at its own scale (outline 20 mm = 37.906 pt, 1.8953 pt/mm): the floor line stops 0.30 mm either side of the slot centre and two 45 degree lines meet 0.30 mm below it (0.300 / 0.600 to 0.001 mm). Not a printed dimension: the part text says so. Modelled since generator 0.3.0 (owner's decision 2026-12-07: a feature shown in the source drawing but not dimensioned is taken from the drawing's scale and marked). Effect: area -0.36 mm2 (182.83 -> 182.47 against the printed 183), Ix = Iy -3 mm4."
+item = "Slot-floor centre groove (2020): 0.3 deep, 120 degrees included"
+value = "0.3 deep, 120 degrees included angle (a width at the floor of 2 x 0.3 x tan 60 = 1.0392), 4 slots"
+source = ["S32", "S1"]
+source_text = "S32 p.2686 Slot Bottom Details (HFS, CAF Series; Common to All Series), Enlarged View of A: 0.3, 120 degrees. S1 p.529 drawing HFS5-2020: the groove is drawn, not dimensioned"
+page = "2019 (US) p.2686 Slot Bottom Details; 2014 p.529 drawing"
+status = "published"
+note = "printed on the 2019 US catalogue p.2686 (\"Common to All Series\"); the width follows from the two printed numbers. Before generator 0.6.0 (generator 0.3.0 to 0.5.0) it was the 2014 drawing's reading: measured from the vector drawing at its own scale (outline 20 mm = 37.906 pt, 1.8953 pt/mm), the floor line stops 0.300 mm either side of the slot centre and two 45 degree lines meet 0.300 mm below it (0.300 / 0.600, a 90 degree V); that drawing is small (stroke 0.299 mm) and the two widths differ by 0.22 mm, so it cannot tell them apart. A printed number beats a measured one (as for the 2060 and 2080, row 4005). Effect: area -0.066 mm2 per slot against the 0.6 wide groove (-0.26 mm2 over the 4 slots), so 182.47 -> 182.21 with the other values unchanged, then 182.95 after the back-solve of row 11 (RULING D). The groove takes 0.156 mm2 out of the section per slot"
 
 [[dimension]]
 id = 2001
@@ -452,13 +458,13 @@ note = "measured to 0.01 mm from the vertex coordinates of this drawing (cavity 
 
 [[dimension]]
 id = 2007
-item = "HFS5-2040: slot-floor centre groove"
-value = "0.3 deep x 0.6 wide at the floor (6 slots)"
-source = ["S1"]
-source_text = "S1 p.530 drawing HFS5-2040: drawn, not dimensioned"
-page = "p.530 drawing HFS5-2040"
-status = "measured"
-note = "measured from the vector drawing: the floor line stops 0.30 mm either side of the slot centre and two 45 degree lines meet 0.30 mm below it (as on the 2020, row 1906). Not a printed dimension: the part text says so"
+item = "HFS5-2040: slot-floor centre groove (0.3 deep, 120 degrees included)"
+value = "0.3 deep, 120 degrees included angle (a width at the floor of 1.0392), 6 slots"
+source = ["S32", "S1"]
+source_text = "S32 p.2686 Slot Bottom Details (Common to All Series): 0.3, 120 degrees. S1 p.530 drawing HFS5-2040: drawn, not dimensioned"
+page = "2019 (US) p.2686 Slot Bottom Details; 2014 p.530 drawing"
+status = "published"
+note = "printed on the 2019 US catalogue p.2686, as for the 2020 (row 1906). The 2014 drawing's reading, kept here: the floor line stops 0.30 mm either side of the slot centre and two 45 degree lines meet 0.30 below it (0.3 x 0.6, 90 degrees). Effect: area -0.066 mm2 per slot (-0.40 mm2 over the 6 slots): 323.87 -> 323.48 against the printed 324 (+-0.97 band), Ix / Iy 13565 / 51231 -> 13561 / 51179"
 
 [[dimension]]
 id = 2008
@@ -468,7 +474,7 @@ source = ["S22"]
 source_text = "S22 p.530 table \"Configurable Length Extrusions\", row 2040 (NFS5 / NFSB5 / HFS5 / HFSB5 / CAF5): Mass kg/m 0.88, Sectional Area 324, lx 1.358x10^4, ly 5.13x10^4; repeated in the two Fixed Length tables (324, 1.358x10^4, 5.13x10^4)"
 page = "p.530 table \"Configurable Length Extrusions\" row 2040; repeated in the two Fixed Length tables"
 status = "published"
-note = "published; area to 3 figures, lx to 4 figures, ly to 3, mass to 2 decimals. The catalogue does not say which axis lx and ly belong to: the smaller and the larger are compared with the smaller and the larger of ours. Tolerances as row 1904 (area 0.3 %, never below 0.5 mm2; moments 1 %; mass half a unit of the last printed digit, here 0.005 kg/m)"
+note = "published; area to 3 figures, lx to 4 figures, ly to 3, mass to 2 decimals. The catalogue does not say which axis lx and ly belong to: the smaller and the larger are compared with the smaller and the larger of ours. Tolerances as row 1904 (area 0.3 %, never below 0.5 mm2; moments 1 %; mass half a unit of the last printed digit, here 0.005 kg/m). Ours with the printed 120 degree groove (row 2007): area 323.48 (-0.16 %: 0.02 below the printed rounding 323.5 to 324.5, inside the 0.3 % band 324 +- 0.97), 13561 and 51179 (-0.14 % and -0.24 %, inside the 1 % band). The 2019 US catalogue p.2686 / 2687 prints the same 324 / 1.358 x 10^4 / 5.13 x 10^4 / 0.88 (S32)"
 
 [[dimension]]
 id = 2009
@@ -573,12 +579,12 @@ note = "measured from the vertex coordinates of the vector drawing at its own sc
 [[dimension]]
 id = 3007
 item = "HFS5-4040: where the slot cavity wall ends (d0), the slot floor half width, the groove, the lip tips"
-value = "2.94 and 2.94; groove 0.3 deep x 0.6 wide at the floor (8 slots); R0.3 lip tips"
-source = ["S1"]
-source_text = "S1 p.530 drawing HFS5-4040: the eight slots"
+value = "2.94 and 2.94; groove 0.3 deep, 120 degrees included (1.0392 wide at the floor, 8 slots); R0.3 lip tips"
+source = ["S1", "S32"]
+source_text = "S1 p.530 drawing HFS5-4040: the eight slots. S32 p.2686 Slot Bottom Details (Common to All Series): 0.3, 120 degrees"
 page = "p.530 drawing HFS5-4040"
 status = "measured"
-note = "measured to 0.01 mm from the vertex coordinates of this drawing: the cavity wall ends 2.94 below the face, the floor half width is 2.939 (7.061 to 12.939 about a slot centre at 10), the groove is 0.3 x 0.6 (the floor line stops 0.30 either side of the slot centre, two 45 degree lines meet 0.30 below it). Unlike the 2040 drawing this one draws the lip tips rounded (R0.3 arcs at the slot mouth), as the 2020 does. Not printed: the part text says so"
+note = "d0 and the floor half width: measured to 0.01 mm from the vertex coordinates of the 2014 drawing (the cavity wall ends 2.94 below the face, the floor half width is 2.939: 7.061 to 12.939 about a slot centre at 10). The groove: printed on the 2019 US catalogue p.2686 (0.3, 120 degrees, common to all series; row 1906); the 2014 drawing's reading, kept here, is 0.3 x 0.6 (the floor line stops 0.30 either side of the slot centre, two 45 degree lines meet 0.30 below it, 90 degrees). Effect of the printed groove: area 477.33 -> 476.80 (-0.066 mm2 per slot). Unlike the 2040 drawing this one draws the lip tips rounded (R0.3 arcs at the slot mouth), as the 2020 does. d0, the floor half width and the lip tips are not printed: the part text says so"
 
 [[dimension]]
 id = 3008
@@ -588,7 +594,7 @@ source = ["S22"]
 source_text = "S22 p.530 table row 4040 (NFS5 / NFSB5 / HFS5 / HFSB5 / CAF5): Mass kg/m 1.28, Sectional Area 472, lx 8.89x10^4, ly 8.89x10^4"
 page = "p.530 table \"Configurable Length Extrusions\" row 4040; repeated in the two Fixed Length tables"
 status = "published"
-note = "published; mass to 2 decimals, area to 3 figures, lx = ly to 3 figures. Tolerances as rows 1904 and 2008. DECLARED SOURCE CONFLICT (data/conflicts.csv): the printed area 472 mm2 cannot be reached with the printed dimensions and the printed moments at once. Ours is 477.33 mm2 with Ix + Iy 177819 mm4; the printed 8.89 x 10^4 each allow 177700 to 177900 for the sum. Reaching 472.5 takes out at least 4.83 mm2, and no material lies nearer the centre than 11.08 mm, so Ix + Iy would drop by at least 4.83 x 11.08^2 = 593 mm4 against at most 119 allowed. The printed mass agrees with the printed area (2.71 g/cm3), so it conflicts for the same reason. The area and mass rows show as CONFLICT (not counted as passes, and they fail if the value ever comes within its band); the moments are checked as usual and match (+0.01 %). The 2019 US catalogue p.2686 prints the same 472 / 1.28 / 8.89 x 10^4 with the same dimensions"
+note = "published; mass to 2 decimals, area to 3 figures, lx = ly to 3 figures. Tolerances as rows 1904 and 2008. DECLARED SOURCE CONFLICT (data/conflicts.csv): the printed area 472 mm2 cannot be reached with the printed dimensions and the printed moments at once. Ours is 476.80 mm2 with Ix + Iy 177664 mm4 (with the printed 120 degree groove of row 3007; 477.33 and 177819 with the 0.3 x 0.6 groove of the 2014 drawing); the printed 8.89 x 10^4 each allow 177700 to 177900 for the sum, so ours is already 36 below the lowest sum the printed moments allow. Reaching 472.5 takes out at least 4.30 mm2, and no material lies nearer the centre than 11.08 mm, so Ix + Iy would drop by at least 4.30 x 11.08^2 = 528 mm4, when it has no room to drop at all. The printed mass agrees with the printed area (2.71 g/cm3), so it conflicts for the same reason. The area and mass rows show as CONFLICT (not counted as passes, and they fail if the value ever comes within its band); the moments are checked as usual and match (-0.08 %, inside the 1 % band, 18 below the printed rounding of each). The 2019 US catalogue p.2686 / 2687 prints the same 472 / 1.28 / 8.89 x 10^4 with the same dimensions (S32)"
 
 [[dimension]]
 id = 3009
@@ -678,7 +684,7 @@ source = ["S31"]
 source_text = "S31 p.2688 Slot Bottom Details (HFS, CAF, HFSY Series): 120 degrees, 0.3, Enlarged View of A"
 page = "p.2688 Slot Bottom Details"
 status = "published"
-note = "printed on this page; the 2014 pages print no angle (their grooves, rows 1906, 2007 and 3007, are measured at 0.3 deep x 0.6 wide, two 45 degree lines). The page's own enlarged view is drawn at 30 degrees from the floor (its flank rises 2.84 over 4.91), so 120 degrees included is what the page means. The same page's section drawings of the 2060 and 2080 draw the groove 0.3 deep and 0.3 either side of the slot centre (0.6 wide, 90 degrees): the two differ by 0.22 mm in half width, half the drawing's line width (0.44 mm), and the section drawing is small (1.34 pt/mm). The printed values are used: a printed number beats a measured one. The groove takes 0.156 mm2 out of the section per slot against 0.090 for the 0.6 wide groove; over the 10 slots of the 2080 that is 0.66 mm2 more. The 2020, 2040 and 4040 are NOT changed: their 2014 source prints no angle, and nothing here is evidence about their grooves (the reviewer may want to revisit them)"
+note = "printed on this page; the 2014 pages print no angle (their grooves, rows 1906, 2007 and 3007, are measured at 0.3 deep x 0.6 wide, two 45 degree lines). The page's own enlarged view is drawn at 30 degrees from the floor (its flank rises 2.84 over 4.91), so 120 degrees included is what the page means. The same page's section drawings of the 2060 and 2080 draw the groove 0.3 deep and 0.3 either side of the slot centre (0.6 wide, 90 degrees): the two differ by 0.22 mm in half width, half the drawing's line width (0.44 mm), and the section drawing is small (1.34 pt/mm). The printed values are used: a printed number beats a measured one. The groove takes 0.156 mm2 out of the section per slot against 0.090 for the 0.6 wide groove; over the 10 slots of the 2080 that is 0.66 mm2 more. The 2020, 2040 and 4040 were switched to the same printed 120 degrees afterwards, from the 2019 US catalogue p.2686 (\"Common to All Series\", S32; rows 1906, 2007, 3007)"
 
 [[dimension]]
 id = 4006

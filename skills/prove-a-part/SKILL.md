@@ -44,6 +44,12 @@ values is the part. `tools/check` fails if two designs accept the same code.
    hold two catalogue pages (MISUMI's `p2_529.pdf` is the spread 2-529 / 2-530, page index 0): the page index picks the PDF page,
    the clip picks the drawing on it, and `sources.toml` names the catalogue page the number is printed on.
 4. Check the licence once more before you compare against any maker CAD. If in doubt, don't compare.
+5. A page a task or a note points to may not exist (HTTP 404 for every number you try). Cite the page that does (an older edition's
+   table), record the numbers you tried in `sources.toml`, and say in `not_guaranteed` that no page of the newer edition confirms it.
+6. A generator that cites two catalogue **editions** names the edition wherever a page is named: the part text, the table's `page`
+   column ("2019 (US) p.2688"), the checker rows. Keep one map from source id to edition (`EDITION` in `src/profiles.py`) and
+   let every reader print from it. The same goes for a feature printed on a different page than the profile's own (the Slot Bottom
+   Details): map the profile's source to where that feature is printed (`GROOVE_SRC`).
 
 ## 2. Sort every feature into a tier
 
@@ -65,17 +71,44 @@ values is the part. `tools/check` fails if two designs accept the same code.
    source (a standard, or a producer's data sheet when the standard is paywalled), cited.
 
 Never another alloy's value, and never the value that makes a row pass. Say which branch was used wherever the value appears.
+In `data/types.csv` an **empty `profiles` cell means every profile**: a new profile would be pooled silently into an older
+profile's types and density. Give each row an explicit profile list, and a separate `data/materials.csv` group when the stated
+material string differs (`A6N01SS-T5` against `A6N01SS-T5 or 6005A-T5`).
 When the printed figures of one material do not meet, stop and report: that is a source conflict (below), not a density.
 
 **When the source contradicts itself.** Sometimes no shape with the printed dimensions has the printed area (or mass) and the
 printed moments at once. Show it with numbers anyone can redo before claiming it: for an area excess dA with moments in band, find
 the material nearest the centroid (radius r0); removing dA anywhere lowers Ix + Iy by at least dA * r0^2, so compare that with the
 drop the printed moments allow. Also sweep each drawn-only feature: how much it would have to change to close the area, and what
-that does to the moments. Never "fix" it by moving a drawn-only feature. If it holds, declare it in `data/conflicts.csv` (profile,
+that does to the moments. Never "fix" it by moving a printed dimension, and a drawn-only one only by the ruling below. If it holds, declare it in `data/conflicts.csv` (profile,
 row, why, source, page) and have the checker use `Rows.conflict`: the row shows as CONFLICT, is not counted as a pass, and FAILS if
 the value ever comes inside its band. Leave that profile out of any back-solve that uses the conflicting figure, put the argument
-in the proof notes, and mark the part text. A conflict in a printed-dimensioned feature (not just a printed total) stops the work:
+in the proof notes, and mark the part text. A conflict between printed dimensions (not just a printed total) stops the work:
 report it to the reviewer.
+
+**Ruling (D): a printed total (area, a moment) that the section built from printed and drawn-only dimensions misses.** Do these in order
+and stop at the first that closes it:
+1. **Re-measure the drawn-only dimensions at higher precision** from the vector outline (`tools/proof strokes ... --dump`, or the path
+   vertices through `pypdf`, never PyMuPDF), 0.001 mm, not a value rounded to 0.01 or to a neighbouring profile's. Several drawn-only
+   values that the printed ones tie together (a 45 degree flank closing on the printed cavity and depth) are ONE dimension.
+2. **If that does not close it, back-solve ONE drawn-only dimension from the printed value**, only within that dimension's
+   measurement uncertainty u, stated (for example half the drawing's line width at its scale in mm). Check that the other printed
+   table values (the other moment, the mass) stay in their bands. `sources.toml` and the proof say so in words:
+   "drawn-only X back-solved from printed area, within the drawing's uncertainty (+-u)", with the drawn reading and the shift.
+3. **Only if the change needed exceeds u** is it a declared source conflict (above), with the evidence.
+4. Never touch a printed dimension, and a conflict between printed dimensions stops the work (above).
+When a printed number disagrees with its own page's section drawing in a small way (a printed 120 degree groove against a drawn 90
+degrees, a difference of about a line width), printed beats drawn: use the printed value, write both numbers in `sources.toml` and the
+proof notes, and say so in the report. It is not a stop. A printed total that misses by less than the checker's band but more than
+its own rounding (a moment 1 % out) is no conflict either: write the numbers and the argument in `sources.toml` and the proof notes.
+
+**Changing a number later (a data/ edit) touches more than data/.** The recipe's `config.row` values and its parameter defaults are
+typed in, not read from `data/profiles.csv`, and an old profile's sketch may carry literals (the 2020's groove was +-0.3 / 0.3
+while the newer sketches used `groove_w` / `groove_d`): `tools/tables` does not reach them, and a job built on the old section fails
+every code on the area, volume and feature rows. Grep the recipe for the old number, make the sketch read the parameter, and
+smoke-test one code per profile on a worker (`tools/check <folder> --code <CODE>`, a few minutes) before the full job. The part
+text is written in two places (`src/ext.py` and the code reader's `describe_part`): change both, and keep each function of the
+reader shallow (SolidCraft refuses expressions nested more than 16 deep inside a function).
 
 Every number of every tier is a row in `data/*.csv` with a source id and page. The design's `tables/*.csv` are written from
 those rows by `tools/tables` (through the generator's `src/tables.py`; never typed by hand, and CI fails when they drift), so
@@ -127,7 +160,13 @@ Most parts after the first are a new row in a design that already exists. The de
 6. **The new profile may not be the old one plus more of the same.** The 4040's bores are not separate circles: each is open
    into the one central cavity, so the section has a single inner loop of lines and arcs. Compute area and moments exactly
    over loops of lines and arcs (Green's theorem), not as "outline minus full circles".
-7. The code reader runs inside SolidCraft's script limits: expressions nest at most 32 deep (16 inside a function), strings hold
+7. **Several closed cavities** (2060: two, 2080: three) are not the 2040's one: `Profile.void`, the cavity outline, the checker's
+   cavity probes and the proof hook assume ONE cavity on the origin. Put the cavity centres in `data/profiles.csv` (`void_at`),
+   shift the cavity outline per centre in every area and moment sum, and probe the topmost cavity in the checker and the hook.
+8. **`solid.thread` on a design with several bodies:** `face: [x, y, z]` resolves against the first body that has a surface at that
+   point, and a suppressed body's coincident bore (the 2060's centre bore is the 2020's) fails with "the reference ... no longer
+   exists as it was picked". Use `faces: [{body, point}]` with `single_face_selection: true` (`solidcraft-cli help solid.thread`).
+9. The code reader runs inside SolidCraft's script limits: expressions nest at most 32 deep (16 inside a function), strings hold
    at most 4096 characters, a script runs at most 100 000 operations. Write small functions.
 
 ## 4. Write the code reader and the checker
@@ -140,6 +179,9 @@ Most parts after the first are a new row in a design that already exists. The de
   `codes.txt`.
   The same goes for every option that is sold per type and profile, such as fixed lengths: read each product table row
   by row (a 1000 mm table that lists one profile does not make the length valid for the others) and keep it in `data/`.
+- **Derive, never hard-code, what a probe looks for:** a groove's flank slope (45 degrees for a 0.3 x 0.6 groove, 30 for a printed
+  120 degrees) comes from its depth and width in the table, and the product table's source id comes from the profile's own
+  citation (`TABLE_SRC`), because a profile may cite its own page's table.
 - **Part text:** the description names the source page and links the maker's product page. It ends with "Not made, endorsed or
   checked by <maker>.", and it names every tier-2 feature.
 - **Checker** (`src/`): `parse(code)` reads the code into what the part must be, straight from `data/*.csv` (not from the
@@ -163,6 +205,11 @@ Most parts after the first are a new row in a design that already exists. The de
     - bearings: the published mass, or the envelope against a second table;
     - motors: published mass, or flange against frame size.
     If the source publishes nothing independent, say so in `notes`. Never invent a check.
+  - A hook that reads the drawing and our section with the same function agrees even when both are wrong (the cavity-wall finder
+    returned the slot cavity's edge, so "wall length 8 / 8" matched for a model whose probe says 4). Check one row by hand against
+    the checker's own probe.
+  - A multi-profile page: the crop pads the clip by 1.0 x its longer side and shows the neighbour's lettering. Give that drawing a
+    `pad` key (0.3 for the 2080 beside the 2060).
   - `notes(code, section, drawing)`: every difference and gap, in plain words: tier-2 features, numbers read from the same
     drawing (not independent), assumed constants such as density, and anything the source doesn't publish.
 
@@ -182,8 +229,9 @@ files (job scripts, wheels, outputs) from the repository folder before `tools/li
 `tools/lint`, `tools/tables`, `tools/provenance` and `tools/build-index` need no SolidCraft: run them anywhere.
 
 A build machine may have no pip packages: for `tools/proof` there, ship the `pypdf` wheel in an untracked folder and put it
-on `PYTHONPATH`; it writes `build.json` and stops at the page, which you then make with `--skip-build`. `tools/check` writes
-`checks/<version>/` inside the copy the job runs in: copy that folder to the job's output and back into the repository.
+on `PYTHONPATH`; it writes `build.json` and then crashes at `pdf_png` (no `pypdfium2`): expected, make the page with
+`--skip-build`. `tools/check` writes `checks/<version>/` inside the copy the job runs in, and `--output` brings back only the
+named folder: copy each release's folder (two releases in one job: both) into it, then back into the repository.
 
 ## 5. Run the proof
 

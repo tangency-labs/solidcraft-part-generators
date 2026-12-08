@@ -22,10 +22,10 @@ DRAWINGS["2060"] = {"url": S31, "page": 0, "clip": [62, 290, 118, 408], "stroke_
 DRAWINGS["2080"] = {"url": S31, "page": 0, "clip": [215, 285, 290, 408], "stroke_pt": 0.568, "pad": 0.3, "zoom": [-10.5, 11.0, 4.5, 40.5], "source_html": _S31_HTML}
 DRAWINGS["4060"] = {"url": S31, "page": 0, "clip": [145, 296, 203, 382], "stroke_pt": 0.567, "pad": 0.3, "zoom": [-10.5, 21.0, 4.5, 30.5], "source_html": _S31_HTML}
 DRAWINGS["4080"] = {"url": S31, "page": 0, "clip": [309, 296, 369, 410], "stroke_pt": 0.567, "pad": 0.3, "zoom": [-10.5, 31.0, 4.5, 40.5], "source_html": _S31_HTML}
-from .profiles import P, density, density_text, CONFLICTS   # per stated material (data/materials.csv); declared source conflicts (data/conflicts.csv)
+from .profiles import P, density, density_text, CONFLICTS, GROOVE_SRC, BACKSOLVED, MOMENT_UNIT   # per stated material (data/materials.csv); declared source conflicts (data/conflicts.csv)
 
-# the unit of the last printed digit of each profile's two moments (2060: 1.97 and 15.98 x 10^4; 2080: 2.56 and 36.0 x 10^4; 4060 and 4080 below), smaller then larger
-MOMENT_UNIT = {"2060": (100.0, 100.0), "2080": (100.0, 1000.0), "4060": (100.0, 1000.0), "4080": (100.0, 1000.0)}   # 4060: 12.63 and 27.0; 4080: 18.29 and 63.3 (x 10^4)
+# the sources.toml row of each profile's slot-floor groove
+GROOVE_ROW = {"2020": 1906, "2040": 2007, "4040": 3007, "2060": 4005, "2080": 4005, "4060": 5002, "4080": 5002}
 
 def part(code):
     """The checker's own reading of the code (nothing is built from it)."""
@@ -183,6 +183,13 @@ def _opening_drawing(drw, sp):
         out.append(abs((ga - gb + 180) % 360 - 180))
     return out
 
+def _drawn_note(sp):
+    if sp.key in BACKSOLVED:
+        what, u, reading, rows = BACKSOLVED[sp.key]
+        return (f"back-solved from the printed area within the drawing's uncertainty (+-{u:g}): the drawing reads {reading:g}, ours is {sp.slot.floor_half:g} "
+                f"(RULING D, sources.toml rows {rows})")
+    return "read from this drawing when the generator was written"
+
 def dimensions(code, props, drw):
     e = ext.parse(code); sp = e.spec; s = sp.slot
     top = sp.h / 2
@@ -231,9 +238,9 @@ def dimensions(code, props, drw):
          "drawing": (sum(tip_d) / len(tip_d)) if tip_d else None, "ours": s.tip_r if rd.get(f"{s.tip_r:g}") else None, "tol": 0.05,
          "note": ("drawn as an arc here" if tip_d else "drawn sharp here") + ", not sized; R0.3 printed in S5 p.756"},
         {"item": "Cavity wall end / 45 degree flank start (from the face)", "tier": 2, "printed": None, "drawing": c.get("d0"), "ours": o["d0"],
-         "tol": 0.05, "not_independent": True, "note": "read from this drawing when the generator was written"},
+         "tol": 0.05, "not_independent": True, "note": _drawn_note(sp)},
         {"item": "Slot floor half width", "tier": 2, "printed": None, "drawing": c.get("floor_half"), "ours": o["floor_half"], "tol": 0.05,
-         "not_independent": True, "note": "read from this drawing when the generator was written"},
+         "not_independent": True, "note": _drawn_note(sp)},
     ]
     if sp.cross:
         cr = sp.cross
@@ -285,10 +292,10 @@ def dimensions(code, props, drw):
                   "tol": 0.05, "not_independent": True, "note": "drawn, not dimensioned; measured from this drawing (the wall runs between the shoulders, the R%g rounds included)" % sp.void.r}]
     if s.groove_d and sp.groove_angle:
         rows += [{"item": "Slot-floor centre groove depth", "tier": 1, "printed": s.groove_d, "drawing": c.get("groove_d"), "ours": o["groove_d"], "tol": 0.02,
-                  "note": "printed on the Slot Bottom Details (0.3)"},
+                  "note": f"printed on the Slot Bottom Details ({GROOVE_SRC[sp.page.split(' ', 1)[0]][0]}): 0.3"},
                  {"item": "Slot-floor centre groove width at the floor (from the printed 120 degrees)", "tier": 1,
                   "printed": round(2 * s.groove_d * math.tan(math.radians(sp.groove_angle / 2)), 4), "drawing": c.get("groove_w"), "ours": o["groove_w"], "tol": 0.02,
-                  "difference": "the section drawing draws a 0.6 wide groove (90 degrees); the printed 120 degrees is used (sources.toml row 4005)",
+                  "difference": f"the section drawing draws a 0.6 wide groove (90 degrees); the printed 120 degrees is used (sources.toml row {GROOVE_ROW[sp.key]})",
                   "note": "2 x 0.3 x tan 60 from the printed depth and angle; the section drawing itself draws it 0.6 wide (90 degrees): see the notes"}]
     elif s.groove_d or (c and c.get("groove_d", 0) > 1e-3):
         rows += [{"item": "Slot-floor centre groove depth", "tier": 2, "printed": None, "drawing": c.get("groove_d"), "ours": o["groove_d"], "tol": 0.02,
@@ -307,17 +314,39 @@ def independent(code, props, build):
             {"item": "Second moment, larger, mm4", "published": pub[1], "ours": got[1], "tol_pct": 1.0, "how": "exact integral about the centroid; 3 printed figures"}]
     rows[0]["rounding"] = 0.5                                   # the table prints whole mm2
     if sp.key in MOMENT_UNIT:                                   # half a unit of the last printed digit, where the profile records it
-        for r, unit in zip(rows[1:3], MOMENT_UNIT[sp.key]): r["rounding"] = unit / 2
+        for r, unit in zip(rows[1:3], MOMENT_UNIT[sp.key]):
+            r["rounding"] = unit / 2
+            r["how"] = f"exact integral about the centroid; printed to {len(str(int(r['published'] // unit)))} figures (+-{unit / 2:g})"
+    if (sp.key, "moments") in CONFLICTS:                        # declared: the band is the printed rounding itself, so a stale declaration shows
+        for r in rows[1:3]:
+            r.update(conflict=CONFLICTS[(sp.key, "moments")], tol_pct=r["rounding"] / r["published"] * 100)
     pol = next((float(r[3]) for r in build["spec_rows"] if str(r[1]).startswith("polar moment")), None)
     if pol:
         rows.append({"item": "Ix + Iy from SolidCraft's own inertia tensor, mm4", "published": sum(pub), "ours": pol, "tol_pct": 1.0,
                      "how": "component.properties of the inserted part (a mesh integral)"})
     return rows
 
+def pa_bs(sp, reading, props):
+    """Our area if the back-solved slot floor were the drawing's reading (the drawn d0 and half width are one value on the 45 degree flank)."""
+    import dataclasses
+    q = dataclasses.replace(sp, slot=dataclasses.replace(sp.slot, d0=reading, floor_half=reading))
+    return pr.expected_area(q) - (pr.expected_area(sp) - props["area"])
+
 def notes(code, props, drw):
     e = ext.parse(code); sp = e.spec; s = sp.slot; dn = density(e.material)
     conflict = (sp.key, "area") in CONFLICTS
-    n = [f"Cavity wall end ({s.d0:g}) and slot floor half width ({s.floor_half:g}) are not printed: they were read from this drawing when the generator was written, so matching it again is not independent evidence.",
+    if sp.key in BACKSOLVED:
+        what, u, reading, rows = BACKSOLVED[sp.key]
+        first = (f"Cavity wall end ({s.d0:g}) and slot floor half width ({s.floor_half:g}) are not printed and are one value (the 45 degree flank closes on the printed cavity {s.cavity:g} and depth {s.depth:g}). "
+                 f"The drawing reads {reading:g} at high precision (vertex coordinates, line width {drw['stroke_mm'] if drw else float('nan'):.2f} mm), which gives a section of {pa_bs(sp, reading, props):.2f} mm2 against the printed {sp.published_area:g} "
+                 f"({pa_bs(sp, reading, props) - sp.published_area:+.2f}), outside the checker's band (the lower edge is {sp.published_area - max(0.003 * sp.published_area, 0.5):.2f}). RULING (D): the {what} is back-solved from the printed area {sp.published_area:g} within the drawing's uncertainty "
+                 f"(+-{u:g} mm, half the drawn line width): {reading:g} -> {s.floor_half:g}, a shift of {reading - s.floor_half:.3f} mm (sources.toml rows {rows}). "
+                 f"The uncertainty is half the line width because the vertex precision says what was drawn, not how accurately it was drawn; the shift would pass even a third of it "
+                 f"(+-{u / 3:.3f} mm). "
+                 f"So matching the drawing is not independent evidence, and the area row below is a back-solve, not a verification; Ix, Iy and the mass stay in their bands (section 4).")
+    else:
+        first = f"Cavity wall end ({s.d0:g}) and slot floor half width ({s.floor_half:g}) are not printed: they were read from this drawing when the generator was written, so matching it again is not independent evidence."
+    n = [first,
          f"Lip-tip round R{s.tip_r:g}: not sized on this page; R0.3 is printed on a 5 series section in S5 p.756 (sources.toml row 13).",
          f"Density: the catalogue prints none (searched: the extrusion pages, technical pages 2-753 to 2-761, selection pages "
          f"2-513 to 2-525, the metal table), so it is set per stated material ({e.type}: {e.material}): {density_text(dn)}. "
@@ -327,14 +356,19 @@ def notes(code, props, drw):
     if s.groove_d and sp.groove_angle:
         ns = sum(len(v) for v in sp.slots.values())
         cut = ns * s.groove_d * s.groove_w / 2; cut90 = ns * s.groove_d * 0.6 / 2
-        n.append(f"Slot-floor centre groove: the page prints its depth ({s.groove_d:g}) and its angle ({sp.groove_angle:g} degrees included) on the Slot Bottom Details, so the width at the "
+        gsrc, gpage = GROOVE_SRC[sp.page.split(" ", 1)[0]]
+        lw = drw["stroke_mm"] if drw else float("nan")
+        where = (f"the page prints its depth ({s.groove_d:g}) and its angle ({sp.groove_angle:g} degrees included) on the Slot Bottom Details" if not gpage else
+                 f"this 2014 page prints no angle, but the {gpage} Slot Bottom Details ({gsrc}, \"Common to All Series\", same table values) print the depth ({s.groove_d:g}) and the angle ({sp.groove_angle:g} degrees included)")
+        n.append(f"Slot-floor centre groove: {where}, so the width at the "
                  f"floor ({s.groove_w:.4f}) is derived and the groove is tier 1. The section drawing on this page draws it 0.3 deep and 0.6 wide (90 degrees; the drawing column above): "
-                 f"{(s.groove_w - 0.6) / 2:.2f} mm per side, under half the line width of the drawing, so the outline distance cannot tell the two apart. The printed values are used. "
-                 f"Over the {ns} slots it removes {cut:.2f} mm2 of section ({cut90:.2f} mm2 for the 0.6 wide groove). The 2014 profiles (2020, 2040, 4040) keep their measured 0.3 x 0.6 groove: their source prints no angle.")
+                 f"{(s.groove_w - 0.6) / 2:.2f} mm per side, {(s.groove_w - 0.6) / 2 / lw:.1f} line widths of this drawing ({lw:.2f} mm), so the outline distance can hardly tell the two apart. "
+                 f"The printed values are used (a printed number beats a measured one; sources.toml row {GROOVE_ROW[sp.key]}). "
+                 f"Over the {ns} slots it removes {cut:.2f} mm2 of section ({cut90:.2f} mm2 for the 0.6 wide groove).")
         pa, a = sp.published_area, props["area"]
         n.append(f"Area: ours {a:.2f} mm2 against the printed {pa:g} (the table prints a whole number, so {pa - 0.5:g} to {pa + 0.5:g}): {a - pa:+.2f} mm2, {(a / pa - 1) * 100:+.2f} %. "
-                 f"That is {'inside' if abs(a - pa) <= 0.5 else 'outside'} the printed rounding and inside the checker's 0.3 % band ({max(0.003 * pa, 0.5):.2f} mm2), the band used for every printed area here. "
-                 f"Without the groove the section would be {a + cut:.2f} mm2, further from the printed value.")
+                 f"That is {'inside' if abs(a - pa) <= 0.5 else 'outside'} the printed rounding and {'inside' if abs(a - pa) <= max(0.003 * pa, 0.5) else 'OUTSIDE'} the checker's 0.3 % band ({max(0.003 * pa, 0.5):.2f} mm2), the band used for every printed area here. "
+                 f"Without the groove the section would be {a + cut:.2f} mm2, {'further from' if abs(a + cut - pa) > abs(a - pa) else 'nearer to'} the printed value.")
     elif s.groove_d:
         cut = sum(len(v) for v in sp.slots.values()) * s.groove_d * s.groove_w / 2
         n.append(f"Slot-floor centre groove ({s.groove_d:g} deep x {s.groove_w:g} wide): drawn but not dimensioned; modelled from the drawing's scale and marked so in the part text. It removes {cut:.2f} mm2 of section.")
@@ -364,13 +398,16 @@ def notes(code, props, drw):
                      f"cannot be reached with its printed dimensions and its printed moments. The check, which anyone can redo: "
                      f"(1) ours is {props['area']:.2f} mm2 (exact: {ea:.2f}) with Ix + Iy = {jo:.0f} mm4; the printed {sp.published_i[0]:g} each mean "
                      f"{mi - 100:.0f} to {mi + 100:.0f} for the sum (3 figures, half a unit each). "
-                     f"(2) Reaching the printed area (at most {pa + 0.5:g}) takes out at least {da:.2f} mm2, while Ix + Iy may drop by at most {slack:.0f}. "
+                     f"(2) Reaching the printed area (at most {pa + 0.5:g}) takes out at least {da:.2f} mm2, while "
+                     + (f"Ix + Iy may drop by at most {slack:.0f}. " if slack > 0 else f"ours is already {-slack:.0f} mm4 below the lowest sum the printed moments allow, so Ix + Iy may not drop at all. ") +
                      f"(3) No material lies nearer the centre than {r0:.2f} mm (the central loop, which carries the printed walls at +-{sp.cross.wall:g}), so "
-                     f"taking out {da:.2f} mm2 anywhere lowers Ix + Iy by at least {da:.2f} x {r0:.2f}^2 = {da * r0 ** 2:.0f} mm4, {da * r0 ** 2 / slack:.1f} times "
-                     f"what the printed moments allow. "
+                     f"taking out {da:.2f} mm2 anywhere lowers Ix + Iy by at least {da:.2f} x {r0:.2f}^2 = {da * r0 ** 2:.0f} mm4, "
+                     + (f"{da * r0 ** 2 / slack:.1f} times what the printed moments allow. " if slack > 0 else "when they allow no drop. ") +
                      f"(4) So no section with the printed dimensions has both the printed area and the printed moments, unless material also goes back "
-                     f"in further out, which would move printed outer dimensions. Ours follows the drawing (see the outline distance) and the moments "
-                     f"({(props['Iu'] / sp.published_i[0] - 1) * 100:+.2f} %). The printed mass {sp.published_mass:g} kg/m agrees with the printed area "
+                     f"in further out, which would move printed outer dimensions. Ours follows the drawing (see the outline distance); its moments "
+                     f"({props['Iu']:.0f} and {props['Iv']:.0f}, {(props['Iu'] / sp.published_i[0] - 1) * 100:+.2f} %) are inside the checker's 1 % band but "
+                     f"{sp.published_i[0] - MOMENT_UNIT[sp.key][0] / 2 - max(props['Iu'], props['Iv']):.0f} mm4 below the printed rounding ({sp.published_i[0] - MOMENT_UNIT[sp.key][0] / 2:g} to {sp.published_i[0] + MOMENT_UNIT[sp.key][0] / 2:g}), "
+                     f"so they are declared in the same conflict (data/conflicts.csv) and shown as CONFLICT, not as a match. The printed mass {sp.published_mass:g} kg/m agrees with the printed area "
                      f"({sp.published_mass / pa * 1e3:.2f} g/cm3), so the mass row is in conflict for the same reason. Nothing was changed to make a row pass.")
             n.append(f"This profile is left out of the density back-solve: its printed area contradicts its own printed moments (above), so it cannot "
                      f"say anything about the density.")
