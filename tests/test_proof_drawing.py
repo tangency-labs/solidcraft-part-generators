@@ -1,4 +1,5 @@
 """Drawing geometry from hand-written vector paths."""
+import importlib
 import os
 import sys
 import types
@@ -7,9 +8,13 @@ from pathlib import Path
 from unittest.mock import patch
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+# A fresh import: other tests import runtime.proof.drawing while runtime.proof.pdfvec is stubbed, and the package keeps that module as
+# its attribute, so `from runtime.proof import drawing` could return it. import_module after dropping the cached modules cannot.
 with patch.dict(sys.modules, {"pypdf": types.SimpleNamespace(PdfReader=None),
                               "pypdf.generic": types.SimpleNamespace(ContentStream=None)}):
-    from runtime.proof import drawing
+    for _m in ("runtime.proof.drawing", "runtime.proof.pdfvec"):
+        sys.modules.pop(_m, None)
+    drawing = importlib.import_module("runtime.proof.drawing")
 
 
 class Drawing(unittest.TestCase):
