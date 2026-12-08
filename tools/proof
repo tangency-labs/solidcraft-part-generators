@@ -10,6 +10,9 @@
         `pip install pypdf pypdfium2 pillow` and a Chromium or Chrome (CHROME=<path>; runtime/proof/render.py).
         --public also writes the drawing-free proof (PROOF-<CODE>.md, shots/proof-<code>-*.png) into the generator folder: the numbers,
         our own pictures and this command, never the vendor's drawing. That is what is committed and shown in the PR.
+        Without SolidCraft at hand: run the "proof build" workflow (.github/workflows/proof-build.yml) by hand on the branch with
+        the codes, unpack its artifact into .proof/, and run tools/proof CODE --skip-build. It uploads only our model's data
+        (build.json, measure replies, snapshots); the vendor drawing is fetched and rendered locally, never in CI.
     tools/proof fetch URL
         downloads a catalogue PDF into .proof/sources/ (git-ignored) and prints its path and page count. One PDF can hold two
         catalogue pages (a spread, e.g. p2_529.pdf holds 2-529 and 2-530 on page index 0): the clip, not the page index, picks
