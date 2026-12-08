@@ -1,0 +1,36 @@
+#!/usr/bin/env python3
+"""tools/parity GENERATOR_DIR [--n N] [--out DIR] [--only KIND]: run the generator's two code readers (the Rhai reader SolidCraft
+runs, through generator.parse, and the checker's own `parse`) on many generated codes (runtime/parity_codes/) and report every code
+where one accepts and the other refuses, or where the resolved row or parameters differ. Writes parity.md and parity.json to --out;
+exits 1 on any disagreement. Needs solidcraft-cli (SC_CLI): a build machine, not a laptop with no SolidCraft."""
+import argparse, json, shutil, sys
+from pathlib import Path
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from runtime import registry, sc, parity
+
+ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+ap.add_argument("dir", help="generator folder")
+ap.add_argument("--n", type=int, default=8, help="random lengths per profile and random alteration sets per 4 x N (default 8)")
+ap.add_argument("--out", default=str(ROOT / "out" / "parity"), help="folder for parity.md and parity.json")
+ap.add_argument("--only", help="only codes whose kind contains this text, e.g. 'invalid'")
+a = ap.parse_args()
+if a.n < 0:
+    ap.error("--n must be non-negative")
+want = Path(a.dir).resolve()
+gens = [g for g in registry.generators() if g.dir.resolve() == want]
+if not gens:
+    raise SystemExit(f"no generator folder matches {a.dir}")
+g = gens[0]
+if not (shutil.which(sc.CLI) or Path(sc.CLI).exists()):
+    raise SystemExit(f"{sc.CLI} not found: set SC_CLI to solidcraft-cli (0.55.0 or newer)")
+try:
+    results = parity.run(g, a.n, a.only)
+except ValueError as ex:
+    ap.error(str(ex))
+text = parity.report(g, results, sc.VER)
+out = Path(a.out); out.mkdir(parents=True, exist_ok=True)
+(out / "parity.md").write_text(text)
+(out / "parity.json").write_text(json.dumps([r.__dict__ for r in results], indent=1, default=str))
+print(text[:6000])
+sys.exit(1 if any(r.verdict in parity.BAD for r in results) else 0)
