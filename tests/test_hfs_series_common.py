@@ -99,5 +99,18 @@ class Recipe(unittest.TestCase):
         self.assertGreater(seen, 100)
 
 
+class DensityProvenance(unittest.TestCase):
+    """data/materials.csv states, beside each density, the profiles it was back-solved from, the ones left out and the fitted range, so
+    a split such as 2.72 / 2.71 between material groups is visibly data-driven. Those columns must equal what density() computes."""
+    def test_materials_columns_equal_the_back_solve(self):
+        for r in read_csv(pr.DATA / "materials.csv"):
+            d = pr.density(r["material"])
+            with self.subTest(material=r["material"]):
+                self.assertEqual(r["fitted_from"], "|".join(d.used))
+                self.assertEqual(r["left_out"], "|".join(d.left_out))
+                want = "" if d.basis == "nominal" or d.lo != d.lo else f"{d.lo:.3f} to {d.hi:.3f}"
+                self.assertEqual(r["fit_range"], want)
+
+
 if __name__ == "__main__":
     unittest.main()
