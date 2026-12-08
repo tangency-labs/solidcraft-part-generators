@@ -23,6 +23,7 @@ schema = json.loads((ROOT / "schema" / "generator.schema.json").read_text())
 gens = registry.generators()
 errors: list[str] = []
 entries = []
+broken: set[str] = set()                   # generators with a pattern that does not compile: g.matches() would raise on them
 for g in gens:
     m = g.manifest; e: list[str] = []
     e += validate(m, schema)
@@ -37,7 +38,7 @@ for g in gens:
         try:
             rx = re.compile(pm["pattern"], re.I if "i" in pm.get("flags", "") else 0)
         except re.error as ex:
-            e.append(f"{pm['id']}: bad pattern: {ex}"); continue
+            e.append(f"{pm['id']}: bad pattern: {ex}"); broken.add(g.id); continue
         if len(pm["pattern"]) > 400: e.append(f"{pm['id']}: pattern over 400 characters")
         if rx.groups > 16: e.append(f"{pm['id']}: more than 16 captures")
         if re.search(r"\(\?[=!<]|\\[1-9]", pm["pattern"]): e.append(f"{pm['id']}: lookaround or backreference (not allowed)")
@@ -51,7 +52,7 @@ for g in gens:
             for nm in re.findall(r"\{(\w+)\}", v):
                 if nm not in rx.groupindex: e.append(f"{pm['id']}: params.{k} names capture {nm!r}, which the pattern lacks")
     # codes.txt: every valid code must be claimed by this generator's patterns
-    for c in g.codes():
+    for c in (g.codes() if g.id not in broken else []):
         if c.valid and not g.matches(c.code):
             e.append(f"codes.txt: {c.code!r} matches none of this generator's patterns")
     level, why = provenance.badge(g)
@@ -64,10 +65,11 @@ for g in gens:
                     "matches": ms, "path": str(g.dir.relative_to(ROOT)), "level": level, "sources_hash": provenance.sources_hash(g)})
 # one exact claim per example
 for g in gens:
+    if g.id in broken: continue
     for pm in g.manifest.get("declares", {}).get("matches", []):
         if pm.get("confidence") != "exact": continue
         for ex in pm.get("examples", []):
-            others = [o.id for o in gens if o is not g and any(x.get("confidence") == "exact" for x in o.matches(ex))]
+            others = [o.id for o in gens if o is not g and o.id not in broken and any(x.get("confidence") == "exact" for x in o.matches(ex))]
             if others and not g.manifest.get("declares", {}).get("supersedes") and not g.manifest.get("declares", {}).get("coexists"):
                 errors.append(f"{g.id}: example {ex!r} is also claimed exact by {', '.join(others)}")
 for x in errors:

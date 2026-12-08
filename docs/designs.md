@@ -72,6 +72,30 @@ check = "check:check"      # (part, inserted design, scratch folder) -> the spec
 shots = "shots"            # views(part): camera positions; extras(code): optional shots-only commands (never in the part)
 ```
 
+## The two readers must agree: `tools/parity`
+
+A generator reads an ordering code twice: the Rhai reader in `parametric/<design>/generator.rhai` (what SolidCraft runs) and the
+checker's `parse` in `src/` (what `tools/check` expects). `tools/check` compares them on `codes.txt` only. `tools/parity` compares
+them on many generated codes:
+
+```
+tools/parity vendors/<vendor>/<series>/<generator> [--n N] [--out DIR] [--only invalid]
+```
+
+Per generator, `runtime/parity_codes/<id, with _ for . and ->.py` makes the codes from the generator's own `data/*.csv` (every type
+x profile x a spread of lengths, plus alteration/boundary probes that may be refused, then targeted invalid ones: a type not sold in the
+profile, a length out of range or off the step, a fixed length not sold, an unknown or doubled alteration) and says how to put the
+checker's reading in the shape of SolidCraft's `generator.parse` reply. It writes `parity.md` and `parity.json` and exits 1 on any
+code where:
+
+- one reader accepts and the other refuses (`rhai-accepts-python-refuses`, `python-accepts-rhai-refuses`),
+- both accept but the row, a parameter or a property differs (`params-differ`),
+- the Rhai script itself fails rather than refusing (`reader-failed`).
+
+Two refusals that read differently are listed too (`both-refuse-text-differs`) but do not fail the run. The Rhai side needs
+`solidcraft-cli` (`SC_CLI`), so it runs on a build machine: many `generator.parse` commands go in one `solidcraft-cli` run. A new
+generator needs its own code maker before it can be checked this way.
+
 ## Supported SolidCraft releases
 
 0.55.0 and newer: the first release with `generator.parse`, `generator.insert`, and configuration rules that name features.
