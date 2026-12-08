@@ -1,0 +1,198 @@
+"""tools/build-index on a temporary repository holding small generator folders. No SolidCraft needed."""
+import json, tempfile, unittest
+from pathlib import Path
+import toolrepo
+from toolrepo import run_tool, write
+
+
+def manifest(gid="t.s.g", pattern=r"^AB-(?P<n>\d+)$", examples=("AB-1",), negatives=("CD-1",), confidence="exact", extra="", declares_extra=""):
+    ex = json.dumps(list(examples)); ng = json.dumps(list(negatives))
+    return f'''id = "{gid}"
+name = "Test generator"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "AB-1"
+{extra}
+[entry]
+parse = "ext:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Test"]
+keywords = ["thing"]
+vendor = "Test"
+{declares_extra}
+[[declares.matches]]
+id = "m1"
+generator = "g"
+pattern = '{pattern}'
+confidence = "{confidence}"
+params = {{ n = "{{n}}" }}
+examples = {ex}
+negative_examples = {ng}
+
+[guarantee]
+not_guaranteed = ["nothing"]
+
+[inputs]
+n = {{ min = 1, max = 9 }}
+'''
+
+
+class BuildIndex(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.root = Path(t.name)
+        toolrepo.copy_tools(self.root, ["build-index"], runtime=True, schema=True)
+
+    def gen(self, name="g", checked=True, codes="AB-1\n", **kw):
+        gid = kw.get("gid", f"t.s.{name}")
+        kw["gid"] = gid
+        d = f"vendors/t/s/{name}"
+        write(self.root, f"{d}/generator.toml", manifest(**kw))
+        write(self.root, f"{d}/codes.txt", codes)
+        write(self.root, f"{d}/sources.toml", "")
+        write(self.root, f"{d}/data/a.csv", "a\n1\n")
+        if checked:
+            write(self.root, f"{d}/checks/0.57.0/AB-1.txt", "PASS  x\n1/1 passed\n")
+        return d
+
+    def run_(self, *a):
+        return run_tool(self.root, "build-index", *a)
+
+    def refused(self, r):
+        return [l[len("REFUSED  "):] for l in r.stdout.splitlines() if l.startswith("REFUSED  ")]
+
+    def test_checked_generator_is_published(self):
+        self.gen()
+        r = self.run_()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        cat = json.loads((self.root / "index/catalog.json").read_text())
+        (e,) = cat["generators"]
+        self.assertEqual((e["id"], e["level"], e["path"]), ("t.s.g", "Checked", "vendors/t/s/g"))
+        self.assertEqual(self.run_("--check").returncode, 0)
+
+    def test_below_checked_is_refused_and_not_written(self):
+        self.gen(checked=False)
+        r = self.run_()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("t.s.g: below Checked, not publishable: no checks/", r.stdout)
+        self.assertFalse((self.root / "index/catalog.json").exists())
+
+    def test_failing_check_is_below_checked(self):
+        d = self.gen()
+        write(self.root, f"{d}/checks/0.57.0/AB-1.txt", "FAIL  x\n0/1 passed\n")
+        r = self.run_()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("spec check not passing", r.stdout)
+
+    def test_code_missing_a_check_result_is_below_checked(self):
+        self.gen(codes="AB-1\nAB-2\n")
+        r = self.run_()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("below Checked", r.stdout)
+        self.assertIn("AB-2", r.stdout)
+
+    def test_negative_example_that_matches_is_refused(self):
+        self.gen(negatives=("CD-1", "AB-7"))
+        r = self.run_()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("t.s.g: m1: negative example 'AB-7' matches", self.refused(r))
+
+    def test_example_that_does_not_match_is_refused(self):
+        self.gen(examples=("AB-1", "ZZ"))
+        self.assertIn("t.s.g: m1: example 'ZZ' does not match", self.refused(self.run_()))
+
+    def test_examples_and_negatives_are_required(self):
+        self.gen(negatives=())
+        self.assertIn("t.s.g: m1: examples and negative_examples are required", self.refused(self.run_()))
+
+    def test_only_anchored_pattern_may_claim_exact(self):
+        self.gen(pattern=r"AB-(?P<n>\d+)")
+        self.assertIn("t.s.g: m1: only an anchored pattern may claim exact", self.refused(self.run_()))
+        self.gen(pattern=r"AB-(?P<n>\d+)", confidence="likely")
+        self.assertNotIn("only an anchored", self.run_().stdout)
+
+    def test_lookaround_and_backreference_refused(self):
+        self.gen(pattern=r"^AB-(?P<n>\d+)(?!x)$")
+        self.assertIn("lookaround or backreference", self.run_().stdout)
+        self.gen(pattern=r"^(A)\1B-(?P<n>\d+)$", examples=("AAB-1",))
+        self.assertIn("lookaround or backreference", self.run_().stdout)
+
+    def test_bad_regex_refused(self):
+        self.gen(pattern="^AB-(")
+        self.assertIn("m1: bad pattern", self.run_().stdout)
+
+    def test_bad_regex_is_reported_not_a_crash_even_beside_a_good_generator(self):
+        self.gen("g", pattern="^AB-(")
+        self.gen("h")
+        r = self.run_()
+        self.assertEqual(r.returncode, 1)
+        self.assertNotIn("Traceback", r.stderr)
+        self.assertIn("t.s.g: m1: bad pattern", self.refused(r)[0] if self.refused(r) else "")
+
+    def test_param_naming_a_missing_capture_is_refused(self):
+        self.gen()
+        p = self.root / "vendors/t/s/g/generator.toml"
+        p.write_text(p.read_text().replace('{n}"', '{missing}"'))
+        self.assertIn("params.n names capture 'missing', which the pattern lacks", self.run_().stdout)
+
+    def test_pattern_longer_than_400_characters_is_refused(self):
+        self.gen(pattern="^AB-(?P<n>\\d+)" + "(?:x|y)?" * 60 + "$")
+        self.assertIn("pattern over 400 characters", self.run_().stdout)
+
+    def test_more_than_16_captures_is_refused(self):
+        self.gen(pattern="^AB-(?P<n>\\d+)" + "(x)?" * 16 + "$")
+        self.assertIn("more than 16 captures", self.run_().stdout)
+
+    def test_keyword_repeating_an_input_choice_is_refused(self):
+        self.gen()
+        p = self.root / "vendors/t/s/g/generator.toml"
+        p.write_text(p.read_text().replace("n = { min = 1, max = 9 }", 'n = { choices = ["Thing"] }'))
+        self.assertIn("keyword 'thing' repeats an input choice", self.run_().stdout)
+
+    def test_code_in_codes_txt_matching_no_pattern_is_refused(self):
+        self.gen(codes="AB-1\nZZ-9\n")
+        self.assertIn("codes.txt: 'ZZ-9' matches none of this generator's patterns", self.run_().stdout)
+
+    def test_rejected_code_need_not_match(self):
+        self.gen(codes="AB-1\n!ZZ-9  # no\n")
+        self.assertEqual(self.run_().returncode, 0)
+
+    def test_two_generators_claiming_the_same_example_exact(self):
+        self.gen("g")
+        self.gen("h")
+        r = self.run_()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("example 'AB-1' is also claimed exact by", r.stdout)
+
+    def test_supersedes_or_coexists_allows_a_shared_example(self):
+        self.gen("g", declares_extra='supersedes = ["t.s.old"]\ncoexists = ["t.s.h"]\n')
+        self.gen("h", declares_extra='supersedes = ["t.s.old"]\ncoexists = ["t.s.g"]\n')
+        r = self.run_()
+        self.assertNotIn("also claimed exact", r.stdout)
+
+    def test_one_refused_generator_keeps_others_out_of_the_write(self):
+        self.gen("g")
+        self.gen("h", checked=False, examples=("AB-1",), confidence="likely")
+        self.assertEqual(self.run_().returncode, 1)
+        self.assertFalse((self.root / "index/catalog.json").exists())
+
+    def test_check_reports_a_stale_index(self):
+        self.gen()
+        self.run_()
+        (self.root / "index/catalog.json").write_text("{}\n")
+        r = self.run_("--check")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("STALE", r.stdout)
+
+    def test_check_without_an_index_is_stale(self):
+        self.gen()
+        self.assertEqual(self.run_("--check").returncode, 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
