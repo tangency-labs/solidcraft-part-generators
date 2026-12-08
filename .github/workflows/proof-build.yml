@@ -53,3 +53,4 @@ jobs:
             .proof/*/*.measure*.json
             .proof/*/shot-*.png
           if-no-files-found: error
+          include-hidden-files: true
