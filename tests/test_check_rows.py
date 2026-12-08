@@ -31,6 +31,18 @@ class RowKinds(unittest.TestCase):
         self.assertIs(r.rows[0][0], False)
         self.assertEqual(r.rows[0][3], "-")
 
+    def test_num_float_error_on_the_edge_passes(self):
+        r = Rows()
+        r.num("edge", 10.0, 10.05, 0.05, "s1")      # 10.05 - 10.0 is 0.05000000000000071 in floats
+        r.num("past", 10.0, 10.0501, 0.05, "s1")
+        self.assertEqual([x[0] for x in r.rows], [True, False])
+
+    def test_at_least_none_fails(self):
+        r = Rows()
+        r.at_least("missing", 3, None, "s1")
+        self.assertIs(r.rows[0][0], False)
+        self.assertEqual(r.rows[0][3], "-")
+
     def test_true(self):
         r = Rows()
         r.true("yes", 1, "s1")
@@ -76,7 +88,8 @@ class Conflict(unittest.TestCase):
     def test_on_the_band_edge_is_stale(self):
         r = Rows()
         r.conflict("area", 100.0, 101.0, 1.0, "s1", "why")
-        self.assertIs(r.rows[0][0], False)
+        r.conflict("float edge", 10.0, 10.05, 0.05, "s1", "why")   # the same comparison as num
+        self.assertEqual([x[0] for x in r.rows], [False, False])
 
     def test_none_measurement_is_conflict(self):
         r = Rows()
