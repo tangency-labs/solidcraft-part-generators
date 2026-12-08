@@ -305,6 +305,9 @@ def independent(code, props, build):
              **({"conflict": CONFLICTS[(sp.key, "area")]} if (sp.key, "area") in CONFLICTS else {})},
             {"item": "Second moment, smaller, mm4", "published": pub[0], "ours": got[0], "tol_pct": 1.0, "how": "exact integral about the centroid; 3 printed figures"},
             {"item": "Second moment, larger, mm4", "published": pub[1], "ours": got[1], "tol_pct": 1.0, "how": "exact integral about the centroid; 3 printed figures"}]
+    rows[0]["rounding"] = 0.5                                   # the table prints whole mm2
+    if sp.key in MOMENT_UNIT:                                   # half a unit of the last printed digit, where the profile records it
+        for r, unit in zip(rows[1:3], MOMENT_UNIT[sp.key]): r["rounding"] = unit / 2
     pol = next((float(r[3]) for r in build["spec_rows"] if str(r[1]).startswith("polar moment")), None)
     if pol:
         rows.append({"item": "Ix + Iy from SolidCraft's own inertia tensor, mm4", "published": sum(pub), "ours": pol, "tol_pct": 1.0,
@@ -404,7 +407,9 @@ def notes(code, props, drw):
                      f"and the leg {hl.leg:g}. Drawn but not dimensioned, so measured from this drawing and marked so in the part text: the web {hl.mweb:g} between the cavities, the R{hl.cav_r:g} on the cavity corners, the R{hl.core_r:g} on the inner corner of each core and the bore openings.")
         n.append(f"Web between a slot flank and the cavity flank: drawn {1.5:g} on this drawing, not printed. A model with the drawn {1.5:g} has a sectional area off the printed {sp.published_area:g} by {pr.expected_area_with_fweb(sp, 1.5) - sp.published_area:+.2f} mm2, "
                  f"beyond the table's rounding. Ruling: re-measure at higher precision; then back-solve this one drawn-only dimension from the printed area, only within the drawing's uncertainty (+-0.209 mm, half the 0.418 mm line width) and keep the other printed values in band; only beyond that uncertainty is a row a declared conflict. "
-                 f"The back-solved value is {hl.fweb:g} ({hl.fweb - 1.5:+.4f} from the drawn 1.5), inside the uncertainty, so no conflict is declared (sources.toml row {'5005' if hl.kind == 'two' else '5006'}; the sweep of every other drawn-only feature is row 5007).")
+                 f"The back-solved value is {hl.fweb:g} ({hl.fweb - 1.5:+.4f} from the drawn 1.5), inside the uncertainty, so no conflict is declared (sources.toml row {'5005' if hl.kind == 'two' else '5006'}; the sweep of every other drawn-only feature is row 5007). "
+                 f"This is a fit to the printed area, not a measurement: the same drawn web back-solves to {pr.P['4060'].hollow.fweb:g} on the 4060 and {pr.P['4080'].hollow.fweb:g} on the 4080, "
+                 "so it is not one shared real value, and a printed web dimension, if MISUMI publishes one, overrides both.")
     if not sp.wrench_modelled:
         n.append("Wrench access holes (S3 p.759) are valid alterations on this profile; the generator refuses them as not modelled, so nothing here checks a hole.")
     tips_x = [-o + sg * s.mouth / 2 for o in sp.slots.get("T", [0.0]) for sg in (1, -1)]

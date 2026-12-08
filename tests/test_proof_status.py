@@ -52,3 +52,14 @@ class SpecLabel(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class BeyondRounding(unittest.TestCase):
+    def test_rows(self):
+        from runtime.proof.status import beyond_rounding, verdict_beyond
+        r = {"published": 270000.0, "ours": 271526.0, "tol_pct": 1.0, "rounding": 500.0}
+        self.assertTrue(beyond_rounding(r))
+        self.assertFalse(beyond_rounding(dict(r, ours=270400.0)))
+        self.assertFalse(beyond_rounding({"published": 1.0, "ours": 2.0, "tol_pct": 1.0}))   # no rounding recorded
+        self.assertEqual(verdict_beyond([]), "")
+        self.assertIn("(+0.57 %, printed to +-500)", verdict_beyond([("Iy", 0.5652, 500.0)]))

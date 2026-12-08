@@ -55,14 +55,16 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
         dim.append(f"| {_f(r['item'])} | {r.get('tier', '')} | {_f(r.get('printed'))} | {_f(r.get('drawing'), 3)} | {_f(r.get('ours'))} | "
                    f"{'' if d is None else f'{d:+.3f}'} | {_f(r.get('tol'), 3)} | {'' if ok is None else ('match' if ok else '**OUTSIDE**')} | "
                    f"{_f(r.get('note', ''))} |")
-    ind = ["| Quantity | Published | Ours | Diff | Tolerance | Result | How |", "|---|---|---|---|---|---|---|"]; conflicts = []
+    ind = ["| Quantity | Published | Ours | Diff | Tolerance | Result | How |", "|---|---|---|---|---|---|---|"]; conflicts = []; wide = []
     for r in indep:
         pct, st = pg.indep_status(r)
+        if st == "match" and pg.beyond_rounding(r):
+            wide.append((r["item"], pct, r["rounding"])); st = f"match, beyond the printed rounding ±{r['rounding']:g}"
         if st in ("OUTSIDE", "STALE CONFLICT"): bad.append(r["item"])
         if st == pg.CONFLICT: conflicts.append(r["item"])
         how = r.get("how", "") + (f" SOURCE CONFLICT: {r['conflict']}" if r.get("conflict") else "")
         ind.append(f"| {_f(r['item'])} | {r['published']:g} | {_f(r['ours'], 3)} | {pct:+.2f} % | ±{r['tol_pct']:g} % | "
-                   f"{st if st == 'match' else '**' + st + '**'} | {_f(how)} |")
+                   f"{st if st.startswith('match') else '**' + st + '**'} | {_f(how)} |")
     spec = b["spec_rows"]; sfail = [r for r in spec if not r[0]]; sconf = [r for r in spec if r[0] == pg.CONFLICT]
     if cmpd and cmpd["max_kept"] > cmpd["stroke_mm"] / 2: bad.append("outline distance")
     verdict = ("Everything checked matches within its stated tolerance." if not bad and not sfail
@@ -71,6 +73,8 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
         verdict = verdict.replace("Everything checked", "Everything else checked", 1)
         verdict += (" Declared source conflicts (the source's own printed values contradict each other; shown, not counted as matching): "
                     + "; ".join(str(x) for x in conflicts + [r[1] for r in sconf]) + ".")
+    if wide and not bad and not sfail:
+        verdict = verdict.replace("matches within its stated tolerance.", "is within its stated tolerance.", 1) + pg.verdict_beyond(wide)
     L += [f"**Verdict.** {verdict} Listed differences and gaps: {len(notes)}.", ""]
     if cmpd:
         ex = f", leaving out {len(cmpd['excluded'])} listed place(s)" if cmpd["excluded"] else ""

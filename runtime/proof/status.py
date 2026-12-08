@@ -13,3 +13,13 @@ def indep_status(r):
 
 def spec_label(ok) -> str:
     return CONFLICT if ok == CONFLICT else ("PASS" if ok else "FAIL")
+
+def beyond_rounding(r) -> bool:
+    """A matching independent row whose value lies outside the source's own printed rounding (the row's optional "rounding": half a
+    unit of the last printed digit), though inside its band. The verdict names these rather than folding them into "matches"."""
+    return r.get("rounding") is not None and abs(r["ours"] - r["published"]) > r["rounding"] + 1e-9
+
+def verdict_beyond(wide) -> str:
+    """The verdict's sentence for the rows beyond the printed rounding: [(item, percent, rounding)]."""
+    return (" Inside the band but beyond the source's printed rounding: "
+            + "; ".join(f"{i} ({p:+.2f} %, printed to +-{r:g})" for i, p, r in wide) + ".") if wide else ""
