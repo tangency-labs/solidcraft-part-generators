@@ -39,7 +39,7 @@ git config core.hooksPath tools/hooks        # once per clone: lint, privacy and
 tools/tables <dir>                             # the design tables, from data/
 tools/model <dir>                              # build the design(s) from the recipe(s)
 tools/check <dir>                              # a generator change: commit the new checks/<version>/
-tools/proof <code>                             # the proof page; its summary goes in the pull request, the page stays local
+tools/proof <code> --public                    # the proof page (stays local) and the drawing-free PROOF-<CODE>.md to commit; its summary goes in the pull request
 tools/preview <dir> && tools/provenance <dir>
 tools/lint && tools/provenance --check && tools/build-index --check && tools/workshop --check
 ```
