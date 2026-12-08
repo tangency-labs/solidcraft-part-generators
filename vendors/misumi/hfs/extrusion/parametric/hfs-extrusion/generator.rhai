@@ -75,10 +75,13 @@ fn check_length(fields) {         // -> length (float); refuses
     let length = fields.length.to_float();
     let gl = g(length);
     if fields.fixed {
-        let fl = ints(split_bar(param("fixed_lengths")));
+        let typ = fields.part_type.to_upper(); let prof = fields.profile;
+        let sold = param(`fixed_${typ}_${prof}`);
+        if sold == () || sold == "" { refuse("invalid", `K${typ}-${prof}: ${typ} ${prof} is not sold as a fixed-length (K) extrusion`); }
+        let fl = ints(split_bar(sold));
         if !(length.to_int() in fl) || length != length.floor() {
             let fs = join(strs(fl), ", ");
-            refuse("invalid", `fixed-length (K) extrusions come only in [${fs}] mm, not ${gl}`);
+            refuse("invalid", `K${typ}-${prof} comes only in [${fs}] mm, not ${gl}`);
         }
         return length;
     }

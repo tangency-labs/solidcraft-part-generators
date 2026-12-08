@@ -31,7 +31,8 @@ OTHER_TYPES = {"NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", 
 PROFILES = {5: {"2020", "2040", "4040"}}           # profiles modelled: their drawing was read and proved (one pull request each)
 NOT_YET = {5: set()}                       # valid profiles of the same pages (S1 p.529 / p.530) not modelled yet: none at the moment
 _PARAMS = {_r["name"]: _r["value"] for _r in read_csv(DATA / "params.csv")}
-FIXED_LENGTHS = {int(v) for v in _PARAMS["fixed_lengths"].split("|")}   # S1, S10
+# Fixed-length (K) codes the product tables sell: (type, profile) -> lengths (data/fixed.csv, S22 p.529 / p.530).
+FIXED = {(_r["type"], _p): sorted(int(v) for v in _r["lengths"].split("|")) for _r in read_csv(DATA / "fixed.csv") for _p in _r["profiles"].split("|")}
 L_MIN, L_MAX, L_STEP = (float(_PARAMS[k]) for k in ("l_min", "l_max", "l_step"))   # S1, S10: 50-4000 mm, 0.5 mm steps
 
 END_TAP = {"LTP": "L", "RTP": "R", "TPW": "LR"}
@@ -113,8 +114,11 @@ def parse(code: str) -> Extrusion:
     length = float(length_s)
     fixed = bool(k)
     if fixed:
-        if length not in FIXED_LENGTHS:
-            raise CodeError(f"fixed-length (K) extrusions come only in {sorted(FIXED_LENGTHS)} mm, not {length:g}")
+        sold = FIXED.get((typ, prof))
+        if not sold:
+            raise CodeError(f"K{typ}-{prof}: {typ} {prof} is not sold as a fixed-length (K) extrusion")
+        if length not in sold:
+            raise CodeError(f"K{typ}-{prof} comes only in {sold} mm, not {length:g}")
     else:
         if not (L_MIN <= length <= L_MAX):
             raise CodeError(f"length {length:g} mm outside {L_MIN:g}-{L_MAX:g} mm")

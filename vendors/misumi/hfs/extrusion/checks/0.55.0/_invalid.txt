@@ -1,5 +1,6 @@
+KHFS5-4040-1000	KHFS5-4040 comes only in [4000] mm, not 1000
 HFS5-2020-49-LTP	length 49 mm outside 50-4000 mm
-KHFS5-2020-800	fixed-length (K) extrusions come only in [1000, 4000] mm, not 800
+KHFS5-2020-800	KHFS5-2020 comes only in [1000, 4000] mm, not 800
 HFS5-2020-100-LTP-LTP	alteration LTP given twice
 HFS5-2020-100-ZZZ	unknown or unsupported alteration 'ZZZ'
 HFS5-2020-100.3	length 100.3 mm is not a multiple of 0.5 mm
@@ -7,13 +8,16 @@ HFS5-2020-100-LCH-X5	X5/X8 (wrench hole diameter) applies to the 6 series; the 5
 HFS5-2020-50-LEH	wrench holes at [10.0, 30.0, 50.0] do not fit in a 50 mm length
 HFS5-2020-100-LHP	LHP: heli-coil end tapping: parsed, not modelled
 HFS5-2040-49-LTP	length 49 mm outside 50-4000 mm
-KHFS5-2040-2000	fixed-length (K) extrusions come only in [1000, 4000] mm, not 2000
+KHFS5-2040-2000	KHFS5-2040 comes only in [1000, 4000] mm, not 2000
 HFS5-2040-100-RTP-TPW	end tapping given twice for the same end (TPW)
 HFSY5-2040-300	HFSY5-2040: HFSY5 is not sold in the 2040 profile (S1 p.530 lists ['CAF5', 'HFS5', 'HFSB5', 'NFS5', 'NFSB5'])
 HFS5-2040-300-LCH	LCH: wrench access holes: valid, but not modelled yet on the 2040 profile (S3 p.759)
 HFS5-4040-49-LTP	length 49 mm outside 50-4000 mm
-KHFS5-4040-2000	fixed-length (K) extrusions come only in [1000, 4000] mm, not 2000
+KHFS5-4040-2000	KHFS5-4040 comes only in [4000] mm, not 2000
 HFS5-4040-100-RTP-TPW	end tapping given twice for the same end (TPW)
 HFSY5-4040-300	HFSY5-4040: HFSY5 is not sold in the 4040 profile (S1 p.530 lists ['CAF5', 'HFS5', 'HFSB5', 'NFS5', 'NFSB5'])
 HFS5-4040-300-LCH	LCH: wrench access holes: valid, but not modelled yet on the 4040 profile (S3 p.759)
 HFS6-3030-500	HFS6: a 6 series type; this generator models the 5 series 2020, 2040 and 4040 only (so far)
+KHFSB5-2020-1000	KHFSB5-2020 comes only in [4000] mm, not 1000
+KCAF5-2040-1000	KCAF5-2040 comes only in [4000] mm, not 1000
+KHFSY5-2040-4000	HFSY5-2040: HFSY5 is not sold in the 2040 profile (S1 p.530 lists ['CAF5', 'HFS5', 'HFSB5', 'NFS5', 'NFSB5'])

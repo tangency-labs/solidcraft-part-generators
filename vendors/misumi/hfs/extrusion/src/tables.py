@@ -21,5 +21,6 @@ def tables(design: str) -> dict:
     derived = [("types5", sorted(ext.TYPES5)), ("other_types", sorted(ext.OTHER_TYPES)), ("profiles5", sorted(ext.PROFILES[5])),
                ("not_yet5", sorted(ext.NOT_YET[5]))]
     derived += [(f"types_{p}", ext.types_for(p)) for p in sorted(ext.PROFILES[5])]      # the types the catalogue sells in each profile
+    derived += [(f"fixed_{t}_{p}", [str(v) for v in ls]) for (t, p), ls in sorted(ext.FIXED.items())]   # K lengths (data/fixed.csv)
     params += [[n, "|".join(v), "", "S1", "p.529 / p.530", "labelled"] for n, v in derived]
     return {"sections.csv": sections, "types.csv": types, "params.csv": params}

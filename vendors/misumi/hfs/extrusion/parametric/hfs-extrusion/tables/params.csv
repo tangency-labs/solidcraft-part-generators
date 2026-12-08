@@ -1,5 +1,4 @@
 name,value,unit,source,page,status
-fixed_lengths,1000|4000,mm,S1,p.529,labelled
 l_min,50.0,mm,S1,p.529,labelled
 l_max,4000.0,mm,S1,p.529,labelled
 l_step,0.5,mm,S1,p.529,labelled
@@ -10,3 +9,19 @@ not_yet5,,,S1,p.529 / p.530,labelled
 types_2020,CAF5|HFS5|HFSB5|HFSY5|NFS5|NFSB5,,S1,p.529 / p.530,labelled
 types_2040,CAF5|HFS5|HFSB5|NFS5|NFSB5,,S1,p.529 / p.530,labelled
 types_4040,CAF5|HFS5|HFSB5|NFS5|NFSB5,,S1,p.529 / p.530,labelled
+fixed_CAF5_2020,4000,,S1,p.529 / p.530,labelled
+fixed_CAF5_2040,4000,,S1,p.529 / p.530,labelled
+fixed_CAF5_4040,4000,,S1,p.529 / p.530,labelled
+fixed_HFS5_2020,1000|4000,,S1,p.529 / p.530,labelled
+fixed_HFS5_2040,1000|4000,,S1,p.529 / p.530,labelled
+fixed_HFS5_4040,4000,,S1,p.529 / p.530,labelled
+fixed_HFSB5_2020,4000,,S1,p.529 / p.530,labelled
+fixed_HFSB5_2040,4000,,S1,p.529 / p.530,labelled
+fixed_HFSB5_4040,4000,,S1,p.529 / p.530,labelled
+fixed_HFSY5_2020,4000,,S1,p.529 / p.530,labelled
+fixed_NFS5_2020,4000,,S1,p.529 / p.530,labelled
+fixed_NFS5_2040,4000,,S1,p.529 / p.530,labelled
+fixed_NFS5_4040,4000,,S1,p.529 / p.530,labelled
+fixed_NFSB5_2020,4000,,S1,p.529 / p.530,labelled
+fixed_NFSB5_2040,4000,,S1,p.529 / p.530,labelled
+fixed_NFSB5_4040,4000,,S1,p.529 / p.530,labelled

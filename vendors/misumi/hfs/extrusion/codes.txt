@@ -27,7 +27,7 @@ HFSB5-4040-497.5-RTP
 NFS5-4040-300
 NFSB5-4040-250-LTP
 CAF5-4040-200-SC
-KHFS5-4040-1000
+!KHFS5-4040-1000  # not sold: p.530's 1000 mm fixed-length table lists the 2040 only
 KHFS5-4040-4000
 
 # Stock lengths for the parts library (round lengths: every 50 mm to 500, every 100 mm to 1000, then 1200 to 4000)
@@ -188,3 +188,8 @@ HFS5-4040-300-TPW
 HFS5-4040-400-TPW
 HFS5-4040-500-TPW
 HFS5-4040-1000-TPW
+!KHFSB5-2020-1000  # not sold: the 1000 mm tables list KHFS5 only
+!KCAF5-2040-1000  # not sold: the 1000 mm tables list KHFS5 only
+!KHFSY5-2040-4000  # HFSY5 is not sold in the 2040
+KNFS5-2040-4000
+KHFSB5-4040-4000
