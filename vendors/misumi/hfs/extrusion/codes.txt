@@ -20,6 +20,15 @@ NFSB5-2040-250-LTP
 CAF5-2040-200-SC
 KHFS5-2040-1000
 KHFS5-2040-4000
+HFS5-4040-500
+HFS5-4040-1000-LTP-RTP
+HFS5-4040-120-TPW
+HFSB5-4040-497.5-RTP
+NFS5-4040-300
+NFSB5-4040-250-LTP
+CAF5-4040-200-SC
+KHFS5-4040-1000
+KHFS5-4040-4000
 
 # Stock lengths for the parts library (round lengths: every 50 mm to 500, every 100 mm to 1000, then 1200 to 4000)
 HFS5-2020-100
@@ -81,5 +90,9 @@ KHFS5-2020-4000
 !HFS5-2040-100-RTP-TPW  # end tapping given twice for the right end
 !HFSY5-2040-300  # HFSY5 is a 1 slot type: p.530 lists no HFSY5 in 2040
 !HFS5-2040-300-LCH  # wrench access holes: valid, not modelled yet on 2040
-!HFS5-4040-300-TPW  # valid profile (p.530), not modelled yet
+!HFS5-4040-49-LTP  # length 49 mm outside 50-4000 mm
+!KHFS5-4040-2000  # fixed-length (K) extrusions come only in [1000, 4000] mm, not 2000
+!HFS5-4040-100-RTP-TPW  # end tapping given twice for the right end
+!HFSY5-4040-300  # HFSY5 is a 1 slot type: p.530 lists no HFSY5 in 4040
+!HFS5-4040-300-LCH  # wrench access holes: valid, not modelled yet on 4040
 !HFS6-3030-500  # 6 series: not modelled

@@ -6,4 +6,6 @@ HFSB5,HFSB5,5,A6N01SS-T5,Black anodize,S1,p.529 type table,labelled
 CAF5,CAF5,5,A6N01SS-T5,Clear coating (anodize + clear paint),S1,p.529 type table,labelled
 HFSY5:2020,HFSY5,5,A6N01SS-T5,Baked paint (yellow),S1,p.529 type table (1 slot only; p.530 lists no HFSY5),labelled
 NFS5:2040,NFS5,5,A6063SS-T5,Clear anodize,S1,p.530 type table (2 slots; material printed A6063SS-T5),labelled
+NFS5:4040,NFS5,5,A6063SS-T5,Clear anodize,S1,p.530 type table (2 slots; material printed A6063SS-T5),labelled
 NFSB5:2040,NFSB5,5,A6063SS-T5,Black anodize,S1,p.530 type table (2 slots; material printed A6063SS-T5),labelled
+NFSB5:4040,NFSB5,5,A6063SS-T5,Black anodize,S1,p.530 type table (2 slots; material printed A6063SS-T5),labelled

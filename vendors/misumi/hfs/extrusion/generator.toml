@@ -1,6 +1,6 @@
 id = "misumi.hfs.extrusion"
-name = "MISUMI aluminium extrusions, 5 series 2020 and 2040"
-version = "0.3.0"
+name = "MISUMI aluminium extrusions, 5 series 2020, 2040 and 4040"
+version = "0.4.0"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "HFS5-2020-120-LTP-RTP-LCH"
@@ -11,24 +11,24 @@ check  = "check:check"
 shots  = "shots"
 
 [declares]
-labels   = ["Aluminium extrusion", "T-slot profile", "Aluminum profile", "HFS5", "2020", "2040"]
+labels   = ["Aluminium extrusion", "T-slot profile", "Aluminum profile", "HFS5", "2020", "2040", "4040"]
 keywords = ["slot profile", "extrusion", "aluminium frame", "MISUMI 5 series", "end tapping", "wrench access hole"]
 vendor   = "MISUMI"
 
 [[declares.matches]]
 id         = "hfs5-2020"
 generator  = "extrusion"
-pattern    = '^K?(?:NFS|NFSB|HFS|HFSB|CAF|HFSY)5-(?P<profile>2020|2040)-(?P<length>\d+(?:\.\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$'
+pattern    = '^K?(?:NFS|NFSB|HFS|HFSB|CAF|HFSY)5-(?P<profile>2020|2040|4040)-(?P<length>\d+(?:\.\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$'
 flags      = "i"
 confidence = "exact"
 params     = { profile = "{profile}", length_mm = "{length}" }
-examples          = ["HFS5-2020-120-LTP-RTP-LCH", "KHFS5-2020-1000", "NFSB5-2020-250", "HFS5-2020-497.5-TPW-LEV-REH", "HFS5-2040-500-TPW", "KHFS5-2040-4000"]
-negative_examples = ["HFS5-2020", "HFS5-4040-100", "HFS6-3030-100", "MGN12H2R300Z0C"]
+examples          = ["HFS5-2020-120-LTP-RTP-LCH", "KHFS5-2020-1000", "NFSB5-2020-250", "HFS5-2020-497.5-TPW-LEV-REH", "HFS5-2040-500-TPW", "KHFS5-2040-4000", "HFS5-4040-500-TPW", "KHFS5-4040-1000"]
+negative_examples = ["HFS5-2020", "HFS5-4040", "HFS6-3030-100", "MGN12H2R300Z0C"]
 
 [inputs]
 type = { choices = ["NFS5", "NFSB5", "HFS5", "HFSB5", "CAF5", "HFSY5"] }
-profile = { choices = ["2020", "2040"] }
+profile = { choices = ["2020", "2040", "4040"] }
 length_mm = { min = 50, max = 4000 }
 
 [guarantee]
-not_guaranteed = ["Two section values read from the vector drawing rather than printed: where the slot cavity wall ends (d0 2.93 on the 2020, 2.94 on the 2040) and the slot-floor half width (the same), measured to 0.01 mm (sources.toml rows 11, 12, 2006)", "The slot-floor centre groove, 0.3 deep x 0.6 wide: drawn on p.529 and p.530 but not dimensioned; measured from the drawing at its own scale (sources.toml rows 1906, 2007)", "2040: the central cavity between the two bore cores (half width 8, shoulder at 2 from the centre line, R0.3 rounds on its eight shoulder corners): drawn on p.530 but not dimensioned; measured from the drawing (sources.toml row 2005). Its roof and floor, 6 from the centre line, follow from the printed bore pitch 20 and core 8 (row 2004)", "2040: wrench access holes (valid alterations, refused as not modelled): the catalogue shows where they go on p.759 for the 1 slot profile only", "Wrench access hole depth (modelled through the whole section)", "The cosmetic M5 end thread on the O4.2 pilot bore: its designation and depth are printed, the thread itself is cosmetic (sources.toml row 1905)", "FL / FR on the 5 series (the catalogue table lists the 6 and 8 series only)"]
+not_guaranteed = ["Two section values read from the vector drawing rather than printed: where the slot cavity wall ends (d0 2.93 on the 2020, 2.94 on the 2040 and 4040) and the slot-floor half width (the same), measured to 0.01 mm (sources.toml rows 11, 12, 2006, 3007)", "The slot-floor centre groove, 0.3 deep x 0.6 wide: drawn on p.529 and p.530 but not dimensioned; measured from the drawing at its own scale (sources.toml rows 1906, 2007, 3007)", "2040: the central cavity between the two bore cores (half width 8, shoulder at 2 from the centre line, R0.3 rounds on its eight shoulder corners): drawn on p.530 but not dimensioned; measured from the drawing (sources.toml row 2005). Its roof and floor, 6 from the centre line, follow from the printed bore pitch 20 and core 8 (row 2004)", "4040: the central cavity of one inner loop with the four bores part of it (arm half width 2 at the tip; each bore open toward the centre over +-30 degrees about the diagonal, the two sides straight and radial from the bore centre; R0.5 where they meet the core faces; R0.3 on the eight arm tip corners): drawn on p.530 but not dimensioned; measured from the drawing (sources.toml row 3006). Its walls at 6 (the printed 6 / 8 / 12 / 8 / 6), its roof at 18 (the printed lip 2) and its 45 degree flanks (the printed web 1.5) follow from printed numbers (rows 3004, 3005)", "4040: the printed area 472 mm2 and mass 1.28 kg/m do not agree with the section drawn on the same page: it has 477.3 mm2 (+1.1 %, outside the 0.3 % band) while its moments of inertia agree with the printed 8.89 x 10^4 (+0.01 %); no single density fits the printed masses of the 2020, 2040 and 4040 (sources.toml rows 3008, 1904): both rows fail and stay visible", "2040 and 4040: wrench access holes (valid alterations, refused as not modelled): the catalogue shows where they go on p.759 for the 1 slot profile only", "Wrench access hole depth (modelled through the whole section)", "The cosmetic M5 end thread on the O4.2 pilot bore: its designation and depth are printed, the thread itself is cosmetic (sources.toml row 1905)", "FL / FR on the 5 series (the catalogue table lists the 6 and 8 series only)"]

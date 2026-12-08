@@ -1,4 +1,4 @@
-"""MISUMI aluminium extrusion cross-sections (5 series 2020 and 2040): the catalogue dimensions and the outline they give, for the checker.
+"""MISUMI aluminium extrusion cross-sections (5 series 2020, 2040 and 4040): the catalogue dimensions and the outline they give, for the checker.
 
 Every number is cited in sources.toml: "labelled" = printed on the catalogue drawing, "measured" = read from the vertex
 coordinates of the vector drawing in the catalogue PDF (accuracy about 0.05 mm), "approximate" = not printed and not
@@ -41,6 +41,25 @@ class Void:
     fh: float           # half width of the flat roof / floor (the slot floor half width: the same 45 degree flank)
 
 @dataclass(frozen=True)
+class Cross:
+    """The central cavity of the four-bore profile (4040): drawn, not fully dimensioned. One closed loop, symmetric about both axes and
+    both diagonals: four arms (a rib of `arm_hw` half width ends 2 from each face, `end` from the centre line) widening by 45 degree
+    flanks to the walls at +-`wall` (printed: 6 / 8 / 12 / 8 / 6), and at each of the four diagonals the bore: the O4.2 circle, open
+    over a wedge of +-`notch_deg` about the diagonal toward the centre whose two straight sides run radially out to the core's faces
+    (round `notch_r` where they meet a face). The arm tip corners are rounded `arm_r`. The flank lies `web` (printed 1.5) from the
+    slot's own flank, which fixes its position (x + y = flank_c in the first quadrant)."""
+    wall: float         # cavity wall at +-wall = pitch / 2 - core / 2 (printed pitch 20, core 8; also the printed 12 between the walls)
+    end: float          # arm tip at +-end = h / 2 - lip (printed lip 2)
+    arm_hw: float       # half width of an arm at its tip: measured
+    web: float          # web between a slot flank and the cavity flank (printed 1.5)
+    flank_c: float      # the cavity flank is the line x + y = flank_c (first quadrant): derived from web, the slot flank and the printed numbers
+    arm_r: float        # round on the eight arm tip corners: measured
+    notch_deg: float    # half angle of the bore's opening toward the centre: measured
+    notch_r: float      # round where the opening's sides meet the core's faces (eight corners): measured
+    bore_c: float       # bore centre at (+-bore_c, +-bore_c) = pitch / 2
+    bore_r: float       # printed O4.2 / 2
+
+@dataclass(frozen=True)
 class Profile:
     key: str                 # "2020"
     series: int              # 5 or 6
@@ -62,6 +81,7 @@ class Profile:
     pitch: float = 0.0            # printed 20 on the 2040: bore to bore (and the side slots' centre distance)
     void: Void | None = None      # the central cavity (2040), None when the section has none
     wrench_modelled: bool = True  # wrench access holes modelled for this profile (S3 p.759)
+    cross: Cross | None = None    # the central cavity of the four-bore profile (4040); its bores are part of that loop, not separate circles
 
 # ---- one row per profile in data/profiles.csv (S1 p.529). The 45 degree flank is checked at load.
 
@@ -82,13 +102,22 @@ for _r in read_csv(DATA / "profiles.csv"):
         _void = Void(num(_r["void_hw"]), num(_r["void_hh"]), num(_r["void_sh"]), num(_r["void_r"]), _sd.floor_half)
         # the roof is the bore core's underside: bore centre minus half the printed core (8), both printed
         assert abs(_void.hh - (num(_r["pitch"]) / 2 - num(_r["core"]) / 2)) < 1e-9, _r["key"]
+    _cross = None
+    if _r["cross_web"]:
+        _hh = num(_r["void_hh"]); _b = _bores(_r["bores"])[0]
+        assert abs(_hh - (num(_r["pitch"]) / 2 - num(_r["core"]) / 2)) < 1e-9, _r["key"]
+        _c = num(_r["pitch"]) / 2
+        # the cavity flank is parallel to the slot's flank at the printed web: x + y = (c - floor_half) + (h / 2 - depth) - web * sqrt(2)
+        _fc = (_c - _sd.floor_half) + (num(_r["h"]) / 2 - _sd.depth) - num(_r["cross_web"]) * math.sqrt(2)
+        _cross = Cross(_hh, num(_r["h"]) / 2 - _sd.lip, num(_r["cross_arm_hw"]), num(_r["cross_web"]), _fc, num(_r["cross_arm_r"]),
+                       num(_r["cross_notch_deg"]), num(_r["cross_notch_r"]), _c, _b[2] / 2)
     P[_r["key"]] = Profile(_r["key"], int(_r["series"]), num(_r["w"]), num(_r["h"]), num(_r["corner_r"]), _sd, _slots(_r["slots"]),
                            _bores(_r["bores"]),
                            (_r["tap_thread"], num(_r["tap_depth"])), num(_r["published_area"]),
                            (num(_r["published_ix"]), num(_r["published_iy"])), _r["cite"],
                            (num(_r["wrench_h"]), num(_r["wrench_j"]), num(_r["wrench_k"])),
                            tuple(num(d) for d in _r["wrench_d"].split("|")), num(_r["published_mass"]),
-                           num(_r["core"]), num(_r["pitch"]) or 0.0, _void, bool(num(_r["wrench_modelled"])))
+                           num(_r["core"]), num(_r["pitch"]) or 0.0, _void, bool(num(_r["wrench_modelled"])), _cross)
 
 # ---- geometry -----------------------------------------------------------------------------
 SIDES = "RTLB"   # CCW: right (+x) first, then top (+y), left, bottom
@@ -137,6 +166,122 @@ def void_outline(p: Profile):
     return [(v.hw, -v.sh, True), (v.hw, v.sh, True), (fx, v.sh, True), (f, v.hh, False), (-f, v.hh, False), (-fx, v.sh, True),
             (-v.hw, v.sh, True), (-v.hw, -v.sh, True), (-fx, -v.sh, True), (-f, -v.hh, False), (f, -v.hh, False), (fx, -v.sh, True)]
 
+# ---- the four-bore profile's cavity: an exact closed loop of lines and arcs ------------------------------------------------------
+def _fillet_chain(pts, radii):
+    """A polyline through `pts` whose interior vertex i is rounded with radius radii[i] (0 = sharp): [("L", p, q) | ("A", centre, r, a0, sweep)],
+    the arc turning with the polyline (a0 the angle of its first tangent point about the centre, sweep signed, radians)."""
+    n = len(pts); cut = []
+    for i in range(1, n - 1):
+        (x0, y0), (x1, y1), (x2, y2) = pts[i - 1], pts[i], pts[i + 1]
+        l1, l2 = math.hypot(x1 - x0, y1 - y0), math.hypot(x2 - x1, y2 - y1)
+        d1, d2 = ((x1 - x0) / l1, (y1 - y0) / l1), ((x2 - x1) / l2, (y2 - y1) / l2)
+        r = radii[i]
+        if not r:
+            cut.append(((x1, y1), (x1, y1), None)); continue
+        phi = math.atan2(d1[0] * d2[1] - d1[1] * d2[0], d1[0] * d2[0] + d1[1] * d2[1])      # signed turn, left positive
+        t = r * math.tan(abs(phi) / 2)
+        assert t < min(l1, l2) - 1e-9, (pts[i], r)
+        a = (x1 - d1[0] * t, y1 - d1[1] * t); b = (x1 + d2[0] * t, y1 + d2[1] * t)
+        nx, ny = (-d1[1], d1[0]) if phi > 0 else (d1[1], -d1[0])
+        c = (a[0] + nx * r, a[1] + ny * r)
+        cut.append((a, b, (c, r, math.atan2(a[1] - c[1], a[0] - c[0]), phi)))
+    segs = []; cur = pts[0]
+    for i, (a, b, arc) in enumerate(cut, 1):
+        if math.dist(cur, a) > 1e-12: segs.append(("L", cur, a))
+        if arc: segs.append(("A",) + arc)
+        cur = b
+    if math.dist(cur, pts[-1]) > 1e-12: segs.append(("L", cur, pts[-1]))
+    return segs
+
+def _rot(q, k):
+    """Point q turned by k quarter turns counter-clockwise."""
+    x, y = q
+    for _ in range(k % 4): x, y = -y, x
+    return (x, y)
+
+def _rot_seg(s, k):
+    if s[0] == "L": return ("L", _rot(s[1], k), _rot(s[2], k))
+    return ("A", _rot(s[1], k), s[2], s[3] + k * math.pi / 2, s[4])
+
+def cross_loop(p: Profile):
+    """The central cavity's loop, counter-clockwise (the cavity on the left): list of ("L", p, q) and ("A", centre, r, a0, sweep). The
+    first quadrant's chain runs from the end of the bore (+,+) arc, out along its radial side to the wall, up the wall, along the
+    flank, round the +y arm's tip and back down the other side to the next bore; the other three are that chain turned by quarter turns."""
+    c = p.cross
+    if c is None: return []
+    b = math.radians(45.0 - c.notch_deg)                    # the opening's sides lie at 225 deg -+ notch_deg: here 15 deg off the axes
+    ca, sa = math.cos(b), math.sin(b)
+    t = (c.bore_c - c.wall) / ca                            # the radial side from the bore centre to the core's face
+    e1 = (c.bore_c - c.bore_r * ca, c.bore_c - c.bore_r * sa)    # where it leaves the bore circle (the side meeting the x = wall face)
+    yw = c.bore_c - t * sa
+    ys = c.flank_c - c.wall; ya = c.flank_c - c.arm_hw      # flank from (wall, ys) to (arm_hw, ya)
+    mir = lambda q: (-q[0], q[1])
+    pts = [e1, (c.wall, yw), (c.wall, ys), (c.arm_hw, ya), (c.arm_hw, c.end), (-c.arm_hw, c.end), (-c.arm_hw, ya), (-c.wall, ys), (-c.wall, yw), mir(e1)]
+    rad = [0, c.notch_r, 0, 0, c.arm_r, c.arm_r, 0, 0, c.notch_r, 0]
+    chain = _fillet_chain(pts, rad)
+    # after each chain the arc of the next bore (-,+) (the chain's end point lies at -15 deg about that bore's centre, its other side at
+    # 285 deg): 300 degrees counter-clockwise round the far side
+    out = []
+    a0 = math.atan2(-c.bore_r * sa, c.bore_r * ca)
+    arc = ("A", (-c.bore_c, c.bore_c), c.bore_r, a0, 2 * math.pi - 2 * math.radians(c.notch_deg))
+    for k in range(4):
+        out += [_rot_seg(s, k) for s in chain] + [_rot_seg(arc, k)]
+    return out
+
+def nearest_material_r(p: Profile, n: int = 400) -> float:
+    """The smallest distance from the section's centre to any of its material (on the four-bore profile: the central loop, sampled
+    n points per segment; the material nearest the centre lies on that loop)."""
+    best = float("inf")
+    for s in cross_loop(p):
+        for i in range(n + 1):
+            u = i / n
+            if s[0] == "L":
+                (x0, y0), (x1, y1) = s[1], s[2]; x, y = x0 + u * (x1 - x0), y0 + u * (y1 - y0)
+            else:
+                (cx, cy), r, a0, sw = s[1], s[2], s[3], s[4]; x, y = cx + r * math.cos(a0 + u * sw), cy + r * math.sin(a0 + u * sw)
+            best = min(best, math.hypot(x, y))
+    return best
+
+_GL = None
+def _gauss(n=16):
+    """Gauss-Legendre nodes and weights on [0, 1] (exact for polynomials to degree 2n - 1; the arcs' integrands are trigonometric
+    polynomials of low degree, so 16 nodes agree with the closed form to machine precision)."""
+    global _GL
+    if _GL is None:
+        nodes = []
+        for i in range(1, n + 1):
+            x = math.cos(math.pi * (i - 0.25) / (n + 0.5))
+            for _ in range(60):                     # Newton on the Legendre polynomial P_n
+                p0, p1 = 1.0, x
+                for k in range(2, n + 1): p0, p1 = p1, ((2 * k - 1) * x * p1 - (k - 1) * p0) / k
+                dp = n * (x * p1 - p0) / (x * x - 1)
+                dx = p1 / dp; x -= dx
+                if abs(dx) < 1e-15: break
+            p0, p1 = 1.0, x
+            for k in range(2, n + 1): p0, p1 = p1, ((2 * k - 1) * x * p1 - (k - 1) * p0) / k
+            dp = n * (x * p1 - p0) / (x * x - 1)
+            nodes.append(((x + 1) / 2, 1 / ((1 - x * x) * dp * dp)))
+        _GL = nodes
+    return _GL
+
+def loop_integrals(segs):
+    """(area, integral of y^2 dA, integral of x^2 dA) of the region a closed counter-clockwise loop of lines and arcs encloses, about the
+    origin, from Green's theorem along the boundary."""
+    A = Ix = Iy = 0.0
+    for s in segs:
+        for t, w in _gauss():
+            if s[0] == "L":
+                (x0, y0), (x1, y1) = s[1], s[2]
+                x, y, dx, dy = x0 + t * (x1 - x0), y0 + t * (y1 - y0), x1 - x0, y1 - y0
+            else:
+                (cx, cy), r, a0, sw = s[1], s[2], s[3], s[4]
+                th = a0 + t * sw
+                x, y, dx, dy = cx + r * math.cos(th), cy + r * math.sin(th), -r * math.sin(th) * sw, r * math.cos(th) * sw
+            A += w * (x * dy - y * dx) / 2
+            Ix += w * (-y ** 3 * dx / 3)
+            Iy += w * (x ** 3 * dy / 3)
+    return A, Ix, Iy
+
 def _round_area(interior: float, r: float) -> float:
     """Area between a sharp corner of the given interior angle (radians) and its round of radius r."""
     return r * r * (1 / math.tan(interior / 2) - (math.pi - interior) / 2)
@@ -166,8 +311,11 @@ def expected_area(p: Profile) -> float:
     a -= 4 * p.corner_r ** 2 * (1 - math.pi / 4)
     n_slots = sum(len(v) for v in p.slots.values())
     a -= n_slots * 2 * p.slot.tip_r ** 2 * (1 - math.pi / 4)
-    for _, _, d in p.bores:
-        a -= math.pi * (d / 2) ** 2
+    if p.cross is None:                     # (on the four-bore profile the bores are part of the cavity's loop)
+        for _, _, d in p.bores:
+            a -= math.pi * (d / 2) ** 2
+    else:
+        a -= loop_integrals(cross_loop(p))[0]
     vo = void_outline(p)
     if vo:
         poly = [(x, y) for x, y, _ in vo]
@@ -213,10 +361,14 @@ def expected_moments(p: Profile):
         cy = y + 0.2234 * r * ((ay - y) / ul + (by - y) / vl)
         sa = r * r * q
         ix -= sa * cy * cy; iy -= sa * cx * cx
-    for bx, by, d in p.bores:
-        r = d / 2; ar = math.pi * r * r
-        ix -= math.pi * r ** 4 / 4 + ar * by * by
-        iy -= math.pi * r ** 4 / 4 + ar * bx * bx
+    if p.cross is None:
+        for bx, by, d in p.bores:
+            r = d / 2; ar = math.pi * r * r
+            ix -= math.pi * r ** 4 / 4 + ar * by * by
+            iy -= math.pi * r ** 4 / 4 + ar * bx * bx
+    else:
+        _, cx_, cy_ = loop_integrals(cross_loop(p))
+        ix -= cx_; iy -= cy_
     vo = void_outline(p)
     if vo:
         poly = [(x, y) for x, y, _ in vo]
@@ -243,21 +395,65 @@ if __name__ == "__main__":
               "I", round(ix), round(iy), "published", p.published_i)
 
 # ---- density -------------------------------------------------------------------------------
-def back_solved_density() -> tuple[float, float, float]:
-    """The catalogue prints no density (searched: the extrusion pages, the technical pages 2-753 to 2-761, the selection pages
-    2-513 to 2-525, the metal table). So one density is back-solved from every modelled profile's printed mass per metre:
-    each printed mass m (half a unit of its last printed digit either way) and our exact section area A allow rho in
-    [m_lo / A, m_hi / A]; the profiles' ranges are intersected and the midpoint, to 0.01 g/cm3, is used everywhere.
-    -> (density g/cm3, range low, range high). The mass rows are therefore not independent evidence: they agree by construction
-    to within the intersection, and a profile whose range missed the others' would make this raise."""
-    lo, hi = 0.0, float("inf")
-    for r in read_csv(DATA / "profiles.csv"):
-        txt = r["published_mass"].strip()
-        half = 0.5 * 10 ** -(len(txt.split(".")[1]) if "." in txt else 0)
-        a = expected_area(P[r["key"]])
-        lo, hi = max(lo, (num(txt) - half) / a * 1e3), min(hi, (num(txt) + half) / a * 1e3)
-    if lo > hi:
-        raise ValueError("the printed masses of the modelled profiles allow no single density: check the areas")
-    return round((lo + hi) / 2, 2), lo, hi
+CONFLICTS = {(r["profile"], r["row"]): r["why"] for r in read_csv(DATA / "conflicts.csv")}   # declared source conflicts
 
-DENSITY, DENSITY_LO, DENSITY_HI = back_solved_density()
+def _half(txt: str) -> float:
+    """Half a unit of the last printed digit of a table value ("0.88" -> 0.005, "183" -> 0.5)."""
+    return 0.5 * 10 ** -(len(txt.split(".")[1]) if "." in txt else 0)
+
+def _types_of(material: str) -> set:
+    """The profiles whose product-table row lists a type of this material (data/types.csv; an empty profiles cell = every profile)."""
+    out = set()
+    for r in read_csv(DATA / "types.csv"):
+        if r["material"] == material:
+            out |= set(r["profiles"].split("|")) if r["profiles"] else set(P)
+    return out & set(P)
+
+@dataclass(frozen=True)
+class Density:
+    material: str
+    value: float          # g/cm3, used everywhere for this material
+    basis: str            # "back-solved" or "nominal"
+    lo: float             # the printed figures' range for this material (the intersection); nan when none
+    hi: float
+    used: tuple           # profiles whose printed mass and area set the range
+    left_out: tuple       # profiles left out (a declared area conflict) or whose range misses the others'
+    source: str
+
+def density(material: str) -> Density:
+    """The density of one stated material (sources: data/materials.csv). The order: a value the maker prints; else one back-solved
+    from THIS material's printed figures (printed mass per metre / printed sectional area, each with half a unit of its last digit,
+    intersected over the profiles whose row lists a type of this material); else, when that range is wider than 1 % either way, the
+    alloy's published nominal value, cited. Never another alloy's value, never the value that makes a row pass. A profile with a
+    declared area conflict is left out (its printed area contradicts its own printed moments)."""
+    row = next(r for r in read_csv(DATA / "materials.csv") if r["material"] == material)
+    lo, hi = 0.0, float("inf"); used, out = [], []
+    for r in read_csv(DATA / "profiles.csv"):
+        k = r["key"]
+        if k not in _types_of(material):
+            continue
+        if (k, "area") in CONFLICTS:
+            out.append(k); continue
+        m, a = r["published_mass"].strip(), r["published_area"].strip()
+        hm, ha = _half(m), _half(a)
+        l2, h2 = (num(m) - hm) / (num(a) + ha) * 1e3, (num(m) + hm) / (num(a) - ha) * 1e3
+        if max(lo, l2) > min(hi, h2):
+            out.append(k); continue
+        lo, hi = max(lo, l2), min(hi, h2); used.append(k)
+    if not used:
+        lo = hi = float("nan")
+    src = f'{row["source"]} {row["page"]}'
+    if row["basis"] == "nominal":
+        return Density(material, num(row["density"]), "nominal", lo, hi, tuple(used), tuple(out), src)
+    if not used or (hi - lo) / 2 > 0.01 * (hi + lo) / 2:
+        raise ValueError(f"{material}: the printed figures do not fix a density (range {lo:.3f} to {hi:.3f}); give a nominal value in data/materials.csv")
+    return Density(material, round((lo + hi) / 2, 2), "back-solved", lo, hi, tuple(used), tuple(out), src)
+
+def density_text(d: Density) -> str:
+    """One sentence for a check row or a proof note."""
+    if d.basis == "nominal":
+        rng = f" (this material's only printed mass allows {d.lo:.2f} to {d.hi:.2f}, too wide to fix it)" if d.used else ""
+        return f"{d.value:.2f} g/cm3 for {d.material}: the alloy's published nominal density ({d.source}){rng}"
+    lo_ = f"; left out: {', '.join(d.left_out)} (declared area conflict)" if d.left_out else ""
+    return (f"{d.value:.2f} g/cm3 for {d.material}, back-solved from this material's printed mass and printed area "
+            f"({', '.join(d.used)}: {d.lo:.3f} to {d.hi:.3f}){lo_}")

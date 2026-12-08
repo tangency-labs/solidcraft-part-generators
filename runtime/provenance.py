@@ -40,8 +40,9 @@ def results(g: Generator, ver: str) -> list[dict]:
         txt = f.read_text().splitlines()
         m = re.match(r"(\d+)/(\d+) passed", txt[-1]) if txt else None
         fails = sum(1 for l in txt if l.startswith("FAIL"))
+        conflicts = [l for l in txt if l.startswith("CONFLICT")]
         out.append(dict(code=c.code, name=c.name, opts=c.opts, passed=int(m.group(1)) if m else 0, total=int(m.group(2)) if m else 0,
-                        fails=fails, missing=m is None))
+                        fails=fails, missing=m is None, conflicts=conflicts))
     return out
 
 def badge(g: Generator):
@@ -115,6 +116,13 @@ def render(g: Generator) -> str:
     L.append(f"**Guarantee level: {level or 'NOT PUBLISHABLE (' + why + ')'}**  "
              f"(levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)\n")
     L.append(f"**Verified by:** {verified_by(g)}.\n")
+    conf = sorted({" ".join(l.split()[1:]).split(" spec ")[0] + " -- " + l.split("SOURCE CONFLICT: ", 1)[-1]
+                   for r in res for l in r.get("conflicts", [])})
+    if conf:
+        L.append(f"**Declared source conflicts** ({sum(1 for r in res if r.get('conflicts'))} codes): the source's own printed values "
+                 "contradict each other here, so these rows are shown as CONFLICT and are not counted as passes:\n")
+        L += [f"- {_cell(x)}" for x in conf]
+        L.append("")
     L.append("## Based on\n")
     L.append("| Id | Document | URL | Pages used |\n|----|----------|-----|-----------|")
     for d in src.get("source", []):
@@ -143,7 +151,9 @@ def render(g: Generator) -> str:
         L.append("   - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).\n")
         L.append("   | Code | Options | Result | File |\n   |------|---------|--------|------|")
         for r in res:
-            L.append(f"   | `{r['code']}` | {', '.join(r['opts']) or '-'} | {r['passed']}/{r['total']} | `checks/{ver}/{r['name']}.txt` |")
+            nc = len(r.get("conflicts", []))
+            extra = f" + {nc} conflict{'s' if nc > 1 else ''}" if nc else ""
+            L.append(f"   | `{r['code']}` | {', '.join(r['opts']) or '-'} | {r['passed']}/{r['total']}{extra} | `checks/{ver}/{r['name']}.txt` |")
     else:
         L.append("   - no results yet.")
     inv = [c for c in g.codes() if not c.valid]

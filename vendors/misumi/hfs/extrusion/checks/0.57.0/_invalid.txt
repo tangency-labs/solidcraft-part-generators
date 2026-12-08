@@ -11,5 +11,9 @@ KHFS5-2040-2000	fixed-length (K) extrusions come only in [1000, 4000] mm, not 20
 HFS5-2040-100-RTP-TPW	end tapping given twice for the same end (TPW)
 HFSY5-2040-300	HFSY5-2040: HFSY5 is not sold in the 2040 profile (S1 p.530 lists ['CAF5', 'HFS5', 'HFSB5', 'NFS5', 'NFSB5'])
 HFS5-2040-300-LCH	LCH: wrench access holes: valid, but not modelled yet on the 2040 profile (S3 p.759)
-HFS5-4040-300-TPW	HFS5-4040: valid profile (S1 p.530), not modelled yet; modelled: ['2020', '2040']
-HFS6-3030-500	HFS6: a 6 series type; this generator models the 5 series 2020 and 2040 only (so far)
+HFS5-4040-49-LTP	length 49 mm outside 50-4000 mm
+KHFS5-4040-2000	fixed-length (K) extrusions come only in [1000, 4000] mm, not 2000
+HFS5-4040-100-RTP-TPW	end tapping given twice for the same end (TPW)
+HFSY5-4040-300	HFSY5-4040: HFSY5 is not sold in the 4040 profile (S1 p.530 lists ['CAF5', 'HFS5', 'HFSB5', 'NFS5', 'NFSB5'])
+HFS5-4040-300-LCH	LCH: wrench access holes: valid, but not modelled yet on the 4040 profile (S3 p.759)
+HFS6-3030-500	HFS6: a 6 series type; this generator models the 5 series 2020, 2040 and 4040 only (so far)

@@ -3,13 +3,15 @@
 from __future__ import annotations
 from runtime.table import read_csv
 from . import ext
-from .profiles import DATA
+from .profiles import DATA, CONFLICTS
 
 def tables(design: str) -> dict:
     prof = read_csv(DATA / "profiles.csv")
     cols = [c for c in prof[0] if c not in ("key", "cite", "note")]
-    sections = [["key"] + cols + ["source", "page", "status"]] + [
-        [r["key"]] + [r[c] for c in cols] + [r["cite"].split(" ", 1)[0], r["cite"].split(" ", 1)[1], "verified"] for r in prof]
+    # source_conflict: 1 when data/conflicts.csv declares the profile's printed area in conflict (the part text says so)
+    sections = [["key"] + cols + ["source_conflict", "source", "page", "status"]] + [
+        [r["key"]] + [r[c] for c in cols] + ["1" if (r["key"], "area") in CONFLICTS else "",
+                                             r["cite"].split(" ", 1)[0], r["cite"].split(" ", 1)[1], "verified"] for r in prof]
     types = [["key", "type", "series", "material", "surface", "source", "page", "status"]]
     for r in read_csv(DATA / "types.csv"):
         keys = [f'{r["type"]}:{p}' for p in r["profiles"].split("|")] if r["profiles"] else [r["type"]]

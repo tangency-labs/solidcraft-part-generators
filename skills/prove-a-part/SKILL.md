@@ -50,15 +50,32 @@ values is the part. `tools/check` fails if two designs accept the same code.
 1. **Printed** (`sources.toml` status `labelled` / `published`): a number on the drawing or in a table. The model must match it.
 2. **Drawn, not dimensioned** (`measured`): measure it from the drawing at the drawing's own scale. `tools/proof strokes <pdf>
    <page> <clip>` lists the line widths in a clip; `tools/proof strokes <pdf> <page> <clip> --dump <outline width> --size W,H`
-   prints the outline's segments in mm at the printed scale, centred: read every tier-2 value from those numbers. Mark it "measured from the drawing; not a printed dimension" in `sources.toml`, in `generator.toml`
+   prints the outline's segments in mm at the printed scale, centred: read every tier-2 value from those numbers. Drawings
+   also draw straight walls as cubic `c` segments whose control points lie on the chord: treat those as lines. Mark it "measured from the drawing; not a printed dimension" in `sources.toml`, in `generator.toml`
    `not_guaranteed`, and in the part's description text.
 3. **Not shown** (`approximate`): a reasonable shape, or leave it out. Name it "(appearance, approximate)" and list it in
    `not_guaranteed`.
 
-**Constants the source does not print** (density is the usual one): use the value the maker prints, on any page of the same
-catalogue, and cite it. If it prints none, back-solve **one** value from every modelled series' printed figure (for density:
-printed mass per metre against our exact section areas), use that single value everywhere (checker and proof), cite the
-calculation, and say "back-solved" wherever it is used. Never pick the value that makes a row pass.
+**Constants the source does not print** (density is the usual one) are set **per stated material**, in this order:
+1. the value the maker prints, on any page of the same catalogue, cited;
+2. else one value back-solved from **that material's own** printed figures (for density: printed mass per metre / printed sectional
+   area, each with half a unit of its last digit, intersected over every profile whose table row lists a type of that material).
+   Use printed figures on both sides, never our model's, so the mass row stays a real check of our area;
+3. else, when that range is wider than 1 % either way (a one-decimal mass), the alloy's published nominal value from a named public
+   source (a standard, or a producer's data sheet when the standard is paywalled), cited.
+
+Never another alloy's value, and never the value that makes a row pass. Say which branch was used wherever the value appears.
+When the printed figures of one material do not meet, stop and report: that is a source conflict (below), not a density.
+
+**When the source contradicts itself.** Sometimes no shape with the printed dimensions has the printed area (or mass) and the
+printed moments at once. Show it with numbers anyone can redo before claiming it: for an area excess dA with moments in band, find
+the material nearest the centroid (radius r0); removing dA anywhere lowers Ix + Iy by at least dA * r0^2, so compare that with the
+drop the printed moments allow. Also sweep each drawn-only feature: how much it would have to change to close the area, and what
+that does to the moments. Never "fix" it by moving a drawn-only feature. If it holds, declare it in `data/conflicts.csv` (profile,
+row, why, source, page) and have the checker use `Rows.conflict`: the row shows as CONFLICT, is not counted as a pass, and FAILS if
+the value ever comes inside its band. Leave that profile out of any back-solve that uses the conflicting figure, put the argument
+in the proof notes, and mark the part text. A conflict in a printed-dimensioned feature (not just a printed total) stops the work:
+report it to the reviewer.
 
 Every number of every tier is a row in `data/*.csv` with a source id and page. The design's `tables/*.csv` are written from
 those rows by `tools/tables` (through the generator's `src/tables.py`; never typed by hand, and CI fails when they drift), so
@@ -67,7 +84,10 @@ the code reader and the checker read the same catalogue numbers.
 ## 3. Author the design in SolidCraft
 
 Build the parametric model **in SolidCraft**, with its own commands: over MCP, in the app window, or as a command list you run
-with `solidcraft-cli run`. Never hand-write geometry in Python and never edit a `.sc` file by hand.
+with `solidcraft-cli run`. Never hand-write geometry in Python and never edit a `.sc` file by hand. To look up a command and its
+parameters, run `solidcraft-cli commands` (every command) and `solidcraft-cli skill solidcraft-modeling reference.md` (sketch
+ids, expressions, units) where SolidCraft is installed. Sketch curve ids count each kind from 1 within the sketch, and
+`sketch.fillet` makes arcs too, so arcs you draw after a fillet are numbered after its arcs.
 
 1. Make every catalogue number a **parameter** (`parameters.add`), and drive sketches and features from parameters, not
    literals. Name features after what they are (`Profile2020`, `TapLeft`): the configuration rules and the checker refer to
@@ -93,13 +113,21 @@ Most parts after the first are a new row in a design that already exists. The de
    its height from `pitch + core + 2*depth`, not from the shared `h`, whose default is 20. A sketch that is invalid at the
    defaults fails quietly: `solid.extrude` drops its inner loops (the 2040 came out with area 494 instead of 324) and a later
    feature fails with "the reference ... no longer exists". A row that zeroes a parameter the other sketch reads fails with
-   "zero-length line". Give every row valid values for every sketch.
+   "zero-length line". Give every row valid values for every sketch. An inner loop that does not close is dropped just as
+   quietly (a 4040 came out with the outline's 1193 mm2 instead of 477): **right after the extrude, compare the body's volume
+   / L with the exact area and its face count with what you expect**, before anything else.
 3. **The new row suppresses every other profile's features, and every old row suppresses the new ones** (`suppress:` in the
    row). Rules written for one profile are keyed on it (`profile == 2020`): read the existing `config.rule` commands in the recipe
    and add the new profile's own.
 4. Without the app or MCP, edit the recipe with a short script: keep one command per line, then `tools/model --force` and
    `tools/check` on a build machine.
-5. The code reader runs inside SolidCraft's script limits: expressions nest at most 32 deep (16 inside a function), strings hold
+5. **Every place that lists the profiles** changes with it: `[declares.matches]`, `[inputs]` choices, `labels`, `examples`
+   and `negative_examples` (a profile that becomes valid leaves that list) in `generator.toml`; the parametric
+   `generator.toml` rows; the refusal text in `generator.rhai`; the checker's profile list and "not yet" list; the README.
+6. **The new profile may not be the old one plus more of the same.** The 4040's bores are not separate circles: each is open
+   into the one central cavity, so the section has a single inner loop of lines and arcs. Compute area and moments exactly
+   over loops of lines and arcs (Green's theorem), not as "outline minus full circles".
+7. The code reader runs inside SolidCraft's script limits: expressions nest at most 32 deep (16 inside a function), strings hold
    at most 4096 characters, a script runs at most 100 000 operations. Write small functions.
 
 ## 4. Write the code reader and the checker
@@ -115,8 +143,9 @@ Most parts after the first are a new row in a design that already exists. The de
 - **Checker** (`src/`): `parse(code)` reads the code into what the part must be, straight from `data/*.csv` (not from the
   design's tables); `check(part, design, out)` measures the inserted body (faces, edges, bounding box, holes) and compares every
   printed number; `views(part)` gives camera positions. Copy an existing generator's `src/` as the pattern, then go through
-  every place it assumes the first part's shape. For the extrusion that was: how many bores and where, how many slots per side,
-  which slot the depth and core rows probe, closed cavities in the expected area and moments, and the proof hook's bore finder.
+  every place it assumes the first part's shape. For the extrusion that was: how many bores and where, whether a bore is its own
+  loop or open into a cavity, how many slots per side, which slot the depth and core rows probe (and whether a slot is centred
+  on the axis), closed cavities in the expected area and moments, and the proof hook's bore and slot finders.
 - **Expected values are exact.** The checker computes its expected area, moments and volumes exactly from the tables (every
   round and chamfer included). Bands are for comparing with what the source prints, never for the checker's own arithmetic: a
   `volume = area x L` row fails at 0.002 mm2, and that is how a wrong-signed corner correction gets caught.
@@ -148,6 +177,11 @@ without `--skip-build`) runs where SolidCraft is installed: fetch a release from
 on the generator's minimum version and the newest. `tools/proof` there writes `build.json` and SolidCraft's pictures; the page
 half (`--skip-build`) needs only Python with `pypdf pypdfium2 pillow` and a Chromium, and can run anywhere. Delete scratch
 files (job scripts, wheels, outputs) from the repository folder before `tools/lint`: it reads untracked files too.
+`tools/lint`, `tools/tables`, `tools/provenance` and `tools/build-index` need no SolidCraft: run them anywhere.
+
+A build machine may have no pip packages: for `tools/proof` there, ship the `pypdf` wheel in an untracked folder and put it
+on `PYTHONPATH`; it writes `build.json` and stops at the page, which you then make with `--skip-build`. `tools/check` writes
+`checks/<version>/` inside the copy the job runs in: copy that folder to the job's output and back into the repository.
 
 ## 5. Run the proof
 
