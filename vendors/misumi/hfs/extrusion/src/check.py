@@ -218,9 +218,12 @@ def check(e, sc, out):
                          f"independent of it; band is half a unit of the printed digit")
     ix, iy = pr.expected_moments(sp)
     got = sorted((ix, iy)); pub = sorted(sp.published_i)
-    for lab, g_, p_ in (("smaller", got[0], pub[0]), ("larger", got[1], pub[1])):
-        R.num(f"moment of inertia ({lab}) of the profile vs published", p_, g_, 0.01 * p_, tsrc,
-              "computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures")
+    for lab, g_, p_, u in (("smaller", got[0], pub[0], pr.MOMENT_UNIT[sp.key][0]), ("larger", got[1], pub[1], pr.MOMENT_UNIT[sp.key][1])):
+        name = f"moment of inertia ({lab}) of the profile vs published"
+        if (sp.key, "moments") in pr.CONFLICTS:      # declared: checked against the printed rounding, so it fails once it comes back inside it
+            R.conflict(name, p_, g_, u / 2, tsrc, pr.CONFLICTS[(sp.key, "moments")] + " (data/conflicts.csv)")
+        else:
+            R.num(name, p_, g_, 0.01 * p_, tsrc, "computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures")
     if not e.end_tap and not e.wrench and L <= POLAR_MAX_L:
         tot = props.get("total", props) if isinstance(props, dict) else {}
         tens = tot.get("inertia_g_mm2")

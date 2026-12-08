@@ -22,10 +22,8 @@ DRAWINGS["2060"] = {"url": S31, "page": 0, "clip": [62, 290, 118, 408], "stroke_
 DRAWINGS["2080"] = {"url": S31, "page": 0, "clip": [215, 285, 290, 408], "stroke_pt": 0.568, "pad": 0.3, "zoom": [-10.5, 11.0, 4.5, 40.5], "source_html": _S31_HTML}
 DRAWINGS["4060"] = {"url": S31, "page": 0, "clip": [145, 296, 203, 382], "stroke_pt": 0.567, "pad": 0.3, "zoom": [-10.5, 21.0, 4.5, 30.5], "source_html": _S31_HTML}
 DRAWINGS["4080"] = {"url": S31, "page": 0, "clip": [309, 296, 369, 410], "stroke_pt": 0.567, "pad": 0.3, "zoom": [-10.5, 31.0, 4.5, 40.5], "source_html": _S31_HTML}
-from .profiles import P, density, density_text, CONFLICTS, GROOVE_SRC, BACKSOLVED   # per stated material (data/materials.csv); declared source conflicts (data/conflicts.csv)
+from .profiles import P, density, density_text, CONFLICTS, GROOVE_SRC, BACKSOLVED, MOMENT_UNIT   # per stated material (data/materials.csv); declared source conflicts (data/conflicts.csv)
 
-# the unit of the last printed digit of each profile's two moments (2060: 1.97 and 15.98 x 10^4; 2080: 2.56 and 36.0 x 10^4; 4060 and 4080 below), smaller then larger
-MOMENT_UNIT = {"2060": (100.0, 100.0), "2080": (100.0, 1000.0), "4060": (100.0, 1000.0), "4080": (100.0, 1000.0)}   # 4060: 12.63 and 27.0; 4080: 18.29 and 63.3 (x 10^4)
 # the sources.toml row of each profile's slot-floor groove
 GROOVE_ROW = {"2020": 1906, "2040": 2007, "4040": 3007, "2060": 4005, "2080": 4005, "4060": 5002, "4080": 5002}
 
@@ -316,7 +314,12 @@ def independent(code, props, build):
             {"item": "Second moment, larger, mm4", "published": pub[1], "ours": got[1], "tol_pct": 1.0, "how": "exact integral about the centroid; 3 printed figures"}]
     rows[0]["rounding"] = 0.5                                   # the table prints whole mm2
     if sp.key in MOMENT_UNIT:                                   # half a unit of the last printed digit, where the profile records it
-        for r, unit in zip(rows[1:3], MOMENT_UNIT[sp.key]): r["rounding"] = unit / 2
+        for r, unit in zip(rows[1:3], MOMENT_UNIT[sp.key]):
+            r["rounding"] = unit / 2
+            r["how"] = f"exact integral about the centroid; printed to {len(str(int(r['published'] // unit)))} figures (+-{unit / 2:g})"
+    if (sp.key, "moments") in CONFLICTS:                        # declared: the band is the printed rounding itself, so a stale declaration shows
+        for r in rows[1:3]:
+            r.update(conflict=CONFLICTS[(sp.key, "moments")], tol_pct=r["rounding"] / r["published"] * 100)
     pol = next((float(r[3]) for r in build["spec_rows"] if str(r[1]).startswith("polar moment")), None)
     if pol:
         rows.append({"item": "Ix + Iy from SolidCraft's own inertia tensor, mm4", "published": sum(pub), "ours": pol, "tol_pct": 1.0,
@@ -401,8 +404,10 @@ def notes(code, props, drw):
                      f"taking out {da:.2f} mm2 anywhere lowers Ix + Iy by at least {da:.2f} x {r0:.2f}^2 = {da * r0 ** 2:.0f} mm4, "
                      + (f"{da * r0 ** 2 / slack:.1f} times what the printed moments allow. " if slack > 0 else "when they allow no drop. ") +
                      f"(4) So no section with the printed dimensions has both the printed area and the printed moments, unless material also goes back "
-                     f"in further out, which would move printed outer dimensions. Ours follows the drawing (see the outline distance) and the moments "
-                     f"({(props['Iu'] / sp.published_i[0] - 1) * 100:+.2f} %). The printed mass {sp.published_mass:g} kg/m agrees with the printed area "
+                     f"in further out, which would move printed outer dimensions. Ours follows the drawing (see the outline distance); its moments "
+                     f"({props['Iu']:.0f} and {props['Iv']:.0f}, {(props['Iu'] / sp.published_i[0] - 1) * 100:+.2f} %) are inside the checker's 1 % band but "
+                     f"{sp.published_i[0] - MOMENT_UNIT[sp.key][0] / 2 - max(props['Iu'], props['Iv']):.0f} mm4 below the printed rounding ({sp.published_i[0] - MOMENT_UNIT[sp.key][0] / 2:g} to {sp.published_i[0] + MOMENT_UNIT[sp.key][0] / 2:g}), "
+                     f"so they are declared in the same conflict (data/conflicts.csv) and shown as CONFLICT, not as a match. The printed mass {sp.published_mass:g} kg/m agrees with the printed area "
                      f"({sp.published_mass / pa * 1e3:.2f} g/cm3), so the mass row is in conflict for the same reason. Nothing was changed to make a row pass.")
             n.append(f"This profile is left out of the density back-solve: its printed area contradicts its own printed moments (above), so it cannot "
                      f"say anything about the density.")

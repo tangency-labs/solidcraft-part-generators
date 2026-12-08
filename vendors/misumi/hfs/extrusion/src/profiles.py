@@ -541,6 +541,11 @@ if __name__ == "__main__":
 # ---- density -------------------------------------------------------------------------------
 CONFLICTS = {(r["profile"], r["row"]): r["why"] for r in read_csv(DATA / "conflicts.csv")}   # declared source conflicts
 
+# the unit of the last printed digit of each profile's two moments, smaller then larger (x 10^4 mm4 as printed: 2020: 0.742 and 0.742;
+# 2040: 1.358 and 5.13; 4040: 8.89 and 8.89; 2060: 1.97 and 15.98; 2080: 2.56 and 36.0; 4060: 12.63 and 27.0; 4080: 18.29 and 63.3)
+MOMENT_UNIT = {"2020": (10.0, 10.0), "2040": (10.0, 100.0), "4040": (100.0, 100.0), "2060": (100.0, 100.0), "2080": (100.0, 1000.0),
+               "4060": (100.0, 1000.0), "4080": (100.0, 1000.0)}
+
 def _half(txt: str) -> float:
     """Half a unit of the last printed digit of a table value ("0.88" -> 0.005, "183" -> 0.5)."""
     return 0.5 * 10 ** -(len(txt.split(".")[1]) if "." in txt else 0)

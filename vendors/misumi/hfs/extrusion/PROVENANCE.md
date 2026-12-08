@@ -10,8 +10,10 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Declared source conflicts** (53 codes): the source's own printed values contradict each other here, so these rows are shown as CONFLICT and are not counted as passes:
 
-- cross-section area vs published 472 -- the printed area 472 mm2 cannot be reached with the printed dimensions and the printed moments: all material lies at least 11.08 mm from the centre, so taking out the 4.30 mm2 or more that 472 needs lowers Ix + Iy by at least 4.30 x 11.08^2 = 528 mm4, while ours (Ix + Iy 177664) is already 36 below the lowest sum the printed 8.89 x 10^4 each allow (177700), so it may not drop at all. Ours follows the drawing (mean outline distance 0.016 mm) and the moments (-0.08 %) (data/conflicts.csv)
+- cross-section area vs published 472 -- the printed area 472 mm2 cannot be reached with the printed dimensions and the printed moments: all material lies at least 11.08 mm from the centre, so taking out the 4.30 mm2 or more that 472 needs lowers Ix + Iy by at least 4.30 x 11.08^2 = 528 mm4, while ours (Ix + Iy 177664) is already 36 below the lowest sum the printed 8.89 x 10^4 each allow (177700), so it may not drop at all. Ours follows the drawing (mean outline distance 0.016 mm); its moments are declared below (data/conflicts.csv)
 - mass per metre vs published 1.28 kg/m (consistency) -- follows from the area conflict: the printed mass 1.28 kg/m agrees with the printed area (2.71 g/cm3), not with the section of the printed dimensions (data/conflicts.csv)
+- moment of inertia (larger) of the profile vs published -- part of the area conflict: with the printed 120 degree slot-floor groove our section (printed dimensions, drawing) gives Ix = Iy = 88832 mm4, inside the 1 % band but 18 below the printed rounding of 8.89 x 10^4 (88850 to 88950); no section with the printed dimensions meets the printed area and the printed moments together (see the area row), so the moments are checked against the printed rounding and shown as CONFLICT (data/conflicts.csv)
+- moment of inertia (smaller) of the profile vs published -- part of the area conflict: with the printed 120 degree slot-floor groove our section (printed dimensions, drawing) gives Ix = Iy = 88832 mm4, inside the 1 % band but 18 below the printed rounding of 8.89 x 10^4 (88850 to 88950); no section with the printed dimensions meets the printed area and the printed moments together (see the area row), so the moments are checked against the printed rounding and shown as CONFLICT (data/conflicts.csv)
 
 ## Based on
 
@@ -115,19 +117,19 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 Data tables (every row cites a source id and page):
 
-- `data/conflicts.csv`: 2 rows
+- `data/conflicts.csv`: 3 rows
 - `data/fixed.csv`: 8 rows
 - `data/materials.csv`: 4 rows
 - `data/params.csv`: 3 rows
 - `data/profiles.csv`: 7 rows
 - `data/types.csv`: 9 rows
 
-Sources hash: `sha256:e087320a46c1a9f25115228c59dfd489e1fbd0ab7615f731f9dbd9fdea0a9449` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:853400806c36957f9e6b841d57bbc9d2c48609f927c8122f1f56f80dcab201f6` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.57.0: 10702 of 10702 dimension rows match, over 282 codes.
+   - SolidCraft 0.57.0: 10596 of 10596 dimension rows match, over 282 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
@@ -151,14 +153,14 @@ Sources hash: `sha256:e087320a46c1a9f25115228c59dfd489e1fbd0ab7615f731f9dbd9fdea
    | `CAF5-2040-200-SC` | - | 34/34 | `checks/0.57.0/CAF5-2040-200-SC.txt` |
    | `KHFS5-2040-1000` | - | 34/34 | `checks/0.57.0/KHFS5-2040-1000.txt` |
    | `KHFS5-2040-4000` | - | 33/33 | `checks/0.57.0/KHFS5-2040-4000.txt` |
-   | `HFS5-4040-500` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFS5-4040-500.txt` |
-   | `HFS5-4040-1000-LTP-RTP` | - | 44/44 + 2 conflicts | `checks/0.57.0/HFS5-4040-1000-LTP-RTP.txt` |
-   | `HFS5-4040-120-TPW` | - | 44/44 + 2 conflicts | `checks/0.57.0/HFS5-4040-120-TPW.txt` |
-   | `HFSB5-4040-497.5-RTP` | - | 42/42 + 2 conflicts | `checks/0.57.0/HFSB5-4040-497.5-RTP.txt` |
-   | `NFS5-4040-300` | - | 38/38 + 2 conflicts | `checks/0.57.0/NFS5-4040-300.txt` |
-   | `NFSB5-4040-250-LTP` | - | 42/42 + 2 conflicts | `checks/0.57.0/NFSB5-4040-250-LTP.txt` |
-   | `CAF5-4040-200-SC` | - | 38/38 + 2 conflicts | `checks/0.57.0/CAF5-4040-200-SC.txt` |
-   | `KHFS5-4040-4000` | - | 37/37 + 2 conflicts | `checks/0.57.0/KHFS5-4040-4000.txt` |
+   | `HFS5-4040-500` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFS5-4040-500.txt` |
+   | `HFS5-4040-1000-LTP-RTP` | - | 42/42 + 4 conflicts | `checks/0.57.0/HFS5-4040-1000-LTP-RTP.txt` |
+   | `HFS5-4040-120-TPW` | - | 42/42 + 4 conflicts | `checks/0.57.0/HFS5-4040-120-TPW.txt` |
+   | `HFSB5-4040-497.5-RTP` | - | 40/40 + 4 conflicts | `checks/0.57.0/HFSB5-4040-497.5-RTP.txt` |
+   | `NFS5-4040-300` | - | 36/36 + 4 conflicts | `checks/0.57.0/NFS5-4040-300.txt` |
+   | `NFSB5-4040-250-LTP` | - | 40/40 + 4 conflicts | `checks/0.57.0/NFSB5-4040-250-LTP.txt` |
+   | `CAF5-4040-200-SC` | - | 36/36 + 4 conflicts | `checks/0.57.0/CAF5-4040-200-SC.txt` |
+   | `KHFS5-4040-4000` | - | 35/35 + 4 conflicts | `checks/0.57.0/KHFS5-4040-4000.txt` |
    | `HFS5-2060-500` | - | 39/39 | `checks/0.57.0/HFS5-2060-500.txt` |
    | `HFS5-2060-1000-LTP-RTP` | - | 44/44 | `checks/0.57.0/HFS5-2060-1000-LTP-RTP.txt` |
    | `HFS5-2060-120-TPW` | - | 44/44 | `checks/0.57.0/HFS5-2060-120-TPW.txt` |
@@ -368,52 +370,52 @@ Sources hash: `sha256:e087320a46c1a9f25115228c59dfd489e1fbd0ab7615f731f9dbd9fdea
    | `HFS5-2040-400-TPW` | - | 38/38 | `checks/0.57.0/HFS5-2040-400-TPW.txt` |
    | `HFS5-2040-500-TPW` | - | 38/38 | `checks/0.57.0/HFS5-2040-500-TPW.txt` |
    | `HFS5-2040-1000-TPW` | - | 38/38 | `checks/0.57.0/HFS5-2040-1000-TPW.txt` |
-   | `HFS5-4040-100` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFS5-4040-100.txt` |
-   | `HFS5-4040-150` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFS5-4040-150.txt` |
-   | `HFS5-4040-200` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFS5-4040-200.txt` |
-   | `HFS5-4040-250` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFS5-4040-250.txt` |
-   | `HFS5-4040-300` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFS5-4040-300.txt` |
-   | `HFS5-4040-350` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFS5-4040-350.txt` |
-   | `HFS5-4040-400` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFS5-4040-400.txt` |
-   | `HFS5-4040-450` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFS5-4040-450.txt` |
-   | `HFS5-4040-600` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFS5-4040-600.txt` |
-   | `HFS5-4040-700` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFS5-4040-700.txt` |
-   | `HFS5-4040-800` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFS5-4040-800.txt` |
-   | `HFS5-4040-900` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFS5-4040-900.txt` |
-   | `HFS5-4040-1000` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFS5-4040-1000.txt` |
-   | `HFS5-4040-1200` | - | 37/37 + 2 conflicts | `checks/0.57.0/HFS5-4040-1200.txt` |
-   | `HFS5-4040-1500` | - | 37/37 + 2 conflicts | `checks/0.57.0/HFS5-4040-1500.txt` |
-   | `HFS5-4040-2000` | - | 37/37 + 2 conflicts | `checks/0.57.0/HFS5-4040-2000.txt` |
-   | `HFS5-4040-2500` | - | 37/37 + 2 conflicts | `checks/0.57.0/HFS5-4040-2500.txt` |
-   | `HFS5-4040-3000` | - | 37/37 + 2 conflicts | `checks/0.57.0/HFS5-4040-3000.txt` |
-   | `HFS5-4040-4000` | - | 37/37 + 2 conflicts | `checks/0.57.0/HFS5-4040-4000.txt` |
-   | `HFSB5-4040-100` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFSB5-4040-100.txt` |
-   | `HFSB5-4040-150` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFSB5-4040-150.txt` |
-   | `HFSB5-4040-200` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFSB5-4040-200.txt` |
-   | `HFSB5-4040-250` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFSB5-4040-250.txt` |
-   | `HFSB5-4040-300` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFSB5-4040-300.txt` |
-   | `HFSB5-4040-350` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFSB5-4040-350.txt` |
-   | `HFSB5-4040-400` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFSB5-4040-400.txt` |
-   | `HFSB5-4040-450` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFSB5-4040-450.txt` |
-   | `HFSB5-4040-500` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFSB5-4040-500.txt` |
-   | `HFSB5-4040-600` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFSB5-4040-600.txt` |
-   | `HFSB5-4040-700` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFSB5-4040-700.txt` |
-   | `HFSB5-4040-800` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFSB5-4040-800.txt` |
-   | `HFSB5-4040-900` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFSB5-4040-900.txt` |
-   | `HFSB5-4040-1000` | - | 38/38 + 2 conflicts | `checks/0.57.0/HFSB5-4040-1000.txt` |
-   | `HFSB5-4040-1200` | - | 37/37 + 2 conflicts | `checks/0.57.0/HFSB5-4040-1200.txt` |
-   | `HFSB5-4040-1500` | - | 37/37 + 2 conflicts | `checks/0.57.0/HFSB5-4040-1500.txt` |
-   | `HFSB5-4040-2000` | - | 37/37 + 2 conflicts | `checks/0.57.0/HFSB5-4040-2000.txt` |
-   | `HFSB5-4040-2500` | - | 37/37 + 2 conflicts | `checks/0.57.0/HFSB5-4040-2500.txt` |
-   | `HFSB5-4040-3000` | - | 37/37 + 2 conflicts | `checks/0.57.0/HFSB5-4040-3000.txt` |
-   | `HFSB5-4040-4000` | - | 37/37 + 2 conflicts | `checks/0.57.0/HFSB5-4040-4000.txt` |
-   | `HFS5-4040-200-TPW` | - | 44/44 + 2 conflicts | `checks/0.57.0/HFS5-4040-200-TPW.txt` |
-   | `HFS5-4040-300-TPW` | - | 44/44 + 2 conflicts | `checks/0.57.0/HFS5-4040-300-TPW.txt` |
-   | `HFS5-4040-400-TPW` | - | 44/44 + 2 conflicts | `checks/0.57.0/HFS5-4040-400-TPW.txt` |
-   | `HFS5-4040-500-TPW` | - | 44/44 + 2 conflicts | `checks/0.57.0/HFS5-4040-500-TPW.txt` |
-   | `HFS5-4040-1000-TPW` | - | 44/44 + 2 conflicts | `checks/0.57.0/HFS5-4040-1000-TPW.txt` |
+   | `HFS5-4040-100` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFS5-4040-100.txt` |
+   | `HFS5-4040-150` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFS5-4040-150.txt` |
+   | `HFS5-4040-200` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFS5-4040-200.txt` |
+   | `HFS5-4040-250` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFS5-4040-250.txt` |
+   | `HFS5-4040-300` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFS5-4040-300.txt` |
+   | `HFS5-4040-350` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFS5-4040-350.txt` |
+   | `HFS5-4040-400` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFS5-4040-400.txt` |
+   | `HFS5-4040-450` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFS5-4040-450.txt` |
+   | `HFS5-4040-600` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFS5-4040-600.txt` |
+   | `HFS5-4040-700` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFS5-4040-700.txt` |
+   | `HFS5-4040-800` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFS5-4040-800.txt` |
+   | `HFS5-4040-900` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFS5-4040-900.txt` |
+   | `HFS5-4040-1000` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFS5-4040-1000.txt` |
+   | `HFS5-4040-1200` | - | 35/35 + 4 conflicts | `checks/0.57.0/HFS5-4040-1200.txt` |
+   | `HFS5-4040-1500` | - | 35/35 + 4 conflicts | `checks/0.57.0/HFS5-4040-1500.txt` |
+   | `HFS5-4040-2000` | - | 35/35 + 4 conflicts | `checks/0.57.0/HFS5-4040-2000.txt` |
+   | `HFS5-4040-2500` | - | 35/35 + 4 conflicts | `checks/0.57.0/HFS5-4040-2500.txt` |
+   | `HFS5-4040-3000` | - | 35/35 + 4 conflicts | `checks/0.57.0/HFS5-4040-3000.txt` |
+   | `HFS5-4040-4000` | - | 35/35 + 4 conflicts | `checks/0.57.0/HFS5-4040-4000.txt` |
+   | `HFSB5-4040-100` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFSB5-4040-100.txt` |
+   | `HFSB5-4040-150` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFSB5-4040-150.txt` |
+   | `HFSB5-4040-200` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFSB5-4040-200.txt` |
+   | `HFSB5-4040-250` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFSB5-4040-250.txt` |
+   | `HFSB5-4040-300` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFSB5-4040-300.txt` |
+   | `HFSB5-4040-350` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFSB5-4040-350.txt` |
+   | `HFSB5-4040-400` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFSB5-4040-400.txt` |
+   | `HFSB5-4040-450` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFSB5-4040-450.txt` |
+   | `HFSB5-4040-500` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFSB5-4040-500.txt` |
+   | `HFSB5-4040-600` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFSB5-4040-600.txt` |
+   | `HFSB5-4040-700` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFSB5-4040-700.txt` |
+   | `HFSB5-4040-800` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFSB5-4040-800.txt` |
+   | `HFSB5-4040-900` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFSB5-4040-900.txt` |
+   | `HFSB5-4040-1000` | - | 36/36 + 4 conflicts | `checks/0.57.0/HFSB5-4040-1000.txt` |
+   | `HFSB5-4040-1200` | - | 35/35 + 4 conflicts | `checks/0.57.0/HFSB5-4040-1200.txt` |
+   | `HFSB5-4040-1500` | - | 35/35 + 4 conflicts | `checks/0.57.0/HFSB5-4040-1500.txt` |
+   | `HFSB5-4040-2000` | - | 35/35 + 4 conflicts | `checks/0.57.0/HFSB5-4040-2000.txt` |
+   | `HFSB5-4040-2500` | - | 35/35 + 4 conflicts | `checks/0.57.0/HFSB5-4040-2500.txt` |
+   | `HFSB5-4040-3000` | - | 35/35 + 4 conflicts | `checks/0.57.0/HFSB5-4040-3000.txt` |
+   | `HFSB5-4040-4000` | - | 35/35 + 4 conflicts | `checks/0.57.0/HFSB5-4040-4000.txt` |
+   | `HFS5-4040-200-TPW` | - | 42/42 + 4 conflicts | `checks/0.57.0/HFS5-4040-200-TPW.txt` |
+   | `HFS5-4040-300-TPW` | - | 42/42 + 4 conflicts | `checks/0.57.0/HFS5-4040-300-TPW.txt` |
+   | `HFS5-4040-400-TPW` | - | 42/42 + 4 conflicts | `checks/0.57.0/HFS5-4040-400-TPW.txt` |
+   | `HFS5-4040-500-TPW` | - | 42/42 + 4 conflicts | `checks/0.57.0/HFS5-4040-500-TPW.txt` |
+   | `HFS5-4040-1000-TPW` | - | 42/42 + 4 conflicts | `checks/0.57.0/HFS5-4040-1000-TPW.txt` |
    | `KNFS5-2040-4000` | - | 33/33 | `checks/0.57.0/KNFS5-2040-4000.txt` |
-   | `KHFSB5-4040-4000` | - | 37/37 + 2 conflicts | `checks/0.57.0/KHFSB5-4040-4000.txt` |
+   | `KHFSB5-4040-4000` | - | 35/35 + 4 conflicts | `checks/0.57.0/KHFSB5-4040-4000.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 67.
 
@@ -449,7 +451,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hfs.extrusion",
   "version": "0.7.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:e087320a46c1a9f25115228c59dfd489e1fbd0ab7615f731f9dbd9fdea0a9449"
+  "sources_hash": "sha256:853400806c36957f9e6b841d57bbc9d2c48609f927c8122f1f56f80dcab201f6"
 }
 ```
 

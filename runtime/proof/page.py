@@ -99,7 +99,7 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
         if st == CONFLICT: conflicts.append(r["item"])
         how = r.get("how", "") + (f" SOURCE CONFLICT: {r['conflict']}" if r.get("conflict") else "")
         ind_html += (f'<tr class="{"" if st.startswith("match") else "warn"}"><td>{html.escape(r["item"])}</td><td>{r["published"]:g}</td><td>{_fmt(r["ours"], 3)}</td>'
-                     f'<td>{pct:+.2f} %</td><td>&plusmn;{r["tol_pct"]:g} %</td><td>{st}</td><td>{html.escape(how)}</td></tr>')
+                     f'<td>{pct:+.2f} %</td><td>&plusmn;{r["tol_pct"]:.3g} %</td><td>{st}</td><td>{html.escape(how)}</td></tr>')
     spec = b["spec_rows"]; sfail = [r for r in spec if not r[0]]; sconf = [r for r in spec if r[0] == CONFLICT]
     spec_html = "".join(f'<tr class="{"" if r[0] is True else "warn"}"><td>{spec_label(r[0])}</td>' + "".join(f"<td>{html.escape(str(c))}</td>" for c in r[1:6]) + "</tr>" for r in spec)
     dist = ""
