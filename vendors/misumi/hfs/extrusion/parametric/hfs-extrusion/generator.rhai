@@ -232,7 +232,7 @@ fn describe_part(ptype, prof, surface, material, length, r, d, tap_thread, tap_d
         }
         else { groove += "; the central cavity (its width, shoulder height and rounds) is measured from the drawing, not a printed dimension"; }
     }
-    let pk = table("sections", prof, "pk_skin");
+    let pk = table("lobed", prof, "pk_skin");
     if pk != () && pk != "" { groove += "; the four corner hollows (their skin, wing line, arm and rounds) and the four lobes of each bore are measured from the drawing, not a printed dimension"; }
     let cw = table("sections", prof, "cross_web");
     if cw != () && cw != "" { groove += "; the central cavity (its arm width, the opening of each bore, and rounds) is measured from the drawing, not a printed dimension"; }
