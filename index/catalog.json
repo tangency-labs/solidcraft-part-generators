@@ -4,7 +4,7 @@
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminium extrusions, 5 series 2020, 2040 and 4040",
-   "version": "0.4.1",
+   "version": "0.4.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -44,7 +44,7 @@
       "HFS5-2040-500-TPW",
       "KHFS5-2040-4000",
       "HFS5-4040-500-TPW",
-      "KHFS5-4040-1000"
+      "KHFS5-4040-4000"
      ],
      "negative_examples": [
       "HFS5-2020",
@@ -56,7 +56,7 @@
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
-   "sources_hash": "sha256:1eec08ee1e9792a5d682c6a89055617d6f549b9fbdb337ae37c6c4149588a6ac"
+   "sources_hash": "sha256:d4274457a5c8b0bf14a14a03bf61cd18cb1258d9cc4577a8b90036d108423b2e"
   }
  ]
 }

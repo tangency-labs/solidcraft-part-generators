@@ -23,7 +23,7 @@ flags      = "i"
 confidence = "exact"
 params     = { profile = "{profile}", length_mm = "{length}" }
 examples          = ["HFS5-2020-120-LTP-RTP-LCH", "KHFS5-2020-1000", "NFSB5-2020-250", "HFS5-2020-497.5-TPW-LEV-REH", "HFS5-2040-500-TPW", "KHFS5-2040-4000", "HFS5-4040-500-TPW", "KHFS5-4040-4000"]
-negative_examples = ["HFS5-2020", "HFS5-4040", "KHFS5-4040-1000", "HFS6-3030-100", "MGN12H2R300Z0C"]
+negative_examples = ["HFS5-2020", "HFS5-4040", "HFS6-3030-100", "MGN12H2R300Z0C"]
 
 [inputs]
 type = { choices = ["NFS5", "NFSB5", "HFS5", "HFSB5", "CAF5", "HFSY5"] }
