@@ -1,6 +1,6 @@
 format = "solidcraft-generator/2"
 id = "hfs-extrusion"
-name = "MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080"
+name = "MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550"
 license = "CC0-1.0"
 model = "hfs-extrusion.sc"
 
@@ -59,3 +59,15 @@ source = "MISUMI FA catalogue S31 (sources.toml), 2019 (US) p.2688"
 page = "p.2688"
 status = "verified"
 note = "the cavities (rounds, the opening of the middle bores, the web between them), the cavity wall, the slot flank and the slot floor half width are read from the drawing, not printed; the web between a slot flank and the cavity flank is back-solved from the printed area within the drawing's uncertainty; the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
+
+[rows."2525"]
+source = "MISUMI FA catalogue S31 (sources.toml), 2019 (US) p.2688"
+page = "p.2688"
+status = "verified"
+note = "the corner hollows and the lobes of the O6.8 bore are read from the drawing, not printed; the printed sectional area 320 and mass 0.81 conflict with the printed moments and are declared (data/conflicts.csv); the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
+
+[rows."2550"]
+source = "MISUMI FA catalogue S31 (sources.toml), 2019 (US) p.2688"
+page = "p.2688"
+status = "verified"
+note = "the corner hollows, the lobes of the O6.8 bores and the central cavity are read from the drawing, not printed; the cavity's shoulder height is back-solved from the printed area within the drawing's uncertainty; the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"

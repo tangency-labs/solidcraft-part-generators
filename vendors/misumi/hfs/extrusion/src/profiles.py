@@ -82,6 +82,30 @@ class Hollow:
     leg: float          # 4080: face to the outer cavity's wall (printed 3.5); the roof of its top arm is the same distance in
 
 @dataclass(frozen=True)
+class Pocket:
+    """The hollow in each outer corner of the 25 series sections (2525, 2550): drawn, not dimensioned (all measured, sources.toml rows 6001 to 6004).
+    In the corner (+, +) of a square of half side X = w / 2 (the other corners are its mirror images): the top edge y = e and the right edge x = e
+    with e = X - `skin`, the outer corner round `ro`, and on the inner side an arm of half width `hw` along the diagonal that ends in a half circle
+    of radius `hw` whose centre is (`cap`, `cap`); the arm widens at the wing line x + y = `wing` (square to the diagonal) into two lobes of radius
+    `rl` that are tangent to the wing line and to the edge. One closed loop of lines and arcs per corner, symmetric about the diagonal."""
+    skin: float         # outer face to the hollow's edge (the 1.3 skin)
+    ro: float           # round on the hollow's outer corner
+    rl: float           # round at each of the two lobe tips
+    wing: float         # the wing line x + y = wing
+    hw: float           # half width of the arm; also the radius of its end
+    cap: float          # the arm's end is a half circle centred at (cap, cap)
+
+@dataclass(frozen=True)
+class Lobes:
+    """The centre bore of the 25 series sections with its four small holes (2525, 2550): the O6.8 bore (printed) is open over +-asin(`w` / R)
+    about each diagonal into a neck of half width `w` whose sides run parallel to the diagonal out to a lobe, a circle of radius `r` whose centre
+    is `d` from the bore axis on the diagonal. One closed loop per bore: four bore arcs, four necks, four lobes (drawn, not dimensioned,
+    sources.toml row 6003). The pink ring of the drawing is the catalogue's marker for the tapping position, not geometry."""
+    r: float            # lobe radius
+    d: float            # lobe centre to bore axis, along the diagonal
+    w: float            # half width of the neck
+
+@dataclass(frozen=True)
 class Profile:
     key: str                 # "2020"
     series: int              # 5 or 6
@@ -109,6 +133,8 @@ class Profile:
     void_hw_printed: bool = False  # the cavity's wall distance is printed (the 2 on S31 p.2688), not measured
     edition: str = ""             # how the part text names the catalogue edition of this row's source ("" = the 2014 pages)
     hollow: "Hollow | None" = None   # the cavities of the 4060 / 4080 (closed loops of lines and arcs), None on the other profiles
+    pocket: "Pocket | None" = None   # the hollow in each outer corner (2525, 2550), None on the other profiles
+    lobes: "Lobes | None" = None     # the bores with their four small holes (2525, 2550): the bores are then part of these loops, not separate circles
 
 # ---- one row per profile in data/profiles.csv (S1 p.529). The 45 degree flank is checked at load.
 
@@ -139,7 +165,8 @@ for _r in read_csv(DATA / "profiles.csv"):
         assert abs(_sd.groove_w - 2 * _sd.groove_d * math.tan(math.radians(_ga / 2))) < 1e-6, (_r["key"], _sd.groove_w)
     _void = None
     if _r["void_hw"]:
-        _void = Void(num(_r["void_hw"]), num(_r["void_hh"]), num(_r["void_sh"]), num(_r["void_r"]), _sd.floor_half)
+        _void = Void(num(_r["void_hw"]), num(_r["void_hh"]), num(_r["void_sh"]), num(_r["void_r"]) or 0.0,
+                     num(_r["void_fh"]) if _r.get("void_fh") else _sd.floor_half)
         # the roof is the bore core's underside: bore centre minus half the printed core (8), both printed
         assert abs(_void.hh - (num(_r["pitch"]) / 2 - num(_r["core"]) / 2)) < 1e-9, _r["key"]
     _cross = None
@@ -154,6 +181,8 @@ for _r in read_csv(DATA / "profiles.csv"):
     _hollow = None
     if _r.get("hollow"):
         _hollow = Hollow(_r["hollow"], *(num(_r[c]) or 0.0 for c in ("arm_hw", "arm_r", "fweb", "mweb", "core_r", "cham", "cav_r", "notch_deg", "notch_r", "leg")))
+    _pocket = Pocket(*(num(_r[c]) for c in ("pk_skin", "pk_ro", "pk_rl", "pk_wing", "pk_hw", "pk_cap"))) if _r.get("pk_skin") else None
+    _lobes = Lobes(num(_r["lobe_r"]), num(_r["lobe_d"]), num(_r["lobe_w"])) if _r.get("lobe_r") else None
     P[_r["key"]] = Profile(_r["key"], int(_r["series"]), num(_r["w"]), num(_r["h"]), num(_r["corner_r"]), _sd, _slots(_r["slots"]),
                            _bores(_r["bores"]),
                            (_r["tap_thread"], num(_r["tap_depth"])), num(_r["published_area"]),
@@ -162,7 +191,7 @@ for _r in read_csv(DATA / "profiles.csv"):
                            tuple(num(d) for d in _r["wrench_d"].split("|")), num(_r["published_mass"]),
                            num(_r["core"]), num(_r["pitch"]) or 0.0, _void, bool(num(_r["wrench_modelled"])), _cross,
                            tuple(num(v) for v in _r["void_at"].split("|")) if _r.get("void_at") else (0.0,), _ga,
-                           bool(_r.get("void_hw_printed")), EDITION.get(_r["cite"].split(" ", 1)[0], ""), _hollow)
+                           bool(_r.get("void_hw_printed")), EDITION.get(_r["cite"].split(" ", 1)[0], ""), _hollow, _pocket, _lobes)
 
 # ---- geometry -----------------------------------------------------------------------------
 SIDES = "RTLB"   # CCW: right (+x) first, then top (+y), left, bottom
@@ -348,6 +377,66 @@ def hollow_loops(p: Profile):
     cen = Q + _rev(_xf(Q, _MX)) + _xf(Q, _R2) + _rev(_xf(Q, _MY))
     return [top, cen, _rev(_xf(top, _MY))]
 
+# ---- the 25 series: corner pockets and the bores with their small holes -------------------------------------------------------------
+def _shift_seg(s, dx, dy):
+    if s[0] == "L": return ("L", (s[1][0] + dx, s[1][1] + dy), (s[2][0] + dx, s[2][1] + dy))
+    return ("A", (s[1][0] + dx, s[1][1] + dy), s[2], s[3], s[4])
+
+def pocket_chain(pk: Pocket, half: float):
+    """The pocket in the corner (+, +) of a square of half side `half`: one closed loop, counter-clockwise (the hollow on the left): the top edge
+    running left, the lobe tip, the wing line down to the arm, the arm's side, its half-circle end, the other side, the wing line again, the
+    second lobe tip, the right edge running up, and the outer round."""
+    r2 = math.sqrt(2.0)
+    e = half - pk.skin; yl = e - pk.rl; xl = pk.wing + pk.rl * r2 - yl      # the lobe tip's centre (xl, yl): tangent to the edge y = e and to the wing line
+    t1 = (xl - pk.rl / r2, yl - pk.rl / r2)                                  # where the wing line leaves the lobe tip
+    a = pk.hw * r2
+    v1 = ((pk.wing - a) / 2, (pk.wing + a) / 2); v2 = (v1[1], v1[0])         # where the wing line meets the arm's two sides (y - x = +-a)
+    c1 = (pk.cap - pk.hw / r2, pk.cap + pk.hw / r2); c2 = (c1[1], c1[0])     # the ends of the half circle
+    q = math.pi / 4
+    return [("L", (e - pk.ro, e), (xl, e)),
+            ("A", (xl, yl), pk.rl, math.pi / 2, 3 * q),
+            ("L", t1, v1), ("L", v1, c1),
+            ("A", (pk.cap, pk.cap), pk.hw, 3 * q, math.pi),
+            ("L", c2, v2), ("L", v2, (t1[1], t1[0])),
+            ("A", (yl, xl), pk.rl, 5 * q, 3 * q),
+            ("L", (e, xl), (e, e - pk.ro)),
+            ("A", (e - pk.ro, e - pk.ro), pk.ro, 0.0, math.pi / 2)]
+
+def pocket_loops(p: Profile):
+    """The pockets of the section, one loop per outer corner, counter-clockwise: the corner (+, +) chain placed at the section's corner
+    (the section is p.w wide and p.h high; the pocket sits in a p.w square against the end), the others mirrored."""
+    if p.pocket is None: return []
+    base = pocket_chain(p.pocket, p.w / 2)
+    dy = p.h / 2 - p.w / 2
+    top = [_shift_seg(s, 0.0, dy) for s in base]
+    out = []
+    for m in (None, _MX, _R2, _MY):
+        if m is None: out.append(top)
+        else:
+            if m is _R2: out.append(_xf(top, _R2))
+            else: out.append(_rev(_xf(top, m)))
+    return out
+
+def lobe_chain(lb: Lobes, bore_r: float):
+    """The bore group about its axis at the origin: one closed loop, counter-clockwise (the hole on the left): four times (the bore arc between two
+    openings, the neck out to the lobe along one side of the diagonal, the lobe's arc round its far side, the neck back along the other side)."""
+    q = math.pi / 4
+    phi = math.asin(lb.w / bore_r)                                           # half the opening on the bore, about the diagonal
+    sj = lb.d - math.sqrt(lb.r ** 2 - lb.w ** 2)                              # where the neck meets the lobe, along the diagonal
+    u = (math.cos(q), math.sin(q)); v = (-u[1], u[0])
+    pt = lambda s, t: (s * u[0] + t * v[0], s * u[1] + t * v[1])
+    b1 = (bore_r * math.cos(q - phi), bore_r * math.sin(q - phi)); b2 = (bore_r * math.cos(q + phi), bore_r * math.sin(q + phi))
+    j1, j2, c = pt(sj, -lb.w), pt(sj, lb.w), pt(lb.d, 0.0)
+    ang = math.atan2(-lb.w, -(lb.d - sj))
+    unit = [("A", (0.0, 0.0), bore_r, -(q - phi), 2 * (q - phi)), ("L", b1, j1), ("A", c, lb.r, q + ang, -2 * ang), ("L", j2, b2)]
+    return [_rot_seg(s, k) for k in range(4) for s in unit]
+
+def lobe_loops(p: Profile):
+    """One loop per bore of a section with lobes (the bore group about each bore centre)."""
+    if p.lobes is None: return []
+    return [[_shift_seg(s, bx, by) for s in lobe_chain(p.lobes, d / 2)] for bx, by, d in p.bores]
+
+
 def nearest_material_r(p: Profile, n: int = 400) -> float:
     """The smallest distance from the section's centre to any of its material (on the four-bore profile: the central loop, sampled
     n points per segment; the material nearest the centre lies on that loop)."""
@@ -431,12 +520,12 @@ def expected_area(p: Profile) -> float:
     a -= 4 * p.corner_r ** 2 * (1 - math.pi / 4)
     n_slots = sum(len(v) for v in p.slots.values())
     a -= n_slots * 2 * p.slot.tip_r ** 2 * (1 - math.pi / 4)
-    if p.cross is None:                     # (on the four-bore profile the bores are part of the cavity's loop)
+    if p.cross is None and p.lobes is None:          # (on the four-bore profile the bores are part of the cavity's loop; on the 25 series part of the lobe loops)
         for _, _, d in p.bores:
             a -= math.pi * (d / 2) ** 2
-    else:
+    elif p.cross is not None:
         a -= loop_integrals(cross_loop(p))[0]
-    for lp in hollow_loops(p):
+    for lp in hollow_loops(p) + pocket_loops(p) + lobe_loops(p):
         a -= loop_integrals(lp)[0]
     for vcy in (p.void_at if p.void else ()):
         vo = void_outline(p, vcy)
@@ -461,9 +550,10 @@ def all_bores(p: Profile):
     return out
 
 def hollow_arc_counts(p: Profile) -> dict:
-    """{radius (3 places): number of arcs} over the hollow loops (rounds and keyhole bores); {} when the section has no hollow."""
+    """{radius (3 places): number of arcs} over the hollow loops (rounds and keyhole bores) and, on the 25 series, the corner hollows and the
+    lobed bores; {} when the section has none of them."""
     out = {}
-    for lp in (hollow_loops(p) if p.hollow else []):
+    for lp in (hollow_loops(p) if p.hollow else []) + pocket_loops(p) + lobe_loops(p):
         for seg in lp:
             if seg[0] == "A":
                 k = round(seg[2], 3); out[k] = out.get(k, 0) + 1
@@ -502,15 +592,15 @@ def expected_moments(p: Profile):
         cy = y + 0.2234 * r * ((ay - y) / ul + (by - y) / vl)
         sa = r * r * q
         ix -= sa * cy * cy; iy -= sa * cx * cx
-    if p.cross is None:
+    if p.cross is None and p.lobes is None:
         for bx, by, d in p.bores:
             r = d / 2; ar = math.pi * r * r
             ix -= math.pi * r ** 4 / 4 + ar * by * by
             iy -= math.pi * r ** 4 / 4 + ar * bx * bx
-    else:
+    elif p.cross is not None:
         _, cx_, cy_ = loop_integrals(cross_loop(p))
         ix -= cx_; iy -= cy_
-    for lp in hollow_loops(p):
+    for lp in hollow_loops(p) + pocket_loops(p) + lobe_loops(p):
         _, hx_, hy_ = loop_integrals(lp)
         ix -= hx_; iy -= hy_
     for vcy in (p.void_at if p.void else ()):
@@ -544,7 +634,7 @@ CONFLICTS = {(r["profile"], r["row"]): r["why"] for r in read_csv(DATA / "confli
 # the unit of the last printed digit of each profile's two moments, smaller then larger (x 10^4 mm4 as printed: 2020: 0.742 and 0.742;
 # 2040: 1.358 and 5.13; 4040: 8.89 and 8.89; 2060: 1.97 and 15.98; 2080: 2.56 and 36.0; 4060: 12.63 and 27.0; 4080: 18.29 and 63.3)
 MOMENT_UNIT = {"2020": (10.0, 10.0), "2040": (10.0, 100.0), "4040": (100.0, 100.0), "2060": (100.0, 100.0), "2080": (100.0, 1000.0),
-               "4060": (100.0, 1000.0), "4080": (100.0, 1000.0)}
+               "4060": (100.0, 1000.0), "4080": (100.0, 1000.0), "2525": (100.0, 100.0), "2550": (100.0, 100.0)}
 
 def _half(txt: str) -> float:
     """Half a unit of the last printed digit of a table value ("0.88" -> 0.005, "183" -> 0.5)."""

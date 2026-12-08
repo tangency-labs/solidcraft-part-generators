@@ -19,3 +19,7 @@ HFS5:2060,HFS5,5,A6N01SS-T5 or 6005A-T5,Clear anodize,S31,"p.2688 type table (3 
 HFS5:2080,HFS5,5,A6N01SS-T5 or 6005A-T5,Clear anodize,S31,"p.2688 type table (3 or more slots; the material is printed ""A6N01SS-T5 or 6005A-T5""; HFSB5 is listed for 2525 and 2550 only)",labelled
 HFS5:4060,HFS5,5,A6N01SS-T5 or 6005A-T5,Clear anodize,S31,"p.2688 type table (3 or more slots; the material is printed ""A6N01SS-T5 or 6005A-T5""; HFSB5 is listed for 2525 and 2550 only)",labelled
 HFS5:4080,HFS5,5,A6N01SS-T5 or 6005A-T5,Clear anodize,S31,"p.2688 type table (3 or more slots; the material is printed ""A6N01SS-T5 or 6005A-T5""; HFSB5 is listed for 2525 and 2550 only)",labelled
+HFS5:2525,HFS5,5,A6N01SS-T5 or 6005A-T5,Clear anodize,S31,"p.2688 type table (3 or more slots; the material is printed ""A6N01SS-T5 or 6005A-T5""; HFSB5 is listed for 2525 and 2550 only)",labelled
+HFS5:2550,HFS5,5,A6N01SS-T5 or 6005A-T5,Clear anodize,S31,"p.2688 type table (3 or more slots; the material is printed ""A6N01SS-T5 or 6005A-T5""; HFSB5 is listed for 2525 and 2550 only)",labelled
+HFSB5:2525,HFSB5,5,A6N01SS-T5 or 6005A-T5,Black anodize,S31,"p.2688 type table (HFSB5 / KHFSB5, Black Anodize: the product tables list 2525 and 2550 only)",labelled
+HFSB5:2550,HFSB5,5,A6N01SS-T5 or 6005A-T5,Black anodize,S31,"p.2688 type table (HFSB5 / KHFSB5, Black Anodize: the product tables list 2525 and 2550 only)",labelled

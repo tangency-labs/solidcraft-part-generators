@@ -876,6 +876,86 @@ page = "p.757 table, rows 4060 and 4080 (P.531), column Number of Tapped Holes"
 status = "published"
 note = "as rows 4010 and 4012. The 2019 alteration pages that p.2688 names (P.2862 and following) are not published as PDFs on MISUMI's catalogue server (HTTP 404 on 2026-12-07), so the 2014 table is the tapping source and nothing in 2019 confirms it. The 4080 has eight bores; the table's 4 tapped holes per end are modelled in the four outer bores, which bore (+-10, +-30): the table does not say which four. Wrench holes: where they go in a multi-slot section is not shown (as row 2012)"
 
+[[dimension]]
+id = 6001
+item = "HFS5-2525 and HFS5-2550: the printed dimensions of the section"
+value = "25 x 25 and 25 x 50; slot 6 / 12 (mouth / cavity) and the 2 / 4 / 13 chain from the face to the opposite slot floor (lip 2 + 4 + core 13 = 19); 2525: 25 x 25 with one O6.8 bore; 2550: 25 x 50 with two O6.8 bores 12.5 either side of the centre (25 apart), 4-R1 corners"
+source = ["S31"]
+source_text = "S31 p.2688 drawings HFS5-2525 / HFSB5-2525 and HFS5-2550 / HFSB5-2550: 25, 12, 6, 2, 4, 13, 12.5, 25, 50, 4-R1, O6.8, 2-O6.8"
+page = "p.2688 (right-hand drawings)"
+status = "labelled"
+note = "printed dimensions of both drawings. The 13 runs between opposite slot floors on the 2525 (25 - 2 x 6); on the 2550 it runs from a slot floor to the central cavity roof or floor (19 - 6 = 13), so the cavity is +-6.000 (it follows from the printed 13, as the 2040 cavity roof follows from its printed 8), and the two bores are 25 apart (the 12.5 / 25 / 12.5 chain). The page prints no area or moment tolerance"
+
+[[dimension]]
+id = 6002
+item = "HFS5-2525 and HFS5-2550: the slot (mouth, lip, cavity, depth, flank, groove)"
+value = "mouth 6, lip 2, cavity 12, depth 6 (printed); cavity wall end and slot floor half width 2.94, shared with the 2040 to 4080; groove 0.3 deep at 120 degrees (printed); tip rounds R0.3"
+source = ["S31"]
+source_text = "S31 p.2688 drawings HFS5-2525 / HFSB5-2525 and HFS5-2550 / HFSB5-2550 and the Slot Details / Slot Bottom Details of the same page (\"Common to All Series\")"
+page = "p.2688 (Slot Details)"
+status = "measured"
+note = "every slot dimension is the same as on the 2020 to 4080 (ruling E: shared features are defined once). The two drawn-only values, the cavity wall end and the slot floor half width, were re-measured on these drawings at 0.001 mm: 2.939 and 2.940 (the 2525), 2.939 and 2.940 (the 2550), the 45 degree flank closes to 0.001; they equal the shared 2.94 within 0.001 mm (0.45 mm line), so the shared value is used and nothing is moved for one profile. Groove 0.3 / 120 degrees: printed on this page, half width 0.519 and 0.520 drawn (0.3 tan 60 = 0.5196). The slot is not changed by the area ruling below"
+
+[[dimension]]
+id = 6003
+item = "HFS5-2525 and HFS5-2550: the four corner hollows"
+value = "skin 1.3, outer round R1.5, lobe-tip rounds R0.5, wing line x + y = 17.488 (from the hollow centre), arm half width 1.0 with a semicircular end R1.0 whose centre is 8.226 along each axis; one value for both profiles"
+source = ["S31"]
+source_text = "S31 p.2688 drawings HFS5-2525 / HFSB5-2525 and HFS5-2550 / HFSB5-2550: the hollow at each outer corner (not dimensioned)"
+page = "p.2688 (the section drawings)"
+status = "measured"
+note = "measured from the vertex coordinates of the public vector page (pdfvec path walk, form XObjects included), at 0.001 mm, in the frame of the 25 x 25 square (the 2550 hollows sit in the end squares). Eight hollows measured: skin edges at 11.200 (sd 0.001), wing line 17.487 to 17.490, arm half width 0.993 to 1.004, lobe-tip rounds R0.5, outer round R1.5 (centre 9.7, 9.7), the semicircle end R1.000 with its centre 8.107 to 8.333 (scatter of the drawing: the cap tips lie 7.40 to 7.63): the mean 8.226 of both drawings is used. The drawn lines overshoot the arc starts by 0.1 to 0.19 mm (inside the 0.45 mm line), so the model closes the loops exactly. Drawn pocket areas 13.69 to 14.11, model 13.92. Not printed: the part text and not_guaranteed say so; matching the drawing again is not independent evidence"
+
+[[dimension]]
+id = 6004
+item = "HFS5-2525 and HFS5-2550: the lobed O6.8 bore"
+value = "bore O6.8 (printed) with four lobes R1.3 centred 5.185 from the axis on the diagonals, joined by necks 0.875 either side of the diagonal (half angle 14.9 degrees on the bore)"
+source = ["S31"]
+source_text = "S31 p.2688 drawings HFS5-2525 / HFSB5-2525 and HFS5-2550 / HFSB5-2550: the bore with its four small holes (O6.8 printed)"
+page = "p.2688 (the section drawings)"
+status = "measured"
+note = "measured as for row 6003: the bore is one closed loop with the four lobes (areas 62.26 on the 2525 drawing and 61.79 on the 2550 drawing, model 62.10), lobe radii 1.291 to 1.305, centre distances 5.175 to 5.195, neck half widths 0.873 to 0.876; one value for both profiles (the two drawings show them alike). The drawn bore centre lies 0.16 mm off the outline centre (noise): the model is centred. The pink ring (stroke 1.98 pt) is the tapping marker, not geometry. Not printed"
+
+[[dimension]]
+id = 6005
+item = "HFS5-2525: the printed area 320 mm2 against the drawn section (RULING D)"
+value = "drawn 302.86 mm2; declared source conflict (data/conflicts.csv: area, mass, moments)"
+source = ["S31"]
+source_text = "S31 p.2688 drawings HFS5-2525 / HFSB5-2525 and HFS5-2550 / HFSB5-2550 and the table row HFS5 2525: Sectional Area 320, lx 1.71 x 10^4, ly 1.71 x 10^4"
+page = "p.2688 table row 2525"
+status = "published"
+note = "Method (solidcraft ruling D): (1) re-measure the drawn-only dimensions at higher precision: done at 0.001 mm (rows 6002 to 6004); the area stays 302.86. (2) Back-solve ONE drawn-only dimension within its uncertainty u: u = 0.225 mm (half the line, 0.566 pt = 0.450 mm at 1.2566 pt/mm). Moved alone to reach the printed 320 (exact area, Green over lines and arcs): corner-hollow skin +0.484, hollow arm end +1.511, hollow wing line +1.583, lobe centre distance -2.447, slot floor half width -0.635 (the shared 2.94: not moved for one profile, ruling E); the arm half width, the hollow rounds, the lobe radius and neck width and the lip tip round cannot reach it (the area peaks at 316 or less). Every needed change exceeds u (the nearest is +0.484, 2.2 u). (3) So it is a declared conflict, not a back-solve. The argument anyone can redo: reaching 319.5 takes 16.64 mm2 more material, no material lies nearer the centre than the bore wall at 3.40 mm, so Ix + Iy rises by at least 16.64 x 3.40^2 = 192 mm4 while ours (34358) is already 58 above the highest sum the printed 1.71 x 10^4 each allow (34300). The printed mass 0.81 corresponds to about 299 mm2 (297.0 to 301.4 at 2.704 to 2.711 g/cm3), not to 320 (0.867 kg/m): ours is 0.8208 kg/m (0.0058 above the printed rounding 0.815), so the mass row is declared with the area; the moments are 17179 against 17100 (29 above the printed rounding 17050 to 17150, inside the 1 % band), declared with it (moments rule). The 2525 is left out of the density back-solve. Nothing was changed to make a row pass"
+
+[[dimension]]
+id = 6006
+item = "HFS5-2550: the central cavity and the area back-solve (RULING D)"
+value = "roof and floor +-6.000 (printed 13 from the slot floor), roof half width 7.914, 45 degree chamfers, walls +-11.2, shoulder height 5.2 drawn, 5.364 back-solved; no rounds"
+source = ["S31"]
+source_text = "S31 p.2688 drawings HFS5-2525 / HFSB5-2525 and HFS5-2550 / HFSB5-2550: the central cavity of the 2550 (13 printed from the slot floor to its roof)"
+page = "p.2688 (HFS5-2550 drawing)"
+status = "measured"
+note = "cavity measured from the vertex coordinates (12 vertices, no rounds): roof 7.914 half width, 0.8 x 0.8 chamfers to (8.713, 5.2), shoulder y = 5.2 out to the wall at 11.2, area 259.5. With every drawn value the section is 504.74 mm2, +0.35 % of the printed 503 (outside the 0.3 % band, 1.51). Ruling D: only a dimension drawn on this profile alone may be back-solved (the hollows and lobes are shared with the 2525, the slot with every profile). Alone, to reach 503.0: shoulder height +0.164 (5.2 -> 5.364), wall +0.084, roof half width +0.543 (beyond u). u = 0.224 mm (half the line, 0.567 pt = 0.448 mm at 1.2644 pt/mm); the shoulder height shift 0.164 is inside u and gives the best moments (29577 and 127917 against 29700 and 127400). Printed values stay in band: Ix 29577 (-0.41 %), Iy 127917 (+0.41 %), both inside the 1 % band and beyond the printed rounding (29650 to 29750; 127350 to 127450) by 73 and 467, mass 1.3631 at 2.71 (printed 1.36, band 0.005). The mass and area rows pass; no conflict declared"
+
+[[dimension]]
+id = 6007
+item = "HFS5-2525 and HFS5-2550 table values: mass per metre, sectional area, moments of inertia"
+value = "2525: 0.81 kg/m; 320 mm2; lx = ly = 1.71 x 10^4 mm4. 2550: 1.36 kg/m; 503 mm2; lx = 2.97 x 10^4, ly = 12.74 x 10^4 mm4"
+source = ["S31"]
+source_text = "S31 p.2688 table Configurable Length Extrusions rows HFS5 2525, 2550 (and HFSB5 2525, 2550, the same values) and the Fixed Length table (KHFS5, KHFSB5)"
+page = "p.2688 table rows 2525, 2550; repeated for HFSB5 and in the Fixed Length table"
+status = "published"
+note = "published; mass to 2 decimals, area to 3 figures, moments to 3 figures (units 100 each). 2525: declared conflict, row 6005. 2550: area 503.0 (back-solved, row 6006), mass 1.3631, smaller moment 29577 and larger 127917. The type tables list HFS5 and HFSB5 (clear and black anodize, A6N01SS-T5 or 6005A-T5) for these two profiles; KHFS5 and KHFSB5 at 4000 mm only; the 2550 is used in the density back-solve of A6N01SS-T5 or 6005A-T5, the 2525 is left out (declared conflict). The printed lx and ly are compared as the smaller and the larger"
+
+[[dimension]]
+id = 6008
+item = "HFS5-2525 and HFS5-2550: end tapping"
+value = "M8, depth 24; 2525: 1 tapped hole per end; 2550: 2 tapped holes per end"
+source = ["S2"]
+source_text = "S2 p.757 table row \"HFS5/NFS5/CAF5/HFSY5 2525: M8 Depth 24, 1 tapped hole per end; 2550: M8 Depth 24, 2 tapped holes\"; the notes table: 5 series square 25 standard tap depth 24"
+page = "2014 p.2-757 tapping table"
+status = "published"
+note = "from the 2014 catalogue (read as an image); the 2019 alteration pages P.2862 to 2875 are not published as PDFs (HTTP 404), so no 2019 page confirms it. M8 is consistent with the printed O6.8 pilot bore (the tap drill). Heli-coil (M5 depth 10) is not modelled. The modelled hole is the printed pilot bore whose four arcs between the lobes carry the thread; the thread itself is cosmetic. Wrench holes: where they go on a 25 section is not shown, so they are refused as not modelled"
+
 [[note]]
 text = "\"Labelled\" = printed as a number on the drawing. \"Measured\" = read from the vertex coordinates of the"
 
@@ -886,4 +966,4 @@ text = "vector outline of that same drawing (public page, no CAD file), accuracy
 text = "nearest 0.1 mm that is consistent with the labelled dimensions."
 
 [[note]]
-text = "Source count for the MISUMI generator: 82 dimension rows (6 documents counting S4 below)."
+text = "Source count for the MISUMI generator: 90 dimension rows (6 documents counting S4 below)."
