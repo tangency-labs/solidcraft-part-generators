@@ -232,10 +232,10 @@ fn describe_part(ptype, prof, surface, material, length, r, d, tap_thread, tap_d
     let cw = table("sections", prof, "cross_web");
     if cw != () && cw != "" { groove += "; the central cavity (its arm width, the opening of each bore, and rounds) is measured from the drawing, not a printed dimension"; }
     let hol = table("sections", prof, "hollow");
-    if hol == "two" { groove += "; the two cavities (their rounds, the chamfered web ends and the web between a slot flank and the cavity flank, back-solved from the printed sectional area) are drawn, not printed"; }
-    else if hol == "three" { groove += "; the three cavities (their rounds, the keyhole openings of the middle bores, the web between them and the web between a slot flank and the cavity flank, back-solved from the printed sectional area) are drawn, not printed"; }
+    if hol == "two" { groove += "; the two cavities (their rounds and the chamfered web ends) are drawn, not printed"; }
+    else if hol == "three" { groove += "; the three cavities (their rounds, the keyhole openings of the middle bores and the web between them) are drawn, not printed"; }
     let sc = table("sections", prof, "source_conflict");
-    if sc == "1" { groove += "; the catalogue's printed sectional area and mass disagree with its own printed dimensions and moments, so this part follows the dimensions and moments (a declared source conflict, see the generator's PROVENANCE)"; }
+    if sc == "1" { groove += "; the catalogue's printed sectional area disagrees with its own printed dimensions, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)"; }
     desc + `. Generated from the published catalogue dimensions (MISUMI FA catalogue ${page})${groove}. Product page: https://us.misumi-ec.com/vona2/result/?Keyword=${ptype}-${prof}. Not made, endorsed or checked by MISUMI.`
 }
 
