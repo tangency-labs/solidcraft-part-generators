@@ -303,8 +303,13 @@ def check(e, sc, out):
         tens = tot.get("inertia_g_mm2")
         vol, mass = body["volume_mm3"], body.get("mass_g") or m["total"].get("mass_g")
         polar = tens[0][0] * vol / (mass * L) if tens and mass else None
-        R.num("polar moment Ix + Iy vs published (SolidCraft inertia tensor)", sum(pub), polar, 0.01 * sum(pub), tsrc,
-              "I_xx / (rho L) from component.properties; mesh integral, planar faces exact, bores within 0.1 %")
+        pname = "polar moment Ix + Iy vs published (SolidCraft inertia tensor)"
+        if (sp.key, "moments") in pr.CONFLICTS:      # the same declared conflict, seen through SolidCraft's own inertia tensor (mesh integral: it varies a little with the length)
+            R.conflict(pname, sum(pub), polar, sum(pr.MOMENT_UNIT[sp.key]) / 2, tsrc,
+                       pr.CONFLICTS[(sp.key, "moments")] + " (data/conflicts.csv; the same conflict through SolidCraft's inertia tensor, which varies by about 0.5 % with the length)")
+        else:
+            R.num(pname, sum(pub), polar, 0.01 * sum(pub), tsrc,
+                  "I_xx / (rho L) from component.properties; mesh integral, planar faces exact, bores within 0.1 %")
     g = cyl_groups(faces)
     for bx, by, d in pr.all_bores(sp):
         hits = [(o, a) for (o, a) in g.get(round(d / 2, 3), []) if abs(o[1] - bx) < 0.01 and abs(o[2] - by) < 0.01]

@@ -242,8 +242,26 @@ fn describe_part(ptype, size, prof, surface, material, length, r, d, tap_thread,
     desc + `. Generated from the published catalogue dimensions (MISUMI FA catalogue ${page})${groove}. Product page: https://us.misumi-ec.com/vona2/result/?Keyword=${ptype}-${size}. Not made, endorsed or checked by MISUMI.`
 }
 
+// a code of the other design is refused with the host's own no-match text, so that design's verdict is the one shown (the Python checker and the host
+// route a code to the one design that does not refuse it: tables other_pairs / other_only_types)
+fn has_letter(s) {
+    for i in 0..s.len() { let c = ch(s, i); if c >= "A" && c <= "Z" { return true; } }
+    false
+}
+fn foreign(fields) {
+    let typ = fields.part_type.to_upper();
+    let tok = if fields.size == () { "" } else { fields.size.to_string() };
+    if typ in split_bar(param("other_only_types")) { return true; }
+    if `${typ}:${tok}` in split_bar(param("other_pairs")) { return true; }
+    false
+}
+
 // ---- resolve: fields -> the configuration row and the parameter values -----------------------------------------
 fn resolve(fields) {
+    if foreign(fields) {
+        let shown = code_template(fields);
+        refuse("invalid", `\`${shown}\` is not a MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689 ordering code`);
+    }
     let typ = fields.part_type.to_upper();
     let size = fields.size;
     let prof = profile_key(typ, size);

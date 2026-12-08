@@ -35,6 +35,12 @@ def tables(design: str) -> dict:
                ("not_yet5", sorted(ext.NOT_YET[5]))]
     derived += [(f"types_{p}", ext.types_for(p)) for p in sorted(mykeys)]      # the types the catalogue sells in each profile
     derived += [(f"fixed_{t}_{p}", [str(v) for v in ls]) for (t, p), ls in sorted(ext.FIXED.items()) if p in mykeys]   # K lengths (data/fixed.csv)
+    # which design owns a code: the (type, size) pairs and the types only the other design sells. A design refuses a code of the other design with the
+    # host's own "not an ... ordering code" message, so the other design's refusal (or acceptance) is the one that counts.
+    theirs = {k for k, p in ext.P.items() if p.free != other}
+    their_pairs = sorted(f"{t}:{ext.token_of(k)}" for k in theirs for t in ext.types_for(k))
+    their_types = {t for k in theirs for t in ext.types_for(k)}
+    derived += [("other_pairs", their_pairs), ("other_only_types", sorted(their_types - (mytypes - {"HFSR5"} if not other else mytypes)))]
     where = "p.2689 (the other shapes)" if other else "p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688)"
     params += [[n, "|".join(v), "", "S33" if other else "S1", where, "labelled"] for n, v in derived]
     return {"sections.csv": sections, "types.csv": types, "params.csv": params}
