@@ -87,9 +87,13 @@ def face_edges(edges_reply, plane="x", at=0.0, tol=1e-6):
         a, b, m = (st[i], st[j]), (en[i], en[j]), (mid[i], mid[j])
         full = math.dist(a, b) < 1e-9
         straight = not full and abs(math.dist(a, b) - e["length"]) < 1e-9 * max(1.0, e["length"])
-        ed = Edge(a, b) if straight else Edge(a, b, m)
+        name = e.get('name') or e['index']
+        try:
+            ed = Edge(a, b) if straight else Edge(a, b, m)
+        except ZeroDivisionError:                      # collinear start, middle and end: no circle, so not an arc either
+            raise ValueError(f"edge {name}: not a line or a circular arc (length {e['length']} vs straight {math.dist(a, b)})") from None
         if abs(ed.length() - e["length"]) > 1e-7 * max(1.0, e["length"]):
-            raise ValueError(f"edge {e.get('name') or e['index']}: not a line or a circular arc (length {e['length']} vs {ed.length()})")
+            raise ValueError(f"edge {name}: not a line or a circular arc (length {e['length']} vs {ed.length()})")
         out.append(ed)
     if not out: raise ValueError(f"no edges in the plane {plane} = {at}")
     return out
