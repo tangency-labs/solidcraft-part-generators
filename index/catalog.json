@@ -4,7 +4,7 @@
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080",
-   "version": "0.7.0",
+   "version": "0.8.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -66,7 +66,7 @@
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
-   "sources_hash": "sha256:853400806c36957f9e6b841d57bbc9d2c48609f927c8122f1f56f80dcab201f6"
+   "sources_hash": "sha256:83af460100a01152f7805d76a9f4f35057ce11d616453139bea57c0af3e6cc3d"
   }
  ]
 }
