@@ -257,7 +257,7 @@ fn foreign(fields) {
 fn resolve(fields) {
     if foreign(fields) {
         let shown = code_template(fields);
-        refuse("invalid", `\`${shown}\` is not a MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080 ordering code`);
+        refuse("invalid", "`" + shown + "` is not a MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080 ordering code");
     }
     let typ = fields.part_type.to_upper();
     let prof = fields.profile;

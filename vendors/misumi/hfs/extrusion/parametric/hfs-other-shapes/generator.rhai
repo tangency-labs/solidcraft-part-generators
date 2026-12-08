@@ -260,7 +260,7 @@ fn foreign(fields) {
 fn resolve(fields) {
     if foreign(fields) {
         let shown = code_template(fields);
-        refuse("invalid", `\`${shown}\` is not a MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689 ordering code`);
+        refuse("invalid", "`" + shown + "` is not a MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689 ordering code");
     }
     let typ = fields.part_type.to_upper();
     let size = fields.size;
