@@ -22,19 +22,19 @@ pattern = '[K:fixed]{part_type}-{profile}[-{length: decimal 0..999999}][-{alts}]
 source = "MISUMI FA catalogue S1 (sources.toml), p.529"
 page = "p.529"
 status = "verified"
-note = "two section values and the slot-floor groove are read from the drawing, not printed: see the generator README, not guaranteed"
+note = "the slot floor half width (one value with the cavity wall end) is back-solved from the printed area within the drawing's uncertainty; the slot-floor groove is the 2019 US page 2686's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
 
 [rows."2040"]
 source = "MISUMI FA catalogue S1 (sources.toml), p.530"
 page = "p.530"
 status = "verified"
-note = "the slot-floor grooves and the central cavity are read from the drawing, not printed: see the generator README, not guaranteed"
+note = "the central cavity is read from the drawing, not printed; the slot-floor groove is the 2019 US page 2686's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
 
 [rows."4040"]
 source = "MISUMI FA catalogue S1 (sources.toml), p.530"
 page = "p.530"
 status = "verified"
-note = "the slot-floor grooves and the central cavity (arm width, the opening of each bore, rounds) are read from the drawing, not printed: see the generator README, not guaranteed"
+note = "the central cavity (arm width, the opening of each bore, rounds) is read from the drawing, not printed; the slot-floor groove is the 2019 US page 2686's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
 
 [rows."2060"]
 source = "MISUMI FA catalogue S31 (sources.toml), 2019 (US) p.2688"

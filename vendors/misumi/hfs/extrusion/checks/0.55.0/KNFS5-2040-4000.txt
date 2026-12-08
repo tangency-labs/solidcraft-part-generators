@@ -17,19 +17,19 @@ PASS      slot depth (outer face to floor)                            spec      
 PASS      slot depth, L slot 1 (outer face to floor)                  spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
 PASS      slot depth, L slot 2 (outer face to floor)                  spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
 PASS      slot depth, B slot 1 (outer face to floor)                  spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
-PASS      slot-floor centre groove: 45 degree planes in the top slot  spec         2  got          2           [S1 p.530 drawing] measured from the drawing, not printed
-PASS      slot-floor centre groove depth                              spec       0.3  got     0.3000  +-0.005  [S1 p.530 drawing] measured from the drawing, not printed
-PASS      slot-floor centre groove width                              spec       0.6  got     0.6000  +-0.005  [S1 p.530 drawing] measured from the drawing, not printed
-PASS      cross-section area vs drawing                               spec     323.9  got   323.8721  +-0.323872 [S1 p.530 drawing] area from the dimensions
-PASS      cross-section area vs published 324                         spec       324  got   323.8721  +-0.972  [S22 p.530] published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)
-PASS      mass per metre vs published 0.88 kg/m (consistency)         spec      0.88  got     0.8809  +-0.005  [S22 p.530] area x 2.72 g/cm3 for A6063SS-T5, back-solved from this material's printed mass and printed area (2040: 2.700 to 2.732); left out: 4040 (declared area conflict) (data/materials.csv): a check of our area against the printed area, not independent of it; band is half a unit of the printed digit
-PASS      moment of inertia (smaller) of the profile vs published     spec 1.358e+04  got 13564.9646  +-135.8  [S22 p.530] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
-PASS      moment of inertia (larger) of the profile vs published      spec  5.13e+04  got 51231.0896  +-513    [S22 p.530] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
+PASS      slot-floor centre groove: two flank planes in the top slot  spec         2  got          2           [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor centre groove depth                              spec       0.3  got     0.3000  +-0.005  [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor centre groove width                              spec     1.039  got     1.0392  +-0.005  [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      cross-section area vs drawing                               spec     323.5  got   323.4768  +-0.323477 [S1 p.530 drawing] area from the dimensions
+PASS      cross-section area vs published 324                         spec       324  got   323.4768  +-0.972  [S22 p.530] published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)
+PASS      mass per metre vs published 0.88 kg/m (consistency)         spec      0.88  got     0.8799  +-0.005  [S22 p.530] area x 2.72 g/cm3 for A6063SS-T5, back-solved from this material's printed mass and printed area (2040: 2.700 to 2.732); left out: 4040 (declared area conflict) (data/materials.csv): a check of our area against the printed area, not independent of it; band is half a unit of the printed digit
+PASS      moment of inertia (smaller) of the profile vs published     spec 1.358e+04  got 13560.9435  +-135.8  [S22 p.530] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
+PASS      moment of inertia (larger) of the profile vs published      spec  5.13e+04  got 51179.2533  +-513    [S22 p.530] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
 PASS      bore O4.2 at (0, 10)                                        spec       yes  got        yes           [S1 p.530]
 PASS      bore O4.2 at (0, -10)                                       spec       yes  got        yes           [S1 p.530]
 PASS      bores O4.2 (count)                                          spec         2  got          2           [S1 p.530]
 PASS      outer corners R1 (count)                                    spec         4  got          4           [S1 p.530] '4-R1'
 PASS      lip-tip rounds R0.3 (count)                                 spec      >=20  got         20           [S1 p.530 drawing] measured; R0.3 printed on S5 p.756
-PASS      volume = area x L                                           spec 1.295e+06  got 1295488.3477  +-8      [derived]
+PASS      volume = area x L                                           spec 1.294e+06  got 1293907.1179  +-8      [derived]
 PASS      part number metadata                                        spec KNFS5-2040-4000  got KNFS5-2040-4000           [-]
 33/33 passed

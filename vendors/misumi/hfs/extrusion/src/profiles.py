@@ -105,7 +105,7 @@ class Profile:
     wrench_modelled: bool = True  # wrench access holes modelled for this profile (S3 p.759)
     cross: Cross | None = None    # the central cavity of the four-bore profile (4040); its bores are part of that loop, not separate circles
     void_at: tuple = (0.0,)       # centres (y) of the closed central cavities: one on the 2040, two on the 2060, three on the 2080 (data/profiles.csv void_at)
-    groove_angle: float = 0.0     # included angle of the slot-floor groove when the source prints it (120 degrees on S31 p.2688), else 0 (measured)
+    groove_angle: float = 0.0     # included angle of the slot-floor groove, printed in the Slot Bottom Details (120 degrees; GROOVE_SRC), 0 = a groove measured from the drawing
     void_hw_printed: bool = False  # the cavity's wall distance is printed (the 2 on S31 p.2688), not measured
     edition: str = ""             # how the part text names the catalogue edition of this row's source ("" = the 2014 pages)
     hollow: "Hollow | None" = None   # the cavities of the 4060 / 4080 (closed loops of lines and arcs), None on the other profiles
@@ -122,6 +122,12 @@ def _bores(txt):
 # product table (mass, area, moments) a profile's published figures come from (S22 for the 2014 pages' tables; the 2019 page holds its own)
 EDITION = {"S31": "2019 (US) "}
 TABLE_SRC = {"S1": "S22"}
+# where the slot-floor groove (depth and included angle) is printed, by the profile's own source: the 2014 pages print no angle, the 2019 US
+# page 2686 does for all series (Slot Bottom Details, "Common to All Series"); (source id + page, how the part text names it, "" when it is the profile's own page)
+# drawn-only dimension back-solved from the printed area (RULING D): profile -> (what, uncertainty u in mm: half the drawn line width of its 2014 drawing,
+# the drawing's reading of it, sources.toml rows)
+BACKSOLVED = {"2020": ("slot floor half width (d0 follows: the flank closes at 45 degrees)", 0.15, 2.939, "11, 12")}
+GROOVE_SRC = {"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", "")}
 P = {}
 for _r in read_csv(DATA / "profiles.csv"):
     _sd = SlotDim(mouth=num(_r["mouth"]), lip=num(_r["lip"]), cavity=num(_r["cavity"]), d0=num(_r["d0"]),

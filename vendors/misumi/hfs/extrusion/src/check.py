@@ -178,16 +178,16 @@ def check(e, sc, out):
             R.num("slot depth (outer face to floor)" if (side, k) == ("T", 0) else f"slot depth, {side} slot {k + 1} (outer face to floor)", s.depth,
                   _slot_depth(sp, side, off, faces), 0.005, f"{src} depth '{s.depth:g}'")
     if s.groove_d:
-        # centre V-groove of the top slot's floor: two 45 degree planes (a wrench hole may cut each into pieces). Any piece's centroid
+        # centre V-groove of the top slot's floor: two flank planes (a wrench hole may cut each into pieces). Any piece's centroid
         # lies on its plane, so the planes are known exactly; their intersection is the groove bottom, their crossings of the floor
         # plane its edges.
-        sl = math.atan2(s.groove_d, s.groove_w / 2)           # the flank's slope against the floor (45 degrees for the 0.3 x 0.6 groove, 30 for the printed 120)
+        sl = math.atan2(s.groove_d, s.groove_w / 2)           # the flank's slope against the floor (30 degrees for the printed 120)
         gv = [f for f in faces if f.get("plane_normal") and abs(abs(f["plane_normal"][1]) - math.sin(sl)) < 1e-6
               and abs(f["centroid"][1] - fp[0]) < s.groove_w / 2 and fp[1] - s.groove_d < f["centroid"][2] < fp[1]]
         planes = {}
         for f in gv:
             n = f["plane_normal"]; planes.setdefault((round(n[1], 6), round(n[2], 6)), (n[1], n[2], n[1] * f["centroid"][1] + n[2] * f["centroid"][2]))
-        gsrc, gnote = ((f"{src} Slot Bottom Details '{s.groove_d:g}', '{sp.groove_angle:g} deg'", "printed depth and angle; the width follows") if sp.groove_angle
+        gsrc, gnote = ((f"{pr.GROOVE_SRC[sp.page.split(' ', 1)[0]][0]} Slot Bottom Details '{s.groove_d:g}', '{sp.groove_angle:g} deg'", "printed depth and angle; the width follows") if sp.groove_angle
                        else (f"{src} drawing", "measured from the drawing, not printed"))
         R.eq("slot-floor centre groove: two flank planes in the top slot" if sp.groove_angle else "slot-floor centre groove: 45 degree planes in the top slot",
              2, len(planes), gsrc, gnote)
