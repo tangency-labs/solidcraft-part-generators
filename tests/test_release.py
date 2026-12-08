@@ -1,0 +1,173 @@
+"""Offline release packaging in a temporary repository; no SolidCraft or GitHub."""
+import hashlib, json, tempfile, unittest, zipfile
+from pathlib import Path
+import toolrepo
+from toolrepo import run_tool, write
+from test_gen import fixture, generator
+
+
+class Release(unittest.TestCase):
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.root = Path(t.name)
+        fixture(self.root, "release")
+        self.d = generator(self.root)
+        write(self.root, "library.toml", '''version = "2.3.4"
+library = "parts"
+publisher = "example"
+folder = "Catalogue"
+name = "Example parts"
+description = "Catalogue parts for testing."
+license = "MIT"
+homepage = "https://example.org/parts"
+repo = "example/parts"
+manifest_version = 1
+tags = ["parts"]
+''')
+        write(self.root, "LICENSE", "Test licence\n")
+        # Fail closed if a future tool revision adds any publication command.
+        for name in ("git", "gh"):
+            p = write(self.root, f"bin/{name}", "#!/bin/sh\necho 'unexpected publication command' >&2\nexit 99\n")
+            p.chmod(0o755)
+
+    def run_(self, *args, **extra):
+        import os
+        return run_tool(self.root, "release", *args, SOURCE_DATE_EPOCH="946684800",
+                        PATH=str(self.root / "bin") + os.pathsep + os.environ["PATH"], **extra)
+
+    def manifest(self):
+        return json.loads((self.root / "dist/example/parts.json").read_text())
+
+    def test_archive_manifest_notes_checksum_and_cleanup(self):
+        r = self.run_("--tag", "v2.3.4", "--commit", "a" * 40)
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertIn("PACK  AB-1   1/1 passed\n", r.stdout)
+        self.assertIn("2 part files,", r.stdout)
+        zpath = self.root / "dist/parts-2.3.4.zip"
+        digest = hashlib.sha256(zpath.read_bytes()).hexdigest()
+        self.assertEqual((self.root / "dist/parts-2.3.4.zip.sha256").read_text(), digest + "  parts-2.3.4.zip\n")
+        m = self.manifest()
+        self.assertEqual(m, {
+            "$schema": "../../schema/library.schema.json", "manifest_version": 1,
+            "id": "example.parts", "name": "Example parts", "publisher": "example", "repo": "example/parts",
+            "release": {"tag": "v2.3.4", "asset": "parts-2.3.4.zip", "sha256": digest,
+                        "size": zpath.stat().st_size, "commit": "a" * 40},
+            "format": "folder", "format_version": 1, "min_solidcraft": "0.57.0", "license": "MIT",
+            "description": "Catalogue parts for testing.", "tags": ["parts"],
+            "homepage": "https://example.org/parts", "tier": "unverified"})
+        with zipfile.ZipFile(zpath) as z:
+            self.assertEqual(set(z.namelist()), {"Catalogue/", "Catalogue/V/", "Catalogue/V/S g/",
+                "Catalogue/LICENSE", "Catalogue/README.md", "Catalogue/V/S g/README.md",
+                "Catalogue/V/S g/AB-1.sc", "Catalogue/V/S g/AB-1.step"})
+            self.assertEqual(z.read("Catalogue/LICENSE"), b"Test licence\n")
+            self.assertEqual(z.read("Catalogue/V/S g/README.md"), b"Catalogue citation fixture.\n")
+            self.assertEqual(z.read("Catalogue/V/S g/AB-1.sc"), b"native fixture")
+            notes = z.read("Catalogue/README.md").decode()
+            for text in ("# Example parts\n", "Version 2.3.4, built with SolidCraft 0.57.0.",
+                         "| V/S g | `v.s.g` 1.2.3 | Checked | 1 |", "Licence: MIT (LICENSE)."):
+                self.assertIn(text, notes)
+            for info in z.infolist():
+                self.assertEqual(info.date_time, (2000, 1, 1, 0, 0, 0))
+                self.assertEqual(info.external_attr >> 16, 0o40755 if info.is_dir() else 0o100644)
+        self.assertFalse((self.root / "dist/.work").exists())
+        self.assertFalse((self.root / "dist/parts-2.3.4").exists())
+        before = zpath.read_bytes()
+        self.assertEqual(self.run_().returncode, 0)
+        self.assertEqual(zpath.read_bytes(), before)
+        self.assertNotIn("commit", self.manifest()["release"])
+
+    def test_keep_custom_out_vendor_preview_and_options(self):
+        write(self.root, "vendors/v/vendor.toml", 'name = "Example Vendor"\n')
+        write(self.root, f"{self.d}/preview.png", "preview fixture")
+        write(self.root, f"{self.d}/codes.txt", "AB-1 zebra alpha\n!AB-0\n")
+        write(self.root, f"{self.d}/checks/0.57.0/AB-1-alpha-zebra.txt", "1/1 passed\n")
+        r = self.run_("--keep", "--out", "packed parts")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        top = self.root / "packed parts/parts-2.3.4/Catalogue/Example Vendor/S g"
+        self.assertEqual((top / "AB-1 (alpha) (zebra).step").read_text(), "step fixture")
+        self.assertEqual((top / "preview.png").read_text(), "preview fixture")
+
+    def test_mismatched_tag_refused_before_creating_output(self):
+        for tag in ("2.3.4", "v2.3.5", ""):
+            with self.subTest(tag=tag):
+                r = self.run_("--tag", tag)
+                # An empty tag is treated as omitted.
+                if not tag:
+                    self.assertEqual(r.returncode, 0)
+                    continue
+                self.assertEqual(r.returncode, 1)
+                self.assertEqual(r.stderr, f"tag {tag!r} does not match library.toml version '2.3.4' (expected v2.3.4)\n")
+                self.assertFalse((self.root / "dist").exists())
+
+    def test_unchecked_generator_skipped_and_empty_release_refused(self):
+        (self.root / self.d / "checks/0.57.0/AB-1.txt").unlink()
+        r = self.run_()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("SKIP  v.s.g: spec check not passing / missing on 0.57.0 for: AB-1", r.stdout)
+        self.assertEqual(r.stderr, "no generator is at the Checked level: nothing to release\n")
+        self.assertFalse((self.root / "dist/parts-2.3.4.zip").exists())
+
+    def test_build_and_spec_failures_refuse_release(self):
+        for extra, message in [({"INSERT_ERROR": "value"}, "unsupported length"),
+                               ({"INSERT_ERROR": "model"}, "recipe failed"),
+                               ({"CHECK_FAIL": "1"}, "spec check fails on the built design (0/1 passed)")]:
+            with self.subTest(extra=extra):
+                r = self.run_(**extra)
+                self.assertEqual(r.returncode, 1)
+                self.assertIn("REFUSED  v.s.g AB-1: " + message, r.stdout)
+                self.assertEqual(r.stderr, "1 code(s) failed: no release written\n")
+                self.assertFalse((self.root / "dist/parts-2.3.4.zip").exists())
+
+    def test_schema_refuses_invalid_commit(self):
+        r = self.run_("--commit", "short")
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("manifest does not match the parts index schema:", r.stderr)
+        self.assertIn("commit", r.stderr)
+        self.assertFalse((self.root / "dist/example/parts.json").exists())
+
+    def test_empty_repository(self):
+        import shutil
+        shutil.rmtree(self.root / "vendors")
+        r = self.run_()
+        self.assertEqual((r.returncode, r.stdout, r.stderr),
+                         (1, "", "no generator is at the Checked level: nothing to release\n"))
+
+    def test_unchecked_generator_does_not_block_checked_one(self):
+        d = generator(self.root, "unchecked")
+        (self.root / d / "checks/0.57.0/AB-1.txt").unlink()
+        r = self.run_()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("SKIP  v.s.unchecked:", r.stdout)
+        with zipfile.ZipFile(self.root / "dist/parts-2.3.4.zip") as z:
+            self.assertFalse(any("unchecked" in n for n in z.namelist()))
+
+    def test_epoch_clamped_and_git_time_fallback(self):
+        import os
+        for epoch, git_output, expected in [("1", "", (1980, 1, 1, 0, 0, 0)),
+                                             ("", "946684800", (2000, 1, 1, 0, 0, 0)),
+                                             ("", "", (1980, 1, 1, 0, 0, 0))]:
+            with self.subTest(epoch=epoch, git_output=git_output):
+                write(self.root, "bin/git", "#!/bin/sh\necho '" + git_output + "'\n")
+                r = run_tool(self.root, "release", SOURCE_DATE_EPOCH=epoch,
+                             PATH=str(self.root / "bin") + os.pathsep + os.environ["PATH"])
+                self.assertEqual(r.returncode, 0, r.stderr)
+                with zipfile.ZipFile(self.root / "dist/parts-2.3.4.zip") as z:
+                    self.assertTrue(all(i.date_time == expected for i in z.infolist()))
+
+    def test_parse_refusal_is_reported(self):
+        write(self.root, f"{self.d}/src/reader.py",
+              'def parse(code, **opts): raise SystemExit("catalogue size unavailable")\n')
+        r = self.run_()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("REFUSED  v.s.g AB-1: catalogue size unavailable", r.stdout)
+        self.assertEqual(r.stderr, "1 code(s) failed: no release written\n")
+
+    def test_no_dry_run_option(self):
+        r = self.run_("--dry-run")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("unrecognized arguments: --dry-run", r.stderr)
+
+
+if __name__ == "__main__":
+    unittest.main()

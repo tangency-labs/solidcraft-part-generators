@@ -1,35 +1,36 @@
 == HFSB5-2040-3000
-PASS      one closed body                                             spec         1  got          1           [S1 p.530]
-PASS      overall width (Y)                                           spec        20  got    20.0000  +-0.005  [S1 p.530 '20']
-PASS      overall height (Z)                                          spec        40  got    40.0000  +-0.005  [S1 p.530 '40']
-PASS      length (X)                                                  spec      3000  got  3000.0000  +-0.005  [S1 p.530 L range] spec tol +-0.5
-PASS      slot mouth width                                            spec         6  got     6.0000  +-0.005  [S1 p.530 '6']
-PASS      slot cavity width                                           spec        12  got    12.0000  +-0.005  [S1 p.530 '12']
-PASS      lip thickness                                               spec         2  got     2.0000  +-0.005  [S1 p.530 '2']
-PASS      distance between opposite slot floors (T to B)              spec        28  got    28.0000  +-0.005  [S1 p.530 derived: height less two slot depths]
-PASS      core (slot floor to central cavity)                         spec         8  got     8.0000  +-0.005  [S1 p.530 core '8']
-PASS      central cavity width (wall to wall)                         spec        16  got    16.0000  +-0.005  [S1 p.530 drawing, measured from the drawing, not printed]
-PASS      central cavity height (roof to floor)                       spec        12  got    12.0000  +-0.005  [S1 p.530 drawing, measured from the drawing, not printed; roof = bore centre less half the core]
-PASS      central cavity wall length (shoulder to shoulder)           spec         4  got     4.0000  +-0.005  [S1 p.530 drawing, measured from the drawing, not printed]
-PASS      slot depth, R slot 1 (outer face to floor)                  spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
-PASS      slot depth, R slot 2 (outer face to floor)                  spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
-PASS      slot depth (outer face to floor)                            spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
-PASS      slot depth, L slot 1 (outer face to floor)                  spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
-PASS      slot depth, L slot 2 (outer face to floor)                  spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
-PASS      slot depth, B slot 1 (outer face to floor)                  spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
-PASS      slot-floor centre groove: two flank planes in the top slot  spec         2  got          2           [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
-PASS      slot-floor centre groove depth                              spec       0.3  got     0.3000  +-0.005  [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
-PASS      slot-floor centre groove width                              spec     1.039  got     1.0392  +-0.005  [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
-PASS      cross-section area vs drawing                               spec     323.5  got   323.4768  +-0.323477 [S1 p.530 drawing] area from the dimensions
-PASS      cross-section area vs published 324                         spec       324  got   323.4768  +-0.972  [S22 p.530] published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)
-PASS      mass per metre vs published 0.88 kg/m (consistency)         spec      0.88  got     0.8799  +-0.005  [S22 p.530] area x 2.72 g/cm3 for A6N01SS-T5, back-solved from this material's printed mass and printed area (2020, 2040: 2.700 to 2.732); left out: 4040 (declared area conflict) (data/materials.csv): a check of our area against the printed area, not independent of it; band is half a unit of the printed digit
-PASS      moment of inertia (smaller) of the profile vs published     spec 1.358e+04  got 13560.9435  +-135.8  [S22 p.530] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
-PASS      moment of inertia (larger) of the profile vs published      spec  5.13e+04  got 51179.2533  +-513    [S22 p.530] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
-PASS      bore O4.2 at (0, 10)                                        spec       yes  got        yes           [S1 p.530]
-PASS      bore O4.2 at (0, -10)                                       spec       yes  got        yes           [S1 p.530]
-PASS      bores O4.2 (count)                                          spec         2  got          2           [S1 p.530]
-PASS      outer corners R1 (count)                                    spec         4  got          4           [S1 p.530] '4-R1'
-PASS      lip-tip rounds R0.3 (count)                                 spec      >=20  got         20           [S1 p.530 drawing] measured; R0.3 printed on S5 p.756
-PASS      volume = area x L                                           spec 9.704e+05  got 970430.3384  +-6      [derived]
-PASS      part number metadata                                        spec HFSB5-2040-3000  got HFSB5-2040-3000           [-]
-33/33 passed
+PASS      one closed body                                                                                    spec         1  got          1           [S1 p.530]
+PASS      overall width (Y)                                                                                  spec        20  got    20.0000  +-0.005  [S1 p.530 '20']
+PASS      overall height (Z)                                                                                 spec        40  got    40.0000  +-0.005  [S1 p.530 '40']
+PASS      length (X)                                                                                         spec      3000  got  3000.0000  +-0.005  [S1 p.530 L range] spec tol +-0.5
+PASS      slot mouth width                                                                                   spec         6  got     6.0000  +-0.005  [S1 p.530 '6']
+PASS      slot cavity width                                                                                  spec        12  got    12.0000  +-0.005  [S1 p.530 '12']
+PASS      lip thickness                                                                                      spec         2  got     2.0000  +-0.005  [S1 p.530 '2']
+PASS      distance between opposite slot floors (T to B)                                                     spec        28  got    28.0000  +-0.005  [S1 p.530 derived: height less two slot depths]
+PASS      core (slot floor to central cavity)                                                                spec         8  got     8.0000  +-0.005  [S1 p.530 core '8']
+PASS      central cavity width (wall to wall)                                                                spec        16  got    16.0000  +-0.005  [S1 p.530 drawing, measured from the drawing, not printed]
+PASS      central cavity height (roof to floor)                                                              spec        12  got    12.0000  +-0.005  [S1 p.530 drawing, measured from the drawing, not printed; roof = bore centre less half the core]
+PASS      central cavity wall length (shoulder to shoulder)                                                  spec         4  got     4.0000  +-0.005  [S1 p.530 drawing, measured from the drawing, not printed]
+PASS      slot depth, R slot 1 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
+PASS      slot depth, R slot 2 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
+PASS      slot depth (outer face to floor)                                                                   spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
+PASS      slot depth, L slot 1 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
+PASS      slot depth, L slot 2 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
+PASS      slot depth, B slot 1 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S1 p.530 depth '6']
+PASS      slot-floor centre groove: two flank planes in the top slot                                         spec         2  got          2           [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor centre groove depth                                                                     spec       0.3  got     0.3000  +-0.005  [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor centre groove width                                                                     spec     1.039  got     1.0392  +-0.005  [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      cross-section area vs drawing                                                                      spec     323.5  got   323.4768  +-0.323477 [S1 p.530 drawing] area from the dimensions
+PASS      cross-section area vs published 324                                                                spec       324  got   323.4768  +-0.972  [S22 p.530] published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)
+PASS      mass per metre vs published 0.88 kg/m (consistency)                                                spec      0.88  got     0.8799  +-0.005  [S22 p.530] area x 2.72 g/cm3 for A6N01SS-T5, back-solved from this material's printed mass and printed area (2040: 2.700 to 2.732); left out: 2020, 4040 (declared area conflict) (data/materials.csv): a check of our area against the printed area, not independent of it; band is half a unit of the printed digit
+PASS      moment of inertia (smaller) of the profile vs published                                            spec 1.358e+04  got 13560.9435  +-135.8  [S22 p.530] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
+PASS      moment of inertia (larger) of the profile vs published                                             spec  5.13e+04  got 51179.2533  +-513    [S22 p.530] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
+PASS      series-common values: no two profiles of the series carry different values for a shared dimension  spec       yes  got        yes           [data/series-common.csv] RULING (E): 163 values, each defined once and read by every profile that has it
+PASS      bore O4.2 at (0, 10)                                                                               spec       yes  got        yes           [S1 p.530]
+PASS      bore O4.2 at (0, -10)                                                                              spec       yes  got        yes           [S1 p.530]
+PASS      bores O4.2 (count)                                                                                 spec         2  got          2           [S1 p.530]
+PASS      outer corners R1 (count)                                                                           spec         4  got          4           [S1 p.530] '4-R1'
+PASS      lip-tip rounds R0.3 (count)                                                                        spec      >=20  got         20           [S1 p.530 drawing] measured; R0.3 printed on S5 p.756
+PASS      volume = area x L                                                                                  spec 9.704e+05  got 970430.3384  +-6      [derived]
+PASS      part number metadata                                                                               spec HFSB5-2040-3000  got HFSB5-2040-3000           [-]
+34/34 passed

@@ -102,6 +102,32 @@ degrees, a difference of about a line width), printed beats drawn: use the print
 proof notes, and say so in the report. It is not a stop. A printed total that misses by less than the checker's band but more than
 its own rounding (a moment 1 % out) is no conflict either: write the numbers and the argument in `sources.toml` and the proof notes.
 
+**Ruling (E): a value that several profiles of a series share is defined once, and a back-solve may never move it for one profile alone**
+(solidcraft for the owner, 2026-12-08, on top of ruling (D)). Ruling (D) lets you back-solve ONE drawn-only dimension of a profile; if that
+dimension is also on the profile's siblings, you have just given one profile its own copy of a number the series prints or draws
+identically. So:
+1. **Define a shared value once**: what the catalogue marks "common to all series" and anything drawn identically across the profiles of
+   a series goes in ONE series table (here `data/series-common.csv`: value, source and page, the profiles it applies to, the profile
+   fields it fills), and every profile reads it. The profile table holds only what is the profile's own, and the loader refuses a profile
+   row that still carries a value for a shared column. Audit the profile table for columns whose values repeat across profiles before and
+   after every back-solve.
+2. **A back-solve may never move a shared value for one profile alone.** Do one of: (a) fit it jointly for every profile that shares it,
+   within u; (b) back-solve a drawn dimension that is genuinely the profile's own; (c) declare a CONFLICT for that profile.
+3. **Two profiles needing a shared value to move in opposite directions is evidence the error is not in that value.** Say so in the
+   proof, and use (b) or (c). Sweep each shared drawn-only dimension on every profile that has it (how far, which way, to the printed
+   value and to the nearer edge of the band) and put the table in the notes; also run a systematic-cause test (apply each candidate
+   cause, a groove angle, the tip rounds, the corners, to all profiles at once: if the gaps have both signs, no single cause explains
+   them).
+4. **The checker fails if two profiles of a series carry different values for a dimension listed as shared** (compare the loaded
+   profiles field by field against the series table), and a unit test builds one such profile and expects the failure.
+Worked example (HFS5 extrusions, generator 0.8.0): the web between a slot flank and the cavity flank is printed 1.5 on the 4040 and drawn
+1.500 on the 4060 and 4080, but ruling (D) had back-solved it to 1.576 on the 4060 and 1.453 on the 4080 (each inside u = 0.209 mm). At the
+shared 1.5 the 4060 is -0.77 % in area and the 4080 +0.38 %: opposite directions, so the web was not the error. Likewise the 2020's slot
+floor had been back-solved to 2.90 against 2.94 on the six other profiles; the floor keeps the 2020's area in band only at 2.920 or less
+and the 2060 and 2080's only at 2.932 or more, so no joint value exists. The back-solves were removed, the three areas (2020, 4060, 4080)
+became declared conflicts (moments per row: `moment_smaller`, `moment_larger`, `moments` in `data/conflicts.csv`), and the argument for
+each says what the declaration rests on (for the 2020, whose moments agree, not the centroid-distance bound that carries the 4040).
+
 **Changing a number later (a data/ edit) touches more than data/.** The recipe's `config.row` values and its parameter defaults are
 typed in, not read from `data/profiles.csv`, and an old profile's sketch may carry literals (the 2020's groove was +-0.3 / 0.3
 while the newer sketches used `groove_w` / `groove_d`): `tools/tables` does not reach them, and a job built on the old section fails

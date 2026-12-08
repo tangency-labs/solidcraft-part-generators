@@ -3,11 +3,12 @@
 from __future__ import annotations
 from runtime.table import read_csv
 from . import ext
-from .profiles import DATA, CONFLICTS, EDITION, GROOVE_SRC
+from .profiles import DATA, CONFLICTS, EDITION, GROOVE_SRC, ROWS
+from .common import SECTION_COLS
 
 def tables(design: str) -> dict:
-    prof = read_csv(DATA / "profiles.csv")
-    cols = [c for c in prof[0] if c not in ("key", "cite", "note")]
+    prof = ROWS                      # profiles.csv merged with series-common.csv: every shared value, once, in each profile's row (RULING E)
+    cols = [c for c in SECTION_COLS if c != "key"]
     # source_conflict: 1 when data/conflicts.csv declares the profile's printed area in conflict (the part text says so)
     # groove_page: how the part text names the page that prints the groove when it is not the profile's own ("" = its own page)
     sections = [["key"] + cols + ["source_conflict", "groove_page", "source", "page", "status"]] + [
