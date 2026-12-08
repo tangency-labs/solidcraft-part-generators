@@ -192,6 +192,21 @@ fn check_fit(r, wh, d, length) {
         }
     }
 }
+// the slot-floor groove sentence of the part text: printed depth and angle (from the page that prints them), or a measured groove
+fn groove_sentence(prof) {
+    let gd = table("sections", prof, "groove_d");
+    let ga = table("sections", prof, "groove_angle");
+    if ga != () && ga != "" {
+        let gp = table("sections", prof, "groove_page");
+        let whose = "the page's ";
+        if gp != () && gp != "" { whose = `the ${gp} `; }
+        let gg = g(num(gd)); let gaa = g(num(ga));
+        return `; the slot-floor centre groove follows the printed depth ${gg} and ${gaa} degree angle of ${whose}Slot Bottom Details (this page's section drawing shows it smaller)`;
+    }
+    if gd != () && gd != "" && num(gd) > 0.0 { return "; the slot-floor centre groove is measured from the drawing, not a printed dimension"; }
+    ""
+}
+
 fn describe_part(ptype, prof, surface, material, length, r, d, tap_thread, tap_depth) {
     let sl = surface.to_lower(); let gl = g(length);
     let desc = `MISUMI aluminium extrusion ${ptype}-${prof} ${sl}, ${material}, L=${gl} mm`;
@@ -207,11 +222,7 @@ fn describe_part(ptype, prof, surface, material, length, r, d, tap_thread, tap_d
         }
     }
     let page = table("sections", prof, "page");
-    let gd = table("sections", prof, "groove_d");
-    let ga = table("sections", prof, "groove_angle");
-    let groove = "";
-    if ga != () && ga != "" { let gg = g(num(gd)); let gaa = g(num(ga)); groove = `; the slot-floor centre groove follows the page's printed depth ${gg} and ${gaa} degree angle (its section drawing shows it smaller)`; }
-    else if gd != () && gd != "" && num(gd) > 0.0 { groove = "; the slot-floor centre groove is measured from the drawing, not a printed dimension"; }
+    let groove = groove_sentence(prof);
     let vh = table("sections", prof, "void_hw");
     let vp = table("sections", prof, "void_hw_printed");
     if vh != () && vh != "" {

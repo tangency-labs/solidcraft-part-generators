@@ -56,7 +56,7 @@ are measured from the drawing. `tables/` is written from `data/` by `tools/table
    (`wh_h`, `wh_j`, `wh_k`, `wh_d`) and the hole positions derived from them.
 2. **Profile2020.** One sketch on the YZ plane: the outline with four slots, every point an expression of the section
    parameters, `sketch.fillet` for the outer corners and the lip tips, and the centre bore. Each slot floor carries the
-   centre V-groove read from the drawing (0.3 deep, 0.6 wide).
+   centre V-groove of the printed 0.3 deep and 120 degrees (1.04 wide at the floor).
 3. **Extrusion2020.** `solid.extrude` along +X by `length`.
 4. **Taps.** A cosmetic M5 thread, depth 15, on the O4.2 pilot bore at each end (`TapL2020_1`, `TapR2020_1`).
 5. **Wrench holes.** Twelve cylinder cuts, `Wrench<L|R><1-3><H|V>`, at the derived positions, diameter `wh_d`.
@@ -81,8 +81,8 @@ are measured from the drawing. `tables/` is written from `data/` by `tools/table
    bores: sketches built from `h3 = 2 * pitch + core + 2 * depth` and `h4 = 3 * pitch + core + 2 * depth` (60 and 80, the printed
    heights), slots on each long face level with the bores (3 and 4), one slot on each short face, and one closed central cavity
    between each pair of neighbouring bore cores (two and three), each the 2040's cavity shifted along the section. Taps
-   `Tap<L|R>2060_<1-3>` and `Tap<L|R>2080_<1-4>`, one per bore and end. The two rows set `groove_w` to 1.0392 (the printed 0.3 deep
-   at 120 degrees) where the older rows keep the 0.6 measured from the 2014 drawings.
+   `Tap<L|R>2060_<1-3>` and `Tap<L|R>2080_<1-4>`, one per bore and end. Every row sets `groove_w` to 1.0392 (the printed 0.3 deep
+   at 120 degrees, 2019 US p.2686 for the three older rows).
 
 3e. **Profile4060 / Extrusion4060 and Profile4080 / Extrusion4080.** The 40 x 60 and 40 x 80 profiles from the same page. The 4060 has
    two closed cavities (one each side of the printed 1.5 web, its ends chamfered) around four bore cores; the 4080 has an outer cavity at
@@ -98,23 +98,24 @@ would get a second design folder beside this one, with its own recipe and reader
 ## 3. Sources and what is not guaranteed
 
 Every number is a row in `data/*.csv` that cites a document (`S1` the 2020 drawing and table, `S2` tapping, `S3` wrench holes,
-`S5` alterations, `S22` the 2014 product tables, `S31` the 2019 page 2688 for the 2060 and 2080) and a page. `sources.toml` says, row by row, whether the number is **printed**
+`S5` alterations, `S22` the 2014 product tables, `S31` the 2019 page 2688 for the 2060 and 2080, `S32` the 2019 page 2686 / 2687 for the groove of the 2020, 2040 and 4040) and a page. `sources.toml` says, row by row, whether the number is **printed**
 on the page, **measured** from the drawing at its own scale, or **derived**.
 
 Not guaranteed (also listed in `generator.toml`):
 
-- Two section values measured from the vector drawing rather than printed: where the slot cavity wall ends (`d0` 2.93 on the 2020,
-  2.94 on the 2040) and the slot-floor half width (the same), to 0.01 mm (rows 11, 12, 2006).
-- The slot-floor centre groove, 0.3 deep × 0.6 wide: drawn on p.529 and p.530 but not dimensioned, measured from the drawing
-  (rows 1906, 2007).
+- Two section values measured from the vector drawing rather than printed: where the slot cavity wall ends (`d0` 2.94 on the 2040 and
+  4040) and the slot-floor half width (the same), to 0.01 mm (rows 2006, 3007). On the 2020 they are one value back-solved from the
+  printed area 183 (ruling D): 2.90 against the 2.939 the drawing reads, a shift of 0.039 mm within the drawing's uncertainty of
+  ±0.15 mm (half its line width); with 2.94 the area would be 181.96 mm², outside the 0.3 % band (rows 11, 12).
+- The slot-floor centre groove is printed (0.3 deep, 120 degrees, "Common to All Series" on the 2019 US catalogue p.2686, S32;
+  rows 1906, 2007, 3007), while the 2014 section drawings show it 0.3 × 0.6 (90 degrees).
 - 2040: the central cavity between the two bore cores (walls at ±8, shoulders at ±2, R0.3 rounds), drawn but not dimensioned,
   measured from the drawing (row 2005); its roof and floor follow from the printed bore pitch 20 and core 8 (row 2004). The 2040
   drawing shows the lip tips sharp; the model rounds them with R0.3 as on the 2020 and in S5 p.756 (0.12 mm at most).
 - 2060 and 2080 (S31 p.2688): the shoulders (±2) and R0.3 rounds of the central cavities, the cavity wall end (`d0`) and the slot floor
   half width (2.94, as the 2040) are drawn, not dimensioned (rows 4003, 4004); the cavity walls at ±8 follow from the printed leg 2 and
   the cavity roof and floor from the printed bore pitch 20 and core 8. The slot-floor groove follows the page's printed 0.3 depth at 120 degrees (width 1.04), while the same
-  page's section drawing shows it 0.3 deep and 0.6 wide; the 2020, 2040 and 4040 keep the 0.6 wide groove measured from their 2014
-  drawings, which print no angle (row 4005). End tapping (3 holes on the 2060, 4 on the 2080) comes from the 2014 tapping table
+  page's section drawing shows it 0.3 deep and 0.6 wide (row 4005; the same for the other three profiles, rows 1906, 2007, 3007). End tapping (3 holes on the 2060, 4 on the 2080) comes from the 2014 tapping table
   (S2 p.757): the 2019 alteration pages (P.2862 on) are not published as PDFs (row 4010). The 2019 fixed-length table prints 4000 only;
   the generator also accepts 1000 for every profile (row 4011).
 - 4060 and 4080 (S31 p.2688): the cavities are drawn, not dimensioned, apart from the printed 8 x 8 core, the 4060's 1.5 web and lip 2, and
@@ -152,22 +153,25 @@ from the public catalogue. The summary below is what it found.
 
 | Check | Catalogue | This part | Difference | Band |
 |---|---|---|---|---|
-| Outline against the p.529 drawing (both ways) | drawn, line 0.30 mm | max 0.007 mm apart | | half the line width |
-| Sectional area, mm² | 183 (printed) | 182.47 (exact integral of the inserted end face) | −0.29 % | 0.3 % (3 printed figures) |
-| Mass, kg/m (area × 2.72 g/cm³, A6N01SS-T5, back-solved: not independent) | 0.5 | 0.496 | | half a unit of the printed digit |
-| Ix = Iy, mm⁴ | 7420 | 7427 | +0.10 % | 1 % |
-| Ix + Iy from SolidCraft's own inertia tensor, mm⁴ | 14840 | 14789 | −0.34 % | 1 % |
+| Outline against the p.529 drawing (both ways) | drawn, line 0.30 mm | max 0.110 mm to ours, 0.100 mm back | | half the line width (0.15 mm) |
+| Sectional area, mm² | 183 (printed) | 182.95 (exact integral of the inserted end face; back-solved, see below) | −0.03 % | 0.3 % (3 printed figures) |
+| Mass, kg/m (area × 2.72 g/cm³, A6N01SS-T5, back-solved: not independent) | 0.5 | 0.498 | | half a unit of the printed digit |
+| Ix = Iy, mm⁴ | 7420 | 7444 | +0.33 % | 1 % |
+| Ix + Iy from SolidCraft's own inertia tensor, mm⁴ | 14840 | 14824 | −0.11 % | 1 % |
 
 The row above is made only for bars up to 1000 mm: SolidCraft's inertia tensor of a longer bar drifts from the section's
 polar moment (2020 on 0.57.0: −1.4 % at 1500 mm, −3.3 % at 4000 mm). The band stays 1 %; Ix and Iy from the exact section
 are checked at every length.
 | Slot mouth, cavity, lip, depth, core, bore, corner radius | printed | equal | 0.000 | 0.005 mm |
-| Cavity wall end, floor half width, groove depth and width | drawn, not printed | equal to the drawing's reading | ≤ 0.001 mm | (not independent: read from this drawing) |
+| Groove depth and the 120 degree groove | printed (2019 p.2686) | equal | 0.02 mm | |
+| Cavity wall end and floor half width (one value) | drawn, not printed: reads 2.939 | 2.90, back-solved from the printed area (ruling D) | −0.039 mm | ±0.15 mm (half the line width) |
 
-The printed area moved the wrong way with the groove: 183 is a whole number, so it means 182.5 to 183.5. Without the groove
-the section is 182.83 (inside); with the four grooves (0.36 mm² in all) it is 182.47, just outside. MISUMI's printed area may
-not include the groove, or the groove is smaller than drawn; it stays modelled from the drawing and marked, and the area is
-within the 0.3 % band. The catalogue prints no section modulus and no density. Density is set per stated material (`data/materials.csv`,
+The 2014 drawing's groove is 0.3 × 0.6 (90 degrees); the 2019 US catalogue p.2686 prints 0.3 and 120 degrees for every series, which takes
+0.62 mm² out of the section over the four slots (0.36 mm² for the drawn one). With it and the drawn slot floor (half width 2.939, read at
+0.001 mm) the section is 181.99 mm², 1.0 below the printed 183 and outside the 0.3 % band (lower edge 182.45). Ruling (D): the re-measure
+does not close it, so the one drawn-only slot floor half width (d0 follows it, the flank closes at 45 degrees) is back-solved from the
+printed area to 2.90, a shift of 0.039 mm against an uncertainty of ±0.15 mm (half the drawn line width); Ix = Iy and the mass stay in
+band. The catalogue prints no section modulus and no density. Density is set per stated material (`data/materials.csv`,
 `src/profiles.py density`): a printed value first; else one back-solved from that material's own printed mass and printed area
 (A6N01SS-T5 and A6063SS-T5: 2.72 g/cm³ from the 2020 and 2040 rows; the 4040 is left out, see its conflict; A6N01SS-T5 or 6005A-T5, the 2060, 2080, 4060 and 4080 of the 2019 page: 2.71 g/cm³ from their own four rows, range 2.704 to 2.711, never pooled with the 2014 rows); else, when the printed
 figures are too coarse (A6063S-T5: the 2020's one-decimal mass allows 2.46 to 3.01), the alloy's published nominal value (2.70 g/cm³,
@@ -180,14 +184,15 @@ area, not independent evidence. `tools/check` passes every code in `codes.txt` o
 
 | Check | Catalogue | This part | Difference | Band |
 |---|---|---|---|---|
-| Outline against the p.530 drawing (both ways) | drawn, line 0.35 mm | max 0.125 mm to ours, 0.088 mm back, 95 % within 0.001 mm | | half the line width (0.176 mm) |
-| Sectional area, mm² | 324 (printed) | 323.87 (exact integral of the inserted end face) | −0.04 % | 0.3 % |
-| Mass, kg/m (area × 2.72 g/cm³, A6N01SS-T5, back-solved: not independent) | 0.88 | 0.881 | +0.10 % | half a unit of the printed digit (0.005) |
-| lx, mm⁴ (smaller) | 13580 | 13565 | −0.11 % | 1 % |
-| ly, mm⁴ (larger) | 51300 | 51231 | −0.13 % | 1 % |
-| Ix + Iy from SolidCraft's own inertia tensor, mm⁴ | 64880 | 64607 | −0.42 % | 1 % |
+| Outline against the p.530 drawing (both ways) | drawn, line 0.35 mm | max 0.125 mm to ours, 0.100 mm back, 95 % within 0.072 mm | | half the line width (0.176 mm) |
+| Sectional area, mm² | 324 (printed) | 323.48 (exact integral of the inserted end face; 0.02 below the printed rounding) | −0.16 % | 0.3 % |
+| Mass, kg/m (area × 2.72 g/cm³, A6N01SS-T5, back-solved: not independent) | 0.88 | 0.880 | 0.00 % | half a unit of the printed digit (0.005) |
+| lx, mm⁴ (smaller) | 13580 | 13561 | −0.14 % | 1 % |
+| ly, mm⁴ (larger) | 51300 | 51179 | −0.24 % | 1 % |
+| Ix + Iy from SolidCraft's own inertia tensor, mm⁴ | 64880 | 64551 | −0.51 % | 1 % |
 | Slot mouth, cavity, lip, depth, core 8, bore, bore pitch 20, corner radius | printed | equal | ≤ 0.001 mm | 0.005 mm |
-| Cavity width and wall length, d0, floor half width, groove | drawn, not printed | equal to the drawing's reading | ≤ 0.002 mm | (not independent) |
+| Cavity width and wall length, d0, floor half width | drawn, not printed | equal to the drawing's reading | ≤ 0.002 mm | (not independent) |
+| Groove depth and the 120 degree groove | printed (2019 p.2686) | equal | 0.02 mm | |
 
 The 0.125 mm is the lip tips: this drawing shows them sharp, the model rounds them with R0.3 (see not guaranteed). `tools/check`
 passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
