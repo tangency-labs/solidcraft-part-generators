@@ -1,4 +1,4 @@
-# misumi.hfs.extrusion: MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080
+# misumi.hfs.extrusion: MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080 and the other shapes of p.2689
 
 Type the ordering code, get the part: `HFS5-2020-497.5-TPW-LEV-REH` inserts a 497.5 mm MISUMI 5 series 2020 extrusion, tapped
 at both ends, with three vertical wrench access holes at the left end and three horizontal ones at the right, as a native,
@@ -46,6 +46,31 @@ The generator has four pieces. Read them in this order.
 `tap_l`, `tap_r`, `wl_rows` / `wl_dir` / `wl_shift` and the same for the right end, and the wrench hole diameter. It also
 writes the part number and the description, which names the source page, links MISUMI's product page and says which values
 are measured from the drawing. `tables/` is written from `data/` by `tools/tables`, never by hand.
+
+## The other shapes (2019 US catalogue p.2689): a second design
+
+`HFS30A5-20-500`, `HFS45A5-20-500` and `HFS60A5-20-500` (two slot faces at 30, 45 and 60 degrees, `HFS__A5` with the angle filling the
+blanks), `HFS5-404020-500` (an L of two 20 wide legs closed by a diagonal web), `HFSR5-404020-500` (the same with an R20 arc and two
+cavities) and `HFSR5-2020-500` (a 20 x 20 with an R15 arc and one cavity, an O3.3 bore) are the six shapes of page 2689. Their sections
+are not slot-cell profiles, so they are the generator's second design, `parametric/hfs-other-shapes/` (its own template
+`[K:fixed]{part_type}-{size}[-{length}][-{alts}]`, reader, tables and recipe; for one code exactly one design accepts it). The profile
+keys are `30A20`, `45A20`, `60A20`, `404020`, `R404020` and `R2020` (the type's own marks and the size).
+
+- **Where the numbers are.** `data/shape.csv` is a table of boundary elements (lines by normal angle and distance from the bore axis or
+  the centre of the square, circle arcs, and lines parallel to a slot flank at the shared 1.5 web), each row with its status (printed,
+  measured, back-solved) and a note; `src/free.py` joins them (rounding each junction) into closed loops. The slot is the shared one
+  (mouth 6, lip 2, cavity 12, depth 6, groove 0.3 at 120 degrees, R0.3). The recipe's sketches are written from those loops.
+- **Printed beats drawn.** The 30A and 45A drawings sit about 0.5 mm off their printed base-to-bore height 10, and the 30A shows 25.4
+  degrees where 30 is printed: the printed numbers are followed (sources.toml 6002). The 45A slot face keeps its drawn distance.
+- **Back-solved (ruling D).** The 45A left wall's inner face (8.0, drawn 8.113) and the 30A cap's inner face (8.023, drawn 8.187)
+  are fitted to the printed area within the drawing uncertainty (0.165 mm).
+- **Declared source conflicts** (`data/conflicts.csv`, shown as `CONFLICT`): the 404020's printed area 429 and mass 1.16; the 45A's
+  printed Ix and Iy; the R2020's printed area 153, mass 0.42 and moments. For each, the tool in the row shows what moving every
+  drawn-only dimension within the uncertainty can and cannot reach.
+- **Not modelled.** Wrench access holes (refused); end tapping on the R2020 (refused: its O3.3 bore is ringed on the page, but the tap size
+  is on the alteration pages, which are not available); `KHFSR5-404020` (the fixed length table has no such row). End tapping on the
+  others is M5 depth 15 on the ringed bores, from the 2014 table (S2), like the 2060 and above. Only `HFS5`, `HFSR5` and `HFS__A5`
+  are sold (A6N01SS-T5, clear anodize, one merged cell on the page); the density of this page's figures is its own group (data/materials.csv).
 
 ## 2. The design
 

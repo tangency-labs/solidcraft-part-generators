@@ -37,7 +37,7 @@ fn check_type(fields) {           // -> series ("5"); refuses
     let typ = fields.part_type.to_upper();
     let last = ch(typ, typ.len() - 1);
     if last == "6" {
-        refuse("not_modelled", `${typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080 only (so far)`);
+        refuse("not_modelled", `${typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080 and the other shapes of p.2689 only (so far)`);
     }
     if last != "5" {
         let shown = code_template(fields);

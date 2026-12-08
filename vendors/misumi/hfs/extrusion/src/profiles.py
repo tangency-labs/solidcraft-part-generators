@@ -109,6 +109,9 @@ class Profile:
     void_hw_printed: bool = False  # the cavity's wall distance is printed (the 2 on S31 p.2688), not measured
     edition: str = ""             # how the part text names the catalogue edition of this row's source ("" = the 2014 pages)
     hollow: "Hollow | None" = None   # the cavities of the 4060 / 4080 (closed loops of lines and arcs), None on the other profiles
+    free: bool = False            # a section from the table data/shape.csv (src/free.py): the angled, L-shaped and arched shapes of S33 p.2689
+    tapped: tuple = ()            # free sections: which of `bores` carry the tapping ring (indices); the other sections tap every bore
+    loop_bores: tuple = ()        # free sections: a bore that is part of a cavity's loop, not a separate circle: (x, y, diameter)
 
 # ---- one row per profile in data/profiles.csv (S1 p.529). The 45 degree flank is checked at load.
 
@@ -120,14 +123,16 @@ def _bores(txt):
 
 # how the part text names a source's catalogue edition ("" = the 2014 pages, the generator's first source); and the source whose
 # product table (mass, area, moments) a profile's published figures come from (S22 for the 2014 pages' tables; the 2019 page holds its own)
-EDITION = {"S31": "2019 (US) "}
+EDITION = {"S31": "2019 (US) ", "S33": "2019 (US) "}
 TABLE_SRC = {"S1": "S22"}
 # where the slot-floor groove (depth and included angle) is printed, by the profile's own source: the 2014 pages print no angle, the 2019 US
 # page 2686 does for all series (Slot Bottom Details, "Common to All Series"); (source id + page, how the part text names it, "" when it is the profile's own page)
 # drawn-only dimension back-solved from the printed area (RULING D): profile -> (what, uncertainty u in mm: half the drawn line width of its 2014 drawing,
 # the drawing's reading of it, sources.toml rows)
-BACKSOLVED = {"2020": ("slot floor half width (d0 follows: the flank closes at 45 degrees)", 0.15, 2.939, "11, 12")}
-GROOVE_SRC = {"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", "")}
+BACKSOLVED = {"2020": ("slot floor half width (d0 follows: the flank closes at 45 degrees)", 0.15, 2.939, "11, 12"),
+              "45A20": ("distance of the left wall's inner face from the bore axis", 0.165, 8.113, "6002"),
+              "30A20": ("distance of the cap's inner face from the bore axis", 0.165, 8.187, "6002")}
+GROOVE_SRC = {"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", ""), "S33": ("S33 p.2689", "")}
 P = {}
 for _r in read_csv(DATA / "profiles.csv"):
     _sd = SlotDim(mouth=num(_r["mouth"]), lip=num(_r["lip"]), cavity=num(_r["cavity"]), d0=num(_r["d0"]),
@@ -154,7 +159,7 @@ for _r in read_csv(DATA / "profiles.csv"):
     _hollow = None
     if _r.get("hollow"):
         _hollow = Hollow(_r["hollow"], *(num(_r[c]) or 0.0 for c in ("arm_hw", "arm_r", "fweb", "mweb", "core_r", "cham", "cav_r", "notch_deg", "notch_r", "leg")))
-    P[_r["key"]] = Profile(_r["key"], int(_r["series"]), num(_r["w"]), num(_r["h"]), num(_r["corner_r"]), _sd, _slots(_r["slots"]),
+    P[_r["key"]] = Profile(_r["key"], int(_r["series"]), num(_r["w"]), num(_r["h"]), num(_r["corner_r"]), _sd, _slots(_r["slots"]) if _r["slots"] else {},
                            _bores(_r["bores"]),
                            (_r["tap_thread"], num(_r["tap_depth"])), num(_r["published_area"]),
                            (num(_r["published_ix"]), num(_r["published_iy"])), _r["cite"],
@@ -162,7 +167,8 @@ for _r in read_csv(DATA / "profiles.csv"):
                            tuple(num(d) for d in _r["wrench_d"].split("|")), num(_r["published_mass"]),
                            num(_r["core"]), num(_r["pitch"]) or 0.0, _void, bool(num(_r["wrench_modelled"])), _cross,
                            tuple(num(v) for v in _r["void_at"].split("|")) if _r.get("void_at") else (0.0,), _ga,
-                           bool(_r.get("void_hw_printed")), EDITION.get(_r["cite"].split(" ", 1)[0], ""), _hollow)
+                           bool(_r.get("void_hw_printed")), EDITION.get(_r["cite"].split(" ", 1)[0], ""), _hollow,
+                           bool(_r.get("shape")), tuple(int(v) for v in _r["tapped"].split("|")) if _r.get("tapped") else (), _bores(_r["loop_bores"]) if _r.get("loop_bores") else ())
 
 # ---- geometry -----------------------------------------------------------------------------
 SIDES = "RTLB"   # CCW: right (+x) first, then top (+y), left, bottom
@@ -425,8 +431,32 @@ def _shoelace(poly):
     return sum(poly[i][0] * poly[(i + 1) % len(poly)][1] - poly[(i + 1) % len(poly)][0] * poly[i][1]
                for i in range(len(poly))) / 2
 
+_FREE = {}
+def free_of(p: Profile):
+    """The closed loops of a free section (src/free.py), built once from data/shape.csv and the shared slot."""
+    if p.key not in _FREE:
+        from . import free
+        _FREE[p.key] = free.build(DATA / "shape.csv", p.key, p.slot)
+    return _FREE[p.key]
+
+def free_section(p: Profile):
+    """(area, centroid, Ix, Iy, Ixy) of a free section about its centroid."""
+    from . import free
+    return free.section(free_of(p), p.bores)
+
+def free_arc_counts(p: Profile) -> dict:
+    """{radius (3 places): number of arcs} over all the loops of a free section (rounds, bosses, bores that are part of a loop)."""
+    out = {}
+    for segs in free_of(p).loops.values():
+        for seg in segs:
+            if seg[0] == "A":
+                k = round(seg[2], 3); out[k] = out.get(k, 0) + 1
+    return out
+
 def expected_area(p: Profile) -> float:
     """Section area from the dimensions: outline minus the round-offs of the outer corners and lip tips, minus the bores."""
+    if p.free:
+        return free_section(p)[0]
     a = abs(_shoelace([(x, y) for x, y, _ in outline(p)]))
     a -= 4 * p.corner_r ** 2 * (1 - math.pi / 4)
     n_slots = sum(len(v) for v in p.slots.values())
@@ -454,7 +484,7 @@ def expected_area_with_fweb(p: Profile, fweb: float) -> float:
 
 def all_bores(p: Profile):
     """Every Ø4.2 hole of the section: the separate circles, and on the 4080 the four middle ones that open into the central cavity (part of that loop)."""
-    out = list(p.bores)
+    out = list(p.bores) + list(p.loop_bores)
     if p.hollow and p.hollow.kind == "three":
         d = p.bores[0][2]; pt = p.pitch / 2
         out += [(sx * pt, sy * pt, d) for sx in (1, -1) for sy in (1, -1)]
@@ -483,6 +513,9 @@ def _poly_moments(poly):
 
 def expected_moments(p: Profile):
     """(Ix, Iy) about the section centre from the outline and bores (round-offs of the corners and lip tips included)."""
+    if p.free:
+        _, _, ix, iy, _ = free_section(p)
+        return ix, iy
     o = [(x, y) for x, y, _ in outline(p)]
     _, ix, iy = _poly_moments(o)
     sgn = 1 if _shoelace(o) > 0 else -1
@@ -544,7 +577,10 @@ CONFLICTS = {(r["profile"], r["row"]): r["why"] for r in read_csv(DATA / "confli
 # the unit of the last printed digit of each profile's two moments, smaller then larger (x 10^4 mm4 as printed: 2020: 0.742 and 0.742;
 # 2040: 1.358 and 5.13; 4040: 8.89 and 8.89; 2060: 1.97 and 15.98; 2080: 2.56 and 36.0; 4060: 12.63 and 27.0; 4080: 18.29 and 63.3)
 MOMENT_UNIT = {"2020": (10.0, 10.0), "2040": (10.0, 100.0), "4040": (100.0, 100.0), "2060": (100.0, 100.0), "2080": (100.0, 1000.0),
-               "4060": (100.0, 1000.0), "4080": (100.0, 1000.0)}
+               "4060": (100.0, 1000.0), "4080": (100.0, 1000.0),
+               # S33 p.2689 (x 10^4 mm4, two decimals: 100 mm4): 30A 0.80 / 0.98, 45A 0.82 / 0.92, 60A 0.86 / 0.92, 404020 6.61, R404020 5.95, R2020 0.57
+               "30A20": (100.0, 100.0), "45A20": (100.0, 100.0), "60A20": (100.0, 100.0), "404020": (100.0, 100.0), "R404020": (100.0, 100.0),
+               "R2020": (100.0, 100.0)}
 
 def _half(txt: str) -> float:
     """Half a unit of the last printed digit of a table value ("0.88" -> 0.005, "183" -> 0.5)."""
@@ -569,18 +605,26 @@ class Density:
     left_out: tuple       # profiles left out (a declared area conflict) or whose range misses the others'
     source: str
 
-def density(material: str) -> Density:
+def _grouped() -> set:
+    """Source ids that have a density group of their own (data/materials.csv rows named "<material> [<source id>]")."""
+    return {r["material"].split("[")[1].rstrip("]") for r in read_csv(DATA / "materials.csv") if "[" in r["material"]}
+
+def density(material: str, group: str = "") -> Density:
     """The density of one stated material (sources: data/materials.csv). The order: a value the maker prints; else one back-solved
     from THIS material's printed figures (printed mass per metre / printed sectional area, each with half a unit of its last digit,
     intersected over the profiles whose row lists a type of this material); else, when that range is wider than 1 % either way, the
     alloy's published nominal value, cited. Never another alloy's value, never the value that makes a row pass. A profile with a
     declared area conflict is left out (its printed area contradicts its own printed moments)."""
-    row = next(r for r in read_csv(DATA / "materials.csv") if r["material"] == material)
+    grouped = group if group in _grouped() else ""
+    row = next(r for r in read_csv(DATA / "materials.csv") if r["material"] == (f"{material} [{grouped}]" if grouped else material))
     lo, hi = 0.0, float("inf"); used, out = [], []
     for r in read_csv(DATA / "profiles.csv"):
         k = r["key"]
         if k not in _types_of(material):
             continue
+        sid = r["cite"].split(" ", 1)[0]
+        if (grouped and sid != grouped) or (not grouped and sid in _grouped()):
+            continue                         # a source with a density group of its own is never pooled with the others of the same alloy name
         if (k, "area") in CONFLICTS:
             out.append(k); continue
         m, a = r["published_mass"].strip(), r["published_area"].strip()

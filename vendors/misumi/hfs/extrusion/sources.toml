@@ -55,6 +55,12 @@ catalogue = "MISUMI FA catalogue 2019 (US), \"Aluminum Extrusions (HFS5 Series)\
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2686.pdf"
 pages = "2686 (1 slot: HFS5-2020 and the Slot Bottom Details \"0.3, 120 degrees\", common to all series) and 2687 (2 slots: HFS5-2040 and HFS5-4040); the PDF is the two-page spread 2686 / 2687, page index 0. Its product tables repeat the 2014 values (2020: 183, 2040: 324, 4040: 472 mm2, the same moments)"
 
+[[source]]
+id = "S33"
+catalogue = "MISUMI FA catalogue 2019 (US), \"5 Series Aluminum Extrusions: Other Shapes\" (HFS5-404020, HFSR5-404020, HFSR5-2020, HFS30A5-20, HFS45A5-20, HFS60A5-20)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2688.pdf"
+pages = "2689 (the right-hand page of the two-page spread 2688 / 2689, page index 0 of the PDF): the type and product tables, the six section drawings, Details of Slot and Details of Slot Bottom. The alteration pages it names (P.2862 to 2875) are not published as PDFs on the MISUMI catalogue server (HTTP 404 when checked on 2026-12-07)"
+
 [[dimension]]
 id = 1
 item = "Overall width and height"
@@ -887,3 +893,123 @@ text = "nearest 0.1 mm that is consistent with the labelled dimensions."
 
 [[note]]
 text = "Source count for the MISUMI generator: 82 dimension rows (6 documents counting S4 below)."
+
+[[dimension]]
+id = 6001
+item = "HFS30A5-20, HFS45A5-20, HFS60A5-20: the printed dimensions"
+value = "base 20 wide; base to the bore axis 10; 30 / 45 / 60 degrees between the two slot faces; the slot face 10 to the slot centre line and 20 long; 30A left wall 2; 4-R1; bores O4.2 (2-O4.2 on the 30A and 45A, one bore on the 60A); reference (8.26) and 10 / 3.5 (30A), (7.1) and 10 / 3 (45A)"
+source = ["S33"]
+source_text = "S33 p.2689 drawings HFS30A5-20, HFS45A5-20, HFS60A5-20: \"30 deg\" / \"45 deg\" / \"60 deg\", \"10\", \"20\", \"10 and 3.5\" / \"10 and 3\" along the base, \"(8.26)\" / \"(7.1)\", \"2\", \"4-R1\", \"2-O4.2\", \"O4.2\""
+page = "p.2689 drawings HFS30A5-20, HFS45A5-20, HFS60A5-20"
+status = "labelled"
+note = "labelled. Each section is built in the frame of its first bore (the one with the tapping ring), with the base face 10 below it and the base slot centred on it. The drawings print no overall size: the width and height are those of the outline built from the printed numbers"
+
+[[dimension]]
+id = 6002
+item = "The angled shapes: what the drawing shows and what is followed"
+value = "every face 10 from the bore axis (60A drawn 10.00; 45A 10.02, 10.53 and 9.98; 30A 10.10, 9.91 and 9.89); the printed numbers win over the drawing for the base face (drawn 10.46 on the 30A, 10.59 on the 45A) and the angle (the 30A drawing shows 25.4 degrees between the faces, the page prints 30); the cavity walls, bosses and flanks are the drawn values; back-solved within u = 0.165 mm (ruling D): 45A left wall inner face 8.0 (drawn 8.113), 30A cap inner face 8.023 (drawn 8.187)"
+source = ["S33"]
+source_text = "S33 p.2689 drawings HFS30A5-20, HFS45A5-20, HFS60A5-20 (vertex coordinates of the vector drawing; scale from the printed 20 base and the O4.2 bore)"
+page = "p.2689 drawings HFS30A5-20, HFS45A5-20, HFS60A5-20"
+status = "measured"
+note = "measured (tier 2, about 0.05 mm) except the two back-solved faces (derived from the printed area 228 / 221 within its 0.5 band; u is half the drawn line width, 0.165 mm). The 45A slot face keeps its drawn distance 10.534 from the bore axis because the printed 10 for it would give an area of 208.9 mm2 (printed 221). The 30A bore 2 is at (6.5, -1.74) and the 45A bore 2 at (7, -2.9) from the first bore, from the printed (8.26), 3.5 and (7.1), 3 (the drawing puts them 0.5 mm higher; the printed numbers are followed)"
+
+[[dimension]]
+id = 6003
+item = "HFS5-404020: the printed dimensions"
+value = "40 x 40 overall in two 20 wide legs (10 / 20 / 10 along each side); 5-R1; R0.3 at the inside corner of the L; 2-O4.2 at (10, 30) and (30, 10) from the lower left corner; the core 8 around each bore; the web 2 at the bottom and the left; the leg 20"
+source = ["S33"]
+source_text = "S33 p.2689 drawing HFS5-404020: \"5-R1\", \"20\", \"2-O4.2\", \"40\" with \"10 / 20 / 10\", \"8\", \"R0.3\", \"8\", \"20\", \"2\", \"10 / 20 / 10 and 40\""
+page = "p.2689 drawing HFS5-404020"
+status = "labelled"
+note = "labelled. The L is two 20 wide legs (the left column and the bottom row) closed by a diagonal web; it has eight slots as drawn (two on the bottom, one on the right of the lower leg, one on the top of the lower leg, one on the right of the upper block, one on the top and two on the left)"
+
+[[dimension]]
+id = 6004
+item = "HFS5-404020 and HFSR5-404020: the cavity as drawn"
+value = "the central cavity (404020: one loop with three R2 rounds) bounded by the 8 cores, the diagonal wall x + y = 38.09 on the cavity side and the channel walls 2.5 from the legs; the 1.5 webs from the slot flanks (the shared value)"
+source = ["S33"]
+source_text = "S33 p.2689 drawings HFS5-404020 and HFSR5-404020 (vertex coordinates of the vector drawing; the cavity area 330.67 mm2)"
+page = "p.2689 drawings HFS5-404020 and HFSR5-404020"
+status = "measured"
+note = "measured (tier 2). The two bores are separate circles; the cavity loop has 18 segments on the 404020 (R2.0 x3)"
+
+[[dimension]]
+id = 6005
+item = "HFSR5-404020: the printed dimensions and the cavities"
+value = "as the 404020 but the outer corner of the square is the arc R20 (printed) about its centre, 4-R1, R0.3; two cavities (R18 inner arc, wall 2.0 drawn) split by a 1.5 diagonal web (drawn)"
+source = ["S33"]
+source_text = "S33 p.2689 drawing HFSR5-404020: \"4-R1\", \"40\" with \"10 / 20 / 10\", \"2-O4.2\", \"R0.3\", \"R20\", \"8\", \"20\", \"8\""
+page = "p.2689 drawing HFSR5-404020"
+status = "labelled"
+note = "labelled for R20, 4-R1, the 40 and the cores 8; the R18 inner arc, the web 1.5 and the rounds R0.5 are measured"
+
+[[dimension]]
+id = 6006
+item = "HFSR5-2020: the printed dimensions and the cavity"
+value = "20 x 20; R15 arc (centre 5 right of and 5 below the centre of the square, tangent to the top and left faces); wall 1 (so the inner arc is R14); O3.3 centre bore; 3-R1; the bore is part of the cavity loop (R3.5 boss, radial opening sides, R0.3 rounds, as drawn)"
+source = ["S33"]
+source_text = "S33 p.2689 drawing HFSR5-2020: \"R15\", \"O3.3\", \"1\", \"3-R1\", \"10 and 10, 20\" along the bottom and the right"
+page = "p.2689 drawing HFSR5-2020"
+status = "labelled"
+note = "labelled for R15, O3.3, the wall 1, 3-R1 and the 20 x 20; the boss R3.5, the opening and its rounds are measured. The page rings the O3.3 bore for tapping: the tap size is on the alteration pages (not available), so tapping is refused here"
+
+[[dimension]]
+id = 6007
+item = "Slot (Details of Slot, Details of Slot Bottom), common to all six shapes"
+value = "mouth 6; lip 2; depth below the lip 4 (floor at 6 from the face); cavity 12; groove 0.3 deep at 120 degrees; R0.3 on the lip tips; floor half width 2.94 and the 45 degree flank measured from the drawing (the shared values of data/profiles.csv, ruling E)"
+source = ["S33"]
+source_text = "S33 p.2689 \"Details of Slot\" (T Slot Dimensions) 6, 2, 4, 12; \"Details of Slot Bottom\" 120 deg, 0.3 (\"Enlarged View of A\"); \"R0.3\""
+page = "p.2689 Details of Slot and Details of Slot Bottom"
+status = "labelled"
+note = "the same numbers as S31 p.2688 and S32 p.2686. The drawn groove is 0.6 wide at 0.3 deep (90 degrees) on all but the HFSR5-404020 (1.04 wide, 120 degrees); the printed 120 degrees is followed, so the width is 1.039 (as on every other profile of this generator)"
+
+[[dimension]]
+id = 6008
+item = "Product tables: mass, area and moments"
+value = "HFS30A5 20: 0.61 kg/m, 228 mm2, 0.80 / 0.98 x 10^4; HFS45A5 20: 0.59, 221, 0.82 / 0.92; HFS60A5 20: 0.61, 227, 0.86 / 0.92; HFS5 404020: 1.16, 429, 6.61 / 6.61; HFSR5 404020: 1.13, 419, 5.95 / 5.95; HFSR5 2020: 0.42, 153, 0.57 / 0.57"
+source = ["S33"]
+source_text = "S33 p.2689 product table \"Configurable Length Extrusions\" (Mass kg/m, Sectional Area mm2, Ix / Iy x 10^4 mm4) and the fixed length table (area and moments only)"
+page = "p.2689 product tables"
+status = "labelled"
+note = "labelled. The 45A and 60A share one merged cell for the Iy 0.92. Declared source conflicts against our sections are in data/conflicts.csv (404020 area and mass; 45A moments; R2020 area, mass and moments); the others agree within the printed rounding"
+
+[[dimension]]
+id = 6009
+item = "Types, material, surface, lengths"
+value = "types HFS5 (404020), HFSR5 (404020, 2020), HFS__A5 with 30, 45, 60 filling the blanks; A6N01SS-T5 clear anodize (one merged cell; 6005A is not printed on this page); L 50 to 4000 in 0.5 steps; fixed length 4000 only; no KHFSR5-404020"
+source = ["S33"]
+source_text = "S33 p.2689 type table (Type, Material, Surface Treatment), \"L: 0.5 mm Inc., 50 to 4,000\", \"Fixed Length Extrusions (Effective Length 4,000 mm)\": KHFS30A5, KHFS45A5, KHFS60A5, KHFS5 404020, KHFSR5 2020"
+page = "p.2689 type table and fixed length table"
+status = "labelled"
+note = "labelled. The 2014 pages print the black anodize (HFSB5) and other treatments; this page prints none of them for these shapes, so none is offered"
+
+[[dimension]]
+id = 6010
+item = "End tapping on the shapes"
+value = "M5, depth 15, on the bores the page rings (the first bore of the three angled shapes, both bores of the two 404020 shapes); R2020: refused"
+source = ["S33"]
+source_text = "S33 p.2689 drawings (\"Red circle shows the position of tapping for alteration\") and S2 p.757 (the 2014 tapping table: M5 Depth 15 for the O4.2 bores)"
+page = "p.2689 drawings and p.757 table"
+status = "published"
+note = "the 2019 alteration pages (P.2862 and following) that p.2689 names are not published as PDFs on the MISUMI catalogue server (HTTP 404 on 2026-12-07), so the 2014 table is the tapping source and nothing in 2019 confirms it (as rows 5012 and 4012). The O3.3 bore of the R2020 is ringed too; its tap size is not known (M4 would be the ISO tap drill 3.3), so LTP / RTP / TPW are refused as not modelled on it"
+
+[[dimension]]
+id = 6011
+item = "The shared slot values on p.2689 against the 2688 / 2014 values"
+value = "mouth, lip, cavity, depth, floor half width 2.94 and groove depth 0.3: drawn the same; groove width: 0.6 drawn (90 degrees) on all but the HFSR5-404020 (1.04, 120 degrees); corner R1: same radius (4 on the angled and the R404020, 5 on the 404020, 3 on the R2020); web 1.5 on the 404020, R404020 and R2020 (2.0 on the 60A, 1.46 to 1.5 on the 30A and 45A); notch 30 degrees; R0.3 drawn"
+source = ["S33"]
+source_text = "S33 p.2689 drawings (vertex coordinates)"
+page = "p.2689 drawings"
+status = "measured"
+note = "the shared values are not changed by this page (ruling E); the 60A web 2.0 is its own drawn value"
+
+[[dimension]]
+id = 6012
+item = "What was not resolved"
+value = "the tap size and depth for these shapes (alteration pages unavailable); the 6005A-T5 alternative of the material (not printed on this page); whether KHFSR5-404020 is sold (the fixed table has no row for it); the overall size of the angled shapes (not printed)"
+source = ["S33"]
+source_text = "S33 p.2689"
+page = "p.2689"
+status = "none"
+note = "recorded so that nothing is guessed"

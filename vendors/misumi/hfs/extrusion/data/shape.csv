@@ -1,0 +1,89 @@
+profile,loop,seq,kind,a,b,c,sgn,r,slots,hint,status,source,page,note
+60A20,outer,1,L,270,10,,,1,s1@0,,labelled,S33,p.2689,"base face, 10 from the bore axis (printed 10); the base slot is centred on the bore axis"
+60A20,outer,2,L,0,10,,,1,,,labelled,S33,p.2689,right wall: the 20 wide base (printed 20)
+60A20,outer,3,L,300,10,,,1,,,derived,S33,p.2689,step face: 10 from the bore axis (drawn 10.00); the 30 degree line that joins the right wall to the slot face
+60A20,outer,4,L,30,10,,,1,s2@0,,derived,S33,p.2689,"slot face: 120 degrees to the base slot (the printed 60 degrees between the faces), 10 from the bore axis (drawn 10.00); its slot is centred on the bore axis; its length between the step and the cap is the printed 20"
+60A20,outer,5,L,120,10,,,1,,,derived,S33,p.2689,cap: 10 from the bore axis (drawn 10.00)
+60A20,outer,6,L,180,10,,,1,,,derived,S33,p.2689,left wall: 10 from the bore axis (the printed 10 of the base half width)
+60A20,void,1,L,180,8,,,1,,,measured,S33,p.2689,"left wall inner, 2 thick (drawn 2.000)"
+60A20,void,2,F,s1,2.0,,-1,0.5,,-4.2:-2.0,measured,S33,p.2689,"flank of the base slot, web 2.0 from it (drawn 2.00; the 4040 / 4060 / 4080 web is 1.5)"
+60A20,void,3,C,0,0,4.5,-1,0.5,,-0.4:4.5,measured,S33,p.2689,"boss around the bore, R4.5 (drawn 4.50, concentric with the bore)"
+60A20,void,4,F,s2,2.0,,1,1.0,,,measured,S33,p.2689,"flank of the slot-face slot, web 2.0 from it (drawn 2.00); the arm between it and the cap ends in an R1 tip"
+60A20,void,5,L,120,8,,,1,,,measured,S33,p.2689,"cap inner, 2 thick (drawn 2.000)"
+45A20,outer,1,L,270,10,,,1,s1@0,,labelled,S33,p.2689,"base face, 10 from the bore axis: the printed 10 (the drawing shows 10.59 and is not followed)"
+45A20,outer,2,L,0,10,,,0,,,labelled,S33,p.2689,right wall: the 20 wide base (printed 20); it meets the step in a sharp corner on the drawing
+45A20,outer,3,L,315,10,,,1,,,derived,S33,p.2689,step face: 10 from the bore axis (drawn 10.02)
+45A20,outer,4,L,45,10.534,,,1,s2@0,,measured,S33,p.2689,slot face: 135 degrees to the base slot (the printed 45 degrees between the faces); its distance from the bore axis is not printed: drawn 10.534
+45A20,outer,5,L,135,10,,,2.5,,,derived,S33,p.2689,cap: 10 from the bore axis (drawn 9.98); the cap meets the left wall in an R2.5 round (drawn)
+45A20,outer,6,L,180,10,,,1,,,derived,S33,p.2689,left wall: 10 from the bore axis (printed 10)
+45A20,void,1,L,180,8.0,,,1,,,derived,S33,p.2689,"left wall inner: drawn 8.113 (1.887 thick); 8.0 (2.0 thick, the 30A prints 2) back-solved from the printed area within the drawing uncertainty u = 0.165 (shift 0.113)"
+45A20,void,2,L,315,-0.744,,,0,,-4.0:-1.9,measured,S33,p.2689,flank of the base slot: 0.744 beyond the bore axis (drawn)
+45A20,void,3,C,0,0,3.99,-1,0,,-0.74:3.92,measured,S33,p.2689,"boss around the bore, R3.99 (drawn, concentric with the bore)"
+45A20,void,4,L,0,-0.744,,,1,,,measured,S33,p.2689,flank of the slot-face slot: 0.744 beyond the bore axis (drawn); the arm between it and the cap ends in an R1 tip
+45A20,void,5,L,135,8.075,,,2.5,,,measured,S33,p.2689,cap inner: drawn 8.075 from the bore axis; R2.5 round into the left wall (drawn)
+30A20,outer,1,L,270,10,,,1,s1@0,,labelled,S33,p.2689,"base face, 10 from the bore axis: the printed 10 (the drawing shows 10.46 and is not followed)"
+30A20,outer,2,L,0,10,,,1,,,labelled,S33,p.2689,right wall: the 20 wide base (printed 20)
+30A20,outer,3,L,330,10,,,1,,,derived,S33,p.2689,step face: 10 from the bore axis (drawn 10.10)
+30A20,outer,4,L,60,10,,,1,s2@0,,derived,S33,p.2689,"slot face: 150 degrees to the base slot (the printed 30 degrees between the faces; the drawing shows 25.4 and is not followed), 10 from the bore axis (drawn 9.91)"
+30A20,outer,5,L,150,10,,,1,,,derived,S33,p.2689,cap: 10 from the bore axis (drawn 9.89)
+30A20,outer,6,L,180,10,,,1,,,derived,S33,p.2689,left wall: 10 from the bore axis (printed 10)
+30A20,void,1,L,180,8,,,1,,,labelled,S33,p.2689,"left wall inner, 2 thick: the printed 2 (the drawing shows 1.89)"
+30A20,void,2,L,315,-0.706,,,0,,-3.9:-3.0,measured,S33,p.2689,flank of the base slot: 0.706 beyond the bore axis (drawn)
+30A20,void,3,C,-1.29,0,3.98,-1,0,,-2.43:3.82,measured,S33,p.2689,"boss around the bore, R3.98, its centre 1.29 to the left of the bore (drawn, not concentric)"
+30A20,void,4,L,15,-1.003,,,1,,,measured,S33,p.2689,"flank of the slot-face slot: 1.003 beyond the bore axis (drawn, turned with the face from 19.57 to the printed 15 degrees about the bore axis); the arm between it and the cap ends in an R1 tip"
+30A20,void,5,L,150,8.023,,,1,,,derived,S33,p.2689,cap inner: drawn 8.187 from the bore axis; 8.023 back-solved from the printed area within the drawing uncertainty u = 0.164 (shift 0.164)
+404020,outer,1,L,270,20,,,1,s1@-10;s2@10,,labelled,S33,p.2689,bottom face (printed 40 overall width); slots 10 and 30 from the left edge (printed 10 / 20 / 10)
+404020,outer,2,L,0,20,,,1,s3@-10,,labelled,S33,p.2689,right face of the lower block (printed 20 high); slot centred on it
+404020,outer,3,L,90,0,,,0.3,s4@-10,,labelled,S33,p.2689,"top face of the lower block, 20 above the bottom (printed 20); the inside corner with the next face is rounded R0.3 (printed R0.3)"
+404020,outer,4,L,0,0,,,1,s5@10,,labelled,S33,p.2689,"right face of the upper block, 20 from the left edge"
+404020,outer,5,L,90,20,,,1,s6@10,,labelled,S33,p.2689,top face (printed 40 overall height); slot 10 from the left edge
+404020,outer,6,L,180,20,,,1,s7@-10;s8@10,,labelled,S33,p.2689,left face; slots 10 and 30 from the bottom (printed 10 / 20 / 10)
+404020,void,1,F,s2,1.5,,-1,0,,,measured,S33,p.2689,"flank of the bottom slot at 30, web 1.5 (drawn 1.50)"
+404020,void,2,L,0,6,,,0,,,labelled,S33,p.2689,wall 4 from the lower bore axis: the printed core 8 (floor of the slot to the wall)
+404020,void,3,L,45,-1.3506,,,0,,,measured,S33,p.2689,diagonal wall: x + y = -1.91 from the centre (drawn); the web between it and the corner of the outline
+404020,void,4,L,90,6,,,0,,,labelled,S33,p.2689,wall 4 from the upper bore axis: the printed core 8
+404020,void,5,F,s7,1.5,,1,0,,,measured,S33,p.2689,"flank of the left slot at 30, web 1.5 (drawn 1.50)"
+404020,void,6,L,90,2.5,,,0,,,measured,S33,p.2689,roof of the left channel: 22.5 from the bottom (drawn)
+404020,void,7,L,180,18,,,0,,,labelled,S33,p.2689,wall of the left channel: 2 from the left face (the printed 2)
+404020,void,8,L,270,2.5,,,0,,,measured,S33,p.2689,"floor of the left channel, 17.5 from the bottom (drawn); the channel is 5 wide"
+404020,void,9,F,s8,1.5,,-1,2.0,,,measured,S33,p.2689,"flank of the left slot at 10, web 1.5 (drawn 1.50); R2 round to the next wall (drawn)"
+404020,void,10,L,180,12.5,,,2.0,,,measured,S33,p.2689,wall 7.5 from the left face (drawn)
+404020,void,11,L,270,12.5,,,2.0,,,measured,S33,p.2689,floor 7.5 from the bottom (drawn)
+404020,void,12,F,s1,1.5,,1,0,,,measured,S33,p.2689,"flank of the bottom slot at 10, web 1.5 (drawn 1.50)"
+404020,void,13,L,180,2.5,,,0,,,measured,S33,p.2689,"wall of the bottom channel, 17.5 from the left face (drawn)"
+404020,void,14,L,270,18,,,0,,,labelled,S33,p.2689,floor of the bottom channel: 2 from the bottom (the printed 2)
+404020,void,15,L,0,2.5,,,0,,,measured,S33,p.2689,"wall of the bottom channel, 22.5 from the left face (drawn)"
+R404020,outer,1,C,0,0,20,1,0,,,labelled,S33,p.2689,"the arc: R20 about the centre of the square (printed R20), from the left face to the bottom face"
+R404020,outer,2,L,270,20,,,1,s1@10,,labelled,S33,p.2689,bottom face (printed 40 overall width); slot 30 from the left edge
+R404020,outer,3,L,0,20,,,1,s2@-10,,labelled,S33,p.2689,right face of the lower block (printed 20 high)
+R404020,outer,4,L,90,0,,,0.3,s3@-10,,labelled,S33,p.2689,"top face of the lower block, 20 above the bottom (printed 20); inside corner R0.3 (printed R0.3)"
+R404020,outer,5,L,0,0,,,1,s4@10,,labelled,S33,p.2689,right face of the upper block
+R404020,outer,6,L,90,20,,,1,s5@10,,labelled,S33,p.2689,top face (printed 40 overall height); slot 10 from the left edge
+R404020,outer,7,L,180,20,,,0,s6@-10,,labelled,S33,p.2689,left face; slot 30 from the bottom; it runs into the arc
+R404020,void,1,C,0,0,18,1,0,,,measured,S33,p.2689,"inner face of the arc wall: R18, the wall is 2 thick (drawn)"
+R404020,void,2,L,270,18,,,0,,,measured,S33,p.2689,floor of the bottom channel: 2 from the bottom (drawn)
+R404020,void,3,L,0,2.5,,,0,,,measured,S33,p.2689,wall of the bottom channel (drawn)
+R404020,void,4,F,s1,1.5,,-1,0,,,measured,S33,p.2689,"flank of the bottom slot, web 1.5 (drawn 1.50)"
+R404020,void,5,L,0,6,,,0,,,labelled,S33,p.2689,wall 4 from the lower bore axis: the printed core 8
+R404020,void,6,L,45,-1.3506,,,0.5,,,measured,S33,p.2689,diagonal wall (drawn); R0.5 round where it meets the web (drawn)
+R404020,void,7,L,135,-0.75,,,0.5,,-11.8:-13.6,measured,S33,p.2689,"the diagonal web between the two cavities: 1.5 thick, centred on the diagonal (drawn 1.50); R0.5 round where it meets the arc wall (drawn)"
+R404020,void2,1,L,315,-0.75,,,0.5,,,measured,S33,p.2689,"the diagonal web, seen from the other cavity: 1.5 thick, centred on the diagonal"
+R404020,void2,2,L,45,-1.3506,,,0,,,measured,S33,p.2689,"diagonal wall (drawn), the mirror of the first cavity about the diagonal"
+R404020,void2,3,L,90,6,,,0,,,labelled,S33,p.2689,wall 4 from the upper bore axis: the printed core 8
+R404020,void2,4,F,s6,1.5,,1,0,,,measured,S33,p.2689,"flank of the left slot at 30, web 1.5 (drawn 1.50)"
+R404020,void2,5,L,90,2.5,,,0,,,measured,S33,p.2689,roof of the left channel (drawn)
+R404020,void2,6,L,180,18,,,0,,,measured,S33,p.2689,wall of the left channel: 2 from the left face (drawn)
+R404020,void2,7,C,0,0,18,1,0.5,,-13.6:-11.8,measured,S33,p.2689,inner face of the arc wall: R18
+R2020,outer,1,L,270,10,,,1,s1@0,,labelled,S33,p.2689,bottom face (printed 20 overall width); slot centred
+R2020,outer,2,L,0,10,,,1,s2@0,,labelled,S33,p.2689,right face (printed 20 overall height); slot centred
+R2020,outer,3,L,90,10,,,0,,,labelled,S33,p.2689,"top face, 10 from the bore axis; it runs into the arc"
+R2020,outer,4,C,5,-5,15,1,0,,,labelled,S33,p.2689,the arc: R15 (printed R15) about the point 15 from the left face and 15 from the bottom (drawn: tangent to the top face and the left face)
+R2020,outer,5,L,180,10,,,1,,,labelled,S33,p.2689,left face
+R2020,void,1,F,s1,1.5,,-1,0.5,,-2.95:-1.89,measured,S33,p.2689,"flank of the bottom slot, web 1.5 (drawn 1.50)"
+R2020,void,2,C,0,0,3.5,-1,0.3,,-3.38:0.9,measured,S33,p.2689,"boss around the bore, R3.5 (drawn, concentric with the bore)"
+R2020,void,3,L,255,0,,,0.3,,-1.6:0.43,measured,S33,p.2689,"side of the bore opening: radial, 165 degrees from the bore axis (drawn)"
+R2020,void,4,C,0,0,1.65,1,0.3,,-0.43:1.59,measured,S33,p.2689,"the bore: O3.3 (printed O3.3), open into the cavity over 60 degrees"
+R2020,void,5,L,15,0,,,0.3,,-0.9:3.38,measured,S33,p.2689,"other side of the bore opening: radial, 105 degrees from the bore axis (drawn)"
+R2020,void,6,C,0,0,3.5,-1,0.5,,1.59:3.13,measured,S33,p.2689,boss around the bore (drawn)
+R2020,void,7,F,s2,1.5,,1,0.5,,7.7:8.7,measured,S33,p.2689,"flank of the right slot, web 1.5 (drawn 1.50)"
+R2020,void,8,C,5,-5,14,1,0.5,,-8.7:-7.7,labelled,S33,p.2689,"inner face of the arc wall: R14, the wall is 1 thick (the printed 1)"

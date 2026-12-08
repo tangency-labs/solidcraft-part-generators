@@ -1,0 +1,19 @@
+name,value,unit,source,page,status
+l_min,50.0,mm,S1,p.529,labelled
+l_max,4000.0,mm,S1,p.529,labelled
+l_step,0.5,mm,S1,p.529,labelled
+types5,HFS30A5|HFS45A5|HFS5|HFS60A5|HFSR5,,S33,p.2689 (the other shapes),labelled
+other_types,HFSC5|HFSF5|HFSFB5|HFSH5|HFST5|HFSTB5|NFSF5|NFST5,,S33,p.2689 (the other shapes),labelled
+profiles5,30A20|404020|45A20|60A20|R2020|R404020,,S33,p.2689 (the other shapes),labelled
+not_yet5,,,S33,p.2689 (the other shapes),labelled
+types_30A20,HFS30A5,,S33,p.2689 (the other shapes),labelled
+types_404020,HFS5,,S33,p.2689 (the other shapes),labelled
+types_45A20,HFS45A5,,S33,p.2689 (the other shapes),labelled
+types_60A20,HFS60A5,,S33,p.2689 (the other shapes),labelled
+types_R2020,HFSR5,,S33,p.2689 (the other shapes),labelled
+types_R404020,HFSR5,,S33,p.2689 (the other shapes),labelled
+fixed_HFS30A5_30A20,4000,,S33,p.2689 (the other shapes),labelled
+fixed_HFS45A5_45A20,4000,,S33,p.2689 (the other shapes),labelled
+fixed_HFS5_404020,4000,,S33,p.2689 (the other shapes),labelled
+fixed_HFS60A5_60A20,4000,,S33,p.2689 (the other shapes),labelled
+fixed_HFSR5_R2020,4000,,S33,p.2689 (the other shapes),labelled
