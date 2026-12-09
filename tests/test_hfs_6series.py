@@ -23,8 +23,8 @@ COMMON = read_csv(os.path.join(GEN, "data", "series-common.csv"))
 class SeriesValues(unittest.TestCase):
     def test_3030_is_series_6_and_the_others_are_series_5(self):
         self.assertEqual(pr.P["3030"].series, 6)
-        self.assertEqual({k for k, p in pr.P.items() if p.series == 6}, {"3030", "3060", "3090", "30120"})
-        self.assertTrue(all(p.series == 5 for k, p in pr.P.items() if k not in ("3030", "3060", "3090", "30120")))
+        self.assertEqual({k for k, p in pr.P.items() if p.series == 6}, {"3030", "3060", "3090", "30120", "6060", "6090", "60120"})
+        self.assertTrue(all(p.series == 5 for k, p in pr.P.items() if k not in ("3030", "3060", "3090", "30120", "6060", "6090", "60120")))
 
     def test_every_shared_row_names_its_profiles(self):
         """A row with an empty `applies` would fill the 6 series with a 5 series value (RULING E: never reuse them)."""
@@ -260,7 +260,7 @@ class Routing(unittest.TestCase):
 
     def test_the_second_design_has_the_3030(self):
         t = self.tables("hfs-other-shapes")
-        self.assertEqual(t["profiles6"], ["30120", "3030", "3060", "3090"])
+        self.assertEqual(t["profiles6"], ["30120", "3030", "3060", "3090", "60120", "6060", "6090"])
         self.assertEqual(t["types6"], ["CAF6", "HFS6", "HFSB6", "HFSY6"])
         self.assertEqual(t["types_3030"], ["CAF6", "HFS6", "HFSB6", "HFSY6"])
         self.assertEqual(t["fixed_HFS6_3030"], ["1000", "4000"])

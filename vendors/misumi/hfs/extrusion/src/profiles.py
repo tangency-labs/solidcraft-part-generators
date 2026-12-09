@@ -261,7 +261,7 @@ _ACCESS = {
     "corner_r": lambda p: p.corner_r, "mouth": lambda p: p.slot.mouth, "lip": lambda p: p.slot.lip, "cavity": lambda p: p.slot.cavity,
     "depth": lambda p: p.slot.depth, "d0": lambda p: p.slot.d0, "floor_half": lambda p: p.slot.floor_half, "tip_r": lambda p: p.slot.tip_r,
     "groove_d": lambda p: p.slot.groove_d, "groove_w": lambda p: p.slot.groove_w, "groove_angle": lambda p: p.groove_angle,
-    "core": lambda p: p.core, "pitch": lambda p: p.pitch, "bore_d": lambda p: tuple(sorted({b[2] for i, b in enumerate(p.bores) if not p.tapped or i in p.tapped})),
+    "core": lambda p: p.core, "pitch": lambda p: p.pitch, "bore_d": lambda p: tuple(sorted({b[2] for i, b in enumerate(list(p.bores) + (list(p.loop_bores) if p.tapped else [])) if not p.tapped or i in p.tapped})),
     "tap_thread": lambda p: p.tap[0], "tap_depth": lambda p: p.tap[1], "wrench_h": lambda p: p.wrench_hjk[0],
     "wrench_j": lambda p: p.wrench_hjk[1], "wrench_k": lambda p: p.wrench_hjk[2], "wrench_d": lambda p: p.wrench_d,
     "void_hw": lambda p: p.void.hw, "void_sh": lambda p: p.void.sh, "void_r": lambda p: p.void.r,
@@ -636,6 +636,12 @@ def _shoelace(poly):
                for i in range(len(poly))) / 2
 
 _FREE = {}
+def tap_bores(p: Profile) -> list:
+    """The bores that carry the end tapping, (x, y, d): `tapped` indexes the separate circles (`bores`) first and then the bores that are part of a cavity loop (`loop_bores`);
+    every bore when a section has no `tapped` (the sections that are not free tap each of their bores)."""
+    allb = list(p.bores) + list(p.loop_bores)
+    return [allb[i] for i in p.tapped] if p.tapped else list(p.bores)
+
 def free_of(p: Profile):
     """The closed loops of a free section (src/free.py), built once from data/shape.csv and the shared slot."""
     if p.skey not in _FREE:
@@ -908,7 +914,9 @@ MOMENT_UNIT = {"2020": (10.0, 10.0), "2040": (10.0, 100.0), "4040": (100.0, 100.
                # S34 p.571 (x 10^4 mm4, two decimals: 100 mm4): 3030 2.83 / 2.83
                "3030": (100.0, 100.0),
                # S36 p.573 / p.575 (x 10^4 mm4): 3060 5.33 / 20.56 (100 mm4 both), 3090 8.44 / 66.28 (100, 100), 30120 11.19 / 152.2 (100, 1000)
-               "3060": (100.0, 100.0), "3090": (100.0, 100.0), "30120": (100.0, 1000.0)}
+               "3060": (100.0, 100.0), "3090": (100.0, 100.0), "30120": (100.0, 1000.0),
+               # S36 p.575 / p.577 (x 10^4 mm4, one decimal: 1000 mm4): 6060 41.4 / 41.4, 6090 52.6 / 111.0, 60120 69.0 / 246.7
+               "6060": (1000.0, 1000.0), "6090": (1000.0, 1000.0), "60120": (1000.0, 1000.0)}
 
 def _half(txt: str) -> float:
     """Half a unit of the last printed digit of a table value ("0.88" -> 0.005, "183" -> 0.5)."""

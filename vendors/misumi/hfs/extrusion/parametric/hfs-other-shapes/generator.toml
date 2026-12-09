@@ -1,6 +1,6 @@
 format = "solidcraft-generator/2"
 id = "hfs-other-shapes"
-name = "MISUMI aluminium extrusions, other shapes (2019 p.2689) and 6 series 3030 to 30120 (2014 p.2-571 to p.2-575)"
+name = "MISUMI aluminium extrusions, other shapes (2019 p.2689) and 6 series 3030 to 60120 (2014 p.2-571 to p.2-577)"
 license = "CC0-1.0"
 model = "hfs-other-shapes.sc"
 
@@ -12,7 +12,7 @@ length = { type = "decimal", min = 50, max = 4000, step = 0.5, unit = "mm" }
 fixed = { type = "int", min = 0, max = 1 }
 tap_l = { type = "int", min = 0, max = 1 }
 tap_r = { type = "int", min = 0, max = 1 }
-shape_no = { type = "int", min = 1, max = 10 }
+shape_no = { type = "int", min = 1, max = 13 }
 mill_z = { type = "int", min = 0, max = 1 }
 
 [[template]]
@@ -67,13 +67,31 @@ status = "verified"
 note = "HFS6-3060: the printed 30 x 60 section, slot (8 / 2 / 16.5 / 9), 4-R2 and the two O6.8 bores 30 apart are followed exactly; the cavity walls, the R6 bore cores and rounds, the O4.2 corner holes, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat (no groove on this page); the area, mass and moments meet the printed table without any back-solve: see the generator README, not guaranteed"
 
 [rows."3090"]
-source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-575"
-page = "p.575"
+source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-576"
+page = "p.576"
 status = "verified"
 note = "HFS6-3090: the printed 30 x 90 section, slot (8 / 2 / 16.5 / 9), 4-R2 and the three O6.8 bores 30 apart are followed exactly; the cavity walls, the R6 bore cores and rounds, the O4.2 corner holes, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat (no groove on this page); the area is a declared source conflict (+0.31 %): see the generator README, not guaranteed"
 
 [rows."30120"]
+source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-576"
+page = "p.576"
+status = "verified"
+note = "HFS6-30120: the printed 30 x 120 section, slot (8 / 2 / 16.5 / 9), 4-R2 and the four O6.8 bores 30 apart are followed exactly; the cavity walls, the R6 bore cores and rounds, the O4.2 corner holes, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat (no groove on this page); the mass is a declared source conflict (+0.0009 kg/m beyond the printed rounding): see the generator README, not guaranteed"
+
+[rows."6060"]
 source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-575"
 page = "p.575"
 status = "verified"
-note = "HFS6-30120: the printed 30 x 120 section, slot (8 / 2 / 16.5 / 9), 4-R2 and the four O6.8 bores 30 apart are followed exactly; the cavity walls, the R6 bore cores and rounds, the O4.2 corner holes, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat (no groove on this page); the mass is a declared source conflict (+0.0009 kg/m beyond the printed rounding): see the generator README, not guaranteed"
+note = "HFS6-6060: the printed 60 square, slot (8 / 2 / 16.5 / 9), 4-R2 and the four O6.8 bores are followed exactly (the bores are keyholes in the cavity outline: each a 285 degree arc with a slit toward the centre); the cavity walls, the slits, the rounds, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat (no groove on this page); the area and moments meet the printed table, the mass is a declared source conflict (0.003 kg/m short at the group density): see the generator README, not guaranteed"
+
+[rows."6090"]
+source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-577"
+page = "p.577"
+status = "verified"
+note = "HFS6-6090: the printed 60 x 90 section, slot (8 / 2 / 16.5 / 9), 4-R2, the four O6.8 keyhole bores and the O4.2 corner holes (drawn) are followed; the cavity walls, the slits and the rounds are read from the drawing; the slot floor is flat; the area is a declared source conflict (+0.85 %, the moments are met): see the generator README, not guaranteed"
+
+[rows."60120"]
+source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-577"
+page = "p.577"
+status = "verified"
+note = "HFS6-60120: the printed 60 x 120 section, slot (8 / 2 / 16.5 / 9), 4-R2 and the four O6.8 bores are followed; the three cavities (the central one is drawn 0.18 mm off the centre line, kept as drawn), the O4.2 corner holes, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat; the area, mass and moments meet the printed table without any back-solve: see the generator README, not guaranteed"
