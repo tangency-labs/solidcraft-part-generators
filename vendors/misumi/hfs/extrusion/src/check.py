@@ -61,6 +61,14 @@ def milled_normal(sp, n):
     """True when a side whose outward normal is n (sketch x, y) is one of the two milled faces of an HFSP5 (axis Z: the faces normal to the sketch's y)."""
     return (sp.mill_axis == "Z" and abs(n[1]) > 0.5) or (sp.mill_axis == "Y" and abs(n[0]) > 0.5)
 
+def mill_in(sp, n):
+    """How far in the outer face with outward normal n (sketch x, y) lies after milling: `mill` on the HFSP5's two milled faces, else 0. A wall
+    measured from such a face is that much thinner than the base section's printed value."""
+    return sp.mill if sp.mill_axis and milled_normal(sp, n) else 0.0
+
+def less_milled(text, m0):
+    return f"{text} less the milled {m0:g}" if m0 else text
+
 def milled_slots(sp):
     """How many slots open on a milled face: the milling takes their R0.3 lip-tip rounds off (0.4 > 0.3)."""
     if not sp.mill_axis:
@@ -120,8 +128,9 @@ def probes(e, x):
                     _dist(B, sp_("L", off_L, -u, s.depth), _w(x, (-c.wall, -(off_L - u))))))
         out.append(("central cavity width (wall to wall)", 2 * c.wall, f"{src} '12'",
                     _dist(B, _w(x, (-c.wall, -(off_L - u))), _w(x, (c.wall, -(off_L - u))))))
-        out.append(("lip over the arm tip (outer face to cavity roof)", sp.slot.lip, f"{src} '{sp.slot.lip:g}'",
-                    _dist(B, _w(x, (0.0, sp.h / 2)), _w(x, (0.0, c.end)))))
+        m0 = mill_in(sp, (0.0, 1.0))
+        out.append(("lip over the arm tip (outer face to cavity roof)", sp.slot.lip - m0, less_milled(f"{src} '{sp.slot.lip:g}'", m0),
+                    _dist(B, _w(x, (0.0, sp.h / 2 - m0)), _w(x, (0.0, c.end)))))
         out.append(("web between a slot flank and the cavity flank", c.web, f"{src} '{c.web:g}'",
                     _dist(B, _w(x, flank_pt(sp, "slot")), _w(x, flank_pt(sp, "cavity")))))
         out.append(("central cavity arm width (tip, wall to wall)", 2 * c.arm_hw, f"{src} drawing, {tag}",
@@ -143,7 +152,8 @@ def probes(e, x):
         lo = sorted(sp.void_at)[-2]
         out.append(("core between two central cavities", sp.core, f"{src} core '{sp.core:g}'", _dist(B, vl(-u, -v.hh), _w(x, (-u, lo + v.hh)))))
     if sp.void_hw_printed:
-        out.append(("leg (outer face to central cavity wall)", sp.w / 2 - v.hw, f"{src} '2'", _dist(B, _w(x, (-sp.w / 2, cy)), _w(x, (-v.hw, cy)))))
+        m0 = mill_in(sp, (-1.0, 0.0))
+        out.append(("leg (outer face to central cavity wall)", sp.w / 2 - v.hw - m0, less_milled(f"{src} '2'", m0), _dist(B, _w(x, (-sp.w / 2 + m0, cy)), _w(x, (-v.hw, cy)))))
     out.append(("central cavity width (wall to wall)", 2 * v.hw, f"{src} drawing, {tag}" if not sp.void_hw_printed else f"{src} '2' (outer face to wall)",
                 _dist(B, vl(-v.hw, 0.0), vl(v.hw, 0.0))))
     out.append(("central cavity height (roof to floor)", 2 * v.hh, f"{src} drawing, {tag}; roof = bore centre less half the core", _dist(B, vl(0.0, v.hh), vl(0.0, -v.hh))))
@@ -163,17 +173,20 @@ def hollow_probes(sp, x, sp_, u, src, B):
                 _dist(B, _w(x, (Wd - s.depth, y0 + u)), _w(x, (Wd - s.depth - sp.core, y0)))))
     if hl.kind == "two":
         out.append(("web between the two cavities", hl.mweb, f"{src} '{hl.mweb:g}'", _dist(B, _w(x, (0.0, hl.mweb / 2)), _w(x, (0.0, -hl.mweb / 2)))))
-        out.append(("lip over the arm tip (outer face to cavity roof)", s.lip, f"{src} '{s.lip:g}'", _dist(B, _w(x, (0.0, H)), _w(x, (0.0, H - s.lip)))))
+        m0 = mill_in(sp, (0.0, 1.0))
+        out.append(("lip over the arm tip (outer face to cavity roof)", s.lip - m0, less_milled(f"{src} '{s.lip:g}'", m0), _dist(B, _w(x, (0.0, H - m0)), _w(x, (0.0, H - s.lip)))))
         cm = s.floor_half - Wd + s.depth + fd                  # the cavity flank beside the right slot's upper flank lies on y - x = cm
         xw = p / 2 + s.floor_half; ln = p / 2 - hl.arm_hw
         m = ((xw + ln - cm) / 2, (xw + cm + ln) / 2)             # the middle of that flank
     else:
         out.append(("web between the central and an outer cavity", hl.mweb, f"{src} drawing 1.500; the 4060's printed 1.5 (data/series-common.csv)",
                     _dist(B, _w(x, (0.0, p / 2 + sp.core / 2)), _w(x, (0.0, p / 2 + sp.core / 2 + hl.mweb)))))
-        out.append(("leg (outer face to cavity roof)", hl.leg, f"{src} '{hl.leg:g}'", _dist(B, _w(x, (0.0, H)), _w(x, (0.0, H - hl.leg)))))
+        m0 = mill_in(sp, (0.0, 1.0))
+        out.append(("leg (outer face to cavity roof)", hl.leg - m0, less_milled(f"{src} '{hl.leg:g}'", m0), _dist(B, _w(x, (0.0, H - m0)), _w(x, (0.0, H - hl.leg)))))
         s0 = p / 2 + sp.core / 2 + hl.mweb; clo = p / 2 + s.floor_half - Wd + s.depth + fd; wl = Wd - hl.leg
         chi = Wd - s.depth + 1.5 * p - s.floor_half - fd; yw = (clo + chi) / 2          # the middle of the outer cavity's wall
-        out.append(("leg (outer face to cavity wall)", hl.leg, f"{src} '{hl.leg:g}'", _dist(B, _w(x, (Wd, yw)), _w(x, (wl, yw)))))
+        m1 = mill_in(sp, (1.0, 0.0))
+        out.append(("leg (outer face to cavity wall)", hl.leg - m1, less_milled(f"{src} '{hl.leg:g}'", m1), _dist(B, _w(x, (Wd - m1, yw)), _w(x, (wl, yw)))))
         m = ((s0 - clo + wl) / 2, (s0 + wl + clo) / 2)
     # the foot of that point on the right slot's 45 degree flank (the printed-to-drawn web, square to both faces)
     foot = (m[0] + hl.fweb / math.sqrt(2), m[1] - hl.fweb / math.sqrt(2))

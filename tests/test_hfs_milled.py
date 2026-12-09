@@ -280,8 +280,36 @@ class ReaderKeys(unittest.TestCase):
     def test_the_base_section_key_is_read_as_text(self):
         import re
         for d in ("hfs-extrusion", "hfs-other-shapes"):
-            src = open(os.path.join(GEN, "parametric", d, "generator.rhai")).read()
+            with open(os.path.join(GEN, "parametric", d, "generator.rhai")) as fh:
+                src = fh.read()
             self.assertIn("fn ktext(x)", src, d)
             reads = re.findall(r'[^(\s]*\(?table\("milled", mk, "base"\)', src)
             self.assertTrue(reads, d)
             self.assertTrue(all(r.startswith("ktext(") for r in reads), (d, reads))
+
+
+class WallProbes(unittest.TestCase):
+    """A wall measured from an outer face starts at the face as milled: on the HFSP5's two milled faces that is `mill` in from the base
+    section's face, and the expected wall is that much thinner (CI round 2: the 4040, 4060, 4080, 6020, 8020 and 8040 expected the base 2 / 3.5
+    and measured 1.6 / 3.1)."""
+    def test_outer_face_probes_lie_on_the_milled_section(self):
+        for size in sorted(pr.MILLED):
+            e = ext.parse(f"HFSP5-{size}-500"); sp = e.spec
+            half_w, half_h = sp.w / 2 - (sp.mill if sp.mill_axis == "Y" else 0.0), sp.h / 2 - (sp.mill if sp.mill_axis == "Z" else 0.0)
+            rows = check.free_probes(e, 250.0) if sp.free else check.probes(e, 250.0)
+            for lab, spec, src, cmd in rows:
+                for it in cmd["params"]["items"]:
+                    _, y, z = it["point"]
+                    self.assertLessEqual(abs(y), half_w + 1e-9, (size, lab, it["point"]))
+                    self.assertLessEqual(abs(z), half_h + 1e-9, (size, lab, it["point"]))
+                if "outer face" in lab:
+                    a, b = (it["point"] for it in cmd["params"]["items"])
+                    self.assertAlmostEqual(spec, math.dist(a, b), 9, (size, lab))
+
+    def test_a_wall_on_a_milled_face_is_the_base_value_less_the_milling(self):
+        for size, base in (("4040", "4040"), ("6020", "2060"), ("8040", "4080")):
+            milled = {l: s for l, s, *_ in check.probes(ext.parse(f"HFSP5-{size}-500"), 250.0)}
+            plain = {l: s for l, s, *_ in check.probes(ext.parse(f"HFS5-{base}-500"), 250.0)}
+            walls = [l for l in milled if "outer face" in l]
+            self.assertTrue(walls, size)
+            self.assertTrue(any(abs(plain[l] - milled[l] - 0.4) < 1e-9 for l in walls), (size, {l: (plain[l], milled[l]) for l in walls}))
