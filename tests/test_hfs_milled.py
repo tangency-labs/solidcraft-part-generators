@@ -215,8 +215,9 @@ class ProofSheet(unittest.TestCase):
         self.assertNotIn("P4040", self.proof.DRAWINGS)
 
     def test_drawing_choice_and_the_milled_faces_excluded(self):
-        d = self.proof.drawing("HFSP5-2040-500")
-        self.assertEqual(d["clip"], self.proof.DRAWINGS["P2040"]["clip"])
+        for code, base in (("HFSP5-2040-500", "2040"), ("HFSP5-2020-500", "2020"), ("HFSP5-404020-500", "404020")):   # to scale, not p.2690's schematic
+            d = self.proof.drawing(code)
+            self.assertEqual(d["clip"], self.proof.DRAWINGS[base]["clip"], code); self.assertTrue(d["base_drawing"], code)
         d = self.proof.drawing("HFSP5-4040-500")
         self.assertNotIn("2690", d["url"])
         self.assertEqual(d["size_mm"], (40.0, 40.0))
@@ -271,7 +272,7 @@ class ProofSheet(unittest.TestCase):
         self.assertIn("prints no sectional area, mass or moment", n)
         self.assertIn("not printed", n)
         n2 = " ".join(self.proof.milled_notes("HFSP5-404020-500", _props(ext.parse("HFSP5-404020-500").spec), {"segments": []}))
-        self.assertIn("schematic", n2)
+        self.assertIn("schematic", n2); self.assertIn("HFS5 404020 drawing", n2)
 
 
 class ReaderKeys(unittest.TestCase):

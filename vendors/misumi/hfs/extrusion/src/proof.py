@@ -42,10 +42,10 @@ DRAWINGS["R404020"] = _s33([956, 262, 1026, 356], 0.469, (40.0, 40.0), (0.0, 0.0
 DRAWINGS["R2020"] = _s33([1050, 262, 1092, 356], 0.469, (20.0, 20.0), (0.0, 0.0), [-7.5, -10.8, 7.5, -3.4])
 # S35 p.2690, the milled HFSP5: the page draws four section drawings (square type = 2020, 2525 and 4040; rectangle horizontal = 4020 ...; rectangle vertical = 2040 ...;
 # L-shaped = 404020), each with T on the vertical and A on the horizontal and the two milled faces drawn as thick blue lines. They are schematic: no scale is printed, and
-# the square one is a one-slot-per-face 2020-like section drawn for every square size. The ones that follow a size's own shape are used as the overlay (clips and outline widths
+# the square one is a one-slot-per-face 2020-like section drawn for every square size. Clips and outline widths
 # from `tools/proof strokes`, outline 0.565 pt, the milled faces 1.413 pt; size_mm = A x T as the page lists them, the drawing's scale is the mean of its two axes);
-# every other size (and 4020, which the page draws on its side, T vertical, where our section has T along Y) is overlaid on its HFS5 section's own drawing instead,
-# with the two milled faces listed as excluded places (see `drawing`).
+# they are kept as the fallback for a size whose HFS5 section has no drawing here: every size is overlaid on its HFS5 section's own drawing, which is to scale,
+# with the two milled faces listed as excluded places (see `milled_drawing`).
 S35 = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2690.pdf"
 _S35_HTML = 'MISUMI FA catalogue 2019 (US), page 2690 (<a href="https://us.misumi-ec.com/pdf/fa/2019/2019_US_2690.pdf">PDF</a>, the left-hand page of the two-page spread 2690 / 2691)'
 def _s35(clip, stroke, size, zoom):
@@ -61,13 +61,14 @@ GROOVE_ROW = {"2020": 1906, "2040": 2007, "4040": 3007, "2060": 4005, "2080": 40
               "30A20": 6107, "45A20": 6107, "60A20": 6107, "404020": 6107, "R404020": 6107, "R2020": 6107, "3030": 7010}
 
 def milled_drawing(e):
-    """The drawing of an HFSP5 code: its own on p.2690 where the page draws this size's shape, else its HFS5 section's drawing (a drawing of the unmilled section:
-    the two milled faces are listed as excluded places, so the outline distance shows the rest and, in brackets, the whole)."""
+    """The drawing of an HFSP5 code: its HFS5 section's own drawing, which is to scale (a drawing of the unmilled section: the two milled faces are listed as
+    excluded places, so the outline distance shows the rest and, in brackets, the whole). p.2690's own drawings are schematic (no scale, proportions off the printed
+    A : T), so one is used only for a size whose HFS5 section has no drawing here."""
     sp = e.spec
-    if sp.key in DRAWINGS:
-        d = dict(DRAWINGS[sp.key]); d.update(plane="x", at=0.0)
-        return d
     if sp.skey not in DRAWINGS:
+        if sp.key in DRAWINGS:
+            d = dict(DRAWINGS[sp.key]); d.update(plane="x", at=0.0)
+            return d
         raise SystemExit(f"no drawing location for {sp.key} yet: its base section {sp.skey} has none in DRAWINGS (src/proof.py)")
     d = dict(DRAWINGS[sp.skey]); d.setdefault("size_mm", (sp.w, sp.h)); d.setdefault("origin_mm", (0.0, 0.0)); d.update(plane="x", at=0.0)
     along, across = (sp.w, sp.h) if sp.mill_axis == "Z" else (sp.h, sp.w)
@@ -909,7 +910,7 @@ def milled_dimensions(code, props, drw):
     n_milled = check_milled_slots(sp)
     where = "the model's Z" if sp.mill_axis == "Z" else "the model's Y"
     printed_bores = sorted({b[2] for b in sp.bores} | {b[2] for b in sp.loop_bores})
-    schematic = bool(drw) and bool(DRAWINGS.get(sp.key, {}).get("schematic"))
+    schematic = bool(drw) and sp.skey not in DRAWINGS and bool(DRAWINGS.get(sp.key, {}).get("schematic"))     # only p.2690's fallback drawing is schematic
     rows = [
         {"item": "T: overall size across the two milled faces", "tier": 1, "printed": sp.size_t, "drawing": None, "ours": ours_t, "tol": 0.005,
          "note": f"printed in the table of S35 p.2690 (T +-0.05; the note on the slot detail says +-0.1, the table value is used, sources.toml row 8006); along {where}. The drawing has no scale"},
@@ -962,7 +963,7 @@ def milled_independent(code, props, build):
 def milled_notes(code, props, drw):
     e = ext.parse(code); sp = e.spec; s = sp.slot
     removed = milled_removed_area(sp)
-    base_drw = bool(drw) and not DRAWINGS.get(sp.key)
+    base_drw = bool(drw) and sp.skey in DRAWINGS                   # the overlay is the HFS5 drawing (milled_drawing)
     n = [f"Section 4 has no independent evidence: S35 p.2690 prints no sectional area, mass or moment of the HFSP5. It prints T and A of each size (T +-0.05 in the table, +-0.1 in the note: the table is used), the "
          f"milled lip 1.6 of the slot detail, the length range 100 to 3000 mm, and the alterations. The one area row is the HFS5 {sp.base} section's printed {P[sp.base].published_area:g} mm2 less the {removed:.3f} mm2 "
          f"our clip removes, marked not independent.",
@@ -975,7 +976,7 @@ def milled_notes(code, props, drw):
          f"horizontal list (4020, 5025, 6020, 8020, 6040, 8040) have T along the model's Y here (data/milled.csv axis Y), a quarter turn from the page's drawing. Both lie in the same section; "
          f"the page prints no direction for a part in space (sources.toml row 8009)."]
     if base_drw:
-        n.append(f"Drawing: the page's own drawing for the {sp.size} is a generic section (the square type is the one-slot 2020, drawn for every square size, and no drawing has a scale), so it is not an outline of this shape. "
+        n.append(f"Drawing: the page's own drawings are schematic (no scale is printed, the drawn proportions differ from the printed A : T, and the square type is the one-slot 2020 drawn for every square size), so they are read for the layout only. "
                  f"The overlay is the HFS5 {sp.skey} drawing instead, with the two milled faces left out of the summary as listed places (the figure in brackets is the whole outline): "
                  f"that drawing is of the unmilled section, so the milled faces differ from it by {sp.mill:g} mm by construction.")
     else:
