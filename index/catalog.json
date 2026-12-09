@@ -3,8 +3,8 @@
  "generators": [
   {
    "id": "misumi.hfs.extrusion",
-   "name": "MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550",
-   "version": "0.9.0",
+   "name": "MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550 and the other shapes of p.2689",
+   "version": "0.10.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -21,7 +21,12 @@
     "4060",
     "4080",
     "2525",
-    "2550"
+    "2550",
+    "HFSR5",
+    "HFS30A5",
+    "HFS45A5",
+    "HFS60A5",
+    "404020"
    ],
    "keywords": [
     "slot profile",
@@ -68,11 +73,74 @@
       "HFS6-3030-100",
       "MGN12H2R300Z0C"
      ]
+    },
+    {
+     "id": "hfs5-404020",
+     "generator": "extrusion",
+     "pattern": "^K?HFS5-(?P<profile>404020)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "profile": "{profile}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "HFS5-404020-500",
+      "HFS5-404020-800-TPW",
+      "KHFS5-404020-4000"
+     ],
+     "negative_examples": [
+      "HFS5-404020",
+      "HFS5-404020-",
+      "HFS6-404020-100"
+     ]
+    },
+    {
+     "id": "hfsr5",
+     "generator": "extrusion",
+     "pattern": "^K?HFSR5-(?P<profile>404020|2020)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "profile": "{profile}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "HFSR5-404020-500",
+      "HFSR5-2020-1000",
+      "KHFSR5-2020-4000",
+      "HFSR5-404020-300-LTP"
+     ],
+     "negative_examples": [
+      "HFSR5-2020",
+      "HFSR6-2020-100"
+     ]
+    },
+    {
+     "id": "hfs-angled",
+     "generator": "extrusion",
+     "pattern": "^K?HFS(?:30|45|60)A5-(?P<profile>20)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "profile": "{profile}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "HFS30A5-20-800",
+      "HFS45A5-20-500-LTP",
+      "HFS60A5-20-1000-TPW",
+      "KHFS30A5-20-4000"
+     ],
+     "negative_examples": [
+      "HFS30A5-20",
+      "HFS90A5-20-100"
+     ]
     }
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
-   "sources_hash": "sha256:0e57edf1530e0e0a8f61541883561a6472f04f6245af354d7b6f052b4bc64d83"
+   "sources_hash": "sha256:57b1e8fadb464f2549fc2a5869d43172771f3dc753486f6598b8a4cd583cc35b"
   }
  ]
 }

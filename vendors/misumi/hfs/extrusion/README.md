@@ -293,6 +293,29 @@ half width, is back-solved from 11.2 to 11.281 (+0.081, inside u = 0.224 mm; rul
 Its moments are inside the 1 % band, beyond the printed rounding. The corner hollows, lobes and slot are shared values
 (`data/series-common.csv`). `tools/check` passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
 
+### The other shapes (2019 catalogue p.2689): HFS30A5-20, HFS45A5-20, HFS60A5-20, HFS5-404020, HFSR5-404020, HFSR5-2020
+
+`tools/proof <code> --public` for each, against the page's six drawings ([PROOF-HFS30A5-20-500.md](PROOF-HFS30A5-20-500.md),
+[PROOF-HFS45A5-20-500.md](PROOF-HFS45A5-20-500.md), [PROOF-HFS60A5-20-500.md](PROOF-HFS60A5-20-500.md), [PROOF-HFS5-404020-500.md](PROOF-HFS5-404020-500.md),
+[PROOF-HFSR5-404020-500.md](PROOF-HFSR5-404020-500.md), [PROOF-HFSR5-2020-500.md](PROOF-HFSR5-2020-500.md); the pages with the drawing stay local):
+
+| Check | 30A | 45A | 60A | 404020 | R404020 | R2020 |
+|---|---|---|---|---|---|---|
+| Outline against the drawing, max both ways (line 0.33 mm) | 0.785 mm (printed beats drawn, below) | 0.628 / 0.589 mm (same) | 0.111 / 0.100 mm | 0.111 / 0.100 mm | 0.005 mm | 0.110 / 0.100 mm |
+| Area, mm2 (printed) | 227.50 (228) | 220.78 (221) | 227.38 (227) | 433.94 (429): CONFLICT, declared | 419.28 (419) | 149.45 (153): CONFLICT, declared |
+| Ix / Iy, mm4 (printed) | 8002 / 9842 (8000 / 9800) | 8590 / 9466 (8200 / 9200): CONFLICT, declared | 8664 / 9258 (8600 / 9200) | 65936 (66100) | 59595 (59500) | 5524 (5700): CONFLICT, declared |
+| Ix + Iy from SolidCraft's inertia tensor, mm4 (printed sum) | 17781 (17800) | 17990 (17400): CONFLICT, declared | 17868 (17800) | 131643 (132200) | 118897 (119000) | 10999 (11400): CONFLICT, declared |
+| Mass, kg/m at 2.69 g/cm3 (printed) | 0.612 (0.61) | 0.594 (0.59) | 0.612 (0.61) | 1.167 (1.16): CONFLICT, declared | 1.128 (1.13) | 0.402 (0.42): CONFLICT, declared |
+| Slot, lip, bore, corner round, groove depth and 120 degree groove, overall size where printed | printed | equal | equal | equal | equal | equal |
+
+The 30A and 45A outlines differ from the drawing by up to 0.785 and 0.628 mm: the printed base-to-bore height 10 and the printed
+30 degrees (the 30A drawing shows 25.4) are followed where the drawing differs by about 0.5 mm (sources.toml row 6102), and the 45A left wall (8.0, drawn
+8.113) and the 30A cap (8.023, drawn 8.187) are back-solved from the printed area within u = 0.165 mm (ruling D), so those rows stay beyond the line width, with their notes. Every
+declared conflict is in `data/conflicts.csv`; the SolidCraft inertia-tensor row follows the section moments' conflict. The other shapes read the shared slot,
+groove, bore, tapping and web values from `data/series-common.csv` (ruling E); the density of this page's figures is its own group, `A6N01SS-T5 [S33]`
+(2.69 g/cm3, fitted from the 60A, 45A, 30A and R404020; the 404020 and R2020 are left out by their area conflicts). `tools/check` passes every code in `codes.txt`
+on SolidCraft 0.55.0 and 0.57.0.
+
 ## Run
 
 ```

@@ -54,9 +54,9 @@ def drawing(code):
     d = dict(DRAWINGS[e.profile]); d.setdefault("size_mm", (sp.w, sp.h)); d.setdefault("origin_mm", (0.0, 0.0)); d.update(plane="x", at=0.0)
     return d
 
-def _slot(lines, top):
+def _slot(lines, top, reach=7.5):
     """Slot dimensions of the slot opening upward at the section's top edge (v = top), from straight segments ((u, v), (u, v))."""
-    L = [(a, b) for a, b in lines if all(abs(x) < 7 and top - 7.5 < y < top + 0.001 for x, y in (a, b))]
+    L = [(a, b) for a, b in lines if all(abs(x) < 7 and top - reach < y < top + 0.001 for x, y in (a, b))]
     hor = [(a, b) for a, b in L if abs(a[1] - b[1]) < 1e-3]; ver = [(a, b) for a, b in L if abs(a[0] - b[0]) < 1e-3]
     long_h = [(a, b) for a, b in hor if abs(a[0] - b[0]) > 1]
     floor = min(a[1] for a, b in long_h); roof = max(a[1] for a, b in long_h)
@@ -230,7 +230,7 @@ def free_dimensions(code, props, drw):
     e = ext.parse(code); sp = e.spec; s = sp.slot
     ours_lines = [(ed.a, ed.b) for lp in props["loops"] for ed in lp if not ed.arc]
     fr = pr.free_of(sp).frames; fr = fr[sorted(fr)[0]]
-    o = _slot(_local(ours_lines, fr), 0.0)
+    o = _slot(_local(ours_lines, fr), 0.0, 6.5)      # reach 6.5: the slot is 6 deep (+ the 0.3 groove); a cavity wall 7.5 from the face is not the slot
     u0, u1, v0, v1 = props["bbox"]
     pw, ph = PRINTED_SIZE.get(sp.key, (None, None))
     dw = dh = None
@@ -403,8 +403,11 @@ def independent(code, props, build):
             r.update(conflict=why, tol_pct=r["rounding"] / r["published"] * 100)
     pol = next((float(r[3]) for r in build["spec_rows"] if str(r[1]).startswith("polar moment")), None)
     if pol:
-        rows.append({"item": "Ix + Iy from SolidCraft's own inertia tensor, mm4", "published": sum(pub), "ours": pol, "tol_pct": 1.0,
-                     "how": "component.properties of the inserted part (a mesh integral)"})
+        prow = {"item": "Ix + Iy from SolidCraft's own inertia tensor, mm4", "published": sum(pub), "ours": pol, "tol_pct": 1.0,
+                "how": "component.properties of the inserted part (a mesh integral)"}
+        if sp.free and moment_conflict(sp.key, "smaller"):      # the same declared conflict seen through SolidCraft's tensor (as the spec check's row)
+            prow.update(conflict=moment_conflict(sp.key, "smaller"), tol_pct=sum(MOMENT_UNIT[sp.key]) / 2 / sum(pub) * 100)
+        rows.append(prow)
     return rows
 
 # the sweep of RULING E (2, 3): the drawn-only dimension of the cavities, per profile that has it: (series-common row or own name, label, own to one profile)
