@@ -76,6 +76,7 @@ def milled_drawing(e):
     steps = [-along / 2 + i * along / n for i in range(n + 1)]
     d["exclude"] = tuple(((u, s * across / 2, 3.2) if sp.mill_axis == "Z" else (s * across / 2, u, 3.2)) for s in (1, -1) for u in steps)
     d["base_drawing"] = True
+    d["source_html"] = f'{_S35_HTML} for the HFSP5 (T, A, the milled lip); the overlay is the drawing of the HFS5 {sp.skey} on {d["source_html"]}'
     return d
 
 def part(code):

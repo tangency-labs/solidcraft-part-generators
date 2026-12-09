@@ -90,7 +90,7 @@ KHFSR5-404020-4000	KHFSR5-404020: HFSR5 404020 is not sold as a fixed-length (K)
 HFSR5-2020-500-LTP	LTP: end tapping on the HFSR5-2020 is not modelled: the page rings the O3.3 bore for tapping, but the tap size, depth and number per end are on the alteration pages (P.2862), which are not available
 HFS30A5-20-500-LCH	LCH: wrench access holes: valid, but not modelled yet on the 20 profile (S3 p.759)
 HFS30A5-2020-500	profile '2020' not available for HFS30A5 here; modelled for the 5 series: ['30A20', '404020', '45A20', '60A20', 'R2020', 'R404020']
-HFS90A5-20-500	unknown 5 series type 'HFS90A5'; known: ['CAF6', 'EFS6', 'EFSB6', 'EFSC6', 'EFSF6', 'EFSFB6', 'EFSH6', 'EFST6', 'EFSTB6', 'GFS6', 'HFS30A5', 'HFS45A5', 'HFS5', 'HFS6', 'HFS60A5', 'HFSB6', 'HFSC5', 'HFSC6', 'HFSF5', 'HFSF6', 'HFSFB5', 'HFSFB6', 'HFSH5', 'HFSH6', 'HFSL6', 'HFSLB6', 'HFSR5', 'HFST5', 'HFST6', 'HFSTB5', 'HFSTB6', 'HFSY6', 'NEFS6', 'NEFSB6', 'NEFSF6', 'NEFST6', 'NFS6', 'NFSB6', 'NFSF5', 'NFSF6', 'NFSL6', 'NFST5']
+HFS90A5-20-500	unknown 5 series type 'HFS90A5'; known: ['CAF6', 'EFS6', 'EFSB6', 'EFSC6', 'EFSF6', 'EFSFB6', 'EFSH6', 'EFST6', 'EFSTB6', 'GFS6', 'HFS30A5', 'HFS45A5', 'HFS5', 'HFS6', 'HFS60A5', 'HFSB6', 'HFSC5', 'HFSC6', 'HFSF5', 'HFSF6', 'HFSFB5', 'HFSFB6', 'HFSH5', 'HFSH6', 'HFSL6', 'HFSLB6', 'HFSP5', 'HFSR5', 'HFST5', 'HFST6', 'HFSTB5', 'HFSTB6', 'HFSY6', 'NEFS6', 'NEFSB6', 'NEFSF6', 'NEFST6', 'NFS6', 'NFSB6', 'NFSF5', 'NFSF6', 'NFSL6', 'NFST5']
 HFSB5-404020-500	profile '404020' not available for HFSB5 here; modelled for the 5 series: ['2020', '2040', '2060', '2080', '2525', '2550', '4040', '4060', '4080']
 KHFS30A5-20-1000	KHFS30A5-20 comes only in [4000] mm, not 1000
 HFS5-20-500	profile '20' not available for HFS5 here; modelled for the 5 series: ['30A20', '404020', '45A20', '60A20', 'R2020', 'R404020']
@@ -111,3 +111,15 @@ HFS6-6060-500	HFS6-6060: valid profile of the catalogue, not modelled yet; model
 HFS6-2020-500	profile '2020' not available for HFS6 here; modelled for the 6 series: ['3030']
 HFS5-3030-500	profile '3030' not available for HFS5 here; modelled for the 5 series: ['2020', '2040', '2060', '2080', '2525', '2550', '4040', '4060', '4080']
 NFS5-3030-500	profile '3030' not available for NFS5 here; modelled for the 5 series: ['2020', '2040', '2060', '2080', '2525', '2550', '4040', '4060', '4080']
+HFSP5-2020-99.5	length 99.5 mm outside 100-3000 mm
+HFSP5-2020-3000.5	length 3000.5 mm outside 100-3000 mm
+HFSP5-2020-100.3	length 100.3 mm is not a multiple of 0.5 mm
+KHFSP5-2020-1000	KHFSP5-2020: HFSP5 2020 is not sold as a fixed-length (K) extrusion
+HFS5-4020-500	profile '4020' not available for HFS5 here; modelled for the 5 series: ['2020', '2040', '2060', '2080', '2525', '2550', '4040', '4060', '4080']
+HFSP5-3030-500	profile '3030' not available for HFSP5 here; modelled sizes of the HFSP5: ['2020', '2040', '2060', '2080', '2525', '2550', '4020', '4040', '404020', '4060', '4080', '5025', '6020', '6040', '8020', '8040']
+HFSP5-2020-500-LTP-TPW	end tapping given twice for the same end (TPW)
+HFSP5-2020-500-Z5-XA20	Z5: counterboring of the HFSP5: valid (S35 p.2690), not modelled: the page prints the diameters and the position range, not the depth or the walls it passes
+HFSP5-4040-800-D7-AV100	D7: wrench hole drilling of the HFSP5: valid (S35 p.2690), not modelled: the page prints the diameter and the position range, not the walls it passes
+HFSP5-2020-500-LCH	alteration 'LCH' is not listed for the HFSP5 on p.2690 (it lists LTP, RTP, TPW, Z5 / Z6 with XA to XE, D7 with AV to EV)
+HFSP5-2020-500-SC	alteration 'SC' is not listed for the HFSP5 on p.2690 (it lists LTP, RTP, TPW, Z5 / Z6 with XA to XE, D7 with AV to EV)
+HFSP6-2020-500	unknown 6 series type 'HFSP6'; known: ['CAF6', 'EFS6', 'EFSB6', 'EFSC6', 'EFSF6', 'EFSFB6', 'EFSH6', 'EFST6', 'EFSTB6', 'GFS6', 'HFS30A5', 'HFS45A5', 'HFS5', 'HFS6', 'HFS60A5', 'HFSB6', 'HFSC5', 'HFSC6', 'HFSF5', 'HFSF6', 'HFSFB5', 'HFSFB6', 'HFSH5', 'HFSH6', 'HFSL6', 'HFSLB6', 'HFSP5', 'HFSR5', 'HFST5', 'HFST6', 'HFSTB5', 'HFSTB6', 'HFSY6', 'NEFS6', 'NEFSB6', 'NEFSF6', 'NEFST6', 'NFS6', 'NFSB6', 'NFSF5', 'NFSF6', 'NFSL6', 'NFST5']

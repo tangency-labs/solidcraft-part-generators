@@ -1,0 +1,38 @@
+== HFSP5-5025-500
+PASS      one closed body                                                                                    spec         1  got          1           [S35 p.2690]
+PASS      overall T (across the milled faces)                                                                spec      24.2  got    24.2000  +-0.005  [S35 p.2690 'T 24.2'] the model's Y-normal faces; the page prints T +-0.05
+PASS      overall A (the other way)                                                                          spec        50  got    50.0000  +-0.005  [S35 p.2690 'A 50']
+PASS      overall width (Y)                                                                                  spec      24.2  got    24.2000  +-0.005  [S35 p.2690 '24.2']
+PASS      overall height (Z)                                                                                 spec        50  got    50.0000  +-0.005  [S35 p.2690 '50']
+PASS      length (X)                                                                                         spec       500  got   500.0000  +-0.005  [S35 p.2690 L range] spec tol +-0.5
+PASS      slot mouth width                                                                                   spec         6  got     6.0000  +-0.005  [S35 p.2690 '6']
+PASS      slot cavity width                                                                                  spec        12  got    12.0000  +-0.005  [S35 p.2690 '12']
+PASS      lip thickness                                                                                      spec         2  got     2.0000  +-0.005  [S35 p.2690 '2']
+PASS      distance between opposite slot floors (T to B)                                                     spec        38  got    38.0000  +-0.005  [S35 p.2690 derived: height less two slot depths]
+PASS      core (slot floor to central cavity)                                                                spec        13  got    13.0000  +-0.005  [S35 p.2690 core '13']
+PASS      central cavity width (wall to wall)                                                                spec     22.56  got    22.5620  +-0.005  [S35 p.2690 drawing, measured from the drawing, not printed]
+PASS      central cavity height (roof to floor)                                                              spec        12  got    12.0000  +-0.005  [S35 p.2690 drawing, measured from the drawing, not printed; roof = bore centre less half the core]
+PASS      central cavity wall length (shoulder to shoulder)                                                  spec      10.4  got    10.4000  +-0.005  [S35 p.2690 drawing, measured from the drawing, not printed]
+PASS      slot depth, R slot 1 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot depth, R slot 2 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot depth (outer face to floor)                                                                   spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot depth, L slot 1 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot depth, L slot 2 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot depth, B slot 1 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot-floor centre groove: two flank planes in the top slot                                         spec         2  got          2           [S31 p.2688 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor centre groove depth                                                                     spec       0.3  got     0.3000  +-0.005  [S31 p.2688 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor centre groove width                                                                     spec     1.039  got     1.0392  +-0.005  [S31 p.2688 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      cross-section area vs drawing                                                                      spec     473.5  got   473.4549  +-0.473455 [S35 p.2690 drawing] area from the dimensions
+PASS      series-common values: no two profiles of the series carry different values for a shared dimension  spec       yes  got        yes           [data/series-common.csv] RULING (E): 337 values, each defined once and read by every profile that has it
+PASS      polar moment Ix + Iy vs the exact clip of the section (SolidCraft inertia tensor)                  spec 1.467e+05  got 146566.5555  +-1466.64 [S35 p.2690 drawing] I_xx / (rho L) from component.properties against expected_moments of the milled outline; no printed value exists on this page
+PASS      bore O6.8 at (0, 12.5)                                                                             spec       yes  got        yes           [S35 p.2690]
+PASS      bore O6.8 at (0, -12.5)                                                                            spec       yes  got        yes           [S35 p.2690]
+PASS      bores O6.8 (count)                                                                                 spec         2  got          2           [S35 p.2690]
+PASS      outer corners R1 (count, with the cavity rounds of the same radius)                                spec       >=8  got          8           [S35 p.2690] '4-R1'
+PASS      lip-tip rounds R0.3 (count)                                                                        spec       >=4  got          4           [S35 p.2690 drawing] measured; R0.3 printed on S5 p.756
+PASS      cavity rounds R0.5 (count)                                                                         spec       >=8  got          8           [S35 p.2690 drawing] measured from the drawing, not printed
+PASS      cavity rounds R1.3 (count)                                                                         spec       >=8  got          8           [S35 p.2690 drawing] measured from the drawing, not printed
+PASS      cavity rounds R1.5 (count)                                                                         spec       >=4  got          4           [S35 p.2690 drawing] measured from the drawing, not printed
+PASS      volume = area x L                                                                                  spec 2.367e+05  got 236727.4684  +-1      [derived]
+PASS      part number metadata                                                                               spec HFSP5-5025-500  got HFSP5-5025-500           [-]
+36/36 passed

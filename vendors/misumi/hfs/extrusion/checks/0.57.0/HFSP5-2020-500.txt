@@ -1,0 +1,28 @@
+== HFSP5-2020-500
+PASS      one closed body                                                                                    spec         1  got          1           [S35 p.2690]
+PASS      overall T (across the milled faces)                                                                spec      19.2  got    19.2000  +-0.005  [S35 p.2690 'T 19.2'] the model's Z-normal faces; the page prints T +-0.05
+PASS      overall A (the other way)                                                                          spec        20  got    20.0000  +-0.005  [S35 p.2690 'A 20']
+PASS      overall width (Y)                                                                                  spec        20  got    20.0000  +-0.005  [S35 p.2690 '20']
+PASS      overall height (Z)                                                                                 spec      19.2  got    19.2000  +-0.005  [S35 p.2690 '19.2']
+PASS      length (X)                                                                                         spec       500  got   500.0000  +-0.005  [S35 p.2690 L range] spec tol +-0.5
+PASS      slot mouth width                                                                                   spec         6  got     6.0000  +-0.005  [S35 p.2690 '6']
+PASS      slot cavity width                                                                                  spec        12  got    12.0000  +-0.005  [S35 p.2690 '12']
+PASS      lip thickness                                                                                      spec       1.6  got     1.6000  +-0.005  [S35 p.2690 '2' less the milled 0.4]
+PASS      core width (slot floor to floor)                                                                   spec         8  got     8.0000  +-0.005  [S35 p.2690 core]
+PASS      slot depth, R slot 1 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot depth (outer face to floor)                                                                   spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot depth, L slot 1 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot depth, B slot 1 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S35 p.2690 depth '6']
+PASS      slot-floor centre groove: two flank planes in the top slot                                         spec         2  got          2           [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor centre groove depth                                                                     spec       0.3  got     0.3000  +-0.005  [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor centre groove width                                                                     spec     1.039  got     1.0392  +-0.005  [S32 p.2686 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      cross-section area vs drawing                                                                      spec     171.5  got   171.5462  +-0.171546 [S35 p.2690 drawing] area from the dimensions
+PASS      series-common values: no two profiles of the series carry different values for a shared dimension  spec       yes  got        yes           [data/series-common.csv] RULING (E): 337 values, each defined once and read by every profile that has it
+PASS      polar moment Ix + Iy vs the exact clip of the section (SolidCraft inertia tensor)                  spec 1.339e+04  got 13348.0043  +-133.865 [S35 p.2690 drawing] I_xx / (rho L) from component.properties against expected_moments of the milled outline; no printed value exists on this page
+PASS      bore O4.2 at (0, 0)                                                                                spec       yes  got        yes           [S35 p.2690]
+PASS      bores O4.2 (count)                                                                                 spec         1  got          1           [S35 p.2690]
+PASS      outer corners R1 (count)                                                                           spec         4  got          4           [S35 p.2690] '4-R1'
+PASS      lip-tip rounds R0.3 (count)                                                                        spec       >=4  got          4           [S35 p.2690 drawing] measured; R0.3 printed on S5 p.756
+PASS      volume = area x L                                                                                  spec 8.577e+04  got 85773.0918  +-1      [derived]
+PASS      part number metadata                                                                               spec HFSP5-2020-500  got HFSP5-2020-500           [-]
+26/26 passed
