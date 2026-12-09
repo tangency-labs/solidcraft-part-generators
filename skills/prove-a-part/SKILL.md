@@ -155,6 +155,10 @@ The first profile of a second series meets each of these, so do them before the 
 9. **The recipe is extended by a script that writes the new sketch with the same segment writer as the old ones** (check it first by regenerating
    an existing sketch and comparing: both must be equal), then the script's result is committed; thread picks use `faces` +
    `single_face_selection` on the tapped bore wall (`[x, bx + d/2, by]`), and every old row suppresses the new features.
+10. **A reader's expression may nest only about four calls deep** (SolidCraft: 16 levels inside a function, 32 at top level; each open call argument costs
+   about four). `pylist(sorted_list(nonempty(split_bar(param("x")))))` made every code of both designs fail to parse. Put a lookup in a helper
+   (`plist(name)`), build lists with `+=` statements, and run `python -m unittest discover tests` (`tests/test_rhai_depth.py`, `runtime/rhai_depth.py`
+   estimates the nesting of every reader offline).
 
 **Changing a number later (a data/ edit) touches more than data/.** The recipe's `config.row` values and its parameter defaults are
 typed in, not read from `data/profiles.csv`, and an old profile's sketch may carry literals (the 2020's groove was +-0.3 / 0.3

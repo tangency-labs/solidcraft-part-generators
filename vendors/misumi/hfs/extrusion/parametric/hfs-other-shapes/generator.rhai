@@ -33,6 +33,7 @@ fn side_name(side) { if side == "L" { "left" } else { "right" } }
 fn mm(x) { g(x) + " mm" }
 fn param(name) { table("params", name, "value") }
 fn ch(a, i) { a.sub_string(i, 1) }
+fn plist(name) { nonempty(split_bar(param(name))) }          // a bar-separated table value as a list, without its empty cell
 
 // ---- the type and profile -----------------------------------------------------------------------
 fn check_type(fields) {           // -> series ("5" or "6"); refuses
@@ -42,14 +43,17 @@ fn check_type(fields) {           // -> series ("5" or "6"); refuses
         let shown = code_template(fields);
         refuse("invalid", `'${shown}': expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP`);
     }
-    let types_here = sorted_list(nonempty(split_bar(param("types" + last))));
-    let other = nonempty(split_bar(param("other_types")));
+    let types_here = sorted_list(plist("types" + last));
+    let other = plist("other_types");
     if typ in other {
         let tl = pylist(types_here);
         refuse("not_modelled", `${typ}: valid ${last} series type, but only ${tl} are drawn`);
     }
     if !(typ in types_here) {
-        let known = pylist(sorted_list(nonempty(split_bar(param("types5"))) + nonempty(split_bar(param("types6"))) + other));
+        let all = plist("types5");
+        all += plist("types6");
+        all += other;
+        let known = pylist(sorted_list(all));
         refuse("invalid", `unknown ${last} series type '${typ}'; known: ${known}`);
     }
     last
@@ -62,9 +66,9 @@ fn profile_key(typ, size) {       // HFS30A5 + 20 -> 30A20, HFSR5 + 2020 -> R202
     size
 }
 fn check_profile(typ, size, prof, series) {
-    let profs = sorted_list(nonempty(split_bar(param("profiles" + series))));
+    let profs = sorted_list(plist("profiles" + series));
     let pl = pylist(profs);
-    if prof in nonempty(split_bar(param("not_yet" + series))) {
+    if prof in plist("not_yet" + series) {
         refuse("not_modelled", `${typ}-${size}: valid profile of the catalogue, not modelled yet; modelled: ${pl}`);
     }
     if !(prof in profs) {
@@ -250,7 +254,7 @@ fn foreign(fields) {
     let tok = if fields.size == () { "" } else { fields.size.to_string() };
     if typ in split_bar(param("other_only_types")) { return true; }
     let last = ch(typ, typ.len() - 1);              // a design that draws no profile of a series (the first design: the 6 series) is not asked about its codes
-    if (last == "5" || last == "6") && nonempty(split_bar(param("profiles" + last))).len() == 0 { return true; }
+    if (last == "5" || last == "6") && plist("profiles" + last).len() == 0 { return true; }
     if `${typ}:${tok}` in split_bar(param("other_pairs")) { return true; }
     false
 }
