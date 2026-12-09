@@ -71,7 +71,8 @@ def milled_drawing(e):
         raise SystemExit(f"no drawing location for {sp.key} yet: its base section {sp.skey} has none in DRAWINGS (src/proof.py)")
     d = dict(DRAWINGS[sp.skey]); d.setdefault("size_mm", (sp.w, sp.h)); d.setdefault("origin_mm", (0.0, 0.0)); d.update(plane="x", at=0.0)
     along, across = (sp.w, sp.h) if sp.mill_axis == "Z" else (sp.h, sp.w)
-    steps = [(-along / 2 + 3.0 + i * 3.0) for i in range(int((along - 3.0) // 3.0))]
+    n = math.ceil(along / 3.0)                      # circles of 3.2 at most 3 apart, end to end, so both corners (cut by the milling too) are left out
+    steps = [-along / 2 + i * along / n for i in range(n + 1)]
     d["exclude"] = tuple(((u, s * across / 2, 3.2) if sp.mill_axis == "Z" else (s * across / 2, u, 3.2)) for s in (1, -1) for u in steps)
     d["base_drawing"] = True
     return d

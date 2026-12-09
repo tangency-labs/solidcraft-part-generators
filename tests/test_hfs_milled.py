@@ -313,3 +313,19 @@ class WallProbes(unittest.TestCase):
             walls = [l for l in milled if "outer face" in l]
             self.assertTrue(walls, size)
             self.assertTrue(any(abs(plain[l] - milled[l] - 0.4) < 1e-9 for l in walls), (size, {l: (plain[l], milled[l]) for l in walls}))
+
+
+class BaseDrawingExclusions(unittest.TestCase):
+    """On the HFS5 drawing an HFSP5 is overlaid on, the milled faces are left out end to end, both corners included (the milling cuts them too)."""
+    def test_both_ends_of_each_milled_face_are_left_out(self):
+        with patch.dict(sys.modules, {"pypdf": types.SimpleNamespace(PdfReader=None), "pypdf.generic": types.SimpleNamespace(ContentStream=None)}):
+            from src import proof as prf
+        for code in ("HFSP5-4040-500", "HFSP5-4020-500", "HFSP5-8040-500"):
+            e = ext.parse(code); sp = e.spec; d = prf.milled_drawing(e)
+            self.assertTrue(d.get("base_drawing"), code)      # these three are overlaid on their HFS5 section's drawing
+            along, across = (sp.w, sp.h) if sp.mill_axis == "Z" else (sp.h, sp.w)
+            i = 0 if sp.mill_axis == "Z" else 1
+            for side in (1, -1):
+                us = sorted(c[i] for c in d["exclude"] if c[1 - i] == side * across / 2)
+                self.assertAlmostEqual(us[0], -along / 2, 9, code); self.assertAlmostEqual(us[-1], along / 2, 9, code)
+                self.assertTrue(all(b - a <= 3.0 + 1e-9 for a, b in zip(us, us[1:])), code)
