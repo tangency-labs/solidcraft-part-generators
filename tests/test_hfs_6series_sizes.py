@@ -18,7 +18,7 @@ NEW = ("3060", "3090", "30120", "6060", "6090", "60120")
 PRINTED = {"3060": (592, 1.6, 53300, 205600), "3090": (902, 2.44, 84400, 662800), "30120": (1188, 3.21, 111900, 1522000),
            "6060": (971, 2.63, 414000, 414000), "6090": (1147, 3.10, 526000, 1110000), "60120": (1677, 4.53, 690000, 2467000)}
 AREA_CONFLICT = {"3090", "6090"}
-MASS_CONFLICT = {"30120", "6060"}
+MASS_CONFLICT = {"30120", "6060", "60120"}
 
 
 class Printed(unittest.TestCase):
@@ -48,14 +48,15 @@ class Printed(unittest.TestCase):
         got = {(k, r) for (k, r) in pr.CONFLICTS if k in NEW}
         self.assertEqual(got, {(k, "area") for k in AREA_CONFLICT} | {(k, "mass") for k in MASS_CONFLICT})
 
-    def test_the_centroid_lies_on_the_drawing_centre_except_on_the_60120(self):
-        """The 60120's central cavity is drawn 0.18 mm off the centre line (kept as drawn); every other size is centred to 0.01 mm."""
+    def test_the_centroid_lies_on_the_drawing_centre(self):
+        """The 60120's central cavity is drawn 0.19 mm off the centre line, inside the drawing's uncertainty u = 0.272 mm (sources.toml 7013), so it is modelled
+        centred (mirror-symmetric walls); every size is then centred to 0.02 mm."""
         from src import free
         for k in NEW:
             p = pr.P[k]
             _, c, *_ = free.section(pr.free_of(p), p.bores)
             with self.subTest(size=k):
-                self.assertLess(math.hypot(*c), 0.2 if k == "60120" else 0.01)
+                self.assertLess(math.hypot(*c), 0.02)
 
 
 class Density(unittest.TestCase):

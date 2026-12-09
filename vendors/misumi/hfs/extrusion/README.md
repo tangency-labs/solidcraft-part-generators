@@ -143,15 +143,15 @@ the 6060 has none).
 | 30120 | 1191.06 (+0.26 %) | 1188 | 3.216 | 3.21 | within 1 % |
 | 6060 | 971.06 | 971 | 2.622 | 2.63 | within 1 % |
 | 6090 | 1156.75 (+0.85 %) | 1147 | 3.123 | 3.10 | within 1 % |
-| 60120 | 1679.17 | 1677 | 4.534 | 4.53 | within 1 % |
+| 60120 | 1680.39 (+0.20 %) | 1677 | 4.537 | 4.53 | within 1 % |
 
 - **Declared conflicts** (`data/conflicts.csv`): the area of the 3090 (+0.31 %, 0.11 mm2 beyond the 0.3 % band) and of the 6090 (+0.85 %), and the mass of the
-  30120 (0.0009 kg/m above the printed rounding) and of the 6060 (0.003 below). No drawn value was back-solved to close them: the cavity web that closes the 3090 and
+  30120 (0.0009 kg/m above the printed rounding), of the 6060 (0.003 below) and of the 60120 (0.002 above). No drawn value was back-solved to close them: the cavity web that closes the 3090 and
   30120 (about 1.95) opens the 3060 and 6060, and the 6090 would need about 1.88 which opens the 60120, so no one shared web fits every size (ruling D: at most
   one back-solve, none used; ruling E: the web is one value in `series-common.csv`, 2.0, as drawn).
 - **Density**: the S36 pages have their own back-solved group "A6N01SS-T5 [S36]", 2.702 to 2.705, 2.70 used, from the 3060, 30120, 6060 and 60120; the 3090
   and 6090 are left out by their area conflicts. The 3030's and 5 series pool (2.72) is unchanged.
-- **Drawn as drawn**: the 60120's central cavity is drawn 0.18 mm off the centre line, kept (centroid 0.12 mm off). The 3060's O4.2 holes are at the printed 53.25 along;
+- **Centred**: the 60120's central cavity is drawn 0.188 mm off the centre line, 0.69 u with u = 0.272 mm (half the line plus the scale error), so it is modelled mirror-symmetric (sources.toml 7013); the centroid is 0.016 mm off. The 3060's O4.2 holes are at the printed 53.25 along;
   the 3090 / 30120 (83.2, 113.2) and the 6090 / 60120 (53.2 across, 83.2, 113.2 along) are printed too.
 - **Refused as not modelled**, with the reason (sources.toml 7009):
   - **30300**: the page lists the EFS6 only (no HFS6), and its configurable table's area (2962) disagrees with its own fixed-length table (2,970).
