@@ -4,12 +4,14 @@ l_max,4000.0,mm,S1,p.529,labelled
 l_step,0.5,mm,S1,p.529,labelled
 types5,CAF5|HFS5|HFSB5|HFSY5|NFS5|NFSB5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 other_types,HFSC5|HFSF5|HFSFB5|HFSH5|HFSR5|HFST5|HFSTB5|NFSF5|NFST5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
-profiles5,2020|2040|2060|2080|4040|4060|4080,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
+profiles5,2020|2040|2060|2080|2525|2550|4040|4060|4080,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 not_yet5,,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 types_2020,CAF5|HFS5|HFSB5|HFSY5|NFS5|NFSB5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 types_2040,CAF5|HFS5|HFSB5|NFS5|NFSB5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 types_2060,HFS5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 types_2080,HFS5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
+types_2525,HFS5|HFSB5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
+types_2550,HFS5|HFSB5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 types_4040,CAF5|HFS5|HFSB5|NFS5|NFSB5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 types_4060,HFS5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 types_4080,HFS5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
@@ -20,11 +22,15 @@ fixed_HFS5_2020,1000|4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688)
 fixed_HFS5_2040,1000|4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 fixed_HFS5_2060,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 fixed_HFS5_2080,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
+fixed_HFS5_2525,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
+fixed_HFS5_2550,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 fixed_HFS5_4040,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 fixed_HFS5_4060,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 fixed_HFS5_4080,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 fixed_HFSB5_2020,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 fixed_HFSB5_2040,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
+fixed_HFSB5_2525,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
+fixed_HFSB5_2550,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 fixed_HFSB5_4040,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 fixed_HFSY5_2020,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 fixed_NFS5_2020,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled

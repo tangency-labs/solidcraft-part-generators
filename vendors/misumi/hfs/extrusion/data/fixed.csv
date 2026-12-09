@@ -7,6 +7,8 @@ NFS5,2020|2040|4040,4000,S22,p.529 / p.530 4000 mm tables,labelled,
 NFSB5,2020|2040|4040,4000,S22,p.529 / p.530 4000 mm tables,labelled,
 HFSY5,2020,4000,S22,p.529 4000 mm table,labelled,
 HFS5,2060|2080|4060|4080,4000,S31,"p.2688 ""Fixed Length Extrusions (Effective Length 4,000 mm)"" table",labelled,"the 2019 page has no 1000 mm table for these profiles: KHFS5-2060-1000, KHFS5-2080-1000, KHFS5-4060-1000 and KHFS5-4080-1000 are not sold"
+HFS5,2525|2550,4000,S31,"p.2688 ""Fixed Length Extrusions (Effective Length 4,000 mm)"" table",labelled,"KHFS5-2525 and KHFS5-2550 are listed with L 4000 only: the 1000 mm lengths are not sold"
+HFSB5,2525|2550,4000,S31,"p.2688 ""Fixed Length Extrusions (Effective Length 4,000 mm)"" table",labelled,"KHFSB5 (Black Anodize) 2525 and 2550, L 4000 only"
 HFS30A5,30A20,4000,S33,"p.2689 ""Fixed Length Extrusions (Effective Length 4,000 mm)"" table (KHFS30A5)",labelled,"the page has no 1000 mm table"
 HFS45A5,45A20,4000,S33,"p.2689 fixed length table (KHFS45A5)",labelled,
 HFS60A5,60A20,4000,S33,"p.2689 fixed length table (KHFS60A5)",labelled,

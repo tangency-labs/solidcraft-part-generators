@@ -1,4 +1,4 @@
-"""tools/proof hooks for the MISUMI extrusions (5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080): where each profile's catalogue drawing is, the slot dimensions read off the drawing
+"""tools/proof hooks for the MISUMI extrusions (5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550): where each profile's catalogue drawing is, the slot dimensions read off the drawing
 and off the built section, and the catalogue table's section values (area, mass, Ix, Iy) as independent checks."""
 from __future__ import annotations
 import math
@@ -22,6 +22,8 @@ DRAWINGS["2060"] = {"url": S31, "page": 0, "clip": [62, 290, 118, 408], "stroke_
 DRAWINGS["2080"] = {"url": S31, "page": 0, "clip": [215, 285, 290, 408], "stroke_pt": 0.568, "pad": 0.3, "zoom": [-10.5, 11.0, 4.5, 40.5], "source_html": _S31_HTML}
 DRAWINGS["4060"] = {"url": S31, "page": 0, "clip": [145, 296, 203, 382], "stroke_pt": 0.567, "pad": 0.3, "zoom": [-10.5, 21.0, 4.5, 30.5], "source_html": _S31_HTML}
 DRAWINGS["4080"] = {"url": S31, "page": 0, "clip": [309, 296, 369, 410], "stroke_pt": 0.567, "pad": 0.3, "zoom": [-10.5, 31.0, 4.5, 40.5], "source_html": _S31_HTML}
+DRAWINGS["2525"] = {"url": S31, "page": 0, "clip": [409, 326, 446, 362], "stroke_pt": 0.566, "pad": 0.3, "zoom": [-6.5, -6.5, 6.5, 6.5], "source_html": _S31_HTML}
+DRAWINGS["2550"] = {"url": S31, "page": 0, "clip": [477, 326, 514, 395], "stroke_pt": 0.567, "pad": 0.3, "zoom": [-6.5, 6.0, 6.5, 19.0], "source_html": _S31_HTML}
 _S33_HTML = 'MISUMI FA catalogue 2019 (US), page 2689 (<a href="https://us.misumi-ec.com/pdf/fa/2019/2019_US_2688.pdf">PDF</a>, the right-hand page of the two-page spread 2688 / 2689)'
 # S33 p.2689: the six other shapes (clips and outline widths from `tools/proof strokes`; each drawing has its own scale, set from the printed 20 base and the
 # O4.2 bore: 1.42295 pt/mm on the three angled ones, 1.4024 on the 404020, 1.4022 on the R404020, 1.3725 on the R2020). size_mm is the drawn outline's own size (the
@@ -34,11 +36,11 @@ DRAWINGS["60A20"] = _s33([794, 262, 840, 356], 0.469, (23.43, 23.44), (1.715, 1.
 DRAWINGS["404020"] = _s33([864, 262, 934, 356], 0.469, (40.0, 40.0), (0.0, 0.0), [-17.5, -20.8, -2.5, -13.4])
 DRAWINGS["R404020"] = _s33([956, 262, 1026, 356], 0.469, (40.0, 40.0), (0.0, 0.0), [2.5, -20.8, 17.5, -13.4])
 DRAWINGS["R2020"] = _s33([1050, 262, 1092, 356], 0.469, (20.0, 20.0), (0.0, 0.0), [-7.5, -10.8, 7.5, -3.4])
-from .profiles import P, density, density_text, CONFLICTS, GROOVE_SRC, BACKSOLVED, MOMENT_UNIT   # per stated material (data/materials.csv); declared source conflicts (data/conflicts.csv)
+from .profiles import P, density, density_text, CONFLICTS, GROOVE_SRC, BACKSOLVED, MOMENT_UNIT, moment_conflict   # per stated material (data/materials.csv); declared source conflicts (data/conflicts.csv)
 
 # the sources.toml row of each profile's slot-floor groove
-GROOVE_ROW = {"2020": 1906, "2040": 2007, "4040": 3007, "2060": 4005, "2080": 4005, "4060": 5002, "4080": 5002,
-              "30A20": 6007, "45A20": 6007, "60A20": 6007, "404020": 6007, "R404020": 6007, "R2020": 6007}
+GROOVE_ROW = {"2020": 1906, "2040": 2007, "4040": 3007, "2060": 4005, "2080": 4005, "4060": 5002, "4080": 5002, "2525": 5002, "2550": 5002,
+              "30A20": 6107, "45A20": 6107, "60A20": 6107, "404020": 6107, "R404020": 6107, "R2020": 6107}
 
 def part(code):
     """The checker's own reading of the code (nothing is built from it)."""
@@ -172,6 +174,19 @@ def _hollow_measure(lines, sp):
     if len(fl) >= 2: out["fweb"] = (fl[-1] - fl[0]) / math.sqrt(2)
     return out
 
+def _pocket_measure(lines, sp):
+    """The 25 series corner hollow's wing line (x + y), arm half width and skin from straight segments ((u, v), (u, v)) of the section, read in
+    the top-right hollow's own frame (origin at the middle of the p.w square against that end). Missing values are left out."""
+    pk = sp.pocket; dy = sp.h / 2 - sp.w / 2; out = {}
+    L = [((a[0], a[1] - dy), (b[0], b[1] - dy)) for a, b in lines]
+    L = [(a, b) for a, b in L if min(a[0], b[0]) > -0.01 and min(a[1], b[1]) > -0.01]
+    wing = [(a[0] + a[1] + b[0] + b[1]) / 2 for a, b in L if abs((a[0] + a[1]) - (b[0] + b[1])) < 0.03 and abs(a[0] - b[0]) > 0.5 and 15 < (a[0] + a[1]) < 19]
+    arm = [abs((a[1] - a[0]) + (b[1] - b[0])) / 2 / math.sqrt(2) for a, b in L if abs((a[1] - a[0]) - (b[1] - b[0])) < 0.03 and abs(a[0] - b[0]) > 0.3 and abs(a[1] - a[0]) > 0.5 and (a[0] + a[1] + b[0] + b[1]) / 2 > 12]   # the arm's own sides, not the lobe necks or the slot flanks
+    skin = [sp.w / 2 - a[0] for a, b in L if abs(a[0] - b[0]) < 0.01 and abs(a[1] - b[1]) > 1.5 and a[0] > 10]
+    mean = lambda v: sum(v) / len(v) if v else None
+    out["wing"] = mean(wing); out["arm"] = mean(arm); out["skin"] = mean(skin)
+    return out
+
 def _arm_drawing(drw, cr):
     """The arm's width at its tip from the drawing: the x of the two nearly vertical cubic segments (the walls, drawn with a slight bend)
     under the roof, at their lower ends."""
@@ -196,12 +211,10 @@ def _opening_drawing(drw, sp):
         out.append(abs((ga - gb + 180) % 360 - 180))
     return out
 
-def _drawn_note(sp):
-    if sp.key in BACKSOLVED:
-        what, u, reading, rows = BACKSOLVED[sp.key]
-        return (f"back-solved from the printed area within the drawing's uncertainty (+-{u:g}): the drawing reads {reading:g}, ours is {sp.slot.floor_half:g} "
-                f"(RULING D, sources.toml rows {rows})")
-    return "read from this drawing when the generator was written"
+def _drawn_note(sp, read=None):
+    """Where the slot floor value comes from: one series value (data/series-common.csv, RULING E), read from the drawings to 0.01 mm."""
+    got = f"; this drawing reads {read:.3f}" if read else ""
+    return (f"the series value {sp.slot.floor_half:g} of data/series-common.csv (one value for every profile, RULING E; read from the drawings to 0.01 mm when the generator was written{got})")
 
 # overall size printed on the drawing (S33 p.2689): the three angled shapes print none
 PRINTED_SIZE = {"404020": (40.0, 40.0), "R404020": (40.0, 40.0), "R2020": (20.0, 20.0)}
@@ -267,8 +280,8 @@ def dimensions(code, props, drw):
     rd = props["radii"]
     vcy = max(sp.void_at)                  # the topmost central cavity is the one measured (the others repeat it)
     shv = lambda L: [((a[0], a[1] - vcy), (b[0], b[1] - vcy)) for a, b in L]
-    v_c = _void(shv(drw_lines), top - vcy, s.depth, s.floor_half, sp.w / 2 - 0.5, sp.void.r) if drw and sp.void else {}
-    v_o = _void(shv(ours_lines), top - vcy, s.depth, s.floor_half, sp.w / 2 - 0.5, sp.void.r) if sp.void else {}
+    v_c = _void(shv(drw_lines), top - vcy, s.depth, sp.void.fh, sp.w / 2 - 0.5, sp.void.r) if drw and sp.void else {}
+    v_o = _void(shv(ours_lines), top - vcy, s.depth, sp.void.fh, sp.w / 2 - 0.5, sp.void.r) if sp.void else {}
     bores_o = sorted({(round(ed.c[0], 3), round(ed.c[1], 3)) for lp in props["loops"] for ed in lp
                       if ed.arc and (ed.full or (sp.cross and abs(ed.r - sp.cross.bore_r) < 1e-3))})
     bores_d = _bores_drawing(drw) if drw else []
@@ -297,9 +310,9 @@ def dimensions(code, props, drw):
          "drawing": (sum(tip_d) / len(tip_d)) if tip_d else None, "ours": s.tip_r if rd.get(f"{s.tip_r:g}") else None, "tol": 0.05,
          "note": ("drawn as an arc here" if tip_d else "drawn sharp here") + ", not sized; R0.3 printed in S5 p.756"},
         {"item": "Cavity wall end / 45 degree flank start (from the face)", "tier": 2, "printed": None, "drawing": c.get("d0"), "ours": o["d0"],
-         "tol": 0.05, "not_independent": True, "note": _drawn_note(sp)},
+         "tol": 0.05, "not_independent": True, "note": _drawn_note(sp, c.get("d0"))},
         {"item": "Slot floor half width", "tier": 2, "printed": None, "drawing": c.get("floor_half"), "ours": o["floor_half"], "tol": 0.05,
-         "not_independent": True, "note": _drawn_note(sp)},
+         "not_independent": True, "note": _drawn_note(sp, c.get("floor_half"))},
     ]
     if sp.cross:
         cr = sp.cross
@@ -320,6 +333,15 @@ def dimensions(code, props, drw):
                  {"item": "Opening of each bore (angle between the ends of its arc, degrees)", "tier": 2, "printed": None,
                   "drawing": (sum(op_c) / len(op_c)) if op_c else None, "ours": (sum(op_o) / len(op_o)) if op_o else None, "tol": 3.0, "not_independent": True,
                   "note": "drawn, not dimensioned; measured from this drawing (60 degrees: the drawn sides lie at 57.6 to 60 degrees, slightly slanted)"}]
+    if sp.pocket:
+        pk = sp.pocket; pm_o = _pocket_measure(ours_lines, sp); pm_c = _pocket_measure(drw_lines, sp) if drw else {}
+        nm = "drawn, not dimensioned; measured from this drawing (the mean of the straight pieces, higher precision)"
+        rows += [{"item": "Corner hollow: skin (outer face to the hollow's wall)", "tier": 2, "printed": None, "drawing": pm_c.get("skin"), "ours": pm_o.get("skin"), "tol": 0.05, "not_independent": True, "note": nm},
+                 {"item": "Corner hollow: wing line (x + y in the hollow's frame)", "tier": 2, "printed": None, "drawing": pm_c.get("wing"), "ours": pm_o.get("wing"), "tol": 0.05, "not_independent": True, "note": nm},
+                 {"item": "Corner hollow: arm half width", "tier": 2, "printed": None, "drawing": pm_c.get("arm"), "ours": pm_o.get("arm"), "tol": 0.05, "not_independent": True, "note": nm},
+                 {"item": "Bore lobe radius (R%g arcs in ours: %d)" % (sp.lobes.r, rd.get(f"{sp.lobes.r:g}", 0)), "tier": 2, "printed": None, "drawing": None,
+                  "ours": sp.lobes.r if rd.get(f"{sp.lobes.r:g}") else None, "tol": 0.05, "not_independent": True,
+                  "note": "drawn, not dimensioned: fitted to the drawn lobes when the generator was written (R 1.291 to 1.305), not re-read here"}]
     if sp.hollow:
         hl = sp.hollow; hm_o = _hollow_measure(ours_lines, sp); hm_c = _hollow_measure(drw_lines, sp) if drw else {}
         u_ = 0.209                                                     # the drawing's uncertainty: half its line width (0.567 pt = 0.418 mm)
@@ -334,10 +356,9 @@ def dimensions(code, props, drw):
         else:
             rows.append({"item": "Leg (face to cavity roof)", "tier": 1, "printed": hl.leg, "drawing": hm_c.get("leg"), "ours": hm_o.get("leg"), "tol": 0.005,
                          "note": "the 3.5 at the top of the outer cavity"})
-        rows.append({"item": "Web between a slot flank and the cavity flank (back-solved)", "tier": 2, "printed": None, "drawing": hm_c.get("fweb"), "ours": hm_o.get("fweb"), "tol": u_,
-                     "not_independent": True,
-                     "difference": f"drawn {hm_c.get('fweb', float('nan')):.3f}; ours {hl.fweb:g} is back-solved from the printed sectional area, within the drawing's uncertainty (+-{u_:g} mm, half the line width): sources.toml row {'5005' if hl.kind == 'two' else '5006'}",
-                     "note": "drawn, not dimensioned; the model's value is back-solved from the printed area, within the drawing's uncertainty"})
+        rows.append({"item": "Web between a slot flank and the cavity flank", "tier": 2, "printed": None, "drawing": hm_c.get("fweb"), "ours": hm_o.get("fweb"), "tol": 0.05,
+                     "note": f"drawn {hm_c.get('fweb', float('nan')):.3f}, not dimensioned on this page; ours is the series value 1.5 of data/series-common.csv, printed on the 4040 (S1 p.530) and the same slot flank here "
+                             f"(RULING E: not back-solved; sources.toml rows 5005 to 5007)"})
     if sp.void:
         nb = len(sp.bores)
         rows += [{"item": "Bore pitch (centre to centre)", "tier": 1, "printed": sp.pitch, "drawing": ((bores_d[-1][1] - bores_d[0][1]) / (nb - 1)) if len(bores_d) == nb else None,
@@ -346,9 +367,9 @@ def dimensions(code, props, drw):
                  ({"item": "Leg (outer face to central cavity wall)", "tier": 1, "printed": 2.0, "drawing": (sp.w / 2 - v_c["hw"]) if v_c else None,
                    "ours": sp.w / 2 - v_o["hw"], "tol": 0.005, "note": "the 2 at the left leg: it fixes the cavity wall at +-8"} if sp.void_hw_printed else
                   {"item": "Central cavity width (wall to wall)", "tier": 2, "printed": None, "drawing": 2 * v_c["hw"] if v_c else None, "ours": 2 * v_o["hw"], "tol": 0.05,
-                   "not_independent": True, "note": "drawn, not dimensioned; measured from this drawing"}),
+                   "not_independent": True, "note": "drawn, not dimensioned; measured from this drawing" + ("; back-solved from the printed area on this profile (RULING D), see the notes" if sp.void.r == 0 else "")}),
                  {"item": "Central cavity wall length (shoulder to shoulder)", "tier": 2, "printed": None, "drawing": 2 * v_c["sh"] if v_c else None, "ours": 2 * v_o["sh"],
-                  "tol": 0.05, "not_independent": True, "note": "drawn, not dimensioned; measured from this drawing (the wall runs between the shoulders, the R%g rounds included)" % sp.void.r}]
+                  "tol": 0.05, "not_independent": True, "note": "drawn, not dimensioned; measured from this drawing (the wall runs between the shoulders%s)" % (f", the R{sp.void.r:g} rounds included" if sp.void.r else "") }]
     if s.groove_d and sp.groove_angle:
         rows += [{"item": "Slot-floor centre groove depth", "tier": 1, "printed": s.groove_d, "drawing": c.get("groove_d"), "ours": o["groove_d"], "tol": 0.02,
                   "note": f"printed on the Slot Bottom Details ({GROOVE_SRC[sp.page.split(' ', 1)[0]][0]}): 0.3"},
@@ -376,20 +397,141 @@ def independent(code, props, build):
         for r, unit in zip(rows[1:3], MOMENT_UNIT[sp.key]):
             r["rounding"] = unit / 2
             r["how"] = f"exact integral about the centroid; printed to {len(str(int(r['published'] // unit)))} figures (+-{unit / 2:g})"
-    if (sp.key, "moments") in CONFLICTS:                        # declared: the band is the printed rounding itself, so a stale declaration shows
-        for r in rows[1:3]:
-            r.update(conflict=CONFLICTS[(sp.key, "moments")], tol_pct=r["rounding"] / r["published"] * 100)
+    for r, lab in zip(rows[1:3], ("smaller", "larger")):          # declared: the band is the printed rounding itself, so a stale declaration shows
+        why = moment_conflict(sp.key, lab)
+        if why:
+            r.update(conflict=why, tol_pct=r["rounding"] / r["published"] * 100)
     pol = next((float(r[3]) for r in build["spec_rows"] if str(r[1]).startswith("polar moment")), None)
     if pol:
         rows.append({"item": "Ix + Iy from SolidCraft's own inertia tensor, mm4", "published": sum(pub), "ours": pol, "tol_pct": 1.0,
                      "how": "component.properties of the inserted part (a mesh integral)"})
     return rows
 
-def pa_bs(sp, reading, props):
-    """Our area if the back-solved slot floor were the drawing's reading (the drawn d0 and half width are one value on the 45 degree flank)."""
+# the sweep of RULING E (2, 3): the drawn-only dimension of the cavities, per profile that has it: (series-common row or own name, label, own to one profile)
+SWEEP_ROWS = (("arm_hw", "arm half width", False), ("arm_r", "arm round", False), ("core_r", "core round", False), ("notch_deg", "bore opening (degrees)", False),
+              ("notch_r", "opening round", False), ("web", "web at the slot flank", False), ("mweb", "web between the cavities", False),
+              ("cham", "web-end chamfer", True), ("cav_r", "cavity round", True))
+_SWEEP_FIELDS = {"4040": {"arm_hw": "cross.arm_hw", "arm_r": "cross.arm_r", "notch_deg": "cross.notch_deg", "notch_r": "cross.notch_r", "web": "cross.web"},
+                 "4060": {"arm_hw": "hollow.arm_hw", "arm_r": "hollow.arm_r", "core_r": "hollow.core_r", "web": "hollow.fweb", "mweb": "hollow.mweb", "cham": "hollow.cham"},
+                 "4080": {"core_r": "hollow.core_r", "notch_deg": "hollow.notch_deg", "notch_r": "hollow.notch_r", "web": "hollow.fweb", "mweb": "hollow.mweb", "cav_r": "hollow.cav_r"}}
+_SWEEP_RANGE = {"arm_hw": (0.3, 4.5), "arm_r": (0.01, 2.0), "core_r": (0.01, 4.0), "notch_deg": (5.0, 70.0), "notch_r": (0.01, 2.5), "web": (0.3, 3.0),
+                "mweb": (0.3, 3.0), "cham": (0.0, 4.0), "cav_r": (0.01, 3.0)}
+
+def _with_field(p, field, v):
     import dataclasses
-    q = dataclasses.replace(sp, slot=dataclasses.replace(sp.slot, d0=reading, floor_half=reading))
-    return pr.expected_area(q) - (pr.expected_area(sp) - props["area"])
+    kind, f = field.split(".")
+    if kind == "hollow":
+        return dataclasses.replace(p, hollow=dataclasses.replace(p.hollow, **{f: v}))
+    c = dataclasses.replace(p.cross, **{f: v})
+    if f in ("web", "arm_hw"):             # the cavity flank is placed from the web
+        c = dataclasses.replace(c, flank_c=(c.bore_c - p.slot.floor_half) + (p.h / 2 - p.slot.depth) - c.web * math.sqrt(2))
+    return dataclasses.replace(p, cross=c)
+
+def _roots(p, field, lo, hi, target, n=140):
+    def f(v):
+        try: return pr.expected_area(_with_field(p, field, v)) - target
+        except Exception: return None
+    out = []; prev = None
+    for i in range(n + 1):
+        v = lo + (hi - lo) * i / n; d = f(v)
+        if d is None: prev = None; continue
+        if prev is not None and prev[1] * d <= 0:
+            a, b, fa = prev[0], v, prev[1]
+            for _ in range(45):
+                m = (a + b) / 2; fm = f(m)
+                if fm is None: break
+                if fa * fm <= 0: b = m
+                else: a, fa = m, fm
+            out.append((a + b) / 2)
+        prev = (v, d)
+    return out
+
+_SWEEPS = None
+def shared_sweeps():
+    """{row: {profile: (shift to the printed area, shift to the nearer band edge) or (None, None)}} for the drawn-only cavity dimensions of the
+    4040, 4060 and 4080 (the smallest shift found; None when no value in a wide range reaches it)."""
+    global _SWEEPS
+    if _SWEEPS is None:
+        out = {}
+        for k, fields in _SWEEP_FIELDS.items():
+            p = P[k]; pa = p.published_area; ours = pr.expected_area(p)
+            edge = pa + _band(p) if ours > pa else pa - _band(p)
+            for name, field in fields.items():
+                v0 = eval_field(p, field); lo, hi = _SWEEP_RANGE[name]
+                shifts = []
+                for target in (pa, edge):
+                    r = _roots(p, field, lo, hi, target)
+                    shifts.append(min((x - v0 for x in r), key=abs) if r else None)
+                out.setdefault(name, {})[k] = tuple(shifts)
+        _SWEEPS = out
+    return _SWEEPS
+
+def eval_field(p, field):
+    kind, f = field.split(".")
+    return getattr(p.hollow if kind == "hollow" else p.cross, f)
+
+def fmt_shift(v):
+    a, b = v
+    return (f"{a:+.3f}" if a is not None else "unreachable") + (f" ({b:+.3f})" if b is not None else " (unreachable)")
+
+def _band(p):
+    """The checker's band on the printed area: 0.3 %, never below half a unit of the printed digit (0.5 mm2)."""
+    return max(0.003 * p.published_area, 0.5)
+
+def _area_with(p, **kw):
+    """Our exact area with some slot or section values changed (a one-off what-if; nothing is built from it)."""
+    import dataclasses
+    slot = dataclasses.replace(p.slot, **{k: v for k, v in kw.items() if k in ("d0", "floor_half", "groove_d", "groove_w", "tip_r", "depth")})
+    other = {k: v for k, v in kw.items() if k in ("corner_r", "bores")}
+    return pr.expected_area(dataclasses.replace(p, slot=slot, **other))
+
+def floor_interval(p):
+    """The slot floor half width f (d0 = f: the flank closes at 45 degrees) for which our area is inside the checker's band of the printed
+    area, to 0.001 mm: (lo, hi), or None."""
+    b = _band(p); ok = [f / 1000 for f in range(2700, 3100) if abs(_area_with(p, d0=f / 1000, floor_half=f / 1000) - p.published_area) <= b]
+    return (min(ok), max(ok)) if ok else None
+
+def systematic_causes():
+    """Ours minus printed area (mm2) under each candidate systematic cause, one list per cause over the profiles in P (the systematic-cause test)."""
+    out = {}
+    cases = {"the old 90 degree groove (0.3 x 0.6)": lambda p: dict(groove_w=0.6),
+             "no groove": lambda p: dict(groove_d=0.0, groove_w=0.0),
+             "no lip-tip rounds": lambda p: dict(tip_r=0.0),
+             "sharp outer corners": lambda p: dict(corner_r=0.0),
+             "slot depth 6.2": lambda p: dict(depth=6.2)}
+    for name, f in cases.items():
+        out[name] = [_area_with(p, **f(p)) - p.published_area for p in P.values()]
+    out["bores counted solid"] = [(pr.expected_area(p) - p.published_area + sum(math.pi * (d / 2) ** 2 for *_, d in p.bores)) if not p.cross else None for p in P.values()]
+    return out
+
+def systematic_text():
+    t = systematic_causes(); ks = ", ".join(P)
+    fm = lambda v: "n/a" if v is None else f"{v:+.2f}"
+    parts = [f"{n} {' '.join(fm(v) for v in vs)}" for n, vs in t.items() if n not in ("bores counted solid", "slot depth 6.2")]
+    bs = [v for v in t["bores counted solid"] if v is not None]; sd = t["slot depth 6.2"]
+    parts.append(f"bores counted solid {min(bs):+.1f} to {max(bs):+.1f} (the four-bore 4040's bores belong to its cavity loop)")
+    parts.append(f"slot depth 6.2 {max(sd):+.1f} to {min(sd):+.1f}")
+    return (f"Systematic-cause test: ours minus printed area (mm2) for {ks} under each candidate cause: " + "; ".join(parts) + ". "
+            f"With none of them do the seven agree, the gaps have both signs and each candidate moves all seven the same way, so no single cause (a shared drawing error, the groove, the rounds) explains them. "
+            f"At the shared values: {' '.join(f'{pr.expected_area(p) - p.published_area:+.2f}' for p in P.values())}.")
+
+def _drawn_slot(drw, sp):
+    """The slot values read off the drawing ({} when there is no drawing)."""
+    if not drw:
+        return {}
+    cx = -sp.slots["T"][0] if sp.slots.get("T") else 0.0
+    lines = [tuple(map(tuple, p)) for k, p in drw["segments"] if k == "l"]
+    return _slot([((a[0] - cx, a[1]), (b[0] - cx, b[1])) for a, b in lines], sp.h / 2)
+
+def _fweb_needed(sp):
+    """The web between a slot flank and the cavity flank that would make our area the printed one (the back-solve RULING E refuses), to 0.001."""
+    lo, hi = 1.3, 1.8
+    f = lambda w: pr.expected_area_with_fweb(sp, w) - sp.published_area
+    for _ in range(40):
+        m = (lo + hi) / 2
+        if f(lo) * f(m) <= 0: hi = m
+        else: lo = m
+    return (lo + hi) / 2
 
 def free_notes(code, props, drw):
     """What a reader needs to know about a free section: what was printed, what was drawn, what was followed, what is declared."""
@@ -397,7 +539,7 @@ def free_notes(code, props, drw):
     n = [f"This section is built from the table data/shape.csv (src/free.py): closed loops of lines (a normal angle and a distance from the bore axis or the square's centre), "
          f"circle arcs and lines parallel to a slot flank at the shared 1.5 web, each junction rounded where the drawing rounds it. The slot is the series' shared one "
          f"(mouth {s.mouth:g}, lip {s.lip:g}, cavity {s.cavity:g}, depth {s.depth:g}, floor half width {s.floor_half:g}, R{s.tip_r:g} tips): the same numbers as the 2688 and 2014 pages, "
-         f"drawn the same here (sources.toml row 6011). The cavity walls, bosses, flanks and rounds are measured from the drawing (tier 2), so matching them again is not independent evidence; "
+         f"drawn the same here (sources.toml row 6111). The cavity walls, bosses, flanks and rounds are measured from the drawing (tier 2), so matching them again is not independent evidence; "
          f"the independent evidence is the printed area and moments (section 4).",
          f"Lip-tip round R{s.tip_r:g}: printed on the page's slot detail.",
          f"Density: the catalogue prints none, so it is set per stated material ({e.type}: {e.material}), as the group of this page's own figures: {density_text(dn)}. "
@@ -426,17 +568,15 @@ def notes(code, props, drw):
         return free_notes(code, props, drw)
     e = ext.parse(code); sp = e.spec; s = sp.slot; dn = density(e.material, sp.page.split(' ', 1)[0])
     conflict = (sp.key, "area") in CONFLICTS
-    if sp.key in BACKSOLVED:
-        what, u, reading, rows = BACKSOLVED[sp.key]
-        first = (f"Cavity wall end ({s.d0:g}) and slot floor half width ({s.floor_half:g}) are not printed and are one value (the 45 degree flank closes on the printed cavity {s.cavity:g} and depth {s.depth:g}). "
-                 f"The drawing reads {reading:g} at high precision (vertex coordinates, line width {drw['stroke_mm'] if drw else float('nan'):.2f} mm), which gives a section of {pa_bs(sp, reading, props):.2f} mm2 against the printed {sp.published_area:g} "
-                 f"({pa_bs(sp, reading, props) - sp.published_area:+.2f}), outside the checker's band (the lower edge is {sp.published_area - max(0.003 * sp.published_area, 0.5):.2f}). RULING (D): the {what} is back-solved from the printed area {sp.published_area:g} within the drawing's uncertainty "
-                 f"(+-{u:g} mm, half the drawn line width): {reading:g} -> {s.floor_half:g}, a shift of {reading - s.floor_half:.3f} mm (sources.toml rows {rows}). "
-                 f"The uncertainty is half the line width because the vertex precision says what was drawn, not how accurately it was drawn; the shift would pass even a third of it "
-                 f"(+-{u / 3:.3f} mm). "
-                 f"So matching the drawing is not independent evidence, and the area row below is a back-solve, not a verification; Ix, Iy and the mass stay in their bands (section 4).")
-    else:
-        first = f"Cavity wall end ({s.d0:g}) and slot floor half width ({s.floor_half:g}) are not printed: they were read from this drawing when the generator was written, so matching it again is not independent evidence."
+    read = _drawn_slot(drw, sp)
+    got = read.get("floor_half") if read else None
+    first = (f"Cavity wall end ({s.d0:g}) and slot floor half width ({s.floor_half:g}) are not printed and are one value (the 45 degree flank closes on the printed cavity {s.cavity:g} and depth {s.depth:g}). "
+             f"They are the series value of data/series-common.csv (RULING E): one value for all seven profiles, read from their drawings to 0.01 mm (this drawing reads {got:.3f}) "
+             f"when the generator was written, so matching it again is not independent evidence. No profile may move it alone: the 2020 once did (a RULING D back-solve to 2.90, removed). "
+             f"The area band shows why no value fits all: the floor half width that keeps each profile's area inside its band (0.3 %, never below 0.5 mm2) is "
+             + "; ".join(f"{k} {iv[0]:.3f} to {iv[1]:.3f}" if iv else f"{k} none" for k, iv in ((k, floor_interval(p)) for k, p in P.items()))
+             + f". The 2020 needs at most {floor_interval(P['2020'])[1]:.3f}, the 2060 and 2080 at least {floor_interval(P['2060'])[0]:.3f} and {floor_interval(P['2080'])[0]:.3f}: they pull in opposite directions, so by RULING E 3 the error is not in the floor.") if got else (
+             f"Cavity wall end ({s.d0:g}) and slot floor half width ({s.floor_half:g}) are not printed: the series value of data/series-common.csv (RULING E), read from the drawings when the generator was written, so matching it again is not independent evidence.")
     n = [first,
          f"Lip-tip round R{s.tip_r:g}: not sized on this page; R0.3 is printed on a 5 series section in S5 p.756 (sources.toml row 13).",
          f"Density: the catalogue prints none (searched: the extrusion pages, technical pages 2-753 to 2-761, selection pages "
@@ -502,11 +642,24 @@ def notes(code, props, drw):
                      f"({sp.published_mass / pa * 1e3:.2f} g/cm3), so the mass row is in conflict for the same reason. Nothing was changed to make a row pass.")
             n.append(f"This profile is left out of the density back-solve: its printed area contradicts its own printed moments (above), so it cannot "
                      f"say anything about the density.")
+    if conflict and not sp.cross:
+        ea = pr.expected_area(sp); pa = sp.published_area
+        n.append(f"SOURCE CONFLICT (declared in data/conflicts.csv, shown as CONFLICT, never counted as a match): the catalogue's printed area {pa:g} mm2 is not met by the section of the printed dimensions and the series values: "
+                 f"ours is {props['area']:.2f} mm2 (exact: {ea:.2f}), {ea - pa:+.2f} against the printed value (the printed rounding is {pa - 0.5:g} to {pa + 0.5:g}, the checker's band {pa - _band(sp):.2f} to {pa + _band(sp):.2f}). "
+                 f"The declaration: " + CONFLICTS[(sp.key, "area")])
+        if sp.key == "2020":
+            n.append(f"What this declaration rests on, said plainly: the printed dimensions plus the shared series values give {ea:.2f} mm2; the moments agree with the printed ones "
+                     f"({props['Iu']:.0f} against {sp.published_i[0]:g}, inside the printed rounding +-{MOMENT_UNIT[sp.key][0] / 2:g}); this profile has no drawn dimension of its own to fit; and no joint value of the slot floor serves it and the 2060 and 2080 (above). "
+                     f"The 4040's argument, that all material lies too far from the centre for the moments to allow the missing area, does not hold here: {abs(ea - pa):.2f} mm2 could be added near the centre without moving the moments beyond their rounding, "
+                     f"so the printed area and the printed moments are not shown to contradict each other. What is shown is that this section, built from what the page prints and what the series shares, is {abs(ea - pa):.2f} mm2 short of the printed area, "
+                     f"that no single value reached by fitting (a floor, the groove, the rounds, the corners) closes it for all seven profiles, and that the shared floor is not the 2020's to move. " + systematic_text())
+        n.append(f"This profile is left out of the density back-solve (data/materials.csv): its printed area is declared in conflict, so it cannot say anything about the density.")
     if sp.void:
         v = sp.void
         cav = f"Each of the {len(sp.void_at)} central cavities between the bore cores" if len(sp.void_at) > 1 else "Central cavity between the two bore cores"
         wall = (f"half width {v.hw:g} (printed: the leg 2 outside it)" if sp.void_hw_printed else f"half width {v.hw:g}")
-        n.append(f"{cav} ({wall}, walls between +-{v.sh:g}, R{v.r:g} on its eight shoulder corners, 45 degree flanks): {'the shoulders and rounds are ' if sp.void_hw_printed else ''}drawn but "
+        rtxt = f"R{v.r:g} on its eight shoulder corners" if v.r else "no rounds on its corners (the drawing shows them sharp)"
+        n.append(f"{cav} ({wall}, walls between +-{v.sh:g}, {rtxt}, 45 degree flanks): {'the shoulders and rounds are ' if sp.void_hw_printed else ''}drawn but "
                  f"not dimensioned; modelled from the drawing's scale and marked so in the part text. Its roof and floor ({v.hh:g} from {'its' if len(sp.void_at) > 1 else 'the'} centre line) follow from the printed "
                  f"bore pitch {sp.pitch:g} and core {sp.core:g}. These values were read from this drawing when the generator was written, so matching it again is not independent "
                  f"evidence: the independent evidence is the published area and the moments of inertia, and the cavit{'ies remove' if len(sp.void_at) > 1 else 'y removes'} about {len(sp.void_at) * abs(pr._shoelace([(x, y) for x, y, _ in pr.void_outline(sp)])):.0f} mm2 "
@@ -519,9 +672,11 @@ def notes(code, props, drw):
         rd = [u / 2 for u in MOMENT_UNIT[sp.key]]      # half a unit of the last printed digit (the smaller and the larger, in step with `pub`)
         txt = [f"{lab} moment {g_:.0f} against {p_:g} ({(g_ / p_ - 1) * 100:+.2f} %, {'inside the printed rounding' if abs(g_ - p_) <= r_ else format(abs(g_ - p_) - r_, '.0f') + ' beyond the printed rounding'} of +-{r_:g})"
                for lab, g_, p_, r_ in zip(("smaller", "larger"), got, pub, rd)]
-        n.append("Section properties against the table's rounding: " + "; ".join(txt) + ". Every row is inside the checker's bands (area 0.3 %, moments 1 %), which is what counts as matching here (as for the 2014 profiles).")
+        n.append("Section properties against the table's rounding: " + "; ".join(txt) + (". The declared source conflict (above) covers the area" + (" and the mass" if (sp.key, "mass") in CONFLICTS else "")
+                 + "; each moment beyond its printed rounding is declared with it, the other is not." if conflict else
+                 ". Every row is inside the checker's bands (area 0.3 %, moments 1 %), which is what counts as matching here (as for the 2014 profiles)."))
         dA, dI = a - (pa + 0.5), got[0] - (pub[0] + rd[0])
-        if dA > 0 and dI > 0:
+        if dA > 0 and dI > 0 and not conflict:
             n.append(f"Why this is not declared a source conflict, and how near it is: ours lies above the printed rounding in the area ({dA:.2f} mm2 beyond {pa + 0.5:g}) and in the smaller moment ({dI:.0f} mm4 beyond {pub[0] + rd[0]:g}) together, while each is inside its band. "
                      f"Material taken out lowers the smaller moment by at most {xm * xm:g} per mm2 (the outer face at x = {xm:g} is the farthest material), so closing the moment needs at least {dI / xm ** 2:.2f} mm2 out of the outer faces, "
                      f"which are printed dimensions, while the area may fall by at most {a - (pa - 0.5):.2f} mm2 and still be inside its rounding. No drawn-only feature does it alone (swept one at a time: sources.toml row 4007). Nothing was changed.")
@@ -533,11 +688,47 @@ def notes(code, props, drw):
         else:
             n.append(f"Three closed cavities: an outer one at each end and a central one holding the four middle bores (O{sp.bores[0][2]:g}, each open into the cavity over its {2 * hl.notch_deg:g} degree sides with R{hl.notch_r:g} rounds). Printed: the core {sp.core:g} x {sp.core:g} about each bore "
                      f"and the leg {hl.leg:g}. Drawn but not dimensioned, so measured from this drawing and marked so in the part text: the web {hl.mweb:g} between the cavities, the R{hl.cav_r:g} on the cavity corners, the R{hl.core_r:g} on the inner corner of each core and the bore openings.")
-        n.append(f"Web between a slot flank and the cavity flank: drawn {1.5:g} on this drawing, not printed. A model with the drawn {1.5:g} has a sectional area off the printed {sp.published_area:g} by {pr.expected_area_with_fweb(sp, 1.5) - sp.published_area:+.2f} mm2, "
-                 f"beyond the table's rounding. Ruling: re-measure at higher precision; then back-solve this one drawn-only dimension from the printed area, only within the drawing's uncertainty (+-0.209 mm, half the 0.418 mm line width) and keep the other printed values in band; only beyond that uncertainty is a row a declared conflict. "
-                 f"The back-solved value is {hl.fweb:g} ({hl.fweb - 1.5:+.4f} from the drawn 1.5), inside the uncertainty, so no conflict is declared (sources.toml row {'5005' if hl.kind == 'two' else '5006'}; the sweep of every other drawn-only feature is row 5007). "
-                 f"This is a fit to the printed area, not a measurement: the same drawn web back-solves to {pr.P['4060'].hollow.fweb:g} on the 4060 and {pr.P['4080'].hollow.fweb:g} on the 4080, "
-                 "so it is not one shared real value, and a printed web dimension, if MISUMI publishes one, overrides both.")
+        w4040 = pr.P["4040"].cross.web; e60, e80 = pr.expected_area_with_fweb(P["4060"], 1.5) - P["4060"].published_area, pr.expected_area_with_fweb(P["4080"], 1.5) - P["4080"].published_area
+        n.append(f"Web between a slot flank and the cavity flank: {hl.fweb:g}, the series value of data/series-common.csv (RULING E): printed {w4040:g} on the 4040 (S1 p.530), drawn 1.500 on this page and on the other two profiles that have it. "
+                 f"It was once back-solved per profile from the printed area, to {_fweb_needed(P['4060']):.3f} on the 4060 and {_fweb_needed(P['4080']):.3f} on the 4080; that is refused now: a shared value may not move for one profile alone, "
+                 f"and the two pull in opposite directions (at 1.5 the 4060 is {e60:+.2f} mm2, {e60 / P['4060'].published_area * 100:+.2f} %, and the 4080 {e80:+.2f} mm2, {e80 / P['4080'].published_area * 100:+.2f} %), "
+                 f"which by RULING E 3 says the error is not in this web. The same holds for the other shared cavity dimensions (sweep below). "
+                 f"The arm half width, the arm and core rounds, the web between the cavities and the bore openings are series values too, shared with the 4040 / 4060 / 4080 as listed in data/series-common.csv.")
+        if conflict:
+            sw = shared_sweeps()
+            u_ = 0.209
+            lines = []
+            for name, label, own in SWEEP_ROWS:
+                vals = {k: sw[name][k] for k in sw[name]}
+                lines.append(f"{label}: " + ", ".join(f"{k} {fmt_shift(v)}" for k, v in vals.items()) + (" (this profile's own)" if own else ""))
+            n.append(f"Sweep (RULING E 2 and 3): each drawn-only dimension moved alone, the rest as built, until our area equals the printed one (and, in brackets, the nearer edge of the checker's 0.3 % band); "
+                     f"the drawing's uncertainty is u = {u_:g} mm (half the 0.418 mm line width; the angle of an opening 1.3 degrees at its 8.9 mm side). " + "; ".join(lines) +
+                     f". Two profiles needing a shared value to move in opposite directions (the arm half width, the core round, the web between the cavities, the web at the slot flank) is evidence the error is not in that value; "
+                     f"none of the profile's own values reaches the printed area within u. Hence the declared conflict. " + systematic_text())
+    if sp.pocket:
+        pk = sp.pocket; lb = sp.lobes
+        n.append(f"Corner hollows and lobed bore: the printed values are the overall {sp.w:g} x {sp.h:g}, the 6 / 12 slot chain, the 13 core, the O{sp.bores[0][2]:g} bore and the 4-R{sp.corner_r:g} corners. "
+                 f"Everything else in the four corner hollows (skin {pk.skin:g}, outer round R{pk.ro:g}, lobe-tip rounds R{pk.rl:g}, wing line x + y = {pk.wing:g}, arm half width {pk.hw:g} with a semicircular end R{pk.hw:g} whose centre is {pk.cap:g} "
+                 f"along each axis) and in the bore (four lobes R{lb.r:g} at {lb.d:g} from the bore axis, necks {lb.w:g} either side of the diagonal) is drawn but not dimensioned: measured from the vertex coordinates of the two drawings "
+                 f"(sources.toml rows 6003 and 6004), one value for both profiles because they are drawn the same; the model is centred on the outline (the drawn bore centre is 0.16 mm off, drawing noise). "
+                 f"Matching the drawing again is not independent evidence: the independent evidence is the published area and moments.")
+        if sp.void:
+            v = sp.void
+            n.append(f"2550 central cavity: roof and floor at +-{v.hh:g} (the slot floor less the printed core {sp.core:g}), roof half width {v.fh:g}, 45 degree chamfers, shoulder height {v.sh:g} (as drawn), walls at +-{v.hw:g}, no rounds (drawn sharp). "
+                     f"RULING (D) on the area: with every drawn value the section is 504.68 mm2, +0.334 % of the printed {sp.published_area:g}, just outside the 0.3 % band. Re-measured at 0.001 mm it stays. Back-solved: ONE value drawn on this profile alone, the cavity half width, drawn 11.2, used {v.hw:g} "
+                     f"(a shift of {v.hw - 11.2:+.3f} mm against u = 0.224 mm, half the 0.567 pt line at 1.2644 pt/mm: {(v.hw - 11.2) / 0.224:.2f} u), so the area meets the printed {sp.published_area:g}: ours is {props['area']:.3f} mm2, mass {props['area'] * dn.value / 1000:.4f} kg/m against the printed {sp.published_mass:g}, "
+                     f"moments {min(props['Iu'], props['Iv']):.0f} and {max(props['Iu'], props['Iv']):.0f} against {min(sp.published_i):g} and {max(sp.published_i):g} (inside the 1 % band, beyond the printed rounding). The drawn cavity width line (22.399) then reads {2 * (v.hw - 11.2):.3f} off ours, inside u. "
+                     f"Why not another value: the shoulder height would need +0.164 and draws the cavity wall 0.330 off (1.5 u); +0.017 only reaches the band edge (504.51), not the printed value; the roof half width needs +0.525, beyond u; the corner hollows, lobes and slot are shared and are not moved for one profile (RULING E). "
+                     f"This is a fit to the printed area, not a measurement (sources.toml row 6006); no conflict is declared.")
+        else:
+            pa = sp.published_area; mi = sum(sp.published_i); r0 = 3.4; da = pa - 0.5 - props["area"]; jo = props["Iu"] + props["Iv"]
+            n.append(f"SOURCE CONFLICT (declared in data/conflicts.csv, sources.toml rows 6005 to 6007; shown as CONFLICT, never counted as a match), after RULING (D): (1) the drawing re-measured at 0.001 mm gives {props['area']:.2f} mm2, "
+                     f"{(props['area'] / pa - 1) * 100:+.1f} % of the printed {pa:g}; (2) reaching {pa - 0.5:g} takes {da:.2f} mm2 more material, and no material lies nearer the centre than the bore wall at {r0:g} mm, so Ix + Iy would rise by at least "
+                     f"{da:.2f} x {r0:g}^2 = {da * r0 ** 2:.0f} mm4, while ours ({jo:.0f}) is already {jo - (mi + 100):.0f} above the highest sum the printed {sp.published_i[0]:g} each allow ({mi + 100:g}); "
+                     f"(3) no single drawn-only dimension closes it within u = 0.225 mm (half the 0.450 mm line; the nearest, the skin, needs +0.48 mm), and the shared slot floor half width ({s.floor_half:g}, one value on every profile) is not moved for one profile. "
+                     f"The printed mass {sp.published_mass:g} kg/m belongs to about 299 mm2, not to {pa:g} (0.867 kg/m): it is nearer ours ({props['area'] * dn.value / 1000:.4f} kg/m at {dn.value:g}) but 0.0058 above its own rounding, so it is declared with the area. "
+                     f"Our moments ({props['Iu']:.0f}) are {props['Iu'] - (sp.published_i[0] + 50):.0f} mm4 above the printed rounding and are declared with it. Nothing was changed to make a row pass.")
+            n.append("This profile is left out of the density back-solve: its printed area contradicts its own printed moments, so it cannot say anything about the density.")
     if not sp.wrench_modelled:
         n.append("Wrench access holes (S3 p.759) are valid alterations on this profile; the generator refuses them as not modelled, so nothing here checks a hole.")
     tips_x = [-o + sg * s.mouth / 2 for o in sp.slots.get("T", [0.0]) for sg in (1, -1)]

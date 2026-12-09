@@ -9,6 +9,7 @@ import math
 from dataclasses import dataclass, field
 from pathlib import Path
 from runtime.table import read_csv, num
+from .common import load as load_rows, fills as common_fills, applies as common_applies
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
@@ -82,6 +83,30 @@ class Hollow:
     leg: float          # 4080: face to the outer cavity's wall (printed 3.5); the roof of its top arm is the same distance in
 
 @dataclass(frozen=True)
+class Pocket:
+    """The hollow in each outer corner of the 25 series sections (2525, 2550): drawn, not dimensioned (all measured, sources.toml rows 6001 to 6004).
+    In the corner (+, +) of a square of half side X = w / 2 (the other corners are its mirror images): the top edge y = e and the right edge x = e
+    with e = X - `skin`, the outer corner round `ro`, and on the inner side an arm of half width `hw` along the diagonal that ends in a half circle
+    of radius `hw` whose centre is (`cap`, `cap`); the arm widens at the wing line x + y = `wing` (square to the diagonal) into two lobes of radius
+    `rl` that are tangent to the wing line and to the edge. One closed loop of lines and arcs per corner, symmetric about the diagonal."""
+    skin: float         # outer face to the hollow's edge (the 1.3 skin)
+    ro: float           # round on the hollow's outer corner
+    rl: float           # round at each of the two lobe tips
+    wing: float         # the wing line x + y = wing
+    hw: float           # half width of the arm; also the radius of its end
+    cap: float          # the arm's end is a half circle centred at (cap, cap)
+
+@dataclass(frozen=True)
+class Lobes:
+    """The centre bore of the 25 series sections with its four small holes (2525, 2550): the O6.8 bore (printed) is open over +-asin(`w` / R)
+    about each diagonal into a neck of half width `w` whose sides run parallel to the diagonal out to a lobe, a circle of radius `r` whose centre
+    is `d` from the bore axis on the diagonal. One closed loop per bore: four bore arcs, four necks, four lobes (drawn, not dimensioned,
+    sources.toml row 6003). The pink ring of the drawing is the catalogue's marker for the tapping position, not geometry."""
+    r: float            # lobe radius
+    d: float            # lobe centre to bore axis, along the diagonal
+    w: float            # half width of the neck
+
+@dataclass(frozen=True)
 class Profile:
     key: str                 # "2020"
     series: int              # 5 or 6
@@ -109,6 +134,9 @@ class Profile:
     void_hw_printed: bool = False  # the cavity's wall distance is printed (the 2 on S31 p.2688), not measured
     edition: str = ""             # how the part text names the catalogue edition of this row's source ("" = the 2014 pages)
     hollow: "Hollow | None" = None   # the cavities of the 4060 / 4080 (closed loops of lines and arcs), None on the other profiles
+    pocket: "Pocket | None" = None   # the hollow in each outer corner (2525, 2550), None on the other profiles
+    lobes: "Lobes | None" = None     # the bores with their four small holes (2525, 2550): the bores are then part of these loops, not separate circles
+    shape_web: float = 0.0        # free sections: the web between a slot flank and a cavity (the shared web, series-common.csv)
     free: bool = False            # a section from the table data/shape.csv (src/free.py): the angled, L-shaped and arched shapes of S33 p.2689
     tapped: tuple = ()            # free sections: which of `bores` carry the tapping ring (indices); the other sections tap every bore
     loop_bores: tuple = ()        # free sections: a bore that is part of a cavity's loop, not a separate circle: (x, y, diameter)
@@ -130,11 +158,14 @@ TABLE_SRC = {"S1": "S22"}
 # drawn-only dimension back-solved from the printed area (RULING D): profile -> (what, uncertainty u in mm: half the drawn line width of its 2014 drawing,
 # the drawing's reading of it, sources.toml rows)
 BACKSOLVED = {"2020": ("slot floor half width (d0 follows: the flank closes at 45 degrees)", 0.15, 2.939, "11, 12"),
-              "45A20": ("distance of the left wall's inner face from the bore axis", 0.165, 8.113, "6002"),
-              "30A20": ("distance of the cap's inner face from the bore axis", 0.165, 8.187, "6002")}
+              "45A20": ("distance of the left wall's inner face from the bore axis", 0.165, 8.113, "6102"),
+              "30A20": ("distance of the cap's inner face from the bore axis", 0.165, 8.187, "6102")}
 GROOVE_SRC = {"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", ""), "S33": ("S33 p.2689", "")}
 P = {}
-for _r in read_csv(DATA / "profiles.csv"):
+# one merged row per profile: data/profiles.csv (the profile's own values) plus data/series-common.csv (RULING E: every shared value is
+# defined there once; a profile row that carries its own value for a shared column is refused)
+ROWS, COMMON = load_rows(DATA / "profiles.csv", DATA / "series-common.csv")
+for _r in ROWS:
     _sd = SlotDim(mouth=num(_r["mouth"]), lip=num(_r["lip"]), cavity=num(_r["cavity"]), d0=num(_r["d0"]),
                   floor_half=num(_r["floor_half"]), depth=num(_r["depth"]), tip_r=num(_r["tip_r"]),
                   groove_d=num(_r["groove_d"]) or 0.0, groove_w=num(_r["groove_w"]) or 0.0)
@@ -144,7 +175,8 @@ for _r in read_csv(DATA / "profiles.csv"):
         assert abs(_sd.groove_w - 2 * _sd.groove_d * math.tan(math.radians(_ga / 2))) < 1e-6, (_r["key"], _sd.groove_w)
     _void = None
     if _r["void_hw"]:
-        _void = Void(num(_r["void_hw"]), num(_r["void_hh"]), num(_r["void_sh"]), num(_r["void_r"]), _sd.floor_half)
+        _void = Void(num(_r["void_hw"]), num(_r["void_hh"]), num(_r["void_sh"]), num(_r["void_r"]) or 0.0,
+                     num(_r["void_fh"]) if _r.get("void_fh") else _sd.floor_half)
         # the roof is the bore core's underside: bore centre minus half the printed core (8), both printed
         assert abs(_void.hh - (num(_r["pitch"]) / 2 - num(_r["core"]) / 2)) < 1e-9, _r["key"]
     _cross = None
@@ -159,6 +191,8 @@ for _r in read_csv(DATA / "profiles.csv"):
     _hollow = None
     if _r.get("hollow"):
         _hollow = Hollow(_r["hollow"], *(num(_r[c]) or 0.0 for c in ("arm_hw", "arm_r", "fweb", "mweb", "core_r", "cham", "cav_r", "notch_deg", "notch_r", "leg")))
+    _pocket = Pocket(*(num(_r[c]) for c in ("pk_skin", "pk_ro", "pk_rl", "pk_wing", "pk_hw", "pk_cap"))) if _r.get("pk_skin") else None
+    _lobes = Lobes(num(_r["lobe_r"]), num(_r["lobe_d"]), num(_r["lobe_w"])) if _r.get("lobe_r") else None
     P[_r["key"]] = Profile(_r["key"], int(_r["series"]), num(_r["w"]), num(_r["h"]), num(_r["corner_r"]), _sd, _slots(_r["slots"]) if _r["slots"] else {},
                            _bores(_r["bores"]),
                            (_r["tap_thread"], num(_r["tap_depth"])), num(_r["published_area"]),
@@ -167,8 +201,68 @@ for _r in read_csv(DATA / "profiles.csv"):
                            tuple(num(d) for d in _r["wrench_d"].split("|")), num(_r["published_mass"]),
                            num(_r["core"]), num(_r["pitch"]) or 0.0, _void, bool(num(_r["wrench_modelled"])), _cross,
                            tuple(num(v) for v in _r["void_at"].split("|")) if _r.get("void_at") else (0.0,), _ga,
-                           bool(_r.get("void_hw_printed")), EDITION.get(_r["cite"].split(" ", 1)[0], ""), _hollow,
+                           bool(_r.get("void_hw_printed")), EDITION.get(_r["cite"].split(" ", 1)[0], ""), _hollow, _pocket, _lobes,
+                           num(_r["shape_web"]) if _r.get("shape_web") else 0.0,
                            bool(_r.get("shape")), tuple(int(v) for v in _r["tapped"].split("|")) if _r.get("tapped") else (), _bores(_r["loop_bores"]) if _r.get("loop_bores") else ())
+
+# ---- the shared dimensions (RULING E) -------------------------------------------------------------------------------------------
+# where each shared field of data/series-common.csv lives on a loaded Profile
+_ACCESS = {
+    "corner_r": lambda p: p.corner_r, "mouth": lambda p: p.slot.mouth, "lip": lambda p: p.slot.lip, "cavity": lambda p: p.slot.cavity,
+    "depth": lambda p: p.slot.depth, "d0": lambda p: p.slot.d0, "floor_half": lambda p: p.slot.floor_half, "tip_r": lambda p: p.slot.tip_r,
+    "groove_d": lambda p: p.slot.groove_d, "groove_w": lambda p: p.slot.groove_w, "groove_angle": lambda p: p.groove_angle,
+    "core": lambda p: p.core, "pitch": lambda p: p.pitch, "bore_d": lambda p: tuple(sorted({d for *_, d in p.bores})),
+    "tap_thread": lambda p: p.tap[0], "tap_depth": lambda p: p.tap[1], "wrench_h": lambda p: p.wrench_hjk[0],
+    "wrench_j": lambda p: p.wrench_hjk[1], "wrench_k": lambda p: p.wrench_hjk[2], "wrench_d": lambda p: p.wrench_d,
+    "void_hw": lambda p: p.void.hw, "void_sh": lambda p: p.void.sh, "void_r": lambda p: p.void.r,
+    "cross_web": lambda p: p.cross.web, "cross_arm_hw": lambda p: p.cross.arm_hw, "cross_arm_r": lambda p: p.cross.arm_r,
+    "cross_notch_deg": lambda p: p.cross.notch_deg, "cross_notch_r": lambda p: p.cross.notch_r,
+    "shape_web": lambda p: p.shape_web, "fweb": lambda p: p.hollow.fweb, "mweb": lambda p: p.hollow.mweb, "arm_hw": lambda p: p.hollow.arm_hw, "arm_r": lambda p: p.hollow.arm_r,
+    "core_r": lambda p: p.hollow.core_r, "notch_deg": lambda p: p.hollow.notch_deg, "notch_r": lambda p: p.hollow.notch_r,
+    "lobe_r": lambda p: p.lobes.r, "lobe_d": lambda p: p.lobes.d, "lobe_w": lambda p: p.lobes.w,
+    "pk_skin": lambda p: p.pocket.skin, "pk_ro": lambda p: p.pocket.ro, "pk_rl": lambda p: p.pocket.rl, "pk_wing": lambda p: p.pocket.wing,
+    "pk_hw": lambda p: p.pocket.hw, "pk_cap": lambda p: p.pocket.cap,
+}
+
+def _as_value(field: str, txt: str):
+    if field in ("tap_thread",):
+        return txt
+    if field == "wrench_d":
+        return tuple(num(v) for v in txt.split("|"))
+    if field == "bore_d":
+        return (num(txt),)
+    return num(txt)
+
+def shared_values(profiles: dict | None = None) -> list[tuple]:
+    """Every shared dimension as it stands on the loaded profiles: (common row name, profile key, field, value on the Profile, value in the table)."""
+    profiles = P if profiles is None else profiles
+    out = []
+    for r in COMMON:
+        ap = common_applies(r)
+        for f, only in common_fills(r):
+            for k, p in profiles.items():
+                if (ap is not None and k not in ap) or (only is not None and k not in only):
+                    continue
+                out.append((r["name"], k, f, _ACCESS[f](p), _as_value(f, r["value"])))
+    return out
+
+def shared_mismatches(series: int, profiles: dict | None = None) -> list[str]:
+    """Where two profiles of this series carry different values for a dimension listed as shared in data/series-common.csv, or where a profile
+    differs from the table: one line each. [] when every shared dimension is the same on every profile that has it."""
+    profiles = P if profiles is None else profiles
+    mine = {k: p for k, p in profiles.items() if p.series == series}
+    seen: dict[str, dict[str, object]] = {}
+    out = []
+    for name, k, f, got, want in shared_values(mine):
+        seen.setdefault(name, {})[f"{k}.{f}"] = got
+        close = (all(abs(a - b) < 1e-9 for a, b in zip(got, want)) and len(got) == len(want)) if isinstance(got, tuple) else (
+            abs(got - want) < 1e-9 if isinstance(got, (int, float)) else got == want)
+        if not close:
+            out.append(f"{k} {f} is {got} where series-common.csv {name} gives {want}")
+    for name, vals in seen.items():
+        if len({v for v in vals.values()}) > 1:
+            out.append(f"{name}: " + ", ".join(f"{a} = {b}" for a, b in vals.items()))
+    return out
 
 # ---- geometry -----------------------------------------------------------------------------
 SIDES = "RTLB"   # CCW: right (+x) first, then top (+y), left, bottom
@@ -354,6 +448,66 @@ def hollow_loops(p: Profile):
     cen = Q + _rev(_xf(Q, _MX)) + _xf(Q, _R2) + _rev(_xf(Q, _MY))
     return [top, cen, _rev(_xf(top, _MY))]
 
+# ---- the 25 series: corner pockets and the bores with their small holes -------------------------------------------------------------
+def _shift_seg(s, dx, dy):
+    if s[0] == "L": return ("L", (s[1][0] + dx, s[1][1] + dy), (s[2][0] + dx, s[2][1] + dy))
+    return ("A", (s[1][0] + dx, s[1][1] + dy), s[2], s[3], s[4])
+
+def pocket_chain(pk: Pocket, half: float):
+    """The pocket in the corner (+, +) of a square of half side `half`: one closed loop, counter-clockwise (the hollow on the left): the top edge
+    running left, the lobe tip, the wing line down to the arm, the arm's side, its half-circle end, the other side, the wing line again, the
+    second lobe tip, the right edge running up, and the outer round."""
+    r2 = math.sqrt(2.0)
+    e = half - pk.skin; yl = e - pk.rl; xl = pk.wing + pk.rl * r2 - yl      # the lobe tip's centre (xl, yl): tangent to the edge y = e and to the wing line
+    t1 = (xl - pk.rl / r2, yl - pk.rl / r2)                                  # where the wing line leaves the lobe tip
+    a = pk.hw * r2
+    v1 = ((pk.wing - a) / 2, (pk.wing + a) / 2); v2 = (v1[1], v1[0])         # where the wing line meets the arm's two sides (y - x = +-a)
+    c1 = (pk.cap - pk.hw / r2, pk.cap + pk.hw / r2); c2 = (c1[1], c1[0])     # the ends of the half circle
+    q = math.pi / 4
+    return [("L", (e - pk.ro, e), (xl, e)),
+            ("A", (xl, yl), pk.rl, math.pi / 2, 3 * q),
+            ("L", t1, v1), ("L", v1, c1),
+            ("A", (pk.cap, pk.cap), pk.hw, 3 * q, math.pi),
+            ("L", c2, v2), ("L", v2, (t1[1], t1[0])),
+            ("A", (yl, xl), pk.rl, 5 * q, 3 * q),
+            ("L", (e, xl), (e, e - pk.ro)),
+            ("A", (e - pk.ro, e - pk.ro), pk.ro, 0.0, math.pi / 2)]
+
+def pocket_loops(p: Profile):
+    """The pockets of the section, one loop per outer corner, counter-clockwise: the corner (+, +) chain placed at the section's corner
+    (the section is p.w wide and p.h high; the pocket sits in a p.w square against the end), the others mirrored."""
+    if p.pocket is None: return []
+    base = pocket_chain(p.pocket, p.w / 2)
+    dy = p.h / 2 - p.w / 2
+    top = [_shift_seg(s, 0.0, dy) for s in base]
+    out = []
+    for m in (None, _MX, _R2, _MY):
+        if m is None: out.append(top)
+        else:
+            if m is _R2: out.append(_xf(top, _R2))
+            else: out.append(_rev(_xf(top, m)))
+    return out
+
+def lobe_chain(lb: Lobes, bore_r: float):
+    """The bore group about its axis at the origin: one closed loop, counter-clockwise (the hole on the left): four times (the bore arc between two
+    openings, the neck out to the lobe along one side of the diagonal, the lobe's arc round its far side, the neck back along the other side)."""
+    q = math.pi / 4
+    phi = math.asin(lb.w / bore_r)                                           # half the opening on the bore, about the diagonal
+    sj = lb.d - math.sqrt(lb.r ** 2 - lb.w ** 2)                              # where the neck meets the lobe, along the diagonal
+    u = (math.cos(q), math.sin(q)); v = (-u[1], u[0])
+    pt = lambda s, t: (s * u[0] + t * v[0], s * u[1] + t * v[1])
+    b1 = (bore_r * math.cos(q - phi), bore_r * math.sin(q - phi)); b2 = (bore_r * math.cos(q + phi), bore_r * math.sin(q + phi))
+    j1, j2, c = pt(sj, -lb.w), pt(sj, lb.w), pt(lb.d, 0.0)
+    ang = math.atan2(-lb.w, -(lb.d - sj))
+    unit = [("A", (0.0, 0.0), bore_r, -(q - phi), 2 * (q - phi)), ("L", b1, j1), ("A", c, lb.r, q + ang, -2 * ang), ("L", j2, b2)]
+    return [_rot_seg(s, k) for k in range(4) for s in unit]
+
+def lobe_loops(p: Profile):
+    """One loop per bore of a section with lobes (the bore group about each bore centre)."""
+    if p.lobes is None: return []
+    return [[_shift_seg(s, bx, by) for s in lobe_chain(p.lobes, d / 2)] for bx, by, d in p.bores]
+
+
 def nearest_material_r(p: Profile, n: int = 400) -> float:
     """The smallest distance from the section's centre to any of its material (on the four-bore profile: the central loop, sampled
     n points per segment; the material nearest the centre lies on that loop)."""
@@ -436,7 +590,7 @@ def free_of(p: Profile):
     """The closed loops of a free section (src/free.py), built once from data/shape.csv and the shared slot."""
     if p.key not in _FREE:
         from . import free
-        _FREE[p.key] = free.build(DATA / "shape.csv", p.key, p.slot)
+        _FREE[p.key] = free.build(DATA / "shape.csv", p.key, p.slot, p.shape_web)
     return _FREE[p.key]
 
 def free_section(p: Profile):
@@ -461,12 +615,12 @@ def expected_area(p: Profile) -> float:
     a -= 4 * p.corner_r ** 2 * (1 - math.pi / 4)
     n_slots = sum(len(v) for v in p.slots.values())
     a -= n_slots * 2 * p.slot.tip_r ** 2 * (1 - math.pi / 4)
-    if p.cross is None:                     # (on the four-bore profile the bores are part of the cavity's loop)
+    if p.cross is None and p.lobes is None:          # (on the four-bore profile the bores are part of the cavity's loop; on the 25 series part of the lobe loops)
         for _, _, d in p.bores:
             a -= math.pi * (d / 2) ** 2
-    else:
+    elif p.cross is not None:
         a -= loop_integrals(cross_loop(p))[0]
-    for lp in hollow_loops(p):
+    for lp in hollow_loops(p) + pocket_loops(p) + lobe_loops(p):
         a -= loop_integrals(lp)[0]
     for vcy in (p.void_at if p.void else ()):
         vo = void_outline(p, vcy)
@@ -491,9 +645,10 @@ def all_bores(p: Profile):
     return out
 
 def hollow_arc_counts(p: Profile) -> dict:
-    """{radius (3 places): number of arcs} over the hollow loops (rounds and keyhole bores); {} when the section has no hollow."""
+    """{radius (3 places): number of arcs} over the hollow loops (rounds and keyhole bores) and, on the 25 series, the corner hollows and the
+    lobed bores; {} when the section has none of them."""
     out = {}
-    for lp in (hollow_loops(p) if p.hollow else []):
+    for lp in (hollow_loops(p) if p.hollow else []) + pocket_loops(p) + lobe_loops(p):
         for seg in lp:
             if seg[0] == "A":
                 k = round(seg[2], 3); out[k] = out.get(k, 0) + 1
@@ -535,15 +690,15 @@ def expected_moments(p: Profile):
         cy = y + 0.2234 * r * ((ay - y) / ul + (by - y) / vl)
         sa = r * r * q
         ix -= sa * cy * cy; iy -= sa * cx * cx
-    if p.cross is None:
+    if p.cross is None and p.lobes is None:
         for bx, by, d in p.bores:
             r = d / 2; ar = math.pi * r * r
             ix -= math.pi * r ** 4 / 4 + ar * by * by
             iy -= math.pi * r ** 4 / 4 + ar * bx * bx
-    else:
+    elif p.cross is not None:
         _, cx_, cy_ = loop_integrals(cross_loop(p))
         ix -= cx_; iy -= cy_
-    for lp in hollow_loops(p):
+    for lp in hollow_loops(p) + pocket_loops(p) + lobe_loops(p):
         _, hx_, hy_ = loop_integrals(lp)
         ix -= hx_; iy -= hy_
     for vcy in (p.void_at if p.void else ()):
@@ -573,11 +728,18 @@ if __name__ == "__main__":
 
 # ---- density -------------------------------------------------------------------------------
 CONFLICTS = {(r["profile"], r["row"]): r["why"] for r in read_csv(DATA / "conflicts.csv")}   # declared source conflicts
+CONFLICT_ROWS = ("area", "mass", "moments", "moment_smaller", "moment_larger")      # "moments" declares both moments; the other two, one each
+for _k in CONFLICTS:
+    assert _k[0] in P and _k[1] in CONFLICT_ROWS, f"data/conflicts.csv: unknown profile or row {_k}"
+
+def moment_conflict(key: str, which: str):
+    """The declared reason for the profile's `smaller` or `larger` moment (a row of its own, or the row "moments" for both), or None."""
+    return CONFLICTS.get((key, f"moment_{which}")) or CONFLICTS.get((key, "moments"))
 
 # the unit of the last printed digit of each profile's two moments, smaller then larger (x 10^4 mm4 as printed: 2020: 0.742 and 0.742;
 # 2040: 1.358 and 5.13; 4040: 8.89 and 8.89; 2060: 1.97 and 15.98; 2080: 2.56 and 36.0; 4060: 12.63 and 27.0; 4080: 18.29 and 63.3)
 MOMENT_UNIT = {"2020": (10.0, 10.0), "2040": (10.0, 100.0), "4040": (100.0, 100.0), "2060": (100.0, 100.0), "2080": (100.0, 1000.0),
-               "4060": (100.0, 1000.0), "4080": (100.0, 1000.0),
+               "4060": (100.0, 1000.0), "4080": (100.0, 1000.0), "2525": (100.0, 100.0), "2550": (100.0, 100.0),
                # S33 p.2689 (x 10^4 mm4, two decimals: 100 mm4): 30A 0.80 / 0.98, 45A 0.82 / 0.92, 60A 0.86 / 0.92, 404020 6.61, R404020 5.95, R2020 0.57
                "30A20": (100.0, 100.0), "45A20": (100.0, 100.0), "60A20": (100.0, 100.0), "404020": (100.0, 100.0), "R404020": (100.0, 100.0),
                "R2020": (100.0, 100.0)}
@@ -645,7 +807,8 @@ def density(material: str, group: str = "") -> Density:
 def density_text(d: Density) -> str:
     """One sentence for a check row or a proof note."""
     if d.basis == "nominal":
-        rng = f" (this material's only printed mass allows {d.lo:.2f} to {d.hi:.2f}, too wide to fix it)" if d.used else ""
+        rng = (f" (this material's only printed mass allows {d.lo:.2f} to {d.hi:.2f}, too wide to fix it)" if d.used else
+               f" (the only profile with a printed mass of this material, {', '.join(d.left_out)}, has a declared area conflict and is left out)" if d.left_out else "")
         return f"{d.value:.2f} g/cm3 for {d.material}: the alloy's published nominal density ({d.source}){rng}"
     lo_ = f"; left out: {', '.join(d.left_out)} (declared area conflict)" if d.left_out else ""
     return (f"{d.value:.2f} g/cm3 for {d.material}, back-solved from this material's printed mass and printed area "

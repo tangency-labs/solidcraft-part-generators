@@ -7,7 +7,8 @@ CAF5,5,2020|2040|4040,A6N01SS-T5,Clear coating (anodize + clear paint),S1,p.529 
 HFSY5,5,2020,A6N01SS-T5,Baked paint (yellow),S1,p.529 type table (1 slot only; p.530 lists no HFSY5),labelled
 NFS5,5,2040|4040,A6063SS-T5,Clear anodize,S1,p.530 type table (2 slots; material printed A6063SS-T5),labelled
 NFSB5,5,2040|4040,A6063SS-T5,Black anodize,S1,p.530 type table (2 slots; material printed A6063SS-T5),labelled
-HFS5,5,2060|2080|4060|4080,A6N01SS-T5 or 6005A-T5,Clear anodize,S31,"p.2688 type table (3 or more slots; the material is printed ""A6N01SS-T5 or 6005A-T5""; HFSB5 is listed for 2525 and 2550 only)",labelled
+HFS5,5,2060|2080|4060|4080|2525|2550,A6N01SS-T5 or 6005A-T5,Clear anodize,S31,"p.2688 type table (3 or more slots; the material is printed ""A6N01SS-T5 or 6005A-T5""; HFSB5 is listed for 2525 and 2550 only)",labelled
+HFSB5,5,2525|2550,A6N01SS-T5 or 6005A-T5,Black anodize,S31,"p.2688 type table (HFSB5 / KHFSB5, Black Anodize: the product tables list 2525 and 2550 only)",labelled
 HFS5,5,404020,A6N01SS-T5,Clear anodize,S33,"p.2689 type table (other shapes: the page prints the material as ""A6N01SS-T5 Aluminum Alloy"", one merged cell for all three type rows)",labelled
 HFSR5,5,R404020|R2020,A6N01SS-T5,Clear anodize,S33,"p.2689 type table (other shapes; the same merged material and surface cell)",labelled
 HFS30A5,5,30A20,A6N01SS-T5,Clear anodize,S33,"p.2689 type table (the type ""HFS_ _A5"" with 30 filling the blanks; the same merged cell)",labelled

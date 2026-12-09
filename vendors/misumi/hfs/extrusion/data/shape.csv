@@ -38,18 +38,18 @@ profile,loop,seq,kind,a,b,c,sgn,r,slots,hint,status,source,page,note
 404020,outer,4,L,0,0,,,1,s5@10,,labelled,S33,p.2689,"right face of the upper block, 20 from the left edge"
 404020,outer,5,L,90,20,,,1,s6@10,,labelled,S33,p.2689,top face (printed 40 overall height); slot 10 from the left edge
 404020,outer,6,L,180,20,,,1,s7@-10;s8@10,,labelled,S33,p.2689,left face; slots 10 and 30 from the bottom (printed 10 / 20 / 10)
-404020,void,1,F,s2,1.5,,-1,0,,,measured,S33,p.2689,"flank of the bottom slot at 30, web 1.5 (drawn 1.50)"
+404020,void,1,F,s2,web,,-1,0,,,measured,S33,p.2689,"flank of the bottom slot at 30, web 1.5 (drawn 1.50)"
 404020,void,2,L,0,6,,,0,,,labelled,S33,p.2689,wall 4 from the lower bore axis: the printed core 8 (floor of the slot to the wall)
 404020,void,3,L,45,-1.3506,,,0,,,measured,S33,p.2689,diagonal wall: x + y = -1.91 from the centre (drawn); the web between it and the corner of the outline
 404020,void,4,L,90,6,,,0,,,labelled,S33,p.2689,wall 4 from the upper bore axis: the printed core 8
-404020,void,5,F,s7,1.5,,1,0,,,measured,S33,p.2689,"flank of the left slot at 30, web 1.5 (drawn 1.50)"
+404020,void,5,F,s7,web,,1,0,,,measured,S33,p.2689,"flank of the left slot at 30, web 1.5 (drawn 1.50)"
 404020,void,6,L,90,2.5,,,0,,,measured,S33,p.2689,roof of the left channel: 22.5 from the bottom (drawn)
 404020,void,7,L,180,18,,,0,,,labelled,S33,p.2689,wall of the left channel: 2 from the left face (the printed 2)
 404020,void,8,L,270,2.5,,,0,,,measured,S33,p.2689,"floor of the left channel, 17.5 from the bottom (drawn); the channel is 5 wide"
-404020,void,9,F,s8,1.5,,-1,2.0,,,measured,S33,p.2689,"flank of the left slot at 10, web 1.5 (drawn 1.50); R2 round to the next wall (drawn)"
+404020,void,9,F,s8,web,,-1,2.0,,,measured,S33,p.2689,"flank of the left slot at 10, web 1.5 (drawn 1.50); R2 round to the next wall (drawn)"
 404020,void,10,L,180,12.5,,,2.0,,,measured,S33,p.2689,wall 7.5 from the left face (drawn)
 404020,void,11,L,270,12.5,,,2.0,,,measured,S33,p.2689,floor 7.5 from the bottom (drawn)
-404020,void,12,F,s1,1.5,,1,0,,,measured,S33,p.2689,"flank of the bottom slot at 10, web 1.5 (drawn 1.50)"
+404020,void,12,F,s1,web,,1,0,,,measured,S33,p.2689,"flank of the bottom slot at 10, web 1.5 (drawn 1.50)"
 404020,void,13,L,180,2.5,,,0,,,measured,S33,p.2689,"wall of the bottom channel, 17.5 from the left face (drawn)"
 404020,void,14,L,270,18,,,0,,,labelled,S33,p.2689,floor of the bottom channel: 2 from the bottom (the printed 2)
 404020,void,15,L,0,2.5,,,0,,,measured,S33,p.2689,"wall of the bottom channel, 22.5 from the left face (drawn)"
@@ -63,14 +63,14 @@ R404020,outer,7,L,180,20,,,0,s6@-10,,labelled,S33,p.2689,left face; slot 30 from
 R404020,void,1,C,0,0,18,1,0,,,measured,S33,p.2689,"inner face of the arc wall: R18, the wall is 2 thick (drawn)"
 R404020,void,2,L,270,18,,,0,,,measured,S33,p.2689,floor of the bottom channel: 2 from the bottom (drawn)
 R404020,void,3,L,0,2.5,,,0,,,measured,S33,p.2689,wall of the bottom channel (drawn)
-R404020,void,4,F,s1,1.5,,-1,0,,,measured,S33,p.2689,"flank of the bottom slot, web 1.5 (drawn 1.50)"
+R404020,void,4,F,s1,web,,-1,0,,,measured,S33,p.2689,"flank of the bottom slot, web 1.5 (drawn 1.50)"
 R404020,void,5,L,0,6,,,0,,,labelled,S33,p.2689,wall 4 from the lower bore axis: the printed core 8
 R404020,void,6,L,45,-1.3506,,,0.5,,,measured,S33,p.2689,diagonal wall (drawn); R0.5 round where it meets the web (drawn)
 R404020,void,7,L,135,-0.75,,,0.5,,-11.8:-13.6,measured,S33,p.2689,"the diagonal web between the two cavities: 1.5 thick, centred on the diagonal (drawn 1.50); R0.5 round where it meets the arc wall (drawn)"
 R404020,void2,1,L,315,-0.75,,,0.5,,,measured,S33,p.2689,"the diagonal web, seen from the other cavity: 1.5 thick, centred on the diagonal"
 R404020,void2,2,L,45,-1.3506,,,0,,,measured,S33,p.2689,"diagonal wall (drawn), the mirror of the first cavity about the diagonal"
 R404020,void2,3,L,90,6,,,0,,,labelled,S33,p.2689,wall 4 from the upper bore axis: the printed core 8
-R404020,void2,4,F,s6,1.5,,1,0,,,measured,S33,p.2689,"flank of the left slot at 30, web 1.5 (drawn 1.50)"
+R404020,void2,4,F,s6,web,,1,0,,,measured,S33,p.2689,"flank of the left slot at 30, web 1.5 (drawn 1.50)"
 R404020,void2,5,L,90,2.5,,,0,,,measured,S33,p.2689,roof of the left channel (drawn)
 R404020,void2,6,L,180,18,,,0,,,measured,S33,p.2689,wall of the left channel: 2 from the left face (drawn)
 R404020,void2,7,C,0,0,18,1,0.5,,-13.6:-11.8,measured,S33,p.2689,inner face of the arc wall: R18
@@ -79,11 +79,11 @@ R2020,outer,2,L,0,10,,,1,s2@0,,labelled,S33,p.2689,right face (printed 20 overal
 R2020,outer,3,L,90,10,,,0,,,labelled,S33,p.2689,"top face, 10 from the bore axis; it runs into the arc"
 R2020,outer,4,C,5,-5,15,1,0,,,labelled,S33,p.2689,the arc: R15 (printed R15) about the point 15 from the left face and 15 from the bottom (drawn: tangent to the top face and the left face)
 R2020,outer,5,L,180,10,,,1,,,labelled,S33,p.2689,left face
-R2020,void,1,F,s1,1.5,,-1,0.5,,-2.95:-1.89,measured,S33,p.2689,"flank of the bottom slot, web 1.5 (drawn 1.50)"
+R2020,void,1,F,s1,web,,-1,0.5,,-2.95:-1.89,measured,S33,p.2689,"flank of the bottom slot, web 1.5 (drawn 1.50)"
 R2020,void,2,C,0,0,3.5,-1,0.3,,-3.38:0.9,measured,S33,p.2689,"boss around the bore, R3.5 (drawn, concentric with the bore)"
 R2020,void,3,L,255,0,,,0.3,,-1.6:0.43,measured,S33,p.2689,"side of the bore opening: radial, 165 degrees from the bore axis (drawn)"
 R2020,void,4,C,0,0,1.65,1,0.3,,-0.43:1.59,measured,S33,p.2689,"the bore: O3.3 (printed O3.3), open into the cavity over 60 degrees"
 R2020,void,5,L,15,0,,,0.3,,-0.9:3.38,measured,S33,p.2689,"other side of the bore opening: radial, 105 degrees from the bore axis (drawn)"
 R2020,void,6,C,0,0,3.5,-1,0.5,,1.59:3.13,measured,S33,p.2689,boss around the bore (drawn)
-R2020,void,7,F,s2,1.5,,1,0.5,,7.7:8.7,measured,S33,p.2689,"flank of the right slot, web 1.5 (drawn 1.50)"
+R2020,void,7,F,s2,web,,1,0.5,,7.7:8.7,measured,S33,p.2689,"flank of the right slot, web 1.5 (drawn 1.50)"
 R2020,void,8,C,5,-5,14,1,0.5,,-8.7:-7.7,labelled,S33,p.2689,"inner face of the arc wall: R14, the wall is 1 thick (the printed 1)"

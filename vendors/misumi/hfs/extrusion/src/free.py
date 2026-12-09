@@ -39,7 +39,7 @@ class Elem:
     ref: str                  # F: the slot id
     note: str = ""
 
-def read_shape(path, profile):
+def read_shape(path, profile, web=0.0):
     """{loop name: [Elem, ...]} of one profile, in table order."""
     out = {}
     for r in read_csv(path):
@@ -49,7 +49,8 @@ def read_shape(path, profile):
         h = tuple(num(v) for v in r["hint"].split(":")) if r["hint"] else None
         kind = r["kind"]
         if kind == "F":
-            e = Elem("F", 0.0, num(r["b"]), 0.0, int(num(r["sgn"])), num(r["r"]) or 0.0, sl, h, r["a"], r["note"])
+            # b = "web": the web every profile shares (series-common.csv, RULING E), not typed again here
+            e = Elem("F", 0.0, web if r["b"].strip() == "web" else num(r["b"]), 0.0, int(num(r["sgn"])), num(r["r"]) or 0.0, sl, h, r["a"], r["note"])
         elif kind == "C":
             e = Elem("C", num(r["a"]), num(r["b"]), num(r["c"]), int(num(r["sgn"])), num(r["r"]) or 0.0, sl, h, "", r["note"])
         else:
@@ -257,8 +258,8 @@ def _arc_pt(s, u):
     c, r, a0, sw = s[1], s[2], s[3], s[4]
     return (c[0] + r * math.cos(a0 + u * sw), c[1] + r * math.sin(a0 + u * sw))
 
-def build(path, profile, slot):
-    shape = read_shape(path, profile)
+def build(path, profile, slot, web=0.0):
+    shape = read_shape(path, profile, web)
     outer = shape["outer"]
     frames = slot_frames(outer, slot)
     loops = {name: build_loop(el, slot, frames) for name, el in shape.items()}
