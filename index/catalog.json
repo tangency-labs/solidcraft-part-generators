@@ -3,8 +3,8 @@
  "generators": [
   {
    "id": "misumi.hfs.extrusion",
-   "name": "MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550 and the other shapes of p.2689",
-   "version": "0.10.0",
+   "name": "MISUMI aluminium extrusions: 5 series 2020 to 2550, other shapes (p.2689), 6 series 3030",
+   "version": "0.11.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -26,13 +26,16 @@
     "HFS30A5",
     "HFS45A5",
     "HFS60A5",
-    "404020"
+    "404020",
+    "HFS6",
+    "3030"
    ],
    "keywords": [
     "slot profile",
     "extrusion",
     "aluminium frame",
     "MISUMI 5 series",
+    "MISUMI 6 series",
     "end tapping",
     "wrench access hole"
    ],
@@ -70,7 +73,8 @@
      "negative_examples": [
       "HFS5-2020",
       "HFS5-4040",
-      "HFS6-3030-100",
+      "HFS5-3030-100",
+      "HFS6-2020-100",
       "MGN12H2R300Z0C"
      ]
     },
@@ -136,11 +140,35 @@
       "HFS30A5-20",
       "HFS90A5-20-100"
      ]
+    },
+    {
+     "id": "hfs6-3030",
+     "generator": "extrusion",
+     "pattern": "^K?(?:HFS|HFSB|CAF|HFSY)6-(?P<profile>3030)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "profile": "{profile}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "HFS6-3030-500",
+      "HFSB6-3030-1000-LTP-RTP",
+      "KHFS6-3030-4000",
+      "HFS6-3030-497.5-TPW",
+      "CAF6-3030-250"
+     ],
+     "negative_examples": [
+      "HFS6-3030",
+      "HFS6-3030-",
+      "HFS6-3060-100",
+      "HFS5-3030-100"
+     ]
     }
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
-   "sources_hash": "sha256:57b1e8fadb464f2549fc2a5869d43172771f3dc753486f6598b8a4cd583cc35b"
+   "sources_hash": "sha256:d6be2fe32e6699b737606b37171140fd61c65af4d29ff5fd52b5db40f983b995"
   }
  ]
 }
