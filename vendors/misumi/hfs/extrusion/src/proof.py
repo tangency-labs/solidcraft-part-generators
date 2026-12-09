@@ -40,11 +40,41 @@ DRAWINGS["60A20"] = _s33([794, 262, 840, 356], 0.469, (23.43, 23.44), (1.715, 1.
 DRAWINGS["404020"] = _s33([864, 262, 934, 356], 0.469, (40.0, 40.0), (0.0, 0.0), [-17.5, -20.8, -2.5, -13.4])
 DRAWINGS["R404020"] = _s33([956, 262, 1026, 356], 0.469, (40.0, 40.0), (0.0, 0.0), [2.5, -20.8, 17.5, -13.4])
 DRAWINGS["R2020"] = _s33([1050, 262, 1092, 356], 0.469, (20.0, 20.0), (0.0, 0.0), [-7.5, -10.8, 7.5, -3.4])
+# S35 p.2690, the milled HFSP5: the page draws four section drawings (square type = 2020, 2525 and 4040; rectangle horizontal = 4020 ...; rectangle vertical = 2040 ...;
+# L-shaped = 404020), each with T on the vertical and A on the horizontal and the two milled faces drawn as thick blue lines. They are schematic: no scale is printed, and
+# the square one is a one-slot-per-face 2020-like section drawn for every square size. The ones that follow a size's own shape are used as the overlay (clips and outline widths
+# from `tools/proof strokes`, outline 0.565 pt, the milled faces 1.413 pt; size_mm = A x T as the page lists them, the drawing's scale is the mean of its two axes);
+# every other size (and 4020, which the page draws on its side, T vertical, where our section has T along Y) is overlaid on its HFS5 section's own drawing instead,
+# with the two milled faces listed as excluded places (see `drawing`).
+S35 = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2690.pdf"
+_S35_HTML = 'MISUMI FA catalogue 2019 (US), page 2690 (<a href="https://us.misumi-ec.com/pdf/fa/2019/2019_US_2690.pdf">PDF</a>, the left-hand page of the two-page spread 2690 / 2691)'
+def _s35(clip, stroke, size, zoom):
+    return {"url": S35, "page": 0, "clip": clip, "stroke_pt": stroke, "size_mm": size, "origin_mm": (0.0, 0.0), "pad": 0.3, "zoom": zoom, "source_html": _S35_HTML, "schematic": True}
+DRAWINGS["P2020"] = _s35([84, 265, 127, 304.5], 0.565, (20.0, 19.2), [-7.5, 3.0, 7.5, 10.0])
+DRAWINGS["P2525"] = _s35([84, 265, 127, 304.5], 0.565, (25.0, 24.2), [-9.0, 4.5, 9.0, 12.5])
+DRAWINGS["P2040"] = _s35([377, 264, 416, 339.5], 0.565, (20.0, 39.2), [-7.5, 12.5, 7.5, 19.8])
+DRAWINGS["P404020"] = _s35([455, 264, 532, 340], 0.566, (40.0, 39.2), [-17.5, -20.0, -2.5, -12.6])
 from .profiles import P, density, density_text, CONFLICTS, GROOVE_SRC, BACKSOLVED, MOMENT_UNIT, moment_conflict   # per stated material (data/materials.csv); declared source conflicts (data/conflicts.csv)
 
 # the sources.toml row of each profile's slot-floor groove
 GROOVE_ROW = {"2020": 1906, "2040": 2007, "4040": 3007, "2060": 4005, "2080": 4005, "4060": 5002, "4080": 5002, "2525": 5002, "2550": 5002,
               "30A20": 6107, "45A20": 6107, "60A20": 6107, "404020": 6107, "R404020": 6107, "R2020": 6107, "3030": 7010}
+
+def milled_drawing(e):
+    """The drawing of an HFSP5 code: its own on p.2690 where the page draws this size's shape, else its HFS5 section's drawing (a drawing of the unmilled section:
+    the two milled faces are listed as excluded places, so the outline distance shows the rest and, in brackets, the whole)."""
+    sp = e.spec
+    if sp.key in DRAWINGS:
+        d = dict(DRAWINGS[sp.key]); d.update(plane="x", at=0.0)
+        return d
+    if sp.skey not in DRAWINGS:
+        raise SystemExit(f"no drawing location for {sp.key} yet: its base section {sp.skey} has none in DRAWINGS (src/proof.py)")
+    d = dict(DRAWINGS[sp.skey]); d.setdefault("size_mm", (sp.w, sp.h)); d.setdefault("origin_mm", (0.0, 0.0)); d.update(plane="x", at=0.0)
+    along, across = (sp.w, sp.h) if sp.mill_axis == "Z" else (sp.h, sp.w)
+    steps = [(-along / 2 + 3.0 + i * 3.0) for i in range(int((along - 3.0) // 3.0))]
+    d["exclude"] = tuple(((u, s * across / 2, 3.2) if sp.mill_axis == "Z" else (s * across / 2, u, 3.2)) for s in (1, -1) for u in steps)
+    d["base_drawing"] = True
+    return d
 
 def part(code):
     """The checker's own reading of the code (nothing is built from it)."""
@@ -53,8 +83,7 @@ def part(code):
 def drawing(code):
     e = ext.parse(code); sp = e.spec
     if sp.mill_axis:
-        raise SystemExit(f"{code}: no proof sheet for the HFSP5 yet: its page (S35 p.2690) prints only T, A and the milled lip 1.6, no area, mass or moment, so the "
-                         "independent comparison has no printed value; the checker's rows (tools/check) test the clip of the HFS5 section against SolidCraft's measurements")
+        return milled_drawing(e)
     if e.profile not in DRAWINGS:
         raise SystemExit(f"no drawing location for profile {e.profile} yet: add it to DRAWINGS in src/proof.py "
                          "(find the clip and line width with `tools/proof strokes <pdf> <page> <x0,y0,x1,y1>`)")
@@ -306,6 +335,8 @@ def free_dimensions(code, props, drw):
     return rows
 
 def dimensions(code, props, drw):
+    if ext.parse(code).spec.mill_axis:
+        return milled_dimensions(code, props, drw)
     if ext.parse(code).spec.free:
         return free_dimensions(code, props, drw)
     e = ext.parse(code); sp = e.spec; s = sp.slot
@@ -431,6 +462,8 @@ def dimensions(code, props, drw):
 
 def independent(code, props, build):
     sp = ext.parse(code).spec
+    if sp.mill_axis:
+        return milled_independent(code, props, build)
     pub = sorted(sp.published_i); got = sorted((props["Iu"], props["Iv"]))
     rows = [{"item": "Sectional area, mm2", "published": sp.published_area, "ours": props["area"], "tol_pct": 0.3,
              "how": "exact integral over the built end face; the table prints 3 figures",
@@ -660,6 +693,8 @@ def free_notes(code, props, drw):
     return n
 
 def notes(code, props, drw):
+    if ext.parse(code).spec.mill_axis:
+        return milled_notes(code, props, drw)
     if ext.parse(code).spec.free:
         return free_notes(code, props, drw)
     e = ext.parse(code); sp = e.spec; s = sp.slot; dn = density(e.material, sp.page.split(' ', 1)[0])
@@ -838,4 +873,113 @@ def notes(code, props, drw):
                  f"A 2080 value consistent with the catalogue's own 2040 and 2060 is about {2 * s60 - s40:g}, which is why ours sits at "
                  f"{(min(props['Iu'], props['Iv']) / s80 - 1) * 100:+.2f} % of the printed {s80:g} (inside the 1 % band; nothing was changed for it).")
     n.append("The catalogue prints no section modulus: the Z values above have nothing to be checked against.")
+    return n
+
+
+# ---- the milled HFSP5 (S35 p.2690) ---------------------------------------------------------------------------------------------------------
+def _milled_frame(sp):
+    """The frame ((centre of the slot on its nominal face), outward normal, travel direction) of the first slot that opens on a milled face."""
+    if sp.free:
+        for sid in sorted(pr.free_of(sp).frames):
+            (cx, cy), n, t, _ = pr.free_of(sp).frames[sid]
+            if (sp.mill_axis == "Z" and abs(n[1]) > 0.5) or (sp.mill_axis == "Y" and abs(n[0]) > 0.5):
+                return ((cx, cy), n, t)
+    side = "T" if sp.mill_axis == "Z" else "R"
+    n, t, c, _ = pr.side_frame(sp, side); off = sp.slots[side][0]
+    return ((c[0] + off * t[0], c[1] + off * t[1]), n, t)
+
+def _milled_slot(sp, props):
+    """The slot on a milled face, read from our built end face with the face where the milling leaves it (`mill` in from the nominal one)."""
+    lines = [(ed.a, ed.b) for lp in props["loops"] for ed in lp if not ed.arc]
+    s = sp.slot
+    return _slot(_local(lines, _milled_frame(sp)), -sp.mill, s.depth + 0.5, s.cavity / 2 + 1.0)
+
+def milled_dimensions(code, props, drw):
+    """The rows of an HFSP5: T, A and the milled lip as the page prints them, the milled depth as derived, the slot and bores of the HFS5 section it is cut from
+    (their page), the rounds the milling removes or leaves."""
+    e = ext.parse(code); sp = e.spec; s = sp.slot
+    u0, u1, v0, v1 = props["bbox"]
+    ours_t = (v1 - v0) if sp.mill_axis == "Z" else (u1 - u0)
+    ours_a = (u1 - u0) if sp.mill_axis == "Z" else (v1 - v0)
+    base_t = sp.h if sp.mill_axis == "Z" else sp.w
+    o = _milled_slot(sp, props)
+    rd = props["radii"]; base = sp.base
+    n_slots = len(pr.free_of(sp).frames) if sp.free else sum(len(v) for v in sp.slots.values())
+    n_milled = check_milled_slots(sp)
+    where = "the model's Z" if sp.mill_axis == "Z" else "the model's Y"
+    printed_bores = sorted({b[2] for b in sp.bores} | {b[2] for b in sp.loop_bores})
+    schematic = bool(drw) and bool(DRAWINGS.get(sp.key, {}).get("schematic"))
+    rows = [
+        {"item": "T: overall size across the two milled faces", "tier": 1, "printed": sp.size_t, "drawing": None, "ours": ours_t, "tol": 0.005,
+         "note": f"printed in the table of S35 p.2690 (T +-0.05; the note on the slot detail says +-0.1, the table value is used, sources.toml row 8006); along {where}. The drawing has no scale"},
+        {"item": "A: the overall size the other way", "tier": 1, "printed": sp.size_a, "drawing": None, "ours": ours_a, "tol": 0.005,
+         "note": "printed in the table of S35 p.2690; the milled faces do not change it"},
+        {"item": "Milled depth, each face (derived: base size less T, over two)", "tier": 2, "printed": None, "drawing": None, "ours": (base_t - ours_t) / 2, "tol": 0.005,
+         "not_independent": True, "note": f"NOT printed: derived from the printed T and the base section's printed {base_t:g} ((size - T) / 2 = {(base_t - sp.size_t) / 2:g}); the one value mill_d of data/series-common.csv, the same on every size (sources.toml row 8004)"},
+        {"item": "Lip thickness on a milled face (outer face to the slot's roof)", "tier": 1, "printed": s.lip - sp.mill, "drawing": None, "ours": o["lip"], "tol": 0.005,
+         "note": f"printed 1.6 on the slot detail of S35 p.2690 (the base lip {s.lip:g} less the milled {sp.mill:g}; the page prints 1.6, the base page prints the 2)"},
+        {"item": "Slot mouth", "tier": 1, "printed": s.mouth, "drawing": None, "ours": o["mouth"], "tol": 0.005, "note": f"the HFS5 section's slot, not printed again on the HFSP5 page"},
+        {"item": "Slot cavity width", "tier": 1, "printed": s.cavity, "drawing": None, "ours": o["cavity"], "tol": 0.005, "note": "the HFS5 section's slot"},
+        {"item": "Slot depth, milled face to floor (derived: base depth less the milled depth)", "tier": 2, "printed": s.depth - sp.mill, "drawing": None, "ours": o["depth"], "tol": 0.005,
+         "not_independent": True, "note": f"derived from the printed {s.depth:g} and the derived {sp.mill:g}"},
+        {"item": "Bore diameter", "tier": 1, "printed": printed_bores[0] if printed_bores else None, "drawing": None,
+         "ours": 2 * min((float(r) for r in rd if abs(float(r) * 2 - printed_bores[0]) < 0.01), default=float("nan")) if printed_bores else None, "tol": 0.005,
+         "note": "the HFS5 section's bore (its page)"},
+        {"item": "Outer corner rounds R%g still present (arcs of that radius in ours: %d; the milling cuts them through, 0.4 < %g)" % (sp.corner_r, rd.get(f"{sp.corner_r:g}", 0), sp.corner_r),
+         "tier": 1, "printed": sp.corner_r, "drawing": None, "ours": sp.corner_r if rd.get(f"{sp.corner_r:g}") else None, "tol": 0.005,
+         "note": "the HFS5 section's printed 4-R1; the milled faces cut each of the four through, the arc stays"}]
+    kept = 2 * (n_slots - n_milled)
+    if kept:
+        rows.append({"item": "Lip-tip rounds R%g on the unmilled faces (arcs in ours: %d)" % (s.tip_r, rd.get(f"{s.tip_r:g}", 0)), "tier": 2, "printed": None, "drawing": None,
+                     "ours": s.tip_r if rd.get(f"{s.tip_r:g}") else None, "tol": 0.05,
+                     "note": f"R0.3 of the HFS5 section on the {n_slots - n_milled} slot(s) of the faces that are not milled; the {n_milled} slot(s) on the milled faces have lost theirs (0.4 > 0.3): that row is dropped"})
+    return rows
+
+def check_milled_slots(sp):
+    """The number of slots that open on a milled face (the same count as src/check.py milled_slots, which proof.py does not import)."""
+    if sp.free:
+        return sum(1 for (_, n, *_r) in pr.free_of(sp).frames.values() if (sp.mill_axis == "Z" and abs(n[1]) > 0.5) or (sp.mill_axis == "Y" and abs(n[0]) > 0.5))
+    return sum(len(v) for side, v in sp.slots.items() if (sp.mill_axis == "Z" and abs(pr.side_frame(sp, side)[0][1]) > 0.5) or (sp.mill_axis == "Y" and abs(pr.side_frame(sp, side)[0][0]) > 0.5))
+
+def milled_removed_area(sp):
+    """The area the two milling planes cut off the HFS5 section (exact clip of its outline, src/profiles.py)."""
+    return pr.expected_area(pr._unmilled(sp)) - pr.expected_area(sp)
+
+def milled_independent(code, props, build):
+    """Section 4 of an HFSP5: S35 p.2690 prints no area, mass or moment, so there is no independent row. The one row here is a consistency check: the HFS5 section's
+    printed area less the strip our exact clip removes, against the end face SolidCraft built. It is NOT independent (the base area is the 4040's, 2020's ... own
+    printed one and the strip comes from our clip), and a declared source conflict of the base section carries over."""
+    sp = ext.parse(code).spec
+    base = P[sp.base]; removed = milled_removed_area(sp)
+    row = {"item": f"Consistency, not independent: HFS5 {sp.base} printed area less the removed strip, mm2", "published": base.published_area - removed, "ours": props["area"], "tol_pct": 0.3,
+           "not_independent": True, "rounding": 0.5,
+           "how": f"p.2690 prints no area, mass or moment. This is the base section's printed {base.published_area:g} (S1/S31/S33 table) less {removed:.3f} mm2 that our exact clip of its outline removes with the two milled faces: it checks the built end face, not the catalogue."}
+    if (sp.skey, "area") in CONFLICTS:
+        row["conflict"] = CONFLICTS[(sp.skey, "area")]
+    return [row]
+
+def milled_notes(code, props, drw):
+    e = ext.parse(code); sp = e.spec; s = sp.slot
+    removed = milled_removed_area(sp)
+    base_drw = bool(drw) and not DRAWINGS.get(sp.key)
+    n = [f"Section 4 has no independent evidence: S35 p.2690 prints no sectional area, mass or moment of the HFSP5. It prints T and A of each size (T +-0.05 in the table, +-0.1 in the note: the table is used), the "
+         f"milled lip 1.6 of the slot detail, the length range 100 to 3000 mm, and the alterations. The one area row is the HFS5 {sp.base} section's printed {P[sp.base].published_area:g} mm2 less the {removed:.3f} mm2 "
+         f"our clip removes, marked not independent.",
+         f"Milled depth {sp.mill:g} per face: not printed. It is (size - T) / 2 on every size, and the base lip {s.lip:g} less the printed 1.6 gives the same; one value for the series (data/series-common.csv mill_d, "
+         f"RULING E), never tuned. Everything else is the HFS5 section's own, at its shared values: the page says so (\"for detailed dimensions and shapes except the slots on the milled surface, A and T, refer to the drawing of the "
+         f"product without P\").",
+         f"The milling cuts the outline of the HFS5 section with two planes {sp.mill:g} inside its faces: the R{sp.corner_r:g} corner rounds are cut through, the R{s.tip_r:g} lip-tip rounds of the slots on a milled face "
+         f"are gone ({sp.mill:g} > {s.tip_r:g}), and nothing else reaches the strips (src/profiles.py inner_clear). The page marks the milled faces in blue; the cut ends are not anodized.",
+         f"Orientation: the page draws every type with T on the vertical and A on the horizontal, so T lies along the model's Z for all of them on the page. Our section keeps its HFS5 section's axes: the sizes on the page's "
+         f"horizontal list (4020, 5025, 6020, 8020, 6040, 8040) have T along the model's Y here (data/milled.csv axis Y), a quarter turn from the page's drawing. Both lie in the same section; "
+         f"the page prints no direction for a part in space (sources.toml row 8009)."]
+    if base_drw:
+        n.append(f"Drawing: the page's own drawing for the {sp.size} is a generic section (the square type is the one-slot 2020, drawn for every square size, and no drawing has a scale), so it is not an outline of this shape. "
+                 f"The overlay is the HFS5 {sp.skey} drawing instead, with the two milled faces left out of the summary as listed places (the figure in brackets is the whole outline): "
+                 f"that drawing is of the unmilled section, so the milled faces differ from it by {sp.mill:g} mm by construction.")
+    else:
+        n.append(f"Drawing: the overlay is the page's own drawing for this shape (S35 p.2690, outline 0.565 pt, the milled faces blue at 1.413 pt). It is schematic: no scale is printed, and the scale here is set from the "
+                 f"printed A and T (mean of the two axes; the x/y ratio is shown with the drawing). The drawn proportions differ from the printed A : T, and the drawing's interior is a generic section, "
+                 f"so a distance of about a line width is not expected; read the overlay for the layout (slots, bores, cavities, the two milled faces), not for tenths of a millimetre. Dimensions printed on the page are "
+                 f"in the rows above, not read from the drawing.")
     return n

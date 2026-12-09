@@ -163,3 +163,112 @@ class Recipes(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class _Edge:
+    def __init__(self, a, b, arc=False, c=None, r=0.0):
+        self.a, self.b, self.arc, self.c, self.r, self.full, self.sw = a, b, arc, c, r, False, 0.0
+
+
+def _props(sp):
+    """A stand-in for tools/proof's section properties, built from the Python mirror's own exact outline (no SolidCraft): straight edges and the arcs' counts."""
+    import math
+    loops = []; radii = {}
+    if sp.free:
+        segs = pr.milled_free(sp).loops["outer"]
+    else:
+        segs = pr.milled_outer(sp)[1]
+    lp = []
+    for s in segs:
+        if s[0] == "L":
+            lp.append(_Edge(s[1], s[2]))
+        else:
+            lp.append(_Edge((0, 0), (0, 0), True, s[1], s[2])); radii[f"{s[2]:g}"] = radii.get(f"{s[2]:g}", 0) + 1
+    loops.append(lp)
+    bores = list(sp.bores) + list(sp.loop_bores)
+    for bx, by, d in bores:
+        radii[f"{d / 2:g}"] = radii.get(f"{d / 2:g}", 0) + 1
+    xs = [q[0] for s in segs for q in ([s[1], s[2]] if s[0] == "L" else [(s[1][0] + s[2], s[1][1])])]
+    u0, u1 = min(s[1][0] if s[0] == "L" else s[1][0] - s[2] for s in segs), max(s[1][0] if s[0] == "L" else s[1][0] + s[2] for s in segs)
+    # the extent is the clipped outline's own: lines carry it (the milled faces are lines)
+    ex = [q for s in segs if s[0] == "L" for q in (s[1], s[2])]
+    return {"loops": loops, "radii": radii, "bbox": (min(q[0] for q in ex), max(q[0] for q in ex), min(q[1] for q in ex), max(q[1] for q in ex)),
+            "area": pr.expected_area(sp), "Iu": 0.0, "Iv": 0.0}
+
+
+class ProofSheet(unittest.TestCase):
+    """src/proof.py for the HFSP5: the drawing choice, the rows (T, A, milled lip, derived depth), the not-independent area consistency row and the notes."""
+    @classmethod
+    def setUpClass(cls):
+        with patch.dict(sys.modules, {"pypdf": types.SimpleNamespace(PdfReader=None), "pypdf.generic": types.SimpleNamespace(ContentStream=None)}):
+            from src import proof
+        cls.proof = proof
+
+    def rows(self, code):
+        e = ext.parse(code); props = _props(e.spec)
+        return {r["item"].split(" (")[0].split(":")[0]: r for r in self.proof.milled_dimensions(code, props, None)}, props
+
+    def test_the_page_drawings_are_for_the_shapes_it_draws(self):
+        for k in ("P2020", "P2525", "P2040", "P404020"):
+            d = self.proof.DRAWINGS[k]
+            self.assertTrue(d["schematic"]); self.assertIn("2690", d["url"])
+        self.assertNotIn("P4040", self.proof.DRAWINGS)
+
+    def test_drawing_choice_and_the_milled_faces_excluded(self):
+        d = self.proof.drawing("HFSP5-2040-500")
+        self.assertEqual(d["clip"], self.proof.DRAWINGS["P2040"]["clip"])
+        d = self.proof.drawing("HFSP5-4040-500")
+        self.assertNotIn("2690", d["url"])
+        self.assertEqual(d["size_mm"], (40.0, 40.0))
+        self.assertTrue(d["base_drawing"])
+        self.assertTrue(all(abs(abs(v) - 20.0) < 1e-9 for u, v, r in d["exclude"]))     # the faces at +-20 (axis Z)
+        d = self.proof.drawing("HFSP5-6040-500")                                         # axis Y: the faces at u = +-w/2 of the 4060
+        self.assertTrue(all(abs(abs(u) - 20.0) < 1e-9 for u, v, r in d["exclude"]))
+
+    def test_rows_agree_with_the_printed_values(self):
+        for code in ("HFSP5-2020-500", "HFSP5-4040-500", "HFSP5-2040-500", "HFSP5-4020-500", "HFSP5-404020-500", "HFSP5-6040-500"):
+            e = ext.parse(code); sp = e.spec
+            rows, props = self.rows(code)
+            with self.subTest(code=code):
+                t = next(r for k, r in rows.items() if k.startswith("T"))
+                self.assertAlmostEqual(t["printed"], t["ours"], places=6)
+                a = next(r for k, r in rows.items() if k.startswith("A"))
+                self.assertAlmostEqual(a["printed"], a["ours"], places=6)
+                lip = next(r for k, r in rows.items() if k.startswith("Lip thickness"))
+                self.assertAlmostEqual(lip["printed"], 1.6); self.assertAlmostEqual(lip["ours"], 1.6, places=6)
+                depth = next(r for k, r in rows.items() if k.startswith("Milled depth"))
+                self.assertIsNone(depth["printed"]); self.assertTrue(depth["not_independent"]); self.assertAlmostEqual(depth["ours"], 0.4)
+                self.assertIn("NOT printed", depth["note"])
+                for k in ("Slot mouth", "Slot cavity width"):
+                    r = rows[k]; self.assertAlmostEqual(r["printed"], r["ours"], places=6)
+
+    def test_the_removed_tip_rounds_row_is_only_for_unmilled_slots(self):
+        rows, _ = self.rows("HFSP5-2020-500")
+        self.assertTrue(any(k.startswith("Lip-tip rounds") for k in rows))
+        self.assertEqual(self.proof.check_milled_slots(ext.parse("HFSP5-2020-500").spec), 2)
+
+    def test_independent_has_one_consistency_row_marked_not_independent(self):
+        for code in ("HFSP5-4040-500", "HFSP5-404020-500", "HFSP5-2040-500"):
+            sp = ext.parse(code).spec; props = _props(sp)
+            ind = self.proof.milled_independent(code, props, {})
+            self.assertEqual(len(ind), 1)
+            self.assertTrue(ind[0]["not_independent"])
+            self.assertIn("p.2690 prints no area", ind[0]["how"])
+            self.assertAlmostEqual(ind[0]["published"], pr.P[sp.base].published_area - self.proof.milled_removed_area(sp))
+            with self.subTest(code=code):
+                if "conflict" in ind[0]:        # the base section's declared source conflict (data/conflicts.csv) carries over: the gap is that conflict, not the strip
+                    self.assertEqual(ind[0]["conflict"], self.proof.CONFLICTS[(sp.skey, "area")])
+                else:
+                    self.assertLess(abs(ind[0]["ours"] / ind[0]["published"] - 1), 0.003)
+
+    def test_a_base_conflict_carries_over(self):
+        sp = ext.parse("HFSP5-2525-500").spec
+        row = self.proof.milled_independent("HFSP5-2525-500", _props(sp), {})[0]
+        self.assertIn("conflict", row)
+
+    def test_notes_say_plainly_nothing_is_printed(self):
+        n = " ".join(self.proof.milled_notes("HFSP5-4040-500", _props(ext.parse("HFSP5-4040-500").spec), {"segments": []}))
+        self.assertIn("prints no sectional area, mass or moment", n)
+        self.assertIn("not printed", n)
+        n2 = " ".join(self.proof.milled_notes("HFSP5-404020-500", _props(ext.parse("HFSP5-404020-500").spec), {"segments": []}))
+        self.assertIn("schematic", n2)

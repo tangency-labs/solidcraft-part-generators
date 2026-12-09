@@ -96,9 +96,14 @@ ruling E), read by every section it applies to.
 - **Not modelled** (valid catalogue codes, refused with "not modelled"): the counterbore `Z5` / `Z6` with `XA` to `XE` (the page prints the diameters and the position
   range, not the depth or what it passes), the wrench hole drilling `D7` with `AV` to `EV` (8008). `K` types, and every HFS5 alteration the page does not list (`LCH`,
   `SC`, ...), are invalid.
-- **No printed area, mass or moment**: the page prints none, so there is no printed-vs-ours row. The checker compares SolidCraft's measured end face, volume and polar
-  moment with the exact clip of the HFS5 section, and T, A and the milled lip 1.6 with the printed values. No proof sheet is built for the HFSP5 (nothing printed to
-  compare against). No back-solve and no declared conflict.
+- **No printed area, mass or moment**: the page prints none, so section 4 of the proof sheet (`tools/proof HFSP5-4040-500`, `HFSP5-404020-500`) has no independent row: it
+  has one consistency row, the base HFS5 section's printed area less the strip our exact clip removes, marked not independent (a declared conflict of the base carries
+  over). The checker compares SolidCraft's measured end face, volume and polar moment with the exact clip, and T, A and the milled lip 1.6 with the printed values.
+  No back-solve and no declared conflict.
+- **Proof sheet drawings**: the page draws four schematic sections (no scale; T vertical, A horizontal; the milled faces blue). The ones that follow a size's own shape
+  (2020, 2525, 2040, 404020) are the overlay for that size; the others (4040 and the rest, and 4020, which the page draws on its side) are overlaid on their HFS5
+  section's drawing with the two milled faces listed as excluded places. The page's drawings are about 2 to 7 % off the printed A : T, so their distance is not held
+  to half the line width.
 
 ## The 6 series 3030 (2014 catalogue p.2-571)
 
