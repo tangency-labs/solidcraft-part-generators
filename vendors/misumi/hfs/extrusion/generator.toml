@@ -1,5 +1,5 @@
 id = "misumi.hfs.extrusion"
-name = "MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550, the other shapes of p.2689 and the 6 series 3030"
+name = "MISUMI aluminium extrusions: 5 series 2020 to 2550, other shapes (p.2689), 6 series 3030"
 version = "0.11.0"
 kind = "generator"
 min_host_version = "0.55.0"

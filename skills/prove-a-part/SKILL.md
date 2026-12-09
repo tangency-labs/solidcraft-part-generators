@@ -159,6 +159,9 @@ The first profile of a second series meets each of these, so do them before the 
    about four). `pylist(sorted_list(nonempty(split_bar(param("x")))))` made every code of both designs fail to parse. Put a lookup in a helper
    (`plist(name)`), build lists with `+=` statements, and run `python -m unittest discover tests` (`tests/test_rhai_depth.py`, `runtime/rhai_depth.py`
    estimates the nesting of every reader offline).
+11. **A design's `name` (in `parametric/<design>/generator.toml`) is 1 to 128 characters** or SolidCraft refuses the whole package ("`name` is 1 to 128
+   characters") and every code of that design fails. Adding a series to a name pushed it to 129. Keep names short; `tests/test_package_names.py` checks
+   every generator.toml.
 
 **Changing a number later (a data/ edit) touches more than data/.** The recipe's `config.row` values and its parameter defaults are
 typed in, not read from `data/profiles.csv`, and an old profile's sketch may carry literals (the 2020's groove was +-0.3 / 0.3

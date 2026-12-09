@@ -1,6 +1,6 @@
 format = "solidcraft-generator/2"
 id = "hfs-other-shapes"
-name = "MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689 and the 6 series 3030 of the 2014 catalogue p.2-571"
+name = "MISUMI aluminium extrusions, other shapes (2019 p.2689) and 6 series 3030 (2014 p.2-571)"
 license = "CC0-1.0"
 model = "hfs-other-shapes.sc"
 
