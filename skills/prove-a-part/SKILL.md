@@ -128,6 +128,45 @@ and the 2060 and 2080's only at 2.932 or more, so no joint value exists. The bac
 became declared conflicts (moments per row: `moment_smaller`, `moment_larger`, `moments` in `data/conflicts.csv`), and the argument for
 each says what the declaration rests on (for the 2020, whose moments agree, not the centroid-distance bound that carries the 4040).
 
+**A new series is its own series: it gets its own shared rows, and every place that assumed "the" series must be found** (HFS6-3030, generator 0.11.0).
+The first profile of a second series meets each of these, so do them before the first build:
+1. **A shared row with an empty `applies` means every profile, so the new series would silently read the old series' numbers** (or fail with
+   "filled twice"). Give every row of the first series an explicit `applies` list, write the new series' own rows (name them `<field>6`, source
+   and page of the new page, never a copied value), and keep the test that no row has an empty `applies` and that a row for every profile is
+   refused for the new profile (`tests/test_hfs_6series.py`).
+2. **Bores of two diameters.** The shared `bore_d` is the diameter of the tapped bore, not of every bore: a bore written `x:y` takes it, one
+   written `x:y:d` keeps its own (the 3030's four O4.2 corner holes beside the O6.8 centre bore), and the accessor reads the tapped bores only.
+3. **A round that is the series' own is named, not typed again.** In `data/shape.csv` the word `corner_r` in the `r` column is the series' outer
+   corner round; `free.read_shape` refuses it when no corner round is given.
+4. **A series with no slot-floor groove** (the 2014 6 series page prints none and draws a straight floor) takes `groove_d`, `groove_w` and
+   `groove_angle` = 0 in its shared rows. Every place that prints a groove must test for it: the code reader's `groove_sentence`
+   (`num(angle) > 0`), the checker's groove rows, the proof's rows and notes. A 0 groove is a flat floor, never a groove of depth 0 to be checked.
+5. **Routing.** Each design's reader refuses a code of a series it draws no profile of, so the other design judges it and gives the message
+   (`foreign()`); the derived tables are per series (`types5`, `types6`, `profiles5`, `profiles6`, `not_yet5`, `not_yet6`), an empty list is
+   written as an empty cell and read with `nonempty(...)`. The valid sizes and types of the new page that are not drawn go in `NOT_YET` and
+   `OTHER_TYPES` (one line each in the README and the report: what was left out and why), and the parity code maker and `tests/test_routing.py`
+   mirror every rule.
+6. **The part text is written in two places** (`src/ext.py`, `describe_part`) and a section's own sentence about what is drawn and not printed is
+   data: `ext.FREE_NOTES` goes into `sections.csv` (`part_note`) through `tools/tables`, so the reader and the checker cannot drift.
+7. **A page of an already stated material and edition joins the plain density group** (the 3030 pooled with the 2040: `materials.csv`
+   `fitted_from` lists it, the test compares it with `density()`); a page of another edition gets its own `<material> [<source id>]` row.
+8. **The proof hook's windows were sized for the first series** (`_slot` read only |x| < 7 and a depth of 6.5): size them from the section
+   (`depth + 0.5`, `cavity / 2 + 1`), keep the old values for the old profiles, and give the new profile its own drawing clip.
+9. **The recipe is extended by a script that writes the new sketch with the same segment writer as the old ones** (check it first by regenerating
+   an existing sketch and comparing: both must be equal), then the script's result is committed; thread picks use `faces` +
+   `single_face_selection` on the tapped bore wall (`[x, bx + d/2, by]`), and every old row suppresses the new features.
+10. **A reader's expression may nest only about four calls deep** (SolidCraft: 16 levels inside a function, 32 at top level; each open call argument costs
+   about four). `pylist(sorted_list(nonempty(split_bar(param("x")))))` made every code of both designs fail to parse. Put a lookup in a helper
+   (`plist(name)`), build lists with `+=` statements, and run `python -m unittest discover tests` (`tests/test_rhai_depth.py`, `runtime/rhai_depth.py`
+   estimates the nesting of every reader offline).
+11. **A design's `name` (in `parametric/<design>/generator.toml`) is 1 to 128 characters** or SolidCraft refuses the whole package ("`name` is 1 to 128
+   characters") and every code of that design fails. Adding a series to a name pushed it to 129. Keep names short; `tests/test_package_names.py` checks
+   every generator.toml.
+12. **A cell that is empty for the new profile breaks the reader on every code of it** (`no function to_float (())`: the 3030 had no wrench hole
+   distances because it models no wrench hole). Read numbers with `tnum(table, row, column)`, which names the missing cell, read a column only
+   under the guard that makes it exist, and keep `tests/test_reader_columns.py` true: every number the reader reads is present in every row
+   (its GUARDED list mirrors the reader's guards).
+
 **Changing a number later (a data/ edit) touches more than data/.** The recipe's `config.row` values and its parameter defaults are
 typed in, not read from `data/profiles.csv`, and an old profile's sketch may carry literals (the 2020's groove was +-0.3 / 0.3
 while the newer sketches used `groove_w` / `groove_d`): `tools/tables` does not reach them, and a job built on the old section fails

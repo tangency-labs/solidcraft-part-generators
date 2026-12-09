@@ -149,9 +149,9 @@ def _slots(txt):
 def _bores(txt):
     return tuple(tuple(num(v) for v in b.split(":")) for b in txt.split("|")) if txt else ()
 
-# how the part text names a source's catalogue edition ("" = the 2014 pages, the generator's first source); and the source whose
+# how the part text names a source's catalogue edition ("" = the 2014 pages of the first source; the 6 series page names its year); and the source whose
 # product table (mass, area, moments) a profile's published figures come from (S22 for the 2014 pages' tables; the 2019 page holds its own)
-EDITION = {"S31": "2019 (US) ", "S33": "2019 (US) "}
+EDITION = {"S31": "2019 (US) ", "S33": "2019 (US) ", "S34": "2014 "}
 TABLE_SRC = {"S1": "S22"}
 # where the slot-floor groove (depth and included angle) is printed, by the profile's own source: the 2014 pages print no angle, the 2019 US
 # page 2686 does for all series (Slot Bottom Details, "Common to All Series"); (source id + page, how the part text names it, "" when it is the profile's own page)
@@ -160,7 +160,7 @@ TABLE_SRC = {"S1": "S22"}
 BACKSOLVED = {"2020": ("slot floor half width (d0 follows: the flank closes at 45 degrees)", 0.15, 2.939, "11, 12"),
               "45A20": ("distance of the left wall's inner face from the bore axis", 0.165, 8.113, "6102"),
               "30A20": ("distance of the cap's inner face from the bore axis", 0.165, 8.187, "6102")}
-GROOVE_SRC = {"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", ""), "S33": ("S33 p.2689", "")}
+GROOVE_SRC = {"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", ""), "S33": ("S33 p.2689", ""), "S34": ("S34 p.571", "")}   # S34 (6 series, 2014): no groove is drawn, so this is never printed
 P = {}
 # one merged row per profile: data/profiles.csv (the profile's own values) plus data/series-common.csv (RULING E: every shared value is
 # defined there once; a profile row that carries its own value for a shared column is refused)
@@ -211,7 +211,7 @@ _ACCESS = {
     "corner_r": lambda p: p.corner_r, "mouth": lambda p: p.slot.mouth, "lip": lambda p: p.slot.lip, "cavity": lambda p: p.slot.cavity,
     "depth": lambda p: p.slot.depth, "d0": lambda p: p.slot.d0, "floor_half": lambda p: p.slot.floor_half, "tip_r": lambda p: p.slot.tip_r,
     "groove_d": lambda p: p.slot.groove_d, "groove_w": lambda p: p.slot.groove_w, "groove_angle": lambda p: p.groove_angle,
-    "core": lambda p: p.core, "pitch": lambda p: p.pitch, "bore_d": lambda p: tuple(sorted({d for *_, d in p.bores})),
+    "core": lambda p: p.core, "pitch": lambda p: p.pitch, "bore_d": lambda p: tuple(sorted({b[2] for i, b in enumerate(p.bores) if not p.tapped or i in p.tapped})),
     "tap_thread": lambda p: p.tap[0], "tap_depth": lambda p: p.tap[1], "wrench_h": lambda p: p.wrench_hjk[0],
     "wrench_j": lambda p: p.wrench_hjk[1], "wrench_k": lambda p: p.wrench_hjk[2], "wrench_d": lambda p: p.wrench_d,
     "void_hw": lambda p: p.void.hw, "void_sh": lambda p: p.void.sh, "void_r": lambda p: p.void.r,
@@ -590,7 +590,7 @@ def free_of(p: Profile):
     """The closed loops of a free section (src/free.py), built once from data/shape.csv and the shared slot."""
     if p.key not in _FREE:
         from . import free
-        _FREE[p.key] = free.build(DATA / "shape.csv", p.key, p.slot, p.shape_web)
+        _FREE[p.key] = free.build(DATA / "shape.csv", p.key, p.slot, p.shape_web, p.corner_r)
     return _FREE[p.key]
 
 def free_section(p: Profile):
@@ -742,7 +742,9 @@ MOMENT_UNIT = {"2020": (10.0, 10.0), "2040": (10.0, 100.0), "4040": (100.0, 100.
                "4060": (100.0, 1000.0), "4080": (100.0, 1000.0), "2525": (100.0, 100.0), "2550": (100.0, 100.0),
                # S33 p.2689 (x 10^4 mm4, two decimals: 100 mm4): 30A 0.80 / 0.98, 45A 0.82 / 0.92, 60A 0.86 / 0.92, 404020 6.61, R404020 5.95, R2020 0.57
                "30A20": (100.0, 100.0), "45A20": (100.0, 100.0), "60A20": (100.0, 100.0), "404020": (100.0, 100.0), "R404020": (100.0, 100.0),
-               "R2020": (100.0, 100.0)}
+               "R2020": (100.0, 100.0),
+               # S34 p.571 (x 10^4 mm4, two decimals: 100 mm4): 3030 2.83 / 2.83
+               "3030": (100.0, 100.0)}
 
 def _half(txt: str) -> float:
     """Half a unit of the last printed digit of a table value ("0.88" -> 0.005, "183" -> 0.5)."""

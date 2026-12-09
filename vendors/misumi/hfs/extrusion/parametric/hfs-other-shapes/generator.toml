@@ -1,6 +1,6 @@
 format = "solidcraft-generator/2"
 id = "hfs-other-shapes"
-name = "MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689"
+name = "MISUMI aluminium extrusions, other shapes (2019 p.2689) and 6 series 3030 (2014 p.2-571)"
 license = "CC0-1.0"
 model = "hfs-other-shapes.sc"
 
@@ -12,7 +12,7 @@ length = { type = "decimal", min = 50, max = 4000, step = 0.5, unit = "mm" }
 fixed = { type = "int", min = 0, max = 1 }
 tap_l = { type = "int", min = 0, max = 1 }
 tap_r = { type = "int", min = 0, max = 1 }
-shape_no = { type = "int", min = 1, max = 6 }
+shape_no = { type = "int", min = 1, max = 7 }
 
 [[template]]
 pattern = '[K:fixed]{part_type}-{size}[-{length: decimal 0..999999}][-{alts}]'
@@ -52,3 +52,9 @@ source = "MISUMI FA catalogue S33 (sources.toml), 2019 (US) p.2689"
 page = "p.2689"
 status = "verified"
 note = "HFSR5-2020: the cavity, the boss R3.5 and the bore opening are read from the drawing; the printed area, mass and moments are declared source conflicts; end tapping is refused (tap size unknown); the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
+
+[rows."3030"]
+source = "MISUMI FA catalogue S34 (sources.toml), 2014 p.2-571"
+page = "p.571"
+status = "verified"
+note = "HFS6-3030: the printed 30 square, slot (8 / 2 / 16.5 / 9), core 12, 4-R2, O6.8 and the four O4.2 holes 23.2 apart are followed exactly; the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat (no groove on this page); the area, mass and moments meet the printed table without any back-solve: see the generator README, not guaranteed"

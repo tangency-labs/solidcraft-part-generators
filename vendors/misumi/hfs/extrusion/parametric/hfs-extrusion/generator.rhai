@@ -26,40 +26,49 @@ fn lo_of(a) { let m = a[0]; for x in a { if x < m { m = x; } } m }
 fn hi_of(a) { let m = a[0]; for x in a { if x > m { m = x; } } m }
 fn sorted_list(a) { let b = a; b.sort(); b }
 fn split_bar(s) { if s == () { [] } else { s.to_string().split("|") } }
-fn num(x) { if type_of(x) == "string" { parse_float(x) } else { x.to_float() } }
+fn num(x) {
+    if x == () { refuse("invalid", "internal error: a table value the reader needs is missing"); }
+    if type_of(x) == "string" { parse_float(x) } else { x.to_float() }
+}
+fn tnum(tbl, key, col) {          // a number of a table row, or a refusal that names the missing cell
+    let v = table(tbl, key, col);
+    if v == () || v == "" { refuse("invalid", `internal error: table ${tbl}, row ${key}, column ${col} has no value`); }
+    num(v)
+}
 fn side_name(side) { if side == "L" { "left" } else { "right" } }
 fn mm(x) { g(x) + " mm" }
 fn param(name) { table("params", name, "value") }
 fn ch(a, i) { a.sub_string(i, 1) }
+fn plist(name) { nonempty(split_bar(param(name))) }          // a bar-separated table value as a list, without its empty cell
 
 // ---- the type and profile -----------------------------------------------------------------------
-fn check_type(fields) {           // -> series ("5"); refuses
+fn check_type(fields) {           // -> series ("5" or "6"); refuses
     let typ = fields.part_type.to_upper();
     let last = ch(typ, typ.len() - 1);
-    if last == "6" {
-        refuse("not_modelled", `${typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550 and the other shapes of p.2689 only (so far)`);
-    }
-    if last != "5" {
+    if last != "5" && last != "6" {
         let shown = code_template(fields);
         refuse("invalid", `'${shown}': expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP`);
     }
-    let types_here = sorted_list(split_bar(param("types" + last)));
-    let other = split_bar(param("other_types"));
+    let types_here = sorted_list(plist("types" + last));
+    let other = plist("other_types");
     if typ in other {
         let tl = pylist(types_here);
         refuse("not_modelled", `${typ}: valid ${last} series type, but only ${tl} are drawn`);
     }
     if !(typ in types_here) {
-        let known = pylist(sorted_list(split_bar(param("types5")) + other));
+        let all = plist("types5");
+        all += plist("types6");
+        all += other;
+        let known = pylist(sorted_list(all));
         refuse("invalid", `unknown ${last} series type '${typ}'; known: ${known}`);
     }
     last
 }
 fn check_profile(typ, prof, series) {
-    let profs = sorted_list(split_bar(param("profiles" + series)));
+    let profs = sorted_list(plist("profiles" + series));
     let pl = pylist(profs);
-    if prof in split_bar(param("not_yet" + series)) {
-        refuse("not_modelled", `${typ}-${prof}: valid profile (S1 p.530), not modelled yet; modelled: ${pl}`);
+    if prof in plist("not_yet" + series) {
+        refuse("not_modelled", `${typ}-${prof}: valid profile of the catalogue, not modelled yet; modelled: ${pl}`);
     }
     if !(prof in profs) {
         refuse("invalid", `profile '${prof}' not available for ${typ} here; modelled for the ${series} series: ${pl}`);
@@ -196,7 +205,7 @@ fn check_fit(r, wh, d, length) {
 fn groove_sentence(prof) {
     let gd = table("sections", prof, "groove_d");
     let ga = table("sections", prof, "groove_angle");
-    if ga != () && ga != "" {
+    if ga != () && ga != "" && num(ga) > 0.0 {
         let gp = table("sections", prof, "groove_page");
         let whose = "the page's ";
         if gp != () && gp != "" { whose = `the ${gp} `; }
@@ -255,6 +264,8 @@ fn foreign(fields) {
     let typ = fields.part_type.to_upper();
     let tok = if fields.profile == () { "" } else { fields.profile.to_string() };
     if typ in split_bar(param("other_only_types")) { return true; }
+    let last = ch(typ, typ.len() - 1);              // a design that draws no profile of a series (the first design: the 6 series) is not asked about its codes
+    if (last == "5" || last == "6") && plist("profiles" + last).len() == 0 { return true; }
     if `${typ}:${tok}` in split_bar(param("other_pairs")) { return true; }
     has_letter(tok)
 }

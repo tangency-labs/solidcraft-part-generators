@@ -61,6 +61,12 @@ catalogue = "MISUMI FA catalogue 2019 (US), \"5 Series Aluminum Extrusions: Othe
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2688.pdf"
 pages = "2689 (the right-hand page of the two-page spread 2688 / 2689, page index 0 of the PDF): the type and product tables, the six section drawings, Details of Slot and Details of Slot Bottom. The alteration pages it names (P.2862 to 2875) are not published as PDFs on the MISUMI catalogue server (HTTP 404 when checked on 2026-12-07)"
 
+[[source]]
+id = "S34"
+catalogue = "MISUMI FA catalogue 2014, \"6 Series Aluminum Extrusions 30mm Square\" (HFS6-3030 and the types of its type table): the drawing, the type table, the Configurable and Fixed Length tables and the product table (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4)"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_571.pdf"
+pages = "2-571 (the 30 mm square, slot 8: drawing, type table, product table, Configurable and Fixed Length tables; p.2-572 is the same family's other shapes, not used here)"
+
 [[dimension]]
 id = 1
 item = "Overall width and height"
@@ -981,6 +987,106 @@ source_text = "S2 p.757 table row \"HFS5/NFS5/CAF5/HFSY5 2525: M8 Depth 24, 1 ta
 page = "2014 p.2-757 tapping table"
 status = "published"
 note = "from the 2014 catalogue (read as an image); the 2019 alteration pages P.2862 to 2875 are not published as PDFs (HTTP 404), so no 2019 page confirms it. M8 is consistent with the printed O6.8 pilot bore (the tap drill). Heli-coil (M5 depth 10) is not modelled. The modelled hole is the printed pilot bore; each of its four arcs between the lobes carries one thread feature (solid.thread takes one face with single_face_selection); the thread itself is cosmetic. Wrench holes: where they go on a 25 section is not shown, so they are refused as not modelled"
+
+[[dimension]]
+id = 7001
+item = "HFS6-3030: the outer corner round"
+value = "R2 on each of the four outer corners"
+source = ["S34"]
+source_text = "S34 p.571 drawing HFS6-3030: \"4-R2\""
+page = "p.571 drawing"
+status = "labelled"
+note = "labelled. A 6 series value of its own in data/series-common.csv (corner_r6); the 5 series 4-R1 is not used (RULING E)."
+
+[[dimension]]
+id = 7002
+item = "HFS6-3030: the printed section and slot dimensions"
+value = "30 x 30; slot mouth 8, lip 2, cavity 16.5, slot depth 9 (7 under the lip plus the lip 2), core 12 (slot floor to the opposite slot floor; 30 - 2 x 9)"
+source = ["S34"]
+source_text = "S34 p.571 drawing HFS6-3030: \"30\", \"30\", \"8\", \"2\", \"16.5\", \"7\", \"12\""
+page = "p.571 drawing"
+status = "labelled"
+note = "labelled. 6 series values of data/series-common.csv (mouth6, lip6, cavity6, depth6, core6), each written once for the 6 series. The floor is 6 from the centre (core 12 / 2), which the 4 slots share."
+
+[[dimension]]
+id = 7003
+item = "HFS6-3030: what the drawing shows and the printed numbers do not give"
+value = "slot floor half width 4.587 (the flank closes at 45 degrees, so the cavity wall ends 5.337 from the outer face: 9 - (8.25 - 4.587)); R0.3 round on each lip-tip outer corner"
+source = ["S34"]
+source_text = "S34 p.571 drawing HFS6-3030 (vertex coordinates of the vector outline; scale 1.1882 pt per mm from the printed 30 square and the O4.2 / O6.8 holes; stroke 0.567 pt = 0.477 mm, so the uncertainty u of a drawn position is 0.2385 mm)"
+page = "p.571 drawing"
+status = "measured"
+note = "measured to 0.001 mm: the floor half width is the one drawn-only dimension of the slot; the wall end follows from it and the printed depth and cavity (drawn 5.336). One value for the 6 series (RULING E). Nothing is back-solved and nothing is tuned: the section meets the printed area and moments without it (row 7005)."
+
+[[dimension]]
+id = 7004
+item = "HFS6-3030: the centre bore"
+value = "O6.8, centred; a plain bore (tapped M8 on a tapped end, row 7006)"
+source = ["S34"]
+source_text = "S34 p.571 drawing HFS6-3030: \"O6.8\""
+page = "p.571 drawing"
+status = "labelled"
+note = "labelled. bore_d6 in data/series-common.csv; the ISO tap drill of M8."
+
+[[dimension]]
+id = 7005
+item = "HFS6-3030: the printed area, mass and moments against the section"
+value = "printed 333 mm2, 0.9 kg/m, Ix = Iy = 2.83 x 10^4 mm4; the section has 332.35 mm2 (-0.20 %, inside the 0.3 % band), 28411 mm4 (+0.39 %, inside the 1 % band) and 0.904 kg/m at 2.72 g/cm3"
+source = ["S34"]
+source_text = "S34 p.571 product table row HFS6-3030 (Mass 0.9, Sectional Area 333, Cross Sectional Moment of Inertia lx 2.83 and ly 2.83, x 10^4 mm4)"
+page = "p.571 product table"
+status = "published"
+note = "published figures against the section built from the printed dimensions and the series values. The area is 0.15 mm2 under the printed range 332.5 to 333.5 (one more drawn line width would not close it, and nothing is back-solved): inside the checker's 0.3 % band, so it is a match, not a conflict. No ruling D back-solve was needed and no conflict is declared."
+
+[[dimension]]
+id = 7006
+item = "HFS6-3030: end tapping"
+value = "M8, depth 24, one tapped hole per end (the O6.8 centre bore); the four corner holes are not tapped"
+source = ["S2"]
+source_text = "S2 p.757 table row \"6 Series 3030 (HFS6 ... P.571): M8 Depth 24\""
+page = "2014 p.2-757 tapping table"
+status = "published"
+note = "from the 2014 catalogue (read as an image). Heli-coil end tapping (M5 depth 10) is not modelled. The thread is the cosmetic thread of the proof threads, on the centre bore only (tap_thread6, tap_depth6 in data/series-common.csv)."
+
+[[dimension]]
+id = 7007
+item = "HFS6-3030: the four corner holes"
+value = "four O4.2 holes, 23.2 apart (centres at +-11.6 on both axes), through the whole length"
+source = ["S34"]
+source_text = "S34 p.571 drawing HFS6-3030: \"4-O4.2\", \"23.2\""
+page = "p.571 drawing"
+status = "labelled"
+note = "labelled. The drawing places the centres at 11.625 (vector outline); the printed 23.2 wins over the drawn value (the difference 0.025 is inside u = 0.2385). These holes belong to this profile, not to the 6 series: the 3060 page has none, so they are in data/profiles.csv, not in series-common.csv. Untapped on a tapped end."
+
+[[dimension]]
+id = 7008
+item = "HFS6-3030: the types, material, surfaces and fixed lengths"
+value = "HFS6 clear anodize, HFSB6 black anodize, CAF6 clear coating, HFSY6 baked paint (yellow); all A6N01SS-T5; the fixed length KHFS6 1000 and 4000, KHFSB6, KCAF6 and KHFSY6 4000 only"
+source = ["S34"]
+source_text = "S34 p.571 type table (the A6N01SS-T5 material cell is merged over EFS6, HFS6, HFSB6, CAF6, HFSY6 and the others) and the Fixed Length Extrusions (1000mm) and (Effective Length 4000mm) tables"
+page = "p.571 type table and fixed length tables"
+status = "labelled"
+note = "labelled. The density is the pooled 2014 A6N01SS-T5 value (data/materials.csv): the 3030's printed one-decimal mass allows 2.553 to 2.853 and moves nothing."
+
+[[dimension]]
+id = 7009
+item = "HFS6-3030: valid codes that are refused as not modelled"
+value = "types NEFS6, NEFSB6, EFS6, EFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6, HFSLB6 (light) and the flat-sided, one-sided and other types of p.572 and p.757; the sizes 3060, 3090, 30120, 30300, 5050, 50100, 100100, 6060, 6090, 60120 and 606030"
+source = ["S2"]
+source_text = "S2 p.757 tapping table (the 6 series sizes it lists); S34 p.571 type table"
+page = "p.571, p.757"
+status = "published"
+note = "recorded so that nothing is guessed: each is a valid catalogue code whose section this generator has not read; the checker and the code reader refuse it as not modelled (NOT_YET / OTHER_TYPES in src/ext.py)."
+
+[[dimension]]
+id = 7010
+item = "HFS6-3030: the slot floor"
+value = "a flat floor: two collinear segments, no centre groove"
+source = ["S34"]
+source_text = "S34 p.571 drawing HFS6-3030 (vertex coordinates of the vector outline)"
+page = "p.571 drawing"
+status = "measured"
+note = "measured. The 2019 US 'Slot Bottom Details' (0.3 deep at 120 degrees) are on the 5 series pages of another edition; this 2014 6 series page prints no groove, so none is modelled (groove_d6, groove_w6, groove_angle6 = 0 in data/series-common.csv)."
 
 [[note]]
 text = "\"Labelled\" = printed as a number on the drawing. \"Measured\" = read from the vertex coordinates of the"

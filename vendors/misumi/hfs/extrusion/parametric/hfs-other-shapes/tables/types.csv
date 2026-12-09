@@ -5,3 +5,7 @@ HFSR5:R2020,HFSR5,5,A6N01SS-T5,Clear anodize,S33,p.2689 type table (other shapes
 HFS30A5:30A20,HFS30A5,5,A6N01SS-T5,Clear anodize,S33,"p.2689 type table (the type ""HFS_ _A5"" with 30 filling the blanks; the same merged cell)",labelled
 HFS45A5:45A20,HFS45A5,5,A6N01SS-T5,Clear anodize,S33,"p.2689 type table (the type ""HFS_ _A5"" with 45 filling the blanks; the same merged cell)",labelled
 HFS60A5:60A20,HFS60A5,5,A6N01SS-T5,Clear anodize,S33,"p.2689 type table (the type ""HFS_ _A5"" with 60 filling the blanks; the same merged cell)",labelled
+HFS6:3030,HFS6,6,A6N01SS-T5,Clear anodize,S34,"p.571 type table (HFS6 / KHFS6, one cell for EFS6 and HFS6)",labelled
+HFSB6:3030,HFSB6,6,A6N01SS-T5,Black anodize,S34,"p.571 type table (HFSB6 / KHFSB6, the A6N01SS-T5 cell is merged over EFSB6, HFSB6, HFSLB6, CAF6 and HFSY6)",labelled
+CAF6:3030,CAF6,6,A6N01SS-T5,Clear coating (anodize + clear coating),S34,"p.571 type table (CAF6 / KCAF6, in the merged A6N01SS-T5 cell)",labelled
+HFSY6:3030,HFSY6,6,A6N01SS-T5,Baked paint (yellow),S34,"p.571 type table (HFSY6 / KHFSY6, in the merged A6N01SS-T5 cell)",labelled

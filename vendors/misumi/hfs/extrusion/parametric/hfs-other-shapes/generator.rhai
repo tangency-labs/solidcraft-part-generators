@@ -1,4 +1,4 @@
-// MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689 (HFS30A5-20, HFS45A5-20, HFS60A5-20, HFS5-404020, HFSR5-404020, HFSR5-2020): the code reader. SolidCraft runs it to turn an ordering code into the configuration row
+// MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689 (HFS30A5-20, HFS45A5-20, HFS60A5-20, HFS5-404020, HFSR5-404020, HFSR5-2020) and the 6 series 3030 of the 2014 catalogue p.2-571 (HFS6-3030): the code reader. SolidCraft runs it to turn an ordering code into the configuration row
 // and parameter values of the design hfs-extrusion (or a refusal that says why).
 // The ordering code names a shape by its type and its size (HFS30A5-20, HFSR5-2020): `size` is the part after the type, and the
 // configuration row is the profile that the type and the size name together (30A20, R2020, ...).
@@ -28,36 +28,45 @@ fn lo_of(a) { let m = a[0]; for x in a { if x < m { m = x; } } m }
 fn hi_of(a) { let m = a[0]; for x in a { if x > m { m = x; } } m }
 fn sorted_list(a) { let b = a; b.sort(); b }
 fn split_bar(s) { if s == () { [] } else { s.to_string().split("|") } }
-fn num(x) { if type_of(x) == "string" { parse_float(x) } else { x.to_float() } }
+fn num(x) {
+    if x == () { refuse("invalid", "internal error: a table value the reader needs is missing"); }
+    if type_of(x) == "string" { parse_float(x) } else { x.to_float() }
+}
+fn tnum(tbl, key, col) {          // a number of a table row, or a refusal that names the missing cell
+    let v = table(tbl, key, col);
+    if v == () || v == "" { refuse("invalid", `internal error: table ${tbl}, row ${key}, column ${col} has no value`); }
+    num(v)
+}
 fn side_name(side) { if side == "L" { "left" } else { "right" } }
 fn mm(x) { g(x) + " mm" }
 fn param(name) { table("params", name, "value") }
 fn ch(a, i) { a.sub_string(i, 1) }
+fn plist(name) { nonempty(split_bar(param(name))) }          // a bar-separated table value as a list, without its empty cell
 
 // ---- the type and profile -----------------------------------------------------------------------
-fn check_type(fields) {           // -> series ("5"); refuses
+fn check_type(fields) {           // -> series ("5" or "6"); refuses
     let typ = fields.part_type.to_upper();
     let last = ch(typ, typ.len() - 1);
-    if last == "6" {
-        refuse("not_modelled", `${typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080 and the other shapes of p.2689 only (so far)`);
-    }
-    if last != "5" {
+    if last != "5" && last != "6" {
         let shown = code_template(fields);
         refuse("invalid", `'${shown}': expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP`);
     }
-    let types_here = sorted_list(split_bar(param("types" + last)));
-    let other = split_bar(param("other_types"));
+    let types_here = sorted_list(plist("types" + last));
+    let other = plist("other_types");
     if typ in other {
         let tl = pylist(types_here);
         refuse("not_modelled", `${typ}: valid ${last} series type, but only ${tl} are drawn`);
     }
     if !(typ in types_here) {
-        let known = pylist(sorted_list(split_bar(param("types5")) + other));
+        let all = plist("types5");
+        all += plist("types6");
+        all += other;
+        let known = pylist(sorted_list(all));
         refuse("invalid", `unknown ${last} series type '${typ}'; known: ${known}`);
     }
     last
 }
-fn profile_key(typ, size) {       // HFS30A5 + 20 -> 30A20, HFSR5 + 2020 -> R2020, anything else is the size itself
+fn profile_key(typ, size) {       // HFS30A5 + 20 -> 30A20, HFSR5 + 2020 -> R2020, anything else is the size itself (HFS6 + 3030 -> 3030)
     if typ.len() == 7 && typ.sub_string(0, 3) == "HFS" && typ.sub_string(5, 2) == "A5" && (typ.sub_string(3, 2) in ["30", "45", "60"]) {
         return typ.sub_string(3, 2) + "A" + size;
     }
@@ -65,10 +74,10 @@ fn profile_key(typ, size) {       // HFS30A5 + 20 -> 30A20, HFSR5 + 2020 -> R202
     size
 }
 fn check_profile(typ, size, prof, series) {
-    let profs = sorted_list(split_bar(param("profiles" + series)));
+    let profs = sorted_list(plist("profiles" + series));
     let pl = pylist(profs);
-    if prof in split_bar(param("not_yet" + series)) {
-        refuse("not_modelled", `${typ}-${size}: valid profile (S1 p.530), not modelled yet; modelled: ${pl}`);
+    if prof in plist("not_yet" + series) {
+        refuse("not_modelled", `${typ}-${size}: valid profile of the catalogue, not modelled yet; modelled: ${pl}`);
     }
     if !(prof in profs) {
         refuse("invalid", `profile '${size}' not available for ${typ} here; modelled for the ${series} series: ${pl}`);
@@ -211,7 +220,7 @@ fn check_fit(r, wh, d, length) {
 fn groove_sentence(prof) {
     let gd = table("sections", prof, "groove_d");
     let ga = table("sections", prof, "groove_angle");
-    if ga != () && ga != "" {
+    if ga != () && ga != "" && num(ga) > 0.0 {
         let gp = table("sections", prof, "groove_page");
         let whose = "the page's ";
         if gp != () && gp != "" { whose = `the ${gp} `; }
@@ -238,7 +247,7 @@ fn describe_part(ptype, size, prof, surface, material, length, r, d, tap_thread,
     }
     let page = table("sections", prof, "page");
     let groove = groove_sentence(prof);
-    groove += "; the cavity walls, bosses and rounds of this section are measured from the drawing, not printed dimensions, and where the printed table and the drawing disagree the part follows the drawing (declared source conflicts, see the generator's PROVENANCE)";
+    groove += table("sections", prof, "part_note");        // what is drawn and not printed on this section (src/ext.py free_note, written by tools/tables)
     desc + `. Generated from the published catalogue dimensions (MISUMI FA catalogue ${page})${groove}. Product page: https://us.misumi-ec.com/vona2/result/?Keyword=${ptype}-${size}. Not made, endorsed or checked by MISUMI.`
 }
 
@@ -252,6 +261,8 @@ fn foreign(fields) {
     let typ = fields.part_type.to_upper();
     let tok = if fields.size == () { "" } else { fields.size.to_string() };
     if typ in split_bar(param("other_only_types")) { return true; }
+    let last = ch(typ, typ.len() - 1);              // a design that draws no profile of a series (the first design: the 6 series) is not asked about its codes
+    if (last == "5" || last == "6") && plist("profiles" + last).len() == 0 { return true; }
     if `${typ}:${tok}` in split_bar(param("other_pairs")) { return true; }
     false
 }
@@ -260,7 +271,7 @@ fn foreign(fields) {
 fn resolve(fields) {
     if foreign(fields) {
         let shown = code_template(fields);
-        refuse("invalid", "`" + shown + "` is not a MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689 ordering code");
+        refuse("invalid", "`" + shown + "` is not a MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689 and 6 series 3030 ordering code");
     }
     let typ = fields.part_type.to_upper();
     let size = fields.size;
@@ -275,13 +286,14 @@ fn resolve(fields) {
     let tap_thread = table("sections", prof, "tap_thread");
     let tap_ok = tap_thread != () && tap_thread != "";
     let tap_depth = 0.0;
-    if tap_ok { tap_depth = num(table("sections", prof, "tap_depth")); } else { tap_thread = ""; }
+    if tap_ok { tap_depth = tnum("sections", prof, "tap_depth"); } else { tap_thread = ""; }
     let wrench_d = split_bar(table("sections", prof, "wrench_d"));
-    let wh = [num(table("sections", prof, "wrench_h")), num(table("sections", prof, "wrench_j")), num(table("sections", prof, "wrench_k"))];
+    let wrench_ok = tnum("sections", prof, "wrench_modelled") > 0.5;
+    let wh = [0.0, 0.0, 0.0];          // the wrench hole distances exist only for a section that models wrench holes (none of these does yet)
+    if wrench_ok { wh = [tnum("sections", prof, "wrench_h"), tnum("sections", prof, "wrench_j"), tnum("sections", prof, "wrench_k")]; }
 
     let alts = [];
     if fields.alts != () { let raw_alts = fields.alts.to_upper(); alts = nonempty(raw_alts.split("-")); }
-    let wrench_ok = num(table("sections", prof, "wrench_modelled")) > 0.5;
     let r = parse_alts(alts, length, fields.fixed, wrench_ok, #{ typ: typ, size: size, tap_ok: tap_ok });
     let d = wrench_diameter(r, wrench_d);
     r = shifts(r);

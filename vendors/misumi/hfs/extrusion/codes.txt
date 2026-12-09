@@ -347,7 +347,6 @@ HFS5-2550-1000-TPW
 !HFSY5-2550-300  # HFSY5 is a 1 slot type: not sold in 2550
 !HFS5-2550-300-LCH  # wrench access holes: valid, not modelled on 2550
 !HFS5-2550-100-LHP  # heli-coil tapping: valid, not modelled
-!HFS6-3030-500  # 6 series: not modelled
 
 # Stock lengths, 2040 (as the 2020)
 HFS5-2040-100
@@ -476,3 +475,38 @@ KHFSR5-2020-4000
 !HFSB5-404020-500  # HFSB5 is not sold in the 404020 (p.2689 lists HFS5)
 !KHFS30A5-20-1000  # the fixed length table has 4000 only
 !HFS5-20-500  # HFS5 is not sold in the size 20
+HFS6-3030-500
+HFS6-3030-50
+HFS6-3030-1000
+HFS6-3030-497.5
+HFS6-3030-4000
+HFSB6-3030-500
+CAF6-3030-500
+HFSY6-3030-500
+HFS6-3030-300-TPW
+HFS6-3030-50-TPW
+HFS6-3030-400-LTP
+HFS6-3030-400-RTP
+HFSB6-3030-1500-TPW
+KHFS6-3030-1000
+KHFS6-3030-4000
+KHFSB6-3030-4000
+KCAF6-3030-4000
+KHFSY6-3030-4000
+!HFS6-3030-49-LTP  # length 49 mm outside 50-4000 mm
+!HFS6-3030-100.3  # length 100.3 mm is not a multiple of 0.5 mm
+!HFS6-3030-100-LTP-TPW  # end tapping given twice for the left end
+!KHFS6-3030-2000  # fixed-length (K) extrusions come only in [1000, 4000] mm for the 3030, not 2000
+!KHFSB6-3030-1000  # not sold: p.571's 1000 mm fixed-length table lists KHFS6 3030 only
+!KCAF6-3030-1000  # not sold: p.571's 1000 mm fixed-length table lists KHFS6 3030 only
+!KHFSY6-3030-1000  # not sold: p.571's 1000 mm fixed-length table lists KHFS6 3030 only
+!HFS6-3030-500-LCH-X5  # wrench access holes: valid, not modelled on the 6 series 3030
+!HFS6-3030-100-LHP  # heli-coil tapping: valid, not modelled
+!NEFS6-3030-500  # valid 6 series type, not modelled: its section has no corner holes (p.571)
+!GFS6-3030-500  # valid 6 series type, not modelled: the high rigidity section (p.571)
+!HFSL6-3030-500  # valid 6 series type, not modelled: the light section (p.571)
+!HFS6-3060-500  # valid 6 series size, not modelled yet
+!HFS6-6060-500  # valid 6 series size, not modelled yet
+!HFS6-2020-500  # 2020 is a 5 series size, not a size of HFS6
+!HFS5-3030-500  # 3030 is a 6 series size, not a size of HFS5
+!NFS5-3030-500  # 3030 is a 6 series size, not a size of NFS5
