@@ -64,7 +64,15 @@ fn check_type(fields) {           // -> series ("5" or "6"); refuses
     }
     last
 }
-fn check_profile(typ, prof, series) {
+fn check_profile(typ, tok, prof, series) {      // tok: the size as the code writes it; prof: the profile key (the HFSP5 sizes are P<size>)
+    if typ == "HFSP5" {
+        let sizes = sorted_list(plist("milled_sizes"));
+        if !(tok in sizes) {
+            let sz = pylist(sizes);
+            refuse("invalid", `profile '${tok}' not available for ${typ} here; modelled sizes of the ${typ}: ${sz}`);
+        }
+        return;
+    }
     let profs = sorted_list(plist("profiles" + series));
     let pl = pylist(profs);
     if prof in plist("not_yet" + series) {
@@ -79,23 +87,26 @@ fn check_profile(typ, prof, series) {
         refuse("invalid", `${typ}-${prof}: ${typ} is not sold in the ${prof} profile (the catalogue's type table for ${prof} lists ${sl})`);
     }
 }
-fn check_length(fields) {         // -> length (float); refuses
+fn check_length(fields, tok, prof) {         // -> length (float); refuses
+    let typ0 = fields.part_type.to_upper();
     if fields.length == () { refuse("invalid", "a length is required: the last number before the alterations, in mm"); }
     let length = fields.length.to_float();
     let gl = g(length);
     if fields.fixed {
-        let typ = fields.part_type.to_upper(); let prof = fields.profile;
+        let typ = typ0;
         let sold = param(`fixed_${typ}_${prof}`);
-        if sold == () || sold == "" { refuse("invalid", `K${typ}-${prof}: ${typ} ${prof} is not sold as a fixed-length (K) extrusion`); }
+        if sold == () || sold == "" { refuse("invalid", `K${typ}-${tok}: ${typ} ${tok} is not sold as a fixed-length (K) extrusion`); }
         let fl = ints(split_bar(sold));
         if !(length.to_int() in fl) || length != length.floor() {
             let fs = join(strs(fl), ", ");
-            refuse("invalid", `K${typ}-${prof} comes only in [${fs}] mm, not ${gl}`);
+            refuse("invalid", `K${typ}-${tok} comes only in [${fs}] mm, not ${gl}`);
         }
         return length;
     }
-    let gmin = g(num(param("l_min"))); let gmax = g(num(param("l_max")));
-    if length < num(param("l_min")) || length > num(param("l_max")) { refuse("invalid", `length ${gl} mm outside ${gmin}-${gmax} mm`); }
+    let sfx = if typ0 == "HFSP5" { "_milled" } else { "" };           // the HFSP5 comes in its own range (S35 p.2690)
+    let lo = num(param("l_min" + sfx)); let hi = num(param("l_max" + sfx));
+    let gmin = g(lo); let gmax = g(hi);
+    if length < lo || length > hi { refuse("invalid", `length ${gl} mm outside ${gmin}-${gmax} mm`); }
     let step = num(param("l_step"));
     let q = length / step;
     if (q - q.round()).abs() > 0.000000001 { refuse("invalid", `length ${gl} mm is not a multiple of ${step} mm`); }
@@ -106,11 +117,11 @@ fn check_length(fields) {         // -> length (float); refuses
 fn is_wrench(a) {
     a.len() == 3 && (ch(a, 0) in ["L", "R"]) && (ch(a, 1) in ["C", "W", "E"]) && (ch(a, 2) in ["H", "V", "P"])
 }
-fn parse_alts(alts, length, fixed, wrench_ok, prof) {     // -> #{tap_l, tap_r, wrench, xdia, tolerance, notes, seen}
+fn parse_alts(alts, length, fixed, wrench_ok, prof, typ) {     // -> #{tap_l, tap_r, wrench, xdia, tolerance, notes, seen}
     if alts.len() > 0 && fixed {
         refuse("invalid", "alterations apply to configurable-length extrusions only (fixed-length K types have none)");
     }
-    let r = #{ tap_l: false, tap_r: false, wrench: #{}, xdia: (), tolerance: 0.5, notes: [], seen: [], wrench_ok: wrench_ok, prof: prof };
+    let r = #{ tap_l: false, tap_r: false, wrench: #{}, xdia: (), tolerance: 0.5, notes: [], seen: [], wrench_ok: wrench_ok, prof: prof, typ: typ };
     for a in alts {
         if a in r.seen { refuse("invalid", `alteration ${a} given twice`); }
         r.seen.push(a);
@@ -121,8 +132,40 @@ fn parse_alts(alts, length, fixed, wrench_ok, prof) {     // -> #{tap_l, tap_r, 
 fn wrench_refused(a, prof) {
     refuse("not_modelled", `${a}: wrench access holes: valid, but not modelled yet on the ${prof} profile (S3 p.759)`);
 }
+// the alterations of the HFSP5 (S35 p.2690): end tapping, the counterbore Z5 / Z6 with XA to XE, the wrench hole D7 with AV to EV. A number: digits, at most one point
+fn is_number_from(a, k) {
+    let n = a.len();
+    if n <= k { return false; }
+    let dots = 0;
+    for i in k..n {
+        let c = ch(a, i);
+        if c == "." {
+            dots += 1;
+            if i == k || i == n - 1 { return false; }
+        } else if !(c >= "0" && c <= "9") { return false; }
+    }
+    dots <= 1
+}
+fn is_counterbore(a) {
+    if a.len() == 2 && ch(a, 0) == "Z" && (ch(a, 1) in ["5", "6"]) { return true; }
+    a.len() >= 3 && ch(a, 0) == "X" && (ch(a, 1) in ["A", "B", "C", "D", "E"]) && is_number_from(a, 2)
+}
+fn is_wrench_drill(a) {
+    if a == "D7" { return true; }
+    a.len() >= 3 && (ch(a, 0) in ["A", "B", "C", "D", "E"]) && ch(a, 1) == "V" && is_number_from(a, 2)
+}
+fn milled_alteration(a, typ) {            // always refuses
+    if is_counterbore(a) {
+        refuse("not_modelled", `${a}: counterboring of the ${typ}: valid (S35 p.2690), not modelled: the page prints the diameters and the position range, not the depth or the walls it passes`);
+    }
+    if is_wrench_drill(a) {
+        refuse("not_modelled", `${a}: wrench hole drilling of the ${typ}: valid (S35 p.2690), not modelled: the page prints the diameter and the position range, not the walls it passes`);
+    }
+    refuse("invalid", `alteration '${a}' is not listed for the ${typ} on p.2690 (it lists LTP, RTP, TPW, Z5 / Z6 with XA to XE, D7 with AV to EV)`);
+}
 fn parse_one(a, r, length) {              // early returns keep the if-chain flat (sandbox: expression depth 16 per function)
     if a == "LTP" || a == "RTP" || a == "TPW" { return tap(a, r); }
+    if r.typ == "HFSP5" { milled_alteration(a, r.typ); }
     if a == "LHP" || a == "RHP" || a == "HPW" { refuse("not_modelled", `${a}: heli-coil end tapping: parsed, not modelled`); }
     if is_wrench(a) {
         if !r.wrench_ok { wrench_refused(a, r.prof); }
@@ -202,7 +245,7 @@ fn check_fit(r, wh, d, length) {
     }
 }
 // the slot-floor groove sentence of the part text: printed depth and angle (from the page that prints them), or a measured groove
-fn groove_sentence(prof) {
+fn groove_sentence(prof, milled) {
     let gd = table("sections", prof, "groove_d");
     let ga = table("sections", prof, "groove_angle");
     if ga != () && ga != "" && num(ga) > 0.0 {
@@ -210,20 +253,28 @@ fn groove_sentence(prof) {
         let whose = "the page's ";
         if gp != () && gp != "" { whose = `the ${gp} `; }
         let gg = g(num(gd)); let gaa = g(num(ga));
-        return `; the slot-floor centre groove follows the printed depth ${gg} and ${gaa} degree angle of ${whose}Slot Bottom Details (this page's section drawing shows it smaller)`;
+        let drawn = if milled { "" } else { " (this page's section drawing shows it smaller)" };
+        return `; the slot-floor centre groove follows the printed depth ${gg} and ${gaa} degree angle of ${whose}Slot Bottom Details${drawn}`;
     }
     if gd != () && gd != "" && num(gd) > 0.0 { return "; the slot-floor centre groove is measured from the drawing, not a printed dimension"; }
     ""
 }
 
-fn describe_part(ptype, prof, surface, material, length, r, d, tap_thread, tap_depth) {
+// the part text's sentence about the milling (the same words as ext.milled_sentence): T and A as printed, the depth, and the way the model lies
+fn milled_sentence(mk, base) {
+    let t = g(tnum("milled", mk, "t")); let a = g(tnum("milled", mk, "a")); let m = g(tnum("milled", mk, "mill"));
+    let ax = table("milled", mk, "axis");
+    `, milled on the two faces ${t} +-0.05 apart (${m} mm off each; A = ${a}), the section of the HFS5 ${base} with T along the model's ${ax}`
+}
+fn describe_part(ptype, tok, prof, mk, surface, material, length, r, d, tap_thread, tap_depth) {     // prof: the HFS5 section's key; mk: the milled profile's key, "" when not milled
     let sl = surface.to_lower(); let gl = g(length);
-    let desc = `MISUMI aluminium extrusion ${ptype}-${prof} ${sl}, ${material}, L=${gl} mm`;
+    let desc = `MISUMI aluminium extrusion ${ptype}-${tok} ${sl}, ${material}, L=${gl} mm`;
     if r.tap_l || r.tap_r {
         let which = if r.tap_l && r.tap_r { "both ends" } else if r.tap_l { "left end" } else { "right end" };
         let gd = g(tap_depth);
         desc += `, end tapped ${tap_thread} depth ${gd} (${which})`;
     }
+    if mk != "" { desc += milled_sentence(mk, prof); }
     for side in ["L", "R"] {
         if side in r.wrench {
             let w = r.wrench[side]; let sn = side_name(side); let gdd = g(d);
@@ -231,7 +282,8 @@ fn describe_part(ptype, prof, surface, material, length, r, d, tap_thread, tap_d
         }
     }
     let page = table("sections", prof, "page");
-    let groove = groove_sentence(prof);
+    if mk != "" { page = table("milled", mk, "page"); }
+    let groove = groove_sentence(prof, mk != "");
     let vh = table("sections", prof, "void_hw");
     let vp = table("sections", prof, "void_hw_printed");
     if vh != () && vh != "" {
@@ -249,9 +301,13 @@ fn describe_part(ptype, prof, surface, material, length, r, d, tap_thread, tap_d
     if hol == "two" { groove += "; the two cavities (their rounds and the chamfered web ends) are drawn, not printed"; }
     else if hol == "three" { groove += "; the three cavities (their rounds, the keyhole openings of the middle bores and the web between them) are drawn, not printed"; }
     let sc = table("sections", prof, "source_conflict");
+    if mk != "" {
+        if sc == "1" || sc == "2" { groove += "; the HFS5 section this one is cut from has a declared source conflict in its printed sectional area (see the generator's PROVENANCE)"; }
+        sc = "";
+    }
     if sc == "2" { groove += "; the catalogue's printed sectional area and mass disagree with its own printed dimensions, and its moments only just agree with them, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)"; }
     if sc == "1" { groove += "; the catalogue's printed sectional area disagrees with its own printed dimensions, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)"; }
-    desc + `. Generated from the published catalogue dimensions (MISUMI FA catalogue ${page})${groove}. Product page: https://us.misumi-ec.com/vona2/result/?Keyword=${ptype}-${prof}. Not made, endorsed or checked by MISUMI.`
+    desc + `. Generated from the published catalogue dimensions (MISUMI FA catalogue ${page})${groove}. Product page: https://us.misumi-ec.com/vona2/result/?Keyword=${ptype}-${tok}. Not made, endorsed or checked by MISUMI.`
 }
 
 // a code of the other design is refused with the host's own no-match text, so that design's verdict is the one shown (the Python checker and the host
@@ -277,14 +333,19 @@ fn resolve(fields) {
         refuse("invalid", "`" + shown + "` is not a MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080 ordering code");
     }
     let typ = fields.part_type.to_upper();
-    let prof = fields.profile;
+    let tok = fields.profile;                              // the size as the code writes it
+    let key = if typ == "HFSP5" { "P" + tok } else { tok };       // the profile key: the HFSP5 sizes are P<size> (rows of milled.csv)
     let series = check_type(fields);
-    check_profile(typ, prof, series);
-    let length = check_length(fields);
+    check_profile(typ, tok, key, series);
+    let length = check_length(fields, tok, key);
     // material and surface: a (type, profile) row where the catalogue differs by profile (NFS), else the type's row
-    let material = table("types", `${typ}:${prof}`, "material");
-    let surface = table("types", `${typ}:${prof}`, "surface");
+    let material = table("types", `${typ}:${key}`, "material");
+    let surface = table("types", `${typ}:${key}`, "surface");
     if material == () { material = table("types", typ, "material"); surface = table("types", typ, "surface"); }
+    let mk = if typ == "HFSP5" { key } else { "" };
+    // the section's own data: an HFSP5 size is cut from the HFS5 section it names (data/milled.csv)
+    let prof = if mk != "" { table("milled", mk, "base") } else { key };
+    if prof == () || prof == "" { refuse("invalid", `internal error: table milled, row ${key} has no base section`); }
     let tap_thread = table("sections", prof, "tap_thread");
     let tap_depth = num(table("sections", prof, "tap_depth"));
     let wrench_d = split_bar(table("sections", prof, "wrench_d"));
@@ -293,15 +354,15 @@ fn resolve(fields) {
     let alts = [];
     if fields.alts != () { let raw_alts = fields.alts.to_upper(); alts = nonempty(raw_alts.split("-")); }
     let wrench_ok = num(table("sections", prof, "wrench_modelled")) > 0.5;
-    let r = parse_alts(alts, length, fields.fixed, wrench_ok, prof);
+    let r = parse_alts(alts, length, fields.fixed, wrench_ok, prof, typ);
     let d = wrench_diameter(r, wrench_d);
     r = shifts(r);
     if (r.tap_l || r.tap_r) && 2.0 * tap_depth > length { refuse("invalid", "tapped holes overlap"); }
     check_fit(r, wh, d, length);
 
-    let params = make_parameters(typ, prof, length, fields.fixed, r, d);
+    let params = make_parameters(typ, prof, mk, length, fields.fixed, r, d);
     let ptype = (if fields.fixed { "K" } else { "" }) + typ;
-    let desc = describe_part(ptype, prof, surface, material, length, r, d, tap_thread, tap_depth);
+    let desc = describe_part(ptype, tok, prof, mk, surface, material, length, r, d, tap_thread, tap_depth);
     let pn = code_template(fields);
     #{ configuration: prof, parameters: params,
        properties: #{ part_number: pn, description: desc, material: material, surface: surface, tolerance: r.tolerance, notes: r.notes, type_name: ptype } }
@@ -310,9 +371,12 @@ fn end_values(r, side) {
     if side in r.wrench { return r.wrench[side]; }
     #{ rows: 0, dir: 0, shift: 0.0 }
 }
-fn make_parameters(typ, prof, length, fixed, r, d) {    // the values the configuration row needs beyond what the row holds
+fn make_parameters(typ, prof, mk, length, fixed, r, d) {    // the values the configuration row needs beyond what the row holds
     let wl = end_values(r, "L"); let wr = end_values(r, "R");
     let p = #{ part_type: typ, profile: prof, length: mm(length), fixed: if fixed { "1" } else { "0" } };
+    let axis = if mk != "" { table("milled", mk, "axis") } else { "" };     // the axis the two milled faces are normal to
+    p.mill_z = if axis == "Z" { "1" } else { "0" };
+    p.mill_y = if axis == "Y" { "1" } else { "0" };
     p.tap_l = if r.tap_l { "1" } else { "0" };
     p.tap_r = if r.tap_r { "1" } else { "0" };
     p.wl_rows = wl.rows.to_string(); p.wl_dir = wl.dir.to_string(); p.wl_shift = mm(wl.shift);
@@ -339,7 +403,9 @@ fn fields(configuration, parameters) {
     for s in ["L", "R"] { let w = wrench_letters(parameters, s); if w != "" { alts.push(w); } }
     if parameters.wl_shift != "0 mm" { alts.push("FL"); }
     if parameters.wr_shift != "0 mm" { alts.push("FR"); }
-    let f = #{ fixed: parameters.fixed == "1", part_type: parameters.part_type, profile: configuration, length: parse_float(parameters.length.split(" ")[0]), alts: () };
+    let prof = configuration;
+    if parameters.part_type == "HFSP5" && parameters.mill_y == "1" { prof = prof.sub_string(2) + prof.sub_string(0, 2); }     // 2040 on its side: 4020
+    let f = #{ fixed: parameters.fixed == "1", part_type: parameters.part_type, profile: prof, length: parse_float(parameters.length.split(" ")[0]), alts: () };
     if alts.len() > 0 { f.alts = join(alts, "-"); }
     f
 }

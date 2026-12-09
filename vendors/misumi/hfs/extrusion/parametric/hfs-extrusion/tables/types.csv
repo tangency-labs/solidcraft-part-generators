@@ -23,3 +23,18 @@ HFS5:2525,HFS5,5,A6N01SS-T5 or 6005A-T5,Clear anodize,S31,"p.2688 type table (3 
 HFS5:2550,HFS5,5,A6N01SS-T5 or 6005A-T5,Clear anodize,S31,"p.2688 type table (3 or more slots; the material is printed ""A6N01SS-T5 or 6005A-T5""; HFSB5 is listed for 2525 and 2550 only)",labelled
 HFSB5:2525,HFSB5,5,A6N01SS-T5 or 6005A-T5,Black anodize,S31,"p.2688 type table (HFSB5 / KHFSB5, Black Anodize: the product tables list 2525 and 2550 only)",labelled
 HFSB5:2550,HFSB5,5,A6N01SS-T5 or 6005A-T5,Black anodize,S31,"p.2688 type table (HFSB5 / KHFSB5, Black Anodize: the product tables list 2525 and 2550 only)",labelled
+HFSP5:P2020,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled
+HFSP5:P4020,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled
+HFSP5:P2040,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled
+HFSP5:P2525,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled
+HFSP5:P5025,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled
+HFSP5:P2550,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled
+HFSP5:P6020,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled
+HFSP5:P2060,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled
+HFSP5:P8020,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled
+HFSP5:P2080,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled
+HFSP5:P4040,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled
+HFSP5:P6040,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled
+HFSP5:P4060,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled
+HFSP5:P8040,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled
+HFSP5:P4080,HFSP5,5,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled

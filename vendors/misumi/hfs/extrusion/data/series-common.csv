@@ -56,3 +56,4 @@ groove_angle6,groove_angle,3030,0,S34,p.571 drawing HFS6-3030 (flat slot floor),
 bore_d6,bore_d,3030,6.8,S34,p.571 'O6.8',labelled,7004,centre bore diameter of the 6 series (the ISO tap drill of M8)
 tap_thread6,tap_thread,3030,M8,S2,"p.757 table, 6 Series 3030 (HFS6 ... P.571), column Tap Shape 'M8 Depth 24'",labelled,7006,end tapping thread of the 3030
 tap_depth6,tap_depth,3030,24.0,S2,"p.757 table, 6 Series 3030 (HFS6 ... P.571), 'M8 Depth 24'",labelled,7006,end tapping depth of the 3030
+mill_d,mill_d,2020|2040|4040|2060|2080|4060|4080|2525|2550|404020,0.4,S35,p.2690 product table: (size - T) / 2 on all 16 rows; detailed view lip 1.6 = 2 - 0.4,derived,"8004, 8005","depth milled off each of the two faces at the ends of T on the HFSP5 (the milled surface): not printed, it follows from the printed T of every size and from the printed milled lip 1.6; one value for every size (RULING E), read by the HFSP5 sizes of every base profile"

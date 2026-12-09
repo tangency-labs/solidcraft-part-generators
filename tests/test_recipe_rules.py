@@ -12,7 +12,7 @@ def recipe():
     with open(os.path.join(GEN, "parametric", "hfs-other-shapes", "hfs-other-shapes.recipe.json")) as f:
         return json.load(f)["commands"]
 
-def lengths_allowed(cmds, shape_no, fixed, length):
+def lengths_allowed(cmds, shape_no, fixed, length, mill_z=0):
     """True when every length rule that applies to (shape, fixed) lets `length` mm through (the same reading as SolidCraft's rule engine)."""
     for c in cmds:
         if c["command"] != "config.rule":
@@ -22,7 +22,7 @@ def lengths_allowed(cmds, shape_no, fixed, length):
             if e.get("parameter") != "length":
                 continue
             conds = cond["conditions"] if cond["type"] == "all" else [cond]
-            env = {"fixed": str(fixed), "shape_no": str(shape_no)}
+            env = {"fixed": str(fixed), "shape_no": str(shape_no), "mill_z": str(mill_z)}
             if cond["type"] != "always" and not all(env.get(x["parameter"]) == x["expression"] for x in conds):
                 continue
             if e["type"] == "parameter_range" and not (float(e["minimum"].split()[0]) <= length <= float(e["maximum"].split()[0])):
@@ -48,7 +48,7 @@ class Rules(unittest.TestCase):
             if not e.spec.free:
                 continue
             with self.subTest(code=code):
-                ok = lengths_allowed(cmds, no[e.profile], 1 if e.fixed else 0, e.length)
+                ok = lengths_allowed(cmds, no[e.spec.skey], 1 if e.fixed else 0, e.length, 1 if e.spec.mill_axis else 0)
                 self.assertTrue(ok, "the design's rules refuse a code the checker accepts")
                 n += 1
         self.assertGreater(n, 30)

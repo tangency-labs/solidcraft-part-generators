@@ -140,6 +140,32 @@ class Profile:
     free: bool = False            # a section from the table data/shape.csv (src/free.py): the angled, L-shaped and arched shapes of S33 p.2689
     tapped: tuple = ()            # free sections: which of `bores` carry the tapping ring (indices); the other sections tap every bore
     loop_bores: tuple = ()        # free sections: a bore that is part of a cavity's loop, not a separate circle: (x, y, diameter)
+    mill_d: float = 0.0           # the depth milled off a milled face of the HFSP5 (data/series-common.csv mill_d), on the profiles it applies to
+    mill_axis: str = ""           # "" = not a milled section; "Z" or "Y": the axis the two milled faces are normal to (T runs along it; data/milled.csv)
+    base: str = ""                # a milled section: the key of the HFS5 section it is cut from
+    size: str = ""                # a milled section: the size as the HFSP5 code writes it (4020 ...)
+    size_a: float = 0.0           # a milled section: the printed A and T (S35 p.2690)
+    size_t: float = 0.0
+
+    @property
+    def skey(self) -> str:
+        """The key of the section's own data (the HFS5 section a milled one is cut from, else the profile itself)."""
+        return self.base or self.key
+
+    @property
+    def mill(self) -> float:
+        """The depth milled off each of the two faces at the ends of T: 0 on a section that is not milled."""
+        return self.mill_d if self.mill_axis else 0.0
+
+    @property
+    def extent(self) -> tuple:
+        """Overall (Y, Z) of the part's section: the section's w and h, less 2 x the milled depth along the milled axis."""
+        return (self.w - (2 * self.mill if self.mill_axis == "Y" else 0.0), self.h - (2 * self.mill if self.mill_axis == "Z" else 0.0))
+
+    @property
+    def groove_sid(self) -> str:
+        """The id of the source whose Slot Bottom Details give the groove (a milled section: its HFS5 section's page, the HFSP5 page prints none)."""
+        return (P[self.base].page if self.base else self.page).split(" ", 1)[0]
 
 # ---- one row per profile in data/profiles.csv (S1 p.529). The 45 degree flank is checked at load.
 
@@ -151,7 +177,7 @@ def _bores(txt):
 
 # how the part text names a source's catalogue edition ("" = the 2014 pages of the first source; the 6 series page names its year); and the source whose
 # product table (mass, area, moments) a profile's published figures come from (S22 for the 2014 pages' tables; the 2019 page holds its own)
-EDITION = {"S31": "2019 (US) ", "S33": "2019 (US) ", "S34": "2014 "}
+EDITION = {"S31": "2019 (US) ", "S33": "2019 (US) ", "S34": "2014 ", "S35": "2019 (US) "}
 TABLE_SRC = {"S1": "S22"}
 # where the slot-floor groove (depth and included angle) is printed, by the profile's own source: the 2014 pages print no angle, the 2019 US
 # page 2686 does for all series (Slot Bottom Details, "Common to All Series"); (source id + page, how the part text names it, "" when it is the profile's own page)
@@ -203,7 +229,31 @@ for _r in ROWS:
                            tuple(num(v) for v in _r["void_at"].split("|")) if _r.get("void_at") else (0.0,), _ga,
                            bool(_r.get("void_hw_printed")), EDITION.get(_r["cite"].split(" ", 1)[0], ""), _hollow, _pocket, _lobes,
                            num(_r["shape_web"]) if _r.get("shape_web") else 0.0,
-                           bool(_r.get("shape")), tuple(int(v) for v in _r["tapped"].split("|")) if _r.get("tapped") else (), _bores(_r["loop_bores"]) if _r.get("loop_bores") else ())
+                           bool(_r.get("shape")), tuple(int(v) for v in _r["tapped"].split("|")) if _r.get("tapped") else (), _bores(_r["loop_bores"]) if _r.get("loop_bores") else (),
+                           num(_r["mill_d"]) if _r.get("mill_d") else 0.0)
+
+# ---- the milled sections of the HFSP5 (S35 p.2690): each is an HFS5 section with the two faces at the ends of T milled by mill_d --------------------
+MILLED_CSV = read_csv(DATA / "milled.csv")
+def _milled_profile(r: dict) -> "Profile":
+    """The profile of one data/milled.csv row, cut from the HFS5 section it names. Refuses a row whose printed A and T do not follow from the
+    base section and the milled depth (T = the base dimension across the milled faces less 2 x mill_d, A = the other one), or whose milled lip
+    is not the printed 1.6 (params.csv lip_milled)."""
+    import dataclasses
+    b = P[r["base"]]
+    if not b.mill_d:
+        raise ValueError(f"data/milled.csv: {r['size']}: the base {r['base']} has no mill_d (data/series-common.csv)")
+    across, along = (b.h, b.w) if r["axis"] == "Z" else (b.w, b.h)
+    if abs(num(r["t"]) - (across - 2 * b.mill_d)) > 1e-9 or abs(num(r["a"]) - along) > 1e-9:
+        raise ValueError(f"data/milled.csv: {r['size']}: printed T {r['t']} / A {r['a']} do not follow from the base {r['base']} "
+                         f"({b.w:g} x {b.h:g}) milled by {b.mill_d:g} on the {r['axis']} faces")
+    lip_m = num(next(x["value"] for x in read_csv(DATA / "params.csv") if x["name"] == "lip_milled"))
+    if abs(b.slot.lip - b.mill_d - lip_m) > 1e-9:
+        raise ValueError(f"data/milled.csv: {r['size']}: the lip {b.slot.lip:g} less the milled depth {b.mill_d:g} is not the printed {lip_m:g}")
+    return dataclasses.replace(b, key="P" + r["size"], mill_axis=r["axis"], base=r["base"], size=r["size"], size_a=num(r["a"]), size_t=num(r["t"]),
+                               page=f"{r['source']} p.2690", edition=EDITION[r["source"]], published_area=0.0, published_i=(0.0, 0.0), published_mass=0.0)
+MILLED = {}
+for _m in MILLED_CSV:
+    P["P" + _m["size"]] = MILLED[_m["size"]] = _milled_profile(_m)
 
 # ---- the shared dimensions (RULING E) -------------------------------------------------------------------------------------------
 # where each shared field of data/series-common.csv lives on a loaded Profile
@@ -221,7 +271,7 @@ _ACCESS = {
     "core_r": lambda p: p.hollow.core_r, "notch_deg": lambda p: p.hollow.notch_deg, "notch_r": lambda p: p.hollow.notch_r,
     "lobe_r": lambda p: p.lobes.r, "lobe_d": lambda p: p.lobes.d, "lobe_w": lambda p: p.lobes.w,
     "pk_skin": lambda p: p.pocket.skin, "pk_ro": lambda p: p.pocket.ro, "pk_rl": lambda p: p.pocket.rl, "pk_wing": lambda p: p.pocket.wing,
-    "pk_hw": lambda p: p.pocket.hw, "pk_cap": lambda p: p.pocket.cap,
+    "pk_hw": lambda p: p.pocket.hw, "pk_cap": lambda p: p.pocket.cap, "mill_d": lambda p: p.mill_d,
 }
 
 def _as_value(field: str, txt: str):
@@ -588,15 +638,15 @@ def _shoelace(poly):
 _FREE = {}
 def free_of(p: Profile):
     """The closed loops of a free section (src/free.py), built once from data/shape.csv and the shared slot."""
-    if p.key not in _FREE:
+    if p.skey not in _FREE:
         from . import free
-        _FREE[p.key] = free.build(DATA / "shape.csv", p.key, p.slot, p.shape_web, p.corner_r)
-    return _FREE[p.key]
+        _FREE[p.skey] = free.build(DATA / "shape.csv", p.skey, p.slot, p.shape_web, p.corner_r)
+    return _FREE[p.skey]
 
 def free_section(p: Profile):
     """(area, centroid, Ix, Iy, Ixy) of a free section about its centroid."""
     from . import free
-    return free.section(free_of(p), p.bores)
+    return free.section(milled_free(p) if p.mill_axis else free_of(p), p.bores)
 
 def free_arc_counts(p: Profile) -> dict:
     """{radius (3 places): number of arcs} over all the loops of a free section (rounds, bosses, bores that are part of a loop)."""
@@ -607,10 +657,117 @@ def free_arc_counts(p: Profile) -> dict:
                 k = round(seg[2], 3); out[k] = out.get(k, 0) + 1
     return out
 
+# ---- milling (the HFSP5): the section cut by the two planes T / 2 from its centre ---------------------------------------------------
+_TAU = 2 * math.pi
+
+def _outer_segs(p: Profile):
+    """The outer boundary of a section that is not a free one, counter-clockwise, as lines and arcs: the outline with the printed R1 corner
+    rounds and the R0.3 lip-tip rounds (the slots, with their floor grooves, are part of it)."""
+    ol = outline(p)
+    s = next(i for i, (_, _, tag) in enumerate(ol) if not tag)               # an unrounded vertex to start the closed chain at
+    ring = ol[s:] + ol[:s]
+    pts = [(x, y) for x, y, _ in ring] + [(ring[0][0], ring[0][1])]
+    radii = [0.0] + [p.corner_r if tag == "corner" else p.slot.tip_r if tag == "mouth" else 0.0 for _, _, tag in ring[1:]] + [0.0]
+    return _fillet_chain(pts, radii)
+
+def _seg_pt(s, u):
+    if s[0] == "L":
+        return (s[1][0] + u * (s[2][0] - s[1][0]), s[1][1] + u * (s[2][1] - s[1][1]))
+    return (s[1][0] + s[2] * math.cos(s[3] + u * s[4]), s[1][1] + s[2] * math.sin(s[3] + u * s[4]))
+
+def _seg_part(s, u0, u1):
+    if s[0] == "L":
+        return ("L", _seg_pt(s, u0), _seg_pt(s, u1))
+    return ("A", s[1], s[2], s[3] + u0 * s[4], (u1 - u0) * s[4])
+
+def clip_loop(segs, k, c, keep_below):
+    """The part of a closed counter-clockwise loop of lines and arcs with coordinate k (0 = x, 1 = y) <= c (keep_below) or >= c, closed along
+    the line k = c: wherever the boundary leaves the kept half plane, a chord joins the point it leaves at to the point it comes back at (the
+    chord lies in the material: the part cut off is a cap over it). The loop must be simple and the line must cut no segment tangentially."""
+    sgn = 1.0 if keep_below else -1.0
+    pieces = []
+    for s in segs:
+        us = [0.0]
+        if s[0] == "L":
+            a, b = s[1][k], s[2][k]
+            if abs(b - a) > 1e-15:
+                u = (c - a) / (b - a)
+                if 1e-12 < u < 1 - 1e-12:
+                    us.append(u)
+        else:
+            q = (c - s[1][k]) / s[2]
+            if abs(q) <= 1.0:
+                ths = [math.asin(q), math.pi - math.asin(q)] if k == 1 else [math.acos(q), -math.acos(q)]
+                for th in ths:
+                    d = (th - s[3]) % _TAU if s[4] > 0 else (s[3] - th) % _TAU
+                    u = d / abs(s[4])
+                    if 1e-12 < u < 1 - 1e-12:
+                        us.append(u)
+        us = sorted(set(us)) + [1.0]
+        for u0, u1 in zip(us, us[1:]):
+            if sgn * (_seg_pt(s, (u0 + u1) / 2)[k] - c) <= 0.0:
+                pieces.append(_seg_part(s, u0, u1))
+    out = []
+    for i, pc in enumerate(pieces):
+        out.append(pc)
+        e, st = _seg_pt(pc, 1.0), _seg_pt(pieces[(i + 1) % len(pieces)], 0.0)
+        if math.dist(e, st) > 1e-9:
+            out.append(("L", e, st))
+    return out
+
+def milled_outer(p: Profile):
+    """(the outer loop of the unmilled section, the same loop cut by the two milling planes): each plane lies `p.mill` inside the section's
+    extreme along the milled axis (Z = the sketch's y, Y = its x)."""
+    from . import free
+    segs = free_of(p).loops["outer"] if p.free else _outer_segs(p)
+    k = 1 if p.mill_axis == "Z" else 0
+    bb = free.bbox_of(segs)
+    lo, hi = bb[k] + p.mill, bb[k + 2] - p.mill
+    return segs, clip_loop(clip_loop(segs, k, hi, True), k, lo, False)
+
+def milled_free(p: Profile):
+    """The free section of a milled profile: its outer loop cut by the milling planes (its cavities are not touched, see inner_clear)."""
+    import dataclasses
+    from . import free
+    f = free_of(p)
+    _, cut = milled_outer(p)
+    return dataclasses.replace(f, loops={**f.loops, "outer": cut}, bbox=free.bbox_of(cut))
+
+def inner_clear(p: Profile) -> bool:
+    """True when nothing but the outline reaches the milled strips: every bore, cavity and hollow of the section lies deeper than the milled depth
+    (the milling is then exactly the cut of the outer loop)."""
+    from . import free
+    k = 1 if p.mill_axis == "Z" else 0
+    segs = free_of(p).loops["outer"] if p.free else _outer_segs(p)
+    bb = free.bbox_of(segs)
+    inner = []
+    if p.free:
+        inner = [s for name, lp in free_of(p).loops.items() if name != "outer" for s in lp]
+    else:
+        inner = [s for lp in hollow_loops(p) + pocket_loops(p) + lobe_loops(p) for s in lp]
+        if p.cross is not None:
+            inner += cross_loop(p)
+        for vcy in (p.void_at if p.void else ()):
+            inner += [("L", a[:2], b[:2]) for a, b in zip(void_outline(p, vcy), void_outline(p, vcy)[1:])]
+    lo = min([free.bbox_of([s])[k] for s in inner] + [bb[k] + 9e9])
+    hi = max([free.bbox_of([s])[k + 2] for s in inner] + [bb[k + 2] - 9e9])
+    ok = lo > bb[k] + p.mill and hi < bb[k + 2] - p.mill
+    for bx, by, d in list(p.bores) + list(p.loop_bores):
+        c = (bx, by)[k]
+        ok = ok and c - d / 2 > bb[k] + p.mill and c + d / 2 < bb[k + 2] - p.mill
+    return ok
+
+def _unmilled(p: Profile) -> Profile:
+    import dataclasses
+    return dataclasses.replace(p, mill_axis="")
+
 def expected_area(p: Profile) -> float:
     """Section area from the dimensions: outline minus the round-offs of the outer corners and lip tips, minus the bores."""
     if p.free:
         return free_section(p)[0]
+    if p.mill_axis:                                  # the HFS5 section less what the milling cuts off its outline
+        whole, cut = milled_outer(p)
+        return expected_area(_unmilled(p)) - (loop_integrals(whole)[0] - loop_integrals(cut)[0])
     a = abs(_shoelace([(x, y) for x, y, _ in outline(p)]))
     a -= 4 * p.corner_r ** 2 * (1 - math.pi / 4)
     n_slots = sum(len(v) for v in p.slots.values())
@@ -671,6 +828,11 @@ def expected_moments(p: Profile):
     if p.free:
         _, _, ix, iy, _ = free_section(p)
         return ix, iy
+    if p.mill_axis:
+        whole, cut = milled_outer(p)
+        ix, iy = expected_moments(_unmilled(p))
+        w, c = loop_integrals(whole), loop_integrals(cut)
+        return ix - (w[1] - c[1]), iy - (w[2] - c[2])
     o = [(x, y) for x, y, _ in outline(p)]
     _, ix, iy = _poly_moments(o)
     sgn = 1 if _shoelace(o) > 0 else -1

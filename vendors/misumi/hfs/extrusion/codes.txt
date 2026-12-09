@@ -510,3 +510,39 @@ KHFSY6-3030-4000
 !HFS6-2020-500  # 2020 is a 5 series size, not a size of HFS6
 !HFS5-3030-500  # 3030 is a 6 series size, not a size of HFS5
 !NFS5-3030-500  # 3030 is a 6 series size, not a size of NFS5
+HFSP5-2020-500
+HFSP5-4020-500
+HFSP5-2040-500
+HFSP5-2525-500
+HFSP5-5025-500
+HFSP5-2550-500
+HFSP5-6020-500
+HFSP5-2060-500
+HFSP5-8020-500
+HFSP5-2080-500
+HFSP5-4040-500
+HFSP5-6040-500
+HFSP5-4060-500
+HFSP5-8040-500
+HFSP5-4080-500
+HFSP5-404020-500
+HFSP5-2020-100
+HFSP5-4040-3000
+HFSP5-2020-1000-LTP-RTP
+HFSP5-4020-300-TPW
+HFSP5-2525-300-TPW
+HFSP5-5025-400-LTP
+HFSP5-404020-497.5-RTP
+HFSP5-8040-800-LTP
+!HFSP5-2020-99.5  # length 99.5 mm outside 100-3000 mm
+!HFSP5-2020-3000.5  # length 3000.5 mm outside 100-3000 mm
+!HFSP5-2020-100.3  # length 100.3 mm is not a multiple of 0.5 mm
+!KHFSP5-2020-1000  # no K (fixed length) type on the HFSP5 page (p.2690)
+!HFS5-4020-500  # 4020 is the HFSP5's size (the HFS5 sells the section as 2040)
+!HFSP5-3030-500  # 3030 is not a size of the HFSP5
+!HFSP5-2020-500-LTP-TPW  # end tapping given twice for the left end
+!HFSP5-2020-500-Z5-XA20  # counterboring: valid, not modelled (the page prints no depth)
+!HFSP5-4040-800-D7-AV100  # wrench hole drilling: valid, not modelled
+!HFSP5-2020-500-LCH  # the HFS5 wrench access code is not an alteration of the HFSP5 (p.2690 lists LTP, RTP, TPW, Z5 / Z6, D7)
+!HFSP5-2020-500-SC  # high precision cut is not listed for the HFSP5
+!HFSP6-2020-500  # no such type

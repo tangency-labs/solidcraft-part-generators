@@ -2,3 +2,6 @@ name,value,unit,source,page,status
 l_min,50.0,mm,S1,p.529,labelled
 l_max,4000.0,mm,S1,p.529,labelled
 l_step,0.5,mm,S1,p.529,labelled
+l_min_milled,100.0,mm,S35,p.2690 product table,labelled
+l_max_milled,3000.0,mm,S35,p.2690 product table,labelled
+lip_milled,1.6,mm,S35,p.2690 detailed view of slot on milled surface,labelled

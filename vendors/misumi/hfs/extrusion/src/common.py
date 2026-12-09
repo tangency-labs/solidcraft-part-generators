@@ -15,7 +15,7 @@ SECTION_COLS = ["key", "series", "w", "h", "corner_r", "mouth", "lip", "cavity",
                 "tap_thread", "tap_depth", "published_area", "published_ix", "published_iy", "published_mass", "wrench_h", "wrench_j",
                 "wrench_k", "wrench_d", "groove_d", "groove_w", "core", "pitch", "void_hw", "void_hh", "void_sh", "void_r", "cross_web",
                 "cross_arm_hw", "cross_arm_r", "cross_notch_deg", "cross_notch_r", "wrench_modelled", "void_at", "groove_angle",
-                "void_hw_printed", "hollow", "arm_hw", "arm_r", "fweb", "mweb", "core_r", "cham", "cav_r", "notch_deg", "notch_r", "leg"]
+                "void_hw_printed", "hollow", "arm_hw", "arm_r", "fweb", "mweb", "core_r", "cham", "cav_r", "notch_deg", "notch_r", "leg", "mill_d"]
 # the columns only the 2525 and 2550 have (their lobed bores, pockets and cavity shoulder): a table of its own, lobed.csv, because SolidCraft caps
 # a design table at 64 columns
 LOBED_COLS = ["void_fh", "lobe_r", "lobe_d", "lobe_w", "pk_skin", "pk_ro", "pk_rl", "pk_wing", "pk_hw", "pk_cap"]

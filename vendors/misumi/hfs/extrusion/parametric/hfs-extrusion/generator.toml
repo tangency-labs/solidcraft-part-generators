@@ -14,6 +14,8 @@ tap_l = { type = "int", min = 0, max = 1 }
 tap_r = { type = "int", min = 0, max = 1 }
 wl_rows = { type = "int", min = 0, max = 3 }
 wr_rows = { type = "int", min = 0, max = 3 }
+mill_z = { type = "int", min = 0, max = 1 }
+mill_y = { type = "int", min = 0, max = 1 }
 
 [[template]]
 pattern = '[K:fixed]{part_type}-{profile}[-{length: decimal 0..999999}][-{alts}]'

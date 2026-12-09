@@ -13,6 +13,7 @@ fixed = { type = "int", min = 0, max = 1 }
 tap_l = { type = "int", min = 0, max = 1 }
 tap_r = { type = "int", min = 0, max = 1 }
 shape_no = { type = "int", min = 1, max = 7 }
+mill_z = { type = "int", min = 0, max = 1 }
 
 [[template]]
 pattern = '[K:fixed]{part_type}-{size}[-{length: decimal 0..999999}][-{alts}]'
