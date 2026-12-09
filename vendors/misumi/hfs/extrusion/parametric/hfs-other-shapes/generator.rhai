@@ -11,6 +11,9 @@ fn g(x) {                         // Python's {:g}
     let f = x.to_float();
     if f == f.floor() && f.abs() < 1000000000.0 { f.to_int().to_string() } else { f.to_string() }
 }
+fn ktext(x) {                     // a table cell used as a row key, as text: the design tables hand back numeric-looking cells (2020) as numbers
+    if x == () { "" } else if type_of(x) == "string" { x } else { g(x) }
+}
 fn join(a, sep) {
     let s = "";
     for i in 0..a.len() { if i > 0 { s += sep; } s += a[i]; }
@@ -336,7 +339,7 @@ fn resolve(fields) {
     let surface = table("types", `${typ}:${prof}`, "surface");
     if material == () { material = table("types", typ, "material"); surface = table("types", typ, "surface"); }
     let mk = if typ == "HFSP5" { prof } else { "" };            // the milled profile's key (a row of milled.csv), "" when the code is not an HFSP5
-    let sec = if mk != "" { table("milled", mk, "base") } else { prof };      // the section's own data: an HFSP5 size is cut from the section it names
+    let sec = if mk != "" { ktext(table("milled", mk, "base")) } else { prof };      // the section's own data: an HFSP5 size is cut from the section it names
     if sec == () || sec == "" { refuse("invalid", `internal error: table milled, row ${prof} has no base section`); }
     let tap_thread = table("sections", sec, "tap_thread");
     let tap_ok = tap_thread != () && tap_thread != "";

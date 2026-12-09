@@ -272,3 +272,16 @@ class ProofSheet(unittest.TestCase):
         self.assertIn("not printed", n)
         n2 = " ".join(self.proof.milled_notes("HFSP5-404020-500", _props(ext.parse("HFSP5-404020-500").spec), {"segments": []}))
         self.assertIn("schematic", n2)
+
+
+class ReaderKeys(unittest.TestCase):
+    """The design tables hand numeric-looking cells (the base section 2020) back as numbers; resolve() must return the configuration as
+    text, so a base key read from the milled table goes through ktext() in both readers (CI: "resolve() must give `configuration` as text")."""
+    def test_the_base_section_key_is_read_as_text(self):
+        import re
+        for d in ("hfs-extrusion", "hfs-other-shapes"):
+            src = open(os.path.join(GEN, "parametric", d, "generator.rhai")).read()
+            self.assertIn("fn ktext(x)", src, d)
+            reads = re.findall(r'[^(\s]*\(?table\("milled", mk, "base"\)', src)
+            self.assertTrue(reads, d)
+            self.assertTrue(all(r.startswith("ktext(") for r in reads), (d, reads))
