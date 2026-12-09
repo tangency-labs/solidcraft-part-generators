@@ -758,7 +758,7 @@ source = ["S31"]
 source_text = "S31 p.2688 type table: material A6N01SS-T5 or 6005A-T5 Aluminum Alloy"
 page = "p.2688 type table and product tables"
 status = "derived"
-note = "as row 1904, with the material of this page as a group of its own (data/materials.csv): the catalogue prints no density, so it is back-solved from this group's own printed mass and area, 2060 (1.26 / 464) and 2080 (1.64 / 605), each plus or minus half a unit of its last digit, intersected: 2.704 to 2.719 g/cm3, midpoint 2.71. Never pooled with the 2014 pages' A6N01SS-T5 (2.700 to 2.732, 2.72): a different stated material even where the names overlap. Never the value that makes a row pass. The mass rows compare area x density with the printed mass: a check of our area against the printed area, not independent evidence"
+note = "as row 1904, with the material of this page as a group of its own (data/materials.csv): the catalogue prints no density, so it is back-solved from this group's own printed mass and area, 2060 (1.26 / 464) and 2080 (1.64 / 605), each plus or minus half a unit of its last digit, intersected: 2.704 to 2.719 g/cm3, midpoint 2.71. Never pooled with the 2014 pages' A6N01SS-T5 (2.702 to 2.705, 2.704): a different stated material even where the names overlap. Never the value that makes a row pass. The mass rows compare area x density with the printed mass: a check of our area against the printed area, not independent evidence"
 
 [[dimension]]
 id = 4009
@@ -1078,7 +1078,7 @@ source = ["S34"]
 source_text = "S34 p.571 type table (the A6N01SS-T5 material cell is merged over EFS6, HFS6, HFSB6, CAF6, HFSY6 and the others) and the Fixed Length Extrusions (1000mm) and (Effective Length 4000mm) tables"
 page = "p.571 type table and fixed length tables"
 status = "labelled"
-note = "labelled. The density is the pooled 2014 A6N01SS-T5 value (data/materials.csv): the 3030's printed one-decimal mass allows 2.553 to 2.853 and moves nothing."
+note = "labelled. The density is the pooled 2014 A6N01SS-T5 value (data/materials.csv): the 3030's printed one-decimal mass allows 2.553 to 2.853 and moves nothing (the pool is 2.704 g/cm3, 2.702 to 2.705)."
 
 [[dimension]]
 id = 7009

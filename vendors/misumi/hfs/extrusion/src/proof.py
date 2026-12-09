@@ -657,7 +657,7 @@ def free_notes(code, props, drw):
     """What a reader needs to know about a free section: what was printed, what was drawn, what was followed, what is declared."""
     e = ext.parse(code); sp = e.spec; s = sp.slot; dn = density(e.material, sp.page.split(' ', 1)[0])
     whose = ("pooled with the other 2014 pages that state this material (this page's printed mass of one decimal allows a wide range, so it moves nothing)"
-             if sp.key == "3030" else "as the group of this page's own figures (S36: 2014 pages 2-573 to 2-577, a density group of its own)" if sp.page.startswith("S36")
+             if sp.key == "3030" else "pooled with the other 2014 pages that state this material (S36: 2014 pages 2-573 to 2-577; a declared area conflict leaves a size out)" if sp.page.startswith("S36")
              else "as the group of this page's own figures")
     dens = (f"Density: the catalogue prints none, so it is set per stated material ({e.type}: {e.material}), {whose}: {density_text(dn)}. "
             f"By it this shape weighs {props['area'] * dn.value / 1000:.3f} kg/m against the printed {sp.published_mass:g}.")

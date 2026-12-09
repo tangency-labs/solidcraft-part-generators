@@ -190,9 +190,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 Data tables (every row cites a source id and page):
 
-- `data/conflicts.csv`: 23 rows
+- `data/conflicts.csv`: 25 rows
 - `data/fixed.csv`: 27 rows
-- `data/materials.csv`: 6 rows
+- `data/materials.csv`: 5 rows
 - `data/milled.csv`: 16 rows
 - `data/params.csv`: 6 rows
 - `data/profiles.csv`: 22 rows
@@ -200,7 +200,7 @@ Data tables (every row cites a source id and page):
 - `data/shape.csv`: 360 rows
 - `data/types.csv`: 28 rows
 
-Sources hash: `sha256:6911847196ed06a806721e329db7212eaeeba9150a738fb403f3cd6e5dbeb5a2` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:ecd434ac25d1961fd28c7456e2291bdd9905a3f4b42f207427665c3a63579ad9` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -718,7 +718,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hfs.extrusion",
   "version": "0.13.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:6911847196ed06a806721e329db7212eaeeba9150a738fb403f3cd6e5dbeb5a2"
+  "sources_hash": "sha256:ecd434ac25d1961fd28c7456e2291bdd9905a3f4b42f207427665c3a63579ad9"
 }
 ```
 

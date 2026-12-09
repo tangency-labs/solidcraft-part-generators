@@ -18,7 +18,7 @@ NEW = ("3060", "3090", "30120", "6060", "6090", "60120")
 PRINTED = {"3060": (592, 1.6, 53300, 205600), "3090": (902, 2.44, 84400, 662800), "30120": (1188, 3.21, 111900, 1522000),
            "6060": (971, 2.63, 414000, 414000), "6090": (1147, 3.10, 526000, 1110000), "60120": (1677, 4.53, 690000, 2467000)}
 AREA_CONFLICT = {"3090", "6090"}
-MASS_CONFLICT = {"30120", "6060", "60120"}
+MASS_CONFLICT = {"30120", "60120", "3090", "6090"}
 
 
 class Printed(unittest.TestCase):
@@ -41,7 +41,7 @@ class Printed(unittest.TestCase):
                     self.assertLess(abs(got / want - 1), 0.01, lab)                    # the 1 % band: no moment conflict is needed on any of them
                     self.assertFalse(pr.moment_conflict(k, lab))
                 d = pr.density(p.page_material if hasattr(p, "page_material") else "A6N01SS-T5", p.page.split(" ", 1)[0])
-                half = 0.05 if abs(m * 10 - round(m * 10)) < 1e-9 else 0.005
+                half = pr._half(next(x for x in read_csv(pr.DATA / "profiles.csv") if x["key"] == k)["published_mass"].strip())   # "3.10" is two decimals
                 self.assertEqual(abs(area * d.value / 1000 - m) > half, (k, "mass") in pr.CONFLICTS, f"mass {area * d.value / 1000:.4f} against {m}")
 
     def test_the_declared_conflicts_are_exactly_these(self):
@@ -60,14 +60,46 @@ class Printed(unittest.TestCase):
 
 
 class Density(unittest.TestCase):
-    def test_the_s36_pages_have_their_own_group_and_the_3030_keeps_the_pool(self):
-        g = pr.density("A6N01SS-T5", "S36"); pool = pr.density("A6N01SS-T5", "")
-        self.assertEqual((g.value, pool.value), (2.70, 2.72))
-        self.assertEqual(sorted(g.used), ["30120", "3060", "60120", "6060"])
-        self.assertEqual(sorted(g.left_out), ["3090", "6090"])                          # the two declared area conflicts
-        self.assertIn("3030", pool.used)
-        self.assertNotIn("3060", pool.used)
+    def test_the_s36_pages_are_pooled_with_the_2014_group(self):
+        g = pr.density("A6N01SS-T5", ""); self.assertEqual(pr.density("A6N01SS-T5", "S36").value, g.value)    # no group of its own
+        self.assertEqual(sorted(g.used), ["2040", "30120", "3030", "3060", "60120", "6060"])
+        self.assertEqual(sorted(g.left_out), ["2020", "3090", "4040", "6090"])                          # the declared area conflicts
         self.assertTrue(2.702 <= g.lo < g.hi <= 2.706)
+        self.assertEqual(g.value, 2.704)                                                               # 2.70 (two decimals) would lie below g.lo
+        self.assertTrue(g.lo <= g.value <= g.hi)
+
+    def test_the_rule_keeps_the_fewest_decimals_that_stay_inside_the_range(self):
+        self.assertEqual(pr._round_inside(2.7002, 2.7319), 2.72)
+        self.assertEqual(pr._round_inside(2.70201, 2.70504), 2.704)
+        self.assertEqual(pr._round_inside(2.7020, 2.7021), 2.702)
+        with self.assertRaises(ValueError):
+            pr._round_inside(2.70201, 2.70203)
+
+    def test_every_other_group_keeps_its_value(self):
+        for mat, grp, v in (("A6063SS-T5", "", 2.72), ("A6063S-T5", "", 2.70), ("A6N01SS-T5 or 6005A-T5", "", 2.71), ("A6N01SS-T5", "S33", 2.69)):
+            self.assertEqual(pr.density(mat, grp).value, v, mat)
+
+    def test_every_fitted_row_has_its_printed_figures_met_by_the_chosen_density(self):
+        """The density is fitted from printed mass and printed area only: at the chosen value every fitted row's printed area gives a mass inside its printed band."""
+        g = pr.density("A6N01SS-T5", "")
+        for k in g.used:
+            r = next(x for x in read_csv(pr.DATA / "profiles.csv") if x["key"] == k)
+            m, a = r["published_mass"].strip(), r["published_area"].strip()
+            self.assertLessEqual(abs(float(a) * g.value / 1000 - float(m)), pr._half(m) + 1e-9, k)
+            self.assertTrue(float(a) - pr._half(a) <= float(m) * 1000 / g.value + pr._half(m) * 1000 / g.value, k)
+
+
+class PooledMass(unittest.TestCase):
+    def test_a_mass_conflict_is_declared_exactly_where_ours_is_outside_the_printed_band(self):
+        """Every row of the pooled 2014 A6N01SS-T5 material (2020, 2040, 4040, 3030 and the six new sizes), at the rule's density."""
+        g = pr.density("A6N01SS-T5", "")
+        for r in read_csv(pr.DATA / "profiles.csv"):
+            k = r["key"]
+            if k not in set(g.used) | set(g.left_out):
+                continue
+            m = r["published_mass"].strip(); ours = pr.expected_area(pr.P[k]) * g.value / 1000
+            with self.subTest(size=k):
+                self.assertEqual(abs(ours - float(m)) > pr._half(m) + 1e-9, (k, "mass") in pr.CONFLICTS, f"{ours:.4f} against {m}")
 
 
 class Taps(unittest.TestCase):
