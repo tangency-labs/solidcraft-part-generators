@@ -162,6 +162,10 @@ The first profile of a second series meets each of these, so do them before the 
 11. **A design's `name` (in `parametric/<design>/generator.toml`) is 1 to 128 characters** or SolidCraft refuses the whole package ("`name` is 1 to 128
    characters") and every code of that design fails. Adding a series to a name pushed it to 129. Keep names short; `tests/test_package_names.py` checks
    every generator.toml.
+12. **A cell that is empty for the new profile breaks the reader on every code of it** (`no function to_float (())`: the 3030 had no wrench hole
+   distances because it models no wrench hole). Read numbers with `tnum(table, row, column)`, which names the missing cell, read a column only
+   under the guard that makes it exist, and keep `tests/test_reader_columns.py` true: every number the reader reads is present in every row
+   (its GUARDED list mirrors the reader's guards).
 
 **Changing a number later (a data/ edit) touches more than data/.** The recipe's `config.row` values and its parameter defaults are
 typed in, not read from `data/profiles.csv`, and an old profile's sketch may carry literals (the 2020's groove was +-0.3 / 0.3

@@ -26,7 +26,15 @@ fn lo_of(a) { let m = a[0]; for x in a { if x < m { m = x; } } m }
 fn hi_of(a) { let m = a[0]; for x in a { if x > m { m = x; } } m }
 fn sorted_list(a) { let b = a; b.sort(); b }
 fn split_bar(s) { if s == () { [] } else { s.to_string().split("|") } }
-fn num(x) { if type_of(x) == "string" { parse_float(x) } else { x.to_float() } }
+fn num(x) {
+    if x == () { refuse("invalid", "internal error: a table value the reader needs is missing"); }
+    if type_of(x) == "string" { parse_float(x) } else { x.to_float() }
+}
+fn tnum(tbl, key, col) {          // a number of a table row, or a refusal that names the missing cell
+    let v = table(tbl, key, col);
+    if v == () || v == "" { refuse("invalid", `internal error: table ${tbl}, row ${key}, column ${col} has no value`); }
+    num(v)
+}
 fn side_name(side) { if side == "L" { "left" } else { "right" } }
 fn mm(x) { g(x) + " mm" }
 fn param(name) { table("params", name, "value") }

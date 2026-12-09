@@ -28,7 +28,15 @@ fn lo_of(a) { let m = a[0]; for x in a { if x < m { m = x; } } m }
 fn hi_of(a) { let m = a[0]; for x in a { if x > m { m = x; } } m }
 fn sorted_list(a) { let b = a; b.sort(); b }
 fn split_bar(s) { if s == () { [] } else { s.to_string().split("|") } }
-fn num(x) { if type_of(x) == "string" { parse_float(x) } else { x.to_float() } }
+fn num(x) {
+    if x == () { refuse("invalid", "internal error: a table value the reader needs is missing"); }
+    if type_of(x) == "string" { parse_float(x) } else { x.to_float() }
+}
+fn tnum(tbl, key, col) {          // a number of a table row, or a refusal that names the missing cell
+    let v = table(tbl, key, col);
+    if v == () || v == "" { refuse("invalid", `internal error: table ${tbl}, row ${key}, column ${col} has no value`); }
+    num(v)
+}
 fn side_name(side) { if side == "L" { "left" } else { "right" } }
 fn mm(x) { g(x) + " mm" }
 fn param(name) { table("params", name, "value") }
@@ -278,13 +286,14 @@ fn resolve(fields) {
     let tap_thread = table("sections", prof, "tap_thread");
     let tap_ok = tap_thread != () && tap_thread != "";
     let tap_depth = 0.0;
-    if tap_ok { tap_depth = num(table("sections", prof, "tap_depth")); } else { tap_thread = ""; }
+    if tap_ok { tap_depth = tnum("sections", prof, "tap_depth"); } else { tap_thread = ""; }
     let wrench_d = split_bar(table("sections", prof, "wrench_d"));
-    let wh = [num(table("sections", prof, "wrench_h")), num(table("sections", prof, "wrench_j")), num(table("sections", prof, "wrench_k"))];
+    let wrench_ok = tnum("sections", prof, "wrench_modelled") > 0.5;
+    let wh = [0.0, 0.0, 0.0];          // the wrench hole distances exist only for a section that models wrench holes (none of these does yet)
+    if wrench_ok { wh = [tnum("sections", prof, "wrench_h"), tnum("sections", prof, "wrench_j"), tnum("sections", prof, "wrench_k")]; }
 
     let alts = [];
     if fields.alts != () { let raw_alts = fields.alts.to_upper(); alts = nonempty(raw_alts.split("-")); }
-    let wrench_ok = num(table("sections", prof, "wrench_modelled")) > 0.5;
     let r = parse_alts(alts, length, fields.fixed, wrench_ok, #{ typ: typ, size: size, tap_ok: tap_ok });
     let d = wrench_diameter(r, wrench_d);
     r = shifts(r);
