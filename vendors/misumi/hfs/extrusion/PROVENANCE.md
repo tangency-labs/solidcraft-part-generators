@@ -579,7 +579,7 @@ Sources hash: `sha256:d6be2fe32e6699b737606b37171140fd61c65af4d29ff5fd52b5db40f9
    | `KCAF6-3030-4000` | - | 0/0 | `checks/0.57.0/KCAF6-3030-4000.txt` |
    | `KHFSY6-3030-4000` | - | 0/0 | `checks/0.57.0/KHFSY6-3030-4000.txt` |
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 114.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 113.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.

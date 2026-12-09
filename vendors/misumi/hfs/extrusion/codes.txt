@@ -347,7 +347,6 @@ HFS5-2550-1000-TPW
 !HFSY5-2550-300  # HFSY5 is a 1 slot type: not sold in 2550
 !HFS5-2550-300-LCH  # wrench access holes: valid, not modelled on 2550
 !HFS5-2550-100-LHP  # heli-coil tapping: valid, not modelled
-!HFS6-3030-500  # 6 series: not modelled
 
 # Stock lengths, 2040 (as the 2020)
 HFS5-2040-100
