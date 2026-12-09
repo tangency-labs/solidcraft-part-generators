@@ -9,6 +9,7 @@ import math
 from dataclasses import dataclass, field
 from pathlib import Path
 from runtime.table import read_csv, num
+from .common import load as load_rows, fills as common_fills, applies as common_applies
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
@@ -150,12 +151,12 @@ EDITION = {"S31": "2019 (US) "}
 TABLE_SRC = {"S1": "S22"}
 # where the slot-floor groove (depth and included angle) is printed, by the profile's own source: the 2014 pages print no angle, the 2019 US
 # page 2686 does for all series (Slot Bottom Details, "Common to All Series"); (source id + page, how the part text names it, "" when it is the profile's own page)
-# drawn-only dimension back-solved from the printed area (RULING D): profile -> (what, uncertainty u in mm: half the drawn line width of its 2014 drawing,
-# the drawing's reading of it, sources.toml rows)
-BACKSOLVED = {"2020": ("slot floor half width (d0 follows: the flank closes at 45 degrees)", 0.15, 2.939, "11, 12")}
 GROOVE_SRC = {"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", "")}
 P = {}
-for _r in read_csv(DATA / "profiles.csv"):
+# one merged row per profile: data/profiles.csv (the profile's own values) plus data/series-common.csv (RULING E: every shared value is
+# defined there once; a profile row that carries its own value for a shared column is refused)
+ROWS, COMMON = load_rows(DATA / "profiles.csv", DATA / "series-common.csv")
+for _r in ROWS:
     _sd = SlotDim(mouth=num(_r["mouth"]), lip=num(_r["lip"]), cavity=num(_r["cavity"]), d0=num(_r["d0"]),
                   floor_half=num(_r["floor_half"]), depth=num(_r["depth"]), tip_r=num(_r["tip_r"]),
                   groove_d=num(_r["groove_d"]) or 0.0, groove_w=num(_r["groove_w"]) or 0.0)
@@ -192,6 +193,65 @@ for _r in read_csv(DATA / "profiles.csv"):
                            num(_r["core"]), num(_r["pitch"]) or 0.0, _void, bool(num(_r["wrench_modelled"])), _cross,
                            tuple(num(v) for v in _r["void_at"].split("|")) if _r.get("void_at") else (0.0,), _ga,
                            bool(_r.get("void_hw_printed")), EDITION.get(_r["cite"].split(" ", 1)[0], ""), _hollow, _pocket, _lobes)
+
+# ---- the shared dimensions (RULING E) -------------------------------------------------------------------------------------------
+# where each shared field of data/series-common.csv lives on a loaded Profile
+_ACCESS = {
+    "corner_r": lambda p: p.corner_r, "mouth": lambda p: p.slot.mouth, "lip": lambda p: p.slot.lip, "cavity": lambda p: p.slot.cavity,
+    "depth": lambda p: p.slot.depth, "d0": lambda p: p.slot.d0, "floor_half": lambda p: p.slot.floor_half, "tip_r": lambda p: p.slot.tip_r,
+    "groove_d": lambda p: p.slot.groove_d, "groove_w": lambda p: p.slot.groove_w, "groove_angle": lambda p: p.groove_angle,
+    "core": lambda p: p.core, "pitch": lambda p: p.pitch, "bore_d": lambda p: tuple(sorted({d for *_, d in p.bores})),
+    "tap_thread": lambda p: p.tap[0], "tap_depth": lambda p: p.tap[1], "wrench_h": lambda p: p.wrench_hjk[0],
+    "wrench_j": lambda p: p.wrench_hjk[1], "wrench_k": lambda p: p.wrench_hjk[2], "wrench_d": lambda p: p.wrench_d,
+    "void_hw": lambda p: p.void.hw, "void_sh": lambda p: p.void.sh, "void_r": lambda p: p.void.r,
+    "cross_web": lambda p: p.cross.web, "cross_arm_hw": lambda p: p.cross.arm_hw, "cross_arm_r": lambda p: p.cross.arm_r,
+    "cross_notch_deg": lambda p: p.cross.notch_deg, "cross_notch_r": lambda p: p.cross.notch_r,
+    "fweb": lambda p: p.hollow.fweb, "mweb": lambda p: p.hollow.mweb, "arm_hw": lambda p: p.hollow.arm_hw, "arm_r": lambda p: p.hollow.arm_r,
+    "core_r": lambda p: p.hollow.core_r, "notch_deg": lambda p: p.hollow.notch_deg, "notch_r": lambda p: p.hollow.notch_r,
+    "lobe_r": lambda p: p.lobes.r, "lobe_d": lambda p: p.lobes.d, "lobe_w": lambda p: p.lobes.w,
+    "pk_skin": lambda p: p.pocket.skin, "pk_ro": lambda p: p.pocket.ro, "pk_rl": lambda p: p.pocket.rl, "pk_wing": lambda p: p.pocket.wing,
+    "pk_hw": lambda p: p.pocket.hw, "pk_cap": lambda p: p.pocket.cap,
+}
+
+def _as_value(field: str, txt: str):
+    if field in ("tap_thread",):
+        return txt
+    if field == "wrench_d":
+        return tuple(num(v) for v in txt.split("|"))
+    if field == "bore_d":
+        return (num(txt),)
+    return num(txt)
+
+def shared_values(profiles: dict | None = None) -> list[tuple]:
+    """Every shared dimension as it stands on the loaded profiles: (common row name, profile key, field, value on the Profile, value in the table)."""
+    profiles = P if profiles is None else profiles
+    out = []
+    for r in COMMON:
+        ap = common_applies(r)
+        for f, only in common_fills(r):
+            for k, p in profiles.items():
+                if (ap is not None and k not in ap) or (only is not None and k not in only):
+                    continue
+                out.append((r["name"], k, f, _ACCESS[f](p), _as_value(f, r["value"])))
+    return out
+
+def shared_mismatches(series: int, profiles: dict | None = None) -> list[str]:
+    """Where two profiles of this series carry different values for a dimension listed as shared in data/series-common.csv, or where a profile
+    differs from the table: one line each. [] when every shared dimension is the same on every profile that has it."""
+    profiles = P if profiles is None else profiles
+    mine = {k: p for k, p in profiles.items() if p.series == series}
+    seen: dict[str, dict[str, object]] = {}
+    out = []
+    for name, k, f, got, want in shared_values(mine):
+        seen.setdefault(name, {})[f"{k}.{f}"] = got
+        close = (all(abs(a - b) < 1e-9 for a, b in zip(got, want)) and len(got) == len(want)) if isinstance(got, tuple) else (
+            abs(got - want) < 1e-9 if isinstance(got, (int, float)) else got == want)
+        if not close:
+            out.append(f"{k} {f} is {got} where series-common.csv {name} gives {want}")
+    for name, vals in seen.items():
+        if len({v for v in vals.values()}) > 1:
+            out.append(f"{name}: " + ", ".join(f"{a} = {b}" for a, b in vals.items()))
+    return out
 
 # ---- geometry -----------------------------------------------------------------------------
 SIDES = "RTLB"   # CCW: right (+x) first, then top (+y), left, bottom
@@ -630,6 +690,13 @@ if __name__ == "__main__":
 
 # ---- density -------------------------------------------------------------------------------
 CONFLICTS = {(r["profile"], r["row"]): r["why"] for r in read_csv(DATA / "conflicts.csv")}   # declared source conflicts
+CONFLICT_ROWS = ("area", "mass", "moments", "moment_smaller", "moment_larger")      # "moments" declares both moments; the other two, one each
+for _k in CONFLICTS:
+    assert _k[0] in P and _k[1] in CONFLICT_ROWS, f"data/conflicts.csv: unknown profile or row {_k}"
+
+def moment_conflict(key: str, which: str):
+    """The declared reason for the profile's `smaller` or `larger` moment (a row of its own, or the row "moments" for both), or None."""
+    return CONFLICTS.get((key, f"moment_{which}")) or CONFLICTS.get((key, "moments"))
 
 # the unit of the last printed digit of each profile's two moments, smaller then larger (x 10^4 mm4 as printed: 2020: 0.742 and 0.742;
 # 2040: 1.358 and 5.13; 4040: 8.89 and 8.89; 2060: 1.97 and 15.98; 2080: 2.56 and 36.0; 4060: 12.63 and 27.0; 4080: 18.29 and 63.3)
@@ -691,7 +758,8 @@ def density(material: str) -> Density:
 def density_text(d: Density) -> str:
     """One sentence for a check row or a proof note."""
     if d.basis == "nominal":
-        rng = f" (this material's only printed mass allows {d.lo:.2f} to {d.hi:.2f}, too wide to fix it)" if d.used else ""
+        rng = (f" (this material's only printed mass allows {d.lo:.2f} to {d.hi:.2f}, too wide to fix it)" if d.used else
+               f" (the only profile with a printed mass of this material, {', '.join(d.left_out)}, has a declared area conflict and is left out)" if d.left_out else "")
         return f"{d.value:.2f} g/cm3 for {d.material}: the alloy's published nominal density ({d.source}){rng}"
     lo_ = f"; left out: {', '.join(d.left_out)} (declared area conflict)" if d.left_out else ""
     return (f"{d.value:.2f} g/cm3 for {d.material}, back-solved from this material's printed mass and printed area "

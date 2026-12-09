@@ -158,22 +158,22 @@ note = "measured"
 [[dimension]]
 id = 11
 item = "Depth where the 12 mm cavity ends and the 45 degree flank starts"
-value = "2.90"
+value = "2.94"
 source = ["S1"]
 source_text = "S1 p.529 drawing"
 page = "p.529 drawing"
-status = "derived"
-note = "the drawn-only slot floor, back-solved from the printed area by RULING (D) (solidcraft, 2026-12-08). Re-measured at higher precision from the 2014 vector drawing (outline 20 mm = 37.9064 pt, 1.89532 pt/mm, bore centre = outline centre): the cavity wall ends 2.9395 below the face (7.0605 against the face at 10), the floor half width is 2.9391 (2.9386 and 2.9396 at its two ends), the flank rises 3.0613 over a run of 3.0602 (45 degrees within 0.001). That reading (2.94 to 0.01 mm, as the 2040 and 4040) gives 181.96 mm2 with the printed 120 degree groove, 0.49 below the lower edge of the checker's band (182.451 for the printed 183) and 0.54 below the printed value. Drawn-only slot dimensions: d0 and the floor half width (one value, as the flank closes at 45 degrees on the printed cavity 12 and depth 6: d0 = floor half width); the lip 2, the mouth 6, the cavity 12 and the depth 6 are printed, the tip round R0.3 is printed on S5 p.756, the groove is printed (row 1906). The re-measure does not close the gap, so ONE dimension is back-solved from the printed area 183: the floor half width, with d0 following. 2.90 gives 182.95 mm2 (-0.05 against 183). Drawn-only floor half width back-solved from printed area, within the drawing's uncertainty (+-0.15 mm, half the drawn line width: stroke 0.567 pt = 0.299 mm at 1.8953 pt/mm); the shift from the reading is 0.039 mm (2.939 -> 2.90). Other printed values stay in band: Ix = Iy 7444 (+0.33 %, band 1 %), mass 0.4976 at 2.72 g/cm3 (printed 0.5, half a unit 0.05). Earlier revisions used 2.93 (a rounding of the reading chosen so that the flank closes; area 182.21 with the printed groove, which FAILS the band). Not a conflict: the change needed (0.039) is under u (0.15). u = 0.15 mm, half the drawn line width: the vertex precision says what was drawn, not how accurately it was drawn (solidcraft, 2026-12-08); the 0.039 mm shift would pass even a third of it (0.05 mm)."
+status = "measured"
+note = "the slot floor half width and, with it, the depth where the cavity wall ends (one value: the 45 degree flank closes on the printed cavity 12 and depth 6, so d0 = floor half width). Not printed; measured, and the ONE series value of data/series-common.csv (row slot_floor, RULING E, solidcraft 2026-12-08), shared by all seven profiles. 2020 reading, re-measured at higher precision from the 2014 vector drawing (outline 20 mm = 37.9064 pt, 1.89532 pt/mm, bore centre = outline centre): the cavity wall ends 2.9395 below the face (7.0605 against the face at 10), the floor half width is 2.9391 (2.9386 and 2.9396 at its two ends), the flank rises 3.0613 over a run of 3.0602 (45 degrees within 0.001): 2.94 to 0.01 mm, the same as the 2040, 4040, 2060, 2080, 4060 and 4080 (rows 2006, 3007, 4003, 5003). The 2020 once back-solved this value to 2.90 from the printed area under RULING (D) (generator 0.7.0); that is removed: a shared value may not move for one profile alone (RULING E 2). Is there a joint value? No. The floor half width keeps each profile's area inside the checker's band (0.3 %, never below 0.5 mm2) only in these ranges: 2020 2.876 to 2.920, 2040 2.900 to 2.952, 2060 2.932 to 2.989, 2080 2.935 to 2.994 (the 4040, 4060 and 4080 are far off at any floor value: 3.01 or more, 2.82 or less, 2.99 or more). The 2020 needs at most 2.920, the 2060 and 2080 at least 2.932 and 2.935: they pull in opposite directions, so by RULING E 3 the error is not in the floor. At 2.94 the 2020 section is 181.96 mm2 (-1.04 against 183, 0.49 under the band's lower edge 182.451): declared a source conflict (data/conflicts.csv, row 1900). Reproduce: tools/proof prints the interval table (src/proof.py floor_interval)."
 
 [[dimension]]
 id = 12
 item = "Flank angle"
-value = "45 degrees (slot floor half width 2.90, cavity 12 wide down to depth 2.90)"
+value = "45 degrees (slot floor half width 2.94, cavity 12 wide down to depth 2.94)"
 source = ["S1"]
 source_text = "S1 p.529 drawing"
 page = "p.529 drawing"
 status = "derived"
-note = "the drawn flank is 45 degrees to 0.001 (rise 3.0613 against run 3.0602, higher-precision re-measure, row 11); with the printed cavity 12 and depth 6 the flank closes on d0 = floor half width, so the one back-solved floor half width (2.90, row 11) fixes both; closes exactly on dimensions 3, 4, 7"
+note = "the drawn flank is 45 degrees to 0.001 (rise 3.0613 against run 3.0602, higher-precision re-measure, row 11); with the printed cavity 12 and depth 6 the flank closes on d0 = floor half width, so the one series floor half width (2.94, row 11, data/series-common.csv) fixes both; closes exactly on dimensions 3, 4, 7"
 
 [[dimension]]
 id = 13
@@ -363,7 +363,7 @@ source = ["S22"]
 source_text = "S22 p.529 table \"Configurable Length Extrusions\", row 2020 (NFS5 / NFSB5 / HFS5 / HFSB5 / CAF5 / HFSY5): Mass kg/m 0.5, Sectional Area 183, lx 0.742x10^4, ly 0.742x10^4"
 page = "p.529 table \"Configurable Length Extrusions\" row 2020; repeated in the two Fixed Length tables (183, 0.742x10^4)"
 status = "published"
-note = "published; area and moments to 3 figures, mass to 1 decimal. History: model area 181.13 (-1.0 %) before the slot floor was measured, 182.8 with it, 182.47 with the 0.3 x 0.6 groove measured from the 2014 drawing (row 1906, generator 0.3.0); with the printed 120 degree groove (2019 p.2686) and the measured floor half width 2.93 it is 182.21 (-0.43 %, outside the 0.3 % band: the band's lower edge is 182.451). RULING (D): the floor half width is back-solved from the printed area (row 11): now 182.95 (-0.03 %), Ix = Iy 7444 (+0.33 %), mass 0.4976 kg/m. Checked by check.py: area within 0.3 % (never below half a unit, 0.5 mm2), moments within 1 %. The 2019 US catalogue p.2686 prints the same 183 / 0.742 x 10^4 / 0.5"
+note = "published; area and moments to 3 figures, mass to 1 decimal. History: model area 181.13 (-1.0 %) before the slot floor was measured, 182.8 with it, 182.47 with the 0.3 x 0.6 groove measured from the 2014 drawing (row 1906, generator 0.3.0); with the printed 120 degree groove (2019 p.2686) and the measured floor half width 2.93 it was 182.21; generator 0.7.0 back-solved the floor to 2.90 (RULING D, 182.95); RULING (E) removed that back-solve (row 11): at the series floor 2.94 the area is 181.96 mm2 (-1.04 against 183: outside the 0.3 % band, whose lower edge is 182.451, and 0.54 under the printed rounding 182.5 to 183.5), Ix = Iy 7419 (printed 7420 +-5: inside its rounding) and mass 0.4931 kg/m at 2.71 / 0.4949 at 2.72 g/cm3 (printed 0.5 +-0.05: passes). DECLARED SOURCE CONFLICT (data/conflicts.csv): the printed dimensions and the printed moments agree, the printed area does not; the 2020 has no drawn dimension of its own, and no joint value of the shared floor fits it with the 2060 and 2080 (row 11). Not the 4040's argument (row 3008): there the moments forbid the missing area; here 1.04 mm2 could sit near the centre, so the declaration rests on the printed dimensions plus the shared series values, on the agreeing moments, on there being no 2020-specific drawn dimension and no joint floor value. Systematic-cause test (row 1907): no single cause explains the gaps of the seven profiles. Checked by check.py: area is a CONFLICT row (fails if it comes within its band), moments within 1 %, mass as a normal row. The 2019 US catalogue p.2686 prints the same 183 / 0.742 x 10^4 / 0.5"
 
 [[dimension]]
 id = 1904
@@ -373,7 +373,7 @@ source = ["S22"]
 source_text = "S22 p.529 table"
 page = "table of row 1900"
 status = "derived"
-note = "The tables round: area to 3 figures (183 stands for 182.5 to 183.5, 0.27 %), moments to 3 figures (0.742 = 7415 to 7425), mass to 1 or 2 decimals. The area band 0.3 % is at the printed precision, never below half a unit (0.5 mm2). The 1 % moment band absorbs the 3-figure rounding and the approximate tip round R0.3 (about 0.1 %). Density: the catalogue prints none (the extrusion pages, technical pages 2-753 to 2-761, selection pages 2-513 to 2-525 and the metal table were searched), so it is set per stated material in data/materials.csv (src/profiles.py density): a printed value; else back-solved from THAT material's printed mass per metre and printed sectional area (each plus or minus half a unit of its last digit, intersected over the profiles whose table row lists a type of the material: A6N01SS-T5 2.700 to 2.732 from the 2020 and 2040, midpoint 2.72; A6063SS-T5 the same from the 2040); else, when that range is wider than 1 % either way, the alloy's published nominal value (A6063S-T5: the 2020's 0.5 kg/m allows 2.46 to 3.01, so 2.70 g/cm3 from S30). Never another alloy's value, never the value that makes a row pass. A profile with a declared area conflict (data/conflicts.csv: the 4040) is left out. The mass rows compare area x density with the printed mass: a check of our area against the printed area, not independent evidence. SolidCraft's inertia tensor of the plain bar gives the polar moment Ix + Iy (I_xx / (rho L), planar faces exact) and is checked against the sum of the printed moments up to 1000 mm; Ix and Iy separately are computed from the profile geometry in check.py (profiles.expected_moments)"
+note = "The tables round: area to 3 figures (183 stands for 182.5 to 183.5, 0.27 %), moments to 3 figures (0.742 = 7415 to 7425), mass to 1 or 2 decimals. The area band 0.3 % is at the printed precision, never below half a unit (0.5 mm2). The 1 % moment band absorbs the 3-figure rounding and the approximate tip round R0.3 (about 0.1 %). Density: the catalogue prints none (the extrusion pages, technical pages 2-753 to 2-761, selection pages 2-513 to 2-525 and the metal table were searched), so it is set per stated material in data/materials.csv (src/profiles.py density): a printed value; else back-solved from THAT material's printed mass per metre and printed sectional area (each plus or minus half a unit of its last digit, intersected over the profiles whose table row lists a type of the material: A6N01SS-T5 2.700 to 2.732 from the 2040 alone, midpoint 2.72 (the 2020 is left out, its area is a declared conflict; its range was the same); A6063SS-T5 the same from the 2040); else, when that range is wider than 1 % either way, the alloy's published nominal value (A6063S-T5: the 2020's 0.5 kg/m allows 2.46 to 3.01, so 2.70 g/cm3 from S30). Never another alloy's value, never the value that makes a row pass. A profile with a declared area conflict (data/conflicts.csv: the 2020, 4040, 4060 and 4080) is left out of every density back-solve. The mass rows compare area x density with the printed mass: a check of our area against the printed area, not independent evidence. SolidCraft's inertia tensor of the plain bar gives the polar moment Ix + Iy (I_xx / (rho L), planar faces exact) and is checked against the sum of the printed moments up to 1000 mm; Ix and Iy separately are computed from the profile geometry in check.py (profiles.expected_moments)"
 
 [[dimension]]
 id = 1905
@@ -394,7 +394,27 @@ source = ["S32", "S1"]
 source_text = "S32 p.2686 Slot Bottom Details (HFS, CAF Series; Common to All Series), Enlarged View of A: 0.3, 120 degrees. S1 p.529 drawing HFS5-2020: the groove is drawn, not dimensioned"
 page = "2019 (US) p.2686 Slot Bottom Details; 2014 p.529 drawing"
 status = "published"
-note = "printed on the 2019 US catalogue p.2686 (\"Common to All Series\"); the width follows from the two printed numbers. Before generator 0.6.0 (generator 0.3.0 to 0.5.0) it was the 2014 drawing's reading: measured from the vector drawing at its own scale (outline 20 mm = 37.906 pt, 1.8953 pt/mm), the floor line stops 0.300 mm either side of the slot centre and two 45 degree lines meet 0.300 mm below it (0.300 / 0.600, a 90 degree V); that drawing is small (stroke 0.299 mm) and the two widths differ by 0.22 mm, so it cannot tell them apart. A printed number beats a measured one (as for the 2060 and 2080, row 4005). Effect: area -0.066 mm2 per slot against the 0.6 wide groove (-0.26 mm2 over the 4 slots), so 182.47 -> 182.21 with the other values unchanged, then 182.95 after the back-solve of row 11 (RULING D). The groove takes 0.156 mm2 out of the section per slot"
+note = "printed on the 2019 US catalogue p.2686 (\"Common to All Series\"); the width follows from the two printed numbers. Before generator 0.6.0 (generator 0.3.0 to 0.5.0) it was the 2014 drawing's reading: measured from the vector drawing at its own scale (outline 20 mm = 37.906 pt, 1.8953 pt/mm), the floor line stops 0.300 mm either side of the slot centre and two 45 degree lines meet 0.300 mm below it (0.300 / 0.600, a 90 degree V); that drawing is small (stroke 0.299 mm) and the two widths differ by 0.22 mm, so it cannot tell them apart. A printed number beats a measured one (as for the 2060 and 2080, row 4005). Effect: area -0.066 mm2 per slot against the 0.6 wide groove (-0.26 mm2 over the 4 slots), so 182.47 -> 182.21 with the other values unchanged (then 182.95 with the RULING D back-solve of generator 0.7.0, which RULING E removed: 181.96 at the series floor 2.94, row 11). The groove takes 0.156 mm2 out of the section per slot"
+
+[[dimension]]
+id = 1907
+item = "Series-common dimensions (RULING E): defined once, read by every profile"
+value = "data/series-common.csv: one row per shared value (source, page, status, the sources.toml rows that cite it), the profile fields it fills and the profiles it applies to"
+source = ["S1", "S31", "S32", "S2", "S3", "S5"]
+source_text = "the pages cited per row of data/series-common.csv"
+page = "see data/series-common.csv (the 2014 pages p.529 / p.530, the 2019 pages p.2686 / p.2688, S2 p.757, S3 p.759, S5 p.756)"
+status = "derived"
+note = "RULING (E), solidcraft for the owner, 2026-12-08, on top of ruling (D): (1) a dimension the catalogue marks common to all series (p.2686 Slot Bottom Details; the slot, the core, the bore, the groove) or draws identically across the profiles of a series lives in ONE table, data/series-common.csv, with its source and page, and every profile reads it; a profile row in data/profiles.csv that carries its own value for a shared column is refused by the loader (src/common.py). (2) A back-solve may never move a shared value for one profile alone: fit it jointly for all profiles sharing it within u, or back-solve a drawn dimension that is the profile's own, or declare a CONFLICT for the profile. (3) Two profiles needing a shared value to move in opposite directions is evidence the error is not in that value. (4) check.py fails if two profiles of a series carry different values for a shared dimension. Audit at 0.8.0: shared and already consistent (corner round, slot, core, pitch, bores, groove, tip round, tapping, wrench holes, the central cavity of the bore-pair profiles, the arm half width 2 and R0.3 of the 4040 and 4060, the core round R2 of the 4060 and 4080, the bore opening of the 4040 and 4080); inconsistent and fixed to one value: the slot floor half width (2020 2.90 against 2.94 elsewhere: 2.94, row 11) and the web between a slot flank and the cavity flank (4040 1.5, 4060 1.576, 4080 1.453: 1.5, rows 5005, 5006), the web between two cavities (4060 printed 1.5, 4080 drawn 1.500: 1.5, shared by the reviewer's ruling)."
+
+[[dimension]]
+id = 1908
+item = "Systematic-cause test of the area gaps (2020, 4060, 4080 conflicts)"
+value = "ours minus printed area, mm2, for 2020 2040 4040 2060 2080 4060 4080: at the shared values -1.04 -0.52 +4.80 +0.99 +1.50 -5.13 +3.79"
+source = ["S1", "S31", "S32"]
+source_text = "the product tables of p.529 / p.530 and p.2688 against the section of the printed dimensions"
+page = "p.529, p.530, p.2686, p.2688"
+status = "derived"
+note = "Candidate systematic causes, each applied to all seven profiles (ours minus printed area in mm2, in the order 2020 2040 4040 2060 2080 4060 4080): the old 90 degree groove (0.3 x 0.6) -0.77 -0.13 +5.33 +1.52 +2.16 -4.48 +4.58; no groove -0.41 +0.41 +6.05 +2.24 +3.06 -3.58 +5.66; no lip-tip rounds -0.88 -0.29 +5.11 +1.30 +1.89 -4.75 +4.25; sharp outer corners -0.18 +0.34 +5.66 +1.85 +2.36 -4.28 +4.65; bores counted solid +12.8 to +59.2 (the 4040's bores belong to its cavity loop); slot depth 6.2 -6.1 to -16.4. The gaps have both signs and every candidate moves all seven the same way, so no single cause explains them: the 2020, 4060 and 4080 gaps are not one shared drawing error. Recomputed by src/proof.py (systematic_causes) with src/profiles.py expected_area."
 
 [[dimension]]
 id = 2001
@@ -454,7 +474,7 @@ source = ["S1"]
 source_text = "S1 p.530 drawing HFS5-2040: the six slots"
 page = "p.530 drawing HFS5-2040"
 status = "measured"
-note = "measured to 0.01 mm from the vertex coordinates of this drawing (cavity wall ends 2.939 below the face, floor half width 2.939, flank 45 degrees: cavity half width 6 less floor half width 2.939 is 3.061, the depth 6 less 2.939). The 2020 drawing gave 2.93 (row 11): the two readings agree within the 0.05 mm measuring accuracy, each profile keeps the value read from its own drawing"
+note = "measured to 0.01 mm from the vertex coordinates of this drawing (cavity wall ends 2.939 below the face, floor half width 2.939, flank 45 degrees: cavity half width 6 less floor half width 2.939 is 3.061, the depth 6 less 2.939). The 2020 drawing reads 2.939 as well (row 11): one value for all seven profiles, data/series-common.csv (RULING E)"
 
 [[dimension]]
 id = 2007
@@ -584,7 +604,7 @@ source = ["S1", "S32"]
 source_text = "S1 p.530 drawing HFS5-4040: the eight slots. S32 p.2686 Slot Bottom Details (Common to All Series): 0.3, 120 degrees"
 page = "p.530 drawing HFS5-4040"
 status = "measured"
-note = "d0 and the floor half width: measured to 0.01 mm from the vertex coordinates of the 2014 drawing (the cavity wall ends 2.94 below the face, the floor half width is 2.939: 7.061 to 12.939 about a slot centre at 10). The groove: printed on the 2019 US catalogue p.2686 (0.3, 120 degrees, common to all series; row 1906); the 2014 drawing's reading, kept here, is 0.3 x 0.6 (the floor line stops 0.30 either side of the slot centre, two 45 degree lines meet 0.30 below it, 90 degrees). Effect of the printed groove: area 477.33 -> 476.80 (-0.066 mm2 per slot). Unlike the 2040 drawing this one draws the lip tips rounded (R0.3 arcs at the slot mouth), as the 2020 does. d0, the floor half width and the lip tips are not printed: the part text says so"
+note = "d0 and the floor half width: measured to 0.01 mm from the vertex coordinates of the 2014 drawing (the cavity wall ends 2.94 below the face, the floor half width is 2.939: 7.061 to 12.939 about a slot centre at 10). The groove: printed on the 2019 US catalogue p.2686 (0.3, 120 degrees, common to all series; row 1906); the 2014 drawing's reading, kept here, is 0.3 x 0.6 (the floor line stops 0.30 either side of the slot centre, two 45 degree lines meet 0.30 below it, 90 degrees). Effect of the printed groove: area 477.33 -> 476.80 (-0.066 mm2 per slot). Unlike the 2040 drawing this one draws the lip tips rounded (R0.3 arcs at the slot mouth), as the 2020 does. d0 and the floor half width are the series value 2.94 of data/series-common.csv (RULING E); d0, the floor half width and the lip tips are not printed: the part text says so"
 
 [[dimension]]
 id = 3008
@@ -664,7 +684,7 @@ source = ["S31"]
 source_text = "S31 p.2688 drawing HFS5-2060: the top slot"
 page = "p.2688 drawing HFS5-2060"
 status = "measured"
-note = "measured from the vertex coordinates of the 2060 drawing at its own scale (outline 20 mm = 26.81 pt, 1.3407 pt/mm): the cavity wall ends 2.94 below the face (27.06 against the face at 30), the floor half width is 2.94 (the 45 degree flank runs from 2.940 at the floor to 6.000), the same as on the 2040 and 4040 (rows 2006, 3007). Not printed: the part text says so"
+note = "measured from the vertex coordinates of the 2060 drawing at its own scale (outline 20 mm = 26.81 pt, 1.3407 pt/mm): the cavity wall ends 2.94 below the face (27.06 against the face at 30), the floor half width is 2.94 (the 45 degree flank runs from 2.940 at the floor to 6.000), the same as on the 2040 and 4040 (rows 2006, 3007): the series value of data/series-common.csv (RULING E). Not printed: the part text says so"
 
 [[dimension]]
 id = 4004
@@ -784,7 +804,7 @@ source = ["S31"]
 source_text = "S31 p.2688 drawings HFS5-4060 and HFS5-4080: the slots"
 page = "p.2688 drawings HFS5-4060 and HFS5-4080"
 status = "measured"
-note = "measured from the vertex coordinates of the two drawings (outline 40 mm at about 1.36 pt/mm): the same 2.94 as the 2060 and 2080 (row 4003) and the 2014 profiles. Not printed: the part text says so"
+note = "measured from the vertex coordinates of the two drawings (outline 40 mm at about 1.36 pt/mm): the same 2.94 as the 2060 and 2080 (row 4003) and the 2014 profiles: the series value of data/series-common.csv (RULING E). Not printed: the part text says so"
 
 [[dimension]]
 id = 5004
@@ -794,37 +814,37 @@ source = ["S31"]
 source_text = "S31 p.2688 drawings HFS5-4060 (two cavities) and HFS5-4080 (an outer cavity at each end and a central cavity holding the four middle bores), vector outlines"
 page = "p.2688 drawings HFS5-4060 and HFS5-4080"
 status = "measured"
-note = "measured from the vertex coordinates of the drawings at their own scale (1.357 pt/mm), re-measured at 0.01 mm. Drawn but not dimensioned, except the printed 8 x 8 core, the 1.5 web and the lip 2 of the 4060 and the leg 3.5 of the 4080 (row 5001), which place the cavity walls, roofs and webs. Matching the drawing again is not independent evidence: the independent evidence is the printed area and moments (rows 5008, 5009). Not printed: the part text and the generator's not_guaranteed say so"
+note = "measured from the vertex coordinates of the drawings at their own scale (1.357 pt/mm), re-measured at 0.01 mm. Drawn but not dimensioned, except the printed 8 x 8 core, the 1.5 web and the lip 2 of the 4060 and the leg 3.5 of the 4080 (row 5001), which place the cavity walls, roofs and webs. Matching the drawing again is not independent evidence: the independent evidence is the printed area and moments (rows 5008, 5009). Not printed: the part text and the generator's not_guaranteed say so. RULING (E): the arm half width 2 and R0.3 (shared with the 4040), the R2 core round (4060 and 4080), the web between the cavities 1.5 (4060 printed, 4080 drawn) and the bore opening of 30 degrees with R0.5 (4040 and 4080) are series values of data/series-common.csv, one value each; only the 4060's 0.69 chamfer and the 4080's R1 cavity round (and its leg 3.5, printed) are the profile's own"
 
 [[dimension]]
 id = 5005
-item = "HFS5-4060: the web between a slot flank and the cavity flank, back-solved from the printed area"
-value = "drawn 1.500; model 1.576 (+0.076), back-solved within the drawing's uncertainty +-0.209"
+item = "HFS5-4060: the web between a slot flank and the cavity flank: the shared 1.5, not back-solved"
+value = "1.5 (the series value: printed on the 4040, drawn 1.500 here); the area stays 5.13 mm2 under the printed 665, declared a conflict"
 source = ["S31"]
 source_text = "S31 p.2688 drawing HFS5-4060: the 45 degree flank beside each slot and the cavity flank behind it; table row HFS5 4060: sectional area 665"
 page = "p.2688 drawing HFS5-4060 and table row 4060"
 status = "derived"
-note = "Method (ruling for a printed value the drawn dimensions cannot reach): (1) re-measure the drawn-only dimensions at higher precision; (2) back-solve ONE drawn-only dimension from the printed value, only within its measurement uncertainty u, and check the other printed values stay in band; (3) only beyond u is a row a declared conflict. Here: the line is 0.567 pt = 0.418 mm wide, so u = 0.209 mm. The drawing's outline gives a web of 1.500 and, with every other measured feature, an area of 659.9 mm2 (the drawing's own filled outline, measured separately, gives 660.3 to 660.6), -0.77 % of the printed 665 (outside the 0.3 % band). Back-solving the web alone to the printed 665 needs 1.576, +0.076 mm, inside u. Every other drawn-only feature alone needs more than u or is impossible (row 5007). The moments then are 126253 against 126300 (-0.04 %) and 271526 against 270000 (+0.57 %, inside the 1 % band; 1026 beyond the printed rounding of +-500). The same dimension is drawn 1.500 on both profiles but back-solves to +0.076 here and -0.047 on the 4080 (row 5006): the model follows each page figure within the drawing's uncertainty. No conflict declared"
+note = "RULING (E): the web is one value for the 4040 (printed 1.5, S1 p.530), 4060 and 4080 (drawn 1.500): data/series-common.csv row web. Generator 0.7.0 back-solved it per profile from the printed area (RULING D): 1.576 here (+0.076, inside u = 0.209 mm, half the 0.418 mm line width) and 1.453 on the 4080 (-0.047): the same drawn web, two different answers, in opposite directions. That is refused: at the shared 1.5 this profile is -0.77 % in area (659.87 against 665) and the 4080 +0.38 % (997.79 against 994): two profiles pulling a shared value opposite ways is evidence the error is not in that value (RULING E 3). No 4060-specific drawn dimension reaches the printed area within u (row 5007); the declared conflict (data/conflicts.csv, area and smaller moment) rests on that sweep."
 
 [[dimension]]
 id = 5006
-item = "HFS5-4080: the web between a slot flank and the cavity flank, back-solved from the printed area"
-value = "drawn 1.500; model 1.453 (-0.047), back-solved within the drawing's uncertainty +-0.209"
+item = "HFS5-4080: the web between a slot flank and the cavity flank: the shared 1.5, not back-solved"
+value = "1.5 (the series value: printed on the 4040, drawn 1.500 here); the area stays 3.79 mm2 over the printed 994, declared a conflict"
 source = ["S31"]
 source_text = "S31 p.2688 drawing HFS5-4080: the 45 degree flank beside each slot and the cavity flank behind it; table row HFS5 4080: sectional area 994"
 page = "p.2688 drawing HFS5-4080 and table row 4080"
 status = "derived"
-note = "Method as row 5005, u = 0.209 mm. The drawing's outline gives a web of 1.500 and an area of 997.8 mm2 (the drawing's filled outline gives 998.6), +0.38 % of the printed 994 (outside the 0.3 % band). Back-solving the web alone to 994 needs 1.453, -0.047 mm, inside u. The web between the central and an outer cavity (drawn 1.5) would also fit inside u (-0.066), but gives worse moments (634086 / 183475 against 633000 / 182900); the other drawn-only features need more than u or are impossible (row 5007). Moments then: 633122 against 633000 (+0.02 %) and 183119 against 182900 (+0.12 %, 169 beyond the printed rounding of +-50, inside the 1 % band). No conflict declared"
+note = "RULING (E), as row 5005: the shared 1.5 (data/series-common.csv row web); the earlier back-solve to 1.453 (-0.047, inside u) is removed, because the 4060 would need +0.076 for the same web. The web between the central and an outer cavity (mweb, printed 1.5 on the 4060) is shared too, so the 4080 may not back-solve it either (it would need -0.066 here and +0.198 on the 4060: opposite directions). At the shared values the area is 997.79 (+0.38 %, outside the 0.3 % band); the moments 634991 and 183737 lie beyond their printed rounding (+-500 and +-50). Declared a conflict: area, mass (the printed 2.69 agrees with the printed area, 2.706 g/cm3) and both moments (data/conflicts.csv)."
 
 [[dimension]]
 id = 5007
-item = "HFS5-4060 and HFS5-4080: sweep of each drawn-only feature against the printed area"
-value = "alone, to reach the printed area: 4060: arm half width 2 to 1.597, core round R2 to R0.5, chamfer 0.69 to 2.55, arm round impossible; 4080: core round R2 to R3.1, cavity round R1 to a negative radius, opening 30 to 35.2 degrees, notch round impossible"
+item = "HFS5-4040, HFS5-4060 and HFS5-4080: sweep of each drawn-only cavity dimension against the printed area"
+value = "alone, to reach the printed area (in brackets: the nearer edge of the 0.3 % band), u = 0.209 mm; 4060: chamfer +1.055 (+0.740), arm half width -0.541 (-0.285), core round unreachable (-1.415), arm round unreachable; 4080: core round +0.901 (+0.223), opening +4.31 degrees (+1.07), opening round +1.034 (+0.306), cavity round unreachable (-0.332); 4040: arm half width +0.464 (+0.344), opening +5.75 degrees (+4.03), opening round +0.842 (+0.660)"
 source = ["S31"]
 source_text = "S31 p.2688 drawings HFS5-4060 and HFS5-4080 and the printed sectional areas 665 and 994"
 page = "p.2688 drawings and table rows 4060, 4080"
 status = "derived"
-note = "each drawn-only dimension moved alone from its measured value until the exact area (Green's theorem over the loops of lines and arcs) equals the printed one, with the web between a slot flank and the cavity flank at its drawn 1.5: 4060 area at the drawn values 659.87; arm half width needs -0.403 (beyond u 0.209), R2 core round needs -1.495, chamfer +1.860, arm round impossible, slot floor half width (the same slot on every profile of this generator, measured to 0.01 on each drawing, rows 4003 and 5003): -0.19 on the 4060 would also be inside u, +0.22 on the 4080 is just beyond it; it is not used, because the slot is common to all the profiles and a per-profile slot would contradict those measurements (and move the 2060 and 2080); 4080 area at the drawn values 997.79: core round +1.104, cavity round -1.297 (impossible), opening +5.2 degrees, notch round impossible, web between the cavities -0.066 (inside u, worse moments, row 5006). The web between a slot flank and the cavity flank is the one that fits inside u on both and keeps the moments best, which is why it carries the back-solve"
+note = "each drawn-only dimension moved alone from its value until the exact area (Green's theorem over the loops of lines and arcs) equals the printed one, with every other value as built (the series values, the web 1.5). RULING (E): the dimensions are shared, so the sweep also says whether the profiles that share one pull the same way. Arm half width: 4040 +0.464, 4060 -0.541 (opposite). Core round: 4060 unreachable, -1.415 to the band edge, 4080 +0.901 (opposite). Web between the cavities: 4060 +0.198, 4080 -0.066 (opposite). Web at the slot flank: 4040 -0.106, 4060 +0.076, 4080 -0.047 (the 4060 against the others). Opening: 4040 +5.75, 4080 +4.31 degrees, the same way but beyond u (0.209 mm is 1.3 degrees at the 8.9 mm length of an opening's side), so no joint value within u; opening round: +0.842 and +1.034, beyond u. Arm round: unreachable. Own to one profile: the 4060 chamfer +1.055 (+0.740), the 4080 cavity round unreachable (-0.332): beyond u. u = 0.209 mm is the 0.567 pt line width (0.418 mm) on the 2019 drawings halved. So no profile-specific drawn dimension reaches the printed area within u, the shared ones may not move for one profile alone (RULING E 2) and pull opposite ways (E 3): the 4060 and 4080 areas are declared conflicts. These numbers are recomputed by src/proof.py (shared_sweeps) in the proof notes. Earlier (generator 0.7.0) this row swept with the web at the drawn 1.5 and reported different shifts (e.g. 4060 arm half width -0.403); the sweep here is the current model's."
 
 [[dimension]]
 id = 5008
@@ -834,7 +854,7 @@ source = ["S31"]
 source_text = "S31 p.2688 table Configurable Length Extrusions, row HFS5 4060: Mass kg/m 1.8, Sectional Area 665, lx 12.63 x 10^4, ly 27.0 x 10^4"
 page = "p.2688 table row 4060; repeated in the Fixed Length table"
 status = "published"
-note = "published; area and moments to 3 figures (the area 665 stands for 664.5 to 665.5). Ours: area 665.00 (back-solved, row 5005), smaller moment 126253 (-0.04 %, inside the printed rounding 126250 to 126350) and larger 271526 (+0.57 %, 1026 beyond the printed rounding 269500 to 270500, inside the 1 % band). Not a declared conflict: every row is inside its band. The printed lx and ly are compared as the smaller and the larger. Tolerances as row 5010"
+note = "published; area and moments to 3 figures (the area 665 stands for 664.5 to 665.5). Ours at the shared values (RULING E): area 659.87 (-5.13, -0.77 %: outside the 0.3 % band, 4.63 under the printed rounding), smaller moment 125460 (-0.67 %, 790 beyond the printed rounding 126250 to 126350, inside the 1 % band) and larger 270056 (+0.02 %, inside the printed rounding 269500 to 270500). DECLARED SOURCE CONFLICT (data/conflicts.csv): the area and the smaller moment; the larger moment is not declared. The printed lx and ly are compared as the smaller and the larger. Tolerances as row 5010"
 
 [[dimension]]
 id = 5009
@@ -844,7 +864,7 @@ source = ["S31"]
 source_text = "S31 p.2688 table Configurable Length Extrusions, row HFS5 4080: Mass kg/m 2.69, Sectional Area 994, lx 18.29 x 10^4, ly 63.3 x 10^4"
 page = "p.2688 table row 4080; repeated in the Fixed Length table"
 status = "published"
-note = "published; area and moments to 3 figures. Ours: area 994.00 (back-solved, row 5006), smaller moment 183119 (+0.12 %, 169 beyond the printed rounding 182850 to 182950, inside the 1 % band) and larger 633122 (+0.02 %, inside 632500 to 633500). Not a declared conflict: every row is inside its band. Tolerances as row 5010"
+note = "published; area and moments to 3 figures. Ours at the shared values (RULING E): area 997.79 (+3.79, +0.38 %: outside the 0.3 % band), smaller moment 183737 (+0.46 %, 787 beyond the printed rounding 182850 to 182950) and larger 634991 (+0.31 %, 1491 beyond 632500 to 633500), mass 2.704 kg/m at 2.71 g/cm3 against the printed 2.69 (+-0.005; the printed mass agrees with the printed area, 2.706). DECLARED SOURCE CONFLICT (data/conflicts.csv): area, mass and both moments. Tolerances as row 5010"
 
 [[dimension]]
 id = 5010
@@ -854,7 +874,7 @@ source = ["S31"]
 source_text = "S31 p.2688 type table: material A6N01SS-T5 or 6005A-T5 Aluminum Alloy"
 page = "p.2688 type table and product tables"
 status = "derived"
-note = "as row 4008, with the four profiles of this material now in the back-solve (data/materials.csv): 2060 (1.26 / 464), 2080 (1.64 / 605), 4060 (1.8 / 665) and 4080 (2.69 / 994), each plus or minus half a unit of its last digit, intersected: 2.704 to 2.711 g/cm3, midpoint 2.71. Never the value that makes a row pass. The mass rows compare area x density with the printed mass: a check of our area against the printed area, not independent evidence"
+note = "as row 4008, with the profiles of this material that have no declared area conflict in the back-solve (data/materials.csv): 2060 (1.26 / 464), 2080 (1.64 / 605) and 2550 (1.36 / 503), each plus or minus half a unit of its last digit, intersected: 2.704 to 2.714 g/cm3, midpoint 2.71 (without the 2550 the range is 2.704 to 2.719; the 2525 is left out, a declared area conflict) (the 4060 and 4080 are left out, RULING E; with them the range was 2.704 to 2.711, the same midpoint). The 4060's mass row (1.8, one decimal, band +-0.05) passes at 2.71: 1.788. Never the value that makes a row pass. The mass rows compare area x density with the printed mass: a check of our area against the printed area, not independent evidence"
 
 [[dimension]]
 id = 5011
@@ -904,7 +924,7 @@ source = ["S31"]
 source_text = "S31 p.2688 drawings HFS5-2525 / HFSB5-2525 and HFS5-2550 / HFSB5-2550: the hollow at each outer corner (not dimensioned)"
 page = "p.2688 (the section drawings)"
 status = "measured"
-note = "measured from the vertex coordinates of the public vector page (pdfvec path walk, form XObjects included), at 0.001 mm, in the frame of the 25 x 25 square (the 2550 hollows sit in the end squares). Eight hollows measured: skin edges at 11.200 (sd 0.001), wing line 17.487 to 17.490, arm half width 0.993 to 1.004, lobe-tip rounds R0.5, outer round R1.5 (centre 9.7, 9.7), the semicircle end R1.000 with its centre 8.107 to 8.333 (scatter of the drawing: the cap tips lie 7.40 to 7.63): the mean 8.226 of both drawings is used. The drawn lines overshoot the arc starts by 0.1 to 0.19 mm (inside the 0.45 mm line), so the model closes the loops exactly. Drawn pocket areas 13.69 to 14.11, model 13.92. Not printed: the part text and not_guaranteed say so; matching the drawing again is not independent evidence"
+note = "measured from the vertex coordinates of the public vector page (pdfvec path walk, form XObjects included), at 0.001 mm, in the frame of the 25 x 25 square (the 2550 hollows sit in the end squares). Eight hollows measured: skin edges at 11.200 (sd 0.001), wing line 17.487 to 17.490, arm half width 0.993 to 1.004, lobe-tip rounds R0.5, outer round R1.5 (centre 9.7, 9.7), the semicircle end R1.000 with its centre 8.107 to 8.333 (scatter of the drawing: the cap tips lie 7.40 to 7.63): the mean 8.226 of both drawings is used. The drawn lines overshoot the arc starts by 0.1 to 0.19 mm (inside the 0.45 mm line), so the model closes the loops exactly. Drawn pocket areas 13.69 to 14.11, model 13.92. Not printed: the part text and not_guaranteed say so; matching the drawing again is not independent evidence Defined once, with the lobes of row 6004, in data/series-common.csv for the 2525 and 2550 (RULING E)."
 
 [[dimension]]
 id = 6004
@@ -914,7 +934,7 @@ source = ["S31"]
 source_text = "S31 p.2688 drawings HFS5-2525 / HFSB5-2525 and HFS5-2550 / HFSB5-2550: the bore with its four small holes (O6.8 printed)"
 page = "p.2688 (the section drawings)"
 status = "measured"
-note = "measured as for row 6003: the bore is one closed loop with the four lobes (areas 62.26 on the 2525 drawing and 61.79 on the 2550 drawing, model 62.10), lobe radii 1.291 to 1.305, centre distances 5.175 to 5.195, neck half widths 0.873 to 0.876; one value for both profiles (the two drawings show them alike). The drawn bore centre lies 0.16 mm off the outline centre (noise): the model is centred. The pink ring (stroke 1.98 pt) is the tapping marker, not geometry. Not printed"
+note = "measured as for row 6003: the bore is one closed loop with the four lobes (areas 62.26 on the 2525 drawing and 61.79 on the 2550 drawing, model 62.10), lobe radii 1.291 to 1.305, centre distances 5.175 to 5.195, neck half widths 0.873 to 0.876; one value for both profiles (the two drawings show them alike). The drawn bore centre lies 0.16 mm off the outline centre (noise): the model is centred. The pink ring (stroke 1.98 pt) is the tapping marker, not geometry. Not printed Defined once in data/series-common.csv for the 2525 and 2550 (RULING E)."
 
 [[dimension]]
 id = 6005
@@ -924,7 +944,7 @@ source = ["S31"]
 source_text = "S31 p.2688 drawings HFS5-2525 / HFSB5-2525 and HFS5-2550 / HFSB5-2550 and the table row HFS5 2525: Sectional Area 320, lx 1.71 x 10^4, ly 1.71 x 10^4"
 page = "p.2688 table row 2525"
 status = "published"
-note = "Method (solidcraft ruling D): (1) re-measure the drawn-only dimensions at higher precision: done at 0.001 mm (rows 6002 to 6004); the area stays 302.86. (2) Back-solve ONE drawn-only dimension within its uncertainty u: u = 0.225 mm (half the line, 0.566 pt = 0.450 mm at 1.2566 pt/mm). Moved alone to reach the printed 320 (exact area, Green over lines and arcs): corner-hollow skin +0.484, hollow arm end +1.511, hollow wing line +1.583, lobe centre distance -2.447, slot floor half width -0.635 (the shared 2.94: not moved for one profile, ruling E); the arm half width, the hollow rounds, the lobe radius and neck width and the lip tip round cannot reach it (the area peaks at 316 or less). Every needed change exceeds u (the nearest is +0.484, 2.2 u). (3) So it is a declared conflict, not a back-solve. The argument anyone can redo: reaching 319.5 takes 16.64 mm2 more material, no material lies nearer the centre than the bore wall at 3.40 mm, so Ix + Iy rises by at least 16.64 x 3.40^2 = 192 mm4 while ours (34358) is already 58 above the highest sum the printed 1.71 x 10^4 each allow (34300). The printed mass 0.81 corresponds to about 299 mm2 (297.0 to 301.4 at 2.704 to 2.711 g/cm3), not to 320 (0.867 kg/m): ours is 0.8208 kg/m (0.0058 above the printed rounding 0.815), so the mass row is declared with the area; the moments are 17179 against 17100 (29 above the printed rounding 17050 to 17150, inside the 1 % band), declared with it (moments rule). The 2525 is left out of the density back-solve. Nothing was changed to make a row pass"
+note = "Method (solidcraft ruling D): (1) re-measure the drawn-only dimensions at higher precision: done at 0.001 mm (rows 6002 to 6004); the area stays 302.86. (2) Back-solve ONE drawn-only dimension within its uncertainty u: u = 0.225 mm (half the line, 0.566 pt = 0.450 mm at 1.2566 pt/mm). Moved alone to reach the printed 320 (exact area, Green over lines and arcs): corner-hollow skin +0.484, hollow arm end +1.511, hollow wing line +1.583, lobe centre distance -2.447, slot floor half width -0.635 (the shared 2.94: not moved for one profile, ruling E); the arm half width, the hollow rounds, the lobe radius and neck width and the lip tip round cannot reach it (the area peaks at 316 or less). Every needed change exceeds u (the nearest is +0.484, 2.2 u). (3) So it is a declared conflict, not a back-solve. The argument anyone can redo: reaching 319.5 takes 16.64 mm2 more material, no material lies nearer the centre than the bore wall at 3.40 mm, so Ix + Iy rises by at least 16.64 x 3.40^2 = 192 mm4 while ours (34358) is already 58 above the highest sum the printed 1.71 x 10^4 each allow (34300). The printed mass 0.81 corresponds to about 299 mm2 (296.6 to 301.4 at 2.704 to 2.714 g/cm3), not to 320 (0.867 kg/m): ours is 0.8208 kg/m (0.0058 above the printed rounding 0.815), so the mass row is declared with the area; the moments are 17179 against 17100 (29 above the printed rounding 17050 to 17150, inside the 1 % band), declared with it (moments rule). The 2525 is left out of the density back-solve. Nothing was changed to make a row pass"
 
 [[dimension]]
 id = 6006

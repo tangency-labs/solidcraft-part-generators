@@ -3,21 +3,21 @@
 from __future__ import annotations
 from runtime.table import read_csv
 from . import ext
-from .profiles import DATA, CONFLICTS, EDITION, GROOVE_SRC
+from .profiles import DATA, CONFLICTS, EDITION, GROOVE_SRC, ROWS
+from .common import SECTION_COLS, LOBED_COLS
 
 def tables(design: str) -> dict:
-    prof = read_csv(DATA / "profiles.csv")
+    prof = ROWS                      # profiles.csv merged with series-common.csv: every shared value, once, in each profile's row (RULING E)
     # SolidCraft caps a design table at 64 columns: the geometry only the 2525 and 2550 have goes in a table of its own (lobed.csv)
-    LOBED = ["void_fh", "lobe_r", "lobe_d", "lobe_w", "pk_skin", "pk_ro", "pk_rl", "pk_wing", "pk_hw", "pk_cap"]
-    cols = [c for c in prof[0] if c not in ("key", "cite", "note") + tuple(LOBED)]
+    cols = [c for c in SECTION_COLS if c != "key"]
     # source_conflict: 1 when data/conflicts.csv declares the profile's printed area in conflict (the part text says so); 2 when its moments are declared too
     # groove_page: how the part text names the page that prints the groove when it is not the profile's own ("" = its own page)
     sections = [["key"] + cols + ["source_conflict", "groove_page", "source", "page", "status"]] + [
         [r["key"]] + [r[c] for c in cols] + [("2" if (r["key"], "moments") in CONFLICTS else "1") if (r["key"], "area") in CONFLICTS else "", GROOVE_SRC[r["cite"].split(" ", 1)[0]][1],
                                              r["cite"].split(" ", 1)[0], EDITION.get(r["cite"].split(" ", 1)[0], "") + r["cite"].split(" ", 1)[1], "verified"] for r in prof]
     src = lambda r: r["cite"].split(" ", 1)[0]
-    lobed = [["key"] + LOBED + ["source", "page", "status"]] + [
-        [r["key"]] + [r[c] for c in LOBED] + [src(r), EDITION.get(src(r), "") + r["cite"].split(" ", 1)[1], "verified"] for r in prof if r["pk_skin"]]
+    lobed = [["key"] + LOBED_COLS + ["source", "page", "status"]] + [
+        [r["key"]] + [r[c] for c in LOBED_COLS] + [src(r), EDITION.get(src(r), "") + r["cite"].split(" ", 1)[1], "verified"] for r in prof if r["pk_skin"]]
     types = [["key", "type", "series", "material", "surface", "source", "page", "status"]]
     for r in read_csv(DATA / "types.csv"):
         keys = [f'{r["type"]}:{p}' for p in r["profiles"].split("|")] if r["profiles"] else [r["type"]]

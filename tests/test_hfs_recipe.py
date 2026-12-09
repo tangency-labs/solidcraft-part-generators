@@ -58,7 +58,7 @@ class Sketches(unittest.TestCase):
         cls.rows = [c["params"]["name"] for c in cls.cmds if c["command"] == "config.row"]
 
     def test_rows_match_data(self):
-        for r in csv.DictReader(open(GEN / "data/profiles.csv", newline="")):
+        for r in self.pr.ROWS:      # profiles.csv merged with series-common.csv
             if r["key"] not in self.rows:
                 continue
             v = next(c["params"]["values"] for c in self.cmds if c["command"] == "config.row" and c["params"]["name"] == r["key"])

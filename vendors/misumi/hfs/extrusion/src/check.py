@@ -111,7 +111,7 @@ def hollow_probes(sp, x, sp_, u, src, B):
         xw = p / 2 + s.floor_half; ln = p / 2 - hl.arm_hw
         m = ((xw + ln - cm) / 2, (xw + cm + ln) / 2)             # the middle of that flank
     else:
-        out.append(("web between the central and an outer cavity", hl.mweb, f"{src} drawing, {tag}",
+        out.append(("web between the central and an outer cavity", hl.mweb, f"{src} drawing 1.500; the 4060's printed 1.5 (data/series-common.csv)",
                     _dist(B, _w(x, (0.0, p / 2 + sp.core / 2)), _w(x, (0.0, p / 2 + sp.core / 2 + hl.mweb)))))
         out.append(("leg (outer face to cavity roof)", hl.leg, f"{src} '{hl.leg:g}'", _dist(B, _w(x, (0.0, H)), _w(x, (0.0, H - hl.leg)))))
         s0 = p / 2 + sp.core / 2 + hl.mweb; clo = p / 2 + s.floor_half - Wd + s.depth + fd; wl = Wd - hl.leg
@@ -120,7 +120,7 @@ def hollow_probes(sp, x, sp_, u, src, B):
         m = ((s0 - clo + wl) / 2, (s0 + wl + clo) / 2)
     # the foot of that point on the right slot's 45 degree flank (the printed-to-drawn web, square to both faces)
     foot = (m[0] + hl.fweb / math.sqrt(2), m[1] - hl.fweb / math.sqrt(2))
-    out.append(("web between a slot flank and the cavity flank", hl.fweb, f"{src} drawing, {tag}", _dist(B, _w(x, foot), _w(x, m))))
+    out.append(("web between a slot flank and the cavity flank", hl.fweb, f"{src} drawing 1.500; the 4040's printed 1.5 (data/series-common.csv)", _dist(B, _w(x, foot), _w(x, m))))
     return out
 
 def flank_pt(sp, which):
@@ -220,10 +220,17 @@ def check(e, sc, out):
     got = sorted((ix, iy)); pub = sorted(sp.published_i)
     for lab, g_, p_, u in (("smaller", got[0], pub[0], pr.MOMENT_UNIT[sp.key][0]), ("larger", got[1], pub[1], pr.MOMENT_UNIT[sp.key][1])):
         name = f"moment of inertia ({lab}) of the profile vs published"
-        if (sp.key, "moments") in pr.CONFLICTS:      # declared: checked against the printed rounding, so it fails once it comes back inside it
-            R.conflict(name, p_, g_, u / 2, tsrc, pr.CONFLICTS[(sp.key, "moments")] + " (data/conflicts.csv)")
+        why = pr.moment_conflict(sp.key, lab)
+        if why:      # declared: checked against the printed rounding, so it fails once it comes back inside it
+            R.conflict(name, p_, g_, u / 2, tsrc, why + " (data/conflicts.csv)")
         else:
             R.num(name, p_, g_, 0.01 * p_, tsrc, "computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures")
+    # RULING (E): a dimension listed in data/series-common.csv is one value for every profile of the series that has it: compare the
+    # loaded profiles of this series field by field (against each other and against the table)
+    mism = pr.shared_mismatches(sp.series)
+    n_shared = len(pr.shared_values({k: p for k, p in pr.P.items() if p.series == sp.series}))
+    R.true("series-common values: no two profiles of the series carry different values for a shared dimension", not mism,
+           "data/series-common.csv", "; ".join(mism) if mism else f"RULING (E): {n_shared} values, each defined once and read by every profile that has it")
     if not e.end_tap and not e.wrench and L <= POLAR_MAX_L:
         tot = props.get("total", props) if isinstance(props, dict) else {}
         tens = tot.get("inertia_g_mm2")

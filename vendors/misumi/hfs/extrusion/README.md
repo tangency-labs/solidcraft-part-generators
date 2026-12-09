@@ -96,11 +96,22 @@ are measured from the drawing. `tables/` is written from `data/` by `tools/table
    each end and a central cavity holding the four middle bores, which open into it. Each cavity wall sits a web `fweb` from the slot flank
    it follows; the other cavity values are the new parameters `mweb`, `core_r`, `cav_r`, `cham` and `leg`, and the derived `c60_*`, `c80_*`
    and `kh_*` lengths place the 45 degree flanks and the keyhole openings. Taps `Tap<L|R>4060_<1-4>` and `Tap<L|R>4080_<1-4>`.
-   `fweb` is drawn 1.500 on both pages but is back-solved from each page's printed sectional area, within the drawing's uncertainty
-   (rows 5005 to 5007), so each row sets its own value.
+   `fweb` is the series value 1.5 (printed on the 4040, drawn 1.500 on both pages), the same on both rows (RULING E, below).
 
 Another profile is another sketch, another extrusion and another row in this same design. A profile with a different topology
 would get a second design folder beside this one, with its own recipe and reader (`docs/designs.md`).
+
+## Series-common dimensions (ruling E)
+
+What the catalogue marks "common to all series" (p.2686 Slot Bottom Details) and what is drawn identically across the profiles of a series
+is defined once, in `data/series-common.csv`: one row per value, with its source and page, the profile fields it fills (`fills`: a field name,
+or `field@key+key` where the same feature has different names on different profiles, as the 4040's `cross_web` and the 4060's `fweb`) and the
+profiles it applies to (`applies`, empty = all). `data/profiles.csv` holds only what is the profile's own: its size, its slot and bore layout,
+the printed table values and its own cavity features (the 4060's chamfer, the 4080's cavity round and leg). `src/common.py` merges the two; it
+refuses a profile row that carries its own value for a shared column, `tools/tables` writes `tables/sections.csv` from the merged rows, and
+`src/check.py` fails a code if two profiles of the series carry different values for a shared dimension. A back-solve may never move a shared
+value for one profile alone: fit it jointly for every profile that shares it within the drawing's uncertainty, or back-solve a dimension that is
+the profile's own, or declare a conflict; two profiles needing a shared value to move in opposite directions are evidence the error is not in it.
 
 ## 3. Sources and what is not guaranteed
 
@@ -110,10 +121,11 @@ on the page, **measured** from the drawing at its own scale, or **derived**.
 
 Not guaranteed (also listed in `generator.toml`):
 
-- Two section values measured from the vector drawing rather than printed: where the slot cavity wall ends (`d0` 2.94 on the 2040 and
-  4040) and the slot-floor half width (the same), to 0.01 mm (rows 2006, 3007). On the 2020 they are one value back-solved from the
-  printed area 183 (ruling D): 2.90 against the 2.939 the drawing reads, a shift of 0.039 mm within the drawing's uncertainty of
-  ±0.15 mm (half its line width); with 2.94 the area would be 181.96 mm², outside the 0.3 % band (rows 11, 12).
+- Two section values measured from the vector drawing rather than printed: where the slot cavity wall ends (`d0`) and the slot-floor
+  half width (the same value), 2.94 mm to 0.01 mm on all seven drawings (2.939 on the 2020; rows 11, 2006, 3007, 4003, 5003). They are
+  one series value (ruling E, below), never back-solved for one profile: the 2020 once was (2.90, ruling D, generator 0.7.0), which
+  moved a value the other six profiles share. With 2.94 the 2020's area is 181.96 mm², 1.04 under the printed 183, a declared source
+  conflict (below).
 - The slot-floor centre groove is printed (0.3 deep, 120 degrees, "Common to All Series" on the 2019 US catalogue p.2686, S32;
   rows 1906, 2007, 3007), while the 2014 section drawings show it 0.3 × 0.6 (90 degrees).
 - 2040: the central cavity between the two bore cores (walls at ±8, shoulders at ±2, R0.3 rounds), drawn but not dimensioned,
@@ -127,15 +139,20 @@ Not guaranteed (also listed in `generator.toml`):
   the generator also accepts 1000 for every profile (row 4011).
 - 4060 and 4080 (S31 p.2688): the cavities are drawn, not dimensioned, apart from the printed 8 x 8 core, the 4060's 1.5 web and lip 2, and
   the 4080's leg 3.5: the arm width, rounds, chamfer and keyhole openings are measured (row 5004). The web between a slot flank and the
-  cavity flank is drawn 1.500 but is back-solved from each page's printed area within the drawing's uncertainty (+-0.209 mm): 1.576 on the
-  4060, 1.453 on the 4080 (rows 5005 to 5007). The area therefore matches by construction; the moments are the independent evidence (4060
-  larger +0.57 %, 4080 smaller +0.12 %, both inside the 1 % band and beyond the printed rounding). End tapping (4 holes per end; the
+  cavity flank (printed 1.5 on the 4040, drawn 1.500 on both pages) and the web between two cavities (printed 1.5 on the 4060, drawn 1.500
+  on the 4080) are series values, one each, not back-solved (rows 5005 to 5007; ruling E). At them the 4060 section is 659.87 mm² against
+  the printed 665 (−0.77 %) and the 4080 997.79 against 994 (+0.38 %): opposite directions, so the error is not in the web. No dimension of
+  their own reaches the printed areas within the drawings' uncertainty (±0.209 mm): both areas are declared source conflicts, with the
+  4060's smaller moment (125460 against 126300) and the 4080's mass and both moments (data/conflicts.csv). End tapping (4 holes per end; the
   table does not say which four of the 4080's eight bores) comes from the 2014 table (row 5012).
 - 2525 and 2550 (S31 p.2688): the four corner hollows, the lobes of each O6.8 bore and, on the 2550, the central cavity are drawn, not
   dimensioned: measured at 0.001 mm (rows 6003, 6004, 6006), one value for both profiles. The slot is the shared one (row 6002, 2.94).
   2525: area 303 against the printed 320, declared a source conflict with the mass and the moments (row 6005: the sweep of every drawn-only
   dimension against u = 0.225 mm, and the 16.6 mm² x 3.4² argument). 2550: the cavity's shoulder height is back-solved 5.2 -> 5.364
   within u = 0.224 mm (row 6006). End tapping M8 depth 24 from the 2014 table (row 6008).
+- 2020, 4060 and 4080: the printed area is declared a source conflict (above). No single systematic cause explains the gaps of the seven
+  profiles (row 1908: the groove, the lip rounds, the outer corners, the bores and the slot depth each move all seven the same way, while the
+  gaps have both signs).
 - 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550: wrench access holes (refused as not modelled).
 - Wrench access hole depth (modelled through the whole section).
 - The M5 end thread is cosmetic; its designation and depth are printed (row 1905).
@@ -166,26 +183,26 @@ from the public catalogue. The summary below is what it found.
 | Check | Catalogue | This part | Difference | Band |
 |---|---|---|---|---|
 | Outline against the p.529 drawing (both ways) | drawn, line 0.30 mm | max 0.110 mm to ours, 0.100 mm back | | half the line width (0.15 mm) |
-| Sectional area, mm² | 183 (printed) | 182.95 (exact integral of the inserted end face; back-solved, see below) | −0.03 % | 0.3 % (3 printed figures) |
-| Mass, kg/m (area × 2.72 g/cm³, A6N01SS-T5, back-solved: not independent) | 0.5 | 0.498 | | half a unit of the printed digit |
-| Ix = Iy, mm⁴ | 7420 | 7444 | +0.33 % | 1 % |
-| Ix + Iy from SolidCraft's own inertia tensor, mm⁴ | 14840 | 14824 | −0.11 % | 1 % |
+| Sectional area, mm² | 183 (printed) | 181.96 (exact integral of the inserted end face; **declared source conflict**, see below) | −0.57 % | 0.3 % (3 printed figures) |
+| Mass, kg/m (area × 2.72 g/cm³, A6N01SS-T5, not independent) | 0.5 | 0.495 | | half a unit of the printed digit |
+| Ix = Iy, mm⁴ | 7420 | 7419 | −0.02 % | 1 % |
+| Ix + Iy from SolidCraft's own inertia tensor, mm⁴ | 14840 | 14772 | −0.46 % | 1 % |
 
 The row above is made only for bars up to 1000 mm: SolidCraft's inertia tensor of a longer bar drifts from the section's
 polar moment (2020 on 0.57.0: −1.4 % at 1500 mm, −3.3 % at 4000 mm). The band stays 1 %; Ix and Iy from the exact section
 are checked at every length.
 | Slot mouth, cavity, lip, depth, core, bore, corner radius | printed | equal | 0.000 | 0.005 mm |
 | Groove depth and the 120 degree groove | printed (2019 p.2686) | equal | 0.02 mm | |
-| Cavity wall end and floor half width (one value) | drawn, not printed: reads 2.939 | 2.90, back-solved from the printed area (ruling D) | −0.039 mm | ±0.15 mm (half the line width) |
+| Cavity wall end and floor half width (one value) | drawn, not printed: reads 2.939 | 2.94, the one series value shared by all seven profiles (ruling E) | +0.001 mm | ±0.15 mm (half the line width) |
 
 The 2014 drawing's groove is 0.3 × 0.6 (90 degrees); the 2019 US catalogue p.2686 prints 0.3 and 120 degrees for every series, which takes
-0.62 mm² out of the section over the four slots (0.36 mm² for the drawn one). With it and the drawn slot floor (half width 2.939, read at
-0.001 mm) the section is 181.99 mm², 1.0 below the printed 183 and outside the 0.3 % band (lower edge 182.45). Ruling (D): the re-measure
-does not close it, so the one drawn-only slot floor half width (d0 follows it, the flank closes at 45 degrees) is back-solved from the
-printed area to 2.90, a shift of 0.039 mm against an uncertainty of ±0.15 mm (half the drawn line width); Ix = Iy and the mass stay in
-band. The catalogue prints no section modulus and no density. Density is set per stated material (`data/materials.csv`,
+0.62 mm² out of the section over the four slots. With it and the series slot floor (half width 2.94, one value for all seven profiles, `data/series-common.csv`)
+the section is 181.96 mm², 1.04 below the printed 183 and outside the 0.3 % band (lower edge 182.45). Ruling (E): the floor is shared with the
+2040 to 4080, whose areas pull it the other way, so no joint value closes the 2020 (it would need 2.920 or less; the 2060 and 2080 need 2.932 or
+more); the area is therefore a declared source conflict (`data/conflicts.csv`, shown as CONFLICT, never counted as a match). Ix = Iy and the
+mass stay in band. The catalogue prints no section modulus and no density. Density is set per stated material (`data/materials.csv`,
 `src/profiles.py density`): a printed value first; else one back-solved from that material's own printed mass and printed area
-(A6N01SS-T5 and A6063SS-T5: 2.72 g/cm³ from the 2020 and 2040 rows; the 4040 is left out, see its conflict; A6N01SS-T5 or 6005A-T5, the 2060, 2080, 4060 and 4080 of the 2019 page: 2.71 g/cm³ from their own four rows, range 2.704 to 2.711, never pooled with the 2014 rows); else, when the printed
+(A6N01SS-T5 and A6063SS-T5: 2.72 g/cm³ from the 2040 row alone; the 2020 and 4040 are left out, see their conflicts; A6N01SS-T5 or 6005A-T5, the 2060, 2080, 4060 and 4080 of the 2019 page: 2.71 g/cm³ from their own four rows, range 2.704 to 2.711, never pooled with the 2014 rows); else, when the printed
 figures are too coarse (A6063S-T5: the 2020's one-decimal mass allows 2.46 to 3.01), the alloy's published nominal value (2.70 g/cm³,
 Hydro's EN AW-6063 data sheet, S30). Never another alloy's value. The mass row is therefore a check of our area against the printed
 area, not independent evidence. `tools/check` passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
@@ -198,7 +215,7 @@ area, not independent evidence. `tools/check` passes every code in `codes.txt` o
 |---|---|---|---|---|
 | Outline against the p.530 drawing (both ways) | drawn, line 0.35 mm | max 0.125 mm to ours, 0.100 mm back, 95 % within 0.072 mm | | half the line width (0.176 mm) |
 | Sectional area, mm² | 324 (printed) | 323.48 (exact integral of the inserted end face; 0.02 below the printed rounding) | −0.16 % | 0.3 % |
-| Mass, kg/m (area × 2.72 g/cm³, A6N01SS-T5, back-solved: not independent) | 0.88 | 0.880 | 0.00 % | half a unit of the printed digit (0.005) |
+| Mass, kg/m (area × 2.72 g/cm³, A6N01SS-T5, not independent) | 0.88 | 0.880 | 0.00 % | half a unit of the printed digit (0.005) |
 | lx, mm⁴ (smaller) | 13580 | 13561 | −0.14 % | 1 % |
 | ly, mm⁴ (larger) | 51300 | 51179 | −0.24 % | 1 % |
 | Ix + Iy from SolidCraft's own inertia tensor, mm⁴ | 64880 | 64551 | −0.51 % | 1 % |
@@ -218,7 +235,7 @@ passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
 |---|---|---|---|
 | Outline against the drawing (both ways) | max 0.110 / 0.100 mm, line 0.44 mm | max 0.111 / 0.101 mm, line 0.43 mm | half the line width |
 | Sectional area, mm² (printed 464 / 605) | 464.99 (+0.21 %) | 606.50 (+0.25 %) | 0.3 % |
-| Mass, kg/m (area × 2.71 g/cm³, back-solved: not independent) | 1.260 (printed 1.26) | 1.644 (printed 1.64) | half a unit of the printed digit |
+| Mass, kg/m (area × 2.71 g/cm³, not independent) | 1.260 (printed 1.26) | 1.644 (printed 1.64) | half a unit of the printed digit |
 | Smaller moment, mm⁴ (printed 19700 / 25600) | 19703 (+0.02 %) | 25845 (+0.96 %) | 1 % |
 | Larger moment, mm⁴ (printed 159800 / 360000) | 159635 (-0.10 %) | 361089 (+0.30 %) | 1 % |
 | Ix + Iy from SolidCraft's inertia tensor, mm⁴ | -0.31 % | +0.17 % | 1 % |

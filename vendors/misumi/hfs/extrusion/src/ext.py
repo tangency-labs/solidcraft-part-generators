@@ -90,10 +90,9 @@ class Extrusion:
         elif self.spec.void:
             groove += "; the central cavity (its width, shoulder height and rounds) is measured from the drawing, not a printed dimension"
         if self.spec.hollow:
-            groove += ("; the two cavities (their rounds, the chamfered web ends and the web between a slot flank and the cavity flank, back-solved from the printed sectional area) are drawn, not printed"
+            groove += ("; the two cavities (their rounds and the chamfered web ends) are drawn, not printed"
                        if self.spec.hollow.kind == "two" else
-                       "; the three cavities (their rounds, the keyhole openings of the middle bores, the web between them and the web between a slot flank and the cavity flank, "
-                       "back-solved from the printed sectional area) are drawn, not printed")
+                       "; the three cavities (their rounds, the keyhole openings of the middle bores and the web between them) are drawn, not printed")
         groove += ("; the central cavity (its arm width, the opening of each bore, and rounds) is measured from the drawing, not a printed dimension"
                    if self.spec.cross else "")
         if self.spec.pocket:
@@ -103,8 +102,8 @@ class Extrusion:
             groove += ("; the catalogue's printed sectional area and mass disagree with its own printed dimensions, and its moments only just agree with "
                        "them, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)")
         elif (self.profile, "area") in CONFLICTS:
-            groove += ("; the catalogue's printed sectional area and mass disagree with its own printed dimensions and moments, so this "
-                       "part follows the dimensions and moments (a declared source conflict, see the generator's PROVENANCE)")
+            groove += ("; the catalogue's printed sectional area disagrees with its own printed dimensions, so this "
+                       "part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)")
         page = self.spec.edition + self.spec.page.split(" ", 1)[1]
         return (d + f". Generated from the published catalogue dimensions (MISUMI FA catalogue {page}){groove}. Product page: "
                 f"https://us.misumi-ec.com/vona2/result/?Keyword={self.type}-{self.profile}. Not made, endorsed or checked by MISUMI.")
