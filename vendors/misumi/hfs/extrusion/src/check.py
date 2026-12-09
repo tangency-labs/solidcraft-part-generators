@@ -58,7 +58,10 @@ def first_frame(sp):
     return fs[sorted(fs)[0]]
 
 # printed counts of the R1 rounds of each shape (S33 p.2689 "4-R1", "5-R1", "3-R1")
-CORNER_PRINTED = {"30A20": 4, "45A20": 4, "60A20": 4, "404020": 5, "R404020": 4, "R2020": 3}
+# and of the 3030 (S34 p.571 "4-R2")
+CORNER_PRINTED = {"30A20": 4, "45A20": 4, "60A20": 4, "404020": 5, "R404020": 4, "R2020": 3, "3030": 4}
+# the free sections whose first slot's floor lies the printed core from the opposite slot's floor (the 3030: S34 p.571 "12", the common 30 - 2 x 9)
+CORE_OPPOSITE = {"3030"}
 
 def free_probes(e, x):
     """The slot's printed numbers on the first slot of a free section, and the printed core 8 of the two 404020 shapes."""
@@ -72,6 +75,9 @@ def free_probes(e, x):
         # the printed 8 beside a bore: the floor of the right slot of the lower block to the cavity wall 8 away (x = 14 and x = 6 from the centre)
         u = (s.floor_half + s.groove_w / 2) / 2
         out.append(("core (slot floor to cavity wall, printed 8)", 8.0, f"{src} '8'", _dist(B, _w(x, (14.0, -10.0 + u)), _w(x, (6.0, -10.0 + u)))))
+    if sp.key in CORE_OPPOSITE:
+        u = s.floor_half / 2                 # off the centre bore, on both floors
+        out.append(("core (slot floor to the opposite slot floor)", sp.core, f"{src} core '{sp.core:g}'", _dist(B, P_(u, s.depth), P_(u, s.depth + sp.core))))
     return out
 
 def probes(e, x):

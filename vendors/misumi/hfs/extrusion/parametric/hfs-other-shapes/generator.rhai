@@ -1,4 +1,4 @@
-// MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689 (HFS30A5-20, HFS45A5-20, HFS60A5-20, HFS5-404020, HFSR5-404020, HFSR5-2020): the code reader. SolidCraft runs it to turn an ordering code into the configuration row
+// MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689 (HFS30A5-20, HFS45A5-20, HFS60A5-20, HFS5-404020, HFSR5-404020, HFSR5-2020) and the 6 series 3030 of the 2014 catalogue p.2-571 (HFS6-3030): the code reader. SolidCraft runs it to turn an ordering code into the configuration row
 // and parameter values of the design hfs-extrusion (or a refusal that says why).
 // The ordering code names a shape by its type and its size (HFS30A5-20, HFSR5-2020): `size` is the part after the type, and the
 // configuration row is the profile that the type and the size name together (30A20, R2020, ...).
@@ -35,29 +35,26 @@ fn param(name) { table("params", name, "value") }
 fn ch(a, i) { a.sub_string(i, 1) }
 
 // ---- the type and profile -----------------------------------------------------------------------
-fn check_type(fields) {           // -> series ("5"); refuses
+fn check_type(fields) {           // -> series ("5" or "6"); refuses
     let typ = fields.part_type.to_upper();
     let last = ch(typ, typ.len() - 1);
-    if last == "6" {
-        refuse("not_modelled", `${typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080 and the other shapes of p.2689 only (so far)`);
-    }
-    if last != "5" {
+    if last != "5" && last != "6" {
         let shown = code_template(fields);
         refuse("invalid", `'${shown}': expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP`);
     }
-    let types_here = sorted_list(split_bar(param("types" + last)));
-    let other = split_bar(param("other_types"));
+    let types_here = sorted_list(nonempty(split_bar(param("types" + last))));
+    let other = nonempty(split_bar(param("other_types")));
     if typ in other {
         let tl = pylist(types_here);
         refuse("not_modelled", `${typ}: valid ${last} series type, but only ${tl} are drawn`);
     }
     if !(typ in types_here) {
-        let known = pylist(sorted_list(split_bar(param("types5")) + other));
+        let known = pylist(sorted_list(nonempty(split_bar(param("types5"))) + nonempty(split_bar(param("types6"))) + other));
         refuse("invalid", `unknown ${last} series type '${typ}'; known: ${known}`);
     }
     last
 }
-fn profile_key(typ, size) {       // HFS30A5 + 20 -> 30A20, HFSR5 + 2020 -> R2020, anything else is the size itself
+fn profile_key(typ, size) {       // HFS30A5 + 20 -> 30A20, HFSR5 + 2020 -> R2020, anything else is the size itself (HFS6 + 3030 -> 3030)
     if typ.len() == 7 && typ.sub_string(0, 3) == "HFS" && typ.sub_string(5, 2) == "A5" && (typ.sub_string(3, 2) in ["30", "45", "60"]) {
         return typ.sub_string(3, 2) + "A" + size;
     }
@@ -65,10 +62,10 @@ fn profile_key(typ, size) {       // HFS30A5 + 20 -> 30A20, HFSR5 + 2020 -> R202
     size
 }
 fn check_profile(typ, size, prof, series) {
-    let profs = sorted_list(split_bar(param("profiles" + series)));
+    let profs = sorted_list(nonempty(split_bar(param("profiles" + series))));
     let pl = pylist(profs);
-    if prof in split_bar(param("not_yet" + series)) {
-        refuse("not_modelled", `${typ}-${size}: valid profile (S1 p.530), not modelled yet; modelled: ${pl}`);
+    if prof in nonempty(split_bar(param("not_yet" + series))) {
+        refuse("not_modelled", `${typ}-${size}: valid profile of the catalogue, not modelled yet; modelled: ${pl}`);
     }
     if !(prof in profs) {
         refuse("invalid", `profile '${size}' not available for ${typ} here; modelled for the ${series} series: ${pl}`);
@@ -211,7 +208,7 @@ fn check_fit(r, wh, d, length) {
 fn groove_sentence(prof) {
     let gd = table("sections", prof, "groove_d");
     let ga = table("sections", prof, "groove_angle");
-    if ga != () && ga != "" {
+    if ga != () && ga != "" && num(ga) > 0.0 {
         let gp = table("sections", prof, "groove_page");
         let whose = "the page's ";
         if gp != () && gp != "" { whose = `the ${gp} `; }
@@ -238,7 +235,7 @@ fn describe_part(ptype, size, prof, surface, material, length, r, d, tap_thread,
     }
     let page = table("sections", prof, "page");
     let groove = groove_sentence(prof);
-    groove += "; the cavity walls, bosses and rounds of this section are measured from the drawing, not printed dimensions, and where the printed table and the drawing disagree the part follows the drawing (declared source conflicts, see the generator's PROVENANCE)";
+    groove += table("sections", prof, "part_note");        // what is drawn and not printed on this section (src/ext.py free_note, written by tools/tables)
     desc + `. Generated from the published catalogue dimensions (MISUMI FA catalogue ${page})${groove}. Product page: https://us.misumi-ec.com/vona2/result/?Keyword=${ptype}-${size}. Not made, endorsed or checked by MISUMI.`
 }
 
@@ -252,6 +249,8 @@ fn foreign(fields) {
     let typ = fields.part_type.to_upper();
     let tok = if fields.size == () { "" } else { fields.size.to_string() };
     if typ in split_bar(param("other_only_types")) { return true; }
+    let last = ch(typ, typ.len() - 1);              // a design that draws no profile of a series (the first design: the 6 series) is not asked about its codes
+    if (last == "5" || last == "6") && nonempty(split_bar(param("profiles" + last))).len() == 0 { return true; }
     if `${typ}:${tok}` in split_bar(param("other_pairs")) { return true; }
     false
 }
@@ -260,7 +259,7 @@ fn foreign(fields) {
 fn resolve(fields) {
     if foreign(fields) {
         let shown = code_template(fields);
-        refuse("invalid", "`" + shown + "` is not a MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689 ordering code");
+        refuse("invalid", "`" + shown + "` is not a MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689 and 6 series 3030 ordering code");
     }
     let typ = fields.part_type.to_upper();
     let size = fields.size;

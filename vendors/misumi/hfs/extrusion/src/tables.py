@@ -18,9 +18,11 @@ def tables(design: str) -> dict:
         [c for c in SECTION_COLS if c in ("tap_thread", "tap_depth", "wrench_h", "wrench_j", "wrench_k", "wrench_d", "groove_d", "groove_angle", "wrench_modelled")]
     # source_conflict: 1 when data/conflicts.csv declares the profile's printed area in conflict (the part text says so); 2 when its moments are declared too
     # groove_page: how the part text names the page that prints the groove when it is not the profile's own ("" = its own page)
-    sections = [["key"] + cols + ["source_conflict", "groove_page", "source", "page", "status"]] + [
-        [r["key"]] + [r[c] for c in cols] + [("2" if (r["key"], "moments") in CONFLICTS else "1") if (r["key"], "area") in CONFLICTS else "", GROOVE_SRC[r["cite"].split(" ", 1)[0]][1],
-                                             r["cite"].split(" ", 1)[0], EDITION.get(r["cite"].split(" ", 1)[0], "") + r["cite"].split(" ", 1)[1], "verified"] for r in prof]
+    # part_note (the free design only): the part text's sentence about what is drawn and not printed (ext.free_note), so the code reader says what the checker says
+    sections = [["key"] + cols + ["source_conflict", "groove_page"] + (["part_note"] if other else []) + ["source", "page", "status"]] + [
+        [r["key"]] + [r[c] for c in cols] + [("2" if (r["key"], "moments") in CONFLICTS else "1") if (r["key"], "area") in CONFLICTS else "", GROOVE_SRC[r["cite"].split(" ", 1)[0]][1]]
+        + ([ext.free_note(r["key"])] if other else [])
+        + [r["cite"].split(" ", 1)[0], EDITION.get(r["cite"].split(" ", 1)[0], "") + r["cite"].split(" ", 1)[1], "verified"] for r in prof]
     src = lambda r: r["cite"].split(" ", 1)[0]
     lobed = [["key"] + LOBED_COLS + ["source", "page", "status"]] + [
         [r["key"]] + [r[c] for c in LOBED_COLS] + [src(r), EDITION.get(src(r), "") + r["cite"].split(" ", 1)[1], "verified"] for r in prof if r["pk_skin"]]
@@ -35,9 +37,11 @@ def tables(design: str) -> dict:
     params += [[r["name"], r["value"], r["unit"], r["source"], r["page"], r["status"]] for r in read_csv(DATA / "params.csv")]
     # HFSR5 is a "valid type, not drawn" for the first design (the catalogue's other-type list it always was in), the second design draws it
     mykeys = set(keep)
-    mytypes = {t for t in ext.TYPES5 if any(p in mykeys for p in ext.PROFILES[5] if t in ext.types_for(p))}
-    derived = [("types5", sorted(mytypes)), ("other_types", sorted(set(ext.OTHER_TYPES) | ({"HFSR5"} if not other else set()))), ("profiles5", sorted(mykeys)),
-               ("not_yet5", sorted(ext.NOT_YET[5]))]
+    mytypes_of = {sd: {t for t in ext.TYPES_OF[sd] if any(p in mykeys for p in ext.PROFILES[sd] if t in ext.types_for(p))} for sd in (5, 6)}
+    mytypes = set().union(*mytypes_of.values())
+    pre = lambda sd: [(f"types{sd}", sorted(mytypes_of[sd])), ("other_types", sorted(set(ext.OTHER_TYPES) | ({"HFSR5"} if not other else set()))) if sd == 5 else None,
+                      (f"profiles{sd}", sorted(k for k in mykeys if ext.P[k].series == sd)), (f"not_yet{sd}", sorted(ext.NOT_YET[sd]))]
+    derived = [d for sd in (5, 6) for d in pre(sd) if d]      # per series: the types, the profiles and the valid profiles not modelled yet (the 6 series has the 3030 only so far)
     derived += [(f"types_{p}", ext.types_for(p)) for p in sorted(mykeys)]      # the types the catalogue sells in each profile
     derived += [(f"fixed_{t}_{p}", [str(v) for v in ls]) for (t, p), ls in sorted(ext.FIXED.items()) if p in mykeys]   # K lengths (data/fixed.csv)
     # which design owns a code: the (type, size) pairs and the types only the other design sells. A design refuses a code of the other design with the
@@ -46,7 +50,7 @@ def tables(design: str) -> dict:
     their_pairs = sorted(f"{t}:{ext.token_of(k)}" for k in theirs for t in ext.types_for(k))
     their_types = {t for k in theirs for t in ext.types_for(k)}
     derived += [("other_pairs", their_pairs), ("other_only_types", sorted(their_types - (mytypes - {"HFSR5"} if not other else mytypes)))]
-    where = "p.2689 (the other shapes)" if other else "p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688)"
+    where = "p.2689 (the other shapes; the 6 series 3030: S34 p.571)" if other else "p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688)"
     params += [[n, "|".join(v), "", "S33" if other else "S1", where, "labelled"] for n, v in derived]
     out = {"sections.csv": sections, "types.csv": types, "params.csv": params}
     if not other:

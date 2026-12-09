@@ -83,7 +83,9 @@ def merge(profile_rows: list[dict], common: list[dict]) -> list[dict]:
             if f != BORE_D:
                 m[f] = v
         if BORE_D in sh:
-            m["bores"] = "|".join(f"{b}:{sh[BORE_D][1]}" for b in pr["bores"].split("|")) if pr["bores"] else ""
+            # a bore written x:y takes the shared diameter; one written x:y:d keeps its own (the 3030's four corner holes: the 6 series
+            # 3060 page has none, so no shared row sizes them)
+            m["bores"] = "|".join(b if b.count(":") == 2 else f"{b}:{sh[BORE_D][1]}" for b in pr["bores"].split("|")) if pr["bores"] else ""
         for c in SECTION_COLS + LOBED_COLS + FREE_COLS:
             m.setdefault(c, "")
         if m["void_hw"] or m["cross_web"]:        # the cavity's roof and floor: bore centre less half the core, both printed

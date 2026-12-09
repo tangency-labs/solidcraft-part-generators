@@ -39,8 +39,9 @@ class Elem:
     ref: str                  # F: the slot id
     note: str = ""
 
-def read_shape(path, profile, web=0.0):
-    """{loop name: [Elem, ...]} of one profile, in table order."""
+def read_shape(path, profile, web=0.0, corner_r=0.0):
+    """{loop name: [Elem, ...]} of one profile, in table order. In the `r` column the word corner_r stands for the series' outer corner round
+    (series-common.csv, RULING E), so a section's rounds are not typed again here."""
     out = {}
     for r in read_csv(path):
         if r["profile"] != profile:
@@ -48,13 +49,16 @@ def read_shape(path, profile, web=0.0):
         sl = tuple((s.split("@")[0], num(s.split("@")[1])) for s in r["slots"].split(";")) if r["slots"] else ()
         h = tuple(num(v) for v in r["hint"].split(":")) if r["hint"] else None
         kind = r["kind"]
+        if r["r"].strip() == "corner_r" and not corner_r:
+            raise ValueError(f"shape.csv: {profile} rounds with the series corner_r, but no corner round was given")
+        rr = corner_r if r["r"].strip() == "corner_r" else (num(r["r"]) or 0.0)
         if kind == "F":
             # b = "web": the web every profile shares (series-common.csv, RULING E), not typed again here
-            e = Elem("F", 0.0, web if r["b"].strip() == "web" else num(r["b"]), 0.0, int(num(r["sgn"])), num(r["r"]) or 0.0, sl, h, r["a"], r["note"])
+            e = Elem("F", 0.0, web if r["b"].strip() == "web" else num(r["b"]), 0.0, int(num(r["sgn"])), rr, sl, h, r["a"], r["note"])
         elif kind == "C":
-            e = Elem("C", num(r["a"]), num(r["b"]), num(r["c"]), int(num(r["sgn"])), num(r["r"]) or 0.0, sl, h, "", r["note"])
+            e = Elem("C", num(r["a"]), num(r["b"]), num(r["c"]), int(num(r["sgn"])), rr, sl, h, "", r["note"])
         else:
-            e = Elem("L", num(r["a"]), num(r["b"]), 0.0, 0, num(r["r"]) or 0.0, sl, h, "", r["note"])
+            e = Elem("L", num(r["a"]), num(r["b"]), 0.0, 0, rr, sl, h, "", r["note"])
         out.setdefault(r["loop"], []).append(e)
     return out
 
@@ -258,8 +262,8 @@ def _arc_pt(s, u):
     c, r, a0, sw = s[1], s[2], s[3], s[4]
     return (c[0] + r * math.cos(a0 + u * sw), c[1] + r * math.sin(a0 + u * sw))
 
-def build(path, profile, slot, web=0.0):
-    shape = read_shape(path, profile, web)
+def build(path, profile, slot, web=0.0, corner_r=0.0):
+    shape = read_shape(path, profile, web, corner_r)
     outer = shape["outer"]
     frames = slot_frames(outer, slot)
     loops = {name: build_loop(el, slot, frames) for name, el in shape.items()}

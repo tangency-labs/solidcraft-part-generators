@@ -33,33 +33,30 @@ fn param(name) { table("params", name, "value") }
 fn ch(a, i) { a.sub_string(i, 1) }
 
 // ---- the type and profile -----------------------------------------------------------------------
-fn check_type(fields) {           // -> series ("5"); refuses
+fn check_type(fields) {           // -> series ("5" or "6"); refuses
     let typ = fields.part_type.to_upper();
     let last = ch(typ, typ.len() - 1);
-    if last == "6" {
-        refuse("not_modelled", `${typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550 and the other shapes of p.2689 only (so far)`);
-    }
-    if last != "5" {
+    if last != "5" && last != "6" {
         let shown = code_template(fields);
         refuse("invalid", `'${shown}': expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP`);
     }
-    let types_here = sorted_list(split_bar(param("types" + last)));
-    let other = split_bar(param("other_types"));
+    let types_here = sorted_list(nonempty(split_bar(param("types" + last))));
+    let other = nonempty(split_bar(param("other_types")));
     if typ in other {
         let tl = pylist(types_here);
         refuse("not_modelled", `${typ}: valid ${last} series type, but only ${tl} are drawn`);
     }
     if !(typ in types_here) {
-        let known = pylist(sorted_list(split_bar(param("types5")) + other));
+        let known = pylist(sorted_list(nonempty(split_bar(param("types5"))) + nonempty(split_bar(param("types6"))) + other));
         refuse("invalid", `unknown ${last} series type '${typ}'; known: ${known}`);
     }
     last
 }
 fn check_profile(typ, prof, series) {
-    let profs = sorted_list(split_bar(param("profiles" + series)));
+    let profs = sorted_list(nonempty(split_bar(param("profiles" + series))));
     let pl = pylist(profs);
-    if prof in split_bar(param("not_yet" + series)) {
-        refuse("not_modelled", `${typ}-${prof}: valid profile (S1 p.530), not modelled yet; modelled: ${pl}`);
+    if prof in nonempty(split_bar(param("not_yet" + series))) {
+        refuse("not_modelled", `${typ}-${prof}: valid profile of the catalogue, not modelled yet; modelled: ${pl}`);
     }
     if !(prof in profs) {
         refuse("invalid", `profile '${prof}' not available for ${typ} here; modelled for the ${series} series: ${pl}`);
@@ -196,7 +193,7 @@ fn check_fit(r, wh, d, length) {
 fn groove_sentence(prof) {
     let gd = table("sections", prof, "groove_d");
     let ga = table("sections", prof, "groove_angle");
-    if ga != () && ga != "" {
+    if ga != () && ga != "" && num(ga) > 0.0 {
         let gp = table("sections", prof, "groove_page");
         let whose = "the page's ";
         if gp != () && gp != "" { whose = `the ${gp} `; }
@@ -255,6 +252,8 @@ fn foreign(fields) {
     let typ = fields.part_type.to_upper();
     let tok = if fields.profile == () { "" } else { fields.profile.to_string() };
     if typ in split_bar(param("other_only_types")) { return true; }
+    let last = ch(typ, typ.len() - 1);              // a design that draws no profile of a series (the first design: the 6 series) is not asked about its codes
+    if (last == "5" || last == "6") && nonempty(split_bar(param("profiles" + last))).len() == 0 { return true; }
     if `${typ}:${tok}` in split_bar(param("other_pairs")) { return true; }
     has_letter(tok)
 }

@@ -14,3 +14,7 @@ HFS45A5,45A20,4000,S33,"p.2689 fixed length table (KHFS45A5)",labelled,
 HFS60A5,60A20,4000,S33,"p.2689 fixed length table (KHFS60A5)",labelled,
 HFS5,404020,4000,S33,"p.2689 fixed length table (KHFS5 404020)",labelled,
 HFSR5,R2020,4000,S33,"p.2689 fixed length table (KHFSR5 2020)",labelled,"the fixed length table has no KHFSR5-404020 row: it lists KHFS30A5, KHFS45A5, KHFS60A5, KHFS5 404020 and KHFSR5 2020 only, so KHFSR5-404020 is refused (the configurable table does list HFSR5 404020)"
+HFS6,3030,1000|4000,S34,"p.571 ""Fixed Length Extrusions (1000mm)"" and ""(Effective Length 4000mm)"" tables (KHFS6 3030)",labelled,the 1000 mm table lists KHFS6 3030 only
+HFSB6,3030,4000,S34,"p.571 ""Fixed Length Extrusions (Effective Length 4000mm)"" table (KHFSB6)",labelled,the 1000 mm table lists KHFS6 only: KHFSB6-3030-1000 is not sold
+CAF6,3030,4000,S34,"p.571 ""Fixed Length Extrusions (Effective Length 4000mm)"" table (KCAF6)",labelled,the 1000 mm table lists KHFS6 only: KCAF6-3030-1000 is not sold
+HFSY6,3030,4000,S34,"p.571 ""Fixed Length Extrusions (Effective Length 4000mm)"" table (KHFSY6)",labelled,the 1000 mm table lists KHFS6 only: KHFSY6-3030-1000 is not sold

@@ -33,6 +33,8 @@ def accepts(design, code):
         return False
     if design == "hfs-extrusion" and any(c.isalpha() for c in tok):
         return False
+    if typ[-1] in "56" and not [x for x in t[f"profiles{typ[-1]}"] if x]:       # a design that draws no profile of the type's series leaves it to the other
+        return False
     return True
 
 class Routing(unittest.TestCase):
@@ -55,7 +57,9 @@ class Routing(unittest.TestCase):
         for c, d in (("HFSR5-404020-300-TPW", "hfs-other-shapes"), ("HFS60A5-20-400-LTP", "hfs-other-shapes"),
                      ("HFS45A5-20-250-TPW", "hfs-other-shapes"), ("HFSR5-2020-500", "hfs-other-shapes"),
                      ("HFS5-404020-500-LTP", "hfs-other-shapes"), ("HFS5-2020-500-LTP", "hfs-extrusion"),
-                     ("KHFS5-4080-4000", "hfs-extrusion"), ("HFSB5-4040-100", "hfs-extrusion")):
+                     ("KHFS5-4080-4000", "hfs-extrusion"), ("HFSB5-4040-100", "hfs-extrusion"),
+                     ("HFS6-3030-500", "hfs-other-shapes"), ("HFSB6-3030-300-TPW", "hfs-other-shapes"), ("KHFSY6-3030-4000", "hfs-other-shapes"),
+                     ("NEFS6-3030-500", "hfs-other-shapes"), ("HFS6-3060-500", "hfs-other-shapes"), ("HFS6-2020-500", "hfs-other-shapes")):
             with self.subTest(code=c):
                 self.assertEqual([x for x in DESIGNS if accepts(x, c)], [d])
 

@@ -8,7 +8,9 @@ TAP = ["LTP", "RTP", "TPW"]
 HELI = ["LHP", "RHP", "HPW"]
 WRENCH = [s + r + o for s in "LR" for r in "CWE" for o in "HVP"]
 OTHER_ALT = ["FL", "FR", "SC", "CW", "X5", "X8"]
-OTHER_TYPES = ["NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", "HFSC5"]
+OTHER_TYPES = ["NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", "HFSC5",
+               "NEFS6", "NEFSB6", "EFS6", "EFSB6", "GFS6", "NFSL6", "HFSL6", "HFSLB6", "NFS6", "NFSB6", "HFSF6", "HFSFB6", "NEFSF6", "EFSF6", "EFSFB6",
+               "NFSF6", "HFST6", "HFSTB6", "NEFST6", "EFST6", "EFSTB6", "HFSH6", "EFSH6", "HFSC6", "EFSC6"]
 
 def _sold(types, profile):
     return sorted(r["type"] for r in types if not r["profiles"] or profile in r["profiles"].split("|"))
@@ -128,14 +130,21 @@ def codes(gen, n, seed=20261208):
             if (t, p["key"]) not in have:
                 add(f"K{t}-{_token(p['key'])}-4000", "invalid: K type not sold in this profile")
     for t in alltypes:            # other series, unknown profiles and types, malformed
-        add(f"{t[:-1]}6-3030-100", "invalid: 6 series")
-        add(f"{t[:-1]}6-2020-100", "invalid: 6 series")
-        add(f"{t}-3030-500", "invalid: unknown profile")
+        other = t[:-1] + ("6" if t.endswith("5") else "5")        # the same type name in the other series
+        if (other, "3030") not in tokens:
+            add(f"{other}-3030-100", "invalid: type not sold in the 3030" if t.endswith("5") else "invalid: 5 series type with a 6 series size")
+        if (other, "2020") not in tokens:
+            add(f"{other}-2020-100", "invalid: type of the other series with this size")
+        if (t, "3030") not in tokens:
+            add(f"{t}-3030-500", "invalid: unknown profile")
+            add(f"K{t}-3030-4000", "invalid: unknown profile")
         add(f"{t}-1515-500", "invalid: unknown profile")
         if (t, "20") not in tokens:
             add(f"{t}-20-500", "invalid: malformed profile")
         add(f"{t}-202020-500", "invalid: malformed profile")
-        add(f"K{t}-3030-4000", "invalid: unknown profile")
+    for t in ("NFS6", "HFS6", "EFS6"):
+        for q in ("3060", "6060", "50100", "606030"):         # valid 6 series sizes that are not modelled yet
+            add(f"{t}-{q}-500", "invalid: valid size, not modelled yet")
     for c in ("ABC5-2020-500", "HFS7-2020-500", "HFS-2020-500", "5-2020-500", "KK" + alltypes[0] + "-2020-500", "HFS5_2020_500",
               "", "HFS5", "HFS5-2020-abc", "HFS5-2020--500", "HFS5-2020-500-LTP-"):
         add(c, "invalid: malformed code")

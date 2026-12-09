@@ -87,3 +87,7 @@ R2020,void,5,L,15,0,,,0.3,,-0.9:3.38,measured,S33,p.2689,"other side of the bore
 R2020,void,6,C,0,0,3.5,-1,0.5,,1.59:3.13,measured,S33,p.2689,boss around the bore (drawn)
 R2020,void,7,F,s2,web,,1,0.5,,7.7:8.7,measured,S33,p.2689,"flank of the right slot, web 1.5 (drawn 1.50)"
 R2020,void,8,C,5,-5,14,1,0.5,,-8.7:-7.7,labelled,S33,p.2689,"inner face of the arc wall: R14, the wall is 1 thick (the printed 1)"
+3030,outer,1,L,270,15,,,corner_r,s1@0,,labelled,S34,p.571,"bottom face, 15 from the centre (the printed 30 overall); its slot is centred; the corner round to the next face is the series corner_r (printed 4-R2)"
+3030,outer,2,L,0,15,,,corner_r,s2@0,,labelled,S34,p.571,"right face, 15 from the centre; slot centred"
+3030,outer,3,L,90,15,,,corner_r,s3@0,,labelled,S34,p.571,"top face, 15 from the centre; slot centred"
+3030,outer,4,L,180,15,,,corner_r,s4@0,,labelled,S34,p.571,"left face, 15 from the centre; slot centred"

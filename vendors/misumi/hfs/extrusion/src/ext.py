@@ -1,4 +1,4 @@
-"""The checker's own reading of a MISUMI aluminium extrusion ordering code (5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550): what the part must be.
+"""The checker's own reading of a MISUMI aluminium extrusion ordering code (5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550, the other shapes of p.2689 and the 6 series 3030): what the part must be.
 
 SolidCraft makes the part (the design hfs-extrusion and its code reader, generator.rhai). This reading is independent of both: it
 reads data/*.csv itself, and tools/check compares the part SolidCraft inserted with it. Every dimension is cited in sources.toml
@@ -20,16 +20,25 @@ class NotModelled(CodeError):
 # Types drawn here: code -> (material, surface). S1 p.529. A row with `profiles` set applies to those profiles only (NFS on 2020).
 _TYPE_ROWS = read_csv(DATA / "types.csv")
 TYPES5 = {_r["type"]: (_r["material"], _r["surface"]) for _r in _TYPE_ROWS if _r["series"] == "5"}
+TYPES6 = {_r["type"]: (_r["material"], _r["surface"]) for _r in _TYPE_ROWS if _r["series"] == "6"}
+TYPES_OF = {5: TYPES5, 6: TYPES6}
 TYPE_BY_PROFILE = {(_r["type"], _pf): (_r["material"], _r["surface"]) for _r in _TYPE_ROWS for _pf in _r["profiles"].split("|") if _pf}
-TYPES = dict(TYPES5)
+TYPES = {**TYPES5, **TYPES6}
 GENERIC_TYPES = {_r["type"] for _r in _TYPE_ROWS if not _r["profiles"]}     # sold in every profile modelled
 def types_for(profile: str) -> list:
-    """The types the catalogue sells in this profile: those with a row for it, and the generic ones (S1 p.529 / p.530 type tables)."""
-    return sorted(t for t in TYPES5 if (t, profile) in TYPE_BY_PROFILE or t in GENERIC_TYPES)
-# Valid catalogue types of those series whose cross-section is not drawn here.
-OTHER_TYPES = {"NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", "HFSC5"}
-PROFILES = {5: {"2020", "2040", "4040", "2060", "2080", "4060", "4080", "2525", "2550", "404020", "30A20", "45A20", "60A20", "R404020", "R2020"}}           # profiles modelled: their drawing was read and proved (one pull request each)
-NOT_YET = {5: set()}                       # valid profiles of the same pages (S1 p.529 / p.530) not modelled yet: none at the moment
+    """The types the catalogue sells in this profile: those with a row for it, and the generic ones (S1 p.529 / p.530 type tables). A profile
+    belongs to one series, and so do its types."""
+    sd = P[profile].series if profile in P else 5
+    return sorted(t for t in TYPES_OF[sd] if (t, profile) in TYPE_BY_PROFILE or t in GENERIC_TYPES)
+# Valid catalogue types whose cross-section is not drawn here: the 5 series types of the 1-slot to 3-slot pages, and the 6 series types of the pages
+# 2-571 to 2-573 (the sections without the four corner holes, the light and the high-rigidity types, the flat-sided ones) and p.757's NFS6 / NFSB6.
+OTHER_TYPES = {"NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", "HFSC5",
+               "NEFS6", "NEFSB6", "EFS6", "EFSB6", "GFS6", "NFSL6", "HFSL6", "HFSLB6", "NFS6", "NFSB6",
+               "HFSF6", "HFSFB6", "NEFSF6", "EFSF6", "EFSFB6", "NFSF6", "HFST6", "HFSTB6", "NEFST6", "EFST6", "EFSTB6", "HFSH6", "EFSH6", "HFSC6", "EFSC6"}
+PROFILES = {5: {k for k, p in P.items() if p.series == 5}, 6: {k for k, p in P.items() if p.series == 6}}   # profiles modelled: their drawing was read and proved (one pull request each)
+# valid profiles of the same catalogue pages not modelled yet. The 6 series: the sizes the tapping table (S2 p.757) lists with the 3030 (p.573 3060, p.576 3090,
+# 30120 and 30300, p.579 5050, 50100 and 100100, p.575 6060, p.577 6090 and 60120, p.578 606030)
+NOT_YET = {5: set(), 6: {"3060", "3090", "30120", "30300", "5050", "50100", "100100", "6060", "6090", "60120", "606030"}}
 _PARAMS = {_r["name"]: _r["value"] for _r in read_csv(DATA / "params.csv")}
 # Fixed-length (K) codes the product tables sell: (type, profile) -> lengths (data/fixed.csv, S22 p.529 / p.530).
 FIXED = {(_r["type"], _p): sorted(int(v) for v in _r["lengths"].split("|")) for _r in read_csv(DATA / "fixed.csv") for _p in _r["profiles"].split("|")}
@@ -51,8 +60,15 @@ def token_of(key: str) -> str:
         return key[1:]
     return key.split("A", 1)[1] if "A" in key else key
 
+FREE_NOTES = {"3030": ("; the slot floor half width and the four lip-tip rounds are measured from the drawing, not printed dimensions, the slot floor is flat as drawn "
+                       "(this 2014 page shows no slot-floor groove) and the four corner holes sit at the printed 23.2 centre distance")}
 FREE_NOTE = ("; the cavity walls, bosses and rounds of this section are measured from the drawing, not printed dimensions, and where the printed table and the "
              "drawing disagree the part follows the drawing (declared source conflicts, see the generator's PROVENANCE)")
+
+def free_note(key: str) -> str:
+    """The sentence of a free section's part text about what is drawn and not printed (FREE_NOTES, else the other shapes' FREE_NOTE); tools/tables
+    writes it into the design's table so the code reader says the same."""
+    return FREE_NOTES.get(key, FREE_NOTE)
 
 END_TAP = {"LTP": "L", "RTP": "R", "TPW": "LR"}
 HELI_TAP = {"LHP", "RHP", "HPW"}
@@ -115,7 +131,7 @@ class Extrusion:
         groove += ("; the central cavity (its arm width, the opening of each bore, and rounds) is measured from the drawing, not a printed dimension"
                    if self.spec.cross else "")
         if self.spec.free:
-            groove += FREE_NOTE
+            groove += free_note(self.profile)
         else:
             if self.spec.pocket:
                 groove += ("; the four corner hollows (their skin, wing line, arm and rounds) and the four lobes of each bore are measured "
@@ -141,14 +157,12 @@ def parse(code: str) -> Extrusion:
     k, typ, token, length_s, alts_s = m.groups()
     prof = profile_key(typ, token)
     series = int(typ[-1])
-    if series == 6:
-        raise NotModelled(f"{typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550 and the other shapes of p.2689 only (so far)")
     if typ in OTHER_TYPES:
         raise NotModelled(f"{typ}: valid {series} series type, but only {sorted(t for t in TYPES if t.endswith(str(series)))} are drawn")
     if typ not in TYPES:
         raise CodeError(f"unknown {series} series type {typ!r}; known: {sorted(set(TYPES) | OTHER_TYPES)}")
     if prof in NOT_YET[series]:
-        raise NotModelled(f"{typ}-{token}: valid profile (S1 p.530), not modelled yet; modelled: {sorted(PROFILES[series])}")
+        raise NotModelled(f"{typ}-{token}: valid profile of the catalogue, not modelled yet; modelled: {sorted(PROFILES[series])}")
     if prof not in PROFILES[series]:
         raise CodeError(f"profile {token!r} not available for {typ} here; modelled for the {series} series: {sorted(PROFILES[series])}")
     if typ not in types_for(prof):

@@ -2,20 +2,28 @@ name,value,unit,source,page,status
 l_min,50.0,mm,S1,p.529,labelled
 l_max,4000.0,mm,S1,p.529,labelled
 l_step,0.5,mm,S1,p.529,labelled
-types5,HFS30A5|HFS45A5|HFS5|HFS60A5|HFSR5,,S33,p.2689 (the other shapes),labelled
-other_types,HFSC5|HFSF5|HFSFB5|HFSH5|HFST5|HFSTB5|NFSF5|NFST5,,S33,p.2689 (the other shapes),labelled
-profiles5,30A20|404020|45A20|60A20|R2020|R404020,,S33,p.2689 (the other shapes),labelled
-not_yet5,,,S33,p.2689 (the other shapes),labelled
-types_30A20,HFS30A5,,S33,p.2689 (the other shapes),labelled
-types_404020,HFS5,,S33,p.2689 (the other shapes),labelled
-types_45A20,HFS45A5,,S33,p.2689 (the other shapes),labelled
-types_60A20,HFS60A5,,S33,p.2689 (the other shapes),labelled
-types_R2020,HFSR5,,S33,p.2689 (the other shapes),labelled
-types_R404020,HFSR5,,S33,p.2689 (the other shapes),labelled
-fixed_HFS30A5_30A20,4000,,S33,p.2689 (the other shapes),labelled
-fixed_HFS45A5_45A20,4000,,S33,p.2689 (the other shapes),labelled
-fixed_HFS5_404020,4000,,S33,p.2689 (the other shapes),labelled
-fixed_HFS60A5_60A20,4000,,S33,p.2689 (the other shapes),labelled
-fixed_HFSR5_R2020,4000,,S33,p.2689 (the other shapes),labelled
-other_pairs,CAF5:2020|CAF5:2040|CAF5:4040|HFS5:2020|HFS5:2040|HFS5:2060|HFS5:2080|HFS5:2525|HFS5:2550|HFS5:4040|HFS5:4060|HFS5:4080|HFSB5:2020|HFSB5:2040|HFSB5:2525|HFSB5:2550|HFSB5:4040|HFSY5:2020|NFS5:2020|NFS5:2040|NFS5:4040|NFSB5:2020|NFSB5:2040|NFSB5:4040,,S33,p.2689 (the other shapes),labelled
-other_only_types,CAF5|HFSB5|HFSY5|NFS5|NFSB5,,S33,p.2689 (the other shapes),labelled
+types5,HFS30A5|HFS45A5|HFS5|HFS60A5|HFSR5,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+other_types,EFS6|EFSB6|EFSC6|EFSF6|EFSFB6|EFSH6|EFST6|EFSTB6|GFS6|HFSC5|HFSC6|HFSF5|HFSF6|HFSFB5|HFSFB6|HFSH5|HFSH6|HFSL6|HFSLB6|HFST5|HFST6|HFSTB5|HFSTB6|NEFS6|NEFSB6|NEFSF6|NEFST6|NFS6|NFSB6|NFSF5|NFSF6|NFSL6|NFST5,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+profiles5,30A20|404020|45A20|60A20|R2020|R404020,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+not_yet5,,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+types6,CAF6|HFS6|HFSB6|HFSY6,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+profiles6,3030,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+not_yet6,100100|30120|30300|3060|3090|50100|5050|60120|6060|606030|6090,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+types_3030,CAF6|HFS6|HFSB6|HFSY6,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+types_30A20,HFS30A5,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+types_404020,HFS5,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+types_45A20,HFS45A5,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+types_60A20,HFS60A5,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+types_R2020,HFSR5,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+types_R404020,HFSR5,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+fixed_CAF6_3030,4000,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+fixed_HFS30A5_30A20,4000,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+fixed_HFS45A5_45A20,4000,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+fixed_HFS5_404020,4000,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+fixed_HFS6_3030,1000|4000,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+fixed_HFS60A5_60A20,4000,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+fixed_HFSB6_3030,4000,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+fixed_HFSR5_R2020,4000,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+fixed_HFSY6_3030,4000,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+other_pairs,CAF5:2020|CAF5:2040|CAF5:4040|HFS5:2020|HFS5:2040|HFS5:2060|HFS5:2080|HFS5:2525|HFS5:2550|HFS5:4040|HFS5:4060|HFS5:4080|HFSB5:2020|HFSB5:2040|HFSB5:2525|HFSB5:2550|HFSB5:4040|HFSY5:2020|NFS5:2020|NFS5:2040|NFS5:4040|NFSB5:2020|NFSB5:2040|NFSB5:4040,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
+other_only_types,CAF5|HFSB5|HFSY5|NFS5|NFSB5,,S33,p.2689 (the other shapes; the 6 series 3030: S34 p.571),labelled
