@@ -119,7 +119,7 @@ rows now name the profiles they apply to, and the 6 series rows are the 3030's o
   drawing to 0.001 mm (sources.toml 7003). The floor is flat: this page prints no centre groove and draws none, so the 5 series groove is not applied (7010).
 - **Printed beats drawn**: the drawn corner holes are 23.25 apart, the printed 23.2 is used (7007).
 - **No back-solve and no declared conflict**: the section has 332.35 mm2 (-0.20 %, inside the 0.3 % band), Ix = Iy 28411 mm4 (+0.39 %, inside the 1 % band) and,
-  at the pooled 2.72 g/cm3 of A6N01SS-T5, 0.904 kg/m (7005).
+  at the pooled 2.704 g/cm3 of A6N01SS-T5, 0.899 kg/m (7005).
 - **End tapping**: M8, depth 24, one hole per end in the centre bore only (S2 p.757); the corner holes are not tapped. Heli-coil tapping and wrench access holes are refused.
 - **Not modelled** (valid catalogue codes, refused with "not modelled"): the types NEFS6, NEFSB6, EFS6 and EFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6
   and HFSLB6 (light), NFS6 and NFSB6, and the flat-sided, one-sided and other types of p.572; the sizes 30300, 5050, 50100, 100100 and 606030 (the next section;
@@ -136,21 +136,25 @@ the bore cores are R6 arcs about each O6.8 bore; on the 6060 and 6090 the bore i
 of `data/profiles.csv`, on the others it is a plain circle. Tapped bores (`tapped`, `pr.tap_bores`): 2, 3, 4, 4, 4, 4; the O4.2 corner holes are untapped (and
 the 6060 has none).
 
-| Size | Section area | Printed | Mass at 2.70 | Printed | Moments |
+| Size | Section area | Printed | Mass at 2.704 | Printed | Moments |
 |---|---|---|---|---|---|
-| 3060 | 592.24 | 592 | 1.599 | 1.6 | within 1 % |
-| 3090 | 904.82 (+0.31 %) | 902 | 2.443 | 2.44 | within 1 % |
-| 30120 | 1191.06 (+0.26 %) | 1188 | 3.216 | 3.21 | within 1 % |
-| 6060 | 971.06 | 971 | 2.622 | 2.63 | within 1 % |
-| 6090 | 1156.75 (+0.85 %) | 1147 | 3.123 | 3.10 | within 1 % |
-| 60120 | 1680.39 (+0.20 %) | 1677 | 4.537 | 4.53 | within 1 % |
+| 3060 | 592.24 | 592 | 1.601 | 1.6 | within 1 % |
+| 3090 | 904.82 (+0.31 %) | 902 | 2.447 (conflict) | 2.44 | within 1 % |
+| 30120 | 1191.06 (+0.26 %) | 1188 | 3.221 (conflict) | 3.21 | within 1 % |
+| 6060 | 971.06 | 971 | 2.626 | 2.63 | within 1 % |
+| 6090 | 1156.75 (+0.85 %) | 1147 | 3.128 (conflict) | 3.10 | within 1 % |
+| 60120 | 1680.39 (+0.20 %) | 1677 | 4.544 (conflict) | 4.53 | within 1 % |
 
-- **Declared conflicts** (`data/conflicts.csv`): the area of the 3090 (+0.31 %, 0.11 mm2 beyond the 0.3 % band) and of the 6090 (+0.85 %), and the mass of the
-  30120 (0.0009 kg/m above the printed rounding), of the 6060 (0.003 below) and of the 60120 (0.002 above). No drawn value was back-solved to close them: the cavity web that closes the 3090 and
+- **Declared conflicts** (`data/conflicts.csv`): the area of the 3090 (+0.31 %, 0.11 mm2 beyond the 0.3 % band) and of the 6090 (+0.85 %) with the masses that follow from them, and the mass of the
+  30120 (0.006 kg/m above the printed rounding) and of the 60120 (0.009 above) at the pooled 2.704, and of the 3090 (follows its area conflict). No drawn value was back-solved to close them: the cavity web that closes the 3090 and
   30120 (about 1.95) opens the 3060 and 6060, and the 6090 would need about 1.88 which opens the 60120, so no one shared web fits every size (ruling D: at most
   one back-solve, none used; ruling E: the web is one value in `series-common.csv`, 2.0, as drawn).
-- **Density**: the S36 pages have their own back-solved group "A6N01SS-T5 [S36]", 2.702 to 2.705, 2.70 used, from the 3060, 30120, 6060 and 60120; the 3090
-  and 6090 are left out by their area conflicts. The 3030's and 5 series pool (2.72) is unchanged.
+- **Density**: the S36 pages are the same 2014 edition and material as p.529 / p.530 and p.571, so they join that pool (A6N01SS-T5): fitted from the 2040, 3030, 3060, 30120,
+  6060 and 60120 (the 3090 and 6090 are left out by their area conflicts, as the 2020 and 4040 are), range 2.702 to 2.705 (the 6060 sets the lower edge, the 60120 the
+  upper), used as 2.704. The rule: the midpoint of the range, rounded to the fewest decimals (2, then 3, then 4) that keep it inside the range (2.7035 to two decimals,
+  2.70, would be outside). No other group changes (their 2-decimal values are inside their ranges). The fit uses the printed areas and masses only, so a mass
+  conflict is a section whose area differs from the printed one: 2040 (0.0003 under), 3090 (0.002 over, follows its area conflict), 30120 (0.006 over) and 60120 (0.009 over)
+  are declared; the 6060 is inside its band.
 - **Centred**: the 60120's central cavity is drawn 0.188 mm off the centre line, 0.69 u with u = 0.272 mm (half the line plus the scale error), so it is modelled mirror-symmetric (sources.toml 7013); the centroid is 0.016 mm off. The 3060's O4.2 holes are at the printed 53.25 along;
   the 3090 / 30120 (83.2, 113.2) and the 6090 / 60120 (53.2 across, 83.2, 113.2 along) are printed too.
 - **Refused as not modelled**, with the reason (sources.toml 7009):
@@ -297,7 +301,7 @@ from the public catalogue. The summary below is what it found.
 |---|---|---|---|---|
 | Outline against the p.529 drawing (both ways) | drawn, line 0.30 mm | max 0.110 mm to ours, 0.100 mm back | | half the line width (0.15 mm) |
 | Sectional area, mm² | 183 (printed) | 181.96 (exact integral of the inserted end face; **declared source conflict**, see below) | −0.57 % | 0.3 % (3 printed figures) |
-| Mass, kg/m (area × 2.72 g/cm³, A6N01SS-T5, not independent) | 0.5 | 0.495 | | half a unit of the printed digit |
+| Mass, kg/m (area × 2.704 g/cm³, A6N01SS-T5, not independent) | 0.5 | 0.492 | | half a unit of the printed digit |
 | Ix = Iy, mm⁴ | 7420 | 7419 | −0.02 % | 1 % |
 | Ix + Iy from SolidCraft's own inertia tensor, mm⁴ | 14840 | 14772 | −0.46 % | 1 % |
 
@@ -315,7 +319,7 @@ the section is 181.96 mm², 1.04 below the printed 183 and outside the 0.3 % ban
 more); the area is therefore a declared source conflict (`data/conflicts.csv`, shown as CONFLICT, never counted as a match). Ix = Iy and the
 mass stay in band. The catalogue prints no section modulus and no density. Density is set per stated material (`data/materials.csv`,
 `src/profiles.py density`): a printed value first; else one back-solved from that material's own printed mass and printed area
-(A6N01SS-T5 and A6063SS-T5: 2.72 g/cm³ from the 2040 row alone; the 2020 and 4040 are left out, see their conflicts; A6N01SS-T5 or 6005A-T5, the 2060, 2080, 4060 and 4080 of the 2019 page: 2.71 g/cm³ from their own four rows, range 2.704 to 2.711, never pooled with the 2014 rows); else, when the printed
+(A6063SS-T5: 2.72 g/cm³ from the 2040 row alone, the 4040 left out; A6N01SS-T5: 2.704 g/cm³ pooled from the 2040, 3030, 3060, 30120, 6060 and 60120 rows, range 2.702 to 2.705, the 2020, 4040, 3090 and 6090 left out, see their conflicts; A6N01SS-T5 or 6005A-T5, the 2060, 2080, 4060 and 4080 of the 2019 page: 2.71 g/cm³ from their own four rows, range 2.704 to 2.711, never pooled with the 2014 rows); else, when the printed
 figures are too coarse (A6063S-T5: the 2020's one-decimal mass allows 2.46 to 3.01), the alloy's published nominal value (2.70 g/cm³,
 Hydro's EN AW-6063 data sheet, S30). Never another alloy's value. The mass row is therefore a check of our area against the printed
 area, not independent evidence. `tools/check` passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
@@ -328,7 +332,7 @@ area, not independent evidence. `tools/check` passes every code in `codes.txt` o
 |---|---|---|---|---|
 | Outline against the p.530 drawing (both ways) | drawn, line 0.35 mm | max 0.125 mm to ours, 0.100 mm back, 95 % within 0.072 mm | | half the line width (0.176 mm) |
 | Sectional area, mm² | 324 (printed) | 323.48 (exact integral of the inserted end face; 0.02 below the printed rounding) | −0.16 % | 0.3 % |
-| Mass, kg/m (area × 2.72 g/cm³, A6N01SS-T5, not independent) | 0.88 | 0.880 | 0.00 % | half a unit of the printed digit (0.005) |
+| Mass, kg/m (area × 2.704 g/cm³, A6N01SS-T5, not independent) | 0.88 | 0.8747: CONFLICT, declared | -0.60 % | half a unit of the printed digit (0.005) |
 | lx, mm⁴ (smaller) | 13580 | 13561 | −0.14 % | 1 % |
 | ly, mm⁴ (larger) | 51300 | 51179 | −0.24 % | 1 % |
 | Ix + Iy from SolidCraft's own inertia tensor, mm⁴ | 64880 | 64551 | −0.51 % | 1 % |
@@ -407,7 +411,7 @@ on SolidCraft 0.55.0 and 0.57.0.
 ### The 6 series 3030 (2014 catalogue p.2-571): HFS6-3030
 
 The checker's numbers for `HFS6-3030-500` (the SolidCraft rows are added with its proof after the first build check): section area 332.35 mm2 (printed 333), Ix = Iy
-28411 mm4 (printed 2.83 x 10^4), mass 0.904 kg/m at 2.72 g/cm3 (printed 0.9); the density is the pooled
+28411 mm4 (printed 2.83 x 10^4), mass 0.899 kg/m at 2.704 g/cm3 (printed 0.9); the density is the pooled
 2014 A6N01SS-T5 group (2040 and 3030).
 
 ### The 6 series 3060, 3090, 30120, 6060, 6090 and 60120 (2014 catalogue p.2-573 to p.2-577)

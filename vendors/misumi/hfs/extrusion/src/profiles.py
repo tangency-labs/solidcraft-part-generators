@@ -945,10 +945,21 @@ def _grouped() -> set:
     """Source ids that have a density group of their own (data/materials.csv rows named "<material> [<source id>]")."""
     return {r["material"].split("[")[1].rstrip("]") for r in read_csv(DATA / "materials.csv") if "[" in r["material"]}
 
+def _round_inside(lo: float, hi: float) -> float:
+    """The midpoint of the fit range [lo, hi], rounded to the fewest decimals (2, then 3, then 4) that keep it inside the range: the value is
+    never outside what the printed figures allow, and never has more digits than that needs."""
+    mid = (lo + hi) / 2
+    for nd in (2, 3, 4):
+        v = round(mid, nd)
+        if lo <= v <= hi:
+            return v
+    raise ValueError(f"no value inside the fit range {lo:.5f} to {hi:.5f}")
+
+
 def density(material: str, group: str = "") -> Density:
     """The density of one stated material (sources: data/materials.csv). The order: a value the maker prints; else one back-solved
     from THIS material's printed figures (printed mass per metre / printed sectional area, each with half a unit of its last digit,
-    intersected over the profiles whose row lists a type of this material); else, when that range is wider than 1 % either way, the
+    intersected over the profiles whose row lists a type of this material; the value is the range's midpoint rounded to the fewest decimals, 2 to 4, that keep it inside the range); else, when that range is wider than 1 % either way, the
     alloy's published nominal value, cited. Never another alloy's value, never the value that makes a row pass. A profile with a
     declared area conflict is left out (its printed area contradicts its own printed moments)."""
     grouped = group if group in _grouped() else ""
@@ -976,7 +987,7 @@ def density(material: str, group: str = "") -> Density:
         return Density(material, num(row["density"]), "nominal", lo, hi, tuple(used), tuple(out), src)
     if not used or (hi - lo) / 2 > 0.01 * (hi + lo) / 2:
         raise ValueError(f"{material}: the printed figures do not fix a density (range {lo:.3f} to {hi:.3f}); give a nominal value in data/materials.csv")
-    return Density(material, round((lo + hi) / 2, 2), "back-solved", lo, hi, tuple(used), tuple(out), src)
+    return Density(material, _round_inside(lo, hi), "back-solved", lo, hi, tuple(used), tuple(out), src)
 
 def density_text(d: Density) -> str:
     """One sentence for a check row or a proof note."""
@@ -986,4 +997,4 @@ def density_text(d: Density) -> str:
         return f"{d.value:.2f} g/cm3 for {d.material}: the alloy's published nominal density ({d.source}){rng}"
     lo_ = f"; left out: {', '.join(d.left_out)} (declared area conflict)" if d.left_out else ""
     return (f"{d.value:.2f} g/cm3 for {d.material}, back-solved from this material's printed mass and printed area "
-            f"({', '.join(d.used)}: {d.lo:.3f} to {d.hi:.3f}){lo_}")
+            f"({', '.join(d.used)}: {d.lo:.3f} to {d.hi:.3f}; the midpoint rounded to the fewest decimals that keep it inside the range){lo_}")

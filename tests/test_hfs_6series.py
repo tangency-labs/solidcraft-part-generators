@@ -103,7 +103,7 @@ class Free(unittest.TestCase):
     def test_the_mass_follows_from_the_pooled_density(self):
         d = pr.density("A6N01SS-T5", "")
         self.assertIn("3030", d.used)
-        self.assertEqual(d.value, 2.72)
+        self.assertEqual(d.value, 2.704)                                       # the pooled 2014 group, the S36 sizes included
         s = pr.P["3030"]
         self.assertLess(abs(pr.expected_area(s) * d.value / 1000 - s.published_mass), 0.05)    # half a unit of the printed 0.9
 
