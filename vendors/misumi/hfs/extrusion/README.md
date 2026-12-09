@@ -253,7 +253,7 @@ passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
 
 | Check | 2525 | 2550 | Band |
 |---|---|---|---|
-| Outline against the drawing (both ways) | max 0.188 / 0.190 mm, line 0.45 mm | see PROOF-HFS5-2550-500.md, line 0.45 mm | half the line width |
+| Outline against the drawing (both ways) | max 0.188 / 0.190 mm, line 0.45 mm | max 0.207 / 0.207 mm, line 0.45 mm | half the line width |
 | Sectional area, mm² (printed 320 / 503) | 302.86 (-5.35 %): CONFLICT, declared | 502.995 (0.00 %, cavity half width back-solved) | 0.3 % |
 | Mass, kg/m (area × 2.71 g/cm³, not independent) | 0.8208 (printed 0.81): CONFLICT, declared | 1.363 (printed 1.36) | half a unit of the printed digit |
 | Moments, mm⁴ (printed 17100 / 29700 and 127400) | 17179 each (+0.46 %): CONFLICT, declared | 29531 (-0.57 %), 127948 (+0.43 %) | 1 % |
