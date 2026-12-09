@@ -1,0 +1,7 @@
+key,tap_thread,tap_depth,wrench_h,wrench_j,wrench_k,wrench_d,groove_d,wrench_modelled,groove_angle,source_conflict,groove_page,source,page,status
+60A20,M5,15.0,10.0,20.0,20.0,7.35,0.3,0,120,,,S33,2019 (US) p.2689,verified
+45A20,M5,15.0,10.0,20.0,20.0,7.35,0.3,0,120,,,S33,2019 (US) p.2689,verified
+30A20,M5,15.0,10.0,20.0,20.0,7.35,0.3,0,120,,,S33,2019 (US) p.2689,verified
+404020,M5,15.0,10.0,20.0,20.0,7.35,0.3,0,120,1,,S33,2019 (US) p.2689,verified
+R404020,M5,15.0,10.0,20.0,20.0,7.35,0.3,0,120,,,S33,2019 (US) p.2689,verified
+R2020,,,10.0,20.0,20.0,7.35,0.3,0,120,2,,S33,2019 (US) p.2689,verified

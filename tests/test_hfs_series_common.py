@@ -117,7 +117,8 @@ class DensityProvenance(unittest.TestCase):
     a split such as 2.72 / 2.71 between material groups is visibly data-driven. Those columns must equal what density() computes."""
     def test_materials_columns_equal_the_back_solve(self):
         for r in read_csv(pr.DATA / "materials.csv"):
-            d = pr.density(r["material"])
+            name, _, grp = r["material"].partition(" [")      # "<material> [<source id>]": a group of one source (S33 p.2689)
+            d = pr.density(name, grp.rstrip("]"))
             with self.subTest(material=r["material"]):
                 self.assertEqual(r["fitted_from"], "|".join(d.used))
                 self.assertEqual(r["left_out"], "|".join(d.left_out))

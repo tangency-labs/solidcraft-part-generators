@@ -27,13 +27,32 @@ def types_for(profile: str) -> list:
     """The types the catalogue sells in this profile: those with a row for it, and the generic ones (S1 p.529 / p.530 type tables)."""
     return sorted(t for t in TYPES5 if (t, profile) in TYPE_BY_PROFILE or t in GENERIC_TYPES)
 # Valid catalogue types of those series whose cross-section is not drawn here.
-OTHER_TYPES = {"NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", "HFSC5", "HFSR5"}
-PROFILES = {5: {"2020", "2040", "4040", "2060", "2080", "4060", "4080", "2525", "2550"}}           # profiles modelled: their drawing was read and proved (one pull request each)
+OTHER_TYPES = {"NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", "HFSC5"}
+PROFILES = {5: {"2020", "2040", "4040", "2060", "2080", "4060", "4080", "2525", "2550", "404020", "30A20", "45A20", "60A20", "R404020", "R2020"}}           # profiles modelled: their drawing was read and proved (one pull request each)
 NOT_YET = {5: set()}                       # valid profiles of the same pages (S1 p.529 / p.530) not modelled yet: none at the moment
 _PARAMS = {_r["name"]: _r["value"] for _r in read_csv(DATA / "params.csv")}
 # Fixed-length (K) codes the product tables sell: (type, profile) -> lengths (data/fixed.csv, S22 p.529 / p.530).
 FIXED = {(_r["type"], _p): sorted(int(v) for v in _r["lengths"].split("|")) for _r in read_csv(DATA / "fixed.csv") for _p in _r["profiles"].split("|")}
 L_MIN, L_MAX, L_STEP = (float(_PARAMS[k]) for k in ("l_min", "l_max", "l_step"))   # S1, S10: 50-4000 mm, 0.5 mm steps
+
+# The shapes of S33 p.2689 are ordered as <type>-<size>: HFS30A5-20 (30, 45 and 60 fill the blanks of "HFS__A5"), HFS5-404020, HFSR5-404020, HFSR5-2020.
+# The generator names their profiles 30A20, 45A20, 60A20, 404020, R404020 and R2020 (the type's own marks and the size).
+_ANGLED = re.compile(r"^HFS(30|45|60)A5$")
+def profile_key(typ: str, token: str) -> str:
+    """The profile a type and the size in the code name: HFS30A5 + 20 -> 30A20, HFSR5 + 2020 -> R2020, anything else is the size itself."""
+    m = _ANGLED.match(typ)
+    if m:
+        return f"{m.group(1)}A{token}"
+    return "R" + token if typ == "HFSR5" else token
+
+def token_of(key: str) -> str:
+    """The size as the ordering code writes it (the part after the type): 30A20 -> 20, R2020 -> 2020."""
+    if key[0] == "R":
+        return key[1:]
+    return key.split("A", 1)[1] if "A" in key else key
+
+FREE_NOTE = ("; the cavity walls, bosses and rounds of this section are measured from the drawing, not printed dimensions, and where the printed table and the "
+             "drawing disagree the part follows the drawing (declared source conflicts, see the generator's PROVENANCE)")
 
 END_TAP = {"LTP": "L", "RTP": "R", "TPW": "LR"}
 HELI_TAP = {"LHP", "RHP", "HPW"}
@@ -70,7 +89,7 @@ class Extrusion:
     @property
     def description(self) -> str:
         t, dep = self.spec.tap
-        d = f"MISUMI aluminium extrusion {self.type}-{self.profile} {self.surface.lower()}, {self.material}, L={self.length:g} mm"
+        d = f"MISUMI aluminium extrusion {self.type}-{token_of(self.profile)} {self.surface.lower()}, {self.material}, L={self.length:g} mm"
         if self.end_tap:
             d += f", end tapped {t} depth {dep:g} ({'both ends' if self.end_tap == 'LR' else 'left end' if self.end_tap == 'L' else 'right end'})"
         for side, w in sorted(self.wrench.items()):
@@ -95,20 +114,23 @@ class Extrusion:
                        "; the three cavities (their rounds, the keyhole openings of the middle bores and the web between them) are drawn, not printed")
         groove += ("; the central cavity (its arm width, the opening of each bore, and rounds) is measured from the drawing, not a printed dimension"
                    if self.spec.cross else "")
-        if self.spec.pocket:
-            groove += ("; the four corner hollows (their skin, wing line, arm and rounds) and the four lobes of each bore are measured "
-                       "from the drawing, not a printed dimension")
-        if (self.profile, "area") in CONFLICTS and (self.profile, "moments") in CONFLICTS:
-            groove += ("; the catalogue's printed sectional area and mass disagree with its own printed dimensions, and its moments only just agree with "
-                       "them, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)")
-        elif (self.profile, "area") in CONFLICTS:
-            groove += ("; the catalogue's printed sectional area disagrees with its own printed dimensions, so this "
-                       "part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)")
+        if self.spec.free:
+            groove += FREE_NOTE
+        else:
+            if self.spec.pocket:
+                groove += ("; the four corner hollows (their skin, wing line, arm and rounds) and the four lobes of each bore are measured "
+                           "from the drawing, not a printed dimension")
+            if (self.profile, "area") in CONFLICTS and (self.profile, "moments") in CONFLICTS:
+                groove += ("; the catalogue's printed sectional area and mass disagree with its own printed dimensions, and its moments only just agree with "
+                           "them, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)")
+            elif (self.profile, "area") in CONFLICTS:
+                groove += ("; the catalogue's printed sectional area disagrees with its own printed dimensions, so this "
+                           "part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)")
         page = self.spec.edition + self.spec.page.split(" ", 1)[1]
         return (d + f". Generated from the published catalogue dimensions (MISUMI FA catalogue {page}){groove}. Product page: "
-                f"https://us.misumi-ec.com/vona2/result/?Keyword={self.type}-{self.profile}. Not made, endorsed or checked by MISUMI.")
+                f"https://us.misumi-ec.com/vona2/result/?Keyword={self.type}-{token_of(self.profile)}. Not made, endorsed or checked by MISUMI.")
 
-CODE = re.compile(r"^(K?)([A-Z]+[56])-(\d{4,6})(?:-([0-9]+(?:\.[0-9]+)?))?((?:-[A-Z0-9]+)*)$")
+CODE = re.compile(r"^(K?)([A-Z]+(?:\d{2}A)?[56])-(\d{2,6})(?:-([0-9]+(?:\.[0-9]+)?))?((?:-[A-Z0-9]+)*)$")
 
 def parse(code: str) -> Extrusion:
     raw = code
@@ -116,20 +138,21 @@ def parse(code: str) -> Extrusion:
     m = CODE.match(code)
     if not m:
         raise CodeError(f"{raw!r}: expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP")
-    k, typ, prof, length_s, alts_s = m.groups()
+    k, typ, token, length_s, alts_s = m.groups()
+    prof = profile_key(typ, token)
     series = int(typ[-1])
     if series == 6:
-        raise NotModelled(f"{typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550 only (so far)")
+        raise NotModelled(f"{typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550 and the other shapes of p.2689 only (so far)")
     if typ in OTHER_TYPES:
         raise NotModelled(f"{typ}: valid {series} series type, but only {sorted(t for t in TYPES if t.endswith(str(series)))} are drawn")
     if typ not in TYPES:
         raise CodeError(f"unknown {series} series type {typ!r}; known: {sorted(set(TYPES) | OTHER_TYPES)}")
     if prof in NOT_YET[series]:
-        raise NotModelled(f"{typ}-{prof}: valid profile (S1 p.530), not modelled yet; modelled: {sorted(PROFILES[series])}")
+        raise NotModelled(f"{typ}-{token}: valid profile (S1 p.530), not modelled yet; modelled: {sorted(PROFILES[series])}")
     if prof not in PROFILES[series]:
-        raise CodeError(f"profile {prof!r} not available for {typ} here; modelled for the {series} series: {sorted(PROFILES[series])}")
+        raise CodeError(f"profile {token!r} not available for {typ} here; modelled for the {series} series: {sorted(PROFILES[series])}")
     if typ not in types_for(prof):
-        raise CodeError(f"{typ}-{prof}: {typ} is not sold in the {prof} profile (the catalogue's type table for {prof} lists {types_for(prof)})")
+        raise CodeError(f"{typ}-{token}: {typ} is not sold in the {token} profile (the catalogue's type table for {token} lists {types_for(prof)})")
     if length_s is None:
         raise CodeError("a length is required: the last number before the alterations, in mm")
     length = float(length_s)
@@ -137,9 +160,9 @@ def parse(code: str) -> Extrusion:
     if fixed:
         sold = FIXED.get((typ, prof))
         if not sold:
-            raise CodeError(f"K{typ}-{prof}: {typ} {prof} is not sold as a fixed-length (K) extrusion")
+            raise CodeError(f"K{typ}-{token}: {typ} {token} is not sold as a fixed-length (K) extrusion")
         if length not in sold:
-            raise CodeError(f"K{typ}-{prof} comes only in {sold} mm, not {length:g}")
+            raise CodeError(f"K{typ}-{token} comes only in {sold} mm, not {length:g}")
     else:
         if not (L_MIN <= length <= L_MAX):
             raise CodeError(f"length {length:g} mm outside {L_MIN:g}-{L_MAX:g} mm")
@@ -159,6 +182,8 @@ def parse(code: str) -> Extrusion:
             raise CodeError(f"alteration {a} given twice")
         seen.add(a)
         if a in END_TAP:
+            if not sp.tap[0]:
+                raise NotModelled(f"{a}: end tapping on the {typ}-{token} is not modelled: the page rings the O3.3 bore for tapping, but the tap size, depth and number per end are on the alteration pages (P.2862), which are not available")
             if set(e.end_tap) & set(END_TAP[a]):
                 raise CodeError(f"end tapping given twice for the same end ({a})")
             e.end_tap = "".join(sorted(set(e.end_tap) | set(END_TAP[a])))
@@ -166,7 +191,7 @@ def parse(code: str) -> Extrusion:
             raise NotModelled(f"{a}: heli-coil end tapping: parsed, not modelled")
         elif WRENCH.match(a):
             if not sp.wrench_modelled:
-                raise NotModelled(f"{a}: wrench access holes: valid, but not modelled yet on the {prof} profile (S3 p.759)")
+                raise NotModelled(f"{a}: wrench access holes: valid, but not modelled yet on the {token} profile (S3 p.759)")
             side, rows, orient = WRENCH.match(a).groups()
             if orient == "P":
                 raise NotModelled(f"{a}: crisscross (P) layout is ambiguous in the catalogue text; use H or V")

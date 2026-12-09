@@ -8,10 +8,16 @@ TAP = ["LTP", "RTP", "TPW"]
 HELI = ["LHP", "RHP", "HPW"]
 WRENCH = [s + r + o for s in "LR" for r in "CWE" for o in "HVP"]
 OTHER_ALT = ["FL", "FR", "SC", "CW", "X5", "X8"]
-OTHER_TYPES = ["NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", "HFSC5", "HFSR5"]
+OTHER_TYPES = ["NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", "HFSC5"]
 
 def _sold(types, profile):
     return sorted(r["type"] for r in types if not r["profiles"] or profile in r["profiles"].split("|"))
+
+def _token(key):
+    """The size as the ordering code writes it: 30A20 -> 20, R2020 -> 2020, 2020 -> 2020 (the type carries the 30A / R)."""
+    if key[0] == "R":
+        return key[1:]
+    return key.split("A", 1)[1] if "A" in key else key
 
 def _fmt(x):
     return f"{x:g}" if x == int(x) else repr(x)
@@ -24,11 +30,12 @@ def codes(gen, n, seed=20261208):
     types = read_csv(d / "types.csv")
     # the merged rows the design reads (data/profiles.csv plus data/series-common.csv, written by tools/tables): a shared value such as
     # tap_depth lives only in series-common.csv
-    profiles = read_csv(gen.dir / "parametric" / "hfs-extrusion" / "tables" / "sections.csv")
+    profiles = [r for t in sorted((gen.dir / "parametric").glob("*/tables/sections.csv")) for r in read_csv(t)]     # every design's profiles
     fixed = read_csv(d / "fixed.csv")
     par = {r["name"]: float(r["value"]) for r in read_csv(d / "params.csv")}
     lmin, lmax, step = par["l_min"], par["l_max"], par["l_step"]
     alltypes = sorted({r["type"] for r in types})
+    tokens = {(t, _token(p["key"])) for p in profiles for t in _sold(types, p["key"])}      # the (type, size) pairs that are sold
     out, seen = [], set()
 
     def add(code, kind):
@@ -39,9 +46,10 @@ def codes(gen, n, seed=20261208):
         return rng.randrange(int(lmin / step), int(lmax / step) + 1) * step
 
     for p in profiles:
-        prof = p["key"]
-        sold = _sold(types, prof)
-        tapd = float(p["tap_depth"])
+        key = p["key"]
+        prof = _token(key)                                       # what the code says after the type
+        sold = _sold(types, key)
+        tapd = float(p["tap_depth"] or 15.0)
         spread = [lmin, lmin + step, 2 * tapd, 2 * tapd + step, 120.0, 500.0, 1500.0, 1500.5, lmax - step, lmax]
         spread += [length() for _ in range(n)]
         for t in sold:
@@ -69,8 +77,10 @@ def codes(gen, n, seed=20261208):
         # targeted invalid codes
         notsold = [t for t in alltypes if t not in sold]
         for t in notsold:
-            add(f"{t}-{prof}-500", "invalid: type not sold in this profile")
-            add(f"K{t}-{prof}-4000", "invalid: K type not sold in this profile")
+            ambiguous = (t, prof) in tokens                       # a sold (type, size) of another profile with the same size
+            if not ambiguous:
+                add(f"{t}-{prof}-500", "invalid: type not sold in this profile")
+                add(f"K{t}-{prof}-4000", "invalid: K type not sold in this profile")
         for t in OTHER_TYPES:
             add(f"{t}-{prof}-500", "invalid: valid catalogue type, not drawn")
         for L in (lmin - step, lmin - 1, 0.0, lmax + step, lmax + 1, 99999.0, 100.25, 100.3, 123.4, 500.75, 1000.1):
@@ -93,7 +103,7 @@ def codes(gen, n, seed=20261208):
         add(f"{t0}-{prof}-500-LCQ", "invalid: unknown alteration")
         add(f"{t0}-{prof}-500-L", "invalid: unknown alteration")
         add(f"{t0}-{prof}-500-LCHH", "invalid: unknown alteration")
-        add(f"{t0}-{prof}-500-ltp", "valid")
+        add(f"{t0}-{prof}-500-ltp", "valid" if p["tap_thread"] else "invalid: end tapping not modelled on this profile")
         add(f"{t0.lower()}-{prof}-500", "valid")
         add(f"  {t0}-{prof}-500 ", "valid")
         for t in sold:
@@ -104,19 +114,26 @@ def codes(gen, n, seed=20261208):
         for prof in r["profiles"].split("|"):
             if prof not in {p["key"] for p in profiles}:
                 continue
+            tok = _token(prof)
             for L in map(int, r["lengths"].split("|")):
-                add(f"K{r['type']}-{prof}-{L}", "valid")
-                add(f"K{r['type']}-{prof}-{L - 1}", "invalid: K length not sold")
-                add(f"K{r['type']}-{prof}-{L + 500}", "invalid: K length not sold")
+                add(f"K{r['type']}-{tok}-{L}", "valid")
+                add(f"K{r['type']}-{tok}-{L - 1}", "invalid: K length not sold")
+                add(f"K{r['type']}-{tok}-{L + 500}", "invalid: K length not sold")
             for L in (1000, 4000):
                 if str(L) not in r["lengths"].split("|"):
-                    add(f"K{r['type']}-{prof}-{L}", "invalid: K length not sold")
+                    add(f"K{r['type']}-{tok}-{L}", "invalid: K length not sold")
+    have = {(r["type"], q) for r in fixed for q in r["profiles"].split("|")}
+    for p in profiles:            # a sold type with no fixed length row for the profile (the page's fixed table lacks it): no K code
+        for t in _sold(types, p["key"]):
+            if (t, p["key"]) not in have:
+                add(f"K{t}-{_token(p['key'])}-4000", "invalid: K type not sold in this profile")
     for t in alltypes:            # other series, unknown profiles and types, malformed
         add(f"{t[:-1]}6-3030-100", "invalid: 6 series")
         add(f"{t[:-1]}6-2020-100", "invalid: 6 series")
         add(f"{t}-3030-500", "invalid: unknown profile")
         add(f"{t}-1515-500", "invalid: unknown profile")
-        add(f"{t}-20-500", "invalid: malformed profile")
+        if (t, "20") not in tokens:
+            add(f"{t}-20-500", "invalid: malformed profile")
         add(f"{t}-202020-500", "invalid: malformed profile")
         add(f"K{t}-3030-4000", "invalid: unknown profile")
     for c in ("ABC5-2020-500", "HFS7-2020-500", "HFS-2020-500", "5-2020-500", "KK" + alltypes[0] + "-2020-500", "HFS5_2020_500",
@@ -135,6 +152,8 @@ def expected(part) -> dict:
          "wl_rows": lr, "wl_dir": ld, "wl_shift": ls, "wr_rows": rr, "wr_dir": rd, "wr_shift": rs}
     if part.wrench:
         p["wh_d"] = part.wrench_d
+    if part.spec.free:                       # the second design (the other shapes): the size as the code writes it, no profile or wrench values
+        p = {"part_type": p["part_type"], "size": _token(part.profile), "length": part.length, "fixed": p["fixed"], "tap_l": p["tap_l"], "tap_r": p["tap_r"]}
     return {"configuration": part.profile, "parameters": p,
             "properties": {"description": part.description, "material": part.material, "surface": part.surface,
                            "tolerance": part.tolerance, "notes": part.notes, "type_name": part.type}}

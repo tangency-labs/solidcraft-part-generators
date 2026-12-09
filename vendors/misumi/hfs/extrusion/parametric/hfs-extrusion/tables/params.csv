@@ -39,3 +39,5 @@ fixed_NFS5_4040,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labe
 fixed_NFSB5_2020,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 fixed_NFSB5_2040,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 fixed_NFSB5_4040,4000,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
+other_pairs,HFS30A5:20|HFS45A5:20|HFS5:404020|HFS60A5:20|HFSR5:2020|HFSR5:404020,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
+other_only_types,HFS30A5|HFS45A5|HFS60A5|HFSR5,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled

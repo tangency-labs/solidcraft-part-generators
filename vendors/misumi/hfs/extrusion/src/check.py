@@ -15,6 +15,13 @@ from . import ext, profiles as pr
 POLAR_MAX_L = 1000.0     # mm: SolidCraft's inertia tensor of a long bar drifts from the section's polar moment as L grows (on 0.57.0:
                          # 2020 -1.4 % at 1500 mm and -3.3 % at 4000 mm, 2040 -2.1 % at 4000 mm), so the row is made up to here
 
+def bore_diameter(g, bx, by):
+    """Diameter of the bore at (bx, by): the innermost (smallest-radius) full cylinder about that axis, or None. g is cyl_groups(faces):
+    {radius: [(origin, axis), ...]}. A boss or wall around the bore (the free sections' cavities) is always larger, so the bore is the
+    smallest one by construction; a wrongly sized bore is returned as it is, so the caller's comparison fails."""
+    rs = [rr for rr, lst in g.items() for (o, a) in lst if abs(o[1] - bx) < 0.01 and abs(o[2] - by) < 0.01 and abs(abs(a[0]) - 1) < 1e-6]
+    return 2 * min(rs) if rs else None
+
 def facing(sp, off):
     """The bottom slot facing the top slot at `off`. The outline runs CCW, so the top side's tangent points -x and the bottom's +x:
     the slot straight below the top one at `off` sits at -off along the bottom side (the 4060/4080 have two slots per face)."""
@@ -40,9 +47,38 @@ def clear_x(e):
 def _w(x, p):      # sketch point -> world point at length position x
     return [x, p[0], p[1]]
 
+def slot_pt(fr, u, v):
+    """Sketch point at (u along the travel direction, v depth) of the slot whose frame (centre, outward normal, travel direction) is `fr`."""
+    (cx, cy), n, t = fr[0], fr[1], fr[2]
+    return (cx + u * t[0] - v * n[0], cy + u * t[1] - v * n[1])
+
+def first_frame(sp):
+    """The frame of the first slot (lowest id) of a free section."""
+    fs = pr.free_of(sp).frames
+    return fs[sorted(fs)[0]]
+
+# printed counts of the R1 rounds of each shape (S33 p.2689 "4-R1", "5-R1", "3-R1")
+CORNER_PRINTED = {"30A20": 4, "45A20": 4, "60A20": 4, "404020": 5, "R404020": 4, "R2020": 3}
+
+def free_probes(e, x):
+    """The slot's printed numbers on the first slot of a free section, and the printed core 8 of the two 404020 shapes."""
+    sp = e.spec; s = sp.slot; B = e.code; src = sp.page
+    fr = first_frame(sp); P_ = lambda u, v: _w(x, slot_pt(fr, u, v))
+    m, w = s.mouth / 2, s.cavity / 2
+    out = [("slot mouth width", s.mouth, f"{src} '{s.mouth:g}'", _dist(B, P_(-m, s.lip / 2), P_(m, s.lip / 2))),
+           ("slot cavity width", s.cavity, f"{src} '{s.cavity:g}'", _dist(B, P_(-w, (s.lip + s.d0) / 2), P_(w, (s.lip + s.d0) / 2))),
+           ("lip thickness", s.lip, f"{src} '{s.lip:g}'", _dist(B, P_(m + 1.5, 0.0), P_(m + 1.5, s.lip)))]
+    if sp.key in ("404020", "R404020"):
+        # the printed 8 beside a bore: the floor of the right slot of the lower block to the cavity wall 8 away (x = 14 and x = 6 from the centre)
+        u = (s.floor_half + s.groove_w / 2) / 2
+        out.append(("core (slot floor to cavity wall, printed 8)", 8.0, f"{src} '8'", _dist(B, _w(x, (14.0, -10.0 + u)), _w(x, (6.0, -10.0 + u)))))
+    return out
+
 def probes(e, x):
     """(label, spec, source id, command) distance probes at length position x."""
     sp = e.spec; s = sp.slot; B = e.code
+    if sp.free:
+        return free_probes(e, x)
     out = []
     side = "T"; off = sp.slots[side][0]
     sp_ = lambda sd, o, u, v: _w(x, pr.slot_point(sp, sd, o, u, v))
@@ -144,11 +180,53 @@ def _slot_depth(sp, side, off, faces):
     cen = fl[0]["centroid"]
     return c[0] * n[0] + c[1] * n[1] - (cen[1] * n[0] + cen[2] * n[1])
 
+def free_slot_rows(R, sp, faces):
+    """Depth of every slot of a free section (its planar floor against the outer face) and the groove of the first one (two flank planes)."""
+    s = sp.slot; src = sp.page
+    frames = pr.free_of(sp).frames
+    for i, sid in enumerate(sorted(frames)):
+        (cx, cy), n, t, _ = frames[sid]
+        fc = (cx - s.depth * n[0], cy - s.depth * n[1])
+        fl = [f for f in faces if f.get("plane_normal") and abs(abs(f["plane_normal"][1] * n[0] + f["plane_normal"][2] * n[1]) - 1) < 1e-6
+              and abs((f["centroid"][1] - fc[0]) * t[0] + (f["centroid"][2] - fc[1]) * t[1]) < s.floor_half
+              and abs((f["centroid"][1] - fc[0]) * n[0] + (f["centroid"][2] - fc[1]) * n[1]) < 0.01]
+        dep = (cx * n[0] + cy * n[1]) - (fl[0]["centroid"][1] * n[0] + fl[0]["centroid"][2] * n[1]) if fl else None
+        R.num("slot depth (outer face to floor)" if i == 0 else f"slot depth, slot {i + 1} (outer face to floor)", s.depth, dep, 0.005, f"{src} depth '{s.depth:g}'")
+    if not s.groove_d:
+        return
+    (cx, cy), n, t, _ = frames[sorted(frames)[0]]
+    fc = (cx - s.depth * n[0], cy - s.depth * n[1])
+    sl = math.atan2(s.groove_d, s.groove_w / 2)                  # the flank's slope against the floor (30 degrees for the printed 120)
+    gv = [f for f in faces if f.get("plane_normal")
+          and abs(abs(f["plane_normal"][1] * t[0] + f["plane_normal"][2] * t[1]) - math.sin(sl)) < 1e-6
+          and abs((f["centroid"][1] - fc[0]) * t[0] + (f["centroid"][2] - fc[1]) * t[1]) < s.groove_w / 2
+          and -s.groove_d - 1e-6 < (f["centroid"][1] - fc[0]) * n[0] + (f["centroid"][2] - fc[1]) * n[1] < 1e-6]
+    planes = {}
+    for f in gv:
+        nn = f["plane_normal"]; planes.setdefault((round(nn[1], 6), round(nn[2], 6)), (nn[1], nn[2], nn[1] * f["centroid"][1] + nn[2] * f["centroid"][2]))
+    gsrc = f"{pr.GROOVE_SRC[sp.page.split(' ', 1)[0]][0]} Slot Bottom Details '{s.groove_d:g}', '{sp.groove_angle:g} deg'"
+    R.eq("slot-floor centre groove: two flank planes in the first slot", 2, len(planes), gsrc, "printed depth and angle; the width follows")
+    if len(planes) == 2:
+        (a1, b1, d1), (a2, b2, d2) = planes.values()
+        det = a1 * b2 - a2 * b1
+        ap = ((d1 * b2 - d2 * b1) / det, (a1 * d2 - a2 * d1) / det)               # the groove bottom: where the two planes meet
+        R.num("slot-floor centre groove depth", s.groove_d, (fc[0] - ap[0]) * n[0] + (fc[1] - ap[1]) * n[1], 0.005, gsrc, "printed depth and angle; the width follows")
+        ff = fc[0] * n[0] + fc[1] * n[1]                                           # the floor plane n . p = ff
+        us = []
+        for a, b, d in ((a1, b1, d1), (a2, b2, d2)):
+            dd = a * n[1] - b * n[0]
+            py = (d * n[1] - b * ff) / dd; pz = (a * ff - d * n[0]) / dd
+            us.append((py - fc[0]) * t[0] + (pz - fc[1]) * t[1])
+        R.num("slot-floor centre groove width", s.groove_w, abs(us[0] - us[1]), 0.005, gsrc, "printed depth and angle; the width follows")
+
 def check(e, sc, out):
     sp = e.spec; s = sp.slot; B = e.code; L = e.length; src = sp.page
     x = clear_x(e)
     pb = probes(e, x)
-    endpt = [0, sp.w / 2 - 2.0, sp.h / 2 - s.lip / 2]
+    if sp.free:
+        endpt = [0, *slot_pt(first_frame(sp), s.mouth / 2 + 1.5, 1.0)]       # in the lip beside the first slot
+    else:
+        endpt = [0, sp.w / 2 - 2.0, sp.h / 2 - s.lip / 2]
     cmds = [{"command": "inspect.measure", "params": {}},
             {"command": "model.faces", "params": {"body": B}},
             {"command": "model.threads", "params": {}},
@@ -172,12 +250,15 @@ def check(e, sc, out):
     for (label, spec, sid, _), res in zip(pb, r[6:6 + len(pb)]):
         R.num(label, spec, res["distance_mm"], 0.005, sid)
     # slot depth: the planar floor face of the first top slot against the outer face (from model.faces)
-    fp = pr.slot_point(sp, "T", sp.slots["T"][0], 0.0, s.depth)
-    for side in pr.SIDES:
-        for k, off in enumerate(sorted(sp.slots.get(side, []))):
-            R.num("slot depth (outer face to floor)" if (side, k) == ("T", 0) else f"slot depth, {side} slot {k + 1} (outer face to floor)", s.depth,
-                  _slot_depth(sp, side, off, faces), 0.005, f"{src} depth '{s.depth:g}'")
-    if s.groove_d:
+    if sp.free:
+        free_slot_rows(R, sp, faces)
+    else:
+        fp = pr.slot_point(sp, "T", sp.slots["T"][0], 0.0, s.depth)
+        for side in pr.SIDES:
+            for k, off in enumerate(sorted(sp.slots.get(side, []))):
+                R.num("slot depth (outer face to floor)" if (side, k) == ("T", 0) else f"slot depth, {side} slot {k + 1} (outer face to floor)", s.depth,
+                      _slot_depth(sp, side, off, faces), 0.005, f"{src} depth '{s.depth:g}'")
+    if s.groove_d and not sp.free:
         # centre V-groove of the top slot's floor: two flank planes (a wrench hole may cut each into pieces). Any piece's centroid
         # lies on its plane, so the planes are known exactly; their intersection is the groove bottom, their crossings of the floor
         # plane its edges.
@@ -209,7 +290,7 @@ def check(e, sc, out):
         R.num(*area_row, "published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)")
     pm = sp.published_mass
     half = 0.05 if abs(pm * 10 - round(pm * 10)) < 1e-9 else 0.005
-    dn = pr.density(e.material)
+    dn = pr.density(e.material, sp.page.split(' ', 1)[0])
     mass_row = (f"mass per metre vs published {pm:g} kg/m (consistency)", pm, endface * dn.value * 1e-3, half, tsrc)
     if (sp.key, "mass") in pr.CONFLICTS:
         R.conflict(*mass_row, pr.CONFLICTS[(sp.key, "mass")] + " (data/conflicts.csv)")
@@ -236,8 +317,13 @@ def check(e, sc, out):
         tens = tot.get("inertia_g_mm2")
         vol, mass = body["volume_mm3"], body.get("mass_g") or m["total"].get("mass_g")
         polar = tens[0][0] * vol / (mass * L) if tens and mass else None
-        R.num("polar moment Ix + Iy vs published (SolidCraft inertia tensor)", sum(pub), polar, 0.01 * sum(pub), tsrc,
-              "I_xx / (rho L) from component.properties; mesh integral, planar faces exact, bores within 0.1 %")
+        pname = "polar moment Ix + Iy vs published (SolidCraft inertia tensor)"
+        if sp.free and (sp.key, "moments") in pr.CONFLICTS:      # the same declared conflict, seen through SolidCraft's own inertia tensor (mesh integral: it varies a little with the length)
+            R.conflict(pname, sum(pub), polar, sum(pr.MOMENT_UNIT[sp.key]) / 2, tsrc,
+                       pr.CONFLICTS[(sp.key, "moments")] + " (data/conflicts.csv; the same conflict through SolidCraft's inertia tensor, which varies by about 0.5 % with the length)")
+        else:
+            R.num(pname, sum(pub), polar, 0.01 * sum(pub), tsrc,
+                  "I_xx / (rho L) from component.properties; mesh integral, planar faces exact, bores within 0.1 %")
     g = cyl_groups(faces)
     for bx, by, d in pr.all_bores(sp):
         hits = [(o, a) for (o, a) in g.get(round(d / 2, 3), []) if abs(o[1] - bx) < 0.01 and abs(o[2] - by) < 0.01]
@@ -250,7 +336,19 @@ def check(e, sc, out):
         R.eq(f"bores O{2 * rr:g} (count)", cnt, got_n, src)
     hc = pr.hollow_arc_counts(sp)
     n_corner = len([1 for o, a in g.get(round(sp.corner_r, 3), []) if abs(abs(a[0]) - 1) < 1e-6])
-    if hc.get(round(sp.corner_r, 3)):
+    if sp.free:
+        fc = pr.free_arc_counts(sp)
+        R.at_least(f"outer corners R{sp.corner_r:g} (count): the printed {CORNER_PRINTED[sp.key]}-R{sp.corner_r:g}", CORNER_PRINTED[sp.key], n_corner, src, f"'{CORNER_PRINTED[sp.key]}-R{sp.corner_r:g}'")
+        n_tips = 2 * len(pr.free_of(sp).frames)
+        for rr, cnt in sorted(fc.items()):
+            n_r = len([1 for o, a in g.get(rr, []) if abs(abs(a[0]) - 1) < 1e-6])
+            if rr == round(s.tip_r, 3):
+                R.at_least(f"lip-tip and other rounds R{rr:g} (count; {n_tips} are the slots' lip tips)", cnt, n_r, f"{src} drawing", "measured; R0.3 printed on the page's slot detail")
+            elif rr != round(sp.corner_r, 3):
+                R.at_least(f"arcs R{rr:g} of the outline and cavities (count)", cnt, n_r, f"{src} drawing", "R15 / R20 printed on the page, the others measured from the drawing")
+            else:
+                R.at_least(f"rounds R{rr:g} of the outline and cavities (count, as built)", cnt, n_r, f"{src} drawing", "measured from the drawing; the printed count is the row above")
+    elif hc.get(round(sp.corner_r, 3)):
         R.at_least(f"outer corners R{sp.corner_r:g} (count, with the cavity rounds of the same radius)", 4 + hc[round(sp.corner_r, 3)], n_corner, src, f"'4-R{sp.corner_r:g}'")
     else:
         R.eq(f"outer corners R{sp.corner_r:g} (count)", 4, n_corner, src, f"'4-R{sp.corner_r:g}'")
@@ -260,7 +358,8 @@ def check(e, sc, out):
     n_tips += hc.get(round(s.tip_r, 3), 0)                            # the hollow's rounds of the tip radius (4060 arms)
     if sp.cross and round(sp.cross.arm_r, 3) == round(s.tip_r, 3):
         n_tips += 8                                                  # so have the eight rounds of the arm tips
-    R.at_least(f"lip-tip rounds R{s.tip_r:g} (count)", n_tips, len(g.get(round(s.tip_r, 3), [])), f"{src} drawing", "measured; R0.3 printed on S5 p.756")
+    if not sp.free:
+        R.at_least(f"lip-tip rounds R{s.tip_r:g} (count)", n_tips, len(g.get(round(s.tip_r, 3), [])), f"{src} drawing", "measured; R0.3 printed on S5 p.756")
     if sp.void and sp.void.r > 0 and round(sp.void.r, 3) != round(s.tip_r, 3):
         R.at_least(f"central cavity rounds R{sp.void.r:g} (count)", 8 * len(sp.void_at), len(g.get(round(sp.void.r, 3), [])), f"{src} drawing", "measured from the drawing, not printed")
     for rr, cnt in sorted(hc.items()):
@@ -272,12 +371,12 @@ def check(e, sc, out):
     if not e.end_tap and not e.wrench:
         R.num("volume = area x L", ea * L, body["volume_mm3"], 0.001 * L * 2, "derived")
     thread, depth = sp.tap
-    tapped = list(sp.bores)                                         # the printed number of tapped holes per end (S2 p.757): 4 on the 4060 and 4080 (the four outer bores)
+    tapped = [sp.bores[i] for i in sp.tapped] if sp.free else list(sp.bores)                                         # the printed number of tapped holes per end (S2 p.757): 4 on the 4060 and 4080 (the four outer bores)
     if e.end_tap:
         # the modelled hole of a tapped end is the printed pilot bore (the ISO tap drill), the thread on it is cosmetic: sources.toml row 1905
         for bx, by, d in tapped:
-            dia = [2 * rr for rr, lst in g.items() for (o, a) in lst if abs(o[1] - bx) < 0.01 and abs(o[2] - by) < 0.01 and abs(abs(a[0]) - 1) < 1e-6]
-            R.num(f"tapped bore ({bx:g}, {by:g}): diameter of the {thread} thread's hole = printed pilot bore", d, dia[0] if dia else None, 0.005,
+            dia = bore_diameter(g, bx, by)
+            R.num(f"tapped bore ({bx:g}, {by:g}): diameter of the {thread} thread's hole = printed pilot bore", d, dia, 0.005,
                   "S1 drawing, S2 p.757", "tap drill, not the nominal thread diameter")
     for side in e.end_tap:
         sel =[t for t in th if (t["start"] < 1 if side == "L" else t["end"] > L - 1) and t["designation"] == thread]

@@ -31,8 +31,8 @@ class Codes(unittest.TestCase):
         self.assertEqual(codes, maker.codes(self.gen, 2))
         self.assertEqual(len(codes), len({c for c, _ in codes}))
         self.assertEqual(Counter(k.split(":")[0] for _, k in codes),
-                         {"valid": 293, "invalid": 665, "candidate": 4292})
-        self.assertEqual(len(maker.codes(self.gen, 0)), 5131)
+                         {"valid": 374, "invalid": 1023, "candidate": 6851})
+        self.assertEqual(len(maker.codes(self.gen, 0)), 8073)
         self.assertNotEqual(codes, maker.codes(self.gen, 2, seed=7))
         self.assertEqual(maker.codes(self.gen, 2, seed=7),
                          maker.codes(self.gen, 2, seed=7))

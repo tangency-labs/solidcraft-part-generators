@@ -37,7 +37,7 @@ fn check_type(fields) {           // -> series ("5"); refuses
     let typ = fields.part_type.to_upper();
     let last = ch(typ, typ.len() - 1);
     if last == "6" {
-        refuse("not_modelled", `${typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550 only (so far)`);
+        refuse("not_modelled", `${typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550 and the other shapes of p.2689 only (so far)`);
     }
     if last != "5" {
         let shown = code_template(fields);
@@ -245,8 +245,26 @@ fn describe_part(ptype, prof, surface, material, length, r, d, tap_thread, tap_d
     desc + `. Generated from the published catalogue dimensions (MISUMI FA catalogue ${page})${groove}. Product page: https://us.misumi-ec.com/vona2/result/?Keyword=${ptype}-${prof}. Not made, endorsed or checked by MISUMI.`
 }
 
+// a code of the other design is refused with the host's own no-match text, so that design's verdict is the one shown (the Python checker and the host
+// route a code to the one design that does not refuse it: tables other_pairs / other_only_types)
+fn has_letter(s) {
+    for i in 0..s.len() { let c = ch(s, i); if c >= "A" && c <= "Z" { return true; } }
+    false
+}
+fn foreign(fields) {
+    let typ = fields.part_type.to_upper();
+    let tok = if fields.profile == () { "" } else { fields.profile.to_string() };
+    if typ in split_bar(param("other_only_types")) { return true; }
+    if `${typ}:${tok}` in split_bar(param("other_pairs")) { return true; }
+    has_letter(tok)
+}
+
 // ---- resolve: fields -> the configuration row and the parameter values -----------------------------------------
 fn resolve(fields) {
+    if foreign(fields) {
+        let shown = code_template(fields);
+        refuse("invalid", "`" + shown + "` is not a MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080 ordering code");
+    }
     let typ = fields.part_type.to_upper();
     let prof = fields.profile;
     let series = check_type(fields);

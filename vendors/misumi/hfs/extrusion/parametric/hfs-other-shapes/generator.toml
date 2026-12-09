@@ -1,0 +1,54 @@
+format = "solidcraft-generator/2"
+id = "hfs-other-shapes"
+name = "MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689"
+license = "CC0-1.0"
+model = "hfs-other-shapes.sc"
+
+[parameters]
+alts = { type = "text", min = 1, max = 80, escape = "[A-Za-z0-9-]" }
+part_type = { type = "text", default = "HFS30A5", min = 3, max = 8, escape = "[A-Za-z0-9]" }
+size = { type = "text", min = 2, max = 6, escape = "[0-9]" }
+length = { type = "decimal", min = 50, max = 4000, step = 0.5, unit = "mm" }
+fixed = { type = "int", min = 0, max = 1 }
+tap_l = { type = "int", min = 0, max = 1 }
+tap_r = { type = "int", min = 0, max = 1 }
+shape_no = { type = "int", min = 1, max = 6 }
+
+[[template]]
+pattern = '[K:fixed]{part_type}-{size}[-{length: decimal 0..999999}][-{alts}]'
+
+[rows."30A20"]
+source = "MISUMI FA catalogue S33 (sources.toml), 2019 (US) p.2689"
+page = "p.2689"
+status = "verified"
+note = "HFS30A5-20: the base face, the slot face (its angle 30 degrees to the base) and the bore 2 position follow the printed numbers where the drawing differs by about 0.5 mm; the cavity walls, boss and rounds are read from the drawing; the cap's inner face is back-solved from the printed area within the drawing's uncertainty; the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
+
+[rows."45A20"]
+source = "MISUMI FA catalogue S33 (sources.toml), 2019 (US) p.2689"
+page = "p.2689"
+status = "verified"
+note = "HFS45A5-20: the base face (10 from the bore axis) and the bore 2 position follow the printed numbers where the drawing differs by about 0.5 mm; the slot face keeps its drawn distance; the left wall's inner face is back-solved from the printed area within the drawing's uncertainty; the printed Ix and Iy are a declared source conflict; the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
+
+[rows."60A20"]
+source = "MISUMI FA catalogue S33 (sources.toml), 2019 (US) p.2689"
+page = "p.2689"
+status = "verified"
+note = "HFS60A5-20: the angled faces, the cavity walls, boss and rounds are read from the drawing (it matches the printed 10, 20 and 60 degrees); the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
+
+[rows."404020"]
+source = "MISUMI FA catalogue S33 (sources.toml), 2019 (US) p.2689"
+page = "p.2689"
+status = "verified"
+note = "HFS5-404020: the cavity, the diagonal wall and the channels are read from the drawing; the printed area and mass are a declared source conflict; the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
+
+[rows."R404020"]
+source = "MISUMI FA catalogue S33 (sources.toml), 2019 (US) p.2689"
+page = "p.2689"
+status = "verified"
+note = "HFSR5-404020: the two cavities, the R18 inner arc and the diagonal web are read from the drawing; the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
+
+[rows."R2020"]
+source = "MISUMI FA catalogue S33 (sources.toml), 2019 (US) p.2689"
+page = "p.2689"
+status = "verified"
+note = "HFSR5-2020: the cavity, the boss R3.5 and the bore opening are read from the drawing; the printed area, mass and moments are declared source conflicts; end tapping is refused (tap size unknown); the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"

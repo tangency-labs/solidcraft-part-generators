@@ -1,4 +1,4 @@
-# misumi.hfs.extrusion: MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550
+# misumi.hfs.extrusion: MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550 and the other shapes of p.2689
 
 Type the ordering code, get the part: `HFS5-2020-497.5-TPW-LEV-REH` inserts a 497.5 mm MISUMI 5 series 2020 extrusion, tapped
 at both ends, with three vertical wrench access holes at the left end and three horizontal ones at the right, as a native,
@@ -46,6 +46,31 @@ The generator has four pieces. Read them in this order.
 `tap_l`, `tap_r`, `wl_rows` / `wl_dir` / `wl_shift` and the same for the right end, and the wrench hole diameter. It also
 writes the part number and the description, which names the source page, links MISUMI's product page and says which values
 are measured from the drawing. `tables/` is written from `data/` by `tools/tables`, never by hand.
+
+## The other shapes (2019 US catalogue p.2689): a second design
+
+`HFS30A5-20-500`, `HFS45A5-20-500` and `HFS60A5-20-500` (two slot faces at 30, 45 and 60 degrees, `HFS__A5` with the angle filling the
+blanks), `HFS5-404020-500` (an L of two 20 wide legs closed by a diagonal web), `HFSR5-404020-500` (the same with an R20 arc and two
+cavities) and `HFSR5-2020-500` (a 20 x 20 with an R15 arc and one cavity, an O3.3 bore) are the six shapes of page 2689. Their sections
+are not slot-cell profiles, so they are the generator's second design, `parametric/hfs-other-shapes/` (its own template
+`[K:fixed]{part_type}-{size}[-{length}][-{alts}]`, reader, tables and recipe; for one code exactly one design accepts it). The profile
+keys are `30A20`, `45A20`, `60A20`, `404020`, `R404020` and `R2020` (the type's own marks and the size).
+
+- **Where the numbers are.** `data/shape.csv` is a table of boundary elements (lines by normal angle and distance from the bore axis or
+  the centre of the square, circle arcs, and lines parallel to a slot flank at the shared 1.5 web), each row with its status (printed,
+  measured, back-solved) and a note; `src/free.py` joins them (rounding each junction) into closed loops. The slot is the shared one
+  (mouth 6, lip 2, cavity 12, depth 6, groove 0.3 at 120 degrees, R0.3). The recipe's sketches are written from those loops.
+- **Printed beats drawn.** The 30A and 45A drawings sit about 0.5 mm off their printed base-to-bore height 10, and the 30A shows 25.4
+  degrees where 30 is printed: the printed numbers are followed (sources.toml 6002). The 45A slot face keeps its drawn distance.
+- **Back-solved (ruling D).** The 45A left wall's inner face (8.0, drawn 8.113) and the 30A cap's inner face (8.023, drawn 8.187)
+  are fitted to the printed area within the drawing uncertainty (0.165 mm).
+- **Declared source conflicts** (`data/conflicts.csv`, shown as `CONFLICT`): the 404020's printed area 429 and mass 1.16; the 45A's
+  printed Ix and Iy; the R2020's printed area 153, mass 0.42 and moments. For each, the tool in the row shows what moving every
+  drawn-only dimension within the uncertainty can and cannot reach.
+- **Not modelled.** Wrench access holes (refused); end tapping on the R2020 (refused: its O3.3 bore is ringed on the page, but the tap size
+  is on the alteration pages, which are not available); `KHFSR5-404020` (the fixed length table has no such row). End tapping on the
+  others is M5 depth 15 on the ringed bores, from the 2014 table (S2), like the 2060 and above. Only `HFS5`, `HFSR5` and `HFS__A5`
+  are sold (A6N01SS-T5, clear anodize, one merged cell on the page); the density of this page's figures is its own group (data/materials.csv).
 
 ## 2. The design
 
@@ -267,6 +292,29 @@ half width, is back-solved from 11.2 to 11.281 (+0.081, inside u = 0.224 mm; rul
 0.162 off and is listed as such. The shoulder height was not used (+0.164 moves the wall 0.33 off; +0.017 only reaches the band edge).
 Its moments are inside the 1 % band, beyond the printed rounding. The corner hollows, lobes and slot are shared values
 (`data/series-common.csv`). `tools/check` passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
+
+### The other shapes (2019 catalogue p.2689): HFS30A5-20, HFS45A5-20, HFS60A5-20, HFS5-404020, HFSR5-404020, HFSR5-2020
+
+`tools/proof <code> --public` for each, against the page's six drawings ([PROOF-HFS30A5-20-500.md](PROOF-HFS30A5-20-500.md),
+[PROOF-HFS45A5-20-500.md](PROOF-HFS45A5-20-500.md), [PROOF-HFS60A5-20-500.md](PROOF-HFS60A5-20-500.md), [PROOF-HFS5-404020-500.md](PROOF-HFS5-404020-500.md),
+[PROOF-HFSR5-404020-500.md](PROOF-HFSR5-404020-500.md), [PROOF-HFSR5-2020-500.md](PROOF-HFSR5-2020-500.md); the pages with the drawing stay local):
+
+| Check | 30A | 45A | 60A | 404020 | R404020 | R2020 |
+|---|---|---|---|---|---|---|
+| Outline against the drawing, max both ways (line 0.33 mm) | 0.785 mm (printed beats drawn, below) | 0.628 / 0.589 mm (same) | 0.111 / 0.100 mm | 0.111 / 0.100 mm | 0.005 mm | 0.110 / 0.100 mm |
+| Area, mm2 (printed) | 227.50 (228) | 220.78 (221) | 227.38 (227) | 433.94 (429): CONFLICT, declared | 419.28 (419) | 149.45 (153): CONFLICT, declared |
+| Ix / Iy, mm4 (printed) | 8002 / 9842 (8000 / 9800) | 8590 / 9466 (8200 / 9200): CONFLICT, declared | 8664 / 9258 (8600 / 9200) | 65936 (66100) | 59595 (59500) | 5524 (5700): CONFLICT, declared |
+| Ix + Iy from SolidCraft's inertia tensor, mm4 (printed sum) | 17781 (17800) | 17990 (17400): CONFLICT, declared | 17868 (17800) | 131643 (132200) | 118897 (119000) | 10999 (11400): CONFLICT, declared |
+| Mass, kg/m at 2.69 g/cm3 (printed) | 0.612 (0.61) | 0.594 (0.59) | 0.612 (0.61) | 1.167 (1.16): CONFLICT, declared | 1.128 (1.13) | 0.402 (0.42): CONFLICT, declared |
+| Slot, lip, bore, corner round, groove depth and 120 degree groove, overall size where printed | printed | equal | equal | equal | equal | equal |
+
+The 30A and 45A outlines differ from the drawing by up to 0.785 and 0.628 mm: the printed base-to-bore height 10 and the printed
+30 degrees (the 30A drawing shows 25.4) are followed where the drawing differs by about 0.5 mm (sources.toml row 6102), and the 45A left wall (8.0, drawn
+8.113) and the 30A cap (8.023, drawn 8.187) are back-solved from the printed area within u = 0.165 mm (ruling D), so those rows stay beyond the line width, with their notes. Every
+declared conflict is in `data/conflicts.csv`; the SolidCraft inertia-tensor row follows the section moments' conflict. The other shapes read the shared slot,
+groove, bore, tapping and web values from `data/series-common.csv` (ruling E); the density of this page's figures is its own group, `A6N01SS-T5 [S33]`
+(2.69 g/cm3, fitted from the 60A, 45A, 30A and R404020; the 404020 and R2020 are left out by their area conflicts). `tools/check` passes every code in `codes.txt`
+on SolidCraft 0.55.0 and 0.57.0.
 
 ## Run
 
