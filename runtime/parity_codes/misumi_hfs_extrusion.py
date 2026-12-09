@@ -17,7 +17,7 @@ def _sold(types, profile):
 
 def _token(key):
     """The size as the ordering code writes it: 30A20 -> 20, R2020 -> 2020, 2020 -> 2020 (the type carries the 30A / R)."""
-    if key[0] == "R":
+    if key[0] in "RP":
         return key[1:]
     return key.split("A", 1)[1] if "A" in key else key
 
@@ -38,6 +38,9 @@ def codes(gen, n, seed=20261208):
     lmin, lmax, step = par["l_min"], par["l_max"], par["l_step"]
     alltypes = sorted({r["type"] for r in types})
     tokens = {(t, _token(p["key"])) for p in profiles for t in _sold(types, p["key"])}      # the (type, size) pairs that are sold
+    milled = [r for t in sorted((gen.dir / "parametric").glob("*/tables/milled.csv")) for r in read_csv(t)]       # the HFSP5 sizes (the base section's key in `base`)
+    tokens |= {("HFSP5", m["size"]) for m in milled}
+    base_tap = {p["key"]: float(p["tap_depth"] or 15.0) for p in profiles}
     out, seen = [], set()
 
     def add(code, kind):
@@ -124,6 +127,36 @@ def codes(gen, n, seed=20261208):
             for L in (1000, 4000):
                 if str(L) not in r["lengths"].split("|"):
                     add(f"K{r['type']}-{tok}-{L}", "invalid: K length not sold")
+    mlo, mhi = par["l_min_milled"], par["l_max_milled"]
+    for m in milled:              # the HFSP5 (S35 p.2690): 100-3000 mm, tapping, and the counterbore / wrench hole codes that are valid and refused
+        tok = m["size"]; tapd = base_tap[m["base"]]
+        spread = [mlo, mlo + step, 2 * tapd, 2 * tapd + step, 120.0, 500.0, 1500.0, 1500.5, mhi - step, mhi] + [length() for _ in range(n)]
+        for L in spread:
+            add(f"HFSP5-{tok}-{_fmt(L)}", "valid" if mlo <= L <= mhi else "invalid: length out of range")
+        for L in (mlo - step, 99.0, 50.0, mhi + step, 3001.0, 4000.0, 100.25, 100.3, 500.75):
+            add(f"HFSP5-{tok}-{_fmt(L)}", "invalid: length out of range or off the step")
+        for a in TAP:
+            for L in (100.0, 250.0, 500.0, 1000.0, 3000.0):
+                add(f"HFSP5-{tok}-{_fmt(L)}-{a}", "candidate")
+        for L in (2 * tapd - step, 2 * tapd, 30.0):
+            add(f"HFSP5-{tok}-{_fmt(L)}-TPW", "candidate")
+        for a in ("Z5", "Z6", "XA20", "XB45", "XC80.5", "XD120", "XE7", "D7", "AV100", "BV120", "CV1000", "DV1880", "EV1900", "Z5-XA20", "D7-AV100", "LTP-Z6-XA20"):
+            add(f"HFSP5-{tok}-2000-{a}", "candidate")
+        for a in ("LCH", "LEV", "RWH", "LCP", "FL", "FR", "SC", "CW", "X5", "X8", "LHP", "HPW", "ZZ", "Z7", "Z", "XA", "XF20", "XA20.", "XA2.0.1", "AV", "D8", "D", "FV100", "AV.5"):
+            add(f"HFSP5-{tok}-500-{a}", "invalid: not an alteration of the HFSP5")
+        add(f"HFSP5-{tok}-500-LTP-LTP", "invalid: alteration twice")
+        add(f"HFSP5-{tok}-500-LTP-TPW", "invalid: end tapped twice")
+        add(f"HFSP5-{tok}-500-Z5-Z5", "invalid: alteration twice")
+        add(f"KHFSP5-{tok}-1000", "invalid: K type not sold in this profile")
+        add(f"KHFSP5-{tok}-4000", "invalid: K type not sold in this profile")
+        add(f"HFSP5-{tok}", "invalid: no length")
+        add(f"hfsp5-{tok}-500-ltp", "valid")
+        add(f"  HFSP5-{tok}-500 ", "valid")
+        for t in ("HFS5", "HFSB5", "NFS5", "CAF5", "HFSY5"):
+            if (t, tok) not in tokens:
+                add(f"{t}-{tok}-500", "invalid: type not sold in this profile")
+    for c in ("HFSP5-1515-500", "HFSP5-3030-500", "HFSP5-2060-3000.5", "HFSP6-2020-500", "HFSP5-2020-500--LTP"):
+        add(c, "invalid: unknown size or type")
     have = {(r["type"], q) for r in fixed for q in r["profiles"].split("|")}
     for p in profiles:            # a sold type with no fixed length row for the profile (the page's fixed table lacks it): no K code
         for t in _sold(types, p["key"]):
@@ -156,13 +189,18 @@ def expected(part) -> dict:
         w = part.wrench.get(side)
         return (w["rows"], 0 if w["orient"] == "H" else 1, w["shift"]) if w else (0, 0, 0.0)
     (lr, ld, ls), (rr, rd, rs) = end("L"), end("R")
-    p = {"part_type": part.type.removeprefix("K") if part.fixed else part.type, "profile": part.profile, "length": part.length,
+    spec = part.spec
+    axis = spec.mill_axis                    # an HFSP5: the section is the HFS5 one it is cut from (profile and configuration), the milled faces are the two mill_* switches
+    p = {"part_type": part.type.removeprefix("K") if part.fixed else part.type, "profile": spec.skey, "length": part.length,
          "fixed": "1" if part.fixed else "0", "tap_l": "1" if "L" in part.end_tap else "0", "tap_r": "1" if "R" in part.end_tap else "0",
          "wl_rows": lr, "wl_dir": ld, "wl_shift": ls, "wr_rows": rr, "wr_dir": rd, "wr_shift": rs}
     if part.wrench:
         p["wh_d"] = part.wrench_d
+    p["mill_z"] = "1" if axis == "Z" else "0"
+    p["mill_y"] = "1" if axis == "Y" else "0"
     if part.spec.free:                       # the second design (the other shapes): the size as the code writes it, no profile or wrench values
-        p = {"part_type": p["part_type"], "size": _token(part.profile), "length": part.length, "fixed": p["fixed"], "tap_l": p["tap_l"], "tap_r": p["tap_r"]}
-    return {"configuration": part.profile, "parameters": p,
+        p = {"part_type": p["part_type"], "size": _token(part.profile), "length": part.length, "fixed": p["fixed"], "tap_l": p["tap_l"], "tap_r": p["tap_r"],
+             "mill_z": p["mill_z"]}
+    return {"configuration": spec.skey, "parameters": p,
             "properties": {"description": part.description, "material": part.material, "surface": part.surface,
                            "tolerance": part.tolerance, "notes": part.notes, "type_name": part.type}}

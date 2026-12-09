@@ -18,15 +18,27 @@ with patch.dict(sys.modules, {
 
 
 class ProofPage(unittest.TestCase):
-    def write(self, rows=(), indep=(), spec=(), notes=(), cmpd=None):
+    def write(self, rows=(), indep=(), spec=(), notes=(), cmpd=None, meta=None):
         b = dict(code='A<&"', generator="example", generator_version="1", solidcraft="v<1",
                  inserted_by="reader (details)", spec_rows=spec)
         props = dict(area=12, Iu=3, Iv=4, Zu=5, Zv=6, lines=4, arcs=0, centroid=(0, 0))
         with tempfile.TemporaryDirectory() as folder:
             out = Path(folder)
-            result = page.write(out, b, props, None, cmpd, list(rows), list(indep), list(notes), {}, None, [])
+            result = page.write(out, b, props, None, cmpd, list(rows), list(indep), list(notes), meta or {}, None, [])
             self.assertEqual(result, out / "index.html")
             return result.read_text()
+
+    def test_a_schematic_drawing_is_not_held_to_half_its_line_width(self):
+        cmpd = dict(samples=10, max=2.0, max_kept=2.0, p95_kept=1.0, mean_kept=0.5, excluded=[], reverse_max=1.0, worst=[], stroke_mm=0.3)
+        drw = dict(stroke_mm=0.3, pt_per_mm=1.0, scale_x_vs_y=1.0, segments=[], all_paths_mm=[], clip_mm=[(0, 0), (1, 1)])
+        b = dict(code="A", generator="example", generator_version="1", solidcraft="v1", inserted_by="reader", spec_rows=[])
+        props = dict(area=12, Iu=3, Iv=4, Zu=5, Zv=6, lines=4, arcs=0, centroid=(0, 0), loops=[])
+        with tempfile.TemporaryDirectory() as folder:
+            for meta, word in (({"schematic": True}, "schematic"), ({}, "more than half")):
+                with self.subTest(meta=meta):
+                    out = Path(folder) / ("s" if meta else "n"); out.mkdir()
+                    text = page.write(out, b, props, None, cmpd, [], [], [], meta, None, []).read_text()
+                    self.assertIn(word, text)
 
     def test_evaluate_reference_precedence_and_missing_values(self):
         cases = [({"printed": 10, "drawing": 99, "ours": 10.005}, True),

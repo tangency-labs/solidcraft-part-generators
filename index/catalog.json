@@ -3,8 +3,8 @@
  "generators": [
   {
    "id": "misumi.hfs.extrusion",
-   "name": "MISUMI aluminium extrusions: 5 series 2020 to 2550, other shapes (p.2689), 6 series 3030",
-   "version": "0.11.0",
+   "name": "MISUMI aluminium extrusions: 5 series 2020 to 2550, other shapes (p.2689), milled HFSP5 (p.2690), 6 series 3030",
+   "version": "0.12.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -27,6 +27,8 @@
     "HFS45A5",
     "HFS60A5",
     "404020",
+    "HFSP5",
+    "milled surface",
     "HFS6",
     "3030"
    ],
@@ -37,7 +39,9 @@
     "MISUMI 5 series",
     "MISUMI 6 series",
     "end tapping",
-    "wrench access hole"
+    "wrench access hole",
+    "milled surfaces",
+    "linear guide"
    ],
    "matches": [
     {
@@ -142,6 +146,32 @@
      ]
     },
     {
+     "id": "hfsp5",
+     "generator": "extrusion",
+     "pattern": "^HFSP5-(?P<profile>2020|4020|2040|2525|5025|2550|6020|2060|8020|2080|4040|6040|4060|8040|4080|404020)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "profile": "{profile}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "HFSP5-2020-500",
+      "HFSP5-4020-300-LTP",
+      "HFSP5-2525-1000-TPW",
+      "HFSP5-404020-150",
+      "HFSP5-4040-800-LTP",
+      "HFSP5-8040-3000"
+     ],
+     "negative_examples": [
+      "HFSP5-2020",
+      "HFSP5-4020-",
+      "KHFSP5-2020-1000",
+      "HFSP6-2020-500",
+      "HFSP5-3030-500"
+     ]
+    },
+    {
      "id": "hfs6-3030",
      "generator": "extrusion",
      "pattern": "^K?(?:HFS|HFSB|CAF|HFSY)6-(?P<profile>3030)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
@@ -168,7 +198,7 @@
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
-   "sources_hash": "sha256:d6be2fe32e6699b737606b37171140fd61c65af4d29ff5fd52b5db40f983b995"
+   "sources_hash": "sha256:e8fe12460195d8d65bdc7502de8b76882906453f20ba15e8809ec096cbb8311b"
   }
  ]
 }

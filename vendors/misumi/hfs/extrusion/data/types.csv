@@ -18,3 +18,4 @@ HFS6,6,3030,A6N01SS-T5,Clear anodize,S34,"p.571 type table (HFS6 / KHFS6, one ce
 HFSB6,6,3030,A6N01SS-T5,Black anodize,S34,"p.571 type table (HFSB6 / KHFSB6, the A6N01SS-T5 cell is merged over EFSB6, HFSB6, HFSLB6, CAF6 and HFSY6)",labelled
 CAF6,6,3030,A6N01SS-T5,Clear coating (anodize + clear coating),S34,"p.571 type table (CAF6 / KCAF6, in the merged A6N01SS-T5 cell)",labelled
 HFSY6,6,3030,A6N01SS-T5,Baked paint (yellow),S34,"p.571 type table (HFSY6 / KHFSY6, in the merged A6N01SS-T5 cell)",labelled
+HFSP5,5,P2020|P4020|P2040|P2525|P5025|P2550|P6020|P2060|P8020|P2080|P4040|P6040|P4060|P8040|P4080|P404020,A6N01SS-T5,Anodize (milled surfaces and cut ends not anodized),S35,"p.2690 header and product table (HFSP5 only: no other type, no K length)",labelled

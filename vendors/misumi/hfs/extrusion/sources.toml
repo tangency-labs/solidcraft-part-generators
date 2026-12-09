@@ -67,6 +67,12 @@ catalogue = "MISUMI FA catalogue 2014, \"6 Series Aluminum Extrusions 30mm Squar
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_571.pdf"
 pages = "2-571 (the 30 mm square, slot 8: drawing, type table, product table, Configurable and Fixed Length tables; p.2-572 is the same family's other shapes, not used here)"
 
+[[source]]
+id = "S35"
+catalogue = "MISUMI FA catalogue 2019 (US), 'Aluminum Extrusions (HFS5 Series) With Milled Surfaces (20, 25, 40 mm Square)' (HFSP5): the milled-surface drawings, the detailed view of the slot on a milled surface, the product table (T, A, length range, alteration charges, tapping) and the alteration tables"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2690.pdf"
+pages = "2690 (the left-hand page of the two-page spread 2690 / 2691; page 2691 is Curved Extrusions HFSMG5 / HFSFMG5, bent, not milled: not used here); the PDF is the spread, page index 0"
+
 [[dimension]]
 id = 1
 item = "Overall width and height"
@@ -1219,3 +1225,103 @@ source_text = "S33 p.2689"
 page = "p.2689"
 status = "none"
 note = "recorded so that nothing is guessed"
+
+[[dimension]]
+id = 8001
+item = "HFSP5: the type, the sizes and the material"
+value = "type HFSP5 only; 16 sizes: 2020, 4020, 2040, 2525, 5025, 2550, 6020, 2060, 8020, 2080, 4040, 6040, 4060, 8040, 4080, 404020; Material A6N01SS-T5 Aluminum Alloy; Surface Treatment Anodize; milled and cut end surfaces are not anodized"
+source = ["S35"]
+source_text = "S35 p.2690 'Material: A6N01SS-T5 Aluminum Alloy', 'Surface Treatment: Anodize', 'Milled and cut end surfaces are not anodized', the part number column HFSP5 and its size column"
+page = "p.2690 header, drawing block and product table"
+status = "labelled"
+note = "labelled. Every size is the section of the HFS5 product of the same size without the P (a printed instruction on the page: 'For detailed dimensions and shapes EXCEPT the slots on the milled surface, A and T dimensions, please refer to the drawing of the product of the below Part Number Without P. (For HFS5 series, refer to P.2686)'). The page has no K (fixed length) type and no other type: HFSP5 only"
+
+[[dimension]]
+id = 8002
+item = "HFSP5: length range, step and tolerance"
+value = "L 100 to 3000 mm, 0.5 mm increment, L +-0.5"
+source = ["S35"]
+source_text = "S35 p.2690 product table column 'L 0.5 mm Increment' (100-3000), drawing 'L +-0.5'"
+page = "p.2690 product table and drawing"
+status = "labelled"
+note = "labelled. The HFS5 pages sell 50 to 4000 (S1 p.529): the milled product has its own range, so the reader uses data/params.csv l_min_milled / l_max_milled for HFSP5 and the HFS5 values for everything else. The page prints no high-precision cut (SC), no chamfer (CW) and no K length for HFSP5"
+
+[[dimension]]
+id = 8003
+item = "HFSP5: the printed T and A of each size"
+value = "2020: T 19.2, A 20; 4020: 19.2, 40; 2040: 39.2, 20; 2525: 24.2, 25; 5025: 24.2, 50; 2550: 49.2, 25; 6020: 19.2, 60; 2060: 59.2, 20; 8020: 19.2, 80; 2080: 79.2, 20; 4040: 39.2, 40; 6040: 39.2, 60; 4060: 59.2, 40; 8040: 39.2, 80; 4080: 79.2, 40; 404020: 39.2, 40 (mm)"
+source = ["S35"]
+source_text = "S35 p.2690 product table, columns T and A"
+page = "p.2690 product table"
+status = "labelled"
+note = "labelled. T is the overall dimension across the two milled faces, A the width of a milled face (the drawings: 'T +-0.05' beside the section, 'A' under it). Each T is the size's dimension across the milled faces less 0.8: see 8004"
+
+[[dimension]]
+id = 8004
+item = "HFSP5: the milled faces and the milled depth"
+value = "the two faces at the ends of T are milled (the blue 'Milled Surface' marks on the lip flats of the top and bottom faces of every drawing); milled depth 0.4 mm on each, the same for every size: (20 - 19.2) / 2"
+source = ["S35"]
+source_text = "S35 p.2690 drawings (the blue marks on the top and bottom lips of each section; none on the sides); product table T"
+page = "p.2690 drawings and product table"
+status = "derived"
+note = "derived. The depth is not a printed number: it follows from the printed T of every size (size - T = 0.8 on all 16 rows, whichever axis the faces are on) and from the printed milled lip 1.6 (the HFS5 lip 2 less 0.4: row 8005). One value for the series (data/series-common.csv row mill_d, RULING E). The blue marks are drawn shorter than the flats: they mark the faces, not their extent, so the whole flat of each lip is milled (the section is cut by the plane T/2 from the centre)"
+
+[[dimension]]
+id = 8005
+item = "HFSP5: the slot on a milled face"
+value = "slot 6 wide, cavity 12 wide, 4 below the lip, lip 1.6 +-0.2 on the milled face"
+source = ["S35"]
+source_text = "S35 p.2690 detailed view of slot on milled surface: '6', '12', '4', '1.6 +-0.2'"
+page = "p.2690 detailed view"
+status = "labelled"
+note = "labelled. 1.6 is the HFS5 lip 2 (S32 p.2686, S31 p.2688) less the milled depth 0.4, so the printed 1.6 agrees with the depth of 8004; the loader asserts it. The 4 is the cavity depth below the lip (the HFS5 slot depth 6 less the lip 2) and is unchanged by milling. The note beside the view ('Due to the extrusion tolerance, the thickness tolerance of the slot on the milled surface becomes as shown above, while T dimension tolerance is +-0.1') is recorded in 8006"
+
+[[dimension]]
+id = 8006
+item = "HFSP5: tolerances and form"
+value = "T +-0.05 on every drawing; the detailed view's note says 'T dimension tolerance is +-0.1'; parallelism 0.1 / 100 to datum D; roughness 6.3 on the milled faces"
+source = ["S35"]
+source_text = "S35 p.2690 drawings 'T +-0.05', the note on the detailed view, '0.1 / 100 D', '6.3' marks"
+page = "p.2690 drawings"
+status = "labelled"
+note = "labelled. The two printed tolerances of T disagree (+-0.05 on the drawings, +-0.1 in the note on the slot detail). No geometry depends on them: the model is at the nominal T, and the part text states +-0.05 (the drawings') and names the note. Parallelism and roughness are not geometry and are not modelled"
+
+[[dimension]]
+id = 8007
+item = "HFSP5: tapping"
+value = "LTP, RTP, TPW (the alteration charge table's 'Tapping (Refer to P.2864)'); Tap Shapes: M5 Depth 15 for 2020, 4020, 2040, 6020, 2060, 8020, 2080, 4040, 6040, 4060, 8040, 4080, 404020; M8 Depth 24 for 2525, 5025, 2550"
+source = ["S35"]
+source_text = "S35 p.2690 product table, column 'Tapping (Refer to P.2864) Tap Shapes', and the example 'HFSP5 - 4040 - 800 - LTP'"
+page = "p.2690 product table and alteration example"
+status = "labelled"
+note = "labelled. The same threads as the HFS5 of the same section (S2 p.757): the tapped bores are the section's bores, which milling does not touch. The 5025 is the 2550 on its side (M8 Depth 24 on the page)"
+
+[[dimension]]
+id = 8008
+item = "HFSP5: counterboring and wrench holes"
+value = "Counterboring Z5 (d 5.5, d1 9.5) and Z6 (d 6.5, d1 11) with XA to XE the distance from the left end plane, 7 to (L-7); Drill Wrench Hole D7 (7.35) with AV to EV the distance from the left end plane, 7 to (L-7); examples 'HFSP5 - 404020 - 150 - Z5 - XA20 - XB45 - XC80 - XD120' and 'HFSP5 - 2020 - 2000 - D7 - AV100 - BV120 - CV1000 - DV1880 - EV1900'"
+source = ["S35"]
+source_text = "S35 p.2690 alteration table 'Specifications of Hole Size & Position' and the two part number examples"
+page = "p.2690 alteration table"
+status = "labelled"
+note = "labelled and not modelled. The page prints the diameters and the position range, not the depth of the counterbore or which walls the wrench hole passes, and its direction drawings ('Counterboring Direction' and 'Wrench Hole Machining Direction', one small picture per section) are too small to read a position or a face from. The codes are valid; the reader refuses them with a message that says so (nothing is guessed)"
+
+[[dimension]]
+id = 8009
+item = "HFSP5: orientation of the drawn sections"
+value = "the page draws 4020, 5025, 6020, 8020, 6040 and 8040 with A horizontal (the sections of 2040, 2550, 2060, 2080, 4060 and 4080 on their sides), and 2020, 2040, 2525, 2550, 2060, 2080, 4040, 4060, 4080 and 404020 upright"
+source = ["S35"]
+source_text = "S35 p.2690 drawings 'Square Type', 'Rectangle Type (Horizontal)', 'Rectangle Type (Vertical)', 'L-Shaped Type'"
+page = "p.2690 drawings"
+status = "labelled"
+note = "labelled. The model keeps the axes of the HFS5 section it is cut from (section on its YZ plane, first axis across, second up) and mills the faces at the ends of T: for the six horizontal sizes T is therefore along the model's Y and A along Z. The part is the same whichever way it lies; the part text says which way. An open question for the reviewer"
+
+[[dimension]]
+id = 8010
+item = "What was not resolved on the HFSP5 page"
+value = "K lengths (none printed); high-precision cut and chamfer alterations (not listed on this page); the depth of the counterbore and the faces the wrench hole passes; a printed mass, sectional area or moment of inertia (the page has none: it refers to the HFS5 tables); the page 2691 curved extrusions"
+source = ["S35"]
+source_text = "S35 p.2690"
+page = "p.2690"
+status = "none"
+note = "recorded so that nothing is guessed. With no printed area, mass or moment the section is checked against the HFS5 section it is cut from (the area it must lose is computed from the printed T and the lip tips and corner rounds) and against SolidCraft's own measure of the part, not against a published table"
