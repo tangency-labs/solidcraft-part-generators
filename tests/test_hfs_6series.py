@@ -1,7 +1,8 @@
 """MISUMI HFS extrusion generator, the 6 series 3030 (S34 p.571): the series values it has of its own (RULING E), the loader rules the 3030 needed
 (a bore without a diameter takes the shared one, a round named corner_r, the shared bore diameter read off the tapped bores only), the section
 against the printed table, the density, the routing of the 6 series codes and the recipe's feature names. No SolidCraft needed."""
-import copy, json, os, sys, unittest
+import copy, json, os, sys, types, unittest
+from unittest.mock import patch
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GEN = os.path.join(ROOT, "vendors", "misumi", "hfs", "extrusion")
 sys.path.insert(0, ROOT)
@@ -9,7 +10,11 @@ sys.path.insert(0, GEN)
 from runtime.table import read_csv
 import math
 from runtime.proof import section as sec
-from src import check, common, ext, free, profiles as pr, proof
+# src.proof reads the catalogue drawing through runtime.proof.pdfvec, which imports pypdf; these tests never open a PDF, so it is
+# stubbed (as in test_proof_drawing) and the quick CI job needs no PDF library.
+with patch.dict(sys.modules, {"pypdf": types.SimpleNamespace(PdfReader=None),
+                              "pypdf.generic": types.SimpleNamespace(ContentStream=None)}):
+    from src import check, common, ext, free, profiles as pr, proof
 
 PROF = read_csv(os.path.join(GEN, "data", "profiles.csv"))
 COMMON = read_csv(os.path.join(GEN, "data", "series-common.csv"))
