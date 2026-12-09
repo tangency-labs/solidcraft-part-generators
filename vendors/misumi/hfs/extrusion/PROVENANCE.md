@@ -157,7 +157,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 7006 | HFS6-3030: end tapping | M8, depth 24, one tapped hole per end (the O6.8 centre bore); the four corner holes are not tapped | S2 | 2014 p.2-757 tapping table | published |
 | 7007 | HFS6-3030: the four corner holes | four O4.2 holes, 23.2 apart (centres at +-11.6 on both axes), through the whole length | S34 | p.571 drawing | labelled |
 | 7008 | HFS6-3030: the types, material, surfaces and fixed lengths | HFS6 clear anodize, HFSB6 black anodize, CAF6 clear coating, HFSY6 baked paint (yellow); all A6N01SS-T5; the fixed length KHFS6 1000 and 4000, KHFSB6, KCAF6 and KHFSY6 4000 only | S34 | p.571 type table and fixed length tables | labelled |
-| 7009 | HFS6-3030: valid codes that are refused as not modelled | types NEFS6, NEFSB6, EFS6, EFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6, HFSLB6 (light) and the flat-sided, one-sided and other types of p.572 and p.757; the sizes 30300, 5050, 50100, 100100, 6060, 6090, 60120 and 606030 | S2 | p.571, p.757 | published |
+| 7009 | HFS6-3030: valid codes that are refused as not modelled | types NEFS6, NEFSB6, EFS6, EFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6, HFSLB6 (light) and the flat-sided, one-sided and other types of p.572 and p.757; the sizes 30300, 5050, 50100, 100100 and 606030. Reasons: 30300 lists the EFS6 only and its configurable area 2962 disagrees with its fixed-length area 2,970 (S36 p.576); 5050, 50100 and 100100 have four-lobed bore cores (a 44 mm2 loop round each O6.8 bore) and multi-chamber cavities that the section tables here do not yet carry (an automatic read of the 5050 with a plain cavity gives 909.7 mm2 against the printed 857); 606030 has a non-convex L-shaped outline (S36 p.578) | S2 | p.571, p.757 | published |
 | 7010 | HFS6-3030: the slot floor | a flat floor: two collinear segments, no centre groove | S34 | p.571 drawing | measured |
 | 7011 | HFS6-3060, 3090, 30120, 6060, 6090 and 60120: the printed sections and bores | 30 x 60, 30 x 90, 30 x 120, 60 x 60, 60 x 90, 60 x 120; the slot (mouth 8, lip 2, cavity 16.5, depth 9) and the 4-R2 corners as on the 3030; O6.8 bores: 2, 3 and 4 plain circles on the long axis of the 3060, 3090 and 30120 (3060 at y = +-15, 3090 at 30, 0, -30, 30120 at +-45 and +-15), 4 keyholes in the cavity outline on the 6060 and 6090 (at (+-15, +-15) and (+-15, +-30)) and 4 plain circles at (+-15, +-45) on the 60120 | S36 | p.573, p.575, p.576 and p.577 drawings | labelled |
 | 7012 | the 6 series sizes of S36 (3060, 3090, 30120, 6090, 60120): the four O4.2 corner holes (the 6060 has none) | four O4.2 holes through the whole length: 23.2 apart across (+-11.6) on the 30 mm sizes and 53.2 (+-26.6) on the 60 mm ones; along the section 53.25 (3060: +-26.625), 83.2 (3090, 6090: +-41.6) or 113.2 (30120, 60120: +-56.6) | S36 | p.573, p.576 and p.577 drawings | labelled |
@@ -200,7 +200,7 @@ Data tables (every row cites a source id and page):
 - `data/shape.csv`: 360 rows
 - `data/types.csv`: 28 rows
 
-Sources hash: `sha256:da4f1a51492853327a98c841dd74d3ff753c430b977f0e7d94ae7af5e22b32e3` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:dec16be04da4248477cbe020621eb33370fbb0c4b7d7294c39d47cfceeaf426d` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -718,7 +718,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hfs.extrusion",
   "version": "0.13.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:da4f1a51492853327a98c841dd74d3ff753c430b977f0e7d94ae7af5e22b32e3"
+  "sources_hash": "sha256:dec16be04da4248477cbe020621eb33370fbb0c4b7d7294c39d47cfceeaf426d"
 }
 ```
 

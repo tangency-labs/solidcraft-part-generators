@@ -1083,9 +1083,9 @@ note = "labelled. The density is the pooled 2014 A6N01SS-T5 value (data/material
 [[dimension]]
 id = 7009
 item = "HFS6-3030: valid codes that are refused as not modelled"
-value = "types NEFS6, NEFSB6, EFS6, EFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6, HFSLB6 (light) and the flat-sided, one-sided and other types of p.572 and p.757; the sizes 30300, 5050, 50100, 100100, 6060, 6090, 60120 and 606030"
+value = "types NEFS6, NEFSB6, EFS6, EFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6, HFSLB6 (light) and the flat-sided, one-sided and other types of p.572 and p.757; the sizes 30300, 5050, 50100, 100100 and 606030. Reasons: 30300 lists the EFS6 only and its configurable area 2962 disagrees with its fixed-length area 2,970 (S36 p.576); 5050, 50100 and 100100 have four-lobed bore cores (a 44 mm2 loop round each O6.8 bore) and multi-chamber cavities that the section tables here do not yet carry (an automatic read of the 5050 with a plain cavity gives 909.7 mm2 against the printed 857); 606030 has a non-convex L-shaped outline (S36 p.578)"
 source = ["S2"]
-source_text = "S2 p.757 tapping table (the 6 series sizes it lists); S34 p.571 type table"
+source_text = "S2 p.757 tapping table (the 6 series sizes it lists); S34 p.571 type table; S36 p.576 (30300), p.579 (5050, 50100, 100100), p.578 (606030)"
 page = "p.571, p.757"
 status = "published"
 note = "recorded so that nothing is guessed: each is a valid catalogue code whose section this generator has not read; the checker and the code reader refuse it as not modelled (NOT_YET / OTHER_TYPES in src/ext.py)."
