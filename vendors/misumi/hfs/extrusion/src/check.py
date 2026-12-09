@@ -15,6 +15,13 @@ from . import ext, profiles as pr
 POLAR_MAX_L = 1000.0     # mm: SolidCraft's inertia tensor of a long bar drifts from the section's polar moment as L grows (on 0.57.0:
                          # 2020 -1.4 % at 1500 mm and -3.3 % at 4000 mm, 2040 -2.1 % at 4000 mm), so the row is made up to here
 
+def bore_diameter(g, bx, by):
+    """Diameter of the bore at (bx, by): the innermost (smallest-radius) full cylinder about that axis, or None. g is cyl_groups(faces):
+    {radius: [(origin, axis), ...]}. A boss or wall around the bore (the free sections' cavities) is always larger, so the bore is the
+    smallest one by construction; a wrongly sized bore is returned as it is, so the caller's comparison fails."""
+    rs = [rr for rr, lst in g.items() for (o, a) in lst if abs(o[1] - bx) < 0.01 and abs(o[2] - by) < 0.01 and abs(abs(a[0]) - 1) < 1e-6]
+    return 2 * min(rs) if rs else None
+
 def facing(sp, off):
     """The bottom slot facing the top slot at `off`. The outline runs CCW, so the top side's tangent points -x and the bottom's +x:
     the slot straight below the top one at `off` sits at -off along the bottom side (the 4060/4080 have two slots per face)."""
@@ -368,9 +375,8 @@ def check(e, sc, out):
     if e.end_tap:
         # the modelled hole of a tapped end is the printed pilot bore (the ISO tap drill), the thread on it is cosmetic: sources.toml row 1905
         for bx, by, d in tapped:
-            dia = [2 * rr for rr, lst in g.items() for (o, a) in lst if abs(o[1] - bx) < 0.01 and abs(o[2] - by) < 0.01 and abs(abs(a[0]) - 1) < 1e-6]
-            dia.sort(key=lambda x: abs(x - d))        # a boss around the bore (the free sections' cavities) is a cylinder about the same axis: the bore is the one nearest the printed pilot
-            R.num(f"tapped bore ({bx:g}, {by:g}): diameter of the {thread} thread's hole = printed pilot bore", d, dia[0] if dia else None, 0.005,
+            dia = bore_diameter(g, bx, by)
+            R.num(f"tapped bore ({bx:g}, {by:g}): diameter of the {thread} thread's hole = printed pilot bore", d, dia, 0.005,
                   "S1 drawing, S2 p.757", "tap drill, not the nominal thread diameter")
     for side in e.end_tap:
         sel =[t for t in th if (t["start"] < 1 if side == "L" else t["end"] > L - 1) and t["designation"] == thread]
