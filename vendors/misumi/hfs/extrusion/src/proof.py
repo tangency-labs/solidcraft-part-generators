@@ -536,6 +536,20 @@ def _fweb_needed(sp):
         else: lo = m
     return (lo + hi) / 2
 
+BACKSOLVED_USED = {"45A20": 8.0, "30A20": 8.023}     # the values in data/shape.csv (status derived)
+# the sweep behind each declared conflict (the same figures as data/conflicts.csv, which the checks quote): which drawn values were tried, how far, what was reached
+CONFLICT_SWEEP = {
+    "404020": "the seven drawn-only dimensions (the diagonal wall and the walls of the two side channels) were each moved up to u = 0.165 mm (ruling D) and jointly; the area reaches 427.6 mm2 at best "
+              "(band 428.5 to 429.5), but only with the moments lowered to about 65600 (band 66050 to 66150); the closest least-squares compromise of the area and moment bands leaves the area 1.56 mm2 above its band "
+              "and the moments 106 mm4 below theirs. The printed 8, 2, 5-R1 and the shared slot and web values are not moved (ruling E).",
+    "45A20": "the nine drawn-only dimensions (the slot face and cap distances, the wall, boss and flank positions) were each moved up to u = 0.165 mm and jointly; they lower the moments only at the cost of the area, "
+             "and the closest compromise of the area and both moment bands (all nine at their bounds) leaves the area 0.41 mm2 below its band, Ix 62 mm4 above and Iy 29 mm4 above theirs. "
+             "The printed 10, 20 and 45 degrees are followed; the 8.0 wall is already a ruling-D back-solve.",
+    "R2020": "the five drawn-only dimensions of the cavity (the boss radius, the bore opening sides and the slot web positions) were each moved up to u = 0.165 mm and jointly; the area reaches 152.5 mm2 at best "
+             "(band 152.5 to 153.5), and then the moments are 5546, 104 below their band (5650 to 5750); the closest compromise (all five at their bounds) leaves the moments 151 mm4 below it. "
+             "The printed R15, the arc wall 1, O3.3 and the shared slot values are not moved. The printed mass 0.42 also disagrees with the page's own density group (153 x 2.69 = 0.412 kg/m).",
+}
+
 def free_notes(code, props, drw):
     """What a reader needs to know about a free section: what was printed, what was drawn, what was followed, what is declared."""
     e = ext.parse(code); sp = e.spec; s = sp.slot; dn = density(e.material, sp.page.split(' ', 1)[0])
@@ -554,6 +568,23 @@ def free_notes(code, props, drw):
     if sp.key in ("30A20", "45A20"):
         n.append("Printed beats drawn: the drawing puts the base face about 0.5 mm farther from the bore than the printed 10, and the second bore 0.5 mm higher than the printed (8.26) / (7.1); "
                  "the printed numbers are followed, so the outline distance to the drawing shows that offset. The 30A drawing shows 25.4 degrees between the slot faces where 30 is printed: the printed 30 is used.")
+    if sp.key in BACKSOLVED:
+        what, u, reading, _ = BACKSOLVED[sp.key]; used = BACKSOLVED_USED[sp.key]
+        n.append(f"Ruling-D back-solve in numbers: drawn {reading:g}, used {used:g}, moved {abs(reading - used):.3f} mm against u = {u:g} mm (inside it), so the back-solve accounts for "
+                 f"{abs(reading - used):.3f} mm of the outline distance to the drawing at that face; the rest is the printed-beats-drawn offset below.")
+    if sp.key in ("30A20", "45A20"):
+        n.append("The printed labels that win over the drawing on this shape: the printed 10 mm from the base face to the bore axis (the drawing sits about 0.5 mm off it)"
+                 + (" and the printed 30 degrees between the slot faces (the drawing shows 25.4)" if sp.key == "30A20" else " and the printed 45 degrees") + ". "
+                 "The outline rows of this proof stay OUTSIDE by that offset and are not tuned.")
+    ix, iy = sorted((props["Iu"], props["Iv"]))
+    pubs = {"area": ("Sectional area", sp.published_area, props["area"], "mm2"), "mass": ("Mass", sp.published_mass, props["area"] * dn.value / 1000, "kg/m"),
+            "smaller": ("Smaller second moment", sorted(sp.published_i)[0], ix, "mm4"), "larger": ("Larger second moment", sorted(sp.published_i)[1], iy, "mm4")}
+    for row in ("area", "mass", "smaller", "larger"):
+        if (sp.key, "moments" if row in ("smaller", "larger") else row) in CONFLICTS:
+            lab, v, o, unit = pubs[row]
+            n.append(f"Declared conflict, {lab.lower()}: vendor {v:g} {unit}, ours {o:.4g} {unit}, {(o - v) / v * 100:+.2f} %.")
+    if (sp.key, "area") in CONFLICTS or (sp.key, "moments") in CONFLICTS:
+        n.append("No single drawn value reconciles the vendor's printed figures: " + CONFLICT_SWEEP[sp.key])
     for row in ("area", "mass", "moments"):
         if (sp.key, row) in CONFLICTS:
             n.append(f"SOURCE CONFLICT, {row} (declared in data/conflicts.csv, shown as CONFLICT, never counted as a match): {CONFLICTS[(sp.key, row)]}")

@@ -10,7 +10,7 @@ This file is the proof without the vendor's drawing. The full page, with the dra
 SC_CLI=<solidcraft-cli> tools/proof HFS30A5-20-500    # writes .proof/HFS30A5-20-500/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
 ```
 
-**Verdict.** NOT all matching: outline distance. Listed differences and gaps: 8.
+**Verdict.** NOT all matching: outline distance. Listed differences and gaps: 10.
 
 ## Outline against the drawing
 
@@ -51,9 +51,11 @@ Section of the inserted part: area 227.503 mm², Iu 8001.6 mm⁴, Iv 9842.1 mm�
 3. Density: the catalogue prints none, so it is set per stated material (HFS30A5: A6N01SS-T5), as the group of this page's own figures: 2.69 g/cm3 for A6N01SS-T5, back-solved from this material's printed mass and printed area (60A20, 45A20, 30A20, R404020: 2.685 to 2.693); left out: 404020, R2020 (declared area conflict). By it this shape weighs 0.612 kg/m against the printed 0.61.
 4. RULING (D): the distance of the cap's inner face from the bore axis is back-solved from the printed area within the drawing's uncertainty (+-0.165 mm, half the drawn line width): the drawing reads 8.187 (sources.toml rows 6102). It is a fit to the printed area, not a measurement.
 5. Printed beats drawn: the drawing puts the base face about 0.5 mm farther from the bore than the printed 10, and the second bore 0.5 mm higher than the printed (8.26) / (7.1); the printed numbers are followed, so the outline distance to the drawing shows that offset. The 30A drawing shows 25.4 degrees between the slot faces where 30 is printed: the printed 30 is used.
-6. Slot-floor centre groove: the page prints its depth (0.3) and its angle (120 degrees included) on the Slot Bottom Details, so the width at the floor (1.0392) is derived. The section drawings draw it 0.3 deep and 0.6 wide (90 degrees; 1.04 wide on the HFSR5-404020): the printed values are used (sources.toml row 6107).
-7. Wrench access holes (S3 p.759) are valid alterations on the 5 series; the generator refuses them as not modelled here, so nothing checks a hole. End tapping is M5 depth 15 on the ringed bore(s), from the 2014 table (S2); the 2019 alteration pages (P.2862) are not available to confirm it.
-8. The catalogue prints no section modulus: the Z values above have nothing to be checked against.
+6. Ruling-D back-solve in numbers: drawn 8.187, used 8.023, moved 0.164 mm against u = 0.165 mm (inside it), so the back-solve accounts for 0.164 mm of the outline distance to the drawing at that face; the rest is the printed-beats-drawn offset below.
+7. The printed labels that win over the drawing on this shape: the printed 10 mm from the base face to the bore axis (the drawing sits about 0.5 mm off it) and the printed 30 degrees between the slot faces (the drawing shows 25.4). The outline rows of this proof stay OUTSIDE by that offset and are not tuned.
+8. Slot-floor centre groove: the page prints its depth (0.3) and its angle (120 degrees included) on the Slot Bottom Details, so the width at the floor (1.0392) is derived. The section drawings draw it 0.3 deep and 0.6 wide (90 degrees; 1.04 wide on the HFSR5-404020): the printed values are used (sources.toml row 6107).
+9. Wrench access holes (S3 p.759) are valid alterations on the 5 series; the generator refuses them as not modelled here, so nothing checks a hole. End tapping is M5 depth 15 on the ringed bore(s), from the 2014 table (S2); the 2019 alteration pages (P.2862) are not available to confirm it.
+10. The catalogue prints no section modulus: the Z values above have nothing to be checked against.
 
 ## The generator's spec check on the inserted part (28 of 28 pass)
 
