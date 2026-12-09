@@ -1,0 +1,39 @@
+== HFS5-2550-3000
+PASS      one closed body                                                                                    spec         1  got          1           [S31 p.2688]
+PASS      overall width (Y)                                                                                  spec        25  got    25.0000  +-0.005  [S31 p.2688 '25']
+PASS      overall height (Z)                                                                                 spec        50  got    50.0000  +-0.005  [S31 p.2688 '50']
+PASS      length (X)                                                                                         spec      3000  got  3000.0000  +-0.005  [S31 p.2688 L range] spec tol +-0.5
+PASS      slot mouth width                                                                                   spec         6  got     6.0000  +-0.005  [S31 p.2688 '6']
+PASS      slot cavity width                                                                                  spec        12  got    12.0000  +-0.005  [S31 p.2688 '12']
+PASS      lip thickness                                                                                      spec         2  got     2.0000  +-0.005  [S31 p.2688 '2']
+PASS      distance between opposite slot floors (T to B)                                                     spec        38  got    38.0000  +-0.005  [S31 p.2688 derived: height less two slot depths]
+PASS      core (slot floor to central cavity)                                                                spec        13  got    13.0000  +-0.005  [S31 p.2688 core '13']
+PASS      central cavity width (wall to wall)                                                                spec      22.4  got    22.4000  +-0.005  [S31 p.2688 drawing, measured from the drawing, not printed]
+PASS      central cavity height (roof to floor)                                                              spec        12  got    12.0000  +-0.005  [S31 p.2688 drawing, measured from the drawing, not printed; roof = bore centre less half the core]
+PASS      central cavity wall length (shoulder to shoulder)                                                  spec     10.73  got    10.7280  +-0.005  [S31 p.2688 drawing, measured from the drawing, not printed]
+PASS      slot depth, R slot 1 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S31 p.2688 depth '6']
+PASS      slot depth, R slot 2 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S31 p.2688 depth '6']
+PASS      slot depth (outer face to floor)                                                                   spec         6  got     6.0000  +-0.005  [S31 p.2688 depth '6']
+PASS      slot depth, L slot 1 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S31 p.2688 depth '6']
+PASS      slot depth, L slot 2 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S31 p.2688 depth '6']
+PASS      slot depth, B slot 1 (outer face to floor)                                                         spec         6  got     6.0000  +-0.005  [S31 p.2688 depth '6']
+PASS      slot-floor centre groove: two flank planes in the top slot                                         spec         2  got          2           [S31 p.2688 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor centre groove depth                                                                     spec       0.3  got     0.3000  +-0.005  [S31 p.2688 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      slot-floor centre groove width                                                                     spec     1.039  got     1.0392  +-0.005  [S31 p.2688 Slot Bottom Details '0.3', '120 deg'] printed depth and angle; the width follows
+PASS      cross-section area vs drawing                                                                      spec       503  got   502.9952  +-0.502995 [S31 p.2688 drawing] area from the dimensions
+PASS      cross-section area vs published 503                                                                spec       503  got   502.9952  +-1.509  [S31 p.2688] published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)
+PASS      mass per metre vs published 1.36 kg/m (consistency)                                                spec      1.36  got     1.3631  +-0.005  [S31 p.2688] area x 2.71 g/cm3 for A6N01SS-T5 or 6005A-T5, back-solved from this material's printed mass and printed area (2060, 2080, 2550: 2.704 to 2.714); left out: 4060, 4080, 2525 (declared area conflict) (data/materials.csv): a check of our area against the printed area, not independent of it; band is half a unit of the printed digit
+PASS      moment of inertia (smaller) of the profile vs published                                            spec  2.97e+04  got 29577.1257  +-297    [S31 p.2688] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
+PASS      moment of inertia (larger) of the profile vs published                                             spec 1.274e+05  got 127916.6211  +-1274   [S31 p.2688] computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures
+PASS      series-common values: no two profiles of the series carry different values for a shared dimension  spec       yes  got        yes           [data/series-common.csv] RULING (E): 219 values, each defined once and read by every profile that has it
+PASS      bore O6.8 at (0, 12.5)                                                                             spec       yes  got        yes           [S31 p.2688]
+PASS      bore O6.8 at (0, -12.5)                                                                            spec       yes  got        yes           [S31 p.2688]
+PASS      bores O6.8 (count)                                                                                 spec         2  got          2           [S31 p.2688]
+PASS      outer corners R1 (count, with the cavity rounds of the same radius)                                spec       >=8  got          8           [S31 p.2688] '4-R1'
+PASS      lip-tip rounds R0.3 (count)                                                                        spec      >=12  got         12           [S31 p.2688 drawing] measured; R0.3 printed on S5 p.756
+PASS      cavity rounds R0.5 (count)                                                                         spec       >=8  got          8           [S31 p.2688 drawing] measured from the drawing, not printed
+PASS      cavity rounds R1.3 (count)                                                                         spec       >=8  got          8           [S31 p.2688 drawing] measured from the drawing, not printed
+PASS      cavity rounds R1.5 (count)                                                                         spec       >=4  got          4           [S31 p.2688 drawing] measured from the drawing, not printed
+PASS      volume = area x L                                                                                  spec 1.509e+06  got 1508985.6180  +-6      [derived]
+PASS      part number metadata                                                                               spec HFS5-2550-3000  got HFS5-2550-3000           [-]
+37/37 passed

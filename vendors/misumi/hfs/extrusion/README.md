@@ -246,6 +246,26 @@ section drawing draws the groove 0.6 wide (90 degrees) while the Slot Bottom Det
 The 2019 end-tapping alteration pages are not published, so the tapping table of the 2014 catalogue (S2) is used. `tools/check`
 passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
 
+### HFS5-2525-500 and HFS5-2550-500 (2019 catalogue p.2688)
+
+`tools/proof HFS5-2525-500 --public` and `tools/proof HFS5-2550-500 --public` against the 2019 page's drawings
+([PROOF-HFS5-2525-500.md](PROOF-HFS5-2525-500.md), [PROOF-HFS5-2550-500.md](PROOF-HFS5-2550-500.md); the pages with the drawing stay local):
+
+| Check | 2525 | 2550 | Band |
+|---|---|---|---|
+| Outline against the drawing (both ways) | max 0.188 / 0.190 mm, line 0.45 mm | max 0.207 / 0.207 mm, line 0.45 mm | half the line width |
+| Sectional area, mm² (printed 320 / 503) | 302.86 (-5.35 %): CONFLICT, declared | 502.995 (0.00 %, shoulder height back-solved) | 0.3 % |
+| Mass, kg/m (area × 2.71 g/cm³, not independent) | 0.8208 (printed 0.81): CONFLICT, declared | 1.363 (printed 1.36) | half a unit of the printed digit |
+| Moments, mm⁴ (printed 17100 / 29700 and 127400) | 17179 each (+0.46 %): CONFLICT, declared | 29577 (-0.41 %), 127917 (+0.41 %) | 1 % |
+| Ix + Iy from SolidCraft's inertia tensor, mm⁴ | +0.11 % | +0.12 % | 1 % |
+| Slot, lip, core 13, O6.8 bore, bore pitch, corner radius, groove depth and the 120 degree groove | printed | equal | 0.005 mm (0.02 mm groove) |
+
+The 2525's printed area, mass and moments contradict each other and the printed dimensions: reaching 320 mm² would raise Ix + Iy past
+what the printed moments allow, and no drawn-only dimension closes it within the drawing's uncertainty (`data/conflicts.csv`, rows 6005
+to 6007). The 2550's one drawn-only dimension of its own, the central cavity's shoulder height, is back-solved from 5.2 to 5.364 within
+the uncertainty (ruling D), so its proof row for the cavity wall length reads OUTSIDE by that shift and is listed as such. The corner
+hollows, lobes and slot are shared values (`data/series-common.csv`). `tools/check` passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
+
 ## Run
 
 ```

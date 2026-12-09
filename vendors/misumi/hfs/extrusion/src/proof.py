@@ -168,7 +168,7 @@ def _pocket_measure(lines, sp):
     L = [((a[0], a[1] - dy), (b[0], b[1] - dy)) for a, b in lines]
     L = [(a, b) for a, b in L if min(a[0], b[0]) > -0.01 and min(a[1], b[1]) > -0.01]
     wing = [(a[0] + a[1] + b[0] + b[1]) / 2 for a, b in L if abs((a[0] + a[1]) - (b[0] + b[1])) < 0.03 and abs(a[0] - b[0]) > 0.5 and 15 < (a[0] + a[1]) < 19]
-    arm = [abs((a[1] - a[0]) + (b[1] - b[0])) / 2 / math.sqrt(2) for a, b in L if abs((a[1] - a[0]) - (b[1] - b[0])) < 0.03 and abs(a[0] - b[0]) > 0.3 and abs(a[1] - a[0]) > 0.5]
+    arm = [abs((a[1] - a[0]) + (b[1] - b[0])) / 2 / math.sqrt(2) for a, b in L if abs((a[1] - a[0]) - (b[1] - b[0])) < 0.03 and abs(a[0] - b[0]) > 0.3 and abs(a[1] - a[0]) > 0.5 and (a[0] + a[1] + b[0] + b[1]) / 2 > 12]   # the arm's own sides, not the lobe necks or the slot flanks
     skin = [sp.w / 2 - a[0] for a, b in L if abs(a[0] - b[0]) < 0.01 and abs(a[1] - b[1]) > 1.5 and a[0] > 10]
     mean = lambda v: sum(v) / len(v) if v else None
     out["wing"] = mean(wing); out["arm"] = mean(arm); out["skin"] = mean(skin)
@@ -221,8 +221,8 @@ def dimensions(code, props, drw):
     rd = props["radii"]
     vcy = max(sp.void_at)                  # the topmost central cavity is the one measured (the others repeat it)
     shv = lambda L: [((a[0], a[1] - vcy), (b[0], b[1] - vcy)) for a, b in L]
-    v_c = _void(shv(drw_lines), top - vcy, s.depth, s.floor_half, sp.w / 2 - 0.5, sp.void.r) if drw and sp.void else {}
-    v_o = _void(shv(ours_lines), top - vcy, s.depth, s.floor_half, sp.w / 2 - 0.5, sp.void.r) if sp.void else {}
+    v_c = _void(shv(drw_lines), top - vcy, s.depth, sp.void.fh, sp.w / 2 - 0.5, sp.void.r) if drw and sp.void else {}
+    v_o = _void(shv(ours_lines), top - vcy, s.depth, sp.void.fh, sp.w / 2 - 0.5, sp.void.r) if sp.void else {}
     bores_o = sorted({(round(ed.c[0], 3), round(ed.c[1], 3)) for lp in props["loops"] for ed in lp
                       if ed.arc and (ed.full or (sp.cross and abs(ed.r - sp.cross.bore_r) < 1e-3))})
     bores_d = _bores_drawing(drw) if drw else []
