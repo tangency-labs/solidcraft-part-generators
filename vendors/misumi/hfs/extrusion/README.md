@@ -148,8 +148,9 @@ Not guaranteed (also listed in `generator.toml`):
 - 2525 and 2550 (S31 p.2688): the four corner hollows, the lobes of each O6.8 bore and, on the 2550, the central cavity are drawn, not
   dimensioned: measured at 0.001 mm (rows 6003, 6004, 6006), one value for both profiles. The slot is the shared one (row 6002, 2.94).
   2525: area 303 against the printed 320, declared a source conflict with the mass and the moments (row 6005: the sweep of every drawn-only
-  dimension against u = 0.225 mm, and the 16.6 mm² x 3.4² argument). 2550: the cavity's shoulder height is back-solved 5.2 -> 5.364
-  within u = 0.224 mm (row 6006). End tapping M8 depth 24 from the 2014 table (row 6008).
+  dimension against u = 0.225 mm, and the 16.6 mm² x 3.4² argument). 2550: area 504.68 against the printed 503 (+0.334 %, just outside the
+  0.3 % band) and mass 1.368 against 1.36, declared source conflicts with the cavity kept as drawn (row 6006: the shoulder height or half
+  width that would close it moves a drawn cavity dimension 0.33 or 0.16 mm off). End tapping M8 depth 24 from the 2014 table (row 6008).
 - 2020, 4060 and 4080: the printed area is declared a source conflict (above). No single systematic cause explains the gaps of the seven
   profiles (row 1908: the groove, the lip rounds, the outer corners, the bores and the slot depth each move all seven the same way, while the
   gaps have both signs).
@@ -253,18 +254,20 @@ passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
 
 | Check | 2525 | 2550 | Band |
 |---|---|---|---|
-| Outline against the drawing (both ways) | max 0.188 / 0.190 mm, line 0.45 mm | max 0.207 / 0.207 mm, line 0.45 mm | half the line width |
-| Sectional area, mm² (printed 320 / 503) | 302.86 (-5.35 %): CONFLICT, declared | 502.995 (0.00 %, shoulder height back-solved) | 0.3 % |
-| Mass, kg/m (area × 2.71 g/cm³, not independent) | 0.8208 (printed 0.81): CONFLICT, declared | 1.363 (printed 1.36) | half a unit of the printed digit |
-| Moments, mm⁴ (printed 17100 / 29700 and 127400) | 17179 each (+0.46 %): CONFLICT, declared | 29577 (-0.41 %), 127917 (+0.41 %) | 1 % |
+| Outline against the drawing (both ways) | max 0.188 / 0.190 mm, line 0.45 mm | see PROOF-HFS5-2550-500.md, line 0.45 mm | half the line width |
+| Sectional area, mm² (printed 320 / 503) | 302.86 (-5.35 %): CONFLICT, declared | 504.68 (+0.334 %): CONFLICT, declared | 0.3 % |
+| Mass, kg/m (area × 2.71 g/cm³, not independent) | 0.8208 (printed 0.81): CONFLICT, declared | 1.368 (printed 1.36): CONFLICT, declared | half a unit of the printed digit |
+| Moments, mm⁴ (printed 17100 / 29700 and 127400) | 17179 each (+0.46 %): CONFLICT, declared | 29744 (+0.15 %), 127964 (+0.44 %) | 1 % |
 | Ix + Iy from SolidCraft's inertia tensor, mm⁴ | +0.11 % | +0.12 % | 1 % |
 | Slot, lip, core 13, O6.8 bore, bore pitch, corner radius, groove depth and the 120 degree groove | printed | equal | 0.005 mm (0.02 mm groove) |
 
 The 2525's printed area, mass and moments contradict each other and the printed dimensions: reaching 320 mm² would raise Ix + Iy past
 what the printed moments allow, and no drawn-only dimension closes it within the drawing's uncertainty (`data/conflicts.csv`, rows 6005
-to 6007). The 2550's one drawn-only dimension of its own, the central cavity's shoulder height, is back-solved from 5.2 to 5.364 within
-the uncertainty (ruling D), so its proof row for the cavity wall length reads OUTSIDE by that shift and is listed as such. The corner
-hollows, lobes and slot are shared values (`data/series-common.csv`). `tools/check` passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
+to 6007). The 2550's section is 0.334 % above the printed area, just outside the band: the central cavity's shoulder height (+0.164)
+or half width (+0.081) would close it inside the drawing's uncertainty, but each moves a drawn cavity dimension off the drawing (0.33 and
+0.16 mm), so the drawn values are kept and its area and mass are declared conflicts (row 6006; ruling E: the drawings are the evidence).
+Its moments are inside the printed rounding and the 1 % band. The corner hollows, lobes and slot are shared values
+(`data/series-common.csv`). `tools/check` passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.
 
 ## Run
 

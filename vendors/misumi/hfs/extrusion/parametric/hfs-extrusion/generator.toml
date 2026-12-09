@@ -70,4 +70,4 @@ note = "the corner hollows and the lobes of the O6.8 bore are read from the draw
 source = "MISUMI FA catalogue S31 (sources.toml), 2019 (US) p.2688"
 page = "p.2688"
 status = "verified"
-note = "the corner hollows, the lobes of the O6.8 bores and the central cavity are read from the drawing, not printed; the cavity's shoulder height is back-solved from the printed area within the drawing's uncertainty; the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
+note = "the corner hollows, the lobes of the O6.8 bores and the central cavity are read from the drawing, not printed; the printed area 503 and mass are declared conflicts with the drawn section (data/conflicts.csv); the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"

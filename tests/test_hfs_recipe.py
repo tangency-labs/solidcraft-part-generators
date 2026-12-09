@@ -1,6 +1,7 @@
-"""hfs-extrusion recipe, offline: the 2525 and 2550 sketches must build the section data/profiles.csv describes, under every
-configuration row. (A sketch of a suppressed feature is still rebuilt under every row, and a name a row sets, such as `pitch`,
-silently changes the outline if the sketch reads it instead of the constant made for it.)"""
+"""hfs-extrusion recipe, offline: the 2525 and 2550 sketches read their sizes from the configuration rows (core25, pitch25 and the
+2550 cavity's void25_*), and under every row they must build the section the data describes. (A sketch of a suppressed feature is
+still rebuilt under every row, so a name the 25 series sketches read must hold the same value on every row, and the 25 series
+rows must not change a name the other profiles' sketches read: that is how the 2550 once came out as a 25 x 18.2 cavity.)"""
 import csv
 import json
 import re
@@ -66,6 +67,26 @@ class Sketches(unittest.TestCase):
                 with self.subTest(row=r["key"], column=col):
                     self.assertAlmostEqual(float(v["param:" + par]), float(r[col]), places=6)
 
+    # recipe parameter -> (profile whose data it holds, merged-row column): the names only the 25 series sketches read
+    OWN = {"core25": ("2550", "core"), "pitch25": ("2550", "pitch"), "void25_hw": ("2550", "void_hw"), "void25_sh": ("2550", "void_sh"),
+           "void25_fh": ("2550", "void_fh")}
+
+    def test_25_series_parameters_hold_the_data_on_every_row(self):
+        rows = {r["key"]: r for r in self.pr.ROWS}
+        for row in self.rows:
+            v = next(c["params"]["values"] for c in self.cmds if c["command"] == "config.row" and c["params"]["name"] == row)
+            for par, (prof, col) in self.OWN.items():
+                with self.subTest(row=row, parameter=par):
+                    self.assertAlmostEqual(float(v["param:" + par]), float(rows[prof][col]), places=9)
+
+    def test_25_series_rows_leave_the_other_profiles_names_alone(self):
+        base = next(c["params"]["values"] for c in self.cmds if c["command"] == "config.row" and c["params"]["name"] == "2040")
+        for row in ("2525", "2550"):
+            v = next(c["params"]["values"] for c in self.cmds if c["command"] == "config.row" and c["params"]["name"] == row)
+            for name in ("pitch", "core", "void_hw", "void_sh", "void_hh", "void_r", "bore_d"):
+                with self.subTest(row=row, parameter=name):
+                    self.assertEqual(v["param:" + name], base["param:" + name])
+
     def test_25_series_outline_is_the_data_outline_under_every_row(self):
         for prof in ("2525", "2550"):
             want = {key(p) for p in [(x, y) for x, y, _ in self.pr.outline(self.pr.P[prof])]}
@@ -73,12 +94,18 @@ class Sketches(unittest.TestCase):
                 with self.subTest(profile=prof, row=row):
                     env = values(self.cmds, row)
                     got = {key(p) for p in outline_points(self.cmds, f"Profile{prof}", env)}
-                    if abs(env["d0"] - self.pr.P[prof].slot.d0) < 1e-9:
-                        self.assertEqual(got, want)
-                    else:                                   # the 2020 row's own slot values (back-solved): only the slot flank moves
-                        self.assertEqual(len(got), len(want))
+                    self.assertEqual(got, want)
 
-    def test_25_series_sketches_read_no_name_a_row_changes(self):
+    def test_2550_cavity_is_the_data_cavity_under_every_row(self):
+        want = {key((x, y)) for x, y, _ in self.pr.void_outline(self.pr.P["2550"])}
+        i = next(k for k, c in enumerate(self.cmds) if c["command"] == "sketch.create" and c["params"]["name"] == "Profile2550")
+        cav = next(c for c in self.cmds[i:] if c["command"] == "sketch.line" and len(c["params"]["points"]) == 12)
+        for row in self.rows:
+            with self.subTest(row=row):
+                env = values(self.cmds, row)
+                self.assertEqual({key((ev(a, env), ev(b, env))) for a, b in cav["params"]["points"]}, want)
+
+    def test_25_series_sketches_read_only_names_every_row_holds_alike(self):
         base = values(self.cmds, "2020")
         for prof in ("2525", "2550"):
             used = set()
@@ -89,8 +116,7 @@ class Sketches(unittest.TestCase):
                 used |= set(re.findall(r"[A-Za-z_][A-Za-z_0-9]*", json.dumps(c["params"])))
             used &= set(base)
             varying = {n for n in used if len({values(self.cmds, r).get(n) for r in self.rows}) > 1}
-            # d0 and floor_half are the shared slot values (every row of the recipe holds 2.94 except the 2020's back-solve)
-            self.assertFalse(varying - {"d0", "floor_half"}, f"{prof} sketch reads {sorted(varying)}")
+            self.assertFalse(varying, f"{prof} sketch reads {sorted(varying)}, which differs between rows")
 
 
 if __name__ == "__main__":

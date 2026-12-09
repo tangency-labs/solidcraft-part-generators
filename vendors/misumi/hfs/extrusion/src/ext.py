@@ -85,7 +85,7 @@ class Extrusion:
         if self.spec.void and self.spec.void_hw_printed:
             groove += "; the central cavities (their shoulder height and rounds) are measured from the drawing, not a printed dimension"
         elif self.spec.void and self.spec.void.r == 0:
-            groove += ("; the central cavity (its width, its shoulder height, back-solved from the printed sectional area, and its chamfers) "
+            groove += ("; the central cavity (its width, its shoulder height and its chamfers) "
                        "is measured from the drawing, not a printed dimension")
         elif self.spec.void:
             groove += "; the central cavity (its width, shoulder height and rounds) is measured from the drawing, not a printed dimension"

@@ -81,12 +81,11 @@ class Recipe(unittest.TestCase):
              "arm_hw": ["cross_arm_hw", "arm_hw"], "arm_r": ["cross_arm_r", "arm_r"], "notch_a": ["cross_notch_deg", "notch_deg"],
              "notch_r": ["cross_notch_r", "notch_r"], "bore_d": ["bore_d"], "fweb": ["fweb"], "mweb": ["mweb"], "core_r": ["core_r"],
              "wh_h": ["wrench_h"], "wh_j": ["wrench_j"], "wh_k": ["wrench_k"], "wh_d": ["wrench_d"]}
-    # the 2525 and 2550 rows keep the base row's values for these: their sketches read the constants c25, p25, s25 and h25 instead
-    # (tests/test_hfs_recipe.py fails when a sketch reads a row-varied name), so a row's value here is inert
-    INERT_ON_25 = {"core", "bore_d", "pitch", "void_hw", "void_sh", "void_r"}
-
+    # The 2525 and 2550 rows hold the 2040's values for the names the other profiles' sketches read (pitch, core, bore_d, void_*): those
+    # sketches are rebuilt under every row, and the 25 series has its own parameters (core25, pitch25, void25_*), checked against the data
+    # in tests/test_hfs_recipe.py.
     def _expected(self, key, name):
-        sh = common.shared_for(key, read_csv(os.path.join(GEN, "data", "series-common.csv")))
+        sh = common.shared_for("2040" if key in ("2525", "2550") else key, read_csv(os.path.join(GEN, "data", "series-common.csv")))
         for f in self.PARAM[name]:
             if f in sh:
                 return float(sh[f][1].split("|")[0])
@@ -101,8 +100,7 @@ class Recipe(unittest.TestCase):
                 items = [("2020", c["params"]["name"], c["params"]["expression"])]
             elif c["command"] == "config.row":
                 key = c["params"]["name"]
-                items = [(key, k[6:], v) for k, v in c["params"]["values"].items() if k.startswith("param:") and k[6:] in self.PARAM
-                         and not (key in ("2525", "2550") and k[6:] in self.INERT_ON_25)]
+                items = [(key, k[6:], v) for k, v in c["params"]["values"].items() if k.startswith("param:") and k[6:] in self.PARAM]
             else:
                 continue
             for key, name, v in items:

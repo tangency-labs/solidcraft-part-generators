@@ -310,7 +310,7 @@ def dimensions(code, props, drw):
                   {"item": "Central cavity width (wall to wall)", "tier": 2, "printed": None, "drawing": 2 * v_c["hw"] if v_c else None, "ours": 2 * v_o["hw"], "tol": 0.05,
                    "not_independent": True, "note": "drawn, not dimensioned; measured from this drawing"}),
                  {"item": "Central cavity wall length (shoulder to shoulder)", "tier": 2, "printed": None, "drawing": 2 * v_c["sh"] if v_c else None, "ours": 2 * v_o["sh"],
-                  "tol": 0.05, "not_independent": True, "note": "drawn, not dimensioned; measured from this drawing (the wall runs between the shoulders%s)" % (f", the R{sp.void.r:g} rounds included" if sp.void.r else "") + ("; back-solved from the printed area on this profile, see the notes" if sp.void.r == 0 else "")}]
+                  "tol": 0.05, "not_independent": True, "note": "drawn, not dimensioned; measured from this drawing (the wall runs between the shoulders%s)" % (f", the R{sp.void.r:g} rounds included" if sp.void.r else "") + ("; kept as drawn: moving it to fit the printed area is the declared conflict of the notes" if sp.void.r == 0 else "")}]
     if s.groove_d and sp.groove_angle:
         rows += [{"item": "Slot-floor centre groove depth", "tier": 1, "printed": s.groove_d, "drawing": c.get("groove_d"), "ours": o["groove_d"], "tol": 0.02,
                   "note": f"printed on the Slot Bottom Details ({GROOVE_SRC[sp.page.split(' ', 1)[0]][0]}): 0.3"},
@@ -622,10 +622,14 @@ def notes(code, props, drw):
                  f"(sources.toml rows 6003 and 6004), one value for both profiles because they are drawn the same; the model is centred on the outline (the drawn bore centre is 0.16 mm off, drawing noise). "
                  f"Matching the drawing again is not independent evidence: the independent evidence is the published area and moments.")
         if sp.void:
-            n.append(f"2550 central cavity: roof and floor at +-{sp.void.hh:g} (the slot floor less the printed core {sp.core:g}), roof half width {sp.void.fh:g}, 45 degree chamfers, walls at +-{sp.void.hw:g}, no rounds (drawn sharp). "
-                     f"The drawing reads a shoulder height of 5.2; RULING (D) back-solves that one drawn-only dimension to {sp.void.sh:g} (a shift of {sp.void.sh - 5.2:.3f} mm, inside the drawing's uncertainty +-0.224 mm, half its 0.567 pt line at 1.2644 pt/mm) "
-                     f"so the area meets the printed {sp.published_area:g}; the corner hollows and bore lobes are the same on the 2525, so they are not moved for one profile (RULING E). "
-                     f"The moments then are {min(props['Iu'], props['Iv']):.0f} and {max(props['Iu'], props['Iv']):.0f} against {min(sp.published_i):g} and {max(sp.published_i):g}: inside the 1 % band, beyond the printed rounding (sources.toml row 6006). No conflict declared.")
+            v = sp.void
+            n.append(f"2550 central cavity: roof and floor at +-{v.hh:g} (the slot floor less the printed core {sp.core:g}), roof half width {v.fh:g}, 45 degree chamfers, walls at +-{v.hw:g}, shoulder height {v.sh:g}, no rounds (drawn sharp): all kept as drawn (sources.toml row 6006). "
+                     f"SOURCE CONFLICT (declared in data/conflicts.csv: area and mass; shown as CONFLICT, never counted as a match), after RULING (D): ours is {props['area']:.2f} mm2, {(props['area'] / sp.published_area - 1) * 100:+.2f} % of the printed {sp.published_area:g}, "
+                     f"just outside the 0.3 % band ({sp.published_area * 1.003:.2f}). The only values drawn on this profile alone, each moved alone to the printed {sp.published_area:g}: shoulder height +0.164, cavity half width +0.081, roof half width +0.525 (u = 0.224 mm, half the 0.567 pt line at 1.2644 pt/mm). "
+                     f"The shoulder shift is inside u but draws the cavity wall 0.330 off the drawing (1.5 u, against this table's 0.05 mm) and the half width shift draws the cavity width 0.162 off: a fit to the printed area, not a measurement. "
+                     f"The corner hollows and bore lobes are shared with the 2525 and the slot with every profile, so they are not moved for one profile (RULING E). "
+                     f"The moments are {min(props['Iu'], props['Iv']):.0f} and {max(props['Iu'], props['Iv']):.0f} against {min(sp.published_i):g} and {max(sp.published_i):g}: inside the 1 % band, the larger beyond the printed rounding, so they are not declared. "
+                     f"The printed mass {sp.published_mass:g} kg/m agrees with the printed area, not with this section ({props['area'] * dn.value / 1000:.4f} kg/m at {dn.value:g}), so it is declared with the area. Nothing was changed to make a row pass.")
         else:
             pa = sp.published_area; mi = sum(sp.published_i); r0 = 3.4; da = pa - 0.5 - props["area"]; jo = props["Iu"] + props["Iv"]
             n.append(f"SOURCE CONFLICT (declared in data/conflicts.csv, sources.toml rows 6005 to 6007; shown as CONFLICT, never counted as a match), after RULING (D): (1) the drawing re-measured at 0.001 mm gives {props['area']:.2f} mm2, "
