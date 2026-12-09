@@ -1,10 +1,11 @@
-# misumi.hfs.extrusion: MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550, the other shapes of p.2689 and the 6 series 3030
+# misumi.hfs.extrusion: MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550, the other shapes of p.2689, the milled HFSP5 of p.2690 and the 6 series 3030
 
 Type the ordering code, get the part: `HFS5-2020-497.5-TPW-LEV-REH` inserts a 497.5 mm MISUMI 5 series 2020 extrusion, tapped
 at both ends, with three vertical wrench access holes at the left end and three horizontal ones at the right, as a native,
 parametric SolidCraft design. `HFS5-2040-1000-LTP-RTP` inserts the two-slot 2040 profile, tapped at both ends (two M5 holes per
 end), `HFS5-4040-500-TPW` the 40 x 40 profile with two slots on each side and four bores (four M5 holes per end), and
 `HFS5-2060-500` / `HFS5-2080-500` the 20 x 60 and 20 x 80 profiles (three and four slots on each long face, three and four bores), and `HFS5-4060-500` / `HFS5-4080-500` the 40 x 60 and 40 x 80 profiles (two cavities and four bores; three cavities and eight bores), and `HFS5-2525-500` / `HFS5-2550-500` the 25 x 25 and 25 x 50 profiles (one slot on each face, corner hollows and an O6.8 bore with four small holes; the 2550 adds a central cavity and a second bore).
+`HFSP5-4040-500` inserts the milled 4040 (the HFS5 section with its two faces at the ends of T milled by 0.4 mm), and
 `HFS6-3030-500` inserts the 6 series 30 mm square with slot 8 (four slots, an O6.8 centre bore and four O4.2 corner holes).
 Every number comes from the MISUMI FA catalogue (2014, pages 2-529 and 2-530, the 6 series page 2-571 and the alteration pages 2-755 to 2-760; for the
 2060, 2080, 4060, 4080, 2525 and 2550, the 2019 US edition, page 2688) and is cited in `sources.toml`.
@@ -73,6 +74,31 @@ keys are `30A20`, `45A20`, `60A20`, `404020`, `R404020` and `R2020` (the type's 
   is on the alteration pages, which are not available); `KHFSR5-404020` (the fixed length table has no such row). End tapping on the
   others is M5 depth 15 on the ringed bores, from the 2014 table (S2), like the 2060 and above. Only `HFS5`, `HFSR5` and `HFS__A5`
   are sold (A6N01SS-T5, clear anodize, one merged cell on the page); the density of this page's figures is its own group (data/materials.csv).
+
+## The milled HFSP5 (2019 US catalogue p.2690)
+
+`HFSP5-2020-500`, `HFSP5-4020-300-LTP`, `HFSP5-404020-150`: the HFS5 sections with the two faces at the ends of T milled. Sixteen sizes: 2020, 4020, 2040, 2525,
+5025, 2550, 6020, 2060, 8020, 2080, 4040, 6040, 4060, 8040, 4080 and 404020. One type, `HFSP5` (no `K` fixed lengths, no other type), length 100 to 3000 mm in 0.5 mm
+steps. The data is `data/milled.csv` (size, the HFS5 section it is cut from, the milled axis, A, T); the depth 0.4 is one value in `data/series-common.csv` (`mill_d`,
+ruling E), read by every section it applies to.
+
+- **Printed** (S35 p.2690): the sizes with their T (the 20 mm sizes 19.2, the 25 mm 24.2, the 40 mm 39.2) and A, the tolerance of T (+-0.05 in the table, +-0.1 in
+  the note: the table is used and the difference is recorded, row 8006), the milled lip 1.6 of the slot detail, the length range, the alterations. The section drawing
+  is not scaled.
+- **Derived, not printed**: the milled depth 0.4 = (size - T) / 2 on every size (the lip 2 less the printed 1.6 gives the same 0.4): one value, never tuned (row 8004).
+  Every other dimension is the HFS5 section's own, at its shared values.
+- **Modelled**: the HFS5 section cut by the two milling planes, exactly (`src/profiles.py` `clip_loop`): the R1 corner rounds are cut through, the R0.3 lip-tip
+  rounds of the slots on a milled face are gone, nothing else reaches the strips (`inner_clear` checks every size). In the design, four boxes (`MillTop`,
+  `MillBottom`, `MillRight`, `MillLeft`; the 404020's two in the second design) are cut by rules that read the code's two switches. End tapping `LTP` `RTP` `TPW` as the
+  HFS5 section of the size.
+- **Orientation**: the six horizontal sizes (4020, 6020, 8020, 5025, 6040, 8040) keep their HFS5 section's axes: the milled faces are the ones at the ends of T, with
+  T along the model's Y for them (row 8009). The page's drawing is not scaled, so which way a size lies on the page is not a dimension.
+- **Not modelled** (valid catalogue codes, refused with "not modelled"): the counterbore `Z5` / `Z6` with `XA` to `XE` (the page prints the diameters and the position
+  range, not the depth or what it passes), the wrench hole drilling `D7` with `AV` to `EV` (8008). `K` types, and every HFS5 alteration the page does not list (`LCH`,
+  `SC`, ...), are invalid.
+- **No printed area, mass or moment**: the page prints none, so there is no printed-vs-ours row. The checker compares SolidCraft's measured end face, volume and polar
+  moment with the exact clip of the HFS5 section, and T, A and the milled lip 1.6 with the printed values. No proof sheet is built for the HFSP5 (nothing printed to
+  compare against). No back-solve and no declared conflict.
 
 ## The 6 series 3030 (2014 catalogue p.2-571)
 

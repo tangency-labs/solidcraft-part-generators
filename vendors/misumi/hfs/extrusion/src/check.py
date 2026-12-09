@@ -57,6 +57,18 @@ def first_frame(sp):
     fs = pr.free_of(sp).frames
     return fs[sorted(fs)[0]]
 
+def milled_normal(sp, n):
+    """True when a side whose outward normal is n (sketch x, y) is one of the two milled faces of an HFSP5 (axis Z: the faces normal to the sketch's y)."""
+    return (sp.mill_axis == "Z" and abs(n[1]) > 0.5) or (sp.mill_axis == "Y" and abs(n[0]) > 0.5)
+
+def milled_slots(sp):
+    """How many slots open on a milled face: the milling takes their R0.3 lip-tip rounds off (0.4 > 0.3)."""
+    if not sp.mill_axis:
+        return 0
+    if sp.free:
+        return sum(1 for (_, n, *_r) in pr.free_of(sp).frames.values() if milled_normal(sp, n))
+    return sum(len(v) for side, v in sp.slots.items() if milled_normal(sp, pr.side_frame(sp, side)[0]))
+
 # printed counts of the R1 rounds of each shape (S33 p.2689 "4-R1", "5-R1", "3-R1")
 # and of the 3030 (S34 p.571 "4-R2")
 CORNER_PRINTED = {"30A20": 4, "45A20": 4, "60A20": 4, "404020": 5, "R404020": 4, "R2020": 3, "3030": 4}
@@ -66,16 +78,18 @@ CORE_OPPOSITE = {"3030"}
 def free_probes(e, x):
     """The slot's printed numbers on the first slot of a free section, and the printed core 8 of the two 404020 shapes."""
     sp = e.spec; s = sp.slot; B = e.code; src = sp.page
-    fr = first_frame(sp); P_ = lambda u, v: _w(x, slot_pt(fr, u, v))
+    fr = first_frame(sp)
+    lip0 = sp.mill if milled_normal(sp, fr[1]) else 0.0                     # a slot on a milled face: its lip starts `mill` in
+    P_ = lambda u, v: _w(x, slot_pt(fr, u, v))
     m, w = s.mouth / 2, s.cavity / 2
     out = [("slot mouth width", s.mouth, f"{src} '{s.mouth:g}'", _dist(B, P_(-m, s.lip / 2), P_(m, s.lip / 2))),
            ("slot cavity width", s.cavity, f"{src} '{s.cavity:g}'", _dist(B, P_(-w, (s.lip + s.d0) / 2), P_(w, (s.lip + s.d0) / 2))),
-           ("lip thickness", s.lip, f"{src} '{s.lip:g}'", _dist(B, P_(m + 1.5, 0.0), P_(m + 1.5, s.lip)))]
-    if sp.key in ("404020", "R404020"):
+           ("lip thickness", s.lip - lip0, f"{src} '{s.lip:g}' less the milled {lip0:g}" if lip0 else f"{src} '{s.lip:g}'", _dist(B, P_(m + 1.5, lip0), P_(m + 1.5, s.lip)))]
+    if sp.skey in ("404020", "R404020"):
         # the printed 8 beside a bore: the floor of the right slot of the lower block to the cavity wall 8 away (x = 14 and x = 6 from the centre)
         u = (s.floor_half + s.groove_w / 2) / 2
         out.append(("core (slot floor to cavity wall, printed 8)", 8.0, f"{src} '8'", _dist(B, _w(x, (14.0, -10.0 + u)), _w(x, (6.0, -10.0 + u)))))
-    if sp.key in CORE_OPPOSITE:
+    if sp.skey in CORE_OPPOSITE:
         u = s.floor_half / 2                 # off the centre bore, on both floors
         out.append(("core (slot floor to the opposite slot floor)", sp.core, f"{src} core '{sp.core:g}'", _dist(B, P_(u, s.depth), P_(u, s.depth + sp.core))))
     return out
@@ -92,7 +106,8 @@ def probes(e, x):
     src = sp.page
     out.append(("slot mouth width", s.mouth, f"{src} '{s.mouth:g}'", _dist(B, sp_(side, off, -m, s.lip / 2), sp_(side, off, m, s.lip / 2))))
     out.append(("slot cavity width", s.cavity, f"{src} '{s.cavity:g}'", _dist(B, sp_(side, off, -w, (s.lip + s.d0) / 2), sp_(side, off, w, (s.lip + s.d0) / 2))))
-    out.append(("lip thickness", s.lip, f"{src} '{s.lip:g}'", _dist(B, sp_(side, off, m + 1.5, 0.0), sp_(side, off, m + 1.5, s.lip))))
+    lip0 = sp.mill if milled_normal(sp, pr.side_frame(sp, side)[0]) else 0.0      # a slot on a milled face: its lip starts `mill` in (the printed 1.6 on the HFSP5)
+    out.append(("lip thickness", s.lip - lip0, f"{src} '{s.lip:g}' less the milled {lip0:g}" if lip0 else f"{src} '{s.lip:g}'", _dist(B, sp_(side, off, m + 1.5, lip0), sp_(side, off, m + 1.5, s.lip))))
     u = (s.floor_half + s.groove_w / 2) / 2 if s.groove_d else 0.0     # beside the centre groove when there is one
     if sp.cross:
         # four bore cores around a central cavity (4040). Printed: the core 8 (slot floor to the cavity wall), the cavity 12 between its
@@ -210,7 +225,7 @@ def free_slot_rows(R, sp, faces):
     planes = {}
     for f in gv:
         nn = f["plane_normal"]; planes.setdefault((round(nn[1], 6), round(nn[2], 6)), (nn[1], nn[2], nn[1] * f["centroid"][1] + nn[2] * f["centroid"][2]))
-    gsrc = f"{pr.GROOVE_SRC[sp.page.split(' ', 1)[0]][0]} Slot Bottom Details '{s.groove_d:g}', '{sp.groove_angle:g} deg'"
+    gsrc = f"{pr.GROOVE_SRC[sp.groove_sid][0]} Slot Bottom Details '{s.groove_d:g}', '{sp.groove_angle:g} deg'"
     R.eq("slot-floor centre groove: two flank planes in the first slot", 2, len(planes), gsrc, "printed depth and angle; the width follows")
     if len(planes) == 2:
         (a1, b1, d1), (a2, b2, d2) = planes.values()
@@ -229,10 +244,11 @@ def check(e, sc, out):
     sp = e.spec; s = sp.slot; B = e.code; L = e.length; src = sp.page
     x = clear_x(e)
     pb = probes(e, x)
+    ew, eh = sp.extent
     if sp.free:
         endpt = [0, *slot_pt(first_frame(sp), s.mouth / 2 + 1.5, 1.0)]       # in the lip beside the first slot
     else:
-        endpt = [0, sp.w / 2 - 2.0, sp.h / 2 - s.lip / 2]
+        endpt = [0, ew / 2 - 2.0, eh / 2 - (s.lip - (sp.mill if sp.mill_axis == "Z" else 0.0)) / 2]
     cmds = [{"command": "inspect.measure", "params": {}},
             {"command": "model.faces", "params": {"body": B}},
             {"command": "model.threads", "params": {}},
@@ -249,8 +265,13 @@ def check(e, sc, out):
     R = Rows()
     body = m["bodies"][0]; bb = body["bbox"]
     R.eq("one closed body", 1, m["body_count"] if body["closed"] else 0, src)
-    R.num("overall width (Y)", sp.w, bb["max"][1] - bb["min"][1], 0.005, f"{src} '{sp.w:g}'")
-    R.num("overall height (Z)", sp.h, bb["max"][2] - bb["min"][2], 0.005, f"{src} '{sp.h:g}'")
+    ew, eh = sp.extent
+    if sp.mill_axis:      # the HFSP5's printed T and A (data/milled.csv), the section drawn across and along the milled faces
+        tt, aa = sp.size_t, sp.size_a
+        R.num("overall T (across the milled faces)", tt, (eh if sp.mill_axis == "Z" else ew), 0.005, f"{src} 'T {tt:g}'", f"the model's {sp.mill_axis}-normal faces; the page prints T +-0.05")
+        R.num("overall A (the other way)", aa, (ew if sp.mill_axis == "Z" else eh), 0.005, f"{src} 'A {aa:g}'")
+    R.num("overall width (Y)", ew, bb["max"][1] - bb["min"][1], 0.005, f"{src} '{ew:g}'")
+    R.num("overall height (Z)", eh, bb["max"][2] - bb["min"][2], 0.005, f"{src} '{eh:g}'")
     R.num("length (X)", L, bb["max"][0] - bb["min"][0], 0.005, f"{src} L range", f"spec tol +-{e.tolerance}")
     props = r[6 + len(pb)]
     for (label, spec, sid, _), res in zip(pb, r[6:6 + len(pb)]):
@@ -274,7 +295,7 @@ def check(e, sc, out):
         planes = {}
         for f in gv:
             n = f["plane_normal"]; planes.setdefault((round(n[1], 6), round(n[2], 6)), (n[1], n[2], n[1] * f["centroid"][1] + n[2] * f["centroid"][2]))
-        gsrc, gnote = ((f"{pr.GROOVE_SRC[sp.page.split(' ', 1)[0]][0]} Slot Bottom Details '{s.groove_d:g}', '{sp.groove_angle:g} deg'", "printed depth and angle; the width follows") if sp.groove_angle
+        gsrc, gnote = ((f"{pr.GROOVE_SRC[sp.groove_sid][0]} Slot Bottom Details '{s.groove_d:g}', '{sp.groove_angle:g} deg'", "printed depth and angle; the width follows") if sp.groove_angle
                        else (f"{src} drawing", "measured from the drawing, not printed"))
         R.eq("slot-floor centre groove: two flank planes in the top slot" if sp.groove_angle else "slot-floor centre groove: 45 degree planes in the top slot",
              2, len(planes), gsrc, gnote)
@@ -287,31 +308,35 @@ def check(e, sc, out):
             R.num("slot-floor centre groove width", s.groove_w, ys[1] - ys[0], 0.005, gsrc, gnote)
     ea = pr.expected_area(sp)
     R.num("cross-section area vs drawing", ea, endface, 0.001 * ea, f"{src} drawing", "area from the dimensions")
-    pa = sp.published_area
-    tsrc = pr.TABLE_SRC.get(sp.page.split(" ", 1)[0], sp.page.split(" ", 1)[0]) + " " + src.split(" ", 1)[1]      # the product table: S22 p.529 / p.530 for the 2014 pages, S31 p.2688 for its own
-    area_row = (f"cross-section area vs published {pa:g}", pa, endface, max(0.003 * pa, 0.5), tsrc)
-    if (sp.key, "area") in pr.CONFLICTS:
-        R.conflict(*area_row, pr.CONFLICTS[(sp.key, "area")] + " (data/conflicts.csv)")
+    tsrc = ""
+    if sp.mill_axis:      # the HFSP5 page prints no area, mass or moment: no published row exists, our exact clip of the HFS5 section (expected_area, expected_moments) is the expectation
+        ix, iy = pr.expected_moments(sp); pub = sorted((ix, iy))
     else:
-        R.num(*area_row, "published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)")
-    pm = sp.published_mass
-    half = 0.05 if abs(pm * 10 - round(pm * 10)) < 1e-9 else 0.005
-    dn = pr.density(e.material, sp.page.split(' ', 1)[0])
-    mass_row = (f"mass per metre vs published {pm:g} kg/m (consistency)", pm, endface * dn.value * 1e-3, half, tsrc)
-    if (sp.key, "mass") in pr.CONFLICTS:
-        R.conflict(*mass_row, pr.CONFLICTS[(sp.key, "mass")] + " (data/conflicts.csv)")
-    else:
-        R.num(*mass_row, f"area x {pr.density_text(dn)} (data/materials.csv): a check of our area against the printed area, not "
-                         f"independent of it; band is half a unit of the printed digit")
-    ix, iy = pr.expected_moments(sp)
-    got = sorted((ix, iy)); pub = sorted(sp.published_i)
-    for lab, g_, p_, u in (("smaller", got[0], pub[0], pr.MOMENT_UNIT[sp.key][0]), ("larger", got[1], pub[1], pr.MOMENT_UNIT[sp.key][1])):
-        name = f"moment of inertia ({lab}) of the profile vs published"
-        why = pr.moment_conflict(sp.key, lab)
-        if why:      # declared: checked against the printed rounding, so it fails once it comes back inside it
-            R.conflict(name, p_, g_, u / 2, tsrc, why + " (data/conflicts.csv)")
+        pa = sp.published_area
+        tsrc = pr.TABLE_SRC.get(sp.page.split(" ", 1)[0], sp.page.split(" ", 1)[0]) + " " + src.split(" ", 1)[1]      # the product table: S22 p.529 / p.530 for the 2014 pages, S31 p.2688 for its own
+        area_row = (f"cross-section area vs published {pa:g}", pa, endface, max(0.003 * pa, 0.5), tsrc)
+        if (sp.key, "area") in pr.CONFLICTS:
+            R.conflict(*area_row, pr.CONFLICTS[(sp.key, "area")] + " (data/conflicts.csv)")
         else:
-            R.num(name, p_, g_, 0.01 * p_, tsrc, "computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures")
+            R.num(*area_row, "published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)")
+        pm = sp.published_mass
+        half = 0.05 if abs(pm * 10 - round(pm * 10)) < 1e-9 else 0.005
+        dn = pr.density(e.material, sp.page.split(' ', 1)[0])
+        mass_row = (f"mass per metre vs published {pm:g} kg/m (consistency)", pm, endface * dn.value * 1e-3, half, tsrc)
+        if (sp.key, "mass") in pr.CONFLICTS:
+            R.conflict(*mass_row, pr.CONFLICTS[(sp.key, "mass")] + " (data/conflicts.csv)")
+        else:
+            R.num(*mass_row, f"area x {pr.density_text(dn)} (data/materials.csv): a check of our area against the printed area, not "
+                             f"independent of it; band is half a unit of the printed digit")
+        ix, iy = pr.expected_moments(sp)
+        got = sorted((ix, iy)); pub = sorted(sp.published_i)
+        for lab, g_, p_, u in (("smaller", got[0], pub[0], pr.MOMENT_UNIT[sp.skey][0]), ("larger", got[1], pub[1], pr.MOMENT_UNIT[sp.skey][1])):
+            name = f"moment of inertia ({lab}) of the profile vs published"
+            why = pr.moment_conflict(sp.key, lab)
+            if why:      # declared: checked against the printed rounding, so it fails once it comes back inside it
+                R.conflict(name, p_, g_, u / 2, tsrc, why + " (data/conflicts.csv)")
+            else:
+                R.num(name, p_, g_, 0.01 * p_, tsrc, "computed from the profile geometry (sources.toml 1900-1999); 1 % band, the table prints 3 figures")
     # RULING (E): a dimension listed in data/series-common.csv is one value for every profile of the series that has it: compare the
     # loaded profiles of this series field by field (against each other and against the table)
     mism = pr.shared_mismatches(sp.series)
@@ -324,8 +349,11 @@ def check(e, sc, out):
         vol, mass = body["volume_mm3"], body.get("mass_g") or m["total"].get("mass_g")
         polar = tens[0][0] * vol / (mass * L) if tens and mass else None
         pname = "polar moment Ix + Iy vs published (SolidCraft inertia tensor)"
-        if sp.free and (sp.key, "moments") in pr.CONFLICTS:      # the same declared conflict, seen through SolidCraft's own inertia tensor (mesh integral: it varies a little with the length)
-            R.conflict(pname, sum(pub), polar, sum(pr.MOMENT_UNIT[sp.key]) / 2, tsrc,
+        if sp.mill_axis:      # computed from the section clip, no published value: the tensor of SolidCraft against the exact moments
+            R.num("polar moment Ix + Iy vs the exact clip of the section (SolidCraft inertia tensor)", sum(pub), polar, 0.01 * sum(pub), f"{src} drawing",
+                  "I_xx / (rho L) from component.properties against expected_moments of the milled outline; no printed value exists on this page")
+        elif sp.free and (sp.key, "moments") in pr.CONFLICTS:      # the same declared conflict, seen through SolidCraft's own inertia tensor (mesh integral: it varies a little with the length)
+            R.conflict(pname, sum(pub), polar, sum(pr.MOMENT_UNIT[sp.skey]) / 2, tsrc,
                        pr.CONFLICTS[(sp.key, "moments")] + " (data/conflicts.csv; the same conflict through SolidCraft's inertia tensor, which varies by about 0.5 % with the length)")
         else:
             R.num(pname, sum(pub), polar, 0.01 * sum(pub), tsrc,
@@ -344,9 +372,11 @@ def check(e, sc, out):
     n_corner = len([1 for o, a in g.get(round(sp.corner_r, 3), []) if abs(abs(a[0]) - 1) < 1e-6])
     if sp.free:
         fc = pr.free_arc_counts(sp)
-        R.at_least(f"outer corners R{sp.corner_r:g} (count): the printed {CORNER_PRINTED[sp.key]}-R{sp.corner_r:g}", CORNER_PRINTED[sp.key], n_corner, src, f"'{CORNER_PRINTED[sp.key]}-R{sp.corner_r:g}'")
-        n_tips = 2 * len(pr.free_of(sp).frames)
+        R.at_least(f"outer corners R{sp.corner_r:g} (count): the printed {CORNER_PRINTED[sp.skey]}-R{sp.corner_r:g}", CORNER_PRINTED[sp.skey], n_corner, src, f"'{CORNER_PRINTED[sp.skey]}-R{sp.corner_r:g}'")
+        n_tips = 2 * len(pr.free_of(sp).frames) - 2 * milled_slots(sp)
         for rr, cnt in sorted(fc.items()):
+            if rr == round(s.tip_r, 3):
+                cnt -= 2 * milled_slots(sp)
             n_r = len([1 for o, a in g.get(rr, []) if abs(abs(a[0]) - 1) < 1e-6])
             if rr == round(s.tip_r, 3):
                 R.at_least(f"lip-tip and other rounds R{rr:g} (count; {n_tips} are the slots' lip tips)", cnt, n_r, f"{src} drawing", "measured; R0.3 printed on the page's slot detail")
@@ -358,7 +388,7 @@ def check(e, sc, out):
         R.at_least(f"outer corners R{sp.corner_r:g} (count, with the cavity rounds of the same radius)", 4 + hc[round(sp.corner_r, 3)], n_corner, src, f"'4-R{sp.corner_r:g}'")
     else:
         R.eq(f"outer corners R{sp.corner_r:g} (count)", 4, n_corner, src, f"'4-R{sp.corner_r:g}'")
-    n_tips = 2 * sum(len(v) for v in sp.slots.values())
+    n_tips = 2 * sum(len(v) for v in sp.slots.values()) - 2 * milled_slots(sp)       # the milled faces' slots have lost their R0.3 lip-tip rounds
     if sp.void and round(sp.void.r, 3) == round(s.tip_r, 3):
         n_tips += 8 * len(sp.void_at)                                # the eight rounds of each central cavity have the same radius
     n_tips += hc.get(round(s.tip_r, 3), 0)                            # the hollow's rounds of the tip radius (4060 arms)

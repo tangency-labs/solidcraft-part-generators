@@ -52,6 +52,9 @@ def part(code):
 
 def drawing(code):
     e = ext.parse(code); sp = e.spec
+    if sp.mill_axis:
+        raise SystemExit(f"{code}: no proof sheet for the HFSP5 yet: its page (S35 p.2690) prints only T, A and the milled lip 1.6, no area, mass or moment, so the "
+                         "independent comparison has no printed value; the checker's rows (tools/check) test the clip of the HFS5 section against SolidCraft's measurements")
     if e.profile not in DRAWINGS:
         raise SystemExit(f"no drawing location for profile {e.profile} yet: add it to DRAWINGS in src/proof.py "
                          "(find the clip and line width with `tools/proof strokes <pdf> <page> <x0,y0,x1,y1>`)")
