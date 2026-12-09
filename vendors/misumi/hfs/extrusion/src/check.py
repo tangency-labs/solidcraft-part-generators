@@ -311,7 +311,7 @@ def check(e, sc, out):
         vol, mass = body["volume_mm3"], body.get("mass_g") or m["total"].get("mass_g")
         polar = tens[0][0] * vol / (mass * L) if tens and mass else None
         pname = "polar moment Ix + Iy vs published (SolidCraft inertia tensor)"
-        if (sp.key, "moments") in pr.CONFLICTS:      # the same declared conflict, seen through SolidCraft's own inertia tensor (mesh integral: it varies a little with the length)
+        if sp.free and (sp.key, "moments") in pr.CONFLICTS:      # the same declared conflict, seen through SolidCraft's own inertia tensor (mesh integral: it varies a little with the length)
             R.conflict(pname, sum(pub), polar, sum(pr.MOMENT_UNIT[sp.key]) / 2, tsrc,
                        pr.CONFLICTS[(sp.key, "moments")] + " (data/conflicts.csv; the same conflict through SolidCraft's inertia tensor, which varies by about 0.5 % with the length)")
         else:
@@ -369,6 +369,7 @@ def check(e, sc, out):
         # the modelled hole of a tapped end is the printed pilot bore (the ISO tap drill), the thread on it is cosmetic: sources.toml row 1905
         for bx, by, d in tapped:
             dia = [2 * rr for rr, lst in g.items() for (o, a) in lst if abs(o[1] - bx) < 0.01 and abs(o[2] - by) < 0.01 and abs(abs(a[0]) - 1) < 1e-6]
+            dia.sort(key=lambda x: abs(x - d))        # a boss around the bore (the free sections' cavities) is a cylinder about the same axis: the bore is the one nearest the printed pilot
             R.num(f"tapped bore ({bx:g}, {by:g}): diameter of the {thread} thread's hole = printed pilot bore", d, dia[0] if dia else None, 0.005,
                   "S1 drawing, S2 p.757", "tap drill, not the nominal thread diameter")
     for side in e.end_tap:
