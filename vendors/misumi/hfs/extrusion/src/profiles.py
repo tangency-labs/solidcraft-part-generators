@@ -177,7 +177,7 @@ def _bores(txt):
 
 # how the part text names a source's catalogue edition ("" = the 2014 pages of the first source; the 6 series page names its year); and the source whose
 # product table (mass, area, moments) a profile's published figures come from (S22 for the 2014 pages' tables; the 2019 page holds its own)
-EDITION = {"S31": "2019 (US) ", "S33": "2019 (US) ", "S34": "2014 ", "S35": "2019 (US) "}
+EDITION = {"S31": "2019 (US) ", "S33": "2019 (US) ", "S34": "2014 ", "S36": "2014 ", "S35": "2019 (US) "}
 TABLE_SRC = {"S1": "S22"}
 # where the slot-floor groove (depth and included angle) is printed, by the profile's own source: the 2014 pages print no angle, the 2019 US
 # page 2686 does for all series (Slot Bottom Details, "Common to All Series"); (source id + page, how the part text names it, "" when it is the profile's own page)
@@ -186,7 +186,7 @@ TABLE_SRC = {"S1": "S22"}
 BACKSOLVED = {"2020": ("slot floor half width (d0 follows: the flank closes at 45 degrees)", 0.15, 2.939, "11, 12"),
               "45A20": ("distance of the left wall's inner face from the bore axis", 0.165, 8.113, "6102"),
               "30A20": ("distance of the cap's inner face from the bore axis", 0.165, 8.187, "6102")}
-GROOVE_SRC = {"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", ""), "S33": ("S33 p.2689", ""), "S34": ("S34 p.571", "")}   # S34 (6 series, 2014): no groove is drawn, so this is never printed
+GROOVE_SRC = {"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", ""), "S33": ("S33 p.2689", ""), "S34": ("S34 p.571", ""), "S36": ("S36 p.573", "")}   # S34 (6 series, 2014): no groove is drawn, so this is never printed
 P = {}
 # one merged row per profile: data/profiles.csv (the profile's own values) plus data/series-common.csv (RULING E: every shared value is
 # defined there once; a profile row that carries its own value for a shared column is refused)
@@ -906,7 +906,9 @@ MOMENT_UNIT = {"2020": (10.0, 10.0), "2040": (10.0, 100.0), "4040": (100.0, 100.
                "30A20": (100.0, 100.0), "45A20": (100.0, 100.0), "60A20": (100.0, 100.0), "404020": (100.0, 100.0), "R404020": (100.0, 100.0),
                "R2020": (100.0, 100.0),
                # S34 p.571 (x 10^4 mm4, two decimals: 100 mm4): 3030 2.83 / 2.83
-               "3030": (100.0, 100.0)}
+               "3030": (100.0, 100.0),
+               # S36 p.573 / p.575 (x 10^4 mm4): 3060 5.33 / 20.56 (100 mm4 both), 3090 8.44 / 66.28 (100, 100), 30120 11.19 / 152.2 (100, 1000)
+               "3060": (100.0, 100.0), "3090": (100.0, 100.0), "30120": (100.0, 1000.0)}
 
 def _half(txt: str) -> float:
     """Half a unit of the last printed digit of a table value ("0.88" -> 0.005, "183" -> 0.5)."""
