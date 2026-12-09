@@ -75,26 +75,39 @@ class Consistency(unittest.TestCase):
 
 class Recipe(unittest.TestCase):
     """The recipe's configuration rows (and parameter defaults) hold the same shared values as the table."""
-    PARAM = {"corner_r": "corner_r", "tip_r": "tip_r", "mouth": "mouth", "lip": "lip", "cavity": "cavity", "d0": "d0", "floor_half": "floor_half",
-             "depth": "depth", "groove_d": "groove_d", "groove_w": "groove_w", "pitch": "pitch", "core": "core", "void_hw": "void_hw",
-             "void_sh": "void_sh", "void_r": "void_r", "web": "cross_web", "arm_hw": "cross_arm_hw", "arm_r": "cross_arm_r", "notch_a": "cross_notch_deg",
-             "notch_r": "cross_notch_r", "bore_d": "bore_d", "fweb": "fweb", "mweb": "mweb", "core_r": "core_r", "wh_h": "wrench_h",
-             "wh_j": "wrench_j", "wh_k": "wrench_k", "wh_d": "wrench_d"}
+    PARAM = {"corner_r": ["corner_r"], "tip_r": ["tip_r"], "mouth": ["mouth"], "lip": ["lip"], "cavity": ["cavity"], "d0": ["d0"],
+             "floor_half": ["floor_half"], "depth": ["depth"], "groove_d": ["groove_d"], "groove_w": ["groove_w"], "pitch": ["pitch"],
+             "core": ["core"], "void_hw": ["void_hw"], "void_sh": ["void_sh"], "void_r": ["void_r"], "web": ["cross_web", "fweb"],
+             "arm_hw": ["cross_arm_hw", "arm_hw"], "arm_r": ["cross_arm_r", "arm_r"], "notch_a": ["cross_notch_deg", "notch_deg"],
+             "notch_r": ["cross_notch_r", "notch_r"], "bore_d": ["bore_d"], "fweb": ["fweb"], "mweb": ["mweb"], "core_r": ["core_r"],
+             "wh_h": ["wrench_h"], "wh_j": ["wrench_j"], "wh_k": ["wrench_k"], "wh_d": ["wrench_d"]}
+    # The 2525 and 2550 rows hold the 2040's values for the names the other profiles' sketches read (pitch, core, bore_d, void_*): those
+    # sketches are rebuilt under every row, and the 25 series has its own parameters (core25, pitch25, void25_*), checked against the data
+    # in tests/test_hfs_recipe.py.
+    def _expected(self, key, name):
+        sh = common.shared_for("2040" if key in ("2525", "2550") else key, read_csv(os.path.join(GEN, "data", "series-common.csv")))
+        for f in self.PARAM[name]:
+            if f in sh:
+                return float(sh[f][1].split("|")[0])
+        return None
 
     def test_recipe_equals_series_common(self):
-        common_rows = {f: float(r["value"].split("|")[0]) for r in read_csv(os.path.join(GEN, "data", "series-common.csv"))
-                       if not r["value"][0].isalpha() for f, _ in common.fills(r)}
         lines = [json.loads(l.rstrip().rstrip(",")) for l in open(os.path.join(GEN, "parametric", "hfs-extrusion", "hfs-extrusion.recipe.json"))
                  if l.startswith('{"command"')]
         seen = 0
         for c in lines:
-            vals = []
-            if c["command"] == "parameters.add" and c["params"]["name"] in self.PARAM:
-                vals = [(c["params"]["name"], c["params"]["expression"])]
+            if c["command"] == "parameters.add" and c["params"]["name"] in self.PARAM:     # the default: the 2020's value
+                items = [("2020", c["params"]["name"], c["params"]["expression"])]
             elif c["command"] == "config.row":
-                vals = [(k[6:], v) for k, v in c["params"]["values"].items() if k.startswith("param:") and k[6:] in self.PARAM]
-            for name, v in vals:
-                self.assertAlmostEqual(float(v), common_rows[self.PARAM[name]], places=9, msg=f"{c['command']} {c['params'].get('name')} {name}")
+                key = c["params"]["name"]
+                items = [(key, k[6:], v) for k, v in c["params"]["values"].items() if k.startswith("param:") and k[6:] in self.PARAM]
+            else:
+                continue
+            for key, name, v in items:
+                want = self._expected(key, name)
+                if want is None:
+                    continue
+                self.assertAlmostEqual(float(v), want, places=9, msg=f"{c['command']} {c['params'].get('name')} {name}")
                 seen += 1
         self.assertGreater(seen, 100)
 

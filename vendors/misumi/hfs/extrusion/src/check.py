@@ -1,4 +1,4 @@
-"""Spec check for the MISUMI 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080 extrusions: measures the part SolidCraft inserted with
+"""Spec check for the MISUMI 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550 extrusions: measures the part SolidCraft inserted with
 SolidCraft's inspect commands and compares every dimension with the catalogue value (sources.toml ids).
 
 Section properties against the printed table (sources.toml rows 1900-1999): the cross-section area is the end-face area measured
@@ -261,7 +261,7 @@ def check(e, sc, out):
     if sp.cross and round(sp.cross.arm_r, 3) == round(s.tip_r, 3):
         n_tips += 8                                                  # so have the eight rounds of the arm tips
     R.at_least(f"lip-tip rounds R{s.tip_r:g} (count)", n_tips, len(g.get(round(s.tip_r, 3), [])), f"{src} drawing", "measured; R0.3 printed on S5 p.756")
-    if sp.void and round(sp.void.r, 3) != round(s.tip_r, 3):
+    if sp.void and sp.void.r > 0 and round(sp.void.r, 3) != round(s.tip_r, 3):
         R.at_least(f"central cavity rounds R{sp.void.r:g} (count)", 8 * len(sp.void_at), len(g.get(round(sp.void.r, 3), [])), f"{src} drawing", "measured from the drawing, not printed")
     for rr, cnt in sorted(hc.items()):
         if rr in (round(s.tip_r, 3), round(sp.corner_r, 3)) or rr * 2 in {round(d, 3) for *_, d in pr.all_bores(sp)}:
@@ -281,7 +281,9 @@ def check(e, sc, out):
                   "S1 drawing, S2 p.757", "tap drill, not the nominal thread diameter")
     for side in e.end_tap:
         sel =[t for t in th if (t["start"] < 1 if side == "L" else t["end"] > L - 1) and t["designation"] == thread]
-        R.eq(f"tap {side}: {thread} threads present", len(tapped), len(sel), "S2 p.757", f"{len(tapped)} tapped hole(s) per end")
+        arcs = 4 if sp.lobes else 1                                  # the lobed bore is four arcs between its lobes, one thread feature on each
+        R.eq(f"tap {side}: {thread} threads present", len(tapped) * arcs, len(sel), "S2 p.757",
+             f"{len(tapped)} tapped hole(s) per end" + (f", {arcs} thread features on the arcs of each bore" if arcs > 1 else ""))
         if sel:
             lens = [t["end"] - t["start"] for t in sel]
             if side in e.wrench:

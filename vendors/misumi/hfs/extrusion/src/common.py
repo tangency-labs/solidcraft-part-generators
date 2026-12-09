@@ -16,6 +16,9 @@ SECTION_COLS = ["key", "series", "w", "h", "corner_r", "mouth", "lip", "cavity",
                 "wrench_k", "wrench_d", "groove_d", "groove_w", "core", "pitch", "void_hw", "void_hh", "void_sh", "void_r", "cross_web",
                 "cross_arm_hw", "cross_arm_r", "cross_notch_deg", "cross_notch_r", "wrench_modelled", "void_at", "groove_angle",
                 "void_hw_printed", "hollow", "arm_hw", "arm_r", "fweb", "mweb", "core_r", "cham", "cav_r", "notch_deg", "notch_r", "leg"]
+# the columns only the 2525 and 2550 have (their lobed bores, pockets and cavity shoulder): a table of its own, lobed.csv, because SolidCraft caps
+# a design table at 64 columns
+LOBED_COLS = ["void_fh", "lobe_r", "lobe_d", "lobe_w", "pk_skin", "pk_ro", "pk_rl", "pk_wing", "pk_hw", "pk_cap"]
 DERIVED = {"void_hh"}      # filled by the merge from two shared values, never typed anywhere
 BORE_D = "bore_d"          # not a column of its own: it is the third number of each bore "x:y:d"
 
@@ -61,7 +64,7 @@ def merge(profile_rows: list[dict], common: list[dict]) -> list[dict]:
             if k not in keys:
                 raise ValueError(f"series-common.csv: {r['name']} names the unknown profile {k}")
         for f, _ in fills(r):
-            if f not in SECTION_COLS and f != BORE_D:
+            if f not in SECTION_COLS and f not in LOBED_COLS and f != BORE_D:
                 raise ValueError(f"series-common.csv: {r['name']} fills the unknown field {f}")
     out = []
     for pr in profile_rows:
@@ -79,7 +82,7 @@ def merge(profile_rows: list[dict], common: list[dict]) -> list[dict]:
                 m[f] = v
         if BORE_D in sh:
             m["bores"] = "|".join(f"{b}:{sh[BORE_D][1]}" for b in pr["bores"].split("|")) if pr["bores"] else ""
-        for c in SECTION_COLS:
+        for c in SECTION_COLS + LOBED_COLS:
             m.setdefault(c, "")
         if m["void_hw"] or m["cross_web"]:        # the cavity's roof and floor: bore centre less half the core, both printed
             m["void_hh"] = repr(float(m["pitch"]) / 2 - float(m["core"]) / 2)

@@ -1,4 +1,4 @@
-// MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080: the code reader. SolidCraft runs it to turn an ordering code into the configuration row
+// MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550: the code reader. SolidCraft runs it to turn an ordering code into the configuration row
 // and parameter values of the design hfs-extrusion (or a refusal that says why).
 // Interface: docs/formats/generator.md (SolidCraft generator interface v2): resolve(fields) -> #{configuration, parameters} or refuse(kind, message).
 // Everything numeric comes from tables/*.csv (generated from data/*.csv, each row cites its source id and page); this script only reads them.
@@ -37,7 +37,7 @@ fn check_type(fields) {           // -> series ("5"); refuses
     let typ = fields.part_type.to_upper();
     let last = ch(typ, typ.len() - 1);
     if last == "6" {
-        refuse("not_modelled", `${typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080 only (so far)`);
+        refuse("not_modelled", `${typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550 only (so far)`);
     }
     if last != "5" {
         let shown = code_template(fields);
@@ -227,14 +227,20 @@ fn describe_part(ptype, prof, surface, material, length, r, d, tap_thread, tap_d
     let vp = table("sections", prof, "void_hw_printed");
     if vh != () && vh != "" {
         if vp == "1" { groove += "; the central cavities (their shoulder height and rounds) are measured from the drawing, not a printed dimension"; }
+        else if table("sections", prof, "void_r") != () && table("sections", prof, "void_r") != "" && num(table("sections", prof, "void_r")) == 0.0 {
+            groove += "; the central cavity (its width, its shoulder height, back-solved from the printed sectional area, and its chamfers) is measured from the drawing, not a printed dimension";
+        }
         else { groove += "; the central cavity (its width, shoulder height and rounds) is measured from the drawing, not a printed dimension"; }
     }
+    let pk = table("lobed", prof, "pk_skin");
+    if pk != () && pk != "" { groove += "; the four corner hollows (their skin, wing line, arm and rounds) and the four lobes of each bore are measured from the drawing, not a printed dimension"; }
     let cw = table("sections", prof, "cross_web");
     if cw != () && cw != "" { groove += "; the central cavity (its arm width, the opening of each bore, and rounds) is measured from the drawing, not a printed dimension"; }
     let hol = table("sections", prof, "hollow");
     if hol == "two" { groove += "; the two cavities (their rounds and the chamfered web ends) are drawn, not printed"; }
     else if hol == "three" { groove += "; the three cavities (their rounds, the keyhole openings of the middle bores and the web between them) are drawn, not printed"; }
     let sc = table("sections", prof, "source_conflict");
+    if sc == "2" { groove += "; the catalogue's printed sectional area and mass disagree with its own printed dimensions, and its moments only just agree with them, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)"; }
     if sc == "1" { groove += "; the catalogue's printed sectional area disagrees with its own printed dimensions, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)"; }
     desc + `. Generated from the published catalogue dimensions (MISUMI FA catalogue ${page})${groove}. Product page: https://us.misumi-ec.com/vona2/result/?Keyword=${ptype}-${prof}. Not made, endorsed or checked by MISUMI.`
 }

@@ -1,4 +1,4 @@
-"""The checker's own reading of a MISUMI aluminium extrusion ordering code (5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080): what the part must be.
+"""The checker's own reading of a MISUMI aluminium extrusion ordering code (5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550): what the part must be.
 
 SolidCraft makes the part (the design hfs-extrusion and its code reader, generator.rhai). This reading is independent of both: it
 reads data/*.csv itself, and tools/check compares the part SolidCraft inserted with it. Every dimension is cited in sources.toml
@@ -28,7 +28,7 @@ def types_for(profile: str) -> list:
     return sorted(t for t in TYPES5 if (t, profile) in TYPE_BY_PROFILE or t in GENERIC_TYPES)
 # Valid catalogue types of those series whose cross-section is not drawn here.
 OTHER_TYPES = {"NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", "HFSC5", "HFSR5"}
-PROFILES = {5: {"2020", "2040", "4040", "2060", "2080", "4060", "4080"}}           # profiles modelled: their drawing was read and proved (one pull request each)
+PROFILES = {5: {"2020", "2040", "4040", "2060", "2080", "4060", "4080", "2525", "2550"}}           # profiles modelled: their drawing was read and proved (one pull request each)
 NOT_YET = {5: set()}                       # valid profiles of the same pages (S1 p.529 / p.530) not modelled yet: none at the moment
 _PARAMS = {_r["name"]: _r["value"] for _r in read_csv(DATA / "params.csv")}
 # Fixed-length (K) codes the product tables sell: (type, profile) -> lengths (data/fixed.csv, S22 p.529 / p.530).
@@ -84,6 +84,9 @@ class Extrusion:
             groove = ("; the slot-floor centre groove is measured from the drawing, not a printed dimension" if self.spec.slot.groove_d else "")
         if self.spec.void and self.spec.void_hw_printed:
             groove += "; the central cavities (their shoulder height and rounds) are measured from the drawing, not a printed dimension"
+        elif self.spec.void and self.spec.void.r == 0:
+            groove += ("; the central cavity (its width, its half width, back-solved from the printed sectional area within the drawing's uncertainty, its shoulder height and its chamfers) "
+                       "is measured from the drawing, not a printed dimension")
         elif self.spec.void:
             groove += "; the central cavity (its width, shoulder height and rounds) is measured from the drawing, not a printed dimension"
         if self.spec.hollow:
@@ -92,7 +95,13 @@ class Extrusion:
                        "; the three cavities (their rounds, the keyhole openings of the middle bores and the web between them) are drawn, not printed")
         groove += ("; the central cavity (its arm width, the opening of each bore, and rounds) is measured from the drawing, not a printed dimension"
                    if self.spec.cross else "")
-        if (self.profile, "area") in CONFLICTS:
+        if self.spec.pocket:
+            groove += ("; the four corner hollows (their skin, wing line, arm and rounds) and the four lobes of each bore are measured "
+                       "from the drawing, not a printed dimension")
+        if (self.profile, "area") in CONFLICTS and (self.profile, "moments") in CONFLICTS:
+            groove += ("; the catalogue's printed sectional area and mass disagree with its own printed dimensions, and its moments only just agree with "
+                       "them, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)")
+        elif (self.profile, "area") in CONFLICTS:
             groove += ("; the catalogue's printed sectional area disagrees with its own printed dimensions, so this "
                        "part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)")
         page = self.spec.edition + self.spec.page.split(" ", 1)[1]
@@ -110,7 +119,7 @@ def parse(code: str) -> Extrusion:
     k, typ, prof, length_s, alts_s = m.groups()
     series = int(typ[-1])
     if series == 6:
-        raise NotModelled(f"{typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080 only (so far)")
+        raise NotModelled(f"{typ}: a 6 series type; this generator models the 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550 only (so far)")
     if typ in OTHER_TYPES:
         raise NotModelled(f"{typ}: valid {series} series type, but only {sorted(t for t in TYPES if t.endswith(str(series)))} are drawn")
     if typ not in TYPES:
