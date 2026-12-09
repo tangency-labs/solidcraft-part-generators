@@ -79,7 +79,7 @@ def milled_slots(sp):
 
 # printed counts of the R1 rounds of each shape (S33 p.2689 "4-R1", "5-R1", "3-R1")
 # and of the 3030 (S34 p.571 "4-R2")
-CORNER_PRINTED = {"30A20": 4, "45A20": 4, "60A20": 4, "404020": 5, "R404020": 4, "R2020": 3, "3030": 4}
+CORNER_PRINTED = {"30A20": 4, "45A20": 4, "60A20": 4, "404020": 5, "R404020": 4, "R2020": 3, "3030": 4, "3060": 4, "3090": 4, "30120": 4}
 # the free sections whose first slot's floor lies the printed core from the opposite slot's floor (the 3030: S34 p.571 "12", the common 30 - 2 x 9)
 CORE_OPPOSITE = {"3030"}
 

@@ -28,6 +28,14 @@ S34 = "https://in.misumi-ec.com/pdf/fa/2014/p2_571.pdf"
 _S34_HTML = 'MISUMI FA catalogue 2014, page 2-571 (<a href="https://in.misumi-ec.com/pdf/fa/2014/p2_571.pdf">PDF</a>)'
 # S34 p.2-571, the 6 series 30 mm square: the HFS6-3030 drawing is the upper one of the left column (outline 0.567 pt, 1.1882 pt/mm from the printed 30 square)
 DRAWINGS["3030"] = {"url": S34, "page": 0, "clip": [400, 264, 443, 306], "stroke_pt": 0.567, "pad": 0.3, "zoom": [-9.5, 5.0, 9.5, 15.5], "source_html": _S34_HTML}
+def _s36(page, clip, size, stroke=0.567):
+    """S36: the 2014 6 series pages 2-573, 2-575 and 2-577 (one PDF each, page index 0, no crop offset on p.575 and p.577, 45.35 pt on p.573: the clips are the drawing's own)."""
+    url = f"https://in.misumi-ec.com/pdf/fa/2014/p2_{page}.pdf"
+    return {"url": url, "page": 0, "clip": clip, "stroke_pt": stroke, "pad": 0.3, "zoom": [-9.5, size / 2 - 10.0, 9.5, size / 2 + 0.5],
+            "source_html": f'MISUMI FA catalogue 2014, page 2-{page} (<a href="{url}">PDF</a>)'}
+DRAWINGS["3060"] = _s36(573, [388, 266, 419, 324], 60.0)
+DRAWINGS["3090"] = _s36(575, [655, 277, 690, 354], 90.0)
+DRAWINGS["30120"] = _s36(575, [655, 447, 690, 547], 120.0)
 _S33_HTML = 'MISUMI FA catalogue 2019 (US), page 2689 (<a href="https://us.misumi-ec.com/pdf/fa/2019/2019_US_2688.pdf">PDF</a>, the right-hand page of the two-page spread 2688 / 2689)'
 # S33 p.2689: the six other shapes (clips and outline widths from `tools/proof strokes`; each drawing has its own scale, set from the printed 20 base and the
 # O4.2 bore: 1.42295 pt/mm on the three angled ones, 1.4024 on the 404020, 1.4022 on the R404020, 1.3725 on the R2020). size_mm is the drawn outline's own size (the
@@ -58,7 +66,7 @@ from .profiles import P, density, density_text, CONFLICTS, GROOVE_SRC, BACKSOLVE
 
 # the sources.toml row of each profile's slot-floor groove
 GROOVE_ROW = {"2020": 1906, "2040": 2007, "4040": 3007, "2060": 4005, "2080": 4005, "4060": 5002, "4080": 5002, "2525": 5002, "2550": 5002,
-              "30A20": 6107, "45A20": 6107, "60A20": 6107, "404020": 6107, "R404020": 6107, "R2020": 6107, "3030": 7010}
+              "30A20": 6107, "45A20": 6107, "60A20": 6107, "404020": 6107, "R404020": 6107, "R2020": 6107, "3030": 7010, "3060": 7010, "3090": 7010, "30120": 7010}
 
 def milled_drawing(e):
     """The drawing of an HFSP5 code: its HFS5 section's own drawing, which is to scale (a drawing of the unmilled section: the two milled faces are listed as
@@ -257,10 +265,12 @@ def _drawn_note(sp, read=None):
     return (f"the series value {sp.slot.floor_half:g} of data/series-common.csv (one value for every profile, RULING E; read from the drawings to 0.01 mm when the generator was written{got})")
 
 # overall size printed on the drawing (S33 p.2689): the three angled shapes print none
-PRINTED_SIZE = {"404020": (40.0, 40.0), "R404020": (40.0, 40.0), "R2020": (20.0, 20.0), "3030": (30.0, 30.0)}
+PRINTED_SIZE = {"404020": (40.0, 40.0), "R404020": (40.0, 40.0), "R2020": (20.0, 20.0), "3030": (30.0, 30.0), "3060": (30.0, 60.0), "3090": (30.0, 90.0), "30120": (30.0, 120.0)}
 # the free sections that are a plain square with the slot centred on a face, so the drawing's top slot is read as the model's (the 6 series 3030)
-SQUARE_FREE = {"3030"}
-CORNER_NOTE = {"3030": "the printed 4-R2 (the model's four outer corners)"}
+SQUARE_FREE = {"3030", "3060", "3090", "30120"}
+CORNER_NOTE_6 = "the printed 4-R2 (the model's four outer corners)"
+CORNER_NOTE = {"3030": "the printed 4-R2 (the model's four outer corners)", "3060": "the printed 4-R2 (the model's four outer corners)",
+               "3090": "the printed 4-R2 (the model's four outer corners)", "30120": "the printed 4-R2 (the model's four outer corners)"}
 
 def _local(lines, fr):
     """Segments in the slot frame: x along the travel direction, y along the outward normal from the outer face (the slot goes to negative y)."""
@@ -304,14 +314,17 @@ def free_dimensions(code, props, drw):
         rows.append({"item": f"Bore diameter O{d:g}", "tier": 1, "printed": d, "drawing": None,
                      "ours": 2 * min((float(r) for r in rd if abs(float(r) * 2 - d) < 0.01), default=float("nan")), "tol": 0.005, "note": f"O{d:g} on the drawing"})
     if sp.key in SQUARE_FREE:
-        xs = sorted(b[0] for b in sp.bores if b[2] == printed_bores[0])
+        corner = [b for b in sp.bores if abs(b[2] - printed_bores[0]) < 0.01]       # the O4.2 corner holes (printed_bores is sorted: the smallest first)
+        xs = sorted(b[0] for b in corner)
         ours_pitch = xs[-1] - xs[0]
-        db = [b for b in (_bores_drawing(drw) if drw else []) if abs(b[2] - printed_bores[0]) < 0.3]
-        rows.append({"item": f"Corner holes O{printed_bores[0]:g}: distance between centres", "tier": 1, "printed": 23.2,
-                     "drawing": (max(b[0] for b in db) - min(b[0] for b in db)) if db else None, "ours": ours_pitch, "tol": 0.005,
-                     "note": "the printed 23.2 wins over the drawn 23.25 (sources.toml row 7007)"})
-        rows.append({"item": "Core between opposite slot floors", "tier": 1, "printed": sp.core, "drawing": (2 * (sp.h / 2 - c["depth"])) if c else None,
-                     "ours": sp.h - 2 * o["depth"], "tol": 0.005, "note": "the printed 12"})
+        db = [b for b in (_bores_drawing(drw) if drw else []) if abs(b[2] - printed_bores[0]) < 0.3 and abs(b[1]) > sp.h / 2 - 5]
+        rows.append({"item": f"Corner holes O{printed_bores[0]:g}: distance between centres", "tier": 1 if sp.key == "3030" else 2, "printed": 23.2 if sp.key == "3030" else None,
+                     "drawing": (max(b[0] for b in db) - min(b[0] for b in db)) if db else None, "ours": ours_pitch, "tol": 0.005 if sp.key == "3030" else 0.3,
+                     "note": ("the printed 23.2 wins over the drawn 23.25 (sources.toml row 7007)" if sp.key == "3030" else
+                              "not printed on this page: the 3030's printed 23.2 centre distance is used (the drawing reads 23.25; sources.toml row 7012)")})
+        if sp.key == "3030":
+            rows.append({"item": "Core between opposite slot floors", "tier": 1, "printed": sp.core, "drawing": (2 * (sp.h / 2 - c["depth"])) if c else None,
+                         "ours": sp.h - 2 * o["depth"], "tol": 0.005, "note": "the printed 12"})
         read = c.get("floor_half")
         note6 = (f"drawn only, not dimensioned: the 6 series value {s.floor_half:g} of data/series-common.csv (RULING E: one value for the series; measured from this drawing to "
                  f"0.001 mm, which reads {read:.3f}); the wall end follows from it and the printed depth and cavity (sources.toml row 7003)" if read else
@@ -635,10 +648,11 @@ def free_notes(code, props, drw):
     """What a reader needs to know about a free section: what was printed, what was drawn, what was followed, what is declared."""
     e = ext.parse(code); sp = e.spec; s = sp.slot; dn = density(e.material, sp.page.split(' ', 1)[0])
     whose = ("pooled with the other 2014 pages that state this material (this page's printed mass of one decimal allows a wide range, so it moves nothing)"
-             if sp.key in SQUARE_FREE else "as the group of this page's own figures")
+             if sp.key == "3030" else "as the group of this page's own figures (S36: 2014 pages 2-573 to 2-577, a density group of its own)" if sp.page.startswith("S36")
+             else "as the group of this page's own figures")
     dens = (f"Density: the catalogue prints none, so it is set per stated material ({e.type}: {e.material}), {whose}: {density_text(dn)}. "
             f"By it this shape weighs {props['area'] * dn.value / 1000:.3f} kg/m against the printed {sp.published_mass:g}.")
-    if sp.key in SQUARE_FREE:
+    if sp.key == "3030":
         n = [f"This section is built from the table data/shape.csv (src/free.py): the {sp.w:g} square (four plain faces, each rounded R{sp.corner_r:g} at the corners) with one slot "
              f"of the 6 series in each face (mouth {s.mouth:g}, lip {s.lip:g}, cavity {s.cavity:g}, depth {s.depth:g}, core {sp.core:g}, flat floor), the O6.8 centre bore and four O4.2 corner holes. "
              f"Printed on the drawing: every number just listed, the {sp.w:g} square, 4-R{sp.corner_r:g}, O6.8, 4-O4.2 and their 23.2 spacing. Drawn and not dimensioned: the slot floor half width "
@@ -646,6 +660,16 @@ def free_notes(code, props, drw):
              f"Matching them again is not independent evidence; the independent evidence is the printed area, mass and moments (section 4), met without any back-solve or declared conflict (row 7005).",
              "Printed beats drawn: the drawing puts the corner holes at +-11.625 (23.25 apart); the printed 23.2 is used (+-11.6, 0.025 off each centre, inside u = 0.2385 mm; sources.toml row 7007).",
              "The slot floor is flat: this 2014 6 series page prints no centre groove and the drawn floor is a straight line, so none is modelled (sources.toml row 7010); the 5 series Slot Bottom Details belong to other pages.",
+             dens]
+    elif sp.key in SQUARE_FREE:
+        nsl = sum(1 for ed in pr.free_of(sp).frames)
+        n = [f"This section is built from the table data/shape.csv (src/free.py): the {sp.w:g} x {sp.h:g} section (four plain faces, each rounded R{sp.corner_r:g} at the corners) with {nsl} slots "
+             f"of the 6 series (mouth {s.mouth:g}, lip {s.lip:g}, cavity {s.cavity:g}, depth {s.depth:g}, flat floor), the central cavity read from the vector outline (its walls, the R6 bore cores and the rounds), "
+             f"{len(sp.bores) - 4} O6.8 bores and four O4.2 corner holes. Printed on the drawing: the {sp.w:g} and {sp.h:g}, 4-R{sp.corner_r:g}, O6.8 and the slot numbers just listed. Drawn and not dimensioned: the slot floor half width "
+             f"{s.floor_half:g} (the wall end {s.d0:g} follows from it), the R{s.tip_r:g} lip-tip rounds, the O4.2 corner holes and their positions, and every cavity wall, read from the vector outline to 0.001 mm "
+             f"(sources.toml rows 7003, 7011, 7012, 7013). The cavity wall is the slot outline offset inward by the series web {sp.shape_web:g}. Matching them again is not independent evidence; the independent "
+             f"evidence is the printed area, mass and moments (section 4).",
+             "The slot floor is flat: this 2014 6 series page prints no centre groove and the drawn floor is a straight line, so none is modelled (sources.toml row 7010).",
              dens]
     else:
         n = [f"This section is built from the table data/shape.csv (src/free.py): closed loops of lines (a normal angle and a distance from the bore axis or the square's centre), "
@@ -687,7 +711,7 @@ def free_notes(code, props, drw):
                  f"({s.groove_w:.4f}) is derived. The section drawings draw it 0.3 deep and 0.6 wide (90 degrees; 1.04 wide on the HFSR5-404020): the printed values are used (sources.toml row {GROOVE_ROW[sp.key]}).")
     if sp.key in SQUARE_FREE:
         n.append("Wrench access holes (S3 p.759 lists the 6 series with a hole diameter of 5 or 8) are valid alterations; the generator refuses them as not modelled here, so nothing checks a hole. "
-                 f"End tapping is {sp.tap[0]} depth {sp.tap[1]:g} on the O6.8 centre bore only, from the 2014 table (S2 p.757); the four corner holes are not tapped (sources.toml row 7006).")
+                 f"End tapping is {sp.tap[0]} depth {sp.tap[1]:g} on the {len(sp.tapped)} O6.8 bore(s) only, from the 2014 table (S2 p.757); the four corner holes are not tapped (sources.toml row 7006).")
     else:
         n.append("Wrench access holes (S3 p.759) are valid alterations on the 5 series; the generator refuses them as not modelled here, so nothing checks a hole."
                  + (" End tapping is refused too: the page rings the O3.3 bore, but the tap size is on the alteration pages (P.2862), which are not available." if not sp.tap[0] else
