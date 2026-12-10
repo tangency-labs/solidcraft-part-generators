@@ -79,7 +79,7 @@ def milled_slots(sp):
 
 # printed counts of the R1 rounds of each shape (S33 p.2689 "4-R1", "5-R1", "3-R1")
 # and of the 3030 (S34 p.571 "4-R2")
-CORNER_PRINTED = {"30A20": 4, "45A20": 4, "60A20": 4, "404020": 5, "R404020": 4, "R2020": 3, "3030": 4, "3060": 4, "3090": 4, "30120": 4, "6060": 4, "6090": 4, "60120": 4, "5050": 4, "50100": 4, "100100": 4, "606030": 5}
+CORNER_PRINTED = {"84040": 4, "84080": 4, "88080": 4, "840160": 4, "880160": 4, "8808040": 5,"30A20": 4, "45A20": 4, "60A20": 4, "404020": 5, "R404020": 4, "R2020": 3, "3030": 4, "3060": 4, "3090": 4, "30120": 4, "6060": 4, "6090": 4, "60120": 4, "5050": 4, "50100": 4, "100100": 4, "606030": 5}
 # the free sections whose first slot's floor lies the printed core from the opposite slot's floor (the 3030: S34 p.571 "12", the common 30 - 2 x 9)
 CORE_OPPOSITE = {"3030"}
 
@@ -329,6 +329,9 @@ def check(e, sc, out):
         tsrc = pr.TABLE_SRC.get(sp.page.split(" ", 1)[0], sp.page.split(" ", 1)[0]) + " " + src.split(" ", 1)[1]      # the product table: S22 p.529 / p.530 for the 2014 pages, S31 p.2688 for its own
         area_row = (f"cross-section area vs published {pa:g}", pa, endface, max(0.003 * pa, 0.5), tsrc)
         if (sp.key, "area") in pr.CONFLICTS:
+            # 8 series gaps are declared against the table's whole-mm2 rounding.
+            if sp.series == 8:
+                area_row = (*area_row[:3], 0.5, area_row[4])
             R.conflict(*area_row, pr.CONFLICTS[(sp.key, "area")] + " (data/conflicts.csv)")
         else:
             R.num(*area_row, "published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)")

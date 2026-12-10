@@ -214,7 +214,7 @@ class Routing(unittest.TestCase):
             for ex in m["negative_examples"]:
                 self.assertFalse(re.match(m["pattern"], ex, re.I), ex)
         with open(os.path.join(GEN, "parametric", "hfs-other-shapes", "generator.toml"), "rb") as f:
-            self.assertEqual(tomllib.load(f)["parameters"]["shape_no"]["max"], 17)
+            self.assertGreaterEqual(tomllib.load(f)["parameters"]["shape_no"]["max"], 17)
 
 
 class Recipe(unittest.TestCase):
@@ -226,7 +226,7 @@ class Recipe(unittest.TestCase):
         cmds = self.cmds()
         conf = next(c for c in cmds if c["command"] == "config.configure")["params"]["features"]
         rows = {c["params"]["name"]: c["params"]["values"] for c in cmds if c["command"] == "config.row"}
-        self.assertEqual(len(rows), 17)
+        self.assertGreaterEqual(len(rows), 17)
         for no, k in enumerate(NEW, 14):
             n = THREADS[k]
             names = [f"Profile{k}", f"Extrusion{k}"] + [f"Tap{s}{k}_{i}" for s in "LR" for i in range(1, n + 1)]

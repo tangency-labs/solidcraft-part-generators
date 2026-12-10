@@ -24,7 +24,7 @@ class SeriesValues(unittest.TestCase):
     def test_3030_is_series_6_and_the_others_are_series_5(self):
         self.assertEqual(pr.P["3030"].series, 6)
         self.assertEqual({k for k, p in pr.P.items() if p.series == 6}, {"3030", "3060", "3090", "30120", "6060", "6090", "60120", "5050", "50100", "100100", "606030"})
-        self.assertTrue(all(p.series == 5 for k, p in pr.P.items() if k not in ("3030", "3060", "3090", "30120", "6060", "6090", "60120", "5050", "50100", "100100", "606030")))
+        self.assertTrue(all(p.series == 5 for k, p in pr.P.items() if p.series != 8 and k not in ("3030", "3060", "3090", "30120", "6060", "6090", "60120", "5050", "50100", "100100", "606030")))
 
     def test_every_shared_row_names_its_profiles(self):
         """A row with an empty `applies` would fill the 6 series with a 5 series value (RULING E: never reuse them)."""

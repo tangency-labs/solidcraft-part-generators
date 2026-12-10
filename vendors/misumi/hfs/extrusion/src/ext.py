@@ -21,9 +21,10 @@ class NotModelled(CodeError):
 _TYPE_ROWS = read_csv(DATA / "types.csv")
 TYPES5 = {_r["type"]: (_r["material"], _r["surface"]) for _r in _TYPE_ROWS if _r["series"] == "5"}
 TYPES6 = {_r["type"]: (_r["material"], _r["surface"]) for _r in _TYPE_ROWS if _r["series"] == "6"}
-TYPES_OF = {5: TYPES5, 6: TYPES6}
+TYPES8 = {_r["type"]: (_r["material"], _r["surface"]) for _r in _TYPE_ROWS if _r["series"] == "8"}
+TYPES_OF = {5: TYPES5, 6: TYPES6, 8: TYPES8}
 TYPE_BY_PROFILE = {(_r["type"], _pf): (_r["material"], _r["surface"]) for _r in _TYPE_ROWS for _pf in _r["profiles"].split("|") if _pf}
-TYPES = {**TYPES5, **TYPES6}
+TYPES = {**TYPES5, **TYPES6, **TYPES8}
 GENERIC_TYPES = {_r["type"] for _r in _TYPE_ROWS if not _r["profiles"]}     # sold in every profile modelled
 def types_for(profile: str) -> list:
     """The types the catalogue sells in this profile: those with a row for it, and the generic ones (S1 p.529 / p.530 type tables). A profile
@@ -38,7 +39,9 @@ OTHER_TYPES = {"NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", 
 PROFILES = {5: {k for k, p in P.items() if p.series == 5 and not p.mill_axis}, 6: {k for k, p in P.items() if p.series == 6}}   # profiles modelled: their drawing was read and proved (one pull request each)
 # valid profiles of the same catalogue pages not modelled yet. The 6 series: the sizes the tapping table (S2 p.757) lists with the 3030 (p.573 3060, p.576 3090,
 # 30120 and 30300, p.579 5050, 50100 and 100100, p.575 6060, p.577 6090 and 60120, p.578 606030)
-NOT_YET = {5: set(), 6: {"30300"}}
+PROFILES[8] = {k for k, p in P.items() if p.series == 8}
+NOT_YET = {5: set(), 6: {"30300"}, 8: {"840120"}}
+OTHER_TYPES |= {"NEFS8", "NEFSB8", "NFS8", "NFSB8", "EFS8", "EFSB8", "NFSL8", "HFSL8", "HFSLB8", "GFS8", "HFSF8", "HFSFB8", "HFST8", "HFSTB8", "HFSH8", "HFSC8", "NEFSF8", "NEFST8", "EFSF8", "EFSFB8", "EFST8", "EFSTB8", "EFSH8", "EFSC8", "GFSF8", "GFST8", "HFSP8", "GFSP8", "HFSHP8", "HFSMG8", "HFSFMG8", "HFSMGQ8", "HFSR8", "HFS30A8", "HFS45A8", "HFS60A8", "HFS45TR8"}
 _PARAMS = {_r["name"]: _r["value"] for _r in read_csv(DATA / "params.csv")}
 # Fixed-length (K) codes the product tables sell: (type, profile) -> lengths (data/fixed.csv, S22 p.529 / p.530).
 FIXED = {(_r["type"], _p): sorted(int(v) for v in _r["lengths"].split("|")) for _r in read_csv(DATA / "fixed.csv") for _p in _r["profiles"].split("|")}
@@ -54,6 +57,8 @@ MILLED_ALTS = "LTP, RTP, TPW, Z5 / Z6 with XA to XE, D7 with AV to EV"
 _ANGLED = re.compile(r"^HFS(30|45|60)A5$")
 def profile_key(typ: str, token: str) -> str:
     """The profile a type and the size in the code name: HFS30A5 + 20 -> 30A20, HFSR5 + 2020 -> R2020, anything else is the size itself."""
+    if typ.endswith("8"):
+        return "8" + token
     m = _ANGLED.match(typ)
     if m:
         return f"{m.group(1)}A{token}"
@@ -63,6 +68,8 @@ def profile_key(typ: str, token: str) -> str:
 
 def token_of(key: str) -> str:
     """The size as the ordering code writes it (the part after the type): 30A20 -> 20, R2020 -> 2020."""
+    if key.startswith("8") and key in P and P[key].series == 8:
+        return key[1:]
     if key[0] in "RP":
         return key[1:]
     return key.split("A", 1)[1] if "A" in key else key
@@ -169,7 +176,7 @@ class Extrusion:
         return (d + f". Generated from the published catalogue dimensions (MISUMI FA catalogue {page}){groove}. Product page: "
                 f"https://us.misumi-ec.com/vona2/result/?Keyword={self.type}-{token_of(self.profile)}. Not made, endorsed or checked by MISUMI.")
 
-CODE = re.compile(r"^(K?)([A-Z]+(?:\d{2}A)?[56])-(\d{2,6})(?:-([0-9]+(?:\.[0-9]+)?))?((?:-[A-Z0-9]+)*)$")
+CODE = re.compile(r"^(K?)([A-Z]+(?:\d{2}(?:A|TR))?[568])-(\d{2,6})(?:-([0-9]+(?:\.[0-9]+)?))?((?:-[A-Z0-9]+)*)$")
 
 def parse(code: str) -> Extrusion:
     raw = code

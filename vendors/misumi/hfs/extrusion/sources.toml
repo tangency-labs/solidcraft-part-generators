@@ -1,4 +1,4 @@
-# Where every number of this generator comes from. One [[source]] per vendor document, one [[dimension]] per cited item.
+# Where every dimension comes from; catalogue sources and dimension tiers.
 # status: labelled / published = printed in the catalogue; measured = read from the vertex coordinates of the published vector
 # drawing; derived = computed from labelled numbers; approximate = an estimate (appearance or an illustration choice); none.
 # source = [] is allowed only for approximate / none rows.
@@ -78,6 +78,13 @@ id = "S35"
 catalogue = "MISUMI FA catalogue 2019 (US), 'Aluminum Extrusions (HFS5 Series) With Milled Surfaces (20, 25, 40 mm Square)' (HFSP5): the milled-surface drawings, the detailed view of the slot on a milled surface, the product table (T, A, length range, alteration charges, tapping) and the alteration tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2690.pdf"
 pages = "2690 (the left-hand page of the two-page spread 2690 / 2691; page 2691 is Curved Extrusions HFSMG5 / HFSFMG5, bent, not milled: not used here); the PDF is the spread, page index 0"
+
+[[source]]
+id = "S37"
+catalogue = "MISUMI FA catalogue 2014, 8 series 40 and 80 mm standard sections"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_631.pdf"
+pages = "2-631 to 2-640: p2_631.pdf (4040), p2_633.pdf (4080), p2_635.pdf (8080, 40160 and 80160), p2_637.pdf (808040); each PDF holds two catalogue pages. Other sections on these pages are refused."
+
 
 [[dimension]]
 id = 1
@@ -1421,3 +1428,48 @@ source_text = "S35 p.2690"
 page = "p.2690"
 status = "none"
 note = "recorded so that nothing is guessed. With no printed area, mass or moment the section is checked against the HFS5 section it is cut from (the area it must lose is computed from the printed T and the lip tips and corner rounds) and against SolidCraft's own measure of the part, not against a published table"
+
+[[dimension]]
+id = 9001
+item = "8 series envelope, bore layout and shared slot labels"
+value = "40/80; pitch 40; mouth 10; lip 5.5; core 15; corners R3; hollows 6 with skin 2"
+source = ["S37"]
+page = "2-631, 2-633, 2-635, 2-636, 2-637 drawings"
+status = "labelled"
+note = "Printed labels win over drawing. The cavity 20 and depth 12.5 follow the printed lip, core and pitch."
+
+[[dimension]]
+id = 9002
+item = "8 series drawn remainder"
+value = "floor half width 5.73; d0 8.23; lip tip R0.3; floor groove 0.3 x 0.6; hollow R1; symmetric chamber-design8.csv and series-common.csv (reading uncertainties in notes)"
+source = ["S37"]
+page = "2-631 to 2-637 vector sections"
+status = "measured"
+note = "PDF paths only. Scale from printed width: 0.82660, 0.86105, 0.57164, 0.56924, 0.56924 and 0.89291 pt/mm respectively. Half-stroke uncertainty 0.343 to 0.498 mm. Chambers and bore reliefs measured as lines and circular arcs. No back-solve. Shared slot values live once in series-common.csv."
+
+[[dimension]]
+id = 9003
+item = "8 series end tapping"
+value = "M12 depth 36: 1, 2, 4 and 3 holes; M8 depth 24: 4 holes"
+source = ["S2"]
+page = "2-757 8 series four-side slots and black anodize rows"
+status = "labelled"
+note = "4040, 4080, 40160, 808040: M12; 8080 and 80160: M8. Only four outer bores of 80160 tapped."
+
+[[dimension]]
+id = 9004
+item = "8 series printed area, mass and moments"
+value = "640/1.73/104000;1109/3.0/198000/719000;1691/4.57/1291000;2049/5.54/386000/4980000;3891/10.51/2950000/10010000;1550/4.19/942000"
+source = ["S37"]
+page = "2-631, 2-633, 2-635, 2-636 and 2-637 product tables"
+status = "published"
+note = "A6N01SS-T5; density pooled with the same printed material, excluding profiles with area conflicts. All new areas have declared drawing/table gaps; nothing adjusted to match totals."
+
+[[dimension]]
+id = 9005
+item = "8 series offered finishes and lengths"
+value = "50 to 4000 step 0.5; K 4000; KHFS8 4040 and 4080 also 1000"
+source = ["S37"]
+page = "2-631 to 2-637 type and product tables"
+status = "labelled"
+note = "Standard HFS8 all six sizes; HFSB8 excludes 40160 and 808040; CAF8 only 4040, 4080 and 8080; HFSY8 only 4040."

@@ -63,7 +63,7 @@ class Density(unittest.TestCase):
     def test_the_s36_pages_are_pooled_with_the_2014_group(self):
         g = pr.density("A6N01SS-T5", ""); self.assertEqual(pr.density("A6N01SS-T5", "S36").value, g.value)    # no group of its own
         self.assertEqual(sorted(g.used), ["2040", "30120", "3030", "3060", "50100", "5050", "60120", "6060"])
-        self.assertEqual(sorted(g.left_out), ["100100", "2020", "3090", "4040", "606030", "6090"])        # the declared area conflicts
+        self.assertEqual(sorted(k for k in g.left_out if pr.P[k].series != 8), ["100100", "2020", "3090", "4040", "606030", "6090"])        # the declared area conflicts
         self.assertTrue(2.702 <= g.lo < g.hi <= 2.706)
         self.assertEqual(g.value, 2.704)                                                               # 2.70 (two decimals) would lie below g.lo
         self.assertTrue(g.lo <= g.value <= g.hi)
