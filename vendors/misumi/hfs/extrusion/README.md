@@ -121,9 +121,8 @@ rows now name the profiles they apply to, and the 6 series rows are the 3030's o
 - **No back-solve and no declared conflict**: the section has 332.35 mm2 (-0.20 %, inside the 0.3 % band), Ix = Iy 28411 mm4 (+0.39 %, inside the 1 % band) and,
   at the pooled 2.704 g/cm3 of A6N01SS-T5, 0.899 kg/m (7005).
 - **End tapping**: M8, depth 24, one hole per end in the centre bore only (S2 p.757); the corner holes are not tapped. Heli-coil tapping and wrench access holes are refused.
-- **Not modelled** (valid catalogue codes, refused with "not modelled"): the types NEFS6, NEFSB6, EFS6 and EFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6
-  and HFSLB6 (light), NFS6 and NFSB6, and the flat-sided, one-sided and other types of p.572; the size 30300 (the next section;
-  sources.toml 7009).
+- **Not modelled** (valid catalogue codes, refused with "not modelled"): the types NEFS6 and NEFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6
+  and HFSLB6 (light), NFS6 and NFSB6, and the flat-sided, one-sided and other types of p.572 (sources.toml 7009).
 
 ## The 6 series 3060, 3090, 30120, 6060, 6090 and 60120 (2014 catalogue p.2-573, p.2-575, p.2-576, p.2-577)
 
@@ -158,7 +157,7 @@ the 6060 has none).
 - **Centred**: the 60120's central cavity is drawn 0.188 mm off the centre line, 0.69 u with u = 0.272 mm (half the line plus the scale error), so it is modelled mirror-symmetric (sources.toml 7013); the centroid is 0.016 mm off. The 3060's O4.2 holes are at the printed 53.25 along;
   the 3090 / 30120 (83.2, 113.2) and the 6090 / 60120 (53.2 across, 83.2, 113.2 along) are printed too.
 - **Refused as not modelled**, with the reason (sources.toml 7009):
-  - **30300**: the page lists the EFS6 only (no HFS6), and its configurable table's area (2962) disagrees with its own fixed-length table (2,970).
+  - **30300**: EFS6 only; modelled since 0.16.0 with the 2962 / 2970 table discrepancy declared.
 
 ## The 6 series 5050, 50100, 100100 and 606030 (2014 catalogue p.2-579 and p.2-578, 0.14.0)
 
@@ -187,7 +186,7 @@ apart, 5-R2 and the inside R0.3.
   holes per end) and five O4.2 holes. The drawing's own filled area is 857.29 mm2 (-0.78 %) and the series slot 870.56 (+0.76 %); the printed 864 lies between: area and mass are declared
   conflicts.
 - **Density** stays 2.704 g/cm3: the 5050 and 50100 join the pool (2.702 to 2.705); the 100100 and 606030 have declared area conflicts and are left out.
-- **Still refused**: the 30300, and the types NFS6 / NFSB6 (all four sizes) and the 5050's HFSL6, HFSF6 and HFST6.
+- **Still refused**: the types NFS6 / NFSB6 (all four sizes) and the 5050's HFSL6, HFSF6 and HFST6.
 - No SolidCraft or proof build was run for these sizes in this change: the spec checks (`checks/`) are added with the first build check, so `PROVENANCE.md` stays at level none until then.
 
 ## 2. The design
@@ -479,3 +478,23 @@ The envelope, mouth, lip, core, pitch, bore diameters, outer rounds and corner-h
 | Wrench holes and heli-coil tapping | Not modelled |
 
 End tapping follows p.2-757: M12 depth 36 on 4040 (one), 4080 (two), 40160 (four), 808040 (three); M8 depth 24 on 8080 and 80160 (four per end, the outer four only on 80160). A6N01SS-T5 density is pooled with the existing 2014 material group; new rows with area conflicts are excluded, never used to choose a density that makes a model pass. The rework replaces traced PDF pieces with symmetric tangent chambers and equal bore reliefs. `src/recipe8.py` regenerates their sketches and thread picks from the exact section loops without coordinate rounding. Offline tests reconstruct the committed sketches and compare integrated area to 0.001 mm2, require named radii and continuous loops, and recognise each lobed bore's four partial walls. Catalogue outline distances are 0.024, 0.139, 0.010, 0.025, 0.006 and 0.271 mm respectively, below each drawing's half stroke. Shared-value sweeps and required shifts are recorded with the conflict declarations. SolidCraft builds all six sizes with every spec row passing (volume, bores, end tapping and inertia); the only non-passing rows are the declared conflicts.
+
+
+EFS6 (0.16.0): the supplied 2014 type tables sell 3030, 3060, 3090, 30120,
+30300 and 606030; EFSB6 is sold for the first four only. Each has its own
+section, sharing the printed HFS6 slot and envelope, with measured reusable
+pocket, bore and chamber components (sources rows 9101-9103). Configurable
+lengths are 50-4000 mm in 0.5 mm increments; K types are 4000 mm only.
+End tapping is M8 depth 24 (p.757), on 1, 2, 3, 4, 10 and 3 bores per end.
+The alloy is A6N01SS-T5 and joins its material pool (now 2.703 g/cm3), never a fitted
+per-profile density. Table gaps are declared in data/conflicts.csv; the
+30300 prints area 2962 configurable and 2970 fixed, against about 2619 in
+its own vector drawing. The model follows the drawing's geometry and printed
+interface dimensions. No EFS value is back-solved; component coordinates are
+measured, not printed or approximate. See src/proof.py CONFLICT_SWEEP for numerical evidence by profile key.
+
+EFS6 is not listed for 6060, 6090 or 60120 on the supplied type tables.
+No supplied page establishes EFS6 for 5050, 50100 or 100100, so those codes
+are refused. NEFS6, GFS6, light and flat-sided types remain refused because
+their sections are not modelled. Heli-coil tapping and wrench access holes
+remain refused as not modelled. SC retains the printed tolerance only.

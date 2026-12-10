@@ -49,7 +49,10 @@ def tables(design: str) -> dict:
     theirs = {k for k, p in ext.P.items() if p.free != other}
     their_pairs = sorted(f"{t}:{ext.token_of(k)}" for k in theirs for t in ext.types_for(k))
     their_types = {t for k in theirs for t in ext.types_for(k)}
-    derived += [("other_pairs", their_pairs), ("other_only_types", sorted(their_types - (mytypes - {"HFSR5"} if not other else mytypes)))]
+    # one row per type (other_pairs_<type>: the size tokens), since SolidCraft refuses a table cell over 512 characters
+    pair_types = sorted({p.split(":")[0] for p in their_pairs})
+    derived += [("other_pair_types", pair_types)] + [(f"other_pairs_{t}", sorted(p.split(":", 1)[1] for p in their_pairs if p.split(":")[0] == t)) for t in pair_types]
+    derived += [("other_only_types", sorted(their_types - (mytypes - {"HFSR5"} if not other else mytypes)))]
     where = "p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)" if other else "p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688)"
     params += [[n, "|".join(v), "", "S33" if other else "S1", where, "labelled"] for n, v in derived]
     # the HFSP5 sizes this design draws (milled_sizes: every size the page sells, for the refusal that lists them): the HFS5 section each is cut from (the reader looks its section up by that key), the milled depth, the axis the

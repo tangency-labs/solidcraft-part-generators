@@ -29,7 +29,7 @@ def accepts(design, code):
     if m is None:
         return False
     f = m[1]; tok = str(f.get(DESIGNS[design]) or ""); typ = f["part_type"].upper(); t = tables(design)
-    if typ in t["other_only_types"] or f"{typ}:{tok}" in t["other_pairs"]:
+    if typ in t["other_only_types"] or (typ in t["other_pair_types"] and tok in t.get(f"other_pairs_{typ}", [])):
         return False
     if design == "hfs-extrusion" and any(c.isalpha() for c in tok):
         return False

@@ -79,7 +79,8 @@ def milled_slots(sp):
 
 # printed counts of the R1 rounds of each shape (S33 p.2689 "4-R1", "5-R1", "3-R1")
 # and of the 3030 (S34 p.571 "4-R2")
-CORNER_PRINTED = {"84040": 4, "84080": 4, "88080": 4, "840160": 4, "880160": 4, "8808040": 5,"30A20": 4, "45A20": 4, "60A20": 4, "404020": 5, "R404020": 4, "R2020": 3, "3030": 4, "3060": 4, "3090": 4, "30120": 4, "6060": 4, "6090": 4, "60120": 4, "5050": 4, "50100": 4, "100100": 4, "606030": 5}
+CORNER_PRINTED = {"84040": 4, "84080": 4, "88080": 4, "840160": 4, "880160": 4, "8808040": 5,"30A20": 4, "45A20": 4, "60A20": 4, "404020": 5, "R404020": 4, "R2020": 3, "3030": 4, "3060": 4, "3090": 4, "30120": 4, "6060": 4, "6090": 4, "60120": 4, "5050": 4, "50100": 4, "100100": 4, "606030": 5,
+                  "E3030": 4, "E3060": 4, "E3090": 4, "E30120": 4, "E30300": 4, "E606030": 5}      # the EFS6 share the HFS6 outlines (S34 p.571 "4-R2")
 # the free sections whose first slot's floor lies the printed core from the opposite slot's floor (the 3030: S34 p.571 "12", the common 30 - 2 x 9)
 CORE_OPPOSITE = {"3030"}
 
@@ -371,6 +372,11 @@ def check(e, sc, out):
         elif sp.free and (sp.key, "moments") in pr.CONFLICTS:      # the same declared conflict, seen through SolidCraft's own inertia tensor (mesh integral: it varies a little with the length)
             R.conflict(pname, sum(pub), polar, sum(pr.MOMENT_UNIT[sp.skey]) / 2, tsrc,
                        pr.CONFLICTS[(sp.key, "moments")] + " (data/conflicts.csv; the same conflict through SolidCraft's inertia tensor, which varies by about 0.5 % with the length)")
+        elif sp.free and (pr.moment_conflict(sp.key, "smaller") or pr.moment_conflict(sp.key, "larger")):
+            # the smaller and larger moments are declared one by one against the printed table (rows above), so the tensor is checked
+            # against the model's own Ix + Iy: the part SolidCraft built has the section the moment rows describe
+            R.num("polar moment Ix + Iy vs the section's own moments (SolidCraft inertia tensor)", sum(pr.expected_moments(sp)), polar, 0.01 * sum(pr.expected_moments(sp)), f"{src} drawing",
+                  "I_xx / (rho L) from component.properties against expected_moments of the section; the printed moments are declared conflicts (data/conflicts.csv)")
         else:
             R.num(pname, sum(pub), polar, 0.01 * sum(pub), tsrc,
                   "I_xx / (rho L) from component.properties; mesh integral, planar faces exact, bores within 0.1 %")

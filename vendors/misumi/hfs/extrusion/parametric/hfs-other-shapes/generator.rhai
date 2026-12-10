@@ -70,7 +70,8 @@ fn check_type(fields) {           // -> series ("5" or "6"); refuses
     }
     last
 }
-fn profile_key(typ, size) {       // HFS30A5 + 20 -> 30A20, HFSR5 + 2020 -> R2020, anything else is the size itself (HFS6 + 3030 -> 3030)
+fn profile_key(typ, size) {
+    if typ in ["EFS6", "EFSB6"] { return "E" + ktext(size); }       // HFS30A5 + 20 -> 30A20, HFSR5 + 2020 -> R2020, anything else is the size itself (HFS6 + 3030 -> 3030)
     if typ.len() == 7 && typ.sub_string(0, 3) == "HFS" && typ.sub_string(5, 2) == "A5" && (typ.sub_string(3, 2) in ["30", "45", "60"]) {
         return typ.sub_string(3, 2) + "A" + size;
     }
@@ -309,7 +310,7 @@ fn describe_part(ptype, size, prof, mk, surface, material, length, r, d, tap_thr
 }
 
 // a code of the other design is refused with the host's own no-match text, so that design's verdict is the one shown (the Python checker and the host
-// route a code to the one design that does not refuse it: tables other_pairs / other_only_types)
+// route a code to the one design that does not refuse it: tables other_pair_types, other_pairs_<type> / other_only_types)
 fn has_letter(s) {
     for i in 0..s.len() { let c = ch(s, i); if c >= "A" && c <= "Z" { return true; } }
     false
@@ -320,7 +321,7 @@ fn foreign(fields) {
     if typ in split_bar(param("other_only_types")) { return true; }
     let last = ch(typ, typ.len() - 1);              // a design that draws no profile of a series (the first design: the 6 series) is not asked about its codes
     if (last == "5" || last == "6" || last == "8") && plist("profiles" + last).len() == 0 { return true; }
-    if `${typ}:${tok}` in split_bar(param("other_pairs")) { return true; }
+    if typ in split_bar(param("other_pair_types")) && tok in split_bar(ktext(param("other_pairs_" + typ))) { return true; }
     false
 }
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 import base64, html, math
 from pathlib import Path
 from . import drawing as dr, section as sec, render
+from .compare import outline_ok, outline_rule
 
 from .status import CONFLICT, indep_status, spec_label, beyond_rounding, verdict_beyond   # pure helpers (no PDF libraries), shared with public.py and the tests
 
@@ -110,7 +111,9 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
                 f'The source line is {cmpd["stroke_mm"]:.2f} mm wide.</p>')
         if meta.get("schematic"):      # a drawing the page does not scale (src/proof.py marks it): the distance is shown, the layout is what it is read for
             dist += "<p>This drawing is schematic (no scale is printed; its scale is set from the printed overall size), so the distance is not held to half its line width.</p>"
-        elif cmpd["max_kept"] > cmpd["stroke_mm"] / 2: bad.append(f"outline distance {cmpd['max_kept']:.3f} mm is more than half the drawing's line width")
+        elif not outline_ok(cmpd):
+            bad.append(f"outline distance is outside the drawing's band ({outline_rule(cmpd)})" if cmpd.get("fill") else
+                       f"outline distance {cmpd['max_kept']:.3f} mm is more than half the drawing's line width")
     notes_html = "".join(f"<li>{html.escape(n)}</li>" for n in notes) or "<li>None.</li>"
     verdict = ("Everything checked matches within its stated tolerance." if not bad and not sfail else
                "NOT all matching: " + "; ".join(html.escape(x) for x in bad + [r[1] for r in sfail]) + ".")

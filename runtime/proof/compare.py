@@ -48,4 +48,19 @@ def outline_distance(drawing: dict, props: dict, exclude=()) -> dict:
             worst.append({"at": [q[0], q[1]], "mm": d})
     return {"samples": len(cat), "max": max(d1), "max_kept": k[-1], "p95_kept": k[int(0.95 * (len(k) - 1))],
             "mean_kept": sum(k) / len(k), "excluded": [list(e) for e in exclude], "reverse_max": max(d2),
-            "worst": worst, "stroke_mm": drawing["stroke_mm"]}
+            "worst": worst, "stroke_mm": drawing["stroke_mm"], "fill": bool(drawing.get("fill"))}
+
+BAND_ALLOW_MM = 0.1      # a filled band is the drawing's ink: ours may sit this far past the band's half width
+
+def outline_ok(cmpd: dict) -> bool:
+    """A stroked outline is a centre line: every drawing point within half its line width of ours. A filled band (the drawing's ink,
+    no stroke) has two edges: ours must lie within half the band width + BAND_ALLOW_MM of its nearest band edge all the way round."""
+    if cmpd.get("fill"):
+        return cmpd["reverse_max"] <= cmpd["stroke_mm"] / 2 + BAND_ALLOW_MM
+    return cmpd["max_kept"] <= cmpd["stroke_mm"] / 2
+
+def outline_rule(cmpd: dict) -> str:
+    if cmpd.get("fill"):
+        return (f"The drawing is a filled band {cmpd['stroke_mm']:.2f} mm wide (its ink, no stroked outline), so ours is held to its nearest band "
+                f"edge: within half the band width + {BAND_ALLOW_MM:g} mm ({cmpd['stroke_mm'] / 2 + BAND_ALLOW_MM:.3f} mm).")
+    return f"The drawing's line is {cmpd['stroke_mm']:.2f} mm wide; every point of it is held to half that from ours."

@@ -34,13 +34,13 @@ def types_for(profile: str) -> list:
 # Valid catalogue types whose cross-section is not drawn here: the 5 series types of the 1-slot to 3-slot pages, and the 6 series types of the pages
 # 2-571 to 2-573 (the sections without the four corner holes, the light and the high-rigidity types, the flat-sided ones) and p.757's NFS6 / NFSB6.
 OTHER_TYPES = {"NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", "HFSC5",
-               "NEFS6", "NEFSB6", "EFS6", "EFSB6", "GFS6", "NFSL6", "HFSL6", "HFSLB6", "NFS6", "NFSB6",
+               "NEFS6", "NEFSB6", "GFS6", "NFSL6", "HFSL6", "HFSLB6", "NFS6", "NFSB6",
                "HFSF6", "HFSFB6", "NEFSF6", "EFSF6", "EFSFB6", "NFSF6", "HFST6", "HFSTB6", "NEFST6", "EFST6", "EFSTB6", "HFSH6", "EFSH6", "HFSC6", "EFSC6"}
 PROFILES = {5: {k for k, p in P.items() if p.series == 5 and not p.mill_axis}, 6: {k for k, p in P.items() if p.series == 6}}   # profiles modelled: their drawing was read and proved (one pull request each)
 # valid profiles of the same catalogue pages not modelled yet. The 6 series: the sizes the tapping table (S2 p.757) lists with the 3030 (p.573 3060, p.576 3090,
 # 30120 and 30300, p.579 5050, 50100 and 100100, p.575 6060, p.577 6090 and 60120, p.578 606030)
 PROFILES[8] = {k for k, p in P.items() if p.series == 8}
-NOT_YET = {5: set(), 6: {"30300"}, 8: {"840120"}}
+NOT_YET = {5: set(), 6: set(), 8: {"840120"}}
 OTHER_TYPES |= {"NEFS8", "NEFSB8", "NFS8", "NFSB8", "EFS8", "EFSB8", "NFSL8", "HFSL8", "HFSLB8", "GFS8", "HFSF8", "HFSFB8", "HFST8", "HFSTB8", "HFSH8", "HFSC8", "NEFSF8", "NEFST8", "EFSF8", "EFSFB8", "EFST8", "EFSTB8", "EFSH8", "EFSC8", "GFSF8", "GFST8", "HFSP8", "GFSP8", "HFSHP8", "HFSMG8", "HFSFMG8", "HFSMGQ8", "HFSR8", "HFS30A8", "HFS45A8", "HFS60A8", "HFS45TR8"}
 _PARAMS = {_r["name"]: _r["value"] for _r in read_csv(DATA / "params.csv")}
 # Fixed-length (K) codes the product tables sell: (type, profile) -> lengths (data/fixed.csv, S22 p.529 / p.530).
@@ -57,6 +57,8 @@ MILLED_ALTS = "LTP, RTP, TPW, Z5 / Z6 with XA to XE, D7 with AV to EV"
 _ANGLED = re.compile(r"^HFS(30|45|60)A5$")
 def profile_key(typ: str, token: str) -> str:
     """The profile a type and the size in the code name: HFS30A5 + 20 -> 30A20, HFSR5 + 2020 -> R2020, anything else is the size itself."""
+    if typ in ("EFS6", "EFSB6"):
+        return "E" + token
     if typ.endswith("8"):
         return "8" + token
     m = _ANGLED.match(typ)
@@ -68,6 +70,8 @@ def profile_key(typ: str, token: str) -> str:
 
 def token_of(key: str) -> str:
     """The size as the ordering code writes it (the part after the type): 30A20 -> 20, R2020 -> 2020."""
+    if key.startswith("E"):
+        return key[1:]
     if key.startswith("8") and key in P and P[key].series == 8:
         return key[1:]
     if key[0] in "RP":

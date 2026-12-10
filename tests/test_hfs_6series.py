@@ -23,8 +23,8 @@ COMMON = read_csv(os.path.join(GEN, "data", "series-common.csv"))
 class SeriesValues(unittest.TestCase):
     def test_3030_is_series_6_and_the_others_are_series_5(self):
         self.assertEqual(pr.P["3030"].series, 6)
-        self.assertEqual({k for k, p in pr.P.items() if p.series == 6}, {"3030", "3060", "3090", "30120", "6060", "6090", "60120", "5050", "50100", "100100", "606030"})
-        self.assertTrue(all(p.series == 5 for k, p in pr.P.items() if p.series != 8 and k not in ("3030", "3060", "3090", "30120", "6060", "6090", "60120", "5050", "50100", "100100", "606030")))
+        self.assertEqual({k for k, p in pr.P.items() if p.series == 6 and not k.startswith("E")}, {"3030", "3060", "3090", "30120", "6060", "6090", "60120", "5050", "50100", "100100", "606030"})
+        self.assertTrue(all(p.series == 5 for k, p in pr.P.items() if p.series != 8 and not k.startswith("E") and k not in ("3030", "3060", "3090", "30120", "6060", "6090", "60120", "5050", "50100", "100100", "606030")))
 
     def test_every_shared_row_names_its_profiles(self):
         """A row with an empty `applies` would fill the 6 series with a 5 series value (RULING E: never reuse them)."""
@@ -103,7 +103,7 @@ class Free(unittest.TestCase):
     def test_the_mass_follows_from_the_pooled_density(self):
         d = pr.density("A6N01SS-T5", "")
         self.assertIn("3030", d.used)
-        self.assertEqual(d.value, 2.704)                                       # the pooled 2014 group, the S36 sizes included
+        self.assertEqual(d.value, 2.703)                                       # the pooled 2014 group, the S36 sizes included
         s = pr.P["3030"]
         self.assertLess(abs(pr.expected_area(s) * d.value / 1000 - s.published_mass), 0.05)    # half a unit of the printed 0.9
 
@@ -127,7 +127,7 @@ class Codes(unittest.TestCase):
 
     def test_refusals(self):
         for code, what in (("NEFS6-3030-500", ext.NotModelled), ("GFS6-3030-500", ext.NotModelled), ("HFSL6-3030-500", ext.NotModelled),
-                           ("HFS6-30300-500", ext.NotModelled), ("HFS6-2020-500", ext.CodeError),
+                           ("HFS6-30300-500", ext.CodeError), ("HFS6-2020-500", ext.CodeError),
                            ("HFS5-3030-500", ext.CodeError), ("HFS6-3030-500-LCH-X5", ValueError), ("HFS6-3030-100-LHP", ValueError)):
             with self.subTest(code=code), self.assertRaises(what):
                 ext.parse(code)
@@ -228,7 +228,7 @@ class Recipe(unittest.TestCase):
                 self.assertEqual(v[f"suppress:{n}"], want, f"{key} {n}")
 
     def test_the_threads_are_m8_depth_24_on_the_centre_bore(self):
-        th = [c["params"] for c in self.cmds() if c["command"] == "solid.thread" and c["params"]["name"].endswith("3030_1")]
+        th = [c["params"] for c in self.cmds() if c["command"] == "solid.thread" and c["params"]["name"] in ("TapL3030_1", "TapR3030_1")]
         self.assertEqual(len(th), 2)
         for p in th:
             self.assertEqual((p["designation"], p["length"]), ("M8", 24.0))
@@ -255,13 +255,13 @@ class Routing(unittest.TestCase):
     def test_the_first_design_has_no_6_series_profile(self):
         t = self.tables("hfs-extrusion")
         self.assertEqual([x for x in t["profiles6"] if x], [])
-        self.assertIn("30300", t["not_yet6"])
-        self.assertIn("HFS6:3030", t["other_pairs"])
+        self.assertEqual(t["not_yet6"], [""])
+        self.assertIn("3030", t["other_pairs_HFS6"])
 
     def test_the_second_design_has_the_3030(self):
         t = self.tables("hfs-other-shapes")
-        self.assertEqual(t["profiles6"], ["100100", "30120", "3030", "3060", "3090", "50100", "5050", "60120", "6060", "606030", "6090"])
-        self.assertEqual(t["types6"], ["CAF6", "HFS6", "HFSB6", "HFSY6"])
+        self.assertEqual([k for k in t["profiles6"] if not k.startswith("E")], ["100100", "30120", "3030", "3060", "3090", "50100", "5050", "60120", "6060", "606030", "6090"])
+        self.assertEqual([t for t in t["types6"] if not t.startswith("EFS")], ["CAF6", "HFS6", "HFSB6", "HFSY6"])
         self.assertEqual(t["types_3030"], ["CAF6", "HFS6", "HFSB6", "HFSY6"])
         self.assertEqual(t["fixed_HFS6_3030"], ["1000", "4000"])
         self.assertEqual(t["fixed_HFSB6_3030"], ["4000"])

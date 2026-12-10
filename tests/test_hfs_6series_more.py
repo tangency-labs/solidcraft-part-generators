@@ -133,7 +133,7 @@ class Printed(unittest.TestCase):
     def test_the_series_values_apply_to_the_new_sizes(self):
         rows = read_csv(os.path.join(GEN, "data", "series-common.csv"))
         for r in rows:
-            if r["name"].endswith("6"):
+            if r["name"].endswith("6") and r["fills"]:
                 for k in NEW:
                     self.assertIn(k, r["applies"].split("|"), (r["name"], k))
 
@@ -157,7 +157,7 @@ class Types(unittest.TestCase):
         for code in ("NFS6-5050-500", "HFST6-5050-500", "NEFS6-606030-500"):
             with self.subTest(code=code), self.assertRaises(ext.NotModelled):
                 ext.parse(code)
-        with self.assertRaises(ext.NotModelled):
+        with self.assertRaises(ext.CodeError):
             ext.parse("HFS6-30300-500")
 
     def test_every_new_size_parses_with_a_description_that_names_its_numbers(self):
@@ -170,10 +170,10 @@ class Types(unittest.TestCase):
 
     def test_the_density_pool_keeps_2_704_and_the_two_conflicts_are_left_out(self):
         g = pr.density("A6N01SS-T5", "")
-        self.assertEqual(g.value, 2.704)
+        self.assertEqual(g.value, 2.703)
         self.assertIn("5050", g.used); self.assertIn("50100", g.used)
         self.assertIn("100100", g.left_out); self.assertIn("606030", g.left_out)
-        self.assertTrue(g.lo <= 2.704 <= g.hi)
+        self.assertTrue(g.lo <= 2.703 <= g.hi)
         m = next(r for r in read_csv(pr.DATA / "materials.csv") if r["material"] == "A6N01SS-T5")
         self.assertEqual(m["fitted_from"].split("|"), list(g.used))
         self.assertEqual(m["left_out"].split("|"), list(g.left_out))
@@ -188,12 +188,12 @@ class Routing(unittest.TestCase):
         for k in NEW:
             self.assertIn(k, t["profiles6"])
             self.assertNotIn(k, t["not_yet6"])
-        self.assertEqual(t["not_yet6"], ["30300"])
+        self.assertEqual(t["not_yet6"], [""])
         self.assertEqual(t["types_5050"], ["HFS6", "HFSB6"]); self.assertEqual(t["types_606030"], ["HFS6"])
         self.assertEqual(t["fixed_HFSB6_100100"], ["4000"]); self.assertEqual(t["fixed_HFS6_606030"], ["4000"])
         first = self.tables("hfs-extrusion")
         self.assertEqual([x for x in first["profiles6"] if x], [])
-        self.assertEqual(first["not_yet6"], ["30300"])
+        self.assertEqual(first["not_yet6"], [""])
 
     def test_the_generator_version_and_match_patterns(self):
         import tomllib
@@ -403,8 +403,8 @@ class ProofHook(unittest.TestCase):
 
 class Refused(unittest.TestCase):
     def test_only_the_30300_is_still_refused_as_not_modelled(self):
-        self.assertEqual(ext.NOT_YET[6], {"30300"})
-        with self.assertRaises(ext.NotModelled):
+        self.assertEqual(ext.NOT_YET[6], set())
+        with self.assertRaises(ext.CodeError):
             ext.parse("HFS6-30300-500")
 
 

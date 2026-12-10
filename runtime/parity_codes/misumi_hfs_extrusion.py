@@ -9,7 +9,7 @@ HELI = ["LHP", "RHP", "HPW"]
 WRENCH = [s + r + o for s in "LR" for r in "CWE" for o in "HVP"]
 OTHER_ALT = ["FL", "FR", "SC", "CW", "X5", "X8"]
 OTHER_TYPES = ["NFSF5", "HFSF5", "HFSFB5", "NFST5", "HFST5", "HFSTB5", "HFSH5", "HFSC5",
-               "NEFS6", "NEFSB6", "EFS6", "EFSB6", "GFS6", "NFSL6", "HFSL6", "HFSLB6", "NFS6", "NFSB6", "HFSF6", "HFSFB6", "NEFSF6", "EFSF6", "EFSFB6",
+               "NEFS6", "NEFSB6", "GFS6", "NFSL6", "HFSL6", "HFSLB6", "NFS6", "NFSB6", "HFSF6", "HFSFB6", "NEFSF6", "EFSF6", "EFSFB6",
                "NFSF6", "HFST6", "HFSTB6", "NEFST6", "EFST6", "EFSTB6", "HFSH6", "EFSH6", "HFSC6", "EFSC6"]
 
 def _sold(types, profile):
@@ -17,6 +17,8 @@ def _sold(types, profile):
 
 def _token(key):
     """The size as the ordering code writes it: 30A20 -> 20, R2020 -> 2020, 2020 -> 2020 (the type carries the 30A / R)."""
+    if key.startswith("E"):
+        return key[1:]
     if key.startswith("8"):
         return key[1:]
     if key[0] in "RP":
@@ -177,7 +179,7 @@ def codes(gen, n, seed=20261208):
         if (t, "20") not in tokens:
             add(f"{t}-20-500", "invalid: malformed profile")
         add(f"{t}-202020-500", "invalid: malformed profile")
-    for t in ("NFS6", "HFS6", "EFS6"):
+    for t in ("NFS6", "HFS6"):
         for q in ("30300",):         # the valid 6 series size that is not modelled yet
             add(f"{t}-{q}-500", "invalid: valid size, not modelled yet")
     for c in ("ABC5-2020-500", "HFS7-2020-500", "HFS-2020-500", "5-2020-500", "KK" + alltypes[0] + "-2020-500", "HFS5_2020_500",

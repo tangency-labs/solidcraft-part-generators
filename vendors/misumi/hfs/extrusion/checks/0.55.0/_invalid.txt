@@ -103,20 +103,20 @@ KCAF6-3030-1000	KCAF6-3030 comes only in [4000] mm, not 1000
 KHFSY6-3030-1000	KHFSY6-3030 comes only in [4000] mm, not 1000
 HFS6-3030-500-LCH-X5	LCH: wrench access holes: valid, but not modelled yet on the 3030 profile (S3 p.759)
 HFS6-3030-100-LHP	LHP: heli-coil end tapping: parsed, not modelled
-NEFS6-3030-500	NEFS6: valid 6 series type, but only ['CAF6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
-GFS6-3030-500	GFS6: valid 6 series type, but only ['CAF6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
-HFSL6-3030-500	HFSL6: valid 6 series type, but only ['CAF6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
-HFS6-30300-500	HFS6-30300: valid profile of the catalogue, not modelled yet; modelled: ['100100', '30120', '3030', '3060', '3090', '50100', '5050', '60120', '6060', '606030', '6090']
-HFS6-2020-500	profile '2020' not available for HFS6 here; modelled for the 6 series: ['100100', '30120', '3030', '3060', '3090', '50100', '5050', '60120', '6060', '606030', '6090']
+NEFS6-3030-500	NEFS6: valid 6 series type, but only ['CAF6', 'EFS6', 'EFSB6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
+GFS6-3030-500	GFS6: valid 6 series type, but only ['CAF6', 'EFS6', 'EFSB6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
+HFSL6-3030-500	HFSL6: valid 6 series type, but only ['CAF6', 'EFS6', 'EFSB6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
+HFS6-30300-500	profile '30300' not available for HFS6 here; modelled for the 6 series: ['100100', '30120', '3030', '3060', '3090', '50100', '5050', '60120', '6060', '606030', '6090', 'E30120', 'E3030', 'E30300', 'E3060', 'E3090', 'E606030']
+HFS6-2020-500	profile '2020' not available for HFS6 here; modelled for the 6 series: ['100100', '30120', '3030', '3060', '3090', '50100', '5050', '60120', '6060', '606030', '6090', 'E30120', 'E3030', 'E30300', 'E3060', 'E3090', 'E606030']
 HFSY6-3060-500	HFSY6-3060: HFSY6 is not sold in the 3060 profile (the catalogue's type table for 3060 lists ['CAF6', 'HFS6', 'HFSB6'])
 KHFSB6-3060-1000	KHFSB6-3060 comes only in [4000] mm, not 1000
 KCAF6-3060-1000	KCAF6-3060 comes only in [4000] mm, not 1000
 KHFS6-3060-2000	KHFS6-3060 comes only in [1000, 4000] mm, not 2000
 HFS6-3060-500-LCH-X5	LCH: wrench access holes: valid, but not modelled yet on the 3060 profile (S3 p.759)
 HFS6-3060-100-LHP	LHP: heli-coil end tapping: parsed, not modelled
-NEFS6-3060-500	NEFS6: valid 6 series type, but only ['CAF6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
-HFSL6-3060-500	HFSL6: valid 6 series type, but only ['CAF6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
-GFS6-3060-500	GFS6: valid 6 series type, but only ['CAF6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
+NEFS6-3060-500	NEFS6: valid 6 series type, but only ['CAF6', 'EFS6', 'EFSB6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
+HFSL6-3060-500	HFSL6: valid 6 series type, but only ['CAF6', 'EFS6', 'EFSB6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
+GFS6-3060-500	GFS6: valid 6 series type, but only ['CAF6', 'EFS6', 'EFSB6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
 HFSB6-3090-500	HFSB6-3090: HFSB6 is not sold in the 3090 profile (the catalogue's type table for 3090 lists ['HFS6'])
 CAF6-30120-500	CAF6-30120: CAF6 is not sold in the 30120 profile (the catalogue's type table for 30120 lists ['HFS6'])
 HFSY6-3090-500	HFSY6-3090: HFSY6 is not sold in the 3090 profile (the catalogue's type table for 3090 lists ['HFS6'])
@@ -127,13 +127,12 @@ HFS6-30120-49-LTP	length 49 mm outside 50-4000 mm
 HFS6-3090-100.3	length 100.3 mm is not a multiple of 0.5 mm
 HFS6-3090-100-LTP-TPW	end tapping given twice for the same end (TPW)
 HFS6-3090-500-LCH-X5	LCH: wrench access holes: valid, but not modelled yet on the 3090 profile (S3 p.759)
-EFS6-3090-500	EFS6: valid 6 series type, but only ['CAF6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
-NEFS6-30120-500	NEFS6: valid 6 series type, but only ['CAF6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
+NEFS6-30120-500	NEFS6: valid 6 series type, but only ['CAF6', 'EFS6', 'EFSB6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
 HFSY6-6060-500	HFSY6-6060: HFSY6 is not sold in the 6060 profile (the catalogue's type table for 6060 lists ['CAF6', 'HFS6', 'HFSB6'])
 KHFS6-6060-1000	KHFS6-6060 comes only in [4000] mm, not 1000
 KHFS6-6060-2000	KHFS6-6060 comes only in [4000] mm, not 2000
 HFS6-6060-100-LHP	LHP: heli-coil end tapping: parsed, not modelled
-NFS6-6060-500	NFS6: valid 6 series type, but only ['CAF6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
+NFS6-6060-500	NFS6: valid 6 series type, but only ['CAF6', 'EFS6', 'EFSB6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
 HFSG6-6060-500	unknown 6 series type 'HFSG6'; known: ['CAF6', 'CAF8', 'EFS6', 'EFS8', 'EFSB6', 'EFSB8', 'EFSC6', 'EFSC8', 'EFSF6', 'EFSF8', 'EFSFB6', 'EFSFB8', 'EFSH6', 'EFSH8', 'EFST6', 'EFST8', 'EFSTB6', 'EFSTB8', 'GFS6', 'GFS8', 'GFSF8', 'GFSP8', 'GFST8', 'HFS30A5', 'HFS30A8', 'HFS45A5', 'HFS45A8', 'HFS45TR8', 'HFS5', 'HFS6', 'HFS60A5', 'HFS60A8', 'HFS8', 'HFSB6', 'HFSB8', 'HFSC5', 'HFSC6', 'HFSC8', 'HFSF5', 'HFSF6', 'HFSF8', 'HFSFB5', 'HFSFB6', 'HFSFB8', 'HFSFMG8', 'HFSH5', 'HFSH6', 'HFSH8', 'HFSHP8', 'HFSL6', 'HFSL8', 'HFSLB6', 'HFSLB8', 'HFSMG8', 'HFSMGQ8', 'HFSP5', 'HFSP8', 'HFSR5', 'HFSR8', 'HFST5', 'HFST6', 'HFST8', 'HFSTB5', 'HFSTB6', 'HFSTB8', 'HFSY6', 'HFSY8', 'NEFS6', 'NEFS8', 'NEFSB6', 'NEFSB8', 'NEFSF6', 'NEFSF8', 'NEFST6', 'NEFST8', 'NFS6', 'NFS8', 'NFSB6', 'NFSB8', 'NFSF5', 'NFSF6', 'NFSL6', 'NFSL8', 'NFST5']
 HFSB6-6090-500	HFSB6-6090: HFSB6 is not sold in the 6090 profile (the catalogue's type table for 6090 lists ['HFS6'])
 CAF6-60120-500	CAF6-60120: CAF6 is not sold in the 60120 profile (the catalogue's type table for 60120 lists ['HFS6'])
@@ -144,20 +143,20 @@ HFS6-60120-49-LTP	length 49 mm outside 50-4000 mm
 HFS6-6090-100.3	length 100.3 mm is not a multiple of 0.5 mm
 HFS6-60120-100-LTP-TPW	end tapping given twice for the same end (TPW)
 HFS6-6090-500-LCH-X5	LCH: wrench access holes: valid, but not modelled yet on the 6090 profile (S3 p.759)
-NEFS6-6090-500	NEFS6: valid 6 series type, but only ['CAF6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
+NEFS6-6090-500	NEFS6: valid 6 series type, but only ['CAF6', 'EFS6', 'EFSB6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
 CAF6-5050-500	CAF6-5050: CAF6 is not sold in the 5050 profile (the catalogue's type table for 5050 lists ['HFS6', 'HFSB6'])
 KHFS6-5050-1000	KHFS6-5050 comes only in [4000] mm, not 1000
 KHFS6-100100-1000	KHFS6-100100 comes only in [4000] mm, not 1000
-NFS6-5050-500	NFS6: valid 6 series type, but only ['CAF6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
-NFSB6-50100-500	NFSB6: valid 6 series type, but only ['CAF6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
-HFST6-5050-500	HFST6: valid 6 series type, but only ['CAF6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
+NFS6-5050-500	NFS6: valid 6 series type, but only ['CAF6', 'EFS6', 'EFSB6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
+NFSB6-50100-500	NFSB6: valid 6 series type, but only ['CAF6', 'EFS6', 'EFSB6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
+HFST6-5050-500	HFST6: valid 6 series type, but only ['CAF6', 'EFS6', 'EFSB6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
 HFS6-5050-100.3	length 100.3 mm is not a multiple of 0.5 mm
 HFS6-100100-500-LCH-X5	LCH: wrench access holes: valid, but not modelled yet on the 100100 profile (S3 p.759)
 HFSB6-606030-500	HFSB6-606030: HFSB6 is not sold in the 606030 profile (the catalogue's type table for 606030 lists ['HFS6'])
 CAF6-606030-500	CAF6-606030: CAF6 is not sold in the 606030 profile (the catalogue's type table for 606030 lists ['HFS6'])
 KHFS6-606030-1000	KHFS6-606030 comes only in [4000] mm, not 1000
 KHFSB6-606030-4000	HFSB6-606030: HFSB6 is not sold in the 606030 profile (the catalogue's type table for 606030 lists ['HFS6'])
-NEFS6-606030-500	NEFS6: valid 6 series type, but only ['CAF6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
+NEFS6-606030-500	NEFS6: valid 6 series type, but only ['CAF6', 'EFS6', 'EFSB6', 'HFS6', 'HFSB6', 'HFSY6'] are drawn
 HFS5-3030-500	profile '3030' not available for HFS5 here; modelled for the 5 series: ['2020', '2040', '2060', '2080', '2525', '2550', '4040', '4060', '4080']
 NFS5-3030-500	profile '3030' not available for NFS5 here; modelled for the 5 series: ['2020', '2040', '2060', '2080', '2525', '2550', '4040', '4060', '4080']
 HFSP5-2020-99.5	length 99.5 mm outside 100-3000 mm
@@ -177,3 +176,13 @@ EFS8-40120-500	EFS8: valid 8 series type, but only ['CAF8', 'HFS8', 'HFSB8', 'HF
 HFSP8-4040-500	HFSP8: valid 8 series type, but only ['CAF8', 'HFS8', 'HFSB8', 'HFSY8'] are drawn
 HFSB8-40160-500	HFSB8-40160: HFSB8 is not sold in the 40160 profile (the catalogue's type table for 40160 lists ['HFS8'])
 HFS8-4040-50-TPW	tapped holes overlap
+KEFS6-3030-1000	KEFS6-3030 comes only in [4000] mm, not 1000
+KEFSB6-3030-1000	KEFSB6-3030 comes only in [4000] mm, not 1000
+KEFS6-3060-1000	KEFS6-3060 comes only in [4000] mm, not 1000
+KEFSB6-3060-1000	KEFSB6-3060 comes only in [4000] mm, not 1000
+KEFS6-3090-1000	KEFS6-3090 comes only in [4000] mm, not 1000
+KEFSB6-3090-1000	KEFSB6-3090 comes only in [4000] mm, not 1000
+KEFS6-30120-1000	KEFS6-30120 comes only in [4000] mm, not 1000
+KEFSB6-30120-1000	KEFSB6-30120 comes only in [4000] mm, not 1000
+KEFS6-30300-1000	KEFS6-30300 comes only in [4000] mm, not 1000
+KEFS6-606030-1000	KEFS6-606030 comes only in [4000] mm, not 1000

@@ -12,7 +12,7 @@ length = { type = "decimal", min = 50, max = 4000, step = 0.5, unit = "mm" }
 fixed = { type = "int", min = 0, max = 1 }
 tap_l = { type = "int", min = 0, max = 1 }
 tap_r = { type = "int", min = 0, max = 1 }
-shape_no = { type = "int", min = 1, max = 23 }
+shape_no = { type = "int", min = 1, max = 29 }
 mill_z = { type = "int", min = 0, max = 1 }
 
 [[template]]
@@ -155,3 +155,39 @@ source = "MISUMI FA catalogue S37, 2014 p.2-637"
 page = "p.637"
 status = "verified"
 note = "Printed dimensions with measured chamber boundaries; drawing/table conflicts declared; pending build and independent review"
+
+[rows."E3030"]
+source = "S34"
+page = "p.571 to p.578 EFS6 drawings"
+status = "verified"
+note = "Printed interface dimensions; the chambers, pockets and bores are built from named features measured from the drawing. Declared table gaps follow the drawing."
+
+[rows."E3060"]
+source = "S34"
+page = "p.571 to p.578 EFS6 drawings"
+status = "verified"
+note = "Printed interface dimensions; the chambers, pockets and bores are built from named features measured from the drawing. Declared table gaps follow the drawing."
+
+[rows."E3090"]
+source = "S34"
+page = "p.571 to p.578 EFS6 drawings"
+status = "verified"
+note = "Printed interface dimensions; the chambers, pockets and bores are built from named features measured from the drawing. Declared table gaps follow the drawing."
+
+[rows."E30120"]
+source = "S34"
+page = "p.571 to p.578 EFS6 drawings"
+status = "verified"
+note = "Printed interface dimensions; the chambers, pockets and bores are built from named features measured from the drawing. Declared table gaps follow the drawing."
+
+[rows."E30300"]
+source = "S34"
+page = "p.571 to p.578 EFS6 drawings"
+status = "verified"
+note = "Printed interface dimensions; the chambers, pockets and bores are built from named features measured from the drawing. Declared table gaps follow the drawing."
+
+[rows."E606030"]
+source = "S34"
+page = "p.571 to p.578 EFS6 drawings"
+status = "verified"
+note = "Printed interface dimensions; the chambers, pockets and bores are built from named features measured from the drawing. Declared table gaps follow the drawing."

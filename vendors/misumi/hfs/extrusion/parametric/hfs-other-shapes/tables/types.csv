@@ -41,3 +41,13 @@ CAF8:84040,CAF8,8,A6N01SS-T5,Clear coating (anodize + clear coating),S37,p.631 t
 CAF8:84080,CAF8,8,A6N01SS-T5,Clear coating (anodize + clear coating),S37,p.631 to p.637 type and product tables,labelled
 CAF8:88080,CAF8,8,A6N01SS-T5,Clear coating (anodize + clear coating),S37,p.631 to p.637 type and product tables,labelled
 HFSY8:84040,HFSY8,8,A6N01SS-T5,Baked paint (yellow),S37,p.631 to p.637 type and product tables,labelled
+EFS6:E3030,EFS6,6,A6N01SS-T5,Clear Anodize,S34,p.571 type table,labelled
+EFS6:E3060,EFS6,6,A6N01SS-T5,Clear Anodize,S36,p.573 type table,labelled
+EFS6:E3090,EFS6,6,A6N01SS-T5,Clear Anodize,S36,p.576 type table,labelled
+EFS6:E30120,EFS6,6,A6N01SS-T5,Clear Anodize,S36,p.576 type table,labelled
+EFS6:E30300,EFS6,6,A6N01SS-T5,Clear Anodize,S36,p.576 type table,labelled
+EFS6:E606030,EFS6,6,A6N01SS-T5,Clear Anodize,S36,p.578 type table,labelled
+EFSB6:E3030,EFSB6,6,A6N01SS-T5,Black Anodize,S34,p.571 type table,labelled
+EFSB6:E3060,EFSB6,6,A6N01SS-T5,Black Anodize,S36,p.573 type table,labelled
+EFSB6:E3090,EFSB6,6,A6N01SS-T5,Black Anodize,S36,p.576 type table,labelled
+EFSB6:E30120,EFSB6,6,A6N01SS-T5,Black Anodize,S36,p.576 type table,labelled

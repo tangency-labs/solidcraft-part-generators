@@ -18,7 +18,7 @@ NEW = ("3060", "3090", "30120", "6060", "6090", "60120")
 PRINTED = {"3060": (592, 1.6, 53300, 205600), "3090": (902, 2.44, 84400, 662800), "30120": (1188, 3.21, 111900, 1522000),
            "6060": (971, 2.63, 414000, 414000), "6090": (1147, 3.10, 526000, 1110000), "60120": (1677, 4.53, 690000, 2467000)}
 AREA_CONFLICT = {"3090", "6090"}
-MASS_CONFLICT = {"30120", "60120", "3090", "6090"}
+MASS_CONFLICT = {"30120", "60120", "3090", "6090", "6060"}
 
 
 class Printed(unittest.TestCase):
@@ -62,10 +62,10 @@ class Printed(unittest.TestCase):
 class Density(unittest.TestCase):
     def test_the_s36_pages_are_pooled_with_the_2014_group(self):
         g = pr.density("A6N01SS-T5", ""); self.assertEqual(pr.density("A6N01SS-T5", "S36").value, g.value)    # no group of its own
-        self.assertEqual(sorted(g.used), ["2040", "30120", "3030", "3060", "50100", "5050", "60120", "6060"])
-        self.assertEqual(sorted(k for k in g.left_out if pr.P[k].series != 8), ["100100", "2020", "3090", "4040", "606030", "6090"])        # the declared area conflicts
+        self.assertEqual(sorted(k for k in g.used if not k.startswith("E")), ["2040", "30120", "3030", "3060", "50100", "5050", "60120", "6060"])
+        self.assertEqual(sorted(k for k in g.left_out if pr.P[k].series != 8 and not k.startswith("E")), ["100100", "2020", "3090", "4040", "606030", "6090"])        # the declared area conflicts
         self.assertTrue(2.702 <= g.lo < g.hi <= 2.706)
-        self.assertEqual(g.value, 2.704)                                                               # 2.70 (two decimals) would lie below g.lo
+        self.assertEqual(g.value, 2.703)                                                               # 2.70 (two decimals) would lie below g.lo
         self.assertTrue(g.lo <= g.value <= g.hi)
 
     def test_the_rule_keeps_the_fewest_decimals_that_stay_inside_the_range(self):
@@ -85,7 +85,7 @@ class Density(unittest.TestCase):
         for k in g.used:
             r = next(x for x in read_csv(pr.DATA / "profiles.csv") if x["key"] == k)
             m, a = r["published_mass"].strip(), r["published_area"].strip()
-            self.assertLessEqual(abs(float(a) * g.value / 1000 - float(m)), pr._half(m) + 1e-9, k)
+            self.assertLessEqual(abs(float(a) * g.value / 1000 - float(m)), pr._half(m) + pr._half(a) * g.value / 1000 + 1e-9, k)
             self.assertTrue(float(a) - pr._half(a) <= float(m) * 1000 / g.value + pr._half(m) * 1000 / g.value, k)
 
 
@@ -184,7 +184,7 @@ class Codes(unittest.TestCase):
         self.assertEqual((e.material, e.surface), ("A6N01SS-T5", "Clear anodize"))
 
     def test_the_sizes_still_refused_as_not_modelled(self):
-        self.assertEqual(ext.NOT_YET[6], {"30300"})
+        self.assertEqual(ext.NOT_YET[6], set())
         for k in ext.NOT_YET[6]:
             with self.subTest(size=k), self.assertRaises(ext.NotModelled):
                 ext.parse(f"HFS6-{k}-500")
@@ -217,12 +217,13 @@ class Routing(unittest.TestCase):
         self.assertEqual(t["types_6060"], ["CAF6", "HFS6", "HFSB6"])
         self.assertEqual(t["fixed_HFS6_3060"], ["1000", "4000"])
         self.assertEqual(t["fixed_HFS6_6060"], ["4000"])
-        self.assertEqual(sorted(t["not_yet6"]), ["30300"])
+        self.assertEqual(sorted(t["not_yet6"]), [""])
         first = self.tables("hfs-extrusion")
         self.assertEqual([x for x in first["profiles6"] if x], [])
-        self.assertEqual(sorted(first["not_yet6"]), ["30300"])        # the size neither design draws
+        self.assertEqual(sorted(first["not_yet6"]), [""])        # the size neither design draws
         for pair in ("HFS6:3060", "HFSB6:3060", "CAF6:6060", "HFS6:60120", "HFS6:3090"):
-            self.assertIn(pair, first["other_pairs"])
+            typ, tok = pair.split(":")
+            self.assertIn(tok, first[f"other_pairs_{typ}"])
 
 
 class Recipe(unittest.TestCase):

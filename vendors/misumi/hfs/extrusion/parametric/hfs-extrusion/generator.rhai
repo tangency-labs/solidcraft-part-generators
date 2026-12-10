@@ -315,7 +315,7 @@ fn describe_part(ptype, tok, prof, mk, surface, material, length, r, d, tap_thre
 }
 
 // a code of the other design is refused with the host's own no-match text, so that design's verdict is the one shown (the Python checker and the host
-// route a code to the one design that does not refuse it: tables other_pairs / other_only_types)
+// route a code to the one design that does not refuse it: tables other_pair_types, other_pairs_<type> / other_only_types)
 fn has_letter(s) {
     for i in 0..s.len() { let c = ch(s, i); if c >= "A" && c <= "Z" { return true; } }
     false
@@ -326,7 +326,7 @@ fn foreign(fields) {
     if typ in split_bar(param("other_only_types")) { return true; }
     let last = ch(typ, typ.len() - 1);              // a design that draws no profile of a series (the first design: the 6 series) is not asked about its codes
     if (last == "5" || last == "6" || last == "8") && plist("profiles" + last).len() == 0 { return true; }
-    if `${typ}:${tok}` in split_bar(param("other_pairs")) { return true; }
+    if typ in split_bar(param("other_pair_types")) && tok in split_bar(ktext(param("other_pairs_" + typ))) { return true; }
     has_letter(tok)
 }
 
