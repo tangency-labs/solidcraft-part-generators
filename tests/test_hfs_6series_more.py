@@ -199,7 +199,7 @@ class Routing(unittest.TestCase):
         import tomllib
         with open(os.path.join(GEN, "generator.toml"), "rb") as f:
             gt = tomllib.load(f)
-        self.assertEqual(gt["version"], "0.14.0")
+        self.assertGreaterEqual(tuple(int(x) for x in gt["version"].split(".")), (0, 14, 0))     # the version these sizes came in, or later
         self.assertLessEqual(len(gt["name"]), 128)
         pats = [m for m in gt["declares"]["matches"] if m["id"].startswith("hfs6-")]
         for code in ("HFS6-5050-500", "HFSB6-50100-1000-LTP-RTP", "KHFS6-100100-4000", "KHFSB6-5050-4000", "HFS6-606030-497.5-TPW", "KHFS6-606030-4000"):

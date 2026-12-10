@@ -4,7 +4,7 @@
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminium extrusions: 5 series 2020 to 2550, other shapes, milled HFSP5, 6 series 3030 to 100100 and 606030",
-   "version": "0.14.0",
+   "version": "0.14.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -355,7 +355,7 @@
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
-   "sources_hash": "sha256:f5ab1dfffa15d459851421a56b1a90d7ef58eb99dd7a72289fe49a7c0d969785"
+   "sources_hash": "sha256:e5d9dd774e019d28d481332d87171dd828f75ba198597ee09a2389db256960ad"
   }
  ]
 }
