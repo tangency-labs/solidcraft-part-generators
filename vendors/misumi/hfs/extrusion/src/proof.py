@@ -65,7 +65,7 @@ DRAWINGS["P2020"] = _s35([84, 265, 127, 304.5], 0.565, (20.0, 19.2), [-7.5, 3.0,
 DRAWINGS["P2525"] = _s35([84, 265, 127, 304.5], 0.565, (25.0, 24.2), [-9.0, 4.5, 9.0, 12.5])
 DRAWINGS["P2040"] = _s35([377, 264, 416, 339.5], 0.565, (20.0, 39.2), [-7.5, 12.5, 7.5, 19.8])
 DRAWINGS["P404020"] = _s35([455, 264, 532, 340], 0.566, (40.0, 39.2), [-17.5, -20.0, -2.5, -12.6])
-from .profiles import P, density, density_text, CONFLICTS, GROOVE_SRC, BACKSOLVED, MOMENT_UNIT, moment_conflict   # per stated material (data/materials.csv); declared source conflicts (data/conflicts.csv)
+from .profiles import P, density, density_text, mass_conflict, CONFLICTS, GROOVE_SRC, BACKSOLVED, MOMENT_UNIT, moment_conflict   # per stated material (data/materials.csv); declared source conflicts (data/conflicts.csv)
 
 # the sources.toml row of each profile's slot-floor groove
 GROOVE_ROW = {"2020": 1906, "2040": 2007, "4040": 3007, "2060": 4005, "2080": 4005, "4060": 5002, "4080": 5002, "2525": 5002, "2550": 5002,
@@ -708,13 +708,13 @@ def free_notes(code, props, drw):
     pubs = {"area": ("Sectional area", sp.published_area, props["area"], "mm2"), "mass": ("Mass", sp.published_mass, props["area"] * dn.value / 1000, "kg/m"),
             "smaller": ("Smaller second moment", sorted(sp.published_i)[0], ix, "mm4"), "larger": ("Larger second moment", sorted(sp.published_i)[1], iy, "mm4")}
     for row in ("area", "mass", "smaller", "larger"):
-        if (sp.key, "moments" if row in ("smaller", "larger") else row) in CONFLICTS:
+        if (mass_conflict(sp.key, e.material) if row == "mass" else (sp.key, "moments" if row in ("smaller", "larger") else row) in CONFLICTS):
             lab, v, o, unit = pubs[row]
             n.append(f"Declared conflict, {lab.lower()}: vendor {v:g} {unit}, ours {o:.4g} {unit}, {(o - v) / v * 100:+.2f} %.")
     if (sp.key, "area") in CONFLICTS or (sp.key, "moments") in CONFLICTS:
         n.append("No single drawn value reconciles the vendor's printed figures: " + CONFLICT_SWEEP[sp.key])
     for row in ("area", "mass", "moments"):
-        if (sp.key, row) in CONFLICTS:
+        if (mass_conflict(sp.key, e.material) if row == "mass" else (sp.key, row) in CONFLICTS):
             n.append(f"SOURCE CONFLICT, {row} (declared in data/conflicts.csv, shown as CONFLICT, never counted as a match): {CONFLICTS[(sp.key, row)]}")
     if s.groove_d and sp.groove_angle:
         n.append(f"Slot-floor centre groove: the page prints its depth ({s.groove_d:g}) and its angle ({sp.groove_angle:g} degrees included) on the Slot Bottom Details, so the width at the floor "
@@ -840,7 +840,7 @@ def notes(code, props, drw):
         rd = [u / 2 for u in MOMENT_UNIT[sp.key]]      # half a unit of the last printed digit (the smaller and the larger, in step with `pub`)
         txt = [f"{lab} moment {g_:.0f} against {p_:g} ({(g_ / p_ - 1) * 100:+.2f} %, {'inside the printed rounding' if abs(g_ - p_) <= r_ else format(abs(g_ - p_) - r_, '.0f') + ' beyond the printed rounding'} of +-{r_:g})"
                for lab, g_, p_, r_ in zip(("smaller", "larger"), got, pub, rd)]
-        n.append("Section properties against the table's rounding: " + "; ".join(txt) + (". The declared source conflict (above) covers the area" + (" and the mass" if (sp.key, "mass") in CONFLICTS else "")
+        n.append("Section properties against the table's rounding: " + "; ".join(txt) + (". The declared source conflict (above) covers the area" + (" and the mass" if mass_conflict(sp.key, e.material) else "")
                  + "; each moment beyond its printed rounding is declared with it, the other is not." if conflict else
                  ". Every row is inside the checker's bands (area 0.3 %, moments 1 %), which is what counts as matching here (as for the 2014 profiles)."))
         dA, dI = a - (pa + 0.5), got[0] - (pub[0] + rd[0])

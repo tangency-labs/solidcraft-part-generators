@@ -90,16 +90,33 @@ class Density(unittest.TestCase):
 
 
 class PooledMass(unittest.TestCase):
+    def test_the_band_comes_from_the_printed_digits_not_from_the_float(self):
+        self.assertEqual(pr._half("3.10"), 0.005)
+        self.assertEqual(pr._half("3.1"), 0.05)
+        self.assertEqual(pr._half("0.88"), 0.005)
+        self.assertEqual(pr._half("183"), 0.5)
+        self.assertEqual(pr.MASS_HALF["6090"], 0.005)             # the page prints 3.10
+        self.assertEqual(pr.MASS_HALF["3060"], 0.05)              # the page prints 1.6
+
     def test_a_mass_conflict_is_declared_exactly_where_ours_is_outside_the_printed_band(self):
-        """Every row of the pooled 2014 A6N01SS-T5 material (2020, 2040, 4040, 3030 and the six new sizes), at the rule's density."""
-        g = pr.density("A6N01SS-T5", "")
-        for r in read_csv(pr.DATA / "profiles.csv"):
-            k = r["key"]
-            if k not in set(g.used) | set(g.left_out):
+        """Every (profile, material) pair the valid codes use, at the density of that material (the sweep of the checker's mass row)."""
+        codes = [l.split("#")[0].strip() for l in open(os.path.join(GEN, "codes.txt")) if l.strip() and not l.startswith(("#", "!"))]
+        pairs = {}
+        for c in codes:
+            e = ext.parse(c)
+            pairs[(e.spec.key, e.material)] = e.spec
+        self.assertGreater(len(pairs), 35)
+        for (k, mat), sp in pairs.items():
+            if sp.mill_axis:
                 continue
-            m = r["published_mass"].strip(); ours = pr.expected_area(pr.P[k]) * g.value / 1000
-            with self.subTest(size=k):
-                self.assertEqual(abs(ours - float(m)) > pr._half(m) + 1e-9, (k, "mass") in pr.CONFLICTS, f"{ours:.4f} against {m}")
+            ours = pr.expected_area(sp) * pr.density(mat, sp.page.split(" ", 1)[0]).value / 1000
+            with self.subTest(size=k, material=mat):
+                self.assertEqual(abs(ours - sp.published_mass) > pr.MASS_HALF[k] + 1e-9, pr.mass_conflict(k, mat) is not None, f"{ours:.4f} against {sp.published_mass:g}")
+
+    def test_the_2040_mass_conflict_holds_for_the_pooled_material_only(self):
+        self.assertIsNotNone(pr.mass_conflict("2040", "A6N01SS-T5"))
+        self.assertIsNone(pr.mass_conflict("2040", "A6063SS-T5"))      # its own fit is 2.72: 0.8799 is inside 0.875 to 0.885
+        self.assertIsNotNone(pr.mass_conflict("4040", "A6063SS-T5"))   # unscoped: holds at both densities
 
 
 class Taps(unittest.TestCase):
