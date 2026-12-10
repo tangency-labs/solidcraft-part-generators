@@ -3,8 +3,8 @@
  "generators": [
   {
    "id": "misumi.hfs.extrusion",
-   "name": "MISUMI aluminium extrusions: 5 series 2020 to 2550, other shapes, milled HFSP5, 6 series 3030 to 100100 and 606030",
-   "version": "0.14.1",
+   "name": "MISUMI aluminium extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
+   "version": "0.15.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -48,6 +48,7 @@
     "aluminium frame",
     "MISUMI 5 series",
     "MISUMI 6 series",
+    "MISUMI 8 series",
     "end tapping",
     "wrench access hole",
     "milled surfaces",
@@ -351,11 +352,30 @@
       "CAF6-606030-100",
       "HFS5-606030-100"
      ]
+    },
+    {
+     "id": "hfs8-standard",
+     "generator": "extrusion",
+     "pattern": "^K?(?:HFS|HFSB|CAF|HFSY)8-(?P<profile>4040|4080|8080|40160|80160|808040)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "profile": "{profile}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "HFS8-4040-500",
+      "HFS8-808040-500-TPW"
+     ],
+     "negative_examples": [
+      "HFS8-40120-500",
+      "HFSP8-4040-500"
+     ]
     }
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
-   "sources_hash": "sha256:e5d9dd774e019d28d481332d87171dd828f75ba198597ee09a2389db256960ad"
+   "sources_hash": "sha256:abd81d645b0238de71df1cfa091ede7e11054b8b8d616da7d57f8eb4f4b55b53"
   }
  ]
 }
