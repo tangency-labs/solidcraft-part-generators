@@ -1012,5 +1012,5 @@ def density_text(d: Density) -> str:
                f" (the only profile with a printed mass of this material, {', '.join(d.left_out)}, has a declared area conflict and is left out)" if d.left_out else "")
         return f"{d.value:.2f} g/cm3 for {d.material}: the alloy's published nominal density ({d.source}){rng}"
     lo_ = f"; left out: {', '.join(d.left_out)} (declared area conflict)" if d.left_out else ""
-    return (f"{d.value:.2f} g/cm3 for {d.material}, back-solved from this material's printed mass and printed area "
+    return (f"{d.value:g} g/cm3 for {d.material}, back-solved from this material's printed mass and printed area "
             f"({', '.join(d.used)}: {d.lo:.3f} to {d.hi:.3f}; the midpoint rounded to the fewest decimals that keep it inside the range){lo_}")
