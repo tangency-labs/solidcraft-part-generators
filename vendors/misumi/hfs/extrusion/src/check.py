@@ -79,7 +79,7 @@ def milled_slots(sp):
 
 # printed counts of the R1 rounds of each shape (S33 p.2689 "4-R1", "5-R1", "3-R1")
 # and of the 3030 (S34 p.571 "4-R2")
-CORNER_PRINTED = {"30A20": 4, "45A20": 4, "60A20": 4, "404020": 5, "R404020": 4, "R2020": 3, "3030": 4}
+CORNER_PRINTED = {"30A20": 4, "45A20": 4, "60A20": 4, "404020": 5, "R404020": 4, "R2020": 3, "3030": 4, "3060": 4, "3090": 4, "30120": 4, "6060": 4, "6090": 4, "60120": 4}
 # the free sections whose first slot's floor lies the printed core from the opposite slot's floor (the 3030: S34 p.571 "12", the common 30 - 2 x 9)
 CORE_OPPOSITE = {"3030"}
 
@@ -333,11 +333,11 @@ def check(e, sc, out):
         else:
             R.num(*area_row, "published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)")
         pm = sp.published_mass
-        half = 0.05 if abs(pm * 10 - round(pm * 10)) < 1e-9 else 0.005
+        half = pr.MASS_HALF[sp.key]                 # half a unit of the printed digit, from the printed decimals ("3.10" is +-0.005, "3.1" is +-0.05)
         dn = pr.density(e.material, sp.page.split(' ', 1)[0])
         mass_row = (f"mass per metre vs published {pm:g} kg/m (consistency)", pm, endface * dn.value * 1e-3, half, tsrc)
-        if (sp.key, "mass") in pr.CONFLICTS:
-            R.conflict(*mass_row, pr.CONFLICTS[(sp.key, "mass")] + " (data/conflicts.csv)")
+        if pr.mass_conflict(sp.key, e.material):
+            R.conflict(*mass_row, pr.mass_conflict(sp.key, e.material) + " (data/conflicts.csv)")
         else:
             R.num(*mass_row, f"area x {pr.density_text(dn)} (data/materials.csv): a check of our area against the printed area, not "
                              f"independent of it; band is half a unit of the printed digit")
@@ -420,7 +420,7 @@ def check(e, sc, out):
     if not e.end_tap and not e.wrench:
         R.num("volume = area x L", ea * L, body["volume_mm3"], 0.001 * L * 2, "derived")
     thread, depth = sp.tap
-    tapped = [sp.bores[i] for i in sp.tapped] if sp.free else list(sp.bores)                                         # the printed number of tapped holes per end (S2 p.757): 4 on the 4060 and 4080 (the four outer bores)
+    tapped = pr.tap_bores(sp) if sp.free else list(sp.bores)                                         # the printed number of tapped holes per end (S2 p.757): 4 on the 4060 and 4080 (the four outer bores)
     if e.end_tap:
         # the modelled hole of a tapped end is the printed pilot bore (the ISO tap drill), the thread on it is cosmetic: sources.toml row 1905
         for bx, by, d in tapped:

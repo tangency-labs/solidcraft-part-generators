@@ -177,7 +177,7 @@ def _bores(txt):
 
 # how the part text names a source's catalogue edition ("" = the 2014 pages of the first source; the 6 series page names its year); and the source whose
 # product table (mass, area, moments) a profile's published figures come from (S22 for the 2014 pages' tables; the 2019 page holds its own)
-EDITION = {"S31": "2019 (US) ", "S33": "2019 (US) ", "S34": "2014 ", "S35": "2019 (US) "}
+EDITION = {"S31": "2019 (US) ", "S33": "2019 (US) ", "S34": "2014 ", "S36": "2014 ", "S35": "2019 (US) "}
 TABLE_SRC = {"S1": "S22"}
 # where the slot-floor groove (depth and included angle) is printed, by the profile's own source: the 2014 pages print no angle, the 2019 US
 # page 2686 does for all series (Slot Bottom Details, "Common to All Series"); (source id + page, how the part text names it, "" when it is the profile's own page)
@@ -186,7 +186,7 @@ TABLE_SRC = {"S1": "S22"}
 BACKSOLVED = {"2020": ("slot floor half width (d0 follows: the flank closes at 45 degrees)", 0.15, 2.939, "11, 12"),
               "45A20": ("distance of the left wall's inner face from the bore axis", 0.165, 8.113, "6102"),
               "30A20": ("distance of the cap's inner face from the bore axis", 0.165, 8.187, "6102")}
-GROOVE_SRC = {"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", ""), "S33": ("S33 p.2689", ""), "S34": ("S34 p.571", "")}   # S34 (6 series, 2014): no groove is drawn, so this is never printed
+GROOVE_SRC = {"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", ""), "S33": ("S33 p.2689", ""), "S34": ("S34 p.571", ""), "S36": ("S36 p.573", "")}   # S34 (6 series, 2014): no groove is drawn, so this is never printed
 P = {}
 # one merged row per profile: data/profiles.csv (the profile's own values) plus data/series-common.csv (RULING E: every shared value is
 # defined there once; a profile row that carries its own value for a shared column is refused)
@@ -261,7 +261,7 @@ _ACCESS = {
     "corner_r": lambda p: p.corner_r, "mouth": lambda p: p.slot.mouth, "lip": lambda p: p.slot.lip, "cavity": lambda p: p.slot.cavity,
     "depth": lambda p: p.slot.depth, "d0": lambda p: p.slot.d0, "floor_half": lambda p: p.slot.floor_half, "tip_r": lambda p: p.slot.tip_r,
     "groove_d": lambda p: p.slot.groove_d, "groove_w": lambda p: p.slot.groove_w, "groove_angle": lambda p: p.groove_angle,
-    "core": lambda p: p.core, "pitch": lambda p: p.pitch, "bore_d": lambda p: tuple(sorted({b[2] for i, b in enumerate(p.bores) if not p.tapped or i in p.tapped})),
+    "core": lambda p: p.core, "pitch": lambda p: p.pitch, "bore_d": lambda p: tuple(sorted({b[2] for i, b in enumerate(list(p.bores) + (list(p.loop_bores) if p.tapped else [])) if not p.tapped or i in p.tapped})),
     "tap_thread": lambda p: p.tap[0], "tap_depth": lambda p: p.tap[1], "wrench_h": lambda p: p.wrench_hjk[0],
     "wrench_j": lambda p: p.wrench_hjk[1], "wrench_k": lambda p: p.wrench_hjk[2], "wrench_d": lambda p: p.wrench_d,
     "void_hw": lambda p: p.void.hw, "void_sh": lambda p: p.void.sh, "void_r": lambda p: p.void.r,
@@ -636,6 +636,12 @@ def _shoelace(poly):
                for i in range(len(poly))) / 2
 
 _FREE = {}
+def tap_bores(p: Profile) -> list:
+    """The bores that carry the end tapping, (x, y, d): `tapped` indexes the separate circles (`bores`) first and then the bores that are part of a cavity loop (`loop_bores`);
+    every bore when a section has no `tapped` (the sections that are not free tap each of their bores)."""
+    allb = list(p.bores) + list(p.loop_bores)
+    return [allb[i] for i in p.tapped] if p.tapped else list(p.bores)
+
 def free_of(p: Profile):
     """The closed loops of a free section (src/free.py), built once from data/shape.csv and the shared slot."""
     if p.skey not in _FREE:
@@ -890,9 +896,21 @@ if __name__ == "__main__":
 
 # ---- density -------------------------------------------------------------------------------
 CONFLICTS = {(r["profile"], r["row"]): r["why"] for r in read_csv(DATA / "conflicts.csv")}   # declared source conflicts
+# the material a declared row holds for ("" = every material). A mass conflict holds only at the density of the material its codes are made of:
+# the 2040's holds at A6N01SS-T5 (2.704) and not at A6063SS-T5 (2.72, which has its own fit), so the mass lookups go through mass_conflict().
+CONFLICT_MATERIAL = {(r["profile"], r["row"]): (r.get("material") or "").strip() for r in read_csv(DATA / "conflicts.csv")}
 CONFLICT_ROWS = ("area", "mass", "moments", "moment_smaller", "moment_larger")      # "moments" declares both moments; the other two, one each
 for _k in CONFLICTS:
     assert _k[0] in P and _k[1] in CONFLICT_ROWS, f"data/conflicts.csv: unknown profile or row {_k}"
+
+def mass_conflict(key: str, material: str):
+    """The declared reason for the profile's mass row at this material's density, or None (a row with a material holds only for that material)."""
+    why = CONFLICTS.get((key, "mass"))
+    if why is None:
+        return None
+    scope = CONFLICT_MATERIAL[(key, "mass")]
+    return why if not scope or scope == material else None
+
 
 def moment_conflict(key: str, which: str):
     """The declared reason for the profile's `smaller` or `larger` moment (a row of its own, or the row "moments" for both), or None."""
@@ -906,11 +924,19 @@ MOMENT_UNIT = {"2020": (10.0, 10.0), "2040": (10.0, 100.0), "4040": (100.0, 100.
                "30A20": (100.0, 100.0), "45A20": (100.0, 100.0), "60A20": (100.0, 100.0), "404020": (100.0, 100.0), "R404020": (100.0, 100.0),
                "R2020": (100.0, 100.0),
                # S34 p.571 (x 10^4 mm4, two decimals: 100 mm4): 3030 2.83 / 2.83
-               "3030": (100.0, 100.0)}
+               "3030": (100.0, 100.0),
+               # S36 p.573 / p.575 (x 10^4 mm4): 3060 5.33 / 20.56 (100 mm4 both), 3090 8.44 / 66.28 (100, 100), 30120 11.19 / 152.2 (100, 1000)
+               "3060": (100.0, 100.0), "3090": (100.0, 100.0), "30120": (100.0, 1000.0),
+               # S36 p.575 / p.577 (x 10^4 mm4, one decimal: 1000 mm4): 6060 41.4 / 41.4, 6090 52.6 / 111.0, 60120 69.0 / 246.7
+               "6060": (1000.0, 1000.0), "6090": (1000.0, 1000.0), "60120": (1000.0, 1000.0)}
 
 def _half(txt: str) -> float:
-    """Half a unit of the last printed digit of a table value ("0.88" -> 0.005, "183" -> 0.5)."""
+    """Half a unit of the last printed digit of a table value ("0.88" -> 0.005, "183" -> 0.5, "3.10" -> 0.005, "3.1" -> 0.05): from the printed
+    text, never from the float (3.10 and 3.1 are the same number and different rounding bands)."""
     return 0.5 * 10 ** -(len(txt.split(".")[1]) if "." in txt else 0)
+
+# the half unit of each profile's printed mass, from the text of data/profiles.csv (the number of printed decimals)
+MASS_HALF = {r["key"]: _half(r["published_mass"].strip()) for r in read_csv(DATA / "profiles.csv") if r.get("published_mass", "").strip()}
 
 def _types_of(material: str) -> set:
     """The profiles whose product-table row lists a type of this material (data/types.csv; an empty profiles cell = every profile)."""
@@ -935,10 +961,21 @@ def _grouped() -> set:
     """Source ids that have a density group of their own (data/materials.csv rows named "<material> [<source id>]")."""
     return {r["material"].split("[")[1].rstrip("]") for r in read_csv(DATA / "materials.csv") if "[" in r["material"]}
 
+def _round_inside(lo: float, hi: float) -> float:
+    """The midpoint of the fit range [lo, hi], rounded to the fewest decimals (2, then 3, then 4) that keep it inside the range: the value is
+    never outside what the printed figures allow, and never has more digits than that needs."""
+    mid = (lo + hi) / 2
+    for nd in (2, 3, 4):
+        v = round(mid, nd)
+        if lo <= v <= hi:
+            return v
+    raise ValueError(f"no value inside the fit range {lo:.5f} to {hi:.5f}")
+
+
 def density(material: str, group: str = "") -> Density:
     """The density of one stated material (sources: data/materials.csv). The order: a value the maker prints; else one back-solved
     from THIS material's printed figures (printed mass per metre / printed sectional area, each with half a unit of its last digit,
-    intersected over the profiles whose row lists a type of this material); else, when that range is wider than 1 % either way, the
+    intersected over the profiles whose row lists a type of this material; the value is the range's midpoint rounded to the fewest decimals, 2 to 4, that keep it inside the range); else, when that range is wider than 1 % either way, the
     alloy's published nominal value, cited. Never another alloy's value, never the value that makes a row pass. A profile with a
     declared area conflict is left out (its printed area contradicts its own printed moments)."""
     grouped = group if group in _grouped() else ""
@@ -966,7 +1003,7 @@ def density(material: str, group: str = "") -> Density:
         return Density(material, num(row["density"]), "nominal", lo, hi, tuple(used), tuple(out), src)
     if not used or (hi - lo) / 2 > 0.01 * (hi + lo) / 2:
         raise ValueError(f"{material}: the printed figures do not fix a density (range {lo:.3f} to {hi:.3f}); give a nominal value in data/materials.csv")
-    return Density(material, round((lo + hi) / 2, 2), "back-solved", lo, hi, tuple(used), tuple(out), src)
+    return Density(material, _round_inside(lo, hi), "back-solved", lo, hi, tuple(used), tuple(out), src)
 
 def density_text(d: Density) -> str:
     """One sentence for a check row or a proof note."""
@@ -975,5 +1012,5 @@ def density_text(d: Density) -> str:
                f" (the only profile with a printed mass of this material, {', '.join(d.left_out)}, has a declared area conflict and is left out)" if d.left_out else "")
         return f"{d.value:.2f} g/cm3 for {d.material}: the alloy's published nominal density ({d.source}){rng}"
     lo_ = f"; left out: {', '.join(d.left_out)} (declared area conflict)" if d.left_out else ""
-    return (f"{d.value:.2f} g/cm3 for {d.material}, back-solved from this material's printed mass and printed area "
-            f"({', '.join(d.used)}: {d.lo:.3f} to {d.hi:.3f}){lo_}")
+    return (f"{d.value:g} g/cm3 for {d.material}, back-solved from this material's printed mass and printed area "
+            f"({', '.join(d.used)}: {d.lo:.3f} to {d.hi:.3f}; the midpoint rounded to the fewest decimals that keep it inside the range){lo_}")

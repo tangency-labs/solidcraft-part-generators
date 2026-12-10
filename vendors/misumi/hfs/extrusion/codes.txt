@@ -505,9 +505,95 @@ KHFSY6-3030-4000
 !NEFS6-3030-500  # valid 6 series type, not modelled: its section has no corner holes (p.571)
 !GFS6-3030-500  # valid 6 series type, not modelled: the high rigidity section (p.571)
 !HFSL6-3030-500  # valid 6 series type, not modelled: the light section (p.571)
-!HFS6-3060-500  # valid 6 series size, not modelled yet
-!HFS6-6060-500  # valid 6 series size, not modelled yet
+!HFS6-30300-500  # valid 6 series size, not modelled yet (the only type listed is EFS6, which is not modelled)
+!HFS6-606030-500  # valid 6 series size, not modelled yet (its section is not drawn in full here: see the generator's README)
 !HFS6-2020-500  # 2020 is a 5 series size, not a size of HFS6
+HFS6-3060-500
+HFS6-3060-50
+HFS6-3060-1000
+HFS6-3060-497.5
+HFSB6-3060-500
+CAF6-3060-500
+HFS6-3060-300-TPW
+HFSB6-3060-1500-TPW
+HFS6-3060-400-LTP
+KHFS6-3060-1000
+KHFS6-3060-4000
+KHFSB6-3060-4000
+KCAF6-3060-4000
+!HFSY6-3060-500  # HFSY6 is not in the type table of p.573
+!KHFSB6-3060-1000  # not sold: p.573's 1000 mm fixed-length table lists KHFS6 3060 only
+!KCAF6-3060-1000  # not sold: p.573's 1000 mm fixed-length table lists KHFS6 3060 only
+!KHFS6-3060-2000  # fixed-length (K) extrusions come only in [1000, 4000] mm for the 3060, not 2000
+!HFS6-3060-500-LCH-X5  # wrench access holes: valid, not modelled on the 6 series
+!HFS6-3060-100-LHP  # heli-coil tapping: valid, not modelled
+!NEFS6-3060-500  # valid 6 series type, not modelled (p.573: no corner holes)
+!HFSL6-3060-500  # valid 6 series type, not modelled: the light section (p.573)
+!GFS6-3060-500  # valid 6 series type, not modelled: the high rigidity section (p.573)
+HFS6-3090-500
+HFS6-3090-50
+HFS6-3090-1000
+HFS6-3090-497.5-TPW
+HFS6-3090-400-LTP-RTP
+KHFS6-3090-4000
+HFS6-30120-500
+HFS6-30120-1000
+HFS6-30120-497.5
+HFS6-30120-300-TPW
+HFS6-30120-400-RTP
+KHFS6-30120-4000
+!HFSB6-3090-500  # HFSB6 is not in the type table of p.576 (the 3090 and 30120 list HFS6 only)
+!CAF6-30120-500  # CAF6 is not in the type table of p.576 (the 3090 and 30120 list HFS6 only)
+!HFSY6-3090-500  # HFSY6 is not in the type table of p.576
+!KHFS6-3090-1000  # not sold: p.576 has no 1000 mm fixed-length table
+!KHFS6-30120-2000  # fixed-length (K) extrusions come only in [4000] mm for the 30120, not 2000
+!KHFSB6-30120-4000  # not sold: p.576's fixed-length table lists KHFS6 only
+!HFS6-30120-49-LTP  # length 49 mm outside 50-4000 mm
+!HFS6-3090-100.3  # length 100.3 mm is not a multiple of 0.5 mm
+!HFS6-3090-100-LTP-TPW  # end tapping given twice for the left end
+!HFS6-3090-500-LCH-X5  # wrench access holes: valid, not modelled on the 6 series
+!EFS6-3090-500  # valid 6 series type, not modelled: no corner holes (p.576)
+!NEFS6-30120-500  # valid 6 series type, not modelled (p.576)
+HFS6-6060-500
+HFS6-6060-50
+HFS6-6060-1000
+HFS6-6060-497.5
+HFSB6-6060-500
+CAF6-6060-500
+HFS6-6060-300-TPW
+HFSB6-6060-1500-TPW
+HFS6-6060-400-LTP
+KHFS6-6060-4000
+KHFSB6-6060-4000
+KCAF6-6060-4000
+!HFSY6-6060-500  # HFSY6 is not in the type table of p.575
+!KHFS6-6060-1000  # not sold: p.575 has no 1000 mm fixed-length table for the 6060
+!KHFS6-6060-2000  # fixed-length (K) extrusions come only in [4000] mm for the 6060, not 2000
+!HFS6-6060-100-LHP  # heli-coil tapping: valid, not modelled
+!NFS6-6060-500  # valid 6 series type, not modelled (A6063S-T5, p.575)
+!HFSG6-6060-500  # valid 6 series type, not modelled: the heavy section (p.575)
+HFS6-6090-500
+HFS6-6090-1000
+HFS6-6090-497.5-TPW
+HFS6-6090-400-LTP-RTP
+KHFS6-6090-4000
+HFS6-60120-500
+HFS6-60120-50
+HFS6-60120-1000
+HFS6-60120-497.5
+HFS6-60120-300-TPW
+HFS6-60120-400-RTP
+KHFS6-60120-4000
+!HFSB6-6090-500  # HFSB6 is not in the type table of p.577 (the 6090 and 60120 list HFS6 only)
+!CAF6-60120-500  # CAF6 is not in the type table of p.577 (the 6090 and 60120 list HFS6 only)
+!KHFS6-6090-1000  # not sold: p.577 has no 1000 mm fixed-length table
+!KHFS6-60120-2000  # fixed-length (K) extrusions come only in [4000] mm for the 60120, not 2000
+!KHFSB6-6090-4000  # not sold: p.577's fixed-length table lists KHFS6 only
+!HFS6-60120-49-LTP  # length 49 mm outside 50-4000 mm
+!HFS6-6090-100.3  # length 100.3 mm is not a multiple of 0.5 mm
+!HFS6-60120-100-LTP-TPW  # end tapping given twice for the left end
+!HFS6-6090-500-LCH-X5  # wrench access holes: valid, not modelled on the 6 series
+!NEFS6-6090-500  # valid 6 series type, not modelled (A6063S-T5, p.577)
 !HFS5-3030-500  # 3030 is a 6 series size, not a size of HFS5
 !NFS5-3030-500  # 3030 is a 6 series size, not a size of NFS5
 HFSP5-2020-500

@@ -68,6 +68,12 @@ url = "https://in.misumi-ec.com/pdf/fa/2014/p2_571.pdf"
 pages = "2-571 (the 30 mm square, slot 8: drawing, type table, product table, Configurable and Fixed Length tables; p.2-572 is the same family's other shapes, not used here)"
 
 [[source]]
+id = "S36"
+catalogue = "MISUMI FA catalogue 2014, \"6 Series Aluminum Extrusions 30, 60mm\" (HFS6-3060, HFS6-6060, HFS6-3090, HFS6-30120, HFS6-6090 and HFS6-60120 and the types of their type tables): the drawings, the type tables, the Configurable and Fixed Length tables and the product tables (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4)"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_573.pdf"
+pages = "2-573 (the 3060; p2_573.pdf holds the spread 2-573 / 2-574, page index 0), 2-575 (the 6060; https://in.misumi-ec.com/pdf/fa/2014/p2_575.pdf holds 2-575 / 2-576), 2-576 (the 3090, 30120 and 30300, the right-hand page of the same spread) and 2-577 (the 6090 and 60120; https://in.misumi-ec.com/pdf/fa/2014/p2_577.pdf holds 2-577 / 2-578, whose right-hand page 2-578 is the other shapes: 606030, HFS30A6 and the rest, not used here). The clips of the drawings are in the PDF's own frame (p.573 is cropped 45.35 pt from the origin, the others are not)"
+
+[[source]]
 id = "S35"
 catalogue = "MISUMI FA catalogue 2019 (US), 'Aluminum Extrusions (HFS5 Series) With Milled Surfaces (20, 25, 40 mm Square)' (HFSP5): the milled-surface drawings, the detailed view of the slot on a milled surface, the product table (T, A, length range, alteration charges, tapping) and the alteration tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2690.pdf"
@@ -752,7 +758,7 @@ source = ["S31"]
 source_text = "S31 p.2688 type table: material A6N01SS-T5 or 6005A-T5 Aluminum Alloy"
 page = "p.2688 type table and product tables"
 status = "derived"
-note = "as row 1904, with the material of this page as a group of its own (data/materials.csv): the catalogue prints no density, so it is back-solved from this group's own printed mass and area, 2060 (1.26 / 464) and 2080 (1.64 / 605), each plus or minus half a unit of its last digit, intersected: 2.704 to 2.719 g/cm3, midpoint 2.71. Never pooled with the 2014 pages' A6N01SS-T5 (2.700 to 2.732, 2.72): a different stated material even where the names overlap. Never the value that makes a row pass. The mass rows compare area x density with the printed mass: a check of our area against the printed area, not independent evidence"
+note = "as row 1904, with the material of this page as a group of its own (data/materials.csv): the catalogue prints no density, so it is back-solved from this group's own printed mass and area, 2060 (1.26 / 464) and 2080 (1.64 / 605), each plus or minus half a unit of its last digit, intersected: 2.704 to 2.719 g/cm3, midpoint 2.71. Never pooled with the 2014 pages' A6N01SS-T5 (2.702 to 2.705, 2.704): a different stated material even where the names overlap. Never the value that makes a row pass. The mass rows compare area x density with the printed mass: a check of our area against the printed area, not independent evidence"
 
 [[dimension]]
 id = 4009
@@ -1072,14 +1078,14 @@ source = ["S34"]
 source_text = "S34 p.571 type table (the A6N01SS-T5 material cell is merged over EFS6, HFS6, HFSB6, CAF6, HFSY6 and the others) and the Fixed Length Extrusions (1000mm) and (Effective Length 4000mm) tables"
 page = "p.571 type table and fixed length tables"
 status = "labelled"
-note = "labelled. The density is the pooled 2014 A6N01SS-T5 value (data/materials.csv): the 3030's printed one-decimal mass allows 2.553 to 2.853 and moves nothing."
+note = "labelled. The density is the pooled 2014 A6N01SS-T5 value (data/materials.csv): the 3030's printed one-decimal mass allows 2.553 to 2.853 and moves nothing (the pool is 2.704 g/cm3, 2.702 to 2.705)."
 
 [[dimension]]
 id = 7009
 item = "HFS6-3030: valid codes that are refused as not modelled"
-value = "types NEFS6, NEFSB6, EFS6, EFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6, HFSLB6 (light) and the flat-sided, one-sided and other types of p.572 and p.757; the sizes 3060, 3090, 30120, 30300, 5050, 50100, 100100, 6060, 6090, 60120 and 606030"
+value = "types NEFS6, NEFSB6, EFS6, EFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6, HFSLB6 (light) and the flat-sided, one-sided and other types of p.572 and p.757; the sizes 30300, 5050, 50100, 100100 and 606030. Reasons: 30300 lists the EFS6 only and its configurable area 2962 disagrees with its fixed-length area 2,970 (S36 p.576); 5050, 50100 and 100100 have four-lobed bore cores (a 44 mm2 loop round each O6.8 bore) and multi-chamber cavities that the section tables here do not yet carry (an automatic read of the 5050 with a plain cavity gives 909.7 mm2 against the printed 857); 606030 has a non-convex L-shaped outline (S36 p.578)"
 source = ["S2"]
-source_text = "S2 p.757 tapping table (the 6 series sizes it lists); S34 p.571 type table"
+source_text = "S2 p.757 tapping table (the 6 series sizes it lists); S34 p.571 type table; S36 p.576 (30300), p.579 (5050, 50100, 100100), p.578 (606030)"
 page = "p.571, p.757"
 status = "published"
 note = "recorded so that nothing is guessed: each is a valid catalogue code whose section this generator has not read; the checker and the code reader refuse it as not modelled (NOT_YET / OTHER_TYPES in src/ext.py)."
@@ -1093,6 +1099,66 @@ source_text = "S34 p.571 drawing HFS6-3030 (vertex coordinates of the vector out
 page = "p.571 drawing"
 status = "measured"
 note = "measured. The 2019 US 'Slot Bottom Details' (0.3 deep at 120 degrees) are on the 5 series pages of another edition; this 2014 6 series page prints no groove, so none is modelled (groove_d6, groove_w6, groove_angle6 = 0 in data/series-common.csv)."
+
+[[dimension]]
+id = 7011
+item = "HFS6-3060, 3090, 30120, 6060, 6090 and 60120: the printed sections and bores"
+value = "30 x 60, 30 x 90, 30 x 120, 60 x 60, 60 x 90, 60 x 120; the slot (mouth 8, lip 2, cavity 16.5, depth 9) and the 4-R2 corners as on the 3030; O6.8 bores: 2, 3 and 4 plain circles on the long axis of the 3060, 3090 and 30120 (3060 at y = +-15, 3090 at 30, 0, -30, 30120 at +-45 and +-15), 4 keyholes in the cavity outline on the 6060 and 6090 (at (+-15, +-15) and (+-15, +-30)) and 4 plain circles at (+-15, +-45) on the 60120"
+source = ["S36"]
+source_text = "S36 p.573 drawing HFS6-3060 (\"60\", \"30\", \"15\", \"2-O6.8\", \"4-R2\", the slot numbers), p.576 drawings HFS6-3090 and HFS6-30120 (\"3-O6.8\", \"4-O6.8\", \"4-R2\"), p.575 drawing HFS6-6060 (\"4-O6.8\", \"4-R2\") and p.577 drawings HFS6-6090 and HFS6-60120 (\"4-O6.8\", \"4-R2\")"
+page = "p.573, p.575, p.576 and p.577 drawings"
+status = "labelled"
+note = "labelled. The slot, the corner round and the bore diameter are the 6 series values of data/series-common.csv (RULING E: they apply to these profiles too); the section size is in data/profiles.csv. The bores are this profile's own (positions from the drawings: 15 from the centre on the 3060, 30 pitch on the 3090 and 30120, the 15 / 30 / 45 stations of the 6 series 60 mm sizes)."
+
+[[dimension]]
+id = 7012
+item = "the 6 series sizes of S36 (3060, 3090, 30120, 6090, 60120): the four O4.2 corner holes (the 6060 has none)"
+value = "four O4.2 holes through the whole length: 23.2 apart across (+-11.6) on the 30 mm sizes and 53.2 (+-26.6) on the 60 mm ones; along the section 53.25 (3060: +-26.625), 83.2 (3090, 6090: +-41.6) or 113.2 (30120, 60120: +-56.6)"
+source = ["S36"]
+source_text = "S36 drawings: \"53.25\" along the 3060 (p.573 HFS6-3060), \"83.2\" along the 3090 and \"113.2\" along the 30120 (p.576), \"53.2\", \"83.2\" and \"113.2\" with \"4-O4.2\" on the 6090 and 60120 (p.577); the 23.2 across of the 30 mm sizes is printed on the 3030 (S34 p.571 \"4-O4.2\", \"23.2\") and on the HFSF6-3060 drawing (p.573); vector outline: circles of diameter 4.200 at +-11.625 across and 3.375 from the end faces"
+page = "p.573, p.576 and p.577 drawings"
+status = "labelled"
+note = "printed spacing where a page prints it, else the 3030's 23.2 across. The drawings read 11.625 / 26.625 / 41.625 / 56.625: 0.025 off each printed 23.2 / 53.2 centre (inside u = 0.24 mm for the 0.567 pt line) and exactly the printed 53.25 of the 3060. The diameter 4.2 is the 3030's printed one (4.200 drawn). Untapped on a tapped end (the pages' M5 depth 10 column is not read)."
+
+[[dimension]]
+id = 7013
+item = "the 6 series sizes of S36: the central cavity"
+value = "every wall of the central cavity read from the vector outline to 0.001 mm: walls 4.75 from the long axis' slot floors, R6 bore cores about each O6.8 bore, the R3.4 keyhole arcs and their slits on the 6060 and 6090, R0.3, R0.5 and R1 rounds; the walls beside a slot are the slot outline offset inward by a web of 2.0 (web6 in data/series-common.csv)"
+source = ["S36"]
+source_text = "S36 p.573, p.575, p.576 and p.577 drawings (vertex coordinates of the vector outline; scale 0.8881 pt per mm on the 3060, 0.7476 on the 3090, 0.7569 on the 30120, 1.0385 on the 6060, 1.0450 on the 6090 and 1.0447 on the 60120, set from the printed section sizes; stroke 0.567 pt)"
+page = "p.573, p.575, p.576 and p.577 drawings"
+status = "measured"
+note = "measured, not dimensioned. The model's outline matches the drawn one to 0.004 mm (the outer loop) and 0.14 mm at most (the cavities, half a line width); the one value shared by the sizes is the web 2.0 (RULING E). Nothing is back-solved: the web that would close the 3090 and the 30120 (1.95) opens the 3060 and the 6060, and the one that closes the 6090 (about 1.88) opens the 60120, so no one web fits every size (data/conflicts.csv, rows 3090 area, 6090 area, 30120 mass and 6060 mass). The 60120's central cavity is drawn off the centre line: its bore-core arc centres are at y = -16.124 and +16.500 and its core walls at -11.786 and +12.154, so the cavity's centre is 0.188 mm above the section's. That is 0.69 u, with u = 0.272 mm (half the 0.567 pt line at 1.0447 pt/mm = 0.271 mm, plus 0.001 mm of scale error: the width and height scales agree to 0.003 %), and each wall is 0.184 mm (0.68 u) from the mirror-symmetric position; a real extrusion of this kind is symmetric, so the cavity is modelled centred: the mirrored walls take the mean of the two drawn magnitudes (core walls +-11.970, the walls beside the cores +-13.8145, arc centres +-16.312, the 45 degree walls 20.213 from the centre, the value the slot-flank offset gives on the upper side). The drawing's offset is within its uncertainty. The section's centroid is 0.016 mm off centre."
+
+[[dimension]]
+id = 7014
+item = "the 6 series sizes of S36: the printed area, mass and moments against the section"
+value = "printed 592 mm2 / 1.6 kg/m / 5.33 and 20.56 x 10^4 mm4 (3060); 902 / 2.44 / 8.44 and 66.28 (3090); 1188 / 3.21 / 11.19 and 152.2 (30120); 971 / 2.63 / 41.4 and 41.4 (6060); 1147 / 3.10 / 52.6 and 111.0 (6090); 1677 / 4.53 / 69.0 and 246.7 (60120); the sections have 592.24, 904.82, 1191.06, 971.06, 1156.75 and 1680.39 mm2"
+source = ["S36"]
+source_text = "S36 product tables: p.573 (HFS6 3060: Mass 1.6, Sectional Area 592, lx 5.33, ly 20.56), p.576 (HFS6 3090: 2.44, 902, 8.44, 66.28; HFS6 30120: 3.21, 1188, 11.19, 152.2), p.575 (HFS6 6060: 2.63, 971, 41.4, 41.4) and p.577 (HFS6 6090: 3.10, 1147, 52.6, 111.0; HFS6 60120: 4.53, 1677, 69.0, 246.7)"
+page = "p.573, p.575, p.576 and p.577 product tables"
+status = "published"
+note = "published figures against the section built from the drawings and the series values. The 3060 matches in all four; the 6060 meets area and moments (its mass is 0.003 kg/m short of the printed rounding at the group's two-decimal density: a declared conflict). The 3090's area (+0.31 %, 0.11 mm2 beyond the 0.3 % band) and the 6090's (+0.85 %) are declared conflicts, their moments are met (3090 within 0.05 %, 6090 within 0.6 %). The 30120's area is inside its band (+0.26 %) and its moments within 0.5 %, but its mass is 0.0009 kg/m beyond the printed rounding: a declared conflict. The 60120's area is inside its band (+0.20 %), its moments within 0.25 % and its mass (4.537 at 2.70) 0.002 kg/m beyond the printed rounding's upper edge 4.535: a declared conflict. The density is the S36 group's 2.70 g/cm3 (data/materials.csv: fitted from the 3060, 30120, 6060 and 60120, 2.702 to 2.705; the 3090 and 6090 are left out by their area conflicts)."
+
+[[dimension]]
+id = 7015
+item = "the 6 series sizes of S36: end tapping"
+value = "M8, depth 24, on every O6.8 bore: 2, 3, 4, 4, 4 and 4 tapped holes per end on the 3060, 3090, 30120, 6060, 6090 and 60120; the four O4.2 corner holes are not tapped"
+source = ["S2"]
+source_text = "S2 p.757 table rows \"6 Series 3060 (HFS6 ... P.573): M8 Depth 24\" and the rows of the 3090 and 30120 (P.576), 6060 (P.575), 6090 and 60120 (P.577); holes per end: 3060 2, 3090 3, 30120 4, 6060 4, 6090 4, 60120 4"
+page = "2014 p.2-757 tapping table"
+status = "published"
+note = "from the 2014 catalogue (read as an image). The page's M5 depth 10 column (the corner holes) is not modelled. tap_thread6 and tap_depth6 in data/series-common.csv apply to these profiles too. On the 6060 and 6090 the tapped bore is the keyhole arc of the cavity outline (one face per bore and end, 285 and 291 degrees): the thread point lies on the arc, on the side away from the slit."
+
+[[dimension]]
+id = 7016
+item = "the 6 series sizes of S36: the types, material and fixed lengths"
+value = "3060 and 6060: HFS6 clear anodize, HFSB6 black anodize, CAF6 clear coating; 3090, 30120, 6090 and 60120: HFS6 only; all A6N01SS-T5; fixed lengths: KHFS6 3060 1000 and 4000, KHFSB6 and KCAF6 3060 4000, KHFS6 / KHFSB6 / KCAF6 6060 4000, KHFS6 3090, 30120, 6090 and 60120 4000"
+source = ["S36"]
+source_text = "S36 type tables (p.573: HFS6, HFSB6, CAF6 beside the types not modelled; p.575: NFS6, NFSB6, NFSF6, HFS6, HFS#6, HFSB6, CAF6; p.576: NEFS6, EFS6, HFS6, EFSB6; p.577: NEFS6, HFS6) and Fixed Length tables (p.573 1000 mm: KHFS6 3060 only; the 4000 mm tables)"
+page = "p.573, p.575, p.576 and p.577 type and fixed length tables"
+status = "labelled"
+note = "labelled. HFSY6 is not in these tables, so HFSY6-3060 and the others are refused as not sold; HFSB6 and CAF6 are not sold in the 3090, 30120, 6090 and 60120."
 
 [[note]]
 text = "\"Labelled\" = printed as a number on the drawing. \"Measured\" = read from the vertex coordinates of the"

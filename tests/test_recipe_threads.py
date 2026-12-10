@@ -30,7 +30,7 @@ class RecipeThreads(unittest.TestCase):
                     self.assertTrue(p.get("single_face_selection"))
                     m = re.match(r"Tap[LR](\w+?)_\d+$", p["name"])
                     self.assertEqual(fs[0]["body"], f"Extrusion{m.group(1)}", "a thread is picked in the body of its own profile")
-        self.assertEqual(n, 16)
+        self.assertEqual(n, 58)
 
 
 if __name__ == "__main__":

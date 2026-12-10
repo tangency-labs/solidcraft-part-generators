@@ -176,7 +176,7 @@ def codes(gen, n, seed=20261208):
             add(f"{t}-20-500", "invalid: malformed profile")
         add(f"{t}-202020-500", "invalid: malformed profile")
     for t in ("NFS6", "HFS6", "EFS6"):
-        for q in ("3060", "6060", "50100", "606030"):         # valid 6 series sizes that are not modelled yet
+        for q in ("30300", "5050", "50100", "606030"):         # valid 6 series sizes that are not modelled yet
             add(f"{t}-{q}-500", "invalid: valid size, not modelled yet")
     for c in ("ABC5-2020-500", "HFS7-2020-500", "HFS-2020-500", "5-2020-500", "KK" + alltypes[0] + "-2020-500", "HFS5_2020_500",
               "", "HFS5", "HFS5-2020-abc", "HFS5-2020--500", "HFS5-2020-500-LTP-"):
