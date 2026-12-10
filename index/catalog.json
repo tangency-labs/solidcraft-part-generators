@@ -4,7 +4,7 @@
   {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminium extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.15.0",
+   "version": "0.16.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -371,11 +371,29 @@
       "HFS8-40120-500",
       "HFSP8-4040-500"
      ]
+    },
+    {
+     "id": "efs6",
+     "generator": "extrusion",
+     "pattern": "^K?(?:EFS6-(?P<profile>3030|3060|3090|30120|30300|606030)|EFSB6-(?P<black_profile>3030|3060|3090|30120))-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "EFS6-30300-500",
+      "KEFSB6-3030-4000"
+     ],
+     "negative_examples": [
+      "EFS6-6060-500",
+      "EFSB6-30300-500"
+     ]
     }
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
-   "sources_hash": "sha256:abd81d645b0238de71df1cfa091ede7e11054b8b8d616da7d57f8eb4f4b55b53"
+   "sources_hash": "sha256:20a7de7857599133e2cd419ec4df2309ec5cbcf53c894e405d1156c405a59dcc"
   }
  ]
 }
