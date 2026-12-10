@@ -5,7 +5,7 @@
 set -euo pipefail
 root=$(git rev-parse --show-toplevel)
 zero=0000000000000000000000000000000000000000
-"$root/tools/lint" >/dev/null || { "$root/tools/lint" | tail -n 20; echo "pre-push: tools/lint refused"; exit 1; }
+"$root/tools/lint" >/dev/null || { "$root/tools/lint" | tail -n 20 || true; echo "pre-push: tools/lint refused"; exit 1; }
 while read -r _lref lsha _rref rsha; do
   [ "$lsha" = "$zero" ] && continue                     # deleting a branch
   if [ "$rsha" = "$zero" ]; then range="$lsha --not --remotes"; else range="$rsha..$lsha"; fi
