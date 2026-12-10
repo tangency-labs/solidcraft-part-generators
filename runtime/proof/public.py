@@ -8,6 +8,7 @@ from __future__ import annotations
 import html, re, shutil
 from pathlib import Path
 from . import page as pg, render, section as sec
+from .compare import outline_ok, outline_rule
 
 def _f(v, nd=4):
     if v is None or v == "": return "-"
@@ -66,7 +67,7 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
         ind.append(f"| {_f(r['item'])} | {r['published']:g} | {_f(r['ours'], 3)} | {pct:+.2f} % | ±{r['tol_pct']:.3g} % | "
                    f"{st if st.startswith('match') else '**' + st + '**'} | {_f(how)} |")
     spec = b["spec_rows"]; sfail = [r for r in spec if not r[0]]; sconf = [r for r in spec if r[0] == pg.CONFLICT]
-    if cmpd and cmpd["max_kept"] > cmpd["stroke_mm"] / 2: bad.append("outline distance")
+    if cmpd and not outline_ok(cmpd): bad.append("outline distance")
     verdict = ("Everything checked matches within its stated tolerance." if not bad and not sfail
                else "NOT all matching: " + "; ".join(bad + [str(r[1]) for r in sfail]) + ".")
     if conflicts or sconf:
@@ -81,7 +82,7 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
         L += ["## Outline against the drawing", "",
               f"Over {cmpd['samples']} points of the drawing's outline: max {cmpd['max_kept']:.3f} mm to ours, 95 % within "
               f"{cmpd['p95_kept']:.3f} mm, mean {cmpd['mean_kept']:.4f} mm{ex}; ours to the drawing: max {cmpd['reverse_max']:.3f} mm. "
-              f"The drawing's line is {cmpd['stroke_mm']:.2f} mm wide.", ""]
+              + outline_rule(cmpd), ""]
     L += ["## Dimension by dimension", "", *dim, "",
           "Tier 1 = printed: must match. Tier 2 = drawn, not dimensioned: measured from the drawing and marked so in the part. "
           "Tier 3 = not shown: approximate or left out, marked.", "",

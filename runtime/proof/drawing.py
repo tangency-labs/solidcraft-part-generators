@@ -59,7 +59,7 @@ def outline(pdf: Path, page: int, clip, stroke_pt: float, size_mm, origin_mm=(0.
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
     tr = lambda q: ((q[0] - cx) / s + origin_mm[0], -(q[1] - cy) / s + origin_mm[1])
     segs = [[it[0], [tr(q) for q in it[1:]]] for p in ps for it in p["items"]]
-    return {"pt_per_mm": s, "scale_x_vs_y": sx / sy, "stroke_mm": stroke_pt / s, "centre_pt": [cx, cy], "origin_mm": list(origin_mm),
+    return {"fill": fill, "pt_per_mm": s, "scale_x_vs_y": sx / sy, "stroke_mm": stroke_pt / s, "centre_pt": [cx, cy], "origin_mm": list(origin_mm),
             "segments": segs, "all_paths_mm": [[p["op"], p["width"] / s, [[it[0], [tr(q) for q in it[1:]]] for it in p["items"]]]
                                                for p in page_paths(str(pdf), page) if in_clip(p, clip)],
             "clip_mm": [tr((clip[0], clip[3])), tr((clip[2], clip[1]))]}
