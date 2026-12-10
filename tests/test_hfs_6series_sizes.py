@@ -326,3 +326,12 @@ class ProofHook(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class DensityText(unittest.TestCase):
+    """The density sentence shows the value the rule chose, with its own decimals (2.704 for the pooled 2014 group, not 2.70)."""
+    def test_density_text_shows_the_chosen_value(self):
+        from src import profiles as prof
+        d = prof.density("A6N01SS-T5")
+        self.assertTrue(prof.density_text(d).startswith(f"{d.value:g} g/cm3"), prof.density_text(d))
+        self.assertTrue(prof.density_text(prof.density("A6063S-T5")).startswith("2.70 g/cm3"))

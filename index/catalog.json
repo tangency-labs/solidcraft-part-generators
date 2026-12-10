@@ -3,8 +3,8 @@
  "generators": [
   {
    "id": "misumi.hfs.extrusion",
-   "name": "MISUMI aluminium extrusions: 5 series 2020 to 2550, other shapes (p.2689), milled HFSP5 (p.2690), 6 series 3030",
-   "version": "0.12.0",
+   "name": "MISUMI aluminium extrusions: 5 series 2020 to 2550, other shapes (p.2689), milled HFSP5 (p.2690), 6 series 3030 to 60120",
+   "version": "0.13.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -30,7 +30,13 @@
     "HFSP5",
     "milled surface",
     "HFS6",
-    "3030"
+    "3030",
+    "3060",
+    "3090",
+    "30120",
+    "6060",
+    "6090",
+    "60120"
    ],
    "keywords": [
     "slot profile",
@@ -194,11 +200,109 @@
       "HFS6-3060-100",
       "HFS5-3030-100"
      ]
+    },
+    {
+     "id": "hfs6-3060",
+     "generator": "extrusion",
+     "pattern": "^K?(?:HFS|HFSB|CAF)6-(?P<profile>3060)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "profile": "{profile}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "HFS6-3060-500",
+      "HFSB6-3060-1000-LTP-RTP",
+      "KHFS6-3060-1000",
+      "KCAF6-3060-4000",
+      "HFS6-3060-497.5-TPW"
+     ],
+     "negative_examples": [
+      "HFS6-3060",
+      "HFS6-3060-",
+      "HFSY6-3060-100",
+      "HFS5-3060-100"
+     ]
+    },
+    {
+     "id": "hfs6-3090",
+     "generator": "extrusion",
+     "pattern": "^K?HFS6-(?P<profile>3090|30120)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "profile": "{profile}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "HFS6-3090-500",
+      "HFS6-30120-1000-LTP-RTP",
+      "KHFS6-3090-4000",
+      "KHFS6-30120-4000",
+      "HFS6-30120-497.5-TPW"
+     ],
+     "negative_examples": [
+      "HFS6-3090",
+      "HFS6-30120-",
+      "HFSB6-3090-100",
+      "HFSB6-30120-100",
+      "HFS5-30120-100"
+     ]
+    },
+    {
+     "id": "hfs6-6060",
+     "generator": "extrusion",
+     "pattern": "^K?(?:HFS|HFSB|CAF)6-(?P<profile>6060)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "profile": "{profile}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "HFS6-6060-500",
+      "HFSB6-6060-1000-LTP-RTP",
+      "KHFS6-6060-4000",
+      "KCAF6-6060-4000",
+      "HFS6-6060-497.5-TPW"
+     ],
+     "negative_examples": [
+      "HFS6-6060",
+      "HFS6-6060-",
+      "HFSY6-6060-100",
+      "HFS5-6060-100"
+     ]
+    },
+    {
+     "id": "hfs6-6090",
+     "generator": "extrusion",
+     "pattern": "^K?HFS6-(?P<profile>6090|60120)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "profile": "{profile}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "HFS6-6090-500",
+      "HFS6-60120-1000-LTP-RTP",
+      "KHFS6-6090-4000",
+      "KHFS6-60120-4000",
+      "HFS6-60120-497.5-TPW"
+     ],
+     "negative_examples": [
+      "HFS6-6090",
+      "HFS6-60120-",
+      "HFSB6-6090-100",
+      "HFSB6-60120-100",
+      "HFS5-60120-100"
+     ]
     }
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
-   "sources_hash": "sha256:e8fe12460195d8d65bdc7502de8b76882906453f20ba15e8809ec096cbb8311b"
+   "sources_hash": "sha256:8a3f40fd7eddcda47e97ba489f32a42ea94b412a896c2bcb470f822cd490bd94"
   }
  ]
 }
