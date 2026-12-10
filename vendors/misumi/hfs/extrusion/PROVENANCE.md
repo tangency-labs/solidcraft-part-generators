@@ -861,7 +861,7 @@ Sources hash: `sha256:20a7de7857599133e2cd419ec4df2309ec5cbcf53c894e405d1156c405
    | `EFS6-606030-500-SC` | - | 0/0 | `checks/0.57.0/EFS6-606030-500-SC.txt` |
    | `KEFS6-606030-4000` | - | 0/0 | `checks/0.57.0/KEFS6-606030-4000.txt` |
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 189.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 188.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.

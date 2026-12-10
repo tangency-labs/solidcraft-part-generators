@@ -551,7 +551,6 @@ KHFS6-30120-4000
 !HFS6-3090-100.3  # length 100.3 mm is not a multiple of 0.5 mm
 !HFS6-3090-100-LTP-TPW  # end tapping given twice for the left end
 !HFS6-3090-500-LCH-X5  # wrench access holes: valid, not modelled on the 6 series
-!EFS6-3090-500  # valid 6 series type, not modelled: no corner holes (p.576)
 !NEFS6-30120-500  # valid 6 series type, not modelled (p.576)
 HFS6-6060-500
 HFS6-6060-50

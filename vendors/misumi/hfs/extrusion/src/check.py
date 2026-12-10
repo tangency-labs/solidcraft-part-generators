@@ -369,9 +369,11 @@ def check(e, sc, out):
         if sp.mill_axis:      # computed from the section clip, no published value: the tensor of SolidCraft against the exact moments
             R.num("polar moment Ix + Iy vs the exact clip of the section (SolidCraft inertia tensor)", sum(pub), polar, 0.01 * sum(pub), f"{src} drawing",
                   "I_xx / (rho L) from component.properties against expected_moments of the milled outline; no printed value exists on this page")
-        elif sp.free and (sp.key, "moments") in pr.CONFLICTS:      # the same declared conflict, seen through SolidCraft's own inertia tensor (mesh integral: it varies a little with the length)
+        elif sp.free and (pr.moment_conflict(sp.key, "smaller") or pr.moment_conflict(sp.key, "larger")):
+            # the same declared conflict (one "moments" row, or a row per moment), seen through SolidCraft's own inertia tensor (mesh integral: it varies a little with the length)
+            whys = list(dict.fromkeys(w for w in (pr.moment_conflict(sp.key, "smaller"), pr.moment_conflict(sp.key, "larger")) if w))
             R.conflict(pname, sum(pub), polar, sum(pr.MOMENT_UNIT[sp.skey]) / 2, tsrc,
-                       pr.CONFLICTS[(sp.key, "moments")] + " (data/conflicts.csv; the same conflict through SolidCraft's inertia tensor, which varies by about 0.5 % with the length)")
+                       " / ".join(whys) + " (data/conflicts.csv; the same conflict through SolidCraft's inertia tensor, which varies by about 0.5 % with the length)")
         else:
             R.num(pname, sum(pub), polar, 0.01 * sum(pub), tsrc,
                   "I_xx / (rho L) from component.properties; mesh integral, planar faces exact, bores within 0.1 %")
