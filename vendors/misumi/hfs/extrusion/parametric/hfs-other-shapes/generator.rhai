@@ -70,7 +70,8 @@ fn check_type(fields) {           // -> series ("5" or "6"); refuses
     }
     last
 }
-fn profile_key(typ, size) {       // HFS30A5 + 20 -> 30A20, HFSR5 + 2020 -> R2020, anything else is the size itself (HFS6 + 3030 -> 3030)
+fn profile_key(typ, size) {
+    if typ in ["EFS6", "EFSB6"] { return "E" + ktext(size); }       // HFS30A5 + 20 -> 30A20, HFSR5 + 2020 -> R2020, anything else is the size itself (HFS6 + 3030 -> 3030)
     if typ.len() == 7 && typ.sub_string(0, 3) == "HFS" && typ.sub_string(5, 2) == "A5" && (typ.sub_string(3, 2) in ["30", "45", "60"]) {
         return typ.sub_string(3, 2) + "A" + size;
     }

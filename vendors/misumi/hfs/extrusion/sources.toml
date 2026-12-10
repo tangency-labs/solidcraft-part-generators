@@ -1090,12 +1090,13 @@ note = "labelled. The density is the pooled 2014 A6N01SS-T5 value (data/material
 [[dimension]]
 id = 7009
 item = "HFS6-3030: valid codes that are refused as not modelled"
-value = "types NEFS6, NEFSB6, EFS6, EFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6, HFSLB6 (light) and the flat-sided, one-sided and other types of p.572 and p.757; the size 30300 (the 5050, 50100, 100100 and 606030 were refused until 0.13.0 and are modelled since 0.14.0, rows 7017 to 7019); the types NFS6 and NFSB6 of the 5050, 50100 and 100100 and the 5050's HFSL6, HFSF6 and HFST6. Reason for the 30300: it lists the EFS6 only and its configurable area 2962 disagrees with its fixed-length area 2,970 (S36 p.576)"
+value = "NEFS6, NEFSB6, GFS6, light and flat-sided sections remain refused; EFS6 and EFSB6 are now modelled where printed, including 30300 (rows 9101-9103)"
 source = ["S2"]
 source_text = "S2 p.757 tapping table (the 6 series sizes it lists); S34 p.571 type table; S36 p.576 (30300), p.579 (5050, 50100, 100100 type table)"
 page = "p.571, p.757"
 status = "published"
 note = "recorded so that nothing is guessed: each is a valid catalogue code whose section this generator has not read; the checker and the code reader refuse it as not modelled (NOT_YET / OTHER_TYPES in src/ext.py)."
+
 
 [[dimension]]
 id = 7010
@@ -1473,3 +1474,33 @@ source = ["S37"]
 page = "2-631 to 2-637 type and product tables"
 status = "labelled"
 note = "Standard HFS8 all six sizes; HFSB8 excludes 40160 and 808040; CAF8 only 4040, 4080 and 8080; HFSY8 only 4040."
+
+[[dimension]]
+id = 9101
+item = "EFS6 availability, material, lengths and totals"
+value = "EFS6: 3030, 3060, 3090, 30120, 30300, 606030; EFSB6 first four only; A6N01SS-T5; configurable 50-4000 by 0.5; K 4000 only"
+source = ["S36"]
+source_text = "Supplied MISUMI FA catalogue 2014 pages only"
+page = "p.571, p.573, p.576, p.578 type and length tables"
+status = "labelled"
+note = "Printed labels take precedence; measured components are not catalogue dimensions. No approximate dimensions or back-solves."
+
+[[dimension]]
+id = 9102
+item = "EFS6 measured reusable components"
+value = "Named chamber walls, roofs, bore reliefs and pocket circles are defined once in series-common.csv, with half-stroke uncertainty u; chamber-design6efs.csv places the supporting curves. Rounds use named radii; no traced endpoint coordinates and no back-solve. Numerical sweeps and drawing/table gaps are recorded by profile in src/proof.py CONFLICT_SWEEP."
+source = ["S36"]
+source_text = "Supplied MISUMI FA catalogue 2014 pages only"
+page = "p.571, p.573, p.576, p.578 vector sections"
+status = "measured"
+note = "Printed labels take precedence; measured components are not catalogue dimensions. No approximate dimensions or back-solves."
+
+[[dimension]]
+id = 9103
+item = "EFS6 tapping"
+value = "M8 depth 24; holes per end 1, 2, 3, 4, 10 and 3 in size order; price-free end tapping only"
+source = ["S2"]
+source_text = "Supplied MISUMI FA catalogue 2014 pages only"
+page = "p.757 Four-Side Slots EFS6 rows"
+status = "labelled"
+note = "Printed labels take precedence; measured components are not catalogue dimensions. No approximate dimensions or back-solves."

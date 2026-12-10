@@ -34,3 +34,13 @@ HFSB8,84040|84080|88080|880160,4000,S37,p.631 to p.637 fixed-length product tabl
 CAF8,84040|84080|88080,4000,S37,p.631 to p.637 fixed-length product tables,labelled,
 HFSY8,84040,4000,S37,p.631 to p.637 fixed-length product tables,labelled,
 HFS8,84040|84080,1000|4000,S37,p.631 and p.633 fixed length 1000 and 4000 tables,labelled,
+EFS6,E3030,4000,S34,p.571 fixed-length table,labelled,the 1000 mm tables list KHFS5 2020 (p.529) and KHFS5 2040 (p.530) only
+EFS6,E3060,4000,S36,p.573 fixed-length table,labelled,the 1000 mm tables list KHFS5 2020 (p.529) and KHFS5 2040 (p.530) only
+EFS6,E3090,4000,S36,p.576 fixed-length table,labelled,the 1000 mm tables list KHFS5 2020 (p.529) and KHFS5 2040 (p.530) only
+EFS6,E30120,4000,S36,p.576 fixed-length table,labelled,the 1000 mm tables list KHFS5 2020 (p.529) and KHFS5 2040 (p.530) only
+EFS6,E30300,4000,S36,p.576 fixed-length table,labelled,the 1000 mm tables list KHFS5 2020 (p.529) and KHFS5 2040 (p.530) only
+EFS6,E606030,4000,S36,p.578 fixed-length table,labelled,the 1000 mm tables list KHFS5 2020 (p.529) and KHFS5 2040 (p.530) only
+EFSB6,E3030,4000,S34,p.571 fixed-length table,labelled,the 1000 mm tables list KHFS5 2020 (p.529) and KHFS5 2040 (p.530) only
+EFSB6,E3060,4000,S36,p.573 fixed-length table,labelled,the 1000 mm tables list KHFS5 2020 (p.529) and KHFS5 2040 (p.530) only
+EFSB6,E3090,4000,S36,p.576 fixed-length table,labelled,the 1000 mm tables list KHFS5 2020 (p.529) and KHFS5 2040 (p.530) only
+EFSB6,E30120,4000,S36,p.576 fixed-length table,labelled,the 1000 mm tables list KHFS5 2020 (p.529) and KHFS5 2040 (p.530) only

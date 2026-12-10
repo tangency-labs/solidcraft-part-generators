@@ -6,12 +6,12 @@ l_min_milled,100.0,mm,S35,p.2690 product table,labelled
 l_max_milled,3000.0,mm,S35,p.2690 product table,labelled
 lip_milled,1.6,mm,S35,p.2690 detailed view of slot on milled surface,labelled
 types5,HFS30A5|HFS45A5|HFS5|HFS60A5|HFSP5|HFSR5,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
-other_types,EFS6|EFS8|EFSB6|EFSB8|EFSC6|EFSC8|EFSF6|EFSF8|EFSFB6|EFSFB8|EFSH6|EFSH8|EFST6|EFST8|EFSTB6|EFSTB8|GFS6|GFS8|GFSF8|GFSP8|GFST8|HFS30A8|HFS45A8|HFS45TR8|HFS60A8|HFSC5|HFSC6|HFSC8|HFSF5|HFSF6|HFSF8|HFSFB5|HFSFB6|HFSFB8|HFSFMG8|HFSH5|HFSH6|HFSH8|HFSHP8|HFSL6|HFSL8|HFSLB6|HFSLB8|HFSMG8|HFSMGQ8|HFSP8|HFSR8|HFST5|HFST6|HFST8|HFSTB5|HFSTB6|HFSTB8|NEFS6|NEFS8|NEFSB6|NEFSB8|NEFSF6|NEFSF8|NEFST6|NEFST8|NFS6|NFS8|NFSB6|NFSB8|NFSF5|NFSF6|NFSL6|NFSL8|NFST5,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+other_types,EFS8|EFSB8|EFSC6|EFSC8|EFSF6|EFSF8|EFSFB6|EFSFB8|EFSH6|EFSH8|EFST6|EFST8|EFSTB6|EFSTB8|GFS6|GFS8|GFSF8|GFSP8|GFST8|HFS30A8|HFS45A8|HFS45TR8|HFS60A8|HFSC5|HFSC6|HFSC8|HFSF5|HFSF6|HFSF8|HFSFB5|HFSFB6|HFSFB8|HFSFMG8|HFSH5|HFSH6|HFSH8|HFSHP8|HFSL6|HFSL8|HFSLB6|HFSLB8|HFSMG8|HFSMGQ8|HFSP8|HFSR8|HFST5|HFST6|HFST8|HFSTB5|HFSTB6|HFSTB8|NEFS6|NEFS8|NEFSB6|NEFSB8|NEFSF6|NEFSF8|NEFST6|NEFST8|NFS6|NFS8|NFSB6|NFSB8|NFSF5|NFSF6|NFSL6|NFSL8|NFST5,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 profiles5,30A20|404020|45A20|60A20|R2020|R404020,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 not_yet5,,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
-types6,CAF6|HFS6|HFSB6|HFSY6,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
-profiles6,100100|30120|3030|3060|3090|50100|5050|60120|6060|606030|6090,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
-not_yet6,30300,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+types6,CAF6|EFS6|EFSB6|HFS6|HFSB6|HFSY6,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+profiles6,100100|30120|3030|3060|3090|50100|5050|60120|6060|606030|6090|E30120|E3030|E30300|E3060|E3090|E606030,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+not_yet6,,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 types8,CAF8|HFS8|HFSB8|HFSY8,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 profiles8,840160|84040|84080|880160|88080|8808040,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 not_yet8,840120,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
@@ -36,6 +36,12 @@ types_84080,CAF8|HFS8|HFSB8,,S33,"p.2689 (the other shapes; the 6 series: S34 p.
 types_880160,HFS8|HFSB8,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 types_88080,CAF8|HFS8|HFSB8,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 types_8808040,HFS8,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+types_E30120,EFS6|EFSB6,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+types_E3030,EFS6|EFSB6,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+types_E30300,EFS6,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+types_E3060,EFS6|EFSB6,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+types_E3090,EFS6|EFSB6,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+types_E606030,EFS6,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 types_P404020,HFSP5,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 types_R2020,HFSR5,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 types_R404020,HFSR5,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
@@ -45,6 +51,16 @@ fixed_CAF6_6060,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S3
 fixed_CAF8_84040,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 fixed_CAF8_84080,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 fixed_CAF8_88080,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+fixed_EFS6_E30120,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+fixed_EFS6_E3030,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+fixed_EFS6_E30300,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+fixed_EFS6_E3060,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+fixed_EFS6_E3090,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+fixed_EFS6_E606030,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+fixed_EFSB6_E30120,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+fixed_EFSB6_E3030,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+fixed_EFSB6_E3060,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+fixed_EFSB6_E3090,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 fixed_HFS30A5_30A20,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 fixed_HFS45A5_45A20,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 fixed_HFS5_404020,4000,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
