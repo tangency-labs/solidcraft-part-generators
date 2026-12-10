@@ -1441,7 +1441,7 @@ note = "Printed labels win over drawing. The cavity 20 and depth 12.5 follow the
 [[dimension]]
 id = 9002
 item = "8 series drawn remainder"
-value = "floor half width 5.73; d0 8.23; lip tip R0.3; floor groove 0.3 x 0.6; hollow R1; chambers8.csv"
+value = "floor half width 5.73; d0 8.23; lip tip R0.3; floor groove 0.3 x 0.6; hollow R1; symmetric chamber-design8.csv and series-common.csv (reading uncertainties in notes)"
 source = ["S37"]
 page = "2-631 to 2-637 vector sections"
 status = "measured"

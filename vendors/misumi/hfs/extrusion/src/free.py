@@ -316,37 +316,79 @@ def section(free: Free, bores=()):
 
 
 def inner8(fr, profile, path):
-    """Read the drawn chamber boundaries independently of the design tables.
+    """Construct symmetric tangent chambers independently of the design tables.
 
     Corner hollows share the printed 6 square, 2 mm skin and drawn R1.
     The separate bore circles use the printed diameter; the middle 80160
     bores belong to the measured central chamber.
     """
-    for row in read_csv(path):
+    values = {r["name"]: float(r["value"]) for r in read_csv(path.parent / "series-common.csv")
+              if not r["fills"]}
+    def value(text):
+        sign = -1 if text.startswith("-") else 1
+        name = text.lstrip("-")
+        if name in ("narrow_skin8", "wide_skin8", "central_skin8"):
+            return sign * (profile.w / 2 - values[name])
+        if name == "central_end8":
+            return sign * (profile.h / 2 - values["central_skin8"])
+        return sign * values[name]
+    groups = {}
+    for row in read_csv(path.parent / "chamber-design8.csv"):
         if row["profile"] != profile.key:
             continue
-        point = lambda col: tuple(float(x) for x in row[col].split(":"))
-        seg = (("L", point("start"), point("end")) if row["kind"] == "L" else
-               ("A", point("centre"), float(row["radius"]), float(row["angle"]), float(row["sweep"])))
-        fr.loops.setdefault(row["loop"], []).append(seg)
-    # Consecutive PDF cubic pieces on one printed bore circle describe one
-    # cylindrical wall. Join them before selecting thread faces.
-    for name, segments in list(fr.loops.items()):
-        if name == "outer":
-            continue
-        merged = []
-        for seg in segments:
-            if (merged and seg[0] == merged[-1][0] == "A"
-                    and math.dist(seg[1], merged[-1][1]) < 1e-6
-                    and abs(seg[2] - merged[-1][2]) < 1e-6
-                    and seg[4] * merged[-1][4] > 0
-                    and math.dist(_arc_pt(merged[-1], 1), _arc_pt(seg, 0)) < 0.04):
-                old = merged[-1]
-                gap = (seg[3] - old[3] - old[4] + math.pi) % TAU - math.pi
-                merged[-1] = ("A", old[1], old[2], old[3], old[4] + gap + seg[4])
-            else:
-                merged.append(seg)
-        fr.loops[name] = merged
+        circle = row["kind"] == "C"
+        e = Elem(row["kind"], value(row["a"]) if circle else float(row["a"]),
+                 value(row["b"]), value(row["c"]) if circle else 0., int(row["sgn"]),
+                 value(row["r"]) if row["r"] else 0., (),
+                 tuple(map(float, row["hint"].split(":"))), "")
+        if circle:
+            from dataclasses import replace
+            bx, by, diameter = min(profile.loop_bores, key=lambda b: math.dist((e.a,e.b),b[:2]))
+            if math.dist((e.a,e.b),(bx,by)) < .2:
+                e = replace(e, a=bx, b=by)
+        groups.setdefault(row["loop"], []).append(e)
+    for name, elements in groups.items():
+        fr.loops[name] = build_loop(elements, profile.slot, {})
+    # Repeated chambers use translated or rotated copies of one construction.
+    from . import profiles as pr
+    if profile.key == "840160":
+        base = pr.free_of(pr.P["84080"]).loops["c0"]
+        for i, y in enumerate((40., 0., -40.)):
+            fr.loops[f"c{i}"] = [pr._shift_seg(seg, 0., y) for seg in base]
+    if profile.key == "880160":
+        fr.loops["c2"] = [pr._rot_seg(seg, 2) for seg in fr.loops["c1"]]
+    if profile.key == "8808040":
+        def reflect(seg):
+            point = lambda p: (-p[1], -p[0])
+            if seg[0] == "L":
+                return ("L", point(seg[1]), point(seg[2]))
+            return ("A", point(seg[1]), seg[2], -math.pi/2-seg[3], -seg[4])
+        fr.loops["c1"] = pr._rev([reflect(seg) for seg in fr.loops["c0"]])
+    if profile.key in ("84040", "84080", "840160", "8808040"):
+        # Each bore and four relief lobes are joined by equal tangent rounds.
+        for i, (x, y, diameter) in enumerate(profile.loop_bores):
+            offset = values["lobe_offset8"]
+            radius, relief, lobe = diameter / 2, values["relief8"], values["lobe8"]
+            lobes = []
+            for sx, sy in ((1, 1), (-1, 1), (-1, -1), (1, -1)):
+                c = (x + sx * offset, y + sy * offset)
+                centres = _circ_circ((x, y), radius + relief, c, lobe + relief)
+                centres.sort(key=lambda q: _cross((sx, sy), (q[0]-x, q[1]-y)))
+                feet = []
+                for q in centres:
+                    b = (x + radius * (q[0]-x)/(radius+relief), y + radius * (q[1]-y)/(radius+relief))
+                    t = (c[0] + lobe * (q[0]-c[0])/(lobe+relief), c[1] + lobe * (q[1]-c[1])/(lobe+relief))
+                    feet.append((q, b, t))
+                lobes.append((c, feet))
+            segments = []
+            for j, (c, feet) in enumerate(lobes):
+                low, high = feet
+                previous = lobes[j-1][1][1]
+                segments += [_arc_seg((x, y), radius, previous[1], low[1], True),
+                             _arc_seg(low[0], relief, low[1], low[2], False),
+                             _arc_seg(c, lobe, low[2], high[2], True),
+                             _arc_seg(high[0], relief, high[2], high[1], False)]
+            fr.loops[f"lobed{i}"] = segments
     # Hollows at the four outer corners, five on the L section.
     w, h = profile.w / 2, profile.h / 2
     half = profile.hollow_side8 / 2

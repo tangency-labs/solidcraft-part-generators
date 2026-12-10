@@ -26,8 +26,9 @@ BORE_D = "bore_d"          # not a column of its own: it is the third number of 
 
 def fills(row: dict) -> list[tuple[str, frozenset | None]]:
     """The (field, profiles) pairs of one series-common row; profiles None = every profile the row applies to."""
+    # An empty fills cell names a construction value read directly by free.inner8.
     out = []
-    for item in row["fills"].split("|"):
+    for item in filter(None, row["fills"].split("|")):
         f, _, keys = item.partition("@")
         out.append((f, frozenset(keys.split("+")) if keys else None))
     return out

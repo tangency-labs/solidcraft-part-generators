@@ -93,3 +93,71 @@ class Standard8(unittest.TestCase):
         import tomllib
         version = tomllib.loads((GEN / 'generator.toml').read_text())['version']
         self.assertGreaterEqual(tuple(map(int, version.split('.'))), (0, 15, 0))
+
+class SymmetricSections(unittest.TestCase):
+    def test_named_radii_and_closed_chains(self):
+        from src import free
+        for size in PRINTED:
+            p = pr.P['8'+size]
+            allowed = {.3, .4, .5, 1., 2., 3., 3.4, 5.25, 6.}
+            for lp in pr.free_of(p).loops.values():
+                for i, s in enumerate(lp):
+                    if s[0] == 'A':
+                        self.assertIn(s[2], allowed)
+                    end = s[2] if s[0] == 'L' else free._arc_pt(s, 1)
+                    nxt = lp[(i+1) % len(lp)]
+                    start = nxt[1] if nxt[0] == 'L' else free._arc_pt(nxt, 0)
+                    self.assertLess(math.dist(end, start), 1e-10)
+
+    def test_emitted_loops_integrate_to_the_section(self):
+        from src import free
+        from src.recipe8 import emit_loop
+        from runtime.proof.section import _circle
+        # Reconstruct the curves from emitted three-point arcs, resolving references
+        # exactly as the sketch does. This also catches endpoint rounding and gaps.
+        for size in PRINTED:
+            p = pr.P['8'+size]; total = 0.
+            recipe = json.loads((GEN / 'parametric/hfs-other-shapes/hfs-other-shapes.recipe.json').read_text())['commands']
+            start = next(i for i,c in enumerate(recipe) if c['command']=='sketch.create' and c['params']['name']=='Profile'+p.key)
+            end = next(i for i in range(start+1,len(recipe)) if recipe[i]['command']=='sketch.finish')
+            expected = []; nl = na = 0
+            for lp in list(pr.free_of(p).loops.values()) + [[('A',(x,y),d/2,0.,math.tau)] for x,y,d in p.bores]:
+                commands,nl,na = emit_loop(lp,nl,na); expected.extend(commands)
+            self.assertEqual(recipe[start+1:end],expected)
+            for name, lp in pr.free_of(p).loops.items():
+                cmds, _, _ = emit_loop(lp); refs = {}; nl = na = 0; rebuilt = []
+                def point(v): return refs[v] if isinstance(v, str) else tuple(v)
+                for cmd in cmds:
+                    v = cmd['params']
+                    if cmd['command'] == 'sketch.circle.center':
+                        rebuilt.append(('A', tuple(v['center']), v['diameter']/2, 0., math.tau)); continue
+                    if cmd['command'] == 'sketch.line':
+                        a,b=map(point,v['points']); rebuilt.append(('L',a,b)); nl+=1; ref=f'l{nl}'
+                    else:
+                        a,m,b=map(point,(v['start'],v['through'],v['end']))
+                        c,r=_circle(a,m,b)
+                        angles=[math.atan2(q[1]-c[1],q[0]-c[0]) for q in (a,m,b)]
+                        sw=(angles[2]-angles[0])%math.tau
+                        if (angles[1]-angles[0])%math.tau>sw:sw-=math.tau
+                        rebuilt.append(('A',c,r,angles[0],sw)); na+=1; ref=f'a{na}'
+                    refs[ref+'.start']=a; refs[ref+'.end']=b
+                total += (1 if name=='outer' else -1)*free.props(rebuilt)[0]
+            total -= sum(math.pi*d*d/4 for x,y,d in p.bores)
+            self.assertAlmostEqual(total,pr.free_section(p)[0],delta=.001)
+
+    def test_each_tapped_lobed_bore_has_four_recognisable_walls(self):
+        from src.recipe8 import emit_loop
+        from runtime.proof.section import _circle
+        from runtime.check import cyl_groups
+        for size in ('4040','4080','40160','808040'):
+            p=pr.P['8'+size]
+            for b in pr.tap_bores(p):
+                self.assertEqual(pr.tap_arcs(p,b),pr.tap_arcs(pr.P['2525'],pr.P['2525'].bores[0]))
+                walls=[s for lp in pr.free_of(p).loops.values() for s in lp
+                       if s[0]=='A' and math.dist(s[1],b[:2])<1e-10 and abs(s[2]-b[2]/2)<1e-10]
+                faces=[]
+                for s in walls:
+                    from src.free import _arc_pt
+                    c,r=_circle(*[_arc_pt(s,t) for t in (0,.5,1)])
+                    faces.append({'cylinder':dict(radius=r,origin=[0,*c],axis=[1,0,0])})
+                self.assertEqual(len(cyl_groups(faces)[round(b[2]/2,3)]),4)

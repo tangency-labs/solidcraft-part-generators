@@ -207,25 +207,25 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 8009 | HFSP5: orientation of the drawn sections | the page draws 4020, 5025, 6020, 8020, 6040 and 8040 with A horizontal (the sections of 2040, 2550, 2060, 2080, 4060 and 4080 on their sides), and 2020, 2040, 2525, 2550, 2060, 2080, 4040, 4060, 4080 and 404020 upright | S35 | p.2690 drawings | labelled |
 | 8010 | What was not resolved on the HFSP5 page | K lengths (none printed); high-precision cut and chamfer alterations (not listed on this page); the depth of the counterbore and the faces the wrench hole passes; a printed mass, sectional area or moment of inertia (the page has none: it refers to the HFS5 tables); the page 2691 curved extrusions | S35 | p.2690 | none |
 | 9001 | 8 series envelope, bore layout and shared slot labels | 40/80; pitch 40; mouth 10; lip 5.5; core 15; corners R3; hollows 6 with skin 2 | S37 | 2-631, 2-633, 2-635, 2-636, 2-637 drawings | labelled |
-| 9002 | 8 series drawn remainder | floor half width 5.73; d0 8.23; lip tip R0.3; floor groove 0.3 x 0.6; hollow R1; chambers8.csv | S37 | 2-631 to 2-637 vector sections | measured |
+| 9002 | 8 series drawn remainder | floor half width 5.73; d0 8.23; lip tip R0.3; floor groove 0.3 x 0.6; hollow R1; symmetric chamber-design8.csv and series-common.csv (reading uncertainties in notes) | S37 | 2-631 to 2-637 vector sections | measured |
 | 9003 | 8 series end tapping | M12 depth 36: 1, 2, 4 and 3 holes; M8 depth 24: 4 holes | S2 | 2-757 8 series four-side slots and black anodize rows | labelled |
 | 9004 | 8 series printed area, mass and moments | 640/1.73/104000;1109/3.0/198000/719000;1691/4.57/1291000;2049/5.54/386000/4980000;3891/10.51/2950000/10010000;1550/4.19/942000 | S37 | 2-631, 2-633, 2-635, 2-636 and 2-637 product tables | published |
 | 9005 | 8 series offered finishes and lengths | 50 to 4000 step 0.5; K 4000; KHFS8 4040 and 4080 also 1000 | S37 | 2-631 to 2-637 type and product tables | labelled |
 
 Data tables (every row cites a source id and page):
 
-- `data/chambers8.csv`: 680 rows
-- `data/conflicts.csv`: 54 rows
+- `data/chamber-design8.csv`: 109 rows
+- `data/conflicts.csv`: 53 rows
 - `data/fixed.csv`: 35 rows
 - `data/materials.csv`: 5 rows
 - `data/milled.csv`: 16 rows
 - `data/params.csv`: 6 rows
 - `data/profiles.csv`: 32 rows
-- `data/series-common.csv`: 80 rows
+- `data/series-common.csv`: 107 rows
 - `data/shape.csv`: 638 rows
 - `data/types.csv`: 35 rows
 
-Sources hash: `sha256:949ab4214e0187bd3d82f0dd6ef75efcbc8987f0c9bfa47f6b0741145b59e316` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:4cc3e3fa1c737e0c9480b3caf28e5d9a93e5c290ab824744161ef8e1dc3b5575` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -803,7 +803,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hfs.extrusion",
   "version": "0.15.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:949ab4214e0187bd3d82f0dd6ef75efcbc8987f0c9bfa47f6b0741145b59e316"
+  "sources_hash": "sha256:4cc3e3fa1c737e0c9480b3caf28e5d9a93e5c290ab824744161ef8e1dc3b5575"
 }
 ```
 

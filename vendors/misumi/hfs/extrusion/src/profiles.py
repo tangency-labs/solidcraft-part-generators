@@ -666,7 +666,7 @@ def free_of(p: Profile):
         from . import free
         _FREE[p.skey] = free.build(DATA / "shape.csv", p.skey, p.slot, p.shape_web, p.corner_r)
         if p.series == 8:
-            free.inner8(_FREE[p.skey], p, DATA / "chambers8.csv")
+            free.inner8(_FREE[p.skey], p, DATA / "chamber-design8.csv")
     return _FREE[p.skey]
 
 def free_section(p: Profile):

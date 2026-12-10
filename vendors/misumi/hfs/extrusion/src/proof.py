@@ -712,7 +712,7 @@ def free_notes(code, props, drw):
              "The slot floor is flat: this 2014 6 series page prints no centre groove and the drawn floor is a straight line, so none is modelled (sources.toml row 7010); the 5 series Slot Bottom Details belong to other pages.",
              dens]
     elif sp.series == 8:
-        n = [f"8 series section {sp.w:g} x {sp.h:g}, built from printed envelope and shared slot dimensions (sources.toml row 9001); chambers8.csv holds measured chamber and bore-relief boundaries (row 9002). No back-solve. Shared values live once in series-common.csv.",
+        n = [f"8 series section {sp.w:g} x {sp.h:g}, built from printed envelope and shared slot dimensions (sources.toml row 9001); chamber-design8.csv names tangent chamber constructions; series-common.csv holds their measured values and uncertainties (row 9002). No back-solve. Shared values live once in series-common.csv.",
              "The lip-tip rounds, slot-floor groove, chamber walls, bore reliefs and inner rounds are measured, not printed dimensions. Comparing them with the drawing again is not independent evidence. Printed product-table area, mass and moments remain independent checks; declared gaps are reported as CONFLICT.",
              "End tapping follows p.757 (row 9003): the 80160 taps four outer bores only. SolidCraft insertion and the drawing overlay still require validation.", dens]
     elif sp.series == 6:
