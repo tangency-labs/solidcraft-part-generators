@@ -14,7 +14,7 @@ with patch.dict(sys.modules, {'pypdf': types.SimpleNamespace(PdfReader=None), 'p
 from src.recipe8 import emit_loop
 from runtime.table import read_csv
 
-SIZES = {'3030':1,'3060':2,'3090':3,'30120':4,'30300':10,'606030':3}
+SIZES = {'30300':10}
 
 class EFS6(unittest.TestCase):
     def test_codes_lengths_finishes_and_tapping(self):
@@ -33,8 +33,17 @@ class EFS6(unittest.TestCase):
             with self.assertRaises(ext.NotModelled):ext.parse(f'{typ}-3030-500')
         for size in ('6060','6090','60120','5050','50100','100100'):
             with self.assertRaises(ext.CodeError):ext.parse(f'EFS6-{size}-500')
-        for size in ('30300','606030'):
+        for size in ('30300',):
             with self.assertRaises(ext.CodeError):ext.parse(f'EFSB6-{size}-500')
+
+    def test_removed_us_codes(self):
+        for size in ('3030','3060','3090','30120','606030'):
+            self.assertNotIn('E'+size, pr.P)
+            self.assertNotIn('E'+size, proof.DRAWINGS)
+            for typ in ('EFS6','EFSB6'):
+                for prefix,length in (('',500),('K',4000)):
+                    with self.assertRaisesRegex(ext.CodeError, r'not sold on MISUMI US \(2019 US catalogue\)'):
+                        ext.parse(f'{prefix}{typ}-{size}-{length}')
 
     def test_committed_sketches_and_conflicts(self):
         recipe=json.loads((GEN/'parametric/hfs-other-shapes/hfs-other-shapes.recipe.json').read_text())['commands']
@@ -95,7 +104,7 @@ class EFS6(unittest.TestCase):
                 self.assertTrue(any(on_arc(a) for a in arcs),t['name'])
 
     def test_pooled_density_does_not_leave_hfs6_mass_failures(self):
-        self.assertEqual(pr.density('A6N01SS-T5').value,2.703)
+        self.assertEqual(pr.density('A6N01SS-T5').value,2.704)
         for key,p in pr.P.items():
             if p.series!=6 or key.startswith('E'):
                 continue
@@ -103,7 +112,17 @@ class EFS6(unittest.TestCase):
             if abs(mass-p.published_mass)>pr.MASS_HALF[key]:
                 self.assertTrue(pr.mass_conflict(key,'A6N01SS-T5'),key)
 
+    def test_us_sources_and_surviving_density_pool(self):
+        self.assertEqual(pr.P['E30300'].published_mass, 7.15)
+        self.assertEqual(pr.P['E30300'].page, 'S41 p.2728')
+        self.assertIn('2019_US_2728.pdf', proof.DRAWINGS['E30300']['url'])
+        d = pr.density('A6N01SS-T5')
+        self.assertFalse(any(k.startswith('E') for k in d.used))
+        self.assertAlmostEqual(d.lo, 2.702007205, places=8)
+        self.assertAlmostEqual(d.hi, 2.705040262, places=8)
+        self.assertIn(('E30300','mass'), pr.CONFLICTS)
+
     def test_version_lower_bound(self):
         import tomllib
         version=tomllib.loads((GEN/'generator.toml').read_text())['version']
-        self.assertGreaterEqual(tuple(map(int,version.split('.'))),(0,16,0))
+        self.assertGreaterEqual(tuple(map(int,version.split('.'))),(0,17,0))

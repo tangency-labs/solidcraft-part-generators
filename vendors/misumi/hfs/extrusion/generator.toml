@@ -1,6 +1,6 @@
 id = "misumi.hfs.extrusion"
 name = "MISUMI aluminium extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10"
-version = "0.16.0"
+version = "0.17.0"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "HFS5-2020-120-LTP-RTP-LCH"
@@ -156,11 +156,11 @@ negative_examples = ["HFS8-40120-500", "HFSP8-4040-500"]
 [[declares.matches]]
 id = "efs6"
 generator = "extrusion"
-pattern = '^K?(?:EFS6-(?P<profile>3030|3060|3090|30120|30300|606030)|EFSB6-(?P<black_profile>3030|3060|3090|30120))-(?P<length>\d+(?:\.\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$'
+pattern = '^K?(?:EFS6-(?P<profile>30300))-(?P<length>\d+(?:\.\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$'
 flags = "i"
 confidence = "exact"
 params = { length_mm = "{length}" }
-examples = ["EFS6-30300-500", "KEFSB6-3030-4000"]
+examples = ["EFS6-30300-500", "KEFS6-30300-4000"]
 negative_examples = ["EFS6-6060-500", "EFSB6-30300-500"]
 
 # EFS6 uses measured named tangent features; the source conflicts are explicit.

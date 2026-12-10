@@ -156,38 +156,8 @@ page = "p.637"
 status = "verified"
 note = "Printed dimensions with measured chamber boundaries; drawing/table conflicts declared; pending build and independent review"
 
-[rows."E3030"]
-source = "S34"
-page = "p.571 to p.578 EFS6 drawings"
-status = "verified"
-note = "Printed interface dimensions; the chambers, pockets and bores are built from named features measured from the drawing. Declared table gaps follow the drawing."
-
-[rows."E3060"]
-source = "S34"
-page = "p.571 to p.578 EFS6 drawings"
-status = "verified"
-note = "Printed interface dimensions; the chambers, pockets and bores are built from named features measured from the drawing. Declared table gaps follow the drawing."
-
-[rows."E3090"]
-source = "S34"
-page = "p.571 to p.578 EFS6 drawings"
-status = "verified"
-note = "Printed interface dimensions; the chambers, pockets and bores are built from named features measured from the drawing. Declared table gaps follow the drawing."
-
-[rows."E30120"]
-source = "S34"
-page = "p.571 to p.578 EFS6 drawings"
-status = "verified"
-note = "Printed interface dimensions; the chambers, pockets and bores are built from named features measured from the drawing. Declared table gaps follow the drawing."
-
 [rows."E30300"]
-source = "S34"
-page = "p.571 to p.578 EFS6 drawings"
-status = "verified"
-note = "Printed interface dimensions; the chambers, pockets and bores are built from named features measured from the drawing. Declared table gaps follow the drawing."
-
-[rows."E606030"]
-source = "S34"
-page = "p.571 to p.578 EFS6 drawings"
+source = "S41"
+page = "2019 (US) p.2728 EFS6-30300 vector section and product table"
 status = "verified"
 note = "Printed interface dimensions; the chambers, pockets and bores are built from named features measured from the drawing. Declared table gaps follow the drawing."

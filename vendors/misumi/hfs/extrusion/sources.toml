@@ -1090,7 +1090,7 @@ note = "labelled. The density is the pooled 2014 A6N01SS-T5 value (data/material
 [[dimension]]
 id = 7009
 item = "HFS6-3030: valid codes that are refused as not modelled"
-value = "NEFS6, NEFSB6, GFS6, light and flat-sided sections remain refused; EFS6 and EFSB6 are now modelled where printed, including 30300 (rows 9101-9103)"
+value = "NEFS6, NEFSB6, GFS6, light and flat-sided sections remain refused; only US-listed EFS6-30300 is modelled (rows 9101-9103)"
 source = ["S2"]
 source_text = "S2 p.757 tapping table (the 6 series sizes it lists); S34 p.571 type table; S36 p.576 (30300), p.579 (5050, 50100, 100100 type table)"
 page = "p.571, p.757"
@@ -1478,10 +1478,10 @@ note = "Standard HFS8 all six sizes; HFSB8 excludes 40160 and 808040; CAF8 only 
 [[dimension]]
 id = 9101
 item = "EFS6 availability, material, lengths and totals"
-value = "EFS6: 3030, 3060, 3090, 30120, 30300, 606030; EFSB6 first four only; A6N01SS-T5; configurable 50-4000 by 0.5; K 4000 only"
-source = ["S36"]
-source_text = "Supplied MISUMI FA catalogue 2014 pages only"
-page = "p.571, p.573, p.576, p.578 type and length tables"
+value = "EFS6-30300 only; A6N01SS-T5; configurable 50-4000 by 0.5; KEFS6 named in type table; fixed-length heading 4000 mm (product table lists KHFS6 only)"
+source = ["S41"]
+source_text = "MISUMI FA catalogue 2019 US p.2728; vector outline agrees with 2014 p.576 within line width"
+page = "2019 (US) p.2728 type table, product table and vector section"
 status = "labelled"
 note = "Printed labels take precedence; measured components are not catalogue dimensions. No approximate dimensions or back-solves."
 
@@ -1489,18 +1489,58 @@ note = "Printed labels take precedence; measured components are not catalogue di
 id = 9102
 item = "EFS6 measured reusable components"
 value = "Named chamber walls, roofs, bore reliefs and pocket circles are defined once in series-common.csv, with half-stroke uncertainty u; chamber-design6efs.csv places the supporting curves. Rounds use named radii; no traced endpoint coordinates and no back-solve. Numerical sweeps and drawing/table gaps are recorded by profile in src/proof.py CONFLICT_SWEEP."
-source = ["S36"]
-source_text = "Supplied MISUMI FA catalogue 2014 pages only"
-page = "p.571, p.573, p.576, p.578 vector sections"
+source = ["S41"]
+source_text = "MISUMI FA catalogue 2019 US p.2728; vector outline agrees with 2014 p.576 within line width"
+page = "2019 (US) p.2728 type table, product table and vector section"
 status = "measured"
 note = "Printed labels take precedence; measured components are not catalogue dimensions. No approximate dimensions or back-solves."
 
 [[dimension]]
 id = 9103
 item = "EFS6 tapping"
-value = "M8 depth 24; holes per end 1, 2, 3, 4, 10 and 3 in size order; price-free end tapping only"
+value = "M8 depth 24; ten bores per end on EFS6-30300; price-free end tapping only"
 source = ["S2"]
 source_text = "Supplied MISUMI FA catalogue 2014 pages only"
 page = "p.757 Four-Side Slots EFS6 rows"
 status = "labelled"
 note = "Printed labels take precedence; measured components are not catalogue dimensions. No approximate dimensions or back-solves."
+
+[[source]]
+id = "S38"
+catalogue = "MISUMI FA catalogue 2019 US, HFS6 series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2722.pdf"
+pages = "2722 and 2723, type and product tables and section drawings"
+
+[[source]]
+id = "S39"
+catalogue = "MISUMI FA catalogue 2019 US, HFS6 series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2724.pdf"
+pages = "2724 and 2725, type and product tables and section drawings"
+
+[[source]]
+id = "S40"
+catalogue = "MISUMI FA catalogue 2019 US, HFS6 series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2726.pdf"
+pages = "2726 and 2727, type and product tables and section drawings"
+
+[[source]]
+id = "S41"
+catalogue = "MISUMI FA catalogue 2019 US, HFS6 series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2728.pdf"
+pages = "2728 and 2729, type and product tables and section drawings"
+
+[[source]]
+id = "S42"
+catalogue = "MISUMI FA catalogue 2019 US, HFS6 series"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2730.pdf"
+pages = "2730 and 2731, type and product tables and section drawings"
+
+[[dimension]]
+id = 9104
+item = "US-first EFS6 scope and source conflicts"
+value = "Use the newest US catalogue first for sizes and printed figures; older or other-region pages supply drawings only where the US page lacks them. EFS6 and EFSB6 3030, 3060, 3090, 30120 and 606030 are not sold on MISUMI US (2019 US catalogue)."
+source = ["S38", "S39", "S40", "S41", "S42"]
+source_text = "2019 US HFS6 type and product tables"
+page = "2722-2731"
+status = "published"
+note = "30300: 2019 prints mass 7.15 kg/m against 2014 p.576 8.15; the check uses 7.15 because US-first governs printed figures. The drawn area about 2615 mm2 conflicts with printed 2962 (2970 in the older fixed table), and the larger moment about 21.24 million conflicts with printed 2.126 million mm4. These remain CONFLICT, never fitted. Both vector drawings scale from 30 and 300 to 0.774617 pt/mm; sampled separation 0.00142 mm against 0.732 mm line width. Geometry retained; proof uses the US vector drawing."

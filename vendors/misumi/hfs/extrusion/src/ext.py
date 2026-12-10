@@ -189,6 +189,8 @@ def parse(code: str) -> Extrusion:
     if not m:
         raise CodeError(f"{raw!r}: expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP")
     k, typ, token, length_s, alts_s = m.groups()
+    if typ in ("EFS6", "EFSB6") and token in ("3030", "3060", "3090", "30120", "606030"):
+        raise CodeError("not sold on MISUMI US (2019 US catalogue)")
     prof = profile_key(typ, token)
     series = int(typ[-1])
     if typ in OTHER_TYPES:

@@ -170,10 +170,10 @@ class Types(unittest.TestCase):
 
     def test_the_density_pool_keeps_2_704_and_the_two_conflicts_are_left_out(self):
         g = pr.density("A6N01SS-T5", "")
-        self.assertEqual(g.value, 2.703)
+        self.assertEqual(g.value, 2.704)
         self.assertIn("5050", g.used); self.assertIn("50100", g.used)
         self.assertIn("100100", g.left_out); self.assertIn("606030", g.left_out)
-        self.assertTrue(g.lo <= 2.703 <= g.hi)
+        self.assertTrue(g.lo <= 2.704 <= g.hi)
         m = next(r for r in read_csv(pr.DATA / "materials.csv") if r["material"] == "A6N01SS-T5")
         self.assertEqual(m["fitted_from"].split("|"), list(g.used))
         self.assertEqual(m["left_out"].split("|"), list(g.left_out))
