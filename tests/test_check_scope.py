@@ -14,6 +14,7 @@ AXIS = (1.0, 0.0, 0.0)
 class CheckScope(unittest.TestCase):
     def test_polar_conflict_is_for_free_sections_only(self):
         src = (ROOT / "vendors/misumi/hfs/extrusion/src/check.py").read_text()
+        self.assertIn('elif sp.free and (sp.key, "moments") in pr.CONFLICTS:', src)
         self.assertIn('elif sp.free and (pr.moment_conflict(sp.key, "smaller") or pr.moment_conflict(sp.key, "larger")):', src)
 
     def test_bore_is_the_innermost_cylinder(self):

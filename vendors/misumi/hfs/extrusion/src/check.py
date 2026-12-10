@@ -369,11 +369,14 @@ def check(e, sc, out):
         if sp.mill_axis:      # computed from the section clip, no published value: the tensor of SolidCraft against the exact moments
             R.num("polar moment Ix + Iy vs the exact clip of the section (SolidCraft inertia tensor)", sum(pub), polar, 0.01 * sum(pub), f"{src} drawing",
                   "I_xx / (rho L) from component.properties against expected_moments of the milled outline; no printed value exists on this page")
-        elif sp.free and (pr.moment_conflict(sp.key, "smaller") or pr.moment_conflict(sp.key, "larger")):
-            # the same declared conflict (one "moments" row, or a row per moment), seen through SolidCraft's own inertia tensor (mesh integral: it varies a little with the length)
-            whys = list(dict.fromkeys(w for w in (pr.moment_conflict(sp.key, "smaller"), pr.moment_conflict(sp.key, "larger")) if w))
+        elif sp.free and (sp.key, "moments") in pr.CONFLICTS:      # the same declared conflict, seen through SolidCraft's own inertia tensor (mesh integral: it varies a little with the length)
             R.conflict(pname, sum(pub), polar, sum(pr.MOMENT_UNIT[sp.skey]) / 2, tsrc,
-                       " / ".join(whys) + " (data/conflicts.csv; the same conflict through SolidCraft's inertia tensor, which varies by about 0.5 % with the length)")
+                       pr.CONFLICTS[(sp.key, "moments")] + " (data/conflicts.csv; the same conflict through SolidCraft's inertia tensor, which varies by about 0.5 % with the length)")
+        elif sp.free and (pr.moment_conflict(sp.key, "smaller") or pr.moment_conflict(sp.key, "larger")):
+            # the smaller and larger moments are declared one by one against the printed table (rows above), so the tensor is checked
+            # against the model's own Ix + Iy: the part SolidCraft built has the section the moment rows describe
+            R.num("polar moment Ix + Iy vs the section's own moments (SolidCraft inertia tensor)", sum(pr.expected_moments(sp)), polar, 0.01 * sum(pr.expected_moments(sp)), f"{src} drawing",
+                  "I_xx / (rho L) from component.properties against expected_moments of the section; the printed moments are declared conflicts (data/conflicts.csv)")
         else:
             R.num(pname, sum(pub), polar, 0.01 * sum(pub), tsrc,
                   "I_xx / (rho L) from component.properties; mesh integral, planar faces exact, bores within 0.1 %")
