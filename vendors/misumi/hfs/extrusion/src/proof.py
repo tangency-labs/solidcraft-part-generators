@@ -88,6 +88,7 @@ GROOVE_ROW = {"2020": 1906, "2040": 2007, "4040": 3007, "2060": 4005, "2080": 40
               "30A20": 6107, "45A20": 6107, "60A20": 6107, "404020": 6107, "R404020": 6107, "R2020": 6107, "3030": 7010, "3060": 7010, "3090": 7010, "30120": 7010, "6060": 7010, "6090": 7010, "60120": 7010, "5050": 7010, "50100": 7010, "100100": 7010, "606030": 7010}
 
 GROOVE_ROW.update({k: 9002 for k in ['84040', '84080', '88080', '840160', '880160', '8808040']})
+GROOVE_ROW.update({k: 7010 for k in ['E3030', 'E3060', 'E3090', 'E30120', 'E30300', 'E606030']})      # the EFS6 share the HFS6 slot (sources.toml row 7010)
 
 def milled_drawing(e):
     """The drawing of an HFSP5 code: its HFS5 section's own drawing, which is to scale (a drawing of the unmilled section: the two milled faces are listed as
@@ -514,7 +515,7 @@ def independent(code, props, build):
             {"item": "Second moment, larger, mm4", "published": pub[1], "ours": got[1], "tol_pct": 1.0, "how": "exact integral about the centroid; 3 printed figures"}]
     if sp.series == 8 and (sp.key, "area") in CONFLICTS:
         rows[0]["tol_pct"] = 0.5 / sp.published_area * 100
-        rows[0]["how"] = "exact integral over the built end face; declared gap against printed whole-mm2 rounding"
+        rows[0]["how"] = "exact integral over the built end face; the table prints whole mm2, and the gap is a declared conflict"
     rows[0]["rounding"] = 0.5                                   # the table prints whole mm2
     if sp.key in MOMENT_UNIT:                                   # half a unit of the last printed digit, where the profile records it
         for r, unit in zip(rows[1:3], MOMENT_UNIT[sp.key]):
@@ -528,8 +529,12 @@ def independent(code, props, build):
     if pol:
         prow = {"item": "Ix + Iy from SolidCraft's own inertia tensor, mm4", "published": sum(pub), "ours": pol, "tol_pct": 1.0,
                 "how": "component.properties of the inserted part (a mesh integral)"}
-        if sp.free and moment_conflict(sp.key, "smaller"):      # the same declared conflict seen through SolidCraft's tensor (as the spec check's row)
-            prow.update(conflict=moment_conflict(sp.key, "smaller"), tol_pct=sum(MOMENT_UNIT[sp.key]) / 2 / sum(pub) * 100)
+        if sp.free and (sp.key, "moments") in CONFLICTS:      # the same declared conflict seen through SolidCraft's tensor (as the spec check's row)
+            prow.update(conflict=CONFLICTS[(sp.key, "moments")], tol_pct=sum(MOMENT_UNIT[sp.key]) / 2 / sum(pub) * 100)
+        elif sp.free and (moment_conflict(sp.key, "smaller") or moment_conflict(sp.key, "larger")):
+            # the two moments are declared one by one above, so the tensor is held to the section's own Ix + Iy (as the spec check's row)
+            prow.update(item="Ix + Iy from SolidCraft's own inertia tensor against the section's own moments, mm4", published=rows[1]["ours"] + rows[2]["ours"],
+                        how="component.properties of the inserted part (a mesh integral) against the exact moments of the built section; the printed moments are declared above")
         rows.append(prow)
     return rows
 
@@ -1086,8 +1091,8 @@ def milled_notes(code, props, drw):
     return n
 
 # EFS6 drawing entries: the type-specific sections, not the HFS outlines.
-DRAWINGS["E3030"] = {"url": "https://in.misumi-ec.com/pdf/fa/2014/p2_571.pdf", "page": 0, "clip": [185, 269, 222, 306], "stroke_pt": 0.567, "pad": 0.3, "zoom": [-9, 0, 9, 15]}
-DRAWINGS["E3060"] = {"url": "https://in.misumi-ec.com/pdf/fa/2014/p2_573.pdf", "page": 0, "clip": [177, 268, 205, 323], "stroke_pt": 0.567, "pad": 0.3, "zoom": [-9, 0, 9, 15]}
+DRAWINGS["E3030"] = {"url": "https://in.misumi-ec.com/pdf/fa/2014/p2_571.pdf", "page": 0, "clip": [185, 269, 222, 306], "fill": True, "stroke_pt": 0.567, "pad": 0.3, "zoom": [-9, 0, 9, 15]}
+DRAWINGS["E3060"] = {"url": "https://in.misumi-ec.com/pdf/fa/2014/p2_573.pdf", "page": 0, "clip": [177, 268, 205, 323], "fill": True, "stroke_pt": 0.567, "pad": 0.3, "zoom": [-9, 0, 9, 15]}
 DRAWINGS["E3090"] = {"url": "https://in.misumi-ec.com/pdf/fa/2014/p2_575.pdf", "page": 0, "clip": [578, 280, 602, 350], "stroke_pt": 0.567, "pad": 0.3, "zoom": [-9, 0, 9, 15]}
 DRAWINGS["E30120"] = {"url": "https://in.misumi-ec.com/pdf/fa/2014/p2_575.pdf", "page": 0, "clip": [578, 451, 602, 543], "stroke_pt": 0.567, "pad": 0.3, "zoom": [-9, 0, 9, 15]}
 DRAWINGS["E30300"] = {"url": "https://in.misumi-ec.com/pdf/fa/2014/p2_575.pdf", "page": 0, "clip": [723, 281, 747, 515], "stroke_pt": 0.567, "pad": 0.3, "zoom": [-9, 0, 9, 15]}
