@@ -275,11 +275,12 @@ class Recipe(unittest.TestCase):
                     return tuple(x)
                 for c in cmds[i + 1:j]:
                     if c["command"] == "sketch.line":
-                        pts = c["params"]["points"]; q = val(pts[0])
+                        pts = c["params"]["points"]; q = val(pts[0]); pending = {}      # SolidCraft knows a command's own segments only once it is done
                         if start is None: start = q
                         for x in pts[1:]:
-                            nl += 1; e = val(x); ids[f"l{nl}"] = {"start": q, "end": e}; area += (q[0] * e[1] - e[0] * q[1]) / 2; q = e
+                            nl += 1; e = val(x); pending[f"l{nl}"] = {"start": q, "end": e}; area += (q[0] * e[1] - e[0] * q[1]) / 2; q = e
                             if math.dist(q, start) < 1e-6: start = None; loops += 1
+                        ids.update(pending)
                     elif c["command"] == "sketch.arc.three_point":
                         na += 1; s, e, m = val(c["params"]["start"]), val(c["params"]["end"]), tuple(c["params"]["through"])
                         if start is None: start = s
