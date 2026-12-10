@@ -44,7 +44,7 @@ def _s36z(page, clip, zoom, stroke=0.567):
     (p.579 draws its outlines 0.51 pt wide, `tools/proof strokes`)."""
     d = _s36(page, clip, 0.0, stroke); d["zoom"] = zoom
     return d
-# p.579 (5050, 50100 and 100100 side by side; 0.857 to 0.8625 pt/mm from the drawn outline against the printed 50 / 100) and the right-hand page p.578 (606030: 0.8333 pt/mm)
+# p.579 (5050, 50100 and 100100 side by side; 0.856 to 0.8613 pt/mm from the drawn outline (paths the page clips away are not read) against the printed 50 / 100) and the right-hand page p.578 (606030: 0.8333 pt/mm)
 DRAWINGS["5050"] = _s36z(579, [72.6, 265.8, 117.5, 310.6], [0.5, 15.0, 19.5, 25.5], 0.51)
 DRAWINGS["50100"] = _s36z(579, [264.2, 265.9, 309.4, 354.0], [0.5, 40.0, 19.5, 50.5], 0.51)
 DRAWINGS["100100"] = _s36z(579, [359.3, 265.8, 447.4, 354.0], [5.5, 40.0, 24.5, 50.5], 0.51)

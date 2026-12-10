@@ -373,7 +373,7 @@ class ProofHook(unittest.TestCase):
             d = proof.DRAWINGS[k]
             with self.subTest(size=k):
                 self.assertRegex(d["url"], r"/2014/p2_57[79]\.pdf$")
-                self.assertEqual(d["stroke_pt"], 0.567)
+                self.assertEqual(d["stroke_pt"], 0.51 if k in ("5050", "50100", "100100") else 0.567)
                 self.assertEqual(proof.PRINTED_SIZE[k], (pr.P[k].w, pr.P[k].h))
                 self.assertEqual(proof.GROOVE_ROW[k], 7010)
                 self.assertEqual(len(d["zoom"]), 4)

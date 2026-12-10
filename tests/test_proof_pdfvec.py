@@ -42,6 +42,16 @@ class Paths(unittest.TestCase):
         pdfvec.PdfReader.assert_called_with("drawing.pdf")
         return result
 
+    def test_a_path_wholly_outside_the_active_clip_is_not_read(self):
+        """5050 and 100100 of MISUMI p.2-579: the page keeps a copy of the outline under a clipping path, so it is never drawn; read as an outline it
+        skewed the drawing's centre and scale (max 4.57 and 8.9 mm to ours). A path with any part inside the clip is kept; Q restores the clip."""
+        result = self.paths(ops(("q",), ("re", 10, 20, 50, 50), ("W",), ("n",),
+                                ("m", 20, 30), ("l", 30, 40), ("S",),           # inside: drawn
+                                ("m", 20, 30), ("l", 90, 40), ("S",),           # crosses the edge: partly drawn, kept
+                                ("m", 80, 80), ("l", 90, 90), ("S",),           # outside: hidden
+                                ("Q",), ("m", 80, 80), ("l", 90, 90), ("S",)))  # no clip any more: drawn
+        self.assertEqual([p["items"][0][1][0] for p in result], [10, 10, 70])
+
     def test_coordinates_colours_width_and_state(self):
         result = self.paths(ops(("Q",), ("q",), ("cm", 2, 0, 0, 2, 10, 20),
                                 ("w", 3), ("RG", 1, 0.5, 0), ("g", 0.25),
