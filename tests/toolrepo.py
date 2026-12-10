@@ -43,3 +43,83 @@ def write(root, rel, text):
     p.parent.mkdir(parents=True, exist_ok=True)
     p.write_text(text)
     return p
+
+
+class ReaderToolRepo:
+    """Small generator and recorded CLI replies shared by check/parity script tests."""
+    gen = 'vendors/t/s/g'
+
+    def setUp(self):
+        import tempfile
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        copy_tools(self.root, ['check', 'parity'], runtime=True)
+        write(self.root, self.gen + '/generator.toml', '''id = "t.s.g"
+[entry]
+parse = "check:parse"
+check = "check:check"
+''')
+        write(self.root, self.gen + '/codes.txt', '!BAD\nA\nB optional\n')
+        write(self.root, self.gen + '/src/check.py', '''from runtime.check import Rows, run_measure
+
+def parse(code, **opts):
+    if code == 'BAD':
+        raise ValueError('unsupported code')
+    return {'code': code}
+
+def check(part, host, out):
+    measured = run_measure(host, [{'command': 'inspect.measure', 'params': {'body': part['code']}}], out, part['code'])[0]
+    rows = Rows()
+    rows.num('length', 12, measured['length'], 0.01, 'catalogue')
+    return rows
+''')
+        write(self.root, self.gen + '/parametric/one/generator.toml',
+              'format = "solidcraft-generator/2"\nmodel = "one.sc"\n')
+        write(self.root, self.gen + '/parametric/one/one.recipe.json', '{"commands": []}')
+        write(self.root, 'runtime/parity_codes/t_s_g.py', '''def codes(gen, n):
+    return [('A', 'valid'), ('B', 'candidate:boundary'), ('BAD', 'invalid:syntax')]
+
+def expected(part):
+    return {'configuration': 'row', 'parameters': {'length': 12}, 'properties': {}}
+''')
+        self.replies = {
+            'A': {'configuration': 'row', 'parameters': {'length': 12}, 'properties': {}},
+            'B': {'configuration': 'row', 'parameters': {'length': 12}, 'properties': {}},
+            'BAD': {'ok': False, 'message': 'unsupported code'},
+        }
+        self.length = 12
+        self.cli = write(self.root, 'bin/solidcraft-cli', '''#!REPLACE_PYTHON
+import json, os, sys
+from pathlib import Path
+args = sys.argv[1:]
+if args == ['--version']:
+    print('SolidCraft 0.57.0')
+    sys.exit(0)
+commands = json.loads(Path(args[1]).read_text())['commands']
+record = json.loads(Path(os.environ['REPLIES']).read_text())
+results = []
+for cmd in commands:
+    name, params = cmd['command'], cmd.get('params', {})
+    if name == 'generator.parse':
+        results.append(record['parse'][params['code']])
+    elif name == 'generator.insert':
+        results.append({'ok': True})
+    elif name == 'inspect.measure':
+        results.append({'bodies': [{'name': 'Inserted'}]} if params.get('summary') else {'length': record['length']})
+    else:
+        raise AssertionError(name)
+if '--save' in args:
+    Path(args[args.index('--save') + 1]).write_text('fake model')
+Path(args[args.index('--json-out') + 1]).write_text(json.dumps(results))
+'''.replace('REPLACE_PYTHON', sys.executable))
+        self.cli.chmod(0o755)
+
+    def run_reader_tool(self, tool, *args, **extra):
+        import json
+        write(self.root, 'replies.json', json.dumps({'parse': self.replies, 'length': self.length}))
+        settings = dict(PATH=str(self.cli.parent) + os.pathsep + os.environ.get('PATH', ''),
+                        SC_CLI='solidcraft-cli', SC_VER='0.57.0', SC_RELEASES='',
+                        REPLIES=str(self.root / 'replies.json'))
+        settings.update(extra)
+        return run_tool(self.root, tool, *args, **settings)
