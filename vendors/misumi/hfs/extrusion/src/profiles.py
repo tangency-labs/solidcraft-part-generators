@@ -147,6 +147,10 @@ class Profile:
     size_a: float = 0.0           # a milled section: the printed A and T (S35 p.2690)
     size_t: float = 0.0
 
+    hollow_side8: float = 0.0
+    hollow_skin8: float = 0.0
+    hollow_r8: float = 0.0
+
     @property
     def skey(self) -> str:
         """The key of the section's own data (the HFS5 section a milled one is cut from, else the profile itself)."""
@@ -177,7 +181,7 @@ def _bores(txt):
 
 # how the part text names a source's catalogue edition ("" = the 2014 pages of the first source; the 6 series page names its year); and the source whose
 # product table (mass, area, moments) a profile's published figures come from (S22 for the 2014 pages' tables; the 2019 page holds its own)
-EDITION = {"S31": "2019 (US) ", "S33": "2019 (US) ", "S34": "2014 ", "S36": "2014 ", "S35": "2019 (US) "}
+EDITION = {"S37": "2014 ","S31": "2019 (US) ", "S33": "2019 (US) ", "S34": "2014 ", "S36": "2014 ", "S35": "2019 (US) "}
 TABLE_SRC = {"S1": "S22"}
 # where the slot-floor groove (depth and included angle) is printed, by the profile's own source: the 2014 pages print no angle, the 2019 US
 # page 2686 does for all series (Slot Bottom Details, "Common to All Series"); (source id + page, how the part text names it, "" when it is the profile's own page)
@@ -187,7 +191,7 @@ BACKSOLVED = {"2020": ("slot floor half width (d0 follows: the flank closes at 4
               "45A20": ("distance of the left wall's inner face from the bore axis", 0.165, 8.113, "6102"),
               "30A20": ("distance of the cap's inner face from the bore axis", 0.165, 8.187, "6102"),
               "5050": ("half width of the bores' notches (one value for all twelve; the drawn notch sides lie 0.981 to 0.993 from the notch axis, mean 0.987)", 0.30, 0.987, "7017")}
-GROOVE_SRC = {"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", ""), "S33": ("S33 p.2689", ""), "S34": ("S34 p.571", ""), "S36": ("S36 p.573", "")}   # S34 (6 series, 2014): no groove is drawn, so this is never printed
+GROOVE_SRC = {"S37": ("S37 p.631", ""),"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", ""), "S33": ("S33 p.2689", ""), "S34": ("S34 p.571", ""), "S36": ("S36 p.573", "")}   # S34 (6 series, 2014): no groove is drawn, so this is never printed
 P = {}
 # one merged row per profile: data/profiles.csv (the profile's own values) plus data/series-common.csv (RULING E: every shared value is
 # defined there once; a profile row that carries its own value for a shared column is refused)
@@ -231,7 +235,8 @@ for _r in ROWS:
                            bool(_r.get("void_hw_printed")), EDITION.get(_r["cite"].split(" ", 1)[0], ""), _hollow, _pocket, _lobes,
                            num(_r["shape_web"]) if _r.get("shape_web") else 0.0,
                            bool(_r.get("shape")), tuple(int(v) for v in _r["tapped"].split("|")) if _r.get("tapped") else (), _bores(_r["loop_bores"]) if _r.get("loop_bores") else (),
-                           num(_r["mill_d"]) if _r.get("mill_d") else 0.0)
+                           num(_r["mill_d"]) if _r.get("mill_d") else 0.0,
+                           hollow_side8=num(_r["hollow_side8"]) or 0.0, hollow_skin8=num(_r["hollow_skin8"]) or 0.0, hollow_r8=num(_r["hollow_r8"]) or 0.0)
 
 # ---- the milled sections of the HFSP5 (S35 p.2690): each is an HFS5 section with the two faces at the ends of T milled by mill_d --------------------
 MILLED_CSV = read_csv(DATA / "milled.csv")
@@ -258,7 +263,7 @@ for _m in MILLED_CSV:
 
 # ---- the shared dimensions (RULING E) -------------------------------------------------------------------------------------------
 # where each shared field of data/series-common.csv lives on a loaded Profile
-_ACCESS = {
+_ACCESS = {"hollow_side8": lambda p: p.hollow_side8, "hollow_skin8": lambda p: p.hollow_skin8, "hollow_r8": lambda p: p.hollow_r8,
     "corner_r": lambda p: p.corner_r, "mouth": lambda p: p.slot.mouth, "lip": lambda p: p.slot.lip, "cavity": lambda p: p.slot.cavity,
     "depth": lambda p: p.slot.depth, "d0": lambda p: p.slot.d0, "floor_half": lambda p: p.slot.floor_half, "tip_r": lambda p: p.slot.tip_r,
     "groove_d": lambda p: p.slot.groove_d, "groove_w": lambda p: p.slot.groove_w, "groove_angle": lambda p: p.groove_angle,
@@ -660,6 +665,8 @@ def free_of(p: Profile):
     if p.skey not in _FREE:
         from . import free
         _FREE[p.skey] = free.build(DATA / "shape.csv", p.skey, p.slot, p.shape_web, p.corner_r)
+        if p.series == 8:
+            free.inner8(_FREE[p.skey], p, DATA / "chambers8.csv")
     return _FREE[p.skey]
 
 def free_section(p: Profile):
@@ -931,7 +938,7 @@ def moment_conflict(key: str, which: str):
 
 # the unit of the last printed digit of each profile's two moments, smaller then larger (x 10^4 mm4 as printed: 2020: 0.742 and 0.742;
 # 2040: 1.358 and 5.13; 4040: 8.89 and 8.89; 2060: 1.97 and 15.98; 2080: 2.56 and 36.0; 4060: 12.63 and 27.0; 4080: 18.29 and 63.3)
-MOMENT_UNIT = {"2020": (10.0, 10.0), "2040": (10.0, 100.0), "4040": (100.0, 100.0), "2060": (100.0, 100.0), "2080": (100.0, 1000.0),
+MOMENT_UNIT = {"84040": (1000., 1000.), "84080": (1000., 1000.), "88080": (1000., 1000.), "840160": (1000., 10000.), "880160": (10000., 10000.), "8808040": (1000., 1000.),"2020": (10.0, 10.0), "2040": (10.0, 100.0), "4040": (100.0, 100.0), "2060": (100.0, 100.0), "2080": (100.0, 1000.0),
                "4060": (100.0, 1000.0), "4080": (100.0, 1000.0), "2525": (100.0, 100.0), "2550": (100.0, 100.0),
                # S33 p.2689 (x 10^4 mm4, two decimals: 100 mm4): 30A 0.80 / 0.98, 45A 0.82 / 0.92, 60A 0.86 / 0.92, 404020 6.61, R404020 5.95, R2020 0.57
                "30A20": (100.0, 100.0), "45A20": (100.0, 100.0), "60A20": (100.0, 100.0), "404020": (100.0, 100.0), "R404020": (100.0, 100.0),

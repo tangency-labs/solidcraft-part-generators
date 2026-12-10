@@ -75,11 +75,19 @@ DRAWINGS["P2020"] = _s35([84, 265, 127, 304.5], 0.565, (20.0, 19.2), [-7.5, 3.0,
 DRAWINGS["P2525"] = _s35([84, 265, 127, 304.5], 0.565, (25.0, 24.2), [-9.0, 4.5, 9.0, 12.5])
 DRAWINGS["P2040"] = _s35([377, 264, 416, 339.5], 0.565, (20.0, 39.2), [-7.5, 12.5, 7.5, 19.8])
 DRAWINGS["P404020"] = _s35([455, 264, 532, 340], 0.566, (40.0, 39.2), [-17.5, -20.0, -2.5, -12.6])
+DRAWINGS['84040'] = {'url': 'https://in.misumi-ec.com/pdf/fa/2014/p2_631.pdf', 'page': 0, 'clip': [444.6, 256.7, 477.9, 290.1], 'stroke_pt': 0.567, 'size_mm': (40, 40), 'pad': 0.3, 'zoom': [-10, 0, 10, 20], 'source_html': 'MISUMI FA catalogue 2014 p.2-631 (https://in.misumi-ec.com/pdf/fa/2014/p2_631.pdf)'}
+DRAWINGS['84080'] = {'url': 'https://in.misumi-ec.com/pdf/fa/2014/p2_633.pdf', 'page': 0, 'clip': [443, 245, 480, 315], 'stroke_pt': 0.567, 'size_mm': (40, 80), 'pad': 0.3, 'zoom': [-10, 0, 10, 20], 'source_html': 'MISUMI FA catalogue 2014 p.2-633 (https://in.misumi-ec.com/pdf/fa/2014/p2_633.pdf)'}
+DRAWINGS['88080'] = {'url': 'https://in.misumi-ec.com/pdf/fa/2014/p2_635.pdf', 'page': 0, 'clip': [318.8, 261.4, 365, 307.4], 'stroke_pt': 0.567, 'size_mm': (80, 80), 'pad': 0.3, 'zoom': [-10, 0, 10, 20], 'source_html': 'MISUMI FA catalogue 2014 p.2-635 (https://in.misumi-ec.com/pdf/fa/2014/p2_635.pdf)'}
+DRAWINGS['840160'] = {'url': 'https://in.misumi-ec.com/pdf/fa/2014/p2_635.pdf', 'page': 0, 'clip': [982, 226, 1007, 319], 'stroke_pt': 0.567, 'size_mm': (40, 160), 'pad': 0.3, 'zoom': [-10, 0, 10, 20], 'source_html': 'MISUMI FA catalogue 2014 p.2-636 (https://in.misumi-ec.com/pdf/fa/2014/p2_635.pdf)'}
+DRAWINGS['880160'] = {'url': 'https://in.misumi-ec.com/pdf/fa/2014/p2_635.pdf', 'page': 0, 'clip': [835, 350, 882, 444], 'stroke_pt': 0.567, 'size_mm': (80, 160), 'pad': 0.3, 'zoom': [-10, 0, 10, 20], 'source_html': 'MISUMI FA catalogue 2014 p.2-636 (https://in.misumi-ec.com/pdf/fa/2014/p2_635.pdf)'}
+DRAWINGS['8808040'] = {'url': 'https://in.misumi-ec.com/pdf/fa/2014/p2_637.pdf', 'page': 0, 'clip': [223, 358, 297, 431], 'stroke_pt': 0.567, 'size_mm': (80, 80), 'pad': 0.3, 'zoom': [-10, 0, 10, 20], 'source_html': 'MISUMI FA catalogue 2014 p.2-637 (https://in.misumi-ec.com/pdf/fa/2014/p2_637.pdf)'}
 from .profiles import P, density, density_text, mass_conflict, CONFLICTS, GROOVE_SRC, BACKSOLVED, MOMENT_UNIT, moment_conflict   # per stated material (data/materials.csv); declared source conflicts (data/conflicts.csv)
 
 # the sources.toml row of each profile's slot-floor groove
 GROOVE_ROW = {"2020": 1906, "2040": 2007, "4040": 3007, "2060": 4005, "2080": 4005, "4060": 5002, "4080": 5002, "2525": 5002, "2550": 5002,
               "30A20": 6107, "45A20": 6107, "60A20": 6107, "404020": 6107, "R404020": 6107, "R2020": 6107, "3030": 7010, "3060": 7010, "3090": 7010, "30120": 7010, "6060": 7010, "6090": 7010, "60120": 7010, "5050": 7010, "50100": 7010, "100100": 7010, "606030": 7010}
+
+GROOVE_ROW.update({k: 9002 for k in ['84040', '84080', '88080', '840160', '880160', '8808040']})
 
 def milled_drawing(e):
     """The drawing of an HFSP5 code: its HFS5 section's own drawing, which is to scale (a drawing of the unmilled section: the two milled faces are listed as
@@ -504,6 +512,9 @@ def independent(code, props, build):
              **({"conflict": CONFLICTS[(sp.key, "area")]} if (sp.key, "area") in CONFLICTS else {})},
             {"item": "Second moment, smaller, mm4", "published": pub[0], "ours": got[0], "tol_pct": 1.0, "how": "exact integral about the centroid; 3 printed figures"},
             {"item": "Second moment, larger, mm4", "published": pub[1], "ours": got[1], "tol_pct": 1.0, "how": "exact integral about the centroid; 3 printed figures"}]
+    if sp.series == 8 and (sp.key, "area") in CONFLICTS:
+        rows[0]["tol_pct"] = 0.5 / sp.published_area * 100
+        rows[0]["how"] = "exact integral over the built end face; declared gap against printed whole-mm2 rounding"
     rows[0]["rounding"] = 0.5                                   # the table prints whole mm2
     if sp.key in MOMENT_UNIT:                                   # half a unit of the last printed digit, where the profile records it
         for r, unit in zip(rows[1:3], MOMENT_UNIT[sp.key]):
@@ -700,6 +711,10 @@ def free_notes(code, props, drw):
              "Printed beats drawn: the drawing puts the corner holes at +-11.625 (23.25 apart); the printed 23.2 is used (+-11.6, 0.025 off each centre, inside u = 0.2385 mm; sources.toml row 7007).",
              "The slot floor is flat: this 2014 6 series page prints no centre groove and the drawn floor is a straight line, so none is modelled (sources.toml row 7010); the 5 series Slot Bottom Details belong to other pages.",
              dens]
+    elif sp.series == 8:
+        n = [f"8 series section {sp.w:g} x {sp.h:g}, built from printed envelope and shared slot dimensions (sources.toml row 9001); chambers8.csv holds measured chamber and bore-relief boundaries (row 9002). No back-solve. Shared values live once in series-common.csv.",
+             "The lip-tip rounds, slot-floor groove, chamber walls, bore reliefs and inner rounds are measured, not printed dimensions. Comparing them with the drawing again is not independent evidence. Printed product-table area, mass and moments remain independent checks; declared gaps are reported as CONFLICT.",
+             "End tapping follows p.757 (row 9003): the 80160 taps four outer bores only. SolidCraft insertion and the drawing overlay still require validation.", dens]
     elif sp.series == 6:
         nsl = sum(1 for ed in pr.free_of(sp).frames)
         ncorner = len([b for b in sp.bores if b[2] < 5])

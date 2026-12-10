@@ -459,3 +459,23 @@ tools/provenance vendors/misumi/hfs/extrusion   # rewrite PROVENANCE.md (never e
 ```
 
 SolidCraft 0.55.0 or newer. `PROVENANCE.md` (generated) lists where every number comes from and how it was checked.
+
+## The 8 series standard sections (2014 p.2-631 to p.2-637)
+
+HFS8 now models 4040, 4080, 8080, 40160, 80160 and the L-shaped 808040, with slot width 10 mm. Configurable lengths are 50–4000 mm in 0.5 mm steps. Fixed K lengths are 4000 mm; KHFS8-4040 and KHFS8-4080 also allow 1000 mm. HFSB8 is sold for 4040, 4080, 8080 and 80160; CAF8 for 4040, 4080 and 8080; HFSY8 for 4040 only. The 40120 table lists EFS/NEFS, so no HFS8-40120 is accepted. Internal profile keys prefix the printed size with 8 to distinguish 5 series 4040 and 4080.
+
+The envelope, mouth, lip, core, pitch, bore diameters, outer rounds and corner-hollow sizes follow printed labels. Slot-floor half width, lip-tip rounds, groove, chamber walls, bore reliefs and inner rounds are measured from the PDF paths. Each shared value belongs in series-common.csv. No dimension is back-solved. Area and moment gaps against the printed tables are declared in conflicts.csv and detailed in LANE-NOTES.md; this addition awaits insertion checks and independent drawing review.
+
+| Refused section or alteration | Reason |
+|---|---|
+| NEFS8, NFS8, EFS8 and black variants | Different chamber and bore details |
+| NFSL8, HFSL8, HFSLB8 | Light sections |
+| GFS8 and high rigidity variants | Different walls and material |
+| HFSF8, HFST8, HFSH8, HFSC8 and corresponding EFS/GFS/black variants | Flat faces or heavy section |
+| HFSP8, HFSHP8, GFSP8 | Milled faces |
+| HFS30A8, HFS45A8, HFS60A8, HFS45TR8, HFSR8 | Angled or arched outlines |
+| HFSMG8, HFSFMG8, HFSMGQ8 | Bent sections |
+| HFS8-6T, HFS8-6H, HFS8-5Y | Mixed slot widths; outside the straight standard grammar |
+| Wrench holes and heli-coil tapping | Not modelled |
+
+End tapping follows p.2-757: M12 depth 36 on 4040 (one), 4080 (two), 40160 (four), 808040 (three); M8 depth 24 on 8080 and 80160 (four per end, the outer four only on 80160). A6N01SS-T5 density is pooled with the existing 2014 material group; new rows with area conflicts are excluded, never used to choose a density that makes a model pass. No new proof or build result is claimed.

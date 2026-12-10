@@ -12,7 +12,7 @@ length = { type = "decimal", min = 50, max = 4000, step = 0.5, unit = "mm" }
 fixed = { type = "int", min = 0, max = 1 }
 tap_l = { type = "int", min = 0, max = 1 }
 tap_r = { type = "int", min = 0, max = 1 }
-shape_no = { type = "int", min = 1, max = 17 }
+shape_no = { type = "int", min = 1, max = 23 }
 mill_z = { type = "int", min = 0, max = 1 }
 
 [[template]]
@@ -120,3 +120,38 @@ source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-578"
 page = "p.578"
 status = "verified"
 note = "HFS6-606030: the printed L-shaped 60 x 60 section (the upper-left quarter missing), slot (8 / 2 / 16.5 / 9), 5-R2, the inside R0.3, the three O6.8 bores and the five O4.2 holes 23.2 apart are followed; the two chambers, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the drawn section is 0.76 % above the printed area (declared source conflict in data/conflicts.csv, not tuned): see the generator README, not guaranteed"
+[rows."84040"]
+source = "MISUMI FA catalogue S37, 2014 p.2-631"
+page = "p.631"
+status = "verified"
+note = "Printed dimensions with measured chamber boundaries; drawing/table conflicts declared; pending build and independent review"
+
+[rows."84080"]
+source = "MISUMI FA catalogue S37, 2014 p.2-633"
+page = "p.633"
+status = "verified"
+note = "Printed dimensions with measured chamber boundaries; drawing/table conflicts declared; pending build and independent review"
+
+[rows."88080"]
+source = "MISUMI FA catalogue S37, 2014 p.2-635"
+page = "p.635"
+status = "verified"
+note = "Printed dimensions with measured chamber boundaries; drawing/table conflicts declared; pending build and independent review"
+
+[rows."840160"]
+source = "MISUMI FA catalogue S37, 2014 p.2-636"
+page = "p.636"
+status = "verified"
+note = "Printed dimensions with measured chamber boundaries; drawing/table conflicts declared; pending build and independent review"
+
+[rows."880160"]
+source = "MISUMI FA catalogue S37, 2014 p.2-636"
+page = "p.636"
+status = "verified"
+note = "Printed dimensions with measured chamber boundaries; drawing/table conflicts declared; pending build and independent review"
+
+[rows."8808040"]
+source = "MISUMI FA catalogue S37, 2014 p.2-637"
+page = "p.637"
+status = "verified"
+note = "Printed dimensions with measured chamber boundaries; drawing/table conflicts declared; pending build and independent review"

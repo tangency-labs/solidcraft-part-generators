@@ -50,7 +50,7 @@ fn plist(name) { nonempty(split_bar(param(name))) }          // a bar-separated 
 fn check_type(fields) {           // -> series ("5" or "6"); refuses
     let typ = fields.part_type.to_upper();
     let last = ch(typ, typ.len() - 1);
-    if last != "5" && last != "6" {
+    if last != "5" && last != "6" && last != "8" {
         let shown = code_template(fields);
         refuse("invalid", `'${shown}': expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP`);
     }
@@ -63,6 +63,7 @@ fn check_type(fields) {           // -> series ("5" or "6"); refuses
     if !(typ in types_here) {
         let all = plist("types5");
         all += plist("types6");
+        all += plist("types8");
         all += other;
         let known = pylist(sorted_list(all));
         refuse("invalid", `unknown ${last} series type '${typ}'; known: ${known}`);
@@ -75,6 +76,7 @@ fn profile_key(typ, size) {       // HFS30A5 + 20 -> 30A20, HFSR5 + 2020 -> R202
     }
     if typ == "HFSR5" { return "R" + size; }
     if typ == "HFSP5" { return "P" + size; }          // the milled sizes (rows of milled.csv)
+    if ch(typ, typ.len() - 1) == "8" { return "8" + ktext(size); }
     size
 }
 fn check_profile(typ, size, prof, series) {
@@ -105,7 +107,7 @@ fn check_length(fields, prof) {   // -> length (float); refuses
     let length = fields.length.to_float();
     let gl = g(length);
     if fields.fixed {
-        let typ = fields.part_type.to_upper(); let size = fields.size;
+        let typ = fields.part_type.to_upper(); let size = ktext(fields.size);
         let sold = param(`fixed_${typ}_${prof}`);
         if sold == () || sold == "" { refuse("invalid", `K${typ}-${size}: ${typ} ${size} is not sold as a fixed-length (K) extrusion`); }
         let fl = ints(split_bar(sold));
@@ -317,7 +319,7 @@ fn foreign(fields) {
     let tok = if fields.size == () { "" } else { fields.size.to_string() };
     if typ in split_bar(param("other_only_types")) { return true; }
     let last = ch(typ, typ.len() - 1);              // a design that draws no profile of a series (the first design: the 6 series) is not asked about its codes
-    if (last == "5" || last == "6") && plist("profiles" + last).len() == 0 { return true; }
+    if (last == "5" || last == "6" || last == "8") && plist("profiles" + last).len() == 0 { return true; }
     if `${typ}:${tok}` in split_bar(param("other_pairs")) { return true; }
     false
 }
@@ -329,7 +331,7 @@ fn resolve(fields) {
         refuse("invalid", "`" + shown + "` is not a MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689 and 6 series 3030 ordering code");
     }
     let typ = fields.part_type.to_upper();
-    let size = fields.size;
+    let size = ktext(fields.size);
     let prof = profile_key(typ, size);
     let series = check_type(fields);
     check_profile(typ, size, prof, series);

@@ -313,3 +313,53 @@ def section(free: Free, bores=()):
     A, Sx, Sy, Ixx, Iyy, Ixy = tot
     xc, yc = Sx / A, Sy / A
     return A, (xc, yc), Ixx - A * yc * yc, Iyy - A * xc * xc, Ixy - A * xc * yc
+
+
+def inner8(fr, profile, path):
+    """Read the drawn chamber boundaries independently of the design tables.
+
+    Corner hollows share the printed 6 square, 2 mm skin and drawn R1.
+    The separate bore circles use the printed diameter; the middle 80160
+    bores belong to the measured central chamber.
+    """
+    for row in read_csv(path):
+        if row["profile"] != profile.key:
+            continue
+        point = lambda col: tuple(float(x) for x in row[col].split(":"))
+        seg = (("L", point("start"), point("end")) if row["kind"] == "L" else
+               ("A", point("centre"), float(row["radius"]), float(row["angle"]), float(row["sweep"])))
+        fr.loops.setdefault(row["loop"], []).append(seg)
+    # Consecutive PDF cubic pieces on one printed bore circle describe one
+    # cylindrical wall. Join them before selecting thread faces.
+    for name, segments in list(fr.loops.items()):
+        if name == "outer":
+            continue
+        merged = []
+        for seg in segments:
+            if (merged and seg[0] == merged[-1][0] == "A"
+                    and math.dist(seg[1], merged[-1][1]) < 1e-6
+                    and abs(seg[2] - merged[-1][2]) < 1e-6
+                    and seg[4] * merged[-1][4] > 0
+                    and math.dist(_arc_pt(merged[-1], 1), _arc_pt(seg, 0)) < 0.04):
+                old = merged[-1]
+                gap = (seg[3] - old[3] - old[4] + math.pi) % TAU - math.pi
+                merged[-1] = ("A", old[1], old[2], old[3], old[4] + gap + seg[4])
+            else:
+                merged.append(seg)
+        fr.loops[name] = merged
+    # Hollows at the four outer corners, five on the L section.
+    w, h = profile.w / 2, profile.h / 2
+    half = profile.hollow_side8 / 2
+    inset = profile.hollow_skin8 + half
+    centres = [(sx * (w - inset), sy * (h - inset)) for sx in (-1, 1) for sy in (-1, 1)]
+    if profile.key == "8808040":
+        centres.remove((-w + inset, h - inset))
+        centres += [(-w + inset, -inset), (inset, h - inset)]
+    for i, (x, y) in enumerate(centres):
+        el = [Elem("L", a, d, 0, 0, profile.hollow_r8, (), None, "")
+              for a, d in ((270, half-y), (0, half+x), (90, half+y), (180, half-x))]
+        fr.loops[f"corner{i}"] = build_loop(el, profile.slot, {})
+    for i, (x, y, diameter) in enumerate(profile.loop_bores):
+        if profile.key != "880160" or abs(y) == 20:
+            continue
+        fr.loops[f"bore{i}"] = [("A", (x, y), diameter / 2, 0., TAU)]

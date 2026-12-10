@@ -20,7 +20,7 @@ SECTION_COLS = ["key", "series", "w", "h", "corner_r", "mouth", "lip", "cavity",
 # a design table at 64 columns
 LOBED_COLS = ["void_fh", "lobe_r", "lobe_d", "lobe_w", "pk_skin", "pk_ro", "pk_rl", "pk_wing", "pk_hw", "pk_cap"]
 # the shared values only the free sections (S33 p.2689) read: the web of their cavities from a slot flank
-FREE_COLS = ["shape_web"]
+FREE_COLS = ["shape_web", "hollow_side8", "hollow_skin8", "hollow_r8"]
 DERIVED = {"void_hh"}      # filled by the merge from two shared values, never typed anywhere
 BORE_D = "bore_d"          # not a column of its own: it is the third number of each bore "x:y:d"
 

@@ -48,7 +48,7 @@ fn plist(name) { nonempty(split_bar(param(name))) }          // a bar-separated 
 fn check_type(fields) {           // -> series ("5" or "6"); refuses
     let typ = fields.part_type.to_upper();
     let last = ch(typ, typ.len() - 1);
-    if last != "5" && last != "6" {
+    if last != "5" && last != "6" && last != "8" {
         let shown = code_template(fields);
         refuse("invalid", `'${shown}': expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP`);
     }
@@ -61,6 +61,7 @@ fn check_type(fields) {           // -> series ("5" or "6"); refuses
     if !(typ in types_here) {
         let all = plist("types5");
         all += plist("types6");
+        all += plist("types8");
         all += other;
         let known = pylist(sorted_list(all));
         refuse("invalid", `unknown ${last} series type '${typ}'; known: ${known}`);
@@ -324,7 +325,7 @@ fn foreign(fields) {
     let tok = if fields.profile == () { "" } else { fields.profile.to_string() };
     if typ in split_bar(param("other_only_types")) { return true; }
     let last = ch(typ, typ.len() - 1);              // a design that draws no profile of a series (the first design: the 6 series) is not asked about its codes
-    if (last == "5" || last == "6") && plist("profiles" + last).len() == 0 { return true; }
+    if (last == "5" || last == "6" || last == "8") && plist("profiles" + last).len() == 0 { return true; }
     if `${typ}:${tok}` in split_bar(param("other_pairs")) { return true; }
     has_letter(tok)
 }

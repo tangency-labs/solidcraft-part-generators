@@ -37,11 +37,11 @@ def tables(design: str) -> dict:
     params += [[r["name"], r["value"], r["unit"], r["source"], r["page"], r["status"]] for r in read_csv(DATA / "params.csv")]
     # HFSR5 is a "valid type, not drawn" for the first design (the catalogue's other-type list it always was in), the second design draws it
     mykeys = set(keep)
-    mytypes_of = {sd: {t for t in ext.TYPES_OF[sd] if any(p in mykeys for p, q in ext.P.items() if q.series == sd and t in ext.types_for(p))} for sd in (5, 6)}
+    mytypes_of = {sd: {t for t in ext.TYPES_OF[sd] if any(p in mykeys for p, q in ext.P.items() if q.series == sd and t in ext.types_for(p))} for sd in (5, 6, 8)}
     mytypes = set().union(*mytypes_of.values())
     pre = lambda sd: [(f"types{sd}", sorted(mytypes_of[sd])), ("other_types", sorted(set(ext.OTHER_TYPES) | ({"HFSR5"} if not other else set()))) if sd == 5 else None,
                       (f"profiles{sd}", sorted(k for k in mykeys if ext.P[k].series == sd and not ext.P[k].mill_axis)), (f"not_yet{sd}", sorted(ext.NOT_YET[sd]))]
-    derived = [d for sd in (5, 6) for d in pre(sd) if d]      # per series: the types, the profiles and the valid profiles not modelled yet (the 6 series has the 3030, 3060, 3090 and 30120 so far)
+    derived = [d for sd in (5, 6, 8) for d in pre(sd) if d]      # per series: the types, the profiles and the valid profiles not modelled yet (the 6 series has the 3030, 3060, 3090 and 30120 so far)
     derived += [(f"types_{p}", ext.types_for(p)) for p in sorted(mykeys)]      # the types the catalogue sells in each profile
     derived += [(f"fixed_{t}_{p}", [str(v) for v in ls]) for (t, p), ls in sorted(ext.FIXED.items()) if p in mykeys]   # K lengths (data/fixed.csv)
     # which design owns a code: the (type, size) pairs and the types only the other design sells. A design refuses a code of the other design with the

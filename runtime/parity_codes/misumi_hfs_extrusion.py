@@ -17,6 +17,8 @@ def _sold(types, profile):
 
 def _token(key):
     """The size as the ordering code writes it: 30A20 -> 20, R2020 -> 2020, 2020 -> 2020 (the type carries the 30A / R)."""
+    if key.startswith("8"):
+        return key[1:]
     if key[0] in "RP":
         return key[1:]
     return key.split("A", 1)[1] if "A" in key else key
