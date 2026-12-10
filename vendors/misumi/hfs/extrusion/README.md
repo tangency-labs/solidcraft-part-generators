@@ -171,7 +171,7 @@ apart, 5-R2 and the inside R0.3.
 | size | our area | printed | our mass at 2.704 | printed | moments (ours / printed, smaller then larger) |
 |---|---|---|---|---|---|
 | 5050 | 857.00 (back-solve, below) | 857 | 2.317 | 2.32 | 216527 / 216000 (+0.24 %), the same |
-| 50100 | 1613.75 (-0.02 %) | 1614 | 4.364 | 4.36 | 425829 / 424000 (+0.43 %), 1534803 / 1535000 (-0.01 %) |
+| 50100 | 1615.01 (+0.06 %) | 1614 | 4.367 (conflict, 0.002 over the printed rounding) | 4.36 | 425864 / 424000 (+0.44 %), 1535147 / 1535000 (+0.01 %) |
 | 100100 | 1815.62 (-11.13 %, conflict) | 2043 | 4.909 (conflict) | 5.52 | 2403481 and 2467041 / 2652000 (-9.4 %, -7.0 %, conflict) |
 | 606030 | 870.56 (+0.76 %, conflict) | 864 | 2.354 (conflict) | 2.33 | 274432 / 273000 (+0.52 %), the same |
 
@@ -179,7 +179,7 @@ apart, 5-R2 and the inside R0.3.
   about the bores, walls 4 from the centre and 45 degree arms at the series web from the slot flanks. One ruling-D back-solve: the notch half width, drawn 0.987 (0.981 to
   0.993 over the twelve notches), used 1.051 (0.064 per side, 0.21 u), takes the area from 860.42 (+0.40 %, outside the 0.3 % band) to 857.00 (sources.toml 7017). Each bore is
   tapped on its three arcs: 12 thread features per end.
-- **50100**: three chambers; the eight O6.8 bores are keyholes in the upper and lower chamber outlines, the four outer ones tapped. Meets all four printed figures with no back-solve.
+- **50100**: three chambers; the eight O6.8 bores are keyholes in the upper and lower chamber outlines, the four outer ones tapped. Meets its printed area and both moments with no back-solve; its mass is 0.002 kg/m over the printed rounding (declared in `data/conflicts.csv`).
 - **100100**: one large chamber (its wall between the slots lies 43.3 from the centre across the sides and 44.9 across the top and bottom, so the drawn section is not square-symmetric, where
   the printed moments are equal). The chamber's walls would have to move 0.64 mm everywhere (2.1 u) to reach the printed area: area, mass and moments are declared source
   conflicts (`data/conflicts.csv`), nothing is tuned.
