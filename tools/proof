@@ -74,7 +74,7 @@ def main():
     d = hook.drawing(code)
     props = sec.properties(b["edges"], d.get("plane", "x"), d.get("at", 0.0))
     pdf = dr.fetch(d["url"], ROOT / ".proof" / "sources")
-    drw = dr.outline(pdf, d["page"], d["clip"], d["stroke_pt"], d["size_mm"], d.get("origin_mm", (0.0, 0.0)))
+    drw = dr.outline(pdf, d["page"], d["clip"], d["stroke_pt"], d["size_mm"], d.get("origin_mm", (0.0, 0.0)), fill=d.get("fill", False))
     png = out / "source.png"
     # the picture covers more than the outline clip, so the dimension lettering around the profile shows; the outline is
     # still read from the clip alone. Clamped to the page; page.py crops every panel to one frame centred on the profile.

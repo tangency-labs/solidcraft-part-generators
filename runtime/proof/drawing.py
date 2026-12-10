@@ -37,11 +37,21 @@ def strokes(pdf: Path, page: int, clip) -> list[dict]:
                     "bbox_pt": [min(q[0] for q in pts), min(q[1] for q in pts), max(q[0] for q in pts), max(q[1] for q in pts)]})
     return out
 
-def outline(pdf: Path, page: int, clip, stroke_pt: float, size_mm, origin_mm=(0.0, 0.0), tol=0.01) -> dict:
-    """The outline segments in mm (lines and cubic Beziers) and the scale. size_mm = (width, height) printed on the drawing."""
-    ps = [p for p in page_paths(str(pdf), page) if p["op"] in ("stroke", "fillstroke") and in_clip(p, clip)
-          and abs(p["width"] - stroke_pt) <= tol]
-    if not ps: raise ValueError(f"no stroke of width {stroke_pt} pt in the clip: run `tools/proof strokes` to see the widths")
+def outline(pdf: Path, page: int, clip, stroke_pt: float, size_mm, origin_mm=(0.0, 0.0), tol=0.01, fill=False) -> dict:
+    """The outline segments in mm (lines and cubic Beziers) and the scale. size_mm = (width, height) printed on the drawing.
+    fill=True: the section is drawn as a filled shape with no outline stroke; its edges are the fill paths that span the part (the
+    small fills, such as arrowheads, are left out), and stroke_pt is then the line width the page draws its other outlines with,
+    which sets the comparison band as for a stroked drawing."""
+    if fill:
+        fs = [p for p in page_paths(str(pdf), page) if p["op"] in ("fill", "fillstroke") and in_clip(p, clip)]
+        span = lambda p: max(q[0] for it in p["items"] for q in it[1:]) - min(q[0] for it in p["items"] for q in it[1:])
+        big = max((span(p) for p in fs), default=0.0)
+        ps = [p for p in fs if big and span(p) >= 0.9 * big]
+        if not ps: raise ValueError("no filled section in the clip: run `tools/proof strokes` and check the clip")
+    else:
+        ps = [p for p in page_paths(str(pdf), page) if p["op"] in ("stroke", "fillstroke") and in_clip(p, clip)
+              and abs(p["width"] - stroke_pt) <= tol]
+        if not ps: raise ValueError(f"no stroke of width {stroke_pt} pt in the clip: run `tools/proof strokes` to see the widths")
     pts = [q for p in ps for it in p["items"] for q in it[1:]]
     x0, x1 = min(q[0] for q in pts), max(q[0] for q in pts); y0, y1 = min(q[1] for q in pts), max(q[1] for q in pts)
     sx, sy = (x1 - x0) / size_mm[0], (y1 - y0) / size_mm[1]
