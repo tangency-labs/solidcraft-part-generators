@@ -184,7 +184,7 @@ apart, 5-R2 and the inside R0.3.
   the printed moments are equal). The chamber's walls would have to move 0.64 mm everywhere (2.1 u) to reach the printed area: area, mass and moments are declared source
   conflicts (`data/conflicts.csv`), nothing is tuned.
 - **606030**: an L of three 30 x 30 cells (the upper-left quarter missing): six faces, eight slots, five R2 corners and the inside R0.3, two chambers, three O6.8 bores (three tapped
-  holes per end) and five O4.2 holes. The drawn outline gives 856.22 mm2 (-0.90 %) and the series slot 870.56 (+0.76 %); the printed 864 lies between: area and mass are declared
+  holes per end) and five O4.2 holes. The drawing's own filled area is 857.29 mm2 (-0.78 %) and the series slot 870.56 (+0.76 %); the printed 864 lies between: area and mass are declared
   conflicts.
 - **Density** stays 2.704 g/cm3: the 5050 and 50100 join the pool (2.702 to 2.705); the 100100 and 606030 have declared area conflicts and are left out.
 - **Still refused**: the 30300, and the types NFS6 / NFSB6 (all four sizes) and the 5050's HFSL6, HFSF6 and HFST6.

@@ -210,7 +210,7 @@ Data tables (every row cites a source id and page):
 - `data/shape.csv`: 610 rows
 - `data/types.csv`: 31 rows
 
-Sources hash: `sha256:ed94707decdf8fe17602ad677d0773505eb50499e2de206f021ef1da334ac555` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:51fff5efae482fe047cd477fdeb216c9ced56c9a4c3d5c18b7d7567753185658` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -752,7 +752,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hfs.extrusion",
   "version": "0.14.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:ed94707decdf8fe17602ad677d0773505eb50499e2de206f021ef1da334ac555"
+  "sources_hash": "sha256:51fff5efae482fe047cd477fdeb216c9ced56c9a4c3d5c18b7d7567753185658"
 }
 ```
 

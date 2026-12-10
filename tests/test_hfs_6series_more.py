@@ -62,6 +62,14 @@ class Printed(unittest.TestCase):
         self.assertGreater(a, 864 * 1.003)
         self.assertLess(a - 14.34, 864 * 0.997)                                         # the drawn outer loop is 14.34 mm2 smaller than the series slot version
 
+    def test_the_drawings_own_area_is_in_the_notes_and_the_100100_is_a_table_against_drawing_conflict(self):
+        for k, v in (("5050", "856.24"), ("50100", "1598.30"), ("100100", "1815.24"), ("606030", "857.29")):
+            self.assertEqual(proof.DRAWN_AREA[k], v)
+            self.assertIn(f"drawing's own filled area: {v}", next(r for r in read_csv(pr.DATA / "profiles.csv") if r["key"] == k)["note"])
+        # the 100100's drawing gives what our section gives (within the 8 mm2 of Ø6.8 bores against the drawn Ø6.6 and the series slot), 11 % below the table
+        self.assertLess(abs(pr.expected_area(pr.P["100100"]) - float(proof.DRAWN_AREA["100100"])), 2.0)
+        self.assertLess(float(proof.DRAWN_AREA["100100"]) / 2043 - 1, -0.10)
+
     def test_the_5050_back_solves_one_value_within_the_uncertainty(self):
         what, u, reading, rows = pr.BACKSOLVED["5050"]
         used = proof.BACKSOLVED_USED["5050"]

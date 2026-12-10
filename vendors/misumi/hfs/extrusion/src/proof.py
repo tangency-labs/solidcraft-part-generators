@@ -656,7 +656,7 @@ CONFLICT_SWEEP = {
             "and 1.9 takes the 60120 to 1671.59 (-0.32 %); every other cavity value is read from the vector outline to 0.003 mm, so nothing is moved (RULING E).",
     "100100": "the chamber's 354.5 mm of walls would have to move 0.64 mm everywhere to close the 227.38 mm2 gap, 2.1 times u = 0.30 mm (half the 0.595 mm drawn line width), so no one drawn-only value "
               "moved within u (ruling D) reaches the band 2036.9 to 2049.1, and the shared series values do not move for one profile (RULING E).",
-    "606030": "the drawn outline gives 856.22 mm2 (-0.90 %) and the series slot version 870.56 (+0.76 %), the printed 864 lies between and neither meets it; the chambers' long walls shifted by about 0.2 mm "
+    "606030": "the drawing's own filled area is 857.29 mm2 (-0.78 %) and the series slot version 870.56 (+0.76 %), the printed 864 lies between and neither meets it; the chambers' long walls shifted by about 0.2 mm "
               "(inside u = 0.30 mm) would only reach the band's edge, and the same 14 mm2 gap between the drawn and the series outer loop shows on the 50100 and the 100100, whose printed areas it does not move, so the "
               "gap is not read as the chambers' and nothing is moved (RULING E for the shared slot values).",
     "404020": "the seven drawn-only dimensions (the diagonal wall and the walls of the two side channels) were each moved up to u = 0.165 mm (ruling D) and jointly; the area reaches 427.6 mm2 at best "
@@ -670,6 +670,7 @@ CONFLICT_SWEEP = {
              "The printed R15, the arc wall 1, O3.3 and the shared slot values are not moved. The printed mass 0.42 also disagrees with the page's own density group (153 x 2.69 = 0.412 kg/m).",
 }
 
+DRAWN_AREA = {k: v.split(' (')[0] for k, v in {'5050': '856.24 (outer fill 1546.68 minus the chamber 495.26 and the four bore loops 195.18, 0.857 pt/mm)', '50100': '1598.30 (outer fill 3563.81 minus the three chambers 1965.51, 0.8625 pt/mm; the series slot outer is 15.3 larger)', '100100': '1815.24 (outer fill 8098.88 minus the chamber 6146.74 and four circles 136.9, 0.8615 pt/mm)', '606030': '857.29 (outer fill 1736.42 minus the two chambers 702.93, three bores 107.7 and five holes 68.5, 0.8333 pt/mm)'}.items()}   # the drawing's own filled area, mm2 (outer fill minus every chamber, bore and hole fill)
 SECTION_6 = {
     "5050": ("the {w:g} x {h:g} section (four plain faces, each rounded R{r:g} at the corners)",
              "the central chamber (R6 cores about the four bores, walls at 4 from the centre, 45 degree arms at the series web from the slot flanks) and the four bores' own loops (each a circle with three notches, the fourth side being the chamber's wall), read from the vector outline"),
@@ -711,7 +712,7 @@ def free_notes(code, props, drw):
              f"(sources.toml rows 7003, 7011, 7012, 7013). The cavity wall is the slot outline offset inward by the series web {sp.shape_web:g}. Matching them again is not independent evidence; the independent "
              f"evidence is the printed area, mass and moments (section 4).",
              "The slot floor is flat: this 2014 6 series page prints no centre groove and the drawn floor is a straight line, so none is modelled (sources.toml row 7010).",
-             dens]
+             dens] + ([f"The drawing's own filled area (outer fill minus every chamber, bore and hole fill at the drawing's pt/mm) is {DRAWN_AREA[sp.key]} mm2; ours {props['area']:.2f}; printed {sp.published_area:g}."] if sp.key in DRAWN_AREA else [])
     else:
         n = [f"This section is built from the table data/shape.csv (src/free.py): closed loops of lines (a normal angle and a distance from the bore axis or the square's centre), "
              f"circle arcs and lines parallel to a slot flank at the shared 1.5 web, each junction rounded where the drawing rounds it. The slot is the series' shared one "
