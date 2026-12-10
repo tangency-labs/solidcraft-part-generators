@@ -26,3 +26,6 @@ HFS6,6060,4000,S36,"p.575 ""Fixed Length Extrusion (Effective Length 4000mm)"" t
 HFSB6,6060,4000,S36,"p.575 ""Fixed Length Extrusion (Effective Length 4000mm)"" table (KHFSB6)",labelled,KHFSB6 is in the 4000 mm table
 CAF6,6060,4000,S36,"p.575 ""Fixed Length Extrusion (Effective Length 4000mm)"" table (KCAF6)",labelled,KCAF6 is in the 4000 mm table
 HFS6,6090|60120,4000,S36,"p.577 ""Fixed Length Extrusion (Effective Length 4000mm)"" table (KHFS6 6090: 1147 mm2, 60120: 1677 mm2)",labelled,the page has no 1000 mm table: KHFS6-6090-1000 and KHFS6-60120-1000 are not sold
+HFS6,5050|50100|100100,4000,S36,"p.579 ""Fixed Length Extrusion (Effective Length 4000mm)"" table (KHFS6 5050: 857 mm2, 50100: 1614 mm2, 100100: 2043 mm2)",labelled,"the page has no 1000 mm table: KHFS6-5050-1000, KHFS6-50100-1000 and KHFS6-100100-1000 are not sold"
+HFSB6,5050|50100|100100,4000,S36,"p.579 ""Fixed Length Extrusion (Effective Length 4000mm)"" table (KHFSB6)",labelled,KHFSB6 is in the 4000 mm table
+HFS6,606030,4000,S36,"p.578 ""Fixed Length Extrusion (Effective Length 4000mm)"" table (KHFS6 606030: 864 mm2)",labelled,the page has no 1000 mm table: KHFS6-606030-1000 is not sold

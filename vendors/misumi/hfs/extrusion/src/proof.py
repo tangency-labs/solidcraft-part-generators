@@ -39,6 +39,16 @@ DRAWINGS["30120"] = _s36(575, [655, 447, 690, 547], 120.0)
 DRAWINGS["6060"] = _s36(575, [60, 280, 145, 355], 60.0)
 DRAWINGS["6090"] = _s36(577, [85, 222, 160, 327], 90.0)
 DRAWINGS["60120"] = _s36(577, [320, 218, 396, 354], 120.0)
+def _s36z(page, clip, zoom, stroke=0.567):
+    """S36 drawings whose top face carries no slot at x = 0 (the 50 and 100 sections, the L): the same page and padding, with the window set on a top slot
+    (p.579 draws its outlines 0.51 pt wide, `tools/proof strokes`)."""
+    d = _s36(page, clip, 0.0, stroke); d["zoom"] = zoom
+    return d
+# p.579 (5050, 50100 and 100100 side by side; 0.856 to 0.8613 pt/mm from the drawn outline (paths the page clips away are not read) against the printed 50 / 100) and the right-hand page p.578 (606030: 0.8333 pt/mm)
+DRAWINGS["5050"] = _s36z(579, [72.6, 265.8, 117.5, 310.6], [0.5, 15.0, 19.5, 25.5], 0.51)
+DRAWINGS["50100"] = _s36z(579, [264.2, 265.9, 309.4, 354.0], [0.5, 40.0, 19.5, 50.5], 0.51)
+DRAWINGS["100100"] = _s36z(579, [359.3, 265.8, 447.4, 354.0], [5.5, 40.0, 24.5, 50.5], 0.51)
+DRAWINGS["606030"] = _s36z(577, [709.9, 299.4, 761.9, 351.4], [5.5, 20.0, 24.5, 30.5])
 _S33_HTML = 'MISUMI FA catalogue 2019 (US), page 2689 (<a href="https://us.misumi-ec.com/pdf/fa/2019/2019_US_2688.pdf">PDF</a>, the right-hand page of the two-page spread 2688 / 2689)'
 # S33 p.2689: the six other shapes (clips and outline widths from `tools/proof strokes`; each drawing has its own scale, set from the printed 20 base and the
 # O4.2 bore: 1.42295 pt/mm on the three angled ones, 1.4024 on the 404020, 1.4022 on the R404020, 1.3725 on the R2020). size_mm is the drawn outline's own size (the
@@ -69,7 +79,7 @@ from .profiles import P, density, density_text, mass_conflict, CONFLICTS, GROOVE
 
 # the sources.toml row of each profile's slot-floor groove
 GROOVE_ROW = {"2020": 1906, "2040": 2007, "4040": 3007, "2060": 4005, "2080": 4005, "4060": 5002, "4080": 5002, "2525": 5002, "2550": 5002,
-              "30A20": 6107, "45A20": 6107, "60A20": 6107, "404020": 6107, "R404020": 6107, "R2020": 6107, "3030": 7010, "3060": 7010, "3090": 7010, "30120": 7010, "6060": 7010, "6090": 7010, "60120": 7010}
+              "30A20": 6107, "45A20": 6107, "60A20": 6107, "404020": 6107, "R404020": 6107, "R2020": 6107, "3030": 7010, "3060": 7010, "3090": 7010, "30120": 7010, "6060": 7010, "6090": 7010, "60120": 7010, "5050": 7010, "50100": 7010, "100100": 7010, "606030": 7010}
 
 def milled_drawing(e):
     """The drawing of an HFSP5 code: its HFS5 section's own drawing, which is to scale (a drawing of the unmilled section: the two milled faces are listed as
@@ -268,13 +278,16 @@ def _drawn_note(sp, read=None):
     return (f"the series value {sp.slot.floor_half:g} of data/series-common.csv (one value for every profile, RULING E; read from the drawings to 0.01 mm when the generator was written{got})")
 
 # overall size printed on the drawing (S33 p.2689): the three angled shapes print none
-PRINTED_SIZE = {"404020": (40.0, 40.0), "R404020": (40.0, 40.0), "R2020": (20.0, 20.0), "3030": (30.0, 30.0), "3060": (30.0, 60.0), "3090": (30.0, 90.0), "30120": (30.0, 120.0), "6060": (60.0, 60.0), "6090": (60.0, 90.0), "60120": (60.0, 120.0)}
+PRINTED_SIZE = {"404020": (40.0, 40.0), "R404020": (40.0, 40.0), "R2020": (20.0, 20.0), "3030": (30.0, 30.0), "3060": (30.0, 60.0), "3090": (30.0, 90.0), "30120": (30.0, 120.0), "6060": (60.0, 60.0), "6090": (60.0, 90.0), "60120": (60.0, 120.0),
+                "5050": (50.0, 50.0), "50100": (50.0, 100.0), "100100": (100.0, 100.0), "606030": (60.0, 60.0)}
 # the free sections that are a plain square with the slot centred on a face, so the drawing's top slot is read as the model's (the 6 series 3030)
 SQUARE_FREE = {"3030", "3060", "3090", "30120"}
 CORNER_NOTE_6 = "the printed 4-R2 (the model's four outer corners)"
 CORNER_NOTE = {"3030": "the printed 4-R2 (the model's four outer corners)", "3060": "the printed 4-R2 (the model's four outer corners)",
                "3090": "the printed 4-R2 (the model's four outer corners)", "30120": "the printed 4-R2 (the model's four outer corners)",
-               "6060": "the printed 4-R2 (the model's four outer corners)", "6090": "the printed 4-R2 (the model's four outer corners)", "60120": "the printed 4-R2 (the model's four outer corners)"}
+               "6060": "the printed 4-R2 (the model's four outer corners)", "6090": "the printed 4-R2 (the model's four outer corners)", "60120": "the printed 4-R2 (the model's four outer corners)",
+               "5050": "the printed 4-R2 (the model's four outer corners)", "50100": "the printed 4-R2 (the model's four outer corners)", "100100": "the printed 4-R2 (the model's four outer corners)",
+               "606030": "the printed 5-R2 (the model's five convex outer corners; the sixth, inside corner is the printed R0.3)"}
 
 def _local(lines, fr):
     """Segments in the slot frame: x along the travel direction, y along the outward normal from the outer face (the slot goes to negative y)."""
@@ -635,13 +648,18 @@ def _fweb_needed(sp):
         else: lo = m
     return (lo + hi) / 2
 
-BACKSOLVED_USED = {"45A20": 8.0, "30A20": 8.023}     # the values in data/shape.csv (status derived)
+BACKSOLVED_USED = {"45A20": 8.0, "30A20": 8.023, "5050": 1.051}     # the values in data/shape.csv (status derived)
 # the sweep behind each declared conflict (the same figures as data/conflicts.csv, which the checks quote): which drawn values were tried, how far, what was reached
 CONFLICT_SWEEP = {
     "3090": "the shared web of the 6 series cavity (2.0 drawn) is the only value that moves the 3090's area: 1.95 gives 902.43 mm2 (inside the band) but takes the 3060 to 590.72 and the 6060 to 968.04 (-0.31 %, outside its band); "
             "every other cavity value is read from the vector outline to 0.003 mm, and the printed moments are already met, so nothing is moved (RULING E: a shared value never moves for one profile).",
     "6090": "the shared web of the 6 series cavity (2.0 drawn) is the only value that moves the 6090's area enough: about 1.88 closes it (1.9 gives 1149.17 mm2), but 1.95 takes the 6060 to 968.04 (-0.31 %, outside its band) "
             "and 1.9 takes the 60120 to 1671.59 (-0.32 %); every other cavity value is read from the vector outline to 0.003 mm, so nothing is moved (RULING E).",
+    "100100": "the chamber's 354.5 mm of walls would have to move 0.64 mm everywhere to close the 227.38 mm2 gap, 2.1 times u = 0.30 mm (half the 0.595 mm drawn line width), so no one drawn-only value "
+              "moved within u (ruling D) reaches the band 2036.9 to 2049.1, and the shared series values do not move for one profile (RULING E).",
+    "606030": "the drawing's own filled area is 857.29 mm2 (-0.78 %) and the series slot version 870.56 (+0.76 %), the printed 864 lies between and neither meets it; the chambers' long walls shifted by about 0.2 mm "
+              "(inside u = 0.30 mm) would only reach the band's edge, and the same 14 mm2 gap between the drawn and the series outer loop shows on the 50100 and the 100100, whose printed areas it does not move, so the "
+              "gap is not read as the chambers' and nothing is moved (RULING E for the shared slot values).",
     "404020": "the seven drawn-only dimensions (the diagonal wall and the walls of the two side channels) were each moved up to u = 0.165 mm (ruling D) and jointly; the area reaches 427.6 mm2 at best "
               "(band 428.5 to 429.5), but only with the moments lowered to about 65600 (band 66050 to 66150); the closest least-squares compromise of the area and moment bands leaves the area 1.56 mm2 above its band "
               "and the moments 106 mm4 below theirs. The printed 8, 2, 5-R1 and the shared slot and web values are not moved (ruling E).",
@@ -651,6 +669,18 @@ CONFLICT_SWEEP = {
     "R2020": "the five drawn-only dimensions of the cavity (the boss radius, the bore opening sides and the slot web positions) were each moved up to u = 0.165 mm and jointly; the area reaches 152.5 mm2 at best "
              "(band 152.5 to 153.5), and then the moments are 5546, 104 below their band (5650 to 5750); the closest compromise (all five at their bounds) leaves the moments 151 mm4 below it. "
              "The printed R15, the arc wall 1, O3.3 and the shared slot values are not moved. The printed mass 0.42 also disagrees with the page's own density group (153 x 2.69 = 0.412 kg/m).",
+}
+
+DRAWN_AREA = {k: v.split(' (')[0] for k, v in {'5050': '856.24 (outer fill 1546.68 minus the chamber 495.26 and the four bore loops 195.18, 0.857 pt/mm)', '50100': '1598.30 (outer fill 3563.81 minus the three chambers 1965.51, 0.8625 pt/mm; the series slot outer is 15.3 larger)', '100100': '1815.24 (outer fill 8098.88 minus the chamber 6146.74 and four circles 136.9, 0.8615 pt/mm)', '606030': '857.29 (outer fill 1736.42 minus the two chambers 702.93, three bores 107.7 and five holes 68.5, 0.8333 pt/mm)'}.items()}   # the drawing's own filled area, mm2 (outer fill minus every chamber, bore and hole fill)
+SECTION_6 = {
+    "5050": ("the {w:g} x {h:g} section (four plain faces, each rounded R{r:g} at the corners)",
+             "the central chamber (R6 cores about the four bores, walls at 4 from the centre, 45 degree arms at the series web from the slot flanks) and the four bores' own loops (each a circle with three notches, the fourth side being the chamber's wall), read from the vector outline"),
+    "50100": ("the {w:g} x {h:g} section (four plain faces, each rounded R{r:g} at the corners)",
+              "the upper, central and lower chambers read from the vector outline (the upper and lower ones carry the keyhole bores)"),
+    "100100": ("the {w:g} x {h:g} section (four plain faces, each rounded R{r:g} at the corners)",
+               "the one large chamber read from the vector outline"),
+    "606030": ("the L-shaped 60 x 60 section (six faces; the upper-left 30 x 30 quarter is missing, five outer corners rounded R{r:g} and the inside corner R0.3)",
+               "the two chambers read from the vector outline"),
 }
 
 def free_notes(code, props, drw):
@@ -673,14 +703,17 @@ def free_notes(code, props, drw):
     elif sp.series == 6:
         nsl = sum(1 for ed in pr.free_of(sp).frames)
         ncorner = len([b for b in sp.bores if b[2] < 5])
-        n = [f"This section is built from the table data/shape.csv (src/free.py): the {sp.w:g} x {sp.h:g} section (four plain faces, each rounded R{sp.corner_r:g} at the corners) with {nsl} slots "
-             f"of the 6 series (mouth {s.mouth:g}, lip {s.lip:g}, cavity {s.cavity:g}, depth {s.depth:g}, flat floor), the central cavity read from the vector outline (its walls, the R6 bore cores and the rounds), "
-             f"{len(pr.tap_bores(sp))} O6.8 bores" + (" (each a keyhole in the cavity outline)" if sp.loop_bores else "") + (" and four O4.2 corner holes" if ncorner else "") + f". Printed on the drawing: the {sp.w:g} and {sp.h:g}, 4-R{sp.corner_r:g}, O6.8 and the slot numbers just listed. Drawn and not dimensioned: the slot floor half width "
-             f"{s.floor_half:g} (the wall end {s.d0:g} follows from it), the R{s.tip_r:g} lip-tip rounds, {"the O4.2 corner holes (their spacing along the section is printed: 53.25, 83.2 or 113.2; across it is 23.2 or 53.2), " if ncorner else ""}and every cavity wall, read from the vector outline to 0.001 mm "
+        shape6 = SECTION_6.get(sp.key, ("the {w:g} x {h:g} section (four plain faces, each rounded R{r:g} at the corners)", "the central cavity read from the vector outline (its walls, the R6 bore cores and the rounds)"))
+        outline6 = shape6[0].format(w=sp.w, h=sp.h, r=sp.corner_r)
+        nb6 = len(pr.tap_bores(sp)); nbores6 = len(sp.bores) + len(sp.loop_bores) - ncorner
+        n = [f"This section is built from the table data/shape.csv (src/free.py): {outline6} with {nsl} slots "
+             f"of the 6 series (mouth {s.mouth:g}, lip {s.lip:g}, cavity {s.cavity:g}, depth {s.depth:g}, flat floor), {shape6[1]}, "
+             f"{nbores6} O6.8 bores" + (" (each a keyhole in the cavity outline)" if sp.loop_bores and sp.key in ("6090", "60120", "50100") else "") + (f" and {ncorner} O4.2 corner holes" if ncorner else "") + f". Printed on the drawing: the {sp.w:g} and {sp.h:g}, {5 if sp.key == "606030" else 4}-R{sp.corner_r:g}, O6.8 and the slot numbers just listed ({nb6} bores carry the end tapping, S2 p.757). Drawn and not dimensioned: the slot floor half width "
+             f"{s.floor_half:g} (the wall end {s.d0:g} follows from it), the R{s.tip_r:g} lip-tip rounds, {("the O4.2 corner holes (their spacing along the section is printed: 53.25, 83.2 or 113.2; across it is 23.2 or 53.2), " if sp.key not in ("606030",) else "the corner holes sit at the printed 23.2 apart, 3.4 from the faces, ") if ncorner else ""}and every cavity wall, read from the vector outline to 0.001 mm "
              f"(sources.toml rows 7003, 7011, 7012, 7013). The cavity wall is the slot outline offset inward by the series web {sp.shape_web:g}. Matching them again is not independent evidence; the independent "
              f"evidence is the printed area, mass and moments (section 4).",
              "The slot floor is flat: this 2014 6 series page prints no centre groove and the drawn floor is a straight line, so none is modelled (sources.toml row 7010).",
-             dens]
+             dens] + ([f"The drawing's own filled area (outer fill minus every chamber, bore and hole fill at the drawing's pt/mm) is {DRAWN_AREA[sp.key]} mm2; ours {props['area']:.2f}; printed {sp.published_area:g}."] if sp.key in DRAWN_AREA else [])
     else:
         n = [f"This section is built from the table data/shape.csv (src/free.py): closed loops of lines (a normal angle and a distance from the bore axis or the square's centre), "
              f"circle arcs and lines parallel to a slot flank at the shared 1.5 web, each junction rounded where the drawing rounds it. The slot is the series' shared one "

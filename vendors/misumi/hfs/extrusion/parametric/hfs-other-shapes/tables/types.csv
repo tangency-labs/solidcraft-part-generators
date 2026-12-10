@@ -20,3 +20,10 @@ HFSB6:6060,HFSB6,6,A6N01SS-T5,Black anodize,S36,p.575 type table (left-hand page
 CAF6:6060,CAF6,6,A6N01SS-T5,Clear coating (anodize + clear coating),S36,p.575 type table (left-hand page of the spread) (CAF6 / KCAF6),labelled
 HFS6:6090,HFS6,6,A6N01SS-T5,Clear anodize,S36,"p.577 left-hand type table (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NEFS6 in A6063S-T5)",labelled
 HFS6:60120,HFS6,6,A6N01SS-T5,Clear anodize,S36,"p.577 left-hand type table (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NEFS6 in A6063S-T5)",labelled
+HFS6:5050,HFS6,6,A6N01SS-T5,Clear anodize,S36,"p.579 type table (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NFS6 in A6063S-T5; the 5050 alone also has HFSL6, HFSF6 and HFST6, which are not modelled)",labelled
+HFS6:50100,HFS6,6,A6N01SS-T5,Clear anodize,S36,"p.579 type table (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NFS6 in A6063S-T5; the 5050 alone also has HFSL6, HFSF6 and HFST6, which are not modelled)",labelled
+HFS6:100100,HFS6,6,A6N01SS-T5,Clear anodize,S36,"p.579 type table (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NFS6 in A6063S-T5; the 5050 alone also has HFSL6, HFSF6 and HFST6, which are not modelled)",labelled
+HFSB6:5050,HFSB6,6,A6N01SS-T5,Black anodize,S36,p.579 type table (HFSB6 / KHFSB6),labelled
+HFSB6:50100,HFSB6,6,A6N01SS-T5,Black anodize,S36,p.579 type table (HFSB6 / KHFSB6),labelled
+HFSB6:100100,HFSB6,6,A6N01SS-T5,Black anodize,S36,p.579 type table (HFSB6 / KHFSB6),labelled
+HFS6:606030,HFS6,6,A6N01SS-T5,Clear anodize,S36,"p.578 type table (the right-hand page of the spread) (HFS6 / KHFS6 in the A6N01SS-T5 cell, beside NEFS6 and EFS6)",labelled

@@ -62,8 +62,8 @@ class Printed(unittest.TestCase):
 class Density(unittest.TestCase):
     def test_the_s36_pages_are_pooled_with_the_2014_group(self):
         g = pr.density("A6N01SS-T5", ""); self.assertEqual(pr.density("A6N01SS-T5", "S36").value, g.value)    # no group of its own
-        self.assertEqual(sorted(g.used), ["2040", "30120", "3030", "3060", "60120", "6060"])
-        self.assertEqual(sorted(g.left_out), ["2020", "3090", "4040", "6090"])                          # the declared area conflicts
+        self.assertEqual(sorted(g.used), ["2040", "30120", "3030", "3060", "50100", "5050", "60120", "6060"])
+        self.assertEqual(sorted(g.left_out), ["100100", "2020", "3090", "4040", "606030", "6090"])        # the declared area conflicts
         self.assertTrue(2.702 <= g.lo < g.hi <= 2.706)
         self.assertEqual(g.value, 2.704)                                                               # 2.70 (two decimals) would lie below g.lo
         self.assertTrue(g.lo <= g.value <= g.hi)
@@ -168,7 +168,7 @@ class Codes(unittest.TestCase):
             with self.subTest(code=good):
                 self.assertEqual(ext.parse(good).length, 4000.0)
         for bad in ("KHFSB6-3060-1000", "KCAF6-3060-1000", "KHFS6-3090-1000", "KHFS6-30120-2000", "KHFS6-6060-1000", "KHFS6-60120-1000", "KHFSB6-6090-4000",
-                    "HFSY6-3060-500", "HFSB6-3090-500", "CAF6-60120-500", "HFSY6-6060-500"):
+                    "HFSY6-3060-500", "HFSB6-3090-500", "CAF6-60120-500", "HFSY6-6060-500", "CAF6-5050-500", "HFSB6-606030-500", "HFSY6-100100-500"):
             with self.subTest(code=bad), self.assertRaises(ValueError):
                 ext.parse(bad)
 
@@ -184,7 +184,7 @@ class Codes(unittest.TestCase):
         self.assertEqual((e.material, e.surface), ("A6N01SS-T5", "Clear anodize"))
 
     def test_the_sizes_still_refused_as_not_modelled(self):
-        self.assertEqual(ext.NOT_YET[6], {"30300", "5050", "50100", "100100", "606030"})
+        self.assertEqual(ext.NOT_YET[6], {"30300"})
         for k in ext.NOT_YET[6]:
             with self.subTest(size=k), self.assertRaises(ext.NotModelled):
                 ext.parse(f"HFS6-{k}-500")
@@ -195,11 +195,11 @@ class Codes(unittest.TestCase):
             gt = tomllib.load(f)
         import re
         pats = [m for m in gt["declares"]["matches"] if m["id"].startswith("hfs6-")]
-        self.assertEqual(gt["version"], "0.13.0")
-        for code in ("HFS6-3060-500", "KCAF6-3060-4000", "HFS6-3090-500", "KHFS6-30120-4000", "HFSB6-6060-500", "HFS6-6090-500", "HFS6-60120-1000-LTP"):
+        self.assertEqual(gt["version"], "0.14.0")
+        for code in ("HFS6-3060-500", "KCAF6-3060-4000", "HFS6-3090-500", "KHFS6-30120-4000", "HFSB6-6060-500", "HFS6-6090-500", "HFS6-60120-1000-LTP", "HFS6-5050-500", "KHFSB6-50100-4000", "HFS6-100100-497.5-TPW", "KHFS6-606030-4000"):
             with self.subTest(code=code):
                 self.assertEqual(sum(1 for m in pats if re.match(m["pattern"], code, re.I)), 1)
-        for code in ("HFSY6-3060-500", "HFSB6-3090-500", "CAF6-60120-500", "HFSY6-6060-500"):
+        for code in ("HFSY6-3060-500", "HFSB6-3090-500", "CAF6-60120-500", "HFSY6-6060-500", "CAF6-5050-500", "HFSB6-606030-500", "HFSY6-100100-500"):
             with self.subTest(code=code):
                 self.assertFalse(any(re.match(m["pattern"], code, re.I) for m in pats))
 
@@ -217,10 +217,10 @@ class Routing(unittest.TestCase):
         self.assertEqual(t["types_6060"], ["CAF6", "HFS6", "HFSB6"])
         self.assertEqual(t["fixed_HFS6_3060"], ["1000", "4000"])
         self.assertEqual(t["fixed_HFS6_6060"], ["4000"])
-        self.assertEqual(sorted(t["not_yet6"]), ["100100", "30300", "50100", "5050", "606030"])
+        self.assertEqual(sorted(t["not_yet6"]), ["30300"])
         first = self.tables("hfs-extrusion")
         self.assertEqual([x for x in first["profiles6"] if x], [])
-        self.assertEqual(sorted(first["not_yet6"]), ["100100", "30300", "50100", "5050", "606030"])        # the sizes neither design draws
+        self.assertEqual(sorted(first["not_yet6"]), ["30300"])        # the size neither design draws
         for pair in ("HFS6:3060", "HFSB6:3060", "CAF6:6060", "HFS6:60120", "HFS6:3090"):
             self.assertIn(pair, first["other_pairs"])
 
