@@ -195,7 +195,7 @@ class Codes(unittest.TestCase):
             gt = tomllib.load(f)
         import re
         pats = [m for m in gt["declares"]["matches"] if m["id"].startswith("hfs6-")]
-        self.assertEqual(gt["version"], "0.14.0")
+        self.assertGreaterEqual(tuple(int(x) for x in gt["version"].split(".")), (0, 14, 0))     # the version these sizes came in, or later
         for code in ("HFS6-3060-500", "KCAF6-3060-4000", "HFS6-3090-500", "KHFS6-30120-4000", "HFSB6-6060-500", "HFS6-6090-500", "HFS6-60120-1000-LTP", "HFS6-5050-500", "KHFSB6-50100-4000", "HFS6-100100-497.5-TPW", "KHFS6-606030-4000"):
             with self.subTest(code=code):
                 self.assertEqual(sum(1 for m in pats if re.match(m["pattern"], code, re.I)), 1)
