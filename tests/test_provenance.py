@@ -4,6 +4,8 @@ from pathlib import Path
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from runtime import provenance
 from runtime.registry import Generator
+import toolrepo
+from toolrepo import run_tool, write
 
 CONFLICT_LINE = ("CONFLICT  area  spec 100  got 110.0000  +-1  [s1] SOURCE CONFLICT: printed values disagree")
 
@@ -116,6 +118,86 @@ class Badge(unittest.TestCase):
         level, why = provenance.badge(g)
         self.assertIsNone(level)
         self.assertIn("no valid code", why)
+
+
+class ProvenanceTool(unittest.TestCase):
+    """Exercise the script with its ROOT isolated from the working repository."""
+    def setUp(self):
+        t = tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.root = Path(t.name)
+        toolrepo.copy_tools(self.root, ["provenance"], runtime=True)
+
+    def gen(self, name="g", checked=True):
+        d = f"vendors/t/s/{name}"
+        write(self.root, f"{d}/generator.toml", f'id = "t.s.{name}"\nversion = "1.2.3"\n')
+        write(self.root, f"{d}/sources.toml", "")
+        write(self.root, f"{d}/codes.txt", "AB-1\n!BAD # rejected\n")
+        write(self.root, f"{d}/data/a.csv", "length\n10\n")
+        if checked:
+            write(self.root, f"{d}/checks/0.9.0/AB-1.txt", "1/1 passed\n")
+        return d
+
+    def run_(self, *args):
+        return run_tool(self.root, "provenance", *args)
+
+    def test_write_and_check(self):
+        d = self.gen()
+        r = self.run_()
+        self.assertEqual((r.returncode, r.stdout, r.stderr),
+                         (0, f"wrote {d}/PROVENANCE.md  level: Checked\n", ""))
+        page = (self.root / d / "PROVENANCE.md").read_text()
+        for expected in ("# Provenance: t.s.g 1.2.3", "**Guarantee level: Checked**",
+                         "SolidCraft 0.9.0: 1 of 1 dimension rows match, over 1 codes.",
+                         "| `AB-1` | - | 1/1 | `checks/0.9.0/AB-1.txt` |",
+                         "- `data/a.csv`: 1 rows", "Invalid codes that must be rejected with a message (`!` lines in codes.txt): 1."):
+            self.assertIn(expected, page)
+        r = self.run_("--check")
+        self.assertEqual((r.returncode, r.stdout, r.stderr), (0, "", ""))
+
+    def test_check_missing_and_stale_never_writes(self):
+        d = self.gen()
+        p = self.root / d / "PROVENANCE.md"
+        for contents in (None, "outdated\n"):
+            with self.subTest(contents=contents):
+                if contents is not None:
+                    p.write_text(contents)
+                r = self.run_("--check")
+                self.assertEqual((r.returncode, r.stdout), (1, f"STALE  {d}/PROVENANCE.md\n"))
+                self.assertEqual(p.read_text() if p.exists() else None, contents)
+
+    def test_directory_selection_leaves_other_generator_alone(self):
+        d = self.gen()
+        other = self.gen("h")
+        self.assertEqual(self.run_(str(self.root / d)).returncode, 0)
+        self.assertTrue((self.root / d / "PROVENANCE.md").exists())
+        self.assertFalse((self.root / other / "PROVENANCE.md").exists())
+        self.assertEqual(self.run_(d, "--check").returncode, 0)
+        self.assertEqual(self.run_("--check").stdout, f"STALE  {other}/PROVENANCE.md\n")
+
+    def test_missing_checks_are_reported_without_refusing_page(self):
+        d = self.gen(checked=False)
+        r = self.run_()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(r.stdout, f"wrote {d}/PROVENANCE.md  level: none (no checks/<solidcraft version>/ results)\n")
+        self.assertIn("NOT PUBLISHABLE (no checks/<solidcraft version>/ results)",
+                      (self.root / d / "PROVENANCE.md").read_text())
+
+    def test_newer_empty_checks_folder_invalidates_old_page(self):
+        d = self.gen()
+        self.assertEqual(self.run_().returncode, 0)
+        (self.root / d / "checks/0.10.0").mkdir()
+        self.assertEqual(self.run_("--check").returncode, 1)
+        r = self.run_()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("spec check not passing / missing on 0.10.0 for: AB-1", r.stdout)
+        page = (self.root / d / "PROVENANCE.md").read_text()
+        self.assertIn("| `AB-1` | - | 0/0 | `checks/0.10.0/AB-1.txt` |", page)
+
+    def test_unknown_option_is_rejected(self):
+        r = self.run_("--unknown")
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("unrecognized arguments: --unknown", r.stderr)
 
 
 if __name__ == "__main__":

@@ -181,17 +181,50 @@ class BuildIndex(unittest.TestCase):
         self.assertEqual(self.run_().returncode, 1)
         self.assertFalse((self.root / "index/catalog.json").exists())
 
-    def test_check_reports_a_stale_index(self):
+    def test_check_is_read_only_for_missing_and_stale_index(self):
         self.gen()
-        self.run_()
-        (self.root / "index/catalog.json").write_text("{}\n")
-        r = self.run_("--check")
-        self.assertEqual(r.returncode, 1)
-        self.assertIn("STALE", r.stdout)
+        p = self.root / "index/catalog.json"
+        for contents in (None, "outdated\n"):
+            with self.subTest(contents=contents):
+                if contents is not None:
+                    write(self.root, "index/catalog.json", contents)
+                r = self.run_("--check")
+                self.assertEqual((r.returncode, r.stdout, r.stderr),
+                                 (1, "STALE  index/catalog.json\n", ""))
+                self.assertEqual(p.read_text() if p.exists() else None, contents)
 
-    def test_check_without_an_index_is_stale(self):
-        self.gen()
-        self.assertEqual(self.run_("--check").returncode, 1)
+    def test_newest_incomplete_checks_refuse_both_modes_without_overwriting(self):
+        d = self.gen()
+        self.assertEqual(self.run_().returncode, 0)
+        p = self.root / "index/catalog.json"
+        original = p.read_bytes()
+        (self.root / d / "checks/0.58.0").mkdir()
+        for args in ((), ("--check",)):
+            with self.subTest(args=args):
+                r = self.run_(*args)
+                self.assertEqual((r.returncode, r.stdout, r.stderr),
+                                 (1, "REFUSED  t.s.g: below Checked, not publishable: spec check not passing / missing on 0.58.0 for: AB-1\n", ""))
+                self.assertEqual(p.read_bytes(), original)
+
+    def test_schema_error_preserves_existing_index(self):
+        d = self.gen()
+        self.assertEqual(self.run_().returncode, 0)
+        p = self.root / "index/catalog.json"
+        original = p.read_bytes()
+        m = self.root / d / "generator.toml"
+        m.write_text(m.read_text().replace('kind = "generator"', 'kind = "unknown"'))
+        r = self.run_()
+        self.assertEqual(r.returncode, 1)
+        self.assertIn("REFUSED  t.s.g:", r.stdout)
+        self.assertIn("kind", r.stdout)
+        self.assertEqual(p.read_bytes(), original)
+
+    def test_empty_repository_writes_empty_catalogue(self):
+        r = self.run_()
+        self.assertEqual((r.returncode, r.stdout), (0, "wrote index/catalog.json: 0 generators\n"))
+        self.assertEqual(json.loads((self.root / "index/catalog.json").read_text()),
+                         {"schema": 1, "generators": []})
+        self.assertEqual(self.run_("--check").stdout, "index/catalog.json is up to date\n")
 
 
 if __name__ == "__main__":

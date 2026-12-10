@@ -154,5 +154,32 @@ class Versions(unittest.TestCase):
         self.assertNotEqual(run_tool(self.root, "versions").returncode, 0)
 
 
+    def test_uncommitted_edits_are_not_part_of_head(self):
+        self.edit("src/a.py")
+        r = self.check()
+        self.assertEqual((r.returncode, r.stdout, r.stderr),
+                         (0, "versions: every changed generator has a bumped version\n", ""))
+
+    def test_missing_version_reports_diagnostic(self):
+        self.edit("generator.toml", 'id = "v.s.g"\nname = "G"\n')
+        self.commit("missing version")
+        r = self.check()
+        self.assertEqual((r.returncode, r.stdout, r.stderr),
+                         (1, f"{GEN}: version '' in generator.toml is not x.Y.Z semver\nversions: 1 problem(s)\n", ""))
+
+    def test_invalid_tag_name_is_skipped(self):
+        self.edit("generator.toml", toml("1.2.4").replace('"v.s.g"', '"bad id"'))
+        self.commit("invalid id")
+        r = run_tool(self.root, "versions", "tags")
+        self.assertEqual((r.returncode, r.stdout, r.stderr), (0, "", ""))
+
+    def test_usage_rejects_extra_arguments(self):
+        for args in (("check",), ("check", "main", "extra"), ("tags", "main", "extra"), ("--check",)):
+            with self.subTest(args=args):
+                r = run_tool(self.root, "versions", *args)
+                self.assertEqual(r.returncode, 1)
+                self.assertIn("tools/versions: per-generator versions", r.stderr)
+
+
 if __name__ == "__main__":
     unittest.main()
