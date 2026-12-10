@@ -222,7 +222,8 @@ class Routing(unittest.TestCase):
         self.assertEqual([x for x in first["profiles6"] if x], [])
         self.assertEqual(sorted(first["not_yet6"]), [""])        # the size neither design draws
         for pair in ("HFS6:3060", "HFSB6:3060", "CAF6:6060", "HFS6:60120", "HFS6:3090"):
-            self.assertIn(pair, first["other_pairs"])
+            typ, tok = pair.split(":")
+            self.assertIn(tok, first[f"other_pairs_{typ}"])
 
 
 class Recipe(unittest.TestCase):

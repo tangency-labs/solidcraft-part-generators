@@ -256,7 +256,7 @@ class Routing(unittest.TestCase):
         t = self.tables("hfs-extrusion")
         self.assertEqual([x for x in t["profiles6"] if x], [])
         self.assertEqual(t["not_yet6"], [""])
-        self.assertIn("HFS6:3030", t["other_pairs"])
+        self.assertIn("3030", t["other_pairs_HFS6"])
 
     def test_the_second_design_has_the_3030(self):
         t = self.tables("hfs-other-shapes")
