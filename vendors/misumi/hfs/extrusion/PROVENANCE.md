@@ -8,7 +8,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.57.0.
 
-**Declared source conflicts** (297 codes): the source's own printed values contradict each other here, so these rows are shown as CONFLICT and are not counted as passes:
+**Declared source conflicts** (302 codes): the source's own printed values contradict each other here, so these rows are shown as CONFLICT and are not counted as passes:
 
 - cross-section area vs published 1147 -- the printed area 1147 mm2 (band 1143.6 to 1150.4) is not met: ours is 1156.75 mm2 (+9.75, +0.85 %; 6.35 above the band's upper edge, 9.25 above the printed rounding's 1147.5) with every printed dimension, the series values of data/series-common.csv and the cavity read from the vector outline of the drawing (it reproduces the drawn outline to 0.003 mm, both ways). The printed moments are met (+0.15 % and +0.60 %, inside the 1 % band) but the area sits on the same side of them: too much material. The only shared value that would close it is the series web: about 1.88 instead of the drawn 2.0 (1.9 gives 1149.17 here), but 1.95 takes the 6060 to 968.04 (-0.31 %, outside its band) and the 3060 to 590.72, and 1.9 takes the 60120 to 1671.59 (-0.32 %), so no one value of the series fits every size and none is back-solved (RULING E). Declared, shown as CONFLICT (data/conflicts.csv)
 - cross-section area vs published 153 -- the printed area 153 mm2 (band 152.5 to 153.5) cannot be reached together with the printed moments Ix = Iy = 0.57 x 10^4 (band 5650 to 5750): our section gives 149.45 mm2 and 5524 mm4; the five drawn-only dimensions of the cavity (the boss radius, the bore opening sides and the slot webs positions) moved within u = 0.165 mm reach an area of 152.5 at best, and then the moments are 5546, 104 below their band, and the closest compromise (all five at their bounds) leaves the moments 151 mm4 below it. The printed R15, the printed 1 (arc wall), O3.3 and the shared slot values are not moved (data/conflicts.csv)
@@ -31,6 +31,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 - mass per metre vs published 2.69 kg/m (consistency) -- follows from the area conflict: the printed mass 2.69 kg/m agrees with the printed area 994 (2.706 g/cm3), not with the section of the printed dimensions (997.79 mm2 at 2.71 g/cm3 is 2.704) (data/conflicts.csv)
 - mass per metre vs published 3.1 kg/m (consistency) -- follows from the area conflict: the printed mass 3.10 kg/m (two decimals, band 3.095 to 3.105) agrees with the printed area 1147 inside the pooled A6N01SS-T5 fit range 2.702 to 2.705, used as 2.704 (data/materials.csv); our section has 1156.75 mm2 (see the area row), which at 2.704 g/cm3 is 3.128 kg/m, 0.023 beyond the band's upper edge. Shown as CONFLICT (data/conflicts.csv)
 - mass per metre vs published 3.21 kg/m (consistency) -- the printed mass 3.21 kg/m agrees with the printed area 1188 inside the pooled A6N01SS-T5 fit range 2.70201 to 2.70504 (data/materials.csv; the 6060's printed 2.63 and 971 give its lower edge, the 60120's 4.53 and 1677 its upper), used as 2.704 (the midpoint 2.70353 rounded to the fewest decimals that keep it inside the range), but not with our section: 1191.06 mm2 x 2.704 g/cm3 = 3.221 kg/m, 0.006 beyond the printed rounding's upper edge 3.215. The area itself is inside its band (+0.26 %) and the moments are met (+0.30 % and +0.50 %): the section is the drawn one, 3.06 mm2 over the printed area, and the printed mass belongs to the printed area. Declared with the same sweep as the 3090: the series web 1.95 would give 1187.46 mm2 and 3.211 kg/m here, but no one web fits every size (see the 3090 row), so nothing is back-solved (RULING E). Shown as CONFLICT (data/conflicts.csv)
+- mass per metre vs published 4.36 kg/m (consistency) -- the printed mass 4.36 kg/m (two decimals, band 4.355 to 4.365) agrees with the printed area 1614 inside the pooled A6N01SS-T5 fit range 2.702 to 2.705, used as 2.704 (data/materials.csv); our section has 1615.01 mm2 (-0.06 % against the printed area, inside its band), which at 2.704 g/cm3 is 4.367 kg/m, 0.002 above the band's upper edge. The drawn section is mirror symmetric (the drawing's two halves agree to 0.08 mm) and ours is now too: the first reading of the two nooks between the bores of each chamber differed side to side by up to 0.45 mm and, being 1.26 mm2 smaller, met the band; 0.002 kg/m is 0.05 %, 1.3 mm2 of section at this density, inside the drawing's uncertainty, and no value is moved to close it (RULING D). Shown as CONFLICT (data/conflicts.csv)
 - mass per metre vs published 4.53 kg/m (consistency) -- the printed mass 4.53 kg/m agrees with the printed area 1677 inside the pooled A6N01SS-T5 fit range 2.70201 to 2.70504 (data/materials.csv; the 6060's printed 2.63 and 971 give its lower edge, the 60120's 4.53 and 1677 its upper), used as 2.704 (the midpoint 2.70353 rounded to the fewest decimals that keep it inside the range), but not with our section: 1680.39 mm2 x 2.704 g/cm3 = 4.544 kg/m, 0.009 beyond the printed rounding's upper edge 4.535. The area itself is inside its band (+0.20 %) and the moments are met (-0.09 % and +0.23 %): the section is the drawn one with its central cavity centred (sources.toml 7013), 3.39 mm2 over the printed area, and the printed mass belongs to the printed area. Declared; nothing is moved or back-solved (RULING D, E). Shown as CONFLICT (data/conflicts.csv)
 - mass per metre vs published 5.52 kg/m (consistency) -- follows from the area conflict: the printed mass 5.52 kg/m (two decimals, band 5.515 to 5.525) agrees with the printed area 2043 inside the pooled A6N01SS-T5 fit range 2.702 to 2.705, used as 2.704 (data/materials.csv); our section has 1815.62 mm2 (see the area row), which at 2.704 g/cm3 is 4.909 kg/m, 0.606 below the band's lower edge. Shown as CONFLICT (data/conflicts.csv)
 - moment of inertia (larger) of the profile vs published -- part of the area conflict: both moments lie beyond the printed rounding, on the same side as the area (too much material): the larger 634991 mm4 against 633000 (+1991, 1491 beyond the rounding +-500, +0.31 %), the smaller 183737 against 182900 (+837, 787 beyond +-50, +0.46 %); both are inside the 1 % band (data/conflicts.csv)
@@ -222,7 +223,7 @@ Sources hash: `sha256:f5ab1dfffa15d459851421a56b1a90d7ef58eb99dd7a72289fe49a7c0d
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.57.0: 17718 of 17718 dimension rows match, over 483 codes.
+   - SolidCraft 0.57.0: 17703 of 17703 dimension rows match, over 483 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
@@ -670,11 +671,11 @@ Sources hash: `sha256:f5ab1dfffa15d459851421a56b1a90d7ef58eb99dd7a72289fe49a7c0d
    | `KHFS6-5050-4000` | - | 35/35 | `checks/0.57.0/KHFS6-5050-4000.txt` |
    | `HFSB6-5050-500` | - | 36/36 | `checks/0.57.0/HFSB6-5050-500.txt` |
    | `KHFSB6-5050-4000` | - | 35/35 | `checks/0.57.0/KHFSB6-5050-4000.txt` |
-   | `HFS6-50100-500` | - | 55/55 | `checks/0.57.0/HFS6-50100-500.txt` |
-   | `HFS6-50100-1000-LTP-RTP` | - | 61/61 | `checks/0.57.0/HFS6-50100-1000-LTP-RTP.txt` |
-   | `HFS6-50100-300-TPW` | - | 61/61 | `checks/0.57.0/HFS6-50100-300-TPW.txt` |
-   | `KHFS6-50100-4000` | - | 54/54 | `checks/0.57.0/KHFS6-50100-4000.txt` |
-   | `HFSB6-50100-500` | - | 55/55 | `checks/0.57.0/HFSB6-50100-500.txt` |
+   | `HFS6-50100-500` | - | 52/52 + 1 conflict | `checks/0.57.0/HFS6-50100-500.txt` |
+   | `HFS6-50100-1000-LTP-RTP` | - | 58/58 + 1 conflict | `checks/0.57.0/HFS6-50100-1000-LTP-RTP.txt` |
+   | `HFS6-50100-300-TPW` | - | 58/58 + 1 conflict | `checks/0.57.0/HFS6-50100-300-TPW.txt` |
+   | `KHFS6-50100-4000` | - | 51/51 + 1 conflict | `checks/0.57.0/KHFS6-50100-4000.txt` |
+   | `HFSB6-50100-500` | - | 52/52 + 1 conflict | `checks/0.57.0/HFSB6-50100-500.txt` |
    | `HFS6-100100-500` | - | 35/35 + 5 conflicts | `checks/0.57.0/HFS6-100100-500.txt` |
    | `HFS6-100100-497.5-TPW` | - | 42/42 + 4 conflicts | `checks/0.57.0/HFS6-100100-497.5-TPW.txt` |
    | `HFS6-100100-1000-LTP-RTP` | - | 42/42 + 4 conflicts | `checks/0.57.0/HFS6-100100-1000-LTP-RTP.txt` |
