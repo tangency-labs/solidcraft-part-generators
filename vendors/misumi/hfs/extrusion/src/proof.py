@@ -39,14 +39,15 @@ DRAWINGS["30120"] = _s36(575, [655, 447, 690, 547], 120.0)
 DRAWINGS["6060"] = _s36(575, [60, 280, 145, 355], 60.0)
 DRAWINGS["6090"] = _s36(577, [85, 222, 160, 327], 90.0)
 DRAWINGS["60120"] = _s36(577, [320, 218, 396, 354], 120.0)
-def _s36z(page, clip, zoom):
-    """S36 drawings whose top face carries no slot at x = 0 (the 50 and 100 sections, the L): the same page, outline width and padding, with the window set on a top slot."""
-    d = _s36(page, clip, 0.0); d["zoom"] = zoom
+def _s36z(page, clip, zoom, stroke=0.567):
+    """S36 drawings whose top face carries no slot at x = 0 (the 50 and 100 sections, the L): the same page and padding, with the window set on a top slot
+    (p.579 draws its outlines 0.51 pt wide, `tools/proof strokes`)."""
+    d = _s36(page, clip, 0.0, stroke); d["zoom"] = zoom
     return d
 # p.579 (5050, 50100 and 100100 side by side; 0.857 to 0.8625 pt/mm from the drawn outline against the printed 50 / 100) and the right-hand page p.578 (606030: 0.8333 pt/mm)
-DRAWINGS["5050"] = _s36z(579, [72.6, 265.8, 117.5, 310.6], [0.5, 15.0, 19.5, 25.5])
-DRAWINGS["50100"] = _s36z(579, [264.2, 265.9, 309.4, 354.0], [0.5, 40.0, 19.5, 50.5])
-DRAWINGS["100100"] = _s36z(579, [359.3, 265.8, 447.4, 354.0], [5.5, 40.0, 24.5, 50.5])
+DRAWINGS["5050"] = _s36z(579, [72.6, 265.8, 117.5, 310.6], [0.5, 15.0, 19.5, 25.5], 0.51)
+DRAWINGS["50100"] = _s36z(579, [264.2, 265.9, 309.4, 354.0], [0.5, 40.0, 19.5, 50.5], 0.51)
+DRAWINGS["100100"] = _s36z(579, [359.3, 265.8, 447.4, 354.0], [5.5, 40.0, 24.5, 50.5], 0.51)
 DRAWINGS["606030"] = _s36z(577, [709.9, 299.4, 761.9, 351.4], [5.5, 20.0, 24.5, 30.5])
 _S33_HTML = 'MISUMI FA catalogue 2019 (US), page 2689 (<a href="https://us.misumi-ec.com/pdf/fa/2019/2019_US_2688.pdf">PDF</a>, the right-hand page of the two-page spread 2688 / 2689)'
 # S33 p.2689: the six other shapes (clips and outline widths from `tools/proof strokes`; each drawing has its own scale, set from the printed 20 base and the

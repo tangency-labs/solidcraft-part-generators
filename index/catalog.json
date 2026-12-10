@@ -3,8 +3,8 @@
  "generators": [
   {
    "id": "misumi.hfs.extrusion",
-   "name": "MISUMI aluminium extrusions: 5 series 2020 to 2550, other shapes (p.2689), milled HFSP5 (p.2690), 6 series 3030 to 60120",
-   "version": "0.13.0",
+   "name": "MISUMI aluminium extrusions: 5 series 2020 to 2550, other shapes, milled HFSP5, 6 series 3030 to 100100 and 606030",
+   "version": "0.14.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -36,7 +36,11 @@
     "30120",
     "6060",
     "6090",
-    "60120"
+    "60120",
+    "5050",
+    "50100",
+    "100100",
+    "606030"
    ],
    "keywords": [
     "slot profile",
@@ -298,11 +302,60 @@
       "HFSB6-60120-100",
       "HFS5-60120-100"
      ]
+    },
+    {
+     "id": "hfs6-5050",
+     "generator": "extrusion",
+     "pattern": "^K?(?:HFS|HFSB)6-(?P<profile>5050|50100|100100)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "profile": "{profile}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "HFS6-5050-500",
+      "HFSB6-50100-1000-LTP-RTP",
+      "KHFS6-100100-4000",
+      "KHFSB6-5050-4000",
+      "HFS6-100100-497.5-TPW"
+     ],
+     "negative_examples": [
+      "HFS6-5050",
+      "HFS6-50100-",
+      "HFSY6-5050-100",
+      "CAF6-100100-100",
+      "HFS5-5050-100"
+     ]
+    },
+    {
+     "id": "hfs6-606030",
+     "generator": "extrusion",
+     "pattern": "^K?HFS6-(?P<profile>606030)-(?P<length>\\d+(?:\\.\\d+)?)(?P<alterations>(?:-[A-Z0-9]+)*)$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "profile": "{profile}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "HFS6-606030-500",
+      "HFS6-606030-1000-LTP-RTP",
+      "KHFS6-606030-4000",
+      "HFS6-606030-497.5-TPW"
+     ],
+     "negative_examples": [
+      "HFS6-606030",
+      "HFS6-606030-",
+      "HFSB6-606030-100",
+      "CAF6-606030-100",
+      "HFS5-606030-100"
+     ]
     }
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
-   "sources_hash": "sha256:8a3f40fd7eddcda47e97ba489f32a42ea94b412a896c2bcb470f822cd490bd94"
+   "sources_hash": "sha256:51fff5efae482fe047cd477fdeb216c9ced56c9a4c3d5c18b7d7567753185658"
   }
  ]
 }
