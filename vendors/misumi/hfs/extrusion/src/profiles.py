@@ -185,7 +185,8 @@ TABLE_SRC = {"S1": "S22"}
 # the drawing's reading of it, sources.toml rows)
 BACKSOLVED = {"2020": ("slot floor half width (d0 follows: the flank closes at 45 degrees)", 0.15, 2.939, "11, 12"),
               "45A20": ("distance of the left wall's inner face from the bore axis", 0.165, 8.113, "6102"),
-              "30A20": ("distance of the cap's inner face from the bore axis", 0.165, 8.187, "6102")}
+              "30A20": ("distance of the cap's inner face from the bore axis", 0.165, 8.187, "6102"),
+              "5050": ("half width of the bores' notches (one value for all twelve; the drawn notch sides lie 0.981 to 0.993 from the notch axis, mean 0.987)", 0.30, 0.987, "7017")}
 GROOVE_SRC = {"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", ""), "S33": ("S33 p.2689", ""), "S34": ("S34 p.571", ""), "S36": ("S36 p.573", "")}   # S34 (6 series, 2014): no groove is drawn, so this is never printed
 P = {}
 # one merged row per profile: data/profiles.csv (the profile's own values) plus data/series-common.csv (RULING E: every shared value is
@@ -642,6 +643,18 @@ def tap_bores(p: Profile) -> list:
     allb = list(p.bores) + list(p.loop_bores)
     return [allb[i] for i in p.tapped] if p.tapped else list(p.bores)
 
+def tap_arcs(p: Profile, bore) -> int:
+    """How many thread features one tapped bore carries: one per arc of its wall. A plain bore or a keyhole is one arc; a lobed bore (the 2525 and 2550's, and the 5050's with
+    its four notches) is four arcs between the lobes or notches, counted from the free loops (the arcs of the bore's radius about its centre)."""
+    if p.lobes:
+        return 4
+    if p.free:
+        bx, by, d = bore
+        n = sum(1 for segs in free_of(p).loops.values() for s in segs
+                if s[0] == "A" and abs(s[1][0] - bx) < 1e-3 and abs(s[1][1] - by) < 1e-3 and abs(s[2] - d / 2) < 1e-3)
+        return max(n, 1)
+    return 1
+
 def free_of(p: Profile):
     """The closed loops of a free section (src/free.py), built once from data/shape.csv and the shared slot."""
     if p.skey not in _FREE:
@@ -928,7 +941,9 @@ MOMENT_UNIT = {"2020": (10.0, 10.0), "2040": (10.0, 100.0), "4040": (100.0, 100.
                # S36 p.573 / p.575 (x 10^4 mm4): 3060 5.33 / 20.56 (100 mm4 both), 3090 8.44 / 66.28 (100, 100), 30120 11.19 / 152.2 (100, 1000)
                "3060": (100.0, 100.0), "3090": (100.0, 100.0), "30120": (100.0, 1000.0),
                # S36 p.575 / p.577 (x 10^4 mm4, one decimal: 1000 mm4): 6060 41.4 / 41.4, 6090 52.6 / 111.0, 60120 69.0 / 246.7
-               "6060": (1000.0, 1000.0), "6090": (1000.0, 1000.0), "60120": (1000.0, 1000.0)}
+               "6060": (1000.0, 1000.0), "6090": (1000.0, 1000.0), "60120": (1000.0, 1000.0),
+               # S36 p.579 / p.578 (x 10^4 mm4): 5050 21.60 / 21.60 (two decimals: 100 mm4), 50100 42.40 / 153.5 (100, 1000), 100100 265.2 / 265.2 (1000, 1000), 606030 27.3 / 27.3 (1000, 1000)
+               "5050": (100.0, 100.0), "50100": (100.0, 1000.0), "100100": (1000.0, 1000.0), "606030": (1000.0, 1000.0)}
 
 def _half(txt: str) -> float:
     """Half a unit of the last printed digit of a table value ("0.88" -> 0.005, "183" -> 0.5, "3.10" -> 0.005, "3.1" -> 0.05): from the printed

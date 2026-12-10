@@ -1,6 +1,6 @@
 format = "solidcraft-generator/2"
 id = "hfs-other-shapes"
-name = "MISUMI aluminium extrusions, other shapes (2019 p.2689) and 6 series 3030 to 60120 (2014 p.2-571 to p.2-577)"
+name = "MISUMI aluminium extrusions, other shapes (2019 p.2689) and 6 series 3030 to 100100 and 606030 (2014 p.2-571 to p.2-579)"
 license = "CC0-1.0"
 model = "hfs-other-shapes.sc"
 
@@ -12,7 +12,7 @@ length = { type = "decimal", min = 50, max = 4000, step = 0.5, unit = "mm" }
 fixed = { type = "int", min = 0, max = 1 }
 tap_l = { type = "int", min = 0, max = 1 }
 tap_r = { type = "int", min = 0, max = 1 }
-shape_no = { type = "int", min = 1, max = 13 }
+shape_no = { type = "int", min = 1, max = 17 }
 mill_z = { type = "int", min = 0, max = 1 }
 
 [[template]]
@@ -95,3 +95,28 @@ source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-577"
 page = "p.577"
 status = "verified"
 note = "HFS6-60120: the printed 60 x 120 section, slot (8 / 2 / 16.5 / 9), 4-R2 and the four O6.8 bores are followed; the three cavities (the central one is drawn 0.18 mm off the centre line, kept as drawn), the O4.2 corner holes, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat; the area, mass and moments meet the printed table without any back-solve: see the generator README, not guaranteed"
+
+
+[rows."5050"]
+source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-579"
+page = "p.579"
+status = "verified"
+note = "HFS6-5050: the printed 50 square, slot (8 / 2 / 16.5 / 9), 4-R2 and the four O6.8 bores are followed; the central chamber, the three notches of each bore, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the notch half width is back-solved from the printed area within the drawing's uncertainty (drawn 0.987, used 1.051, u = 0.30 mm); the slot floor is flat; see the generator README, not guaranteed"
+
+[rows."50100"]
+source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-579"
+page = "p.579"
+status = "verified"
+note = "HFS6-50100: the printed 50 x 100 section, slot (8 / 2 / 16.5 / 9), 4-R2 and the eight O6.8 bores (keyholes in the upper and lower chambers) are followed; the three chambers, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the area, mass and moments meet the printed table without any back-solve: see the generator README, not guaranteed"
+
+[rows."100100"]
+source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-579"
+page = "p.579"
+status = "verified"
+note = "HFS6-100100: the printed 100 square, slot (8 / 2 / 16.5 / 9), 4-R2 and the four O6.8 bores are followed; the one large chamber, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the drawn section is about 11 % short of the printed area, mass and moments (declared source conflicts in data/conflicts.csv, not tuned): see the generator README, not guaranteed"
+
+[rows."606030"]
+source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-578"
+page = "p.578"
+status = "verified"
+note = "HFS6-606030: the printed L-shaped 60 x 60 section (the upper-left quarter missing), slot (8 / 2 / 16.5 / 9), 5-R2, the inside R0.3, the three O6.8 bores and the five O4.2 holes 23.2 apart are followed; the two chambers, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the drawn section is 0.76 % above the printed area (declared source conflict in data/conflicts.csv, not tuned): see the generator README, not guaranteed"

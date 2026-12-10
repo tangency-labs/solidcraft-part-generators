@@ -506,7 +506,6 @@ KHFSY6-3030-4000
 !GFS6-3030-500  # valid 6 series type, not modelled: the high rigidity section (p.571)
 !HFSL6-3030-500  # valid 6 series type, not modelled: the light section (p.571)
 !HFS6-30300-500  # valid 6 series size, not modelled yet (the only type listed is EFS6, which is not modelled)
-!HFS6-606030-500  # valid 6 series size, not modelled yet (its section is not drawn in full here: see the generator's README)
 !HFS6-2020-500  # 2020 is a 5 series size, not a size of HFS6
 HFS6-3060-500
 HFS6-3060-50
@@ -594,6 +593,42 @@ KHFS6-60120-4000
 !HFS6-60120-100-LTP-TPW  # end tapping given twice for the left end
 !HFS6-6090-500-LCH-X5  # wrench access holes: valid, not modelled on the 6 series
 !NEFS6-6090-500  # valid 6 series type, not modelled (A6063S-T5, p.577)
+HFS6-5050-500
+HFS6-5050-1000
+HFS6-5050-497.5-TPW
+HFS6-5050-400-LTP-RTP
+KHFS6-5050-4000
+HFSB6-5050-500
+KHFSB6-5050-4000
+HFS6-50100-500
+HFS6-50100-1000-LTP-RTP
+HFS6-50100-300-TPW
+KHFS6-50100-4000
+HFSB6-50100-500
+HFS6-100100-500
+HFS6-100100-497.5-TPW
+HFS6-100100-1000-LTP-RTP
+KHFS6-100100-4000
+HFSB6-100100-500
+KHFSB6-100100-4000
+HFS6-606030-500
+HFS6-606030-1000
+HFS6-606030-497.5-TPW
+HFS6-606030-400-LTP-RTP
+KHFS6-606030-4000
+!CAF6-5050-500  # CAF6 is not in the type table of p.579 (the 5050, 50100 and 100100 list HFS6 and HFSB6 only)
+!KHFS6-5050-1000  # not sold: p.579 has no 1000 mm fixed-length table
+!KHFS6-100100-1000  # not sold: p.579 has no 1000 mm fixed-length table
+!NFS6-5050-500  # valid 6 series type, not modelled (A6063S-T5, p.579)
+!NFSB6-50100-500  # valid 6 series type, not modelled (A6063SS-T5, p.579)
+!HFST6-5050-500  # valid 6 series type, not modelled: the 5050's other section (p.579)
+!HFS6-5050-100.3  # length 100.3 mm is not a multiple of 0.5 mm
+!HFS6-100100-500-LCH-X5  # wrench access holes: valid, not modelled on the 6 series
+!HFSB6-606030-500  # HFSB6 is not in the type table of p.578 (the 606030 lists HFS6 only)
+!CAF6-606030-500  # CAF6 is not in the type table of p.578 (the 606030 lists HFS6 only)
+!KHFS6-606030-1000  # not sold: p.578 has no 1000 mm fixed-length table
+!KHFSB6-606030-4000  # not sold: p.578's fixed-length table lists KHFS6 only
+!NEFS6-606030-500  # valid 6 series type, not modelled (A6063S-T5, p.578)
 !HFS5-3030-500  # 3030 is a 6 series size, not a size of HFS5
 !NFS5-3030-500  # 3030 is a 6 series size, not a size of NFS5
 HFSP5-2020-500

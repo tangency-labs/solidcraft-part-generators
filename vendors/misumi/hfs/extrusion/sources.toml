@@ -69,9 +69,9 @@ pages = "2-571 (the 30 mm square, slot 8: drawing, type table, product table, Co
 
 [[source]]
 id = "S36"
-catalogue = "MISUMI FA catalogue 2014, \"6 Series Aluminum Extrusions 30, 60mm\" (HFS6-3060, HFS6-6060, HFS6-3090, HFS6-30120, HFS6-6090 and HFS6-60120 and the types of their type tables): the drawings, the type tables, the Configurable and Fixed Length tables and the product tables (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4)"
+catalogue = "MISUMI FA catalogue 2014, \"6 Series Aluminum Extrusions 30, 60mm\" (HFS6-3060, HFS6-6060, HFS6-3090, HFS6-30120, HFS6-6090, HFS6-60120, HFS6-5050, HFS6-50100, HFS6-100100 and HFS6-606030 and the types of their type tables): the drawings, the type tables, the Configurable and Fixed Length tables and the product tables (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4)"
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_573.pdf"
-pages = "2-573 (the 3060; p2_573.pdf holds the spread 2-573 / 2-574, page index 0), 2-575 (the 6060; https://in.misumi-ec.com/pdf/fa/2014/p2_575.pdf holds 2-575 / 2-576), 2-576 (the 3090, 30120 and 30300, the right-hand page of the same spread) and 2-577 (the 6090 and 60120; https://in.misumi-ec.com/pdf/fa/2014/p2_577.pdf holds 2-577 / 2-578, whose right-hand page 2-578 is the other shapes: 606030, HFS30A6 and the rest, not used here). The clips of the drawings are in the PDF's own frame (p.573 is cropped 45.35 pt from the origin, the others are not)"
+pages = "2-573 (the 3060; p2_573.pdf holds the spread 2-573 / 2-574, page index 0), 2-575 (the 6060; https://in.misumi-ec.com/pdf/fa/2014/p2_575.pdf holds 2-575 / 2-576), 2-576 (the 3090, 30120 and 30300, the right-hand page of the same spread) and 2-577 (the 6090 and 60120; https://in.misumi-ec.com/pdf/fa/2014/p2_577.pdf holds 2-577 / 2-578, whose right-hand page 2-578 is the other shapes: the 606030 is used (its HFS6 drawing, type table and product table), the HFS30A6 and the rest are not) and 2-579 (the 5050, 50100 and 100100; https://in.misumi-ec.com/pdf/fa/2014/p2_579.pdf holds 2-579 / 2-580, page index 0). The clips of the drawings are in the PDF's own frame (p.573 is cropped 45.35 pt from the origin, the others are not)"
 
 [[source]]
 id = "S35"
@@ -1083,9 +1083,9 @@ note = "labelled. The density is the pooled 2014 A6N01SS-T5 value (data/material
 [[dimension]]
 id = 7009
 item = "HFS6-3030: valid codes that are refused as not modelled"
-value = "types NEFS6, NEFSB6, EFS6, EFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6, HFSLB6 (light) and the flat-sided, one-sided and other types of p.572 and p.757; the sizes 30300, 5050, 50100, 100100 and 606030. Reasons: 30300 lists the EFS6 only and its configurable area 2962 disagrees with its fixed-length area 2,970 (S36 p.576); 5050, 50100 and 100100 have four-lobed bore cores (a 44 mm2 loop round each O6.8 bore) and multi-chamber cavities that the section tables here do not yet carry (an automatic read of the 5050 with a plain cavity gives 909.7 mm2 against the printed 857); 606030 has a non-convex L-shaped outline (S36 p.578)"
+value = "types NEFS6, NEFSB6, EFS6, EFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6, HFSLB6 (light) and the flat-sided, one-sided and other types of p.572 and p.757; the size 30300 (the 5050, 50100, 100100 and 606030 were refused until 0.13.0 and are modelled since 0.14.0, rows 7017 to 7019); the types NFS6 and NFSB6 of the 5050, 50100 and 100100 and the 5050's HFSL6, HFSF6 and HFST6. Reason for the 30300: it lists the EFS6 only and its configurable area 2962 disagrees with its fixed-length area 2,970 (S36 p.576)"
 source = ["S2"]
-source_text = "S2 p.757 tapping table (the 6 series sizes it lists); S34 p.571 type table; S36 p.576 (30300), p.579 (5050, 50100, 100100), p.578 (606030)"
+source_text = "S2 p.757 tapping table (the 6 series sizes it lists); S34 p.571 type table; S36 p.576 (30300), p.579 (5050, 50100, 100100 type table)"
 page = "p.571, p.757"
 status = "published"
 note = "recorded so that nothing is guessed: each is a valid catalogue code whose section this generator has not read; the checker and the code reader refuse it as not modelled (NOT_YET / OTHER_TYPES in src/ext.py)."
@@ -1160,6 +1160,36 @@ page = "p.573, p.575, p.576 and p.577 type and fixed length tables"
 status = "labelled"
 note = "labelled. HFSY6 is not in these tables, so HFSY6-3060 and the others are refused as not sold; HFSB6 and CAF6 are not sold in the 3090, 30120, 6090 and 60120."
 
+[[dimension]]
+id = 7017
+item = "HFS6-5050: the half width of the bores' notches (RULING D back-solve)"
+value = "drawn 0.987 mm from the notch axis (0.981 to 0.993 over the twelve notches, mean of the orbit), used 1.051 mm (the notch 2.10 wide against the drawn 1.97)"
+source = ["S36"]
+source_text = "S36 p.579 drawing HFS6-5050 (the vector outline of the four bore loops: each bore is a circle O6.8 with three notches whose walls run on the bore's diagonals, tip flat 5.48 from the bore axis, tip corners R0.5, junction fillets R0.3 with the bore; the fourth side faces the centre and is the chamber's wall)"
+page = "p.579"
+status = "derived"
+note = "the one drawn-only value of the 5050 moved to meet a printed figure. The section from the drawing and the series values has 860.42 mm2 with the drawn notch (+0.40 %, 0.85 mm2 above the 0.3 % band's upper edge 859.57 of the printed 857; mass 2.327 against 2.32 printed). The notch half width is the value that moves the area without moving any other drawn number: 0.064 mm per side takes the area to 857.00 (mass 2.317, Ix = Iy = 216527 against 216000 printed, +0.24 %), 0.21 u (u = 0.30 mm, half the 0.595 mm line width of the 0.51 pt outline at 0.857 pt/mm). No other drawn value is touched (the chamber walls, the tip distance 5.48 and the rounds stay as read); the shared series values are never moved (RULING E)."
+
+[[dimension]]
+id = 7018
+item = "the 6 series sizes 5050, 50100, 100100 and 606030 of S36: the sections and their drawn-only values"
+value = "read from the fill outlines of the drawings (the outer loop and every chamber, bore loop and hole; scale 0.857, 0.8625, 0.8615 and 0.8333 pt/mm from the printed 50, 100, 100 and 60), recentred on the outer loop's bounding box and symmetrised: D4 on the 5050 (orbit deviation 0.03 mm at most), D2 on the 50100 (0.20) and the 100100 (0.19, the drawing's two axes differ: its wall between the slots lies 43.3 from the centre across the sides and 44.9 across the top and bottom), the diagonal mirror on the 606030 (0.04); the outer loops are the series slot on the printed faces (5050: 4 faces, 2 slots each at +-10; 50100: 2 and 4 slots at +-10 and +-15, +-35; 100100: 4 slots at +-15 and +-35 on each face; 606030: six faces, 8 slots, 5-R2 and the inside R0.3)"
+source = ["S36"]
+source_text = "S36 p.579 drawings HFS6-5050, HFS6-50100 and HFS6-100100, p.578 drawing HFS6-606030 (labels: 4-O6.8, 4-R2, 15/20/15; 8-O6.8, 15/20/30/20/15; 4-O6.8; 3-O6.8, 5-O4.2 23.2 apart, 5-R2, R0.3, 12, 2, 15/30/15) and their vector outlines"
+page = "p.578, p.579"
+status = "measured"
+note = "measured, not dimensioned, except the printed numbers. Drawn-only: every chamber wall, arm, round and nook (rows of data/shape.csv, status measured), the 5050's notch tip distance 5.48 and rounds R0.5 and R0.3, the 50100's keyhole nooks; printed beats drawn: the bores are O6.8 where the drawn circles read 6.77 (the 100100: 6.6 to 6.8), the 606030's five O4.2 holes sit 3.4 from the faces (23.2 apart) where the drawing reads 3.5. The 12 printed on the 606030 is the lip to lip width of the slot (8 + 2 + 2), the 2 the web. The chamber of the 5050 is the 6060's R6 bore core about each bore with walls 4 from the centre and the 45 degree arms at the series web 2.0 from the slot flanks; the 50100's and the 100100's chambers are read as drawn with the series web where the walls run parallel to a slot flank (F rows)."
+
+[[dimension]]
+id = 7019
+item = "the 6 series sizes 5050, 50100, 100100 and 606030: printed area, mass and moments against the section; tapping; types"
+value = "printed 857 mm2 / 2.32 kg/m / 21.60 and 21.60 x 10^4 mm4 (5050); 1614 / 4.36 / 42.40 and 153.5 (50100); 2043 / 5.52 / 265.2 and 265.2 (100100); 864 / 2.33 / 27.3 and 27.3 (606030); the sections have 857.00, 1613.75, 1815.62 and 870.56 mm2; 4, 4, 4 and 3 tapped holes per end (S2 p.757); HFS6 and HFSB6 in the 5050, 50100 and 100100, HFS6 only in the 606030; fixed lengths 4000 only"
+source = ["S36"]
+source_text = "S36 product tables: p.579 (KNFS6 / KHFS6 / KHFSB6 5050: 2.32, 857, 21.60, 21.60; 50100: 4.36, 1614, 42.40, 153.5; 100100: 5.52, 2043, 265.2, 265.2) and p.578 (HFS6 606030: 2.33, 864, 27.3, 27.3); S2 p.757 tapping table"
+page = "p.578 and p.579 product tables, p.757"
+status = "published"
+note = "published figures against the section built from the drawings and the series values. The 5050 meets all four (area by the ruling-D back-solve of row 7017: Ix = Iy +0.24 %). The 50100 meets all four with no back-solve (area -0.02 %, smaller moment +0.43 %, larger -0.01 %, mass 4.364). The 100100 does not: area -11.13 %, moments -9.4 % and -7.0 %, mass 4.909 against 5.52; the chamber walls would have to move 0.64 mm everywhere (2.1 u), so the area, mass and moments rows are declared source conflicts (data/conflicts.csv). The 606030's area is +0.76 % (870.56; the drawn outline alone gives 856.22, -0.90 %, and the printed 864 lies between) and its mass 2.354 against 2.33, declared conflicts; its moments are met (+0.52 %). The density stays 2.704 g/cm3: the pool is the 2040, 3030, 3060, 30120, 6060, 60120, 5050 and 50100 (2.702 to 2.705); the 100100 and 606030 have declared area conflicts and are left out (the 606030's own printed figures would have narrowed the range to 2.702 to 2.704 and moved the value to 2.703). The 5050 tapped holes are the bores' three arcs each (twelve thread features per end)."
+
 [[note]]
 text = "\"Labelled\" = printed as a number on the drawing. \"Measured\" = read from the vertex coordinates of the"
 
@@ -1170,7 +1200,7 @@ text = "vector outline of that same drawing (public page, no CAD file), accuracy
 text = "nearest 0.1 mm that is consistent with the labelled dimensions."
 
 [[note]]
-text = "Source count for the MISUMI generator: 102 dimension rows (6 documents counting S4 below)."
+text = "Source count for the MISUMI generator: 105 dimension rows (6 documents counting S4 below)."
 
 [[dimension]]
 id = 6101

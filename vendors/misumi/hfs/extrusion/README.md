@@ -1,4 +1,4 @@
-# misumi.hfs.extrusion: MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550, the other shapes of p.2689, the milled HFSP5 of p.2690 and the 6 series 3030, 3060, 3090, 30120, 6060, 6090 and 60120
+# misumi.hfs.extrusion: MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525, 2550, the other shapes of p.2689, the milled HFSP5 of p.2690 and the 6 series 3030, 3060, 3090, 30120, 6060, 6090, 60120, 5050, 50100, 100100 and 606030
 
 Type the ordering code, get the part: `HFS5-2020-497.5-TPW-LEV-REH` inserts a 497.5 mm MISUMI 5 series 2020 extrusion, tapped
 at both ends, with three vertical wrench access holes at the left end and three horizontal ones at the right, as a native,
@@ -10,7 +10,7 @@ end), `HFS5-4040-500-TPW` the 40 x 40 profile with two slots on each side and fo
 Every number comes from the MISUMI FA catalogue (2014, pages 2-529 and 2-530, the 6 series page 2-571 and the alteration pages 2-755 to 2-760; for the
 2060, 2080, 4060, 4080, 2525 and 2550, the 2019 US edition, page 2688) and is cited in `sources.toml`.
 
-This generator models the **2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550 profiles**, the six other shapes of the 2019 page 2689 and the **6 series 3030, 3060, 3090, 30120, 6060, 6090 and 60120**. The other 6 series sizes (30300, 5050, 50100, 100100, 606030) and the other types are refused as not modelled (lists in the sections on the 3030 and on the six larger sizes). On the 2040, 4040,
+This generator models the **2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550 profiles**, the six other shapes of the 2019 page 2689 and the **6 series 3030, 3060, 3090, 30120, 6060, 6090, 60120, 5050, 50100, 100100 and 606030**. The other 6 series size (30300) and the other types are refused as not modelled (lists in the sections on the 3030 and on the six larger sizes). On the 2040, 4040,
 2060, 2080, 4060 and 4080, wrench access holes are valid alterations that are refused as not modelled (the catalogue shows where they go on a one-slot section
 only), and `HFSY5` is refused because p.530 does not list it. The 2060, 2080, 4060 and 4080 are sold as `HFS5` and `KHFS5` only (page 2688
 lists no other type for them: `HFSB5`, `NFS5` and `CAF5` are refused as not sold); the 2525 and 2550 are sold as `HFS5`, `HFSB5`, `KHFS5` and `KHFSB5` (4000 mm only), `NFS5`, `CAF5` and `HFSY5` refused. **The 2525 carries a declared source conflict** in its printed area (320 mm²), mass (0.81 kg/m) and, by 29 mm⁴, its moments: the drawn section is 302.9 mm² (`data/conflicts.csv`, `sources.toml` row 6005). **The 4040 carries a declared source conflict:** MISUMI's printed area (472 mm²) cannot be reached
@@ -122,7 +122,7 @@ rows now name the profiles they apply to, and the 6 series rows are the 3030's o
   at the pooled 2.704 g/cm3 of A6N01SS-T5, 0.899 kg/m (7005).
 - **End tapping**: M8, depth 24, one hole per end in the centre bore only (S2 p.757); the corner holes are not tapped. Heli-coil tapping and wrench access holes are refused.
 - **Not modelled** (valid catalogue codes, refused with "not modelled"): the types NEFS6, NEFSB6, EFS6 and EFSB6 (no corner holes), GFS6 (high rigidity), NFSL6, HFSL6
-  and HFSLB6 (light), NFS6 and NFSB6, and the flat-sided, one-sided and other types of p.572; the sizes 30300, 5050, 50100, 100100 and 606030 (the next section;
+  and HFSLB6 (light), NFS6 and NFSB6, and the flat-sided, one-sided and other types of p.572; the size 30300 (the next section;
   sources.toml 7009).
 
 ## The 6 series 3060, 3090, 30120, 6060, 6090 and 60120 (2014 catalogue p.2-573, p.2-575, p.2-576, p.2-577)
@@ -159,10 +159,36 @@ the 6060 has none).
   the 3090 / 30120 (83.2, 113.2) and the 6090 / 60120 (53.2 across, 83.2, 113.2 along) are printed too.
 - **Refused as not modelled**, with the reason (sources.toml 7009):
   - **30300**: the page lists the EFS6 only (no HFS6), and its configurable table's area (2962) disagrees with its own fixed-length table (2,970).
-  - **5050, 50100, 100100**: the bore cores are four-lobed cross notches (a 44 mm2 loop around each O6.8 bore, about 8 mm2 more than the circle), the 50100 has four
-    ringed bores in the eight 8-O6.8 and the 100100 several chambers. The vector read of the 5050 as a plain cavity gives 909.7 mm2 against 857 printed: the notch
-    loops and the corner details are not yet modelled, so there is no section that could meet the printed table. They stay refused until they are.
-  - **606030**: the L-shaped (non-convex) outline of p.578 needs more than the four-face loop `data/shape.csv` writes for the outer boundary.
+
+## The 6 series 5050, 50100, 100100 and 606030 (2014 catalogue p.2-579 and p.2-578, 0.14.0)
+
+`HFS6-5050-500`, `HFSB6-50100-500`, `HFS6-100100-500` (p.579, HFS6 and HFSB6, `KHFS6` / `KHFSB6` in 4000 only) and `HFS6-606030-500` (p.578, HFS6 only, `KHFS6-606030-4000`).
+Same slot, corner round, bore and tapping as the 3030 (series values of `data/series-common.csv`, RULING E); the chambers, notches and keyholes are read from the vector
+outlines of the drawings and written in `data/shape.csv` (sources.toml 7018): recentred on the outer loop and symmetrised (D4 on the 5050, D2 on the 50100 and the 100100,
+the diagonal mirror on the 606030; the largest deviation of any wall from its orbit is 0.20 mm, u = 0.30 mm). Printed beats drawn: Ø6.8 bores, the 606030's 5-Ø4.2 holes 23.2
+apart, 5-R2 and the inside R0.3.
+
+| size | our area | printed | our mass at 2.704 | printed | moments (ours / printed, smaller then larger) |
+|---|---|---|---|---|---|
+| 5050 | 857.00 (back-solve, below) | 857 | 2.317 | 2.32 | 216527 / 216000 (+0.24 %), the same |
+| 50100 | 1613.75 (-0.02 %) | 1614 | 4.364 | 4.36 | 425829 / 424000 (+0.43 %), 1534803 / 1535000 (-0.01 %) |
+| 100100 | 1815.62 (-11.13 %, conflict) | 2043 | 4.909 (conflict) | 5.52 | 2403481 and 2467041 / 2652000 (-9.4 %, -7.0 %, conflict) |
+| 606030 | 870.56 (+0.76 %, conflict) | 864 | 2.354 (conflict) | 2.33 | 274432 / 273000 (+0.52 %), the same |
+
+- **5050**: each O6.8 bore is a circle with three notches on its diagonals (the fourth side, towards the centre, is the chamber's wall); the central chamber has R6 cores
+  about the bores, walls 4 from the centre and 45 degree arms at the series web from the slot flanks. One ruling-D back-solve: the notch half width, drawn 0.987 (0.981 to
+  0.993 over the twelve notches), used 1.051 (0.064 per side, 0.21 u), takes the area from 860.42 (+0.40 %, outside the 0.3 % band) to 857.00 (sources.toml 7017). Each bore is
+  tapped on its three arcs: 12 thread features per end.
+- **50100**: three chambers; the eight O6.8 bores are keyholes in the upper and lower chamber outlines, the four outer ones tapped. Meets all four printed figures with no back-solve.
+- **100100**: one large chamber (its wall between the slots lies 43.3 from the centre across the sides and 44.9 across the top and bottom, so the drawn section is not square-symmetric, where
+  the printed moments are equal). The chamber's walls would have to move 0.64 mm everywhere (2.1 u) to reach the printed area: area, mass and moments are declared source
+  conflicts (`data/conflicts.csv`), nothing is tuned.
+- **606030**: an L of three 30 x 30 cells (the upper-left quarter missing): six faces, eight slots, five R2 corners and the inside R0.3, two chambers, three O6.8 bores (three tapped
+  holes per end) and five O4.2 holes. The drawn outline gives 856.22 mm2 (-0.90 %) and the series slot 870.56 (+0.76 %); the printed 864 lies between: area and mass are declared
+  conflicts.
+- **Density** stays 2.704 g/cm3: the 5050 and 50100 join the pool (2.702 to 2.705); the 100100 and 606030 have declared area conflicts and are left out.
+- **Still refused**: the 30300, and the types NFS6 / NFSB6 (all four sizes) and the 5050's HFSL6, HFSF6 and HFST6.
+- No SolidCraft or proof build was run for these sizes in this change: the spec checks (`checks/`) are added with the first build check, so `PROVENANCE.md` stays at level none until then.
 
 ## 2. The design
 
@@ -319,7 +345,7 @@ the section is 181.96 mm², 1.04 below the printed 183 and outside the 0.3 % ban
 more); the area is therefore a declared source conflict (`data/conflicts.csv`, shown as CONFLICT, never counted as a match). Ix = Iy and the
 mass stay in band. The catalogue prints no section modulus and no density. Density is set per stated material (`data/materials.csv`,
 `src/profiles.py density`): a printed value first; else one back-solved from that material's own printed mass and printed area
-(A6063SS-T5: 2.72 g/cm³ from the 2040 row alone, the 4040 left out; A6N01SS-T5: 2.704 g/cm³ pooled from the 2040, 3030, 3060, 30120, 6060 and 60120 rows, range 2.702 to 2.705, the 2020, 4040, 3090 and 6090 left out, see their conflicts; A6N01SS-T5 or 6005A-T5, the 2060, 2080, 4060 and 4080 of the 2019 page: 2.71 g/cm³ from their own four rows, range 2.704 to 2.711, never pooled with the 2014 rows); else, when the printed
+(A6063SS-T5: 2.72 g/cm³ from the 2040 row alone, the 4040 left out; A6N01SS-T5: 2.704 g/cm³ pooled from the 2040, 3030, 3060, 30120, 6060, 60120, 5050 and 50100 rows, range 2.702 to 2.705, the 2020, 4040, 3090, 6090, 100100 and 606030 left out, see their conflicts; A6N01SS-T5 or 6005A-T5, the 2060, 2080, 4060 and 4080 of the 2019 page: 2.71 g/cm³ from their own four rows, range 2.704 to 2.711, never pooled with the 2014 rows); else, when the printed
 figures are too coarse (A6063S-T5: the 2020's one-decimal mass allows 2.46 to 3.01), the alloy's published nominal value (2.70 g/cm³,
 Hydro's EN AW-6063 data sheet, S30). Never another alloy's value. The mass row is therefore a check of our area against the printed
 area, not independent evidence. `tools/check` passes every code in `codes.txt` on SolidCraft 0.55.0 and 0.57.0.

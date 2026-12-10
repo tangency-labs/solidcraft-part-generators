@@ -79,7 +79,7 @@ def milled_slots(sp):
 
 # printed counts of the R1 rounds of each shape (S33 p.2689 "4-R1", "5-R1", "3-R1")
 # and of the 3030 (S34 p.571 "4-R2")
-CORNER_PRINTED = {"30A20": 4, "45A20": 4, "60A20": 4, "404020": 5, "R404020": 4, "R2020": 3, "3030": 4, "3060": 4, "3090": 4, "30120": 4, "6060": 4, "6090": 4, "60120": 4}
+CORNER_PRINTED = {"30A20": 4, "45A20": 4, "60A20": 4, "404020": 5, "R404020": 4, "R2020": 3, "3030": 4, "3060": 4, "3090": 4, "30120": 4, "6060": 4, "6090": 4, "60120": 4, "5050": 4, "50100": 4, "100100": 4, "606030": 5}
 # the free sections whose first slot's floor lies the printed core from the opposite slot's floor (the 3030: S34 p.571 "12", the common 30 - 2 x 9)
 CORE_OPPOSITE = {"3030"}
 
@@ -429,9 +429,9 @@ def check(e, sc, out):
                   "S1 drawing, S2 p.757", "tap drill, not the nominal thread diameter")
     for side in e.end_tap:
         sel =[t for t in th if (t["start"] < 1 if side == "L" else t["end"] > L - 1) and t["designation"] == thread]
-        arcs = 4 if sp.lobes else 1                                  # the lobed bore is four arcs between its lobes, one thread feature on each
-        R.eq(f"tap {side}: {thread} threads present", len(tapped) * arcs, len(sel), "S2 p.757",
-             f"{len(tapped)} tapped hole(s) per end" + (f", {arcs} thread features on the arcs of each bore" if arcs > 1 else ""))
+        arcs = [pr.tap_arcs(sp, b) for b in tapped]                  # the lobed bore is four arcs between its lobes or notches, one thread feature on each
+        R.eq(f"tap {side}: {thread} threads present", sum(arcs), len(sel), "S2 p.757",
+             f"{len(tapped)} tapped hole(s) per end" + (f", {max(arcs)} thread features on the arcs of each bore" if max(arcs) > 1 else ""))
         if sel:
             lens = [t["end"] - t["start"] for t in sel]
             if side in e.wrench:
