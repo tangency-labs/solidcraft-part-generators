@@ -154,7 +154,7 @@ the 6060 has none).
   upper), used as 2.704. The rule: the midpoint of the range, rounded to the fewest decimals (2, then 3, then 4) that keep it inside the range (2.7035 to two decimals,
   2.70, would be outside). No other group changes (their 2-decimal values are inside their ranges). The fit uses the printed areas and masses only, so a mass
   conflict is a section whose area differs from the printed one: 2040 (0.0003 under), 3090 (0.002 over, follows its area conflict), 30120 (0.006 over) and 60120 (0.009 over)
-  are declared; the 6060 is inside its band.
+  are declared; the 6060 is inside its band. A mass conflict holds at one material's density: `data/conflicts.csv` has a `material` column (blank = every material), so the 2040's holds for A6N01SS-T5 (2.704) and not for the NFS5 / NFSB5 2040 in A6063SS-T5 (2.72, 0.8799, inside its band). The band is half a unit of the printed digit taken from the printed text (3.10 is +-0.005, 3.1 is +-0.05).
 - **Centred**: the 60120's central cavity is drawn 0.188 mm off the centre line, 0.69 u with u = 0.272 mm (half the line plus the scale error), so it is modelled mirror-symmetric (sources.toml 7013); the centroid is 0.016 mm off. The 3060's O4.2 holes are at the printed 53.25 along;
   the 3090 / 30120 (83.2, 113.2) and the 6090 / 60120 (53.2 across, 83.2, 113.2 along) are printed too.
 - **Refused as not modelled**, with the reason (sources.toml 7009):

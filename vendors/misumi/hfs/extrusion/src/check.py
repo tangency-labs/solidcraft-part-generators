@@ -333,11 +333,11 @@ def check(e, sc, out):
         else:
             R.num(*area_row, "published to 3 figures: band 0.3 % of the value, never below half a unit (0.5 mm2)")
         pm = sp.published_mass
-        half = 0.05 if abs(pm * 10 - round(pm * 10)) < 1e-9 else 0.005
+        half = pr.MASS_HALF[sp.key]                 # half a unit of the printed digit, from the printed decimals ("3.10" is +-0.005, "3.1" is +-0.05)
         dn = pr.density(e.material, sp.page.split(' ', 1)[0])
         mass_row = (f"mass per metre vs published {pm:g} kg/m (consistency)", pm, endface * dn.value * 1e-3, half, tsrc)
-        if (sp.key, "mass") in pr.CONFLICTS:
-            R.conflict(*mass_row, pr.CONFLICTS[(sp.key, "mass")] + " (data/conflicts.csv)")
+        if pr.mass_conflict(sp.key, e.material):
+            R.conflict(*mass_row, pr.mass_conflict(sp.key, e.material) + " (data/conflicts.csv)")
         else:
             R.num(*mass_row, f"area x {pr.density_text(dn)} (data/materials.csv): a check of our area against the printed area, not "
                              f"independent of it; band is half a unit of the printed digit")
