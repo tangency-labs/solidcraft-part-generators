@@ -258,6 +258,41 @@ class Recipe(unittest.TestCase):
                     got = [nm for nm, p in th.items() if nm.startswith("TapL") and abs(math.hypot(p["faces"][0]["point"][1] - b[0], p["faces"][0]["point"][2] - b[1]) - b[2] / 2) < 1e-5]
                     self.assertEqual(len(got), pr.tap_arcs(pr.P[k], b))
 
+    def test_every_arc_as_built_has_the_shape_tables_radius_and_starts_on_a_ref(self):
+        """CI round 2: SolidCraft built the 5050 one R6 arc short (and one R3.4 over) 29.4 mm2 short of the section, from the one arc that started on
+        coordinates (the first element of a loop). The recipe's proven form is an arc that starts on the previous element's end: no arc of this recipe starts on
+        coordinates, and the radii counts of each new sketch (arcs and circles, from the three points) are the shape table's."""
+        from collections import Counter
+        cmds = self.cmds()
+        for k in NEW:
+            i = next(j for j, c in enumerate(cmds) if c["command"] == "sketch.create" and c["params"]["name"] == f"Profile{k}")
+            j = next(m for m in range(i, len(cmds)) if cmds[m]["command"] == "sketch.finish")
+            ids = {}; nl = na = 0; got = Counter(); starts = []
+            def val(x):
+                if isinstance(x, str):
+                    n, w = x.split("."); return ids[n][w]
+                return tuple(x)
+            for c in cmds[i + 1:j]:
+                q = c["params"]
+                if c["command"] == "sketch.line":
+                    pts = q["points"]; a = val(pts[0]); pend = {}
+                    for x in pts[1:]:
+                        nl += 1; e = val(x); pend[f"l{nl}"] = {"start": a, "end": e}; a = e
+                    ids.update(pend)
+                elif c["command"] == "sketch.arc.three_point":
+                    na += 1; starts.append(q["start"]); s, e, m = val(q["start"]), val(q["end"]), tuple(q["through"])
+                    d = 2 * (s[0] * (m[1] - e[1]) + m[0] * (e[1] - s[1]) + e[0] * (s[1] - m[1]))
+                    ux = ((s[0]**2 + s[1]**2) * (m[1] - e[1]) + (m[0]**2 + m[1]**2) * (e[1] - s[1]) + (e[0]**2 + e[1]**2) * (s[1] - m[1])) / d
+                    uy = ((s[0]**2 + s[1]**2) * (e[0] - m[0]) + (m[0]**2 + m[1]**2) * (s[0] - e[0]) + (e[0]**2 + e[1]**2) * (m[0] - s[0])) / d
+                    got[round(math.hypot(s[0] - ux, s[1] - uy), 3)] += 1; ids[f"a{na}"] = {"start": s, "end": e}
+                elif c["command"] == "sketch.circle.center":
+                    got[round(q["diameter"] / 2, 3)] += 1
+            want = Counter(round(sg[2], 3) for segs in pr.free_of(pr.P[k]).loops.values() for sg in segs if sg[0] == "A")
+            want.update(round(b[2] / 2, 3) for b in pr.P[k].bores)
+            with self.subTest(size=k):
+                self.assertEqual(got, want)
+                self.assertTrue(all(isinstance(x, str) for x in starts), "an arc starts on coordinates")
+
     def test_the_sketch_replays_to_the_section(self):
         """Every loop closes on itself and the loops' areas are the shape table's; the circles are the separate bores."""
         cmds = self.cmds()
