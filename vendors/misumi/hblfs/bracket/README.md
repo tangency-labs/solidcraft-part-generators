@@ -10,8 +10,10 @@ of 2019_US_2734.pdf and 2019_US_2776.pdf). Alterations and sets are on pp.2736
 and 2778; captured-washer screw compatibility is on p.2858. Plain and B codes
 share geometry; B is black cathodic electrodeposition coating, not anodising.
 The material is ADC12. Mass uses the reviewer-specified JIS H 5302 reference
-2.70 g/cm3, never a density fitted to modelled volume. The band is printed
-rounding (0.5 g) plus casting variation (3% of printed mass).
+2.70 g/cm3, never a density fitted to modelled volume. Mass is a declared gap, shown as printed versus modelled and excluded from passes
+and failures. The modelled casting omits the unmodelled reliefs, so it is expected heavier.
+
+backside reliefs: not modelled (no drawing on the US page)
 
 `data/casting.csv` records drawn-only rib, tab, curve and round measurements,
 the two side scales and half-stroke uncertainty. These readings need review,
@@ -34,3 +36,8 @@ These projections include hidden edges and require manual review; no numerical
 isometric drawing-match guarantee is claimed. Source vectors must remain local.
 
 Not made, endorsed or checked by MISUMI.
+
+The HBLFS6 diagonal formerly used the printed 4.5 mm plate thickness as its
+outer intercept. S1 vector dimension extensions locate 4.5 on the hidden plate
+wall; the outer intercept is drawn-only and measured separately. See
+`src/measure_outline.py` and `sources.toml`. No back-solving or band change.

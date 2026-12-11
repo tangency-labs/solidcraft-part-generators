@@ -25,4 +25,4 @@ examples = ["HBLFS6", "HBLFSB6", "HBLFS8", "HBLFSB8"]
 negative_examples = ["HBLFSL6", "HBLFSN8", "HBLFS6-UNKNOWN"]
 
 [guarantee]
-not_guaranteed = ["Ribs, tab positions and curved outline are drawn-only measurements with half-stroke uncertainty; both rows need review. Transverse tab span is appearance, approximate, pending independent measurement; it has no fit guarantee.", "Cover taps have no printed depth or pitch and are not modelled. Accessories are metadata only.", "Casting rounds and transverse tab seating require validation against both vector views."]
+not_guaranteed = ["backside reliefs: not modelled (no drawing on the US page)", "Mass is a declared gap: unmodelled backside reliefs make the casting expected heavier.", "Ribs, tab positions and curved outline are drawn-only measurements with half-stroke uncertainty; both rows need review. Transverse tab span is appearance, approximate, pending independent measurement; it has no fit guarantee.", "Cover taps have no printed depth or pitch and are not modelled. Accessories are metadata only.", "Casting rounds and transverse tab seating require validation against both vector views."]

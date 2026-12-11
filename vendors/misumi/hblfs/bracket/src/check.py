@@ -40,8 +40,8 @@ def evaluate(part, measurement, faces, thickness):
         r.num(label+' toe thickness', s['toe_height'], value, .005, source)
     mass = body.get('volume_mm3')
     mass = None if mass is None else mass * DENSITY / 1000
-    r.num('mass at ADC12 reference density', s['mass_g'], mass, .5 + .03*s['mass_g'], source+'; S6 JIS H 5302',
-          'Printed rounding 0.5 g plus casting variation 3%; an out-of-band result requires a documented CONFLICT, never a density change')
+    r.gap('mass at ADC12 reference density', s['mass_g'], mass, source+'; S6 JIS H 5302',
+          'The modelled casting omits the unmodelled backside reliefs, so it is expected heavier; no underside or transverse drawing on the US page. No density fitting.')
     r.true('cover taps explicitly omitted', True, source,
            'M5 centres 12 from heel; depth and pitch absent, taps not modelled' if part.cover else 'No optional tap requested')
     return r
@@ -49,7 +49,9 @@ def evaluate(part, measurement, faces, thickness):
 
 def check(part, design, out):
     s = SPEC[part.size]
-    x, leg, t = s['width']/2, s['leg'], s['toe_height']
+    # Probe the printed plate inside the rib envelope, away from the drawn toe
+    # fillet and the mounting hole. The rib end is not a plate-thickness datum.
+    x, leg, t = s['width']/2, s['hole_from_heel']-s['hole_d'], s['toe_height']
     commands = [{'command': 'inspect.measure', 'params': {}},
                 {'command': 'model.faces', 'params': {'body': part.code}}]
     for a, b in [([x, -leg+1, 0], [x, -leg+1, t]),

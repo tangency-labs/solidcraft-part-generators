@@ -76,6 +76,18 @@ class PublicProof(unittest.TestCase):
         self.assertIn('| FAIL | depth\\|height | 2 | 3 | 0.1 | S2 |', text)
         self.assertIn('| CONFLICT | area |', text)
 
+    def test_declared_gaps_are_visible_and_excluded_from_matches(self):
+        self.b['spec_rows'] = [(True, 'width', 2, 2, .1, 'S1'),
+                               ('GAP', 'mass', 13, 16.206339, '', 'S1')]
+        text = self.write(indep=[dict(item='Mass, g', published=13, ours=16.206339,
+                                    tol_pct=1, gap='reliefs omitted; expected heavier')])
+        self.assertIn('**GAP**', text)
+        self.assertIn('DECLARED GAP: reliefs omitted; expected heavier', text)
+        self.assertIn('(1 of 1 pass, 1 declared gaps)', text)
+        self.assertIn('Declared gaps (shown, not counted as matching)', text)
+        self.assertNotIn('NOT all matching', text)
+        self.assertNotIn('CONFLICT', text)
+
     def test_outline_threshold_and_summary(self):
         cmpd = dict(samples=10, max_kept=0.1, max=1, p95_kept=0.08, mean_kept=0.025,
                     reverse_max=0.2, stroke_mm=0.2, excluded=[[0, 0, 1]])

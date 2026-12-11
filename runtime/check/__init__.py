@@ -8,6 +8,7 @@ import argparse, json, math, os, subprocess, sys
 from runtime.sc import CLI
 
 CONFLICT = "CONFLICT"
+GAP = "GAP"
 
 def within(got, spec, tol) -> bool:
     """got lies in spec +- tol. A value exactly on the edge passes even when float error puts it a hair outside
@@ -15,11 +16,20 @@ def within(got, spec, tol) -> bool:
     return got is not None and abs(got - spec) <= tol + max(abs(tol) * 1e-9, 1e-12)
 
 def label(ok) -> str:
-    """A row's status word: PASS, FAIL, or CONFLICT (a declared source conflict: shown, never counted as a pass)."""
-    return CONFLICT if ok == CONFLICT else ("PASS" if ok else "FAIL")
+    """A row's status word: PASS, FAIL, CONFLICT or GAP (declarations are never counted as passes)."""
+    return ok if ok in (CONFLICT, GAP) else ("PASS" if ok else "FAIL")
 
 class Rows:
     def __init__(self): self.rows = []
+    def gap(self, name, spec, got, src, why):
+        """A declared modelling omission, shown with both values and excluded from passes.
+
+        Missing measurements still fail; a gap must not hide a broken build.
+        """
+        if not why.strip():
+            raise ValueError("a declared gap needs a reason")
+        self.rows.append((GAP if got is not None else False, name, f"{spec:.4g}",
+                          "-" if got is None else f"{got:.4f}", "", src, "DECLARED GAP: " + why))
     def conflict(self, name, spec, got, tol, src, why):
         """A row whose printed value contradicts the source's own other printed values (declared in the generator's data, with the
         reason). It is shown as CONFLICT, is not counted as a pass, and does not fail the code. If the measured value comes within the
@@ -43,8 +53,10 @@ class Rows:
             print(f"{label(ok):<8}  {n:<{w}}  spec {s:>9}  got {g:>10}  {t:<8} [{src}] {note}".rstrip())
         bad = sum(1 for r in self.rows if not r[0])
         nc = sum(1 for r in self.rows if r[0] == CONFLICT)
-        n = len(self.rows) - nc
-        print(f"{n - bad}/{n} passed" + (f", {nc} declared source conflict{'s' if nc > 1 else ''} (CONFLICT rows: shown, not counted)" if nc else ""))
+        ng = sum(1 for r in self.rows if r[0] == GAP)
+        n = len(self.rows) - nc - ng
+        print(f"{n - bad}/{n} passed" + (f", {nc} declared source conflict{'s' if nc > 1 else ''} (CONFLICT rows: shown, not counted)" if nc else "")
+              + (f", {ng} declared gap{'s' if ng > 1 else ''} (GAP rows: shown, not counted)" if ng else ""))
         return bad == 0
 
 def run_measure(sc_path, cmds, out_dir, name):

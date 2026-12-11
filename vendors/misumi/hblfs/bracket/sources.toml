@@ -343,3 +343,12 @@ status = "measured"
 source = ["S3"]
 page = "2019 US p.2777: vector side and isometric drawings"
 note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+
+[[dimension]]
+id = 40
+item = "HBLFS6 outer_toe, drawn-only diagonal intercept"
+value = 3.656
+status = "measured"
+source = ["S1"]
+page = "2019 US p.2735: standard tabbed bracket side view"
+note = "Vector diagonal from (-27.614330,4.032355) to (-4.085416,27.579143) mm at printed 28 mm leg scale: extrapolated base/upright intercepts 3.646393/3.664878 mm; symmetric mean 3.655636, rounded to .001 mm. Normal half-stroke uncertainty .274241 mm (intercept uncertainty .387836 mm). Printed 4.5 mm extension lines are at PDF y=136.3171 and 140.3451 pt, locating the hidden plate wall, not this diagonal. The old 4.5 intercept displaced the diagonal by .603132 mm. Separate outer_toe corrects that conflation without moving a printed dimension, changing a band or back-solving. Reproduce with src/measure_outline.py and the supplied CI section."

@@ -13,13 +13,14 @@
 {"command": "parameters.add", "params": {"name": "tab_first", "expression": "4.047796", "unit": "mm", "comment": "Catalogue or drawn-only casting value; see data and sources.toml"}},
 {"command": "parameters.add", "params": {"name": "tab_last", "expression": "23.477104", "unit": "mm", "comment": "Catalogue or drawn-only casting value; see data and sources.toml"}},
 {"command": "parameters.add", "params": {"name": "curve_mid", "expression": "14", "unit": "mm", "comment": "Catalogue or drawn-only casting value; see data and sources.toml"}},
+{"command": "parameters.add", "params": {"name": "outer_toe", "expression": "3.656", "unit": "mm", "comment": "S1 drawn-only outer diagonal intercept; distinct from printed plate thickness"}},
 {"command": "parameters.add", "params": {"name": "outer_round", "expression": "1.4", "unit": "mm", "comment": "Catalogue or drawn-only casting value; see data and sources.toml"}},
 {"command": "parameters.add", "params": {"name": "mouth", "expression": "8.0", "unit": "mm", "comment": "Catalogue or drawn-only casting value; see data and sources.toml"}},
 {"command": "parameters.add", "params": {"name": "heel_round", "expression": ".95", "unit": "mm", "comment": "Drawn-only inner heel radius"}},
 {"command": "component.create", "params": {"name": "Tabbed bracket"}},
 {"command": "sketch.create", "params": {"plane": "YZ", "name": "CastingSection6"}},
-{"command": "sketch.line", "params": {"points": [[0, "leg"], [0, 0], ["-(leg)", 0], ["-(leg)", "toe_height"]]}},
-{"command": "sketch.line", "params": {"points": ["l3.end", ["-(toe_height)", "leg"], [0, "leg"]]}},
+{"command": "sketch.line", "params": {"points": [[0, "leg"], [0, 0], ["-(leg)", 0], ["-(leg)", "outer_toe"]]}},
+{"command": "sketch.line", "params": {"points": ["l3.end", ["-(outer_toe)", "leg"], [0, "leg"]]}},
 {"command": "sketch.fillet", "params": {"points": ["l3.end", "l4.end"], "radius": "outer_round"}},
 {"command": "sketch.finish", "params": {}},
 {"command": "solid.extrude", "params": {"distance": "width", "name": "Casting6", "body_name": "Bracket"}},
@@ -40,7 +41,7 @@
 {"command": "solid.box", "params": {"length": "mouth", "width": "tab_length", "height": "tab_projection", "corner": ["(width-mouth)/2", "-(tab_last)-tab_length", "-tab_projection"], "operation": "add", "name": "LocatingTabZ2"}},
 {"command": "solid.cylinder", "params": {"diameter": "hole_d", "height": "toe_height+2", "base": ["width/2", "-hole_from_heel", -1], "axis": "Z", "operation": "cut", "name": "BaseMountingHole"}},
 {"command": "solid.cylinder", "params": {"diameter": "hole_d", "height": "toe_height+2", "base": ["width/2", "-toe_height-1", "hole_from_heel"], "axis": "Y", "operation": "cut", "name": "UprightMountingHole"}},
-{"command": "config.configure", "params": {"params": ["leg", "width", "hole_d", "hole_from_heel", "cover_from_heel", "toe_height", "tab_projection", "rib", "tab_length", "tab_first", "tab_last", "curve_mid", "outer_round", "mouth", "heel_round"], "features": ["Casting6", "Casting8"]}},
-{"command": "config.row", "params": {"name": "6", "values": {"param:leg": "28", "param:width": "20", "param:hole_d": "6.3", "param:hole_from_heel": "20", "param:cover_from_heel": "12", "param:toe_height": "4.5", "param:tab_projection": "0.7", "param:rib": "2.9", "param:tab_length": "1.999601", "param:tab_first": "4.047796", "param:tab_last": "23.477104", "param:curve_mid": "14", "param:outer_round": "1.4", "param:mouth": "8.0", "suppress:Casting6": false, "suppress:Casting8": true, "param:heel_round": ".95"}}},
-{"command": "config.row", "params": {"name": "8", "values": {"param:leg": "43", "param:width": "30", "param:hole_d": "8.2", "param:hole_from_heel": "30", "param:cover_from_heel": "12", "param:toe_height": "9", "param:tab_projection": "2", "param:rib": "5.5", "param:tab_length": "2.921404", "param:tab_first": "5.966773", "param:tab_last": "36.937002", "param:curve_mid": "22.04", "param:outer_round": "1", "param:mouth": "10.0", "suppress:Casting6": true, "suppress:Casting8": false, "param:heel_round": "3"}}}
+{"command": "config.configure", "params": {"params": ["leg", "width", "hole_d", "hole_from_heel", "cover_from_heel", "toe_height", "tab_projection", "rib", "tab_length", "tab_first", "tab_last", "curve_mid", "outer_toe", "outer_round", "mouth", "heel_round"], "features": ["Casting6", "Casting8"]}},
+{"command": "config.row", "params": {"name": "6", "values": {"param:leg": "28", "param:width": "20", "param:hole_d": "6.3", "param:hole_from_heel": "20", "param:cover_from_heel": "12", "param:toe_height": "4.5", "param:tab_projection": "0.7", "param:rib": "2.9", "param:tab_length": "1.999601", "param:tab_first": "4.047796", "param:tab_last": "23.477104", "param:curve_mid": "14", "param:outer_toe": "3.656", "param:outer_round": "1.4", "param:mouth": "8.0", "suppress:Casting6": false, "suppress:Casting8": true, "param:heel_round": ".95"}}},
+{"command": "config.row", "params": {"name": "8", "values": {"param:leg": "43", "param:width": "30", "param:hole_d": "8.2", "param:hole_from_heel": "30", "param:cover_from_heel": "12", "param:toe_height": "9", "param:tab_projection": "2", "param:rib": "5.5", "param:tab_length": "2.921404", "param:tab_first": "5.966773", "param:tab_last": "36.937002", "param:curve_mid": "22.04", "param:outer_toe": "9", "param:outer_round": "1", "param:mouth": "10.0", "suppress:Casting6": true, "suppress:Casting8": false, "param:heel_round": "3"}}}
 ]}

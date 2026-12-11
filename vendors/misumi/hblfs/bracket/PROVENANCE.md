@@ -19,7 +19,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S5 | MISUMI FA catalogue 2019 US: Bracket and captured-washer screw compatibility | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2858.pdf | 2858; PDF page index 0 |
 | S6 | JIS H 5302 Aluminium alloy die castings: ADC12 reference density | https://www.jisc.go.jp/ | ADC12 reference value; 2.70 g/cm3, reviewer-specified reference |
 
-34 cited rows (19 labelled, 14 measured, 1 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+35 cited rows (19 labelled, 15 measured, 1 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -57,6 +57,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 32 | HBLFS8 curve_mid, drawn-only | 22.04 | S3 | 2019 US p.2777: vector side and isometric drawings | measured |
 | 33 | HBLFS8 outer_round, drawn-only | 1 | S3 | 2019 US p.2777: vector side and isometric drawings | measured |
 | 34 | HBLFS8 heel_round, drawn-only | 3 | S3 | 2019 US p.2777: vector side and isometric drawings | measured |
+| 40 | HBLFS6 outer_toe, drawn-only diagonal intercept | 3.656 | S1 | 2019 US p.2735: standard tabbed bracket side view | measured |
 
 Data tables (every row cites a source id and page):
 
@@ -68,7 +69,7 @@ Data tables (every row cites a source id and page):
 - `data/types.csv`: 4 rows
 - `data/unresolved.csv`: 2 rows
 
-Sources hash: `sha256:182a3cadb9927ba4dcb38eea086a971b53c6f5a3f53e3aa88ca9f68da6fafff2` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:d82a5bfce10e8a22e47ba2a9c0591f690226d604503f9c0913f8b541d689b83e` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -84,6 +85,8 @@ Sources hash: `sha256:182a3cadb9927ba4dcb38eea086a971b53c6f5a3f53e3aa88ca9f68da6
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
+- backside reliefs: not modelled (no drawing on the US page)
+- Mass is a declared gap: unmodelled backside reliefs make the casting expected heavier.
 - Ribs, tab positions and curved outline are drawn-only measurements with half-stroke uncertainty; both rows need review. Transverse tab span is appearance, approximate, pending independent measurement; it has no fit guarantee.
 - Cover taps have no printed depth or pitch and are not modelled. Accessories are metadata only.
 - Casting rounds and transverse tab seating require validation against both vector views.
@@ -95,7 +98,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hblfs.bracket",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:182a3cadb9927ba4dcb38eea086a971b53c6f5a3f53e3aa88ca9f68da6fafff2"
+  "sources_hash": "sha256:d82a5bfce10e8a22e47ba2a9c0591f690226d604503f9c0913f8b541d689b83e"
 }
 ```
 

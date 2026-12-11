@@ -64,8 +64,9 @@ class HBLFS(unittest.TestCase):
             measurement = {"bodies": [{"closed": True, "bbox": {
                 "min": [0, -28, -.7], "max": [20, .7, 28]}, "volume_mm3": volume}]}
             return next(r for r in c.evaluate(part, measurement, [], [4.5, 4.5]).rows if "mass at" in r[1])
-        self.assertTrue(mass_row(13 / 2.70 * 1000)[0])
-        self.assertFalse(mass_row(7000)[0])
+        self.assertEqual(mass_row(13 / 2.70 * 1000)[0], "GAP")
+        self.assertEqual(mass_row(7000)[0], "GAP")
+        self.assertIn("expected heavier", mass_row(7000)[6])
 
     def test_all_us_variants_insert_through_catalogue_reader(self):
         for typ in b.TYPES:

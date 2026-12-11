@@ -46,7 +46,7 @@ class SpecLabel(unittest.TestCase):
 
     def test_agrees_with_the_checker(self):
         from runtime.check import label
-        for v in (True, False, CONFLICT):
+        for v in (True, False, CONFLICT, "GAP"):
             self.assertEqual(spec_label(v), label(v))
 
 
@@ -63,3 +63,36 @@ class BeyondRounding(unittest.TestCase):
         self.assertFalse(beyond_rounding({"published": 1.0, "ours": 2.0, "tol_pct": 1.0}))   # no rounding recorded
         self.assertEqual(verdict_beyond([]), "")
         self.assertIn("(+0.57 %, printed to +-500)", verdict_beyond([("Iy", 0.5652, 500.0)]))
+
+
+class DeclaredGap(unittest.TestCase):
+    def test_independent_gap_is_neither_match_nor_conflict(self):
+        for ours in (100, 125):
+            pct, status = indep_status(row(ours, gap="unmodelled reliefs"))
+            self.assertEqual(status, "GAP")
+            self.assertAlmostEqual(pct, ours-100)
+        self.assertEqual(indep_status(row(125, gap=""))[1], "OUTSIDE")
+
+    def test_spec_gap_is_excluded_from_passes_and_retains_values(self):
+        import contextlib
+        import io
+        from runtime.check import Rows
+        r = Rows()
+        r.num("leg", 28, 28, .005, "S1")
+        r.gap("mass", 13, 16.206339, "S1", "unmodelled reliefs; expected heavier")
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            self.assertTrue(r.print())
+        self.assertIn("1/1 passed, 1 declared gap", out.getvalue())
+        self.assertIn("16.2063", out.getvalue())
+        self.assertIn("spec        13", out.getvalue())
+        self.assertIn("expected heavier", out.getvalue())
+        self.assertEqual(r.rows[-1][0], "GAP")
+
+    def test_gap_needs_measurement_and_reason(self):
+        from runtime.check import Rows
+        r = Rows()
+        r.gap("mass", 13, None, "S1", "reliefs omitted")
+        self.assertIs(r.rows[-1][0], False)
+        with self.assertRaises(ValueError):
+            r.gap("mass", 13, 16, "S1", "")

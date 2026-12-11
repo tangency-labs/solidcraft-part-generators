@@ -6,7 +6,7 @@ from pathlib import Path
 from . import drawing as dr, section as sec, render
 from .compare import outline_ok, outline_rule
 
-from .status import CONFLICT, indep_status, spec_label, beyond_rounding, verdict_beyond   # pure helpers (no PDF libraries), shared with public.py and the tests
+from .status import CONFLICT, GAP, indep_status, spec_label, beyond_rounding, verdict_beyond   # pure helpers (no PDF libraries), shared with public.py and the tests
 
 def _b64(p: Path) -> str:
     return "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode()
@@ -98,10 +98,11 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
             wide.append((r["item"], pct, r["rounding"])); st = f"match, beyond the printed rounding ±{r['rounding']:g}"
         if st in ("OUTSIDE", "STALE CONFLICT"): bad.append(r["item"])
         if st == CONFLICT: conflicts.append(r["item"])
-        how = r.get("how", "") + (f" SOURCE CONFLICT: {r['conflict']}" if r.get("conflict") else "")
+        how = r.get("how", "") + (f" DECLARED GAP: {r['gap']}" if r.get("gap") else "") + (f" SOURCE CONFLICT: {r['conflict']}" if r.get("conflict") else "")
         ind_html += (f'<tr class="{"" if st.startswith("match") else "warn"}"><td>{html.escape(r["item"])}</td><td>{r["published"]:g}</td><td>{_fmt(r["ours"], 3)}</td>'
                      f'<td>{pct:+.2f} %</td><td>&plusmn;{r["tol_pct"]:.3g} %</td><td>{st}</td><td>{html.escape(how)}</td></tr>')
     spec = b["spec_rows"]; sfail = [r for r in spec if not r[0]]; sconf = [r for r in spec if r[0] == CONFLICT]
+    sgap = [r for r in spec if r[0] == GAP]
     spec_html = "".join(f'<tr class="{"" if r[0] is True else "warn"}"><td>{spec_label(r[0])}</td>' + "".join(f"<td>{html.escape(str(c))}</td>" for c in r[1:6]) + "</tr>" for r in spec)
     dist = ""
     if cmpd:
@@ -121,6 +122,10 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
         verdict = verdict.replace("Everything checked", "Everything else checked", 1)
         verdict += (" Declared source conflicts (the source's own printed values contradict each other; shown, not counted as matching): "
                     + "; ".join(html.escape(str(x)) for x in conflicts + [r[1] for r in sconf]) + ".")
+    gaps = [r["item"] for r in indep if r.get("gap")] + [r[1] for r in spec if r[0] == GAP]
+    if gaps:
+        verdict = verdict.replace("Everything checked", "Everything else checked", 1)
+        verdict += " Declared gaps (shown, not counted as matching): " + "; ".join(html.escape(str(x)) for x in gaps) + "."
     if wide and not bad and not sfail:
         verdict = verdict.replace("matches within its stated tolerance.", "is within its stated tolerance.", 1) + html.escape(verdict_beyond(wide))
     shots_html = "".join(f'<img class="shot" src="{_b64(out / s)}">' for s in shots)
@@ -137,7 +142,7 @@ code{{background:#f2f4f6;padding:0 3px}} figure,tr,.verdict{{break-inside:avoid}
 <h1>Proof: {html.escape(b["code"])}</h1>
 <p>Generator <code>{b["generator"]}</code> {b["generator_version"]}, {html.escape(b["solidcraft"])}; inserted by {html.escape(b["inserted_by"].split(" (")[0])}.
 Source: {meta.get("source_html", "")}. This page shows the vendor's drawing for review only: it stays on this computer and is never committed or published.</p>
-<div class="verdict{'' if not bad and not sfail and not conflicts and not sconf else ' bad'}"><b>Verdict.</b> {verdict} Listed differences and gaps: {len(notes)} (section 6).</div>
+<div class="verdict{'' if not bad and not sfail and not conflicts and not sconf and not gaps else ' bad'}"><b>Verdict.</b> {verdict} Listed differences and gaps: {len(notes)} (section 6).</div>
 <h2>1. Source drawing next to ours, same scale</h2><div class="row">{svg_side}</div>
 <h2>2. Overlay</h2><div class="row">{svg_over}{svg_zoom}</div>{dist}
 <h2>3. Dimension by dimension</h2>
@@ -149,7 +154,7 @@ Source: {meta.get("source_html", "")}. This page shows the vendor's drawing for 
 (exact integrals over {props["lines"]} lines and {props["arcs"]} arcs, about the centroid ({props["centroid"][0]:.2e}, {props["centroid"][1]:.2e})).</p>
 <h2>5. The part in SolidCraft</h2>{shots_html}
 <h2>6. Differences and gaps (none hidden)</h2><ol>{notes_html}</ol>
-<h2>7. The generator's own spec check on the inserted part ({len(spec) - len(sfail) - len(sconf)} of {len(spec) - len(sconf)} pass{f', {len(sconf)} declared source conflicts' if sconf else ''})</h2>
+<h2>7. The generator's own spec check on the inserted part ({len(spec) - len(sfail) - len(sconf) - len(sgap)} of {len(spec) - len(sconf) - len(sgap)} pass{f', {len(sconf)} declared source conflicts' if sconf else ''}{f', {len(sgap)} declared gaps' if sgap else ''})</h2>
 <table><tr><th></th><th>Check</th><th>Spec</th><th>Got</th><th>Tol</th><th>Source</th></tr>{spec_html}</table>
 <p style="color:#666;font-size:13px">Made by <code>tools/proof</code>. Section properties: Green's theorem over the face's loops; each arc is fixed by the
 start, middle and end point SolidCraft reports, and its length is checked against SolidCraft's. Drawing: the vendor PDF's own vector
