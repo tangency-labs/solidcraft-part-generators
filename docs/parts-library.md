@@ -12,7 +12,7 @@ pictures and notes only, never programs or scripts. What goes in is their output
 ## Make a release
 
 ```
-tools/release                 # -> dist/part-generators-<version>.zip, .zip.sha256, dist/tangency-labs/part-generators.json
+tools/release                 # -> dist/part-generators-<version>.zip, .zip.sha256, -card-<version>.png, dist/tangency-labs/part-generators.json
 tools/release --keep          # also keep the unpacked folder to look at
 ```
 
@@ -23,8 +23,14 @@ tools/release --keep          # also keep the unpacked folder to look at
   `schema/parts-library.schema.json` (a copy of the index's schema).
 - The zip is reproducible: sorted entries, the commit time as every timestamp.
 - `min_solidcraft` is the SolidCraft release the designs were built and checked with (`SC_VER`).
-- `.github/workflows/release.yml` does the same on a pushed tag and attaches the zip, its `.sha256` and the manifest to the
-  GitHub release.
+- `.github/workflows/release.yml` does the same on a pushed tag and attaches the zip, its `.sha256`, the manifest and the
+  card picture to the GitHub release.
+- The card picture (`library.toml` `card` = `library-card.png`) is what SolidCraft's 'Find libraries…' panel shows on the
+  library's card. It is our own render: `tools/card` builds it from three generators' `preview.png` (an extrusion, a
+  bracket and a nut, 512x256); rerun it when one of those previews changes. `tools/release` attaches it as
+  `part-generators-card-<version>.png` and pins it in the manifest as `release.artwork` (asset, sha256, size, width,
+  height). It must be a PNG of at most 256 KiB and 64 to 1024 pixels a side (`runtime/card.py`, the index's limits);
+  `tools/lint` checks it.
 
 Layout of the zip:
 

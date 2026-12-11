@@ -14,3 +14,4 @@ license = "Apache-2.0"
 description = "Parts generated from manufacturers' published catalogue dimensions by ordering code, each part spec-checked. Not affiliated with or endorsed by the manufacturers."
 tags = []                 # at most 12 (parts index schema)
 homepage = "https://github.com/tangency-labs/solidcraft-part-generators"
+card = "library-card.png"                   # the card picture in SolidCraft's 'Find libraries…' panel (runtime/card.py, tools/card)

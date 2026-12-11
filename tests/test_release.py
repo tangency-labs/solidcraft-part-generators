@@ -76,6 +76,41 @@ tags = ["parts"]
         self.assertEqual(self.run_().returncode, 0)
         self.assertEqual(zpath.read_bytes(), before)
         self.assertNotIn("commit", self.manifest()["release"])
+        self.assertNotIn("artwork", self.manifest()["release"])
+
+    def _card(self, width, height, pad=0):
+        import struct, zlib
+        def chunk(kind, data):
+            return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+        raw = b"".join(b"\x00" + b"\x80\x80\x80" * width for _ in range(height))
+        png = (b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", width, height, 8, 2, 0, 0, 0))
+               + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"tEXt", b"pad\x00" + b"x" * pad) + chunk(b"IEND", b""))
+        (self.root / "library-card.png").write_bytes(png)
+        toml = self.root / "library.toml"
+        if "card =" not in toml.read_text():
+            toml.write_text(toml.read_text() + 'card = "library-card.png"\n')
+        return png
+
+    def test_card_picture_is_attached_and_pinned_as_artwork(self):
+        png = self._card(128, 64)
+        r = self.run_("--tag", "v2.3.4")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertEqual((self.root / "dist/parts-card-2.3.4.png").read_bytes(), png)
+        self.assertEqual(self.manifest()["release"]["artwork"], {
+            "asset": "parts-card-2.3.4.png", "sha256": hashlib.sha256(png).hexdigest(), "size": len(png),
+            "width": 128, "height": 64})
+
+    def test_card_picture_outside_the_index_limits_is_refused(self):
+        for w, h, pad, why in ((32, 64, 0, "each side must be 64 to 1024"), (128, 64, 300_000, "at most 262144")):
+            with self.subTest(why=why):
+                self._card(w, h, pad)
+                r = self.run_()
+                self.assertNotEqual(r.returncode, 0)
+                self.assertIn(why, r.stdout + r.stderr)
+        (self.root / "library-card.png").write_bytes(b"GIF89a not a png at all.")
+        r = self.run_()
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("not a PNG file", r.stdout + r.stderr)
 
     def test_keep_custom_out_vendor_preview_and_options(self):
         write(self.root, "vendors/v/vendor.toml", 'name = "Example Vendor"\n')

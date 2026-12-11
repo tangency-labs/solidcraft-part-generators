@@ -63,8 +63,9 @@ for p in files():
     if ext in CAD:
         bad(f"{rel}: vendor CAD / geometry file")
     if ext in IMG:
-        ok = (p.name in ("icon.svg", "preview.png") and len(parts) == 5) or (ext == ".png" and "shots" in parts) or p.name == "LICENSE"
-        if not ok: bad(f"{rel}: image or document file outside icon.svg / preview.png / shots/ (no vendor logos or photos)")
+        ok = (p.name in ("icon.svg", "preview.png") and len(parts) == 5) or (ext == ".png" and "shots" in parts) or p.name == "LICENSE" \
+            or rel.as_posix() == "library-card.png"  # the library's card picture, built by tools/card from our previews
+        if not ok: bad(f"{rel}: image or document file outside icon.svg / preview.png / shots/ / library-card.png (no vendor logos or photos)")
     data = p.read_bytes()
     if ext == ".svg" and b"<image" in data:
         bad(f"{rel}: svg embeds a raster image")
@@ -148,6 +149,12 @@ if (ROOT / "library.toml").is_file():
              "publisher": lib["publisher"], "repo": lib["repo"], "release": {"tag": f"v{lib['version']}", "asset": f"{lib['library']}-{lib['version']}.zip",
              "sha256": "0" * 64}, "format": "folder", "format_version": 1, "min_solidcraft": "0.0.0", "license": lib["license"],
              "description": lib["description"], "tags": lib["tags"], "homepage": lib["homepage"], "tier": "unverified"}
+    if lib.get("card"):
+        from runtime import card
+        try:
+            probe["release"]["artwork"] = {"asset": f"{lib['library']}-card-{lib['version']}.png", **card.check(ROOT / lib["card"])}
+        except (OSError, ValueError) as e:
+            bad(f"library.toml card {lib['card']}: {e}")
     for e in validate(probe, json.loads((ROOT / "schema" / "parts-library.schema.json").read_text())):
         bad(f"library.toml: {e}")
 for x in problems:
