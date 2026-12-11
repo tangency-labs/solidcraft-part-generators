@@ -1,0 +1,49 @@
+"""The parts-index listing helpers of tools/release (no GitHub)."""
+import json, os, sys, unittest
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from runtime import index_listing as il
+
+LIB = {"library": "part-generators", "publisher": "tangency-labs", "repo": "tangency-labs/solidcraft-part-generators"}
+
+
+class IndexListing(unittest.TestCase):
+    def test_versions_order_numerically(self):
+        self.assertEqual(il.newest(["v0.3.0", "v0.4.3", "v0.10.0", "v0.4.10", "nightly"]), "v0.10.0")
+        self.assertEqual(il.newest([]), None)
+        self.assertLess(il.vtuple("v0.4.3"), il.vtuple("v0.4.10"))
+
+    def test_only_the_release_block_changes(self):
+        text = json.dumps({"$schema": "s", "id": "x", "release": {"tag": "v0.3.0", "size": 1}, "tags": [], "tier": "unverified"},
+                          indent=2) + "\n"
+        out = il.with_release(text, {"tag": "v0.4.3", "size": 2})
+        self.assertEqual(list(json.loads(out)), ["$schema", "id", "release", "tags", "tier"])
+        self.assertEqual(json.loads(out)["release"], {"tag": "v0.4.3", "size": 2})
+        self.assertEqual(len(out.splitlines()), len(text.splitlines()))
+
+    def test_branch_and_path(self):
+        self.assertEqual(il.branch(LIB, "v0.4.3"), "part-generators-0.4.3")
+        self.assertEqual(il.listing_path(LIB), "libraries/tangency-labs/part-generators.json")
+
+    def test_verdict(self):
+        self.assertTrue(il.verdict("v0.4.3", "v0.4.3", None)[0])
+        self.assertTrue(il.verdict("v0.4.3", None, None)[0])
+        ok, msg = il.verdict("v0.3.0", "v0.4.3", "https://example/pull/4")
+        self.assertTrue(ok); self.assertIn("pull/4", msg)
+        ok, msg = il.verdict("v0.3.0", "v0.4.3", None)
+        self.assertFalse(ok); self.assertIn("BEHIND", msg); self.assertIn("--open-index-pr", msg)
+        self.assertFalse(il.verdict(None, "v0.1.0", None)[0])
+
+    def test_ci_without_token_refuses_before_any_command(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            m = Path(d) / "part-generators.json"; m.write_text(json.dumps({"release": {"tag": "v9.9.9"}}))
+            env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN")}
+            env["GITHUB_ACTIONS"] = "true"
+            with patch.dict(os.environ, env, clear=True), patch.object(il.subprocess, "run", side_effect=AssertionError("ran")):
+                self.assertEqual(il.open_pr(LIB, m), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

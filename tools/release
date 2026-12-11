@@ -12,7 +12,11 @@ packed and the release is refused. Out come, in DIR (default dist/):
   <publisher>/<library>.json      the manifest to add as libraries/<publisher>/<library>.json in tangency-labs/solidcraft-parts,
                                   checked against schema/parts-library.schema.json
 The zip is reproducible for the same designs: sorted entries, fixed timestamps (the commit time) and modes.
---tag must be v<version> when given (CI passes the pushed tag); --commit records the commit the tag points to."""
+--tag must be v<version> when given (CI passes the pushed tag); --commit records the commit the tag points to.
+
+The listing in the parts index (runtime/index_listing.py), instead of packing:
+  --check-index           fail when the index lists an older release than the newest published one and no pull request lists it
+  --open-index-pr FILE    open the index pull request that moves the listing to the manifest FILE (the release's <library>.json)"""
 import argparse, contextlib, datetime, hashlib, io, json, os, re, shutil, subprocess, sys, tomllib, zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
@@ -30,9 +34,14 @@ ap.add_argument("--out", default=str(ROOT / "dist"))
 ap.add_argument("--tag")
 ap.add_argument("--commit")
 ap.add_argument("--keep", action="store_true", help="keep the unpacked folder next to the zip")
+ap.add_argument("--check-index", action="store_true", help="check the parts index lists the newest release (or a PR does)")
+ap.add_argument("--open-index-pr", metavar="MANIFEST", help="open the parts index pull request for this release manifest")
 a = ap.parse_args()
 
 lib = tomllib.loads((ROOT / "library.toml").read_text())
+if a.check_index or a.open_index_pr:
+    from runtime import index_listing
+    sys.exit(index_listing.check(lib) if a.check_index else index_listing.open_pr(lib, Path(a.open_index_pr)))
 ver = lib["version"]
 tag = f"v{ver}"
 if a.tag and a.tag != tag:

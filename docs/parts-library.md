@@ -46,7 +46,11 @@ Once the transfer is done and at least one generator is Checked:
 2. Fork `tangency-labs/solidcraft-parts`, add the release's `part-generators.json` as
    `libraries/tangency-labs/part-generators.json`, open a pull request. CI there downloads the asset and checks its hash and
    contents; a maintainer reviews the provenance.
-3. Every later release: bump `version`, tag, and open a pull request that changes `release` in the manifest.
+3. Every later release: bump `version` and tag. The release workflow opens the pull request that changes `release` in
+   the manifest (`tools/release --open-index-pr`, with the repository secret `PARTS_INDEX_TOKEN`: a token that can push a
+   branch to tangency-labs/solidcraft-parts). Without that secret the step fails and prints the command to run by hand.
+   Before packing, `tools/release --check-index` refuses a new release while the index lists an older one than the newest
+   published release and no open pull request lists it.
 
 ## Move to tangency-labs
 
