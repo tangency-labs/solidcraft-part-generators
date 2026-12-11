@@ -1,5 +1,15 @@
 """Derived package tables; slot geometry has one authoritative source."""
-from .nut import DATA, read, series_values
+from .nut import DATA, read
+
+
+def _csv(rows):
+    cols = list(rows[0])
+    return [cols]+[[r[c] for c in cols] for r in rows]
+
+
+def _series(module, sizes):
+    cols = ['key', 'mouth', 'lip', 'cavity', 'depth', 'core']
+    return [cols]+[[s]+[module.series_values(s)[c] for c in cols[1:]] for s in sizes]
 
 
 def tables(design):
@@ -7,21 +17,30 @@ def tables(design):
         from . import hnta
         out = {}
         for name in ('sizes', 'types', 'outline'):
-            rows = hnta.read(hnta.DATA/('hnta-'+name+'.csv'))
-            cols = list(rows[0])
-            out[name+'.csv'] = [cols]+[[r[c] for c in cols] for r in rows]
-        cols = ['key', 'mouth', 'lip', 'cavity', 'depth', 'core']
-        out['series.csv'] = [cols]+[[s]+[hnta.series_values(s)[c] for c in cols[1:]] for s in SIZES_ORDER]
+            out[name+'.csv'] = _csv(hnta.read(hnta.DATA/('hnta-'+name+'.csv')))
+        out['series.csv'] = _series(hnta, SIZES_ORDER)
         return out
+    if design == 'hnst-stopper':
+        from . import hnst
+        return {'sizes.csv': _csv(read(DATA/'hnst-sizes.csv')), 'types.csv': _csv(read(DATA/'hnst-types.csv')),
+                'outline.csv': _csv(read(DATA/'hnst-outline.csv')), 'series.csv': _series(hnst, SIZES_ORDER)}
+    if design == 'shnte-nut':
+        from . import shnte
+        return {'sizes.csv': _csv(read(DATA/'shnte-sizes.csv')), 'types.csv': _csv(read(DATA/'shnte-types.csv')),
+                'outline.csv': _csv(read(DATA/'shnte-outline.csv')), 'series.csv': _series(shnte, SIZES_ORDER)}
+    if design == 'hntasn8-nut':
+        from . import hntasn
+        # One drawing serves every HNTA type: HNTASN8 reads HNTA8's drawn-only values from data/hnta-outline.csv, never a copy.
+        outline = [r for r in read(DATA/'hnta-outline.csv') if r['size'] == '8']
+        return {'sizes.csv': _csv(read(DATA/'hntasn-sizes.csv')), 'types.csv': _csv(read(DATA/'hntasn-types.csv')),
+                'outline.csv': _csv(outline), 'series.csv': _series(hntasn, ('8',))}
     if design != 'hnt-nut':
         raise ValueError(design)
+    from . import nut
     out = {}
     for name in ('sizes', 'types', 'outline'):
-        rows = read(DATA/(name+'.csv'))
-        cols = list(rows[0])
-        out[name+'.csv'] = [cols]+[[r[c] for c in cols] for r in rows]
-    cols = ['key', 'mouth', 'lip', 'cavity', 'depth', 'core']
-    out['series.csv'] = [cols]+[[s]+[series_values(s)[c] for c in cols[1:]] for s in SIZES_ORDER]
+        out[name+'.csv'] = _csv(read(DATA/(name+'.csv')))
+    out['series.csv'] = _series(nut, SIZES_ORDER)
     return out
 
 

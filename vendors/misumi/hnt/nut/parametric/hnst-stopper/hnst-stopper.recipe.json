@@ -1,0 +1,185 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "HNST6",
+        "unit": "text",
+        "comment": "Ordering type"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "frame_length",
+        "expression": "16.5",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "frame_width",
+        "expression": "16.4",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "open_length",
+        "expression": "14.2",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "open_width",
+        "expression": "15.2",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thickness",
+        "expression": "3.9",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "corner_round",
+        "expression": "1.000702",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Stopper"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "FrameOutline"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-frame_length/2",
+            "-frame_width/2"
+          ],
+          [
+            "frame_length/2",
+            "-frame_width/2"
+          ],
+          [
+            "frame_length/2",
+            "frame_width/2"
+          ],
+          [
+            "-frame_length/2",
+            "frame_width/2"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "points": [
+          "l1.end",
+          "l2.end",
+          "l3.end",
+          "l4.end"
+        ],
+        "radius": "corner_round"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "thickness",
+        "name": "FrameBody",
+        "body_name": "Stopper"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "open_length",
+        "width": "open_width",
+        "height": "thickness+2",
+        "corner": [
+          "-open_length/2",
+          "-open_width/2",
+          -1
+        ],
+        "operation": "cut",
+        "name": "Opening"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "frame_length",
+          "frame_width",
+          "open_length",
+          "open_width",
+          "thickness",
+          "corner_round"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6",
+        "values": {
+          "param:frame_length": "16.5",
+          "param:frame_width": "16.4",
+          "param:open_length": "14.2",
+          "param:open_width": "15.2",
+          "param:thickness": "3.9",
+          "param:corner_round": "1.000702"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8",
+        "values": {
+          "param:frame_length": "20",
+          "param:frame_width": "19.4",
+          "param:open_length": "17.2",
+          "param:open_width": "17.2",
+          "param:thickness": "3.6",
+          "param:corner_round": "1.198241"
+        }
+      }
+    }
+  ]
+}

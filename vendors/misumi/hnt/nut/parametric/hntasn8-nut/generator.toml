@@ -1,0 +1,18 @@
+format = "solidcraft-generator/2"
+id = "hntasn8-nut"
+name = "MISUMI HNTASN8 insertion nuts"
+license = "CC0-1.0"
+model = "hntasn8-nut.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HNTASN8", "PACK-HNTASN8"] }
+m = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}[-{m}]'
+
+[rows."8"]
+source = "S4"
+page = "2019 US p.2799"
+status = "needs_review"
+note = "Printed T 6.0 wins over the shared HNTA8 side artwork; CI pending"
