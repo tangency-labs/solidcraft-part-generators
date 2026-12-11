@@ -62,3 +62,41 @@ def notes(code, props, drw):
             '(1.00 would be true to scale). That ratio, not the model, is what moves the outline distance; the outline row is a declared diagnostic gap.',
             'Flanks and rounds are drawn-only. Two independent printed scales per side view; uncertainty and source in data/outline.csv. One back-solve: the HNTT6 tip round is 0.25 (measured 0.30 +- 0.10) so it fits beside the crest round on the bevel edge.',
             'Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modelled. Both rows need review.']
+
+
+# Route only HNTA overlays; retain the existing HNTT hooks.
+
+_hntt_drawing = drawing
+def drawing(code):
+    if "HNTA" in code.upper():
+        from . import hnta_proof
+        return hnta_proof.drawing(code)
+    return _hntt_drawing(code)
+
+_hntt_outline = outline
+def outline(code, pdf, spec):
+    if "HNTA" in code.upper():
+        from . import hnta_proof
+        return hnta_proof.outline(code, pdf, spec)
+    return _hntt_outline(code, pdf, spec)
+
+_hntt_dimensions = dimensions
+def dimensions(code, props, drw):
+    if "HNTA" in code.upper():
+        from . import hnta_proof
+        return hnta_proof.dimensions(code, props, drw)
+    return _hntt_dimensions(code, props, drw)
+
+_hntt_independent = independent
+def independent(code, props, build):
+    if "HNTA" in code.upper():
+        from . import hnta_proof
+        return hnta_proof.independent(code, props, build)
+    return _hntt_independent(code, props, build)
+
+_hntt_notes = notes
+def notes(code, props, drw):
+    if "HNTA" in code.upper():
+        from . import hnta_proof
+        return hnta_proof.notes(code, props, drw)
+    return _hntt_notes(code, props, drw)

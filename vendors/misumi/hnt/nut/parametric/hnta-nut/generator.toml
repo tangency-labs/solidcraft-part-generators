@@ -1,0 +1,24 @@
+format = "solidcraft-generator/2"
+id = "hnta-nut"
+name = "MISUMI HNTA insertion nuts"
+license = "CC0-1.0"
+model = "hnta-nut.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HNTA6", "HNTA8", "PACK-HNTA6", "PACK-HNTA8", "HNTASS6", "HNTASS8", "HNTAZ6", "HNTAZ8", "HNTAV6", "HNTAV8", "HNTASN6", "PACK-HNTASN6"] }
+m = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}[-{m}]'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.2759"
+status = "needs_review"
+note = "Printed labels win over schematic side artwork; CI pending"
+
+[rows."8"]
+source = "S2"
+page = "2019 US p.2799"
+status = "needs_review"
+note = "Printed labels win over conflicting side artwork; CI pending"
