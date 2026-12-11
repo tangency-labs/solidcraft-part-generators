@@ -1,0 +1,60 @@
+"""Independent catalogue checks of inserted recipe geometry."""
+from runtime.check import Rows, run_measure, cyl_groups, uniq, hole_cylinders
+from runtime.sc import slug
+
+def check(part, design, out):
+    commands = [{'command':'inspect.measure','params':{}},
+                {'command':'model.faces','params':{'body':'Rail'}}]
+    commands += [{'command':'model.faces','params':{'body':f'Block {i+1}'}} for i in range(part.n_blocks)]
+    result = run_measure(design, commands, out, slug(part.code))
+    bodies = {b['name']:b for b in result[0]['bodies']}
+    rows = Rows()
+    src = 'S4 p.88 table 2-4-19 (1)'
+    rows.eq('body count', part.n_blocks+1, len(bodies), src)
+    for name, expected in [('Rail', [part.rail_length,part.rail['WR'],part.rail['HR']])]+[(f'Block {i+1}',[part.block['L'],part.block['W'],part.block['H']-part.block['H1']]) for i in range(part.n_blocks)]:
+        box = bodies.get(name,{}).get('bbox')
+        for axis, value in enumerate(expected):
+            got = box['max'][axis]-box['min'][axis] if box else None
+            rows.num(name+' envelope '+str(axis), value, got, .005, src)
+    groups = cyl_groups(result[1]['faces'])
+    for key in ('d','D'):
+        holes = groups.get(round(part.rail[key]/2,3),[])
+        xs = uniq([o[0] for o,a in holes])
+        rows.eq('rail '+key+' hole count',part.holes,len(xs),src)
+        for i, x in enumerate(xs):
+            rows.num('rail '+key+' position '+str(i),part.end_distance+i*part.rail['P'],x,.005,'S4 p.85 Eq.2.4')
+    # Measure mounting axes from each body's surfaces, never design parameters.
+    for i in range(part.n_blocks):
+        name = f'Block {i+1}'
+        box = bodies.get(name, {}).get('bbox')
+        lo, hi = (box['min'], box['max']) if box else ([None]*3, [None]*3)
+        for label, expected, got in [
+            ('H',part.block['H'],hi[2]), ('H1',part.block['H1'],lo[2])]:
+            rows.num(name+' '+label,expected,got,.005,src)
+        holes = [h for h in hole_cylinders(result[i+2]['faces']) if abs(h['axis'][2]) > .999]
+        rows.eq(name+' mounting hole count',4,len(holes),src)
+        xs = uniq([h['origin'][0] for h in holes])
+        ys = uniq([h['origin'][1] for h in holes])
+        for label, expected, values in [('B',part.block['B'],ys),('C',part.block['C'],xs)]:
+            rows.num(name+' '+label,expected,values[-1]-values[0] if len(values)==2 else None,.005,src)
+        rows.num(name+' B1',(part.block['W']-part.block['B'])/2,
+                 ys[0]-lo[1] if ys and lo[1] is not None else None,.005,src)
+        rows.num(name+' N',part.block['N'],
+                 (-part.rail['WR']/2-lo[1]) if lo[1] is not None else None,.005,src)
+        for j,hole in enumerate(holes):
+            rows.num(name+' M nominal '+str(j),float(part.block['M'][1:]),2*hole['radius'],.005,src)
+        # Separate each missing printed requirement: these are never passes.
+        from .catalogue import LOOK
+        look = LOOK[(part.size,part.block_type)]
+        for label, expected in [('L1',part.block['L1']),('L Max',look['Lmax']),
+                                ('M depth',part.block['M_depth']),('H2',look['H2']),
+                                ('Gn nominal M3' if part.size == '15' else 'Gn',3.0 if part.size == '15' else look['Gn']),('G',look['G'])]:
+            if expected is not None:
+                rows.gap(name+' '+label,expected,None,src,'Printed feature not independently measured; no passing claim.')
+        masses = {'7C':.010,'7H':.015,'9C':.016,'9H':.026,'12C':.034,'12H':.054,'15C':.059,'15H':.092}
+        rows.gap(name+' mass kg',masses[part.size+part.block_type],None,src,
+                 'No cited material density available; simplified end regions and raceways. No mass comparison claimed.')
+    rows.gap('rail h',part.rail['h'],None,src,'Counterbore floor depth requires independent face measurement.')
+    rows.gap('rail mass kg/m',{'7':.22,'9':.38,'12':.65,'15':1.06}[part.size],None,src,
+             'No cited material density or dimensioned raceway section; no density fitted.')
+    return rows

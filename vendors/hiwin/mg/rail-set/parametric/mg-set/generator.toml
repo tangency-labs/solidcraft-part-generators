@@ -1,0 +1,61 @@
+format = "solidcraft-generator/2"
+id = "mg-set"
+name = "HIWIN MGN miniature rail sets"
+license = "CC0-1.0"
+model = "mg-set.sc"
+[parameters]
+size = { type = "choice", values = ["7", "9", "12", "15"] }
+block_type = { type = "choice", values = ["C", "H"] }
+blocks = { type = "text", min = 1, max = 1, escape = "[0-9]" }
+length = { type = "text", min = 1, max = 4, escape = "[0-9]" }
+suffix = { type = "text", min = 1, max = 32, escape = "[A-Z0-9]" }
+[[template]]
+pattern = 'MGN{size}{block_type}{blocks}R{length}[{suffix}]'
+
+[rows."7C"]
+source = "S4"
+page = "88"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."7H"]
+source = "S4"
+page = "88"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."9C"]
+source = "S4"
+page = "88"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."9H"]
+source = "S4"
+page = "88"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."12C"]
+source = "S4"
+page = "88"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."12H"]
+source = "S4"
+page = "88"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."15C"]
+source = "S4"
+page = "88"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."15H"]
+source = "S4"
+page = "88"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
