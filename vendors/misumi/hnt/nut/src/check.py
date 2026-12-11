@@ -30,6 +30,13 @@ def evaluate(part, measurement, faces, distances):
 
 
 def check(part, design, out):
+    kind = getattr(part, 'kind', None)
+    if kind in ('hnst', 'shnte'):
+        from .stopper_check import check as stopper_check
+        return stopper_check(part, design, out)
+    if kind == 'hntasn':
+        from .hnta_check import check as hnta_check
+        return hnta_check(part, design, out)
     if part.part_type.startswith(('HNTA', 'PACK-HNTA')):
         from .hnta_check import check as hnta_check
         return hnta_check(part, design, out)

@@ -1,4 +1,4 @@
-# MISUMI HNTT pre-assembly and HNTA post-assembly insertion nuts (6 and 8 series)
+# MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers (6 and 8 series)
 
 Version 0.1.0 supplies a named, parameterised SolidCraft recipe and code reader
 for the 2019 US catalogue pp.2756 and 2796. Both rows need review. No SolidCraft
@@ -64,3 +64,34 @@ check and generate public proofs with `tools/proof HNTA6-6 --public` and
 HNTASN6 and PACK-HNTASN6 also share the printed HNTA6 geometry and accept
 M3/M4/M5/M6; their material is 316 stainless steel (sintering), untreated.
 HNTASN8 is excluded: its printed T=6.0 differs from HNTA8 T=6.5.
+
+
+Version 0.3.0 adds the HNST stoppers, the SHNTE stopper-integrated nuts and HNTASN8, each geometry that differs as its own
+design under `parametric/`, so exactly one code reader takes each code. Every HNTT and HNTA code, row and proof is unchanged.
+Sizes, codes and numbers are from the newest US catalogue (2019 US pp.2756, 2757, 2796, 2797 and 2799).
+
+| Design | Codes | Source |
+|---|---|---|
+| `hnst-stopper` | `HNST6`, `HNST8` (no thread: any `-M` is refused) | pp.2756, 2796 |
+| `shnte-nut` | `SHNTE6-3/4/5/6`, `SHNTE8-3/4/5/6/8` (no default thread: a bare code is refused) | pp.2757, 2797 |
+| `hntasn8-nut` | `HNTASN8-4/5/6/8`, `PACK-HNTASN8-4/5/6/8` (quantity 100) | p.2799 |
+
+HNST is a polyamide frame stopper (black): outer 16.5 x 16.4 x 3.9 (6) or 20 x 19.4 x 3.6 (8), opening 14.2 x 15.2 or 17.2 x 17.2,
+all printed. SHNTE is the 304 stainless steel nut with its polyamide stopper: the nut's length, width, neck, shoulder and
+thickness and the stopper's outline are printed. The stopper outline agrees with the HFS slot cavity (16.5 and 20) read from
+`hfs/extrusion/data/series-common.csv`, which is never copied here (a test checks it). HNTASN8 prints T = 6.0, not HNTA8's 6.5, so it
+is its own design; its drawn-only flanks and rounds are the HNTA8 ones from the one HNTA side drawing, read once from
+`data/hnta-outline.csv`.
+
+Drawn-only values (`data/hnst-outline.csv`, `data/shnte-outline.csv`, `src/measure_stopper.py`) are measured from the vector drawing
+with a scale per axis from two printed dimensions of the same view and half-stroke uncertainty; the SHNTE side view is true to
+scale (x/y ratio 1.00). None is back-solved except HNTA8's existing tip round. The SHNTE stopper thickness is not printed: it is drawn
+from `crest_z` (where the flank meets the full width) to the printed shoulder, 3.41 (6) and 3.15 (8) against the standalone
+HNST's printed 3.9 and 3.6: two different drawings, the printed HNST labels win for HNST. The printed nut width is the plateau the
+stopper fuses to, so its check is a declared gap. The thread is a nominal cylindrical hole. HNST's clip tabs, notches and bowed
+side are drawn but not dimensioned and are not modelled. No mass is printed for any of these parts.
+
+**Not modelled.** SHNST6 and SHNST8 (metal stoppers) are one isometric sheet clip with three overall sizes (14 x 7 x 6.3 and
+17 x 8 x 9.1) and no section, sheet thickness or bend radius: they are left out, and refused by every reader. HNTE6/HNTE8
+(carbon steel body, same drawing as SHNTE) and the other siblings (HNTAT, HNTBT, HNTF, HNKK, HNAST, HNBST, HNTJ, HNTC, HNTHSN,
+HNTU) are not claimed. All rows need review: CI must build, check and prove each new code.

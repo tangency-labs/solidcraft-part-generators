@@ -1,0 +1,3 @@
+key,size,name,value,uncertainty,scale_x,scale_y,source,page,status
+6-corner_round,6,corner_round,1.000702,0.137518,2.061552,2.061555,S1,2756,measured
+8-corner_round,8,corner_round,1.198241,0.164587,1.734495,1.777320,S2,2796,measured

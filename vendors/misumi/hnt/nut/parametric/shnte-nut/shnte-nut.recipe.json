@@ -1,0 +1,358 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "SHNTE6",
+        "unit": "text",
+        "comment": "Ordering type"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "14",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width",
+        "expression": "15",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "frame_length",
+        "expression": "16.5",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "frame_width",
+        "expression": "16.4",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "neck",
+        "expression": "7.8",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thickness",
+        "expression": "6.3",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shoulder",
+        "expression": "5.5",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thread_d",
+        "expression": "6",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bottom_half",
+        "expression": "4.969775",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "crest_z",
+        "expression": "2.087652",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "back_round",
+        "expression": "0.721477",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tip_round",
+        "expression": "0.200404",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "lap",
+        "expression": "0.5",
+        "unit": "mm",
+        "comment": "Construction overlap of the stopper boxes into the nut; inside the nut, no effect on the shape"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Insertion nut"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "SeatingSection"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-bottom_half",
+            0
+          ],
+          [
+            "-width/2",
+            "crest_z"
+          ],
+          [
+            "-width/2",
+            "shoulder"
+          ],
+          [
+            "-neck/2",
+            "shoulder"
+          ],
+          [
+            "-neck/2",
+            "thickness"
+          ],
+          [
+            "neck/2",
+            "thickness"
+          ],
+          [
+            "neck/2",
+            "shoulder"
+          ],
+          [
+            "width/2",
+            "shoulder"
+          ],
+          [
+            "width/2",
+            "crest_z"
+          ],
+          [
+            "bottom_half",
+            0
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "points": [
+          "l10.end",
+          "l9.end"
+        ],
+        "radius": "back_round"
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "points": [
+          "l4.end",
+          "l5.end"
+        ],
+        "radius": "tip_round"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "length",
+        "name": "SeatingBody",
+        "body_name": "Nut"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(frame_length-length)/2+lap",
+        "width": "frame_width",
+        "height": "shoulder-crest_z",
+        "corner": [
+          "-(frame_length-length)/2",
+          "-frame_width/2",
+          "crest_z"
+        ],
+        "operation": "add",
+        "name": "StopperEnd0"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(frame_length-length)/2+lap",
+        "width": "frame_width",
+        "height": "shoulder-crest_z",
+        "corner": [
+          "length-lap",
+          "-frame_width/2",
+          "crest_z"
+        ],
+        "operation": "add",
+        "name": "StopperEnd1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "length",
+        "width": "(frame_width-width)/2+lap",
+        "height": "shoulder-crest_z",
+        "corner": [
+          0,
+          "-frame_width/2",
+          "crest_z"
+        ],
+        "operation": "add",
+        "name": "StopperSide0"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "length",
+        "width": "(frame_width-width)/2+lap",
+        "height": "shoulder-crest_z",
+        "corner": [
+          0,
+          "width/2-lap",
+          "crest_z"
+        ],
+        "operation": "add",
+        "name": "StopperSide1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "thread_d",
+        "height": "thickness+2",
+        "base": [
+          "length/2",
+          0,
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "NominalThreadHole"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "length",
+          "width",
+          "frame_length",
+          "frame_width",
+          "neck",
+          "thickness",
+          "shoulder",
+          "thread_d",
+          "bottom_half",
+          "crest_z",
+          "back_round",
+          "tip_round"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6",
+        "values": {
+          "param:length": "14",
+          "param:width": "15",
+          "param:frame_length": "16.5",
+          "param:frame_width": "16.4",
+          "param:neck": "7.8",
+          "param:thickness": "6.3",
+          "param:shoulder": "5.5",
+          "param:thread_d": "6",
+          "param:bottom_half": "4.969775",
+          "param:crest_z": "2.087652",
+          "param:back_round": "0.721477",
+          "param:tip_round": "0.200404"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8",
+        "values": {
+          "param:length": "17.2",
+          "param:width": "17.2",
+          "param:frame_length": "20",
+          "param:frame_width": "19.4",
+          "param:neck": "9.8",
+          "param:thickness": "9",
+          "param:shoulder": "6",
+          "param:thread_d": "8",
+          "param:bottom_half": "5.750403",
+          "param:crest_z": "2.849724",
+          "param:back_round": "1.000728",
+          "param:tip_round": "0.200055"
+        }
+      }
+    }
+  ]
+}

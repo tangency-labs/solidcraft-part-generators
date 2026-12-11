@@ -11,13 +11,13 @@ DRAWINGS = {
 }
 
 
-def drawing(code):
+def drawing(code, parse=parse):
     p = parse(code)
     return dict(DRAWINGS[p.size], plane='x', at=0, pad=.1,
                 source_html='MISUMI 2019 US p.'+p.spec['page'])
 
 
-def outline(code, pdf, spec):
+def outline(code, pdf, spec, parse=parse):
     # PDF side axes: thickness rightward and width downward. Section YZ:
     # width rightward, thickness upward. Rotate to compare like with like.
     from runtime.proof import drawing as dr
@@ -43,7 +43,7 @@ def outline(code, pdf, spec):
     return result
 
 
-def dimensions(code, props, drw):
+def dimensions(code, props, drw, parse=parse):
     p = parse(code)
     u0, u1, v0, v1 = props['bbox']
     return [dict(item=key, tier=1, printed=float(p.spec[key]), drawing=None,

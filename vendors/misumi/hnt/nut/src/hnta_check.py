@@ -8,7 +8,8 @@ SPEC = {s: {k: float(r[k]) for k in ('length', 'width', 'neck', 'thickness', 'sh
 
 def evaluate(part, measurement, faces, distances):
     rows = Rows()
-    s = SPEC[part.size]
+    # The printed row of the part itself (HNTA, or HNTASN8 whose T differs), never a size-keyed table of another design.
+    s = {k: float(part.spec[k]) for k in ('length', 'width', 'neck', 'thickness', 'shoulder')}
     src = part.spec['source']+' 2019 US p.'+part.spec['page']
     bodies = measurement.get('bodies', [])
     rows.eq('one closed nut', 1, len(bodies) if all(b.get('closed') for b in bodies) else 0, src)
@@ -44,7 +45,7 @@ def plane_gap(reply, axis):
 
 
 def check(part, design, out):
-    s = SPEC[part.size]
+    s = {k: float(part.spec[k]) for k in ('length', 'width', 'neck', 'thickness', 'shoulder')}
     # Pick at X=1, away from the central hole and rounded ends of each face.
     pairs = [([1, -s['neck']/2, (s['shoulder']+s['thickness'])/2],
               [1, s['neck']/2, (s['shoulder']+s['thickness'])/2]),
@@ -57,6 +58,6 @@ def check(part, design, out):
             {'type': 'face', 'body': part.code, 'point': b}]}})
     # Measure through the entry module (src/check.py): runtime.model.spec_check renames the body there.
     from . import check as entry
-    result = entry.run_measure(design, commands, out, 'hnta-nut')
+    result = entry.run_measure(design, commands, out, getattr(part, 'design_name', 'hnta-nut'))
     faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
     return evaluate(part, result[0], faces, [plane_gap(r, axis) for r, axis in zip(result[2:], (1, 2))])

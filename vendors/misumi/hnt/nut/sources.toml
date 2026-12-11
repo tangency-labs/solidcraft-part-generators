@@ -4,15 +4,27 @@ edition_note = "2019 US authoritative; side artwork is schematic and conflicts w
 
 [[source]]
 id = "S1"
-catalogue = "MISUMI FA catalogue 2019 US: HNTT drawing, material and availability tables"
+catalogue = "MISUMI FA catalogue 2019 US: HNTT, HNST and SHNST drawings, material and availability tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756.pdf"
 pages = "2756; PDF page index 0, left page"
 
 [[source]]
 id = "S2"
-catalogue = "MISUMI FA catalogue 2019 US: HNTT drawing, material and availability tables"
+catalogue = "MISUMI FA catalogue 2019 US: HNTT, HNST and SHNST drawings, material and availability tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796.pdf"
 pages = "2796; PDF page index 0, left page"
+
+[[source]]
+id = "S5"
+catalogue = "MISUMI FA catalogue 2019 US: HNTE and SHNTE stopper integrated nuts, drawing and availability table"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756.pdf"
+pages = "2757; PDF page index 0, right page"
+
+[[source]]
+id = "S6"
+catalogue = "MISUMI FA catalogue 2019 US: HNTE and SHNTE stopper integrated nuts, drawing and availability table"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796.pdf"
+pages = "2797; PDF page index 0, right page"
 
 [[dimension]]
 id = 1
@@ -202,7 +214,7 @@ pages = "2759; PDF page index 0, right page"
 
 [[source]]
 id = "S4"
-catalogue = "MISUMI FA catalogue 2019 US: HNTA drawing and availability tables"
+catalogue = "MISUMI FA catalogue 2019 US: HNTA and HNTASN drawing and availability tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2798.pdf"
 pages = "2799; PDF page index 0, right page"
 
@@ -385,3 +397,399 @@ status = "derived"
 source = ["S4"]
 page = "2019 US p.2799 HNTA side drawing"
 note = "Two-axis scales 2.400323, 2.502421 pt/mm; half-stroke uncertainty 0.118109 mm. Drawn-only, anisotropic artwork; no drawing-match claim. One back-solve: measured tip round 0.296566; reduced to 0.19 within uncertainty 0.118109 so adjacent rounds fit. No other value adjusted."
+
+[[dimension]]
+id = 41
+item = "HNST6 frame_length"
+value = 16.5
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2756 HNST views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 42
+item = "HNST6 frame_width"
+value = 16.4
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2756 HNST views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 43
+item = "HNST6 open_length"
+value = 14.2
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2756 HNST views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 44
+item = "HNST6 open_width"
+value = 15.2
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2756 HNST views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 45
+item = "HNST6 thickness"
+value = 3.9
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2756 HNST views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 46
+item = "HNST8 frame_length"
+value = 20
+status = "labelled"
+source = ["S2"]
+page = "2019 US p.2796 HNST views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 47
+item = "HNST8 frame_width"
+value = 19.4
+status = "labelled"
+source = ["S2"]
+page = "2019 US p.2796 HNST views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 48
+item = "HNST8 open_length"
+value = 17.2
+status = "labelled"
+source = ["S2"]
+page = "2019 US p.2796 HNST views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 49
+item = "HNST8 open_width"
+value = 17.2
+status = "labelled"
+source = ["S2"]
+page = "2019 US p.2796 HNST views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 50
+item = "HNST8 thickness"
+value = 3.6
+status = "labelled"
+source = ["S2"]
+page = "2019 US p.2796 HNST views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 51
+item = "HNST6 corner_round"
+value = 1.000702
+status = "measured"
+source = ["S1"]
+page = "2019 US p.2756 HNST top view"
+note = "Outer corner arcs of the top view; two-axis scales 2.061552, 2.061555 pt/mm from the printed frame length and width; half-stroke uncertainty 0.137518 mm. Drawn-only, no back-solve; no drawing-match claim."
+
+[[dimension]]
+id = 52
+item = "HNST8 corner_round"
+value = 1.198241
+status = "measured"
+source = ["S2"]
+page = "2019 US p.2796 HNST top view"
+note = "Outer corner arcs of the top view; two-axis scales 1.734495, 1.777320 pt/mm from the printed frame length and width; half-stroke uncertainty 0.164587 mm. Drawn-only, no back-solve; no drawing-match claim."
+
+[[dimension]]
+id = 53
+item = "SHNTE6 length"
+value = 14
+status = "labelled"
+source = ["S5"]
+page = "2019 US p.2757 SHNTE views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 54
+item = "SHNTE6 width"
+value = 15
+status = "labelled"
+source = ["S5"]
+page = "2019 US p.2757 SHNTE views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 55
+item = "SHNTE6 frame_length"
+value = 16.5
+status = "labelled"
+source = ["S5"]
+page = "2019 US p.2757 SHNTE views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 56
+item = "SHNTE6 frame_width"
+value = 16.4
+status = "labelled"
+source = ["S5"]
+page = "2019 US p.2757 SHNTE views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 57
+item = "SHNTE6 neck"
+value = 7.8
+status = "labelled"
+source = ["S5"]
+page = "2019 US p.2757 SHNTE views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 58
+item = "SHNTE6 thickness"
+value = 6.3
+status = "labelled"
+source = ["S5"]
+page = "2019 US p.2757 SHNTE views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 59
+item = "SHNTE6 shoulder"
+value = 5.5
+status = "labelled"
+source = ["S5"]
+page = "2019 US p.2757 SHNTE views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 60
+item = "SHNTE8 length"
+value = 17.2
+status = "labelled"
+source = ["S6"]
+page = "2019 US p.2797 SHNTE views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 61
+item = "SHNTE8 width"
+value = 17.2
+status = "labelled"
+source = ["S6"]
+page = "2019 US p.2797 SHNTE views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 62
+item = "SHNTE8 frame_length"
+value = 20
+status = "labelled"
+source = ["S6"]
+page = "2019 US p.2797 SHNTE views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 63
+item = "SHNTE8 frame_width"
+value = 19.4
+status = "labelled"
+source = ["S6"]
+page = "2019 US p.2797 SHNTE views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 64
+item = "SHNTE8 neck"
+value = 9.8
+status = "labelled"
+source = ["S6"]
+page = "2019 US p.2797 SHNTE views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 65
+item = "SHNTE8 thickness"
+value = 9
+status = "labelled"
+source = ["S6"]
+page = "2019 US p.2797 SHNTE views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 66
+item = "SHNTE8 shoulder"
+value = 6
+status = "labelled"
+source = ["S6"]
+page = "2019 US p.2797 SHNTE views"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 67
+item = "SHNTE6 bottom_half"
+value = 4.969775
+status = "measured"
+source = ["S5"]
+page = "2019 US p.2757 SHNTE side view"
+note = "Two-axis scales 2.739442, 2.739500 pt/mm from printed shoulder, thickness, neck and frame width; half-stroke uncertainty 0.100019 mm. Drawn-only, no back-solve; the stopper is drawn from crest_z to the printed shoulder. No drawing-match claim."
+
+[[dimension]]
+id = 68
+item = "SHNTE6 crest_z"
+value = 2.087652
+status = "measured"
+source = ["S5"]
+page = "2019 US p.2757 SHNTE side view"
+note = "Two-axis scales 2.739442, 2.739500 pt/mm from printed shoulder, thickness, neck and frame width; half-stroke uncertainty 0.100019 mm. Drawn-only, no back-solve; the stopper is drawn from crest_z to the printed shoulder. No drawing-match claim."
+
+[[dimension]]
+id = 69
+item = "SHNTE6 back_round"
+value = 0.721477
+status = "measured"
+source = ["S5"]
+page = "2019 US p.2757 SHNTE side view"
+note = "Two-axis scales 2.739442, 2.739500 pt/mm from printed shoulder, thickness, neck and frame width; half-stroke uncertainty 0.100019 mm. Drawn-only, no back-solve; the stopper is drawn from crest_z to the printed shoulder. No drawing-match claim."
+
+[[dimension]]
+id = 70
+item = "SHNTE6 tip_round"
+value = 0.200404
+status = "measured"
+source = ["S5"]
+page = "2019 US p.2757 SHNTE side view"
+note = "Two-axis scales 2.739442, 2.739500 pt/mm from printed shoulder, thickness, neck and frame width; half-stroke uncertainty 0.100019 mm. Drawn-only, no back-solve; the stopper is drawn from crest_z to the printed shoulder. No drawing-match claim."
+
+[[dimension]]
+id = 71
+item = "SHNTE8 bottom_half"
+value = 5.750403
+status = "measured"
+source = ["S6"]
+page = "2019 US p.2797 SHNTE side view"
+note = "Two-axis scales 2.429358, 2.429308 pt/mm from printed shoulder, thickness, neck and frame width; half-stroke uncertainty 0.116699 mm. Drawn-only, no back-solve; the stopper is drawn from crest_z to the printed shoulder. No drawing-match claim."
+
+[[dimension]]
+id = 72
+item = "SHNTE8 crest_z"
+value = 2.849724
+status = "measured"
+source = ["S6"]
+page = "2019 US p.2797 SHNTE side view"
+note = "Two-axis scales 2.429358, 2.429308 pt/mm from printed shoulder, thickness, neck and frame width; half-stroke uncertainty 0.116699 mm. Drawn-only, no back-solve; the stopper is drawn from crest_z to the printed shoulder. No drawing-match claim."
+
+[[dimension]]
+id = 73
+item = "SHNTE8 back_round"
+value = 1.000728
+status = "measured"
+source = ["S6"]
+page = "2019 US p.2797 SHNTE side view"
+note = "Two-axis scales 2.429358, 2.429308 pt/mm from printed shoulder, thickness, neck and frame width; half-stroke uncertainty 0.116699 mm. Drawn-only, no back-solve; the stopper is drawn from crest_z to the printed shoulder. No drawing-match claim."
+
+[[dimension]]
+id = 74
+item = "SHNTE8 tip_round"
+value = 0.200055
+status = "measured"
+source = ["S6"]
+page = "2019 US p.2797 SHNTE side view"
+note = "Two-axis scales 2.429358, 2.429308 pt/mm from printed shoulder, thickness, neck and frame width; half-stroke uncertainty 0.116699 mm. Drawn-only, no back-solve; the stopper is drawn from crest_z to the printed shoulder. No drawing-match claim."
+
+[[dimension]]
+id = 75
+item = "HNTASN8 length"
+value = 20
+status = "labelled"
+source = ["S4"]
+page = "2019 US p.2799 HNTA drawing and availability table"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 76
+item = "HNTASN8 width"
+value = 14.5
+status = "labelled"
+source = ["S4"]
+page = "2019 US p.2799 HNTA drawing and availability table"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 77
+item = "HNTASN8 neck"
+value = 9.8
+status = "labelled"
+source = ["S4"]
+page = "2019 US p.2799 HNTA drawing and availability table"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 78
+item = "HNTASN8 thickness"
+value = 6
+status = "labelled"
+source = ["S4"]
+page = "2019 US p.2799 HNTA drawing and availability table"
+note = "Printed T = 6.0 in the HNTASN8 row; the HNTA8 row prints 6.5."
+
+[[dimension]]
+id = 79
+item = "HNTASN8 shoulder"
+value = 4.5
+status = "labelled"
+source = ["S4"]
+page = "2019 US p.2799 HNTA drawing and availability table"
+note = "Printed label; validation pending CI."
+
+[[dimension]]
+id = 80
+item = "HNTASN8 bottom_half"
+value = 4.204953
+status = "measured"
+source = ["S4"]
+page = "2019 US p.2799 HNTA side drawing"
+note = "Same artwork and value as HNTA8 (the page draws one HNTA side view for all HNTA types); two-axis scales 2.400323, 2.502421 pt/mm; half-stroke uncertainty 0.118109 mm. Drawn-only; no drawing-match claim."
+
+[[dimension]]
+id = 81
+item = "HNTASN8 bevel_inset"
+value = 0.755618
+status = "measured"
+source = ["S4"]
+page = "2019 US p.2799 HNTA side drawing"
+note = "Same artwork and value as HNTA8 (the page draws one HNTA side view for all HNTA types); two-axis scales 2.400323, 2.502421 pt/mm; half-stroke uncertainty 0.118109 mm. Drawn-only; no drawing-match claim."
+
+[[dimension]]
+id = 82
+item = "HNTASN8 back_round"
+value = 0.432373
+status = "measured"
+source = ["S4"]
+page = "2019 US p.2799 HNTA side drawing"
+note = "Same artwork and value as HNTA8 (the page draws one HNTA side view for all HNTA types); two-axis scales 2.400323, 2.502421 pt/mm; half-stroke uncertainty 0.118109 mm. Drawn-only; no drawing-match claim."
+
+[[dimension]]
+id = 83
+item = "HNTASN8 crest_round"
+value = 1.55169
+status = "measured"
+source = ["S4"]
+page = "2019 US p.2799 HNTA side drawing"
+note = "Same artwork and value as HNTA8 (the page draws one HNTA side view for all HNTA types); two-axis scales 2.400323, 2.502421 pt/mm; half-stroke uncertainty 0.118109 mm. Drawn-only; no drawing-match claim."
+
+[[dimension]]
+id = 84
+item = "HNTASN8 tip_round"
+value = 0.19
+status = "derived"
+source = ["S4"]
+page = "2019 US p.2799 HNTA side drawing"
+note = "Same artwork and value as HNTA8 (the page draws one HNTA side view for all HNTA types); two-axis scales 2.400323, 2.502421 pt/mm; half-stroke uncertainty 0.118109 mm. Drawn-only; no drawing-match claim. Back-solved within uncertainty as for HNTA8."

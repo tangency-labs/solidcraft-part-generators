@@ -64,39 +64,42 @@ def notes(code, props, drw):
             'Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modelled. Both rows need review.']
 
 
-# Route only HNTA overlays; retain the existing HNTT hooks.
+# Route each code to the hooks of its own design; HNTT is the default.
+
+def _hooks(code):
+    code = code.upper()
+    if 'HNTASN8' in code:
+        from . import hntasn_proof as h
+    elif code.startswith(('HNST', 'SHNTE')):
+        from . import stopper_proof as h
+    elif 'HNTA' in code:
+        from . import hnta_proof as h
+    else:
+        return None
+    return h
+
 
 _hntt_drawing = drawing
 def drawing(code):
-    if "HNTA" in code.upper():
-        from . import hnta_proof
-        return hnta_proof.drawing(code)
-    return _hntt_drawing(code)
+    h = _hooks(code)
+    return h.drawing(code) if h else _hntt_drawing(code)
 
 _hntt_outline = outline
 def outline(code, pdf, spec):
-    if "HNTA" in code.upper():
-        from . import hnta_proof
-        return hnta_proof.outline(code, pdf, spec)
-    return _hntt_outline(code, pdf, spec)
+    h = _hooks(code)
+    return h.outline(code, pdf, spec) if h else _hntt_outline(code, pdf, spec)
 
 _hntt_dimensions = dimensions
 def dimensions(code, props, drw):
-    if "HNTA" in code.upper():
-        from . import hnta_proof
-        return hnta_proof.dimensions(code, props, drw)
-    return _hntt_dimensions(code, props, drw)
+    h = _hooks(code)
+    return h.dimensions(code, props, drw) if h else _hntt_dimensions(code, props, drw)
 
 _hntt_independent = independent
 def independent(code, props, build):
-    if "HNTA" in code.upper():
-        from . import hnta_proof
-        return hnta_proof.independent(code, props, build)
-    return _hntt_independent(code, props, build)
+    h = _hooks(code)
+    return h.independent(code, props, build) if h else _hntt_independent(code, props, build)
 
 _hntt_notes = notes
 def notes(code, props, drw):
-    if "HNTA" in code.upper():
-        from . import hnta_proof
-        return hnta_proof.notes(code, props, drw)
-    return _hntt_notes(code, props, drw)
+    h = _hooks(code)
+    return h.notes(code, props, drw) if h else _hntt_notes(code, props, drw)

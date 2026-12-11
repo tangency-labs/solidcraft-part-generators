@@ -39,6 +39,19 @@ class Nut:
 
 def parse(code, **opts):
     code = code.strip().upper()
+    # Version 0.3.0 designs, each with its own geometry: exactly one reader (and one checker module) takes each code.
+    if re.match(r'(?:PACK-)?HNTASN8', code):
+        from .hntasn import parse as parse_hntasn
+        return parse_hntasn(code)
+    if code.startswith('HNST'):
+        from .hnst import parse as parse_hnst
+        return parse_hnst(code)
+    if code.startswith('SHNTE'):
+        from .shnte import parse as parse_shnte
+        return parse_shnte(code)
+    if code.startswith('SHNST'):
+        # Drawn as one isometric sheet clip with three overall sizes and no section: not modelled (LANE-NOTES, README).
+        raise ValueError('SHNST is not modelled: the 2019 US pages give no sectional drawing of the sheet clip')
     if re.match(r'(?:PACK-)?HNTA', code):
         from .hnta import parse as parse_hnta
         return parse_hnta(code)
