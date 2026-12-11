@@ -30,6 +30,9 @@ def evaluate(part, measurement, faces, distances):
 
 
 def check(part, design, out):
+    if part.part_type.startswith(('HNTA', 'PACK-HNTA')):
+        from .hnta_check import check as hnta_check
+        return hnta_check(part, design, out)
     s = SPEC[part.size]
     # Pick at X=1, away from the central hole and rounded ends of each face.
     pairs = [([1, -s['neck']/2, (s['shoulder']+s['thickness'])/2],

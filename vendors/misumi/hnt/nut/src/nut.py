@@ -39,6 +39,9 @@ class Nut:
 
 def parse(code, **opts):
     code = code.strip().upper()
+    if re.match(r'(?:PACK-)?HNTA', code):
+        from .hnta import parse as parse_hnta
+        return parse_hnta(code)
     match = re.fullmatch(r'((?:PACK-)?HNTT(?:SS|Z)?[0-9]+)(?:-([0-9]+))?', code)
     if not match:
         # Siblings are outside this generator's declaration, not catalogue refusals.

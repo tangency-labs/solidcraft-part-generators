@@ -1,0 +1,11 @@
+key,size,name,value,uncertainty,scale_x,scale_y,source,page,status
+6-bottom_half,6,bottom_half,3.335038,0.152705,2.269079,2.890965,S3,2759,measured
+6-bevel_inset,6,bevel_inset,0.732424,0.152705,2.269079,2.890965,S3,2759,measured
+6-back_round,6,back_round,0.333382,0.152705,2.269079,2.890965,S3,2759,measured
+6-crest_round,6,crest_round,1.739185,0.152705,2.269079,2.890965,S3,2759,measured
+6-tip_round,6,tip_round,0.263687,0.152705,2.269079,2.890965,S3,2759,measured
+8-bottom_half,8,bottom_half,4.204953,0.118109,2.400323,2.502421,S4,2799,measured
+8-bevel_inset,8,bevel_inset,0.755618,0.118109,2.400323,2.502421,S4,2799,measured
+8-back_round,8,back_round,0.432373,0.118109,2.400323,2.502421,S4,2799,measured
+8-crest_round,8,crest_round,1.55169,0.118109,2.400323,2.502421,S4,2799,measured
+8-tip_round,8,tip_round,0.19,0.118109,2.400323,2.502421,S4,2799,derived

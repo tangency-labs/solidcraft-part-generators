@@ -1,6 +1,6 @@
 id = "misumi.hnt.nut"
-name = "MISUMI HNTT6 and HNTT8 insertion nuts"
-version = "0.1.0"
+name = "MISUMI HNTT and HNTA insertion nuts"
+version = "0.2.0"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "HNTT6-6"
@@ -25,8 +25,18 @@ params = {}
 examples = ["HNTT6-3", "HNTT6-6", "HNTT8-4", "PACK-HNTT8-8"]
 negative_examples = ["HNTU6-6", "HNTTSN8-8", "HNTTV6-6", "HNTT5-5"]
 
+[[declares.matches]]
+id = "hnta-nut"
+generator = "hnta"
+pattern = '^(?:PACK-)?HNTA(?:(?:SS|V|Z)?[68]|SN6)(?:-[0-9]+)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["HNTA6-3", "HNTA8-8", "PACK-HNTA8-4"]
+negative_examples = ["HNTA5-5", "HNTASN8-8"]
+
 [inputs]
-type = { choices = ["HNTT6", "HNTT8", "PACK-HNTT6", "PACK-HNTT8", "HNTTSS6", "HNTTSS8", "HNTTZ6", "HNTTZ8"] }
+type = { choices = ["HNTT6", "HNTT8", "PACK-HNTT6", "PACK-HNTT8", "HNTTSS6", "HNTTSS8", "HNTTZ6", "HNTTZ8", "HNTA6", "PACK-HNTA6", "HNTAV6", "HNTAZ6", "HNTASS6", "HNTA8", "PACK-HNTA8", "HNTAV8", "HNTAZ8", "HNTASS8", "HNTASN6", "PACK-HNTASN6"] }
 
 [guarantee]
-not_guaranteed = ["Both sizes need review: insertion and geometry await CI.", "Catalogue calls these pre-assembly nuts, not post-assembly nuts.", "Side artwork conflicts with printed shoulder and neck dimensions, especially on HNTT8; printed labels win. No drawing-match claim.", "Flank positions and rounds are drawn-only, normalised separately from two printed dimensions; circular rounds approximate anisotropic artwork.", "Thread is a nominal cylindrical hole; helices, lead-in and coating thickness are not modelled. No lead-in drawing or coating thickness is supplied.", "No mass or material density is printed; neither is invented. PACK codes insert one nut, with package quantity metadata."]
+not_guaranteed = ["HNTA6/HNTA8 are post-assembly nuts; both designs await CI validation. No omitted-thread default is printed. HNTA8 tip radius is derived within measured uncertainty to fit adjacent rounds; side outline remains a GAP.", "Both sizes need review: insertion and geometry await CI.", "Catalogue calls these pre-assembly nuts, not post-assembly nuts.", "Side artwork conflicts with printed shoulder and neck dimensions, especially on HNTT8; printed labels win. No drawing-match claim.", "Flank positions and rounds are drawn-only, normalised separately from two printed dimensions; circular rounds approximate anisotropic artwork.", "Thread is a nominal cylindrical hole; helices, lead-in and coating thickness are not modelled. No lead-in drawing or coating thickness is supplied.", "No mass or material density is printed; neither is invented. PACK codes insert one nut, with package quantity metadata."]

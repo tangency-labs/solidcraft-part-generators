@@ -1,4 +1,4 @@
-# MISUMI HNTT6 and HNTT8 pre-assembly insertion nuts
+# MISUMI HNTT pre-assembly and HNTA post-assembly insertion nuts (6 and 8 series)
 
 Version 0.1.0 supplies a named, parameterised SolidCraft recipe and code reader
 for the 2019 US catalogue pp.2756 and 2796. Both rows need review. No SolidCraft
@@ -40,3 +40,27 @@ Run `tools/proof HNTT6-6 --public` and `tools/proof HNTT8-8 --public` on a
 permitted CI worker after building and checking every code in `codes.txt`.
 
 Not made, endorsed or checked by MISUMI.
+
+
+Version 0.2.0 adds a separate `hnta-nut` design for HNTA6 and HNTA8
+**post-assembly** insertion nuts, from 2019 US pp.2759 and 2799 (right halves
+of the supplied 2758 and 2798 PDFs). HNTT rows and proofs are unchanged.
+HNTA6 accepts M3/M4/M5/M6; HNTA8 accepts M4/M5/M6/M8, including PACK
+quantities of 100. HNTAV, HNTAZ and HNTASS accept only M6 or M8 respectively;
+they share the printed geometry. No omitted-thread default is printed.
+Materials and finishes are in `data/hnta-types.csv`. No mass or density is
+printed, so there is no mass check. Nominal cylindrical threads omit helices,
+lead-in, adhesive and coating thickness (no dimensioned drawings).
+
+The side profile uses named parameters and drawn-only rounds/flanks. Printed
+labels win over schematic artwork; side outline is a declared GAP. Two-axis
+scales and half-stroke uncertainty are in `data/hnta-outline.csv`. HNTA8 has
+one derived tip round (0.19 from measured 0.296566 ±0.118109) to fit adjacent
+rounds. All other measured values are unchanged. Slot geometry is read only
+from the HFS series table. Both configurations need review; CI must build,
+check and generate public proofs with `tools/proof HNTA6-6 --public` and
+`tools/proof HNTA8-8 --public`. No built-part verification is claimed.
+
+HNTASN6 and PACK-HNTASN6 also share the printed HNTA6 geometry and accept
+M3/M4/M5/M6; their material is 316 stainless steel (sintering), untreated.
+HNTASN8 is excluded: its printed T=6.0 differs from HNTA8 T=6.5.

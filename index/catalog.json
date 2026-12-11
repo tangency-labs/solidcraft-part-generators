@@ -440,8 +440,8 @@
   },
   {
    "id": "misumi.hnt.nut",
-   "name": "MISUMI HNTT6 and HNTT8 insertion nuts",
-   "version": "0.1.0",
+   "name": "MISUMI HNTT and HNTA insertion nuts",
+   "version": "0.2.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -476,11 +476,28 @@
       "HNTTV6-6",
       "HNTT5-5"
      ]
+    },
+    {
+     "id": "hnta-nut",
+     "generator": "hnta",
+     "pattern": "^(?:PACK-)?HNTA(?:(?:SS|V|Z)?[68]|SN6)(?:-[0-9]+)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "HNTA6-3",
+      "HNTA8-8",
+      "PACK-HNTA8-4"
+     ],
+     "negative_examples": [
+      "HNTA5-5",
+      "HNTASN8-8"
+     ]
     }
    ],
    "path": "vendors/misumi/hnt/nut",
    "level": "Checked",
-   "sources_hash": "sha256:0db2f26b5eec3ca16905930b65973bc4d0539f103a52a57197b16837a6cf219c"
+   "sources_hash": "sha256:acf3a3729d8db86740ed9ef86f22c1e158c905b91d3d2b63a363597b9f8f1fcd"
   }
  ]
 }

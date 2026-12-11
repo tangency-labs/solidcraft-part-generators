@@ -1,0 +1,13 @@
+key,size,material,surface,package_qty,default_m,source,page,status
+HNTA6,6,1010 carbon steel,Trivalent chromate,1,NONE,S3,2759,labelled
+PACK-HNTA6,6,1010 carbon steel,Trivalent chromate,100,NONE,S3,2759,labelled
+HNTAV6,6,1010 carbon steel,Trivalent chromate; thread-locking adhesive,1,NONE,S3,2759,labelled
+HNTAZ6,6,1010 carbon steel,Trivalent chromate; thread-locking resin,1,NONE,S3,2759,labelled
+HNTASS6,6,303 stainless steel equivalent,NONE,1,NONE,S3,2759,labelled
+HNTA8,8,1010 carbon steel,Trivalent chromate,1,NONE,S4,2799,labelled
+PACK-HNTA8,8,1010 carbon steel,Trivalent chromate,100,NONE,S4,2799,labelled
+HNTAV8,8,1010 carbon steel,Trivalent chromate; thread-locking adhesive,1,NONE,S4,2799,labelled
+HNTAZ8,8,1010 carbon steel,Trivalent chromate; thread-locking resin,1,NONE,S4,2799,labelled
+HNTASS8,8,303 stainless steel equivalent,NONE,1,NONE,S4,2799,labelled
+HNTASN6,6,316 stainless steel (sintering),NONE,1,NONE,S3,2759,labelled
+PACK-HNTASN6,6,316 stainless steel (sintering),NONE,100,NONE,S3,2759,labelled

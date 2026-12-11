@@ -193,3 +193,195 @@ status = "measured"
 source = ["S2"]
 page = "2019 US p.2796 HNTT side drawing"
 note = "Two-axis scales 1.993444, 2.454471 pt/mm; half-stroke uncertainty 0.142216 mm. Named construction value, no back-solve. Circular rounds approximate the anisotropic artwork; no match claim."
+
+[[source]]
+id = "S3"
+catalogue = "MISUMI FA catalogue 2019 US: HNTA drawing and availability tables"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2758.pdf"
+pages = "2759; PDF page index 0, right page"
+
+[[source]]
+id = "S4"
+catalogue = "MISUMI FA catalogue 2019 US: HNTA drawing and availability tables"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2798.pdf"
+pages = "2799; PDF page index 0, right page"
+
+[[dimension]]
+id = 21
+item = "HNTA6 length"
+value = 17
+status = "labelled"
+source = ["S3"]
+page = "2019 US p.2759 HNTA orthographic drawing and T table"
+note = "Printed requirement; CI validation pending."
+
+[[dimension]]
+id = 22
+item = "HNTA6 width"
+value = 11.5
+status = "labelled"
+source = ["S3"]
+page = "2019 US p.2759 HNTA orthographic drawing and T table"
+note = "Printed requirement; CI validation pending."
+
+[[dimension]]
+id = 23
+item = "HNTA6 neck"
+value = 7.8
+status = "labelled"
+source = ["S3"]
+page = "2019 US p.2759 HNTA orthographic drawing and T table"
+note = "Printed requirement; CI validation pending."
+
+[[dimension]]
+id = 24
+item = "HNTA6 thickness"
+value = 6.3
+status = "labelled"
+source = ["S3"]
+page = "2019 US p.2759 HNTA orthographic drawing and T table"
+note = "Printed requirement; CI validation pending."
+
+[[dimension]]
+id = 25
+item = "HNTA6 shoulder"
+value = 5.5
+status = "labelled"
+source = ["S3"]
+page = "2019 US p.2759 HNTA orthographic drawing and T table"
+note = "Printed requirement; CI validation pending."
+
+[[dimension]]
+id = 26
+item = "HNTA8 length"
+value = 20
+status = "labelled"
+source = ["S4"]
+page = "2019 US p.2799 HNTA orthographic drawing and T table"
+note = "Printed requirement; CI validation pending."
+
+[[dimension]]
+id = 27
+item = "HNTA8 width"
+value = 14.5
+status = "labelled"
+source = ["S4"]
+page = "2019 US p.2799 HNTA orthographic drawing and T table"
+note = "Printed requirement; CI validation pending."
+
+[[dimension]]
+id = 28
+item = "HNTA8 neck"
+value = 9.8
+status = "labelled"
+source = ["S4"]
+page = "2019 US p.2799 HNTA orthographic drawing and T table"
+note = "Printed requirement; CI validation pending."
+
+[[dimension]]
+id = 29
+item = "HNTA8 thickness"
+value = 6.5
+status = "labelled"
+source = ["S4"]
+page = "2019 US p.2799 HNTA orthographic drawing and T table"
+note = "Printed requirement; CI validation pending."
+
+[[dimension]]
+id = 30
+item = "HNTA8 shoulder"
+value = 4.5
+status = "labelled"
+source = ["S4"]
+page = "2019 US p.2799 HNTA orthographic drawing and T table"
+note = "Printed requirement; CI validation pending."
+
+[[dimension]]
+id = 31
+item = "HNTA6 bottom_half"
+value = 3.335038
+status = "measured"
+source = ["S3"]
+page = "2019 US p.2759 HNTA side drawing"
+note = "Two-axis scales 2.269079, 2.890965 pt/mm; half-stroke uncertainty 0.152705 mm. Drawn-only, anisotropic artwork; no drawing-match claim."
+
+[[dimension]]
+id = 32
+item = "HNTA6 bevel_inset"
+value = 0.732424
+status = "measured"
+source = ["S3"]
+page = "2019 US p.2759 HNTA side drawing"
+note = "Two-axis scales 2.269079, 2.890965 pt/mm; half-stroke uncertainty 0.152705 mm. Drawn-only, anisotropic artwork; no drawing-match claim."
+
+[[dimension]]
+id = 33
+item = "HNTA6 back_round"
+value = 0.333382
+status = "measured"
+source = ["S3"]
+page = "2019 US p.2759 HNTA side drawing"
+note = "Two-axis scales 2.269079, 2.890965 pt/mm; half-stroke uncertainty 0.152705 mm. Drawn-only, anisotropic artwork; no drawing-match claim."
+
+[[dimension]]
+id = 34
+item = "HNTA6 crest_round"
+value = 1.739185
+status = "measured"
+source = ["S3"]
+page = "2019 US p.2759 HNTA side drawing"
+note = "Two-axis scales 2.269079, 2.890965 pt/mm; half-stroke uncertainty 0.152705 mm. Drawn-only, anisotropic artwork; no drawing-match claim."
+
+[[dimension]]
+id = 35
+item = "HNTA6 tip_round"
+value = 0.263687
+status = "measured"
+source = ["S3"]
+page = "2019 US p.2759 HNTA side drawing"
+note = "Two-axis scales 2.269079, 2.890965 pt/mm; half-stroke uncertainty 0.152705 mm. Drawn-only, anisotropic artwork; no drawing-match claim."
+
+[[dimension]]
+id = 36
+item = "HNTA8 bottom_half"
+value = 4.204953
+status = "measured"
+source = ["S4"]
+page = "2019 US p.2799 HNTA side drawing"
+note = "Two-axis scales 2.400323, 2.502421 pt/mm; half-stroke uncertainty 0.118109 mm. Drawn-only, anisotropic artwork; no drawing-match claim."
+
+[[dimension]]
+id = 37
+item = "HNTA8 bevel_inset"
+value = 0.755618
+status = "measured"
+source = ["S4"]
+page = "2019 US p.2799 HNTA side drawing"
+note = "Two-axis scales 2.400323, 2.502421 pt/mm; half-stroke uncertainty 0.118109 mm. Drawn-only, anisotropic artwork; no drawing-match claim."
+
+[[dimension]]
+id = 38
+item = "HNTA8 back_round"
+value = 0.432373
+status = "measured"
+source = ["S4"]
+page = "2019 US p.2799 HNTA side drawing"
+note = "Two-axis scales 2.400323, 2.502421 pt/mm; half-stroke uncertainty 0.118109 mm. Drawn-only, anisotropic artwork; no drawing-match claim."
+
+[[dimension]]
+id = 39
+item = "HNTA8 crest_round"
+value = 1.55169
+status = "measured"
+source = ["S4"]
+page = "2019 US p.2799 HNTA side drawing"
+note = "Two-axis scales 2.400323, 2.502421 pt/mm; half-stroke uncertainty 0.118109 mm. Drawn-only, anisotropic artwork; no drawing-match claim."
+
+[[dimension]]
+id = 40
+item = "HNTA8 tip_round"
+value = 0.19
+status = "derived"
+source = ["S4"]
+page = "2019 US p.2799 HNTA side drawing"
+note = "Two-axis scales 2.400323, 2.502421 pt/mm; half-stroke uncertainty 0.118109 mm. Drawn-only, anisotropic artwork; no drawing-match claim. One back-solve: measured tip round 0.296566; reduced to 0.19 within uncertainty 0.118109 so adjacent rounds fit. No other value adjusted."
