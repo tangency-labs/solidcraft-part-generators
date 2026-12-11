@@ -9,6 +9,7 @@ packed and the release is refused. Out come, in DIR (default dist/):
                                   <folder>/<Vendor>/<SERIES generator>/<code>.sc|.step, each generator's README.md (its
                                   PROVENANCE.md) and preview.png, and a top-level README.md and LICENSE. No programs or scripts.
   <library>-<version>.zip.sha256  sha256sum format
+  <library>-card-<version>.png    the card picture (library.toml `card`, runtime/card.py), pinned in the manifest as release.artwork
   <publisher>/<library>.json      the manifest to add as libraries/<publisher>/<library>.json in tangency-labs/solidcraft-parts,
                                   checked against schema/parts-library.schema.json
 The zip is reproducible for the same designs: sorted entries, fixed timestamps (the commit time) and modes.
@@ -21,7 +22,7 @@ import argparse, contextlib, datetime, hashlib, io, json, os, re, shutil, subpro
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from runtime import registry, provenance, sc, model
+from runtime import registry, provenance, sc, model, card
 from runtime.schema import validate
 
 # The parts index's own rules for a "folder" asset (tangency-labs/solidcraft-parts scripts/check.py), checked before writing.
@@ -175,6 +176,14 @@ manifest = {
 }
 if a.commit:
     manifest["release"]["commit"] = a.commit
+if lib.get("card"):
+    card_asset = f"{lib['library']}-card-{ver}.png"
+    try:
+        art = card.check(ROOT / lib["card"])
+    except (OSError, ValueError) as e:
+        raise SystemExit(f"card picture {lib['card']}: {e}")
+    shutil.copyfile(ROOT / lib["card"], out / card_asset)
+    manifest["release"]["artwork"] = {"asset": card_asset, **art}
 errs = validate(manifest, json.loads((ROOT / "schema" / "parts-library.schema.json").read_text()))
 if errs:
     raise SystemExit("manifest does not match the parts index schema:\n" + "\n".join(errs))

@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# tools/card: rebuild library-card.png, the library's card picture in SolidCraft's 'Find libraries…' panel (runtime/card.py),
+# from three generators' own previews (our renders): an extrusion, a bracket and a nut side by side, 512x256.
+# Needs ImageMagick (magick). Run it after a preview it uses changes, then commit library-card.png.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+P=vendors/misumi
+bg=$(magick "$P/hnt/nut/preview.png" -crop 40x400+600+0 -resize '1x1!' -format '%[pixel:p{0,0}]' info:)
+magick \( "$P/hfs/extrusion/preview.png" -crop 380x400+132+0 +repage \) \
+       \( "$P/hblfs/bracket/preview.png" -crop 220x400+210+0 +repage \) \
+       \( "$P/hnt/nut/preview.png" -crop 250x400+190+0 +repage \) \
+       +append -resize 512x256 -background "$bg" -gravity center -extent 512x256 \
+       -strip -define png:compression-level=9 library-card.png
+python3 -c 'import sys; sys.path.insert(0, "."); from pathlib import Path; from runtime import card; print("library-card.png", card.check(Path("library-card.png")))'
