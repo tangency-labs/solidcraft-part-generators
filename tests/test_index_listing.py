@@ -33,6 +33,27 @@ class IndexListing(unittest.TestCase):
         self.assertFalse(ok); self.assertIn("BEHIND", msg); self.assertIn("--open-index-pr", msg)
         self.assertFalse(il.verdict(None, "v0.1.0", None)[0])
 
+    def test_tracking_verdict(self):
+        self.assertTrue(il.tracking_verdict("v0.4.3", "v0.4.3", 30)[0])
+        ok, msg = il.tracking_verdict("v0.4.3", "v0.4.4", 0.5)
+        self.assertTrue(ok); self.assertIn("not pinned it yet", msg)
+        ok, msg = il.tracking_verdict("v0.4.3", "v0.4.4", il.RESOLVE_GRACE_HOURS + 1)
+        self.assertFalse(ok); self.assertIn("BEHIND", msg)
+        self.assertTrue(il.tracking_verdict(None, None, None)[0])
+        self.assertTrue(il.tracks({"release": {"track": "latest", "asset_glob": "a-*.zip"}}))
+        self.assertFalse(il.tracks({"release": {"tag": "v1"}}))
+        self.assertFalse(il.tracks(None))
+
+    def test_a_tracking_listing_needs_no_pull_request(self):
+        import tempfile
+        from pathlib import Path
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as d:
+            m = Path(d) / "part-generators.json"; m.write_text(json.dumps({"release": {"tag": "v9.9.9"}}))
+            with patch.object(il, "listing", return_value={"release": {"track": "latest"}}), \
+                 patch.object(il.subprocess, "run", side_effect=AssertionError("ran")), patch.dict(os.environ, {"GH_TOKEN": "x"}):
+                self.assertEqual(il.open_pr(LIB, m), 0)
+
     def test_ci_without_token_refuses_before_any_command(self):
         import tempfile
         from pathlib import Path
@@ -41,7 +62,8 @@ class IndexListing(unittest.TestCase):
             m = Path(d) / "part-generators.json"; m.write_text(json.dumps({"release": {"tag": "v9.9.9"}}))
             env = {k: v for k, v in os.environ.items() if k not in ("GH_TOKEN", "GITHUB_TOKEN")}
             env["GITHUB_ACTIONS"] = "true"
-            with patch.dict(os.environ, env, clear=True), patch.object(il.subprocess, "run", side_effect=AssertionError("ran")):
+            with patch.dict(os.environ, env, clear=True), patch.object(il.subprocess, "run", side_effect=AssertionError("ran")), \
+                 patch.object(il, "listing", return_value={"release": {"tag": "v9.9.8"}}):
                 self.assertEqual(il.open_pr(LIB, m), 1)
 
 
