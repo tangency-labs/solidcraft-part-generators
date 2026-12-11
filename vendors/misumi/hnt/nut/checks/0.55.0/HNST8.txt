@@ -1,0 +1,9 @@
+== HNST8
+PASS      one closed stopper                                                               spec         1  got          1           [S2 2019 US p.2796]
+PASS      frame length                                                                     spec        20  got    20.0000  +-0.005  [S2 2019 US p.2796]
+PASS      frame width                                                                      spec      19.4  got    19.4000  +-0.005  [S2 2019 US p.2796]
+PASS      thickness                                                                        spec       3.6  got     3.6000  +-0.005  [S2 2019 US p.2796]
+PASS      opening length                                                                   spec      17.2  got    17.2000  +-0.005  [S2 2019 US p.2796]
+PASS      opening width                                                                    spec      17.2  got    17.2000  +-0.005  [S2 2019 US p.2796]
+GAP       outer corner rounds, clip tabs and the bowed side (drawn-only, not dimensioned)  spec         0  got   327.3391           [S2 2019 US p.2796] DECLARED GAP: The page labels five sizes only. Corner rounds are drawn-only (data/hnst-outline.csv); tabs, notches and the bow of the side view are not modelled. No mass is printed.
+6/6 passed, 1 declared gap (GAP rows: shown, not counted)

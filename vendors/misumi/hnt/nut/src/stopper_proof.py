@@ -12,6 +12,9 @@ DRAWINGS = {
 }
 
 
+HOLE_EXCLUDE_MM = 3.0
+
+
 def _part(code):
     code = code.strip().upper()
     return shnte.parse(code) if code.startswith('SHNTE') else hnst.parse(code)
@@ -28,6 +31,11 @@ def drawing(code):
     at, cx = _plane(p)
     spec = dict(DRAWINGS[(p.kind, p.size)])
     spec.update(size_mm=(float(p.spec['frame_length']), float(p.spec['frame_width'])), origin_mm=(cx, 0.0))
+    if p.kind == 'shnte':
+        # The thread hole is drawn on the top view but is not on the sectioned face (the stopper's underside, a ring
+        # around the nut): leave the drawn hole out of the summary as a listed place, 3 mm around the nut centre (the
+        # drawn hole circles end within 2.6 mm of it; the nearest sectioned edge is 7 mm away).
+        spec['exclude'] = [(cx, 0.0, HOLE_EXCLUDE_MM)]
     return dict(spec, plane='z', at=at, pad=.1, source_html='MISUMI 2019 US p.'+p.spec['page'])
 
 
@@ -50,13 +58,15 @@ def independent(code, props, build):
 
 def notes(code, props, drw):
     p = _part(code)
+    ratio = drw.get('scale_x_vs_y', 1.0)
     out = ['No independent mass or density is printed.',
-           f"The top view is not drawn to one scale: scaled to the printed frame length, its x/y scale ratio is {drw.get('scale_x_vs_y', 1.0):.2f} "
-           '(1.00 would be true to scale). That ratio, not the model, is what moves the outline distance; the outline row is a declared diagnostic gap.']
+           f"Scaled to the printed frame length, the top view's x/y scale ratio is {ratio:.2f} (1.00 would be true to scale)"
+           + ('; that ratio, not the model, is what moves the outline distance.' if abs(ratio - 1) >= .005 else '.')
+           + ' The outline row is a declared diagnostic gap.']
     if p.kind == 'hnst':
         out += ['Outer corner rounds are drawn-only (data/hnst-outline.csv). The drawing also shows two clip tabs on each long inner wall, a notch on each short one and a bowed side view; none is dimensioned, so none is modelled and the outline distance includes them.',
                 'Section: the top face of the frame, z = thickness. Needs review.']
     else:
-        out += ['The stopper is drawn from crest_z (drawn-only) up to the printed shoulder; its thickness is not printed. The drawing also shows the thread hole, which is not on the sectioned face (the underside of the stopper), so the outline distance includes it.',
+        out += ['The stopper is drawn from crest_z (drawn-only) up to the printed shoulder; its thickness is not printed. The drawing also shows the thread hole, which is not on the sectioned face (the underside of the stopper): it is left out of the outline summary as a listed place (a 3 mm circle at the nut centre), and the figure with it is given too. The two lines across the nut are its neck edges (printed neck width), also not on the sectioned face; they set the remaining maximum, half the nut width less half the neck (3.6 mm for 6, 3.7 mm for 8), not a model error.',
                 'Section: the underside of the stopper, z = crest_z: a ring from the stopper outline to the nut footprint. Needs review.']
     return out

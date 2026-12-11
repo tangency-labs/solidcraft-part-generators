@@ -1,0 +1,12 @@
+== PACK-HNTASN8-8
+PASS      one closed nut                                           spec         1  got          1           [S4 2019 US p.2799]
+PASS      length                                                   spec        20  got    20.0000  +-0.005  [S4 2019 US p.2799]
+PASS      width                                                    spec      14.5  got    14.5000  +-0.005  [S4 2019 US p.2799]
+PASS      thickness                                                spec         6  got     6.0000  +-0.005  [S4 2019 US p.2799]
+PASS      neck                                                     spec       9.8  got     9.8000  +-0.005  [S4 2019 US p.2799]
+PASS      shoulder                                                 spec       4.5  got     4.5000  +-0.005  [S4 2019 US p.2799]
+PASS      nominal thread hole M8                                   spec         8  got     8.0000  +-0.005  [S4 2019 US p.2799]
+PASS      hole centre 0                                            spec        10  got    10.0000  +-0.005  [S4 2019 US p.2799; centred in drawing]
+PASS      hole centre 1                                            spec         0  got     0.0000  +-0.005  [S4 2019 US p.2799; centred in drawing]
+GAP       side outline (volume shown, not an outline measurement)  spec         0  got  1067.1744           [S4 2019 US p.2799] DECLARED GAP: Side artwork conflicts with printed dimensions. Drawn-only rounds and flanks require review; no tuned values or drawing-match claim.
+9/9 passed, 1 declared gap (GAP rows: shown, not counted)
