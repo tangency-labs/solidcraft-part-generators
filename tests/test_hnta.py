@@ -59,6 +59,23 @@ class HNTA(unittest.TestCase):
                 j=(i+1)%len(pts)
                 self.assertLess(tangents[i]+tangents[j],math.dist(p,pts[j]), (s,i))
 
+    def test_hnta_measures_through_the_entry_module(self):
+        # runtime.model.spec_check renames the inserted body by patching run_measure on the entry module (src/check.py);
+        # the HNTA checker must measure through it, or the renamed body is never found.
+        from unittest import mock
+        entry = importlib.import_module('vendors.misumi.hnt.nut.src.check')
+        hc = importlib.import_module('vendors.misumi.hnt.nut.src.hnta_check')
+
+        class Seen(Exception):
+            pass
+
+        def fake(design, commands, out, name):
+            raise Seen(name)
+        with mock.patch.object(entry, 'run_measure', fake):
+            with self.assertRaises(Seen) as got:
+                hc.check(n.parse('HNTA6-6'), 'design.sc', 'out')
+        self.assertEqual(str(got.exception), 'hnta-nut')
+
     def test_proof_import_needs_no_pypdf(self):
         import sys
         from unittest.mock import patch

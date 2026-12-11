@@ -1,5 +1,5 @@
 """Measure printed requirements independently of the design tables."""
-from runtime.check import Rows, run_measure, hole_cylinders
+from runtime.check import Rows, hole_cylinders
 from .hnta import SIZES
 
 SPEC = {s: {k: float(r[k]) for k in ('length', 'width', 'neck', 'thickness', 'shoulder')}
@@ -41,6 +41,8 @@ def check(part, design, out):
         commands.append({'command': 'inspect.measure', 'params': {'items': [
             {'type': 'face', 'body': part.code, 'point': a},
             {'type': 'face', 'body': part.code, 'point': b}]}})
-    result = run_measure(design, commands, out, 'hnta-nut')
+    # Measure through the entry module (src/check.py): runtime.model.spec_check renames the body there.
+    from . import check as entry
+    result = entry.run_measure(design, commands, out, 'hnta-nut')
     faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
     return evaluate(part, result[0], faces, [r.get('distance_mm') for r in result[2:]])
