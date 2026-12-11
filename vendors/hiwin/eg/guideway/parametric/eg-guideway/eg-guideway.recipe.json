@@ -1,0 +1,1775 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_length",
+        "expression": "280.0",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_w",
+        "expression": "15",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_h",
+        "expression": "12.5",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_d",
+        "expression": "3.5",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_cb",
+        "expression": "6",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_depth",
+        "expression": "4.5",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_pitch",
+        "expression": "60",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_end",
+        "expression": "20.0",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_count",
+        "expression": "5",
+        "unit": "",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_w",
+        "expression": "34",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_h",
+        "expression": "24",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_bottom",
+        "expression": "4.5",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_length",
+        "expression": "40.1",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "steel_length",
+        "expression": "23.1",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_b",
+        "expression": "26",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_c",
+        "expression": "0",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_d",
+        "expression": "4.0",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_depth",
+        "expression": "6",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "centre1",
+        "expression": "140.0",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "centre2",
+        "expression": "140.0",
+        "unit": "mm",
+        "comment": "S15 printed dimensions or derived positioning; see data and notes"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "EG guideway"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rail_length",
+        "width": "rail_w",
+        "height": "rail_h",
+        "corner": [
+          0,
+          "-rail_w/2",
+          0
+        ],
+        "operation": "new",
+        "body_name": "Rail",
+        "name": "RailEnvelope"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "rail_h"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "RailMountingSketch"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "rail_end",
+          0
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "RailMountingSketch",
+        "diameter": "rail_d",
+        "type": "counterbore",
+        "cb_diameter": "rail_cb",
+        "cb_depth": "rail_depth",
+        "targets": [
+          "Rail"
+        ],
+        "name": "RailFirstHole"
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "features": [
+          "RailFirstHole"
+        ],
+        "dir1": [
+          1,
+          0,
+          0
+        ],
+        "count1": "rail_count",
+        "spacing1": "rail_pitch",
+        "name": "RailMountingPattern"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "steel_length",
+        "width": "block_w",
+        "height": "block_h-block_bottom",
+        "corner": [
+          "centre1-steel_length/2",
+          "-block_w/2",
+          "block_bottom"
+        ],
+        "operation": "new",
+        "body_name": "Block 1",
+        "name": "block1SteelEnvelope"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "steel_length+2",
+        "width": "rail_w",
+        "height": "rail_h-block_bottom",
+        "corner": [
+          "centre1-steel_length/2-1",
+          "-rail_w/2",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "block1RailChannel"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(block_length-steel_length)/2",
+        "width": "block_w",
+        "height": "block_h-block_bottom",
+        "corner": [
+          "centre1-block_length/2",
+          "-block_w/2",
+          "block_bottom"
+        ],
+        "operation": "new",
+        "body_name": "Block 1 End -1 (appearance, approximate)",
+        "name": "block1End-1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "block_length",
+        "width": "rail_w",
+        "height": "rail_h-block_bottom",
+        "corner": [
+          "centre1-block_length/2",
+          "-rail_w/2",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1 End -1 (appearance, approximate)"
+        ],
+        "name": "block1EndChannel-1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(block_length-steel_length)/2",
+        "width": "block_w",
+        "height": "block_h-block_bottom",
+        "corner": [
+          "centre1+steel_length/2",
+          "-block_w/2",
+          "block_bottom"
+        ],
+        "operation": "new",
+        "body_name": "Block 1 End 1 (appearance, approximate)",
+        "name": "block1End1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "block_length",
+        "width": "rail_w",
+        "height": "rail_h-block_bottom",
+        "corner": [
+          "centre1-block_length/2",
+          "-rail_w/2",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1 End 1 (appearance, approximate)"
+        ],
+        "name": "block1EndChannel1"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "block_h"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "block1ShortSketch"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "centre1+0",
+          "-1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "centre1+0",
+          "1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "block1ShortSketch",
+        "diameter": "hole_d",
+        "depth": "hole_depth",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "block1ShortMountingBores"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "block_h"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "block1LongSketch"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "centre1+-hole_c/2",
+          "-1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "centre1+-hole_c/2",
+          "1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "centre1+hole_c/2",
+          "-1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "centre1+hole_c/2",
+          "1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "block1LongSketch",
+        "diameter": "hole_d",
+        "depth": "hole_depth",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "block1LongMountingBores"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "steel_length",
+        "width": "block_w",
+        "height": "block_h-block_bottom",
+        "corner": [
+          "centre2-steel_length/2",
+          "-block_w/2",
+          "block_bottom"
+        ],
+        "operation": "new",
+        "body_name": "Block 2",
+        "name": "block2SteelEnvelope"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "steel_length+2",
+        "width": "rail_w",
+        "height": "rail_h-block_bottom",
+        "corner": [
+          "centre2-steel_length/2-1",
+          "-rail_w/2",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 2"
+        ],
+        "name": "block2RailChannel"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(block_length-steel_length)/2",
+        "width": "block_w",
+        "height": "block_h-block_bottom",
+        "corner": [
+          "centre2-block_length/2",
+          "-block_w/2",
+          "block_bottom"
+        ],
+        "operation": "new",
+        "body_name": "Block 2 End -1 (appearance, approximate)",
+        "name": "block2End-1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "block_length",
+        "width": "rail_w",
+        "height": "rail_h-block_bottom",
+        "corner": [
+          "centre2-block_length/2",
+          "-rail_w/2",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 2 End -1 (appearance, approximate)"
+        ],
+        "name": "block2EndChannel-1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(block_length-steel_length)/2",
+        "width": "block_w",
+        "height": "block_h-block_bottom",
+        "corner": [
+          "centre2+steel_length/2",
+          "-block_w/2",
+          "block_bottom"
+        ],
+        "operation": "new",
+        "body_name": "Block 2 End 1 (appearance, approximate)",
+        "name": "block2End1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "block_length",
+        "width": "rail_w",
+        "height": "rail_h-block_bottom",
+        "corner": [
+          "centre2-block_length/2",
+          "-rail_w/2",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 2 End 1 (appearance, approximate)"
+        ],
+        "name": "block2EndChannel1"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "block_h"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "block2ShortSketch"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "centre2+0",
+          "-1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "centre2+0",
+          "1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "block2ShortSketch",
+        "diameter": "hole_d",
+        "depth": "hole_depth",
+        "targets": [
+          "Block 2"
+        ],
+        "name": "block2ShortMountingBores"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "block_h"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "block2LongSketch"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "centre2+-hole_c/2",
+          "-1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "centre2+-hole_c/2",
+          "1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "centre2+hole_c/2",
+          "-1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "centre2+hole_c/2",
+          "1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "block2LongSketch",
+        "diameter": "hole_d",
+        "depth": "hole_depth",
+        "targets": [
+          "Block 2"
+        ],
+        "name": "block2LongMountingBores"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "rail_length",
+          "rail_w",
+          "rail_h",
+          "rail_d",
+          "rail_cb",
+          "rail_depth",
+          "rail_pitch",
+          "rail_end",
+          "rail_count",
+          "block_w",
+          "block_h",
+          "block_bottom",
+          "block_length",
+          "steel_length",
+          "hole_b",
+          "hole_c",
+          "hole_d",
+          "hole_depth",
+          "centre1",
+          "centre2"
+        ],
+        "features": [
+          "RailEnvelope",
+          "RailFirstHole",
+          "RailMountingPattern",
+          "block1SteelEnvelope",
+          "block1RailChannel",
+          "block1End-1",
+          "block1EndChannel-1",
+          "block1End1",
+          "block1EndChannel1",
+          "block1ShortMountingBores",
+          "block1LongMountingBores",
+          "block2SteelEnvelope",
+          "block2RailChannel",
+          "block2End-1",
+          "block2EndChannel-1",
+          "block2End1",
+          "block2EndChannel1",
+          "block2ShortMountingBores",
+          "block2LongMountingBores"
+        ]
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGH15SA1R280ZAC",
+        "values": {
+          "param:rail_length": "280.0",
+          "param:rail_w": "15",
+          "param:rail_h": "12.5",
+          "param:rail_d": "3.5",
+          "param:rail_cb": "6",
+          "param:rail_depth": "4.5",
+          "param:rail_pitch": "60",
+          "param:rail_end": "20.0",
+          "param:rail_count": "5",
+          "param:block_w": "34",
+          "param:block_h": "24",
+          "param:block_bottom": "4.5",
+          "param:block_length": "40.1",
+          "param:steel_length": "23.1",
+          "param:hole_b": "26",
+          "param:hole_c": "0",
+          "param:hole_d": "4.0",
+          "param:hole_depth": "6",
+          "param:centre1": "140.0",
+          "param:centre2": "140.0",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": false,
+          "suppress:block1LongMountingBores": true,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGH15CA1R280ZBP",
+        "values": {
+          "param:rail_length": "280.0",
+          "param:rail_w": "15",
+          "param:rail_h": "12.5",
+          "param:rail_d": "3.5",
+          "param:rail_cb": "6",
+          "param:rail_depth": "4.5",
+          "param:rail_pitch": "60",
+          "param:rail_end": "20.0",
+          "param:rail_count": "5",
+          "param:block_w": "34",
+          "param:block_h": "24",
+          "param:block_bottom": "4.5",
+          "param:block_length": "56.8",
+          "param:steel_length": "39.8",
+          "param:hole_b": "26",
+          "param:hole_c": "26",
+          "param:hole_d": "4.0",
+          "param:hole_depth": "6",
+          "param:centre1": "140.0",
+          "param:centre2": "140.0",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": false,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGH20CA2R1000ZAH",
+        "values": {
+          "param:rail_length": "1000.0",
+          "param:rail_w": "20",
+          "param:rail_h": "15.5",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_depth": "8.5",
+          "param:rail_pitch": "60",
+          "param:rail_end": "20.0",
+          "param:rail_count": "17",
+          "param:block_w": "42",
+          "param:block_h": "28",
+          "param:block_bottom": "6",
+          "param:block_length": "69.1",
+          "param:steel_length": "48.1",
+          "param:hole_b": "32",
+          "param:hole_c": "32",
+          "param:hole_d": "5.0",
+          "param:hole_depth": "7",
+          "param:centre1": "460.45",
+          "param:centre2": "539.55",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": false,
+          "suppress:block2SteelEnvelope": false,
+          "suppress:block2RailChannel": false,
+          "suppress:block2End-1": false,
+          "suppress:block2EndChannel-1": false,
+          "suppress:block2End1": false,
+          "suppress:block2EndChannel1": false,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGH25SA2R460ZBP",
+        "values": {
+          "param:rail_length": "460.0",
+          "param:rail_w": "23",
+          "param:rail_h": "18",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_depth": "9",
+          "param:rail_pitch": "60",
+          "param:rail_end": "20.0",
+          "param:rail_count": "8",
+          "param:block_w": "48",
+          "param:block_h": "33",
+          "param:block_bottom": "7",
+          "param:block_length": "59.1",
+          "param:steel_length": "35.5",
+          "param:hole_b": "35",
+          "param:hole_c": "0",
+          "param:hole_d": "6.0",
+          "param:hole_depth": "9",
+          "param:centre1": "195.45",
+          "param:centre2": "264.55",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": false,
+          "suppress:block1LongMountingBores": true,
+          "suppress:block2SteelEnvelope": false,
+          "suppress:block2RailChannel": false,
+          "suppress:block2End-1": false,
+          "suppress:block2EndChannel-1": false,
+          "suppress:block2End1": false,
+          "suppress:block2EndChannel1": false,
+          "suppress:block2ShortMountingBores": false,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGH30CA1R640Z0C",
+        "values": {
+          "param:rail_length": "640.0",
+          "param:rail_w": "28",
+          "param:rail_h": "23",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_depth": "9",
+          "param:rail_pitch": "80",
+          "param:rail_end": "40.0",
+          "param:rail_count": "8",
+          "param:block_w": "60",
+          "param:block_h": "42",
+          "param:block_bottom": "10",
+          "param:block_length": "98.1",
+          "param:steel_length": "70.1",
+          "param:hole_b": "40",
+          "param:hole_c": "40",
+          "param:hole_d": "8.0",
+          "param:hole_depth": "12",
+          "param:centre1": "320.0",
+          "param:centre2": "320.0",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": false,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGH35CA1R840ZAP",
+        "values": {
+          "param:rail_length": "840.0",
+          "param:rail_w": "34",
+          "param:rail_h": "27.5",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_depth": "12",
+          "param:rail_pitch": "80",
+          "param:rail_end": "20.0",
+          "param:rail_count": "11",
+          "param:block_w": "70",
+          "param:block_h": "48",
+          "param:block_bottom": "11",
+          "param:block_length": "108",
+          "param:steel_length": "78",
+          "param:hole_b": "50",
+          "param:hole_c": "50",
+          "param:hole_d": "8.0",
+          "param:hole_depth": "12",
+          "param:centre1": "420.0",
+          "param:centre2": "420.0",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": false,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGW15CB1R160",
+        "values": {
+          "param:rail_length": "160.0",
+          "param:rail_w": "15",
+          "param:rail_h": "12.5",
+          "param:rail_d": "3.5",
+          "param:rail_cb": "6",
+          "param:rail_depth": "4.5",
+          "param:rail_pitch": "60",
+          "param:rail_end": "20.0",
+          "param:rail_count": "3",
+          "param:block_w": "52",
+          "param:block_h": "24",
+          "param:block_bottom": "4.5",
+          "param:block_length": "56.8",
+          "param:steel_length": "39.8",
+          "param:hole_b": "41",
+          "param:hole_c": "26",
+          "param:hole_d": "4.5",
+          "param:hole_depth": "19.5",
+          "param:centre1": "80.0",
+          "param:centre2": "80.0",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": false,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGW20SA1R220ZAC",
+        "values": {
+          "param:rail_length": "220.0",
+          "param:rail_w": "20",
+          "param:rail_h": "15.5",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_depth": "8.5",
+          "param:rail_pitch": "60",
+          "param:rail_end": "20.0",
+          "param:rail_count": "4",
+          "param:block_w": "59",
+          "param:block_h": "28",
+          "param:block_bottom": "6",
+          "param:block_length": "50",
+          "param:steel_length": "29",
+          "param:hole_b": "49",
+          "param:hole_c": "0",
+          "param:hole_d": "6.0",
+          "param:hole_depth": "7",
+          "param:centre1": "110.0",
+          "param:centre2": "110.0",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": false,
+          "suppress:block1LongMountingBores": true,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGW25CA2R640ZAP",
+        "values": {
+          "param:rail_length": "640.0",
+          "param:rail_w": "23",
+          "param:rail_h": "18",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_depth": "9",
+          "param:rail_pitch": "60",
+          "param:rail_end": "20.0",
+          "param:rail_count": "11",
+          "param:block_w": "73",
+          "param:block_h": "33",
+          "param:block_bottom": "7",
+          "param:block_length": "82.6",
+          "param:steel_length": "59",
+          "param:hole_b": "60",
+          "param:hole_c": "35",
+          "param:hole_d": "8.0",
+          "param:hole_depth": "7.5",
+          "param:centre1": "273.7",
+          "param:centre2": "366.3",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": false,
+          "suppress:block2SteelEnvelope": false,
+          "suppress:block2RailChannel": false,
+          "suppress:block2End-1": false,
+          "suppress:block2EndChannel-1": false,
+          "suppress:block2End1": false,
+          "suppress:block2EndChannel1": false,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGW25SB1R340",
+        "values": {
+          "param:rail_length": "340.0",
+          "param:rail_w": "23",
+          "param:rail_h": "18",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_depth": "9",
+          "param:rail_pitch": "60",
+          "param:rail_end": "20.0",
+          "param:rail_count": "6",
+          "param:block_w": "73",
+          "param:block_h": "33",
+          "param:block_bottom": "7",
+          "param:block_length": "59.1",
+          "param:steel_length": "35.5",
+          "param:hole_b": "60",
+          "param:hole_c": "0",
+          "param:hole_d": "7",
+          "param:hole_depth": "26",
+          "param:centre1": "170.0",
+          "param:centre2": "170.0",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": false,
+          "suppress:block1LongMountingBores": true,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGW30CA1R760ZAH",
+        "values": {
+          "param:rail_length": "760.0",
+          "param:rail_w": "28",
+          "param:rail_h": "23",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_depth": "9",
+          "param:rail_pitch": "80",
+          "param:rail_end": "20.0",
+          "param:rail_count": "10",
+          "param:block_w": "90",
+          "param:block_h": "42",
+          "param:block_bottom": "10",
+          "param:block_length": "98.1",
+          "param:steel_length": "70.1",
+          "param:hole_b": "72",
+          "param:hole_c": "40",
+          "param:hole_d": "10.0",
+          "param:hole_depth": "7",
+          "param:centre1": "380.0",
+          "param:centre2": "380.0",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": false,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGW35CB2R1000ZBH",
+        "values": {
+          "param:rail_length": "1000.0",
+          "param:rail_w": "34",
+          "param:rail_h": "27.5",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_depth": "12",
+          "param:rail_pitch": "80",
+          "param:rail_end": "20.0",
+          "param:rail_count": "13",
+          "param:block_w": "100",
+          "param:block_h": "48",
+          "param:block_bottom": "11",
+          "param:block_length": "108",
+          "param:steel_length": "78",
+          "param:hole_b": "82",
+          "param:hole_c": "50",
+          "param:hole_d": "9",
+          "param:hole_depth": "37",
+          "param:centre1": "441.0",
+          "param:centre2": "559.0",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": false,
+          "suppress:block2SteelEnvelope": false,
+          "suppress:block2RailChannel": false,
+          "suppress:block2End-1": false,
+          "suppress:block2EndChannel-1": false,
+          "suppress:block2End1": false,
+          "suppress:block2EndChannel1": false,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGW35SA",
+        "values": {
+          "param:rail_length": "160",
+          "param:rail_w": "34",
+          "param:rail_h": "27.5",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_depth": "12",
+          "param:rail_pitch": "80",
+          "param:rail_end": "20",
+          "param:rail_count": "3",
+          "param:block_w": "100",
+          "param:block_h": "48",
+          "param:block_bottom": "11",
+          "param:block_length": "75",
+          "param:steel_length": "45",
+          "param:hole_b": "82",
+          "param:hole_c": "0",
+          "param:hole_d": "10.0",
+          "param:hole_depth": "10",
+          "param:centre1": "0.0",
+          "param:centre2": "0.0",
+          "suppress:RailEnvelope": true,
+          "suppress:RailFirstHole": true,
+          "suppress:RailMountingPattern": true,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": false,
+          "suppress:block1LongMountingBores": true,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGW15CBZAP",
+        "values": {
+          "param:rail_length": "160",
+          "param:rail_w": "15",
+          "param:rail_h": "12.5",
+          "param:rail_d": "3.5",
+          "param:rail_cb": "6",
+          "param:rail_depth": "4.5",
+          "param:rail_pitch": "60",
+          "param:rail_end": "20",
+          "param:rail_count": "3",
+          "param:block_w": "52",
+          "param:block_h": "24",
+          "param:block_bottom": "4.5",
+          "param:block_length": "56.8",
+          "param:steel_length": "39.8",
+          "param:hole_b": "41",
+          "param:hole_c": "26",
+          "param:hole_d": "4.5",
+          "param:hole_depth": "19.5",
+          "param:centre1": "0.0",
+          "param:centre2": "0.0",
+          "suppress:RailEnvelope": true,
+          "suppress:RailFirstHole": true,
+          "suppress:RailMountingPattern": true,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": false,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGH20CA",
+        "values": {
+          "param:rail_length": "160",
+          "param:rail_w": "20",
+          "param:rail_h": "15.5",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_depth": "8.5",
+          "param:rail_pitch": "60",
+          "param:rail_end": "20",
+          "param:rail_count": "3",
+          "param:block_w": "42",
+          "param:block_h": "28",
+          "param:block_bottom": "6",
+          "param:block_length": "69.1",
+          "param:steel_length": "48.1",
+          "param:hole_b": "32",
+          "param:hole_c": "32",
+          "param:hole_d": "5.0",
+          "param:hole_depth": "7",
+          "param:centre1": "0.0",
+          "param:centre2": "0.0",
+          "suppress:RailEnvelope": true,
+          "suppress:RailFirstHole": true,
+          "suppress:RailMountingPattern": true,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": false,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGR15R160",
+        "values": {
+          "param:rail_length": "160.0",
+          "param:rail_w": "15",
+          "param:rail_h": "12.5",
+          "param:rail_d": "3.5",
+          "param:rail_cb": "6",
+          "param:rail_depth": "4.5",
+          "param:rail_pitch": "60",
+          "param:rail_end": "20.0",
+          "param:rail_count": "3",
+          "param:block_w": "34",
+          "param:block_h": "24",
+          "param:block_bottom": "4.5",
+          "param:block_length": "56.8",
+          "param:steel_length": "39.8",
+          "param:hole_b": "26",
+          "param:hole_c": "26",
+          "param:hole_d": "4.0",
+          "param:hole_depth": "6",
+          "param:centre1": "113.4",
+          "param:centre2": "46.6",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": true,
+          "suppress:block1RailChannel": true,
+          "suppress:block1End-1": true,
+          "suppress:block1EndChannel-1": true,
+          "suppress:block1End1": true,
+          "suppress:block1EndChannel1": true,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": true,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGR20R1000",
+        "values": {
+          "param:rail_length": "1000.0",
+          "param:rail_w": "20",
+          "param:rail_h": "15.5",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_depth": "8.5",
+          "param:rail_pitch": "60",
+          "param:rail_end": "20.0",
+          "param:rail_count": "17",
+          "param:block_w": "42",
+          "param:block_h": "28",
+          "param:block_bottom": "6",
+          "param:block_length": "69.1",
+          "param:steel_length": "48.1",
+          "param:hole_b": "32",
+          "param:hole_c": "32",
+          "param:hole_d": "5.0",
+          "param:hole_depth": "7",
+          "param:centre1": "539.55",
+          "param:centre2": "460.45",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": true,
+          "suppress:block1RailChannel": true,
+          "suppress:block1End-1": true,
+          "suppress:block1EndChannel-1": true,
+          "suppress:block1End1": true,
+          "suppress:block1EndChannel1": true,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": true,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGR25R640",
+        "values": {
+          "param:rail_length": "640.0",
+          "param:rail_w": "23",
+          "param:rail_h": "18",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_depth": "9",
+          "param:rail_pitch": "60",
+          "param:rail_end": "20.0",
+          "param:rail_count": "11",
+          "param:block_w": "48",
+          "param:block_h": "33",
+          "param:block_bottom": "7",
+          "param:block_length": "82.6",
+          "param:steel_length": "59",
+          "param:hole_b": "35",
+          "param:hole_c": "35",
+          "param:hole_d": "6.0",
+          "param:hole_depth": "9",
+          "param:centre1": "366.3",
+          "param:centre2": "273.7",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": true,
+          "suppress:block1RailChannel": true,
+          "suppress:block1End-1": true,
+          "suppress:block1EndChannel-1": true,
+          "suppress:block1End1": true,
+          "suppress:block1EndChannel1": true,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": true,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGR30R1000",
+        "values": {
+          "param:rail_length": "1000.0",
+          "param:rail_w": "28",
+          "param:rail_h": "23",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_depth": "9",
+          "param:rail_pitch": "80",
+          "param:rail_end": "20.0",
+          "param:rail_count": "13",
+          "param:block_w": "60",
+          "param:block_h": "42",
+          "param:block_bottom": "10",
+          "param:block_length": "98.1",
+          "param:steel_length": "70.1",
+          "param:hole_b": "40",
+          "param:hole_c": "40",
+          "param:hole_d": "8.0",
+          "param:hole_depth": "12",
+          "param:centre1": "554.05",
+          "param:centre2": "445.95",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": true,
+          "suppress:block1RailChannel": true,
+          "suppress:block1End-1": true,
+          "suppress:block1EndChannel-1": true,
+          "suppress:block1End1": true,
+          "suppress:block1EndChannel1": true,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": true,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGR35R840",
+        "values": {
+          "param:rail_length": "840.0",
+          "param:rail_w": "34",
+          "param:rail_h": "27.5",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_depth": "12",
+          "param:rail_pitch": "80",
+          "param:rail_end": "20.0",
+          "param:rail_count": "11",
+          "param:block_w": "70",
+          "param:block_h": "48",
+          "param:block_bottom": "11",
+          "param:block_length": "108",
+          "param:steel_length": "78",
+          "param:hole_b": "50",
+          "param:hole_c": "50",
+          "param:hole_d": "8.0",
+          "param:hole_depth": "12",
+          "param:centre1": "479.0",
+          "param:centre2": "361.0",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": true,
+          "suppress:block1RailChannel": true,
+          "suppress:block1End-1": true,
+          "suppress:block1EndChannel-1": true,
+          "suppress:block1End1": true,
+          "suppress:block1EndChannel1": true,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": true,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGR15R160M",
+        "values": {
+          "param:rail_length": "160.0",
+          "param:rail_w": "15",
+          "param:rail_h": "12.5",
+          "param:rail_d": "3.5",
+          "param:rail_cb": "6",
+          "param:rail_depth": "4.5",
+          "param:rail_pitch": "60",
+          "param:rail_end": "20.0",
+          "param:rail_count": "3",
+          "param:block_w": "34",
+          "param:block_h": "24",
+          "param:block_bottom": "4.5",
+          "param:block_length": "56.8",
+          "param:steel_length": "39.8",
+          "param:hole_b": "26",
+          "param:hole_c": "26",
+          "param:hole_d": "4.0",
+          "param:hole_depth": "6",
+          "param:centre1": "113.4",
+          "param:centre2": "46.6",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": true,
+          "suppress:block1RailChannel": true,
+          "suppress:block1End-1": true,
+          "suppress:block1EndChannel-1": true,
+          "suppress:block1End1": true,
+          "suppress:block1EndChannel1": true,
+          "suppress:block1ShortMountingBores": true,
+          "suppress:block1LongMountingBores": true,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
+    }
+  ]
+}

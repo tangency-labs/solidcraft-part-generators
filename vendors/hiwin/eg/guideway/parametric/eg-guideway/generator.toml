@@ -1,0 +1,135 @@
+format = "solidcraft-generator/2"
+id = "eg-guideway"
+name = "HIWIN EG guideway"
+license = "CC0-1.0"
+model = "eg-guideway.sc"
+[parameters]
+code = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.+]" }
+[[template]]
+pattern = "{code}"
+
+[rows."EGH15SA1R280ZAC"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGH15CA1R280ZBP"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGH20CA2R1000ZAH"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGH25SA2R460ZBP"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGH30CA1R640Z0C"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGH35CA1R840ZAP"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGW15CB1R160"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGW20SA1R220ZAC"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGW25CA2R640ZAP"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGW25SB1R340"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGW30CA1R760ZAH"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGW35CB2R1000ZBH"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGW35SA"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGW15CBZAP"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGH20CA"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGR15R160"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGR20R1000"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGR25R640"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGR30R1000"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGR35R840"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"
+
+[rows."EGR15R160M"]
+source = "S15"
+page = "p.57-59"
+status = "needs_review"
+note = "CI and catalogue outline proof pending"

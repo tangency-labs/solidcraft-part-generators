@@ -1,0 +1,56 @@
+id = "hiwin.eg.guideway"
+name = "HIWIN EG low-profile linear guideway: rail, block or rail with blocks"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "EGW25CA2R640ZAP"
+
+[entry]
+parse = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Linear guideway", "Linear rail", "EG rail", "EG block", "EGH", "EGW", "EGR", "Low profile guideway"]
+keywords = ["low profile guideway", "low profile ball type linear guide", "flange block", "carriage"]
+vendor   = "HIWIN"
+
+[[declares.matches]]
+id         = "eg-set"
+generator  = "guideway"
+pattern    = '^EG(?P<kind>[HW])\s*(?P<size>15|20|25|30|35)\s*(?P<load>[CS])\s*(?P<mount>[AB])\s*E?\s*(?P<blocks>\d+)\s*(?P<rm>[RUT])\s*(?P<length>\d+(?:\.\d+)?)'
+flags      = "i"
+confidence = "exact"
+params     = { series = "EG{kind}", size = "{size}", load = "{load}", mount = "{mount}", blocks = "{blocks}", length_mm = "{length}" }
+examples          = ["EGH20CA2R1000ZAH", "EGW25CB1R640ZAP", "EGH15SA1R280"]
+negative_examples = ["EGH20CA", "EGR15R160M", "EGH20CA2", "EG20"]
+
+[[declares.matches]]
+id         = "eg-block"
+generator  = "guideway"
+pattern    = '^EG(?P<kind>[HW])\s*(?P<size>15|20|25|30|35)\s*(?P<load>[CS])\s*(?P<mount>[AB])\s*E?\s*(?:Z0|ZA)?\s*(?:[CHP])?\s*M?\s*$'
+flags      = "i"
+confidence = "exact"
+params     = { series = "EG{kind}", size = "{size}", load = "{load}", mount = "{mount}" }
+examples          = ["EGW35CA", "EGH20SA"]
+negative_examples = ["EGH20CA2R1000ZAH", "EGR15R160M", "EGH20", "EGW35"]
+
+[[declares.matches]]
+id         = "eg-rail"
+generator  = "guideway"
+pattern    = '^EGR\s*(?P<size>15|20|25|30|35)\s*(?P<rm>[RUT])\s*(?P<length>\d+(?:\.\d+)?)'
+flags      = "i"
+confidence = "exact"
+params     = { size = "{size}", length_mm = "{length}" }
+examples          = ["EGR15R160", "EGR25R640", "EGR30R1000"]
+negative_examples = ["EGR15", "EGH20CA", "EGR99R100"]
+
+[inputs]
+series = { choices = ["EGH", "EGW", "EGR"] }
+size = { choices = ["15", "20", "25", "30", "35"] }
+load = { choices = ["C", "S"] }
+mount = { choices = ["A", "B"] }
+length_mm = { min = 100, max = 4000 }
+
+[guarantee]
+not_guaranteed = ["Catalogue envelopes only: flange outline, ball raceways, seals, lubrication fittings and end-cap shape not modelled", "End extensions are appearance, approximate; no split into caps and seals", "Nominal mounting bores only; thread helices not modelled", "Only codes.txt valid configurations accepted by the design; general ordering grammar not yet exposed", "Mass GAP: no cited material density; envelope simplification prevents an honest mass comparison", "K1, K2, G, T, T1, H2 and H3 feature geometry and drawing overlays pending; not modelled", "Block spacing uses an approximate 10 mm illustration gap"]
