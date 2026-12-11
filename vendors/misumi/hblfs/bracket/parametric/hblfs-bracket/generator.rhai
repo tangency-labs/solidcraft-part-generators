@@ -24,12 +24,14 @@ fn resolve(fields) {
     if alt_s != "" { pn += "-" + alt_s; }
     let surface = table("types", typ, "surface");
     let desc = "MISUMI 2019 US tabbed bracket. Drawn-only ribs, rounds and tabs; optional cover taps and accessories not modelled. Not made, endorsed or checked by MISUMI.";
-    let params = #{ part_type: typ, alts: alt_s };
+    let alt_p = alt_s;
+    if alt_p == "" { alt_p = "NONE"; }      // SolidCraft refuses an empty parameter value
+    let params = #{ part_type: typ, alts: alt_p };
     let props = #{ part_number: pn, material: "ADC12", surface: surface, description: desc };
     #{ configuration: size.to_string(), parameters: params, properties: props }
 }
 
 fn fields(configuration, parameters) {
-    let a = if parameters.alts == "" { () } else { parameters.alts };
+    let a = if parameters.alts == "" || parameters.alts == "NONE" { () } else { parameters.alts };
     #{ part_type: parameters.part_type, alts: a }
 }
