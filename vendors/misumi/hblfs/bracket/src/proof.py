@@ -5,10 +5,10 @@ from .check import DENSITY
 DRAWINGS = {
     '6': {'url': 'https://us.misumi-ec.com/pdf/fa/2019/2019_US_2734.pdf',
           'page': 0, 'clip': [1027, 114, 1056, 143], 'stroke_pt': .491,
-          'size_mm': (28.7, 28.7), 'origin_mm': (-13.65, 13.65)},
+          'size_mm': (28, 28), 'origin_mm': (-14, 14)},
     '8': {'url': 'https://us.misumi-ec.com/pdf/fa/2019/2019_US_2776.pdf',
           'page': 0, 'clip': [1007, 322, 1046, 360], 'stroke_pt': .567,
-          'size_mm': (45, 45), 'origin_mm': (-20.5, 20.5)},
+          'size_mm': (43, 43), 'origin_mm': (-21.5, 21.5)},
 }
 # The isometric views require projection of all built edges, rather than the
 # section-face comparison used by tools/proof. See overlays.write_views.
@@ -46,4 +46,28 @@ def notes(code, props, drw):
     casting = next(r for r in read(DATA/'casting.csv') if r['key'] == part.size)
     return [f'Drawn-only ribs, tabs and curved boundary. Side scales {casting["scale_x"]} and {casting["scale_y"]} pt/mm; half-stroke uncertainty {casting["uncertainty"]} mm. No back-solving.',
             'Optional M5 cover taps at 12 from heel are not modelled: depth and pitch are not printed. Set accessories are metadata.',
-            'Outer-rib section omits transverse locating tabs; use both full-edge projections for review. SolidCraft build, insertion and drawing match have not been validated in this lane.']
+            'Outer-rib comparison selects only the solid casting perimeter, excluding tabs, the optional M5 circle and hidden lines. The saved CI casting still has a mass defect on both sizes and a diagonal outline defect on size 6. Backside relief transverse dimensions remain unresolved; no source conflict is claimed.']
+
+
+def outline(code, pdf, spec):
+    """Compare the outer rib with the single solid casting perimeter.
+
+    The side view also contains four tab paths and the optional M5 circle at
+    the same stroke width. Those are different features, not this section.
+    The perimeter is uniquely the path spanning both printed legs. Hidden
+    paths use the thinner stroke. Keep the actual outline width for the rule.
+    """
+    from runtime.proof import drawing as dr
+    from runtime.proof.pdfvec import page_paths, in_clip
+
+    paths = page_paths(str(pdf), spec['page'])
+    candidates = [p for p in paths if p['op'] in ('stroke', 'fillstroke')
+                  and in_clip(p, spec['clip'])
+                  and abs(p['width'] - spec['stroke_pt']) < .002]
+    def span(path):
+        points = [q for item in path['items'] for q in item[1:]]
+        return ((max(q[0] for q in points)-min(q[0] for q in points)) *
+                (max(q[1] for q in points)-min(q[1] for q in points)))
+    perimeter = max(candidates, key=span)
+    return dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
+                      spec['size_mm'], spec['origin_mm'], paths=[perimeter])

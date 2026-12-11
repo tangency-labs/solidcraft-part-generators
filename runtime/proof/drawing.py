@@ -37,19 +37,21 @@ def strokes(pdf: Path, page: int, clip) -> list[dict]:
                     "bbox_pt": [min(q[0] for q in pts), min(q[1] for q in pts), max(q[0] for q in pts), max(q[1] for q in pts)]})
     return out
 
-def outline(pdf: Path, page: int, clip, stroke_pt: float, size_mm, origin_mm=(0.0, 0.0), tol=0.01, fill=False) -> dict:
+def outline(pdf: Path, page: int, clip, stroke_pt: float, size_mm, origin_mm=(0.0, 0.0), tol=0.01, fill=False, paths=None) -> dict:
     """The outline segments in mm (lines and cubic Beziers) and the scale. size_mm = (width, height) printed on the drawing.
     fill=True: the section is drawn as a filled shape with no outline stroke; its edges are the fill paths that span the part (the
     small fills, such as arrowheads, are left out), and stroke_pt is then the line width the page draws its other outlines with,
-    which sets the comparison band as for a stroked drawing."""
+    which sets the comparison band as for a stroked drawing. paths, when supplied by
+    a generator, selects like-for-like source paths without changing their width."""
+    paths = page_paths(str(pdf), page) if paths is None else paths
     if fill:
-        fs = [p for p in page_paths(str(pdf), page) if p["op"] in ("fill", "fillstroke") and in_clip(p, clip)]
+        fs = [p for p in paths if p["op"] in ("fill", "fillstroke") and in_clip(p, clip)]
         span = lambda p: max(q[0] for it in p["items"] for q in it[1:]) - min(q[0] for it in p["items"] for q in it[1:])
         big = max((span(p) for p in fs), default=0.0)
         ps = [p for p in fs if big and span(p) >= 0.9 * big]
         if not ps: raise ValueError("no filled section in the clip: run `tools/proof strokes` and check the clip")
     else:
-        ps = [p for p in page_paths(str(pdf), page) if p["op"] in ("stroke", "fillstroke") and in_clip(p, clip)
+        ps = [p for p in paths if p["op"] in ("stroke", "fillstroke") and in_clip(p, clip)
               and abs(p["width"] - stroke_pt) <= tol]
         if not ps: raise ValueError(f"no stroke of width {stroke_pt} pt in the clip: run `tools/proof strokes` to see the widths")
     pts = [q for p in ps for it in p["items"] for q in it[1:]]
@@ -61,7 +63,7 @@ def outline(pdf: Path, page: int, clip, stroke_pt: float, size_mm, origin_mm=(0.
     segs = [[it[0], [tr(q) for q in it[1:]]] for p in ps for it in p["items"]]
     return {"fill": fill, "pt_per_mm": s, "scale_x_vs_y": sx / sy, "stroke_mm": stroke_pt / s, "centre_pt": [cx, cy], "origin_mm": list(origin_mm),
             "segments": segs, "all_paths_mm": [[p["op"], p["width"] / s, [[it[0], [tr(q) for q in it[1:]]] for it in p["items"]]]
-                                               for p in page_paths(str(pdf), page) if in_clip(p, clip)],
+                                               for p in paths if in_clip(p, clip)],
             "clip_mm": [tr((clip[0], clip[3])), tr((clip[2], clip[1]))]}
 
 def raster(pdf: Path, page: int, clip, out_png: Path, dpi=864) -> bool:

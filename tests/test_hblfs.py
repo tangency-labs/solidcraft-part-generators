@@ -77,3 +77,28 @@ class HBLFS(unittest.TestCase):
                     if "B" in typ and accessory["finishes"] == "plain":
                         continue
                     self.assertIsNotNone(b.parse(typ + cover + "-" + accessory["key"].split("-")[1]))
+
+
+class HBLFSOutline(unittest.TestCase):
+    def test_outer_rib_excludes_tabs_optional_tap_and_hidden_paths(self):
+        from pathlib import Path
+        from unittest.mock import patch
+        from runtime.proof import drawing
+        proof = importlib.import_module('vendors.misumi.hblfs.bracket.src.proof')
+        perimeter = dict(op='stroke', width=.491, items=[
+            ('l', (1028.6412, 140.3456), (1053.7062, 140.3456)),
+            ('l', (1053.7062, 140.3456), (1053.7062, 115.2796)),
+            ('l', (1053.7062, 115.2796), (1028.6412, 140.3456))])
+        def path(width, a, b):
+            return dict(op='stroke', width=width, items=[('l', a, b)])
+        paths = [perimeter,
+                 path(.491, (1041, 128), (1044, 131)),
+                 path(.491, (1053.707, 117), (1054.429, 119)),
+                 path(.245, (1029, 136), (1049, 136))]
+        with patch.object(drawing, 'page_paths', return_value=paths), patch(
+                'runtime.proof.pdfvec.page_paths', return_value=paths):
+            actual = proof.outline('HBLFS6', Path('unused.pdf'), proof.DRAWINGS['6'])
+        self.assertEqual(len(actual['segments']), 3)
+        self.assertAlmostEqual(actual['stroke_mm']/2, .274241, places=5)
+        self.assertAlmostEqual(actual['segments'][0][1][0][0], -28, places=3)
+        self.assertAlmostEqual(actual['segments'][0][1][0][1], 0, places=3)
