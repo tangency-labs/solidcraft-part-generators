@@ -29,6 +29,20 @@ def evaluate(part, measurement, faces, distances):
     return rows
 
 
+def plane_gap(reply, axis):
+    """The separation of two parallel planar faces along their normal (`axis`: 1 = Y, 2 = Z).
+
+    inspect.measure reports the faces' minimum distance; that is the printed dimension only when the faces overlap seen
+    along the normal. HNTA's bottom flat (|y| <= bottom_half) and its shoulders (|y| >= neck/2) do not, so the minimum
+    is a diagonal. Any other pair of faces (not planar, not parallel) gives None, which fails the row."""
+    if not isinstance(reply, dict) or reply.get('delta') is None:
+        return None
+    items = reply.get('items', [])
+    if len(items) != 2 or not all(i.get('planar') for i in items) or abs(abs(reply.get('angle_deg', 0)) - 180) > 1e-6:
+        return None
+    return abs(reply['delta'][axis])
+
+
 def check(part, design, out):
     s = SPEC[part.size]
     # Pick at X=1, away from the central hole and rounded ends of each face.
@@ -45,4 +59,4 @@ def check(part, design, out):
     from . import check as entry
     result = entry.run_measure(design, commands, out, 'hnta-nut')
     faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
-    return evaluate(part, result[0], faces, [r.get('distance_mm') for r in result[2:]])
+    return evaluate(part, result[0], faces, [plane_gap(r, axis) for r, axis in zip(result[2:], (1, 2))])

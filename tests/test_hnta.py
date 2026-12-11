@@ -76,6 +76,17 @@ class HNTA(unittest.TestCase):
                 hc.check(n.parse('HNTA6-6'), 'design.sc', 'out')
         self.assertEqual(str(got.exception), 'hnta-nut')
 
+    def test_shoulder_is_the_plane_separation_not_the_diagonal(self):
+        hc = importlib.import_module('vendors.misumi.hnt.nut.src.hnta_check')
+        face = {'planar': True, 'type': 'face'}
+        # CI's reply for HNTA6-6: bottom flat and shoulder do not overlap along Z, so the minimum distance is diagonal.
+        reply = {'angle_deg': 180.0, 'delta': [0.0, 0.769803473087491, 5.5], 'distance_mm': 5.553611202377923,
+                 'items': [face, face]}
+        self.assertAlmostEqual(hc.plane_gap(reply, 2), 5.5)
+        self.assertIsNone(hc.plane_gap(dict(reply, angle_deg=90.0), 2))
+        self.assertIsNone(hc.plane_gap(dict(reply, items=[face, {'planar': False}]), 2))
+        self.assertIsNone(hc.plane_gap({'error': 'no face'}, 2))
+
     def test_proof_import_needs_no_pypdf(self):
         import sys
         from unittest.mock import patch
