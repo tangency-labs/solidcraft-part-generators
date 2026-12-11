@@ -143,11 +143,11 @@ note = "Two-axis scales 2.847778, 2.781733 pt/mm; half-stroke uncertainty 0.1019
 [[dimension]]
 id = 15
 item = "HNTT6 tip_round"
-value = 0.299813
-status = "measured"
+value = 0.25
+status = "derived"
 source = ["S1"]
 page = "2019 US p.2756 HNTT side drawing"
-note = "Two-axis scales 2.847778, 2.781733 pt/mm; half-stroke uncertainty 0.101915 mm. Named construction value, no back-solve. Circular rounds approximate the anisotropic artwork; no match claim."
+note = "Back-solved (ruling D), the one HNTT6 value so treated. Measured 0.299813 with half-stroke uncertainty 0.101915 mm (two-axis scales 2.847778, 2.781733 pt/mm), but the 0.733 mm bevel edge holds only 0.282 mm after the measured 1.500 crest round, so 0.30 cannot be built. 0.25 is 0.05 mm from the measurement, inside u, and leaves a 0.03 mm straight run between the rounds. Circular rounds approximate the anisotropic artwork; no match claim."
 
 [[dimension]]
 id = 16

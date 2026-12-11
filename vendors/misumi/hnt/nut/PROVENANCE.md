@@ -15,7 +15,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S1 | MISUMI FA catalogue 2019 US: HNTT drawing, material and availability tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756.pdf | 2756; PDF page index 0, left page |
 | S2 | MISUMI FA catalogue 2019 US: HNTT drawing, material and availability tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796.pdf | 2796; PDF page index 0, left page |
 
-20 cited rows (10 labelled, 10 measured). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+20 cited rows (1 derived, 10 labelled, 9 measured). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -33,7 +33,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 12 | HNTT6 bevel_inset | 0.732642 | S1 | 2019 US p.2756 HNTT side drawing | measured |
 | 13 | HNTT6 back_round | 0.450079 | S1 | 2019 US p.2756 HNTT side drawing | measured |
 | 14 | HNTT6 crest_round | 1.500144 | S1 | 2019 US p.2756 HNTT side drawing | measured |
-| 15 | HNTT6 tip_round | 0.299813 | S1 | 2019 US p.2756 HNTT side drawing | measured |
+| 15 | HNTT6 tip_round | 0.25 | S1 | 2019 US p.2756 HNTT side drawing | derived |
 | 16 | HNTT8 bottom_half | 4.930151 | S2 | 2019 US p.2796 HNTT side drawing | measured |
 | 17 | HNTT8 bevel_inset | 1.046631 | S2 | 2019 US p.2796 HNTT side drawing | measured |
 | 18 | HNTT8 back_round | 0.51009 | S2 | 2019 US p.2796 HNTT side drawing | measured |
@@ -46,7 +46,7 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 2 rows
 - `data/types.csv`: 8 rows
 
-Sources hash: `sha256:a6d78b1fea53d5a458fde036f60c957dcce03c595d41d348f43a9667260de688` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:0db2f26b5eec3ca16905930b65973bc4d0539f103a52a57197b16837a6cf219c` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -76,7 +76,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.hnt.nut",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:a6d78b1fea53d5a458fde036f60c957dcce03c595d41d348f43a9667260de688"
+  "sources_hash": "sha256:0db2f26b5eec3ca16905930b65973bc4d0539f103a52a57197b16837a6cf219c"
 }
 ```
 

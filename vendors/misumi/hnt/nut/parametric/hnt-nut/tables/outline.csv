@@ -3,7 +3,7 @@ key,size,name,value,uncertainty,scale_x,scale_y,source,page,status
 6-bevel_inset,6,bevel_inset,0.732642,0.101915,2.847778,2.781733,S1,2756,measured
 6-back_round,6,back_round,0.450079,0.101915,2.847778,2.781733,S1,2756,measured
 6-crest_round,6,crest_round,1.500144,0.101915,2.847778,2.781733,S1,2756,measured
-6-tip_round,6,tip_round,0.299813,0.101915,2.847778,2.781733,S1,2756,measured
+6-tip_round,6,tip_round,0.25,0.101915,2.847778,2.781733,S1,2756,derived
 8-bottom_half,8,bottom_half,4.930151,0.142216,1.993444,2.454471,S2,2796,measured
 8-bevel_inset,8,bevel_inset,1.046631,0.142216,1.993444,2.454471,S2,2796,measured
 8-back_round,8,back_round,0.51009,0.142216,1.993444,2.454471,S2,2796,measured
