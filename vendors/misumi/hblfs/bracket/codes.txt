@@ -1,0 +1,11 @@
+# Catalogue insertion samples and US availability refusals.
+HBLFS6
+HBLFSB6
+HBLFS8
+HBLFSB8
+HBLFS6-C
+HBLFS8-C
+HBLFS6-SET
+HBLFS8-SEC
+!HBLFS6-UNKNOWN  # not sold on MISUMI US (2019 US catalogue)
+!HBLFSB6-SST  # not sold on MISUMI US (2019 US catalogue)

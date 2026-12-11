@@ -1,0 +1,32 @@
+id = "misumi.hblfs.bracket"
+name = "MISUMI HBLFS6 and HBLFS8 tabbed brackets"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "HBLFS6"
+
+[entry]
+parse = "bracket:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Tabbed bracket", "HBLFS6", "HBLFS8"]
+keywords = ["bracket", "aluminium frame", "slot 8", "slot 10"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "hblfs-bracket"
+generator = "bracket"
+pattern = '^HBLFSB?[68](?:-(?:C|SET|SST|SEU|SSU|SEP|SSP|SEC))*$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["HBLFS6", "HBLFSB6", "HBLFS8", "HBLFSB8"]
+negative_examples = ["HBLFSL6", "HBLFSN8", "HBLFS6-UNKNOWN"]
+
+[inputs]
+type = { choices = ["HBLFS6", "HBLFSB6", "HBLFS8", "HBLFSB8"] }
+
+[guarantee]
+not_guaranteed = ["backside reliefs: not modelled (no drawing on the US page)", "Mass is a declared gap: unmodelled backside reliefs make the casting expected heavier.", "Ribs, tab positions and curved outline are drawn-only measurements with half-stroke uncertainty; both rows need review. Transverse tab span is appearance, approximate, pending independent measurement; it has no fit guarantee.", "Cover taps have no printed depth or pitch and are not modelled. Accessories are metadata only.", "Casting rounds and transverse tab seating require validation against both vector views."]

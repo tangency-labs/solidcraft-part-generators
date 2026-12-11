@@ -63,10 +63,11 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
             wide.append((r["item"], pct, r["rounding"])); st = f"match, beyond the printed rounding ±{r['rounding']:g}"
         if st in ("OUTSIDE", "STALE CONFLICT"): bad.append(r["item"])
         if st == pg.CONFLICT: conflicts.append(r["item"])
-        how = r.get("how", "") + (f" SOURCE CONFLICT: {r['conflict']}" if r.get("conflict") else "")
+        how = r.get("how", "") + (f" DECLARED GAP: {r['gap']}" if r.get("gap") else "") + (f" SOURCE CONFLICT: {r['conflict']}" if r.get("conflict") else "")
         ind.append(f"| {_f(r['item'])} | {r['published']:g} | {_f(r['ours'], 3)} | {pct:+.2f} % | ±{r['tol_pct']:.3g} % | "
                    f"{st if st.startswith('match') else '**' + st + '**'} | {_f(how)} |")
     spec = b["spec_rows"]; sfail = [r for r in spec if not r[0]]; sconf = [r for r in spec if r[0] == pg.CONFLICT]
+    sgap = [r for r in spec if r[0] == pg.GAP]
     if cmpd and not outline_ok(cmpd): bad.append("outline distance")
     verdict = ("Everything checked matches within its stated tolerance." if not bad and not sfail
                else "NOT all matching: " + "; ".join(bad + [str(r[1]) for r in sfail]) + ".")
@@ -74,6 +75,10 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
         verdict = verdict.replace("Everything checked", "Everything else checked", 1)
         verdict += (" Declared source conflicts (the source's own printed values contradict each other; shown, not counted as matching): "
                     + "; ".join(str(x) for x in conflicts + [r[1] for r in sconf]) + ".")
+    gaps = [r["item"] for r in indep if r.get("gap")] + [r[1] for r in spec if r[0] == pg.GAP]
+    if gaps:
+        verdict = verdict.replace("Everything checked", "Everything else checked", 1)
+        verdict += " Declared gaps (shown, not counted as matching): " + "; ".join(gaps) + "."
     if wide and not bad and not sfail:
         verdict = verdict.replace("matches within its stated tolerance.", "is within its stated tolerance.", 1) + pg.verdict_beyond(wide)
     L += [f"**Verdict.** {verdict} Listed differences and gaps: {len(notes)}.", ""]
@@ -90,8 +95,8 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
           f"Section of the inserted part: area {props['area']:.3f} mm², Iu {props['Iu']:.1f} mm⁴, Iv {props['Iv']:.1f} mm⁴ "
           f"(exact integrals over {props['lines']} lines and {props['arcs']} arcs of the end face).", "",
           "## Differences and gaps (none hidden)", "", *[f"{i}. {n}" for i, n in enumerate(notes, 1)], "",
-          f"## The generator's spec check on the inserted part ({len(spec) - len(sfail) - len(sconf)} of {len(spec) - len(sconf)} pass"
-          f"{f', {len(sconf)} declared source conflicts' if sconf else ''})", "",
+          f"## The generator's spec check on the inserted part ({len(spec) - len(sfail) - len(sconf) - len(sgap)} of {len(spec) - len(sconf) - len(sgap)} pass"
+          f"{f', {len(sconf)} declared source conflicts' if sconf else ''}{f', {len(sgap)} declared gaps' if sgap else ''})", "",
           "| | Check | Spec | Got | Tol | Source |", "|---|---|---|---|---|---|",
           *[f"| {pg.spec_label(r[0])} | " + " | ".join(_f(str(c)) for c in r[1:6]) + " |" for r in spec], "",
           "## Pictures (ours only)", "",

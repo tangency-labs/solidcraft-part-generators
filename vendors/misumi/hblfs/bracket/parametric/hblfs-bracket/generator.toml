@@ -1,0 +1,24 @@
+format = "solidcraft-generator/2"
+id = "hblfs-bracket"
+name = "MISUMI standard tabbed brackets"
+license = "CC0-1.0"
+model = "hblfs-bracket.sc"
+
+[parameters]
+part_type = { type = "text", min = 6, max = 7, escape = "[A-Za-z0-9]" }
+alts = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
+
+[[template]]
+pattern = '{part_type}[-{alts}]'
+
+[rows."6"]
+source = "S1"
+page = "2019 US p.2735"
+status = "needs_review"
+note = "Drawn-only casting dimensions; cover taps not modelled"
+
+[rows."8"]
+source = "S3"
+page = "2019 US p.2777"
+status = "needs_review"
+note = "Drawn-only casting dimensions; cover taps not modelled"

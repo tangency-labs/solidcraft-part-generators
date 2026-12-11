@@ -2,6 +2,49 @@
  "schema": 1,
  "generators": [
   {
+   "id": "misumi.hblfs.bracket",
+   "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Tabbed bracket",
+    "HBLFS6",
+    "HBLFS8"
+   ],
+   "keywords": [
+    "bracket",
+    "aluminium frame",
+    "slot 8",
+    "slot 10"
+   ],
+   "matches": [
+    {
+     "id": "hblfs-bracket",
+     "generator": "bracket",
+     "pattern": "^HBLFSB?[68](?:-(?:C|SET|SST|SEU|SSU|SEP|SSP|SEC))*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "HBLFS6",
+      "HBLFSB6",
+      "HBLFS8",
+      "HBLFSB8"
+     ],
+     "negative_examples": [
+      "HBLFSL6",
+      "HBLFSN8",
+      "HBLFS6-UNKNOWN"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/hblfs/bracket",
+   "level": "Checked",
+   "sources_hash": "sha256:d82a5bfce10e8a22e47ba2a9c0591f690226d604503f9c0913f8b541d689b83e"
+  },
+  {
    "id": "misumi.hfs.extrusion",
    "name": "MISUMI aluminium extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
    "version": "0.17.0",
