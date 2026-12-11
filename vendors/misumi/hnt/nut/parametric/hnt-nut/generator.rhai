@@ -3,12 +3,14 @@ fn resolve(fields) {
     let typ = fields.part_type.to_upper();
     let size = table("types", typ, "size");
     if size == () { refuse("invalid", "not sold on MISUMI US (2019 US catalogue)"); }
+    size = size.to_string();  // numeric-looking cells come back as numbers
     let m = fields.m;
     if m == () {
         let fallback = table("types", typ, "default_m");
         if fallback == "NONE" { refuse("invalid", "not sold on MISUMI US (2019 US catalogue)"); }
         m = fallback;
     }
+    m = m.to_string();
     let sold = table("sizes", size, "threads").split("|");
     if typ == "HNTTSS6" || typ == "HNTTZ6" { sold = ["6"]; }
     if typ == "HNTTSS8" || typ == "HNTTZ8" { sold = ["8"]; }
