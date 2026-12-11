@@ -37,7 +37,7 @@ def independent(code, props, build):
     volume = build['measure']['bodies'][0]['volume_mm3']
     mass = float(part.spec['mass_g'])
     return [dict(item='Mass, g', published=mass, ours=volume*DENSITY/1000,
-                 tol_abs=.5+.03*mass,
+                 tol_pct=(.5+.03*mass)/mass*100,
                  how='SolidCraft casting volume x JIS H 5302 ADC12 reference 2.70 g/cm3; rounding 0.5 g plus casting variation 3%. No density fitting.')]
 
 
