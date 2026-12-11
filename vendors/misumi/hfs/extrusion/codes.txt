@@ -502,7 +502,6 @@ KHFSY6-3030-4000
 !KHFSY6-3030-1000  # not sold: p.571's 1000 mm fixed-length table lists KHFS6 3030 only
 !HFS6-3030-500-LCH-X5  # wrench access holes: valid, not modelled on the 6 series 3030
 !HFS6-3030-100-LHP  # heli-coil tapping: valid, not modelled
-!NEFS6-3030-500  # valid 6 series type, not modelled: its section has no corner holes (p.571)
 !GFS6-3030-500  # valid 6 series type, not modelled: the high rigidity section (p.571)
 !HFSL6-3030-500  # valid 6 series type, not modelled: the light section (p.571)
 !HFS6-30300-500  # valid 6 series size, not modelled yet (the only type listed is EFS6, which is not modelled)
@@ -526,7 +525,6 @@ KCAF6-3060-4000
 !KHFS6-3060-2000  # fixed-length (K) extrusions come only in [1000, 4000] mm for the 3060, not 2000
 !HFS6-3060-500-LCH-X5  # wrench access holes: valid, not modelled on the 6 series
 !HFS6-3060-100-LHP  # heli-coil tapping: valid, not modelled
-!NEFS6-3060-500  # valid 6 series type, not modelled (p.573: no corner holes)
 !HFSL6-3060-500  # valid 6 series type, not modelled: the light section (p.573)
 !GFS6-3060-500  # valid 6 series type, not modelled: the high rigidity section (p.573)
 HFS6-3090-500
@@ -551,7 +549,6 @@ KHFS6-30120-4000
 !HFS6-3090-100.3  # length 100.3 mm is not a multiple of 0.5 mm
 !HFS6-3090-100-LTP-TPW  # end tapping given twice for the left end
 !HFS6-3090-500-LCH-X5  # wrench access holes: valid, not modelled on the 6 series
-!NEFS6-30120-500  # valid 6 series type, not modelled (p.576)
 HFS6-6060-500
 HFS6-6060-50
 HFS6-6060-1000
@@ -627,7 +624,6 @@ KHFS6-606030-4000
 !CAF6-606030-500  # CAF6 is not in the type table of p.578 (the 606030 lists HFS6 only)
 !KHFS6-606030-1000  # not sold: p.578 has no 1000 mm fixed-length table
 !KHFSB6-606030-4000  # not sold: p.578's fixed-length table lists KHFS6 only
-!NEFS6-606030-500  # valid 6 series type, not modelled (A6063S-T5, p.578)
 !HFS5-3030-500  # 3030 is a 6 series size, not a size of HFS5
 !NFS5-3030-500  # 3030 is a 6 series size, not a size of NFS5
 HFSP5-2020-500
@@ -709,78 +705,6 @@ KHFS8-4080-1000
 !HFSP8-4040-500
 !HFSB8-40160-500
 !HFS8-4040-50-TPW
-EFS6-3030-50
-EFS6-3030-497.5
-EFS6-3030-4000
-EFS6-3030-500-LTP
-EFS6-3030-500-RTP
-EFS6-3030-500-TPW
-EFS6-3030-500-SC
-KEFS6-3030-4000
-!KEFS6-3030-1000 # EFS fixed length is 4000 only
-EFSB6-3030-50
-EFSB6-3030-497.5
-EFSB6-3030-4000
-EFSB6-3030-500-LTP
-EFSB6-3030-500-RTP
-EFSB6-3030-500-TPW
-EFSB6-3030-500-SC
-KEFSB6-3030-4000
-!KEFSB6-3030-1000 # EFS fixed length is 4000 only
-EFS6-3060-50
-EFS6-3060-497.5
-EFS6-3060-4000
-EFS6-3060-500-LTP
-EFS6-3060-500-RTP
-EFS6-3060-500-TPW
-EFS6-3060-500-SC
-KEFS6-3060-4000
-!KEFS6-3060-1000 # EFS fixed length is 4000 only
-EFSB6-3060-50
-EFSB6-3060-497.5
-EFSB6-3060-4000
-EFSB6-3060-500-LTP
-EFSB6-3060-500-RTP
-EFSB6-3060-500-TPW
-EFSB6-3060-500-SC
-KEFSB6-3060-4000
-!KEFSB6-3060-1000 # EFS fixed length is 4000 only
-EFS6-3090-50
-EFS6-3090-497.5
-EFS6-3090-4000
-EFS6-3090-500-LTP
-EFS6-3090-500-RTP
-EFS6-3090-500-TPW
-EFS6-3090-500-SC
-KEFS6-3090-4000
-!KEFS6-3090-1000 # EFS fixed length is 4000 only
-EFSB6-3090-50
-EFSB6-3090-497.5
-EFSB6-3090-4000
-EFSB6-3090-500-LTP
-EFSB6-3090-500-RTP
-EFSB6-3090-500-TPW
-EFSB6-3090-500-SC
-KEFSB6-3090-4000
-!KEFSB6-3090-1000 # EFS fixed length is 4000 only
-EFS6-30120-50
-EFS6-30120-497.5
-EFS6-30120-4000
-EFS6-30120-500-LTP
-EFS6-30120-500-RTP
-EFS6-30120-500-TPW
-EFS6-30120-500-SC
-KEFS6-30120-4000
-!KEFS6-30120-1000 # EFS fixed length is 4000 only
-EFSB6-30120-50
-EFSB6-30120-497.5
-EFSB6-30120-4000
-EFSB6-30120-500-LTP
-EFSB6-30120-500-RTP
-EFSB6-30120-500-TPW
-EFSB6-30120-500-SC
-KEFSB6-30120-4000
-!KEFSB6-30120-1000 # EFS fixed length is 4000 only
 EFS6-30300-50
 EFS6-30300-497.5
 EFS6-30300-4000
@@ -790,12 +714,23 @@ EFS6-30300-500-TPW
 EFS6-30300-500-SC
 KEFS6-30300-4000
 !KEFS6-30300-1000 # EFS fixed length is 4000 only
-EFS6-606030-50
-EFS6-606030-497.5
-EFS6-606030-4000
-EFS6-606030-500-LTP
-EFS6-606030-500-RTP
-EFS6-606030-500-TPW
-EFS6-606030-500-SC
-KEFS6-606030-4000
-!KEFS6-606030-1000 # EFS fixed length is 4000 only
+!EFS6-3030-500  # not sold on MISUMI US (2019 US catalogue)
+!KEFS6-3030-4000  # not sold on MISUMI US (2019 US catalogue)
+!EFSB6-3030-500  # not sold on MISUMI US (2019 US catalogue)
+!KEFSB6-3030-4000  # not sold on MISUMI US (2019 US catalogue)
+!EFS6-3060-500  # not sold on MISUMI US (2019 US catalogue)
+!KEFS6-3060-4000  # not sold on MISUMI US (2019 US catalogue)
+!EFSB6-3060-500  # not sold on MISUMI US (2019 US catalogue)
+!KEFSB6-3060-4000  # not sold on MISUMI US (2019 US catalogue)
+!EFS6-3090-500  # not sold on MISUMI US (2019 US catalogue)
+!KEFS6-3090-4000  # not sold on MISUMI US (2019 US catalogue)
+!EFSB6-3090-500  # not sold on MISUMI US (2019 US catalogue)
+!KEFSB6-3090-4000  # not sold on MISUMI US (2019 US catalogue)
+!EFS6-30120-500  # not sold on MISUMI US (2019 US catalogue)
+!KEFS6-30120-4000  # not sold on MISUMI US (2019 US catalogue)
+!EFSB6-30120-500  # not sold on MISUMI US (2019 US catalogue)
+!KEFSB6-30120-4000  # not sold on MISUMI US (2019 US catalogue)
+!EFS6-606030-500  # not sold on MISUMI US (2019 US catalogue)
+!KEFS6-606030-4000  # not sold on MISUMI US (2019 US catalogue)
+!EFSB6-606030-500  # not sold on MISUMI US (2019 US catalogue)
+!KEFSB6-606030-4000  # not sold on MISUMI US (2019 US catalogue)

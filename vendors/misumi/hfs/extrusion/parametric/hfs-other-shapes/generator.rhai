@@ -49,6 +49,9 @@ fn plist(name) { nonempty(split_bar(param(name))) }          // a bar-separated 
 // ---- the type and profile -----------------------------------------------------------------------
 fn check_type(fields) {           // -> series ("5" or "6"); refuses
     let typ = fields.part_type.to_upper();
+    if typ in ["EFS6", "EFSB6"] && ktext(fields.size) in ["3030", "3060", "3090", "30120", "606030"] {
+        refuse("invalid", "not sold on MISUMI US (2019 US catalogue)");
+    }
     let last = ch(typ, typ.len() - 1);
     if last != "5" && last != "6" && last != "8" {
         let shown = code_template(fields);

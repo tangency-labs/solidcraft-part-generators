@@ -480,21 +480,19 @@ The envelope, mouth, lip, core, pitch, bore diameters, outer rounds and corner-h
 End tapping follows p.2-757: M12 depth 36 on 4040 (one), 4080 (two), 40160 (four), 808040 (three); M8 depth 24 on 8080 and 80160 (four per end, the outer four only on 80160). A6N01SS-T5 density is pooled with the existing 2014 material group; new rows with area conflicts are excluded, never used to choose a density that makes a model pass. The rework replaces traced PDF pieces with symmetric tangent chambers and equal bore reliefs. `src/recipe8.py` regenerates their sketches and thread picks from the exact section loops without coordinate rounding. Offline tests reconstruct the committed sketches and compare integrated area to 0.001 mm2, require named radii and continuous loops, and recognise each lobed bore's four partial walls. Catalogue outline distances are 0.024, 0.139, 0.010, 0.025, 0.006 and 0.271 mm respectively, below each drawing's half stroke. Shared-value sweeps and required shifts are recorded with the conflict declarations. SolidCraft builds all six sizes with every spec row passing (volume, bores, end tapping and inertia); the only non-passing rows are the declared conflicts.
 
 
-EFS6 (0.16.0): the supplied 2014 type tables sell 3030, 3060, 3090, 30120,
-30300 and 606030; EFSB6 is sold for the first four only. Each has its own
-section, sharing the printed HFS6 slot and envelope, with measured reusable
-pocket, bore and chamber components (sources rows 9101-9103). Configurable
-lengths are 50-4000 mm in 0.5 mm increments; K types are 4000 mm only.
-End tapping is M8 depth 24 (p.757), on 1, 2, 3, 4, 10 and 3 bores per end.
-The alloy is A6N01SS-T5 and joins its material pool (now 2.703 g/cm3), never a fitted
-per-profile density. Table gaps are declared in data/conflicts.csv; the
-30300 prints area 2962 configurable and 2970 fixed, against about 2619 in
-its own vector drawing. The model follows the drawing's geometry and printed
-interface dimensions. No EFS value is back-solved; component coordinates are
-measured, not printed or approximate. See src/proof.py CONFLICT_SWEEP for numerical evidence by profile key.
+EFS6 (0.17.0): only EFS6-30300 remains, sourced from MISUMI 2019 US p.2728
+(S41). The newest US catalogue governs a family's sizes and printed figures;
+older or other-region pages supply drawings only when the US page lacks them.
+EFS6 and EFSB6 in 3030, 3060, 3090, 30120 and 606030, including K codes,
+are refused as "not sold on MISUMI US (2019 US catalogue)" (S38-S42,
+p.2722-2731). Configurable 30300 lengths are 50-4000 mm by 0.5 mm.
+KEFS6 is named in the type table; the fixed-length heading gives 4000 mm,
+although its product rows list KHFS6 only. No other K length is inferred.
 
-EFS6 is not listed for 6060, 6090 or 60120 on the supplied type tables.
-No supplied page establishes EFS6 for 5050, 50100 or 100100, so those codes
-are refused. NEFS6, GFS6, light and flat-sided types remain refused because
-their sections are not modelled. Heli-coil tapping and wrench access holes
-remain refused as not modelled. SC retains the printed tolerance only.
+The US vector section agrees with 2014 p.576 within line width, so geometry
+is retained and the proof now uses the US drawing. Printed area 2962 mm2
+(older fixed table 2970), mass 7.15 kg/m (2014: 8.15) and larger moment
+2126000 mm4 remain declared conflicts. The mass check uses the US 7.15.
+The pooled A6N01SS-T5 density is 2.704 g/cm3 after removing unlisted rows;
+no model area enters that calculation. Fresh SolidCraft checks and public
+proofs are required for this version; older check records are historical.

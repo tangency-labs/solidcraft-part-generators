@@ -181,7 +181,7 @@ def _bores(txt):
 
 # how the part text names a source's catalogue edition ("" = the 2014 pages of the first source; the 6 series page names its year); and the source whose
 # product table (mass, area, moments) a profile's published figures come from (S22 for the 2014 pages' tables; the 2019 page holds its own)
-EDITION = {"S37": "2014 ","S31": "2019 (US) ", "S33": "2019 (US) ", "S34": "2014 ", "S36": "2014 ", "S35": "2019 (US) "}
+EDITION = {"S41": "2019 (US) ","S37": "2014 ","S31": "2019 (US) ", "S33": "2019 (US) ", "S34": "2014 ", "S36": "2014 ", "S35": "2019 (US) "}
 TABLE_SRC = {"S1": "S22"}
 # where the slot-floor groove (depth and included angle) is printed, by the profile's own source: the 2014 pages print no angle, the 2019 US
 # page 2686 does for all series (Slot Bottom Details, "Common to All Series"); (source id + page, how the part text names it, "" when it is the profile's own page)
@@ -191,7 +191,7 @@ BACKSOLVED = {"2020": ("slot floor half width (d0 follows: the flank closes at 4
               "45A20": ("distance of the left wall's inner face from the bore axis", 0.165, 8.113, "6102"),
               "30A20": ("distance of the cap's inner face from the bore axis", 0.165, 8.187, "6102"),
               "5050": ("half width of the bores' notches (one value for all twelve; the drawn notch sides lie 0.981 to 0.993 from the notch axis, mean 0.987)", 0.30, 0.987, "7017")}
-GROOVE_SRC = {"S37": ("S37 p.631", ""),"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", ""), "S33": ("S33 p.2689", ""), "S34": ("S34 p.571", ""), "S36": ("S36 p.573", "")}   # S34 (6 series, 2014): no groove is drawn, so this is never printed
+GROOVE_SRC = {"S41": ("S41 p.2728", ""),"S37": ("S37 p.631", ""),"S1": ("S32 p.2686", "2019 (US) p.2686"), "S31": ("S31 p.2688", ""), "S33": ("S33 p.2689", ""), "S34": ("S34 p.571", ""), "S36": ("S36 p.573", "")}   # S34 (6 series, 2014): no groove is drawn, so this is never printed
 P = {}
 # one merged row per profile: data/profiles.csv (the profile's own values) plus data/series-common.csv (RULING E: every shared value is
 # defined there once; a profile row that carries its own value for a shared column is refused)
@@ -942,7 +942,7 @@ def moment_conflict(key: str, which: str):
 
 # the unit of the last printed digit of each profile's two moments, smaller then larger (x 10^4 mm4 as printed: 2020: 0.742 and 0.742;
 # 2040: 1.358 and 5.13; 4040: 8.89 and 8.89; 2060: 1.97 and 15.98; 2080: 2.56 and 36.0; 4060: 12.63 and 27.0; 4080: 18.29 and 63.3)
-MOMENT_UNIT = {"E3030": (100.,100.), "E3060": (100.,1000.), "E3090": (100.,100.), "E30120": (100.,100.), "E30300": (1000.,1000.), "E606030": (100.,100.),"84040": (1000., 1000.), "84080": (1000., 1000.), "88080": (1000., 1000.), "840160": (1000., 10000.), "880160": (10000., 10000.), "8808040": (1000., 1000.),"2020": (10.0, 10.0), "2040": (10.0, 100.0), "4040": (100.0, 100.0), "2060": (100.0, 100.0), "2080": (100.0, 1000.0),
+MOMENT_UNIT = {"E30300": (1000.,1000.), "84040": (1000., 1000.), "84080": (1000., 1000.), "88080": (1000., 1000.), "840160": (1000., 10000.), "880160": (10000., 10000.), "8808040": (1000., 1000.),"2020": (10.0, 10.0), "2040": (10.0, 100.0), "4040": (100.0, 100.0), "2060": (100.0, 100.0), "2080": (100.0, 1000.0),
                "4060": (100.0, 1000.0), "4080": (100.0, 1000.0), "2525": (100.0, 100.0), "2550": (100.0, 100.0),
                # S33 p.2689 (x 10^4 mm4, two decimals: 100 mm4): 30A 0.80 / 0.98, 45A 0.82 / 0.92, 60A 0.86 / 0.92, 404020 6.61, R404020 5.95, R2020 0.57
                "30A20": (100.0, 100.0), "45A20": (100.0, 100.0), "60A20": (100.0, 100.0), "404020": (100.0, 100.0), "R404020": (100.0, 100.0),
