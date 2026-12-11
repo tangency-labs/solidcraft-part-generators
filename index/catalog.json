@@ -437,6 +437,50 @@
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
    "sources_hash": "sha256:20bc4153a91c61254754199aacf4724f5f0c6333dba08d08d71b04be51e03f03"
+  },
+  {
+   "id": "misumi.hnt.nut",
+   "name": "MISUMI HNTT6 and HNTT8 insertion nuts",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Insertion nut",
+    "HNTT6",
+    "HNTT8"
+   ],
+   "keywords": [
+    "nut",
+    "aluminium frame",
+    "slot 8",
+    "slot 10"
+   ],
+   "matches": [
+    {
+     "id": "hnt-nut",
+     "generator": "nut",
+     "pattern": "^(?:PACK-)?HNTT(?:SS|Z)?[68](?:-[0-9]+)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "HNTT6-3",
+      "HNTT6-6",
+      "HNTT8-4",
+      "PACK-HNTT8-8"
+     ],
+     "negative_examples": [
+      "HNTU6-6",
+      "HNTTSN8-8",
+      "HNTTV6-6",
+      "HNTT5-5"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/hnt/nut",
+   "level": "Checked",
+   "sources_hash": "sha256:0db2f26b5eec3ca16905930b65973bc4d0539f103a52a57197b16837a6cf219c"
   }
  ]
 }

@@ -13,7 +13,7 @@ DRAWINGS = {
 
 def drawing(code):
     p = parse(code)
-    return dict(DRAWINGS[p.size], plane='x', at=1, pad=.1,
+    return dict(DRAWINGS[p.size], plane='x', at=0, pad=.1,
                 source_html='MISUMI 2019 US p.'+p.spec['page'])
 
 
@@ -35,6 +35,10 @@ def outline(code, pdf, spec):
     result['segments'] = segs(result['segments'])
     result['all_paths_mm'] = [[op, width, segs(items)]
                               for op, width, items in result['all_paths_mm']]
+    # The page raster is placed in the drawing's own frame and mapped by the
+    # same swap: SVG coordinates (X, Y) = (a, -b) go to (b - half_w, -(a + 2 half_t)).
+    result['raster_clip_mm'] = result['clip_mm']
+    result['raster_transform'] = [0, -1, -1, 0, -half_w, -2*half_t]
     result['clip_mm'] = [tr(q) for q in result['clip_mm']]
     return result
 
