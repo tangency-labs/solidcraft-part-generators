@@ -20,12 +20,12 @@ fn resolve(fields) {
     let desc = "MISUMI HNTT pre-assembly insertion nut, 2019 US catalogue p.";
     desc += table("sizes", size, "page");
     desc += ". https://us.misumi-ec.com/ Drawn-only flanks and rounds; printed labels win over schematic artwork. Nominal cylindrical thread hole; no helix or lead-in. Not made, endorsed or checked by MISUMI.";
-    let params = #{ part_type: typ, thread: m };
+    let params = #{ part_type: typ, thread_d: m };
     let qty = table("types", typ, "package_qty");
     let props = #{ part_number: pn, material: table("types", typ, "material"), surface: table("types", typ, "surface"), package_quantity: qty, description: desc };
     #{ configuration: size, parameters: params, properties: props }
 }
 
 fn fields(configuration, parameters) {
-    #{ part_type: parameters.part_type, m: parameters.thread }
+    #{ part_type: parameters.part_type, m: parameters.thread_d }
 }

@@ -5,7 +5,7 @@
 {"command": "parameters.add", "params": {"name": "neck", "expression": "7.8", "unit": "mm", "comment": "Catalogue or drawn-only value; see sources.toml"}},
 {"command": "parameters.add", "params": {"name": "thickness", "expression": "6.3", "unit": "mm", "comment": "Catalogue or drawn-only value; see sources.toml"}},
 {"command": "parameters.add", "params": {"name": "shoulder", "expression": "5.5", "unit": "mm", "comment": "Catalogue or drawn-only value; see sources.toml"}},
-{"command": "parameters.add", "params": {"name": "thread", "expression": "6", "unit": "mm", "comment": "Catalogue or drawn-only value; see sources.toml"}},
+{"command": "parameters.add", "params": {"name": "thread_d", "expression": "6", "unit": "mm", "comment": "Catalogue or drawn-only value; see sources.toml"}},
 {"command": "parameters.add", "params": {"name": "bottom_half", "expression": "4.350133", "unit": "mm", "comment": "Catalogue or drawn-only value; see sources.toml"}},
 {"command": "parameters.add", "params": {"name": "bevel_inset", "expression": "0.732642", "unit": "mm", "comment": "Catalogue or drawn-only value; see sources.toml"}},
 {"command": "parameters.add", "params": {"name": "back_round", "expression": "0.450079", "unit": "mm", "comment": "Catalogue or drawn-only value; see sources.toml"}},
@@ -19,8 +19,8 @@
 {"command": "sketch.fillet", "params": {"points": ["l2.end", "l4.end", "l5.end", "l7.end"], "radius": "tip_round"}},
 {"command": "sketch.finish", "params": {}},
 {"command": "solid.extrude", "params": {"distance": "length", "name": "SeatingBody", "body_name": "Nut"}},
-{"command": "solid.cylinder", "params": {"diameter": "thread", "height": "thickness+2", "base": ["length/2", 0, -1], "axis": "Z", "operation": "cut", "name": "NominalThreadHole"}},
-{"command": "config.configure", "params": {"params": ["length", "width", "neck", "thickness", "shoulder", "thread", "bottom_half", "bevel_inset", "back_round", "crest_round", "tip_round"], "features": []}},
-{"command": "config.row", "params": {"name": "6", "values": {"param:length": "14", "param:width": "15", "param:neck": "7.8", "param:thickness": "6.3", "param:shoulder": "5.5", "param:thread": "6", "param:bottom_half": "4.350133", "param:bevel_inset": "0.732642", "param:back_round": "0.450079", "param:crest_round": "1.500144", "param:tip_round": "0.25"}}},
-{"command": "config.row", "params": {"name": "8", "values": {"param:length": "17", "param:width": "17", "param:neck": "9.8", "param:thickness": "9", "param:shoulder": "6", "param:thread": "8", "param:bottom_half": "4.930151", "param:bevel_inset": "1.046631", "param:back_round": "0.51009", "param:crest_round": "1.700163", "param:tip_round": "0.339788"}}}
+{"command": "solid.cylinder", "params": {"diameter": "thread_d", "height": "thickness+2", "base": ["length/2", 0, -1], "axis": "Z", "operation": "cut", "name": "NominalThreadHole"}},
+{"command": "config.configure", "params": {"params": ["length", "width", "neck", "thickness", "shoulder", "thread_d", "bottom_half", "bevel_inset", "back_round", "crest_round", "tip_round"], "features": []}},
+{"command": "config.row", "params": {"name": "6", "values": {"param:length": "14", "param:width": "15", "param:neck": "7.8", "param:thickness": "6.3", "param:shoulder": "5.5", "param:thread_d": "6", "param:bottom_half": "4.350133", "param:bevel_inset": "0.732642", "param:back_round": "0.450079", "param:crest_round": "1.500144", "param:tip_round": "0.25"}}},
+{"command": "config.row", "params": {"name": "8", "values": {"param:length": "17", "param:width": "17", "param:neck": "9.8", "param:thickness": "9", "param:shoulder": "6", "param:thread_d": "8", "param:bottom_half": "4.930151", "param:bevel_inset": "1.046631", "param:back_round": "0.51009", "param:crest_round": "1.700163", "param:tip_round": "0.339788"}}}
 ]}
