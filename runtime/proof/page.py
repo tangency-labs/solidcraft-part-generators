@@ -64,7 +64,16 @@ def write(out: Path, b: dict, props: dict, drw: dict | None, cmpd: dict | None, 
         u0, u1, v0, v1 = max(u0, bu0 - m), min(u1, bu1 + m), max(v0, bv0 - m), min(v1, bv1 + m)
         vb = f"{u0:.3f} {-v1:.3f} {u1 - u0:.3f} {v1 - v0:.3f}"; H = W * (v1 - v0) / (u1 - u0)
         if raster:
-            back = f'<image href="{_b64(raster)}" x="{cu0:.4f}" y="{-cv1:.4f}" width="{cu1 - cu0:.4f}" height="{cv1 - cv0:.4f}" preserveAspectRatio="none"/>'
+            if drw.get("raster_transform"):
+                # The generator mapped the drawing's axes onto the section's (an axis swap or turn): place the page in its
+                # own frame (raster_clip_mm) and map it with the same affine map, given as an SVG matrix(a b c d e f).
+                (ra, rva), (rb, rvb) = drw["raster_clip_mm"]
+                r0, r1 = sorted((ra, rb)); s0, s1 = sorted((rva, rvb))
+                mtx = " ".join(f"{x:.6f}" for x in drw["raster_transform"])
+                back = (f'<image href="{_b64(raster)}" x="{r0:.4f}" y="{-s1:.4f}" width="{r1 - r0:.4f}" height="{s1 - s0:.4f}" '
+                        f'preserveAspectRatio="none" transform="matrix({mtx})"/>')
+            else:
+                back = f'<image href="{_b64(raster)}" x="{cu0:.4f}" y="{-cv1:.4f}" width="{cu1 - cu0:.4f}" height="{cv1 - cv0:.4f}" preserveAspectRatio="none"/>'
             back_note = "the vendor's page as it prints (lettering included)"
             src_fig = panel("source", back, vb, W, H, f"Source: {back_note}.")
         else:

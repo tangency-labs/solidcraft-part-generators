@@ -83,8 +83,13 @@ def main():
     box = PdfReader(str(pdf)).pages[d["page"]].mediabox
     x0, y0, x1, y1 = d["clip"]; pad = d.get("pad", 1.0) * max(x1 - x0, y1 - y0); s = drw["pt_per_mm"]
     view = [max(0.0, x0 - pad), max(0.0, y0 - pad), min(float(box.width), x1 + pad), min(float(box.height), y1 + pad)]
-    (cu0, cv0), (cu1, cv1) = drw["clip_mm"]           # (left, bottom), (right, top): page y runs down, v runs up
-    drw["clip_mm"] = [(cu0 - (x0 - view[0]) / s, cv0 - (view[3] - y1) / s), (cu1 + (view[2] - x1) / s, cv1 + (y0 - view[1]) / s)]
+    key = "raster_clip_mm" if "raster_transform" in drw else "clip_mm"   # pad in the drawing's own frame
+    (cu0, cv0), (cu1, cv1) = drw[key]                 # (left, bottom), (right, top): page y runs down, v runs up
+    drw[key] = [(cu0 - (x0 - view[0]) / s, cv0 - (view[3] - y1) / s), (cu1 + (view[2] - x1) / s, cv1 + (y0 - view[1]) / s)]
+    if key == "raster_clip_mm":                       # the section-frame clip is the padded one mapped by the same matrix
+        ma, mb, mc, md, me, mf = drw["raster_transform"]
+        def sect(q): X, Y = q[0], -q[1]; return (ma * X + mc * Y + me, -(mb * X + md * Y + mf))
+        drw["clip_mm"] = [sect(q) for q in drw[key]]
     has_png = dr.raster(pdf, d["page"], view, png)
     cmpd = cp.outline_distance(drw, props, d.get("exclude", ()))
     rows = hook.dimensions(code, props, drw); ind = hook.independent(code, props, b); notes = hook.notes(code, props, drw)
