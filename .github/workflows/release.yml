@@ -1,8 +1,8 @@
 name: release
 # On a tag v<version> (library.toml's version): re-check every generator, pack the parts-library zip (tools/release builds every
 # valid code, runs its spec check on the shipped file, and refuses on any failure), and attach the zip, its .sha256 and the
-# parts-index manifest to the GitHub release. Listing it in tangency-labs/solidcraft-parts stays a manual pull request
-# (docs/parts-library.md).
+# parts-index manifest to the GitHub release, then open the pull request that lists it in tangency-labs/solidcraft-parts
+# (docs/parts-library.md). A release is refused while the previous one is neither listed nor in an open index pull request.
 on:
   push:
     tags: ["v*"]
@@ -24,6 +24,9 @@ jobs:
           tar -xzf "$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64.tar.gz" -C "$RUNNER_TEMP/sc"
           echo "SC_CLI=$RUNNER_TEMP/sc/solidcraft-${SC_VER}-linux-x86_64/bin/solidcraft-cli" >> "$GITHUB_ENV"
         env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Parts index lists the previous release
+        run: tools/release --check-index
+        env: { GH_TOKEN: "${{ github.token }}" }
       - run: tools/lint
       - run: tools/provenance --check
       - run: tools/build-index --check
@@ -36,3 +39,10 @@ jobs:
           gh release create "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" --notes-file <(cat "dist/${pub}/${lib}.json") \
             "dist/${lib}-${ver}.zip" "dist/${lib}-${ver}.zip.sha256" "dist/${pub}/${lib}.json" dist/workshop/*.zip dist/workshop/*.sha256 dist/workshop/*.json
         env: { GH_TOKEN: "${{ github.token }}" }
+      - name: Parts index pull request
+        # needs a token that can push a branch to tangency-labs/solidcraft-parts; without one this step fails and says
+        # what to run by hand, and the next release's index check refuses until it is done
+        run: |
+          read -r pub lib < <(python3 -c 'import tomllib;l=tomllib.load(open("library.toml","rb"));print(l["publisher"],l["library"])')
+          tools/release --open-index-pr "dist/${pub}/${lib}.json"
+        env: { GH_TOKEN: "${{ secrets.PARTS_INDEX_TOKEN }}" }
