@@ -1,0 +1,195 @@
+[meta]
+clean_room = "Supplied 2019 US catalogue pages only; no vendor CAD, images or copied prose."
+edition_note = "2019 US authoritative; side artwork is schematic and conflicts with labels."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA catalogue 2019 US: HNTT drawing, material and availability tables"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2756.pdf"
+pages = "2756; PDF page index 0, left page"
+
+[[source]]
+id = "S2"
+catalogue = "MISUMI FA catalogue 2019 US: HNTT drawing, material and availability tables"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2796.pdf"
+pages = "2796; PDF page index 0, left page"
+
+[[dimension]]
+id = 1
+item = "HNTT6 length"
+value = 14
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2756 HNTT orthographic drawing"
+note = "Printed requirement; validation pending CI."
+
+[[dimension]]
+id = 2
+item = "HNTT6 width"
+value = 15
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2756 HNTT orthographic drawing"
+note = "Printed requirement; validation pending CI."
+
+[[dimension]]
+id = 3
+item = "HNTT6 neck"
+value = 7.8
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2756 HNTT orthographic drawing"
+note = "Printed requirement; validation pending CI."
+
+[[dimension]]
+id = 4
+item = "HNTT6 thickness"
+value = 6.3
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2756 HNTT orthographic drawing"
+note = "Printed requirement; validation pending CI."
+
+[[dimension]]
+id = 5
+item = "HNTT6 shoulder"
+value = 5.5
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2756 HNTT orthographic drawing"
+note = "Printed requirement; validation pending CI."
+
+[[dimension]]
+id = 6
+item = "HNTT8 length"
+value = 17
+status = "labelled"
+source = ["S2"]
+page = "2019 US p.2796 HNTT orthographic drawing"
+note = "Printed requirement; validation pending CI."
+
+[[dimension]]
+id = 7
+item = "HNTT8 width"
+value = 17
+status = "labelled"
+source = ["S2"]
+page = "2019 US p.2796 HNTT orthographic drawing"
+note = "Printed requirement; validation pending CI."
+
+[[dimension]]
+id = 8
+item = "HNTT8 neck"
+value = 9.8
+status = "labelled"
+source = ["S2"]
+page = "2019 US p.2796 HNTT orthographic drawing"
+note = "Printed requirement; validation pending CI."
+
+[[dimension]]
+id = 9
+item = "HNTT8 thickness"
+value = 9
+status = "labelled"
+source = ["S2"]
+page = "2019 US p.2796 HNTT orthographic drawing"
+note = "Printed requirement; validation pending CI."
+
+[[dimension]]
+id = 10
+item = "HNTT8 shoulder"
+value = 6
+status = "labelled"
+source = ["S2"]
+page = "2019 US p.2796 HNTT orthographic drawing"
+note = "Printed requirement; validation pending CI."
+
+[[dimension]]
+id = 11
+item = "HNTT6 bottom_half"
+value = 4.350133
+status = "measured"
+source = ["S1"]
+page = "2019 US p.2756 HNTT side drawing"
+note = "Two-axis scales 2.847778, 2.781733 pt/mm; half-stroke uncertainty 0.101915 mm. Named construction value, no back-solve. Circular rounds approximate the anisotropic artwork; no match claim."
+
+[[dimension]]
+id = 12
+item = "HNTT6 bevel_inset"
+value = 0.732642
+status = "measured"
+source = ["S1"]
+page = "2019 US p.2756 HNTT side drawing"
+note = "Two-axis scales 2.847778, 2.781733 pt/mm; half-stroke uncertainty 0.101915 mm. Named construction value, no back-solve. Circular rounds approximate the anisotropic artwork; no match claim."
+
+[[dimension]]
+id = 13
+item = "HNTT6 back_round"
+value = 0.450079
+status = "measured"
+source = ["S1"]
+page = "2019 US p.2756 HNTT side drawing"
+note = "Two-axis scales 2.847778, 2.781733 pt/mm; half-stroke uncertainty 0.101915 mm. Named construction value, no back-solve. Circular rounds approximate the anisotropic artwork; no match claim."
+
+[[dimension]]
+id = 14
+item = "HNTT6 crest_round"
+value = 1.500144
+status = "measured"
+source = ["S1"]
+page = "2019 US p.2756 HNTT side drawing"
+note = "Two-axis scales 2.847778, 2.781733 pt/mm; half-stroke uncertainty 0.101915 mm. Named construction value, no back-solve. Circular rounds approximate the anisotropic artwork; no match claim."
+
+[[dimension]]
+id = 15
+item = "HNTT6 tip_round"
+value = 0.299813
+status = "measured"
+source = ["S1"]
+page = "2019 US p.2756 HNTT side drawing"
+note = "Two-axis scales 2.847778, 2.781733 pt/mm; half-stroke uncertainty 0.101915 mm. Named construction value, no back-solve. Circular rounds approximate the anisotropic artwork; no match claim."
+
+[[dimension]]
+id = 16
+item = "HNTT8 bottom_half"
+value = 4.930151
+status = "measured"
+source = ["S2"]
+page = "2019 US p.2796 HNTT side drawing"
+note = "Two-axis scales 1.993444, 2.454471 pt/mm; half-stroke uncertainty 0.142216 mm. Named construction value, no back-solve. Circular rounds approximate the anisotropic artwork; no match claim."
+
+[[dimension]]
+id = 17
+item = "HNTT8 bevel_inset"
+value = 1.046631
+status = "measured"
+source = ["S2"]
+page = "2019 US p.2796 HNTT side drawing"
+note = "Two-axis scales 1.993444, 2.454471 pt/mm; half-stroke uncertainty 0.142216 mm. Named construction value, no back-solve. Circular rounds approximate the anisotropic artwork; no match claim."
+
+[[dimension]]
+id = 18
+item = "HNTT8 back_round"
+value = 0.51009
+status = "measured"
+source = ["S2"]
+page = "2019 US p.2796 HNTT side drawing"
+note = "Two-axis scales 1.993444, 2.454471 pt/mm; half-stroke uncertainty 0.142216 mm. Named construction value, no back-solve. Circular rounds approximate the anisotropic artwork; no match claim."
+
+[[dimension]]
+id = 19
+item = "HNTT8 crest_round"
+value = 1.700163
+status = "measured"
+source = ["S2"]
+page = "2019 US p.2796 HNTT side drawing"
+note = "Two-axis scales 1.993444, 2.454471 pt/mm; half-stroke uncertainty 0.142216 mm. Named construction value, no back-solve. Circular rounds approximate the anisotropic artwork; no match claim."
+
+[[dimension]]
+id = 20
+item = "HNTT8 tip_round"
+value = 0.339788
+status = "measured"
+source = ["S2"]
+page = "2019 US p.2796 HNTT side drawing"
+note = "Two-axis scales 1.993444, 2.454471 pt/mm; half-stroke uncertainty 0.142216 mm. Named construction value, no back-solve. Circular rounds approximate the anisotropic artwork; no match claim."

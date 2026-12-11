@@ -1,0 +1,9 @@
+key,size,material,surface,package_qty,default_m,source,page,status
+HNTT6,6,1010 carbon steel,Trivalent chromate,1,6,S1,2756,labelled
+PACK-HNTT6,6,1010 carbon steel,Trivalent chromate,100,NONE,S1,2756,labelled
+HNTT8,8,1010 carbon steel,Trivalent chromate,1,8,S2,2796,labelled
+PACK-HNTT8,8,1010 carbon steel,Trivalent chromate,100,NONE,S2,2796,labelled
+HNTTSS6,6,303 stainless steel equivalent,NONE,1,NONE,S1,2756,labelled
+HNTTZ6,6,1010 carbon steel,Trivalent chromate; thread-locking resin,1,NONE,S1,2756,labelled
+HNTTSS8,8,303 stainless steel equivalent,NONE,1,NONE,S2,2796,labelled
+HNTTZ8,8,1010 carbon steel,Trivalent chromate; thread-locking resin,1,NONE,S2,2796,labelled
