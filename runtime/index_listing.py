@@ -2,12 +2,18 @@
 
 check(): is the index's listed release the newest published one, or is a pull request open that lists it?
 open_pr(): open the pull request that moves the listing's `release` block to a just-published manifest.
-Both talk to GitHub only through the gh and git commands; the pure helpers below carry the logic the tests cover."""
+A listing that tracks the latest release ("release": {"track": "latest"}) needs no pull request: the index's Resolve
+workflow pins each new release within the hour (releases.json on the index's `resolved` branch). Then check() looks at
+that pin, and open_pr() does nothing.
+Public files are read over HTTPS without a token; gh and git are used only to find releases and open the pull request.
+The pure helpers below carry the logic the tests cover."""
 from __future__ import annotations
-import json, os, re, subprocess, tempfile
+import datetime, json, os, re, subprocess, tempfile, urllib.error, urllib.request
 from pathlib import Path
 
 INDEX = "tangency-labs/solidcraft-parts"
+# How long the index's hourly resolver may take to pin a new release before the check calls the index behind.
+RESOLVE_GRACE_HOURS = 3
 
 
 def vtuple(tag: str) -> tuple:
@@ -48,6 +54,43 @@ def verdict(listed: str | None, released: str | None, pr_url: str | None) -> tup
                    f"lists it. Run: tools/release --open-index-pr <the release's manifest .json>")
 
 
+def tracks(listing: dict | None) -> bool:
+    return bool(listing) and isinstance(listing.get("release"), dict) and listing["release"].get("track") == "latest"
+
+
+def tracking_verdict(pinned: str | None, released: str | None, age_hours: float | None) -> tuple[bool, str]:
+    """(ok, message) for a listing that tracks the latest release: the resolver's pin, against the newest release."""
+    if released is None:
+        return True, "index: tracks the latest release; nothing is released yet"
+    if pinned and vtuple(pinned) >= vtuple(released):
+        return True, f"index: tracks the latest release; pinned at {pinned}, the newest release"
+    if age_hours is not None and age_hours < RESOLVE_GRACE_HOURS:
+        return True, (f"index: tracks the latest release; {released} is {age_hours:.1f} h old and the hourly resolver has "
+                      f"not pinned it yet (pinned: {pinned or 'nothing'})")
+    return False, (f"index BEHIND: the index tracks the latest release but still pins {pinned or 'nothing'}, and {released} "
+                   f"has been out for {age_hours if age_hours is None else round(age_hours, 1)} h: its resolver refused it. "
+                   f"See the open issues in {INDEX}.")
+
+
+def _raw(index: str, ref: str, path: str) -> str | None:
+    try:
+        with urllib.request.urlopen(f"https://raw.githubusercontent.com/{index}/{ref}/{path}", timeout=60) as r:
+            return r.read().decode("utf-8")
+    except (urllib.error.URLError, OSError):
+        return None
+
+
+def listing(lib: dict, index: str = INDEX) -> dict | None:
+    text = _raw(index, "main", listing_path(lib))
+    return json.loads(text) if text else None
+
+
+def resolved_pin(lib: dict, index: str = INDEX) -> str | None:
+    text = _raw(index, "resolved", "releases.json")
+    pins = json.loads(text).get("libraries", {}) if text and text.strip() else {}
+    return (pins.get(f"{lib['publisher']}.{lib['library']}") or {}).get("tag")
+
+
 def _gh(*args, check=True) -> str:
     return subprocess.run(["gh", *args], capture_output=True, text=True, check=check).stdout
 
@@ -58,12 +101,20 @@ def _open_pr(index: str, head: str) -> str | None:
 
 
 def check(lib: dict, index: str = INDEX) -> int:
-    raw = subprocess.run(["gh", "api", "-H", "Accept: application/vnd.github.raw", f"repos/{index}/contents/{listing_path(lib)}"],
-                         capture_output=True, text=True)
-    listed = json.loads(raw.stdout)["release"]["tag"] if raw.returncode == 0 else None
-    tags = _gh("release", "list", "-R", lib["repo"], "--limit", "100", "--exclude-drafts", "--json", "tagName",
-               "--jq", ".[].tagName").split()
-    released = newest(tags)
+    doc = listing(lib, index)
+    rows = json.loads(_gh("release", "list", "-R", lib["repo"], "--limit", "100", "--exclude-drafts", "--exclude-pre-releases",
+                          "--json", "tagName,publishedAt") or "[]")
+    released = newest([r["tagName"] for r in rows])
+    if tracks(doc):
+        when = next((r["publishedAt"] for r in rows if r["tagName"] == released), None)
+        age = None
+        if when:
+            t = datetime.datetime.fromisoformat(when.replace("Z", "+00:00"))
+            age = (datetime.datetime.now(datetime.timezone.utc) - t).total_seconds() / 3600
+        ok, msg = tracking_verdict(resolved_pin(lib, index), released, age)
+        print(msg)
+        return 0 if ok else 1
+    listed = doc["release"]["tag"] if doc else None
     pr = _open_pr(index, branch(lib, released)) if released and not (listed and vtuple(listed) >= vtuple(released)) else None
     ok, msg = verdict(listed, released, pr)
     print(msg)
@@ -74,6 +125,9 @@ def open_pr(lib: dict, manifest: Path, index: str = INDEX) -> int:
     m = json.loads(manifest.read_text())
     tag = m["release"]["tag"]
     head = branch(lib, tag)
+    if tracks(listing(lib, index)):
+        print(f"index: tracks the latest release, so no pull request is needed; its resolver pins {tag} within the hour")
+        return 0
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     if os.environ.get("GITHUB_ACTIONS") and not token:
         print(f"index PR NOT opened: no token that can push to {index} (repository secret PARTS_INDEX_TOKEN is empty). "
