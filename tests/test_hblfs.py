@@ -91,9 +91,11 @@ class HBLFSOutline(unittest.TestCase):
     def test_outer_rib_excludes_tabs_optional_tap_and_hidden_paths(self):
         from pathlib import Path
         from unittest.mock import patch
+        stub = patch.dict(sys.modules, PDF_STUB)      # held for the whole test: it patches the drawing reader by name below
+        stub.start()
+        self.addCleanup(stub.stop)
         from runtime.proof import drawing
-        with patch.dict(sys.modules, PDF_STUB):
-            proof = importlib.import_module('vendors.misumi.hblfs.bracket.src.proof')
+        proof = importlib.import_module('vendors.misumi.hblfs.bracket.src.proof')
         perimeter = dict(op='stroke', width=.491, items=[
             ('l', (1028.6412, 140.3456), (1053.7062, 140.3456)),
             ('l', (1053.7062, 140.3456), (1053.7062, 115.2796)),
