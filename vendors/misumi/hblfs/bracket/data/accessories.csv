@@ -1,0 +1,15 @@
+key,size,suffix,screw,screw_qty,nut,nut_qty,finishes,source,page,status
+6-SET,6,SET,CBM6-12,2,HNTT6-6,2,both,S2,2019 US p.2736,published
+6-SST,6,SST,SCB6-12,2,HNTTSN6-6,2,plain,S2,2019 US p.2736,published
+6-SEU,6,SEU,CBM6-12,2,HNTU6-6,2,both,S2,2019 US p.2736,published
+6-SSU,6,SSU,SCB6-12,2,SHNTU6-6,2,plain,S2,2019 US p.2736,published
+6-SEP,6,SEP,CBM6-12,2,HNTP6-6,2,both,S2,2019 US p.2736,published
+6-SSP,6,SSP,SCB6-12,2,SHNTP6-6,2,plain,S2,2019 US p.2736,published
+6-SEC,6,SEC,HCBST6-15,2,HNTT6-6,2,both,S2,2019 US p.2736,published
+8-SET,8,SET,CBM8-20,2,HNTT8-8,2,both,S4,2019 US p.2778,published
+8-SST,8,SST,SCB8-20,2,HNTTSN8-8,2,both,S4,2019 US p.2778,published
+8-SEU,8,SEU,CBM8-20,2,HNTU8-8,2,both,S4,2019 US p.2778,published
+8-SSU,8,SSU,SCB8-20,2,SHNTU8-8,2,both,S4,2019 US p.2778,published
+8-SEP,8,SEP,CBM8-20,2,HNTP8-8,2,both,S4,2019 US p.2778,published
+8-SSP,8,SSP,SCB8-20,2,SHNTP8-8,2,both,S4,2019 US p.2778,published
+8-SEC,8,SEC,HCBST8-24,2,HNTT8-8,2,both,S4,2019 US p.2778,published

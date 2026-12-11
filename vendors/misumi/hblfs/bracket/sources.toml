@@ -1,0 +1,345 @@
+[meta]
+clean_room = "Supplied public MISUMI catalogue PDFs and reviewer-specified JIS H 5302 reference density. No CAD, web access, vendor images or copied catalogue text."
+edition_note = "2019 US is authoritative. No older or other-region source used."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA catalogue 2019 US: HBLFS6 and HBLFSB6 drawing and product table"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2734.pdf"
+pages = "2735; PDF page index 0"
+
+[[source]]
+id = "S2"
+catalogue = "MISUMI FA catalogue 2019 US: 6 series alterations and accessory availability"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2736.pdf"
+pages = "2736; PDF page index 0"
+
+[[source]]
+id = "S3"
+catalogue = "MISUMI FA catalogue 2019 US: HBLFS8 and HBLFSB8 drawing and product table"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2776.pdf"
+pages = "2777; PDF page index 0"
+
+[[source]]
+id = "S4"
+catalogue = "MISUMI FA catalogue 2019 US: 8 series alterations and accessory sets"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2778.pdf"
+pages = "2778; PDF page index 0"
+
+[[source]]
+id = "S5"
+catalogue = "MISUMI FA catalogue 2019 US: Bracket and captured-washer screw compatibility"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2858.pdf"
+pages = "2858; PDF page index 0"
+
+[[dimension]]
+id = 1
+item = "HBLFS6 leg"
+value = 28
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2735: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 2
+item = "HBLFS6 width"
+value = 20
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2735: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 3
+item = "HBLFS6 hole_d"
+value = 6.3
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2735: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 4
+item = "HBLFS6 hole_from_heel"
+value = 20
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2735: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 5
+item = "HBLFS6 cover_from_heel"
+value = 12
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2735: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 6
+item = "HBLFS6 toe_height"
+value = 4.5
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2735: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 7
+item = "HBLFS6 tab_projection"
+value = 0.7
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2735: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 8
+item = "HBLFS6 mass_g"
+value = 13
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2735: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 9
+item = "HBLFS6 load_n"
+value = 1176
+status = "labelled"
+source = ["S1"]
+page = "2019 US p.2735: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 10
+item = "HBLFS8 leg"
+value = 43
+status = "labelled"
+source = ["S3"]
+page = "2019 US p.2777: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 11
+item = "HBLFS8 width"
+value = 30
+status = "labelled"
+source = ["S3"]
+page = "2019 US p.2777: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 12
+item = "HBLFS8 hole_d"
+value = 8.2
+status = "labelled"
+source = ["S3"]
+page = "2019 US p.2777: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 13
+item = "HBLFS8 hole_from_heel"
+value = 30
+status = "labelled"
+source = ["S3"]
+page = "2019 US p.2777: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 14
+item = "HBLFS8 cover_from_heel"
+value = 12
+status = "labelled"
+source = ["S3"]
+page = "2019 US p.2777: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 15
+item = "HBLFS8 toe_height"
+value = 9
+status = "labelled"
+source = ["S3"]
+page = "2019 US p.2777: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 16
+item = "HBLFS8 tab_projection"
+value = 2
+status = "labelled"
+source = ["S3"]
+page = "2019 US p.2777: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 17
+item = "HBLFS8 mass_g"
+value = 54
+status = "labelled"
+source = ["S3"]
+page = "2019 US p.2777: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 18
+item = "HBLFS8 load_n"
+value = 2058
+status = "labelled"
+source = ["S3"]
+page = "2019 US p.2777: standard tabbed bracket drawing and table"
+note = "Printed requirement; not yet checked against a built casting."
+
+[[dimension]]
+id = 19
+item = "Cover mounting thread, both sizes"
+value = "M5 on both sides; centres 12 from heel"
+status = "labelled"
+source = ["S1", "S2", "S3", "S4"]
+page = "2019 US pp.2735, 2736, 2777, 2778"
+note = "Depth and pitch are not printed. No inferred depth is used."
+
+[[source]]
+id = "S6"
+catalogue = "JIS H 5302 Aluminium alloy die castings: ADC12 reference density"
+url = "https://www.jisc.go.jp/"
+pages = "ADC12 reference value; 2.70 g/cm3, reviewer-specified reference"
+
+[[dimension]]
+id = 20
+item = "ADC12 reference density, g/cm3"
+value = 2.70
+status = "published"
+source = ["S6"]
+page = "JIS H 5302 ADC12 reference value"
+note = "Reference value specified by the reviewer; not fitted to modelled volume. Mass tolerance is 0.5 g printed rounding plus 3 percent casting variation."
+
+[[dimension]]
+id = 21
+item = "HBLFS6 rib, drawn-only"
+value = 2.9
+status = "measured"
+source = ["S1"]
+page = "2019 US p.2735: vector side and isometric drawings"
+note = "Drawn-only; half-stroke uncertainty .292 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+
+[[dimension]]
+id = 22
+item = "HBLFS6 tab_length, drawn-only"
+value = 1.999601
+status = "measured"
+source = ["S1"]
+page = "2019 US p.2735: vector side and isometric drawings"
+note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+
+[[dimension]]
+id = 23
+item = "HBLFS6 tab_first, drawn-only"
+value = 4.047796
+status = "measured"
+source = ["S1"]
+page = "2019 US p.2735: vector side and isometric drawings"
+note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+
+[[dimension]]
+id = 24
+item = "HBLFS6 tab_last, drawn-only"
+value = 23.477104
+status = "measured"
+source = ["S1"]
+page = "2019 US p.2735: vector side and isometric drawings"
+note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+
+[[dimension]]
+id = 25
+item = "HBLFS6 curve_mid, drawn-only"
+value = 14
+status = "measured"
+source = ["S1"]
+page = "2019 US p.2735: vector side and isometric drawings"
+note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+
+[[dimension]]
+id = 26
+item = "HBLFS6 outer_round, drawn-only"
+value = 1.4
+status = "measured"
+source = ["S1"]
+page = "2019 US p.2735: vector side and isometric drawings"
+note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+
+[[dimension]]
+id = 27
+item = "HBLFS6 heel_round, drawn-only"
+value = 0.95
+status = "measured"
+source = ["S1"]
+page = "2019 US p.2735: vector side and isometric drawings"
+note = "Drawn-only; half-stroke uncertainty 0.274247 mm. Side scales 0.895179 and 0.895214 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+
+[[dimension]]
+id = 28
+item = "HBLFS8 rib, drawn-only"
+value = 5.5
+status = "measured"
+source = ["S3"]
+page = "2019 US p.2777: vector side and isometric drawings"
+note = "Drawn-only; half-stroke uncertainty .426 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+
+[[dimension]]
+id = 29
+item = "HBLFS8 tab_length, drawn-only"
+value = 2.921404
+status = "measured"
+source = ["S3"]
+page = "2019 US p.2777: vector side and isometric drawings"
+note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+
+[[dimension]]
+id = 30
+item = "HBLFS8 tab_first, drawn-only"
+value = 5.966773
+status = "measured"
+source = ["S3"]
+page = "2019 US p.2777: vector side and isometric drawings"
+note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+
+[[dimension]]
+id = 31
+item = "HBLFS8 tab_last, drawn-only"
+value = 36.937002
+status = "measured"
+source = ["S3"]
+page = "2019 US p.2777: vector side and isometric drawings"
+note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+
+[[dimension]]
+id = 32
+item = "HBLFS8 curve_mid, drawn-only"
+value = 22.04
+status = "measured"
+source = ["S3"]
+page = "2019 US p.2777: vector side and isometric drawings"
+note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+
+[[dimension]]
+id = 33
+item = "HBLFS8 outer_round, drawn-only"
+value = 1
+status = "measured"
+source = ["S3"]
+page = "2019 US p.2777: vector side and isometric drawings"
+note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
+
+[[dimension]]
+id = 34
+item = "HBLFS8 heel_round, drawn-only"
+value = 3
+status = "measured"
+source = ["S3"]
+page = "2019 US p.2777: vector side and isometric drawings"
+note = "Drawn-only; half-stroke uncertainty 0.351109 mm. Side scales 0.807488 and 0.807442 pt/mm from independent printed leg labels. Rib reading uses isometric parallel edges and requires review. No back-solving; heel round implemented but not validated."
