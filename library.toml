@@ -7,7 +7,7 @@ manifest_version = 1
 publisher = "tangency-labs"
 library = "part-generators"                 # id = "<publisher>.<library>"; never changes once listed
 repo = "tangency-labs/solidcraft-part-generators"
-version = "0.4.2"                           # release tag "v<version>", asset "<library>-<version>.zip"
+version = "0.4.3"                           # release tag "v<version>", asset "<library>-<version>.zip"
 name = "Catalogue parts"
 folder = "Catalogue parts"                  # the one top-level folder in the zip, as the Parts Library panel shows it
 license = "Apache-2.0"
