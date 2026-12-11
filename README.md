@@ -61,6 +61,10 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 
 Each generator's `PROVENANCE.md` (generated, never hand-edited) states where its numbers come from and how they were checked.
 
+The draft [MISUMI HNTT6/HNTT8 insertion nut generator](vendors/misumi/hnt/nut/)
+is registered for catalogue-code discovery. Its geometry and public proofs await
+CI; publication in the generated index and parts library requires Checked results.
+
 ## Use
 
 ```

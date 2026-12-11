@@ -40,6 +40,29 @@ class ProofPage(unittest.TestCase):
                     text = page.write(out, b, props, None, cmpd, [], [], [], meta, None, []).read_text()
                     self.assertIn(word, text)
 
+    def test_a_swapped_axis_raster_is_placed_in_its_own_frame_and_mapped(self):
+        render, sec = page.render, page.sec   # the modules page itself holds
+        sq = [(0, 0), (2, 0), (2, 1), (0, 1)]
+        loop = [sec.Edge(sq[i], sq[(i + 1) % 4]) for i in range(4)]
+        props = dict(area=2, Iu=3, Iv=4, Zu=5, Zv=6, lines=4, arcs=0, centroid=(1, .5), loops=[loop])
+        b = dict(code="A", generator="example", generator_version="1", solidcraft="v1", inserted_by="reader", spec_rows=[])
+        cmpd = dict(samples=10, max=0.01, max_kept=0.01, p95_kept=0.01, mean_kept=0.01, excluded=[], reverse_max=0.01, worst=[], stroke_mm=0.3)
+        base = dict(stroke_mm=0.3, pt_per_mm=1.0, scale_x_vs_y=1.0, segments=[], all_paths_mm=[], clip_mm=[(-1, -1), (3, 2)])
+        swapped = dict(base, raster_clip_mm=[(-1, -1), (2, 3)], raster_transform=[0, -1, -1, 0, 0, 0])
+        def no_browser(*a, **k): raise RuntimeError("no browser")
+        with tempfile.TemporaryDirectory() as folder, patch.object(render, "svg_png", no_browser):
+            png = Path(folder) / "source.png"; png.write_bytes(b"png")
+            for name, drw in (("plain", base), ("swapped", swapped)):
+                with self.subTest(drw=name):
+                    out = Path(folder) / name; out.mkdir()
+                    text = page.write(out, b, props, drw, cmpd, [], [], [], {}, png, []).read_text()
+                    if name == "plain":
+                        self.assertNotIn("matrix(", text)
+                        self.assertIn('x="-1.0000" y="-2.0000" width="4.0000" height="3.0000"', text)
+                    else:
+                        self.assertIn('x="-1.0000" y="-3.0000" width="3.0000" height="4.0000"', text)
+                        self.assertIn('transform="matrix(0.000000 -1.000000 -1.000000 0.000000 0.000000 0.000000)"', text)
+
     def test_evaluate_reference_precedence_and_missing_values(self):
         cases = [({"printed": 10, "drawing": 99, "ours": 10.005}, True),
                  ({"printed": "approx", "drawing": 3, "ours": 2.9, "tol": .1}, True),
