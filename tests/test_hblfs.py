@@ -1,6 +1,13 @@
 """Catalogue selections, source coverage and shared extrusion geometry."""
 import importlib
+import sys
+import types
 import unittest
+from unittest.mock import patch
+
+# src.proof reads the catalogue drawing through runtime.proof.pdfvec, which imports pypdf; these tests never open a PDF, so it is
+# stubbed (as in test_hfs_6series) and the quick CI job needs no PDF library.
+PDF_STUB = {"pypdf": types.SimpleNamespace(PdfReader=None), "pypdf.generic": types.SimpleNamespace(ContentStream=None)}
 
 b = importlib.import_module("vendors.misumi.hblfs.bracket.src.bracket")
 t = importlib.import_module("vendors.misumi.hblfs.bracket.src.tables")
@@ -85,7 +92,8 @@ class HBLFSOutline(unittest.TestCase):
         from pathlib import Path
         from unittest.mock import patch
         from runtime.proof import drawing
-        proof = importlib.import_module('vendors.misumi.hblfs.bracket.src.proof')
+        with patch.dict(sys.modules, PDF_STUB):
+            proof = importlib.import_module('vendors.misumi.hblfs.bracket.src.proof')
         perimeter = dict(op='stroke', width=.491, items=[
             ('l', (1028.6412, 140.3456), (1053.7062, 140.3456)),
             ('l', (1053.7062, 140.3456), (1053.7062, 115.2796)),
