@@ -1,0 +1,91 @@
+"""Offline preservation checks, with no PDF dependency."""
+import importlib.util
+import pathlib
+import sys
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
+DIRECTORY = ROOT/'vendors/hiwin/rg/guideway'
+spec = importlib.util.spec_from_file_location('rg_catalogue_test', DIRECTORY/'src/catalogue.py')
+rg = importlib.util.module_from_spec(spec)
+sys.modules[spec.name] = rg
+spec.loader.exec_module(rg)
+
+
+class RGPort(unittest.TestCase):
+    def test_registered_examples_and_refusals(self):
+        for line in (DIRECTORY/'codes.txt').read_text().splitlines():
+            if not line or line.startswith('#'): continue
+            code = line.split()[0]
+            with self.subTest(code=code):
+                if code.startswith('!'):
+                    with self.assertRaises(ValueError): rg.parse(code[1:])
+                else: self.assertEqual(rg.parse(code).code, code)
+
+    def test_workbench_tables_and_codes_preserved(self):
+        reference = ROOT/'.codex-ref/workbench/vendors/hiwin/rg/guideway'
+        if not reference.exists(): self.skipTest('local reference unavailable')
+        for path in [*reference.glob('data/*.csv'), reference/'codes.txt']:
+            self.assertEqual(path.read_bytes(), (DIRECTORY/path.relative_to(reference)).read_bytes())
+
+    def test_no_rounds_need_tangent_clearance(self):
+        import json
+        for path in DIRECTORY.glob('parametric/*/*.recipe.json'):
+            commands = json.loads(path.read_text())['commands']
+            self.assertFalse(any(c['command'] in ('sketch.fillet', 'solid.fillet') for c in commands))
+
+
+class RGIndependentRows(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        from types import ModuleType
+        package = ModuleType('rg_check_test')
+        package.__path__ = [str(DIRECTORY/'src')]
+        sys.modules[package.__name__] = package
+        import importlib
+        cls.check = importlib.import_module('rg_check_test.check')
+        cls.proof = importlib.import_module('rg_check_test.proof')
+
+    def test_rail_cylinders_are_measured(self):
+        p = rg.parse('RGR15R160')
+        faces = [{'cylinder': dict(origin=[p.end_distance+i*p.rail['P'], 0, 10],
+                    axis=[0, 0, 1], radius=d/2)}
+                 for i in range(p.holes) for d in (p.rail['d'], p.rail['D'])]
+        measurement = {'bodies': [{'name': 'Rail', 'bbox': {'min': [0, -7.5, 0], 'max': [160, 7.5, 16.5]}}]}
+        def rows(fs):
+            return self.check.evaluate(p, measurement, {'Rail': fs}, p.rail['h']).rows
+        self.assertTrue(all(r[0] is True for r in rows(faces) if r[1].startswith('rail ')))
+        faces[0]['cylinder']['radius'] += .5
+        self.assertTrue(any(r[0] is False for r in rows(faces) if r[1].startswith('rail d')))
+
+    def test_missing_geometry_never_passes(self):
+        p = rg.parse('RGW45CC')
+        rows = self.check.evaluate(p, {'bodies': []}, {}).rows
+        self.assertTrue(any(r[0] is False and 'nominal diameter' in r[1] for r in rows))
+        self.assertTrue(any('block_kg' in r[1] and r[0] is not True for r in rows))
+        self.assertTrue(any('H3' in r[1] and r[0] is not True for r in rows))
+
+    def test_proof_registration_covers_both_series_all_sizes(self):
+        self.assertEqual(len(self.proof.DRAWINGS), 16)
+        self.assertEqual(self.proof.drawing('RGW45CC')['plane'], 'x')
+        self.assertEqual(self.proof.drawing('RGW45CC')['at'], 0)
+        with self.assertRaisesRegex(ValueError, 'GAP'):
+            self.proof.drawing('RGR15R160')
+
+    def test_auxiliary_rows_and_masses_cover_all_printed_blocks(self):
+        from runtime.table import read_csv
+        rows = read_csv(DIRECTORY/'data/supplement.csv')
+        self.assertEqual(len(rows), 30)
+        for r in rows:
+            for key in ('K1', 'K2', 'G', 'T', 'H2', 'H3', 'block_kg', 'rail_kg_m'):
+                self.assertGreater(float(r[key]), 0)
+            self.assertEqual(r['source'], 'S17')
+
+
+class RGGrammar(unittest.TestCase):
+    def test_catalogue_accessory_rules(self):
+        for code in ('RGW25CC+UNKNOWN', 'RGW25CC+ZZ/KK', 'RGW25CC+E2/E2', 'RGR25R640+ZZ', 'RGW25CC+RC'):
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'p.15[23]'):
+                rg.parse(code)
+        self.assertEqual(rg.parse('RGR25R640+RC').options, 'RC')
+        self.assertEqual(rg.parse('RGW25CC1R640+KK/E2+RC').dust, 'KK')

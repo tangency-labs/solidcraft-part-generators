@@ -1,0 +1,31 @@
+# HIWIN RG guideway (draft)
+
+Version 0.1.0 ports the registered workbench examples to SolidCraft recipes.
+The independent Python catalogue reader retains all source tables and refusals.
+No Python geometry builder, manufacturer image, CAD or review verdict is carried over.
+
+Rail, block and one- or two-block assemblies have separate recipe topologies.
+Only codes listed in codes.txt currently resolve in the Rhai readers. The Python
+reader recognises the wider grammar; this discrepancy must be resolved before release.
+
+Printed dimensions come from form G99TE24-2410, chapter 2-9: model numbers
+pp.152-153, length rules p.165, RGH p.166, RGW p.168, dust lengths p.161.
+Design rows remain needs_review. These are envelope models, not Checked parts.
+
+GAPs: drawn-only profiles and flange outlines; auxiliary labelled dimensions;
+complete length L including end components; blind mounting depth measurements;
+block mass and rail mass per metre with an independently cited density (printed masses are now transcribed);
+like-for-like drawing overlays and public proofs. Diagnostic end-view hooks cover both series and all sizes, with explicit limitations. Seals, caps, nipples, tracks and
+chamfers are not modelled. Threads are nominal cylindrical bores. RGW depth T
+is an interpretation, not a proved tapped depth. Block spacing is an approximate
+10 mm illustration choice. E, E2 and RC details are not modelled. Bottom-mounted
+rails, RGL, RGS and RGF remain explicitly outside the modelled scope.
+
+CI must build the recipes before any geometry claim is made. No inherited
+workbench check results or preview are presented as validation of these designs.
+
+The checker now measures rail bore and counterbore diameters, hole centres,
+counts, counterbore depth and all six nominal block mounting holes from faces.
+These measurements still require execution against built models in CI.
+Unknown accessories, repeated accessories and incompatible dust codes are refused
+by the independent catalogue reader using pp.152-153.

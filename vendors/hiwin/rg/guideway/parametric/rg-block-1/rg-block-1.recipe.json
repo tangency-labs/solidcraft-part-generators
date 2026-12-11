@@ -1,0 +1,443 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_length",
+        "expression": "1",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_width",
+        "expression": "45",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_height",
+        "expression": "38",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_pitch",
+        "expression": "52.5",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_end",
+        "expression": "0.0",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_holes",
+        "expression": "2",
+        "unit": "",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_d",
+        "expression": "14",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_cb",
+        "expression": "20",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_cb_depth",
+        "expression": "17",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_width",
+        "expression": "120",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_height",
+        "expression": "60",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_bottom",
+        "expression": "8",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_length",
+        "expression": "153.2",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "body_length",
+        "expression": "106",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_b",
+        "expression": "100",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_c",
+        "expression": "80",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_axis",
+        "expression": "60",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thread_d",
+        "expression": "12.0",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thread_depth",
+        "expression": "14",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Guideway"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length",
+        "width": "block_width",
+        "height": "block_height-block_bottom",
+        "corner": [
+          "(0)-body_length/2",
+          "-block_width/2",
+          "block_bottom"
+        ],
+        "operation": "new",
+        "body_name": "Block 1",
+        "name": "Block 1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "body_length+2",
+        "width": "rail_width",
+        "height": "rail_height-block_bottom",
+        "corner": [
+          "(0)-body_length/2-1",
+          "-rail_width/2",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "Block 1 rail channel"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": {
+          "origin": [
+            0,
+            0,
+            "block_height"
+          ],
+          "x_dir": [
+            1,
+            0,
+            0
+          ],
+          "y_dir": [
+            0,
+            1,
+            0
+          ]
+        },
+        "name": "Mount0"
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "(0)+-1*hole_c/2",
+          "-1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "(0)+-1*hole_c/2",
+          "1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "(0)+1*hole_c/2",
+          "-1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "(0)+1*hole_c/2",
+          "1*hole_b/2"
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "(0)+-1*hole_axis/2",
+          0
+        ]
+      }
+    },
+    {
+      "command": "sketch.point",
+      "params": {
+        "point": [
+          "(0)+1*hole_axis/2",
+          0
+        ]
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.hole",
+      "params": {
+        "sketch": "Mount0",
+        "diameter": "thread_d",
+        "depth": "thread_depth",
+        "targets": [
+          "Block 1"
+        ],
+        "name": "Block 1 nominal mounting bores"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "rail_length",
+          "rail_width",
+          "rail_height",
+          "rail_pitch",
+          "rail_end",
+          "rail_holes",
+          "rail_d",
+          "rail_cb",
+          "rail_cb_depth",
+          "block_width",
+          "block_height",
+          "block_bottom",
+          "block_length",
+          "body_length",
+          "hole_b",
+          "hole_c",
+          "hole_axis",
+          "thread_d",
+          "thread_depth"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW45CC",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0.0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "120",
+          "param:block_height": "60",
+          "param:block_bottom": "8",
+          "param:block_length": "153.2",
+          "param:body_length": "106",
+          "param:hole_b": "100",
+          "param:hole_c": "80",
+          "param:hole_axis": "60",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "14"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH20CA",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0.0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "44",
+          "param:block_height": "34",
+          "param:block_bottom": "5",
+          "param:block_length": "86",
+          "param:body_length": "57.5",
+          "param:hole_b": "32",
+          "param:hole_c": "36",
+          "param:hole_axis": "36",
+          "param:thread_d": "5.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW65HC",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0.0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "170",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "295",
+          "param:body_length": "223",
+          "param:hole_b": "142",
+          "param:hole_c": "110",
+          "param:hole_axis": "82",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "22"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW25CCEZAP+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0.0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "70",
+          "param:block_height": "36",
+          "param:block_bottom": "5.5",
+          "param:block_length": "99.9",
+          "param:body_length": "64.5",
+          "param:hole_b": "57",
+          "param:hole_c": "45",
+          "param:hole_axis": "40",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    }
+  ]
+}

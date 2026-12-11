@@ -1,0 +1,35 @@
+format = "solidcraft-generator/2"
+id = "rg-block-1"
+name = "HIWIN RG block"
+license = "CC0-1.0"
+model = "rg-block-1.sc"
+
+[parameters]
+code = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9+/]" }
+
+[[template]]
+pattern = "{code}"
+
+[rows."RGW45CC"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGH20CA"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGW65HC"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGW25CCEZAP+ZZ"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"

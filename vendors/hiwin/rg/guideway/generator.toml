@@ -1,0 +1,56 @@
+id = "hiwin.rg.guideway"
+name = "HIWIN RG high-rigidity roller type linear guideway: rail, block or rail with blocks"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "RGW25CC2R640ZAP"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Linear guideway", "Linear rail", "RG rail", "RG block", "RGH", "RGW", "RGR", "Roller type guideway"]
+keywords = ["roller type linear guide", "high rigidity guideway", "flange block", "carriage"]
+vendor   = "HIWIN"
+
+[[declares.matches]]
+id         = "rg-set"
+generator  = "guideway"
+pattern    = '^RG(?P<kind>[HW])\s*(?P<size>15|20|25|30|35|45|55|65)\s*(?P<load>[CH])\s*(?P<mount>[AC])\s*E?\s*(?P<blocks>\d+)\s*(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)'
+flags      = "i"
+confidence = "exact"
+params     = { series = "RG{kind}", size = "{size}", load = "{load}", mount = "{mount}", blocks = "{blocks}", length_mm = "{length}" }
+examples          = ["RGH20CA2R1000ZAH", "RGW25CC1R640ZAP", "RGH65HA1R1270"]
+negative_examples = ["RGH20CA", "RGR15R160", "RGH20CA2", "RG20"]
+
+[[declares.matches]]
+id         = "rg-block"
+generator  = "guideway"
+pattern    = '^RG(?P<kind>[HW])\s*(?P<size>15|20|25|30|35|45|55|65)\s*(?P<load>[CH])\s*(?P<mount>[AC])\s*E?\s*(?:Z0|ZA)?\s*(?:[HP])?\s*(?:\+.*)?$'
+flags      = "i"
+confidence = "exact"
+params     = { series = "RG{kind}", size = "{size}", load = "{load}", mount = "{mount}" }
+examples          = ["RGW45CC", "RGH20CA", "RGW25CCZAP", "RGW25CCEZAP+ZZ"]
+negative_examples = ["RGH20CA2R1000ZAH", "RGR15R160", "RGH20", "RGW45"]
+
+[[declares.matches]]
+id         = "rg-rail"
+generator  = "guideway"
+pattern    = '^RGR\s*(?P<size>15|20|25|30|35|45|55|65)\s*(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)'
+flags      = "i"
+confidence = "exact"
+params     = { size = "{size}", length_mm = "{length}" }
+examples          = ["RGR15R160", "RGR25R640", "RGR65R1270"]
+negative_examples = ["RGR15", "RGH20CA", "RGR99R100"]
+
+[inputs]
+series = { choices = ["RGH", "RGW", "RGR"] }
+size = { choices = ["15", "20", "25", "30", "35", "45", "55", "65"] }
+load = { choices = ["C", "H"] }
+mount = { choices = ["A", "C"] }
+length_mm = { min = 100, max = 4000 }
+
+[guarantee]
+not_guaranteed = ["Draft: only registered sample configurations are accepted by the design readers", "GAP: drawn-only outlines and flange geometry have not been measured", "End caps, seals, nipples, roller tracks and chamfers are not modelled", "GAP: overall block length L and auxiliary labelled dimensions are not represented by the steel envelope", "Mounting bores are nominal cylinders; thread helices are not modelled; RGW depth T is an interpretation", "GAP: mass, density and drawing overlays await independent proof", "Block spacing of 10 mm is appearance, approximate", "Special E variants, E2 and RC options are recorded only"]

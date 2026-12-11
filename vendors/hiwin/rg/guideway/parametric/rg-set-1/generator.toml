@@ -1,0 +1,101 @@
+format = "solidcraft-generator/2"
+id = "rg-set-1"
+name = "HIWIN RG set"
+license = "CC0-1.0"
+model = "rg-set-1.sc"
+
+[parameters]
+code = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9+/]" }
+
+[[template]]
+pattern = "{code}"
+
+[rows."RGH15CA1R340ZAP"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGH25CA1R640Z0H"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGH30HA1R1000ZBP"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGH45HA1R885ZBSP"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGH55CA1R780ZAP"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGH65HA1R1270ZAP"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGH20CA1R340ZAP+ZZ"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGH45CA1R570ZAP+KK/E2+RC"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGW15CC1R160ZAP"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGW30HC1R760ZAP"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGW35CC1R840ZAP"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGW45HC1R1200ZAP"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGW55CC1R780ZAP"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGW65HC1R1270ZAP"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"
+
+[rows."RGW25CC1R640ZAP+DD"]
+source = "S17"
+page = "152-168"
+status = "needs_review"
+note = "Envelope design; declared geometry and proof gaps; CI pending"

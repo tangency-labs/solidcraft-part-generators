@@ -1,0 +1,90 @@
+"""Independent catalogue checks; unresolved requirements remain explicit GAPs."""
+from runtime.check import Rows, run_measure, hole_cylinders
+from runtime.table import read_csv, num
+from .catalogue import DATA
+
+
+def evaluate(part, measurement, faces, counterbore_depth=None):
+    """Only body bounds and measured cylinder axes supply actual dimensions."""
+    bodies = {b['name']: b for b in measurement['bodies']}
+    rows = Rows()
+    if part.kind != 'block':
+        box = bodies.get('Rail', {}).get('bbox', {})
+        for axis, label, expected in [(0, 'rail length', part.rail_length), (1, 'WR', part.rail['WR']), (2, 'HR', part.rail['HR'])]:
+            actual = box['max'][axis]-box['min'][axis] if box else None
+            rows.num(label, expected, actual, .005, 'S17 p.165-168')
+    for i in range(part.n_blocks):
+        box = bodies.get(f'Block {i+1}', {}).get('bbox', {})
+        for axis, label in [(0, 'L1'), (1, 'W')]:
+            rows.num(f'Block {i+1} {label}', part.block[label], box['max'][axis]-box['min'][axis] if box else None, .005, 'S17 p.166/168')
+        for label, bound in [('H', 'max'), ('H1', 'min')]:
+            rows.num(f'Block {i+1} {label}', part.block[label], box[bound][2] if box else None, .005, 'S17 p.166/168')
+    # No catalogue field silently disappears from the proof requirements.
+    names = ['rails'] + ([part.series.lower()] if part.block else [])
+    for name in names:
+        for row in read_csv(DATA/(name+'.csv')):
+            if row['size'] != part.size: continue
+            for key, value in row.items():
+                if key in ('size', 'source', 'page', 'status'): continue
+                try: expected = float(value)
+                except (ValueError, TypeError): continue
+                if name == 'rails' and key in ('WR', 'HR', 'D', 'd', 'h', 'P', 'Es') and part.kind != 'block': continue
+                if name != 'rails' and key in ('W', 'H', 'H1'): continue
+                if expected is not None:
+                    rows.gap(name+' '+key, expected, None, row['source']+' '+row['page'], 'Independent feature measurement not implemented; envelope checks above do not prove this field.')
+    source = 'S17 p.165-168'
+    if part.kind != 'block':
+        holes = [h for h in hole_cylinders(faces.get('Rail', [])) if abs(h['axis'][2]) > .999]
+        rows.eq('rail cylindrical walls', 2*part.holes, len(holes), source)
+        for key, diameter in [('d', part.rail['d']), ('D', part.rail['D'])]:
+            candidates = sorted([h for h in holes if abs(2*h['radius']-diameter) < .005], key=lambda h: h['origin'][0])
+            rows.eq('rail '+key+' count', part.holes, len(candidates), source)
+            for i in range(part.holes):
+                hole = candidates[i] if i < len(candidates) else None
+                rows.num(f'rail {key} {i+1} diameter', diameter, 2*hole['radius'] if hole else None, .005, source)
+                rows.num(f'rail {key} {i+1} centre X', part.end_distance+i*part.rail['P'], hole['origin'][0] if hole else None, .005, source)
+                rows.num(f'rail {key} {i+1} centre Y', 0, hole['origin'][1] if hole else None, .005, source)
+        rows.num('rail h counterbore depth', part.rail['h'], counterbore_depth, .005, source)
+    for i in range(part.n_blocks):
+        name = f'Block {i+1}'
+        holes = [h for h in hole_cylinders(faces.get(name, [])) if abs(h['axis'][2]) > .999]
+        rows.eq(name+' mounting hole count', 6, len(holes), source)
+        box = bodies.get(name, {}).get('bbox', {})
+        centre = (box['min'][0]+box['max'][0])/2 if box else 0
+        b = part.block
+        expected = [(centre+sign*b['C']/2, y*b['B']/2) for sign in (-1, 1) for y in (-1, 1)]
+        expected += [(centre+sign*(b['C1'] or b['C'])/2, 0) for sign in (-1, 1)]
+        remaining = list(holes)
+        for j, (x, y) in enumerate(expected):
+            hole = min(remaining, key=lambda h: (h['origin'][0]-x)**2+(h['origin'][1]-y)**2) if remaining else None
+            if hole: remaining.remove(hole)
+            for label, value, actual in [('M nominal diameter', float(b['M'][1:]), 2*hole['radius'] if hole else None), ('centre X', x, hole['origin'][0] if hole else None), ('centre Y', y, hole['origin'][1] if hole else None)]:
+                rows.num(f'{name} hole {j+1} {label}', value, actual, .005, source)
+    mass_seen = False
+    for r in read_csv(DATA/'supplement.csv'):
+        if r['size'] != part.size or (part.block and (r['series'] != part.series or r['load'] != part.load)): continue
+        for key in ('K1', 'K2', 'G', 'T', 'H2', 'H3', 'block_kg', 'rail_kg_m'):
+            if part.kind == 'rail' and key != 'rail_kg_m': continue
+            if key == 'rail_kg_m':
+                if part.kind == 'block' or mass_seen: continue
+                mass_seen = True
+            rows.gap(r['series']+' '+key, num(r[key]), None, r['source']+' '+r['page'],
+                     'No independent density source in the supplied catalogue; no mass claim.' if key.endswith(('kg', 'kg_m')) else 'Auxiliary feature measurement not implemented.')
+    return rows
+
+
+def check(part, design, out):
+    names = (['Rail'] if part.kind != 'block' else []) + [f'Block {i+1}' for i in range(part.n_blocks)]
+    commands = [{'command': 'inspect.measure', 'params': {}}]
+    commands += [{'command': 'model.faces', 'params': {'body': name}} for name in names]
+    if part.kind != 'block':
+        r = part.rail
+        floor = [part.end_distance+(r['d']+r['D'])/4, 0, r['HR']-r['h']]
+        top = [part.end_distance+r['D']/2+1, 0, r['HR']]
+        commands.append({'command': 'inspect.measure', 'params': {'items': [
+            {'type': 'face', 'body': 'Rail', 'point': q} for q in (floor, top)]}})
+    result = run_measure(design, commands, out, 'rg')
+    faces = {}
+    for name, reply in zip(names, result[1:]):
+        faces[name] = reply['faces'] if isinstance(reply, dict) else reply[0]['faces']
+    return evaluate(part, result[0], faces, result[-1].get('distance_mm') if part.kind != 'block' else None)
