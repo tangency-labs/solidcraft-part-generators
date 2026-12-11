@@ -58,5 +58,7 @@ def independent(code, props, build):
 def notes(code, props, drw):
     return ['No independent mass or density is printed.',
             'Printed shoulder and neck dimensions win over reused schematic artwork. Side outline comparison is diagnostic, not a match claim.',
+            f"The side artwork is not drawn to one scale: scaled to the printed width, its x/y scale ratio is {drw.get('scale_x_vs_y', 1.0):.2f} "
+            '(1.00 would be true to scale). That ratio, not the model, is what moves the outline distance; the outline row is a declared diagnostic gap.',
             'Flanks and rounds are drawn-only. Two independent printed scales per side view; uncertainty and source in data/outline.csv. One back-solve: the HNTT6 tip round is 0.25 (measured 0.30 +- 0.10) so it fits beside the crest round on the bevel edge.',
             'Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modelled. Both rows need review.']

@@ -10,7 +10,7 @@ This file is the proof without the vendor's drawing. The full page, with the dra
 SC_CLI=<solidcraft-cli> tools/proof HNTT6-6    # writes .proof/HNTT6-6/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
 ```
 
-**Verdict.** NOT all matching: outline distance. Declared gaps (shown, not counted as matching): side outline (volume shown, not an outline measurement). Listed differences and gaps: 4.
+**Verdict.** NOT all matching: outline distance. Declared gaps (shown, not counted as matching): side outline (volume shown, not an outline measurement). Listed differences and gaps: 5.
 
 ## Outline against the drawing
 
@@ -36,8 +36,9 @@ Section of the inserted part: area 73.613 mm², Iu 211.7 mm⁴, Iv 941.1 mm⁴ (
 
 1. No independent mass or density is printed.
 2. Printed shoulder and neck dimensions win over reused schematic artwork. Side outline comparison is diagnostic, not a match claim.
-3. Flanks and rounds are drawn-only. Two independent printed scales per side view; uncertainty and source in data/outline.csv. One back-solve: the HNTT6 tip round is 0.25 (measured 0.30 +- 0.10) so it fits beside the crest round on the bevel edge.
-4. Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modelled. Both rows need review.
+3. The side artwork is not drawn to one scale: scaled to the printed width, its x/y scale ratio is 1.02 (1.00 would be true to scale). That ratio, not the model, is what moves the outline distance; the outline row is a declared diagnostic gap.
+4. Flanks and rounds are drawn-only. Two independent printed scales per side view; uncertainty and source in data/outline.csv. One back-solve: the HNTT6 tip round is 0.25 (measured 0.30 +- 0.10) so it fits beside the crest round on the bevel edge.
+5. Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modelled. Both rows need review.
 
 ## The generator's spec check on the inserted part (9 of 9 pass, 1 declared gaps)
 
