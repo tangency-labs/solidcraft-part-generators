@@ -1,39 +1,39 @@
 [meta]
-clean_room = "Supplied public 2019 US catalogue pages only; no CAD or other-region dimensions used."
+clean_room = "Supplied public 2019 US catalog pages only; no CAD or other-region dimensions used."
 
 [[source]]
 id = "US332"
-catalogue = "MISUMI FA catalogue 2019 US: Slit standard"
+catalogue = "MISUMI FA catalog 2019 US: Slit standard"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0332.pdf"
 pages = "332; PDF page index 0"
 
 [[source]]
 id = "US334"
-catalogue = "MISUMI FA catalogue 2019 US: Split standard"
+catalogue = "MISUMI FA catalog 2019 US: Split standard"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0334.pdf"
 pages = "334; PDF page index 0"
 
 [[source]]
 id = "US337"
-catalogue = "MISUMI FA catalogue 2019 US: Counterbored mounting holes"
+catalogue = "MISUMI FA catalog 2019 US: Counterbored mounting holes"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0336.pdf"
 pages = "337; PDF page index 0"
 
 [[source]]
 id = "US338"
-catalogue = "MISUMI FA catalogue 2019 US: Through mounting holes"
+catalogue = "MISUMI FA catalog 2019 US: Through mounting holes"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0338.pdf"
 pages = "338; PDF page index 0"
 
 [[source]]
 id = "US343"
-catalogue = "MISUMI FA catalogue 2019 US: Urethane slit and split"
+catalogue = "MISUMI FA catalog 2019 US: Urethane slit and split"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0342.pdf"
 pages = "343; PDF page index 0"
 
 [[source]]
 id = "US347"
-catalogue = "MISUMI FA catalogue 2019 US: Bearing fixing slit"
+catalogue = "MISUMI FA catalog 2019 US: Bearing fixing slit"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0346.pdf"
 pages = "347; PDF page index 0"
 
@@ -45,3 +45,4 @@ pages = "Not a dimensional source; exact-code lookup only"
 
 [transcription]
 slit_standard = "US332, printed page 332: lower dimensional and availability table; upper drawing for common dimensions. Slash retains parenthesised alternative, colon retains interval, NONE retains dash. No material assignment inferred for alternatives."
+split_standard = "US334, printed page 334: dimensional table and five availability columns; upper drawing for common dimensions and upper type table for materials, finishes and included screws. Merged cells expanded per row; NONE means a printed dash."

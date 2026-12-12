@@ -9,7 +9,7 @@ establish that an Economy Series part and a US standard part are interchangeable
 `src/migration.py` preserves the mandatory Economy Series refusal and names the
 US standard code only when the lookup found one.
 
-The dimensional sources to use are the 2019 US catalogue pages in `sources.toml`.
+The dimensional sources to use are the 2019 US catalog pages in `sources.toml`.
 No Economy Series dimensions, builder, screenshots or check results were copied.
 See the root `LANE-NOTES.md` for the unresolved source conflict and remaining work.
 
@@ -22,3 +22,11 @@ of the parenthesised alternatives remains unresolved, so these are audit data,
 not model configurations. `slit-standard-common.csv` records the labelled
 geometric tolerances, chamfers and dimensional relationships. Surface roughness
 is a manufacturing requirement, not a geometric measurement.
+
+The page 334 audit records all 44 split-standard size/width rows in
+`data/split-standard.csv`. The common drawing labels and type/material table
+are recorded separately with the same source. `src/catalog.py` selects those
+printed rows and rejects unavailable combinations; it is an audit helper, not
+an insertable code reader. In particular, clear-anodized SCNPAW5-8 is unavailable
+even though uncoated SCNPA5-8 is listed. Every available combination can be
+enumerated with `split_samples()` for eventual reader parity tests.

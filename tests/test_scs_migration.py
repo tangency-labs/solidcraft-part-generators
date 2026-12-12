@@ -51,3 +51,48 @@ class SlitStandardTranscription(unittest.TestCase):
                     self.assertNotIn('SCSAB', types)
                 if (r['D'], r['B']) == ('20', '20'):
                     self.assertEqual(types, ['SCS'])
+
+
+class SplitStandardCatalog(unittest.TestCase):
+    def test_size_and_availability_matrix(self):
+        from vendors.misumi.scs.collar.src.catalog import _rows, split_samples, split_selection
+        rows = _rows('split-standard')
+        self.assertEqual(len(rows), 44)
+        self.assertEqual(len({(r['D'], r['B']) for r in rows}), 44)
+        codes = split_samples()
+        self.assertEqual(len(codes), len(set(codes)))
+        for code in codes:
+            selected = split_selection(code)
+            self.assertEqual(selected['source'], 'US334')
+            self.assertEqual(selected['page'], '2019 US p.334')
+        for row in rows:
+            for part_type in ('SCSP', 'PSCSP', 'SSCSP', 'SCNPA', 'SCNPAW'):
+                if part_type not in row['types'].split('|'):
+                    with self.subTest(part_type=part_type, bore=row['D'], width=row['B']):
+                        with self.assertRaisesRegex(ValueError, 'availability columns'):
+                            split_selection(part_type + row['D'] + '-' + row['B'])
+
+    def test_printed_exceptions(self):
+        from vendors.misumi.scs.collar.src.catalog import split_selection
+        self.assertEqual(split_selection('SCNPA5-8')['finish'], 'NONE')
+        with self.assertRaisesRegex(ValueError, 'unavailable'):
+            split_selection('SCNPAW5-8')
+        self.assertEqual(split_selection('SCSP100-36')['M'], 'M16')
+        with self.assertRaisesRegex(ValueError, 'unavailable'):
+            split_selection('SSCSP100-36')
+        self.assertEqual(split_selection('scnpaw20-10')['material'], '2000 series aluminum alloy')
+
+    def test_ordering_rules_and_economy_refusals(self):
+        from vendors.misumi.scs.collar.src.catalog import split_selection
+        for code, rule in [('SCSP7-8', 'D must'), ('SCSP10-9', 'B must'),
+                           ('SCSP10-10-N', 'no added options'), ('SCSP010-10', 'integer'),
+                           ('SCSP10-10.0', 'integer'), ('C-SCNPAW6-8', 'not sold on MISUMI US')]:
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, rule):
+                split_selection(code)
+
+    def test_counterbores_fit_printed_widths(self):
+        from vendors.misumi.scs.collar.src.catalog import _rows
+        for row in _rows('split-standard'):
+            with self.subTest(bore=row['D'], width=row['B']):
+                self.assertLess(2 * float(row['R']), float(row['B']))
+                self.assertGreater(float(row['D1']), float(row['D']))
