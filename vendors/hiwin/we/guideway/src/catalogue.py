@@ -15,6 +15,7 @@ def read(name):
 BLOCKS = {r['model']: r for name in ('square', 'flange') for r in read(name)}
 BOTTOM = {int(re.search(r'\d+', r['model'])[0]): r for r in read('bottom')}
 LENGTHS = {int(r['size']): r for r in read('lengths')}
+PROTECTION = {int(r['size']): r for r in read('protection')}
 SIZE = r'(?P<size>17|21|27|35|50)'
 PRECISION = r'(?P<accuracy>SP|UP|C|H|P)'
 PRELOAD = r'(?P<preload>Z0|ZA|ZB)'
@@ -89,4 +90,13 @@ def parse(code, **opts):
     stations, end = rail_layout(size, length) if length else (0, 0)
     if kind == 'assembly' and int(fields['count']) * float(spec['L']) > length:
         raise ValueError('p.73/74: block envelopes cannot fit on this rail length')
+    if kind != 'rail':
+        spec = dict(spec)
+        protection = next((o for o in options if o in ('ZZ', 'KK', 'DD')), 'SS')
+        spec['L'] = PROTECTION[size][protection]
+        spec['L_max'] = PROTECTION[size][protection + '_max']
+        spec['length_source'] = 'S1'
+        spec['length_page'] = '69'
+    if kind == 'assembly' and int(fields['count']) * float(spec['L_max']) > length:
+        raise ValueError('p.69: maximum protected block envelopes cannot fit on this rail length')
     return Part(code, kind, size, spec, fields, options, length, stations, end)

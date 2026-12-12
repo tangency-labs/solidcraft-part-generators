@@ -6,9 +6,10 @@ Checked. The intended generator id is `hiwin.we.guideway`, version `0.1.0`.
 
 The independent Python reader covers blocks, rails and matched assemblies from
 G99TE24-2410 (2024), printed page 62. Data covers all five sizes in the tables on
-pages 73–75, with the equal-end rail length equation on page 72. Special E parts
-are refused because they require a customer drawing. Protection and reinforced
-cap options are metadata only. No dimensions are inferred from photographs.
+pages 73–75, protection dimensions on pages 68–69, with the equal-end rail length equation on page 72. Special E parts
+are refused because they require a customer drawing. Protection options select the printed overall block length and maximum
+envelope on p.69; reinforced cap geometry remains unmodelled. The reader
+checks assembly fit against the maximum envelope, including screws and lips. No dimensions are inferred from photographs.
 
 `src/check.py` inventories printed dimensional cells and published masses as
 GAPs. It does not measure a model. No material density has been assumed or fitted.

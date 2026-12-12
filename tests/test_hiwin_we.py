@@ -55,7 +55,7 @@ class Catalogue(unittest.TestCase):
             columns = rows[0]
             for row in rows[1:]:
                 self.assertEqual(row[columns.index('source')], 'S1')
-                self.assertIn(row[columns.index('page')], ('72', '73', '74', '75'))
+                self.assertIn(row[columns.index('page')], ('68', '69', '72', '73', '74', '75'))
                 self.assertTrue(all(len(str(value)) <= 512 for value in row))
 
     def test_every_dimension_is_in_inventory_and_no_gap_passes(self):
@@ -65,6 +65,25 @@ class Catalogue(unittest.TestCase):
         self.assertEqual(sum(row['label'] == 'rail_kg_m' for row in rows), 15)
         self.assertEqual(sum(row['label'] == 'block_kg' for row in rows), 10)
         self.assertFalse(any(row['label'] == 'K1' and row['model'].startswith(('WEH17', 'WEW17')) for row in rows))
+
+    def test_protection_lengths_and_citations(self):
+        for size in BOTTOM:
+            for shape, mount in [('H', 'A'), ('W', 'C')]:
+                base = f'WE{shape}{size}C{mount}ZAP'
+                standard = parse(base)
+                for option in ('ZZ', 'DD', 'KK'):
+                    part = parse(base + '+' + option)
+                    self.assertGreater(float(part.spec['L']), float(standard.spec['L']))
+                    self.assertGreater(float(part.spec['L_max']), float(part.spec['L']))
+                    self.assertEqual(part.spec['length_page'], '69')
+        with self.assertRaisesRegex(ValueError, 'maximum protected'):
+            parse('WEH17CA2R110ZAP+KK')
+
+    def test_maximum_standard_lengths(self):
+        for size, row in LENGTHS.items():
+            count, end = rail_layout(size, int(row['max_standard_length']))
+            self.assertEqual(end, float(row['E']))
+            self.assertGreater(count, 1)
 
     def test_optional_pdf_dependency_is_not_loaded(self):
         self.assertNotIn('pypdf', {name for name in sys.modules if name.startswith('hiwin_we_test.')})
