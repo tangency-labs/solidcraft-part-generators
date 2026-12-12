@@ -161,6 +161,42 @@ class IndependentCheckTests(unittest.TestCase):
         self.assertNotIn('d', self.check.rail_measurements(model, faces))
 
 
+    def test_depth_from_boundary_rings_not_axis_origins(self):
+        import copy
+        import math
+        model = {'bodies': [dict(closed=True, bbox=dict(
+            min=[10, -6.5, 7], max=[170, 16.5, 29]))]}
+        faces, edges = [], []
+        for x in (30, 90, 150):
+            for radius, levels in ((3.5, (7, 22.7)), (5.5, (22.7, 29))):
+                faces.append(dict(cylinder=dict(radius=radius,
+                    origin=[x, 5, -1234], axis=[0, 0, -1])))
+                for z in levels:
+                    edges.append(dict(start=[x+radius, 5, z],
+                        end=[x+radius, 5, z], mid=[x-radius, 5, z],
+                        length=2*math.pi*radius))
+        part = qh.catalogue('HGR25R160H')
+        measured = self.check.rail_measurements(model, faces, edges)
+        self.assertAlmostEqual(measured['h'], 6.3)
+        rows = {r[1]: r for r in self.check.evaluate(part, model, faces, edges).rows}
+        self.assertEqual(rows['rail h'][3], '6.3000')
+        self.assertIs(rows['rail h'][0], False)  # Printed 9, not synthetic 6.3.
+        for reason in ('missing rim', 'wrong shoulder', 'unequal depth', 'incomplete ring', 'extra rim'):
+            changed = copy.deepcopy(edges)
+            if reason == 'missing rim':
+                changed.pop()
+            elif reason == 'extra rim':
+                changed.append(copy.deepcopy(changed[-1]))
+            elif reason == 'incomplete ring':
+                changed[0]['length'] /= 2
+            else:
+                for i in ([1] if reason == 'wrong shoulder' else [1, 2]):
+                    for key in ('start', 'end', 'mid'):
+                        changed[i][key][2] -= 1
+            with self.subTest(reason=reason):
+                self.assertNotIn('h', self.check.rail_measurements(model, faces, changed))
+        self.assertNotIn('h', self.check.rail_measurements(model, faces))
+
     def test_invalid_counterbores_cannot_certify_diameters(self):
         model = {'bodies': [dict(closed=True, bbox=dict(
             min=[0, -11.5, 0], max=[160, 11.5, 22]))]}

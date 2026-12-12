@@ -40,7 +40,7 @@ def specifications(part):
     return result
 
 
-def rail_measurements(measurement, faces):
+def rail_measurements(measurement, faces, edges=()):
     """Measure rail envelope and hole pattern from bounds and cylinder faces.
 
     This accepts only a single closed rail body. Bounds cannot accidentally
@@ -85,9 +85,53 @@ def rail_measurements(measurement, faces):
     pitches = [b-a for a, b in zip(small, small[1:])]
     if pitches and max(pitches)-min(pitches) <= .005:
         result['P'] = sum(pitches)/len(pitches)
-    # Cylinder origins are arbitrary points on the axis, not depth datums.
-    # h needs face end bounds/probes; never infer it from the catalogue.
+    # Cylinder origins are arbitrary points on the axis. Closed circular
+    # boundary edges instead establish the actual counterbore shoulder.
+    depth = counterbore_depth(edges, small, diameters, lo[2], hi[2],
+                              (hi[1]+lo[1])/2)
+    if depth is not None:
+        result['h'] = depth
     return result
+
+
+def counterbore_depth(edges, stations, diameters, bottom, top, midline):
+    """Observe full circular bore rims, independently of the cylinder origins.
+
+    Require four rings per station: small at bottom and shoulder, large at
+    shoulder and top. Extra levels, incomplete rings, missing rims or unequal
+    shoulders leave depth unavailable. Split arcs are not certified here.
+    """
+    rings = []
+    for edge in edges:
+        a, b, m = (edge.get(key) for key in ('start', 'end', 'mid'))
+        if a is None or b is None or m is None:
+            continue
+        if math.dist(a, b) > 1e-7 or abs(a[2]-m[2]) > 1e-7:
+            continue
+        radius = math.dist(a, m)/2
+        if radius <= 0 or abs(edge.get('length', 0)-2*math.pi*radius) > 1e-6:
+            continue
+        center = [(a[i]+m[i])/2 for i in range(3)]
+        if abs(center[1]-midline) <= .005:
+            rings.append((center[0], center[2], 2*radius))
+    depths = []
+    for station in stations:
+        levels = []
+        for diameter in diameters:
+            zs = sorted(z for x, z, d in rings
+                        if abs(x-station) <= .005 and abs(d-diameter) <= .005)
+            if len(zs) != 2:
+                return None
+            levels.append(zs)
+        small, large = levels
+        if (abs(small[0]-bottom) > .005 or abs(large[1]-top) > .005 or
+                abs(small[1]-large[0]) > .005 or
+                not bottom < small[1] < top):
+            return None
+        depths.append(top-(small[1]+large[0])/2)
+    if not depths or max(depths)-min(depths) > .005:
+        return None
+    return sum(depths)/len(depths)
 
 
 def block_measurements(measurement, faces=()):
@@ -179,11 +223,11 @@ def assembly_measurements(measurement, count):
             [item[1] for item in observations])
 
 
-def evaluate(part, measurement, faces):
+def evaluate(part, measurement, faces, edges=()):
     rows = Rows()
     measured = {}
     if part.kind == 'rail':
-        measured = rail_measurements(measurement, faces)
+        measured = rail_measurements(measurement, faces, edges)
     elif part.kind == 'block':
         measured = block_measurements(measurement, faces)
     assembly = assembly_measurements(measurement, part.count) if part.kind == 'assembly' else None
@@ -218,7 +262,10 @@ def check(part, design, out):
     result = run_measure(design, [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},
+        {'command': 'model.edges', 'params': {'body': part.code}},
     ], out, 'qh-guideway')
     reply = result[1]
     faces = reply['faces'] if isinstance(reply, dict) else reply[0]['faces']
-    return evaluate(part, result[0], faces)
+    edge_reply = result[2]
+    edges = edge_reply['edges'] if isinstance(edge_reply, dict) else edge_reply[0]['edges']
+    return evaluate(part, result[0], faces, edges)

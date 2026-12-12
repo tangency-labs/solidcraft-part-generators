@@ -1,11 +1,11 @@
-# HIWIN QH catalogue evidence
+# HIWIN QH catalog evidence
 
 This directory is incomplete preparation for `hiwin.qh.guideway` version 0.1.0.
 It is not registered, insertable, Checked or ready for publication.
 
 The only source is HIWIN Linear Guideway G99TE24-2410 (2024), printed
 pages 94–95, 99–100, 102 and 103–106. Printed page numbers are used throughout; the full
-catalogue's one-based PDF page number is printed page + 3.
+catalog's one-based PDF page number is printed page + 3.
 
 `data/blocks.csv` expands the merged dimension-table cells for all 44 listed
 block variants. `data/rails.csv` records the six shared rail sections from
@@ -14,7 +14,7 @@ or the printed clearance diameter for B mounting; `thread_depth` is populated
 only where the table explicitly prints M×l. `NONE` means absent, not zero.
 Mass columns use kg and kg/m, respectively. Other dimension columns use mm.
 
-`src/catalogue.py` decodes ordering fields independently of future design
+`src/catalog.py` decodes ordering fields independently of future design
 tables. It retains special-part and accessory requests; it does not certify
 that a rail has a valid end-cut pattern or that requested geometry is supported.
 It checks the printed 100–4000 mm range (p.95 table 2-5-3).
@@ -44,12 +44,14 @@ RC is a separate option group, not a slash-separated block accessory.
 Pages 89–90 of the supplied reference set belong to MG; QH starts on p.91.
 
 `src/check.py` now supplies independent spec rows for every populated numeric
-cell of the block and rail tables. It reads only catalogue data. Rail width,
+cell of the block and rail tables. It reads only catalog data. Rail width,
 height, bore diameters, pitch, end distances and ordered length are measured
 from a single closed body's bounds and deduplicated cylindrical faces. The
 rail runs along X, width along Y and its mounting datum is Z=0. The checker
 requires coaxial bores/counterbores and rejects uneven pitches. Counterbore
-depth is not inferred from arbitrary cylinder origins. The 0.005 mm numerical
+depth is measured from full circular boundary rings at the bottom, shoulder
+and top of every station, never from arbitrary cylinder origins. Missing rims,
+unequal depths, extra levels and split arcs leave depth unavailable. The 0.005 mm numerical
 comparison allowance is a geometry residual, not a manufacturing tolerance.
 
 Detached single-body block length L and width W are measured from its
@@ -58,8 +60,10 @@ certify it. Block mounting pitches B/C, nominal hole diameter and transverse off
 are also measured from four vertical mounting axes forming a rectangle. Split
 walls are deduplicated; missing holes and malformed rectangles cannot certify
 the pattern. An asymmetric pattern cannot certify B1. Thread depth is not
-inferred from cylinder origins. Remaining block measurements, counterbore depth
-and assembly measurements remain unimplemented: their rows fail rather than borrowing expected dimensions.
+inferred from cylinder origins. Assembly bounds independently establish each block L/W/H/H1/N and rail
+WR/HR/length when the rail datum is unambiguous. Remaining block dimensions
+and assembly holes remain unimplemented: their rows fail rather than
+borrowing expected dimensions.
 Mass rows are explicit GAPs with no numeric observation: the supplied QH
 chapter states no density. This spec inventory does not make the generator
 insertable or Checked. Tests use synthetic measurement replies only; no
@@ -72,19 +76,19 @@ rail dimensional blank in every listed size. The blank includes the printed
 WR/HR envelope and nominal d/D/h bores at pitch P and symmetric end distance E.
 It has **no raceways** and is not a functional guideway. It is deliberately
 unregistered. `src/rail.py` supplies the independent, narrower acceptance
-boundary; `src/catalogue.py` remains the full catalogue grammar decoder.
+boundary; `src/catalog.py` remains the full catalog grammar decoder.
 
 Only standard HGR top-mounted rails, accuracy C/H/P metadata, and lengths
 L = 2E + nP within 100–4000 mm are supported by this staged reader. Other
 end-cut patterns are refused as unimplemented, not claimed to be unsold.
 The recipe reserves 67 bore/counterbore pairs and suppresses stations beyond
-the ordered rail. No fillets are modelled: installation radius limits in
+the ordered rail. No fillets are modeled: installation radius limits in
 p.102 constrain the mating surfaces. `src/tables.py` deterministically derives
 the package table from the cited rail data. Recipe execution, suppression
-behaviour and actual SolidCraft measurement still require CI validation.
+behavior and actual SolidCraft measurement still require CI validation.
 
 Rail hole axes must be parallel to Z within a transverse direction residual
-of 1e-6. This is a numerical geometry condition, not a catalogue angular
+of 1e-6. This is a numerical geometry condition, not a catalog angular
 tolerance. Hole diameters retain their measured precision; no rounding is
 performed before comparison. Counterbores crossing the rail ends cannot
 certify the station pattern. These observations still require CI execution
