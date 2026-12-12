@@ -63,10 +63,13 @@ def hole_depths(rows, edges, faces, part, block=None):
         diameter = block['hole_d'] if block['hole'] == 'through' else float(block['M'][1:])
         expected = block['H']-block['H1'] if block['hole'] == 'through' else block['M_depth']
         label = 'block mounting depth'
+        bottom, top = block['H']-expected, block['H']
     else:
         diameter = part.rail['D'] if part.rail_mount == 'R' else float(part.rail['S'][1:])
         expected = part.rail['h'] if part.rail_mount == 'R' else part.rail['hT']
         label = 'rail h' if part.rail_mount == 'R' else 'rail hT'
+        top = part.rail['HR'] if part.rail_mount == 'R' else expected
+        bottom = top-expected
     holes = [h for h in hole_cylinders(faces)
              if abs(h['axis'][2]) > .999 and abs(2*h['radius']-diameter) < .005]
     rows.eq(label+' axis count', 4 if block is not None else part.holes, len(holes), source)
@@ -79,12 +82,20 @@ def hole_depths(rows, edges, faces, part, block=None):
             if abs(edge['length']-pi*diameter) > .005:
                 continue
             centre = [(a[k]+mid[k])/2 for k in (0, 1)]
-            if dist(centre, hole['origin'][:2]) < .005:
+            radius = dist(a[:2], centre)
+            if abs(2*radius-diameter) < .005 and dist(centre, hole['origin'][:2]) < .005:
                 levels.append(a[2])
         levels = uniq(levels)
         actual = levels[-1]-levels[0] if len(levels) == 2 else None
         rows.num(label+' '+str(i+1), expected, actual, .005, source,
                  'Nominal cylindrical extent between measured circular boundaries')
+        # Depth alone cannot distinguish a correctly placed bore from a shifted
+        # one. Anchor both boundaries to the printed rail/block height datum.
+        for datum, expected_z, actual_z in (
+                ('bottom', bottom, levels[0] if len(levels) == 2 else None),
+                ('top', top, levels[-1] if len(levels) == 2 else None)):
+            rows.num(label+' '+str(i+1)+' '+datum+' Z', expected_z, actual_z,
+                     .005, source, 'Boundary level relative to the rail base Z=0')
 
 
 def check(part, design, out):

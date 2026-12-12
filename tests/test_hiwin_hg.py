@@ -169,7 +169,7 @@ class OrderingRuleTests(unittest.TestCase):
 
 
 class HoleDepthTests(unittest.TestCase):
-    def measure(self, code, depth, missing=False, shifted=False):
+    def measure(self, code, depth, missing=False, shifted=False, z_shift=0, edge_scale=1):
         from math import pi
         from runtime.check import Rows
         checker = importlib.import_module('vendors.hiwin.hg.guideway.src.check')
@@ -177,14 +177,18 @@ class HoleDepthTests(unittest.TestCase):
         block = part.block if part.kind == 'block' else None
         diameter = float(block['M'][1:]) if block else (part.rail['D'] if part.rail_mount == 'R' else float(part.rail['S'][1:]))
         count = 4 if block else part.holes
+        nominal = block['M_depth'] if block else (part.rail['h'] if part.rail_mount == 'R' else part.rail['hT'])
+        top = block['H'] if block else (part.rail['HR'] if part.rail_mount == 'R' else nominal)
+        base = top-nominal+z_shift
         faces, edges = [], []
         for i in range(count):
             x = i*60
             faces.append(dict(cylinder=dict(radius=diameter/2, axis=[0,0,1], origin=[x,0,0])))
             for z in ([0] if missing else [0, depth]):
+                z += base
                 centre = x+1 if shifted else x
-                edges.append(dict(start=[centre+diameter/2,0,z], end=[centre+diameter/2,0,z],
-                                  mid=[centre-diameter/2,0,z], length=pi*diameter))
+                edges.append(dict(start=[centre+edge_scale*diameter/2,0,z], end=[centre+edge_scale*diameter/2,0,z],
+                                  mid=[centre-edge_scale*diameter/2,0,z], length=pi*diameter))
         rows = Rows()
         checker.hole_depths(rows, edges, faces, part, block)
         return rows.rows
@@ -198,3 +202,28 @@ class HoleDepthTests(unittest.TestCase):
     def test_missing_or_wrong_axis_boundaries_fail(self):
         self.assertTrue(any(r[0] is False for r in self.measure('HGR20R1000', 8.5, missing=True)))
         self.assertTrue(any(r[0] is False for r in self.measure('HGR20R1000', 8.5, shifted=True)))
+
+    def test_depth_does_not_hide_displaced_boundaries(self):
+        for code, depth in [('HGR20R1000', 8.5), ('HGR25T640', 12), ('HGH20CA', 6), ('HGW30CA', 8.5)]:
+            with self.subTest(code=code):
+                rows = self.measure(code, depth, z_shift=1)
+                self.assertTrue(any(r[0] is False and ' Z' in r[1] for r in rows))
+                self.assertTrue(all(r[0] is True for r in rows if ' Z' not in r[1]))
+
+    def test_boundary_radius_must_match_cylinder(self):
+        rows = self.measure('HGR20R1000', 8.5, edge_scale=.5)
+        self.assertTrue(any(r[0] is False for r in rows))
+
+    def test_boundary_datums_for_every_size(self):
+        for size in HG.SIZES:
+            rail = HG.RAILS[size]
+            length = format(4*rail['P']+2*rail['Es'], 'g')
+            for code in ('HGR'+size+'R'+length, 'HGR'+size+'T'+length,
+                         'HGH'+size+'CA', 'HGW'+size+'CA'):
+                with self.subTest(code=code):
+                    part = HG.parse(code)
+                    depth = (part.block['M_depth'] if part.kind == 'block'
+                             else part.rail['h'] if part.rail_mount == 'R'
+                             else part.rail['hT'])
+                    self.assertTrue(all(r[0] is True for r in self.measure(code, depth)))
+                    self.assertTrue(any(r[0] is False for r in self.measure(code, depth, z_shift=-1)))
