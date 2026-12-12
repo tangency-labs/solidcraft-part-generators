@@ -5,8 +5,12 @@ The independent Python catalog reader retains all source tables and refusals.
 No Python geometry builder, manufacturer image, CAD or review verdict is carried over.
 
 Rail, block and one- or two-block assemblies have separate recipe topologies.
-Only codes listed in codes.txt currently resolve in the Rhai readers. The Python
-reader recognizes the wider grammar; this discrepancy must be resolved before release.
+The standalone block reader covers all 30 printed RGH/RGW rows and their SS
+(default), ZZ, DD and KK lengths (120 dimensional configurations). It accepts
+optional E, Z0/ZA, H/P and E2 suffixes from pp.152-153; these preserve the
+standard envelope apart from the printed dust length. Special features remain
+unmodeled. Rail and assembly readers still require registered sample codes;
+their wider grammar remains unfinished.
 
 Printed dimensions come from form G99TE24-2410, chapter 2-9: model numbers
 pp.152-153, length rules p.165, RGH p.166, RGW p.168, dust lengths p.161.

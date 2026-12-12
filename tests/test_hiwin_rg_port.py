@@ -336,3 +336,49 @@ class RGAuxiliaryInstances(unittest.TestCase):
         rows = RGIndependentRows.check.evaluate(
             rg.parse('RGW45CC'), dict(bodies=[]), {}).rows
         self.assertFalse(any('rail_kg_m' in r[1] for r in rows))
+
+
+class RGBlockCoverage(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        RGIndependentRows.setUpClass()
+        import importlib
+        cls.tables = importlib.import_module('rg_check_test.tables')
+
+    def test_all_block_dimensions_have_recipe_rows(self):
+        import json
+        import tomllib
+        folder = DIRECTORY/'parametric/rg-block-1'
+        commands = json.loads((folder/'rg-block-1.recipe.json').read_text())['commands']
+        rows = {c['params']['name']: c['params']['values'] for c in commands
+                if c['command'] == 'config.row'}
+        manifest = tomllib.loads((folder/'generator.toml').read_text())['rows']
+        codes = list(self.tables.block_configurations())
+        self.assertEqual(len(codes), 120)
+        for code in codes:
+            with self.subTest(code=code):
+                part = rg.parse(code)
+                self.assertIn(code, manifest)
+                for param, field in [('block_width', 'W'), ('block_height', 'H'),
+                                     ('block_bottom', 'H1'), ('block_length', 'L'),
+                                     ('body_length', 'L1'), ('hole_b', 'B'), ('hole_c', 'C')]:
+                    self.assertEqual(float(rows[code]['param:'+param]), part.block[field])
+
+    def test_every_suffix_agrees_with_independent_parser(self):
+        suffixes = list(self.tables.block_suffixes())
+        self.assertEqual(len(suffixes), len({r[0] for r in suffixes}))
+        for stem in ('RGH15CA', 'RGW65HC'):
+            for suffix, dust in suffixes:
+                code = stem+('' if suffix == 'NONE' else suffix)
+                with self.subTest(code=code):
+                    part = rg.parse(code)
+                    self.assertEqual(part.dust, None if dust == 'NONE' else dust)
+                    canonical = stem+('' if dust == 'NONE' else '+'+dust)
+                    self.assertEqual(part.block, rg.parse(canonical).block)
+        accepted = {r[0] for r in suffixes}
+        for suffix in ('ZB', 'SP', 'UP', '+RC', '+SS', '+ZZ/KK', '+E2/E2', '+ZZ/', '1R1000'):
+            self.assertNotIn(suffix, accepted)
+
+    def test_only_block_reader_gets_expanded_tables(self):
+        for design in ('rg-rail-0', 'rg-set-1', 'rg-set-2'):
+            self.assertNotIn('block_suffixes.csv', self.tables.tables(design))

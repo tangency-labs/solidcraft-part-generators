@@ -62,11 +62,11 @@ Sources hash: `sha256:6fc66ea5c242a58e29b2539a039b58d0e2d7cc0f762b251b24813157b3
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- Draft: only registered sample configurations are accepted by the design readers
+- Draft: rail and assembly readers accept registered samples only; standalone blocks cover the printed RGH/RGW rows
 - GAP: drawn-only outlines and flange geometry have not been measured
-- End components have appearance, approximate transverse envelopes to printed length L; seals, nipples, roller tracks and chamfers are not modelled
-- GAP: auxiliary labelled dimensions are not represented by the steel envelope
-- Mounting bores are nominal cylinders; thread helices are not modelled; RGW depth T is an interpretation
+- End components have appearance, approximate transverse envelopes to printed length L; seals, nipples, roller tracks and chamfers are not modeled
+- GAP: auxiliary labeled dimensions are not represented by the steel envelope
+- Mounting bores are nominal cylinders; thread helices are not modeled; RGW depth T is an interpretation
 - GAP: mass, density and drawing overlays await independent proof
 - Block spacing of 10 mm is appearance, approximate
 - Special E variants, E2 and RC options are recorded only

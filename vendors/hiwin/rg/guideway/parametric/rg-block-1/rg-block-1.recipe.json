@@ -506,6 +506,3165 @@
           "param:thread_depth": "9.5"
         }
       }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH15CA",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "15",
+          "param:rail_height": "16.5",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "4.5",
+          "param:rail_cb": "7.5",
+          "param:rail_cb_depth": "5.7",
+          "param:block_width": "34",
+          "param:block_height": "28",
+          "param:block_bottom": "4",
+          "param:block_length": "68",
+          "param:body_length": "45",
+          "param:hole_b": "26",
+          "param:hole_c": "26",
+          "param:hole_axis": "26",
+          "param:thread_d": "4.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH15CA+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "15",
+          "param:rail_height": "16.5",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "4.5",
+          "param:rail_cb": "7.5",
+          "param:rail_cb_depth": "5.7",
+          "param:block_width": "34",
+          "param:block_height": "28",
+          "param:block_bottom": "4",
+          "param:block_length": "70.0",
+          "param:body_length": "45",
+          "param:hole_b": "26",
+          "param:hole_c": "26",
+          "param:hole_axis": "26",
+          "param:thread_d": "4.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH15CA+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "15",
+          "param:rail_height": "16.5",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "4.5",
+          "param:rail_cb": "7.5",
+          "param:rail_cb_depth": "5.7",
+          "param:block_width": "34",
+          "param:block_height": "28",
+          "param:block_bottom": "4",
+          "param:block_length": "72.4",
+          "param:body_length": "45",
+          "param:hole_b": "26",
+          "param:hole_c": "26",
+          "param:hole_axis": "26",
+          "param:thread_d": "4.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH15CA+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "15",
+          "param:rail_height": "16.5",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "4.5",
+          "param:rail_cb": "7.5",
+          "param:rail_cb_depth": "5.7",
+          "param:block_width": "34",
+          "param:block_height": "28",
+          "param:block_bottom": "4",
+          "param:block_length": "74.4",
+          "param:body_length": "45",
+          "param:hole_b": "26",
+          "param:hole_c": "26",
+          "param:hole_axis": "26",
+          "param:thread_d": "4.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH20CA+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "44",
+          "param:block_height": "34",
+          "param:block_bottom": "5",
+          "param:block_length": "88.0",
+          "param:body_length": "57.5",
+          "param:hole_b": "32",
+          "param:hole_c": "36",
+          "param:hole_axis": "36",
+          "param:thread_d": "5.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH20CA+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "44",
+          "param:block_height": "34",
+          "param:block_bottom": "5",
+          "param:block_length": "90.4",
+          "param:body_length": "57.5",
+          "param:hole_b": "32",
+          "param:hole_c": "36",
+          "param:hole_axis": "36",
+          "param:thread_d": "5.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH20CA+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "44",
+          "param:block_height": "34",
+          "param:block_bottom": "5",
+          "param:block_length": "92.4",
+          "param:body_length": "57.5",
+          "param:hole_b": "32",
+          "param:hole_c": "36",
+          "param:hole_axis": "36",
+          "param:thread_d": "5.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH20HA",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "44",
+          "param:block_height": "34",
+          "param:block_bottom": "5",
+          "param:block_length": "106",
+          "param:body_length": "77.5",
+          "param:hole_b": "32",
+          "param:hole_c": "50",
+          "param:hole_axis": "50",
+          "param:thread_d": "5.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH20HA+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "44",
+          "param:block_height": "34",
+          "param:block_bottom": "5",
+          "param:block_length": "108.0",
+          "param:body_length": "77.5",
+          "param:hole_b": "32",
+          "param:hole_c": "50",
+          "param:hole_axis": "50",
+          "param:thread_d": "5.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH20HA+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "44",
+          "param:block_height": "34",
+          "param:block_bottom": "5",
+          "param:block_length": "110.4",
+          "param:body_length": "77.5",
+          "param:hole_b": "32",
+          "param:hole_c": "50",
+          "param:hole_axis": "50",
+          "param:thread_d": "5.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH20HA+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "44",
+          "param:block_height": "34",
+          "param:block_bottom": "5",
+          "param:block_length": "112.4",
+          "param:body_length": "77.5",
+          "param:hole_b": "32",
+          "param:hole_c": "50",
+          "param:hole_axis": "50",
+          "param:thread_d": "5.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH25CA",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "48",
+          "param:block_height": "40",
+          "param:block_bottom": "5.5",
+          "param:block_length": "97.9",
+          "param:body_length": "64.5",
+          "param:hole_b": "35",
+          "param:hole_c": "35",
+          "param:hole_axis": "35",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH25CA+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "48",
+          "param:block_height": "40",
+          "param:block_bottom": "5.5",
+          "param:block_length": "99.9",
+          "param:body_length": "64.5",
+          "param:hole_b": "35",
+          "param:hole_c": "35",
+          "param:hole_axis": "35",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH25CA+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "48",
+          "param:block_height": "40",
+          "param:block_bottom": "5.5",
+          "param:block_length": "102.3",
+          "param:body_length": "64.5",
+          "param:hole_b": "35",
+          "param:hole_c": "35",
+          "param:hole_axis": "35",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH25CA+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "48",
+          "param:block_height": "40",
+          "param:block_bottom": "5.5",
+          "param:block_length": "104.3",
+          "param:body_length": "64.5",
+          "param:hole_b": "35",
+          "param:hole_c": "35",
+          "param:hole_axis": "35",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH25HA",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "48",
+          "param:block_height": "40",
+          "param:block_bottom": "5.5",
+          "param:block_length": "114.4",
+          "param:body_length": "81",
+          "param:hole_b": "35",
+          "param:hole_c": "50",
+          "param:hole_axis": "50",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH25HA+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "48",
+          "param:block_height": "40",
+          "param:block_bottom": "5.5",
+          "param:block_length": "116.4",
+          "param:body_length": "81",
+          "param:hole_b": "35",
+          "param:hole_c": "50",
+          "param:hole_axis": "50",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH25HA+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "48",
+          "param:block_height": "40",
+          "param:block_bottom": "5.5",
+          "param:block_length": "118.8",
+          "param:body_length": "81",
+          "param:hole_b": "35",
+          "param:hole_c": "50",
+          "param:hole_axis": "50",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH25HA+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "48",
+          "param:block_height": "40",
+          "param:block_bottom": "5.5",
+          "param:block_length": "120.8",
+          "param:body_length": "81",
+          "param:hole_b": "35",
+          "param:hole_c": "50",
+          "param:hole_axis": "50",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH30CA",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "60",
+          "param:block_height": "45",
+          "param:block_bottom": "6",
+          "param:block_length": "109.8",
+          "param:body_length": "71",
+          "param:hole_b": "40",
+          "param:hole_c": "40",
+          "param:hole_axis": "40",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH30CA+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "60",
+          "param:block_height": "45",
+          "param:block_bottom": "6",
+          "param:block_length": "112.8",
+          "param:body_length": "71",
+          "param:hole_b": "40",
+          "param:hole_c": "40",
+          "param:hole_axis": "40",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH30CA+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "60",
+          "param:block_height": "45",
+          "param:block_bottom": "6",
+          "param:block_length": "114.6",
+          "param:body_length": "71",
+          "param:hole_b": "40",
+          "param:hole_c": "40",
+          "param:hole_axis": "40",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH30CA+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "60",
+          "param:block_height": "45",
+          "param:block_bottom": "6",
+          "param:block_length": "117.6",
+          "param:body_length": "71",
+          "param:hole_b": "40",
+          "param:hole_c": "40",
+          "param:hole_axis": "40",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH30HA",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "60",
+          "param:block_height": "45",
+          "param:block_bottom": "6",
+          "param:block_length": "131.8",
+          "param:body_length": "93",
+          "param:hole_b": "40",
+          "param:hole_c": "60",
+          "param:hole_axis": "60",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH30HA+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "60",
+          "param:block_height": "45",
+          "param:block_bottom": "6",
+          "param:block_length": "134.8",
+          "param:body_length": "93",
+          "param:hole_b": "40",
+          "param:hole_c": "60",
+          "param:hole_axis": "60",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH30HA+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "60",
+          "param:block_height": "45",
+          "param:block_bottom": "6",
+          "param:block_length": "136.6",
+          "param:body_length": "93",
+          "param:hole_b": "40",
+          "param:hole_c": "60",
+          "param:hole_axis": "60",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH30HA+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "60",
+          "param:block_height": "45",
+          "param:block_bottom": "6",
+          "param:block_length": "139.6",
+          "param:body_length": "93",
+          "param:hole_b": "40",
+          "param:hole_c": "60",
+          "param:hole_axis": "60",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH35CA",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "70",
+          "param:block_height": "55",
+          "param:block_bottom": "6.5",
+          "param:block_length": "124",
+          "param:body_length": "79",
+          "param:hole_b": "50",
+          "param:hole_c": "50",
+          "param:hole_axis": "50",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH35CA+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "70",
+          "param:block_height": "55",
+          "param:block_bottom": "6.5",
+          "param:block_length": "127.0",
+          "param:body_length": "79",
+          "param:hole_b": "50",
+          "param:hole_c": "50",
+          "param:hole_axis": "50",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH35CA+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "70",
+          "param:block_height": "55",
+          "param:block_bottom": "6.5",
+          "param:block_length": "129.0",
+          "param:body_length": "79",
+          "param:hole_b": "50",
+          "param:hole_c": "50",
+          "param:hole_axis": "50",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH35CA+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "70",
+          "param:block_height": "55",
+          "param:block_bottom": "6.5",
+          "param:block_length": "132.0",
+          "param:body_length": "79",
+          "param:hole_b": "50",
+          "param:hole_c": "50",
+          "param:hole_axis": "50",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH35HA",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "70",
+          "param:block_height": "55",
+          "param:block_bottom": "6.5",
+          "param:block_length": "151.5",
+          "param:body_length": "106.5",
+          "param:hole_b": "50",
+          "param:hole_c": "72",
+          "param:hole_axis": "72",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH35HA+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "70",
+          "param:block_height": "55",
+          "param:block_bottom": "6.5",
+          "param:block_length": "154.5",
+          "param:body_length": "106.5",
+          "param:hole_b": "50",
+          "param:hole_c": "72",
+          "param:hole_axis": "72",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH35HA+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "70",
+          "param:block_height": "55",
+          "param:block_bottom": "6.5",
+          "param:block_length": "156.5",
+          "param:body_length": "106.5",
+          "param:hole_b": "50",
+          "param:hole_c": "72",
+          "param:hole_axis": "72",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH35HA+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "70",
+          "param:block_height": "55",
+          "param:block_bottom": "6.5",
+          "param:block_length": "159.5",
+          "param:body_length": "106.5",
+          "param:hole_b": "50",
+          "param:hole_c": "72",
+          "param:hole_axis": "72",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH45CA",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "86",
+          "param:block_height": "70",
+          "param:block_bottom": "8",
+          "param:block_length": "153.2",
+          "param:body_length": "106",
+          "param:hole_b": "60",
+          "param:hole_c": "60",
+          "param:hole_axis": "60",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "17"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH45CA+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "86",
+          "param:block_height": "70",
+          "param:block_bottom": "8",
+          "param:block_length": "156.2",
+          "param:body_length": "106",
+          "param:hole_b": "60",
+          "param:hole_c": "60",
+          "param:hole_axis": "60",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "17"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH45CA+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "86",
+          "param:block_height": "70",
+          "param:block_bottom": "8",
+          "param:block_length": "160.4",
+          "param:body_length": "106",
+          "param:hole_b": "60",
+          "param:hole_c": "60",
+          "param:hole_axis": "60",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "17"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH45CA+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "86",
+          "param:block_height": "70",
+          "param:block_bottom": "8",
+          "param:block_length": "163.4",
+          "param:body_length": "106",
+          "param:hole_b": "60",
+          "param:hole_c": "60",
+          "param:hole_axis": "60",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "17"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH45HA",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "86",
+          "param:block_height": "70",
+          "param:block_bottom": "8",
+          "param:block_length": "187",
+          "param:body_length": "139.8",
+          "param:hole_b": "60",
+          "param:hole_c": "80",
+          "param:hole_axis": "80",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "17"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH45HA+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "86",
+          "param:block_height": "70",
+          "param:block_bottom": "8",
+          "param:block_length": "190.0",
+          "param:body_length": "139.8",
+          "param:hole_b": "60",
+          "param:hole_c": "80",
+          "param:hole_axis": "80",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "17"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH45HA+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "86",
+          "param:block_height": "70",
+          "param:block_bottom": "8",
+          "param:block_length": "194.2",
+          "param:body_length": "139.8",
+          "param:hole_b": "60",
+          "param:hole_c": "80",
+          "param:hole_axis": "80",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "17"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH45HA+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "86",
+          "param:block_height": "70",
+          "param:block_bottom": "8",
+          "param:block_length": "197.2",
+          "param:body_length": "139.8",
+          "param:hole_b": "60",
+          "param:hole_c": "80",
+          "param:hole_axis": "80",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "17"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH55CA",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "100",
+          "param:block_height": "80",
+          "param:block_bottom": "10",
+          "param:block_length": "183.7",
+          "param:body_length": "125.5",
+          "param:hole_b": "75",
+          "param:hole_c": "75",
+          "param:hole_axis": "75",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "18"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH55CA+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "100",
+          "param:block_height": "80",
+          "param:block_bottom": "10",
+          "param:block_length": "186.7",
+          "param:body_length": "125.5",
+          "param:hole_b": "75",
+          "param:hole_c": "75",
+          "param:hole_axis": "75",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "18"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH55CA+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "100",
+          "param:block_height": "80",
+          "param:block_bottom": "10",
+          "param:block_length": "190.9",
+          "param:body_length": "125.5",
+          "param:hole_b": "75",
+          "param:hole_c": "75",
+          "param:hole_axis": "75",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "18"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH55CA+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "100",
+          "param:block_height": "80",
+          "param:block_bottom": "10",
+          "param:block_length": "193.9",
+          "param:body_length": "125.5",
+          "param:hole_b": "75",
+          "param:hole_c": "75",
+          "param:hole_axis": "75",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "18"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH55HA",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "100",
+          "param:block_height": "80",
+          "param:block_bottom": "10",
+          "param:block_length": "232",
+          "param:body_length": "173.8",
+          "param:hole_b": "75",
+          "param:hole_c": "95",
+          "param:hole_axis": "95",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "18"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH55HA+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "100",
+          "param:block_height": "80",
+          "param:block_bottom": "10",
+          "param:block_length": "235.0",
+          "param:body_length": "173.8",
+          "param:hole_b": "75",
+          "param:hole_c": "95",
+          "param:hole_axis": "95",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "18"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH55HA+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "100",
+          "param:block_height": "80",
+          "param:block_bottom": "10",
+          "param:block_length": "239.2",
+          "param:body_length": "173.8",
+          "param:hole_b": "75",
+          "param:hole_c": "95",
+          "param:hole_axis": "95",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "18"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH55HA+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "100",
+          "param:block_height": "80",
+          "param:block_bottom": "10",
+          "param:block_length": "242.2",
+          "param:body_length": "173.8",
+          "param:hole_b": "75",
+          "param:hole_c": "95",
+          "param:hole_axis": "95",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "18"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH65CA",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "126",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "232",
+          "param:body_length": "160",
+          "param:hole_b": "76",
+          "param:hole_c": "70",
+          "param:hole_axis": "70",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "20"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH65CA+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "126",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "235.0",
+          "param:body_length": "160",
+          "param:hole_b": "76",
+          "param:hole_c": "70",
+          "param:hole_axis": "70",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "20"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH65CA+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "126",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "240.8",
+          "param:body_length": "160",
+          "param:hole_b": "76",
+          "param:hole_c": "70",
+          "param:hole_axis": "70",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "20"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH65CA+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "126",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "243.8",
+          "param:body_length": "160",
+          "param:hole_b": "76",
+          "param:hole_c": "70",
+          "param:hole_axis": "70",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "20"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH65HA",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "126",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "295",
+          "param:body_length": "223",
+          "param:hole_b": "76",
+          "param:hole_c": "120",
+          "param:hole_axis": "120",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "20"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH65HA+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "126",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "298.0",
+          "param:body_length": "223",
+          "param:hole_b": "76",
+          "param:hole_c": "120",
+          "param:hole_axis": "120",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "20"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH65HA+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "126",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "303.8",
+          "param:body_length": "223",
+          "param:hole_b": "76",
+          "param:hole_c": "120",
+          "param:hole_axis": "120",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "20"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGH65HA+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "126",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "306.8",
+          "param:body_length": "223",
+          "param:hole_b": "76",
+          "param:hole_c": "120",
+          "param:hole_axis": "120",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "20"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW15CC",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "15",
+          "param:rail_height": "16.5",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "4.5",
+          "param:rail_cb": "7.5",
+          "param:rail_cb_depth": "5.7",
+          "param:block_width": "47",
+          "param:block_height": "24",
+          "param:block_bottom": "4",
+          "param:block_length": "68",
+          "param:body_length": "45",
+          "param:hole_b": "38",
+          "param:hole_c": "30",
+          "param:hole_axis": "26",
+          "param:thread_d": "5.0",
+          "param:thread_depth": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW15CC+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "15",
+          "param:rail_height": "16.5",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "4.5",
+          "param:rail_cb": "7.5",
+          "param:rail_cb_depth": "5.7",
+          "param:block_width": "47",
+          "param:block_height": "24",
+          "param:block_bottom": "4",
+          "param:block_length": "70.0",
+          "param:body_length": "45",
+          "param:hole_b": "38",
+          "param:hole_c": "30",
+          "param:hole_axis": "26",
+          "param:thread_d": "5.0",
+          "param:thread_depth": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW15CC+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "15",
+          "param:rail_height": "16.5",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "4.5",
+          "param:rail_cb": "7.5",
+          "param:rail_cb_depth": "5.7",
+          "param:block_width": "47",
+          "param:block_height": "24",
+          "param:block_bottom": "4",
+          "param:block_length": "72.4",
+          "param:body_length": "45",
+          "param:hole_b": "38",
+          "param:hole_c": "30",
+          "param:hole_axis": "26",
+          "param:thread_d": "5.0",
+          "param:thread_depth": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW15CC+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "15",
+          "param:rail_height": "16.5",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "4.5",
+          "param:rail_cb": "7.5",
+          "param:rail_cb_depth": "5.7",
+          "param:block_width": "47",
+          "param:block_height": "24",
+          "param:block_bottom": "4",
+          "param:block_length": "74.4",
+          "param:body_length": "45",
+          "param:hole_b": "38",
+          "param:hole_c": "30",
+          "param:hole_axis": "26",
+          "param:thread_d": "5.0",
+          "param:thread_depth": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW20CC",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "63",
+          "param:block_height": "30",
+          "param:block_bottom": "5",
+          "param:block_length": "86",
+          "param:body_length": "57.5",
+          "param:hole_b": "53",
+          "param:hole_c": "40",
+          "param:hole_axis": "35",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW20CC+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "63",
+          "param:block_height": "30",
+          "param:block_bottom": "5",
+          "param:block_length": "88.0",
+          "param:body_length": "57.5",
+          "param:hole_b": "53",
+          "param:hole_c": "40",
+          "param:hole_axis": "35",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW20CC+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "63",
+          "param:block_height": "30",
+          "param:block_bottom": "5",
+          "param:block_length": "90.4",
+          "param:body_length": "57.5",
+          "param:hole_b": "53",
+          "param:hole_c": "40",
+          "param:hole_axis": "35",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW20CC+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "63",
+          "param:block_height": "30",
+          "param:block_bottom": "5",
+          "param:block_length": "92.4",
+          "param:body_length": "57.5",
+          "param:hole_b": "53",
+          "param:hole_c": "40",
+          "param:hole_axis": "35",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW20HC",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "63",
+          "param:block_height": "30",
+          "param:block_bottom": "5",
+          "param:block_length": "106",
+          "param:body_length": "77.5",
+          "param:hole_b": "53",
+          "param:hole_c": "40",
+          "param:hole_axis": "35",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW20HC+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "63",
+          "param:block_height": "30",
+          "param:block_bottom": "5",
+          "param:block_length": "108.0",
+          "param:body_length": "77.5",
+          "param:hole_b": "53",
+          "param:hole_c": "40",
+          "param:hole_axis": "35",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW20HC+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "63",
+          "param:block_height": "30",
+          "param:block_bottom": "5",
+          "param:block_length": "110.4",
+          "param:body_length": "77.5",
+          "param:hole_b": "53",
+          "param:hole_c": "40",
+          "param:hole_axis": "35",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW20HC+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "20",
+          "param:rail_height": "21",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_cb_depth": "8.5",
+          "param:block_width": "63",
+          "param:block_height": "30",
+          "param:block_bottom": "5",
+          "param:block_length": "112.4",
+          "param:body_length": "77.5",
+          "param:hole_b": "53",
+          "param:hole_c": "40",
+          "param:hole_axis": "35",
+          "param:thread_d": "6.0",
+          "param:thread_depth": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW25CC",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "70",
+          "param:block_height": "36",
+          "param:block_bottom": "5.5",
+          "param:block_length": "97.9",
+          "param:body_length": "64.5",
+          "param:hole_b": "57",
+          "param:hole_c": "45",
+          "param:hole_axis": "40",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW25CC+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "70",
+          "param:block_height": "36",
+          "param:block_bottom": "5.5",
+          "param:block_length": "99.9",
+          "param:body_length": "64.5",
+          "param:hole_b": "57",
+          "param:hole_c": "45",
+          "param:hole_axis": "40",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW25CC+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "70",
+          "param:block_height": "36",
+          "param:block_bottom": "5.5",
+          "param:block_length": "102.3",
+          "param:body_length": "64.5",
+          "param:hole_b": "57",
+          "param:hole_c": "45",
+          "param:hole_axis": "40",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW25CC+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "70",
+          "param:block_height": "36",
+          "param:block_bottom": "5.5",
+          "param:block_length": "104.3",
+          "param:body_length": "64.5",
+          "param:hole_b": "57",
+          "param:hole_c": "45",
+          "param:hole_axis": "40",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW25HC",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "70",
+          "param:block_height": "36",
+          "param:block_bottom": "5.5",
+          "param:block_length": "114.4",
+          "param:body_length": "81",
+          "param:hole_b": "57",
+          "param:hole_c": "45",
+          "param:hole_axis": "40",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW25HC+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "70",
+          "param:block_height": "36",
+          "param:block_bottom": "5.5",
+          "param:block_length": "116.4",
+          "param:body_length": "81",
+          "param:hole_b": "57",
+          "param:hole_c": "45",
+          "param:hole_axis": "40",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW25HC+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "70",
+          "param:block_height": "36",
+          "param:block_bottom": "5.5",
+          "param:block_length": "118.8",
+          "param:body_length": "81",
+          "param:hole_b": "57",
+          "param:hole_c": "45",
+          "param:hole_axis": "40",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW25HC+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "23",
+          "param:rail_height": "23.6",
+          "param:rail_pitch": "30",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "7",
+          "param:rail_cb": "11",
+          "param:rail_cb_depth": "9",
+          "param:block_width": "70",
+          "param:block_height": "36",
+          "param:block_bottom": "5.5",
+          "param:block_length": "120.8",
+          "param:body_length": "81",
+          "param:hole_b": "57",
+          "param:hole_c": "45",
+          "param:hole_axis": "40",
+          "param:thread_d": "8.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW30CC",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "90",
+          "param:block_height": "42",
+          "param:block_bottom": "6",
+          "param:block_length": "109.8",
+          "param:body_length": "71",
+          "param:hole_b": "72",
+          "param:hole_c": "52",
+          "param:hole_axis": "44",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW30CC+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "90",
+          "param:block_height": "42",
+          "param:block_bottom": "6",
+          "param:block_length": "112.8",
+          "param:body_length": "71",
+          "param:hole_b": "72",
+          "param:hole_c": "52",
+          "param:hole_axis": "44",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW30CC+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "90",
+          "param:block_height": "42",
+          "param:block_bottom": "6",
+          "param:block_length": "114.6",
+          "param:body_length": "71",
+          "param:hole_b": "72",
+          "param:hole_c": "52",
+          "param:hole_axis": "44",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW30CC+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "90",
+          "param:block_height": "42",
+          "param:block_bottom": "6",
+          "param:block_length": "117.6",
+          "param:body_length": "71",
+          "param:hole_b": "72",
+          "param:hole_c": "52",
+          "param:hole_axis": "44",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW30HC",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "90",
+          "param:block_height": "42",
+          "param:block_bottom": "6",
+          "param:block_length": "131.8",
+          "param:body_length": "93",
+          "param:hole_b": "72",
+          "param:hole_c": "52",
+          "param:hole_axis": "44",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW30HC+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "90",
+          "param:block_height": "42",
+          "param:block_bottom": "6",
+          "param:block_length": "134.8",
+          "param:body_length": "93",
+          "param:hole_b": "72",
+          "param:hole_c": "52",
+          "param:hole_axis": "44",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW30HC+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "90",
+          "param:block_height": "42",
+          "param:block_bottom": "6",
+          "param:block_length": "136.6",
+          "param:body_length": "93",
+          "param:hole_b": "72",
+          "param:hole_c": "52",
+          "param:hole_axis": "44",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW30HC+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "28",
+          "param:rail_height": "28",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "90",
+          "param:block_height": "42",
+          "param:block_bottom": "6",
+          "param:block_length": "139.6",
+          "param:body_length": "93",
+          "param:hole_b": "72",
+          "param:hole_c": "52",
+          "param:hole_axis": "44",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "9.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW35CC",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "100",
+          "param:block_height": "48",
+          "param:block_bottom": "6.5",
+          "param:block_length": "124",
+          "param:body_length": "79",
+          "param:hole_b": "82",
+          "param:hole_c": "62",
+          "param:hole_axis": "52",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW35CC+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "100",
+          "param:block_height": "48",
+          "param:block_bottom": "6.5",
+          "param:block_length": "127.0",
+          "param:body_length": "79",
+          "param:hole_b": "82",
+          "param:hole_c": "62",
+          "param:hole_axis": "52",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW35CC+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "100",
+          "param:block_height": "48",
+          "param:block_bottom": "6.5",
+          "param:block_length": "129.0",
+          "param:body_length": "79",
+          "param:hole_b": "82",
+          "param:hole_c": "62",
+          "param:hole_axis": "52",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW35CC+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "100",
+          "param:block_height": "48",
+          "param:block_bottom": "6.5",
+          "param:block_length": "132.0",
+          "param:body_length": "79",
+          "param:hole_b": "82",
+          "param:hole_c": "62",
+          "param:hole_axis": "52",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW35HC",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "100",
+          "param:block_height": "48",
+          "param:block_bottom": "6.5",
+          "param:block_length": "151.5",
+          "param:body_length": "106.5",
+          "param:hole_b": "82",
+          "param:hole_c": "62",
+          "param:hole_axis": "52",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW35HC+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "100",
+          "param:block_height": "48",
+          "param:block_bottom": "6.5",
+          "param:block_length": "154.5",
+          "param:body_length": "106.5",
+          "param:hole_b": "82",
+          "param:hole_c": "62",
+          "param:hole_axis": "52",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW35HC+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "100",
+          "param:block_height": "48",
+          "param:block_bottom": "6.5",
+          "param:block_length": "156.5",
+          "param:body_length": "106.5",
+          "param:hole_b": "82",
+          "param:hole_c": "62",
+          "param:hole_axis": "52",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW35HC+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "34",
+          "param:rail_height": "30.2",
+          "param:rail_pitch": "40",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "9",
+          "param:rail_cb": "14",
+          "param:rail_cb_depth": "12",
+          "param:block_width": "100",
+          "param:block_height": "48",
+          "param:block_bottom": "6.5",
+          "param:block_length": "159.5",
+          "param:body_length": "106.5",
+          "param:hole_b": "82",
+          "param:hole_c": "62",
+          "param:hole_axis": "52",
+          "param:thread_d": "10.0",
+          "param:thread_depth": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW45CC+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "120",
+          "param:block_height": "60",
+          "param:block_bottom": "8",
+          "param:block_length": "156.2",
+          "param:body_length": "106",
+          "param:hole_b": "100",
+          "param:hole_c": "80",
+          "param:hole_axis": "60",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "14"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW45CC+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "120",
+          "param:block_height": "60",
+          "param:block_bottom": "8",
+          "param:block_length": "160.4",
+          "param:body_length": "106",
+          "param:hole_b": "100",
+          "param:hole_c": "80",
+          "param:hole_axis": "60",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "14"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW45CC+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "120",
+          "param:block_height": "60",
+          "param:block_bottom": "8",
+          "param:block_length": "163.4",
+          "param:body_length": "106",
+          "param:hole_b": "100",
+          "param:hole_c": "80",
+          "param:hole_axis": "60",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "14"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW45HC",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "120",
+          "param:block_height": "60",
+          "param:block_bottom": "8",
+          "param:block_length": "187",
+          "param:body_length": "139.8",
+          "param:hole_b": "100",
+          "param:hole_c": "80",
+          "param:hole_axis": "60",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "14"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW45HC+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "120",
+          "param:block_height": "60",
+          "param:block_bottom": "8",
+          "param:block_length": "190.0",
+          "param:body_length": "139.8",
+          "param:hole_b": "100",
+          "param:hole_c": "80",
+          "param:hole_axis": "60",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "14"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW45HC+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "120",
+          "param:block_height": "60",
+          "param:block_bottom": "8",
+          "param:block_length": "194.2",
+          "param:body_length": "139.8",
+          "param:hole_b": "100",
+          "param:hole_c": "80",
+          "param:hole_axis": "60",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "14"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW45HC+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "45",
+          "param:rail_height": "38",
+          "param:rail_pitch": "52.5",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "14",
+          "param:rail_cb": "20",
+          "param:rail_cb_depth": "17",
+          "param:block_width": "120",
+          "param:block_height": "60",
+          "param:block_bottom": "8",
+          "param:block_length": "197.2",
+          "param:body_length": "139.8",
+          "param:hole_b": "100",
+          "param:hole_c": "80",
+          "param:hole_axis": "60",
+          "param:thread_d": "12.0",
+          "param:thread_depth": "14"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW55CC",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "140",
+          "param:block_height": "70",
+          "param:block_bottom": "10",
+          "param:block_length": "183.7",
+          "param:body_length": "125.5",
+          "param:hole_b": "116",
+          "param:hole_c": "95",
+          "param:hole_axis": "70",
+          "param:thread_d": "14.0",
+          "param:thread_depth": "16"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW55CC+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "140",
+          "param:block_height": "70",
+          "param:block_bottom": "10",
+          "param:block_length": "186.7",
+          "param:body_length": "125.5",
+          "param:hole_b": "116",
+          "param:hole_c": "95",
+          "param:hole_axis": "70",
+          "param:thread_d": "14.0",
+          "param:thread_depth": "16"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW55CC+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "140",
+          "param:block_height": "70",
+          "param:block_bottom": "10",
+          "param:block_length": "190.9",
+          "param:body_length": "125.5",
+          "param:hole_b": "116",
+          "param:hole_c": "95",
+          "param:hole_axis": "70",
+          "param:thread_d": "14.0",
+          "param:thread_depth": "16"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW55CC+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "140",
+          "param:block_height": "70",
+          "param:block_bottom": "10",
+          "param:block_length": "193.9",
+          "param:body_length": "125.5",
+          "param:hole_b": "116",
+          "param:hole_c": "95",
+          "param:hole_axis": "70",
+          "param:thread_d": "14.0",
+          "param:thread_depth": "16"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW55HC",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "140",
+          "param:block_height": "70",
+          "param:block_bottom": "10",
+          "param:block_length": "232",
+          "param:body_length": "173.8",
+          "param:hole_b": "116",
+          "param:hole_c": "95",
+          "param:hole_axis": "70",
+          "param:thread_d": "14.0",
+          "param:thread_depth": "16"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW55HC+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "140",
+          "param:block_height": "70",
+          "param:block_bottom": "10",
+          "param:block_length": "235.0",
+          "param:body_length": "173.8",
+          "param:hole_b": "116",
+          "param:hole_c": "95",
+          "param:hole_axis": "70",
+          "param:thread_d": "14.0",
+          "param:thread_depth": "16"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW55HC+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "140",
+          "param:block_height": "70",
+          "param:block_bottom": "10",
+          "param:block_length": "239.2",
+          "param:body_length": "173.8",
+          "param:hole_b": "116",
+          "param:hole_c": "95",
+          "param:hole_axis": "70",
+          "param:thread_d": "14.0",
+          "param:thread_depth": "16"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW55HC+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "53",
+          "param:rail_height": "44",
+          "param:rail_pitch": "60",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "16",
+          "param:rail_cb": "23",
+          "param:rail_cb_depth": "20",
+          "param:block_width": "140",
+          "param:block_height": "70",
+          "param:block_bottom": "10",
+          "param:block_length": "242.2",
+          "param:body_length": "173.8",
+          "param:hole_b": "116",
+          "param:hole_c": "95",
+          "param:hole_axis": "70",
+          "param:thread_d": "14.0",
+          "param:thread_depth": "16"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW65CC",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "170",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "232",
+          "param:body_length": "160",
+          "param:hole_b": "142",
+          "param:hole_c": "110",
+          "param:hole_axis": "82",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "22"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW65CC+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "170",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "235.0",
+          "param:body_length": "160",
+          "param:hole_b": "142",
+          "param:hole_c": "110",
+          "param:hole_axis": "82",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "22"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW65CC+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "170",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "240.8",
+          "param:body_length": "160",
+          "param:hole_b": "142",
+          "param:hole_c": "110",
+          "param:hole_axis": "82",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "22"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW65CC+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "170",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "243.8",
+          "param:body_length": "160",
+          "param:hole_b": "142",
+          "param:hole_c": "110",
+          "param:hole_axis": "82",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "22"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW65HC+ZZ",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "170",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "298.0",
+          "param:body_length": "223",
+          "param:hole_b": "142",
+          "param:hole_c": "110",
+          "param:hole_axis": "82",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "22"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW65HC+DD",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "170",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "303.8",
+          "param:body_length": "223",
+          "param:hole_b": "142",
+          "param:hole_c": "110",
+          "param:hole_axis": "82",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "22"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "RGW65HC+KK",
+        "values": {
+          "param:rail_length": "1",
+          "param:rail_width": "63",
+          "param:rail_height": "53",
+          "param:rail_pitch": "75",
+          "param:rail_end": "0",
+          "param:rail_holes": "2",
+          "param:rail_d": "18",
+          "param:rail_cb": "26",
+          "param:rail_cb_depth": "22",
+          "param:block_width": "170",
+          "param:block_height": "90",
+          "param:block_bottom": "12",
+          "param:block_length": "306.8",
+          "param:body_length": "223",
+          "param:hole_b": "142",
+          "param:hole_c": "110",
+          "param:hole_axis": "82",
+          "param:thread_d": "16.0",
+          "param:thread_depth": "22"
+        }
+      }
     }
   ]
 }
