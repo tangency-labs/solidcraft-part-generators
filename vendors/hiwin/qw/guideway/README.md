@@ -33,10 +33,13 @@ maximum screw/lip projection, independently of the base block length.
 
 `src/check.py` implements rail envelope and coaxial hole-pattern measurements
 from actual body bounds and cylindrical faces. Block bounds are measured in the assembly datum: W and L as extents,
-H and H1 as elevations from the rail base. Every other applicable block
-dimensional label, including mass, is an explicit GAP with its own citation.
-Assembly measurement is still refused. It does not yet check the rail section,
-counterbore floor depth, and is not a complete spec check. Rail mass is an
+H and H1 as elevations from the rail base. Nominal mounting diameters and the B/B1/C pattern are measured from cylindrical
+faces, with each row and column checked separately. Remaining block labels,
+including blind thread depth and mass, are explicit GAPs with their citations.
+Assembly measurement is still refused. It does not yet check the rail section
+and is not a complete spec check. Rail counterbore h is measured from top and
+annular-floor face probes at every mounting position; a missing distance fails,
+and an evaluator call without depth measurements reports GAP. Rail mass is an
 explicit GAP with no measured value because no cited density is established. Tests use
 synthetic measurements solely to verify that missing or wrong geometry fails;
 these are not evidence that a QW model has been built.

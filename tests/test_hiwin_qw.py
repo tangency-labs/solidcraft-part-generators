@@ -107,7 +107,7 @@ class QWAuxiliaryTests(unittest.TestCase):
                      for x in (-float(spec['WB'])/2, float(spec['WB'])/2)
                      for y in part.rail_holes() for d in ('d','D')]
             result = evaluate_rail(part, measure, faces).rows
-            dimensions = [r for r in result if r[1] != 'rail mass kg/m']
+            dimensions = [r for r in result if r[0] != 'GAP']
             self.assertTrue(all(r[0] is True for r in dimensions))
             mass = next(r for r in result if r[1] == 'rail mass kg/m')
             self.assertEqual(mass[0], 'GAP')
@@ -117,7 +117,7 @@ class QWAuxiliaryTests(unittest.TestCase):
             reversed_faces = [dict(cylinder=dict(f['cylinder'], axis=[0, 0, -1]))
                               for f in reversed(faces)]
             ordered = evaluate_rail(part, measure, reversed_faces).rows
-            self.assertTrue(all(r[0] is True for r in ordered if r[1] != 'rail mass kg/m'))
+            self.assertTrue(all(r[0] is True for r in ordered if r[0] != 'GAP'))
             # The old, single centreline pattern must fail even with correct diameters.
             centreline = [dict(cylinder=dict(f['cylinder'], origin=[0, f['cylinder']['origin'][1], 0]))
                           for f in faces[:len(faces)//2]]
@@ -126,6 +126,17 @@ class QWAuxiliaryTests(unittest.TestCase):
             shifted = [dict(cylinder=dict(f['cylinder'])) for f in faces]
             shifted[1]['cylinder']['origin'] = [99, part.rail_holes()[0], 0]
             self.assertTrue(any(r[0] is False for r in evaluate_rail(part, measure, shifted).rows))
+            depths = [float(spec['h'])] * len(faces[::2])
+            result = evaluate_rail(part, measure, faces, depths).rows
+            self.assertTrue(all(r[0] is True for r in result if r[0] != 'GAP'))
+            self.assertEqual(sum(r[1].startswith('h counterbore') for r in result), len(depths))
+            for index in range(len(depths)):
+                changed_depths = depths.copy()
+                changed_depths[index] += .1
+                result = evaluate_rail(part, measure, faces, changed_depths).rows
+                self.assertIs(next(r[0] for r in result if r[1] == f'h counterbore {index+1}'), False)
+            result = evaluate_rail(part, measure, faces, []).rows
+            self.assertTrue(all(r[0] is False for r in result if r[1].startswith('h counterbore')))
             faces.pop()
             self.assertTrue(any(r[0] is False for r in evaluate_rail(part, measure, faces).rows))
             self.assertTrue(any(r[0] is False for r in evaluate_rail(part, {}, []).rows))
@@ -173,6 +184,86 @@ class QWBlockMeasurementTests(unittest.TestCase):
                         self.assertIs(next(r[0] for r in result if r[1] == label), False)
                     missing = self.evaluate(part, {}).rows
                     self.assertTrue(all(r[0] is False for r in missing if r[1] in checked))
+
+    def test_mounting_pattern_for_every_model(self):
+        import copy
+        for size in qw.RAILS:
+            for family, suffix in [('H', 'A'), ('W', 'C')]:
+                part = qw.parse(f'QW{family}{size}C{suffix}ZAC')
+                spec = part.spec
+                width, length = float(spec['W']), float(spec['L'])
+                measurement = {'bodies': [{'closed': True, 'bbox': {
+                    'min': [-width/2, -length/2, float(spec['H1'])],
+                    'max': [width/2, length/2, float(spec['H'])]}}]}
+                faces = [{'cylinder': {'radius': float(spec['M'].split('x')[0][1:])/2,
+                                      'axis': [0, 0, 1], 'origin': [x, y, 0]}}
+                         for x in (-float(spec['B'])/2, float(spec['B'])/2)
+                         for y in (-float(spec['C'])/2, float(spec['C'])/2)]
+                with self.subTest(model=part.model):
+                    result = self.evaluate(part, measurement, faces).rows
+                    self.assertTrue(all(r[0] is True for r in result if r[0] != 'GAP'))
+                    self.assertFalse(any(r[0] == 'GAP' and r[1] in ('B', 'B1', 'C') for r in result))
+                    # M still declares a GAP: nominal diameter does not prove
+                    # the printed blind depth or any thread pitch/helix.
+                    self.assertTrue(any(r[0] == 'GAP' and r[1] == 'M' for r in result))
+                    for index in range(4):
+                        for axis, label in [(0, 'B'), (1, 'C')]:
+                            changed = copy.deepcopy(faces)
+                            changed[index]['cylinder']['origin'][axis] += .1
+                            failed = self.evaluate(part, measurement, changed).rows
+                            self.assertTrue(any(r[0] is False and r[1].startswith(label+' ')
+                                                for r in failed))
+                        changed = copy.deepcopy(faces)
+                        changed[index]['cylinder']['radius'] += .1
+                        failed = self.evaluate(part, measurement, changed).rows
+                        self.assertTrue(any(r[0] is False and r[1].startswith('M nominal') for r in failed))
+                    shifted = copy.deepcopy(faces)
+                    for face in shifted:
+                        face['cylinder']['origin'][0] += .1
+                    result = self.evaluate(part, measurement, shifted).rows
+                    self.assertTrue(any(r[0] is False and r[1].startswith('B1 ') for r in result))
+                    self.assertTrue(all(r[0] is True for r in result if r[1].startswith('B row')))
+                    # Split walls with reversed axes and shifted axial origins
+                    # describe the same bore and must not inflate the count.
+                    split = copy.deepcopy(faces)
+                    for face in split:
+                        face['cylinder']['axis'] = [0, 0, -1]
+                        face['cylinder']['origin'][2] = 50
+                    result = self.evaluate(part, measurement, list(reversed(faces+split))).rows
+                    self.assertTrue(all(r[0] is True for r in result if r[0] != 'GAP'))
+                    for missing in ([], faces[:-1]):
+                        result = self.evaluate(part, measurement, missing).rows
+                        self.assertTrue(any(r[0] is False and r[1] == 'four nominal mounting holes'
+                                            for r in result))
+
+    def test_rail_depth_probe_stays_on_annulus_and_top(self):
+        from unittest.mock import patch
+        from qw_block_test import check as checker
+        for size in qw.RAILS:
+            spec = qw.parse(f'QWH{size}CAZAC').spec
+            for length in (100, 101, 777, 4000):
+                part = qw.parse(f'QWR{size}R{length}C')
+                captured = []
+                def fake_measure(design, commands, out, name):
+                    captured.extend(commands)
+                    return [{}, {'faces': []}] + [
+                        {'distance_mm': float(spec['h'])} for command in commands[2:]]
+                with patch.object(checker, 'run_measure', side_effect=fake_measure):
+                    rows = checker.check(part, None, None).rows
+                depths = [r for r in rows if r[1].startswith('h counterbore')]
+                self.assertEqual(len(depths), 2*len(part.rail_holes()))
+                self.assertTrue(all(r[0] is True for r in depths))
+                for command in captured[2:]:
+                    top, floor = [item['point'] for item in command['params']['items']]
+                    x = min((-float(spec['WB'])/2, float(spec['WB'])/2), key=lambda x: abs(x-floor[0]))
+                    self.assertGreater(abs(floor[0]-x), float(spec['d'])/2)
+                    self.assertLess(abs(floor[0]-x), float(spec['D'])/2)
+                    self.assertGreater(abs(top[0]-x), float(spec['D'])/2)
+                    for point in (top, floor):
+                        self.assertLess(abs(point[0]), float(spec['WR'])/2)
+                        self.assertGreater(point[1], 0)
+                        self.assertLess(point[1], length)
+                    self.assertAlmostEqual(top[2]-floor[2], float(spec['h']))
 
     def test_rejects_other_part_kinds(self):
         with self.assertRaisesRegex(ValueError, 'requires a block'):

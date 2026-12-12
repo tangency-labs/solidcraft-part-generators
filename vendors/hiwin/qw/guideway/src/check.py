@@ -7,7 +7,7 @@ from runtime.check import GAP, Rows, hole_cylinders, run_measure
 from .catalogue import DIMENSIONS
 
 
-def evaluate_rail(part, measurement, faces):
+def evaluate_rail(part, measurement, faces, depths=None):
     if part.kind != 'rail':
         raise ValueError('QW block and assembly measurement is not implemented')
     spec_rows = [r for r in DIMENSIONS if r['model'] == 'QWH'+part.size+'CA']
@@ -64,6 +64,15 @@ def evaluate_rail(part, measurement, faces):
                  first[1]-lo[1] if first and lo else None, .005, source)
         rows.num(f'E row {side+1} finish', end,
                  hi[1]-last[1] if last and hi else None, .005, source)
+    # h is measured between the top face and the annular counterbore
+    # floor, not from the arbitrary axial origin of a cylindrical surface.
+    for i in range(len(expected_positions)):
+        if depths is None:
+            rows.rows.append((GAP, f'h counterbore {i+1}', spec['h'], '-', '', source,
+                              'DECLARED GAP: counterbore floor measurement unavailable'))
+        else:
+            value = depths[i] if i < len(depths) else None
+            rows.num(f'h counterbore {i+1}', float(spec['h']), value, .005, source)
     # No material density is stated by these source pages. A volume-derived
     # mass would invent a material constant; retain the printed mass as a GAP,
     # with no fabricated measured value and no pass credit.
@@ -72,7 +81,7 @@ def evaluate_rail(part, measurement, faces):
     return rows
 
 
-def evaluate_block(part, measurement):
+def evaluate_block(part, measurement, faces=None):
     """Check block bounds in the assembly datum; expose every remaining label.
 
     W and L are extents. H and H1 are elevations from the rail base, not
@@ -94,6 +103,34 @@ def evaluate_block(part, measurement):
         'H': hi[2] if hi else None,
         'H1': lo[2] if lo else None,
     }
+    # Four nominal vertical mounting bores, measured from actual cylinder axes.
+    # Sorting each column separately preserves the correspondence if a bore
+    # has moved. Neither the centre nor the edge offsets use a design table.
+    spec = part.spec
+    source = ('S129 p.129' if part.model.startswith('QWH') else 'S130 p.130')
+    if faces is not None:
+        holes = sorted((h for h in hole_cylinders(faces)
+                        if abs(h['axis'][2]) > .999),
+                       key=lambda h: (h['origin'][0], h['origin'][1]))
+        rows.eq('four nominal mounting holes', 4, len(holes), source)
+        valid = len(holes) == 4
+        centres = [h['origin'] for h in holes] if valid else []
+        diameter = float(spec['M'].split('x')[0][1:])
+        for i in range(4):
+            rows.num(f'M nominal diameter {i+1}', diameter,
+                     2*holes[i]['radius'] if valid else None, .005, source)
+        for column in range(2):
+            rows.num(f'C column {column+1}', float(spec['C']),
+                     centres[2*column+1][1]-centres[2*column][1] if valid else None,
+                     .005, source)
+        for line in range(2):
+            left = centres[line] if valid else None
+            right = centres[2+line] if valid else None
+            rows.num(f'B row {line+1}', float(spec['B']),
+                     right[0]-left[0] if valid else None, .005, source)
+            for side, value in [('left', left[0]-lo[0] if left and lo else None),
+                                ('right', hi[0]-right[0] if right and hi else None)]:
+                rows.num(f'B1 {side} row {line+1}', float(spec['B1']), value, .005, source)
     # Rail labels belong to the separate rail checker, not the block body.
     rail_labels = {'WR', 'WB', 'HR', 'D', 'h', 'd', 'P', 'E', 'rail_kg_m'}
     for spec in DIMENSIONS:
@@ -106,6 +143,8 @@ def evaluate_block(part, measurement):
             continue
         if label in measured:
             rows.num(label, float(spec['value']), measured[label], .005, source)
+        elif faces is not None and label in {'B', 'B1', 'C'}:
+            continue  # measured individually for both rows/columns above
         else:
             reason = ('no cited material density or block material composition'
                       if label == 'block_kg' else
@@ -121,12 +160,31 @@ def check(part, design, out):
     if part.kind == 'block':
         result = run_measure(design, [
             {'command': 'inspect.measure', 'params': {}},
+            {'command': 'model.faces', 'params': {'body': part.code}},
         ], out, 'qw-block')
-        return evaluate_block(part, result[0])
-    result = run_measure(design, [
+        face_result = result[1]
+        faces = face_result['faces'] if isinstance(face_result, dict) else face_result[0]['faces']
+        return evaluate_block(part, result[0], faces)
+    spec = {r['label']: r['value'] for r in DIMENSIONS
+            if r['model'] == 'QWH'+part.size+'CA'}
+    commands = [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},
-    ], out, 'qw-rail')
+    ]
+    # The probe radius is strictly inside the annular floor (d/2, D/2).
+    # The top-face point lies beyond the counterbore, still within the rail.
+    floor_offset = (float(spec['d'])+float(spec['D']))/4
+    top_offset = (float(spec['D'])+float(spec['WB']))/4
+    for x in (-float(spec['WB'])/2, float(spec['WB'])/2):
+        for y in part.rail_holes():
+            commands.append({'command': 'inspect.measure', 'params': {'items': [
+                {'type': 'face', 'body': part.code,
+                 'point': [x-top_offset if x > 0 else x+top_offset, y, float(spec['HR'])]},
+                {'type': 'face', 'body': part.code,
+                 'point': [x-floor_offset if x > 0 else x+floor_offset, y, float(spec['HR'])-float(spec['h'])]},
+            ]}})
+    result = run_measure(design, commands, out, 'qw-rail')
     face_result = result[1]
     faces = face_result['faces'] if isinstance(face_result, dict) else face_result[0]['faces']
-    return evaluate_rail(part, result[0], faces)
+    return evaluate_rail(part, result[0], faces,
+                         [value.get('distance_mm') for value in result[2:]])
