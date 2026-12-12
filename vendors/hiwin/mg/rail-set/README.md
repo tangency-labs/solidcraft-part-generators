@@ -10,7 +10,10 @@ reproduced with tools/tables. Preview and public check evidence await CI.
 
 This draft is incomplete and is not Checked. The block is an envelope with a rail
 clearance and nominal cylindrical mounting holes. Raceway profiles, end regions,
-lubrication features, bolt caps and full printed dimension checks remain gaps.
+nipple bodies, bolt caps and full printed dimension checks remain gaps. Nominal
+lubrication bores now use printed Gn and H2; their 1 mm blind depth is
+appearance, approximate. Mounting-hole depth and rail counterbore depth are
+measured independently from planar floors.
 The caps sample lines are retained from the workbench but not yet implemented.
 Special blocks/rails, MGW and other sizes are outside the implemented design.
 See LANE-NOTES.md for the outstanding source and modelling audit.

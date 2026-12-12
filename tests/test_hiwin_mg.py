@@ -78,3 +78,30 @@ class HiwinMG(unittest.TestCase):
             # The row API serialises all missing geometry as failed or GAP.
             self.assertTrue(rows.rows)
             self.assertFalse(any(r[0] is True for r in rows.rows if 'mass' in r[1]))
+
+    def test_depths_use_measured_floors(self):
+        import types
+        import importlib
+        from unittest.mock import patch
+        package = types.ModuleType('hiwin_depth_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_depth_test':package}):
+            checker = importlib.import_module('hiwin_depth_test.check')
+            faces = [dict(plane_normal=[0,0,1],centroid=[4,0,z]) for z in (8,4.5)]
+            self.assertEqual(checker.floor_depth(faces,8,[(4,0),(9,0)]),[3.5,None])
+            # A wrong floor must return its actual depth, not the table depth.
+            faces[1]['centroid'][2] = 5
+            self.assertEqual(checker.floor_depth(faces,8,[(4,0)]),[3])
+
+    def test_lubrication_features_for_every_block_and_row(self):
+        import json
+        commands = json.loads((GEN/'parametric/mg-set/mg-set.recipe.json').read_text())['commands']
+        features = [c for c in commands if c['command']=='solid.cylinder' and c['params']['name'].startswith('Lube')]
+        self.assertEqual(len(features),8)
+        for command in commands:
+            if command['command']=='config.row':
+                key = command['params']['name']
+                look = mg.LOOK[(key[:-1],key[-1])]
+                values = command['params']['values']
+                self.assertEqual(float(values['param:lube_drop']),look['H2'])
+                self.assertEqual(float(values['param:lube_d']),3 if key[:-1]=='15' else look['Gn'])

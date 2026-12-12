@@ -9,3 +9,12 @@ MGN9C1R195ZFH
 !MGN7C1R700  # MGNR7 max single length is 600 mm
 
 MGN7C1R100Z0C
+MGN7H1R100Z0C
+MGN9H1R195ZFH
+MGN12C1R300Z0C
+MGN15C1R200Z0C
+!MGN12HE2R300Z0C  # p.78 special block geometry not modelled
+!MGN12H2R300EZ0C  # p.78 special rail geometry not modelled
+!MGN12H2R300Z0CII  # p.78 multiple rails not modelled
+!MGN12H2R300Z0C+EL  # p.78 accessories not modelled
+!MGN12H4R100  # block arrangement does not fit on rail

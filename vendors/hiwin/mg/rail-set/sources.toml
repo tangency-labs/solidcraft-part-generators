@@ -92,3 +92,13 @@ page = "p.82, Table 2-4-9 and its text. Modelled flush, thickness 1.2, diameter 
 status = "labelled"
 note = "labelled"
 
+
+[[dimension]]
+id = 43
+item = "Lubrication interface bore depth"
+value = "1 mm"
+source = ["S4"]
+source_text = "S4 p.88 prints Gn and H2 only; depth is not published"
+page = "88"
+status = "approximate"
+note = "Appearance, approximate: blind nominal cylinder, not an internal lubrication passage or a modelled nipple. No depth check. Gn and H2 alone are checked."

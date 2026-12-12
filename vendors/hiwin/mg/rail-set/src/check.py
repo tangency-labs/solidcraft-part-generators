@@ -2,6 +2,21 @@
 from runtime.check import Rows, run_measure, cyl_groups, uniq, hole_cylinders
 from runtime.sc import slug
 
+def floor_depth(faces, top, centres):
+    """Depths from horizontal planar floors at measured cylinder axes.
+
+    A missing floor stays missing; the expected catalogue depth never selects
+    the face. Counterbore annuli and blind-hole disks have their centroid on
+    the axis. The outside top face is excluded by its height.
+    """
+    floors = [f['centroid'] for f in faces
+              if f.get('plane_normal') and abs(f['plane_normal'][2]) > .999
+              and f.get('centroid') and f['centroid'][2] < top-.005]
+    return [top-max(c[2] for c in matches) if matches else None
+            for x,y in centres
+            for matches in [[c for c in floors
+                             if abs(c[0]-x) < .005 and abs(c[1]-y) < .005]]]
+
 def check(part, design, out):
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':'Rail'}}]
@@ -16,13 +31,21 @@ def check(part, design, out):
         for axis, value in enumerate(expected):
             got = box['max'][axis]-box['min'][axis] if box else None
             rows.num(name+' envelope '+str(axis), value, got, .005, src)
-    groups = cyl_groups(result[1]['faces'])
+    rail_faces = result[1]['faces']
+    groups = cyl_groups(rail_faces)
     for key in ('d','D'):
         holes = groups.get(round(part.rail[key]/2,3),[])
         xs = uniq([o[0] for o,a in holes])
         rows.eq('rail '+key+' hole count',part.holes,len(xs),src)
         for i, x in enumerate(xs):
             rows.num('rail '+key+' position '+str(i),part.end_distance+i*part.rail['P'],x,.005,'S4 p.85 Eq.2.4')
+    rail_axes = hole_cylinders(rail_faces)
+    cb_axes = [h['origin'][:2] for h in rail_axes
+               if abs(h['axis'][2]) > .999 and abs(2*h['radius']-part.rail['D']) < .005]
+    depths = floor_depth(rail_faces,part.rail['HR'],cb_axes)
+    rows.eq('rail counterbore floor count',part.holes,len(depths),src)
+    for j,depth in enumerate(depths):
+        rows.num('rail h '+str(j),part.rail['h'],depth,.005,src)
     # Measure mounting axes from each body's surfaces, never design parameters.
     for i in range(part.n_blocks):
         name = f'Block {i+1}'
@@ -43,18 +66,26 @@ def check(part, design, out):
                  (-part.rail['WR']/2-lo[1]) if lo[1] is not None else None,.005,src)
         for j,hole in enumerate(holes):
             rows.num(name+' M nominal '+str(j),float(part.block['M'][1:]),2*hole['radius'],.005,src)
-        # Separate each missing printed requirement: these are never passes.
+        depths = floor_depth(result[i+2]['faces'],part.block['H'],
+                             [h['origin'][:2] for h in holes])
+        for j,depth in enumerate(depths):
+            rows.num(name+' M depth '+str(j),part.block['M_depth'],depth,.005,src)
+        lube = [h for h in hole_cylinders(result[i+2]['faces']) if abs(h['axis'][0]) > .999]
+        rows.eq(name+' lubrication axis count',1,len(lube),src)
         from .catalogue import LOOK
         look = LOOK[(part.size,part.block_type)]
+        for j,hole in enumerate(lube):
+            rows.num(name+' Gn nominal '+str(j),3.0 if part.size=='15' else look['Gn'],
+                     2*hole['radius'],.005,src)
+            rows.num(name+' H2 '+str(j),look['H2'],part.block['H']-hole['origin'][2],.005,src)
+        # Separate each missing printed requirement: these are never passes.
         for label, expected in [('L1',part.block['L1']),('L Max',look['Lmax']),
-                                ('M depth',part.block['M_depth']),('H2',look['H2']),
-                                ('Gn nominal M3' if part.size == '15' else 'Gn',3.0 if part.size == '15' else look['Gn']),('G',look['G'])]:
+                                ('G',look['G'])]:
             if expected is not None:
                 rows.gap(name+' '+label,expected,None,src,'Printed feature not independently measured; no passing claim.')
         masses = {'7C':.010,'7H':.015,'9C':.016,'9H':.026,'12C':.034,'12H':.054,'15C':.059,'15H':.092}
         rows.gap(name+' mass kg',masses[part.size+part.block_type],None,src,
                  'No cited material density available; simplified end regions and raceways. No mass comparison claimed.')
-    rows.gap('rail h',part.rail['h'],None,src,'Counterbore floor depth requires independent face measurement.')
     rows.gap('rail mass kg/m',{'7':.22,'9':.38,'12':.65,'15':1.06}[part.size],None,src,
              'No cited material density or dimensioned raceway section; no density fitted.')
     return rows
