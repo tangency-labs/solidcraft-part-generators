@@ -25,14 +25,14 @@ def evaluate(part, measurement, faces=None, depths=()):
     square = bool(spec.get('tap_depth'))
     if square:
         holes = [h for h in hole_cylinders(faces or []) if abs(h['axis'][2]) > .999]
-        rows.eq('four nominal mounting holes', 4, len(holes), source)
+        rows.eq('six nominal mounting holes', 6, len(holes), source)
         # Pair by spatial order; the expected centres come from the catalogue,
         # never from the recipe's configuration table.
         holes.sort(key=lambda h: (h['origin'][0], h['origin'][1]))
         expected_centres = [(x, y)
                             for x in ((float(spec['L'])-float(spec['C']))/2,
                                       (float(spec['L'])+float(spec['C']))/2)
-                            for y in (-float(spec['B'])/2, float(spec['B'])/2)]
+                            for y in (-float(spec['B'])/2, 0, float(spec['B'])/2)]
         for index, (x, y) in enumerate(expected_centres):
             hole = holes[index] if index < len(holes) else None
             rows.num(f'nominal_M hole {index+1}', float(spec['nominal_M']),
@@ -40,16 +40,18 @@ def evaluate(part, measurement, faces=None, depths=()):
             for axis, expected in enumerate((x, y)):
                 rows.num(f'hole {index+1} centre {axis}', expected,
                          hole['origin'][axis] if hole else None, .005, source)
-        for label, axis, a, b in [('B', 1, 0, 1), ('C', 0, 0, 2)]:
-            actual = abs(holes[b]['origin'][axis]-holes[a]['origin'][axis]) if len(holes) == 4 else None
+        for label, axis, a, b in [('B', 1, 0, 2), ('C', 0, 0, 3)]:
+            actual = abs(holes[b]['origin'][axis]-holes[a]['origin'][axis]) if len(holes) == 6 else None
             rows.num(label, float(spec[label]), actual, .005, source)
-        for index in range(4):
+        for index in range(6):
             rows.num(f'tap_depth hole {index+1}', float(spec['tap_depth']),
                      depths[index] if index < len(depths) else None, .005, source)
         for index, hole in enumerate(holes):
             # The edge offset B1 is a labelled dimension, independently read
             # from the outer side plane and the adjacent bore axis.
             y = hole['origin'][1]
+            if index % 3 == 1:
+                continue  # Centre-row holes do not carry the B1 edge dimension.
             actual = min(abs(y-low[1]), abs(high[1]-y)) if low and high else None
             rows.num(f'B1 hole {index+1}', float(spec['B1']), actual, .005, source)
     for key in ('H' ,'H1','N','W','B','B1','K2','G','nominal_M','tap_depth','T','H2','H3','C','L1','L','K1','C1','T1'):
@@ -77,7 +79,7 @@ def depth_commands(part):
         float(spec[k]) for k in ('L', 'C', 'B', 'H', 'tap_depth', 'nominal_M'))
     commands = []
     for x in ((length-pitch)/2, (length+pitch)/2):
-        for y in (-width_pitch/2, width_pitch/2):
+        for y in (-width_pitch/2, 0, width_pitch/2):
             # Move towards the centre, outside the circular opening while
             # staying on the top plane even for the narrowest edge offset.
             adjacent_y = y + (diameter if y < 0 else -diameter)

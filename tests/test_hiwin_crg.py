@@ -52,11 +52,11 @@ class CRGTests(unittest.TestCase):
             if spec.get('tap_depth'):
                 for x in ((float(spec['L'])-float(spec['C']))/2,
                           (float(spec['L'])+float(spec['C']))/2):
-                    for y in (-float(spec['B'])/2, float(spec['B'])/2):
+                    for y in (-float(spec['B'])/2, 0, float(spec['B'])/2):
                         faces.append({'cylinder': {'axis': [0, 0, 1],
                                       'origin': [x, y, float(spec['H'])],
                                       'radius': float(spec['nominal_M'])/2}})
-            depths = [float(spec['tap_depth'])]*4 if spec.get('tap_depth') else []
+            depths = [float(spec['tap_depth'])]*6 if spec.get('tap_depth') else []
             result = check.evaluate(part, measurement, faces, depths).rows
             commands = check.depth_commands(part)
             self.assertEqual(len(commands), len(depths))
@@ -70,6 +70,10 @@ class CRGTests(unittest.TestCase):
                     self.assertAlmostEqual(top['point'][2]-floor['point'][2], depth)
                     self.assertGreater(abs(top['point'][1]-floor['point'][1]), float(spec['nominal_M'])/2)
             if faces:
+                # The former four-corner pattern must fail the printed 6-M rule.
+                corners = [face for face in faces if face['cylinder']['origin'][1] != 0]
+                four = check.evaluate(part, measurement, corners, depths).rows
+                self.assertTrue(any(r[0] is False and r[1] == 'six nominal mounting holes' for r in four))
                 self.assertTrue(any(r[0] is False for r in check.evaluate(part, measurement).rows))
                 faces[0]['cylinder']['radius'] += 1
                 self.assertTrue(any(r[0] is False for r in check.evaluate(part, measurement, faces, depths).rows))
@@ -115,7 +119,7 @@ class CRGTests(unittest.TestCase):
     def test_square_mounting_recipe(self):
         recipe = json.loads((ROOT / 'parametric/crg-block/crg-block.recipe.json').read_text())
         cuts = [c['params'] for c in recipe['commands'] if c['command'] == 'solid.cylinder']
-        self.assertEqual(len(cuts), 4)
+        self.assertEqual(len(cuts), 6)
         self.assertTrue(all(c['operation'] == 'cut' for c in cuts))
         for command in recipe['commands']:
             if command['command'] != 'config.row': continue

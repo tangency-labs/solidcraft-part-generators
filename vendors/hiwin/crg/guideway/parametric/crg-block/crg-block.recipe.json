@@ -182,6 +182,36 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "hole_depth",
+        "base": [
+          "(body_length-hole_pitch_x)/2",
+          "0",
+          "clearance+body_height-hole_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "NominalMount02"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "hole_depth",
+        "base": [
+          "(body_length+hole_pitch_x)/2",
+          "0",
+          "clearance+body_height-hole_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "NominalMount12"
+      }
+    },
+    {
       "command": "config.configure",
       "params": {
         "params": [
@@ -198,7 +228,9 @@
           "NominalMount00",
           "NominalMount01",
           "NominalMount10",
-          "NominalMount11"
+          "NominalMount11",
+          "NominalMount02",
+          "NominalMount12"
         ]
       }
     },
@@ -218,7 +250,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -238,7 +272,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -258,7 +294,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -278,7 +316,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -298,7 +338,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -318,7 +360,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -338,7 +382,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -358,7 +404,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -378,7 +426,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -398,7 +448,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -418,7 +470,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -438,7 +492,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -458,7 +514,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -478,7 +536,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -498,7 +558,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -518,7 +580,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -538,7 +602,9 @@
           "suppress:NominalMount00": true,
           "suppress:NominalMount01": true,
           "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true
+          "suppress:NominalMount11": true,
+          "suppress:NominalMount02": true,
+          "suppress:NominalMount12": true
         }
       }
     },
@@ -558,7 +624,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -578,7 +646,9 @@
           "suppress:NominalMount00": true,
           "suppress:NominalMount01": true,
           "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true
+          "suppress:NominalMount11": true,
+          "suppress:NominalMount02": true,
+          "suppress:NominalMount12": true
         }
       }
     },
@@ -598,7 +668,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -618,7 +690,9 @@
           "suppress:NominalMount00": true,
           "suppress:NominalMount01": true,
           "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true
+          "suppress:NominalMount11": true,
+          "suppress:NominalMount02": true,
+          "suppress:NominalMount12": true
         }
       }
     },
@@ -638,7 +712,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -658,7 +734,9 @@
           "suppress:NominalMount00": true,
           "suppress:NominalMount01": true,
           "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true
+          "suppress:NominalMount11": true,
+          "suppress:NominalMount02": true,
+          "suppress:NominalMount12": true
         }
       }
     },
@@ -678,7 +756,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -698,7 +778,9 @@
           "suppress:NominalMount00": true,
           "suppress:NominalMount01": true,
           "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true
+          "suppress:NominalMount11": true,
+          "suppress:NominalMount02": true,
+          "suppress:NominalMount12": true
         }
       }
     },
@@ -718,7 +800,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -738,7 +822,9 @@
           "suppress:NominalMount00": true,
           "suppress:NominalMount01": true,
           "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true
+          "suppress:NominalMount11": true,
+          "suppress:NominalMount02": true,
+          "suppress:NominalMount12": true
         }
       }
     },
@@ -758,7 +844,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -778,7 +866,9 @@
           "suppress:NominalMount00": true,
           "suppress:NominalMount01": true,
           "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true
+          "suppress:NominalMount11": true,
+          "suppress:NominalMount02": true,
+          "suppress:NominalMount12": true
         }
       }
     },
@@ -798,7 +888,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -818,7 +910,9 @@
           "suppress:NominalMount00": true,
           "suppress:NominalMount01": true,
           "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true
+          "suppress:NominalMount11": true,
+          "suppress:NominalMount02": true,
+          "suppress:NominalMount12": true
         }
       }
     },
@@ -838,7 +932,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -858,7 +954,9 @@
           "suppress:NominalMount00": true,
           "suppress:NominalMount01": true,
           "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true
+          "suppress:NominalMount11": true,
+          "suppress:NominalMount02": true,
+          "suppress:NominalMount12": true
         }
       }
     },
@@ -878,7 +976,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -898,7 +998,9 @@
           "suppress:NominalMount00": true,
           "suppress:NominalMount01": true,
           "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true
+          "suppress:NominalMount11": true,
+          "suppress:NominalMount02": true,
+          "suppress:NominalMount12": true
         }
       }
     },
@@ -918,7 +1020,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -938,7 +1042,9 @@
           "suppress:NominalMount00": true,
           "suppress:NominalMount01": true,
           "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true
+          "suppress:NominalMount11": true,
+          "suppress:NominalMount02": true,
+          "suppress:NominalMount12": true
         }
       }
     },
@@ -958,7 +1064,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -978,7 +1086,9 @@
           "suppress:NominalMount00": true,
           "suppress:NominalMount01": true,
           "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true
+          "suppress:NominalMount11": true,
+          "suppress:NominalMount02": true,
+          "suppress:NominalMount12": true
         }
       }
     },
@@ -998,7 +1108,9 @@
           "suppress:NominalMount00": false,
           "suppress:NominalMount01": false,
           "suppress:NominalMount10": false,
-          "suppress:NominalMount11": false
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false
         }
       }
     },
@@ -1018,7 +1130,9 @@
           "suppress:NominalMount00": true,
           "suppress:NominalMount01": true,
           "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true
+          "suppress:NominalMount11": true,
+          "suppress:NominalMount02": true,
+          "suppress:NominalMount12": true
         }
       }
     },
@@ -1038,7 +1152,9 @@
           "suppress:NominalMount00": true,
           "suppress:NominalMount01": true,
           "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true
+          "suppress:NominalMount11": true,
+          "suppress:NominalMount02": true,
+          "suppress:NominalMount12": true
         }
       }
     },
@@ -1058,7 +1174,9 @@
           "suppress:NominalMount00": true,
           "suppress:NominalMount01": true,
           "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true
+          "suppress:NominalMount11": true,
+          "suppress:NominalMount02": true,
+          "suppress:NominalMount12": true
         }
       }
     }
