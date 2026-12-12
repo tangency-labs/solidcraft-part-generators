@@ -1,5 +1,5 @@
 """Independent checks of catalogue envelopes; unresolved features remain GAPs."""
-from runtime.check import Rows, run_measure, hole_cylinders, uniq
+from runtime.check import GAP, Rows, run_measure, hole_cylinders, uniq
 from .catalogue import _EGH, _EGW
 from runtime.table import num
 
@@ -63,8 +63,8 @@ def check(part, design, out):
             lo, hi = bounds.get('min', [None]*3), bounds.get('max', [None]*3)
             for label, expected, actual in [('H', part.block['H'], hi[2]), ('H1', part.block['H1'], lo[2]), ('W', part.block['W'], None if lo[1] is None else hi[1]-lo[1]), ('L1', part.block['L1'], None if lo[0] is None else hi[0]-lo[0])]:
                 rows.num(f'Block {i+1} {label}', expected, actual, .005, 'S15 p.57-59')
-    # Keep every unmeasured printed label visible individually. Missing geometry
-    # is a failure, never a successful gap or a value echoed from design tables.
+    # Keep unmodeled printed features visible as declared gaps. Measurements
+    # of implemented geometry must still fail when the kernel returns no value.
     if part.kind != 'block':
         reply = result[1] if len(result) > 1 else {}
         if isinstance(reply, list):
@@ -81,7 +81,7 @@ def check(part, design, out):
                 h = group[i] if i < len(group) else None
                 rows.num(f'Rail {label} {i+1} diameter', expected,
                          2*h['radius'] if h else None, .005, 'S15 p.57-59')
-                rows.num(f'Rail {label} {i+1} centre Y', 0,
+                rows.num(f'Rail {label} {i+1} center Y', 0,
                          h['origin'][1] if h else None, .005, 'S15 p.57-59')
                 rows.num(f'Rail {label} {i+1} position E+iP',
                          part.end_distance+i*part.rail['P'],
@@ -130,10 +130,20 @@ def check(part, design, out):
                 centre-part.block['C']/2, centre+part.block['C']/2]
             expected_points = sorted((x, y) for x in expected_xs
                                      for y in (-part.block['B']/2, part.block['B']/2))
-            actual_points = sorted((h['origin'][0], h['origin'][1]) for h in holes)
+            # Pair each measured axis with the nearest unmatched nominal axis.
+            # Lexicographic sorting is unstable when nominally equal X values
+            # differ by kernel rounding, reversing the two Y positions.
+            remaining = [(h['origin'][0], h['origin'][1]) for h in holes]
+            actual_points = []
+            for expected in expected_points:
+                if not remaining:
+                    break
+                nearest = min(range(len(remaining)), key=lambda j: sum(
+                    (remaining[j][a]-expected[a])**2 for a in (0, 1)))
+                actual_points.append(remaining.pop(nearest))
             for j, expected in enumerate(expected_points):
                 for axis, name in enumerate(('X', 'Y')):
-                    rows.num(label+f'mounting centre {j+1} {name}', expected[axis],
+                    rows.num(label+f'mounting center {j+1} {name}', expected[axis],
                              actual_points[j][axis] if j < len(actual_points) else None,
                              .005, 'S15 p.57-59')
             ys = uniq([h['origin'][1] for h in holes])
@@ -164,8 +174,12 @@ def check(part, design, out):
                 continue  # A dash is not a printed dimension.
             key = {'C': 'C_ca', 'L': 'L_sa' if part.load == 'S' else 'L_ca',
                    'K1': 'K1_sa' if part.load == 'S' else 'K1_ca'}.get(label, label)
-            rows.num('Block '+label, num(raw[key]), None, .005, 'S15 '+raw['page'],
-                     'Independent feature measurement not implemented')
+            # No geometric measurement exists for this omitted feature. Keep
+            # the printed value, but never count the declaration as a pass.
+            rows.rows.append((GAP, 'Block '+label, f'{num(raw[key]):.4g}',
+                              '-', '', 'S15 '+raw['page'],
+                              'DECLARED GAP: Feature not modeled in the recipe; '
+                              'no independent geometric measurement is available'))
         if part.mount == 'A':
             for i, indices in enumerate(mounting_depth_indices):
                 depth_label = 'l' if part.series == 'EGH' else 'T'

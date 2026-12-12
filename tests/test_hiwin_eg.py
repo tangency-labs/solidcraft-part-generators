@@ -75,7 +75,7 @@ class EgCatalogue(unittest.TestCase):
                 with self.subTest(code=code):
                     rows = checker.check(eg.parse(code), None, None).rows
                     self.assertTrue(rows)
-                    self.assertTrue(all(r[0] is False for r in rows))
+                    self.assertTrue(all(r[0] is False for r in rows if r[0] != 'GAP'))
                     self.assertTrue(any('mass' in r[1] for r in rows))
 
     def test_mounting_checks_detect_shifted_axis(self):
@@ -221,9 +221,38 @@ class EgIndependentPositions(unittest.TestCase):
             with patch.object(self.checker, 'run_measure', return_value=[
                     {'bodies': []}, {'faces': faces}]):
                 rows = self.checker.check(part, None, None).rows
-            positions = [r for r in rows if 'mounting centre' in r[1] and r[1].endswith(' X')]
+            positions = [r for r in rows if 'mounting center' in r[1] and r[1].endswith(' X')]
             self.assertEqual(len(positions), 4)
             self.assertTrue(all(r[0] is (shift == 0) for r in positions))
+
+    def test_kernel_rounding_does_not_reverse_mounting_pair(self):
+        from unittest.mock import patch
+        for code in ('EGW35SA', 'EGH20CA', 'EGW15CBZAP'):
+            part = eg.parse(code)
+            xs = [0] if part.load == 'S' else [-part.block['C']/2, part.block['C']/2]
+            for shift in (0, 1):
+                faces = [{'cylinder': {'axis': [0, 0, 1],
+                           'origin': [x + (1e-12 if y < 0 else -1e-12), y+shift, 0],
+                           'radius': float(part.block['M'][1:])/2}}
+                         for x in xs for y in (-part.block['B']/2, part.block['B']/2)]
+                with patch.object(self.checker, 'run_measure', return_value=[
+                        {'bodies': []}, {'faces': faces}]):
+                    rows = self.checker.check(part, None, None).rows
+                positions = [r for r in rows if 'mounting center' in r[1]]
+                self.assertEqual(len(positions), 2*len(faces))
+                ys = [r for r in positions if r[1].endswith(' Y')]
+                self.assertTrue(all(r[0] is (shift == 0) for r in ys))
+
+    def test_unmodeled_printed_features_are_declared_gaps(self):
+        from unittest.mock import patch
+        from runtime.check import GAP
+        for code in ('EGH20CA', 'EGW35SA', 'EGW15CBZAP'):
+            with patch.object(self.checker, 'run_measure', return_value=[{'bodies': []}]):
+                rows = self.checker.check(eg.parse(code), None, None).rows
+            features = [r for r in rows if r[1] in {
+                'Block '+label for label in ('K1', 'K2', 'G', 'T', 'T1', 'H2', 'H3')}]
+            self.assertTrue(features)
+            self.assertTrue(all(r[0] == GAP and r[3] == '-' for r in features))
 
     def test_egw_top_depth_measured_and_missing_depth_fails(self):
         from unittest.mock import patch
