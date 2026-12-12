@@ -127,9 +127,11 @@ class RailRecipe(unittest.TestCase):
         design = ROOT / 'vendors/hiwin/we/guideway/parametric/we-rail'
         commands = json.loads((design / 'we-rail.recipe.json').read_text())['commands']
         configs = [c['params'] for c in commands if c['command'] == 'config.row']
-        self.assertEqual({int(c['name']) for c in configs}, set(BOTTOM))
+        self.assertEqual({c['name'] for c in configs},
+                         {str(size) + '_' + length for size, row in LENGTHS.items()
+                          for length in row['standard_lengths'].split('|')})
         for config in configs:
-            size = int(config['name'])
+            size = int(config['name'].split('_')[0])
             spec = BLOCKS[f'WEH{size}CA']
             values = config['values']
             for param, label in [('rail_w', 'WR'), ('rail_h', 'HR'),
@@ -139,13 +141,48 @@ class RailRecipe(unittest.TestCase):
                 self.assertEqual(float(values['param:' + param]), float(spec[label]))
             length = int(values['param:rail_length'])
             count, end = rail_layout(size, length)
-            self.assertIn(count, (3, 4))
+            self.assertGreaterEqual(count, 3)
             self.assertEqual(end, float(spec['E']))
-            self.assertEqual(sum(not v for k, v in values.items() if k.startswith('suppress:')), 4 if count == 4 else 0)
+            self.assertEqual(sum(not v for k, v in values.items() if k.startswith('suppress:')), 4 * (count - 3))
             self.assertLess(float(spec['D']), float(spec['WB']))
             self.assertLess(float(spec['h']), float(spec['HR']))
         # No fillets are authored: no guessed radius or tangent-fit claim.
         self.assertFalse(any('fillet' in c['command'] for c in commands))
+
+    def test_every_standard_length_has_exact_hole_stations(self):
+        import json
+        path = ROOT / 'vendors/hiwin/we/guideway/parametric/we-rail/we-rail.recipe.json'
+        commands = json.loads(path.read_text())['commands']
+        holes = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
+        for command in commands:
+            if command['command'] != 'config.row':
+                continue
+            config = command['params']
+            size, length = map(int, config['name'].split('_'))
+            count, end = rail_layout(size, length)
+            spec = BLOCKS[f'WEH{size}CA']
+            values = config['values']
+            namespace = {k[6:]: float(v) for k, v in values.items()
+                         if k.startswith('param:')}
+            actual = set()
+            for hole in holes:
+                if values.get('suppress:' + hole['name'], False):
+                    continue
+                point = tuple(eval(str(v), {'__builtins__': {}}, namespace)
+                              for v in hole['base'])
+                diameter = namespace[hole['diameter']]
+                depth = namespace[hole['height']]
+                actual.add((point, diameter, depth))
+            expected = set()
+            for station in range(count):
+                for sign in (-1, 1):
+                    x = sign * float(spec['WB']) / 2
+                    y = end + station * float(spec['P'])
+                    expected.add(((x, y, 0), float(spec['d']), float(spec['HR'])))
+                    expected.add(((x, y, float(spec['HR']) - float(spec['h'])),
+                                  float(spec['D']), float(spec['h'])))
+            self.assertEqual(actual, expected, config['name'])
+            self.assertEqual(len(actual), 4 * count)
 
     def test_rail_reader_table_is_reproducible_and_independently_accepted(self):
         import csv

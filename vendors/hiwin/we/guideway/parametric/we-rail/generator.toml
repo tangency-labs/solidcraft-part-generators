@@ -10,31 +10,235 @@ ordering_code = { type = "text", min = 9, max = 20, escape = "[A-Za-z0-9]" }
 [[template]]
 pattern = '{ordering_code}'
 
-[rows."17"]
+[rows."17_110"]
 source = "S1"
 page = "72-73"
 status = "needs_review"
 note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
 
-[rows."21"]
+[rows."17_190"]
 source = "S1"
 page = "72-73"
 status = "needs_review"
 note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
 
-[rows."27"]
+[rows."17_310"]
 source = "S1"
 page = "72-73"
 status = "needs_review"
 note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
 
-[rows."35"]
+[rows."17_390"]
 source = "S1"
 page = "72-73"
 status = "needs_review"
 note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
 
-[rows."50"]
+[rows."17_470"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."17_550"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."21_130"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."21_230"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."21_380"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."21_480"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."21_580"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."21_780"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."27_220"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."27_280"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."27_340"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."27_460"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."27_640"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."27_820"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."27_1000"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."27_1240"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."27_1600"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."35_280"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."35_440"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."35_600"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."35_760"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."35_1000"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."35_1640"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."35_2040"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."35_2520"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."35_3000"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."50_280"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."50_440"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."50_600"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."50_760"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."50_1000"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."50_1640"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."50_2040"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."50_2520"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."50_3000"]
 source = "S1"
 page = "72-73"
 status = "needs_review"
