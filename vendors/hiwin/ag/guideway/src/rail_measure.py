@@ -1,16 +1,43 @@
 """Measure an axis-aligned rail body, independently of insertion tables.
 
-Input is one inspect.measure body and that body's model.faces response. The
-caller must select the rail body, not the whole assembly. X rails run along X,
+Input is one inspect.measure body, that body's model.faces response and
+optionally its model.edges list for trimmed hole depths. The caller must select the rail body, not the whole assembly. X rails run along X,
 Y rails along Y; their mounting holes run along Z. Translation is unrestricted.
 This adapter does not invoke SolidCraft or construct geometry.
 """
-from runtime.check import Rows, hole_cylinders
+import math
+
+from runtime.check import Rows, hole_cylinders, uniq
+from runtime.proof.section import Edge
 from .rail import requirements
 from .check import declared_gap
 
 
-def evaluate(part, axis, body, faces):
+def rim_levels(cylinder, edges):
+    """Trim elevations from circular edges on a cylinder, never its axis origin.
+
+    Reconstruct each arc and verify its reported length before using it. Seam
+    lines, unrelated concentric features and nonhorizontal edges do not define
+    a rim. Split arcs and reversed edges give the same unique elevations.
+    """
+    levels = []
+    for edge in edges:
+        points = [edge[key] for key in ('start', 'end', 'mid')]
+        if max(p[2] for p in points) - min(p[2] for p in points) > 1e-6:
+            continue
+        try:
+            arc = Edge(*[(p[0], p[1]) for p in points])
+        except ZeroDivisionError:
+            continue
+        if abs(arc.length() - edge['length']) > 1e-7 * max(1., edge['length']):
+            continue
+        if (abs(arc.r - cylinder['radius']) <= .005 and
+                math.dist(arc.c, cylinder['origin'][:2]) <= .005):
+            levels.append(points[0][2])
+    return uniq(levels, tol=1e-6)
+
+
+def evaluate(part, axis, body, faces, edges=None):
     spec = requirements(part, axis)
     rows = Rows()
     source = 'S210 p.210'
@@ -48,12 +75,30 @@ def evaluate(part, axis, body, faces):
         for rank, name in enumerate(('bore', 'counterbore')):
             value = 2*ordered[rank]['radius'] if len(ordered) == 2 else None
             rows.num(label + name, spec[name], value, .005, source)
+        if edges is not None:
+            levels = [rim_levels(wall, edges) for wall in ordered]
+            for rank, name in enumerate(('bore', 'counterbore')):
+                trims = levels[rank] if len(levels) == 2 else []
+                rows.eq(label + name + ' rim levels', 2, len(trims), source)
+                if len(trims) != 2:
+                    trims = [None, None]
+                if name == 'counterbore':
+                    depth = trims[1]-trims[0] if trims[0] is not None else None
+                    rows.num(label + 'counterbore depth', spec['counterbore_depth'], depth, .005, source)
+                    rows.num(label + 'counterbore top', hi[2] if hi else 0, trims[1], .005, source)
+                else:
+                    rows.num(label + 'bore bottom', lo[2] if lo else 0, trims[0], .005, source)
+            joint = None
+            if len(levels) == 2 and all(len(z) == 2 for z in levels):
+                joint = levels[0][1]-levels[1][0]
+            rows.num(label + 'bore meets counterbore', 0, joint, .005, source)
         point = group[0]['origin'] if group else None
         actual = point[longitudinal]-lo[longitudinal] if point and lo else None
         if index < len(spec['centres']):
             rows.num(label + 'axial centre', spec['centres'][index], actual, .005, 'S209 p.209')
         actual = point[transverse]-(lo[transverse]+hi[transverse])/2 if point and lo and hi else None
         rows.num(label + 'transverse centre', 0, actual, .005, source + '; centred in drawing')
-    declared_gap(rows, prefix + 'counterbore depth', spec['counterbore_depth'], source,
-                 'Cylinder axes do not establish trimmed face extent; depth probe not implemented')
+    if edges is None:
+        declared_gap(rows, prefix + 'counterbore depth', spec['counterbore_depth'], source,
+                     'Cylinder axes do not establish trimmed face extent; model.edges not supplied')
     return rows

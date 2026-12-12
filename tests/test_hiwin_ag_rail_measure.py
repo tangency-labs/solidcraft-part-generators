@@ -1,5 +1,6 @@
 """Geometry-shaped rail fixtures: no insertion lookup tables in the adapter."""
 import copy
+import math
 import unittest
 from test_hiwin_ag_rail import SIZES, parse_catalogue
 from ag_rail_tests.rail_measure import evaluate
@@ -54,3 +55,79 @@ class RailMeasurementTests(unittest.TestCase):
         mutations.extend(((body, faces[1:]), (body, []), ({}, [])))
         for body, faces in mutations:
             self.assertTrue(any(r[0] is False for r in evaluate(part, 'x', body, faces).rows))
+
+
+class TrimmedRailMeasurementTests(RailMeasurementTests):
+    def edges(self, model, body, faces, split=False):
+        depth = float(SIZES[model]['h'])
+        low, high = body['bbox']['min'][2], body['bbox']['max'][2]
+        edges = []
+        for index, face in enumerate(faces):
+            wall = face['cylinder']
+            cx, cy = wall['origin'][:2]
+            radius = wall['radius']
+            levels = (low, high-depth) if index % 2 == 0 else (high-depth, high)
+            for z in levels:
+                count = 4 if split else 1
+                for n in range(count):
+                    def point(t):
+                        return [cx+radius*math.cos(t), cy+radius*math.sin(t), z]
+                    a, b = 2*math.pi*n/count, 2*math.pi*(n+1)/count
+                    edges.append(dict(start=point(a), end=point(b), mid=point((a+b)/2),
+                                      length=radius*(b-a)))
+        return edges
+
+    def test_trimmed_depth_every_size_axis_and_split(self):
+        for model in SIZES:
+            for axis in ('x', 'y'):
+                for split in (False, True):
+                    with self.subTest(model=model, axis=axis, split=split):
+                        part, body, faces = self.fixture(model, axis)
+                        edges = self.edges(model, body, faces, split)
+                        # Orientation and duplicates cannot affect the depth.
+                        reverse = copy.deepcopy(edges)
+                        for e in reverse:
+                            e['start'], e['end'] = e['end'], e['start']
+                        rows = evaluate(part, axis, body, faces, edges+reverse).rows
+                        self.assertTrue(all(r[0] is True for r in rows), rows)
+
+    def test_wrong_depth_missing_rims_and_disconnected_step_fail(self):
+        part, body, faces = self.fixture('AG25H', 'x')
+        good = self.edges('AG25H', body, faces)
+        mutations = [[], good[1:]]
+        for indices, delta in (((1, 2), 1), ((2,), 1), ((3,), -1)):
+            broken = copy.deepcopy(good)
+            for index in indices:
+                for key in ('start', 'mid', 'end'):
+                    broken[index][key][2] += delta
+            mutations.append(broken)
+        broken = copy.deepcopy(good)
+        broken[2]['length'] += 1
+        mutations.append(broken)
+        for edges in mutations:
+            rows = evaluate(part, 'x', body, faces, edges).rows
+            self.assertTrue(any(r[0] is False for r in rows), rows)
+            self.assertFalse(any(r[0] == 'GAP' for r in rows))
+
+    def test_unrelated_edges_and_seams_do_not_define_trims(self):
+        part, body, faces = self.fixture('AG30H', 'y')
+        edges = self.edges('AG30H', body, faces, split=True)
+        junk = copy.deepcopy(edges[:4])
+        for edge in junk:
+            for key in ('start', 'mid', 'end'):
+                edge[key][0] += 200
+        # A cylinder seam is not a horizontal circular rim.
+        point = faces[0]['cylinder']['origin'].copy()
+        seam = dict(start=point, end=[*point[:2], point[2]+10],
+                    mid=[*point[:2], point[2]+5], length=10)
+        rows = evaluate(part, 'y', body, faces, edges+junk+[seam]).rows
+        self.assertTrue(all(row[0] is True for row in rows), rows)
+
+    def test_extra_trim_elevation_fails(self):
+        part, body, faces = self.fixture('AG20H', 'x')
+        edges = self.edges('AG20H', body, faces)
+        extra = copy.deepcopy(edges[-1])
+        for key in ('start', 'mid', 'end'):
+            extra[key][2] -= 1
+        rows = evaluate(part, 'x', body, faces, edges+[extra]).rows
+        self.assertTrue(any(row[0] is False for row in rows), rows)

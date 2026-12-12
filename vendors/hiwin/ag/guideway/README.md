@@ -1,7 +1,7 @@
-# HIWIN AG angle guideway catalogue foundation
+# HIWIN AG angle guideway catalog foundation
 
 Version planned: 0.1.0. This is not an insertable generator and is not registered.
-The supplied 2024 catalogue defines a matched assembly of perpendicular rails;
+The supplied 2024 catalog defines a matched assembly of perpendicular rails;
 standalone block and rail ordering codes are not published in this chapter.
 
 The dimension ledger transcribes all five rows of the p.210 table, including
@@ -13,7 +13,7 @@ Page 209 conflicts with itself for AG30 lengths 1640 and 2040 mm. The parser
 refuses these against the explicit 1200 mm maximum. Standard end distances are
 20 mm; custom end distances and special E variants require further dimensions.
 Accessories, seals, grease nipples, end caps, internal circulation and raceways
-are not modelled. No guessed density or tuned drawing dimensions are used.
+are not modeled. No guessed density or tuned drawing dimensions are used.
 
 The full recipe, SolidCraft reader, vector measurements and independent model
 probes remain required before registration. Preview and public proofs require CI.
@@ -26,7 +26,7 @@ cover all five patterns and the printed relation B + 2 B1 = L1.
 
 K1 is also merged across each AG25 and AG30 C/H pair: 4.2 mm and
 5.25 mm respectively. It is independent of the adjacent B1 column.
-The catalogue reader retains X/Y mounting types and the Roman matched-rail
+The catalog reader retains X/Y mounting types and the Roman matched-rail
 count; p.203 does not state a ten-rail limit. These metadata do not imply
 that either mounting type has an implemented insertion model.
 
@@ -36,7 +36,7 @@ FAIL. No zero mass or assumed material density is used as a reference value.
 
 `src/rail.py` defines independent top-mount rail requirements: envelope,
 nominal through bore, counterbore diameter/depth, hole count, every axial
-centre, both end distances and each pitch. These are requirements for future
+center, both end distances and each pitch. These are requirements for future
 SolidCraft probes, not generated geometry. Bottom-mounted rails refuse these
 requirements because p.204 refers their dimensions to HG. Missing probes are
 GAPs; incorrect supplied probes fail. Rail count uses exact equality.
@@ -54,9 +54,14 @@ pair-level contract. Tests perturb every block label for every size to check
 that wrong available measurements fail.
 
 `src/rail_measure.py` now extracts envelope, hole counts, nominal bore and
-counterbore diameters, and axial/transverse hole centres from one rail body's
+counterbore diameters, and axial/transverse hole centers from one rail body's
 SolidCraft measurement and face responses. It accepts translated X/Y rails
 and deduplicates split cylindrical walls. Wrong geometry and missing required
-geometry fail; counterbore depth remains a declared GAP because infinite
-cylinder axes do not measure the trimmed wall's extent. This adapter has only
-fixture validation and is not connected to an insertion model.
+geometry fail. When model.edges are supplied, circular rim elevations measure
+counterbore depth for each hole, check that the counterbore opens at the rail
+top, and check that the through bore reaches the bottom and meets its
+counterbore. Reconstructed circular arcs must agree with reported edge lengths;
+split and reversed arcs are supported. Missing or incorrect required rims fail.
+When edges are not supplied, depth stays a declared GAP: infinite cylinder axes
+do not measure trimmed wall extent. This adapter has only fixture validation
+and is not connected to an insertion model.
