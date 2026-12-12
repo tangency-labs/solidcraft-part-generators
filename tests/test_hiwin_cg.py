@@ -95,3 +95,65 @@ class CGChecks(unittest.TestCase):
         for code in ('CGH25CAE2R1600EZAPII+DD+CS', 'CGH25CAEZAP+DD', 'CGR25R1200EP+CS'):
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'special E.*drawing'):
                 cg.parse(code)
+
+
+class CGRailMeasurements(unittest.TestCase):
+    setUpClass = classmethod(CGChecks.setUpClass.__func__)
+
+    def fixture(self, mounting='R'):
+        # Independent synthetic body: translated from the origin; five holes.
+        body = {'bodies': [{'closed': True, 'bbox': {
+            'min': [10, 100, 4], 'max': [33, 380, 28.25]}}]}
+        faces = []
+        for y in (120, 180, 240, 300, 360):
+            for radius in ((3, 5.5) if mounting == 'R' else (3,)):
+                faces.append({'cylinder': {'radius': radius,
+                              'origin': [21.5, y, 10], 'axis': [0, 0, -1]}})
+        return body, faces
+
+    def test_extracts_translated_body_without_design_tables(self):
+        body, faces = self.fixture()
+        measured, stations = self.checker.rail_measurements(body, faces, 'R')
+        self.assertEqual(measured, {'rail.WR': 23, 'rail.HR': 24.25,
+                         'rail.L': 280, 'rail.d': 6, 'rail.D': 11,
+                         'rail.E': 20, 'rail.P': 60})
+        self.assertEqual(stations, [(20, 0), (80, 0), (140, 0), (200, 0), (260, 0)])
+
+    def test_each_station_detects_missing_and_displaced_holes(self):
+        part = cg.parse('CGR25R280P')
+        for fault in ('missing', 'displaced', 'counterbore', 'diameter', 'off_axis'):
+            with self.subTest(fault=fault):
+                body, faces = self.fixture()
+                if fault == 'missing':
+                    del faces[4:6]
+                elif fault == 'displaced':
+                    faces[4]['cylinder']['origin'][1] += 1
+                elif fault == 'counterbore':
+                    faces[5]['cylinder']['origin'][1] += 1
+                elif fault == 'diameter':
+                    faces[4]['cylinder']['radius'] += .1
+                else:
+                    faces[4]['cylinder']['origin'][0] += 1
+                rows = self.checker.evaluate_rail(part, body, faces).rows
+                pattern = [r for r in rows if 'hole ' in r[1] or 'counterbore ' in r[1]
+                           or 'station count' in r[1]]
+                self.assertTrue(any(r[0] is False for r in pattern))
+
+    def test_split_cylinder_faces_are_deduplicated(self):
+        body, faces = self.fixture()
+        extra = {'cylinder': {'radius': 3, 'origin': [21.5,120,20], 'axis': [0,0,1]}}
+        measured, stations = self.checker.rail_measurements(body, faces+[extra], 'R')
+        self.assertEqual(len(stations), 5)
+        self.assertEqual(measured['rail.d'], 6)
+
+    def test_depth_and_thread_pitch_never_inferred(self):
+        body, faces = self.fixture('T')
+        rows = self.checker.evaluate_rail(cg.parse('CGR25T280P'), body, faces).rows
+        for name in ('rail.depth', 'rail.thread_pitch'):
+            self.assertIs(next(r for r in rows if r[1] == name)[0], False)
+        self.assertIs(next(r for r in rows if r[1] == 'rail.thread_d')[0], True)
+
+    def test_missing_or_multiple_bodies_fail(self):
+        body, faces = self.fixture()
+        for bad in ({}, {'bodies': body['bodies']*2}, {'bodies': [{'closed': False}]}):
+            self.assertEqual(self.checker.rail_measurements(bad, faces, 'R'), ({}, []))
