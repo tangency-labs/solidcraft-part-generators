@@ -276,6 +276,342 @@
           "param:clearance": "12"
         }
       }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL15CA",
+        "values": {
+          "param:body_length": "68",
+          "param:body_width": "34",
+          "param:body_height": "20.0",
+          "param:clearance": "4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW15CC",
+        "values": {
+          "param:body_length": "68",
+          "param:body_width": "47",
+          "param:body_height": "20.0",
+          "param:clearance": "4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL20CA",
+        "values": {
+          "param:body_length": "86",
+          "param:body_width": "44",
+          "param:body_height": "25.0",
+          "param:clearance": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW20CC",
+        "values": {
+          "param:body_length": "86",
+          "param:body_width": "63",
+          "param:body_height": "25.0",
+          "param:clearance": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL20HA",
+        "values": {
+          "param:body_length": "106",
+          "param:body_width": "44",
+          "param:body_height": "25.0",
+          "param:clearance": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW20HC",
+        "values": {
+          "param:body_length": "106",
+          "param:body_width": "63",
+          "param:body_height": "25.0",
+          "param:clearance": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL25CA",
+        "values": {
+          "param:body_length": "97.9",
+          "param:body_width": "48",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW25CC",
+        "values": {
+          "param:body_length": "97.9",
+          "param:body_width": "70",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL25HA",
+        "values": {
+          "param:body_length": "114.4",
+          "param:body_width": "48",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW25HC",
+        "values": {
+          "param:body_length": "114.4",
+          "param:body_width": "70",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL30CA",
+        "values": {
+          "param:body_length": "109.8",
+          "param:body_width": "60",
+          "param:body_height": "36.0",
+          "param:clearance": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW30CC",
+        "values": {
+          "param:body_length": "109.8",
+          "param:body_width": "90",
+          "param:body_height": "36.0",
+          "param:clearance": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL30HA",
+        "values": {
+          "param:body_length": "131.8",
+          "param:body_width": "60",
+          "param:body_height": "36.0",
+          "param:clearance": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW30HC",
+        "values": {
+          "param:body_length": "131.8",
+          "param:body_width": "90",
+          "param:body_height": "36.0",
+          "param:clearance": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL35CA",
+        "values": {
+          "param:body_length": "124",
+          "param:body_width": "70",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW35CC",
+        "values": {
+          "param:body_length": "124",
+          "param:body_width": "100",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL35HA",
+        "values": {
+          "param:body_length": "151.5",
+          "param:body_width": "70",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW35HC",
+        "values": {
+          "param:body_length": "151.5",
+          "param:body_width": "100",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL45CA",
+        "values": {
+          "param:body_length": "153.2",
+          "param:body_width": "86",
+          "param:body_height": "52.0",
+          "param:clearance": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW45CC",
+        "values": {
+          "param:body_length": "153.2",
+          "param:body_width": "120",
+          "param:body_height": "52.0",
+          "param:clearance": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL45HA",
+        "values": {
+          "param:body_length": "187",
+          "param:body_width": "86",
+          "param:body_height": "52.0",
+          "param:clearance": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW45HC",
+        "values": {
+          "param:body_length": "187",
+          "param:body_width": "120",
+          "param:body_height": "52.0",
+          "param:clearance": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL55CA",
+        "values": {
+          "param:body_length": "183.7",
+          "param:body_width": "100",
+          "param:body_height": "60.0",
+          "param:clearance": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW55CC",
+        "values": {
+          "param:body_length": "183.7",
+          "param:body_width": "140",
+          "param:body_height": "60.0",
+          "param:clearance": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL55HA",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "100",
+          "param:body_height": "60.0",
+          "param:clearance": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW55HC",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "140",
+          "param:body_height": "60.0",
+          "param:clearance": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW65CC",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "170",
+          "param:body_height": "78.0",
+          "param:clearance": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW65HC",
+        "values": {
+          "param:body_length": "295",
+          "param:body_width": "170",
+          "param:body_height": "78.0",
+          "param:clearance": "12"
+        }
+      }
     }
   ]
 }

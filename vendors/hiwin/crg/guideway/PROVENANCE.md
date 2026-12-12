@@ -13,6 +13,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | Id | Document | URL | Pages used |
 |----|----------|-----|-----------|
 | S183 | HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-11 (1) | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 183; PDF page index 185 |
+| S184 | HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-11 (2) | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 184; PDF page index 186 |
+| S185 | HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-11 (3) | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 185; PDF page index 187 |
+| S173 | HIWIN Linear Guideway G99TE24-2410 (2024), section 2-10-3 model numbers | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 173; PDF page index 175 |
 
 0 cited rows (). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
@@ -21,17 +24,17 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 Data tables (every row cites a source id and page):
 
-- `data/blocks.csv`: 15 rows
+- `data/blocks.csv`: 43 rows
 - `data/rails.csv`: 8 rows
 
-Sources hash: `sha256:6025979df10b458f8fb55996b0ebfef43ab512ba912cd7e1bbb37c6a4db80f96` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:65fbbbfc9e0e65cef63d138131e8444fdb325acde5a65a7124e66aca48b5cd41` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 3.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 10.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -41,9 +44,9 @@ Sources hash: `sha256:6025979df10b458f8fb55996b0ebfef43ab512ba912cd7e1bbb37c6a4d
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
 - INCOMPLETE: envelope only; not suitable for fit or function
-- Rail, CRGL, CRGW, assemblies and options are not modelled
+- Rail, assemblies and options are not modelled; CRGL and CRGW are envelopes only
 - Mounting holes, rail seating, rollers, seals, end caps, grease nipples and cover strip are not modelled
-- Every dimension except block envelope width and length remains a GAP; mass and vector proof remain GAPs
+- Every dimension except block envelope width, length, top height and bottom clearance remains a GAP; mass and vector proof remain GAPs
 
 ## Stamp stored on a placed part
 
@@ -52,7 +55,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.crg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:6025979df10b458f8fb55996b0ebfef43ab512ba912cd7e1bbb37c6a4db80f96"
+  "sources_hash": "sha256:65fbbbfc9e0e65cef63d138131e8444fdb325acde5a65a7124e66aca48b5cd41"
 }
 ```
 

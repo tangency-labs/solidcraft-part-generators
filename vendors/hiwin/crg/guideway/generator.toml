@@ -15,13 +15,13 @@ vendor = "HIWIN"
 [[declares.matches]]
 id = "crg-block"
 generator = "guideway"
-pattern = '^CRGH(?:15|20|25|30|35|45|55|65)(?:CA|HA)(?:Z0|ZA)[HP]\+CS$'
+pattern = '^CRG[HLW](?:15|20|25|30|35|45|55|65)(?:CA|HA|CC|HC)(?:Z0|ZA)[HP]\+CS$'
 flags = "i"
 confidence = "exact"
 params = {}
 examples = ["CRGH15CAZAP+CS"]
 negative_examples = ["CRGH15HAZAP+CS"]
 [inputs]
-model_code = { choices = ["CRGH15CA", "CRGH20CA", "CRGH20HA", "CRGH25CA", "CRGH25HA", "CRGH30CA", "CRGH30HA", "CRGH35CA", "CRGH35HA", "CRGH45CA", "CRGH45HA", "CRGH55CA", "CRGH55HA", "CRGH65CA", "CRGH65HA"] }
+model_code = { choices = ["CRGH15CA", "CRGH20CA", "CRGH20HA", "CRGH25CA", "CRGH25HA", "CRGH30CA", "CRGH30HA", "CRGH35CA", "CRGH35HA", "CRGH45CA", "CRGH45HA", "CRGH55CA", "CRGH55HA", "CRGH65CA", "CRGH65HA", "CRGL15CA", "CRGW15CC", "CRGL20CA", "CRGW20CC", "CRGL20HA", "CRGW20HC", "CRGL25CA", "CRGW25CC", "CRGL25HA", "CRGW25HC", "CRGL30CA", "CRGW30CC", "CRGL30HA", "CRGW30HC", "CRGL35CA", "CRGW35CC", "CRGL35HA", "CRGW35HC", "CRGL45CA", "CRGW45CC", "CRGL45HA", "CRGW45HC", "CRGL55CA", "CRGW55CC", "CRGL55HA", "CRGW55HC", "CRGW65CC", "CRGW65HC"] }
 [guarantee]
-not_guaranteed = ["INCOMPLETE: envelope only; not suitable for fit or function", "Rail, CRGL, CRGW, assemblies and options are not modelled", "Mounting holes, rail seating, rollers, seals, end caps, grease nipples and cover strip are not modelled", "Every dimension except block envelope width and length remains a GAP; mass and vector proof remain GAPs"]
+not_guaranteed = ["INCOMPLETE: envelope only; not suitable for fit or function", "Rail, assemblies and options are not modelled; CRGL and CRGW are envelopes only", "Mounting holes, rail seating, rollers, seals, end caps, grease nipples and cover strip are not modelled", "Every dimension except block envelope width, length, top height and bottom clearance remains a GAP; mass and vector proof remain GAPs"]

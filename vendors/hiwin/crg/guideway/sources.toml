@@ -3,3 +3,21 @@ id = "S183"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-11 (1)"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 pages = "183; PDF page index 185"
+
+[[source]]
+id = "S184"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-11 (2)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "184; PDF page index 186"
+
+[[source]]
+id = "S185"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-11 (3)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "185; PDF page index 187"
+
+[[source]]
+id = "S173"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), section 2-10-3 model numbers"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "173; PDF page index 175"

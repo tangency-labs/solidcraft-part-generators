@@ -1,11 +1,26 @@
 # HIWIN CRG guideway
 
-Version 0.1.0 is incomplete: CRGH block envelopes only, not usable guideway geometry.
-Source: HIWIN Linear Guideway G99TE24-2410 (2024), printed p.183.
-The data includes eight rail sizes and fifteen square block variants. The recipe
-contains only the block envelope. No fit, mounting, mass or drawing proof is claimed.
-The checker retains omitted printed requirements as GAPs, never passes.
+Version 0.1.0 remains incomplete: block envelopes only, not usable guideway geometry.
+Sources: HIWIN Linear Guideway G99TE24-2410 (2024), printed pp.173, 183–185.
+The data includes eight rail sizes and 43 block variants: 15 CRGH square blocks,
+13 CRGL low square blocks and 15 CRGW flange blocks. CRGL65 and super-heavy
+size 15 blocks are not tabulated. Square blocks use CA/HA; flange blocks use
+CC/HC. Each data row cites its own printed dimension table.
 
-Pending: complete chapter grammar, CRGL and CRGW tables, rail and assembly recipes,
-nominal mounting holes, cover-strip fixtures, independent dimension measurements,
-vector crops and two-axis scale measurements. CI must build and inspect the recipe.
+The recipe contains rectangular envelopes for every tabulated block. Only L, W,
+H (top above the rail datum) and H1 (bottom clearance) are measured. Nominal
+mounting diameters and depths, and flange C1/T1, have independent spec rows but
+remain GAPs. Missing or incorrect envelope measurements fail. No fit, mounting,
+mass or drawing proof is claimed. Density is not established, so published block
+masses remain GAPs; no density has been selected to match an envelope.
+
+Interchangeable blocks accept Z0/ZA preload and H/P accuracy with +CS. ZB and
+SP/UP require matched assemblies. Special blocks, seal extensions, rails and
+assemblies are refused explicitly because their geometry is not implemented.
+No fillets or drawn-only values are used; no back-solving or source conflict
+is claimed. Printed labels take precedence over drawing proportions.
+
+Pending: rail and assembly recipes and grammar, nominal mounting holes, flange
+and seating profiles, cover-strip fixtures, independent probes for the remaining
+labels, vector crops, stroke widths and two-axis scales. CI must build and
+inspect the recipe. DRAWINGS is empty and no overlay agreement is claimed.
