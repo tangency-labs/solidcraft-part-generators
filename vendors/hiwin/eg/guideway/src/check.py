@@ -1,5 +1,5 @@
 """Independent checks of catalogue envelopes; unresolved features remain GAPs."""
-from runtime.check import Rows, run_measure, hole_cylinders
+from runtime.check import Rows, run_measure, hole_cylinders, uniq
 from .catalogue import _EGH, _EGW
 from runtime.table import num
 
@@ -18,6 +18,18 @@ def check(part, design, out):
     commands = [{'command': 'inspect.measure', 'params': {}}]
     if part.kind != 'block':
         commands.append({'command': 'model.faces', 'params': {'body': 'Rail'}})
+    if part.block:
+        commands.extend({'command': 'model.faces', 'params': {'body': f'Block {i+1}'}}
+                        for i in range(part.n_blocks))
+    # Face-to-face measurements use printed values only to locate the faces.
+    # The distance returned by the kernel is the measured value, not the probe.
+    depth_index = len(commands)
+    if part.kind != 'block':
+        x = part.end_distance
+        r = part.rail
+        commands.append({'command': 'inspect.measure', 'params': {'items': [
+            {'type': 'face', 'body': 'Rail', 'point': [x+r['D']/2+1, 0, r['HR']]},
+            {'type': 'face', 'body': 'Rail', 'point': [x+(r['D']+r['d'])/4, 0, r['HR']-r['h']]}]}})
     result = run_measure(design, commands, out, 'eg-envelope')
     bodies = {b['name']: b for b in result[0]['bodies']}
     rows = Rows()
@@ -56,13 +68,44 @@ def check(part, design, out):
                 rows.num(f'Rail {label} {i+1} position E+iP',
                          part.end_distance+i*part.rail['P'],
                          h['origin'][0] if h else None, .005, 'S15 p.56 Eq.2.2')
-        rows.num('Rail h', part.rail['h'], None, .005, 'S15 p.57-59',
-                 'Counterbore floor measurement not implemented')
+        rows.num('Rail h', part.rail['h'],
+                 result[depth_index].get('distance_mm') if len(result) > depth_index else None,
+                 .005, 'S15 p.57-59')
         rows.gap('Rail mass kg/m', RAIL_MASS[part.size], None, 'S15 p.57-59 Weight',
                  'No density is published in the supplied pages; no mass comparison claimed')
     if part.block:
+        offset = 2 if part.kind != 'block' else 1
+        for i in range(part.n_blocks):
+            label = f'Block {i+1} '
+            reply = result[offset+i] if len(result) > offset+i else {}
+            if isinstance(reply, list):
+                reply = reply[0] if reply else {}
+            holes = [h for h in hole_cylinders(reply.get('faces', []))
+                     if abs(h['axis'][2]) > .999]
+            rows.eq(label+'mounting hole count', part.block['n_holes'], len(holes), 'S15 p.57-59')
+            nominal = float(part.block['M'][1:])
+            for j, hole in enumerate(holes):
+                rows.num(label+f'mounting diameter {j+1}', nominal, 2*hole['radius'], .005, 'S15 p.57-59')
+            ys = uniq([h['origin'][1] for h in holes])
+            xs = uniq([h['origin'][0] for h in holes])
+            bounds = bodies.get(f'Block {i+1}', {}).get('bbox', {})
+            lo, hi = bounds.get('min', [None]*3), bounds.get('max', [None]*3)
+            rows.num(label+'B', part.block['B'], ys[-1]-ys[0] if len(ys) == 2 else None, .005, 'S15 p.57-59')
+            for side in (0, 1):
+                actual = None
+                if len(ys) == 2 and lo[1] is not None:
+                    actual = ys[0]-lo[1] if side == 0 else hi[1]-ys[-1]
+                rows.num(label+f'B1 side {side+1}', part.block['B1'], actual, .005, 'S15 p.57-59')
+            rows.num(label+'N', part.block['N'], -lo[1]-part.rail['WR']/2 if lo[1] is not None else None, .005, 'S15 p.57-59')
+            if part.block['C'] is not None:
+                rows.num(label+'C', part.block['C'], xs[-1]-xs[0] if len(xs) == 2 else None, .005, 'S15 p.57-59')
+            ends = [bodies.get(f'Block {i+1} End {side} (appearance, approximate)', {}).get('bbox', {})
+                    for side in (-1, 1)]
+            start = ends[0].get('min', [None]*3)[0]
+            end = ends[1].get('max', [None]*3)[0]
+            rows.num(label+'L', part.block['L'], end-start if start is not None and end is not None else None, .005, 'S15 p.57-59')
         raw = (_EGH if part.series == 'EGH' else _EGW)[part.size]
-        for label in ('N', 'B', 'B1', 'C', 'L', 'K1', 'K2', 'G', 'T', 'T1', 'H2', 'H3'):
+        for label in ('K1', 'K2', 'G', 'T', 'T1', 'H2', 'H3'):
             if label == 'T1' and part.series == 'EGH':
                 continue
             if label == 'C' and part.load == 'S':
@@ -71,8 +114,6 @@ def check(part, design, out):
                    'K1': 'K1_sa' if part.load == 'S' else 'K1_ca'}.get(label, label)
             rows.num('Block '+label, num(raw[key]), None, .005, 'S15 '+raw['page'],
                      'Independent feature measurement not implemented')
-        nominal = num(raw['hole_d_b']) if part.mount == 'B' else float(raw['M'][1:])
-        rows.num('Block nominal mounting diameter', nominal, None, .005, 'S15 '+raw['page'])
         if part.series == 'EGH':
             rows.num('Block mounting depth l', num(raw['l']), None, .005, 'S15 '+raw['page'])
         rows.gap('Block mass kg', BLOCK_MASS[part.series][part.size][part.load == 'C'],

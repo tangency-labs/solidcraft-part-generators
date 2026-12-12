@@ -56,6 +56,47 @@ class EgCatalogue(unittest.TestCase):
                     self.assertTrue(all(r[0] is False for r in rows))
                     self.assertTrue(any('mass' in r[1] for r in rows))
 
+    def test_mounting_checks_detect_shifted_axis(self):
+        import importlib
+        from unittest.mock import patch
+        name = 'eg_mount_tests'
+        package = type(sys)(name)
+        package.__path__ = [str(DIR / 'src')]
+        sys.modules[name] = package
+        checker = importlib.import_module(name + '.check')
+        part = eg.parse('EGH20CA')
+        bodies = [{'name': 'Block 1', 'bbox': {'min': [-24.05, -21, 6], 'max': [24.05, 21, 28]}}]
+        for side, x in [(-1, (-34.55, -24.05)), (1, (24.05, 34.55))]:
+            bodies.append({'name': f'Block 1 End {side} (appearance, approximate)',
+                           'bbox': {'min': [x[0], -21, 6], 'max': [x[1], 21, 28]}})
+        def measured(shift):
+            faces = [{'cylinder': {'axis': [0, 0, 1], 'origin': [x, y+shift, 28], 'radius': 2.5}}
+                     for x in (-16, 16) for y in (-16, 16)]
+            with patch.object(checker, 'run_measure', return_value=[{'bodies': bodies}, {'faces': faces}]):
+                return {r[1]: r[0] for r in checker.check(part, None, None).rows}
+        good = measured(0)
+        for label in ('B', 'B1 side 1', 'B1 side 2', 'N', 'C', 'L', 'mounting hole count'):
+            self.assertIs(good['Block 1 '+label], True)
+        bad = measured(1)
+        self.assertIs(bad['Block 1 B1 side 1'], False)
+        self.assertIs(bad['Block 1 B1 side 2'], False)
+
+    def test_counterbore_depth_uses_measured_distance(self):
+        import importlib
+        from unittest.mock import patch
+        name = 'eg_depth_tests'
+        package = type(sys)(name)
+        package.__path__ = [str(DIR / 'src')]
+        sys.modules[name] = package
+        checker = importlib.import_module(name + '.check')
+        for depth, expected in ((4.5, True), (5.5, False), (None, False)):
+            reply = [{'bodies': []}, {'faces': []}, {'distance_mm': depth}]
+            with patch.object(checker, 'run_measure', return_value=reply) as measure:
+                rows = checker.check(eg.parse('EGR15R160'), None, None).rows
+                self.assertIs(next(r[0] for r in rows if r[1] == 'Rail h'), expected)
+                commands = measure.call_args.args[1]
+                self.assertEqual(commands[-1]['command'], 'inspect.measure')
+
     def test_printed_masses_cover_every_size(self):
         from runtime.table import read_csv
         rows = read_csv(DIR / 'data/masses.csv')
