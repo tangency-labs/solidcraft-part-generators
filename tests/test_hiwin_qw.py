@@ -185,6 +185,32 @@ class QWBlockMeasurementTests(unittest.TestCase):
                     missing = self.evaluate(part, {}).rows
                     self.assertTrue(all(r[0] is False for r in missing if r[1] in checked))
 
+    def test_protection_length_uses_selected_catalog_table(self):
+        for model in qw.BLOCK_PATTERNS:
+            for option in ('ZZ', 'DD', 'KK'):
+                with self.subTest(model=model, option=option):
+                    part = qw.parse(model+'ZAC+'+option)
+                    spec = part.spec
+                    length = float(part.protection['length'])
+                    width = float(spec['W'])
+                    body = {'closed': True, 'bbox': {
+                        'min': [-width/2, -length/2, float(spec['H1'])],
+                        'max': [width/2, length/2, float(spec['H'])]}}
+                    result = self.evaluate(part, {'bodies': [body]}).rows
+                    name = 'protected block length '+option
+                    row = next(r for r in result if r[1] == name)
+                    self.assertIs(row[0], True)
+                    self.assertEqual(row[5], 'S126 p.126')
+                    base = next(r for r in result if r[1] == 'L')
+                    self.assertEqual(base[0], 'GAP')
+                    self.assertIn('obscured', base[-1])
+                    # An unmodified SS block must fail for every protection.
+                    body['bbox']['max'][1] = -length/2+float(spec['L'])
+                    result = self.evaluate(part, {'bodies': [body]}).rows
+                    self.assertIs(next(r[0] for r in result if r[1] == name), False)
+                    result = self.evaluate(part, {}).rows
+                    self.assertIs(next(r[0] for r in result if r[1] == name), False)
+
     def test_mounting_pattern_for_every_model(self):
         import copy
         for size in qw.RAILS:

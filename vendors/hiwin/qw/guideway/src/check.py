@@ -103,6 +103,14 @@ def evaluate_block(part, measurement, faces=None):
         'H': hi[2] if hi else None,
         'H1': lo[2] if lo else None,
     }
+    protection_option = next((o for o in part.options if o in ('ZZ', 'DD', 'KK')), 'SS')
+    if protection_option != 'SS':
+        # L in pp.129–130 is the standard block, not the protected envelope.
+        # Measuring the full envelope cannot independently recover that L.
+        measured.pop('L')
+        rows.num('protected block length '+protection_option,
+                 float(part.protection['length']),
+                 hi[1]-lo[1] if lo and hi else None, .005, 'S126 p.126')
     # Printed four/six nominal mounting bores, measured from cylinder axes.
     # Sorting each column separately preserves the correspondence if a bore
     # has moved. Neither the centre nor the edge offsets use a design table.
@@ -154,7 +162,9 @@ def evaluate_block(part, measurement, faces=None):
         else:
             reason = ('no cited material density or block material composition'
                       if label == 'block_kg' else
-                      'independent feature measurement not implemented')
+                      ('base block length obscured by selected protection'
+                       if label == 'L' and protection_option != 'SS' else
+                       'independent feature measurement not implemented'))
             rows.rows.append((GAP, label, spec['value'], '-', '', source,
                               'DECLARED GAP: '+reason))
     return rows

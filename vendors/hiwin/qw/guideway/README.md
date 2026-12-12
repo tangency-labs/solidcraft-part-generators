@@ -1,6 +1,6 @@
-# HIWIN QW catalogue foundation
+# HIWIN QW catalog foundation
 
-This is an **incomplete, unregistered catalogue foundation**, not an insertable
+This is an **incomplete, unregistered catalog foundation**, not an insertable
 SolidCraft generator. No geometry or proof has been validated. It must not be
 published as Checked. The intended generator id is `hiwin.qw.guideway`, version
 0.1.0.
@@ -11,7 +11,7 @@ for QWH17/21/27/35CA (printed p.129) and QWW17/21/27/35CC (printed p.130).
 `data/rails.csv` records p.128 length rules. Each row cites its source and printed
 page. A dash is retained as not applicable, never converted to zero.
 
-`src/catalogue.py` independently recognises p.120 block, rail and matched assembly
+`src/catalog.py` independently recognizes p.120 block, rail and matched assembly
 codes, including special requests and options. Recognition does not promise
 geometry for special requests. Equal-end-distance non-standard rails use Eq.2.3
 with positive E no greater than P/2; a particular custom E needs manufacturer
@@ -24,7 +24,7 @@ the assembled block are supported by an authoritative source. No density is
 inferred from a bounding box. No drawn-only dimension has been invented or
 back-solved.
 
-Additional catalogue tables now cover lubrication drilling and o-ring limits
+Additional catalog tables now cover lubrication drilling and o-ring limits
 (p.124), seal and scraper thicknesses (p.125), nominal and maximum protection
 lengths (p.126), and installation shoulder/fillet limits (p.127). Installation
 limits describe the mating support; they are not radii to add to the part.
@@ -45,11 +45,11 @@ synthetic measurements solely to verify that missing or wrong geometry fails;
 these are not evidence that a QW model has been built.
 
 The rail mounting pattern has two rows separated by printed WB, not a single
-centreline row (p.128: 2 x n holes; p.129 end view). Each row has the p.128
+centerline row (p.128: 2 x n holes; p.129 end view). Each row has the p.128
 pitch and equal end distances. The checker tests every through bore and its
 coaxial counterbore at the measured X/Y position, and measures WB, P and both
 end distances directly from those positions. Synthetic tests reject the old
-centreline pattern, missing bores and displaced counterbores for all four sizes.
+centerline pattern, missing bores and displaced counterbores for all four sizes.
 
 Mounting hole counts are transcribed separately in `data/block-patterns.csv`:
 QWH17/21CA and QWW17CC have four; QWH27/35CA and QWW21/27/35CC have six
@@ -57,3 +57,10 @@ QWH17/21CA and QWW17CC have four; QWH27/35CA and QWW21/27/35CC have six
 and B1 are checked on all three transverse rows. The middle row's longitudinal
 ordinate is drawn-only and remains a declared GAP pending vector measurement;
 it is not inferred as half C. Nominal diameter is checked on every hole.
+
+For ZZ/DD/KK blocks the envelope check uses the selected nominal protection
+length from p.126, rather than the standard SS length L from pp.129–130.
+The base length L remains an explicit GAP because the protected envelope does
+not measure it independently. Tests reject an unchanged SS envelope for each
+option on all eight models. Maximum projection lengths, seal thicknesses and
+protection geometry remain unmeasured; this correction does not validate them.
