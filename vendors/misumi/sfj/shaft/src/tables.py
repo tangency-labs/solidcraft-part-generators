@@ -2,7 +2,7 @@
 from .shaft import read
 
 def tables(design):
-    if design not in ('straight-shaft', 'wrench-shaft', 'set-flat-shaft'):
+    if design not in ('straight-shaft', 'wrench-shaft', 'set-flat-shaft', 'two-set-flat-shaft'):
         raise ValueError(design)
     out = {}
     for name in ('sizes.csv', 'types.csv', 'refusals.csv', 'stock.csv', 'flats.csv', 'set-flats.csv'):

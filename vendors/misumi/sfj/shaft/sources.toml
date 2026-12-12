@@ -1502,7 +1502,7 @@ status = "published"
 
 [[dimension]]
 id = 186
-item = "D3 FC depth h"
+item = "D3 FC/WFC depth h"
 value = "0.5"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1510,7 +1510,7 @@ status = "published"
 
 [[dimension]]
 id = 187
-item = "D4 FC depth h"
+item = "D4 FC/WFC depth h"
 value = "0.5"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1518,7 +1518,7 @@ status = "published"
 
 [[dimension]]
 id = 188
-item = "D5 FC depth h"
+item = "D5 FC/WFC depth h"
 value = "0.5"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1526,7 +1526,7 @@ status = "published"
 
 [[dimension]]
 id = 189
-item = "D6 FC depth h"
+item = "D6 FC/WFC depth h"
 value = "1"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1534,7 +1534,7 @@ status = "published"
 
 [[dimension]]
 id = 190
-item = "D8 FC depth h"
+item = "D8 FC/WFC depth h"
 value = "1"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1542,7 +1542,7 @@ status = "published"
 
 [[dimension]]
 id = 191
-item = "D10 FC depth h"
+item = "D10 FC/WFC depth h"
 value = "1"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1550,7 +1550,7 @@ status = "published"
 
 [[dimension]]
 id = 192
-item = "D12 FC depth h"
+item = "D12 FC/WFC depth h"
 value = "1"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1558,7 +1558,7 @@ status = "published"
 
 [[dimension]]
 id = 193
-item = "D13 FC depth h"
+item = "D13 FC/WFC depth h"
 value = "1"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1566,7 +1566,7 @@ status = "published"
 
 [[dimension]]
 id = 194
-item = "D15 FC depth h"
+item = "D15 FC/WFC depth h"
 value = "1"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1574,7 +1574,7 @@ status = "published"
 
 [[dimension]]
 id = 195
-item = "D16 FC depth h"
+item = "D16 FC/WFC depth h"
 value = "1"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1582,7 +1582,7 @@ status = "published"
 
 [[dimension]]
 id = 196
-item = "D18 FC depth h"
+item = "D18 FC/WFC depth h"
 value = "1"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1590,7 +1590,7 @@ status = "published"
 
 [[dimension]]
 id = 197
-item = "D20 FC depth h"
+item = "D20 FC/WFC depth h"
 value = "2"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1598,7 +1598,7 @@ status = "published"
 
 [[dimension]]
 id = 198
-item = "D25 FC depth h"
+item = "D25 FC/WFC depth h"
 value = "2"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1606,7 +1606,7 @@ status = "published"
 
 [[dimension]]
 id = 199
-item = "D30 FC depth h"
+item = "D30 FC/WFC depth h"
 value = "2"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1614,7 +1614,7 @@ status = "published"
 
 [[dimension]]
 id = 200
-item = "D35 FC depth h"
+item = "D35 FC/WFC depth h"
 value = "2"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1622,7 +1622,7 @@ status = "published"
 
 [[dimension]]
 id = 201
-item = "D40 FC depth h"
+item = "D40 FC/WFC depth h"
 value = "2"
 source = ["S203"]
 page = "203, set screw flat table"
@@ -1630,8 +1630,24 @@ status = "published"
 
 [[dimension]]
 id = 202
-item = "D50 FC depth h"
+item = "D50 FC/WFC depth h"
 value = "3"
 source = ["S203"]
 page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 203
+item = "WFC ordering constraints"
+value = "WFC,A,E integer mm; 0<WFC<=3D; if WFC>1.5D then 2WFC<=L/2; A,E=0 or >=2; machined areas separated by >2 mm"
+source = ["S203"]
+page = "203, two-location set screw flat table and multiple alteration note"
+status = "published"
+
+[[dimension]]
+id = 204
+item = "WFC relative orientation"
+value = "random; coplanar depiction is appearance only, not a guaranteed angle"
+source = ["S203"]
+page = "203, two-location set screw flat table"
 status = "published"

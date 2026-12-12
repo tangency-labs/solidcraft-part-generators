@@ -18,4 +18,15 @@ be positive and at most 3D, with FC at most L/2 when FC exceeds 1.5D.
 A is zero or at least 2 mm, and the cut must fit in L. LKC may be combined
 with FC-A. The separate recipe makes one named planar cut. Depth is checked
 against the opposite cylindrical tangent, and axial length from removed volume;
-position A is a runtime GAP. Combined SC/FC and two-location flats remain unmodelled.
+position A is a runtime GAP. Combined SC/FC and two-location wrench flats remain unmodelled.
+
+Two-location WFC-A-E set screw flats use the same per-diameter depths. A is
+measured from the left end; E is measured from the right end. WFC, A and E
+use whole millimeters. WFC is positive and at most 3D; if it exceeds 1.5D,
+2WFC must be at most L/2. A and E are zero or at least 2 mm, and machined
+areas must have more than 2 mm between them (p.203). LKC may be combined.
+The catalog specifies random relative orientation: the two named recipe cuts
+are depicted coplanar for appearance only, with no guaranteed angle. Both
+depths and total removed volume are checked; A, E and relative orientation
+are declared runtime GAPs. Total volume establishes the combined cut length,
+not either individual cut length or position.

@@ -203,3 +203,36 @@ class SetFlatTests(unittest.TestCase):
                 'bbox': {'min': [0,-10,-10], 'max': [30,10,8]}}
         rows = evaluate(part, {'bodies': [body]}, flat_depth=depth).rows
         self.assertFalse(any(r[0] is False for r in rows))
+
+
+class TwoSetFlatTests(unittest.TestCase):
+    def test_wfc_rules(self):
+        for size in SIZES:
+            d = int(size)
+            self.assertEqual(parse(f'SFJ{size}-{400 if d <= 30 else 1000}-WFC{3*d}-A0-E2').flat_end, 2)
+        self.assertEqual(parse('SFJ6-40-WFC10-A0-E0').flat_length, 10)
+        for suffix in ('WFC11-A0-E0', 'WFC5-A1-E0', 'WFC5-A0-E1',
+                       'WFC5-A0', 'WFC5-E0', 'WFC5-A0-E0-E2',
+                       'WFC5-A0-E0-FC5', 'WFC5-A0-E0-SC0',
+                       'WFC5.5-A0-E0', 'WFC5-A0-E0.5',
+                       'WFC5-A0-E28'):
+            with self.subTest(suffix=suffix), self.assertRaises(ValueError):
+                parse('SFJ6-40-'+suffix)
+
+    def test_both_depths_and_total_cut_volume(self):
+        from math import acos, sqrt
+        from sfj_test.shaft import DEPTHS
+        for size in SIZES:
+            part = parse(f'SFJ{size}-100-WFC5-A0-E2')
+            radius = int(size)/2
+            depth = float(DEPTHS[size]['depth'])
+            chord = radius-depth
+            segment = radius**2*acos(chord/radius)-chord*sqrt(radius**2-chord**2)
+            body = {'closed': True, 'volume_mm3': pi*radius**2*100-10*segment,
+                    'bbox': {'min': [0,-radius,-radius], 'max': [100,radius,radius]}}
+            rows = evaluate(part, {'bodies': [body]}, flat_depth=depth, second_depth=depth).rows
+            self.assertFalse(any(r[0] is False for r in rows))
+            gaps = [r for r in rows if r[0] == 'GAP' and r[1].startswith('WFC')]
+            self.assertEqual(len(gaps), 5)
+            rows = evaluate(part, {'bodies': [body]}, flat_depth=depth, second_depth=depth+1).rows
+            self.assertTrue(any(r[0] is False and r[1] == 'WFC second depth h' for r in rows))

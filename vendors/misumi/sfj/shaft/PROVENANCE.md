@@ -16,7 +16,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S203 | MISUMI FA 2019 US straight shaft alterations | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf | 203 |
 | S204 | MISUMI US ordering-code resolution supplied with the task; availability only, not dimensions | https://us.misumi-ec.com/ | Ordering-code lookup checked 2026-12-11 |
 
-202 cited rows (202 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+204 cited rows (204 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -205,23 +205,25 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 183 | D40 SC axial length l1 | 20 | S203 | 203, wrench flats table | published |
 | 184 | D50 SC wrench width W | 41 | S203 | 203, wrench flats table | published |
 | 185 | D50 SC axial length l1 | 20 | S203 | 203, wrench flats table | published |
-| 186 | D3 FC depth h | 0.5 | S203 | 203, set screw flat table | published |
-| 187 | D4 FC depth h | 0.5 | S203 | 203, set screw flat table | published |
-| 188 | D5 FC depth h | 0.5 | S203 | 203, set screw flat table | published |
-| 189 | D6 FC depth h | 1 | S203 | 203, set screw flat table | published |
-| 190 | D8 FC depth h | 1 | S203 | 203, set screw flat table | published |
-| 191 | D10 FC depth h | 1 | S203 | 203, set screw flat table | published |
-| 192 | D12 FC depth h | 1 | S203 | 203, set screw flat table | published |
-| 193 | D13 FC depth h | 1 | S203 | 203, set screw flat table | published |
-| 194 | D15 FC depth h | 1 | S203 | 203, set screw flat table | published |
-| 195 | D16 FC depth h | 1 | S203 | 203, set screw flat table | published |
-| 196 | D18 FC depth h | 1 | S203 | 203, set screw flat table | published |
-| 197 | D20 FC depth h | 2 | S203 | 203, set screw flat table | published |
-| 198 | D25 FC depth h | 2 | S203 | 203, set screw flat table | published |
-| 199 | D30 FC depth h | 2 | S203 | 203, set screw flat table | published |
-| 200 | D35 FC depth h | 2 | S203 | 203, set screw flat table | published |
-| 201 | D40 FC depth h | 2 | S203 | 203, set screw flat table | published |
-| 202 | D50 FC depth h | 3 | S203 | 203, set screw flat table | published |
+| 186 | D3 FC/WFC depth h | 0.5 | S203 | 203, set screw flat table | published |
+| 187 | D4 FC/WFC depth h | 0.5 | S203 | 203, set screw flat table | published |
+| 188 | D5 FC/WFC depth h | 0.5 | S203 | 203, set screw flat table | published |
+| 189 | D6 FC/WFC depth h | 1 | S203 | 203, set screw flat table | published |
+| 190 | D8 FC/WFC depth h | 1 | S203 | 203, set screw flat table | published |
+| 191 | D10 FC/WFC depth h | 1 | S203 | 203, set screw flat table | published |
+| 192 | D12 FC/WFC depth h | 1 | S203 | 203, set screw flat table | published |
+| 193 | D13 FC/WFC depth h | 1 | S203 | 203, set screw flat table | published |
+| 194 | D15 FC/WFC depth h | 1 | S203 | 203, set screw flat table | published |
+| 195 | D16 FC/WFC depth h | 1 | S203 | 203, set screw flat table | published |
+| 196 | D18 FC/WFC depth h | 1 | S203 | 203, set screw flat table | published |
+| 197 | D20 FC/WFC depth h | 2 | S203 | 203, set screw flat table | published |
+| 198 | D25 FC/WFC depth h | 2 | S203 | 203, set screw flat table | published |
+| 199 | D30 FC/WFC depth h | 2 | S203 | 203, set screw flat table | published |
+| 200 | D35 FC/WFC depth h | 2 | S203 | 203, set screw flat table | published |
+| 201 | D40 FC/WFC depth h | 2 | S203 | 203, set screw flat table | published |
+| 202 | D50 FC/WFC depth h | 3 | S203 | 203, set screw flat table | published |
+| 203 | WFC ordering constraints | WFC,A,E integer mm; 0<WFC<=3D; if WFC>1.5D then 2WFC<=L/2; A,E=0 or >=2; machined areas separated by >2 mm | S203 | 203, two-location set screw flat table and multiple alteration note | published |
+| 204 | WFC relative orientation | random; coplanar depiction is appearance only, not a guaranteed angle | S203 | 203, two-location set screw flat table | published |
 
 Data tables (every row cites a source id and page):
 
@@ -232,14 +234,14 @@ Data tables (every row cites a source id and page):
 - `data/stock.csv`: 17 rows
 - `data/types.csv`: 10 rows
 
-Sources hash: `sha256:64f671472cd79c7ca463506d3b58ce870f1ebbda8bc2accbf539ffd85bd04546` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:1e6bc12102dcca6472274223c58b049e53602103625fd60ad41910fc011df709` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 44.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 47.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -251,8 +253,9 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - End chamfers C: upper bound only; geometry not modelled.
 - General length and geometric tolerances reference US p.198, outside the supplied pages; not guaranteed.
 - Material, hardness and finish are metadata; no physical guarantee.
-- Tapped and stepped types, two-location wrench flats, two-location set screw flats and other alterations are not modelled in this draft.
-- SC and FC axial position probes pending; nominal cut position only.
+- Tapped and stepped types, two-location wrench flats, other alterations are not modelled in this draft.
+- WFC relative orientation is random; coplanar depiction is appearance only.
+- SC, FC and WFC axial position probes pending; nominal cut position only.
 - Drawing overlays and SolidCraft checks pending; this draft is not Checked.
 
 ## Stamp stored on a placed part
@@ -262,7 +265,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sfj.shaft",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:64f671472cd79c7ca463506d3b58ce870f1ebbda8bc2accbf539ffd85bd04546"
+  "sources_hash": "sha256:1e6bc12102dcca6472274223c58b049e53602103625fd60ad41910fc011df709"
 }
 ```
 

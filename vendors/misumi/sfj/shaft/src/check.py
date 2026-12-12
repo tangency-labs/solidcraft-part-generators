@@ -4,7 +4,7 @@ from runtime.check import Rows, run_measure
 from .shaft import TYPES, FLATS, DEPTHS
 
 
-def evaluate(part, measurement, flat_width=None, flat_depth=None):
+def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=None):
     rows = Rows()
     bodies = measurement.get('bodies', [])
     rows.eq('one closed shaft', 1, len(bodies) if all(b.get('closed') for b in bodies) else 0, 'S202 p.202')
@@ -46,13 +46,25 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None):
         depth = float(DEPTHS[part.size]['depth'])
         chord = radius-depth
         segment = radius**2*acos(chord/radius)-chord*sqrt(radius**2-chord**2)
-        volume -= segment*part.flat_length
-        rows.num('FC depth h', depth, flat_depth, .002, 'S203 p.203 set screw flat table')
+        count = 2 if part.flat_end is not None else 1
+        volume -= count*segment*part.flat_length
+        prefix = 'WFC' if part.flat_end is not None else 'FC'
+        rows.num(prefix + ' depth h', depth, flat_depth, .002, 'S203 p.203 set screw flat table')
         measured_volume = body.get('volume_mm3')
-        inferred = None if measured_volume is None else (pi*radius**2*part.length-measured_volume)/segment
-        rows.num('FC axial length (from removed volume)', part.flat_length, inferred, .002,
+        inferred = None if measured_volume is None else (pi*radius**2*part.length-measured_volume)/(count*segment)
+        length_label = 'WFC mean axial length (from total removed volume)' if count == 2 else 'FC axial length (from removed volume)'
+        rows.num(length_label, part.flat_length, inferred, .002,
                  'S203 p.203', 'Depth independently measured between flat and opposite cylindrical tangent.')
-        rows.rows.append(('GAP', 'FC position A', str(part.flat_start), '-', '',
+        if part.flat_end is not None:
+            for location in ('left', 'right'):
+                rows.rows.append(('GAP', 'WFC ' + location + ' individual length', str(part.flat_length), '-', '',
+                                  'S203 p.203', 'DECLARED GAP: total removed volume establishes only combined length.'))
+            rows.num('WFC second depth h', depth, second_depth, .002, 'S203 p.203 set screw flat table')
+            rows.rows.append(('GAP', 'WFC position E', str(part.flat_end), '-', '',
+                              'S203 p.203', 'DECLARED GAP: axial position probe not implemented.'))
+            rows.rows.append(('GAP', 'WFC relative orientation', 'random', '-', '',
+                              'S203 p.203', 'DECLARED GAP: coplanar depiction is appearance only.'))
+        rows.rows.append(('GAP', prefix + ' position A' , str(part.flat_start), '-', '',
                           'S203 p.203', 'DECLARED GAP: axial position probe not implemented.'))
     rows.num('nominal shaft volume' , volume, body.get('volume_mm3'),
              volume * 1e-6, 'Derived from D and L, S202 p.202',
@@ -95,9 +107,19 @@ def check(part, design, out):
         commands.append({'command': 'inspect.measure', 'params': {'items': [
             {'type': 'face', 'body': part.code, 'point': [x, 0, z]}
             for z in (-diameter/2, diameter/2-depth)]}})
+        if part.flat_end is not None:
+            x = part.length-part.flat_end-part.flat_length/2
+            commands.append({'command': 'inspect.measure', 'params': {'items': [
+                {'type': 'face', 'body': part.code, 'point': [x, 0, z]}
+                for z in (-diameter/2, diameter/2-depth)]}})
     result = run_measure(design, commands, out, 'shaft-stock')
     width = result[1].get('distance_mm') if len(result) > 1 else None
     depth = None
     if part.flat_length is not None and width is not None:
         depth = float(part.size)-width
-    return evaluate(part, result[0], width, depth)
+    second = None
+    if part.flat_end is not None and len(result) > 2:
+        distance = result[2].get('distance_mm')
+        if distance is not None:
+            second = float(part.size)-distance
+    return evaluate(part, result[0], width, depth, second)

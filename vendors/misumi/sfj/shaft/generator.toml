@@ -45,9 +45,19 @@ params = {}
 examples = ["SFJ6-100-FC10-A8"]
 negative_examples = ["SFJ6-100-FC19-A8"]
 
+[[declares.matches]]
+id = "two-set-flat-shaft"
+generator = "shaft"
+pattern = '^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ)[0-9]+-[0-9.]+-.*WFC[0-9]+.*$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SFJ6-100-WFC10-A8-E20"]
+negative_examples = ["SFJ6-100-WFC10-A1-E20"]
+
 [inputs]
 type = { choices = ["SFJ", "SSFJ", "PSFJ", "PSSFJ", "SFU", "SSFU", "PSFU", "PSSFU", "RSFJ", "ZSFJ"] }
 diameter = { choices = [3,4,5,6,8,10,12,13,15,16,18,20,25,30,35,40,50] }
 
 [guarantee]
-not_guaranteed = ["End chamfers C: upper bound only; geometry not modelled.", "General length and geometric tolerances reference US p.198, outside the supplied pages; not guaranteed.", "Material, hardness and finish are metadata; no physical guarantee.", "Tapped and stepped types, two-location wrench flats, two-location set screw flats and other alterations are not modelled in this draft.", "SC and FC axial position probes pending; nominal cut position only.", "Drawing overlays and SolidCraft checks pending; this draft is not Checked."]
+not_guaranteed = ["End chamfers C: upper bound only; geometry not modelled.", "General length and geometric tolerances reference US p.198, outside the supplied pages; not guaranteed.", "Material, hardness and finish are metadata; no physical guarantee.", "Tapped and stepped types, two-location wrench flats, other alterations are not modelled in this draft.", "WFC relative orientation is random; coplanar depiction is appearance only.", "SC, FC and WFC axial position probes pending; nominal cut position only.", "Drawing overlays and SolidCraft checks pending; this draft is not Checked."]

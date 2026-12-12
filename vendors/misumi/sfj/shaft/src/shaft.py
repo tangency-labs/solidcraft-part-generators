@@ -24,6 +24,7 @@ class Shaft:
     flat_at: float | None = None
     flat_length: float | None = None
     flat_start: float | None = None
+    flat_end: float | None = None
     @property
     def spec(self):
         return spec_for(self.part_type, self.size)
@@ -62,14 +63,19 @@ def parse(code, **opts):
     precision = 'LKC' in options
     sc = [v for v in options if re.fullmatch(r'SC[0-9]+', v)]
     fc = [v for v in options if re.fullmatch(r'FC[0-9]+', v)]
+    wfc = [v for v in options if re.fullmatch(r'WFC[0-9]+', v)]
+    ends = [v for v in options if re.fullmatch(r'E[0-9]+', v)]
     starts = [v for v in options if re.fullmatch(r'A[0-9]+', v)]
-    if fc or starts:
+    if wfc or ends:
+        if len(wfc) != 1 or len(ends) != 1 or len(starts) != 1 or fc or sc:
+            raise ValueError('WFC requires one length, A and E; FC/SC combination not modelled (US p.203)')
+    if fc or (starts and not wfc):
         if len(fc) != 1 or len(starts) != 1 or sc:
             raise ValueError('FC requires one FC length and one A position; SC combination not modelled (US p.203)')
     if len(options) != len(set(options)) or len(sc) > 1:
         raise ValueError('duplicate alteration')
-    if any(v != 'LKC' and v not in sc + fc + starts for v in options):
-        raise ValueError('alteration not modelled; only LKC, SC and FC-A are supported (US p.203)')
+    if any(v != 'LKC' and v not in sc + fc + starts + wfc + ends for v in options):
+        raise ValueError('alteration not modelled; only LKC, SC, FC-A and WFC-A-E are supported (US p.203)')
     try:
         value = Decimal(length)
     except InvalidOperation as exc:
@@ -89,13 +95,18 @@ def parse(code, **opts):
         if flat_at + int(FLATS[size]['flat_length']) > value:
             raise ValueError('SC + l1 must be <= L (US p.203)')
     cut_length = start = None
-    if fc:
-        cut_length, start = int(fc[0][2:]), int(starts[0][1:])
+    if fc or wfc:
+        cut_length, start = int(wfc[0][3:] if wfc else fc[0][2:]), int(starts[0][1:])
         diameter = int(size)
         if cut_length <= 0 or cut_length > 3*diameter:
             raise ValueError('FC must be positive and <= 3xD (US p.203)')
-        if 2*cut_length > 3*diameter and 2*cut_length > value:
-            raise ValueError('when 1.5xD < FC, FC must be <= L/2 (US p.203)')
+        if 2*cut_length > 3*diameter and (4 if wfc else 2)*cut_length > value:
+            raise ValueError('when 1.5xD < WFC, 2WFC must be <= L/2 (US p.203)' if wfc else
+                             'when 1.5xD < FC, FC must be <= L/2 (US p.203)')
         if start == 1 or start + cut_length > value:
             raise ValueError('A must be 0 or >=2, and A+FC <= L (US p.203)')
-    return Shaft(code, typ, size, float(value), precision, flat_at, cut_length, start)
+    end = int(ends[0][1:]) if wfc else None
+    if end is not None:
+        if end == 1 or start + 2*cut_length + end + 2 >= value:
+            raise ValueError('A and E must be 0 or >=2; machined areas require >2 mm separation (US p.203)')
+    return Shaft(code, typ, size, float(value), precision, flat_at, cut_length, start, end)
