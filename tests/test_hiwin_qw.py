@@ -63,6 +63,15 @@ class QWCatalogueTests(unittest.TestCase):
                 self.assertEqual(r['status'], 'labelled')
 
 class QWAuxiliaryTests(unittest.TestCase):
+    def test_rail_labels_agree_between_square_and_flange_tables(self):
+        # The checker uses p.129 for rails shared by the two block families.
+        for size in qw.RAILS:
+            square = qw.parse(f'QWH{size}CAZAC').spec
+            flange = qw.parse(f'QWW{size}CCZAC').spec
+            for label in ('WR', 'WB', 'HR', 'D', 'h', 'd', 'P', 'E', 'rail_kg_m'):
+                with self.subTest(size=size, label=label):
+                    self.assertEqual(square[label], flange[label])
+
     def test_protection_lengths_for_every_size_and_option(self):
         for size in qw.RAILS:
             for option in ('SS', 'ZZ', 'DD', 'KK'):
@@ -94,9 +103,29 @@ class QWAuxiliaryTests(unittest.TestCase):
             spec = {r['label']: r['value'] for r in qw.DIMENSIONS if r['model'] == 'QWH'+size+'CA'}
             w, h = float(spec['WR']), float(spec['HR'])
             measure = {'bodies': [{'closed': True, 'bbox': {'min': [-w/2, 0, 0], 'max': [w/2, part.length, h]}}]}
-            faces = [{'cylinder': {'radius': float(spec[d])/2, 'axis': [0,0,1], 'origin': [0,y,0]}}
+            faces = [{'cylinder': {'radius': float(spec[d])/2, 'axis': [0,0,1], 'origin': [x,y,0]}}
+                     for x in (-float(spec['WB'])/2, float(spec['WB'])/2)
                      for y in part.rail_holes() for d in ('d','D')]
-            self.assertTrue(all(r[0] is True for r in evaluate_rail(part, measure, faces).rows))
+            result = evaluate_rail(part, measure, faces).rows
+            dimensions = [r for r in result if r[1] != 'rail mass kg/m']
+            self.assertTrue(all(r[0] is True for r in dimensions))
+            mass = next(r for r in result if r[1] == 'rail mass kg/m')
+            self.assertEqual(mass[0], 'GAP')
+            self.assertEqual(mass[3], '-')
+            self.assertIn('no cited material density', mass[-1])
+            # Face order and cylinder direction are not geometric dimensions.
+            reversed_faces = [dict(cylinder=dict(f['cylinder'], axis=[0, 0, -1]))
+                              for f in reversed(faces)]
+            ordered = evaluate_rail(part, measure, reversed_faces).rows
+            self.assertTrue(all(r[0] is True for r in ordered if r[1] != 'rail mass kg/m'))
+            # The old, single centreline pattern must fail even with correct diameters.
+            centreline = [dict(cylinder=dict(f['cylinder'], origin=[0, f['cylinder']['origin'][1], 0]))
+                          for f in faces[:len(faces)//2]]
+            self.assertTrue(any(r[0] is False for r in evaluate_rail(part, measure, centreline).rows))
+            # A displaced counterbore must fail independently of the through bore.
+            shifted = [dict(cylinder=dict(f['cylinder'])) for f in faces]
+            shifted[1]['cylinder']['origin'] = [99, part.rail_holes()[0], 0]
+            self.assertTrue(any(r[0] is False for r in evaluate_rail(part, measure, shifted).rows))
             faces.pop()
             self.assertTrue(any(r[0] is False for r in evaluate_rail(part, measure, faces).rows))
             self.assertTrue(any(r[0] is False for r in evaluate_rail(part, {}, []).rows))

@@ -34,6 +34,14 @@ maximum screw/lip projection, independently of the base block length.
 `src/check.py` implements rail envelope and coaxial hole-pattern measurements
 from actual body bounds and cylindrical faces. It refuses blocks and assemblies
 until their measurement hooks exist. It does not yet check the rail section,
-counterbore floor depth or masses, and is not a complete spec check. Tests use
+counterbore floor depth, and is not a complete spec check. Rail mass is an
+explicit GAP with no measured value because no cited density is established. Tests use
 synthetic measurements solely to verify that missing or wrong geometry fails;
 these are not evidence that a QW model has been built.
+
+The rail mounting pattern has two rows separated by printed WB, not a single
+centreline row (p.128: 2 x n holes; p.129 end view). Each row has the p.128
+pitch and equal end distances. The checker tests every through bore and its
+coaxial counterbore at the measured X/Y position, and measures WB, P and both
+end distances directly from those positions. Synthetic tests reject the old
+centreline pattern, missing bores and displaced counterbores for all four sizes.
