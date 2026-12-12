@@ -1,0 +1,33 @@
+id = "misumi.sfj.shaft"
+name = "MISUMI US precision linear shafts"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "PSFJ6-20"
+
+[entry]
+parse = "shaft:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Linear shaft", "SFJ"]
+keywords = ["shaft", "linear motion"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "straight-shaft"
+generator = "shaft"
+pattern = '^(?:[EC]-)?(?:P?S?SF[JUG](?:T|C|W|Z)?|P?S?SFP[GH]|PFPGH|RSFJ|ZSFJ)[0-9]+-.*$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["PSFJ6-20", "SFJ20-300"]
+negative_examples = ["SFJ7-20", "E-PSFJ6-20"]
+
+[inputs]
+type = { choices = ["SFJ", "SSFJ", "PSFJ", "PSSFJ", "SFU", "SSFU", "PSFU", "PSSFU"] }
+diameter = { choices = [3,4,5,6,8,10,12,13,15,16,18,20,25,30,35,40,50] }
+
+[guarantee]
+not_guaranteed = ["End chamfers C: upper bound only; geometry not modelled.", "General length and geometric tolerances reference US p.198, outside the supplied pages; not guaranteed.", "Material, hardness and finish are metadata; no physical guarantee.", "Tapped and stepped types, flats and other alterations are not modelled in this draft.", "Drawing overlays and SolidCraft checks pending; this draft is not Checked."]

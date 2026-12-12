@@ -1,0 +1,117 @@
+format = "solidcraft-generator/2"
+id = "straight-shaft"
+name = "MISUMI US straight shafts"
+license = "CC0-1.0"
+model = "straight-shaft.sc"
+
+[parameters]
+part_type = { type = "text", min = 1, max = 10, escape = "[A-Za-z-]" }
+size = { type = "int", min = 3, max = 50 }
+length = { type = "decimal", min = 1, max = 1500 }
+alts = { type = "text", min = 1, max = 150, escape = "[A-Za-z0-9.-]" }
+
+[[template]]
+pattern = '{part_type}{size}-{length}[-{alts}]'
+
+[rows."3"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."4"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."5"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."6"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."8"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."10"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."12"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."13"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."15"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."16"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."18"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."20"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."25"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."30"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."35"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."40"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+
+[rows."50"]
+source = "S202"
+page = "202"
+status = "needs_review"
+note = "End chamfers not modelled; pending CI"
+

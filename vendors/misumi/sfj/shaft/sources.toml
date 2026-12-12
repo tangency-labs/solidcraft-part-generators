@@ -1,0 +1,981 @@
+[meta]
+clean_room = "Supplied MISUMI US catalogue pages only; no CAD or web access. Workbench used only to identify variant families."
+edition_note = "2019 US replaces ASEAN Economy codes."
+
+[[source]]
+id = "S202"
+catalogue = "MISUMI FA 2019 US straight precision linear shafts"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf"
+pages = "202"
+
+[[source]]
+id = "S203"
+catalogue = "MISUMI FA 2019 US straight shaft alterations"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf"
+pages = "203"
+
+[[source]]
+id = "S204"
+catalogue = "MISUMI US ordering-code resolution supplied with the task; availability only, not dimensions"
+url = "https://us.misumi-ec.com/"
+pages = "Ordering-code lookup checked 2026-12-11"
+
+[[dimension]]
+id = 1
+item = "D3 l_min"
+value = "10"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 2
+item = "D3 l_max"
+value = "400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 3
+item = "D3 g6_upper"
+value = "-0.002"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 4
+item = "D3 g6_lower"
+value = "-0.008"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 5
+item = "D3 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 6
+item = "D3 h5_lower"
+value = "-0.004"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 7
+item = "D3 c_max"
+value = "0.2"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 8
+item = "D4 l_min"
+value = "10"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 9
+item = "D4 l_max"
+value = "400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 10
+item = "D4 g6_upper"
+value = "-0.004"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 11
+item = "D4 g6_lower"
+value = "-0.012"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 12
+item = "D4 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 13
+item = "D4 h5_lower"
+value = "-0.005"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 14
+item = "D4 c_max"
+value = "0.2"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 15
+item = "D5 l_min"
+value = "10"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 16
+item = "D5 l_max"
+value = "400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 17
+item = "D5 g6_upper"
+value = "-0.004"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 18
+item = "D5 g6_lower"
+value = "-0.012"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 19
+item = "D5 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 20
+item = "D5 h5_lower"
+value = "-0.005"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 21
+item = "D5 c_max"
+value = "0.2"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 22
+item = "D6 l_min"
+value = "15"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 23
+item = "D6 l_max"
+value = "900"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 24
+item = "D6 g6_upper"
+value = "-0.004"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 25
+item = "D6 g6_lower"
+value = "-0.012"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 26
+item = "D6 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 27
+item = "D6 h5_lower"
+value = "-0.005"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 28
+item = "D6 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 29
+item = "D8 l_min"
+value = "15"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 30
+item = "D8 l_max"
+value = "1100"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 31
+item = "D8 g6_upper"
+value = "-0.005"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 32
+item = "D8 g6_lower"
+value = "-0.014"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 33
+item = "D8 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 34
+item = "D8 h5_lower"
+value = "-0.006"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 35
+item = "D8 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 36
+item = "D10 l_min"
+value = "15"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 37
+item = "D10 l_max"
+value = "1200"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 38
+item = "D10 g6_upper"
+value = "-0.005"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 39
+item = "D10 g6_lower"
+value = "-0.014"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 40
+item = "D10 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 41
+item = "D10 h5_lower"
+value = "-0.006"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 42
+item = "D10 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 43
+item = "D12 l_min"
+value = "15"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 44
+item = "D12 l_max"
+value = "1400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 45
+item = "D12 g6_upper"
+value = "-0.006"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 46
+item = "D12 g6_lower"
+value = "-0.017"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 47
+item = "D12 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 48
+item = "D12 h5_lower"
+value = "-0.008"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 49
+item = "D12 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 50
+item = "D13 l_min"
+value = "15"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 51
+item = "D13 l_max"
+value = "1400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 52
+item = "D13 g6_upper"
+value = "-0.006"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 53
+item = "D13 g6_lower"
+value = "-0.017"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 54
+item = "D13 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 55
+item = "D13 h5_lower"
+value = "-0.008"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 56
+item = "D13 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 57
+item = "D15 l_min"
+value = "15"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 58
+item = "D15 l_max"
+value = "1400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 59
+item = "D15 g6_upper"
+value = "-0.006"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 60
+item = "D15 g6_lower"
+value = "-0.017"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 61
+item = "D15 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 62
+item = "D15 h5_lower"
+value = "-0.008"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 63
+item = "D15 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 64
+item = "D16 l_min"
+value = "30"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 65
+item = "D16 l_max"
+value = "1400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 66
+item = "D16 g6_upper"
+value = "-0.006"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 67
+item = "D16 g6_lower"
+value = "-0.017"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 68
+item = "D16 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 69
+item = "D16 h5_lower"
+value = "-0.008"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 70
+item = "D16 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 71
+item = "D18 l_min"
+value = "30"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 72
+item = "D18 l_max"
+value = "1400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 73
+item = "D18 g6_upper"
+value = "-0.006"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 74
+item = "D18 g6_lower"
+value = "-0.017"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 75
+item = "D18 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 76
+item = "D18 h5_lower"
+value = "-0.008"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 77
+item = "D18 c_max"
+value = "0.5"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 78
+item = "D20 l_min"
+value = "30"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 79
+item = "D20 l_max"
+value = "1400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 80
+item = "D20 g6_upper"
+value = "-0.007"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 81
+item = "D20 g6_lower"
+value = "-0.02"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 82
+item = "D20 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 83
+item = "D20 h5_lower"
+value = "-0.009"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 84
+item = "D20 c_max"
+value = "1"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 85
+item = "D25 l_min"
+value = "35"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 86
+item = "D25 l_max"
+value = "1400"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 87
+item = "D25 g6_upper"
+value = "-0.007"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 88
+item = "D25 g6_lower"
+value = "-0.02"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 89
+item = "D25 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 90
+item = "D25 h5_lower"
+value = "-0.009"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 91
+item = "D25 c_max"
+value = "1"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 92
+item = "D30 l_min"
+value = "35"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 93
+item = "D30 l_max"
+value = "1500"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 94
+item = "D30 g6_upper"
+value = "-0.007"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 95
+item = "D30 g6_lower"
+value = "-0.02"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 96
+item = "D30 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 97
+item = "D30 h5_lower"
+value = "-0.009"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 98
+item = "D30 c_max"
+value = "1"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 99
+item = "D35 l_min"
+value = "35"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 100
+item = "D35 l_max"
+value = "1500"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 101
+item = "D35 g6_upper"
+value = "-0.009"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 102
+item = "D35 g6_lower"
+value = "-0.025"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 103
+item = "D35 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 104
+item = "D35 h5_lower"
+value = "-0.011"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 105
+item = "D35 c_max"
+value = "1"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 106
+item = "D40 l_min"
+value = "50"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 107
+item = "D40 l_max"
+value = "1500"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 108
+item = "D40 g6_upper"
+value = "-0.009"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 109
+item = "D40 g6_lower"
+value = "-0.025"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 110
+item = "D40 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 111
+item = "D40 h5_lower"
+value = "-0.011"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 112
+item = "D40 c_max"
+value = "1"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 113
+item = "D50 l_min"
+value = "65"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 114
+item = "D50 l_max"
+value = "1500"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 115
+item = "D50 g6_upper"
+value = "-0.009"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 116
+item = "D50 g6_lower"
+value = "-0.025"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 117
+item = "D50 h5_upper"
+value = "0"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 118
+item = "D50 h5_lower"
+value = "-0.011"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 119
+item = "D50 c_max"
+value = "1"
+source = ["S202"]
+page = "202, straight shaft ordering table"
+status = "published"
+
+[[dimension]]
+id = 120
+item = "LKC increment and length tolerance"
+value = "0.1 mm increment; ±0.03 below 200; ±0.05 below 500; ±0.1 otherwise"
+source = ["S203"]
+page = "203, LKC alteration table"
+status = "published"

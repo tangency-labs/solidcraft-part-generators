@@ -1,0 +1,48 @@
+// Dimensions are from the US table; Economy prefixes are always refused.
+fn resolve(fields) {
+    let typ = fields.part_type.to_upper();
+    let size = fields.size.to_string();
+    let alt = "NONE";
+    if fields.alts != () { alt = fields.alts.to_upper(); }
+    let pn = typ + size + "-" + fields.length.to_string();
+    if alt != "NONE" { pn += "-" + alt; }
+    if typ.starts_with("E-") || typ.starts_with("C-") {
+        let suggestion = table("refusals", pn, "standard");
+        let message = "not sold on MISUMI US (2019 US catalogue)";
+        if suggestion != () && suggestion.to_string() != "NONE" {
+            message += "; US standard code: " + suggestion.to_string();
+        }
+        refuse("invalid", message);
+    }
+    let material = table("types", typ, "material");
+    if material == () {
+        let known = ["RSFJ", "ZSFJ", "PSFG", "PSSFG", "SFJT", "SSFJT", "PSFJT", "PSSFJT", "SFJC", "SSFJC", "PSFJC", "PSSFJC", "SFJW", "SSFJW", "PSFJW", "PSSFJW", "SFJZ", "SSFJZ", "PSFJZ", "PSSFJZ", "SFPG", "SSFPG", "PSFPG", "PSSFPG", "SFPH", "SSFPH", "PSFPH", "PSSFPH", "PFPGH"];
+        if known.contains(typ) { refuse("unmodelled", "valid type, not modelled"); }
+        refuse("invalid", "type not listed in the modelled US tables");
+    }
+    let minimum = table("sizes", size, "l_min");
+    if minimum == () { refuse("invalid", "diameter not listed on US p.202"); }
+    if alt != "NONE" && alt != "LKC" {
+        refuse("unmodelled", "alteration not modelled; only LKC is supported (US p.203)");
+    }
+    let scale = 1.0;
+    if alt == "LKC" { scale = 10.0; }
+    let length = fields.length.to_float();
+    let scaled = length * scale;
+    if (scaled - scaled.round()).abs() > 0.000001 {
+        refuse("invalid", "L requires 1 mm increments, or 0.1 mm with LKC (US pp.202–203)");
+    }
+    let maximum = table("sizes", size, "l_max");
+    if length < minimum || length > maximum {
+        refuse("invalid", "L outside diameter-specific US p.202 range");
+    }
+    let desc = "MISUMI 2019 US pp.202–203. End chamfers not modelled. Not made, endorsed or checked by MISUMI.";
+    let params = #{ part_type: typ, diameter: fields.size, length: fields.length, alts: alt };
+    let props = #{ part_number: pn, material: material.to_string(), description: desc };
+    #{ configuration: size.to_string(), parameters: params, properties: props }
+}
+fn fields(configuration, parameters) {
+    let alt = ();
+    if parameters.alts != "NONE" { alt = parameters.alts; }
+    #{ part_type: parameters.part_type, size: parameters.diameter, length: parameters.length, alts: alt }
+}
