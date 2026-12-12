@@ -30,3 +30,11 @@ printed rows and rejects unavailable combinations; it is an audit helper, not
 an insertable code reader. In particular, clear-anodized SCNPAW5-8 is unavailable
 even though uncoated SCNPA5-8 is listed. Every available combination can be
 enumerated with `split_samples()` for eventual reader parity tests.
+
+The page 337 audit records 27 counterbored size/width rows, all fourteen
+printed dimensional columns, common drawing labels, and the six material/type
+combinations. `counterbored_selection()` selects unambiguous availability dots;
+`counterbored_samples()` enumerates them. SSCSG12-15 is refused because the
+availability table prints a percent sign. Dimension-table asterisks and
+availability-table asterisks disagree in several rows; no general star-based
+availability rule is inferred. These are source audit helpers, not model support.

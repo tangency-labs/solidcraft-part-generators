@@ -96,3 +96,55 @@ class SplitStandardCatalog(unittest.TestCase):
             with self.subTest(bore=row['D'], width=row['B']):
                 self.assertLess(2 * float(row['R']), float(row['B']))
                 self.assertGreater(float(row['D1']), float(row['D']))
+
+
+class CounterboredCatalog(unittest.TestCase):
+    def test_all_availability_cells(self):
+        from vendors.misumi.scs.collar.src.catalog import (
+            _rows, counterbored_samples, counterbored_selection)
+        rows = _rows('counterbored')
+        self.assertEqual(len(rows), 27)
+        self.assertEqual(len({(r['D'], r['B']) for r in rows}), 27)
+        codes = counterbored_samples()
+        self.assertEqual(len(codes), len(set(codes)))
+        for code in codes:
+            self.assertEqual(counterbored_selection(code)['source'], 'US337')
+        for row in rows:
+            for typ in ('SCSG', 'PSCSG', 'SSCSG', 'SCSGT', 'PSCSGT', 'SSCSGT'):
+                if typ in row['types'].split('|'):
+                    continue
+                rule = 'CONFLICT' if typ in row['uncertain_types'].split('|') else 'unavailable'
+                with self.subTest(size=(row['D'], row['B']), typ=typ):
+                    with self.assertRaisesRegex(ValueError, rule):
+                        counterbored_selection(typ + row['D'] + '-' + row['B'])
+
+    def test_merged_cells_and_distinct_hole_dimensions(self):
+        from vendors.misumi.scs.collar.src.catalog import counterbored_selection as select
+        self.assertEqual(select('SCSG20-12')['D1'], '42')
+        self.assertEqual(select('SCSG13-15')['d1'], '5.5')
+        self.assertEqual(select('SCSG13-15')['d'], '6.6')
+        self.assertEqual(select('SCSG50-22')['t'], '10.8')
+        self.assertEqual(select('PSCSGT8-8')['starred'], 'false')
+        with self.assertRaisesRegex(ValueError, 'unavailable'):
+            select('SCSGT8-8')
+        with self.assertRaisesRegex(ValueError, 'CONFLICT'):
+            select('SSCSG12-15')
+
+    def test_source_and_counterbore_envelope(self):
+        from vendors.misumi.scs.collar.src.catalog import _rows
+        for row in _rows('counterbored'):
+            with self.subTest(size=(row['D'], row['B'])):
+                self.assertEqual(row['source'], 'US337')
+                self.assertEqual(row['page'], '2019 US p.337')
+                self.assertLess(float(row['d1']), float(row['d2']))
+                self.assertLess(float(row['t']), float(row['B']))
+                self.assertGreater(float(row['D1']), float(row['D']))
+                self.assertLessEqual(2*float(row['R']), float(row['B']))
+
+    def test_ordering_rules(self):
+        from vendors.misumi.scs.collar.src.catalog import counterbored_selection as select
+        for code, rule in [('SCSG7-8', 'D must'), ('SCSG6-12', 'B must'),
+                           ('SCSG06-8', 'integer'), ('SCSG6-8-Z', 'no added options'),
+                           ('C-SCSGAW6-8', 'not sold on MISUMI US')]:
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, rule):
+                select(code)

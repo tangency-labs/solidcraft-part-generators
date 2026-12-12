@@ -46,3 +46,4 @@ pages = "Not a dimensional source; exact-code lookup only"
 [transcription]
 slit_standard = "US332, printed page 332: lower dimensional and availability table; upper drawing for common dimensions. Slash retains parenthesised alternative, colon retains interval, NONE retains dash. No material assignment inferred for alternatives."
 split_standard = "US334, printed page 334: dimensional table and five availability columns; upper drawing for common dimensions and upper type table for materials, finishes and included screws. Merged cells expanded per row; NONE means a printed dash."
+counterbored = "US337, printed page 337: lower dimensional table (D through t), independent six-column availability table. Merged cells expanded per row; colon retains interval. Dimensional-table asterisks retained separately: availability-table asterisks differ. SSCSG12-15 availability prints a percent sign rather than a dot: unresolved, not accepted."
