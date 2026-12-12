@@ -7,7 +7,7 @@ workflows, the rules on this page), open an issue with the matching template and
 That way we agree the approach before anyone spends time on it.
 
 Problems with a part come in two kinds, with a template each, and both are welcome: **something is wrong** (a dimension that
-does not match the catalogue, the wrong part for a code, a missing or extra feature, broken geometry) is a defect and fixed
+does not match the catalog, the wrong part for a code, a missing or extra feature, broken geometry) is a defect and fixed
 first; **more (or different) detail** (the part is correct but simplified, or you want another option) is a request, weighed
 against file size and speed. Parts are simplified on purpose where that does not change fit or function.
 
@@ -21,13 +21,13 @@ Pull requests only: nothing is pushed to `main` directly. Coding agents read `AG
   `tools/lint` fails on CAD files, on images outside `icon.svg` / `preview.png` / `shots/`, and on `<image>` inside an svg.
 - **No other CAD program or generator's code or data** was consulted. Do not copy a number from a forum or another library. A reseller's page is the last source in the ranking and is used only when nothing higher publishes the number.
 - **Comparing against maker CAD only where its licence allows it.** MISUMI's CAD terms of use do not clearly allow analysing downloaded CAD data, so a MISUMI part is never checked against MISUMI CAD.
-  Its dimensions are only ever set or fixed from the published catalogue.
-- **Every dimension cites a source**: `data/*.csv` rows carry a source id and page; `sources.toml` gives catalogue, edition, URL, page, and whether the
+  Its dimensions are only ever set or fixed from the published catalog.
+- **Every dimension cites a source**: `data/*.csv` rows carry a source id and page; `sources.toml` gives catalog, edition, URL, page, and whether the
   number is printed ("labelled" / "published") or measured from the vector drawing ("measured"). A number that is neither is "approximate" and is shown as appearance only.
-- **Appearance is separate and labelled.** Anything not in the catalogue (groove shapes, caps, colours, screws) is tagged "appearance, approximate" in the part
+- **Appearance is separate and labelled.** Anything not in the catalog (groove shapes, caps, colours, screws) is tagged "appearance, approximate" in the part
   and listed under `not_guaranteed` in `generator.toml`; it never gets a dimension check.
 - **No personal paths or addresses** in any file (`tools/lint`, inflate-aware: PNG chunks are scanned too).
-- English everywhere (UK spelling: catalogue, aluminium, licence): code, comments, commit messages, docs.
+- English everywhere (UK spelling: aluminium, licence; but "catalog", US spelling, as in the library name): code, comments, commit messages, docs.
 
 ## What counts as correct
 
@@ -38,7 +38,7 @@ A generated part is correct when it matches the best public source it names. Eve
 When sources disagree, the higher one in this list wins:
 
 1. The maker's own STEP or other CAD model.
-2. The maker's drawing, datasheet or catalogue page.
+2. The maker's drawing, datasheet or catalog page.
 3. The standard the part is made to (ISO, DIN, JIS, ANSI, NEMA and so on).
 4. A reseller's page.
 
@@ -74,7 +74,7 @@ If the source's own printed figures contradict each other, see "Declared source 
 Each pull request carries:
 
 - a table with one row per dimension: the source value, the model's measured value, the difference, and the source link and page
-  (`tools/proof <code>` writes it, with independent checks against published values and the distance to the catalogue drawing's
+  (`tools/proof <code>` writes it, with independent checks against published values and the distance to the catalog drawing's
   outline; `tools/proof <code> --public` also writes the drawing-free `PROOF-<CODE>.md` and `shots/proof-<code>-*.png` into the generator folder: commit those, and put their summary in the pull request; the page itself, which shows the vendor's drawing, stays on your computer);
 - where the maker publishes a STEP model and its licence allows comparison: the output of a script that compares the envelope, the mounting holes and the shaft automatically.
 

@@ -132,7 +132,7 @@ def render(g: Generator) -> str:
     for r in rows:
         cnt[r["status"]] = cnt.get(r["status"], 0) + 1
     L.append(f"\n{len(rows)} cited rows ({', '.join(f'{v} {k}' for k, v in sorted(cnt.items()))}). \"labelled\" / \"published\" = a number printed in the "
-             "catalogue; \"measured\" = read from the vertex coordinates of the published vector drawing; \"derived\" = computed from labelled "
+             "catalog; \"measured\" = read from the vertex coordinates of the published vector drawing; \"derived\" = computed from labelled "
              "numbers; \"approximate\" = an estimate, shown only as appearance or as an illustration choice.\n")
     L.append("| # | Item | Value | Source | Page / how | Status |\n|---|------|-------|--------|-----------|--------|")
     for r in rows:
@@ -173,7 +173,7 @@ def render(g: Generator) -> str:
     L.append("3. **Drawing match** (only where the vendor allows it): " + ("recorded in `drawing-match.toml`." if dm.exists() else "none yet."))
     L.append("\n## Not guaranteed\n")
     L.append("Everything tagged \"appearance, approximate\" in the part, and every illustration choice. It is shown for looks only and is not "
-             "checked against a catalogue dimension:\n")
+             "checked against a catalog dimension:\n")
     for item in m.get("guarantee", {}).get("not_guaranteed", []):
         L.append(f"- {item}")
     L.append("\n## Stamp stored on a placed part\n")

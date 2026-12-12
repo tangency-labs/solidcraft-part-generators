@@ -13,5 +13,5 @@ shots-out/
 # models are built from their recipes (tools/model), never committed
 vendors/*/*/*/parametric/*/*.sc
 .model-stamp
-# proof pages and catalogue downloads (tools/proof): local only, never committed
+# proof pages and catalog downloads (tools/proof): local only, never committed
 /.proof/

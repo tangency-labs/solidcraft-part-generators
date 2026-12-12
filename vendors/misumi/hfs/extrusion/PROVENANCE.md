@@ -99,7 +99,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S41 | MISUMI FA catalogue 2019 US, HFS6 series | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2728.pdf | 2728 and 2729, type and product tables and section drawings |
 | S42 | MISUMI FA catalogue 2019 US, HFS6 series | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2730.pdf | 2730 and 2731, type and product tables and section drawings |
 
-142 cited rows (14 derived, 48 labelled, 24 measured, 2 none, 54 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+142 cited rows (14 derived, 48 labelled, 24 measured, 2 none, 54 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -805,7 +805,7 @@ Sources hash: `sha256:20bc4153a91c61254754199aacf4724f5f0c6333dba08d08d71b04be51
 
 ## Not guaranteed
 
-Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
+Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - 2060 and 2080 (source S31, MISUMI FA catalogue 2019 US p.2688): the cavity wall end and the slot floor half width (d0 and floor half width 2.94, measured from its vector drawing to 0.01 mm), the shoulder height (+-2) and the R0.3 rounds of each of the central cavities between the bore cores are drawn, not dimensioned (sources.toml rows 4003, 4004). Printed there: the leg 2 outside each cavity wall, the core 8, the cavity 12, the bore pitch 20 and the web 1.5
 - All profiles: the slot-floor centre groove follows the printed 0.3 depth and 120 degree angle (a width of 1.04 at the floor; 2019 US p.2688 for the 2060 and 2080, p.2686 Slot Bottom Details "Common to All Series" for the 2020, 2040 and 4040), while the section drawings show 0.3 x 0.6 (90 degrees); the model follows the printed values (sources.toml rows 4005, 1906, 2007, 3007)

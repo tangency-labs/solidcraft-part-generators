@@ -107,9 +107,9 @@ if not rows:
 
 # top-level README and LICENSE
 lines = [f"# {lib['name']}", "", lib["description"], "",
-         f"Version {ver}, built with SolidCraft {sc.VER}. Every part here is generated from the manufacturer's published catalogue",
+         f"Version {ver}, built with SolidCraft {sc.VER}. Every part here is generated from the manufacturer's published catalog",
          "dimensions by the generators in " + lib["homepage"] + ", and each one passed its generator's automatic spec check on the very",
-         "file shipped. Each folder's README.md says which catalogue pages its numbers come from, how they were verified, and what is",
+         "file shipped. Each folder's README.md says which catalog pages its numbers come from, how they were verified, and what is",
          "not guaranteed (appearance details such as colours and unprinted chamfers).", "",
          "| Folder | Generator | Level | Parts |", "|---|---|---|---|"]
 for v, f, g, level, n in rows:
