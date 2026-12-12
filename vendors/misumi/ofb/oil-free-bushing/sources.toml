@@ -13,3 +13,11 @@ id = "US443"
 catalogue = "MISUMI FA 2019 US: oil-free bushings, thin-wall straight MPBZU ordering table"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0442_001.pdf"
 pages = "443: MPBZU d, D, N and discrete L table"
+
+[[source]]
+id = "US449"
+catalogue = "MISUMI FA 2019 US: bronze straight and shoulder oil-free bushings"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0448.pdf"
+pages = "449: SHBZ/SHBR/SHFZ ordering tables; d, D, N, L, H, t and fit deviations"
+status = "published"
+notes = "Special Bronze Castings; lubrication required. SHBZ F7/m6, SHBR E7/r6, SHFZ E7/r6. Length deviations -0.3/-0.1 mm; shoulder t deviations -0.1/0 mm. Housing and stopper dimensions are recommendations, not part dimensions. End rounds, chamfers and inlet guide remain unmodelled; these ordering data do not establish a geometry guarantee."

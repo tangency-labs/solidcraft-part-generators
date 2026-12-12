@@ -9,10 +9,10 @@ has no dimensions. Only the two exact resolved US codes are named in refusal
 messages; other standard codes must be validated against the US ordering tables.
 All E-/C- prefixes are refused, including codes absent from the lookup.
 
-The complete recipe port is outstanding. Missing US chapter spreads prevent
-re-sourcing the required SHBZ/SHFZ samples; the available spreads cover only
-442–443, 446–447 and 460–461. No workbench dimensions or manufacturer CAD were
-used. No geometry, fit, finish or tolerance guarantee is made by this preparation.
+The complete recipe port is outstanding. The supplied references now cover the
+2019 US chapter, including page 449 for the SHBZ/SHFZ first samples. No
+workbench dimensions or manufacturer CAD were used. No geometry guarantee is
+made by this preparation.
 
 The straight ordering tables are now transcribed in `data/straight-sizes.csv`:
 27 MPBZ sizes (including 20A and 25A) on printed page 442 and 15 MPBZU sizes
@@ -22,3 +22,13 @@ these ordering combinations; it does not insert or build geometry. No arbitrary
 length increments, taps or alterations are accepted. Tolerances, end treatments,
 inlet guides and material specifications still require separate transcription
 before these rows can support a complete design.
+
+`data/bronze-sizes.csv` adds all 11 sizes each of SHBZ, SHBR and SHFZ from
+printed page 449. It records discrete lengths, d, D, N, bore and outside fit
+deviations, L deviations and (SHFZ only) H, t and t deviations.
+`src/bronze.py` validates these ordering combinations, including SHBZ10-12 and
+SHFZ30-50. SHBZ uses F7/m6; SHBR and SHFZ use E7/r6. SHFZ has different
+outside diameters from the straight types at sizes 20–30. Recommended housing
+and stopper screw dimensions are assembly advice, not bushing dimensions.
+End treatments, guide dimensions and material behaviour remain outside these
+ordering checks. Neither ordering helper is connected to SolidCraft yet.
