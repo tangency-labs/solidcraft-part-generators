@@ -1,0 +1,62 @@
+"""Coverage and failure semantics of the independent AG assembly ledger."""
+import importlib.util
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1] / 'vendors/hiwin/ag/guideway/src'
+SPEC = importlib.util.spec_from_file_location('ag_assembly_tests', ROOT / '__init__.py',
+                                           submodule_search_locations=[str(ROOT)])
+PACKAGE = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = PACKAGE
+SPEC.loader.exec_module(PACKAGE)
+from ag_assembly_tests.catalogue import SIZES, parse_catalogue
+from ag_assembly_tests.assembly import evaluate
+from ag_assembly_tests.rail import requirements
+
+
+class AssemblyLedger(unittest.TestCase):
+    def fixture(self, model):
+        part = parse_catalogue(f'{model}2R1000/R1000Z0PII')
+        block = {key: float(value) for key, value in SIZES[model].items()
+                 if key not in ('model', 'source', 'page') and value != '-'}
+        probes = {'blocks': [dict(block) for _ in range(4)]}
+        for axis in ('x', 'y'):
+            probes[axis] = requirements(part, axis)
+            probes[axis]['hole_count'] = len(probes[axis]['centres'])
+        return part, probes
+
+    def test_every_printed_label_and_no_fabricated_mass(self):
+        for model in SIZES:
+            part, probes = self.fixture(model)
+            rows = evaluate(part, probes).rows
+            self.assertEqual(sum(r[0] == 'GAP' for r in rows), 2)
+            self.assertTrue(all(r[0] is True or r[0] == 'GAP' for r in rows))
+            labels = {r[1] for r in rows}
+            for key in ('H', 'H1', 'N', 'L', 'L1', 'L2', 'K1', 'K2',
+                        'B', 'B1', 'C3', 'C4', 'M', 'l', 'H2', 'H3', 'G'):
+                for i in range(1, 5):
+                    self.assertIn(f'block {i} {key}', labels)
+            self.assertEqual('block 1 C' in labels, model.endswith('H'))
+            self.assertTrue(all(r[0] == 'GAP' for r in evaluate(part, {}).rows))
+
+    def test_wrong_available_block_probe_fails_for_every_label(self):
+        for model in SIZES:
+            part, probes = self.fixture(model)
+            for key in probes['blocks'][0]:
+                if key in {'WR', 'HR', 'D', 'h', 'd', 'P'}:
+                    continue
+                with self.subTest(model=model, key=key):
+                    probes['blocks'][0][key] += 1
+                    self.assertTrue(any(r[0] is False for r in evaluate(part, probes).rows))
+                    probes['blocks'][0][key] -= 1
+            probes['blocks'].pop()
+            self.assertTrue(any(r[0] is False and r[1] == 'assembly block count'
+                                for r in evaluate(part, probes).rows))
+
+    def test_bottom_mount_remains_gap(self):
+        part, probes = self.fixture('AG25H')
+        part = parse_catalogue('AG25H2T1000/R1000Z0PII')
+        rows = evaluate(part, probes).rows
+        self.assertTrue(any(r[0] == 'GAP' and r[1] == 'x bottom-mount rail' for r in rows))
+        self.assertFalse(any(r[1].startswith('x rail') for r in rows))

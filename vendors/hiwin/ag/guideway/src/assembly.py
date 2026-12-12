@@ -1,0 +1,51 @@
+"""Complete assembly probe ledger, independent of insertion configuration tables.
+
+This is a measurement contract, not a builder or a claim that probes exist.
+Each block probe maps printed p.210 labels to independently measured lengths.
+Both perpendicular rails have separate probes, including their hole patterns.
+"""
+from . import check, rail
+
+
+def evaluate(part, measured):
+    """Collect rows for every block and rail without turning absence into PASS.
+
+    ``blocks`` is a sequence of dictionaries keyed by p.210 dimension labels;
+    ``x`` and ``y`` contain the geometric rail probes documented in rail.py.
+    Rail-only labels are checked on the rails, not duplicated on every block.
+    The caller supplies one perpendicular rail pair for this contract. The
+    block count is the p.203 number per rail, checked across that pair.
+    This contract does not infer a complete matched set from the Roman numeral.
+    """
+    from runtime.check import Rows
+    rows = Rows()
+    blocks = measured.get('blocks')
+    count = 2 * part.blocks
+    if blocks is None:
+        check.declared_gap(rows, 'assembly block count', count, 'S203 p.203',
+                           'Built-model block probes unavailable')
+    else:
+        rows.eq('assembly block count', count, len(blocks), 'S203 p.203')
+    rail_labels = {'WR', 'HR', 'D', 'h', 'd', 'P'}
+    for index in range(count):
+        probes = blocks[index] if blocks is not None and index < len(blocks) else {}
+        for key, expected, source in check.specifications(part.model):
+            if key in rail_labels:
+                continue
+            name = 'block ' + str(index + 1) + ' ' + key
+            actual = probes.get(key)
+            if actual is None:
+                check.declared_gap(rows, name, expected, source,
+                                   'Built-model block probe unavailable')
+            else:
+                rows.num(name, expected, actual, .005, source)
+    for axis in ('x', 'y'):
+        if getattr(part, axis + '_mounting') == 'R':
+            rows.rows.extend(rail.evaluate(part, axis, measured.get(axis, {})).rows)
+        else:
+            check.declared_gap(rows, axis + ' bottom-mount rail', None,
+                               'S204 p.204', 'HG rail dimensions not supplied')
+    for name in ('block mass', 'rail mass per metre'):
+        check.declared_gap(rows, name, None, 'S210 p.210',
+                           'No mass or material density published in supplied chapter')
+    return rows

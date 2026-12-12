@@ -43,3 +43,12 @@ GAPs; incorrect supplied probes fail. Rail count uses exact equality.
 `src/tables.py` derives the two insertion lookup tables from the cited data;
 a dedicated regression test checks their committed contents even while this
 foundation remains unregistered.
+
+`src/assembly.py` collects block-label and rail requirements for one
+perpendicular rail pair. It checks the printed number of blocks per rail,
+every applicable block label on every supplied block, and both top-mount
+rail hole patterns. This is a probe contract only; no built-model probes are
+implemented. A bottom-mount rail remains a GAP rather than using the wrong
+counterbore requirements. Matched-set multiplicity is not inferred by this
+pair-level contract. Tests perturb every block label for every size to check
+that wrong available measurements fail.
