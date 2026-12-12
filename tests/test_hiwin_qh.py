@@ -95,3 +95,67 @@ class GrammarRegressionTests(unittest.TestCase):
                         qh.catalogue(code[1:])
                 else:
                     qh.catalogue(code)
+
+
+class IndependentCheckTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import types
+        package = types.ModuleType('qh_check_package')
+        package.__path__ = [str(PATH.parent)]
+        sys.modules[package.__name__] = package
+        import importlib
+        cls.check = importlib.import_module('qh_check_package.check')
+
+    def test_every_numeric_cell_has_a_spec(self):
+        for key in qh.BLOCKS:
+            part = qh.catalogue(key+'ZAH')
+            specs = self.check.specifications(part)
+            expected = {k for k, v in qh.BLOCKS[key].items()
+                        if k not in ('key', 'size', 'source', 'page') and v != 'NONE'}
+            self.assertEqual({s.label for s in specs}, expected)
+        for size in qh.RAILS:
+            specs = self.check.specifications(qh.catalogue('HGR'+size+'R1600H'))
+            self.assertEqual({s.label for s in specs}, {'WR', 'HR', 'D', 'h', 'd', 'P', 'E', 'rail_kg_m'})
+
+    def test_missing_geometry_fails_and_density_is_gap(self):
+        for code in ('QHW25CAZAH', 'HGR25R1600H', 'QHW25CA2R1600ZAP'):
+            rows = self.check.evaluate(qh.catalogue(code), {}, []).rows
+            masses = [r for r in rows if r[1].endswith(('_kg', '_kg_m'))]
+            self.assertTrue(masses)
+            self.assertTrue(all(r[0] == 'GAP' and r[3] == '-' for r in masses))
+            self.assertTrue(all(r[0] is False for r in rows if r not in masses))
+
+    def test_bounds_are_measured_not_returned_from_catalogue(self):
+        part = qh.catalogue('HGR25R1600H')
+        model = {'bodies': [dict(closed=True, bbox=dict(min=[0, -12, 0], max=[1599, 12, 21]))]}
+        rows = self.check.evaluate(part, model, []).rows
+        by_name = {r[1]: r for r in rows}
+        for name, actual in [('rail WR', '24.0000'), ('rail HR', '21.0000'),
+                             ('rail ordered length', '1599.0000')]:
+            self.assertIs(by_name[name][0], False)
+            self.assertEqual(by_name[name][3], actual)
+        self.assertEqual(self.check.rail_measurements({'bodies': model['bodies']*2}, []), {})
+
+    def test_counterbore_pattern_and_split_faces(self):
+        model = {'bodies': [dict(closed=True, bbox=dict(min=[0, -11.5, 0], max=[160, 11.5, 22]))]}
+        faces = []
+        for x in (20, 80, 140):
+            for radius in (3.5, 5.5):
+                for z, direction in ((0, 1), (22, -1)):
+                    faces.append(dict(cylinder=dict(radius=radius, origin=[x, 0, z], axis=[0, 0, direction])))
+        measured = self.check.rail_measurements(model, faces)
+        self.assertEqual({k: measured[k] for k in ('WR', 'HR', 'd', 'D', 'P', 'E')},
+                         dict(WR=23, HR=22, d=7, D=11, P=60, E=20))
+        self.assertNotIn('h', measured)
+        # Remove a bore at the middle station: coaxial matching must fail.
+        missing = [f for f in faces if not (f['cylinder']['origin'][0] == 80 and f['cylinder']['radius'] == 3.5)]
+        self.assertNotIn('P', self.check.rail_measurements(model, missing))
+        # One wrong station must not be hidden by an average pitch.
+        for face in faces:
+            if face['cylinder']['origin'][0] == 80:
+                face['cylinder']['origin'][0] = 81
+        self.assertNotIn('P', self.check.rail_measurements(model, faces))
+        # A misplaced hole cannot certify a centreline mounting pattern.
+        faces[0]['cylinder']['origin'][1] = 1
+        self.assertNotIn('d', self.check.rail_measurements(model, faces))

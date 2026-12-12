@@ -42,3 +42,19 @@ decoder, plus the three printed p.94 examples and refused combinations.
 The printed assembly accessory syntax `+KK/E2+RC` is retained verbatim;
 RC is a separate option group, not a slash-separated block accessory.
 Pages 89–90 of the supplied reference set belong to MG; QH starts on p.91.
+
+`src/check.py` now supplies independent spec rows for every populated numeric
+cell of the block and rail tables. It reads only catalogue data. Rail width,
+height, bore diameters, pitch, end distances and ordered length are measured
+from a single closed body's bounds and deduplicated cylindrical faces. The
+rail runs along X, width along Y and its mounting datum is Z=0. The checker
+requires coaxial bores/counterbores and rejects uneven pitches. Counterbore
+depth is not inferred from arbitrary cylinder origins. The 0.005 mm numerical
+comparison allowance is a geometry residual, not a manufacturing tolerance.
+
+Block measurements, counterbore depth and assembly measurements remain
+unimplemented: their rows fail rather than borrowing expected dimensions.
+Mass rows are explicit GAPs with no numeric observation: the supplied QH
+chapter states no density. This spec inventory does not make the generator
+insertable or Checked. Tests use synthetic measurement replies only; no
+SolidCraft geometry has been built or checked.
