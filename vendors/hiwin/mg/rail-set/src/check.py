@@ -1,4 +1,4 @@
-"""Independent catalogue checks of inserted recipe geometry."""
+"""Independent catalog checks of inserted recipe geometry."""
 from runtime.check import GAP, Rows, run_measure, cyl_groups, uniq, hole_cylinders
 from runtime.sc import slug
 
@@ -16,7 +16,7 @@ def declared_gap(rows, name, spec, diagnostic, source, reason):
 def floor_depth(faces, top, centres):
     """Depths from horizontal planar floors at measured cylinder axes.
 
-    A missing floor stays missing; the expected catalogue depth never selects
+    A missing floor stays missing; the expected catalog depth never selects
     the face. Counterbore annuli and blind-hole disks have their centroid on
     the axis. The outside top face is excluded by its height.
     """
@@ -99,8 +99,18 @@ def check(part, design, out):
         ys = uniq([h['origin'][1] for h in holes])
         for label, expected, values in [('B',part.block['B'],ys),('C',part.block['C'],xs)]:
             rows.num(name+' '+label,expected,values[-1]-values[0] if len(values)==2 else None,.005,src)
-        rows.num(name+' B1',(part.block['W']-part.block['B'])/2,
-                 ys[0]-lo[1] if ys and lo[1] is not None else None,.005,src)
+        # Both margins are printed B1. Checking only the left margin and
+        # pitch can miss a mounting pattern displaced along the rail.
+        for side, actual in [
+            ('start', xs[0]-lo[0] if xs and box else None),
+            ('end', hi[0]-xs[-1] if xs and box else None)]:
+            rows.num(name+' C margin '+side,(part.block['L1']-part.block['C'])/2,
+                     actual,.005,src+'; symmetric C pattern in top view')
+        for side, actual in [
+            ('left', ys[0]-lo[1] if ys and box else None),
+            ('right', hi[1]-ys[-1] if ys and box else None)]:
+            rows.num(name+' B1 '+side,(part.block['W']-part.block['B'])/2,
+                     actual,.005,src)
         rows.num(name+' N',part.block['N'],
                  (-part.rail['WR']/2-lo[1]) if lo[1] is not None else None,.005,src)
         for j,hole in enumerate(holes):

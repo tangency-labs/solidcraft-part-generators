@@ -203,6 +203,37 @@ class HiwinMG(unittest.TestCase):
                     self.assertTrue(pitches)
                     self.assertTrue(all(r[0] is True for r in pitches))
 
+    def test_mounting_pattern_margins_for_every_configuration(self):
+        import importlib
+        import types
+        from unittest.mock import patch
+        package = types.ModuleType('hiwin_mount_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_mount_test': package}):
+            checker = importlib.import_module('hiwin_mount_test.check')
+            for size, block_type in mg.BLOCKS:
+                part = mg.parse('MGN'+size+block_type+'1R200')
+                b = part.block
+                body = dict(name='Block 1', bbox={
+                    'min': [100-b['L1']/2, -b['W']/2, b['H1']],
+                    'max': [100+b['L1']/2, b['W']/2, b['H']]})
+                result = [dict(bodies=[body])]+[dict(faces=[]) for _ in range(4)]
+                for dx, dy in ((0, 0), (1, 0), (0, 1)):
+                    with self.subTest(size=size, block=block_type, dx=dx, dy=dy):
+                        holes = [dict(origin=[100+sx*b['C']/2+dx,
+                                              sy*b['B']/2+dy, b['H']],
+                                      axis=[0,0,1], radius=float(b['M'][1:])/2)
+                                 for sx in (-1,1) for sy in (-1,1)]
+                        with patch.object(checker, 'run_measure', return_value=result), \
+                             patch.object(checker, 'hole_cylinders', side_effect=[[], holes, [], []]):
+                            rows = checker.check(part, None, None).rows
+                        for label, expected in [(' C margin ', dx==0), (' B1 ', dy==0)]:
+                            margins = [r for r in rows if label in r[1]]
+                            self.assertEqual(len(margins), 2)
+                            self.assertTrue(all(r[0] == expected for r in margins))
+                        pitches = [r for r in rows if r[1] in ('Block 1 B','Block 1 C')]
+                        self.assertTrue(all(r[0] is True for r in pitches))
+
     def test_opposite_lubrication_bores_remain_separate(self):
         import importlib
         import types
