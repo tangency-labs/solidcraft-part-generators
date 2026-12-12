@@ -64,7 +64,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - End extensions are appearance, approximate; no split into caps and seals
 - Nominal mounting bores only; thread helices not modelled
 - Only codes.txt valid configurations accepted by the design; general ordering grammar not yet exposed
-- Mass GAP: no cited material density; envelope simplification prevents an honest mass comparison
+- Mass GAP: raceway and recirculation voids are not modelled; block plastic end caps and seals are excluded
 - K1, K2, G, T, T1, H2 and H3 feature geometry and drawing overlays pending; not modelled
 - Block spacing uses an approximate 10 mm illustration gap
 

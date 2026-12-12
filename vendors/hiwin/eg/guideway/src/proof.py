@@ -35,7 +35,7 @@ def dimensions(code, props, drw):
 
 
 def independent(code, props, build):
-    return []  # No density in supplied catalogue pages; mass rows live in check.py.
+    return []  # Simplified raceways prevent mass verification; declared rows live in check.py.
 
 
 def notes(code, props, drw):
@@ -46,5 +46,5 @@ def notes(code, props, drw):
         'The rail raceways are not modelled. Outline mismatch is expected; no drawing match claimed.',
         'The audited EG15 clip gives x/y 1.07576 and half-stroke uncertainty 0.129 mm; '
         'other sizes reuse this schematic with their own printed scales. No back-solving.',
-        'Printed masses remain unmeasured: no cited density in the supplied pages.',
+        'Mass GAP: raceway and recirculation voids are not modelled; block plastic caps and seals are excluded.',
     ]

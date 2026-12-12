@@ -118,3 +118,62 @@ class EgCatalogue(unittest.TestCase):
             self.assertEqual((spec['plane'], spec['at'], spec['page']), ('x', 0, 60))
             with self.assertRaisesRegex(ValueError, 'Block end-view'):
                 proof.drawing('EGH20CA')
+
+    def test_reader_tables_have_unique_keys(self):
+        import csv
+        for path in (DIR / 'parametric/eg-guideway/tables').glob('*.csv'):
+            with path.open() as stream:
+                rows = list(csv.reader(stream))[1:]
+            with self.subTest(table=path.name):
+                self.assertEqual(len(rows), len({row[0] for row in rows}))
+
+    def test_mass_omissions_are_gaps_when_body_was_measured(self):
+        import importlib
+        from unittest.mock import patch
+        from runtime.check import GAP
+        name = 'eg_mass_gap_tests'
+        package = type(sys)(name)
+        package.__path__ = [str(DIR / 'src')]
+        sys.modules[name] = package
+        checker = importlib.import_module(name + '.check')
+        for code, body in [('EGR15R160', 'Rail'), ('EGH20CA', 'Block 1')]:
+            with patch.object(checker, 'run_measure', return_value=[{
+                'bodies': [{'name': body, 'volume_mm3': 1000}]}]):
+                rows = checker.check(eg.parse(code), None, None).rows
+            mass = [r for r in rows if 'mass' in r[1]]
+            self.assertEqual(len(mass), 1)
+            self.assertEqual(mass[0][0], GAP)
+
+    def test_mounting_depth_is_kernel_measurement(self):
+        import importlib
+        from unittest.mock import patch
+        name = 'eg_blind_depth_tests'
+        package = type(sys)(name)
+        package.__path__ = [str(DIR / 'src')]
+        sys.modules[name] = package
+        checker = importlib.import_module(name + '.check')
+        for depth, expected in [(7, True), (8, False), (None, False)]:
+            with patch.object(checker, 'run_measure', return_value=[
+                {'bodies': []}, {'faces': []}, {'distance_mm': depth}]):
+                rows = checker.check(eg.parse('EGH20CA'), None, None).rows
+            self.assertIs(next(r[0] for r in rows if r[1] == 'Block 1 mounting depth l'), expected)
+
+    def test_bottom_mounting_uses_printed_clearance_diameter(self):
+        import importlib
+        from unittest.mock import patch
+        name = 'eg_bottom_tests'
+        package = type(sys)(name)
+        package.__path__ = [str(DIR / 'src')]
+        sys.modules[name] = package
+        checker = importlib.import_module(name + '.check')
+        part = eg.parse('EGW15CBZAP')
+        for diameter, expected in [(4.5, True), (5, False)]:
+            faces = [{'cylinder': {'axis': [0, 0, 1], 'origin': [x, y, 24],
+                                   'radius': diameter/2}}
+                     for x in (-13, 13) for y in (-20.5, 20.5)]
+            with patch.object(checker, 'run_measure', return_value=[
+                {'bodies': []}, {'faces': faces}]):
+                rows = checker.check(part, None, None).rows
+            bores = [r for r in rows if 'mounting diameter' in r[1]]
+            self.assertEqual(len(bores), 4)
+            self.assertTrue(all(r[0] is expected for r in bores))

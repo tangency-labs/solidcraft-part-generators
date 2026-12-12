@@ -30,6 +30,19 @@ def check(part, design, out):
         commands.append({'command': 'inspect.measure', 'params': {'items': [
             {'type': 'face', 'body': 'Rail', 'point': [x+r['D']/2+1, 0, r['HR']]},
             {'type': 'face', 'body': 'Rail', 'point': [x+(r['D']+r['d'])/4, 0, r['HR']-r['h']]}]}})
+    mounting_depth_indices = []
+    if part.block and part.series == 'EGH':
+        for i in range(part.n_blocks):
+            centre = 0 if part.kind == 'block' else (
+                part.rail_length/2 + (i-(part.n_blocks-1)/2)*(part.block['L']+10))
+            x = centre if part.load == 'S' else centre-part.block['C']/2
+            y = part.block['B']/2
+            mounting_depth_indices.append(len(commands))
+            commands.append({'command': 'inspect.measure', 'params': {'items': [
+                {'type': 'face', 'body': f'Block {i+1}',
+                 'point': [x, y+float(part.block['M'][1:])/2+.25, part.block['H']]},
+                {'type': 'face', 'body': f'Block {i+1}',
+                 'point': [x, y, part.block['H']-num(_EGH[part.size]['l'])]}]}})
     result = run_measure(design, commands, out, 'eg-envelope')
     bodies = {b['name']: b for b in result[0]['bodies']}
     rows = Rows()
@@ -71,8 +84,9 @@ def check(part, design, out):
         rows.num('Rail h', part.rail['h'],
                  result[depth_index].get('distance_mm') if len(result) > depth_index else None,
                  .005, 'S15 p.57-59')
-        rows.gap('Rail mass kg/m', RAIL_MASS[part.size], None, 'S15 p.57-59 Weight',
-                 'No density is published in the supplied pages; no mass comparison claimed')
+        rows.gap('Rail mass kg/m (model volume mm3 shown)', RAIL_MASS[part.size],
+                 bodies.get('Rail', {}).get('volume_mm3'), 'S15 p.57-59 Weight',
+                 'Raceway material removal is not modelled; envelope volume cannot establish catalogue rail mass')
     if part.block:
         offset = 2 if part.kind != 'block' else 1
         for i in range(part.n_blocks):
@@ -83,7 +97,7 @@ def check(part, design, out):
             holes = [h for h in hole_cylinders(reply.get('faces', []))
                      if abs(h['axis'][2]) > .999]
             rows.eq(label+'mounting hole count', part.block['n_holes'], len(holes), 'S15 p.57-59')
-            nominal = float(part.block['M'][1:])
+            nominal = part.block.get('hole_d', float(part.block['M'][1:]))
             for j, hole in enumerate(holes):
                 rows.num(label+f'mounting diameter {j+1}', nominal, 2*hole['radius'], .005, 'S15 p.57-59')
             ys = uniq([h['origin'][1] for h in holes])
@@ -115,8 +129,11 @@ def check(part, design, out):
             rows.num('Block '+label, num(raw[key]), None, .005, 'S15 '+raw['page'],
                      'Independent feature measurement not implemented')
         if part.series == 'EGH':
-            rows.num('Block mounting depth l', num(raw['l']), None, .005, 'S15 '+raw['page'])
-        rows.gap('Block mass kg', BLOCK_MASS[part.series][part.size][part.load == 'C'],
-                 None, 'S15 '+raw['page']+' Weight',
-                 'No density is published in the supplied pages; caps and raceways are simplified')
+            for i, index in enumerate(mounting_depth_indices):
+                rows.num(f'Block {i+1} mounting depth l', num(raw['l']),
+                         result[index].get('distance_mm') if len(result) > index else None,
+                         .005, 'S15 '+raw['page'])
+        rows.gap('Block mass kg (model steel volume mm3 shown)', BLOCK_MASS[part.series][part.size][part.load == 'C'],
+                 bodies.get('Block 1', {}).get('volume_mm3'), 'S15 '+raw['page']+' Weight',
+                 'Plastic end caps and seals are excluded; raceway and recirculation voids are not modelled')
     return rows

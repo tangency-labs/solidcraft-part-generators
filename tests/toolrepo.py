@@ -34,6 +34,9 @@ def copy_tools(root, tools=(), runtime=False, schema=False):
 
 
 def run_tool(root, name, *args, **extra):
+    # A fixture may live below an ignored scratch directory in the real repo.
+    # Stop Git discovery at its parent so tools see only the fixture's files.
+    extra.setdefault("GIT_CEILING_DIRECTORIES", str(Path(root).resolve().parent))
     return subprocess.run([sys.executable, str(Path(root) / "tools" / name), *args], capture_output=True, text=True,
                           cwd=str(root), env=env(**extra))
 
