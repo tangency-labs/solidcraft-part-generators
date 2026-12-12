@@ -14,6 +14,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |----|----------|-----|-----------|
 | S294 | MISUMI FA 2019 US: round flanged supports, dimensions and availability tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf | 294; PDF page index 0 |
 | S900 | MISUMI US ordering-code resolution, supplied check dated 2026-12-11 | https://us.misumi-ec.com/ | Ordering code resolution; no dimensions |
+| S296 | MISUMI FA 2019 US: shaft support type and material tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0296.pdf | 296-297; PDF page index 0 |
+| S298 | MISUMI FA 2019 US: shaft support type and material tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0298.pdf | 298-299; PDF page index 0 |
+| S300 | MISUMI FA 2019 US: shaft support type and material tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0300.pdf | 300-301; PDF page index 0 |
 
 228 cited rows (228 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
@@ -250,11 +253,12 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 Data tables (every row cites a source id and page):
 
+- `data/known-types.csv`: 125 rows
 - `data/refused.csv`: 50 rows
 - `data/sizes.csv`: 19 rows
 - `data/types.csv`: 8 rows
 
-Sources hash: `sha256:c6b5631715c24e08a0c886ea90717fbf5bf602637ce155eee3b50d836496ae41` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:a7e01e2eb6fb502129b0c2779e8e0c8e10fc0a3cc3f40631c565d7696705f82f` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -282,7 +286,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sth.flanged-shaft-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:c6b5631715c24e08a0c886ea90717fbf5bf602637ce155eee3b50d836496ae41"
+  "sources_hash": "sha256:a7e01e2eb6fb502129b0c2779e8e0c8e10fc0a3cc3f40631c565d7696705f82f"
 }
 ```
 

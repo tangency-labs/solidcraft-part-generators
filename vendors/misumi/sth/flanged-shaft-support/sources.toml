@@ -2063,3 +2063,21 @@ status = "labelled"
 source = ["S294"]
 page = "294: standard and long sleeve dimensions table"
 note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[source]]
+id = "S296"
+catalogue = "MISUMI FA 2019 US: shaft support type and material tables"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0296.pdf"
+pages = "296-297; PDF page index 0"
+
+[[source]]
+id = "S298"
+catalogue = "MISUMI FA 2019 US: shaft support type and material tables"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0298.pdf"
+pages = "298-299; PDF page index 0"
+
+[[source]]
+id = "S300"
+catalogue = "MISUMI FA 2019 US: shaft support type and material tables"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0300.pdf"
+pages = "300-301; PDF page index 0"

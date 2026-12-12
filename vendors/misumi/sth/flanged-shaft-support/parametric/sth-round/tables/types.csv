@@ -5,5 +5,5 @@ STHR,1018 carbon steel or equivalent,Electroless nickel plating,false,S294,294,n
 STHRL,1018 carbon steel or equivalent,Electroless nickel plating,true,S294,294,needs_review
 SSTHR,304 stainless steel,NONE,false,S294,294,needs_review
 SSTHRL,304 stainless steel,NONE,true,S294,294,needs_review
-ATHR,6061 aluminium alloy,Clear anodize,false,S294,294,needs_review
-BTHR,6061 aluminium alloy,Black anodize,false,S294,294,needs_review
+ATHR,6061 aluminum alloy,Clear anodize,false,S294,294,needs_review
+BTHR,6061 aluminum alloy,Black anodize,false,S294,294,needs_review

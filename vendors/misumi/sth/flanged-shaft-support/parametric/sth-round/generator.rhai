@@ -14,11 +14,15 @@ fn resolve(fields) {
     let typ = code.sub_string(0, pos);
     let size = code.sub_string(pos);
     let long_sleeve = table("types", typ, "long_sleeve");
-    if long_sleeve == () { refuse("unmodelled", "valid type, not modelled"); }
+    if long_sleeve == () {
+        let known = table("known-types", typ, "source");
+        if known != () { refuse("unmodelled", "valid type, not modelled"); }
+        refuse("invalid", "unknown shaft-support type");
+    }
     let length = table("sizes", size, "length");
     if length == () { refuse("invalid", "size not listed in 2019 US p.294"); }
     if (typ == "ATHR" || typ == "BTHR") && (size == "8M" || size == "10M") {
-        refuse("invalid", "6061 aluminium not available for 8M or 10M (US p.294)");
+        refuse("invalid", "6061 aluminum not available for 8M or 10M (US p.294)");
     }
     let row = size;
     if long_sleeve.to_string() == "true" {

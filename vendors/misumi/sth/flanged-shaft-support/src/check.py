@@ -1,4 +1,4 @@
-"""Independent catalogue specifications and measured SolidCraft cylinders."""
+"""Independent catalog specifications and measured SolidCraft cylinders."""
 from runtime.check import Rows, run_measure, hole_cylinders
 from .support import TYPES
 
@@ -30,7 +30,12 @@ def evaluate(part, measurement, faces):
         pitch = float(s['pitch'])
         found = [h for h in mounting if abs(h['origin'][1]-y*pitch/2)<.005 and abs(h['origin'][2]-z*pitch/2)<.005]
         r.num('mounting hole '+str(i+1),float(s['hole_d']),2*found[0]['radius'] if len(found)==1 else None,.005,source)
-    for key in ('flange_t','screw_at','long_screw_at','thread_d'):
+    for axis, label in ((1, 'mounting pitch Y P'), (2, 'mounting pitch Z P')):
+        positions = [h['origin'][axis] for h in mounting]
+        actual = max(positions)-min(positions) if len(positions) == 4 else None
+        r.num(label, float(s['pitch']), actual, .005, source)
+    screw_key = 'long_screw_at' if long else 'screw_at'
+    for key in ('flange_t', screw_key, 'thread_d'):
         r.rows.append(('GAP', key, s[key], '-', '', source, 'DECLARED GAP: independent probes not implemented; taps omitted. No measured pass claimed.'))
     return r
 
