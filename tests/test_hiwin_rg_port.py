@@ -307,3 +307,32 @@ class RGEdgeMargins(unittest.TestCase):
                         self.assertTrue(all(r[0] is False for r in margins()))
                         faces.pop()
                         self.assertTrue(all(r[0] is False for r in margins()))
+
+
+class RGAuxiliaryInstances(unittest.TestCase):
+    def test_each_block_has_its_own_auxiliary_and_mass_evidence(self):
+        from runtime.check import GAP
+        RGIndependentRows.setUpClass()
+        part = rg.parse('RGH20CA2R1000ZAH')
+        def omissions(bodies):
+            return {r[1]: r for r in RGIndependentRows.check.evaluate(
+                part, dict(bodies=bodies), {}).rows
+                if 'body volume mm3 shown' in r[1]}
+        bodies = [dict(name=f'Block {i}', volume_mm3=100+i) for i in (1, 2)]
+        rows = omissions(bodies)
+        for i in (1, 2):
+            for key in ('K1', 'K2', 'G', 'T', 'H2', 'H3', 'block_kg'):
+                row = rows[f'Block {i} {key} (body volume mm3 shown)']
+                self.assertEqual(row[0], GAP)
+                self.assertEqual(float(row[3]), 100+i)
+        bodies.pop()
+        rows = omissions(bodies)
+        self.assertEqual(rows['Block 1 K1 (body volume mm3 shown)'][0], GAP)
+        self.assertIs(rows['Block 2 K1 (body volume mm3 shown)'][0], False)
+        self.assertEqual(sum('rail_kg_m' in name for name in rows), 1)
+
+    def test_standalone_block_reports_no_rail_mass(self):
+        RGIndependentRows.setUpClass()
+        rows = RGIndependentRows.check.evaluate(
+            rg.parse('RGW45CC'), dict(bodies=[]), {}).rows
+        self.assertFalse(any('rail_kg_m' in r[1] for r in rows))

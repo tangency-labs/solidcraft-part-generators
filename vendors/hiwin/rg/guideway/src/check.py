@@ -138,16 +138,26 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
             if hole: remaining.remove(hole)
             for label, value, actual in [('M nominal diameter', float(b['M'][1:]), 2*hole['radius'] if hole else None), ('centre X', x, hole['origin'][0] if hole else None), ('centre Y', y, hole['origin'][1] if hole else None)]:
                 rows.num(f'{name} hole {j+1} {label}', value, actual, .005, source)
-    mass_seen = False
-    for r in read_csv(DATA/'supplement.csv'):
-        if r['size'] != part.size or (part.block and (r['series'] != part.series or r['load'] != part.load)): continue
-        for key in ('K1', 'K2', 'G', 'T', 'H2', 'H3', 'block_kg', 'rail_kg_m'):
-            if part.kind == 'rail' and key != 'rail_kg_m': continue
-            if key == 'rail_kg_m':
-                if part.kind == 'block' or mass_seen: continue
-                mass_seen = True
-            omission(r['series']+' '+key, num(r[key]), 'Rail' if key == 'rail_kg_m' else 'Block 1', r['source']+' '+r['page'],
-                     'Mass not represented: roller tracks and internal reliefs are omitted; block end components are approximate envelopes with no material split. No mass match is claimed.' if key.endswith(('kg', 'kg_m')) else 'Auxiliary feature not modelled.')
+    supplement = read_csv(DATA/'supplement.csv')
+    if part.kind != 'block':
+        # Rail mass is shared across both block series and load classes.
+        rail_row = next(r for r in supplement if r['size'] == part.size)
+        omission('RGR rail_kg_m', num(rail_row['rail_kg_m']), 'Rail',
+                 rail_row['source']+' '+rail_row['page'],
+                 'Mass not represented: roller tracks and internal reliefs are omitted. '
+                 'No cited density or mass match is claimed.')
+    if part.block:
+        block_row = next(r for r in supplement if r['size'] == part.size
+                         and r['series'] == part.series and r['load'] == part.load)
+        for i in range(part.n_blocks):
+            body = f'Block {i+1}'
+            for key in ('K1', 'K2', 'G', 'T', 'H2', 'H3', 'block_kg'):
+                omission(body+' '+key, num(block_row[key]), body,
+                         block_row['source']+' '+block_row['page'],
+                         'Mass not represented: roller tracks and internal reliefs are omitted; '
+                         'block end components are approximate envelopes with no material split. '
+                         'No cited density or mass match is claimed.' if key == 'block_kg'
+                         else 'Auxiliary feature not modeled.')
     return rows
 
 
