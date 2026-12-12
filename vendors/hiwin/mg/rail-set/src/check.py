@@ -82,10 +82,18 @@ def check(part, design, out):
         for label, expected in [('L1',part.block['L1']),('L Max',look['Lmax']),
                                 ('G',look['G'])]:
             if expected is not None:
-                rows.gap(name+' '+label,expected,None,src,'Printed feature not independently measured; no passing claim.')
+                rows.gap(name+' '+label+' (volume mm3 shown)',expected,
+                         bodies.get(name,{}).get('volume_mm3'),src,
+                         'Printed feature omitted; measured body volume is diagnostic only, not a length measurement.')
         masses = {'7C':.010,'7H':.015,'9C':.016,'9H':.026,'12C':.034,'12H':.054,'15C':.059,'15H':.092}
-        rows.gap(name+' mass kg',masses[part.size+part.block_type],None,src,
-                 'No cited material density available; simplified end regions and raceways. No mass comparison claimed.')
-    rows.gap('rail mass kg/m',{'7':.22,'9':.38,'12':.65,'15':1.06}[part.size],None,src,
-             'No cited material density or dimensioned raceway section; no density fitted.')
+        rows.gap(name+' mass kg (volume mm3 shown)',masses[part.size+part.block_type],
+                 bodies.get(name,{}).get('volume_mm3'),src,
+                 'Plastic end caps, seals and steel raceways are omitted. A single steel density cannot represent this assembly; measured volume is diagnostic only, not kg.')
+    rows.gap('rail mass kg/m (volume mm3 shown)',{'7':.22,'9':.38,'12':.65,'15':1.06}[part.size],
+             bodies.get('Rail',{}).get('volume_mm3'),src,
+             'Raceways are omitted from the envelope rail. Measured volume is diagnostic only, not kg/m; no mass comparison or fitted density.')
+    if part.caps:
+        rows.gap('bolt caps D 6.15 and H 1.2 mm (rail volume mm3 shown)',6.15,
+                 bodies.get('Rail',{}).get('volume_mm3'),'S4 p.82 table 2-4-9',
+                 'Caps requested by the sample option but not inserted: the recipe reader accepts ordering codes only. Cap geometry remains outstanding.')
     return rows

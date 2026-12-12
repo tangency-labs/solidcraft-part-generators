@@ -1,3 +1,21 @@
+// Split enumeration across functions to stay below the host expression depth limit.
+fn material_suffixes(prefix, suffix) {
+    for material in ["", "M", "HC", "NC"] {
+        let candidate = prefix + material;
+        if suffix == candidate || suffix == candidate + "I" { return true; }
+    }
+    false
+}
+fn known_suffix(suffix) {
+    if suffix == "NONE" { return true; }
+    for preload in ["", "ZF", "Z0", "Z1"] {
+        for precision in ["", "C", "H", "P"] {
+            let prefix = preload + precision;
+            if material_suffixes(prefix, suffix) { return true; }
+        }
+    }
+    false
+}
 fn tnum(tbl, row, col) {
     let value = table(tbl, row, col);
     if value == () { refuse("invalid", "a table value the reader needs is missing: " + tbl + "/" + row + "/" + col + " has no value"); }
@@ -18,16 +36,7 @@ fn resolve(fields) {
     let end_dist = (length-(holes-1)*pitch)/2;
     let suffix = fields.suffix;
     if suffix == () { suffix = "NONE"; }
-    let standard_suffix = suffix == "NONE";
-    for preload in ["", "ZF", "Z0", "Z1"] {
-        for precision in ["", "C", "H", "P"] {
-            for material in ["", "M", "HC", "NC"] {
-                for rail_axis in ["", "I"] {
-                    if suffix == preload+precision+material+rail_axis { standard_suffix = true; }
-                }
-            }
-        }
-    }
+    let standard_suffix = known_suffix(suffix);
     if !standard_suffix { refuse("unsupported", "p.78 special rail, block, accessories or multiple rails are not modelled"); }
     let bl = tnum("blocks", key, "L");
     if count*bl+(count-1)*10 > length { refuse("invalid", "blocks do not fit on rail"); }

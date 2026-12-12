@@ -14,6 +14,7 @@ nipple bodies, bolt caps and full printed dimension checks remain gaps. Nominal
 lubrication bores now use printed Gn and H2; their 1 mm blind depth is
 appearance, approximate. Mounting-hole depth and rail counterbore depth are
 measured independently from planar floors.
-The caps sample lines are retained from the workbench but not yet implemented.
+The caps sample lines are retained and accepted by the checker; cap insertion is
+not yet implemented and is reported as a diagnostic GAP.
 Special blocks/rails, MGW and other sizes are outside the implemented design.
 See LANE-NOTES.md for the outstanding source and modelling audit.

@@ -52,6 +52,7 @@ class MgnSet:
     block: dict
     rail: dict
     notes: list
+    caps: bool = False
 
 def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
     """L = (n-1)P + 2E (Eq. 2.4). Standard E when it fits exactly; otherwise the most holes with
@@ -66,7 +67,7 @@ def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
         raise ValueError(f"rail length {length} leaves end distance {E:.2f} < {Es} mm")
     return n, E
 
-def parse(code: str) -> MgnSet:
+def parse(code: str, caps: bool = False) -> MgnSet:
     m = CODE.match(code.strip())
     if not m:
         raise ValueError(f"not an MGN set code: {code!r}")
@@ -77,6 +78,8 @@ def parse(code: str) -> MgnSet:
         raise ValueError("p.78 special geometry, accessories and multiple rails are not modelled")
     if not 1 <= int(m["n_blocks"]) <= 4:
         raise ValueError("supported block count is one to four")
+    if caps and size not in CAP_SIZES:
+        raise ValueError("p.82 table 2-4-9 lists bolt caps for MGN12 and MGN15 only")
     rail = RAILS[size]
     L = float(m["length"])
     if L > rail["max_len"]:
@@ -97,7 +100,7 @@ def parse(code: str) -> MgnSet:
                   precision=(m["precision"] or "").upper() or None,
                   material={"M": "stainless", "HC": "carbon steel + hard chrome", "NC": "carbon steel + coating"}.get((m["material"] or "").upper(), "carbon steel"),
                   rails_per_axis=len(m["rails"] or "I"), options=m["options"],
-                  block=BLOCKS[(size, block)], rail=rail, notes=notes)
+                  block=BLOCKS[(size, block)], rail=rail, notes=notes, caps=caps)
 
 if __name__ == "__main__":
     import json, sys

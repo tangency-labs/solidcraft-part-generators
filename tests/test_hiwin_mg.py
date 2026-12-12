@@ -20,6 +20,31 @@ class HiwinMG(unittest.TestCase):
                 self.assertGreaterEqual(end, rail['Es'])
                 self.assertAlmostEqual(length, (n-1)*rail['P']+2*end)
 
+    def test_caps_sample_options_and_size_refusal(self):
+        for size in ('12', '15'):
+            self.assertTrue(mg.parse('MGN'+size+'H1R200Z0C', caps=True).caps)
+        with self.assertRaisesRegex(ValueError, 'p.82'):
+            mg.parse('MGN7C1R100', caps=True)
+
+    def test_declared_omissions_are_gaps_when_build_is_measured(self):
+        import importlib
+        import types
+        from unittest.mock import patch
+        from runtime.check import GAP
+        package = types.ModuleType('hiwin_gap_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_gap_test':package}):
+            checker = importlib.import_module('hiwin_gap_test.check')
+            part = mg.parse('MGN12H1R300', caps=True)
+            bodies = [dict(name=name, volume_mm3=100) for name in ('Rail', 'Block 1')]
+            result = [dict(bodies=bodies), dict(faces=[]), dict(faces=[])]
+            with patch.object(checker, 'run_measure', return_value=result):
+                rows = checker.check(part, None, None).rows
+            declared = [r for r in rows if r[-1].startswith('DECLARED GAP:')]
+            self.assertTrue(declared)
+            self.assertTrue(all(r[0] == GAP for r in declared))
+            self.assertTrue(any(r[0] is False for r in rows))
+
     def test_original_refusals(self):
         for code in ('MGN12H2R3000', 'MGN7C1R700'):
             with self.assertRaisesRegex(ValueError, 'max single length'):
