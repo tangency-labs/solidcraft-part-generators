@@ -1,6 +1,6 @@
 # HIWIN WE guideway catalog groundwork
 
-This directory is incomplete and is **not a registered or insertable generator**.
+This directory is incomplete and is **registered for development validation only**.
 No model, dimensional check or drawing proof has passed. Do not publish it as
 Checked. The intended generator id is `hiwin.we.guideway`, version `0.1.0`.
 
@@ -19,14 +19,13 @@ The data tables preserve thread designations and the catalog's absent K1
 values for size 17. Load ratings and rated moments are retained as catalog
 metadata, not geometric dimensions.
 
-The unregistered `parametric/we-rail` development design covers all 39 listed
+The `parametric/we-rail` development design covers all 39 listed
 standard top-mounted rail lengths and the five maximum standard lengths across the five sizes, accuracy C/H/P. It uses rectangular
 envelopes and nominal counterbores; raceways, rounds and chamfers are not
 modeled. Its reader refuses every other code explicitly. CI has not built it.
 
 Remaining work: full rail, block and assembly recipes and Rhai readers, block and assembly geometry probes,
-vector drawing measurements and proof hooks, fillet-fit tests, registration,
-shots, provenance and CI-generated preview. There is no workbench generator in
+vector drawing measurements and proof hooks, fillet-fit tests and CI-generated preview. There is no workbench generator in
 this worktree to compare against. No manufacturer CAD was consulted.
 
 The separate `parametric/we-bottom-rail` development design covers the same

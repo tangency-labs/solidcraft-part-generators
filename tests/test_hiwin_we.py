@@ -109,7 +109,7 @@ class Catalogue(unittest.TestCase):
         # Keep this independent of the checker's label lists: new catalogue
         # dimensions must not silently disappear from the inventory.
         from hiwin_we_test.catalogue import read
-        metadata = {'model', 'source', 'page', 'load_dynamic', 'load_static',
+        metadata = {'model', 'source', 'page', 'status', 'load_dynamic', 'load_static',
                     'MR', 'MP', 'MY'}
         actual = {(r['model'], r['label'], r['expected']) for r in specification_rows()}
         for name in ('square', 'flange', 'bottom'):

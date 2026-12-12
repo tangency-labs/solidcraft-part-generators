@@ -1,0 +1,42 @@
+id = "hiwin.we.guideway"
+name = "HIWIN WE wide linear guideway (development)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "WER17R110C"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["WE wide linear guideway", "WE rail"]
+keywords = ["linear guide", "wide rail", "WE"]
+vendor = "HIWIN"
+
+[[declares.matches]]
+id = "we-rail"
+generator = "we-rail"
+pattern = '^WER(?:17|21|27|35|50)R[0-9]+[CHP]$'
+flags = "i"
+confidence = "possible"
+examples = ["WER17R110C", "WER50R3000P"]
+negative_examples = ["WER17T110C", "WEH17CAZAC"]
+
+[[declares.matches]]
+id = "we-bottom-rail"
+generator = "we-bottom-rail"
+pattern = '^WER(?:17|21|27|35|50)T[0-9]+[CHP]$'
+flags = "i"
+confidence = "possible"
+examples = ["WER17T110C", "WER50T3000P"]
+negative_examples = ["WER17R110C", "WEW17CCZ0C"]
+
+[inputs]
+size = { choices = ["17", "21", "27", "35", "50"] }
+rail_mount = { choices = ["R", "T"] }
+accuracy = { choices = ["C", "H", "P"] }
+
+[guarantee]
+not_guaranteed = ["Development only: neither recipe has been built or independently checked against SolidCraft geometry.", "Only listed and maximum standard rail lengths are insertable; other lengths, blocks, assemblies and options remain unfinished.", "Raceways, rounds and chamfers are omitted. Rectangular rail envelope only; no drawing-match claim.", "Mounting holes use nominal diameters; bottom-mounted thread helices are omitted.", "Mass is a declared GAP: no cited material density. Seals, caps, grease nipples and rolling elements are omitted."]
