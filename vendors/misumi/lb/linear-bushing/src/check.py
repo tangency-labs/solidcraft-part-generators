@@ -1,4 +1,4 @@
-"""Independent envelope and bore checks; omitted details are explicit gaps."""
+"""Independent envelope, bore and groove-root checks; remaining gaps are explicit."""
 import math
 from runtime.check import Rows, run_measure, hole_cylinders
 def check(part, design, out):
@@ -23,12 +23,17 @@ def check(part, design, out):
     radii = sorted(h['radius'] for h in cylinders)
     bore = 2*radii[0] if len(radii) >= 2 else None
     rows.num('shaft bore', float(part.spec['shaft_d']), bore, .005, 'S1 p.375')
-    for key in ('groove_span','groove_w','groove_d','end_r','mass_g'):
+    if float(part.spec['groove_w']):
+        # Root diameter is the intermediate coaxial cylinder, independent of
+        # the expected root value. Width and spacing still need axial sections.
+        root_d = 2*radii[1] if len(radii) == 3 else None
+        rows.num('groove_d', float(part.spec['groove_d']), root_d, .005, 'S1 p.375')
+    for key in ('groove_span','groove_w','end_r','mass_g'):
         if key.startswith('groove_') and float(part.spec['groove_w']) == 0:
             continue  # Catalog dash: absent, not a printed zero dimension.
-        # No dimension measurement exists for an omitted feature. Rows.gap treats
+        # No independent measurement exists for these dimensions. Rows.gap treats
         # None as a failed measurement, so record an explicit declaration rather
         # than substituting volume (mm3) for a length (mm) or mass (g).
         rows.rows.append(('GAP', key, f"{float(part.spec[key]):.4g}", '-', '',
-                          'S1 p.375', 'DECLARED GAP: omitted detail; mass has no sourced density.'))
+                          'S1 p.375', 'DECLARED GAP: axial groove measurement or end round unavailable; mass has no sourced density.'))
     return rows

@@ -19,7 +19,7 @@ fn resolve(fields) {
     if fields.grease != () { grease = fields.grease.to_upper(); }
     let pn = typ + size;
     if grease != "NONE" { pn += grease; }
-    let desc = "MISUMI US 2019 catalog p.375. Envelope draft; retaining grooves, end rounds, balls and retainer not modelled. Not made, endorsed or checked by MISUMI.";
+    let desc = "MISUMI US 2019 catalog p.375. Straight draft; retaining grooves awaiting CI validation; end rounds, balls and retainer not modeled. Not made, endorsed or checked by MISUMI.";
     #{ configuration: key.to_string(), parameters: #{part_type: typ, size: size, grease: grease}, properties: #{part_number: pn, material: table("types", typ, "material"), surface: "NONE", grease: grease, description: desc} }
 }
 fn fields(configuration, parameters) { #{part_type: parameters.part_type, size: parameters.size, grease: parameters.grease} }

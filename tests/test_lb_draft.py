@@ -58,7 +58,7 @@ class LinearBushingDraft(unittest.TestCase):
 
 
 class LinearBushingCheck(unittest.TestCase):
-    def measure(self, code='LMU12', bore=6, split=False, eccentric=False):
+    def measure(self, code='LMU12', bore=6, split=False, eccentric=False, root=True):
         from unittest.mock import patch
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         part = gen.module('bushing').parse(code)
@@ -70,6 +70,9 @@ class LinearBushingCheck(unittest.TestCase):
                                            origin=[0, 1 if eccentric else 0, 0])))
             if split:
                 faces.append(dict(cylinder=dict(radius=bore, axis=[-1, 0, 0], origin=[7, 0, 0])))
+        if root and float(spec['groove_w']):
+            faces.append(dict(cylinder=dict(radius=float(spec['groove_d'])/2,
+                                           axis=[1, 0, 0], origin=[0, 0, 0])))
         result = [dict(bodies=[dict(closed=True, volume_mm3=100,
                        bbox=dict(min=[0, -outer, -outer],
                                  max=[float(spec['length']), outer, outer]))]), dict(faces=faces)]
@@ -91,9 +94,38 @@ class LinearBushingCheck(unittest.TestCase):
     def test_omissions_are_gaps_without_invented_measurements(self):
         gaps = [r for r in self.measure() if r[0] == 'GAP']
         self.assertEqual({r[1] for r in gaps},
-                         {'groove_span', 'groove_w', 'groove_d', 'end_r', 'mass_g'})
+                         {'groove_span', 'groove_w', 'end_r', 'mass_g'})
         self.assertTrue(all(r[3] == '-' for r in gaps))
 
     def test_absent_grooves_have_no_dimension_rows(self):
         rows = self.measure(code='LMU3', bore=1.5)
         self.assertFalse(any(r[1].startswith('groove_') for r in rows))
+
+    def test_missing_groove_roots_fail(self):
+        rows = self.measure(root=False)
+        self.assertFalse(next(r[0] for r in rows if r[1] == 'groove_d'))
+
+
+class LinearBushingLands(unittest.TestCase):
+    def test_every_size_has_positive_lands_and_clearance_for_end_rounds(self):
+        import json
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        recipe = json.loads((gen.dir / 'parametric/straight/straight.recipe.json').read_text())
+        configurations = {r['params']['name']: r['params']['values']
+                          for r in recipe['commands'] if r['command'] == 'config.row'}
+        for key, spec in gen.module('bushing').SIZES.items():
+            with self.subTest(size=key):
+                values = configurations[key]
+                length = float(spec['length'])
+                span = float(values['param:groove_span'])
+                width = float(values['param:groove_w'])
+                end_land = (length-span)/2-width
+                self.assertGreater(span, 0)
+                self.assertGreater(end_land, float(spec['end_r']))
+                self.assertGreater(float(values['param:groove_d']), float(spec['shaft_d']))
+                if width:
+                    self.assertEqual(span, float(spec['groove_span']))
+                    self.assertEqual(width, float(spec['groove_w']))
+                    self.assertLess(float(values['param:groove_d']), float(spec['outer_d']))
+                else:
+                    self.assertEqual(float(values['param:groove_d']), float(spec['outer_d']))

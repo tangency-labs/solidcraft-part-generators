@@ -268,8 +268,8 @@ Sources hash: `sha256:46e9e129db547732b5f934b46d527a984c1adb3795cb75ee95cde7bd42
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Draft envelope only: retaining grooves and end rounds not modelled
-- Balls, retainer, seals and lubrication not modelled
+- Retaining grooves awaiting CI validation; end rounds not modeled
+- Balls, retainer, seals and lubrication not modeled
 - Flanged, pilot, center flanged, compact, short and treated types pending
 - Printed tolerances and load ratings pending transcription
 - Mass comparison GAP: no sourced density; no drawing overlay yet
