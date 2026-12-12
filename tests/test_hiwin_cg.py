@@ -428,3 +428,51 @@ class CGAssemblyChecks(unittest.TestCase):
         for code in ('CGH25CAZ0C', 'CGR25R280P'):
             with self.assertRaisesRegex(ValueError, 'assembly'):
                 self.checker.evaluate_assembly(cg.parse(code), {})
+
+
+class CGInvalidComponentBounds(unittest.TestCase):
+    setUpClass = classmethod(CGChecks.setUpClass.__func__)
+
+    def test_invalid_bounds_cannot_supply_dimensions_or_depths(self):
+        import copy
+        valid = {'closed': True, 'bbox': {'min': [0, 0, 0], 'max': [23, 280, 24.25]}}
+        bad = [None, {}, {'closed': True, 'bbox': None}]
+        for closed in (False, 1, 'true', None):
+            body = copy.deepcopy(valid)
+            body['closed'] = closed
+            bad.append(body)
+        for point in ('min', 'max'):
+            for value in (None, [], [0, 1], [0, 1, 2, 3], 'xyz'):
+                body = copy.deepcopy(valid)
+                body['bbox'][point] = value
+                bad.append(body)
+            for axis in range(3):
+                for value in (float('nan'), float('inf'), -float('inf'), True, '1', None):
+                    body = copy.deepcopy(valid)
+                    body['bbox'][point][axis] = value
+                    bad.append(body)
+        for axis in range(3):
+            for value in (0, -1):
+                body = copy.deepcopy(valid)
+                body['bbox']['max'][axis] = value
+                bad.append(body)
+        for body in bad:
+            with self.subTest(body=body):
+                measurement = {'bodies': [body]}
+                self.assertEqual(self.checker.rail_measurements(measurement, [], 'R'), ({}, []))
+                self.assertEqual(self.checker.block_measurements(measurement, []), ({}, []))
+                self.assertEqual(self.checker.rail_depths(measurement, [], [], 'R'), [])
+                self.assertEqual(self.checker.block_depths(measurement, [], []), [])
+                self.assertEqual(self.checker.assembly_bounds({'bodies': [valid, body]}), (None, []))
+                for code, adapter in (('CGR25R280P', self.checker.evaluate_rail),
+                                      ('CGH25CAZ0C', self.checker.evaluate_block)):
+                    rows = adapter(cg.parse(code), measurement, []).rows
+                    for row in rows:
+                        if row[1] in ('rail.WR', 'rail.HR', 'rail.L', 'block.W', 'block.L'):
+                            self.assertIs(row[0], False)
+
+    def test_invalid_body_collections(self):
+        for bodies in (None, {}, 'body', 1):
+            measurement = {'bodies': bodies}
+            self.assertIsNone(self.checker.single_body_bounds(measurement))
+            self.assertEqual(self.checker.assembly_bounds(measurement), (None, []))

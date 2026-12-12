@@ -56,6 +56,33 @@ def evaluate(part, measurements):
     return rows
 
 
+def body_bounds(body):
+    """Return closed, finite, positive bounds or no usable measurement.
+
+    A malformed measurement must never establish a datum or a passing size.
+    Booleans are not coordinates even though Python treats them as integers.
+    """
+    if not isinstance(body, dict) or body.get('closed') is not True:
+        return None
+    box = body.get('bbox')
+    if not isinstance(box, dict):
+        return None
+    lo, hi = box.get('min'), box.get('max')
+    if (not isinstance(lo, (list, tuple)) or not isinstance(hi, (list, tuple))
+            or len(lo) != 3 or len(hi) != 3
+            or not all(type(v) in (int, float) and math.isfinite(v) for v in (*lo, *hi))
+            or any(a >= b for a, b in zip(lo, hi))):
+        return None
+    return lo, hi
+
+
+def single_body_bounds(measurement):
+    bodies = measurement.get('bodies', [])
+    if not isinstance(bodies, (list, tuple)) or len(bodies) != 1:
+        return None
+    return body_bounds(bodies[0])
+
+
 def rail_measurements(measurement, faces, mounting):
     """Extract rail X width, Y length, Z height and vertical mounting axes.
 
@@ -64,13 +91,10 @@ def rail_measurements(measurement, faces, mounting):
     wrong diameter cannot be silently replaced by its expected value.
     Axial depths are extracted separately from circular boundary edges.
     """
-    bodies = measurement.get('bodies', [])
-    if len(bodies) != 1 or not bodies[0].get('closed'):
+    bounds = single_body_bounds(measurement)
+    if bounds is None:
         return {}, []
-    bounds = bodies[0].get('bbox', {})
-    lo, hi = bounds.get('min'), bounds.get('max')
-    if lo is None or hi is None:
-        return {}, []
+    lo, hi = bounds
     result = {'rail.WR': hi[0]-lo[0], 'rail.L': hi[1]-lo[1],
               'rail.HR': hi[2]-lo[2]}
     cylinders = [c for c in hole_cylinders(faces, tol=1e-7)
@@ -127,13 +151,10 @@ def rail_depths(measurement, faces, edges, mounting):
     Top counterbores must open at the top; bottom blind holes at the bottom.
     No expected dimension selects or repairs a measured depth.
     """
-    bodies = measurement.get('bodies', [])
-    if len(bodies) != 1 or not bodies[0].get('closed'):
+    bounds = single_body_bounds(measurement)
+    if bounds is None:
         return []
-    bounds = bodies[0].get('bbox', {})
-    lo, hi = bounds.get('min'), bounds.get('max')
-    if lo is None or hi is None:
-        return []
+    lo, hi = bounds
     cylinders = [c for c in hole_cylinders(faces, tol=1e-7)
                  if abs(c['axis'][2]) > 1-1e-9]
     radii = sorted(set(c['radius'] for c in cylinders))
@@ -197,14 +218,13 @@ def evaluate_rail(part, measurement, faces, edges=()):
                         and abs(2*c['radius']-float(spec['D'])) < 1e-6]
         rows.eq('rail counterbore count', count, len(counterbores), source)
         positions = sorted((c['origin'][1], c['origin'][0]) for c in counterbores)
-        bodies = measurement.get('bodies', [])
-        bounds = bodies[0]['bbox'] if len(bodies) == 1 else None
+        bounds = single_body_bounds(measurement)
         for i in range(count):
             y, x = positions[i] if i < len(positions) else (None, None)
             rows.num(f'rail counterbore {i+1} from first end', end+i*pitch,
-                     y-bounds['min'][1] if y is not None and bounds else None, 1e-6, source)
+                     y-bounds[0][1] if y is not None and bounds else None, 1e-6, source)
             rows.num(f'rail counterbore {i+1} on centreline', 0,
-                     x-(bounds['min'][0]+bounds['max'][0])/2 if x is not None and bounds else None,
+                     x-(bounds[0][0]+bounds[1][0])/2 if x is not None and bounds else None,
                      1e-6, source)
     return rows
 
@@ -216,13 +236,10 @@ def block_measurements(measurement, faces):
     supply an assembly-height datum. No catalogue value selects cylinders.
     Six-hole flanges have outer rows at C and a centre row at C1.
     """
-    bodies = measurement.get('bodies', [])
-    if len(bodies) != 1 or not bodies[0].get('closed'):
+    bounds = single_body_bounds(measurement)
+    if bounds is None:
         return {}, []
-    bounds = bodies[0].get('bbox', {})
-    lo, hi = bounds.get('min'), bounds.get('max')
-    if lo is None or hi is None:
-        return {}, []
+    lo, hi = bounds
     result = {'block.W': hi[0]-lo[0], 'block.L': hi[1]-lo[1]}
     holes = [c for c in hole_cylinders(faces, tol=1e-7)
              if abs(c['axis'][2]) > 1-1e-9]
@@ -247,13 +264,10 @@ def block_measurements(measurement, faces):
 
 def block_depths(measurement, faces, edges):
     """Measure blind-hole depths from their top and bottom circular edges."""
-    bodies = measurement.get('bodies', [])
-    if len(bodies) != 1 or not bodies[0].get('closed'):
+    bounds = single_body_bounds(measurement)
+    if bounds is None:
         return []
-    bounds = bodies[0].get('bbox', {})
-    lo, hi = bounds.get('min'), bounds.get('max')
-    if lo is None or hi is None:
-        return []
+    lo, hi = bounds
     circles = circular_boundaries(edges)
     result = []
     for cylinder in hole_cylinders(faces, tol=1e-7):
@@ -316,16 +330,14 @@ def assembly_bounds(measurement):
     measurements; component order and component names never select the rail.
     """
     bodies = measurement.get('bodies', [])
+    if not isinstance(bodies, (list, tuple)):
+        return None, []
     bounds = []
     for body in bodies:
-        box = body.get('bbox', {})
-        lo, hi = box.get('min'), box.get('max')
-        if (not body.get('closed') or not isinstance(lo, (list, tuple))
-                or not isinstance(hi, (list, tuple)) or len(lo) != 3 or len(hi) != 3
-                or not all(isinstance(v, (int, float)) and math.isfinite(v) for v in (*lo, *hi))
-                or any(a >= b for a, b in zip(lo, hi))):
+        box = body_bounds(body)
+        if box is None:
             return None, []
-        bounds.append((lo, hi))
+        bounds.append(box)
     if len(bounds) < 2:
         return None, []
     lowest = min(lo[2] for lo, hi in bounds)
