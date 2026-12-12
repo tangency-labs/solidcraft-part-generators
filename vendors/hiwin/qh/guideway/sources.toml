@@ -6076,3 +6076,1100 @@ source = "S103"
 page = "103"
 kind = "published"
 note = "rails.csv: 45, rail_kg_m = 10.41; printed table label"
+
+[[source]]
+id = "S99"
+catalogue = "HIWIN Linear Guideway, G99TE24-2410 (2024)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "99 (printed); PDF page 102"
+
+[[source]]
+id = "S95"
+catalogue = "HIWIN Linear Guideway, G99TE24-2410 (2024)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "95 (printed); PDF page 98"
+
+[[dimension]]
+id = "rail-length-range"
+source = "S95"
+page = "95"
+kind = "published"
+note = "Table 2-5-3: rail length range 100–4000 mm. No size-specific maximum or end-cut rule inferred."
+
+[[dimension]]
+id = "lubrication-15-o_ring_d"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 15, o_ring_d = 3 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-15-o_ring_w"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 15, o_ring_w = 1 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-15-o_ring_tol"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 15, o_ring_tol = 0.15 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-15-piercing_max"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 15, piercing_max = 3.75 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-20-o_ring_d"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 20, o_ring_d = 4.5 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-20-o_ring_w"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 20, o_ring_w = 1.5 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-20-o_ring_tol"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 20, o_ring_tol = 0.15 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-20-piercing_max"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 20, piercing_max = 5.7 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-25-o_ring_d"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 25, o_ring_d = 4.5 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-25-o_ring_w"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 25, o_ring_w = 1.5 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-25-o_ring_tol"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 25, o_ring_tol = 0.15 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-25-piercing_max"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 25, piercing_max = 5.8 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-30-o_ring_d"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 30, o_ring_d = 4.5 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-30-o_ring_w"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 30, o_ring_w = 1.5 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-30-o_ring_tol"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 30, o_ring_tol = 0.15 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-30-piercing_max"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 30, piercing_max = 6.3 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-35-o_ring_d"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 35, o_ring_d = 4.5 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-35-o_ring_w"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 35, o_ring_w = 1.5 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-35-o_ring_tol"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 35, o_ring_tol = 0.15 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-35-piercing_max"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 35, piercing_max = 8 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-45-o_ring_d"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 45, o_ring_d = 4.5 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-45-o_ring_w"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 45, o_ring_w = 1.5 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-45-o_ring_tol"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 45, o_ring_tol = 0.15 mm; printed table label"
+
+[[dimension]]
+id = "lubrication-45-piercing_max"
+source = "S99"
+page = "99"
+kind = "published"
+note = "lubrication.csv: 45, piercing_max = 8.2 mm; printed table label"
+
+[[dimension]]
+id = "installation-15-rail_fillet_max"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 15, rail_fillet_max = 0.5 mm; printed table label"
+
+[[dimension]]
+id = "installation-15-block_fillet_max"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 15, block_fillet_max = 0.5 mm; printed table label"
+
+[[dimension]]
+id = "installation-15-rail_shoulder"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 15, rail_shoulder = 3 mm; printed table label"
+
+[[dimension]]
+id = "installation-15-block_shoulder"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 15, block_shoulder = 4 mm; printed table label"
+
+[[dimension]]
+id = "installation-15-clearance"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 15, clearance = 4 mm; printed table label"
+
+[[dimension]]
+id = "installation-20-rail_fillet_max"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 20, rail_fillet_max = 0.5 mm; printed table label"
+
+[[dimension]]
+id = "installation-20-block_fillet_max"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 20, block_fillet_max = 0.5 mm; printed table label"
+
+[[dimension]]
+id = "installation-20-rail_shoulder"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 20, rail_shoulder = 3.5 mm; printed table label"
+
+[[dimension]]
+id = "installation-20-block_shoulder"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 20, block_shoulder = 5 mm; printed table label"
+
+[[dimension]]
+id = "installation-20-clearance"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 20, clearance = 4.6 mm; printed table label"
+
+[[dimension]]
+id = "installation-25-rail_fillet_max"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 25, rail_fillet_max = 1 mm; printed table label"
+
+[[dimension]]
+id = "installation-25-block_fillet_max"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 25, block_fillet_max = 1 mm; printed table label"
+
+[[dimension]]
+id = "installation-25-rail_shoulder"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 25, rail_shoulder = 5 mm; printed table label"
+
+[[dimension]]
+id = "installation-25-block_shoulder"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 25, block_shoulder = 5 mm; printed table label"
+
+[[dimension]]
+id = "installation-25-clearance"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 25, clearance = 5.5 mm; printed table label"
+
+[[dimension]]
+id = "installation-30-rail_fillet_max"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 30, rail_fillet_max = 1 mm; printed table label"
+
+[[dimension]]
+id = "installation-30-block_fillet_max"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 30, block_fillet_max = 1 mm; printed table label"
+
+[[dimension]]
+id = "installation-30-rail_shoulder"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 30, rail_shoulder = 5 mm; printed table label"
+
+[[dimension]]
+id = "installation-30-block_shoulder"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 30, block_shoulder = 5 mm; printed table label"
+
+[[dimension]]
+id = "installation-30-clearance"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 30, clearance = 6 mm; printed table label"
+
+[[dimension]]
+id = "installation-35-rail_fillet_max"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 35, rail_fillet_max = 1 mm; printed table label"
+
+[[dimension]]
+id = "installation-35-block_fillet_max"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 35, block_fillet_max = 1 mm; printed table label"
+
+[[dimension]]
+id = "installation-35-rail_shoulder"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 35, rail_shoulder = 6 mm; printed table label"
+
+[[dimension]]
+id = "installation-35-block_shoulder"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 35, block_shoulder = 6 mm; printed table label"
+
+[[dimension]]
+id = "installation-35-clearance"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 35, clearance = 7.5 mm; printed table label"
+
+[[dimension]]
+id = "installation-45-rail_fillet_max"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 45, rail_fillet_max = 1 mm; printed table label"
+
+[[dimension]]
+id = "installation-45-block_fillet_max"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 45, block_fillet_max = 1 mm; printed table label"
+
+[[dimension]]
+id = "installation-45-rail_shoulder"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 45, rail_shoulder = 8 mm; printed table label"
+
+[[dimension]]
+id = "installation-45-block_shoulder"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 45, block_shoulder = 8 mm; printed table label"
+
+[[dimension]]
+id = "installation-45-clearance"
+source = "S102"
+page = "102"
+kind = "published"
+note = "installation.csv: 45, clearance = 9.2 mm; printed table label"
+
+[[dimension]]
+id = "seals-15-end_seal_t"
+source = "S100"
+page = "100"
+kind = "published"
+note = "seals.csv: 15, end_seal_t = 3 mm; printed table label"
+
+[[dimension]]
+id = "seals-15-scraper_t"
+source = "S100"
+page = "100"
+kind = "published"
+note = "seals.csv: 15, scraper_t = 1.5 mm; printed table label"
+
+[[dimension]]
+id = "seals-20-end_seal_t"
+source = "S100"
+page = "100"
+kind = "published"
+note = "seals.csv: 20, end_seal_t = 2.5 mm; printed table label"
+
+[[dimension]]
+id = "seals-20-scraper_t"
+source = "S100"
+page = "100"
+kind = "published"
+note = "seals.csv: 20, scraper_t = 1.5 mm; printed table label"
+
+[[dimension]]
+id = "seals-25-end_seal_t"
+source = "S100"
+page = "100"
+kind = "published"
+note = "seals.csv: 25, end_seal_t = 2.5 mm; printed table label"
+
+[[dimension]]
+id = "seals-25-scraper_t"
+source = "S100"
+page = "100"
+kind = "published"
+note = "seals.csv: 25, scraper_t = 1.5 mm; printed table label"
+
+[[dimension]]
+id = "seals-30-end_seal_t"
+source = "S100"
+page = "100"
+kind = "published"
+note = "seals.csv: 30, end_seal_t = 3.2 mm; printed table label"
+
+[[dimension]]
+id = "seals-30-scraper_t"
+source = "S100"
+page = "100"
+kind = "published"
+note = "seals.csv: 30, scraper_t = 1.5 mm; printed table label"
+
+[[dimension]]
+id = "seals-35-end_seal_t"
+source = "S100"
+page = "100"
+kind = "published"
+note = "seals.csv: 35, end_seal_t = 2.5 mm; printed table label"
+
+[[dimension]]
+id = "seals-35-scraper_t"
+source = "S100"
+page = "100"
+kind = "published"
+note = "seals.csv: 35, scraper_t = 1.5 mm; printed table label"
+
+[[dimension]]
+id = "seals-45-end_seal_t"
+source = "S100"
+page = "100"
+kind = "published"
+note = "seals.csv: 45, end_seal_t = 3.6 mm; printed table label"
+
+[[dimension]]
+id = "seals-45-scraper_t"
+source = "S100"
+page = "100"
+kind = "published"
+note = "seals.csv: 45, scraper_t = 1.5 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-15C-SS"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 15C, SS = 61.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-15C-SS_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 15C, SS_max = 61.8 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-15C-ZZ"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 15C, ZZ = 68.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-15C-ZZ_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 15C, ZZ_max = 69.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-15C-DD"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 15C, DD = 68.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-15C-DD_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 15C, DD_max = 68.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-15C-KK"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 15C, KK = 75.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-15C-KK_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 15C, KK_max = 76.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20C-SS"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20C, SS = 76.7 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20C-SS_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20C, SS_max = 78.9 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20C-ZZ"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20C, ZZ = 81.9 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20C-ZZ_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20C, ZZ_max = 84.5 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20C-DD"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20C, DD = 81.7 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20C-DD_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20C, DD_max = 83.9 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20C-KK"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20C, KK = 86.9 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20C-KK_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20C, KK_max = 89.5 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20H-SS"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20H, SS = 91.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20H-SS_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20H, SS_max = 93.6 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20H-ZZ"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20H, ZZ = 96.6 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20H-ZZ_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20H, ZZ_max = 99.2 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20H-DD"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20H, DD = 96.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20H-DD_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20H, DD_max = 98.6 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20H-KK"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20H, KK = 101.6 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-20H-KK_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 20H, KK_max = 104.2 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25C-SS"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25C, SS = 83.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25C-SS_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25C, SS_max = 86.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25C-ZZ"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25C, ZZ = 89.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25C-ZZ_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25C, ZZ_max = 92.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25C-DD"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25C, DD = 88.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25C-DD_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25C, DD_max = 91.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25C-KK"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25C, KK = 94.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25C-KK_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25C, KK_max = 97.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25H-SS"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25H, SS = 104.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25H-SS_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25H, SS_max = 106.6 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25H-ZZ"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25H, ZZ = 110.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25H-ZZ_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25H, ZZ_max = 112.6 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25H-DD"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25H, DD = 109.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25H-DD_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25H, DD_max = 111.6 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25H-KK"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25H, KK = 115.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-25H-KK_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 25H, KK_max = 117.6 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30C-SS"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30C, SS = 97.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30C-SS_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30C, SS_max = 99.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30C-ZZ"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30C, ZZ = 104.8 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30C-ZZ_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30C, ZZ_max = 107.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30C-DD"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30C, DD = 104.8 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30C-DD_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30C, DD_max = 106.8 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30C-KK"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30C, KK = 112.2 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30C-KK_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30C, KK_max = 114.8 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30H-SS"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30H, SS = 120.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30H-SS_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30H, SS_max = 122.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30H-ZZ"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30H, ZZ = 127.8 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30H-ZZ_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30H, ZZ_max = 130.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30H-DD"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30H, DD = 127.8 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30H-DD_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30H, DD_max = 129.8 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30H-KK"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30H, KK = 135.2 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-30H-KK_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 30H, KK_max = 137.8 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35C-SS"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35C, SS = 113.6 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35C-SS_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35C, SS_max = 114.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35C-ZZ"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35C, ZZ = 119.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35C-ZZ_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35C, ZZ_max = 120.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35C-DD"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35C, DD = 118.6 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35C-DD_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35C, DD_max = 119.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35C-KK"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35C, KK = 124.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35C-KK_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35C, KK_max = 125.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35H-SS"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35H, SS = 139.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35H-SS_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35H, SS_max = 140.2 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35H-ZZ"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35H, ZZ = 144.8 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35H-ZZ_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35H, ZZ_max = 145.8 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35H-DD"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35H, DD = 144.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35H-DD_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35H, DD_max = 145.2 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35H-KK"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35H, KK = 149.8 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-35H-KK_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 35H, KK_max = 150.8 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45C-SS"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45C, SS = 139.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45C-SS_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45C, SS_max = 139.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45C-ZZ"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45C, ZZ = 147.2 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45C-ZZ_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45C, ZZ_max = 147.2 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45C-DD"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45C, DD = 146.6 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45C-DD_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45C, DD_max = 146.6 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45C-KK"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45C, KK = 154.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45C-KK_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45C, KK_max = 154.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45H-SS"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45H, SS = 171.2 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45H-SS_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45H, SS_max = 171.2 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45H-ZZ"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45H, ZZ = 179.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45H-ZZ_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45H, ZZ_max = 179.0 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45H-DD"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45H, DD = 178.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45H-DD_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45H, DD_max = 178.4 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45H-KK"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45H, KK = 186.2 mm; printed table label"
+
+[[dimension]]
+id = "accessory-lengths-45H-KK_max"
+source = "S100"
+page = "100"
+kind = "published"
+note = "accessory-lengths.csv: 45H, KK_max = 186.2 mm; printed table label"

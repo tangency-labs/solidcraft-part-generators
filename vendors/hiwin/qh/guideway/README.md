@@ -4,7 +4,7 @@ This directory is incomplete preparation for `hiwin.qh.guideway` version 0.1.0.
 It is not registered, insertable, Checked or ready for publication.
 
 The only source is HIWIN Linear Guideway G99TE24-2410 (2024), printed
-pages 94 and 103–106. Printed page numbers are used throughout; the full
+pages 94–95, 99–100, 102 and 103–106. Printed page numbers are used throughout; the full
 catalogue's one-based PDF page number is printed page + 3.
 
 `data/blocks.csv` expands the merged dimension-table cells for all 44 listed
@@ -16,10 +16,11 @@ Mass columns use kg and kg/m, respectively. Other dimension columns use mm.
 
 `src/catalogue.py` decodes ordering fields independently of future design
 tables. It retains special-part and accessory requests; it does not certify
-that a rail length is orderable or that requested geometry is supported.
+that a rail has a valid end-cut pattern or that requested geometry is supported.
+It checks the printed 100–4000 mm range (p.95 table 2-5-3).
 It must not be used as the insertion reader without those additional checks.
 
-Not guaranteed: all geometry, drawn-only raceways and rounds, rail length
+Not guaranteed: all geometry, drawn-only raceways and rounds, size-specific rail length
 availability and end-distance rules, accessory geometry and lengths, mass
 validation, accuracy and preload performance. No density is assumed. Printed
 block and rail masses remain unverified GAPs, not passes. No drawing scales
@@ -27,3 +28,17 @@ or vector measurements have yet been established. No geometry has been
 back-solved or tuned. No manufacturer CAD or imagery was used or included.
 
 Not made, endorsed or checked by HIWIN.
+
+Additional transcriptions: `lubrication.csv` (p.99 table 2-5-14),
+`seals.csv` (p.100 tables 2-5-15/16), `accessory-lengths.csv` (p.100
+table 2-5-17, including the parenthesised maximum lengths) and
+`installation.csv` (p.102 table 2-5-21). Installation fillet values are
+maximum radii for the mating mounting surfaces, not rail or block rounds.
+O-ring tolerances and maximum piercing depths do not define a standard
+block's top lubrication hole. These data are not geometric checks.
+
+`codes.txt` exercises every block row and every rail size in the Python
+decoder, plus the three printed p.94 examples and refused combinations.
+The printed assembly accessory syntax `+KK/E2+RC` is retained verbatim;
+RC is a separate option group, not a slash-separated block accessory.
+Pages 89–90 of the supplied reference set belong to MG; QH starts on p.91.
