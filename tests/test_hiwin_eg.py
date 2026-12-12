@@ -177,3 +177,53 @@ class EgCatalogue(unittest.TestCase):
             bores = [r for r in rows if 'mounting diameter' in r[1]]
             self.assertEqual(len(bores), 4)
             self.assertTrue(all(r[0] is expected for r in bores))
+
+
+class EgIndependentPositions(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import importlib
+        name = 'eg_position_tests'
+        package = type(sys)(name)
+        package.__path__ = [str(DIR / 'src')]
+        sys.modules[name] = package
+        cls.checker = importlib.import_module(name + '.check')
+
+    def test_whole_pattern_shift_fails_even_when_spacing_is_correct(self):
+        from unittest.mock import patch
+        part = eg.parse('EGH20CA')
+        for shift in (0, 1):
+            faces = [{'cylinder': {'axis': [0, 0, 1],
+                       'origin': [x+shift, y, 28], 'radius': 2.5}}
+                     for x in (-16, 16) for y in (-16, 16)]
+            with patch.object(self.checker, 'run_measure', return_value=[
+                    {'bodies': []}, {'faces': faces}]):
+                rows = self.checker.check(part, None, None).rows
+            positions = [r for r in rows if 'mounting centre' in r[1] and r[1].endswith(' X')]
+            self.assertEqual(len(positions), 4)
+            self.assertTrue(all(r[0] is (shift == 0) for r in positions))
+
+    def test_egw_top_depth_measured_and_missing_depth_fails(self):
+        from unittest.mock import patch
+        for depth, expected in ((10, True), (9, False), (None, False)):
+            with patch.object(self.checker, 'run_measure', return_value=[
+                    {'bodies': []}, {'faces': []}, {'distance_mm': depth}]) as measure:
+                rows = self.checker.check(eg.parse('EGW35SA'), None, None).rows
+            self.assertIs(next(r[0] for r in rows if r[1] == 'Block 1 mounting depth T'), expected)
+            self.assertEqual(measure.call_args.args[1][-1]['command'], 'inspect.measure')
+
+    def test_rail_pitch_and_end_distances_measure_each_interval(self):
+        from unittest.mock import patch
+        for middle, expected in ((80, True), (81, False)):
+            faces = [{'cylinder': {'axis': [0, 0, 1],
+                       'origin': [x, 0, 0], 'radius': 1.75}}
+                     for x in (20, middle, 140)]
+            replies = [{'bodies': [{'name': 'Rail', 'bbox': {
+                'min': [0, -7.5, 0], 'max': [160, 7.5, 12.5]}}]},
+                {'faces': faces}, {'distance_mm': 4.5}]
+            with patch.object(self.checker, 'run_measure', return_value=replies):
+                rows = self.checker.check(eg.parse('EGR15R160'), None, None).rows
+            pitch = [r for r in rows if 'Rail P interval' in r[1]]
+            self.assertEqual(len(pitch), 2)
+            self.assertTrue(all(r[0] is expected for r in pitch))
+            self.assertTrue(all(r[0] is True for r in rows if 'Rail E end' in r[1]))

@@ -31,7 +31,7 @@ def check(part, design, out):
             {'type': 'face', 'body': 'Rail', 'point': [x+r['D']/2+1, 0, r['HR']]},
             {'type': 'face', 'body': 'Rail', 'point': [x+(r['D']+r['d'])/4, 0, r['HR']-r['h']]}]}})
     mounting_depth_indices = []
-    if part.block and part.series == 'EGH':
+    if part.block and part.mount == 'A':
         for i in range(part.n_blocks):
             centre = 0 if part.kind == 'block' else (
                 part.rail_length/2 + (i-(part.n_blocks-1)/2)*(part.block['L']+10))
@@ -42,7 +42,7 @@ def check(part, design, out):
                 {'type': 'face', 'body': f'Block {i+1}',
                  'point': [x, y+float(part.block['M'][1:])/2+.25, part.block['H']]},
                 {'type': 'face', 'body': f'Block {i+1}',
-                 'point': [x, y, part.block['H']-num(_EGH[part.size]['l'])]}]}})
+                 'point': [x, y, part.block['H']-part.block['M_depth']]}]}})
     result = run_measure(design, commands, out, 'eg-envelope')
     bodies = {b['name']: b for b in result[0]['bodies']}
     rows = Rows()
@@ -81,6 +81,22 @@ def check(part, design, out):
                 rows.num(f'Rail {label} {i+1} position E+iP',
                          part.end_distance+i*part.rail['P'],
                          h['origin'][0] if h else None, .005, 'S15 p.56 Eq.2.2')
+        # Explicit printed pitch and both end distances, measured from the
+        # small-bore axes and the rail's measured bounding faces.
+        axes = sorted((h['origin'][0] for h in holes
+                       if abs(2*h['radius']-part.rail['d']) < .005))
+        for j in range(part.holes-1):
+            rows.num(f'Rail P interval {j+1}', part.rail['P'],
+                     axes[j+1]-axes[j] if len(axes) == part.holes else None,
+                     .005, 'S15 p.56 Table 2-2-22')
+        bounds = bodies.get('Rail', {}).get('bbox', {})
+        for side in (0, 1):
+            actual = None
+            if len(axes) == part.holes and bounds:
+                actual = (axes[0]-bounds['min'][0] if side == 0
+                          else bounds['max'][0]-axes[-1])
+            rows.num(f'Rail E end {side+1}', part.end_distance, actual,
+                     .005, 'S15 p.56 Eq.2.2')
         rows.num('Rail h', part.rail['h'],
                  result[depth_index].get('distance_mm') if len(result) > depth_index else None,
                  .005, 'S15 p.57-59')
@@ -100,6 +116,18 @@ def check(part, design, out):
             nominal = part.block.get('hole_d', float(part.block['M'][1:]))
             for j, hole in enumerate(holes):
                 rows.num(label+f'mounting diameter {j+1}', nominal, 2*hole['radius'], .005, 'S15 p.57-59')
+            centre = 0 if part.kind == 'block' else (
+                part.rail_length/2 + (i-(part.n_blocks-1)/2)*(part.block['L']+10))
+            expected_xs = [centre] if part.load == 'S' else [
+                centre-part.block['C']/2, centre+part.block['C']/2]
+            expected_points = sorted((x, y) for x in expected_xs
+                                     for y in (-part.block['B']/2, part.block['B']/2))
+            actual_points = sorted((h['origin'][0], h['origin'][1]) for h in holes)
+            for j, expected in enumerate(expected_points):
+                for axis, name in enumerate(('X', 'Y')):
+                    rows.num(label+f'mounting centre {j+1} {name}', expected[axis],
+                             actual_points[j][axis] if j < len(actual_points) else None,
+                             .005, 'S15 p.57-59')
             ys = uniq([h['origin'][1] for h in holes])
             xs = uniq([h['origin'][0] for h in holes])
             bounds = bodies.get(f'Block {i+1}', {}).get('bbox', {})
@@ -120,6 +148,8 @@ def check(part, design, out):
             rows.num(label+'L', part.block['L'], end-start if start is not None and end is not None else None, .005, 'S15 p.57-59')
         raw = (_EGH if part.series == 'EGH' else _EGW)[part.size]
         for label in ('K1', 'K2', 'G', 'T', 'T1', 'H2', 'H3'):
+            if label == 'T' and part.series == 'EGW' and part.mount == 'A':
+                continue  # Measured mounting depth below.
             if label == 'T1' and part.series == 'EGH':
                 continue
             if label == 'C' and part.load == 'S':
@@ -128,9 +158,10 @@ def check(part, design, out):
                    'K1': 'K1_sa' if part.load == 'S' else 'K1_ca'}.get(label, label)
             rows.num('Block '+label, num(raw[key]), None, .005, 'S15 '+raw['page'],
                      'Independent feature measurement not implemented')
-        if part.series == 'EGH':
+        if part.mount == 'A':
             for i, index in enumerate(mounting_depth_indices):
-                rows.num(f'Block {i+1} mounting depth l', num(raw['l']),
+                depth_label = 'l' if part.series == 'EGH' else 'T'
+                rows.num(f'Block {i+1} mounting depth {depth_label}', part.block['M_depth'],
                          result[index].get('distance_mm') if len(result) > index else None,
                          .005, 'S15 '+raw['page'])
         rows.gap('Block mass kg (model steel volume mm3 shown)', BLOCK_MASS[part.series][part.size][part.load == 'C'],
