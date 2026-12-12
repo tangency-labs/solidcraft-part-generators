@@ -1,0 +1,2307 @@
+[[source]]
+id = "S307"
+catalogue = "MISUMI 2019 US Shaft Supports"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf"
+pages = "307"
+
+[[source]]
+id = "S308"
+catalogue = "MISUMI 2019 US Shaft Supports"
+url = "https://us.misumi-ec.com/"
+pages = "US product availability"
+
+[[dimension]]
+id = 1
+item = "SHST D3 D"
+value = 3
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 2
+item = "SHST D3 L"
+value = 26
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 3
+item = "SHST D3 top_extra"
+value = 11
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 4
+item = "SHST D3 T"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 5
+item = "SHST D3 S"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 6
+item = "SHST D3 W"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 7
+item = "SHST D3 L1"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 8
+item = "SHST D3 mount_d"
+value = 3.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 9
+item = "SHST D3 E"
+value = 7
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 10
+item = "SHST D3 screw_d"
+value = 3
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 11
+item = "SHST D3 d2"
+value = 3.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 12
+item = "SHST D3 d1"
+value = 6.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 13
+item = "SHST D3 counter_depth"
+value = 3.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 14
+item = "SHST D3 slit"
+value = 1.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 15
+item = "SHST D4 D"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 16
+item = "SHST D4 L"
+value = 26
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 17
+item = "SHST D4 top_extra"
+value = 11
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 18
+item = "SHST D4 T"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 19
+item = "SHST D4 S"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 20
+item = "SHST D4 W"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 21
+item = "SHST D4 L1"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 22
+item = "SHST D4 mount_d"
+value = 3.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 23
+item = "SHST D4 E"
+value = 7
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 24
+item = "SHST D4 screw_d"
+value = 3
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 25
+item = "SHST D4 d2"
+value = 3.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 26
+item = "SHST D4 d1"
+value = 6.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 27
+item = "SHST D4 counter_depth"
+value = 3.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 28
+item = "SHST D4 slit"
+value = 1.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 29
+item = "SHST D5 D"
+value = 5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 30
+item = "SHST D5 L"
+value = 26
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 31
+item = "SHST D5 top_extra"
+value = 12
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 32
+item = "SHST D5 T"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 33
+item = "SHST D5 S"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 34
+item = "SHST D5 W"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 35
+item = "SHST D5 L1"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 36
+item = "SHST D5 mount_d"
+value = 3.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 37
+item = "SHST D5 E"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 38
+item = "SHST D5 screw_d"
+value = 3
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 39
+item = "SHST D5 d2"
+value = 3.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 40
+item = "SHST D5 d1"
+value = 6.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 41
+item = "SHST D5 counter_depth"
+value = 3.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 42
+item = "SHST D5 slit"
+value = 1.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 43
+item = "SHST D6 D"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 44
+item = "SHST D6 L"
+value = 26
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 45
+item = "SHST D6 top_extra"
+value = 12
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 46
+item = "SHST D6 T"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 47
+item = "SHST D6 S"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 48
+item = "SHST D6 W"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 49
+item = "SHST D6 L1"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 50
+item = "SHST D6 mount_d"
+value = 3.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 51
+item = "SHST D6 E"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 52
+item = "SHST D6 screw_d"
+value = 3
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 53
+item = "SHST D6 d2"
+value = 3.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 54
+item = "SHST D6 d1"
+value = 6.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 55
+item = "SHST D6 counter_depth"
+value = 3.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 56
+item = "SHST D6 slit"
+value = 1.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 57
+item = "SHST D8 D"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 58
+item = "SHST D8 L"
+value = 42
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 59
+item = "SHST D8 top_extra"
+value = 16
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 60
+item = "SHST D8 T"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 61
+item = "SHST D8 S"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 62
+item = "SHST D8 W"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 63
+item = "SHST D8 L1"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 64
+item = "SHST D8 mount_d"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 65
+item = "SHST D8 E"
+value = 11
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 66
+item = "SHST D8 screw_d"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 67
+item = "SHST D8 d2"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 68
+item = "SHST D8 d1"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 69
+item = "SHST D8 counter_depth"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 70
+item = "SHST D8 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 71
+item = "SHST D10 D"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 72
+item = "SHST D10 L"
+value = 42
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 73
+item = "SHST D10 top_extra"
+value = 16
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 74
+item = "SHST D10 T"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 75
+item = "SHST D10 S"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 76
+item = "SHST D10 W"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 77
+item = "SHST D10 L1"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 78
+item = "SHST D10 mount_d"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 79
+item = "SHST D10 E"
+value = 11
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 80
+item = "SHST D10 screw_d"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 81
+item = "SHST D10 d2"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 82
+item = "SHST D10 d1"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 83
+item = "SHST D10 counter_depth"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 84
+item = "SHST D10 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 85
+item = "SHST D12 D"
+value = 12
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 86
+item = "SHST D12 L"
+value = 42
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 87
+item = "SHST D12 top_extra"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 88
+item = "SHST D12 T"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 89
+item = "SHST D12 S"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 90
+item = "SHST D12 W"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 91
+item = "SHST D12 L1"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 92
+item = "SHST D12 mount_d"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 93
+item = "SHST D12 E"
+value = 13
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 94
+item = "SHST D12 screw_d"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 95
+item = "SHST D12 d2"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 96
+item = "SHST D12 d1"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 97
+item = "SHST D12 counter_depth"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 98
+item = "SHST D12 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 99
+item = "SHST D13 D"
+value = 13
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 100
+item = "SHST D13 L"
+value = 42
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 101
+item = "SHST D13 top_extra"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 102
+item = "SHST D13 T"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 103
+item = "SHST D13 S"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 104
+item = "SHST D13 W"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 105
+item = "SHST D13 L1"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 106
+item = "SHST D13 mount_d"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 107
+item = "SHST D13 E"
+value = 13
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 108
+item = "SHST D13 screw_d"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 109
+item = "SHST D13 d2"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 110
+item = "SHST D13 d1"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 111
+item = "SHST D13 counter_depth"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 112
+item = "SHST D13 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 113
+item = "SHST D15 D"
+value = 15
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 114
+item = "SHST D15 L"
+value = 54
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 115
+item = "SHST D15 top_extra"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 116
+item = "SHST D15 T"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 117
+item = "SHST D15 S"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 118
+item = "SHST D15 W"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 119
+item = "SHST D15 L1"
+value = 42
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 120
+item = "SHST D15 mount_d"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 121
+item = "SHST D15 E"
+value = 15
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 122
+item = "SHST D15 screw_d"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 123
+item = "SHST D15 d2"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 124
+item = "SHST D15 d1"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 125
+item = "SHST D15 counter_depth"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 126
+item = "SHST D15 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 127
+item = "SHST D16 D"
+value = 16
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 128
+item = "SHST D16 L"
+value = 54
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 129
+item = "SHST D16 top_extra"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 130
+item = "SHST D16 T"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 131
+item = "SHST D16 S"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 132
+item = "SHST D16 W"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 133
+item = "SHST D16 L1"
+value = 42
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 134
+item = "SHST D16 mount_d"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 135
+item = "SHST D16 E"
+value = 15
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 136
+item = "SHST D16 screw_d"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 137
+item = "SHST D16 d2"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 138
+item = "SHST D16 d1"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 139
+item = "SHST D16 counter_depth"
+value = 4.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 140
+item = "SHST D16 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 141
+item = "SHST D18 D"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 142
+item = "SHST D18 L"
+value = 67
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 143
+item = "SHST D18 top_extra"
+value = 26
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 144
+item = "SHST D18 T"
+value = 16
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 145
+item = "SHST D18 S"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 146
+item = "SHST D18 W"
+value = 35
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 147
+item = "SHST D18 L1"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 148
+item = "SHST D18 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 149
+item = "SHST D18 E"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 150
+item = "SHST D18 screw_d"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 151
+item = "SHST D18 d2"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 152
+item = "SHST D18 d1"
+value = 11
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 153
+item = "SHST D18 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 154
+item = "SHST D18 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 155
+item = "SHST D20 D"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 156
+item = "SHST D20 L"
+value = 67
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 157
+item = "SHST D20 top_extra"
+value = 26
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 158
+item = "SHST D20 T"
+value = 16
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 159
+item = "SHST D20 S"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 160
+item = "SHST D20 W"
+value = 35
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 161
+item = "SHST D20 L1"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 162
+item = "SHST D20 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 163
+item = "SHST D20 E"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 164
+item = "SHST D20 screw_d"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 165
+item = "SHST D20 d2"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 166
+item = "SHST D20 d1"
+value = 11
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 167
+item = "SHST D20 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 168
+item = "SHST D20 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 169
+item = "SHST D25 D"
+value = 25
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 170
+item = "SHST D25 L"
+value = 67
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 171
+item = "SHST D25 top_extra"
+value = 28
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 172
+item = "SHST D25 T"
+value = 16
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 173
+item = "SHST D25 S"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 174
+item = "SHST D25 W"
+value = 35
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 175
+item = "SHST D25 L1"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 176
+item = "SHST D25 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 177
+item = "SHST D25 E"
+value = 21
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 178
+item = "SHST D25 screw_d"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 179
+item = "SHST D25 d2"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 180
+item = "SHST D25 d1"
+value = 11
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 181
+item = "SHST D25 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 182
+item = "SHST D25 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 183
+item = "SHST D30 D"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 184
+item = "SHST D30 L"
+value = 85
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 185
+item = "SHST D30 top_extra"
+value = 33
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 186
+item = "SHST D30 T"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 187
+item = "SHST D30 S"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 188
+item = "SHST D30 W"
+value = 45
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 189
+item = "SHST D30 L1"
+value = 65
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 190
+item = "SHST D30 mount_d"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 191
+item = "SHST D30 E"
+value = 24
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 192
+item = "SHST D30 screw_d"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 193
+item = "SHST D30 d2"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 194
+item = "SHST D30 d1"
+value = 14
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 195
+item = "SHST D30 counter_depth"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 196
+item = "SHST D30 slit"
+value = 3
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 197
+item = "SHST D35 D"
+value = 35
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 198
+item = "SHST D35 L"
+value = 85
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 199
+item = "SHST D35 top_extra"
+value = 36
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 200
+item = "SHST D35 T"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 201
+item = "SHST D35 S"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 202
+item = "SHST D35 W"
+value = 45
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 203
+item = "SHST D35 L1"
+value = 65
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 204
+item = "SHST D35 mount_d"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 205
+item = "SHST D35 E"
+value = 27
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 206
+item = "SHST D35 screw_d"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 207
+item = "SHST D35 d2"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 208
+item = "SHST D35 d1"
+value = 14
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 209
+item = "SHST D35 counter_depth"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 210
+item = "SHST D35 slit"
+value = 3
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 211
+item = "SHST D40 D"
+value = 40
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 212
+item = "SHST D40 L"
+value = 100
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 213
+item = "SHST D40 top_extra"
+value = 38
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 214
+item = "SHST D40 T"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 215
+item = "SHST D40 S"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 216
+item = "SHST D40 W"
+value = 60
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 217
+item = "SHST D40 L1"
+value = 80
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 218
+item = "SHST D40 mount_d"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 219
+item = "SHST D40 E"
+value = 29
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 220
+item = "SHST D40 screw_d"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 221
+item = "SHST D40 d2"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 222
+item = "SHST D40 d1"
+value = 14
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 223
+item = "SHST D40 counter_depth"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 224
+item = "SHST D40 slit"
+value = 3
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 225
+item = "SHST D50 D"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 226
+item = "SHST D50 L"
+value = 125
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 227
+item = "SHST D50 top_extra"
+value = 51
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 228
+item = "SHST D50 T"
+value = 25
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 229
+item = "SHST D50 S"
+value = 15
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 230
+item = "SHST D50 W"
+value = 75
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 231
+item = "SHST D50 L1"
+value = 100
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 232
+item = "SHST D50 mount_d"
+value = 14
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 233
+item = "SHST D50 E"
+value = 38
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 234
+item = "SHST D50 screw_d"
+value = 12
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 235
+item = "SHST D50 d2"
+value = 14
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 236
+item = "SHST D50 d1"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 237
+item = "SHST D50 counter_depth"
+value = 13
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 238
+item = "SHST D50 slit"
+value = 3
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "top_extra means H1 minus H; slit means printed C. Nominal geometry; CI pending."
+
+[[dimension]]
+id = 256
+item = "SHST D3 selectable H and configurable range"
+value = "10|15|20; configurable 10 to 20 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 257
+item = "SHST D4 selectable H and configurable range"
+value = "10|15|20; configurable 10 to 20 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 258
+item = "SHST D5 selectable H and configurable range"
+value = "10|15|20|25; configurable 10 to 25 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 259
+item = "SHST D6 selectable H and configurable range"
+value = "10|15|20|25; configurable 10 to 25 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 260
+item = "SHST D8 selectable H and configurable range"
+value = "10|15|20|25|30|40; configurable 10 to 40 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 261
+item = "SHST D10 selectable H and configurable range"
+value = "10|15|20|25|30; configurable 10 to 30 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 262
+item = "SHST D12 selectable H and configurable range"
+value = "10|15|20|25|30; configurable 10 to 30 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 263
+item = "SHST D13 selectable H and configurable range"
+value = "15|20|25|30; configurable 15 to 30 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 264
+item = "SHST D15 selectable H and configurable range"
+value = "15|20|25|30; configurable 15 to 30 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 265
+item = "SHST D16 selectable H and configurable range"
+value = "15|20|25|30|40; configurable 15 to 40 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 266
+item = "SHST D18 selectable H and configurable range"
+value = "20|25|30|40|50|60; configurable 20 to 60 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 267
+item = "SHST D20 selectable H and configurable range"
+value = "20|25|30|40|50|60; configurable 20 to 60 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 268
+item = "SHST D25 selectable H and configurable range"
+value = "20|25|30|40|50|60; configurable 20 to 60 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 269
+item = "SHST D30 selectable H and configurable range"
+value = "25|30|40|50|60; configurable 25 to 60 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 270
+item = "SHST D35 selectable H and configurable range"
+value = "25|30|40|50|60; configurable 25 to 60 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 271
+item = "SHST D40 selectable H and configurable range"
+value = "30|40|50|60|80; configurable 30 to 80 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
+[[dimension]]
+id = 272
+item = "SHST D50 selectable H and configurable range"
+value = "40|50|60|80; configurable 40 to 80 in 0.1 mm increments"
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table"
+note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
+
