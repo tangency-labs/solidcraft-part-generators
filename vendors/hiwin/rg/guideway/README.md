@@ -13,7 +13,6 @@ pp.152-153, length rules p.165, RGH p.166, RGW p.168, dust lengths p.161.
 Design rows remain needs_review. These are envelope models, not Checked parts.
 
 GAPs: drawn-only profiles and flange outlines; auxiliary labelled dimensions;
-blind mounting depth measurements;
 block mass and rail mass per metre with an independently cited density (printed masses are now transcribed);
 like-for-like drawing overlays and public proofs. Diagnostic end-view hooks cover both series and all sizes, with explicit limitations. End-component transverse envelopes are appearance, approximate; their longitudinal
 extents give the printed L independently of steel length L1. Seals, nipples, tracks
@@ -26,7 +25,9 @@ CI must build the recipes before any geometry claim is made. No inherited
 workbench check results or preview are presented as validation of these designs.
 
 The checker now measures rail bore and counterbore diameters, hole centres,
-counts, counterbore depth and all six nominal block mounting holes from faces.
+counts, adjacent pitch intervals, both rail end distances, counterbore depth
+and all six nominal block mounting holes from faces. A standalone block does
+not claim checks of an absent rail.
 These measurements still require execution against built models in CI.
 Unknown accessories, repeated accessories and incompatible dust codes are refused
 by the independent catalogue reader using pp.152-153.

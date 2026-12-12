@@ -37,7 +37,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                  reason+' Shown value is body volume, not this dimension.')
 
     # No catalogue field silently disappears from the proof requirements.
-    names = ['rails'] + ([part.series.lower()] if part.block else [])
+    names = ([] if part.kind == 'block' else ['rails']) + ([part.series.lower()] if part.block else [])
     for name in names:
         for row in read_csv(DATA/(name+'.csv')):
             if row['size'] != part.size: continue
@@ -66,6 +66,23 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                 rows.num(f'rail {key} {i+1} diameter', diameter, 2*hole['radius'] if hole else None, .005, source)
                 rows.num(f'rail {key} {i+1} centre X', part.end_distance+i*part.rail['P'], hole['origin'][0] if hole else None, .005, source)
                 rows.num(f'rail {key} {i+1} centre Y', 0, hole['origin'][1] if hole else None, .005, source)
+        # Measure P and both end distances directly, rather than claiming that
+        # checking centres against parameters also proves the length rule.
+        through = sorted([h for h in holes if abs(2*h['radius']-part.rail['d']) < .005],
+                         key=lambda h: h['origin'][0])
+        complete = len(through) == part.holes and part.holes >= 2
+        box = bodies.get('Rail', {}).get('bbox', {})
+        for i in range(part.holes-1):
+            actual = through[i+1]['origin'][0]-through[i]['origin'][0] if complete else None
+            rows.num(f'rail P interval {i+1}', part.rail['P'], actual, .005,
+                     'S17 p.165 Table 2-9-29')
+        for label, expected, actual in [
+                ('E first', part.end_distance,
+                 through[0]['origin'][0]-box['min'][0] if complete and box else None),
+                ('E last', part.end_distance,
+                 box['max'][0]-through[-1]['origin'][0] if complete and box else None)]:
+            rows.num('rail '+label, expected, actual, .005,
+                     'S17 p.165 Table 2-9-29; L = (n-1)P + 2E')
         rows.num('rail h counterbore depth', part.rail['h'], counterbore_depth, .005, source)
     for i in range(part.n_blocks):
         name = f'Block {i+1}'

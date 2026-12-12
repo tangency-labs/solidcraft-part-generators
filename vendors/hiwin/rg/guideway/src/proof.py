@@ -39,10 +39,13 @@ def independent(code, props, build):
 
 
 def notes(code, props, drw):
+    ratio = drw.get('scale_x_vs_y')
+    scale_note = ('GAP: schematic x/y scale ratio has not been measured.' if ratio is None else
+                  f'Schematic x/y scale ratio: {ratio:.6f}. Printed W and H set the diagnostic scale; no tuning or back-solve.')
     return [
         'Diagnostic comparison only: front end elevation contains caps, nipples and hidden lines absent from the section. It is not a proved outline match.',
-        f"Schematic x/y scale ratio: {drw.get('scale_x_vs_y', 1):.6f}. Both printed W and H set the diagnostic scale; no tuning or back-solve.",
+        scale_note,
         'GAP: flange steps, roller tracks and auxiliary labelled geometry remain incomplete. Drawn-only values and half-stroke uncertainty have not been established.',
-        'Printed block kg and rail kg/m are in data/supplement.csv. GAP: no independently cited steel density in the supplied pages; mass is not counted as a pass.',
+        'Printed block kg and rail kg/m are in data/supplement.csv. GAP: roller tracks and internal reliefs are omitted, and approximate end envelopes have no material split; mass is not counted as a pass.',
         'Standalone block section has no rail. End-view overlay is diagnostic until a like-for-like exterior face and path selection are proved.',
     ]

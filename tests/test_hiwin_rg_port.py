@@ -176,3 +176,53 @@ class RGMountingDepth(unittest.TestCase):
             for command in floor_commands:
                 items = command['params']['items']
                 self.assertAlmostEqual(items[1]['point'][2]-items[0]['point'][2], part.block['M_depth'])
+
+
+class RGRailLengthMeasurements(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        RGIndependentRows.setUpClass()
+        cls.check = RGIndependentRows.check
+
+    def test_pitch_and_end_distances_all_registered_rails(self):
+        for line in (DIRECTORY/'codes.txt').read_text().splitlines():
+            if not line or line.startswith(('#', '!')):
+                continue
+            part = rg.parse(line.split()[0])
+            if part.kind == 'block':
+                continue
+            with self.subTest(code=part.code):
+                rail = part.rail
+                faces = [dict(cylinder=dict(
+                    origin=[part.end_distance+i*rail['P'], 0, 0],
+                    axis=[0, 0, 1], radius=d/2))
+                    for i in range(part.holes) for d in (rail['d'], rail['D'])]
+                box = dict(min=[0, -rail['WR']/2, 0],
+                           max=[part.rail_length, rail['WR']/2, rail['HR']])
+                measurement = dict(bodies=[dict(name='Rail', bbox=box)])
+                def measured(fs=faces):
+                    return {r[1]: r[0] for r in self.check.evaluate(
+                        part, measurement, {'Rail': fs}).rows
+                        if r[1].startswith(('rail P interval', 'rail E '))}
+                self.assertEqual(len(measured()), part.holes+1)
+                self.assertTrue(all(v is True for v in measured().values()))
+                faces[0]['cylinder']['origin'][0] += 1
+                changed = measured()
+                self.assertIs(changed['rail P interval 1'], False)
+                self.assertIs(changed['rail E first'], False)
+                self.assertIs(changed['rail E last'], True)
+                faces[0]['cylinder']['origin'][0] -= 1
+                box['max'][0] += 1
+                self.assertIs(measured()['rail E last'], False)
+                self.assertTrue(all(v is False for v in measured([]).values()))
+
+    def test_standalone_block_has_no_rail_omission_rows(self):
+        part = rg.parse('RGW45CC')
+        rows = self.check.evaluate(part, dict(bodies=[]), {}).rows
+        self.assertFalse(any(r[1].startswith(('rails ', 'rail ')) for r in rows))
+
+    def test_missing_drawing_scale_is_disclosed(self):
+        notes = RGIndependentRows.proof.notes('RGW45CC', {}, {})
+        self.assertTrue(any('ratio has not been measured' in n for n in notes))
+        notes = RGIndependentRows.proof.notes('RGW45CC', {}, {'scale_x_vs_y': 1.25})
+        self.assertTrue(any('1.250000' in n for n in notes))
