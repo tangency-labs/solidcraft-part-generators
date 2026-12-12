@@ -48,8 +48,21 @@ def check(part, design, out):
     groups = cyl_groups(rail_faces)
     for key in ('d','D'):
         holes = groups.get(round(part.rail[key]/2,3),[])
-        xs = uniq([o[0] for o,a in holes])
+        xs = uniq([o[0] for o,a in holes if abs(a[2]) > .999])
         rows.eq('rail '+key+' hole count',part.holes,len(xs),src)
+        # Independent distances use measured bounds, so a translated or short
+        # rail cannot pass merely because the cylinder axes match parameters.
+        box = bodies.get('Rail', {}).get('bbox')
+        first = xs[0]-box['min'][0] if xs and box else None
+        last = box['max'][0]-xs[-1] if xs and box else None
+        for end, actual in [('start', first), ('end', last)]:
+            rows.num('rail '+key+' E '+end,part.end_distance,actual,.005,
+                     'S4 p.85 Eq.2.4')
+        if part.holes > 1:
+            for j in range(max(1, len(xs)-1)):
+                pitch = xs[j+1]-xs[j] if j+1 < len(xs) else None
+                rows.num('rail '+key+' P '+str(j),part.rail['P'],pitch,.005,
+                         'S4 p.85 table 2-4-15')
         for i, x in enumerate(xs):
             rows.num('rail '+key+' position '+str(i),part.end_distance+i*part.rail['P'],x,.005,'S4 p.85 Eq.2.4')
     rail_axes = hole_cylinders(rail_faces)
@@ -85,9 +98,11 @@ def check(part, design, out):
                              [h['origin'][:2] for h in holes])
         for j,depth in enumerate(depths):
             rows.num(name+' M depth '+str(j),part.block['M_depth'],depth,.005,src)
-        end_faces = [f for r in result[3*i+3:3*i+5] for f in r['faces']]
-        lube = [h for h in hole_cylinders(end_faces) if abs(h['axis'][0]) > .999]
-        rows.eq(name+' lubrication axis count',1,len(lube),src)
+        # Deduplicate within each body: opposite end bores are coaxial but
+        # belong to separate solids and must each be checked.
+        lube = [h for r in result[3*i+3:3*i+5]
+                for h in hole_cylinders(r['faces']) if abs(h['axis'][0]) > .999]
+        rows.eq(name+' lubrication axis count',2,len(lube),src)
         from .catalogue import LOOK
         look = LOOK[(part.size,part.block_type)]
         for j,hole in enumerate(lube):

@@ -165,3 +165,55 @@ class HiwinMG(unittest.TestCase):
                     rows = checker.check(part,None,None).rows
                 row = next(r for r in rows if r[1]=='Block 1 L1')
                 self.assertEqual(row[0], length==part.block['L1'])
+
+    def test_rail_end_distances_use_measured_bounds(self):
+        import importlib
+        import types
+        from unittest.mock import patch
+        package = types.ModuleType('hiwin_rail_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_rail_test':package}):
+            checker = importlib.import_module('hiwin_rail_test.check')
+            for size in mg.RAILS:
+                part = mg.parse('MGN'+size+'C1R100')
+                groups = {round(part.rail[k]/2,3): [
+                    ([part.end_distance+i*part.rail['P'],0,0],[0,0,1])
+                    for i in range(part.holes)] for k in ('d','D')}
+                for offset in (0, 1):
+                    body = dict(name='Rail', bbox={'min':[offset,0,0],
+                                'max':[100+offset,part.rail['WR'],part.rail['HR']]})
+                    result = [dict(bodies=[body])]+[dict(faces=[]) for _ in range(4)]
+                    with patch.object(checker, 'run_measure', return_value=result), \
+                         patch.object(checker, 'cyl_groups', return_value=groups):
+                        rows = checker.check(part,None,None).rows
+                    ends = [r for r in rows if ' E ' in r[1]]
+                    self.assertEqual(len(ends),4)
+                    self.assertTrue(all(r[0] == (offset == 0) for r in ends))
+                    pitches = [r for r in rows if ' P ' in r[1]]
+                    self.assertTrue(pitches)
+                    self.assertTrue(all(r[0] is True for r in pitches))
+
+    def test_opposite_lubrication_bores_remain_separate(self):
+        import importlib
+        import types
+        from unittest.mock import patch
+        package = types.ModuleType('hiwin_lube_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_lube_test':package}):
+            checker = importlib.import_module('hiwin_lube_test.check')
+            for size in mg.RAILS:
+                part = mg.parse('MGN'+size+'C1R100')
+                look = mg.LOOK[(size,'C')]
+                diameter = 3 if size == '15' else look['Gn']
+                face = dict(cylinder=dict(radius=diameter/2, axis=[1,0,0],
+                            origin=[0,0,part.block['H']-look['H2']]))
+                for missing in (False, True):
+                    result = [dict(bodies=[]),dict(faces=[]),dict(faces=[]),
+                              dict(faces=[face,face]),dict(faces=[] if missing else [face])]
+                    with patch.object(checker,'run_measure',return_value=result):
+                        rows = checker.check(part,None,None).rows
+                    count = next(r for r in rows if r[1]=='Block 1 lubrication axis count')
+                    self.assertEqual(count[0], not missing)
+                    dimensions = [r for r in rows if ' Gn nominal ' in r[1] or ' H2 ' in r[1]]
+                    self.assertEqual(len(dimensions),2 if missing else 4)
+                    self.assertTrue(all(r[0] is True for r in dimensions))
