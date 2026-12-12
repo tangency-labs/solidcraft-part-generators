@@ -3,3 +3,7 @@
 Version 0.1.0 transcribes the standard straight single and double envelope and retaining-groove dimensions from printed page 375 of the 2019 US catalog. LMU, LMUW, SLMU and SLMUW are registered with grease suffixes L/G/H. No Economy dimensions are used.
 
 The recipe makes only the outer cylinder and shaft bore. This is an incomplete port, requires review and has no Checked claim. Grooves, rounds, internal components, printed tolerances, other treatments and all flange shapes remain pending. Runtime gaps expose the omitted dimensions. No mass result, proof overlay or rendered preview has been fabricated.
+
+The checker distinguishes the bore from the outside cylindrical wall and groups
+split faces before measuring. Omitted dimensions remain GAP rows without a
+measured value; absent grooves are not treated as printed zero dimensions.

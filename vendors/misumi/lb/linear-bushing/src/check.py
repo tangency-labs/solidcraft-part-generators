@@ -1,4 +1,5 @@
 """Independent envelope and bore checks; omitted details are explicit gaps."""
+import math
 from runtime.check import Rows, run_measure, hole_cylinders
 def check(part, design, out):
     commands = [{'command':'inspect.measure','params':{}},
@@ -14,9 +15,20 @@ def check(part, design, out):
     lo, hi = bounds.get('min'), bounds.get('max')
     for axis, key in ((0,'length'),(1,'outer_d'),(2,'outer_d')):
         rows.num(key+str(axis), float(part.spec[key]), hi[axis]-lo[axis] if lo and hi else None, .005, 'S1 p.375')
-    holes = [h for h in hole_cylinders(faces) if abs(h['axis'][0]) > .999]
-    rows.num('shaft bore', float(part.spec['shaft_d']), 2*holes[0]['radius'] if len(holes)==1 else None, .005, 'S1 p.375')
+    # The helper groups cylindrical surfaces, including the outside of the sleeve.
+    # Select the innermost coaxial wall without using the expected shaft diameter.
+    cylinders = [h for h in hole_cylinders(faces)
+                 if abs(h['axis'][0]) > .999
+                 and math.hypot(h['origin'][1], h['origin'][2]) < .005]
+    radii = sorted(h['radius'] for h in cylinders)
+    bore = 2*radii[0] if len(radii) >= 2 else None
+    rows.num('shaft bore', float(part.spec['shaft_d']), bore, .005, 'S1 p.375')
     for key in ('groove_span','groove_w','groove_d','end_r','mass_g'):
-        rows.gap(key, float(part.spec[key]), body.get('volume_mm3'), 'S1 p.375',
-                 'Draft envelope only: grooves, end rounds, balls and retainer not modelled; no sourced density for a mass comparison.')
+        if key.startswith('groove_') and float(part.spec['groove_w']) == 0:
+            continue  # Catalogue dash: absent, not a printed zero dimension.
+        # No dimension measurement exists for an omitted feature. Rows.gap treats
+        # None as a failed measurement, so record an explicit declaration rather
+        # than substituting volume (mm3) for a length (mm) or mass (g).
+        rows.rows.append(('GAP', key, f"{float(part.spec[key]):.4g}", '-', '',
+                          'S1 p.375', 'DECLARED GAP: omitted detail; mass has no sourced density.'))
     return rows
