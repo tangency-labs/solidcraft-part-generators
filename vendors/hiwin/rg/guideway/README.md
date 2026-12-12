@@ -34,6 +34,9 @@ by the independent catalogue reader using pp.152-153.
 
 Assembly N overhangs use the measured rail and block bounds on each side,
 so rail width errors and block displacement cannot hide behind nominal WR.
-Standalone N remains a GAP pending channel-side face measurements.
+Standalone N measures the distance between the channel wall and outer wall
+on each side. B1 also measures both hole-pattern edge margins separately; an
+average alone cannot establish that the mounting pattern is centred.
+CI must validate the channel face selections on the built models.
 Diagnostic end-view planes select the first block's front end-envelope face;
 they do not establish a like-for-like outline match.

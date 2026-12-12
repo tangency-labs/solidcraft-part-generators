@@ -4,7 +4,7 @@ from runtime.table import read_csv, num
 from .catalogue import DATA
 
 
-def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=()):
+def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(), channel_margins=()):
     """Only body bounds and measured cylinder axes supply actual dimensions."""
     bodies = {b['name']: b for b in measurement['bodies']}
     rows = Rows()
@@ -29,9 +29,10 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
         box = boxes[0]
         rail_box = bodies.get('Rail', {}).get('bbox', {})
         if part.kind == 'block':
-            rows.gap(name+' N rail-side overhang', part.block['N'],
-                     bodies.get(name, {}).get('volume_mm3'), 'S17 p.166/168',
-                     'Standalone block has no rail; channel-side face measurement is not implemented. Shown value is body volume mm3, not N.')
+            for index, side in enumerate(('left', 'right')):
+                actual = channel_margins[index] if index < len(channel_margins) else None
+                rows.num(name+' N '+side+' channel-side overhang', part.block['N'],
+                         actual, .005, 'S17 p.166/168')
         else:
             # N is each overhang, not half the difference of nominal widths.
             # Separate sides also detect a displaced block or rail.
@@ -116,6 +117,16 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                 ('C', b['C'], span(outer, 0, 4)),
                 ('C1' if b['C1'] else 'C centre row', b['C1'] or b['C'], span(inner, 0, 2))]:
             rows.num(name+' '+label, spec, actual, .005, source)
+        # B1 labels both edge margins. An averaged margin cannot detect a
+        # translated hole pattern with the correct B pitch.
+        complete_outer = len(outer) == 4 and bool(box)
+        for side, actual in (
+                ('left', min(h['origin'][1] for h in outer)-box['min'][1]
+                 if complete_outer else None),
+                ('right', box['max'][1]-max(h['origin'][1] for h in outer)
+                 if complete_outer else None)):
+            rows.num(name+' B1 '+side+' edge margin', b['B1'], actual,
+                     .005, source)
         for j in range(6):
             index = i*6+j
             actual = mounting_depths[index] if index < len(mounting_depths) else None
@@ -163,6 +174,15 @@ def check(part, design, out):
                 {'type': 'face', 'body': f'Block {i+1}', 'point': point} for point in (
                     [x, y, b['H']-b['M_depth']],
                     [x, y+float(b['M'][1:])/2+1, b['H']])]}})
+    if part.kind == 'block':
+        b = part.block
+        # At the longitudinal centre neither the end holes nor end envelopes
+        # interrupt the channel side wall. Both points lie on existing faces.
+        height = (b['H1']+part.rail['HR'])/2
+        for side in (-1, 1):
+            commands.append({'command': 'inspect.measure', 'params': {'items': [
+                {'type': 'face', 'body': 'Block 1', 'point': [0, side*width/2, height]}
+                for width in (part.rail['WR'], b['W'])]}})
     result = run_measure(design, commands, out, 'rg')
     faces = {}
     for name, reply in zip(names, result[1:]):
@@ -171,4 +191,5 @@ def check(part, design, out):
     rail_depth = result[offset].get('distance_mm') if part.kind != 'block' else None
     offset += int(part.kind != 'block')
     return evaluate(part, result[0], faces, rail_depth,
-                    [reply.get('distance_mm') for reply in result[offset:]])
+                    [reply.get('distance_mm') for reply in result[offset:offset+6*part.n_blocks]],
+                    [reply.get('distance_mm') for reply in result[offset+6*part.n_blocks:]])

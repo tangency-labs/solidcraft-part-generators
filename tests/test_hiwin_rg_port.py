@@ -163,6 +163,8 @@ class RGMountingDepth(unittest.TestCase):
                 if part.kind != 'block':
                     replies.append(dict(distance_mm=part.rail['h']))
                 replies += [dict(distance_mm=part.block['M_depth']) for _ in range(6*part.n_blocks)]
+                if part.kind == 'block':
+                    replies += [dict(distance_mm=part.block['N'])]*2
                 return replies
             with patch.object(checker, 'run_measure', side_effect=measure):
                 rows = checker.check(part, None, None).rows
@@ -171,7 +173,8 @@ class RGMountingDepth(unittest.TestCase):
             self.assertTrue(all(r[0] is True for r in depths))
             if part.kind != 'block':
                 self.assertIs(next(r[0] for r in rows if r[1] == 'rail h counterbore depth'), True)
-            floor_commands = captured[1+int(part.kind != 'block')+3*part.n_blocks+int(part.kind != 'block'):]
+            floor_start = 1+int(part.kind != 'block')+3*part.n_blocks+int(part.kind != 'block')
+            floor_commands = captured[floor_start:floor_start+6*part.n_blocks]
             self.assertEqual(len(floor_commands), 6*part.n_blocks)
             for command in floor_commands:
                 items = command['params']['items']
@@ -250,14 +253,18 @@ class RGOverhangMeasurements(unittest.TestCase):
         measurement['bodies'].pop(0)
         self.assertTrue(all(v is False for v in overhangs().values()))
 
-    def test_standalone_overhang_is_an_explicit_gap(self):
-        from runtime.check import GAP
+    def test_standalone_overhang_uses_face_measurements(self):
         RGIndependentRows.setUpClass()
-        rows = RGIndependentRows.check.evaluate(rg.parse('RGW45CC'), dict(bodies=[
-            dict(name='Block 1', volume_mm3=1000,
-                 bbox=dict(min=[-53, -60, 8], max=[53, 60, 60]))]), {}).rows
-        row = next(r for r in rows if 'N rail-side overhang' in r[1])
-        self.assertEqual(row[0], GAP)
+        part = rg.parse('RGW45CC')
+        def measured(values):
+            return [r for r in RGIndependentRows.check.evaluate(
+                part, {'bodies': []}, {}, channel_margins=values).rows
+                if 'channel-side overhang' in r[1]]
+        self.assertTrue(all(r[0] is True for r in measured([part.block['N']]*2)))
+        self.assertTrue(all(r[0] is False for r in measured([])))
+        changed = measured([part.block['N']+1, part.block['N']])
+        self.assertIs(changed[0][0], False)
+        self.assertIs(changed[1][0], True)
 
     def test_proof_plane_is_front_face_for_every_registered_block(self):
         RGIndependentRows.setUpClass()
@@ -270,3 +277,33 @@ class RGOverhangMeasurements(unittest.TestCase):
             with self.subTest(code=part.code):
                 self.assertAlmostEqual(RGIndependentRows.proof.drawing(part.code)['at'],
                                        centre-part.block['L']/2)
+
+
+class RGEdgeMargins(unittest.TestCase):
+    def test_each_margin_detects_translated_pattern_for_every_block(self):
+        RGIndependentRows.setUpClass()
+        for series, mount in (('RGH', 'A'), ('RGW', 'C')):
+            for size in rg.SIZES:
+                for load in ('C', 'H'):
+                    if size == '15' and load == 'H':
+                        continue
+                    part = rg.parse(f'{series}{size}{load}{mount}')
+                    b = part.block
+                    box = dict(min=[-b['L1']/2, -b['W']/2, b['H1']],
+                               max=[b['L1']/2, b['W']/2, b['H']])
+                    measurement = dict(bodies=[dict(name='Block 1', bbox=box)])
+                    faces = [dict(cylinder=dict(origin=[x*b['C']/2, y*b['B']/2, b['H']],
+                                 axis=[0, 0, 1], radius=float(b['M'][1:])/2))
+                             for x in (-1, 1) for y in (-1, 1)]
+                    def margins():
+                        return [r for r in RGIndependentRows.check.evaluate(
+                            part, measurement, {'Block 1': faces}).rows
+                            if 'B1 ' in r[1] and 'edge margin' in r[1]]
+                    with self.subTest(code=part.code):
+                        self.assertEqual(len(margins()), 2)
+                        self.assertTrue(all(r[0] is True for r in margins()))
+                        for face in faces:
+                            face['cylinder']['origin'][1] += .25
+                        self.assertTrue(all(r[0] is False for r in margins()))
+                        faces.pop()
+                        self.assertTrue(all(r[0] is False for r in margins()))
