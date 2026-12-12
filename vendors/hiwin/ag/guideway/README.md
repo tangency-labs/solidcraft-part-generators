@@ -33,3 +33,13 @@ that either mounting type has an implemented insertion model.
 Missing model measurements and unpublished masses are explicitly GAP rows,
 excluded from passes. An available measurement outside its band remains a
 FAIL. No zero mass or assumed material density is used as a reference value.
+
+`src/rail.py` defines independent top-mount rail requirements: envelope,
+nominal through bore, counterbore diameter/depth, hole count, every axial
+centre, both end distances and each pitch. These are requirements for future
+SolidCraft probes, not generated geometry. Bottom-mounted rails refuse these
+requirements because p.204 refers their dimensions to HG. Missing probes are
+GAPs; incorrect supplied probes fail. Rail count uses exact equality.
+`src/tables.py` derives the two insertion lookup tables from the cited data;
+a dedicated regression test checks their committed contents even while this
+foundation remains unregistered.
