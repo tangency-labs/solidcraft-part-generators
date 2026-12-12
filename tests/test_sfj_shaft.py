@@ -141,3 +141,65 @@ class WrenchFlatTests(unittest.TestCase):
             self.assertFalse(any(r[0] is False for r in rows))
             bad = evaluate(part, {'bodies': [body]}, 2*half+1).rows
             self.assertTrue(any(r[0] is False and 'width W' in r[1] for r in bad))
+
+
+class SetFlatTests(unittest.TestCase):
+    def test_fc_boundaries(self):
+        for size in SIZES:
+            d = int(size)
+            for length, start in ((1, 0), (3*d, 2)):
+                part = parse(f'SFJ{size}-400-FC{length}-A{start}')
+                self.assertEqual(part.flat_length, length)
+                self.assertEqual(part.flat_start, start)
+            with self.assertRaisesRegex(ValueError, '3xD'):
+                parse(f'SFJ{size}-400-FC{3*d+1}-A0')
+        for code in ('SFJ6-100-FC5-A1', 'SFJ6-20-FC11-A0',
+                     'SFJ6-100-FC0-A0', 'SFJ6-100-FC5-A96',
+                     'SFJ6-100-FC5', 'SFJ6-100-A0',
+                     'SFJ6-100-FC5-A0-A2', 'SFJ6-100-FC5-A0-SC0',
+                     'SFJ6-100-FC5.5-A0', 'SFJ6-100-FC5-A0.5'):
+            with self.subTest(code=code), self.assertRaises(ValueError):
+                parse(code)
+        self.assertEqual(parse('SFJ6-20-FC9-A2').flat_length, 9)
+        self.assertEqual(parse('SFJ6-20-FC10-A2').flat_length, 10)
+
+    def test_independent_fc_checks(self):
+        from math import acos, sqrt
+        from sfj_test.shaft import DEPTHS
+        for size in SIZES:
+            part = parse(f'SFJ{size}-100-FC5-A2')
+            radius = int(size)/2
+            depth = float(DEPTHS[size]['depth'])
+            chord = radius-depth
+            segment = radius**2*acos(chord/radius)-chord*sqrt(radius**2-chord**2)
+            body = {'closed': True, 'volume_mm3': pi*radius**2*100-5*segment,
+                    'bbox': {'min': [0,-radius,-radius], 'max': [100,radius,radius]}}
+            rows = evaluate(part, {'bodies': [body]}, flat_depth=depth).rows
+            self.assertFalse(any(r[0] is False for r in rows))
+            bad = evaluate(part, {'bodies': [body]}, flat_depth=depth+1).rows
+            self.assertTrue(any(r[0] is False and r[1] == 'FC depth h' for r in bad))
+            position = next(r for r in rows if r[1] == 'FC position A')
+            self.assertEqual(position[0], 'GAP')
+
+    def test_registered_samples(self):
+        for line in (SRC.parent / 'codes.txt').read_text().splitlines():
+            code = line.strip()
+            if not code or code.startswith('#'):
+                continue
+            with self.subTest(code=code):
+                if code.startswith('!'):
+                    with self.assertRaises(ValueError):
+                        parse(code[1:])
+                else:
+                    parse(code)
+
+    def test_flat_covering_whole_length(self):
+        from math import acos, sqrt
+        part = parse('SFJ20-30-FC30-A0')
+        radius, depth = 10, 2
+        chord = radius-depth
+        segment = radius**2*acos(chord/radius)-chord*sqrt(radius**2-chord**2)
+        body = {'closed': True, 'volume_mm3': (pi*radius**2-segment)*30,
+                'bbox': {'min': [0,-10,-10], 'max': [30,10,8]}}
+        rows = evaluate(part, {'bodies': [body]}, flat_depth=depth).rows
+        self.assertFalse(any(r[0] is False for r in rows))

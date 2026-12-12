@@ -1,10 +1,10 @@
 """Measure the inserted stock independently of the design tables."""
 from math import pi, acos, sqrt
 from runtime.check import Rows, run_measure
-from .shaft import TYPES, FLATS
+from .shaft import TYPES, FLATS, DEPTHS
 
 
-def evaluate(part, measurement, flat_width=None):
+def evaluate(part, measurement, flat_width=None, flat_depth=None):
     rows = Rows()
     bodies = measurement.get('bodies', [])
     rows.eq('one closed shaft', 1, len(bodies) if all(b.get('closed') for b in bodies) else 0, 'S202 p.202')
@@ -19,7 +19,10 @@ def evaluate(part, measurement, flat_width=None):
     for label, actual in zip(('Y diameter', 'Z diameter'), spans[1:]):
         # Nominal geometry is a modelling convention; the manufactured tolerance
         # is retained independently rather than shifting the model to its midpoint.
-        rows.num(label, diameter, actual, .002, 'S202 p.202',
+        expected = diameter
+        if label == 'Z diameter' and part.flat_length == part.length and part.flat_start == 0:
+            expected -= float(DEPTHS[part.size]['depth'])
+        rows.num(label, expected, actual, .002, 'S202 p.202',
                  f'Manufactured {tolerance} bounds {lower:g} to {upper:g} mm; nominal model')
     # These are derived checks of the declared cylindrical stock, not printed
     # volume or mass claims. No density is assumed.
@@ -38,6 +41,19 @@ def evaluate(part, measurement, flat_width=None):
                  'S203 p.203 wrench flats table', 'Two circular segments; W separately measured between planar faces.')
         rows.rows.append(('GAP', 'SC axial position', f'{part.flat_at:g}', '-', '',
                           'S203 p.203', 'DECLARED GAP: Axial position probe not implemented; volume alone cannot establish position.'))
+    if part.flat_length is not None:
+        radius = diameter/2
+        depth = float(DEPTHS[part.size]['depth'])
+        chord = radius-depth
+        segment = radius**2*acos(chord/radius)-chord*sqrt(radius**2-chord**2)
+        volume -= segment*part.flat_length
+        rows.num('FC depth h', depth, flat_depth, .002, 'S203 p.203 set screw flat table')
+        measured_volume = body.get('volume_mm3')
+        inferred = None if measured_volume is None else (pi*radius**2*part.length-measured_volume)/segment
+        rows.num('FC axial length (from removed volume)', part.flat_length, inferred, .002,
+                 'S203 p.203', 'Depth independently measured between flat and opposite cylindrical tangent.')
+        rows.rows.append(('GAP', 'FC position A', str(part.flat_start), '-', '',
+                          'S203 p.203', 'DECLARED GAP: axial position probe not implemented.'))
     rows.num('nominal shaft volume' , volume, body.get('volume_mm3'),
              volume * 1e-6, 'Derived from D and L, S202 p.202',
              'Numerical integration allowance 1 ppm; end chamfers explicitly omitted.')
@@ -72,6 +88,16 @@ def check(part, design, out):
         commands.append({'command': 'inspect.measure', 'params': {'items': [
             {'type': 'face', 'body': part.code, 'point': [x, 0, z]}
             for z in (-half, half)]}})
+    if part.flat_length is not None:
+        x = part.flat_start + part.flat_length/2
+        diameter = float(part.size)
+        depth = float(DEPTHS[part.size]['depth'])
+        commands.append({'command': 'inspect.measure', 'params': {'items': [
+            {'type': 'face', 'body': part.code, 'point': [x, 0, z]}
+            for z in (-diameter/2, diameter/2-depth)]}})
     result = run_measure(design, commands, out, 'shaft-stock')
     width = result[1].get('distance_mm') if len(result) > 1 else None
-    return evaluate(part, result[0], width)
+    depth = None
+    if part.flat_length is not None and width is not None:
+        depth = float(part.size)-width
+    return evaluate(part, result[0], width, depth)

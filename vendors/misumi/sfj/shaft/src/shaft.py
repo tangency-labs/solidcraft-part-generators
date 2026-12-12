@@ -1,4 +1,4 @@
-"""Independent US catalogue reader. Dimensions are read from data, never design tables."""
+"""Independent US catalog reader. Dimensions are read from data, never design tables."""
 from dataclasses import dataclass
 from pathlib import Path
 from decimal import Decimal, InvalidOperation
@@ -12,6 +12,7 @@ SIZES = {r['key']: r for r in read('sizes.csv')}
 FLATS = {r['key']: r for r in read('flats.csv')}
 STOCK = {r['key']: r for r in read('stock.csv')}
 TYPES = {r['key']: r for r in read('types.csv')}
+DEPTHS = {r['key']: r for r in read('set-flats.csv')}
 REFUSALS = {r['key']: r for r in read('refusals.csv')}
 @dataclass(frozen=True)
 class Shaft:
@@ -21,6 +22,8 @@ class Shaft:
     length: float
     precision: bool
     flat_at: float | None = None
+    flat_length: float | None = None
+    flat_start: float | None = None
     @property
     def spec(self):
         return spec_for(self.part_type, self.size)
@@ -58,10 +61,15 @@ def parse(code, **opts):
     options = [] if alt is None else alt.split('-')
     precision = 'LKC' in options
     sc = [v for v in options if re.fullmatch(r'SC[0-9]+', v)]
+    fc = [v for v in options if re.fullmatch(r'FC[0-9]+', v)]
+    starts = [v for v in options if re.fullmatch(r'A[0-9]+', v)]
+    if fc or starts:
+        if len(fc) != 1 or len(starts) != 1 or sc:
+            raise ValueError('FC requires one FC length and one A position; SC combination not modelled (US p.203)')
     if len(options) != len(set(options)) or len(sc) > 1:
         raise ValueError('duplicate alteration')
-    if any(v != 'LKC' and v not in sc for v in options):
-        raise ValueError('alteration not modelled; only LKC and SC are supported (US p.203)')
+    if any(v != 'LKC' and v not in sc + fc + starts for v in options):
+        raise ValueError('alteration not modelled; only LKC, SC and FC-A are supported (US p.203)')
     try:
         value = Decimal(length)
     except InvalidOperation as exc:
@@ -80,4 +88,14 @@ def parse(code, **opts):
         flat_at = int(sc[0][2:])
         if flat_at + int(FLATS[size]['flat_length']) > value:
             raise ValueError('SC + l1 must be <= L (US p.203)')
-    return Shaft(code, typ, size, float(value), precision, flat_at)
+    cut_length = start = None
+    if fc:
+        cut_length, start = int(fc[0][2:]), int(starts[0][1:])
+        diameter = int(size)
+        if cut_length <= 0 or cut_length > 3*diameter:
+            raise ValueError('FC must be positive and <= 3xD (US p.203)')
+        if 2*cut_length > 3*diameter and 2*cut_length > value:
+            raise ValueError('when 1.5xD < FC, FC must be <= L/2 (US p.203)')
+        if start == 1 or start + cut_length > value:
+            raise ValueError('A must be 0 or >=2, and A+FC <= L (US p.203)')
+    return Shaft(code, typ, size, float(value), precision, flat_at, cut_length, start)

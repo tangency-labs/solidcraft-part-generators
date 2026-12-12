@@ -1,0 +1,344 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "SFJ",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "diameter",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "20",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "alts",
+        "expression": "NONE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cut_length",
+        "expression": "5",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cut_start",
+        "expression": "0",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "cut_depth",
+        "expression": "1",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Linear shaft"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "ShaftSection"
+      }
+    },
+    {
+      "command": "sketch.circle.center",
+      "params": {
+        "center": [
+          0,
+          0
+        ],
+        "diameter": "diameter"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "length",
+        "name": "ShaftStock",
+        "body_name": "Shaft"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "cut_length",
+        "width": "diameter",
+        "height": "diameter",
+        "corner": [
+          "cut_start",
+          "-diameter/2",
+          "diameter/2-cut_depth"
+        ],
+        "operation": "cut",
+        "name": "SetScrewFlat"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "diameter",
+          "length",
+          "cut_length",
+          "cut_start",
+          "cut_depth"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "3",
+        "values": {
+          "param:diameter": "3",
+          "param:length": "10",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "4",
+        "values": {
+          "param:diameter": "4",
+          "param:length": "10",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "5",
+        "values": {
+          "param:diameter": "5",
+          "param:length": "10",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "0.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6",
+        "values": {
+          "param:diameter": "6",
+          "param:length": "15",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8",
+        "values": {
+          "param:diameter": "8",
+          "param:length": "15",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10",
+        "values": {
+          "param:diameter": "10",
+          "param:length": "15",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12",
+        "values": {
+          "param:diameter": "12",
+          "param:length": "15",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "13",
+        "values": {
+          "param:diameter": "13",
+          "param:length": "15",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15",
+        "values": {
+          "param:diameter": "15",
+          "param:length": "15",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "16",
+        "values": {
+          "param:diameter": "16",
+          "param:length": "30",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "18",
+        "values": {
+          "param:diameter": "18",
+          "param:length": "30",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "1"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20",
+        "values": {
+          "param:diameter": "20",
+          "param:length": "30",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "2"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25",
+        "values": {
+          "param:diameter": "25",
+          "param:length": "35",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "2"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30",
+        "values": {
+          "param:diameter": "30",
+          "param:length": "35",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "2"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35",
+        "values": {
+          "param:diameter": "35",
+          "param:length": "35",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "2"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "40",
+        "values": {
+          "param:diameter": "40",
+          "param:length": "50",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "2"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "50",
+        "values": {
+          "param:diameter": "50",
+          "param:length": "65",
+          "param:cut_length": "5",
+          "param:cut_start": "0",
+          "param:cut_depth": "3"
+        }
+      }
+    }
+  ]
+}

@@ -1499,3 +1499,139 @@ value = "20"
 source = ["S203"]
 page = "203, wrench flats table"
 status = "published"
+
+[[dimension]]
+id = 186
+item = "D3 FC depth h"
+value = "0.5"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 187
+item = "D4 FC depth h"
+value = "0.5"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 188
+item = "D5 FC depth h"
+value = "0.5"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 189
+item = "D6 FC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 190
+item = "D8 FC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 191
+item = "D10 FC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 192
+item = "D12 FC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 193
+item = "D13 FC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 194
+item = "D15 FC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 195
+item = "D16 FC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 196
+item = "D18 FC depth h"
+value = "1"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 197
+item = "D20 FC depth h"
+value = "2"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 198
+item = "D25 FC depth h"
+value = "2"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 199
+item = "D30 FC depth h"
+value = "2"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 200
+item = "D35 FC depth h"
+value = "2"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 201
+item = "D40 FC depth h"
+value = "2"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
+
+[[dimension]]
+id = 202
+item = "D50 FC depth h"
+value = "3"
+source = ["S203"]
+page = "203, set screw flat table"
+status = "published"
