@@ -27,6 +27,28 @@ class EgCatalogue(unittest.TestCase):
                     if part.kind != 'block':
                         self.assertAlmostEqual(part.rail_length, (part.holes-1)*part.rail['P']+2*part.end_distance)
 
+    def test_rail_length_rules_across_sizes(self):
+        # Independently printed standard lengths and hole counts, p.56.
+        for size, length, count in [('15', 160, 3), ('20', 640, 11),
+                                    ('25', 1600, 27), ('30', 3000, 38),
+                                    ('35', 3960, 50)]:
+            with self.subTest(size=size):
+                part = eg.parse(f'EGR{size}R{length}')
+                self.assertEqual(part.holes, count)
+                self.assertEqual(part.end_distance, 20)
+                alternate = eg.parse(f'EGR{size}U{length}H')
+                self.assertEqual(alternate.holes, count)
+        for invalid in ('EGR15R160SP', 'EGR15R160UP'):
+            with self.assertRaises(eg.CodeError):
+                eg.parse(invalid)
+        # Valid non-standard symmetric end distance; the next mm exceeds P/2.
+        self.assertEqual(eg.parse('EGR15R180').end_distance, 30)
+        with self.assertRaisesRegex(eg.CodeError, 'above P/2'):
+            eg.parse('EGR15R181')
+        self.assertEqual(eg.parse('EGR15R1980M').rail_length, 1980)
+        with self.assertRaisesRegex(eg.CodeError, 'maximum 2000'):
+            eg.parse('EGR15R2001M')
+
     def test_no_fillets_to_overrun_edges(self):
         import json
         recipe = DIR / 'parametric/eg-guideway/eg-guideway.recipe.json'

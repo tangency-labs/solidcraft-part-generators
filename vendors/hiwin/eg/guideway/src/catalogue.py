@@ -70,7 +70,7 @@ SET = re.compile(
     r"(?P<rm>[RUT])\s*(?P<length>\d+(?:\.\d+)?)\s*(?P<erail>E)?\s*(?P<preload>Z0|ZA|ZB)?\s*(?P<prec>SP|UP|[CHP])?\s*"
     r"(?P<mat>M)?\s*(?P<rails>I{1,4})?\s*(?:\+\s*(?P<opt>.*))?$", re.I)
 RAIL = re.compile(
-    r"^EGR\s*(?P<size>\d{2})\s*(?P<rm>[RUT])\s*(?P<length>\d+(?:\.\d+)?)\s*(?P<erail>E)?\s*(?P<prec>SP|UP|[CHP])?\s*"
+    r"^EGR\s*(?P<size>\d{2})\s*(?P<rm>[RUT])\s*(?P<length>\d+(?:\.\d+)?)\s*(?P<erail>E)?\s*(?P<prec>[CHP])?\s*"
     r"(?P<mat>M)?\s*(?:\+\s*(?P<opt>.*))?$", re.I)
 BLOCK = re.compile(
     r"^EG(?P<kind>[HW])\s*(?P<size>\d{2})\s*(?P<load>[CS])\s*(?P<mount>[AB])\s*(?P<eblock>E)?\s*(?P<preload>Z0|ZA)?\s*"

@@ -5,6 +5,9 @@ license = "CC0-1.0"
 model = "eg-guideway.sc"
 [parameters]
 code = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.+]" }
+rail_length = { type = "decimal", min = 100, max = 4000, unit = "mm" }
+rail_end = { type = "decimal", min = 20, max = 40, unit = "mm" }
+rail_count = { type = "int", min = 1, max = 67 }
 [[template]]
 pattern = "{code}"
 
