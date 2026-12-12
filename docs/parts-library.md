@@ -55,11 +55,13 @@ Once the transfer is done and at least one generator is Checked:
 3. Every later release: bump `version` and tag. Once the listing tracks the latest release (tangency-labs/solidcraft-parts
    pull request #5: `"release": {"track": "latest", "asset_glob": "part-generators-*.zip"}`), that is all: the index's
    hourly Resolve workflow checks the new release exactly as a pinned one and lists it, with no pull request, and the steps
-   below only confirm it. For a pinned listing, the release workflow opens the pull request that changes `release` in
-   the manifest (`tools/release --open-index-pr`, with the repository secret `PARTS_INDEX_TOKEN`: a token that can push a
-   branch to tangency-labs/solidcraft-parts). Without that secret the step fails and prints the command to run by hand.
-   Before packing, `tools/release --check-index` refuses a new release while the index lists an older one than the newest
-   published release and no open pull request lists it.
+   below only confirm it. For a pinned listing there is ONE open listing pull request, updated in place: the release
+   workflow (`tools/release --open-index-pr`, with the repository secret `PARTS_INDEX_TOKEN`: a token that can push a
+   branch to tangency-labs/solidcraft-parts) adds a commit that changes `release` to the new manifest on the branch of the
+   open pull request that pins the listing, whatever that branch is called, so the pull request keeps its number and its
+   review. Only when none is open does it open one, on branch `<library>-listing`. Without that secret the step fails and
+   prints the command to run by hand. Before packing, `tools/release --check-index` refuses a new release while the index
+   lists an older one than the newest published release and the open listing pull request does not list it either.
 
 ## Move to tangency-labs
 
