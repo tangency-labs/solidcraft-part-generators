@@ -217,3 +217,25 @@ class HiwinMG(unittest.TestCase):
                     dimensions = [r for r in rows if ' Gn nominal ' in r[1] or ' H2 ' in r[1]]
                     self.assertEqual(len(dimensions),2 if missing else 4)
                     self.assertTrue(all(r[0] is True for r in dimensions))
+
+
+class DeclaredGapTests(unittest.TestCase):
+    def test_missing_diagnostics_do_not_turn_omissions_into_failures(self):
+        import importlib
+        import types
+        from unittest.mock import patch
+        from runtime.check import GAP
+        package = types.ModuleType('hiwin_gap_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_gap_test': package}):
+            checker = importlib.import_module('hiwin_gap_test.check')
+            for size in mg.RAILS:
+                part = mg.parse('MGN'+size+'C1R100', caps=size in ('12','15'))
+                result = [dict(bodies=[])] + [dict(faces=[]) for _ in range(4)]
+                with patch.object(checker, 'run_measure', return_value=result):
+                    rows = checker.check(part, None, None).rows
+                gaps = [row for row in rows if row[-1].startswith('DECLARED GAP:')]
+                self.assertTrue(gaps)
+                self.assertTrue(all(row[0] == GAP for row in gaps))
+                self.assertTrue(all(row[3] == '-' for row in gaps))
+                self.assertTrue(any(row[0] is False for row in rows))

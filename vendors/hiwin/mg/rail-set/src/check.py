@@ -1,6 +1,17 @@
 """Independent catalogue checks of inserted recipe geometry."""
-from runtime.check import Rows, run_measure, cyl_groups, uniq, hole_cylinders
+from runtime.check import GAP, Rows, run_measure, cyl_groups, uniq, hole_cylinders
 from runtime.sc import slug
+
+def declared_gap(rows, name, spec, diagnostic, source, reason):
+    """Keep omissions as GAP even when their optional diagnostic is absent.
+
+    Body-count and dimension rows independently fail for missing geometry.
+    Diagnostic volume is never evidence for a length or mass requirement.
+    """
+    rows.gap(name, spec, diagnostic, source, reason)
+    row = rows.rows[-1]
+    rows.rows[-1] = (GAP, *row[1:])
+
 
 def floor_depth(faces, top, centres):
     """Depths from horizontal planar floors at measured cylinder axes.
@@ -113,18 +124,18 @@ def check(part, design, out):
         for label, expected in [('L Max',look['Lmax']),
                                 ('G',look['G'])]:
             if expected is not None:
-                rows.gap(name+' '+label+' (volume mm3 shown)',expected,
+                declared_gap(rows,name+' '+label+' (volume mm3 shown)',expected,
                          bodies.get(name,{}).get('volume_mm3'),src,
                          'Printed feature omitted; measured body volume is diagnostic only, not a length measurement.')
         masses = {'7C':.010,'7H':.015,'9C':.016,'9H':.026,'12C':.034,'12H':.054,'15C':.059,'15H':.092}
-        rows.gap(name+' mass kg (volume mm3 shown)',masses[part.size+part.block_type],
+        declared_gap(rows,name+' mass kg (volume mm3 shown)',masses[part.size+part.block_type],
                  bodies.get(name,{}).get('volume_mm3'),src,
                  'Plastic end caps, seals and steel raceways are omitted. A single steel density cannot represent this assembly; measured volume is diagnostic only, not kg.')
-    rows.gap('rail mass kg/m (volume mm3 shown)',{'7':.22,'9':.38,'12':.65,'15':1.06}[part.size],
+    declared_gap(rows,'rail mass kg/m (volume mm3 shown)',{'7':.22,'9':.38,'12':.65,'15':1.06}[part.size],
              bodies.get('Rail',{}).get('volume_mm3'),src,
              'Raceways are omitted from the envelope rail. Measured volume is diagnostic only, not kg/m; no mass comparison or fitted density.')
     if part.caps:
-        rows.gap('bolt caps D 6.15 and H 1.2 mm (rail volume mm3 shown)',6.15,
+        declared_gap(rows,'bolt caps D 6.15 and H 1.2 mm (rail volume mm3 shown)',6.15,
                  bodies.get('Rail',{}).get('volume_mm3'),'S4 p.82 table 2-4-9',
                  'Caps requested by the sample option but not inserted: the recipe reader accepts ordering codes only. Cap geometry remains outstanding.')
     return rows
