@@ -32,8 +32,10 @@ limits describe the mating support; they are not radii to add to the part.
 maximum screw/lip projection, independently of the base block length.
 
 `src/check.py` implements rail envelope and coaxial hole-pattern measurements
-from actual body bounds and cylindrical faces. It refuses blocks and assemblies
-until their measurement hooks exist. It does not yet check the rail section,
+from actual body bounds and cylindrical faces. Block bounds are measured in the assembly datum: W and L as extents,
+H and H1 as elevations from the rail base. Every other applicable block
+dimensional label, including mass, is an explicit GAP with its own citation.
+Assembly measurement is still refused. It does not yet check the rail section,
 counterbore floor depth, and is not a complete spec check. Rail mass is an
 explicit GAP with no measured value because no cited density is established. Tests use
 synthetic measurements solely to verify that missing or wrong geometry fails;

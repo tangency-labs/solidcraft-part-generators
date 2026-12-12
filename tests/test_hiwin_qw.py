@@ -131,5 +131,53 @@ class QWAuxiliaryTests(unittest.TestCase):
             self.assertTrue(any(r[0] is False for r in evaluate_rail(part, {}, []).rows))
 
 
+class QWBlockMeasurementTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import types
+        package = types.ModuleType('qw_block_test')
+        package.__path__ = [str(ROOT / 'vendors/hiwin/qw/guideway/src')]
+        sys.modules[package.__name__] = package
+        from qw_block_test.check import evaluate_block
+        cls.evaluate = staticmethod(evaluate_block)
+
+    def test_every_size_envelope_and_explicit_unmeasured_labels(self):
+        for size in qw.RAILS:
+            for family, suffix in [('H', 'A'), ('W', 'C')]:
+                part = qw.parse(f'QW{family}{size}C{suffix}ZAC')
+                spec = part.spec
+                width, length = float(spec['W']), float(spec['L'])
+                body = {'closed': True, 'bbox': {
+                    'min': [-width/2, -length/2, float(spec['H1'])],
+                    'max': [width/2, length/2, float(spec['H'])]}}
+                with self.subTest(model=part.model):
+                    rows = self.evaluate(part, {'bodies': [body]}).rows
+                    checked = {r[1]: r for r in rows if r[0] is True}
+                    self.assertEqual(set(checked), {'one closed block', 'W', 'L', 'H', 'H1'})
+                    gaps = {r[1]: r for r in rows if r[0] == 'GAP'}
+                    expected = set(spec) - {'W', 'L', 'H', 'H1', 'WR', 'WB', 'HR',
+                                                  'D', 'h', 'd', 'P', 'E', 'rail_kg_m'}
+                    expected = {label for label in expected if spec[label] != '-'}
+                    self.assertEqual(set(gaps), expected)
+                    self.assertIn('no cited material density', gaps['block_kg'][-1])
+                    self.assertTrue(all(r[3] == '-' for r in gaps.values()))
+                    self.assertTrue(all(r[5] == ('S129 p.129' if family == 'H' else 'S130 p.130')
+                                        for r in rows[1:]))
+                    # Every claimed envelope label must reject a geometric defect.
+                    for label, end, axis in [('W', 'max', 0), ('L', 'max', 1),
+                                             ('H', 'max', 2), ('H1', 'min', 2)]:
+                        import copy
+                        changed = copy.deepcopy(body)
+                        changed['bbox'][end][axis] += 1
+                        result = self.evaluate(part, {'bodies': [changed]}).rows
+                        self.assertIs(next(r[0] for r in result if r[1] == label), False)
+                    missing = self.evaluate(part, {}).rows
+                    self.assertTrue(all(r[0] is False for r in missing if r[1] in checked))
+
+    def test_rejects_other_part_kinds(self):
+        with self.assertRaisesRegex(ValueError, 'requires a block'):
+            self.evaluate(qw.parse('QWR17R110C'), {})
+
+
 if __name__ == '__main__':
     unittest.main()

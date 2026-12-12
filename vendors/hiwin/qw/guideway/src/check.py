@@ -1,7 +1,7 @@
-"""Independent rail envelope and mounting pattern checks, in XYZ (length Y).
+"""Independent partial QW measurements, in XYZ (length Y, rail base Z=0).
 
-This hook is not a complete QW checker: blocks, section details, counterbore
-floor depth and mass still need independent measurement. No model is built here.
+Unmeasured block dimensions and masses remain explicit GAP rows.
+No model is built here; these hooks do not establish complete catalogue fit.
 """
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
 from .catalogue import DIMENSIONS
@@ -72,9 +72,57 @@ def evaluate_rail(part, measurement, faces):
     return rows
 
 
+def evaluate_block(part, measurement):
+    """Check block bounds in the assembly datum; expose every remaining label.
+
+    W and L are extents. H and H1 are elevations from the rail base, not
+    block thicknesses. The reader must not translate a standalone block to
+    Z=0: that would erase the independently measurable assembly clearance.
+    """
+    if part.kind != 'block':
+        raise ValueError('QW block evaluation requires a block code')
+    rows = Rows()
+    bodies = measurement.get('bodies', [])
+    rows.eq('one closed block', 1,
+            len(bodies) if all(b.get('closed') for b in bodies) else 0,
+            'S129 p.129; S130 p.130')
+    bbox = bodies[0].get('bbox', {}) if len(bodies) == 1 else {}
+    lo, hi = bbox.get('min'), bbox.get('max')
+    measured = {
+        'W': hi[0]-lo[0] if lo and hi else None,
+        'L': hi[1]-lo[1] if lo and hi else None,
+        'H': hi[2] if hi else None,
+        'H1': lo[2] if lo else None,
+    }
+    # Rail labels belong to the separate rail checker, not the block body.
+    rail_labels = {'WR', 'WB', 'HR', 'D', 'h', 'd', 'P', 'E', 'rail_kg_m'}
+    for spec in DIMENSIONS:
+        if spec['model'] != part.model or spec['label'] in rail_labels:
+            continue
+        label = spec['label']
+        source = spec['source']+' p.'+spec['page']
+        if spec['value'] == '-':
+            # The catalogue's dash is not a zero dimension or a pass.
+            continue
+        if label in measured:
+            rows.num(label, float(spec['value']), measured[label], .005, source)
+        else:
+            reason = ('no cited material density or block material composition'
+                      if label == 'block_kg' else
+                      'independent feature measurement not implemented')
+            rows.rows.append((GAP, label, spec['value'], '-', '', source,
+                              'DECLARED GAP: '+reason))
+    return rows
+
+
 def check(part, design, out):
-    if part.kind != 'rail':
-        raise ValueError('QW block and assembly measurement is not implemented')
+    if part.kind == 'assembly':
+        raise ValueError('QW assembly measurement is not implemented')
+    if part.kind == 'block':
+        result = run_measure(design, [
+            {'command': 'inspect.measure', 'params': {}},
+        ], out, 'qw-block')
+        return evaluate_block(part, result[0])
     result = run_measure(design, [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},
