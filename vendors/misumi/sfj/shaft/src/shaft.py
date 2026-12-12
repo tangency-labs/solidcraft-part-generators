@@ -9,6 +9,7 @@ def read(name):
     with (DATA / name).open(newline='') as stream:
         return list(csv.DictReader(stream))
 SIZES = {r['key']: r for r in read('sizes.csv')}
+FLATS = {r['key']: r for r in read('flats.csv')}
 STOCK = {r['key']: r for r in read('stock.csv')}
 TYPES = {r['key']: r for r in read('types.csv')}
 REFUSALS = {r['key']: r for r in read('refusals.csv')}
@@ -19,6 +20,7 @@ class Shaft:
     size: str
     length: float
     precision: bool
+    flat_at: float | None = None
     @property
     def spec(self):
         return spec_for(self.part_type, self.size)
@@ -53,17 +55,29 @@ def parse(code, **opts):
     spec = spec_for(typ, size)
     if typ == 'ZSFJ' and alt is not None:
         raise ValueError('ZSFJ stocked fixed dimensions only (US p.202); alterations not modelled')
-    if alt not in (None, 'LKC'):
-        raise ValueError('alteration not modelled; only LKC is supported (US p.203)')
+    options = [] if alt is None else alt.split('-')
+    precision = 'LKC' in options
+    sc = [v for v in options if re.fullmatch(r'SC[0-9]+', v)]
+    if len(options) != len(set(options)) or len(sc) > 1:
+        raise ValueError('duplicate alteration')
+    if any(v != 'LKC' and v not in sc for v in options):
+        raise ValueError('alteration not modelled; only LKC and SC are supported (US p.203)')
     try:
         value = Decimal(length)
     except InvalidOperation as exc:
         raise ValueError('length must be decimal millimetres') from exc
-    increment = Decimal('.1') if alt else Decimal(1)
+    increment = Decimal('.1') if precision else Decimal(1)
     if value % increment:
         raise ValueError('L requires 1 mm increments, or 0.1 mm with LKC (US pp.202–203)')
     if not Decimal(spec['l_min']) <= value <= Decimal(spec['l_max']):
         raise ValueError('L outside diameter-specific US p.202 range')
     if typ == 'ZSFJ' and value not in {Decimal(v) for v in spec['fixed_lengths'].split('|')}:
         raise ValueError('ZSFJ requires a stocked fixed length (US p.202)')
-    return Shaft(code, typ, size, float(value), bool(alt))
+    flat_at = None
+    if sc:
+        if size not in FLATS:
+            raise ValueError('SC requires D>=6 (US p.203)')
+        flat_at = int(sc[0][2:])
+        if flat_at + int(FLATS[size]['flat_length']) > value:
+            raise ValueError('SC + l1 must be <= L (US p.203)')
+    return Shaft(code, typ, size, float(value), precision, flat_at)

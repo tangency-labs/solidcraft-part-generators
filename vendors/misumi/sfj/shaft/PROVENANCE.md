@@ -16,7 +16,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S203 | MISUMI FA 2019 US straight shaft alterations | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf | 203 |
 | S204 | MISUMI US ordering-code resolution supplied with the task; availability only, not dimensions | https://us.misumi-ec.com/ | Ordering-code lookup checked 2026-12-11 |
 
-157 cited rows (157 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+185 cited rows (185 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -177,22 +177,51 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 155 | ZSFJ20 l_min | 200 | S202 | 202, fixed length ordering table | published |
 | 156 | ZSFJ20 l_max | 300 | S202 | 202, fixed length ordering table | published |
 | 157 | ZSFJ20 fixed_lengths | 200\|300 | S202 | 202, fixed length ordering table | published |
+| 158 | D6 SC wrench width W | 5 | S203 | 203, wrench flats table | published |
+| 159 | D6 SC axial length l1 | 8 | S203 | 203, wrench flats table | published |
+| 160 | D8 SC wrench width W | 7 | S203 | 203, wrench flats table | published |
+| 161 | D8 SC axial length l1 | 8 | S203 | 203, wrench flats table | published |
+| 162 | D10 SC wrench width W | 8 | S203 | 203, wrench flats table | published |
+| 163 | D10 SC axial length l1 | 8 | S203 | 203, wrench flats table | published |
+| 164 | D12 SC wrench width W | 10 | S203 | 203, wrench flats table | published |
+| 165 | D12 SC axial length l1 | 10 | S203 | 203, wrench flats table | published |
+| 166 | D13 SC wrench width W | 11 | S203 | 203, wrench flats table | published |
+| 167 | D13 SC axial length l1 | 10 | S203 | 203, wrench flats table | published |
+| 168 | D15 SC wrench width W | 13 | S203 | 203, wrench flats table | published |
+| 169 | D15 SC axial length l1 | 10 | S203 | 203, wrench flats table | published |
+| 170 | D16 SC wrench width W | 14 | S203 | 203, wrench flats table | published |
+| 171 | D16 SC axial length l1 | 10 | S203 | 203, wrench flats table | published |
+| 172 | D18 SC wrench width W | 16 | S203 | 203, wrench flats table | published |
+| 173 | D18 SC axial length l1 | 10 | S203 | 203, wrench flats table | published |
+| 174 | D20 SC wrench width W | 17 | S203 | 203, wrench flats table | published |
+| 175 | D20 SC axial length l1 | 10 | S203 | 203, wrench flats table | published |
+| 176 | D25 SC wrench width W | 22 | S203 | 203, wrench flats table | published |
+| 177 | D25 SC axial length l1 | 10 | S203 | 203, wrench flats table | published |
+| 178 | D30 SC wrench width W | 27 | S203 | 203, wrench flats table | published |
+| 179 | D30 SC axial length l1 | 15 | S203 | 203, wrench flats table | published |
+| 180 | D35 SC wrench width W | 30 | S203 | 203, wrench flats table | published |
+| 181 | D35 SC axial length l1 | 15 | S203 | 203, wrench flats table | published |
+| 182 | D40 SC wrench width W | 36 | S203 | 203, wrench flats table | published |
+| 183 | D40 SC axial length l1 | 20 | S203 | 203, wrench flats table | published |
+| 184 | D50 SC wrench width W | 41 | S203 | 203, wrench flats table | published |
+| 185 | D50 SC axial length l1 | 20 | S203 | 203, wrench flats table | published |
 
 Data tables (every row cites a source id and page):
 
+- `data/flats.csv`: 14 rows
 - `data/refusals.csv`: 22 rows
 - `data/sizes.csv`: 17 rows
 - `data/stock.csv`: 17 rows
 - `data/types.csv`: 10 rows
 
-Sources hash: `sha256:a8b63f93635a6f5c9e03a093bbc1b8556652eb396800c3dc450f5fd50817977e` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:48d0c48f9bd298960564f485c6069edf5f7bbaeb4309ec216c5a02fdc1e212d3` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 33.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 38.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -204,7 +233,8 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - End chamfers C: upper bound only; geometry not modelled.
 - General length and geometric tolerances reference US p.198, outside the supplied pages; not guaranteed.
 - Material, hardness and finish are metadata; no physical guarantee.
-- Tapped and stepped types, flats and other alterations are not modelled in this draft.
+- Tapped and stepped types, two-location wrench flats, set screw flats and other alterations are not modelled in this draft.
+- SC axial position probe pending; nominal cut position only.
 - Drawing overlays and SolidCraft checks pending; this draft is not Checked.
 
 ## Stamp stored on a placed part
@@ -214,7 +244,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sfj.shaft",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:a8b63f93635a6f5c9e03a093bbc1b8556652eb396800c3dc450f5fd50817977e"
+  "sources_hash": "sha256:48d0c48f9bd298960564f485c6069edf5f7bbaeb4309ec216c5a02fdc1e212d3"
 }
 ```
 

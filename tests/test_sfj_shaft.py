@@ -11,7 +11,7 @@ spec = importlib.util.spec_from_file_location('sfj_test', SRC / '__init__.py', s
 package = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = package
 spec.loader.exec_module(package)
-from sfj_test.shaft import parse, SIZES, TYPES, REFUSALS, STOCK
+from sfj_test.shaft import parse, SIZES, TYPES, REFUSALS, STOCK, FLATS
 from sfj_test.check import evaluate
 
 
@@ -59,7 +59,7 @@ class ShaftTests(unittest.TestCase):
 
     def test_options_and_increments(self):
         self.assertEqual(parse('SSFJ10-123.4-LKC').length, 123.4)
-        for code in ('SFJ6-20.1', 'SFJ6-20.01-LKC', 'SFJ6-20-SC0', 'SFJ6-20-LKC-LKC'):
+        for code in ('SFJ6-20.1', 'SFJ6-20.01-LKC', 'SFJ6-20-SC13', 'SFJ6-20-LKC-LKC'):
             with self.assertRaises(ValueError):
                 parse(code)
         with self.assertRaisesRegex(ValueError, 'valid type, not modelled'):
@@ -109,3 +109,35 @@ class ShaftTests(unittest.TestCase):
         with patch.dict(sys.modules, {'pypdf': None}):
             from sfj_test import proof
             self.assertEqual(proof.DRAWINGS, {})
+
+
+class WrenchFlatTests(unittest.TestCase):
+    def test_all_printed_sizes_and_sc_endpoints(self):
+        for size, flat in FLATS.items():
+            ell = int(flat['flat_length'])
+            for at in (0, 100-ell):
+                self.assertEqual(parse(f'SFJ{size}-100-SC{at}').flat_at, at)
+            with self.assertRaisesRegex(ValueError, r'SC \+ l1'):
+                parse(f'SFJ{size}-100-SC{101-ell}')
+            self.assertTrue(parse(f'SFJ{size}-100.1-SC0-LKC').precision)
+
+    def test_invalid_sc_grammar(self):
+        for code in ('SFJ3-100-SC0', 'SFJ6-20-SC-1', 'SFJ6-20-SC1.5',
+                     'SFJ6-20-SC0-SC1', 'SFJ6-20-SC0-LKC-LKC',
+                     'ZSFJ10-100-SC0'):
+            with self.subTest(code=code), self.assertRaises(ValueError):
+                parse(code)
+
+    def test_flat_width_and_removed_volume(self):
+        from math import acos, sqrt
+        for size, flat in FLATS.items():
+            part = parse(f'SFJ{size}-100-SC5')
+            radius, half = int(size)/2, float(flat['width'])/2
+            segment = radius**2*acos(half/radius)-half*sqrt(radius**2-half**2)
+            volume = pi*radius**2*100-2*segment*float(flat['flat_length'])
+            body = {'closed': True, 'volume_mm3': volume,
+                    'bbox': {'min': [0,-radius,-radius], 'max': [100,radius,radius]}}
+            rows = evaluate(part, {'bodies': [body]}, 2*half).rows
+            self.assertFalse(any(r[0] is False for r in rows))
+            bad = evaluate(part, {'bodies': [body]}, 2*half+1).rows
+            self.assertTrue(any(r[0] is False and 'width W' in r[1] for r in bad))

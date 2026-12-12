@@ -1,10 +1,10 @@
 """Measure the inserted stock independently of the design tables."""
-from math import pi
+from math import pi, acos, sqrt
 from runtime.check import Rows, run_measure
-from .shaft import TYPES
+from .shaft import TYPES, FLATS
 
 
-def evaluate(part, measurement):
+def evaluate(part, measurement, flat_width=None):
     rows = Rows()
     bodies = measurement.get('bodies', [])
     rows.eq('one closed shaft', 1, len(bodies) if all(b.get('closed') for b in bodies) else 0, 'S202 p.202')
@@ -24,7 +24,21 @@ def evaluate(part, measurement):
     # These are derived checks of the declared cylindrical stock, not printed
     # volume or mass claims. No density is assumed.
     volume = pi * diameter**2 * part.length / 4
-    rows.num('nominal cylindrical stock volume', volume, body.get('volume_mm3'),
+    if part.flat_at is not None:
+        flat = FLATS[part.size]
+        width, axial = float(flat['width']), float(flat['flat_length'])
+        radius, half = diameter/2, width/2
+        # Exact circular segment removed on each side by the two planar cuts.
+        segment = radius**2 * acos(half/radius) - half*sqrt(radius**2-half**2)
+        volume -= 2*segment*axial
+        rows.num('SC wrench width W', width, flat_width, .002, 'S203 p.203 wrench flats table')
+        actual_volume = body.get('volume_mm3')
+        inferred = None if actual_volume is None else (pi*radius**2*part.length-actual_volume)/(2*segment)
+        rows.num('SC axial length l1 (from removed volume)', axial, inferred, .002,
+                 'S203 p.203 wrench flats table', 'Two circular segments; W separately measured between planar faces.')
+        rows.rows.append(('GAP', 'SC axial position', f'{part.flat_at:g}', '-', '',
+                          'S203 p.203', 'DECLARED GAP: Axial position probe not implemented; volume alone cannot establish position.'))
+    rows.num('nominal shaft volume' , volume, body.get('volume_mm3'),
              volume * 1e-6, 'Derived from D and L, S202 p.202',
              'Numerical integration allowance 1 ppm; end chamfers explicitly omitted.')
     for axis, expected in enumerate((0, -diameter/2, -diameter/2)):
@@ -50,5 +64,14 @@ def evaluate(part, measurement):
 
 
 def check(part, design, out):
-    result = run_measure(design, [{'command': 'inspect.measure', 'params': {}}], out, 'shaft-stock')
-    return evaluate(part, result[0])
+    commands = [{'command': 'inspect.measure', 'params': {}}]
+    if part.flat_at is not None:
+        flat = FLATS[part.size]
+        x = part.flat_at + float(flat['flat_length'])/2
+        half = float(flat['width'])/2
+        commands.append({'command': 'inspect.measure', 'params': {'items': [
+            {'type': 'face', 'body': part.code, 'point': [x, 0, z]}
+            for z in (-half, half)]}})
+    result = run_measure(design, commands, out, 'shaft-stock')
+    width = result[1].get('distance_mm') if len(result) > 1 else None
+    return evaluate(part, result[0], width)

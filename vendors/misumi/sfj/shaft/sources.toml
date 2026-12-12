@@ -1275,3 +1275,227 @@ value = "200|300"
 source = ["S202"]
 page = "202, fixed length ordering table"
 status = "published"
+
+[[dimension]]
+id = 158
+item = "D6 SC wrench width W"
+value = "5"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 159
+item = "D6 SC axial length l1"
+value = "8"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 160
+item = "D8 SC wrench width W"
+value = "7"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 161
+item = "D8 SC axial length l1"
+value = "8"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 162
+item = "D10 SC wrench width W"
+value = "8"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 163
+item = "D10 SC axial length l1"
+value = "8"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 164
+item = "D12 SC wrench width W"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 165
+item = "D12 SC axial length l1"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 166
+item = "D13 SC wrench width W"
+value = "11"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 167
+item = "D13 SC axial length l1"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 168
+item = "D15 SC wrench width W"
+value = "13"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 169
+item = "D15 SC axial length l1"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 170
+item = "D16 SC wrench width W"
+value = "14"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 171
+item = "D16 SC axial length l1"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 172
+item = "D18 SC wrench width W"
+value = "16"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 173
+item = "D18 SC axial length l1"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 174
+item = "D20 SC wrench width W"
+value = "17"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 175
+item = "D20 SC axial length l1"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 176
+item = "D25 SC wrench width W"
+value = "22"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 177
+item = "D25 SC axial length l1"
+value = "10"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 178
+item = "D30 SC wrench width W"
+value = "27"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 179
+item = "D30 SC axial length l1"
+value = "15"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 180
+item = "D35 SC wrench width W"
+value = "30"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 181
+item = "D35 SC axial length l1"
+value = "15"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 182
+item = "D40 SC wrench width W"
+value = "36"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 183
+item = "D40 SC axial length l1"
+value = "20"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 184
+item = "D50 SC wrench width W"
+value = "41"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
+
+[[dimension]]
+id = 185
+item = "D50 SC axial length l1"
+value = "20"
+source = ["S203"]
+page = "203, wrench flats table"
+status = "published"
