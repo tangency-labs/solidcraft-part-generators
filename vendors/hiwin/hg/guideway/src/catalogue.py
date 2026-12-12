@@ -80,7 +80,7 @@ SET = re.compile(
     r"(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)\s*(?P<erail>E)?\s*(?P<preload>Z0|ZA|ZB)?\s*(?P<prec>SP|UP|[CHP])?\s*"
     r"(?P<mat>M)?\s*(?P<rails>I{1,4})?\s*(?:\+\s*(?P<opt>.*))?$", re.I)
 RAIL = re.compile(
-    r"^HGR\s*(?P<size>\d{2})\s*(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)\s*(?P<erail>E)?\s*(?P<prec>SP|UP|[CHP])?\s*"
+    r"^HGR\s*(?P<size>\d{2})\s*(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)\s*(?P<erail>E)?\s*(?P<prec>[CHP])?\s*"
     r"(?P<mat>M)?\s*(?:\+\s*(?P<opt>.*))?$", re.I)
 BLOCK = re.compile(
     r"^HG(?P<kind>[HWL])\s*(?P<size>\d{2})\s*(?P<load>[CH])\s*(?P<mount>[ABC])\s*(?P<eblock>E)?\s*(?P<preload>Z0|ZA)?\s*"
@@ -138,10 +138,33 @@ def _material(m, size, load):
         raise CodeError("stainless steel (M) exists for HG15C, HG20C and HG25C only (model number note 5, p.23)")
     return "stainless steel"
 
+def _options(m):
+    """Catalogue p.23 option vocabulary; valid specials need separate designs."""
+    groups = m.groupdict()
+    opt = groups.get('opt')
+    if opt is not None:
+        tokens = re.split(r"[+/]", opt)
+        allowed = {'RC'} if m.re is RAIL else {'ZZ', 'KK', 'DD', 'E2', 'SE', 'RC'}
+        if any(t not in allowed for t in tokens) or len(tokens) != len(set(tokens)):
+            raise CodeError('option symbols must follow the model-number list, p.23')
+        if len(set(tokens) & {'ZZ', 'KK', 'DD'}) > 1:
+            raise CodeError('choose one dust-protection option ZZ, KK or DD, p.23')
+    if groups.get('erail') or groups.get('eblock'):
+        raise NotModelled('E denotes a special block or rail, p.23; special geometry is not modelled')
+    if groups.get('rails'):
+        raise NotModelled('Roman numerals denote matched rails, p.23; multi-rail axes are not modelled')
+    if opt:
+        raise NotModelled('Catalogue accessories, p.23, are not modelled')
+
+
 def parse(code: str) -> HgSet:
-    c = code.strip()
+    c = re.sub(r"\s+", "", code).upper()
+    # Special parts have no standard envelope guarantee (model numbers, p.23).
+    # Reject only after matching: an E in an arbitrary string is not a special part.
+
     m = RAIL.match(c)
     if m:
+        _options(m)
         size = m["size"]; length = float(m["length"]); rm = m["rm"].upper()
         mat = _material(m["mat"], size, None)
         _rail_checks(size, length, mat == "stainless steel")
@@ -153,6 +176,7 @@ def parse(code: str) -> HgSet:
                      material=mat, options=m["opt"], block=None, rail=r, notes=notes)
     m = SET.match(c)
     if m:
+        _options(m)
         size = m["size"]
         if size not in RAILS:
             raise CodeError(f"HG size {size}: catalogue sizes are {', '.join(SIZES)}")
@@ -176,6 +200,7 @@ def parse(code: str) -> HgSet:
                      material=mat, options=m["opt"], block=b, rail=r, notes=notes)
     m = BLOCK.match(c)
     if m:
+        _options(m)
         size = m["size"]
         if size not in RAILS:
             raise CodeError(f"HG size {size}: catalogue sizes are {', '.join(SIZES)}")
@@ -186,7 +211,7 @@ def parse(code: str) -> HgSet:
                      mount=m["mount"].upper(), rail_mount=None, n_blocks=1, rail_length=0.0, holes=0, end_distance=0.0,
                      preload=(m["preload"] or "").upper() or None, precision=(m["prec"] or "").upper() or None,
                      material=mat, options=m["opt"], block=b, rail=RAILS[size], notes=notes)
-    raise CodeError(f"{code!r}: expected a set HG<H|W><size><C|H><A|B|C><n>R<length>[Z0|ZA|ZB][C|H|P], e.g. HGH20CA2R1000ZAH, "
+    raise CodeError(f"{code!r}: model-number rule p.23 (interchangeable C/H/P; blocks Z0/ZA): expected a set HG<H|W><size><C|H><A|B|C><n>R<length>[Z0|ZA|ZB][C|H|P], e.g. HGH20CA2R1000ZAH, "
                     "a rail HGR<size>R<length>, e.g. HGR25R1600, or a block HGW25CC")
 
 BLOCK_GAP = 10.0    # mm between neighbouring blocks on one rail: an illustration choice, not a catalogue value

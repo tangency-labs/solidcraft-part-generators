@@ -126,3 +126,43 @@ class DeclaredOmissionTests(unittest.TestCase):
         checker = importlib.import_module('vendors.hiwin.hg.guideway.src.check')
         with self.assertRaises(ValueError):
             checker.omission(Rows(), 'unimplemented', 1, 'S7 p.38', ' ')
+
+
+class OrderingRuleTests(unittest.TestCase):
+    def test_interchangeable_accuracy_and_preload_limits(self):
+        for code in ('HGR20R1000SP', 'HGR20R1000UP', 'HGH20CAZB', 'HGH20CASP'):
+            with self.subTest(code=code), self.assertRaises(HG.CodeError):
+                HG.parse(code)
+        self.assertEqual(HG.parse('HGH20CA2R1000ZBUP').precision, 'UP')
+
+    def test_specials_and_accessories_are_not_standard_geometry(self):
+        for code in ('HGH20CAE', 'HGR20R1000E', 'HGH20CA2R1000II',
+                     'HGH20CA+DD/E2', 'HGR20R1000+RC'):
+            with self.subTest(code=code), self.assertRaises(HG.NotModelled):
+                HG.parse(code)
+        for code in ('HGH20CA+BOGUS', 'HGH20CA+DD/KK', 'HGR20R1000+DD',
+                     'HGH20CA+', 'HGH20CA+DD/DD'):
+            with self.subTest(code=code), self.assertRaises(HG.CodeError) as raised:
+                HG.parse(code)
+            self.assertNotIsInstance(raised.exception, HG.NotModelled)
+
+    def test_case_and_spacing_preserve_catalogue_fields(self):
+        part = HG.parse('hg h 20 c a 2 r 1000 za h')
+        self.assertEqual((part.size, part.preload, part.precision), ('20', 'ZA', 'H'))
+
+    def test_reader_aliases_preserve_all_geometry(self):
+        module = importlib.import_module('vendors.hiwin.hg.guideway.src.tables')
+        rows = module.tables('hg-guideway')['codes.csv'][1:]
+        mapping = dict(rows)
+        self.assertEqual(len(mapping), len(rows))
+        self.assertIn('HGH20CAZAPM', mapping)
+        self.assertIn('HGH20CA2R1000ZBUP', mapping)
+        self.assertNotIn('HGR20R1000SP', mapping)
+        self.assertNotIn('HGH65CAM', mapping)
+        self.assertNotIn('HGR20R1060', mapping)
+        for code, configuration in rows:
+            with self.subTest(code=code):
+                actual, reference = HG.parse(code), HG.parse(configuration)
+                for field in ('kind', 'size', 'load', 'mount', 'rail_mount',
+                              'n_blocks', 'rail_length', 'holes', 'end_distance', 'block', 'rail'):
+                    self.assertEqual(getattr(actual, field), getattr(reference, field))

@@ -58,7 +58,7 @@ Sources hash: `sha256:2f5dba8d3f015b8b2f5791250dc340dc37e3b05f20e092122656d095fb
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
 - Draft envelope geometry only; flange steps and raceways await catalogue vector measurement. No drawing-match claim.
-- Only the sample codes are currently insertable; other catalogue-valid codes are not modelled by the design reader.
+- Sample geometries and their catalogue preload, accuracy and material suffixes are insertable; other lengths, counts and block types remain not modelled by the reader.
 - Seals, grease nipples, end caps, screws, chamfers, preload and accuracy effects are not modelled. Block end envelopes are appearance, approximate.
 - Mass is a GAP: balls, seals, end caps, flange steps and rail raceways are omitted; envelope volumes do not represent complete catalogue parts.
 - Block placement and 10 mm spacing are illustration choices.

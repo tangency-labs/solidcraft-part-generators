@@ -1,5 +1,5 @@
 fn resolve(fields) {
-    let code = fields.ordering_code.to_upper();
+    let code = fields.ordering_code.to_upper().replace(" ", "");
     let row = table("codes", code, "configuration");
     if row == () {
         let reason = table("refusals", code, "reason");
