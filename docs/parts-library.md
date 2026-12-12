@@ -36,7 +36,7 @@ Layout of the zip:
 
 ```
 part-generators-0.1.0.zip
-└── Catalogue parts/
+└── Catalog parts/
     ├── README.md  LICENSE
     └── <Vendor>/<series> <generator>/   <code>.sc  <code>.step  ...  README.md (its PROVENANCE.md)  preview.png
 ```

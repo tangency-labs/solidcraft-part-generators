@@ -16,7 +16,7 @@ list that rebuilds it (see skills/prove-a-part).
 
 Everything that makes a part goes through SolidCraft: `parse()` is SolidCraft's generator.parse (code -> row and parameters, or
 the refusal and its message), `insert()` is generator.insert into a new design. Python never builds geometry; the generator's
-Python is its checker (src/check.py), which reads the catalogue tables and its own reading of the code (the `parse` entry).
+Python is its checker (src/check.py), which reads the catalog tables and its own reading of the code (the `parse` entry).
 """
 from __future__ import annotations
 import hashlib, json, os, subprocess, tempfile, tomllib

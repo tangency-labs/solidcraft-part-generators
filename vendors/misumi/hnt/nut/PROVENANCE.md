@@ -19,7 +19,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S3 | MISUMI FA catalogue 2019 US: HNTA drawing and availability tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2758.pdf | 2759; PDF page index 0, right page |
 | S4 | MISUMI FA catalogue 2019 US: HNTA and HNTASN drawing and availability tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2798.pdf | 2799; PDF page index 0, right page |
 
-84 cited rows (3 derived, 49 labelled, 32 measured). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+84 cited rows (3 derived, 49 labelled, 32 measured). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -258,7 +258,7 @@ Sources hash: `sha256:12270c469c011d9a143439b691c1cf5eb768f8b066f26910d19e57b1b5
 
 ## Not guaranteed
 
-Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
+Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - HNTU: drawn-only flanks; detents, ball, spring and recess not modelled. SHNTU8 material CONFLICT: 316 in ordering table versus 304 in material table. CI validation pending.
 - HNTA6/HNTA8 are post-assembly nuts; both designs await CI validation. No omitted-thread default is printed. HNTA8 tip radius is derived within measured uncertainty to fit adjacent rounds; side outline remains a GAP.
