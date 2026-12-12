@@ -30,5 +30,8 @@ The block checker now probes nominal mounting cylinders independently for all
 longitudinal spacing C on four-hole blocks. Two-hole short blocks require a
 centered row. Missing, additional, tilted, or misplaced holes cannot be hidden
 by checking only the pattern envelope. Cylinder origins do not establish blind
-hole depth; that dimension still requires a finite-face probe. These probes
-have synthetic unit coverage only; no built geometry has been verified.
+hole depth. For QEH blind holes the checker now selects the top land and
+finite hole floor and uses their measured face distance. Every floor must
+respond; missing or incorrect depths fail. QEW through holes do not receive
+a blind-depth probe. These probes have synthetic unit coverage only; no built
+geometry has been verified.

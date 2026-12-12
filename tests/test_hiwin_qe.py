@@ -383,3 +383,39 @@ class BlockHoleMeasurements(unittest.TestCase):
             face['cylinder']['origin'][2] = -19
         self.assertEqual(check.block_hole_measurements(part, measurement, faces),
                          check.block_hole_measurements(part, measurement, faces+split))
+
+
+class BlockDepthMeasurements(unittest.TestCase):
+    fixture = BlockHoleMeasurements.fixture
+
+    def test_depth_selection_for_every_variant(self):
+        for model in qe.BLOCKS:
+            check, part, measurement, faces = self.fixture(model)
+            commands = check.block_depth_commands(part, measurement, faces)
+            if model.startswith('QEW'):
+                self.assertEqual(commands, [])
+                continue
+            self.assertEqual(len(commands), len(faces))
+            for command in commands:
+                land, floor = command['params']['items']
+                self.assertEqual(land['body'], part.code)
+                self.assertAlmostEqual(land['point'][2]-floor['point'][2],
+                                       float(part.spec['hole_depth']))
+                self.assertGreater(abs(land['point'][0]-floor['point'][0]),
+                                   float(part.spec['hole_d'])/2)
+
+    def test_missing_holes_do_not_schedule_depths(self):
+        check, part, measurement, faces = self.fixture('QEH15CA')
+        self.assertEqual(check.block_depth_commands(part, measurement, faces[:-1]), [])
+
+    def test_check_uses_distances_and_requires_every_floor(self):
+        from unittest.mock import patch
+        check, part, measurement, faces = self.fixture('QEH15CA')
+        for values, passed in (([6]*4, True), ([6, 6, 6, 7], False),
+                               ([6]*3, False), ([6, 6, 6, None], False)):
+            replies = [{'distance_mm': value} for value in values]
+            with patch.object(check, 'run_measure', side_effect=[
+                    [measurement, {'faces': faces}], replies]) as run:
+                rows = check.check(part, 'design', 'output').rows
+            self.assertIs(next(r[0] for r in rows if r[1] == 'hole_depth'), passed)
+            self.assertEqual(run.call_args.args[3], 'qe-block-depth')

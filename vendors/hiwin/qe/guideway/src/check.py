@@ -209,6 +209,37 @@ def block_hole_measurements(part, measurement, faces):
     return result
 
 
+def block_depth_commands(part, measurement, faces):
+    """Measure blind nominal holes from the top land to the finite floor.
+
+    Only QEH has a printed blind depth. Cylinder origins locate the hole
+    axis, never its floor. Points select faces; SolidCraft supplies distance.
+    Through holes have no floor and must not acquire an inferred depth.
+    """
+    spec = {r['dimension']: float(r['value']) for r in spec_rows(part)
+            if r['dimension'] in ('hole_depth', 'hole_d')}
+    if 'hole_depth' not in spec:
+        return []
+    actual = block_hole_measurements(part, measurement, faces)
+    if not all(k in actual for k in ('B', 'B1', 'hole_d')):
+        return []
+    bounds = measurement['bodies'][0]['bbox']
+    top = bounds['max'][2]
+    center_x = (bounds['min'][0]+bounds['max'][0])/2
+    commands = []
+    for cylinder in hole_cylinders(faces):
+        x, y, _ = cylinder['origin']
+        # The outward land lies halfway between the bore rim and block edge.
+        edge = bounds['min'][0] if x < center_x else bounds['max'][0]
+        sign = -1 if x < center_x else 1
+        land_x = (x+sign*actual['hole_d']/2+edge)/2
+        commands.append({'command': 'inspect.measure', 'params': {'items': [
+            {'type': 'face', 'body': part.code, 'point': [land_x, y, top]},
+            {'type': 'face', 'body': part.code,
+             'point': [x, y, top-spec['hole_depth']]}]}})
+    return commands
+
+
 def check(part, design, out):
     if part.kind == 'assembly':
         return evaluate(part, {})
@@ -220,6 +251,12 @@ def check(part, design, out):
         actual = block_measurements(result[0])
         faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
         actual.update(block_hole_measurements(part, result[0], faces))
+        commands = block_depth_commands(part, result[0], faces)
+        if commands:
+            depths = run_measure(design, commands, out, 'qe-block-depth')
+            expected = next(float(r['value']) for r in spec_rows(part)
+                            if r['dimension'] == 'hole_depth')
+            actual['hole_depth'] = measured_depth(depths, len(commands), expected)
         return evaluate(part, actual)
     result = run_measure(design, [
         {'command': 'inspect.measure', 'params': {}},
