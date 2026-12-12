@@ -265,3 +265,66 @@ class RailMeasurements(unittest.TestCase):
         part = parse('WER17T110P')
         with self.assertRaisesRegex(ValueError, 'top-mounted'):
             evaluate_rail(part, body, faces, depths)
+
+
+class BottomRailRecipe(unittest.TestCase):
+    def test_all_bottom_configurations_and_blind_holes(self):
+        import json
+        import re
+        path = ROOT / 'vendors/hiwin/we/guideway/parametric/we-bottom-rail'
+        commands = json.loads((path / 'we-bottom-rail.recipe.json').read_text())['commands']
+        holes = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
+        configs = [c['params'] for c in commands if c['command'] == 'config.row']
+        self.assertEqual(len(configs), 44)
+        for config in configs:
+            size, length = map(int, config['name'].split('_'))
+            part = parse(f'WER{size}T{length}P')
+            spec = BOTTOM[size]
+            values = config['values']
+            namespace = {k[6:]: float(v) for k, v in values.items() if k.startswith('param:')}
+            actual = set()
+            for hole in holes:
+                if values.get('suppress:' + hole['name'], False):
+                    continue
+                point = tuple(eval(str(v), {'__builtins__': {}}, namespace) for v in hole['base'])
+                actual.add((point, namespace[hole['diameter']], namespace[hole['height']]))
+            diameter = float(re.match(r'M([0-9.]+)', spec['S'])[1])
+            expected = {((side * float(spec['WB']) / 2,
+                          part.end + station * float(spec['P']), 0), diameter, float(spec['h']))
+                        for station in range(part.stations) for side in (-1, 1)}
+            self.assertEqual(actual, expected, config['name'])
+            self.assertLess(float(spec['h']), float(spec['HR']))
+        self.assertFalse(any('fillet' in c['command'] for c in commands))
+        import csv
+        with (path / 'tables/bottom_rail_codes.csv').open() as stream:
+            self.assertEqual(list(csv.reader(stream)), tables('we-bottom-rail')['bottom_rail_codes.csv'])
+        for row in tables('we-bottom-rail')['bottom_rail_codes.csv'][1:]:
+            self.assertEqual(parse(row[0]).fields['rail_mount'], 'T')
+
+    def test_independent_bottom_probes_reject_wrong_hole_and_depth(self):
+        import re
+        from copy import deepcopy
+        from hiwin_we_test.check import evaluate_bottom_rail
+        for size in LENGTHS:
+            part = parse(f'WER{size}T' + LENGTHS[size]['standard_lengths'].split('|')[0] + 'P')
+            spec = part.spec
+            body = {'bodies': [{'closed': True, 'bbox': {
+                'min': [-float(spec['WR']) / 2, 0, 0],
+                'max': [float(spec['WR']) / 2, part.length, float(spec['HR'])]}}]}
+            radius = float(re.match(r'M([0-9.]+)', spec['S'])[1]) / 2
+            faces = [{'cylinder': {'radius': radius, 'axis': [0, 0, 1],
+                      'origin': [side * float(spec['WB']) / 2,
+                                 part.end + station * float(spec['P']), 100]}}
+                     for station in range(part.stations) for side in (-1, 1)]
+            depths = [float(spec['h'])] * len(faces)
+            rows = evaluate_bottom_rail(part, body, faces, depths).rows
+            self.assertFalse(any(r[0] is False for r in rows))
+            self.assertEqual(sum(r[0] == 'GAP' for r in rows), 3)
+            for fault in ('diameter', 'axis', 'missing', 'depth'):
+                bad_faces, bad_depths = deepcopy(faces), depths[:]
+                if fault == 'diameter': bad_faces[0]['cylinder']['radius'] += 1
+                if fault == 'axis': bad_faces[0]['cylinder']['axis'] = [1, 0, 0]
+                if fault == 'missing': bad_faces.pop()
+                if fault == 'depth': bad_depths[0] += 1
+                self.assertTrue(any(r[0] is False for r in
+                                    evaluate_bottom_rail(part, body, bad_faces, bad_depths).rows), fault)

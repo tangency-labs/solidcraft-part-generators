@@ -3,15 +3,16 @@ from .catalogue import read
 
 
 def tables(design):
-    if design == 'we-rail':
+    if design in ('we-rail', 'we-bottom-rail'):
+        mounting = 'R' if design == 'we-rail' else 'T'
         lengths = read('lengths')
         rows = [['code', 'size', 'configuration', 'source', 'page']]
         for row in lengths:
             for length in dict.fromkeys(row['standard_lengths'].split('|') + [row['max_standard_length']]):
                 for accuracy in ('C', 'H', 'P'):
-                    rows.append(['WER' + row['size'] + 'R' + length + accuracy,
-                                 row['size'], row['size'] + '_' + length, 'S1', '62,72'])
-        return {'rail_codes.csv': rows}
+                    rows.append(['WER' + row['size'] + mounting + length + accuracy,
+                                 row['size'], row['size'] + '_' + length, 'S1', '62,72' if mounting == 'R' else '62,72,75'])
+        return {('rail_codes.csv' if mounting == 'R' else 'bottom_rail_codes.csv'): rows}
     if design != 'we-guideway':
         raise ValueError(design)
     result = {}
