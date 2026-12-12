@@ -12,14 +12,18 @@ DATA = Path(__file__).resolve().parents[1] / 'data'
 with (DATA / 'blocks.csv').open() as stream:
     BLOCKS = {r['model']: r for r in csv.DictReader(stream)}
 SIZES = (15, 20, 25, 30, 35, 45)
+with (DATA / 'lengths.csv').open() as stream:
+    LENGTHS = {int(r['size']): r for r in csv.DictReader(stream)}
 
 
 def rail_pattern(size, length):
     """Standard equal end distances only; no invented custom E value."""
-    pitch = 60 if size <= 25 else 80 if size <= 35 else 105
-    end = 22.5 if size == 45 else 20
+    if size not in LENGTHS:
+        raise ValueError('p.144: rail size must be 15, 20, 25, 30, 35 or 45')
+    row = LENGTHS[size]
+    pitch, end = float(row['P']), float(row['E'])
     intervals = (length - 2 * end) / pitch
-    if length > 4000 or intervals < 0 or abs(intervals-round(intervals)) > 1e-9:
+    if length > float(row['max_length']) or intervals < 0 or abs(intervals-round(intervals)) > 1e-9:
         raise ValueError('p.144: standard rail requires L=(n-1)P+2E, L<=4000; custom E requires a drawing')
     return pitch, end, round(intervals) + 1
 
@@ -36,6 +40,7 @@ class Part:
     preload: str | None
     accuracy: str
     options: tuple
+    matched_set: str | None = None
 
 
 def parse(code):
@@ -46,6 +51,8 @@ def parse(code):
         raise ValueError('p.133: dust options are DD, CS and RC, without duplicates')
     if 'CS' in options and 'RC' in options:
         raise ValueError('p.133: select cover strip CS or reinforced cap RC')
+    if re.search(r'(?:[AC]E|\dE(?:Z0|ZA|ZB|SP|UP|C|H|P))', base):
+        raise ValueError('p.133: special E block or rail requires its own manufacturer drawing')
     rail = re.fullmatch(r'CGR(15|20|25|30|35|45)(R|T)(\d+)(C|H|P)', base)
     if rail:
         size, mounting, length, accuracy = rail.groups()
@@ -80,4 +87,4 @@ def parse(code):
         raise ValueError('p.141: DD assembly length needs accessory geometry, currently unavailable')
     if count * block_length > length:
         raise ValueError('pp.144–148: blocks cannot fit on the specified rail length')
-    return Part(text, 'assembly', int(size), model, length, count, mounting, preload, accuracy, options)
+    return Part(text, 'assembly', int(size), model, length, count, mounting, preload, accuracy, options, matched)

@@ -28,7 +28,7 @@ class Lint(unittest.TestCase):
         write(self.root, f"{D}/data/rows.csv", "key,source,page,status\na,S1,p.1,labelled\n")
 
     def lint(self):
-        r = run_tool(self.root, "lint")
+        r = run_tool(self.root, "lint", GIT_CEILING_DIRECTORIES=str(self.root.parent))
         return r.returncode, [l[len("LINT  "):] for l in r.stdout.splitlines() if l.startswith("LINT  ")]
 
     def has(self, problems, text):
