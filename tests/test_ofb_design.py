@@ -26,7 +26,11 @@ class StraightDesign(unittest.TestCase):
         self.assertEqual(set(configurations), {kind+size for kind, size in SIZES})
         for (kind, size), spec in SIZES.items():
             self.assertEqual(configurations[kind+size], {
-                'param:bore_d': spec['bore_mm'], 'param:outer_d': spec['outer_mm']})
+                'param:bore_d': f"{float(spec['bore_mm'])+(float(spec['bore_lower_mm'])+float(spec['bore_upper_mm']))/2:.4f}",
+                'param:outer_d': f"{float(spec['outer_mm'])+(float(spec['outer_lower_mm'])+float(spec['outer_upper_mm']))/2:.4f}"})
+        envelope = next(c['params'] for c in commands
+                        if c['command'] == 'solid.cylinder' and c['params']['name'] == 'OutsideEnvelope')
+        self.assertEqual(envelope['height'], 'length-0.2')
         # There are no rounds; no fillet pair can collide at any size/length.
         self.assertFalse(any('fillet' in c['command'] for c in commands))
 
@@ -45,10 +49,50 @@ class StraightDesign(unittest.TestCase):
         self.assertTrue(all(r[0] is not False for r in gaps))
 
     def test_measurements_drive_rows_including_missing_bore(self):
-        measurement = {'bodies': [{'closed': True, 'bbox': {'min': [0, -4.5, -4.5], 'max': [8, 4.5, 4.5]}}]}
-        faces = [{'cylinder': {'axis': [1, 0, 0], 'origin': [0, 0, 0], 'radius': r}} for r in (2.5, 4.5)]
+        measurement = {'bodies': [{'closed': True, 'bbox': {'min': [0, -4.50525, -4.50525], 'max': [7.8, 4.50525, 4.50525]}}]}
+        faces = [{'cylinder': {'axis': [1, 0, 0], 'origin': [0, 0, 0], 'radius': r}} for r in (2.508, 4.50525)]
         rows = evaluate('MPBZ5-8', measurement, faces).rows
         self.assertFalse(any(r[0] is False for r in rows))
         faces[0]['cylinder']['radius'] = 2.7
         rows = evaluate('MPBZ5-8', measurement, faces).rows
         self.assertTrue(any(r[0] is False and r[1] == 'd bore diameter' for r in rows))
+
+    def test_nominal_dimensions_are_outside_printed_fit_bands(self):
+        measurement = {'bodies': [{'closed': True, 'bbox': {
+            'min': [0, -4.5, -4.5], 'max': [8, 4.5, 4.5]}}]}
+        faces = [{'cylinder': {'axis': [1, 0, 0], 'origin': [0, 0, 0], 'radius': r}}
+                 for r in (2.5, 4.5)]
+        rows = evaluate('MPBZ5-8', measurement, faces).rows
+        failed = {r[1] for r in rows if r[0] is False}
+        self.assertTrue({'L overall length', 'd bore diameter',
+                         'D outside diameter axis 1', 'D outside diameter axis 2'} <= failed)
+
+    def test_every_size_at_fit_midpoints(self):
+        for (kind, size), spec in SIZES.items():
+            with self.subTest(kind=kind, size=size):
+                code = kind + size + '-' + spec['lengths_mm'].split('|')[0]
+                bore = float(spec['bore_mm']) + (float(spec['bore_lower_mm']) + float(spec['bore_upper_mm']))/2
+                outer = float(spec['outer_mm']) + (float(spec['outer_lower_mm']) + float(spec['outer_upper_mm']))/2
+                length = float(spec['lengths_mm'].split('|')[0]) - .2
+                measurement = {'bodies': [{'closed': True, 'bbox': {
+                    'min': [0, -outer/2, -outer/2], 'max': [length, outer/2, outer/2]}}]}
+                faces = [{'cylinder': {'axis': [1, 0, 0], 'origin': [0, 0, 0], 'radius': r}}
+                         for r in (bore/2, outer/2)]
+                self.assertFalse(any(r[0] is False for r in evaluate(code, measurement, faces).rows))
+
+    def test_fit_table_boundary_examples(self):
+        # Distinct printed cells on pp.442–443, including A variants and
+        # thin-wall sizes that fall in different outside-fit groups.
+        expected = {
+            ('MPBZ', '5'): ('.010', '.022', '.006', '.015'),
+            ('MPBZ', '20A'): ('.020', '.041', '.008', '.021'),
+            ('MPBZ', '25A'): ('.020', '.041', '.009', '.025'),
+            ('MPBZ', '100'): ('.036', '.071', '.013', '.035'),
+            ('MPBZU', '10'): ('.013', '.028', '.007', '.018'),
+            ('MPBZU', '50'): ('.025', '.050', '.011', '.030'),
+        }
+        for key, values in expected.items():
+            with self.subTest(key=key):
+                self.assertEqual(tuple(float(SIZES[key][field]) for field in (
+                    'bore_lower_mm', 'bore_upper_mm', 'outer_lower_mm', 'outer_upper_mm')),
+                    tuple(map(float, values)))

@@ -19,7 +19,7 @@ The straight ordering tables are now transcribed in `data/straight-sizes.csv`:
 on page 443. Each row cites its source and records bore d, outside diameter D,
 wall N and every discrete length L. `src/straight.py` independently validates
 these ordering combinations; it does not insert or build geometry. No arbitrary
-length increments, taps or alterations are accepted. Tolerances, end treatments,
+length increments, taps or alterations are accepted. End treatments,
 inlet guides and material specifications still require separate transcription
 before these rows can support a complete design.
 
@@ -30,7 +30,7 @@ deviations, L deviations and (SHFZ only) H, t and t deviations.
 SHFZ30-50. SHBZ uses F7/m6; SHBR and SHFZ use E7/r6. SHFZ has different
 outside diameters from the straight types at sizes 20–30. Recommended housing
 and stopper screw dimensions are assembly advice, not bushing dimensions.
-End treatments, guide dimensions and material behaviour remain outside these
+End treatments, guide dimensions and material behavior remain outside these
 ordering checks. Neither ordering helper is connected to SolidCraft yet.
 
 `data/flange-sizes.csv` records all 12 F7 sizes each of MPTZ (round), MPTSZ
@@ -42,12 +42,20 @@ these rows still need recipes, independent geometry checks and drawing overlays.
 G6 MPTP/MPTNP types are outside this preparatory parser. Guide and end-treatment
 ranges, accessory specifications and finish labels remain outstanding.
 
-The unregistered `parametric/ofb-straight` design now provides nominal MPBZ and
-MPBZU cylindrical envelopes for every prepared size, with discrete-length
+The unregistered `parametric/ofb-straight` design now provides MPBZ and
+MPBZU cylindrical envelopes with mid-band fits for every prepared size, with discrete-length
 validation in its Rhai reader. Its tables are derived by `src/tables.py`.
 `src/check.py` independently measures bore, outside diameter, length and radial
-wall from inserted geometry. Guide/end-treatment and fit/finish rows are runtime
+wall from inserted geometry. Guide/end-treatment and finish rows are runtime
 GAP declarations, so the envelope checks cannot imply full catalog compliance.
 This is still an incomplete generator: registration, the remaining geometries,
 complete dimension transcription and drawing overlays are outstanding. No model
 has been built or checked in SolidCraft.
+
+The straight source table now records per-size lower and upper deviations for
+bore F7 and outside m6 and the printed -0.3/-0.1 mm L deviations. Configuration
+rows use the midpoint of each diameter interval; extrusion length is ordered L
+minus 0.2 mm. Independent checks compare actual dimensions with the printed
+intervals. Nominal dimensions fail these checks. N is a nominal reference wall;
+its interval is propagated from the two printed diameter fits. This change does
+not complete the inlet guide or end treatments and carries no mass claim.

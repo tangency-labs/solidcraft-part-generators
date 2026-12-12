@@ -1,6 +1,6 @@
-"""Independent checks for the nominal straight envelope, not design tables.
+"""Independent checks for the straight envelope and printed fit limits, not design tables.
 
-This is not yet a complete catalog checker: end treatments and fits need
+This is not yet a complete catalog checker: end treatments need
 independent transcription and corresponding geometry before registration.
 """
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
@@ -18,10 +18,15 @@ def evaluate(code, measurement, faces):
     bounds = body.get('bbox', {})
     low, high = bounds.get('min'), bounds.get('max')
     spans = [b-a for a, b in zip(low, high)] if low and high else [None]*3
-    rows.num('L overall length', float(spec['length_mm']), spans[0], .005, source)
+    def fitted(label, dimension, prefix, actual):
+        nominal = float(spec[dimension])
+        lo = nominal + float(spec[prefix + '_lower_mm'])
+        hi = nominal + float(spec[prefix + '_upper_mm'])
+        rows.num(label, (lo + hi)/2, actual, (hi - lo)/2, source,
+                 f'Printed limits {lo:g} to {hi:g} mm; no nominal-size allowance.')
+    fitted('L overall length', 'length_mm', 'length', spans[0])
     for axis in (1, 2):
-        rows.num('D outside diameter axis ' + str(axis), float(spec['outer_mm']),
-                 spans[axis], .005, source)
+        fitted('D outside diameter axis ' + str(axis), 'outer_mm', 'outer', spans[axis])
     cylinders = [c for c in hole_cylinders(faces) if abs(c['axis'][0]) > .999]
     rows.eq('two axial cylindrical surfaces', 2, len(cylinders), source)
     for index, cylinder in enumerate(cylinders):
@@ -33,16 +38,22 @@ def evaluate(code, measurement, faces):
     # by model.faces. A missing bore must fail rather than use a design value.
     radii = sorted({c['radius'] for c in cylinders})
     actual_bore = 2*radii[0] if len(radii) >= 2 else None
-    rows.num('d bore diameter', bore, actual_bore, .005, source)
+    fitted('d bore diameter', 'bore_mm', 'bore', actual_bore)
     wall = None if actual_bore is None or spans[1] is None else (spans[1]-actual_bore)/2
-    rows.num('N radial wall', float(spec['wall_mm']), wall, .005, source)
+    wall_low = (float(spec['outer_mm']) + float(spec['outer_lower_mm'])
+                - bore - float(spec['bore_upper_mm']))/2
+    wall_high = (float(spec['outer_mm']) + float(spec['outer_upper_mm'])
+                 - bore - float(spec['bore_lower_mm']))/2
+    rows.num('N radial wall', (wall_low + wall_high)/2, wall,
+             (wall_high - wall_low)/2, source,
+             'Nominal N with interval propagated from printed d F7 and D m6 limits.')
     # Rows.gap treats a missing measurement as FAIL. These declared omissions
     # have no honest measurement, so emit explicit GAP tuples without inventing one.
     rows.rows.append((GAP, 'guide and end treatments', 'printed ranges', '-', '', source,
                       'Not modeled; nominal envelope does not establish end-treatment compliance.'))
-    rows.rows.append((GAP, 'fit deviations and surface roughness', 'F7/m6 and printed finish',
+    rows.rows.append((GAP, 'surface roughness', 'printed finish',
                       '-', '', source,
-                      'Fit limits not yet independently transcribed; manufacturing finish is not geometry.'))
+                      'Manufacturing finish is not geometry; no surface texture measurement is available.'))
     # No density is assumed: these pages do not supply an independent mass.
     return rows
 
