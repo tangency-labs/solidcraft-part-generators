@@ -19,6 +19,9 @@ class Guideway:
     preload: str
     accuracy: str
     options: tuple
+    rail_mounting: str | None
+    material: str
+    rails_per_axis: int
 
     @property
     def spec(self):
@@ -33,6 +36,7 @@ def parse(code, **opts):
         raise ValueError('p.108: options must be distinct ZZ, DD, KK or RC')
     if sum(x in options for x in ('ZZ','DD','KK')) > 1:
         raise ValueError('p.113: choose one dust protection option')
+    axes = None
     rail = re.fullmatch(r'(?:EG|QE)R(15|20|25|30|35)(R|U|T)([0-9]+)(E?)(SP|UP|C|H|P)(M?)', core)
     if rail:
         size, mounting, length, special, accuracy, material = rail.groups()
@@ -74,4 +78,7 @@ def parse(code, **opts):
             raise ValueError('p.109: rail length must be 100–4000 mm')
         if mounting == 'T':
             raise ValueError('p.109: bottom mounting rail is offered but no dimension table is supplied in this chapter')
-    return Guideway(code,kind,size,block,count,length,preload,accuracy,options)
+    return Guideway(code,kind,size,block,count,length,preload,accuracy,options,
+                    mounting if kind != 'block' else None,
+                    'stainless steel' if material else 'carbon steel',
+                    {None: 1, 'II': 2, 'III': 3, 'IV': 4}[axes])

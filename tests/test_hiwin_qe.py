@@ -36,3 +36,34 @@ class QE(unittest.TestCase):
         import json
         recipe = json.loads((ROOT/'vendors/hiwin/qe/guideway/parametric/qe-guideway/qe-guideway.recipe.json').read_text())
         self.assertFalse(any(c['command']=='sketch.fillet' for c in recipe['commands']))
+
+    def test_material_and_axis_fields(self):
+        p = qe.parse('QEW15CA2U1000ZAPMIII+KK+RC')
+        self.assertEqual((p.material, p.rail_mounting, p.rails_per_axis),
+                         ('stainless steel', 'U', 3))
+        self.assertEqual(qe.parse('QEH20CAZAC').rails_per_axis, 1)
+        self.assertIsNone(qe.parse('QEH20CAZAC').rail_mounting)
+
+    def test_checker_component_selection_and_mass_gap(self):
+        import importlib
+        check = importlib.import_module('vendors.hiwin.qe.guideway.src.check')
+        for code in ('EGR15R1000C', 'QEH15CAZAC', 'QEH15CA2R1000ZAP'):
+            part = qe.parse(code)
+            selected = list(check.spec_rows(part))
+            names = {r['dimension'] for r in selected}
+            if part.kind == 'rail':
+                self.assertEqual(names, check.RAIL_DIMENSIONS)
+            elif part.kind == 'block':
+                self.assertFalse(names & check.RAIL_DIMENSIONS)
+            else:
+                self.assertTrue(check.RAIL_DIMENSIONS <= names)
+            # Even catalogue-exact injected values cannot turn mass into PASS.
+            measured = {r['dimension']: float(r['value']) for r in selected}
+            rows = check.evaluate(part, measured).rows
+            for row in rows:
+                if row[1] in check.MASS_DIMENSIONS:
+                    self.assertEqual(row[0], 'GAP')
+                    self.assertEqual(row[3], '-')
+            missing = check.evaluate(part, {}).rows
+            self.assertTrue(all(r[0] is False for r in missing
+                                if r[1] not in check.MASS_DIMENSIONS))
