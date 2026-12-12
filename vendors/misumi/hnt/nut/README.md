@@ -95,3 +95,10 @@ side are drawn but not dimensioned and are not modelled. No mass is printed for 
 17 x 8 x 9.1) and no section, sheet thickness or bend radius: they are left out, and refused by every reader. HNTE6/HNTE8
 (carbon steel body, same drawing as SHNTE) and the other siblings (HNTAT, HNTBT, HNTF, HNKK, HNAST, HNBST, HNTJ, HNTC, HNTHSN,
 HNTU) are not claimed. All rows need review: CI must build, check and prove each new code.
+
+Version 0.4.0 adds HNTE6 (M3/M4/M5/M6) and HNTE8 (M4/M5/M6/M8)
+to the existing `shnte-nut` design, from the same 2019 US pp.2757/2797
+drawing. The main body is 1010 carbon steel with trivalent chromate;
+the stopper is polyamide. No bare-code default or PACK code is printed.
+The existing printed dimensions, drawn-only values and declared gaps apply.
+No mass is printed. HNTU families remain unfinished; see LANE-NOTES.md.

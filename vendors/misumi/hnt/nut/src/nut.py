@@ -46,7 +46,9 @@ def parse(code, **opts):
     if code.startswith('HNST'):
         from .hnst import parse as parse_hnst
         return parse_hnst(code)
-    if code.startswith('SHNTE'):
+    if code.startswith(('PACK-HNTE', 'PACK-SHNTE')):
+        raise ValueError(REFUSAL)
+    if code.startswith(('SHNTE', 'HNTE')):
         from .shnte import parse as parse_shnte
         return parse_shnte(code)
     if code.startswith('SHNST'):
