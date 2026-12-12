@@ -32,3 +32,12 @@ outside diameters from the straight types at sizes 20–30. Recommended housing
 and stopper screw dimensions are assembly advice, not bushing dimensions.
 End treatments, guide dimensions and material behaviour remain outside these
 ordering checks. Neither ordering helper is connected to SolidCraft yet.
+
+`data/flange-sizes.csv` records all 12 F7 sizes each of MPTZ (round), MPTSZ
+(square) and MPTNZ (compact), printed page 447. The 129 ordering combinations
+include only listed lengths. The table records d, D, H, T, t, d1, d2, P.C.D.,
+shape-specific W/F/A, fit deviations and mounting-hole counts. Empty shape
+fields mean not applicable. `src/flange.py` validates ordering membership;
+these rows still need recipes, independent geometry checks and drawing overlays.
+G6 MPTP/MPTNP types are outside this preparatory parser. Guide and end-treatment
+ranges, accessory specifications and finish labels remain outstanding.
