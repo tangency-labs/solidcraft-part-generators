@@ -14,8 +14,8 @@
         the codes, unpack its artifact into .proof/, and run tools/proof CODE --skip-build. It uploads only our model's data
         (build.json, measure replies, snapshots); the vendor drawing is fetched and rendered locally, never in CI.
     tools/proof fetch URL
-        downloads a catalogue PDF into .proof/sources/ (git-ignored) and prints its path and page count. One PDF can hold two
-        catalogue pages (a spread, e.g. p2_529.pdf holds 2-529 and 2-530 on page index 0): the clip, not the page index, picks
+        downloads a catalog PDF into .proof/sources/ (git-ignored) and prints its path and page count. One PDF can hold two
+        catalog pages (a spread, e.g. p2_529.pdf holds 2-529 and 2-530 on page index 0): the clip, not the page index, picks
         the drawing.
     tools/proof strokes PDF PAGE X0,Y0,X1,Y1 [--dump WIDTH_PT --size W,H]
         the line widths drawn inside a clip of a PDF page (points, top-left origin), to find a drawing's outline width. With

@@ -16,7 +16,7 @@ def _f(v, nd=4):
     return f"{v:.{nd}f}".rstrip("0").rstrip(".") if abs(v) < 1e5 else f"{v:.0f}"
 
 def _text(s: str) -> str:
-    """The source citation without HTML: 'Catalogue, page N (PDF)' -> 'Catalogue, page N, <url>'."""
+    """The source citation without HTML: 'Catalog, page N (PDF)' -> 'Catalog, page N, <url>'."""
     m = re.search(r'href="([^"]+)"', s)
     t = html.unescape(re.sub(r"<[^>]+>", "", s)).replace(" (PDF)", "")
     return f"{t}: {m.group(1)}" if m else t
@@ -47,7 +47,7 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
          f"{b['inserted_by'].split(' (')[0]}, the way a user gets it.", "",
          f"Source: {_text(meta.get('source_html', ''))}.", "",
          "This file is the proof without the vendor's drawing. The full page, with the drawing, the overlay and the zoom, is made "
-         "on your own computer from the public catalogue (it is never committed or uploaded):", "",
+         "on your own computer from the public catalog (it is never committed or uploaded):", "",
          "```", command, "```", ""]
     dim = ["| Dimension (mm) | Tier | Printed | Drawing | Ours | Diff | Tol | Result | Note |", "|---|---|---|---|---|---|---|---|---|"]
     for r in rows:

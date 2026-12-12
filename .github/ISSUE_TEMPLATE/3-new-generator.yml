@@ -13,15 +13,15 @@ body:
   - type: textarea
     id: source
     attributes:
-      label: Catalogue source
-      description: The published catalogue (title, edition, URL) and the pages and tables the dimensions would come from.
+      label: Catalog source
+      description: The published catalog (title, edition, URL) and the pages and tables the dimensions would come from.
     validations:
       required: true
   - type: textarea
     id: terms
     attributes:
       label: Terms of the source
-      description: Anything the manufacturer's terms say about using the catalogue's numbers. Manufacturer CAD files are never used here.
+      description: Anything the manufacturer's terms say about using the catalog's numbers. Manufacturer CAD files are never used here.
     validations:
       required: true
   - type: textarea
@@ -42,4 +42,4 @@ body:
     id: plan
     attributes:
       label: How you would build it
-      description: Will you build it yourself? Any part of the shape the catalogue does not give (that part is appearance only)?
+      description: Will you build it yourself? Any part of the shape the catalog does not give (that part is appearance only)?

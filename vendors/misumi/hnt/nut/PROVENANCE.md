@@ -19,7 +19,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S3 | MISUMI FA catalogue 2019 US: HNTA drawing and availability tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2758.pdf | 2759; PDF page index 0, right page |
 | S4 | MISUMI FA catalogue 2019 US: HNTA and HNTASN drawing and availability tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2798.pdf | 2799; PDF page index 0, right page |
 
-84 cited rows (3 derived, 49 labelled, 32 measured). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+84 cited rows (3 derived, 49 labelled, 32 measured). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -214,7 +214,7 @@ Sources hash: `sha256:247307a35731ba8bac407858a108976c7104e8b47224075edfe3656426
 
 ## Not guaranteed
 
-Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
+Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - HNTA6/HNTA8 are post-assembly nuts; both designs await CI validation. No omitted-thread default is printed. HNTA8 tip radius is derived within measured uncertainty to fit adjacent rounds; side outline remains a GAP.
 - Both sizes need review: insertion and geometry await CI.

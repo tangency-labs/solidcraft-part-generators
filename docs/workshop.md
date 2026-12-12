@@ -12,7 +12,7 @@ Outputs in `dist/workshop/` are `<id>-<generator-version>.zip`, its `.zip.sha256
 with the version-2 manifest, model, optional Rhai script and CSV tables. It also
 contains `sources.toml`, a freshly rendered provenance report and the original
 cited data under `provenance/data/`. Existing per-configuration source, page and
-status entries and table columns are preserved byte for byte; catalogue statuses
+status entries and table columns are preserved byte for byte; catalog statuses
 such as `labelled` in the original data are not promoted to an engine review badge.
 No vendor images, logos, host programs or build scripts are included.
 
