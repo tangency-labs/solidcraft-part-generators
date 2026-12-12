@@ -352,3 +352,79 @@ class CGBlockMeasurements(unittest.TestCase):
                 bad = self.checker.evaluate_block(part, body, faces, edges).rows
                 self.assertIs(next(r for r in bad if r[1] == 'block.l')[0], False)
                 self.assertTrue(any(r[0] is False for r in bad if r[1].startswith('block blind hole ')))
+
+
+class CGAssemblyChecks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location('hiwin_cg_assembly_check', PATH.with_name('check.py'))
+        cls.checker = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.checker)
+
+    def assembly(self, model, shift=(0, 0, 0)):
+        part = cg.parse(model+'2R'+('570' if '45' in model else '280')+'ZAP')
+        r = cg.BLOCKS[model]
+        width, height, length = (float(r[k]) for k in ('W', 'H', 'L'))
+        wr, hr, h1 = (float(r[k]) for k in ('WR', 'HR', 'H1'))
+        def body(lo, hi):
+            return {'closed': True, 'bbox': {
+                'min': [a+b for a, b in zip(lo, shift)],
+                'max': [a+b for a, b in zip(hi, shift)]}}
+        rail = body((-wr/2, 0, 0), (wr/2, part.length, hr))
+        blocks = [body((-width/2, y, h1), (width/2, y+length, height))
+                  for y in (0, part.length-length)]
+        return part, {'bodies': [blocks[1], rail, blocks[0]]}
+
+    def datum_rows(self, rows):
+        return [r for r in rows.rows if r[1].startswith('assembly ')]
+
+    def test_every_model_and_translation(self):
+        for model in cg.BLOCKS:
+            for shift in ((0, 0, 0), (123, -321, 87)):
+                with self.subTest(model=model, shift=shift):
+                    part, measurement = self.assembly(model, shift)
+                    rows = self.checker.evaluate_assembly(part, measurement)
+                    self.assertTrue(all(r[0] is True for r in self.datum_rows(rows)))
+                    # Unsupported dimensions still fail; bounds are not a full proof.
+                    self.assertIs(next(r for r in rows.rows if r[1] == 'block.B')[0], False)
+
+    def test_each_block_displacement_fails(self):
+        for model in cg.BLOCKS:
+            for index in (0, 2):
+                for axis in (0, 1, 2):
+                    with self.subTest(model=model, index=index, axis=axis):
+                        part, measurement = self.assembly(model)
+                        body = measurement['bodies'][index]
+                        # Move the end block outwards along Y; X/Z alter datums.
+                        delta = 1 if index == 0 or axis != 1 else -1
+                        for key in ('min', 'max'):
+                            body['bbox'][key][axis] += delta
+                        rows = self.checker.evaluate_assembly(part, measurement)
+                        self.assertTrue(any(r[0] is False for r in self.datum_rows(rows)))
+
+    def test_missing_extra_open_and_ambiguous_bodies_fail(self):
+        import copy
+        part, original = self.assembly('CGH25CA')
+        for defect in ('missing', 'extra', 'open', 'ambiguous', 'nan', 'zero'):
+            measurement = copy.deepcopy(original)
+            bodies = measurement['bodies']
+            if defect == 'missing': bodies.pop()
+            if defect == 'extra': bodies.append(copy.deepcopy(bodies[0]))
+            if defect == 'open': bodies[0]['closed'] = False
+            if defect == 'ambiguous': bodies[0]['bbox']['min'][2] = 0
+            if defect == 'nan': bodies[0]['bbox']['max'][0] = float('nan')
+            if defect == 'zero': bodies[0]['bbox']['max'][0] = bodies[0]['bbox']['min'][0]
+            with self.subTest(defect=defect):
+                rows = self.checker.evaluate_assembly(part, measurement)
+                self.assertTrue(any(r[0] is False for r in self.datum_rows(rows)))
+
+    def test_overlap_fails(self):
+        part, measurement = self.assembly('CGH25CA')
+        measurement['bodies'][0]['bbox'] = dict(measurement['bodies'][2]['bbox'])
+        rows = self.checker.evaluate_assembly(part, measurement)
+        self.assertIs(next(r for r in rows.rows if 'do not overlap' in r[1])[0], False)
+
+    def test_component_codes_are_refused(self):
+        for code in ('CGH25CAZ0C', 'CGR25R280P'):
+            with self.assertRaisesRegex(ValueError, 'assembly'):
+                self.checker.evaluate_assembly(cg.parse(code), {})

@@ -308,10 +308,88 @@ def evaluate_block(part, measurement, faces, edges=()):
     return rows
 
 
+def assembly_bounds(measurement):
+    """Identify the unique lowest body as rail, without expected dimensions.
+
+    Coordinates are X across, Y along and Z up. All bodies must be closed,
+    finite and have positive extents. An ambiguous lowest datum supplies no
+    measurements; component order and component names never select the rail.
+    """
+    bodies = measurement.get('bodies', [])
+    bounds = []
+    for body in bodies:
+        box = body.get('bbox', {})
+        lo, hi = box.get('min'), box.get('max')
+        if (not body.get('closed') or not isinstance(lo, (list, tuple))
+                or not isinstance(hi, (list, tuple)) or len(lo) != 3 or len(hi) != 3
+                or not all(isinstance(v, (int, float)) and math.isfinite(v) for v in (*lo, *hi))
+                or any(a >= b for a, b in zip(lo, hi))):
+            return None, []
+        bounds.append((lo, hi))
+    if len(bounds) < 2:
+        return None, []
+    lowest = min(lo[2] for lo, hi in bounds)
+    candidates = [i for i, (lo, hi) in enumerate(bounds) if abs(lo[2]-lowest) < 1e-7]
+    if len(candidates) != 1:
+        return None, []
+    rail = bounds.pop(candidates[0])
+    return rail, sorted(bounds, key=lambda box: (box[0][1], box[0][0], box[0][2]))
+
+
+def evaluate_assembly(part, measurement):
+    """Check every block's assembly datums against the measured rail bottom.
+
+    Bounds cannot establish raceways, hole patterns or internal dimensions.
+    Those rows deliberately remain failures, never nominal-value fallbacks.
+    Both lateral overhangs and every block are checked independently.
+    """
+    if part.kind != 'assembly':
+        raise ValueError('assembly measurement adapter requires an assembly code')
+    rail, blocks = assembly_bounds(measurement)
+    shared = {}
+    if rail:
+        lo, hi = rail
+        shared = {'rail.WR': hi[0]-lo[0], 'rail.L': hi[1]-lo[1], 'rail.HR': hi[2]-lo[2]}
+    measured = dict(shared)
+    if rail and blocks:
+        lo, hi = blocks[0]
+        measured.update({'block.W': hi[0]-lo[0], 'block.L': hi[1]-lo[1],
+                         'block.H': hi[2]-rail[0][2], 'block.H1': lo[2]-rail[0][2],
+                         'block.N': rail[0][0]-lo[0]})
+    rows = evaluate(part, measured)
+    spec = BLOCKS[part.model]
+    source = spec['source'] + ' p.' + spec['page']
+    rows.eq('assembly closed body count', part.count+1,
+            len(measurement.get('bodies', [])) if rail else None, source)
+    rows.eq('assembly block count', part.count, len(blocks) if rail else None, source)
+    for i in range(part.count):
+        box = blocks[i] if i < len(blocks) else None
+        values = {}
+        if box and rail:
+            lo, hi = box
+            values = {'H': hi[2]-rail[0][2], 'H1': lo[2]-rail[0][2],
+                      'N left': rail[0][0]-lo[0], 'N right': hi[0]-rail[1][0],
+                      'W': hi[0]-lo[0], 'L': hi[1]-lo[1]}
+        for label in ('H', 'H1', 'N left', 'N right', 'W', 'L'):
+            rows.num(f'assembly block {i+1} {label}', float(spec[label.split()[0]]),
+                     values.get(label), 1e-6, source)
+        fits = None
+        if box and rail:
+            fits = box[0][1] >= rail[0][1]-1e-6 and box[1][1] <= rail[1][1]+1e-6
+        rows.eq(f'assembly block {i+1} within rail ends', True, fits, 'CG144 p.144')
+    for i in range(1, len(blocks)):
+        rows.eq(f'assembly blocks {i} and {i+1} do not overlap', True,
+                blocks[i][0][1] >= blocks[i-1][1][1]-1e-6, source)
+    return rows
+
+
 def check(part, design, out):
-    """Measure individual components; assembly extraction is unfinished."""
+    """Measure component interfaces; unsupported dimensions remain failures."""
     if part.kind == 'assembly':
-        return evaluate(part, {})
+        replies = run_measure(design, [
+            {'command': 'inspect.measure', 'params': {}},
+        ], out, 'cg-assembly')
+        return evaluate_assembly(part, replies[0])
     replies = run_measure(design, [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},

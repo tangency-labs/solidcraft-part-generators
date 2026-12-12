@@ -1,4 +1,4 @@
-# HIWIN CG guideway catalogue groundwork
+# HIWIN CG guideway catalog groundwork
 
 Catalogue: HIWIN Linear Guideway, G99TE24-2410 (2024), chapter 2-8, printed pages 130–149.
 
@@ -9,7 +9,7 @@ from any future design tables. Its evaluator requires independent measurements:
 missing values fail, and mass rows are declared GAPs pending a cited material
 density. The rail-only measurement adapter extracts body bounds and cylinder axes from
 SolidCraft results, checking every station and both end distances. Circular boundary edges independently measure top counterbore and bottom blind-hole
-depths at every station. The block adapter measures envelope W/L and, for A mounting, the four-hole B/C/B1/M pattern and each labelled blind-hole depth l. These checks use translated body bounds, cylinder axes and circular boundary edges; they do not infer assembly H from block thickness. CC/HC secondary mounting patterns, other block dimensions, rail thread pitch and assemblies remain unmeasured.
+depths at every station. The block adapter measures envelope W/L and, for A mounting, the four-hole B/C/B1/M pattern and each labeled blind-hole depth l. These checks use translated body bounds, cylinder axes and circular boundary edges; they do not infer assembly H from block thickness. CC/HC six-hole patterns also measure C1 and every hole position. Other block dimensions and rail thread pitch remain unmeasured. The assembly adapter measures every block’s H/H1/N/W/L relative to the unique lowest closed body (the rail), checks both overhangs, body counts, rail-end fit and block overlap, and refuses ambiguous or invalid bounds. Remaining assembly dimensions still fail explicitly.
 Synthetic regression tests exercise this adapter; no built model has been checked.
 Bottom-mounted rails use the distinct dimensions on printed page 149.
 Matched rail-set numerals are preserved by the ordering-code parser; special E
