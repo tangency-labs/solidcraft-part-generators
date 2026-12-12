@@ -1,0 +1,41 @@
+format = "solidcraft-generator/2"
+id = "we-rail"
+name = "HIWIN WE top-mounted rail development design"
+license = "CC0-1.0"
+model = "we-rail.sc"
+
+[parameters]
+ordering_code = { type = "text", min = 9, max = 20, escape = "[A-Za-z0-9]" }
+
+[[template]]
+pattern = '{ordering_code}'
+
+[rows."17"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."21"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."27"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."35"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"
+
+[rows."50"]
+source = "S1"
+page = "72-73"
+status = "needs_review"
+note = "Rail envelope and nominal holes only; raceways not modelled; CI pending"

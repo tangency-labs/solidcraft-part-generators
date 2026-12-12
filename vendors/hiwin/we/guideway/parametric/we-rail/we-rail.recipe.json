@@ -1,0 +1,510 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_w",
+        "expression": "33",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modelled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_h",
+        "expression": "9.3",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modelled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_length",
+        "expression": "150",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modelled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_pitch",
+        "expression": "40",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modelled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "end_distance",
+        "expression": "15",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modelled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "row_spacing",
+        "expression": "18",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modelled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_d",
+        "expression": "4.5",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modelled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counterbore_d",
+        "expression": "7.5",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modelled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counterbore_depth",
+        "expression": "5.3",
+        "unit": "mm",
+        "comment": "S1 printed pp.72-73; simplified rectangular section, raceways not modelled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "ordering_code",
+        "expression": "WER17R110P",
+        "unit": "text",
+        "comment": "Original ordering code"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "WE rail (raceways not modelled)"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rail_w",
+        "width": "rail_length",
+        "height": "rail_h",
+        "corner": [
+          "-rail_w/2",
+          0,
+          0
+        ],
+        "name": "RailEnvelope",
+        "body_name": "Rail"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "rail_h",
+        "base": [
+          "-row_spacing/2",
+          "end_distance+0*hole_pitch",
+          0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Left1Hole"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          "-row_spacing/2",
+          "end_distance+0*hole_pitch",
+          "rail_h-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Left1Counterbore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "rail_h",
+        "base": [
+          "row_spacing/2",
+          "end_distance+0*hole_pitch",
+          0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Right1Hole"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          "row_spacing/2",
+          "end_distance+0*hole_pitch",
+          "rail_h-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Right1Counterbore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "rail_h",
+        "base": [
+          "-row_spacing/2",
+          "end_distance+1*hole_pitch",
+          0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Left2Hole"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          "-row_spacing/2",
+          "end_distance+1*hole_pitch",
+          "rail_h-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Left2Counterbore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "rail_h",
+        "base": [
+          "row_spacing/2",
+          "end_distance+1*hole_pitch",
+          0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Right2Hole"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          "row_spacing/2",
+          "end_distance+1*hole_pitch",
+          "rail_h-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Right2Counterbore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "rail_h",
+        "base": [
+          "-row_spacing/2",
+          "end_distance+2*hole_pitch",
+          0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Left3Hole"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          "-row_spacing/2",
+          "end_distance+2*hole_pitch",
+          "rail_h-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Left3Counterbore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "rail_h",
+        "base": [
+          "row_spacing/2",
+          "end_distance+2*hole_pitch",
+          0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Right3Hole"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          "row_spacing/2",
+          "end_distance+2*hole_pitch",
+          "rail_h-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Right3Counterbore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "rail_h",
+        "base": [
+          "-row_spacing/2",
+          "end_distance+3*hole_pitch",
+          0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Left4Hole"
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "Left4Hole",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          "-row_spacing/2",
+          "end_distance+3*hole_pitch",
+          "rail_h-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Left4Counterbore"
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "Left4Counterbore",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "rail_h",
+        "base": [
+          "row_spacing/2",
+          "end_distance+3*hole_pitch",
+          0
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Right4Hole"
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "Right4Hole",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          "row_spacing/2",
+          "end_distance+3*hole_pitch",
+          "rail_h-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Right4Counterbore"
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "Right4Counterbore",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "rail_w",
+          "rail_h",
+          "rail_length",
+          "hole_pitch",
+          "end_distance",
+          "row_spacing",
+          "hole_d",
+          "counterbore_d",
+          "counterbore_depth"
+        ],
+        "features": [
+          "Left4Hole",
+          "Left4Counterbore",
+          "Right4Hole",
+          "Right4Counterbore"
+        ]
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "17",
+        "values": {
+          "param:rail_w": "33",
+          "param:rail_h": "9.3",
+          "param:hole_pitch": "40",
+          "param:end_distance": "15",
+          "param:row_spacing": "18",
+          "param:hole_d": "4.5",
+          "param:counterbore_d": "7.5",
+          "param:counterbore_depth": "5.3",
+          "param:rail_length": "110",
+          "suppress:Left4Hole": true,
+          "suppress:Left4Counterbore": true,
+          "suppress:Right4Hole": true,
+          "suppress:Right4Counterbore": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "21",
+        "values": {
+          "param:rail_w": "37",
+          "param:rail_h": "11",
+          "param:hole_pitch": "50",
+          "param:end_distance": "15",
+          "param:row_spacing": "22",
+          "param:hole_d": "4.5",
+          "param:counterbore_d": "7.5",
+          "param:counterbore_depth": "5.3",
+          "param:rail_length": "130",
+          "suppress:Left4Hole": true,
+          "suppress:Left4Counterbore": true,
+          "suppress:Right4Hole": true,
+          "suppress:Right4Counterbore": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "27",
+        "values": {
+          "param:rail_w": "42",
+          "param:rail_h": "15",
+          "param:hole_pitch": "60",
+          "param:end_distance": "20",
+          "param:row_spacing": "24",
+          "param:hole_d": "4.5",
+          "param:counterbore_d": "7.5",
+          "param:counterbore_depth": "5.3",
+          "param:rail_length": "220",
+          "suppress:Left4Hole": false,
+          "suppress:Left4Counterbore": false,
+          "suppress:Right4Hole": false,
+          "suppress:Right4Counterbore": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35",
+        "values": {
+          "param:rail_w": "69",
+          "param:rail_h": "19",
+          "param:hole_pitch": "80",
+          "param:end_distance": "20",
+          "param:row_spacing": "40",
+          "param:hole_d": "7",
+          "param:counterbore_d": "11",
+          "param:counterbore_depth": "9",
+          "param:rail_length": "280",
+          "suppress:Left4Hole": false,
+          "suppress:Left4Counterbore": false,
+          "suppress:Right4Hole": false,
+          "suppress:Right4Counterbore": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "50",
+        "values": {
+          "param:rail_w": "90",
+          "param:rail_h": "24",
+          "param:hole_pitch": "80",
+          "param:end_distance": "20",
+          "param:row_spacing": "60",
+          "param:hole_d": "9",
+          "param:counterbore_d": "14",
+          "param:counterbore_depth": "12",
+          "param:rail_length": "280",
+          "suppress:Left4Hole": false,
+          "suppress:Left4Counterbore": false,
+          "suppress:Right4Hole": false,
+          "suppress:Right4Counterbore": false
+        }
+      }
+    }
+  ]
+}

@@ -19,7 +19,12 @@ The data tables preserve thread designations and the catalogue's absent K1
 values for size 17. Load ratings and rated moments are retained as catalogue
 metadata, not geometric dimensions.
 
-Remaining work: SolidCraft recipe and Rhai reader, independent geometry probes,
+The unregistered `parametric/we-rail` development design covers only the first
+standard top-mounted rail length per size, accuracy C/H/P. It uses rectangular
+envelopes and nominal counterbores; raceways, rounds and chamfers are not
+modelled. Its reader refuses every other code explicitly. CI has not built it.
+
+Remaining work: full rail, block and assembly recipes and Rhai readers, independent geometry probes,
 vector drawing measurements and proof hooks, fillet-fit tests, registration,
 shots, provenance and CI-generated preview. There is no workbench generator in
 this worktree to compare against. No manufacturer CAD was consulted.

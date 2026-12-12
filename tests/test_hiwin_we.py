@@ -119,3 +119,40 @@ class Catalogue(unittest.TestCase):
                         self.assertIn((spec['model'], label, value), actual)
         for spec in read('lengths'):
             self.assertIn(('WE' + spec['size'], 'standard_lengths', spec['standard_lengths']), actual)
+
+
+class RailRecipe(unittest.TestCase):
+    def test_rail_configurations_match_independent_catalogue(self):
+        import json
+        design = ROOT / 'vendors/hiwin/we/guideway/parametric/we-rail'
+        commands = json.loads((design / 'we-rail.recipe.json').read_text())['commands']
+        configs = [c['params'] for c in commands if c['command'] == 'config.row']
+        self.assertEqual({int(c['name']) for c in configs}, set(BOTTOM))
+        for config in configs:
+            size = int(config['name'])
+            spec = BLOCKS[f'WEH{size}CA']
+            values = config['values']
+            for param, label in [('rail_w', 'WR'), ('rail_h', 'HR'),
+                                 ('hole_pitch', 'P'), ('end_distance', 'E'),
+                                 ('row_spacing', 'WB'), ('hole_d', 'd'),
+                                 ('counterbore_d', 'D'), ('counterbore_depth', 'h')]:
+                self.assertEqual(float(values['param:' + param]), float(spec[label]))
+            length = int(values['param:rail_length'])
+            count, end = rail_layout(size, length)
+            self.assertIn(count, (3, 4))
+            self.assertEqual(end, float(spec['E']))
+            self.assertEqual(sum(not v for k, v in values.items() if k.startswith('suppress:')), 4 if count == 4 else 0)
+            self.assertLess(float(spec['D']), float(spec['WB']))
+            self.assertLess(float(spec['h']), float(spec['HR']))
+        # No fillets are authored: no guessed radius or tangent-fit claim.
+        self.assertFalse(any('fillet' in c['command'] for c in commands))
+
+    def test_rail_reader_table_is_reproducible_and_independently_accepted(self):
+        import csv
+        path = ROOT / 'vendors/hiwin/we/guideway/parametric/we-rail/tables/rail_codes.csv'
+        with path.open(newline='') as stream:
+            self.assertEqual(list(csv.reader(stream)), tables('we-rail')['rail_codes.csv'])
+        for row in tables('we-rail')['rail_codes.csv'][1:]:
+            part = parse(row[0])
+            self.assertEqual(part.kind, 'rail')
+            self.assertEqual(str(part.size), str(row[1]))
