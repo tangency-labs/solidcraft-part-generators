@@ -1,4 +1,4 @@
-"""Reproduce reader tables from cited catalogue transcriptions."""
+"""Reproduce reader tables from cited catalog transcriptions."""
 from .holder import read
 def tables(design):
     if design != 'shst-standard': raise ValueError(design)

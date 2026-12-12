@@ -51,6 +51,9 @@ class ShaftSupportTests(unittest.TestCase):
             for sign in (-1, 1):
                 faces.append({'cylinder': {'radius': float(s['mount_d'])/2,
                     'axis': [0, 0, 1], 'origin': [depth/2, sign*float(s['L1'])/2, 0]}})
+            for key in ('d2', 'd1'):
+                faces.append({'cylinder': {'radius': float(s[key])/2,
+                    'axis': [0, 1, 0], 'origin': [depth/2, 0, h+float(s['E'])]}})
             measurement = {'bodies': [{'closed': True, 'bbox': {
                 'min': [0, -length/2, 0], 'max': [depth, length/2, h+float(s['top_extra'])]}}]}
             with self.subTest(size=size):
@@ -83,7 +86,7 @@ class ShaftSupportTests(unittest.TestCase):
         part = holder.parse('SHSTB8-25')
         measurement = {'bodies': [{'closed': True, 'bbox': {
             'min': [0, -21, 0], 'max': [10, 21, 41]}}]}
-        good = {'S': 6, 'W': 18, 'slit': 2}
+        good = {'S': 6, 'W': 18, 'slit': 2, 'counter_depth': 4.5}
         for key in good:
             for actual in (None, good[key]+1):
                 with self.subTest(dimension=key, actual=actual):
@@ -103,14 +106,47 @@ class ShaftSupportTests(unittest.TestCase):
             for height in row['heights'].split('|'):
                 part = holder.parse(f'SHSTB{size}-{height}')
                 def run(design, commands, out, name):
-                    self.assertEqual(len(commands), 5)
-                    for command in commands[2:]:
+                    self.assertEqual(len(commands), 6)
+                    for command in commands[2:5]:
                         points = [item['point'] for item in command['params']['items']]
                         self.assertEqual(points[0][0], float(row['T'])/4)
+                    z = commands[3]['params']['items'][0]['point'][2]
+                    self.assertGreater(z, part.height+float(row['D'])/2)
+                    self.assertLess(z, part.height+float(row['E'])-float(row['d1'])/2)
+                    outer, seat = [i['point'] for i in commands[5]['params']['items']]
+                    self.assertAlmostEqual(outer[1]-seat[1], float(row['counter_depth']))
+                    self.assertGreater(outer[2], part.height+float(row['E'])+float(row['d1'])/2)
+                    self.assertLess(outer[2], part.height+float(row['top_extra']))
+                    radial = seat[2]-part.height-float(row['E'])
+                    self.assertGreater(radial, float(row['d2'])/2)
+                    self.assertLess(radial, float(row['d1'])/2)
                     # The foot probe lies between the stem and mounting hole.
                     y = commands[2]['params']['items'][0]['point'][1]
                     self.assertGreater(y, float(row['W'])/2)
                     self.assertLess(y, float(row['L1'])/2-float(row['mount_d'])/2)
-                    return [{'bodies': []}, {'faces': []}]+[{'distance_mm': float(row[k])} for k in ('S','W','slit')]
+                    return [{'bodies': []}, {'faces': []}]+[{'distance_mm': float(row[k])} for k in ('S','W','slit','counter_depth')]
                 with patch.object(checker, 'run_measure', side_effect=run):
                     checker.check(part, None, None)
+
+    def test_clamp_diameters_and_centers_are_independent_checks(self):
+        check_spec = importlib.util.spec_from_file_location('shf_clamp_test', GEN/'src/check.py')
+        checker = importlib.util.module_from_spec(check_spec)
+        check_spec.loader.exec_module(checker)
+        for size, s in holder.SIZES.items():
+            h = float(s['heights'].split('|')[0])
+            part = holder.parse(f'SHSTB{size}-{h:g}')
+            measurement = {'bodies': [{'closed': True, 'bbox': {
+                'min': [0, -float(s['L'])/2, 0],
+                'max': [float(s['T']), float(s['L'])/2, h+float(s['top_extra'])]}}]}
+            for key in ('d1', 'd2'):
+                for error in ('missing', 'diameter', 'x', 'z'):
+                    cylinder = {'radius': float(s[key])/2, 'axis': [0, 1, 0],
+                                'origin': [float(s['T'])/2, 0, h+float(s['E'])]}
+                    if error == 'diameter': cylinder['radius'] += 1
+                    if error == 'x': cylinder['origin'][0] += 1
+                    if error == 'z': cylinder['origin'][2] += 1
+                    faces = [] if error == 'missing' else [{'cylinder': cylinder}]
+                    label = key + {'missing': '', 'diameter': '', 'x': ' center T/2', 'z': ' E'}[error]
+                    with self.subTest(size=size, dimension=key, error=error):
+                        rows = checker.evaluate(part, measurement, faces).rows
+                        self.assertTrue(any(r[1] == label and r[0] is False for r in rows))

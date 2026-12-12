@@ -29,11 +29,21 @@ def evaluate(part, measurement, faces, planar=None):
     rows.num('L1', s['L1'],
              mounts[1]['origin'][1]-mounts[0]['origin'][1] if len(mounts) == 2 else None,
              .005, source)
+    clamps = [h for h in holes if abs(h['axis'][1]) > .999]
+    rows.eq('clamp cylindrical surfaces', 2, len(clamps), source)
+    for key in ('d2', 'd1'):
+        candidates = [h for h in clamps if abs(2*h['radius']-s[key]) < .005]
+        cylinder = candidates[0] if len(candidates) == 1 else None
+        rows.num(key, s[key], 2*cylinder['radius'] if cylinder else None, .005, source)
+        rows.num(key+' center T/2', s['T']/2,
+                 cylinder['origin'][0] if cylinder else None, .005, source)
+        rows.num(key+' E', s['E'],
+                 cylinder['origin'][2]-part.height if cylinder else None, .005, source)
     # These omissions are explicit GAP rows, never fabricated measurements.
-    for key in ('E','screw_d','d2','d1','counter_depth'):
+    for key in ('screw_d',):
         rows.rows.append(('GAP',key,str(s[key]),'-','',source,
-                          'DECLARED GAP: clamp screw and clamp hole geometry not modelled'))
-    for key in ('S', 'W', 'slit'):
+                          'DECLARED GAP: tapped jaw and screw hardware not modeled'))
+    for key in ('S', 'W', 'slit', 'counter_depth'):
         if planar is None:
             rows.rows.append(('GAP', key, str(s[key]), '-', '', source,
                               'DECLARED GAP: planar probe results unavailable'))
@@ -46,16 +56,23 @@ def evaluate(part, measurement, faces, planar=None):
 
 
 def check(part, design, out):
-    s = {key: float(part.spec[key]) for key in ('L', 'W', 'S', 'T', 'top_extra', 'slit', 'L1', 'mount_d')}
+    s = {key: float(part.spec[key]) for key in ('D', 'L', 'W', 'S', 'T', 'top_extra', 'slit', 'L1', 'mount_d', 'E', 'd1', 'd2', 'counter_depth')}
     # Probe flat interiors, away from mounting holes, bore and profile corners.
     x = s['T']/4
+    jaw_z = part.height+(s['D']/2+s['E']-s['d1']/2)/2
     pairs = [
         ([x, (s['W']+s['L1']-s['mount_d'])/4, 0],
          [x, (s['W']+s['L1']-s['mount_d'])/4, s['S']]),
-        ([x, -s['W']/2, part.height+s['top_extra']/2],
-         [x, s['W']/2, part.height+s['top_extra']/2]),
-        ([x, -s['slit']/2, part.height+s['top_extra']/2],
-         [x, s['slit']/2, part.height+s['top_extra']/2]),
+        ([x, -s['W']/2, jaw_z],
+         [x, s['W']/2, jaw_z]),
+        ([x, -s['slit']/2, jaw_z],
+         [x, s['slit']/2, jaw_z]),
+        # Outer jaw plane versus the annular counterbore shoulder. The
+        # shoulder point is halfway between the two printed radii.
+        ([s['T']/2, s['W']/2,
+          part.height+s['E']+(s['top_extra']-s['E']+s['d1']/2)/2],
+         [s['T']/2, s['W']/2-s['counter_depth'],
+          part.height+s['E']+(s['d1']+s['d2'])/4]),
     ]
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':part.code}}]
@@ -66,5 +83,5 @@ def check(part, design, out):
     result = run_measure(design, commands, out, 'shaft-support')
     faces = result[1]['faces'] if isinstance(result[1],dict) else result[1][0]['faces']
     planar = {key: result[i+2].get('distance_mm')
-              for i, key in enumerate(('S', 'W', 'slit'))}
+              for i, key in enumerate(('S', 'W', 'slit', 'counter_depth'))}
     return evaluate(part,result[0],faces,planar)

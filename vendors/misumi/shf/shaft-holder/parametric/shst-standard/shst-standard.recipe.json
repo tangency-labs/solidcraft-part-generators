@@ -97,6 +97,38 @@
       }
     },
     {
+      "command": "parameters.add",
+      "params": {
+        "name": "clamp_offset",
+        "expression": "11",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clearance_d",
+        "expression": "4.5",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counterbore_d",
+        "expression": "8",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counterbore_depth",
+        "expression": "4.5",
+        "unit": "mm"
+      }
+    },
+    {
       "command": "component.create",
       "params": {
         "name": "ShaftSupport"
@@ -222,6 +254,36 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "clearance_d",
+        "height": "stem_width/2+1",
+        "base": [
+          "depth/2",
+          0,
+          "shaft_height+clamp_offset"
+        ],
+        "axis": "Y",
+        "operation": "cut",
+        "name": "ClampClearance"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth+1",
+        "base": [
+          "depth/2",
+          "stem_width/2-counterbore_depth",
+          "shaft_height+clamp_offset"
+        ],
+        "axis": "Y",
+        "operation": "cut",
+        "name": "ClampCounterbore"
+      }
+    },
+    {
       "command": "config.configure",
       "params": {
         "params": [
@@ -235,7 +297,11 @@
           "mount_d",
           "slit_width",
           "shaft_height",
-          "slit_extension"
+          "slit_extension",
+          "clamp_offset",
+          "clearance_d",
+          "counterbore_d",
+          "counterbore_depth"
         ],
         "features": []
       }
@@ -254,7 +320,11 @@
           "param:hole_pitch": "18",
           "param:mount_d": "3.5",
           "param:slit_width": "1.5",
-          "param:slit_extension": "4"
+          "param:slit_extension": "4",
+          "param:clamp_offset": "7",
+          "param:clearance_d": "3.5",
+          "param:counterbore_d": "6.5",
+          "param:counterbore_depth": "3.5"
         }
       }
     },
@@ -272,7 +342,11 @@
           "param:hole_pitch": "18",
           "param:mount_d": "3.5",
           "param:slit_width": "1.5",
-          "param:slit_extension": "4"
+          "param:slit_extension": "4",
+          "param:clamp_offset": "7",
+          "param:clearance_d": "3.5",
+          "param:counterbore_d": "6.5",
+          "param:counterbore_depth": "3.5"
         }
       }
     },
@@ -290,7 +364,11 @@
           "param:hole_pitch": "18",
           "param:mount_d": "3.5",
           "param:slit_width": "1.5",
-          "param:slit_extension": "0"
+          "param:slit_extension": "0",
+          "param:clamp_offset": "8",
+          "param:clearance_d": "3.5",
+          "param:counterbore_d": "6.5",
+          "param:counterbore_depth": "3.5"
         }
       }
     },
@@ -308,7 +386,11 @@
           "param:hole_pitch": "18",
           "param:mount_d": "3.5",
           "param:slit_width": "1.5",
-          "param:slit_extension": "0"
+          "param:slit_extension": "0",
+          "param:clamp_offset": "8",
+          "param:clearance_d": "3.5",
+          "param:counterbore_d": "6.5",
+          "param:counterbore_depth": "3.5"
         }
       }
     },
@@ -326,7 +408,11 @@
           "param:hole_pitch": "30",
           "param:mount_d": "4.5",
           "param:slit_width": "2",
-          "param:slit_extension": "0"
+          "param:slit_extension": "0",
+          "param:clamp_offset": "11",
+          "param:clearance_d": "4.5",
+          "param:counterbore_d": "8",
+          "param:counterbore_depth": "4.5"
         }
       }
     },
@@ -344,7 +430,11 @@
           "param:hole_pitch": "30",
           "param:mount_d": "4.5",
           "param:slit_width": "2",
-          "param:slit_extension": "0"
+          "param:slit_extension": "0",
+          "param:clamp_offset": "11",
+          "param:clearance_d": "4.5",
+          "param:counterbore_d": "8",
+          "param:counterbore_depth": "4.5"
         }
       }
     },
@@ -362,7 +452,11 @@
           "param:hole_pitch": "30",
           "param:mount_d": "4.5",
           "param:slit_width": "2",
-          "param:slit_extension": "0"
+          "param:slit_extension": "0",
+          "param:clamp_offset": "13",
+          "param:clearance_d": "4.5",
+          "param:counterbore_d": "8",
+          "param:counterbore_depth": "4.5"
         }
       }
     },
@@ -380,7 +474,11 @@
           "param:hole_pitch": "30",
           "param:mount_d": "4.5",
           "param:slit_width": "2",
-          "param:slit_extension": "0"
+          "param:slit_extension": "0",
+          "param:clamp_offset": "13",
+          "param:clearance_d": "4.5",
+          "param:counterbore_d": "8",
+          "param:counterbore_depth": "4.5"
         }
       }
     },
@@ -398,7 +496,11 @@
           "param:hole_pitch": "42",
           "param:mount_d": "4.5",
           "param:slit_width": "2",
-          "param:slit_extension": "0"
+          "param:slit_extension": "0",
+          "param:clamp_offset": "15",
+          "param:clearance_d": "4.5",
+          "param:counterbore_d": "8",
+          "param:counterbore_depth": "4.5"
         }
       }
     },
@@ -416,7 +518,11 @@
           "param:hole_pitch": "42",
           "param:mount_d": "4.5",
           "param:slit_width": "2",
-          "param:slit_extension": "0"
+          "param:slit_extension": "0",
+          "param:clamp_offset": "15",
+          "param:clearance_d": "4.5",
+          "param:counterbore_d": "8",
+          "param:counterbore_depth": "4.5"
         }
       }
     },
@@ -434,7 +540,11 @@
           "param:hole_pitch": "50",
           "param:mount_d": "6.6",
           "param:slit_width": "2",
-          "param:slit_extension": "0"
+          "param:slit_extension": "0",
+          "param:clamp_offset": "18",
+          "param:clearance_d": "6.6",
+          "param:counterbore_d": "11",
+          "param:counterbore_depth": "6.5"
         }
       }
     },
@@ -452,7 +562,11 @@
           "param:hole_pitch": "50",
           "param:mount_d": "6.6",
           "param:slit_width": "2",
-          "param:slit_extension": "0"
+          "param:slit_extension": "0",
+          "param:clamp_offset": "18",
+          "param:clearance_d": "6.6",
+          "param:counterbore_d": "11",
+          "param:counterbore_depth": "6.5"
         }
       }
     },
@@ -470,7 +584,11 @@
           "param:hole_pitch": "50",
           "param:mount_d": "6.6",
           "param:slit_width": "2",
-          "param:slit_extension": "0"
+          "param:slit_extension": "0",
+          "param:clamp_offset": "21",
+          "param:clearance_d": "6.6",
+          "param:counterbore_d": "11",
+          "param:counterbore_depth": "6.5"
         }
       }
     },
@@ -488,7 +606,11 @@
           "param:hole_pitch": "65",
           "param:mount_d": "9",
           "param:slit_width": "3",
-          "param:slit_extension": "0"
+          "param:slit_extension": "0",
+          "param:clamp_offset": "24",
+          "param:clearance_d": "9",
+          "param:counterbore_d": "14",
+          "param:counterbore_depth": "9"
         }
       }
     },
@@ -506,7 +628,11 @@
           "param:hole_pitch": "65",
           "param:mount_d": "9",
           "param:slit_width": "3",
-          "param:slit_extension": "0"
+          "param:slit_extension": "0",
+          "param:clamp_offset": "27",
+          "param:clearance_d": "9",
+          "param:counterbore_d": "14",
+          "param:counterbore_depth": "9"
         }
       }
     },
@@ -524,7 +650,11 @@
           "param:hole_pitch": "80",
           "param:mount_d": "9",
           "param:slit_width": "3",
-          "param:slit_extension": "0"
+          "param:slit_extension": "0",
+          "param:clamp_offset": "29",
+          "param:clearance_d": "9",
+          "param:counterbore_d": "14",
+          "param:counterbore_depth": "9"
         }
       }
     },
@@ -542,7 +672,11 @@
           "param:hole_pitch": "100",
           "param:mount_d": "14",
           "param:slit_width": "3",
-          "param:slit_extension": "0"
+          "param:slit_extension": "0",
+          "param:clamp_offset": "38",
+          "param:clearance_d": "14",
+          "param:counterbore_d": "20",
+          "param:counterbore_depth": "13"
         }
       }
     }

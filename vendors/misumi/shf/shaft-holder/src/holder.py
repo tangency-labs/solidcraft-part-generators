@@ -1,4 +1,4 @@
-"""Independent US catalogue reader; no geometry construction."""
+"""Independent US catalog reader; no geometry construction."""
 import csv
 import re
 from pathlib import Path
@@ -26,7 +26,7 @@ def parse(code, **opts):
     m = re.fullmatch(r'(SHST[BMSAD]H?)([0-9]+)-([0-9]+(?:\.[0-9])?)', code)
     if not m:
         if re.match(r'(SHWT|SHA|SHF|SHT|SHPT|SHST[BMS]K|SHST[BMSA]N)',code):
-            raise ValueError('valid type, not modelled')
+            raise ValueError('valid type, not modeled')
         raise ValueError('Use SHST type, D and H; alterations are not supported')
     typ, size, h = m.groups()
     if size not in SIZES: raise ValueError('D must be a size in the 2019 US p.307 table')

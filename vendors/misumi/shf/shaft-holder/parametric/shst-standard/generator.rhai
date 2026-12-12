@@ -13,7 +13,7 @@ fn resolve(fields) {
         refuse("invalid", why);
     }
     for other in ["SHWT", "SHA", "SHF", "SHT", "SHPT", "SHSTBN", "SHSTMN", "SHSTSN", "SHSTAN", "SHSTBK", "SHSTMK", "SHSTSK"] {
-        if code.starts_with(other) { refuse("unsupported", "valid type, not modelled"); }
+        if code.starts_with(other) { refuse("unsupported", "valid type, not modeled"); }
     }
     let chunks = code.split("-");
     if chunks.len() != 2 { refuse("invalid", "Use type+D-H; no alterations supported"); }
@@ -21,7 +21,7 @@ fn resolve(fields) {
     for candidate in ["SHSTBH","SHSTMH","SHSTSH","SHSTAH","SHSTDH","SHSTB","SHSTM","SHSTS","SHSTA","SHSTD"] {
         if chunks[0].starts_with(candidate) { typ = candidate; break; }
     }
-    if typ == "" { refuse("unsupported", "valid type, not modelled"); }
+    if typ == "" { refuse("unsupported", "valid type, not modeled"); }
     let size = chunks[0].sub_string(typ.len());
     let values = table("sizes", size, "heights");
     if values == () { refuse("invalid", "D must be a size in the 2019 US p.307 table"); }
@@ -47,6 +47,10 @@ fn resolve(fields) {
     params.hole_pitch = num(table("sizes", size, "L1")).to_string();
     params.mount_d = num(table("sizes", size, "mount_d")).to_string();
     params.slit_width = num(table("sizes", size, "slit")).to_string();
+    params.clamp_offset = num(table("sizes", size, "E")).to_string();
+    params.clearance_d = num(table("sizes", size, "d2")).to_string();
+    params.counterbore_d = num(table("sizes", size, "d1")).to_string();
+    params.counterbore_depth = num(table("sizes", size, "counter_depth")).to_string();
     params.slit_extension = "0";
     if size == "3" || size == "4" { params.slit_extension = "4"; }
     let props = #{ part_number: code, material: table("types",typ,"material"), surface: table("types",typ,"finish"), description: "MISUMI 2019 US p.307. Clamp hardware omitted. https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf Not made, endorsed or checked by MISUMI." };
