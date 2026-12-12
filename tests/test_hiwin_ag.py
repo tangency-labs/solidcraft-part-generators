@@ -78,3 +78,65 @@ class AGCatalogueTests(unittest.TestCase):
                     self.assertEqual(float(value), citation['value'])
                     self.assertEqual(citation['source'], [row['source']])
                     self.assertTrue(citation['page'].startswith(row['page'] + ':'))
+
+
+    def test_shared_k1_cells(self):
+        # The K1 column, like L2, is merged vertically in the vector table.
+        for size, expected in (('25', '4.2'), ('30', '5.25')):
+            for load in ('C', 'H'):
+                self.assertEqual(ag.SIZES['AG' + size + load]['K1'], expected)
+        self.assertEqual(ag.SIZES['AG20H']['K1'], '5')
+
+    def test_mounting_types_and_matched_count_are_preserved(self):
+        for xm in ('R', 'T'):
+            for ym in ('R', 'T'):
+                p = ag.parse_catalogue(f'AG25C2{xm}1000/{ym}1000ZAPIX')
+                self.assertEqual((p.x_mounting, p.y_mounting, p.matched_rails),
+                                 (xm, ym, 9))
+                self.assertEqual((p.blocks, p.preload), (2, 'ZA'))
+        # p.203 supplies no ten-rail maximum; do not invent one.
+        p = ag.parse_catalogue('AG25H2R1000/R1000Z0PXI')
+        self.assertEqual(p.matched_rails, 11)
+
+    def test_roman_count_refusals(self):
+        for roman in ('IIII', 'IIV', 'VX', 'XXC', 'IXIX'):
+            with self.subTest(roman=roman):
+                with self.assertRaisesRegex(ValueError, 'canonical Roman numeral'):
+                    ag.parse_catalogue('AG25H2R1000/R1000Z0P' + roman)
+
+    def test_length_boundaries_by_size_and_axis(self):
+        for model in ag.SIZES:
+            size = model[2:4]
+            pitch = int(ag.LENGTHS[size]['pitch'])
+            shortest = next(n for n in range(100, 200) if (n - 40) % pitch == 0)
+            longest = int(ag.LENGTHS[size]['standard_lengths'].split('|')[-1])
+            for length in (shortest, longest):
+                for axis in (0, 1):
+                    lengths = [1000, 1000]
+                    lengths[axis] = length
+                    parsed = ag.parse_catalogue(f'{model}1R{lengths[0]}/R{lengths[1]}ZBPI')
+                    self.assertEqual((parsed.x_length, parsed.y_length)[axis], length)
+            for length in (0, shortest - pitch, longest + pitch):
+                with self.assertRaises(ValueError):
+                    ag.parse_catalogue(f'{model}1R{length}/R1000Z0PI')
+
+
+    def test_specification_gaps_are_not_failures_or_passes(self):
+        package_spec = importlib.util.spec_from_file_location(
+            'ag_spec_tests', SRC / '__init__.py',
+            submodule_search_locations=[str(SRC)])
+        package = importlib.util.module_from_spec(package_spec)
+        with patch.dict(sys.modules, {'ag_spec_tests': package}):
+            package_spec.loader.exec_module(package)
+            check = __import__('ag_spec_tests.check', fromlist=['evaluate'])
+            for model in ag.SIZES:
+                expected = check.specifications(model)
+                rows = check.evaluate(model, {}).rows
+                self.assertEqual(len(rows), len(expected) + 2)
+                self.assertTrue(all(row[0] == 'GAP' for row in rows))
+                self.assertTrue(all(row[3] == '-' for row in rows))
+                self.assertEqual([row[2] for row in rows[-2:]], ['-', '-'])
+                # A supplied wrong measurement must still fail its spec row.
+                key, value, _ = expected[0]
+                bad = check.evaluate(model, {key: value + 1}).rows
+                self.assertIs(bad[0][0], False)

@@ -526,7 +526,7 @@ note = "Printed nominal dimension; built-model measurement pending."
 [[dimension]]
 id = 55
 item = "AG25H K1"
-value = 7.3
+value = 4.2
 status = "labelled"
 source = ["S210"]
 page = "210: section 2-12-12 dimension table"
@@ -958,7 +958,7 @@ note = "Printed nominal dimension; built-model measurement pending."
 [[dimension]]
 id = 103
 item = "AG30H K1"
-value = 8.5
+value = 5.25
 status = "labelled"
 source = ["S210"]
 page = "210: section 2-12-12 dimension table"

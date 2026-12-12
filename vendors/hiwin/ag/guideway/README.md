@@ -23,3 +23,13 @@ and 58 mm for AG30. Their H-load hole patterns differ from C-load:
 AG25H B/B1 = 64/7.3 mm; AG30H B/B1 = 76/8.5 mm. Reading the flattened
 PDF text as independent rows loses those cell boundaries. Regression checks
 cover all five patterns and the printed relation B + 2 B1 = L1.
+
+K1 is also merged across each AG25 and AG30 C/H pair: 4.2 mm and
+5.25 mm respectively. It is independent of the adjacent B1 column.
+The catalogue reader retains X/Y mounting types and the Roman matched-rail
+count; p.203 does not state a ten-rail limit. These metadata do not imply
+that either mounting type has an implemented insertion model.
+
+Missing model measurements and unpublished masses are explicitly GAP rows,
+excluded from passes. An available measurement outside its band remains a
+FAIL. No zero mass or assumed material density is used as a reference value.

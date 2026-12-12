@@ -1,6 +1,17 @@
 """Independent specification ledger: absent measurements are GAPs, never passes."""
 from .catalogue import SIZES
 
+
+def declared_gap(rows, name, expected, source, reason):
+    """An unmeasured foundation requirement is a declaration, never a result.
+
+    Rows.gap treats absent model measurements as FAIL, so record the explicit
+    GAP status here. Do not invent a zero mass or a measured value.
+    """
+    from runtime.check import GAP
+    spec = "-" if expected is None else f"{expected:.4g}"
+    rows.rows.append((GAP, name, spec, "-", "", source, "DECLARED GAP: " + reason))
+
 def specifications(model):
     row = SIZES[model]
     return [(key, float(value), 'S210 p.210') for key, value in row.items()
@@ -12,11 +23,11 @@ def evaluate(model, measured):
     for key, expected, source in specifications(model):
         actual = measured.get(key)
         if actual is None:
-            rows.gap(key, expected, None, source, 'Built-model probe unavailable')
+            declared_gap(rows, key, expected, source, 'Built-model probe unavailable')
         else:
             rows.num(key, expected, actual, .005, source)
-    rows.gap('block mass', 0, None, 'S210 p.210', 'No mass or material density published in supplied chapter')
-    rows.gap('rail mass per metre', 0, None, 'S210 p.210', 'No mass or material density published in supplied chapter')
+    declared_gap(rows, 'block mass', None, 'S210 p.210', 'No mass or material density published in supplied chapter')
+    declared_gap(rows, 'rail mass per metre', None, 'S210 p.210', 'No mass or material density published in supplied chapter')
     return rows
 
 def check(part, design, out):
