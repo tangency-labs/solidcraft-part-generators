@@ -61,7 +61,9 @@ geometry fail. When model.edges are supplied, circular rim elevations measure
 counterbore depth for each hole, check that the counterbore opens at the rail
 top, and check that the through bore reaches the bottom and meets its
 counterbore. Reconstructed circular arcs must agree with reported edge lengths;
-split and reversed arcs are supported. Missing or incorrect required rims fail.
+split and reversed arcs are supported. Each rim must cover the full circle.
+Angular interval unions prevent repeated or overlapping partial arcs from
+hiding a missing segment. Missing or incorrect required rims fail.
 When edges are not supplied, depth stays a declared GAP: infinite cylinder axes
 do not measure trimmed wall extent. This adapter has only fixture validation
 and is not connected to an insertion model.

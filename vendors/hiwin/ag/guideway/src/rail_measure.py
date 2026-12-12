@@ -18,9 +18,11 @@ def rim_levels(cylinder, edges):
 
     Reconstruct each arc and verify its reported length before using it. Seam
     lines, unrelated concentric features and nonhorizontal edges do not define
-    a rim. Split arcs and reversed edges give the same unique elevations.
+    a rim. Only a complete circular union establishes a rim. Split arcs and reversed
+    edges give the same unique elevations; duplicates cannot close a gap.
     """
-    levels = []
+    rims = []
+    tau = 2 * math.pi
     for edge in edges:
         points = [edge[key] for key in ('start', 'end', 'mid')]
         if max(p[2] for p in points) - min(p[2] for p in points) > 1e-6:
@@ -33,7 +35,31 @@ def rim_levels(cylinder, edges):
             continue
         if (abs(arc.r - cylinder['radius']) <= .005 and
                 math.dist(arc.c, cylinder['origin'][:2]) <= .005):
-            levels.append(points[0][2])
+            z = points[0][2]
+            for level, intervals in rims:
+                if abs(level-z) <= 1e-6:
+                    break
+            else:
+                intervals = []
+                rims.append((z, intervals))
+            # Union angular intervals, rather than summing lengths: duplicate
+            # or overlapping arcs cannot fill a missing part of a rim.
+            start = (arc.t0 + min(0., arc.sw)) % tau
+            end = start + abs(arc.sw)
+            intervals.append((start, min(end, tau)))
+            if end > tau:
+                intervals.append((0., end-tau))
+    levels = []
+    for z, intervals in rims:
+        covered = 0.
+        complete = True
+        for start, end in sorted(intervals):
+            if start > covered + 1e-7:
+                complete = False
+                break
+            covered = max(covered, end)
+        if complete and covered >= tau-1e-7:
+            levels.append(z)
     return uniq(levels, tol=1e-6)
 
 

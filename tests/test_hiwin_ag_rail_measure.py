@@ -131,3 +131,27 @@ class TrimmedRailMeasurementTests(RailMeasurementTests):
             extra[key][2] -= 1
         rows = evaluate(part, 'x', body, faces, edges+[extra]).rows
         self.assertTrue(any(row[0] is False for row in rows), rows)
+
+
+    def test_partial_rims_and_duplicate_arcs_cannot_establish_depth(self):
+        for model in SIZES:
+            for axis in ('x', 'y'):
+                part, body, faces = self.fixture(model, axis)
+                edges = self.edges(model, body, faces, split=True)
+                # Remove one quarter from just the first bore's bottom rim.
+                missing = edges[1:]
+                # Repeated surviving quarters exceed a circumference in total
+                # length, but still leave the same angular gap.
+                duplicate = missing + copy.deepcopy(edges[1:4])*8
+                for broken in (missing, duplicate):
+                    with self.subTest(model=model, axis=axis):
+                        rows = evaluate(part, axis, body, faces, broken).rows
+                        self.assertTrue(any(row[0] is False for row in rows))
+                        self.assertFalse(any(row[0] == 'GAP' for row in rows))
+
+    def test_overlapping_arcs_with_complete_union_are_valid(self):
+        part, body, faces = self.fixture('AG25H', 'x')
+        quarters = self.edges('AG25H', body, faces, split=True)
+        whole = self.edges('AG25H', body, faces)
+        rows = evaluate(part, 'x', body, faces, quarters+whole).rows
+        self.assertTrue(all(row[0] is True for row in rows), rows)
