@@ -88,3 +88,62 @@ class QE(unittest.TestCase):
         rail = qe.parse('EGR15R1000C')
         self.assertIsNone(rail.protection_spec)
         self.assertNotIn('L_max', {r['dimension'] for r in check.spec_rows(rail)})
+
+
+class GrammarCoverage(unittest.TestCase):
+    def test_interchangeable_choices(self):
+        for key in qe.BLOCKS:
+            for preload in ('Z0', 'ZA'):
+                for accuracy in ('C', 'H', 'P'):
+                    for option in ('', '+ZZ', '+DD', '+KK'):
+                        with self.subTest(key=key, preload=preload, accuracy=accuracy, option=option):
+                            part = qe.parse(key + preload + accuracy + option)
+                            self.assertEqual(part.kind, 'block')
+                            self.assertEqual(part.preload, preload)
+                            self.assertEqual(part.accuracy, accuracy)
+
+    def test_assembly_only_choices(self):
+        for size in ('15', '20', '25', '30', '35'):
+            for preload in ('Z0', 'ZA', 'ZB'):
+                for accuracy in ('C', 'H', 'P', 'SP', 'UP'):
+                    for axes, expected in (('', 1), ('II', 2), ('III', 3), ('IV', 4)):
+                        code = 'QEW' + size + 'CB2U1000' + preload + accuracy + axes + '+KK+RC'
+                        with self.subTest(code=code):
+                            part = qe.parse(code)
+                            self.assertEqual(part.kind, 'assembly')
+                            self.assertEqual(part.rails_per_axis, expected)
+                            self.assertEqual(part.rail_mounting, 'U')
+                            self.assertEqual(part.count, 2)
+
+    def test_length_boundaries_and_aliases(self):
+        for prefix in ('EGR', 'QER'):
+            for mount in ('R', 'U'):
+                for length in (100, 4000):
+                    code = prefix + '15' + mount + str(length) + 'PM+RC'
+                    self.assertEqual(qe.parse(code).length, length)
+                for length in (0, 99, 4001):
+                    with self.assertRaisesRegex(ValueError, 'p.109: rail length'):
+                        qe.parse(prefix + '15' + mount + str(length) + 'C')
+
+    def test_named_refusals(self):
+        cases = {
+            'QEH15CBZAC': 'square blocks',
+            'QEW15CAZAC+RC': 'RC requires a rail',
+            'EGR15R1000C+ZZ': 'dust protection applies to blocks',
+            'QEW15CAZAC+ZZ+ZZ': 'options must be distinct',
+            'QEW15CAZAC+DD+KK': 'choose one dust protection',
+            'QEW15CAZAC+UNKNOWN': 'options must be distinct',
+            'QEW15CAEZAC': 'special E geometry',
+            'EGR15R1000EC': 'special E geometry',
+            'EGR20R1000CM': 'stainless steel',
+            'EGR15T1000C': 'bottom mounting rail',
+            'EGR15R1000SP': 'interchangeable rail accuracy',
+            'QEW15CAZBC': 'block requires Z0/ZA',
+            'QEW15CAZASP': 'block requires Z0/ZA',
+            'QEW15CA0R1000ZAC': 'assembly requires count',
+            'QEW15CA2R1000ZACI': 'assembly requires count',
+            'QEW15CA2R1000ZACV': 'assembly requires count',
+        }
+        for code, reason in cases.items():
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, reason):
+                qe.parse(code)
