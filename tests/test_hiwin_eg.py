@@ -227,3 +227,43 @@ class EgIndependentPositions(unittest.TestCase):
             self.assertEqual(len(pitch), 2)
             self.assertTrue(all(r[0] is expected for r in pitch))
             self.assertTrue(all(r[0] is True for r in rows if 'Rail E end' in r[1]))
+
+    def test_every_blind_bore_depth_is_measured(self):
+        from unittest.mock import patch
+        for code in ('EGH20CA', 'EGW35SA', 'EGW25CA2R640ZAP'):
+            part = eg.parse(code)
+            count = part.n_blocks * part.block['n_holes']
+            face_count = part.n_blocks + (part.kind != 'block')
+            prefix = [{'bodies': []}] + [{'faces': []}] * face_count
+            if part.kind != 'block':
+                prefix += [{'distance_mm': part.rail['h']}] * part.holes
+            for bad in (None, count-1):
+                depths = [{'distance_mm': part.block['M_depth'] + (1 if j == bad else 0)}
+                          for j in range(count)]
+                with patch.object(self.checker, 'run_measure', return_value=prefix+depths) as measure:
+                    rows = self.checker.check(part, None, None).rows
+                measured = [r for r in rows if 'mounting depth' in r[1]]
+                self.assertEqual(len(measured), count)
+                self.assertEqual(sum(r[0] is False for r in measured), int(bad is not None))
+                commands = measure.call_args.args[1][-count:]
+                points = [tuple(c['params']['items'][1]['point']) for c in commands]
+                self.assertEqual(len(set(points)), count)
+            with patch.object(self.checker, 'run_measure', return_value=prefix):
+                rows = self.checker.check(part, None, None).rows
+            self.assertTrue(all(r[0] is False for r in rows if 'mounting depth' in r[1]))
+
+    def test_every_rail_counterbore_depth_is_measured(self):
+        from unittest.mock import patch
+        part = eg.parse('EGR15R160')
+        for bad in (None, 1, 2):
+            reply = [{'bodies': []}, {'faces': []}] + [
+                {'distance_mm': part.rail['h']+(1 if j == bad else 0)}
+                for j in range(part.holes)]
+            with patch.object(self.checker, 'run_measure', return_value=reply) as measure:
+                rows = self.checker.check(part, None, None).rows
+            depths = [r for r in rows if r[1].startswith('Rail h')]
+            self.assertEqual(len(depths), part.holes)
+            self.assertEqual(sum(r[0] is False for r in depths), int(bad is not None))
+            points = [c['params']['items'][1]['point'][0]
+                      for c in measure.call_args.args[1][-part.holes:]]
+            self.assertEqual(len(set(points)), part.holes)

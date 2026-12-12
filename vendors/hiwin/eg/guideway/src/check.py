@@ -25,24 +25,29 @@ def check(part, design, out):
     # The distance returned by the kernel is the measured value, not the probe.
     depth_index = len(commands)
     if part.kind != 'block':
-        x = part.end_distance
         r = part.rail
-        commands.append({'command': 'inspect.measure', 'params': {'items': [
-            {'type': 'face', 'body': 'Rail', 'point': [x+r['D']/2+1, 0, r['HR']]},
-            {'type': 'face', 'body': 'Rail', 'point': [x+(r['D']+r['d'])/4, 0, r['HR']-r['h']]}]}})
+        for j in range(part.holes):
+            x = part.end_distance+j*r['P']
+            commands.append({'command': 'inspect.measure', 'params': {'items': [
+                {'type': 'face', 'body': 'Rail', 'point': [x+r['D']/2+1, 0, r['HR']]},
+                {'type': 'face', 'body': 'Rail', 'point': [x+(r['D']+r['d'])/4, 0, r['HR']-r['h']]}]}})
     mounting_depth_indices = []
     if part.block and part.mount == 'A':
         for i in range(part.n_blocks):
             centre = 0 if part.kind == 'block' else (
                 part.rail_length/2 + (i-(part.n_blocks-1)/2)*(part.block['L']+10))
             x = centre if part.load == 'S' else centre-part.block['C']/2
-            y = part.block['B']/2
-            mounting_depth_indices.append(len(commands))
-            commands.append({'command': 'inspect.measure', 'params': {'items': [
-                {'type': 'face', 'body': f'Block {i+1}',
-                 'point': [x, y+float(part.block['M'][1:])/2+.25, part.block['H']]},
-                {'type': 'face', 'body': f'Block {i+1}',
-                 'point': [x, y, part.block['H']-part.block['M_depth']]}]}})
+            xs = [centre] if part.load == 'S' else [x, centre+part.block['C']/2]
+            indices = []
+            for bore_x in xs:
+                for y in (-part.block['B']/2, part.block['B']/2):
+                    indices.append(len(commands))
+                    commands.append({'command': 'inspect.measure', 'params': {'items': [
+                        {'type': 'face', 'body': f'Block {i+1}',
+                         'point': [bore_x, y+float(part.block['M'][1:])/2+.25, part.block['H']]},
+                        {'type': 'face', 'body': f'Block {i+1}',
+                         'point': [bore_x, y, part.block['H']-part.block['M_depth']]}]}})
+            mounting_depth_indices.append(indices)
     result = run_measure(design, commands, out, 'eg-envelope')
     bodies = {b['name']: b for b in result[0]['bodies']}
     rows = Rows()
@@ -97,9 +102,12 @@ def check(part, design, out):
                           else bounds['max'][0]-axes[-1])
             rows.num(f'Rail E end {side+1}', part.end_distance, actual,
                      .005, 'S15 p.56 Eq.2.2')
-        rows.num('Rail h', part.rail['h'],
-                 result[depth_index].get('distance_mm') if len(result) > depth_index else None,
-                 .005, 'S15 p.57-59')
+        for j in range(part.holes):
+            index = depth_index+j
+            suffix = '' if j == 0 else f' bore {j+1}'
+            rows.num('Rail h'+suffix, part.rail['h'],
+                     result[index].get('distance_mm') if len(result) > index else None,
+                     .005, 'S15 p.57-59')
         rows.gap('Rail mass kg/m (model volume mm3 shown)', RAIL_MASS[part.size],
                  bodies.get('Rail', {}).get('volume_mm3'), 'S15 p.57-59 Weight',
                  'Raceway material removal is not modelled; envelope volume cannot establish catalogue rail mass')
@@ -159,11 +167,15 @@ def check(part, design, out):
             rows.num('Block '+label, num(raw[key]), None, .005, 'S15 '+raw['page'],
                      'Independent feature measurement not implemented')
         if part.mount == 'A':
-            for i, index in enumerate(mounting_depth_indices):
+            for i, indices in enumerate(mounting_depth_indices):
                 depth_label = 'l' if part.series == 'EGH' else 'T'
-                rows.num(f'Block {i+1} mounting depth {depth_label}', part.block['M_depth'],
-                         result[index].get('distance_mm') if len(result) > index else None,
-                         .005, 'S15 '+raw['page'])
+                for j, index in enumerate(indices):
+                    # Retain the original first-bore label for existing reports.
+                    suffix = '' if j == 0 else f' bore {j+1}'
+                    rows.num(f'Block {i+1} mounting depth {depth_label}'+suffix,
+                             part.block['M_depth'],
+                             result[index].get('distance_mm') if len(result) > index else None,
+                             .005, 'S15 '+raw['page'])
         rows.gap('Block mass kg (model steel volume mm3 shown)', BLOCK_MASS[part.series][part.size][part.load == 'C'],
                  bodies.get('Block 1', {}).get('volume_mm3'), 'S15 '+raw['page']+' Weight',
                  'Plastic end caps and seals are excluded; raceway and recirculation voids are not modelled')
