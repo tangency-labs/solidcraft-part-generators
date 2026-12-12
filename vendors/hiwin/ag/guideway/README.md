@@ -15,8 +15,8 @@ refuses these against the explicit 1200 mm maximum. Standard end distances are
 Accessories, seals, grease nipples, end caps, internal circulation and raceways
 are not modeled. No guessed density or tuned drawing dimensions are used.
 
-The full recipe, SolidCraft reader, vector measurements and independent model
-probes remain required before registration. Preview and public proofs require CI.
+The full recipe, native reader validation, vector measurements and independent
+model probes remain required before registration. Preview and public proofs require CI.
 
 The p.210 merged L2 cells apply to both load types: 46.4 mm for AG25
 and 58 mm for AG30. Their H-load hole patterns differ from C-load:
@@ -67,3 +67,14 @@ hiding a missing segment. Missing or incorrect required rims fail.
 When edges are not supplied, depth stays a declared GAP: infinite cylinder axes
 do not measure trimmed wall extent. This adapter has only fixture validation
 and is not connected to an insertion model.
+
+The reader foundation now includes a native field-template descriptor and Rhai
+resolver, plus `codes.txt` grammar examples for every size and refusals. These
+are not insertion claims: the recipe is still missing and this folder remains
+unregistered. The resolver preserves both mounting directions, both lengths,
+preload and matched-set count; it refuses special E variants, accessory options,
+noncanonical Roman counts and unsupported standard lengths. The template uses
+numeric fields for lengths and block count so an E suffix reaches the explicit
+special-rail refusal. A required slash separates the two axes. Local tests cover
+field boundaries across all sizes, preloads and mounting combinations; native
+Rhai execution and parameter round trips still require CI after a recipe exists.
