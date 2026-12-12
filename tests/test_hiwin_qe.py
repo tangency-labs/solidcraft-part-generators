@@ -52,7 +52,7 @@ class QE(unittest.TestCase):
             selected = list(check.spec_rows(part))
             names = {r['dimension'] for r in selected}
             if part.kind == 'rail':
-                self.assertEqual(names, check.RAIL_DIMENSIONS)
+                self.assertEqual(names, check.RAIL_DIMENSIONS | {'rail_length'})
             elif part.kind == 'block':
                 self.assertFalse(names & check.RAIL_DIMENSIONS)
             else:
@@ -147,3 +147,22 @@ class GrammarCoverage(unittest.TestCase):
         for code, reason in cases.items():
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, reason):
                 qe.parse(code)
+
+    def test_ordered_rail_length_is_a_required_measurement(self):
+        import importlib
+        check = importlib.import_module('vendors.hiwin.qe.guideway.src.check')
+        for length in (100, 1000, 4000):
+            for code in (f'EGR15R{length}C', f'QEW35CB2U{length}ZAP'):
+                part = qe.parse(code)
+                spec = next(r for r in check.spec_rows(part)
+                            if r['dimension'] == 'rail_length')
+                self.assertEqual((float(spec['value']), spec['source'], spec['page']),
+                                 (length, 'S109', '109'))
+                for measured, expected in (({}, False),
+                                           ({'rail_length': length + 1}, False),
+                                           ({'rail_length': length}, True)):
+                    row = next(r for r in check.evaluate(part, measured).rows
+                               if r[1] == 'rail_length')
+                    self.assertIs(row[0], expected)
+        block = qe.parse('QEH15CAZAC')
+        self.assertNotIn('rail_length', {r['dimension'] for r in check.spec_rows(block)})

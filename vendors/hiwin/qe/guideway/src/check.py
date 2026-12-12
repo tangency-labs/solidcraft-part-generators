@@ -12,6 +12,11 @@ MASS_DIMENSIONS = frozenset(('block_kg', 'rail_kg_m'))
 
 def spec_rows(part):
     """Select catalogue rows for the requested component, without design tables."""
+    if part.kind != 'block':
+        # Ordered cut length is an independent envelope requirement. The
+        # catalogue range does not establish pitch-compatible end distances.
+        yield dict(model='rail', dimension='rail_length', value=str(part.length),
+                   source='S109', page='109')
     model = part.block or 'QEH'+part.size+'CA'
     for row in SPEC:
         if row['model'] != model:
