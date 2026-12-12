@@ -331,3 +331,51 @@ class BottomRailRecipe(unittest.TestCase):
                 if fault == 'depth': bad_depths[0] += 1
                 self.assertTrue(any(r[0] is False for r in
                                     evaluate_bottom_rail(part, body, bad_faces, bad_depths).rows), fault)
+
+
+class BottomRailProof(unittest.TestCase):
+    def test_all_sizes_use_end_faces_before_holes(self):
+        from hiwin_we_test import proof
+        self.assertEqual(set(proof.DRAWINGS), set(BOTTOM))
+        for size, spec in BOTTOM.items():
+            part = parse(f'WER{size}T1000P')
+            view = proof.drawing(part.code)
+            self.assertEqual((view['page'], view['plane'], view['stroke_pt']), (77, 'y', .5))
+            self.assertEqual(view['at'], 0)
+            self.assertLess(view['at'], part.end)
+            w, h = float(spec['WR']), float(spec['HR'])
+            props = {'bbox': [0, h, -w / 2, w / 2]}
+            rows = proof.dimensions(part.code, props, {})
+            self.assertEqual([r['item'] for r in rows], ['WR', 'HR'])
+            self.assertTrue(all(r['ours'] == r['printed'] for r in rows))
+            self.assertEqual(proof.independent(part.code, props, {}), [])
+            notes = ' '.join(proof.notes(part.code, props, {}))
+            for text in ('X/Y ratio', 'Half-stroke uncertainty', 'DECLARED GAP', 'no mass calculation'):
+                self.assertIn(text, notes)
+
+    def test_other_views_are_explicitly_refused(self):
+        from hiwin_we_test import proof
+        for code in ('WER17R110C', 'WEH17CAZAP', 'WEW17CC2R1000ZBUPII'):
+            with self.assertRaisesRegex(ValueError, 'p.75 bottom-mounted'):
+                proof.drawing(code)
+
+    def test_outline_swaps_both_vectors_and_raster_axes(self):
+        from unittest.mock import patch
+        from types import ModuleType
+        from hiwin_we_test import proof
+        stub = ModuleType('runtime.proof.drawing')
+        stub.outline = lambda *args: {
+            'segments': [['l', [(1, 2), (3, 4)]]],
+            'all_paths_mm': [['stroke', .5, [['l', [(1, 2), (3, 4)]]]]],
+            'clip_mm': [(0, 0), (5, 6)],
+        }
+        # Keep the PDF module stub active throughout the call: importing this
+        # test or running the hook never requires pypdf.
+        with patch.dict(sys.modules, {'runtime.proof.drawing': stub}), \
+                patch('runtime.proof.drawing', stub, create=True):
+            result = proof.outline('WER17T110P', None, proof.DRAWINGS[17])
+        self.assertEqual(result['segments'], [['l', [(2, 1), (4, 3)]]])
+        self.assertEqual(result['all_paths_mm'][0][2], result['segments'])
+        self.assertEqual(result['raster_clip_mm'], [(0, 0), (5, 6)])
+        self.assertEqual(result['clip_mm'], [(0, 0), (6, 5)])
+        self.assertEqual(result['raster_transform'], [0, -1, -1, 0, 0, 0])

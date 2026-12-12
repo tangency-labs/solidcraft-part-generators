@@ -35,3 +35,10 @@ measures the rail envelope, cylindrical hole walls, pattern and blind floor
 depths; mass, thread helices and raceway profiles remain explicit GAPs.
 Offline tests cover every configuration and synthetic hole/depth faults.
 Neither development design has been built or validated against SolidCraft.
+
+Bottom-mounted rail proof hooks now locate the p.75 schematic end view for all
+five sizes. The 0.5 pt outer paths exclude 0.3 pt hidden thread lines. A section
+at the end before the first mounting station compares like with like. Notes report separate WR/HR
+scales, their ratio and half-stroke uncertainty; the overlay preserves an
+isotropic scale. Raceways remain an explicit gap and this is no drawing-match
+claim. Top-mounted rail, block and assembly proof views remain unfinished.
