@@ -1,0 +1,2065 @@
+[meta]
+clean_room = "US catalogue only for dimensions. Workbench consulted for variant structure only; no CAD, images or vendor text copied."
+edition_note = "2019 US replaces ASEAN Economy tables. Incomplete port; see LANE-NOTES.md."
+[[source]]
+id = "S294"
+catalogue = "MISUMI FA 2019 US: round flanged supports, dimensions and availability tables"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf"
+pages = "294; PDF page index 0"
+[[source]]
+id = "S900"
+catalogue = "MISUMI US ordering-code resolution, supplied check dated 2026-12-11"
+url = "https://us.misumi-ec.com/"
+pages = "Ordering code resolution; no dimensions"
+
+[[dimension]]
+id = 1
+item = "Round flange 3 wall"
+value = 2.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 2
+item = "Round flange 3 length"
+value = 10
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 3
+item = "Round flange 3 long_length"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 4
+item = "Round flange 3 sleeve_d"
+value = 8
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 5
+item = "Round flange 3 flange_d"
+value = 22
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 6
+item = "Round flange 3 flange_t"
+value = 3
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 7
+item = "Round flange 3 screw_at"
+value = 7
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 8
+item = "Round flange 3 long_screw_at"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 9
+item = "Round flange 3 thread_d"
+value = 3
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 10
+item = "Round flange 3 pitch"
+value = 15
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 11
+item = "Round flange 3 hole_d"
+value = 3.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 12
+item = "Round flange 3 bore_tol"
+value = 0.010
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 13
+item = "Round flange 4 wall"
+value = 2.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 14
+item = "Round flange 4 length"
+value = 10
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 15
+item = "Round flange 4 long_length"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 16
+item = "Round flange 4 sleeve_d"
+value = 9
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 17
+item = "Round flange 4 flange_d"
+value = 24
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 18
+item = "Round flange 4 flange_t"
+value = 3
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 19
+item = "Round flange 4 screw_at"
+value = 7
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 20
+item = "Round flange 4 long_screw_at"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 21
+item = "Round flange 4 thread_d"
+value = 3
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 22
+item = "Round flange 4 pitch"
+value = 17
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 23
+item = "Round flange 4 hole_d"
+value = 3.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 24
+item = "Round flange 4 bore_tol"
+value = 0.012
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 25
+item = "Round flange 5 wall"
+value = 2.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 26
+item = "Round flange 5 length"
+value = 12
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 27
+item = "Round flange 5 long_length"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 28
+item = "Round flange 5 sleeve_d"
+value = 10
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 29
+item = "Round flange 5 flange_d"
+value = 25
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 30
+item = "Round flange 5 flange_t"
+value = 3.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 31
+item = "Round flange 5 screw_at"
+value = 7
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 32
+item = "Round flange 5 long_screw_at"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 33
+item = "Round flange 5 thread_d"
+value = 3
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 34
+item = "Round flange 5 pitch"
+value = 18
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 35
+item = "Round flange 5 hole_d"
+value = 3.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 36
+item = "Round flange 5 bore_tol"
+value = 0.012
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 37
+item = "Round flange 6 wall"
+value = 3
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 38
+item = "Round flange 6 length"
+value = 15
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 39
+item = "Round flange 6 long_length"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 40
+item = "Round flange 6 sleeve_d"
+value = 12
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 41
+item = "Round flange 6 flange_d"
+value = 28
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 42
+item = "Round flange 6 flange_t"
+value = 3.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 43
+item = "Round flange 6 screw_at"
+value = 7
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 44
+item = "Round flange 6 long_screw_at"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 45
+item = "Round flange 6 thread_d"
+value = 3
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 46
+item = "Round flange 6 pitch"
+value = 20
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 47
+item = "Round flange 6 hole_d"
+value = 3.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 48
+item = "Round flange 6 bore_tol"
+value = 0.012
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 49
+item = "Round flange 8 wall"
+value = 2
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 50
+item = "Round flange 8 length"
+value = 16
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 51
+item = "Round flange 8 long_length"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 52
+item = "Round flange 8 sleeve_d"
+value = 12
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 53
+item = "Round flange 8 flange_d"
+value = 28
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 54
+item = "Round flange 8 flange_t"
+value = 5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 55
+item = "Round flange 8 screw_at"
+value = 10
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 56
+item = "Round flange 8 long_screw_at"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 57
+item = "Round flange 8 thread_d"
+value = 3
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 58
+item = "Round flange 8 pitch"
+value = 20
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 59
+item = "Round flange 8 hole_d"
+value = 3.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 60
+item = "Round flange 8 bore_tol"
+value = 0.015
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 61
+item = "Round flange 8M wall"
+value = 2
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 62
+item = "Round flange 8M length"
+value = 16
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 63
+item = "Round flange 8M long_length"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 64
+item = "Round flange 8M sleeve_d"
+value = 12
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 65
+item = "Round flange 8M flange_d"
+value = 28
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 66
+item = "Round flange 8M flange_t"
+value = 5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 67
+item = "Round flange 8M screw_at"
+value = 10
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 68
+item = "Round flange 8M long_screw_at"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 69
+item = "Round flange 8M thread_d"
+value = 4
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 70
+item = "Round flange 8M pitch"
+value = 20
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 71
+item = "Round flange 8M hole_d"
+value = 4.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 72
+item = "Round flange 8M bore_tol"
+value = 0.015
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 73
+item = "Round flange 10 wall"
+value = 2
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 74
+item = "Round flange 10 length"
+value = 20
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 75
+item = "Round flange 10 long_length"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 76
+item = "Round flange 10 sleeve_d"
+value = 14
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 77
+item = "Round flange 10 flange_d"
+value = 30
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 78
+item = "Round flange 10 flange_t"
+value = 5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 79
+item = "Round flange 10 screw_at"
+value = 12
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 80
+item = "Round flange 10 long_screw_at"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 81
+item = "Round flange 10 thread_d"
+value = 3
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 82
+item = "Round flange 10 pitch"
+value = 22
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 83
+item = "Round flange 10 hole_d"
+value = 3.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 84
+item = "Round flange 10 bore_tol"
+value = 0.015
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 85
+item = "Round flange 10M wall"
+value = 2
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 86
+item = "Round flange 10M length"
+value = 20
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 87
+item = "Round flange 10M long_length"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 88
+item = "Round flange 10M sleeve_d"
+value = 14
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 89
+item = "Round flange 10M flange_d"
+value = 30
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 90
+item = "Round flange 10M flange_t"
+value = 5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 91
+item = "Round flange 10M screw_at"
+value = 12
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 92
+item = "Round flange 10M long_screw_at"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 93
+item = "Round flange 10M thread_d"
+value = 4
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 94
+item = "Round flange 10M pitch"
+value = 22
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 95
+item = "Round flange 10M hole_d"
+value = 4.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 96
+item = "Round flange 10M bore_tol"
+value = 0.015
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 97
+item = "Round flange 12 wall"
+value = 2
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 98
+item = "Round flange 12 length"
+value = 24
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 99
+item = "Round flange 12 long_length"
+value = 30
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 100
+item = "Round flange 12 sleeve_d"
+value = 16
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 101
+item = "Round flange 12 flange_d"
+value = 36
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 102
+item = "Round flange 12 flange_t"
+value = 6
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 103
+item = "Round flange 12 screw_at"
+value = 15
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 104
+item = "Round flange 12 long_screw_at"
+value = 15
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 105
+item = "Round flange 12 thread_d"
+value = 4
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 106
+item = "Round flange 12 pitch"
+value = 26
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 107
+item = "Round flange 12 hole_d"
+value = 4.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 108
+item = "Round flange 12 bore_tol"
+value = 0.018
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 109
+item = "Round flange 13 wall"
+value = 2.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 110
+item = "Round flange 13 length"
+value = 24
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 111
+item = "Round flange 13 long_length"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 112
+item = "Round flange 13 sleeve_d"
+value = 18
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 113
+item = "Round flange 13 flange_d"
+value = 38
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 114
+item = "Round flange 13 flange_t"
+value = 6
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 115
+item = "Round flange 13 screw_at"
+value = 15
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 116
+item = "Round flange 13 long_screw_at"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 117
+item = "Round flange 13 thread_d"
+value = 4
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 118
+item = "Round flange 13 pitch"
+value = 28
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 119
+item = "Round flange 13 hole_d"
+value = 4.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 120
+item = "Round flange 13 bore_tol"
+value = 0.018
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 121
+item = "Round flange 15 wall"
+value = 2.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 122
+item = "Round flange 15 length"
+value = 30
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 123
+item = "Round flange 15 long_length"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 124
+item = "Round flange 15 sleeve_d"
+value = 20
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 125
+item = "Round flange 15 flange_d"
+value = 40
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 126
+item = "Round flange 15 flange_t"
+value = 6
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 127
+item = "Round flange 15 screw_at"
+value = 18
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 128
+item = "Round flange 15 long_screw_at"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 129
+item = "Round flange 15 thread_d"
+value = 4
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 130
+item = "Round flange 15 pitch"
+value = 30
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 131
+item = "Round flange 15 hole_d"
+value = 4.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 132
+item = "Round flange 15 bore_tol"
+value = 0.018
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 133
+item = "Round flange 16 wall"
+value = 3
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 134
+item = "Round flange 16 length"
+value = 32
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 135
+item = "Round flange 16 long_length"
+value = 48
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 136
+item = "Round flange 16 sleeve_d"
+value = 22
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 137
+item = "Round flange 16 flange_d"
+value = 42
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 138
+item = "Round flange 16 flange_t"
+value = 6
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 139
+item = "Round flange 16 screw_at"
+value = 19
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 140
+item = "Round flange 16 long_screw_at"
+value = 16
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 141
+item = "Round flange 16 thread_d"
+value = 4
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 142
+item = "Round flange 16 pitch"
+value = 32
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 143
+item = "Round flange 16 hole_d"
+value = 4.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 144
+item = "Round flange 16 bore_tol"
+value = 0.018
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 145
+item = "Round flange 18 wall"
+value = 5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 146
+item = "Round flange 18 length"
+value = 32
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 147
+item = "Round flange 18 long_length"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 148
+item = "Round flange 18 sleeve_d"
+value = 28
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 149
+item = "Round flange 18 flange_d"
+value = 50
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 150
+item = "Round flange 18 flange_t"
+value = 8
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 151
+item = "Round flange 18 screw_at"
+value = 20
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 152
+item = "Round flange 18 long_screw_at"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 153
+item = "Round flange 18 thread_d"
+value = 5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 154
+item = "Round flange 18 pitch"
+value = 39
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 155
+item = "Round flange 18 hole_d"
+value = 5.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 156
+item = "Round flange 18 bore_tol"
+value = 0.018
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 157
+item = "Round flange 20 wall"
+value = 4
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 158
+item = "Round flange 20 length"
+value = 32
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 159
+item = "Round flange 20 long_length"
+value = 48
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 160
+item = "Round flange 20 sleeve_d"
+value = 28
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 161
+item = "Round flange 20 flange_d"
+value = 50
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 162
+item = "Round flange 20 flange_t"
+value = 8
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 163
+item = "Round flange 20 screw_at"
+value = 20
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 164
+item = "Round flange 20 long_screw_at"
+value = 16
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 165
+item = "Round flange 20 thread_d"
+value = 5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 166
+item = "Round flange 20 pitch"
+value = 39
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 167
+item = "Round flange 20 hole_d"
+value = 5.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 168
+item = "Round flange 20 bore_tol"
+value = 0.021
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 169
+item = "Round flange 25 wall"
+value = 4
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 170
+item = "Round flange 25 length"
+value = 38
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 171
+item = "Round flange 25 long_length"
+value = 57
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 172
+item = "Round flange 25 sleeve_d"
+value = 33
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 173
+item = "Round flange 25 flange_d"
+value = 55
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 174
+item = "Round flange 25 flange_t"
+value = 8
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 175
+item = "Round flange 25 screw_at"
+value = 23
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 176
+item = "Round flange 25 long_screw_at"
+value = 19
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 177
+item = "Round flange 25 thread_d"
+value = 5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 178
+item = "Round flange 25 pitch"
+value = 44
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 179
+item = "Round flange 25 hole_d"
+value = 5.5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 180
+item = "Round flange 25 bore_tol"
+value = 0.021
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 181
+item = "Round flange 30 wall"
+value = 4
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 182
+item = "Round flange 30 length"
+value = 38
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 183
+item = "Round flange 30 long_length"
+value = 66
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 184
+item = "Round flange 30 sleeve_d"
+value = 38
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 185
+item = "Round flange 30 flange_d"
+value = 66
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 186
+item = "Round flange 30 flange_t"
+value = 10
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 187
+item = "Round flange 30 screw_at"
+value = 24
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 188
+item = "Round flange 30 long_screw_at"
+value = 19
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 189
+item = "Round flange 30 thread_d"
+value = 6
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 190
+item = "Round flange 30 pitch"
+value = 52
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 191
+item = "Round flange 30 hole_d"
+value = 6.6
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 192
+item = "Round flange 30 bore_tol"
+value = 0.021
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 193
+item = "Round flange 35 wall"
+value = 5
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 194
+item = "Round flange 35 length"
+value = 50
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 195
+item = "Round flange 35 long_length"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 196
+item = "Round flange 35 sleeve_d"
+value = 45
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 197
+item = "Round flange 35 flange_d"
+value = 80
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 198
+item = "Round flange 35 flange_t"
+value = 10
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 199
+item = "Round flange 35 screw_at"
+value = 30
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 200
+item = "Round flange 35 long_screw_at"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 201
+item = "Round flange 35 thread_d"
+value = 6
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 202
+item = "Round flange 35 pitch"
+value = 65
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 203
+item = "Round flange 35 hole_d"
+value = 9
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 204
+item = "Round flange 35 bore_tol"
+value = 0.025
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 205
+item = "Round flange 40 wall"
+value = 10
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 206
+item = "Round flange 40 length"
+value = 50
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 207
+item = "Round flange 40 long_length"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 208
+item = "Round flange 40 sleeve_d"
+value = 60
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 209
+item = "Round flange 40 flange_d"
+value = 90
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 210
+item = "Round flange 40 flange_t"
+value = 10
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 211
+item = "Round flange 40 screw_at"
+value = 30
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 212
+item = "Round flange 40 long_screw_at"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 213
+item = "Round flange 40 thread_d"
+value = 6
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 214
+item = "Round flange 40 pitch"
+value = 75
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 215
+item = "Round flange 40 hole_d"
+value = 9
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 216
+item = "Round flange 40 bore_tol"
+value = 0.025
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 217
+item = "Round flange 50 wall"
+value = 10
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 218
+item = "Round flange 50 length"
+value = 50
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 219
+item = "Round flange 50 long_length"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 220
+item = "Round flange 50 sleeve_d"
+value = 70
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 221
+item = "Round flange 50 flange_d"
+value = 100
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 222
+item = "Round flange 50 flange_t"
+value = 10
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 223
+item = "Round flange 50 screw_at"
+value = 30
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 224
+item = "Round flange 50 long_screw_at"
+value = 0
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 225
+item = "Round flange 50 thread_d"
+value = 6
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 226
+item = "Round flange 50 pitch"
+value = 85
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 227
+item = "Round flange 50 hole_d"
+value = 9
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."
+
+[[dimension]]
+id = 228
+item = "Round flange 50 bore_tol"
+value = 0.025
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table"
+note = "Zero in long sleeve columns denotes unavailable, not a geometric dimension."

@@ -1,0 +1,34 @@
+"""Independent catalogue specifications and measured SolidCraft cylinders."""
+from runtime.check import Rows, run_measure, hole_cylinders
+from .support import TYPES
+
+def evaluate(part, measurement, faces):
+    r = Rows()
+    s = part.spec
+    source = 'S294 p.294'
+    bodies = measurement.get('bodies', [])
+    r.eq('one closed body', 1, len(bodies) if all(b.get('closed') for b in bodies) else 0, source)
+    box = bodies[0].get('bbox', {}) if bodies else {}
+    lo, hi = box.get('min', [None]*3), box.get('max', [None]*3)
+    long = TYPES[part.part_type]['long_sleeve'] == 'true'
+    for axis, name, expected in [(0,'length',float(s['long_length' if long else 'length'])), (1,'flange diameter Y',float(s['flange_d'])), (2,'flange diameter Z',float(s['flange_d']))]:
+        actual = None if lo[axis] is None else hi[axis]-lo[axis]
+        r.num(name, expected, actual, .005, source)
+    holes = [h for h in hole_cylinders(faces) if abs(h['axis'][0]) > .999]
+    central = [h for h in holes if abs(h['origin'][1])+abs(h['origin'][2]) < .005]
+    bore = central[0] if len(central)==1 else None
+    r.num('H7 bore nominal', float(part.size.rstrip('M')), 2*bore['radius'] if bore else None, .005, source, 'H7 tolerance +'+s['bore_tol']+'/0 mm')
+    mounting = [h for h in holes if h not in central]
+    r.eq('mounting hole count', 4, len(mounting), source)
+    for i, (y,z) in enumerate([(1,0),(-1,0),(0,1),(0,-1)]):
+        pitch = float(s['pitch'])
+        found = [h for h in mounting if abs(h['origin'][1]-y*pitch/2)<.005 and abs(h['origin'][2]-z*pitch/2)<.005]
+        r.num('mounting hole '+str(i+1),float(s['hole_d']),2*found[0]['radius'] if len(found)==1 else None,.005,source)
+    for key in ('wall','sleeve_d','flange_t','screw_at','long_screw_at','thread_d'):
+        r.rows.append(('GAP', key, s[key], '-', '', source, 'DECLARED GAP: independent probes not implemented; taps omitted. No measured pass claimed.'))
+    return r
+
+def check(part, design, out):
+    result = run_measure(design,[{'command':'inspect.measure','params':{}},{'command':'model.faces','params':{'body':part.code}}],out,'sth-support')
+    faces = result[1]['faces'] if isinstance(result[1],dict) else result[1][0]['faces']
+    return evaluate(part,result[0],faces)

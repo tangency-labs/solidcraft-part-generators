@@ -1,0 +1,27 @@
+id = "misumi.sth.flanged-shaft-support"
+name = "MISUMI US flanged shaft supports"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "STHRB12"
+[entry]
+parse = "support:parse"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Flanged shaft support"]
+keywords = ["shaft", "flange", "support"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "sth-round"
+generator = "sth-round"
+pattern = '^S?STHRB?L?[0-9]+M?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["STHRB12", "STHR20", "SSTHRL16"]
+negative_examples = ["E-STHRB12", "STHRL50"]
+[inputs]
+type = { choices = ["STHRB", "STHR", "SSTHR", "STHRBL", "STHRL", "SSTHRL"] }
+[guarantee]
+not_guaranteed = ["Incomplete port: square, compact, thick sleeve, end mounting and slit/clamp geometries remain unimplemented.", "Set-screw taps and their angular placement are not modelled; printed thread and axial positions are runtime GAP rows.", "No chamfers, surface finish thickness or supplied screws modelled. Geometry, proof overlays and preview await CI.", "No mass or density published on p.294; no mass check claimed."]

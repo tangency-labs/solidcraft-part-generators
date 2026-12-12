@@ -1,0 +1,37 @@
+"""Independent US ordering rules; never reads design tables."""
+from pathlib import Path
+from dataclasses import dataclass
+import csv
+import re
+DATA = Path(__file__).resolve().parent.parent / 'data'
+def read(name):
+    with (DATA / (name+'.csv')).open(newline='') as f:
+        return list(csv.DictReader(f))
+SIZES = {r['key']: r for r in read('sizes')}
+TYPES = {r['key']: r for r in read('types')}
+REFUSED = {r['key']: r['standard'] for r in read('refused')}
+@dataclass(frozen=True)
+class Support:
+    code: str
+    part_type: str
+    size: str
+    @property
+    def spec(self): return SIZES[self.size]
+def parse(code, **opts):
+    code = code.strip().upper()
+    if code.startswith(('E-', 'C-')):
+        hint = REFUSED.get(code)
+        message = 'not sold on MISUMI US (2019 US catalogue)'
+        if hint: message += '; US standard code: '+hint
+        raise ValueError(message)
+    match = re.fullmatch(r'([A-Z]+)([0-9]+M?)', code)
+    if not match: raise ValueError('ordering rule: type followed by catalogue size; alterations not modelled')
+    typ, size = match.groups()
+    if typ not in TYPES:
+        if re.fullmatch(r'S?STH[A-Z]+|[AB]TH[RSC]', typ):
+            raise ValueError('valid type, not modelled')
+        raise ValueError('unknown shaft-support type')
+    if size not in SIZES: raise ValueError('size not listed in 2019 US p.294')
+    if TYPES[typ]['long_sleeve'] == 'true' and float(SIZES[size]['long_length']) == 0:
+        raise ValueError('long sleeve only for starred sizes 12, 16, 20, 25, 30 (US p.294)')
+    return Support(code, typ, size)
