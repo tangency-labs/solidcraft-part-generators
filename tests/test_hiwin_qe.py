@@ -283,3 +283,52 @@ class RailMeasurements(unittest.TestCase):
                 rows = check.check(part, 'unused.sc', ROOT/'.lane').rows
             self.assertEqual(run.call_count, 2)
             self.assertIs(next(r[0] for r in rows if r[1] == 'h'), expected)
+
+
+class BlockMeasurements(unittest.TestCase):
+    def test_envelopes_for_every_variant_and_protection(self):
+        from vendors.hiwin.qe.guideway.src import check
+        for key in qe.BLOCKS:
+            for suffix in ('', '+ZZ', '+DD', '+KK'):
+                part = qe.parse(key + 'ZAC' + suffix)
+                spec = {r['dimension']: float(r['value'])
+                        for r in check.spec_rows(part)}
+                width, length = spec['W'], spec['L_max']
+                measurement = {'bodies': [{'closed': True, 'bbox': {
+                    'min': [-width/2, -length/2, spec['H1']],
+                    'max': [width/2, length/2, spec['H']]}}]}
+                actual = check.block_measurements(measurement)
+                self.assertEqual(set(actual), {'W', 'L_max', 'H', 'H1'})
+                self.assertNotIn('L', actual)
+                self.assertTrue(all(r[0] is True for r in
+                                    check.evaluate(part, actual).rows
+                                    if r[1] in actual))
+                measurement['bodies'][0]['bbox']['max'][0] += 1
+                self.assertFalse(next(r[0] for r in check.evaluate(
+                    part, check.block_measurements(measurement)).rows
+                                      if r[1] == 'W'))
+
+    def test_invalid_bounds_supply_no_measurements(self):
+        from vendors.hiwin.qe.guideway.src.check import block_measurements
+        for bounds in ({}, {'min': [0]*3},
+                       {'min': [0]*3, 'max': [1, 1]},
+                       {'min': [0]*3, 'max': [1, 1, float('nan')]},
+                       {'min': [0]*3, 'max': [1, 1, float('inf')]},
+                       {'min': [0]*3, 'max': [1, 1, True]},
+                       {'min': [0]*3, 'max': [1, 1, 0]}):
+            self.assertEqual(block_measurements(
+                {'bodies': [{'closed': True, 'bbox': bounds}]}), {})
+        for bodies in ([], [{'closed': False}], [{}, {}]):
+            self.assertEqual(block_measurements({'bodies': bodies}), {})
+
+    def test_check_inspects_the_block(self):
+        from unittest.mock import patch
+        from vendors.hiwin.qe.guideway.src import check
+        measurement = {'bodies': [{'closed': True, 'bbox': {
+            'min': [-17, -30, 4], 'max': [17, 30, 24]}}]}
+        with patch.object(check, 'run_measure', return_value=[measurement]) as run:
+            rows = check.check(qe.parse('QEH15CAZAC'), 'design', 'output').rows
+        self.assertEqual(run.call_args.args[1], [
+            {'command': 'inspect.measure', 'params': {}}])
+        self.assertTrue(next(r[0] for r in rows if r[1] == 'W'))
+        self.assertFalse(next(r[0] for r in rows if r[1] == 'L_max'))

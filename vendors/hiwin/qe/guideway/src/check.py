@@ -137,9 +137,38 @@ def measured_depth(replies, count, expected):
     return max(values, key=lambda v: abs(v-expected))
 
 
+def block_measurements(measurement):
+    """Measure the block envelope in the rail datum frame (XYZ = W,L,H).
+
+    The protected overall envelope is L_max, not the shorter printed L.
+    H and H1 refer to the rail base datum Z=0, not the block's own height.
+    Refuse incomplete or nonfinite bounds rather than producing false passes.
+    """
+    bodies = measurement.get('bodies', [])
+    if len(bodies) != 1 or not bodies[0].get('closed'):
+        return {}
+    bounds = bodies[0].get('bbox', {})
+    lo, hi = bounds.get('min'), bounds.get('max')
+    if not isinstance(lo, (list, tuple)) or not isinstance(hi, (list, tuple)):
+        return {}
+    if len(lo) != 3 or len(hi) != 3:
+        return {}
+    if any(isinstance(v, bool) or not isinstance(v, (int, float))
+           or not math.isfinite(v) for v in (*lo, *hi)):
+        return {}
+    if any(a >= b for a, b in zip(lo, hi)):
+        return {}
+    return dict(W=hi[0]-lo[0], L_max=hi[1]-lo[1], H=hi[2], H1=lo[2])
+
+
 def check(part, design, out):
-    if part.kind != 'rail':
+    if part.kind == 'assembly':
         return evaluate(part, {})
+    if part.kind == 'block':
+        result = run_measure(design, [
+            {'command': 'inspect.measure', 'params': {}},
+        ], out, 'qe-block')
+        return evaluate(part, block_measurements(result[0]))
     result = run_measure(design, [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},
