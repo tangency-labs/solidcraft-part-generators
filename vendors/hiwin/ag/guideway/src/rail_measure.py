@@ -124,6 +124,17 @@ def evaluate(part, axis, body, faces, edges=None):
             rows.num(label + 'axial centre', spec['centres'][index], actual, .005, 'S209 p.209')
         actual = point[transverse]-(lo[transverse]+hi[transverse])/2 if point and lo and hi else None
         rows.num(label + 'transverse centre', 0, actual, .005, source + '; centred in drawing')
+    # Report the printed pitch and both end distances explicitly. Absolute
+    # centers alone can hide which source requirement a misplaced hole breaks.
+    positions = [g[0]['origin'][longitudinal] for g in groups]
+    end_source = 'S209 p.209'
+    first = positions[0]-lo[longitudinal] if positions and lo else None
+    last = hi[longitudinal]-positions[-1] if positions and hi else None
+    rows.num(prefix + 'first end', spec['end'], first, .005, end_source)
+    rows.num(prefix + 'last end', spec['end'], last, .005, end_source)
+    for index in range(len(spec['centres'])-1):
+        pitch = positions[index+1]-positions[index] if index+1 < len(positions) else None
+        rows.num(prefix + 'pitch ' + str(index+1), spec['pitch'], pitch, .005, end_source)
     if edges is None:
         declared_gap(rows, prefix + 'counterbore depth', spec['counterbore_depth'], source,
                      'Cylinder axes do not establish trimmed face extent; model.edges not supplied')

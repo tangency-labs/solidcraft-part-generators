@@ -49,3 +49,31 @@ def evaluate(part, measured):
         check.declared_gap(rows, name, None, 'S210 p.210',
                            'No mass or material density published in supplied chapter')
     return rows
+
+
+def evaluate_geometry(part, measured):
+    """Evaluate raw rail inspection responses alongside the block probe ledger.
+
+    Each axis maps to body, faces and optional edges for exactly one selected
+    rail. No body is selected using its expected dimensions. Block probes still
+    require independent extraction; absent block probes remain declared GAPs.
+    This pure adapter does not run a model or claim insertion validation.
+    """
+    from . import rail_measure
+    # Preserve block and mass rows while replacing the summary rail probes.
+    rows = evaluate(part, {'blocks': measured.get('blocks')})
+    rows.rows = [row for row in rows.rows
+                 if not row[1].startswith(('x rail ', 'y rail '))]
+    for axis in ('x', 'y'):
+        if getattr(part, axis + '_mounting') != 'R':
+            continue  # evaluate already records the HG-dimensions GAP.
+        probe = measured.get(axis)
+        if probe is None:
+            check.declared_gap(rows, axis + ' rail inspection', None,
+                               'S209 p.209; S210 p.210',
+                               'Built-model rail inspection unavailable')
+            continue
+        rows.rows.extend(rail_measure.evaluate(
+            part, axis, probe.get('body', {}), probe.get('faces', []),
+            probe.get('edges')).rows)
+    return rows

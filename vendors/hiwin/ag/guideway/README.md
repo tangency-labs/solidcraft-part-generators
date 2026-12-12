@@ -78,3 +78,12 @@ numeric fields for lengths and block count so an E suffix reaches the explicit
 special-rail refusal. A required slash separates the two axes. Local tests cover
 field boundaries across all sizes, preloads and mounting combinations; native
 Rhai execution and parameter round trips still require CI after a recipe exists.
+
+`assembly.evaluate_geometry` combines raw rail inspection responses with the
+block-label ledger. The caller must identify each rail explicitly; no rail is
+selected by matching expected dimensions. Missing inspections remain GAPs;
+provided inspections with missing or wrong geometry fail. Bottom-mounted rails
+retain their HG-dimensions GAP. Rail measurements now report printed pitch and
+both end distances explicitly in addition to absolute hole centers. This adapter
+still requires a recipe and inspection-command integration before insertion can
+be checked.
