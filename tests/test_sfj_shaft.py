@@ -1,4 +1,5 @@
 """US stock boundaries and Economy refusals, independent of SolidCraft."""
+from math import pi
 import importlib.util
 from pathlib import Path
 import sys
@@ -44,11 +45,41 @@ class ShaftTests(unittest.TestCase):
 
     def test_checker_detects_wrong_envelope(self):
         part = parse('SFJ6-20-LKC')
-        good = {'bodies': [{'closed': True, 'bbox': {'min': [0,-3,-3], 'max': [20,3,3]}}]}
+        good = {'bodies': [{'closed': True, 'volume_mm3': pi*3**2*20, 'bbox': {'min': [0,-3,-3], 'max': [20,3,3]}}]}
         self.assertTrue(all(r[0] for r in evaluate(part, good).rows))
         good['bodies'][0]['bbox']['max'][1] = 4
         self.assertTrue(any(r[0] is False for r in evaluate(part, good).rows))
         self.assertTrue(any(r[0] is False for r in evaluate(part, {}).rows))
+
+    def test_checker_rejects_box_and_displaced_stock(self):
+        part = parse('SFJ6-20')
+        body = {'closed': True, 'volume_mm3': 6*6*20,
+                'bbox': {'min': [0,-3,-3], 'max': [20,3,3]}}
+        rows = evaluate(part, {'bodies': [body]}).rows
+        self.assertTrue(any(r[0] is False and 'volume' in r[1] for r in rows))
+        body['volume_mm3'] = pi*3**2*20
+        body['bbox'] = {'min': [1,-3,-3], 'max': [21,3,3]}
+        rows = evaluate(part, {'bodies': [body]}).rows
+        self.assertTrue(any(r[0] is False and 'datum X' in r[1] for r in rows))
+
+    def test_nominal_tolerances_are_gaps(self):
+        part = parse('SFJ6-20')
+        body = {'closed': True, 'volume_mm3': pi*3**2*20,
+                'bbox': {'min': [0,-3,-3], 'max': [20,3,3]}}
+        limits = [r for r in evaluate(part, {'bodies': [body]}).rows
+                  if 'limit' in r[1]]
+        self.assertEqual(len(limits), 2)
+        self.assertTrue(all(r[0] == 'GAP' for r in limits))
+
+    def test_lkc_tolerance_boundaries(self):
+        for length, tolerance in ((199.9, .03), (200, .05),
+                                  (499.9, .05), (500, .1)):
+            part = parse(f'SFJ10-{length}-LKC')
+            body = {'closed': True, 'volume_mm3': pi*5**2*length,
+                    'bbox': {'min': [0,-5,-5], 'max': [length,5,5]}}
+            row = next(r for r in evaluate(part, {'bodies': [body]}).rows
+                       if r[1] == 'L (LKC)')
+            self.assertEqual(row[4], f'+-{tolerance:g}')
 
     def test_proof_import_without_pypdf(self):
         # Whole import is under the stub: no hidden dependency on proof packages.

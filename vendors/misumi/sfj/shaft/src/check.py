@@ -1,4 +1,5 @@
 """Measure the inserted stock independently of the design tables."""
+from math import pi
 from runtime.check import Rows, run_measure
 from .shaft import TYPES
 
@@ -20,6 +21,21 @@ def evaluate(part, measurement):
         # is retained independently rather than shifting the model to its midpoint.
         rows.num(label, diameter, actual, .002, 'S202 p.202',
                  f'Manufactured {tolerance} bounds {lower:g} to {upper:g} mm; nominal model')
+    # These are derived checks of the declared cylindrical stock, not printed
+    # volume or mass claims. No density is assumed.
+    volume = pi * diameter**2 * part.length / 4
+    rows.num('nominal cylindrical stock volume', volume, body.get('volume_mm3'),
+             volume * 1e-6, 'Derived from D and L, S202 p.202',
+             'Numerical integration allowance 1 ppm; end chamfers explicitly omitted.')
+    for axis, expected in enumerate((0, -diameter/2, -diameter/2)):
+        rows.num('stock datum ' + 'XYZ'[axis], expected, lo[axis], .002,
+                 'Recipe convention: start face X=0, centre Y=Z=0')
+    # A nominal model does not demonstrate a manufactured tolerance interval.
+    # Preserve both printed limits as omissions rather than reporting a pass.
+    for label, deviation in (('lower', lower), ('upper', upper)):
+        rows.gap('D ' + tolerance + ' ' + label + ' limit', diameter + deviation,
+                 spans[1], 'S202 p.202',
+                 'Nominal diameter only; manufactured diameter tolerance is not modelled.')
     if part.precision:
         band = .03 if part.length < 200 else .05 if part.length < 500 else .1
         rows.num('L (LKC)', part.length, spans[0], band, 'S203 p.203')

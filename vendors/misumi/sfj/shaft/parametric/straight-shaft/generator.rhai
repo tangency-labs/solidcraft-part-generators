@@ -1,3 +1,14 @@
+// Numeric lookups name incomplete source rows instead of failing in to_float.
+fn tnum(tbl, key, column) {
+    let cell = table(tbl, key, column);
+    if cell == () {
+        refuse("invalid", "a table value the reader needs is missing: " + tbl + "/" + key + "/" + column + " has no value");
+    }
+    if cell.to_string() == "" {
+        refuse("invalid", "a table value the reader needs is missing: " + tbl + "/" + key + "/" + column + " has no value");
+    }
+    cell.to_float()
+}
 // Dimensions are from the US table; Economy prefixes are always refused.
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
@@ -32,7 +43,8 @@ fn resolve(fields) {
     if (scaled - scaled.round()).abs() > 0.000001 {
         refuse("invalid", "L requires 1 mm increments, or 0.1 mm with LKC (US pp.202–203)");
     }
-    let maximum = table("sizes", size, "l_max");
+    minimum = tnum("sizes", size, "l_min");
+    let maximum = tnum("sizes", size, "l_max");
     if length < minimum || length > maximum {
         refuse("invalid", "L outside diameter-specific US p.202 range");
     }
