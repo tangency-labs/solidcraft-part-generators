@@ -48,12 +48,26 @@ class CRGTests(unittest.TestCase):
             part = reader.parse(model+'ZAP+CS')
             measurement = {'bodies': [{'bbox': {'min': [0, -float(spec['W'])/2, float(spec['H1'])],
                                                'max': [float(spec['L']), float(spec['W'])/2, float(spec['H'])]}}]}
-            result = check.evaluate(part, measurement).rows
+            faces = []
+            if spec.get('tap_depth'):
+                for x in ((float(spec['L'])-float(spec['C']))/2,
+                          (float(spec['L'])+float(spec['C']))/2):
+                    for y in (-float(spec['B'])/2, float(spec['B'])/2):
+                        faces.append({'cylinder': {'axis': [0, 0, 1],
+                                      'origin': [x, y, float(spec['H'])],
+                                      'radius': float(spec['nominal_M'])/2}})
+            result = check.evaluate(part, measurement, faces).rows
+            if faces:
+                self.assertTrue(any(r[0] is False for r in check.evaluate(part, measurement).rows))
+                faces[0]['cylinder']['radius'] += 1
+                self.assertTrue(any(r[0] is False for r in check.evaluate(part, measurement, faces).rows))
+                faces[0]['cylinder']['radius'] -= 1
             self.assertFalse(any(r[0] is False for r in result), model)
             gaps = {r[1] for r in result if r[0] == 'GAP'}
             self.assertIn('block mass kg', gaps)
             for key in ('B', 'C', 'nominal_M', 'C1', 'T1', 'tap_depth'):
-                if spec.get(key): self.assertIn(key, gaps)
+                if spec.get(key) and not (spec.get('tap_depth') and key in ('B', 'C', 'nominal_M')):
+                    self.assertIn(key, gaps)
             missing = check.evaluate(part, {}).rows
             self.assertTrue(any(r[0] is False for r in missing), model)
             broken = {'bodies': [{'bbox': {'min': [0, 0, 0], 'max': [1, 1, 1]}}]}
@@ -76,3 +90,20 @@ class CRGTests(unittest.TestCase):
                 with self.assertRaises(ValueError, msg=code): reader.parse(code[1:])
             else:
                 self.assertEqual(reader.parse(code).code, code)
+
+    def test_square_mounting_recipe(self):
+        recipe = json.loads((ROOT / 'parametric/crg-block/crg-block.recipe.json').read_text())
+        cuts = [c['params'] for c in recipe['commands'] if c['command'] == 'solid.cylinder']
+        self.assertEqual(len(cuts), 4)
+        self.assertTrue(all(c['operation'] == 'cut' for c in cuts))
+        for command in recipe['commands']:
+            if command['command'] != 'config.row': continue
+            row = command['params']
+            spec = reader.BLOCKS[row['name']]
+            square = bool(spec['tap_depth'])
+            for cut in cuts:
+                self.assertEqual(row['values']['suppress:'+cut['name']], not square)
+            if square:
+                self.assertLess(float(spec['tap_depth']), float(spec['H'])-float(spec['H1']))
+                self.assertLess(float(spec['nominal_M']), float(spec['B']))
+                self.assertLess(float(spec['nominal_M']), float(spec['C']))

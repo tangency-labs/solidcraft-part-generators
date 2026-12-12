@@ -1,6 +1,6 @@
 # HIWIN CRG guideway
 
-Version 0.1.0 remains incomplete: block envelopes only, not usable guideway geometry.
+Version 0.1.0 remains incomplete: block envelopes with nominal square-block mounting bores, not usable guideway geometry.
 Sources: HIWIN Linear Guideway G99TE24-2410 (2024), printed pp.173, 183–185.
 The data includes eight rail sizes and 43 block variants: 15 CRGH square blocks,
 13 CRGL low square blocks and 15 CRGW flange blocks. CRGL65 and super-heavy
@@ -8,8 +8,9 @@ size 15 blocks are not tabulated. Square blocks use CA/HA; flange blocks use
 CC/HC. Each data row cites its own printed dimension table.
 
 The recipe contains rectangular envelopes for every tabulated block. Only L, W,
-H (top above the rail datum) and H1 (bottom clearance) are measured. Nominal
-mounting diameters and depths, and flange C1/T1, have independent spec rows but
+H (top above the rail datum) and H1 (bottom clearance) are measured. Square blocks have four nominal bores at printed B/C pitches and tap depth.
+Diameter and centres are independently checked from cylinder faces. Depth remains
+a GAP until an independent bottom-face probe exists. Flange mounting and C1/T1
 remain GAPs. Missing or incorrect envelope measurements fail. No fit, mounting,
 mass or drawing proof is claimed. Density is not established, so published block
 masses remain GAPs; no density has been selected to match an envelope.
@@ -20,7 +21,7 @@ assemblies are refused explicitly because their geometry is not implemented.
 No fillets or drawn-only values are used; no back-solving or source conflict
 is claimed. Printed labels take precedence over drawing proportions.
 
-Pending: rail and assembly recipes and grammar, nominal mounting holes, flange
+Pending: rail and assembly recipes and grammar, flange mounting holes, flange
 and seating profiles, cover-strip fixtures, independent probes for the remaining
 labels, vector crops, stroke widths and two-axis scales. CI must build and
 inspect the recipe. DRAWINGS is empty and no overlay agreement is claimed.

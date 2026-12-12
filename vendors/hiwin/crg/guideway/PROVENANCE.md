@@ -45,8 +45,8 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - INCOMPLETE: envelope only; not suitable for fit or function
 - Rail, assemblies and options are not modelled; CRGL and CRGW are envelopes only
-- Mounting holes, rail seating, rollers, seals, end caps, grease nipples and cover strip are not modelled
-- Every dimension except block envelope width, length, top height and bottom clearance remains a GAP; mass and vector proof remain GAPs
+- Flange mounting holes, rail seating, rollers, seals, end caps, grease nipples and cover strip are not modelled
+- Beyond block envelopes, square-block nominal mounting diameters, centres and B/C pitches are checked; mounting depth and remaining labels are GAPs; mass and vector proof remain GAPs
 
 ## Stamp stored on a placed part
 
