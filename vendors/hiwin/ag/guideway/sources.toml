@@ -517,7 +517,7 @@ note = "Printed nominal dimension; built-model measurement pending."
 [[dimension]]
 id = 54
 item = "AG25H L2"
-value = 64
+value = 46.4
 status = "labelled"
 source = ["S210"]
 page = "210: section 2-12-12 dimension table"
@@ -544,7 +544,7 @@ note = "Printed nominal dimension; built-model measurement pending."
 [[dimension]]
 id = 57
 item = "AG25H B"
-value = 34
+value = 64
 status = "labelled"
 source = ["S210"]
 page = "210: section 2-12-12 dimension table"
@@ -553,7 +553,7 @@ note = "Printed nominal dimension; built-model measurement pending."
 [[dimension]]
 id = 58
 item = "AG25H B1"
-value = 12
+value = 7.3
 status = "labelled"
 source = ["S210"]
 page = "210: section 2-12-12 dimension table"
@@ -949,7 +949,7 @@ note = "Printed nominal dimension; built-model measurement pending."
 [[dimension]]
 id = 102
 item = "AG30H L2"
-value = 76
+value = 58
 status = "labelled"
 source = ["S210"]
 page = "210: section 2-12-12 dimension table"
@@ -976,7 +976,7 @@ note = "Printed nominal dimension; built-model measurement pending."
 [[dimension]]
 id = 105
 item = "AG30H B"
-value = 40
+value = 76
 status = "labelled"
 source = ["S210"]
 page = "210: section 2-12-12 dimension table"
@@ -985,7 +985,7 @@ note = "Printed nominal dimension; built-model measurement pending."
 [[dimension]]
 id = 106
 item = "AG30H B1"
-value = 15
+value = 8.5
 status = "labelled"
 source = ["S210"]
 page = "210: section 2-12-12 dimension table"

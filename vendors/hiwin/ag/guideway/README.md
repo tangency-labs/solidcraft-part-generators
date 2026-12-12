@@ -17,3 +17,9 @@ are not modelled. No guessed density or tuned drawing dimensions are used.
 
 The full recipe, SolidCraft reader, vector measurements and independent model
 probes remain required before registration. Preview and public proofs require CI.
+
+The p.210 merged L2 cells apply to both load types: 46.4 mm for AG25
+and 58 mm for AG30. Their H-load hole patterns differ from C-load:
+AG25H B/B1 = 64/7.3 mm; AG30H B/B1 = 76/8.5 mm. Reading the flattened
+PDF text as independent rows loses those cell boundaries. Regression checks
+cover all five patterns and the printed relation B + 2 B1 = L1.

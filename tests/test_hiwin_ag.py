@@ -46,3 +46,35 @@ class AGCatalogueTests(unittest.TestCase):
             proofspec.loader.exec_module(proof)
             with self.assertRaisesRegex(ValueError, 'GAP'):
                 proof.drawing('AG25H2R1000/R1000Z0PII')
+
+    def test_merged_cells_and_hole_spacing(self):
+        # Read from the rendered p.210 table, not its flattened text order.
+        expected = {
+            'AG20H': ('43', '56', '4.6'),
+            'AG25C': ('46.4', '34', '12'),
+            'AG25H': ('46.4', '64', '7.3'),
+            'AG30C': ('58', '40', '15'),
+            'AG30H': ('58', '76', '8.5'),
+        }
+        for model, values in expected.items():
+            with self.subTest(model=model):
+                row = ag.SIZES[model]
+                self.assertEqual(tuple(row[k] for k in ('L2', 'B', 'B1')), values)
+                # Hole centres and edge offsets span the printed body length.
+                self.assertAlmostEqual(float(row['B']) + 2*float(row['B1']),
+                                       float(row['L1']))
+
+    def test_dimension_citations_match_ledger(self):
+        import tomllib
+        with (SRC.parent / 'sources.toml').open('rb') as stream:
+            citations = tomllib.load(stream)['dimension']
+        cited = {r['item']: r for r in citations}
+        for model, row in ag.SIZES.items():
+            for key, value in row.items():
+                if key in ('model', 'source', 'page') or value == '-':
+                    continue
+                with self.subTest(model=model, dimension=key):
+                    citation = cited[model + ' ' + key]
+                    self.assertEqual(float(value), citation['value'])
+                    self.assertEqual(citation['source'], [row['source']])
+                    self.assertTrue(citation['page'].startswith(row['page'] + ':'))
