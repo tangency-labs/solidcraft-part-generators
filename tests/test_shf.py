@@ -1,4 +1,4 @@
-"""Catalogue availability and recipe safety without a SolidCraft installation."""
+"""Catalog availability and recipe safety without a SolidCraft installation."""
 import importlib.util
 import json
 from pathlib import Path
@@ -38,7 +38,7 @@ class ShaftSupportTests(unittest.TestCase):
             self.assertGreater(float(s['top_extra']),float(s['D'])/2)
             self.assertGreater((float(s['L'])-float(s['L1']))/2,float(s['mount_d'])/2)
 
-    def test_checker_reads_catalogue_metadata(self):
+    def test_checker_reads_catalog_metadata(self):
         check_spec = importlib.util.spec_from_file_location('shf_check_test', GEN/'src/check.py')
         checker = importlib.util.module_from_spec(check_spec)
         check_spec.loader.exec_module(checker)
@@ -75,3 +75,42 @@ class ShaftSupportTests(unittest.TestCase):
             # At the minimum printed height, the deeper cut retains a base.
             bottom = min(map(float, s['heights'].split('|')))-float(s['D'])/2-extension
             self.assertGreater(bottom, 0)
+
+    def test_planar_dimensions_fail_on_missing_or_wrong_measurements(self):
+        check_spec = importlib.util.spec_from_file_location('shf_planar_test', GEN/'src/check.py')
+        checker = importlib.util.module_from_spec(check_spec)
+        check_spec.loader.exec_module(checker)
+        part = holder.parse('SHSTB8-25')
+        measurement = {'bodies': [{'closed': True, 'bbox': {
+            'min': [0, -21, 0], 'max': [10, 21, 41]}}]}
+        good = {'S': 6, 'W': 18, 'slit': 2}
+        for key in good:
+            for actual in (None, good[key]+1):
+                with self.subTest(dimension=key, actual=actual):
+                    planar = dict(good, **{key: actual})
+                    rows = checker.evaluate(part, measurement, [], planar).rows
+                    self.assertTrue(any(r[1] == key and r[0] is False for r in rows))
+                    self.assertFalse(any(r[1] == key and r[0] == 'GAP' for r in rows))
+        rows = checker.evaluate(part, measurement, [], good).rows
+        self.assertTrue(all(next(r for r in rows if r[1] == key)[0] is True for key in good))
+
+    def test_planar_probe_points_for_every_size_and_height(self):
+        from unittest.mock import patch
+        check_spec = importlib.util.spec_from_file_location('shf_probe_test', GEN/'src/check.py')
+        checker = importlib.util.module_from_spec(check_spec)
+        check_spec.loader.exec_module(checker)
+        for size, row in holder.SIZES.items():
+            for height in row['heights'].split('|'):
+                part = holder.parse(f'SHSTB{size}-{height}')
+                def run(design, commands, out, name):
+                    self.assertEqual(len(commands), 5)
+                    for command in commands[2:]:
+                        points = [item['point'] for item in command['params']['items']]
+                        self.assertEqual(points[0][0], float(row['T'])/4)
+                    # The foot probe lies between the stem and mounting hole.
+                    y = commands[2]['params']['items'][0]['point'][1]
+                    self.assertGreater(y, float(row['W'])/2)
+                    self.assertLess(y, float(row['L1'])/2-float(row['mount_d'])/2)
+                    return [{'bodies': []}, {'faces': []}]+[{'distance_mm': float(row[k])} for k in ('S','W','slit')]
+                with patch.object(checker, 'run_measure', side_effect=run):
+                    checker.check(part, None, None)
