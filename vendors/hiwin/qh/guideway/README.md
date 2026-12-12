@@ -58,3 +58,21 @@ Mass rows are explicit GAPs with no numeric observation: the supplied QH
 chapter states no density. This spec inventory does not make the generator
 insertable or Checked. Tests use synthetic measurement replies only; no
 SolidCraft geometry has been built or checked.
+
+## Staged rail design
+
+`parametric/qh-rail` now contains a SolidCraft recipe and Rhai reader for a
+rail dimensional blank in every listed size. The blank includes the printed
+WR/HR envelope and nominal d/D/h bores at pitch P and symmetric end distance E.
+It has **no raceways** and is not a functional guideway. It is deliberately
+unregistered. `src/rail.py` supplies the independent, narrower acceptance
+boundary; `src/catalogue.py` remains the full catalogue grammar decoder.
+
+Only standard HGR top-mounted rails, accuracy C/H/P metadata, and lengths
+L = 2E + nP within 100–4000 mm are supported by this staged reader. Other
+end-cut patterns are refused as unimplemented, not claimed to be unsold.
+The recipe reserves 67 bore/counterbore pairs and suppresses stations beyond
+the ordered rail. No fillets are modelled: installation radius limits in
+p.102 constrain the mating surfaces. `src/tables.py` deterministically derives
+the package table from the cited rail data. Recipe execution, suppression
+behaviour and actual SolidCraft measurement still require CI validation.

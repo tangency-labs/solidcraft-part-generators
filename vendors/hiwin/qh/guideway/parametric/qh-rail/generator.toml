@@ -1,0 +1,49 @@
+format = "solidcraft-generator/2"
+id = "qh-rail"
+name = "HIWIN QH rail dimensional blank"
+license = "CC0-1.0"
+model = "qh-rail.sc"
+
+[parameters]
+size = { type = "choice", values = ["15", "20", "25", "30", "35", "45"] }
+length = { type = "text", min = 3, max = 4, escape = "[0-9]" }
+accuracy = { type = "choice", values = ["C", "H", "P"] }
+
+[[template]]
+pattern = 'HGR{size}R{length}{accuracy}'
+
+[rows."15"]
+source = "S103"
+page = "103"
+status = "needs_review"
+note = "Dimensional blank only; raceways absent; not a functional guideway"
+
+[rows."20"]
+source = "S103"
+page = "103"
+status = "needs_review"
+note = "Dimensional blank only; raceways absent; not a functional guideway"
+
+[rows."25"]
+source = "S103"
+page = "103"
+status = "needs_review"
+note = "Dimensional blank only; raceways absent; not a functional guideway"
+
+[rows."30"]
+source = "S103"
+page = "103"
+status = "needs_review"
+note = "Dimensional blank only; raceways absent; not a functional guideway"
+
+[rows."35"]
+source = "S103"
+page = "103"
+status = "needs_review"
+note = "Dimensional blank only; raceways absent; not a functional guideway"
+
+[rows."45"]
+source = "S103"
+page = "103"
+status = "needs_review"
+note = "Dimensional blank only; raceways absent; not a functional guideway"
