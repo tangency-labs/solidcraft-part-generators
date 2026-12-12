@@ -13,6 +13,13 @@ def _series(module, sizes):
 
 
 def tables(design):
+    if design in ('hntu-nut', 'shntu8-nut'):
+        from . import hntu
+        keys = ('s8',) if design == 'shntu8-nut' else ('6', '8')
+        return {'sizes.csv': _csv([r for r in read(DATA/'hntu-sizes.csv') if r['key'] in keys]),
+                'types.csv': _csv([r for r in read(DATA/'hntu-types.csv') if r['size'] in keys]),
+                'outline.csv': _csv(read(DATA/'hntu-outline.csv')),
+                'series.csv': _series(hntu, keys)}
     if design == 'hnta-nut':
         from . import hnta
         out = {}

@@ -1,0 +1,24 @@
+format = "solidcraft-generator/2"
+id = "hntu-nut"
+name = "MISUMI spring nuts"
+license = "CC0-1.0"
+model = "hntu-nut.sc"
+
+[parameters]
+part_type = { type = "choice", values = ["HNTU6", "HNTUV6", "HNTUZ6", "SHNTU6", "PACK-HNTU6", "PACK-SHNTU6", "HNTU8", "HNTUV8", "HNTUZ8", "PACK-HNTU8"] }
+m = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+
+[[template]]
+pattern = '{part_type}[-{m}]'
+
+[rows."6"]
+source = "S5"
+page = "2019 US catalogue"
+status = "needs_review"
+note = "Printed dimensions; outline and omitted ball mechanism require review"
+
+[rows."8"]
+source = "S5"
+page = "2019 US catalogue"
+status = "needs_review"
+note = "Printed dimensions; outline and omitted ball mechanism require review"

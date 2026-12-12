@@ -793,3 +793,18 @@ status = "derived"
 source = ["S4"]
 page = "2019 US p.2799 HNTA side drawing"
 note = "Same artwork and value as HNTA8 (the page draws one HNTA side view for all HNTA types); two-axis scales 2.400323, 2.502421 pt/mm; half-stroke uncertainty 0.118109 mm. Drawn-only; no drawing-match claim. Back-solved within uncertainty as for HNTA8."
+
+[[dimensions]]
+source = "S5"
+status = "labelled"
+note = "2019 US p.2757 spring nut: length 16, width 15, neck 7.8, thickness 6.8, shoulder 6, thread centre 5 mm. Availability and materials in the spring nut tables; no default thread or mass printed."
+
+[[dimensions]]
+source = "S6"
+status = "labelled"
+note = "2019 US p.2797 spring nut: length 18, width 17, neck 9.8, thickness 9, shoulder 6; L1 6 carbon steel, 5.5 stainless. SHNTU8 material conflict: ordering table 316 versus material table 304."
+
+[[dimensions]]
+source = "S5/S6"
+status = "measured"
+note = "Spring nut flank endpoints from PDF vectors, same artwork translated on each page. Two-axis scales average shoulder and total thickness horizontally, neck and width vertically; half-stroke uncertainty 0.285 pt divided by the smaller scale. No back-solve. Small shoulder detents and ball mechanism are omitted diagnostic gaps."
