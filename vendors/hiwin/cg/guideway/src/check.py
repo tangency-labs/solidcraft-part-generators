@@ -22,6 +22,7 @@ def read_rows(filename, key):
 
 BLOCKS = read_rows('blocks.csv', 'model')
 BOTTOM = read_rows('bottom-rails.csv', 'size')
+SEALS = read_rows('seal-lengths.csv', 'family')
 
 
 def requirements(part):
@@ -31,7 +32,12 @@ def requirements(part):
     if part.kind != 'rail':
         for label in BLOCK_LABELS:
             if row.get(label):
-                yield 'block.' + label, float(row[label]), row['source'] + ' p.' + row['page']
+                if label == 'L' and 'DD' in part.options:
+                    seal = SEALS[f'CG{part.size}{part.model[-2]}']
+                    option = 'DD_CS' if 'CS' in part.options else 'DD'
+                    yield 'block.L', float(seal[option]), seal['source'] + ' p.' + seal['page']
+                else:
+                    yield 'block.' + label, float(row[label]), row['source'] + ' p.' + row['page']
     if part.kind != 'block':
         rail = BOTTOM[str(part.size)] if part.mounting == 'T' else row
         labels = ('WR', 'HR', 'thread_d', 'thread_pitch', 'depth', 'P', 'E') if part.mounting == 'T' else RAIL_LABELS
@@ -311,14 +317,24 @@ def evaluate_block(part, measurement, faces, edges=()):
         actual = stations[i] if i < len(stations) else (None, None, None)
         for label, wanted, got in (('X', x, actual[0]), ('Y', y, actual[1]),
                                     ('diameter', float(spec['M']), actual[2])):
-            rows.num(f'block hole {i+1} {label}', wanted, got, 1e-6, source)
+            if label == 'Y' and 'DD' in part.options:
+                rows.rows.append((GAP, f'block hole {i+1} Y', '-', '-', '',
+                                  'CG141 p.141 table 2-8-18',
+                                  'DECLARED GAP: total DD length does not locate holes from the extended ends.'))
+            else:
+                rows.num(f'block hole {i+1} {label}', wanted, got, 1e-6, source)
     if spec.get('l'):
         rows.eq('block depth station count', 4, len(depths), source)
         for i, (x, y) in enumerate(expected):
             actual = depths[i] if i < len(depths) else (None, None, None)
             for label, wanted, got in (('X', x, actual[0]), ('Y', y, actual[1]),
                                        ('depth', float(spec['l']), actual[2])):
-                rows.num(f'block blind hole {i+1} {label}', wanted, got, 1e-6, source)
+                if label == 'Y' and 'DD' in part.options:
+                    rows.rows.append((GAP, f'block blind hole {i+1} Y', '-', '-', '',
+                                      'CG141 p.141 table 2-8-18',
+                                      'DECLARED GAP: total DD length does not locate holes from the extended ends.'))
+                else:
+                    rows.num(f'block blind hole {i+1} {label}', wanted, got, 1e-6, source)
     return rows
 
 

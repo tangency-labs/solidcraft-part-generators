@@ -45,3 +45,15 @@ name = "Block, rail and assembly dimensions and published masses"
 source = "CG145, CG146, CG147, CG148"
 status = "labelled"
 note = "Transcription of dimension tables; no geometry verification claimed."
+
+[[source]]
+id = "CG141"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "141 (printed); PDF page 144"
+
+[[dimension]]
+name = "Overall block length with standard and double seals"
+source = "CG141"
+status = "labelled"
+note = "Table 2-8-18. DD+CS differs from DD for sizes 30 and 35. Total length does not establish seal extension at each end."

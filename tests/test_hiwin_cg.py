@@ -71,6 +71,29 @@ class CGChecks(unittest.TestCase):
         self.assertIs(width[0], False)
         self.assertEqual(width[3], '-1.0000')
 
+    def test_double_seal_lengths_use_accessory_table(self):
+        expected = {15: (63.8, None), 20: (80.5, 96.5),
+                    25: (89, 106.4), 30: (103.8, 126.3),
+                    35: (117.8, 142.2), 45: (145.6, 182)}
+        for model in cg.BLOCKS:
+            part = cg.parse(model+'Z0C+DD')
+            length = expected[part.size][model[-2] == 'H']
+            requirements = {name: (value, source) for name, value, source
+                            in self.checker.requirements(part)}
+            self.assertEqual(requirements['block.L'], (length, 'CG141 p.141'))
+            rows = self.checker.evaluate(part, {'block.L': float(cg.BLOCKS[model]['L'])}).rows
+            self.assertIs(next(r for r in rows if r[1] == 'block.L')[0], False)
+            rows = self.checker.evaluate(part, {'block.L': length}).rows
+            self.assertIs(next(r for r in rows if r[1] == 'block.L')[0], True)
+
+    def test_seal_table_standard_lengths_match_all_block_families(self):
+        for model, row in cg.BLOCKS.items():
+            part = cg.parse(model+'Z0C')
+            seal = self.checker.SEALS[f'CG{part.size}{model[-2]}']
+            self.assertEqual(float(seal['SS']), float(row['L']))
+            self.assertEqual(seal['source'], 'CG141')
+            self.assertEqual(seal['page'], '141')
+
     def test_bottom_rail_uses_page_149(self):
         part = cg.parse('CGR25T280P')
         specs = {name: (value, source) for name, value, source in self.checker.requirements(part)}
@@ -244,6 +267,18 @@ class CGBlockMeasurements(unittest.TestCase):
                  for x in ((w-b)/2, (w+b)/2)
                  for y in ((length-c)/2, (length+c)/2)]
         return body, faces
+
+    def test_dd_total_does_not_establish_longitudinal_hole_datum(self):
+        from runtime.check import GAP
+        body, faces = self.fixture('CGH25CA')
+        body['bodies'][0]['bbox']['max'][1] = 189
+        rows = self.checker.evaluate_block(cg.parse('CGH25CAZ0C+DD'), body, faces).rows
+        self.assertIs(next(r for r in rows if r[1] == 'block.L')[0], True)
+        for i in range(1, 5):
+            self.assertEqual(next(r for r in rows if r[1] == f'block hole {i} Y')[0], GAP)
+        # The transverse datum and measured grid spans remain independent.
+        for name in ('block.B', 'block.C', 'block.B1', 'block hole 1 X'):
+            self.assertIs(next(r for r in rows if r[1] == name)[0], True)
 
     def test_every_envelope_and_a_grid(self):
         for model in cg.BLOCKS:
