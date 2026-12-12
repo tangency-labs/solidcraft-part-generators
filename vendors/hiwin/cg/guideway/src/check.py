@@ -209,17 +209,110 @@ def evaluate_rail(part, measurement, faces, edges=()):
     return rows
 
 
+def block_measurements(measurement, faces):
+    """Extract envelope and a four-hole rectangular grid in X/Y.
+
+    Coordinates are relative to the measured body, so translation cannot
+    supply an assembly-height datum. No catalogue value selects cylinders.
+    Multi-grid blocks remain ambiguous and are rejected by the count check.
+    """
+    bodies = measurement.get('bodies', [])
+    if len(bodies) != 1 or not bodies[0].get('closed'):
+        return {}, []
+    bounds = bodies[0].get('bbox', {})
+    lo, hi = bounds.get('min'), bounds.get('max')
+    if lo is None or hi is None:
+        return {}, []
+    result = {'block.W': hi[0]-lo[0], 'block.L': hi[1]-lo[1]}
+    holes = [c for c in hole_cylinders(faces, tol=1e-7)
+             if abs(c['axis'][2]) > 1-1e-9]
+    stations = sorted((c['origin'][0]-lo[0], c['origin'][1]-lo[1],
+                       2*c['radius']) for c in holes)
+    if len(stations) != 4:
+        return result, stations
+    xs = sorted({round(x, 7) for x, _, _ in stations})
+    ys = sorted({round(y, 7) for _, y, _ in stations})
+    diameters = {d for _, _, d in stations}
+    if len(xs) == len(ys) == 2 and len(diameters) == 1:
+        result.update({'block.B': xs[1]-xs[0], 'block.C': ys[1]-ys[0],
+                       'block.B1': xs[0], 'block.M': diameters.pop()})
+    return result, stations
+
+
+def block_depths(measurement, faces, edges):
+    """Measure blind-hole depths from their top and bottom circular edges."""
+    bodies = measurement.get('bodies', [])
+    if len(bodies) != 1 or not bodies[0].get('closed'):
+        return []
+    bounds = bodies[0].get('bbox', {})
+    lo, hi = bounds.get('min'), bounds.get('max')
+    if lo is None or hi is None:
+        return []
+    circles = circular_boundaries(edges)
+    result = []
+    for cylinder in hole_cylinders(faces, tol=1e-7):
+        if abs(cylinder['axis'][2]) <= 1-1e-9:
+            continue
+        x, y, _ = cylinder['origin']
+        radius = cylinder['radius']
+        levels = sorted({round(z, 7) for cx, cy, r, z in circles
+                         if abs(cx-x) < 1e-7 and abs(cy-y) < 1e-7
+                         and abs(r-radius) < 1e-7})
+        depth = None
+        if len(levels) == 2 and abs(levels[-1]-hi[2]) < 1e-7 and lo[2] < levels[0]:
+            depth = levels[-1]-levels[0]
+        result.append((x-lo[0], y-lo[1], depth))
+    return sorted(result, key=lambda row: row[:2])
+
+
+def evaluate_block(part, measurement, faces, edges=()):
+    """Check every mounting position, not merely grid span or first hole."""
+    if part.kind != 'block':
+        raise ValueError('block measurement adapter requires a block-only code')
+    measured, stations = block_measurements(measurement, faces)
+    if part.model.endswith('C'):
+        measured = {k: v for k, v in measured.items() if k in ('block.W', 'block.L')}
+    depths = block_depths(measurement, faces, edges)
+    spec = BLOCKS[part.model]
+    if spec.get('l') and len(depths) == 4 and all(d is not None for _, _, d in depths):
+        measured['block.l'] = depths[0][2]
+    rows = evaluate(part, measured)
+    source = spec['source'] + ' p.' + spec['page']
+    # CC/HC blocks also print C1; their second mounting pattern is not yet
+    # extracted. Do not apply the four-hole A pattern to those variants.
+    if part.model.endswith('C'):
+        return rows
+    rows.eq('block mounting hole count', 4, len(stations), source)
+    width, length, b, c = (float(spec[k]) for k in ('W', 'L', 'B', 'C'))
+    expected = sorted((x, y) for x in ((width-b)/2, (width+b)/2)
+                      for y in ((length-c)/2, (length+c)/2))
+    for i, (x, y) in enumerate(expected):
+        actual = stations[i] if i < len(stations) else (None, None, None)
+        for label, wanted, got in (('X', x, actual[0]), ('Y', y, actual[1]),
+                                    ('diameter', float(spec['M']), actual[2])):
+            rows.num(f'block hole {i+1} {label}', wanted, got, 1e-6, source)
+    if spec.get('l'):
+        rows.eq('block depth station count', 4, len(depths), source)
+        for i, (x, y) in enumerate(expected):
+            actual = depths[i] if i < len(depths) else (None, None, None)
+            for label, wanted, got in (('X', x, actual[0]), ('Y', y, actual[1]),
+                                       ('depth', float(spec['l']), actual[2])):
+                rows.num(f'block blind hole {i+1} {label}', wanted, got, 1e-6, source)
+    return rows
+
+
 def check(part, design, out):
-    """Measure inserted rails; block and assembly adapters remain unfinished."""
-    if part.kind != 'rail':
+    """Measure individual components; assembly extraction is unfinished."""
+    if part.kind == 'assembly':
         return evaluate(part, {})
     replies = run_measure(design, [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},
         {'command': 'model.edges', 'params': {'body': part.code}},
-    ], out, 'cg-rail')
+    ], out, 'cg-' + part.kind)
     reply = replies[1]
     faces = reply['faces'] if isinstance(reply, dict) else reply[0]['faces']
     edge_reply = replies[2]
     edges = edge_reply['edges'] if isinstance(edge_reply, dict) else edge_reply[0]['edges']
-    return evaluate_rail(part, replies[0], faces, edges)
+    adapter = evaluate_rail if part.kind == 'rail' else evaluate_block
+    return adapter(part, replies[0], faces, edges)

@@ -228,3 +228,93 @@ class CGRailDepths(unittest.TestCase):
             edge['end'] = edge['mid'][:]
             edge['length'] /= 3.141592653589793
         self.assertEqual(self.checker.circular_boundaries(edges), [])
+
+
+class CGBlockMeasurements(unittest.TestCase):
+    setUpClass = classmethod(CGChecks.setUpClass.__func__)
+
+    @staticmethod
+    def fixture(model):
+        row = cg.BLOCKS[model]
+        w, length, b, c, diameter = (float(row[k]) for k in ('W', 'L', 'B', 'C', 'M'))
+        body = {'bodies': [{'closed': True, 'bbox': {
+            'min': [10, 100, 7], 'max': [10+w, 100+length, 50]}}]}
+        faces = [{'cylinder': {'radius': diameter/2,
+                  'origin': [10+x, 100+y, 9], 'axis': [0, 0, 1]}}
+                 for x in ((w-b)/2, (w+b)/2)
+                 for y in ((length-c)/2, (length+c)/2)]
+        return body, faces
+
+    def test_every_envelope_and_a_grid(self):
+        for model in cg.BLOCKS:
+            with self.subTest(model=model):
+                body, faces = self.fixture(model)
+                rows = self.checker.evaluate_block(cg.parse(model+'Z0C'), body, faces).rows
+                names = {'block.W', 'block.L'}
+                if model.endswith('A'):
+                    names |= {'block.B', 'block.C', 'block.B1', 'block.M'}
+                    names |= {f'block hole {i} {label}' for i in range(1, 5)
+                              for label in ('X', 'Y', 'diameter')}
+                for row in rows:
+                    if row[1] in names:
+                        self.assertIs(row[0], True, row)
+                # H is measured from the rail bottom, never block thickness.
+                self.assertIs(next(r for r in rows if r[1] == 'block.H')[0], False)
+                if model.endswith('C'):
+                    for label in ('B', 'C', 'C1', 'M'):
+                        self.assertIs(next(r for r in rows if r[1] == 'block.'+label)[0], False)
+
+    def test_grid_defects_fail(self):
+        for defect in ('missing', 'extra', 'shift_x', 'shift_y', 'diameter', 'tilted'):
+            with self.subTest(defect=defect):
+                body, faces = self.fixture('CGH25CA')
+                if defect == 'missing':
+                    faces.pop()
+                elif defect == 'extra':
+                    faces.append({'cylinder': {'radius': 3, 'origin': [12, 102, 9], 'axis': [0,0,1]}})
+                elif defect.startswith('shift'):
+                    # Moving the entire grid preserves B/C but breaks placement.
+                    for face in faces:
+                        face['cylinder']['origin'][0 if defect == 'shift_x' else 1] += 1
+                elif defect == 'diameter':
+                    faces[0]['cylinder']['radius'] += .2
+                else:
+                    faces[0]['cylinder']['axis'] = [0, 1, 0]
+                rows = self.checker.evaluate_block(cg.parse('CGH25CAZ0C'), body, faces).rows
+                self.assertTrue(any(r[0] is False for r in rows
+                                    if r[1].startswith('block hole ') or r[1] == 'block mounting hole count'))
+
+    def test_split_walls_and_non_mounting_axes(self):
+        body, faces = self.fixture('CGH25CA')
+        extra = {'cylinder': dict(faces[0]['cylinder'], axis=[0,0,-1])}
+        grease = {'cylinder': {'radius': 2, 'origin': [20,100,30], 'axis': [0,1,0]}}
+        self.assertEqual(self.checker.block_measurements(body, faces),
+                         self.checker.block_measurements(body, faces+[extra, grease]))
+
+    def test_invalid_bodies_and_component_routing(self):
+        body, faces = self.fixture('CGH25CA')
+        for bad in ({}, {'bodies': body['bodies']*2}, {'bodies': [{'closed': False}]}):
+            self.assertEqual(self.checker.block_measurements(bad, faces), ({}, []))
+        with self.assertRaisesRegex(ValueError, 'block-only'):
+            self.checker.evaluate_block(cg.parse('CGR25R280P'), body, faces)
+
+    def test_blind_depths_every_labelled_block(self):
+        for model, row in cg.BLOCKS.items():
+            if not row.get('l'):
+                continue
+            with self.subTest(model=model):
+                body, faces = self.fixture(model)
+                edges = []
+                for face in faces:
+                    x, y, _ = face['cylinder']['origin']
+                    for z in (50, 50-float(row['l'])):
+                        edges.append(CGRailDepths.circle(x, y, z, face['cylinder']['radius']))
+                part = cg.parse(model+'Z0C')
+                rows = self.checker.evaluate_block(part, body, faces, edges).rows
+                selected = [r for r in rows if r[1] == 'block.l' or r[1].startswith('block blind hole ')]
+                self.assertEqual(len(selected), 13)
+                self.assertTrue(all(r[0] is True for r in selected), selected)
+                edges[-1]['start'][2] += 1
+                bad = self.checker.evaluate_block(part, body, faces, edges).rows
+                self.assertIs(next(r for r in bad if r[1] == 'block.l')[0], False)
+                self.assertTrue(any(r[0] is False for r in bad if r[1].startswith('block blind hole ')))

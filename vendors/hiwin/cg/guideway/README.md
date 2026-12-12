@@ -9,7 +9,7 @@ from any future design tables. Its evaluator requires independent measurements:
 missing values fail, and mass rows are declared GAPs pending a cited material
 density. The rail-only measurement adapter extracts body bounds and cylinder axes from
 SolidCraft results, checking every station and both end distances. Circular boundary edges independently measure top counterbore and bottom blind-hole
-depths at every station. Thread pitch and block/assembly dimensions remain unmeasured.
+depths at every station. The block adapter measures envelope W/L and, for A mounting, the four-hole B/C/B1/M pattern and each labelled blind-hole depth l. These checks use translated body bounds, cylinder axes and circular boundary edges; they do not infer assembly H from block thickness. CC/HC secondary mounting patterns, other block dimensions, rail thread pitch and assemblies remain unmeasured.
 Synthetic regression tests exercise this adapter; no built model has been checked.
 Bottom-mounted rails use the distinct dimensions on printed page 149.
 Matched rail-set numerals are preserved by the ordering-code parser; special E
