@@ -1945,3 +1945,585 @@ status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
 note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[source]]
+id = "S124"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "124"
+
+[[dimension]]
+id = 213
+item = "QW17 SS length"
+value = "51"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 214
+item = "QW17 SS max_length"
+value = "53"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 215
+item = "QW17 ZZ length"
+value = "53"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 216
+item = "QW17 ZZ max_length"
+value = "56"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 217
+item = "QW17 DD length"
+value = "54.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 218
+item = "QW17 DD max_length"
+value = "56.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 219
+item = "QW17 KK length"
+value = "56.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 220
+item = "QW17 KK max_length"
+value = "59.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 221
+item = "QW21 SS length"
+value = "59"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 222
+item = "QW21 SS max_length"
+value = "63"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 223
+item = "QW21 ZZ length"
+value = "61"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 224
+item = "QW21 ZZ max_length"
+value = "67"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 225
+item = "QW21 DD length"
+value = "63"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 226
+item = "QW21 DD max_length"
+value = "67"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 227
+item = "QW21 KK length"
+value = "65"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 228
+item = "QW21 KK max_length"
+value = "71"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 229
+item = "QW27 SS length"
+value = "73.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 230
+item = "QW27 SS max_length"
+value = "77.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 231
+item = "QW27 ZZ length"
+value = "75.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 232
+item = "QW27 ZZ max_length"
+value = "81.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 233
+item = "QW27 DD length"
+value = "77.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 234
+item = "QW27 DD max_length"
+value = "81.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 235
+item = "QW27 KK length"
+value = "79.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 236
+item = "QW27 KK max_length"
+value = "85.2"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 237
+item = "QW35 SS length"
+value = "107"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 238
+item = "QW35 SS max_length"
+value = "111"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 239
+item = "QW35 ZZ length"
+value = "110"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 240
+item = "QW35 ZZ max_length"
+value = "116"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 241
+item = "QW35 DD length"
+value = "111"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 242
+item = "QW35 DD max_length"
+value = "115"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 243
+item = "QW35 KK length"
+value = "114"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 244
+item = "QW35 KK max_length"
+value = "120"
+status = "labelled"
+source = ["S126"]
+page = "126: table 2-7-11"
+
+[[dimension]]
+id = 245
+item = "QW17 t1"
+value = "1.6"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 246
+item = "QW17 t2"
+value = "1"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 247
+item = "QW21 t1"
+value = "2"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 248
+item = "QW21 t2"
+value = "1"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 249
+item = "QW27 t1"
+value = "2"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 250
+item = "QW27 t2"
+value = "1"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 251
+item = "QW35 t1"
+value = "2"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 252
+item = "QW35 t2"
+value = "1.5"
+status = "labelled"
+source = ["S125"]
+page = "125: table 2-7-9/10"
+
+[[dimension]]
+id = 253
+item = "QW17 r1_max"
+value = "0.4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 254
+item = "QW17 r2_max"
+value = "0.4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 255
+item = "QW17 E1"
+value = "2"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 256
+item = "QW17 E2"
+value = "4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 257
+item = "QW17 H1"
+value = "2.5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 258
+item = "QW21 r1_max"
+value = "0.4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 259
+item = "QW21 r2_max"
+value = "0.4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 260
+item = "QW21 E1"
+value = "2.5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 261
+item = "QW21 E2"
+value = "5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 262
+item = "QW21 H1"
+value = "3"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 263
+item = "QW27 r1_max"
+value = "0.5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 264
+item = "QW27 r2_max"
+value = "0.4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 265
+item = "QW27 E1"
+value = "2.5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 266
+item = "QW27 E2"
+value = "7"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 267
+item = "QW27 H1"
+value = "4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 268
+item = "QW35 r1_max"
+value = "0.5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 269
+item = "QW35 r2_max"
+value = "0.5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 270
+item = "QW35 E1"
+value = "2.5"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 271
+item = "QW35 E2"
+value = "10"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 272
+item = "QW35 H1"
+value = "4"
+status = "labelled"
+source = ["S127"]
+page = "127: table 2-7-15"
+
+[[dimension]]
+id = 273
+item = "QW21 oring_do"
+value = "2.5"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 274
+item = "QW21 oring_width"
+value = "1.5"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 275
+item = "QW21 oring_tolerance"
+value = "0.15"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 276
+item = "QW21 Tmax"
+value = "4.2"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 277
+item = "QW27 oring_do"
+value = "2.5"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 278
+item = "QW27 oring_width"
+value = "1.5"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 279
+item = "QW27 oring_tolerance"
+value = "0.15"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 280
+item = "QW27 Tmax"
+value = "5.7"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 281
+item = "QW35 oring_do"
+value = "4.5"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 282
+item = "QW35 oring_width"
+value = "1.5"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 283
+item = "QW35 oring_tolerance"
+value = "0.15"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"
+
+[[dimension]]
+id = 284
+item = "QW35 Tmax"
+value = "7.6"
+status = "labelled"
+source = ["S124"]
+page = "124: table 2-7-8"

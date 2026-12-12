@@ -14,6 +14,8 @@ def read(name):
 
 RAILS = {r['size']: r for r in read('rails.csv')}
 DIMENSIONS = read('dimensions.csv')
+PROTECTION = {(r['size'], r['option']): r for r in read('protection.csv')}
+MOUNTING = {r['size']: r for r in read('mounting.csv')}
 
 
 @dataclass(frozen=True)
@@ -35,6 +37,14 @@ class Part:
     @property
     def spec(self):
         return {r['label']: r['value'] for r in DIMENSIONS if r['model'] == self.model}
+
+    @property
+    def protection(self):
+        """Printed nominal and maximum lengths, not a guessed seal extension."""
+        if self.kind == 'rail':
+            raise ValueError('p.126 protection lengths apply to blocks only')
+        option = next((o for o in self.options if o in ('ZZ', 'DD', 'KK')), 'SS')
+        return PROTECTION[self.size, option]
 
     def rail_holes(self):
         """Equal end distances, Eq.2.3; non-standard E cannot exceed P/2."""

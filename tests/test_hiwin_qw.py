@@ -62,6 +62,45 @@ class QWCatalogueTests(unittest.TestCase):
             else:
                 self.assertEqual(r['status'], 'labelled')
 
+class QWAuxiliaryTests(unittest.TestCase):
+    def test_protection_lengths_for_every_size_and_option(self):
+        for size in qw.RAILS:
+            for option in ('SS', 'ZZ', 'DD', 'KK'):
+                suffix = '' if option == 'SS' else '+'+option
+                part = qw.parse(f'QWH{size}CAZAC{suffix}')
+                r = part.protection
+                self.assertEqual(r['source'], 'S126')
+                self.assertGreaterEqual(float(r['max_length']), float(r['length']))
+                if option == 'SS':
+                    self.assertEqual(float(r['length']), float(part.spec['L']))
+        with self.assertRaisesRegex(ValueError, 'blocks only'):
+            qw.parse('QWR17R110C').protection
+
+    def test_mounting_clearance_matches_dimension_tables(self):
+        for size, mounting in qw.MOUNTING.items():
+            for model in ('QWH'+size+'CA', 'QWW'+size+'CC'):
+                h1 = next(r['value'] for r in qw.DIMENSIONS if r['model'] == model and r['label'] == 'H1')
+                self.assertEqual(float(mounting['H1']), float(h1))
+
+    def test_rail_checks_measure_geometry_and_detect_defects(self):
+        # Load as a package so the checker keeps its normal relative imports.
+        import types
+        package = types.ModuleType('qw_check_test')
+        package.__path__ = [str(ROOT / 'vendors/hiwin/qw/guideway/src')]
+        sys.modules[package.__name__] = package
+        from qw_check_test.check import evaluate_rail
+        for size in qw.RAILS:
+            part = qw.parse(f'QWR{size}R'+qw.RAILS[size]['standard_lengths'].split('|')[0]+'C')
+            spec = {r['label']: r['value'] for r in qw.DIMENSIONS if r['model'] == 'QWH'+size+'CA'}
+            w, h = float(spec['WR']), float(spec['HR'])
+            measure = {'bodies': [{'closed': True, 'bbox': {'min': [-w/2, 0, 0], 'max': [w/2, part.length, h]}}]}
+            faces = [{'cylinder': {'radius': float(spec[d])/2, 'axis': [0,0,1], 'origin': [0,y,0]}}
+                     for y in part.rail_holes() for d in ('d','D')]
+            self.assertTrue(all(r[0] is True for r in evaluate_rail(part, measure, faces).rows))
+            faces.pop()
+            self.assertTrue(any(r[0] is False for r in evaluate_rail(part, measure, faces).rows))
+            self.assertTrue(any(r[0] is False for r in evaluate_rail(part, {}, []).rows))
+
 
 if __name__ == '__main__':
     unittest.main()

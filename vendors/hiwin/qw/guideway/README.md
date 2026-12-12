@@ -23,3 +23,17 @@ Mass checks require a declared GAP until density and the material composition of
 the assembled block are supported by an authoritative source. No density is
 inferred from a bounding box. No drawn-only dimension has been invented or
 back-solved.
+
+Additional catalogue tables now cover lubrication drilling and o-ring limits
+(p.124), seal and scraper thicknesses (p.125), nominal and maximum protection
+lengths (p.126), and installation shoulder/fillet limits (p.127). Installation
+limits describe the mating support; they are not radii to add to the part.
+`Part.protection` exposes the selected protection's printed lengths, including
+maximum screw/lip projection, independently of the base block length.
+
+`src/check.py` implements rail envelope and coaxial hole-pattern measurements
+from actual body bounds and cylindrical faces. It refuses blocks and assemblies
+until their measurement hooks exist. It does not yet check the rail section,
+counterbore floor depth or masses, and is not a complete spec check. Tests use
+synthetic measurements solely to verify that missing or wrong geometry fails;
+these are not evidence that a QW model has been built.
