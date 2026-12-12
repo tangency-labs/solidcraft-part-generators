@@ -52,8 +52,8 @@ pattern = '^S?HNTE[68](?:-[0-9]+)?$'
 flags = "i"
 confidence = "exact"
 params = {}
-examples = ["SHNTE6-3", "SHNTE6-6", "SHNTE8-3", "SHNTE8-8"]
-negative_examples = ["HNTE8-3", "SHNTE5-5", "SHNTE7-7", "SHNTU6-6"]
+examples = ["SHNTE6-3", "SHNTE6-6", "SHNTE8-3", "SHNTE8-8", "HNTE6-6", "HNTE8-8"]
+negative_examples = ["HNTE10-3", "SHNTE5-5", "SHNTE7-7", "SHNTU6-6"]
 
 [[declares.matches]]
 id = "hntasn8-nut"

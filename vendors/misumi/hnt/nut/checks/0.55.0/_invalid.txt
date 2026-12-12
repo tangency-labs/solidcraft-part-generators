@@ -28,3 +28,16 @@ HNTASN8-3	not sold on MISUMI US (2019 US catalogue)
 PACK-HNTASN8-7	not sold on MISUMI US (2019 US catalogue)
 SHNST6	`SHNST6` is not a MISUMI HNST stoppers ordering code
 SHNST8	`SHNST8` is not a MISUMI HNST stoppers ordering code
+HNTE6	not sold on MISUMI US (2019 US catalogue)
+HNTE8	not sold on MISUMI US (2019 US catalogue)
+HNTE8-3	not sold on MISUMI US (2019 US catalogue)
+PACK-HNTE6-6	`PACK-HNTE6-6` is not a MISUMI HNST stoppers ordering code
+PACK-HNTE8-8	`PACK-HNTE8-8` is not a MISUMI HNST stoppers ordering code
+HNTU6	not sold on MISUMI US (2019 US catalogue)
+HNTU8	not sold on MISUMI US (2019 US catalogue)
+SHNTU8	not sold on MISUMI US (2019 US catalogue)
+HNTUV6-3	not sold on MISUMI US (2019 US catalogue)
+HNTUZ8-6	not sold on MISUMI US (2019 US catalogue)
+PACK-HNTU8-3	not sold on MISUMI US (2019 US catalogue)
+PACK-HNTUV6-6	`PACK-HNTUV6-6` is not a MISUMI HNST stoppers ordering code
+SHNTU8-3	not sold on MISUMI US (2019 US catalogue)
