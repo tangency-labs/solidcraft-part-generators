@@ -148,3 +148,39 @@ class CounterboredCatalog(unittest.TestCase):
                            ('C-SCSGAW6-8', 'not sold on MISUMI US')]:
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, rule):
                 select(code)
+
+
+class ThroughHoleCatalog(unittest.TestCase):
+    def test_availability_and_conflicting_d18(self):
+        from vendors.misumi.scs.collar.src.catalog import _rows, through_selection, through_samples
+        rows = _rows('through-holes')
+        self.assertEqual(len(rows), 52)
+        self.assertEqual(len({(r['D'], r['B']) for r in rows}), 52)
+        codes = through_samples()
+        self.assertEqual(len(codes), len(set(codes)))
+        for row in rows:
+            for typ in ('SCSM', 'PSCSM', 'SSCSM', 'SCSW', 'PSCSW', 'SSCSW'):
+                code = typ + row['D'] + '-' + row['B']
+                with self.subTest(code=code):
+                    if row['D'] == '18':
+                        with self.assertRaisesRegex(ValueError, 'CONFLICT'):
+                            through_selection(code)
+                    elif typ in row['types'].split('|'):
+                        self.assertIn(code, codes)
+                        self.assertEqual(through_selection(code)['source'], 'US338')
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'unavailable'):
+                            through_selection(code)
+
+    def test_printed_exceptions_and_grammar(self):
+        from vendors.misumi.scs.collar.src.catalog import through_selection as select
+        self.assertEqual(select('SCSM16-10')['M'], 'M5')
+        self.assertEqual(select('SCSW16-10')['M1'], 'M4')
+        self.assertEqual(select('SCSM8-12')['P'], '18')
+        self.assertEqual(select('SCSM30-15')['D1'], '55')
+        for code, message in [('SSCSM30-25', 'unavailable'), ('SCSW35-15', 'starred'),
+                              ('SCSM7-8', 'D must'), ('SCSM6-12', 'B must'),
+                              ('SCSM06-8', 'integer'), ('SCSM6-8-Z', 'no added options'),
+                              ('C-SCSMAW6-8', 'not sold on MISUMI US')]:
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, message):
+                select(code)

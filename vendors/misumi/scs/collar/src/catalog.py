@@ -82,3 +82,36 @@ def counterbored_samples():
     """Enumerate unambiguous p.337 dots only, for future reader parity."""
     return [part_type + row['D'] + '-' + row['B']
             for row in _rows('counterbored') for part_type in row['types'].split('|')]
+
+
+def through_selection(code):
+    """Audit printed p.338 availability; no geometry support is claimed."""
+    code = code.strip().upper()
+    message = refusal(code)
+    if message:
+        raise ValueError(message)
+    match = re.fullmatch(r'(PSCSM|SSCSM|SCSM|PSCSW|SSCSW|SCSW)([1-9][0-9]*)-([1-9][0-9]*)', code)
+    if not match:
+        raise ValueError('through-hole rule: TYPE<D>-<B>, integer D and B; no added options')
+    typ, bore, width = match.groups()
+    sizes = [row for row in _rows('through-holes') if row['D'] == bore]
+    if not sizes:
+        raise ValueError('D must be listed in the 2019 US p.338 table')
+    row = next((row for row in sizes if row['B'] == width), None)
+    if row is None:
+        raise ValueError('B must be one of ' + ', '.join(r['B'] for r in sizes)
+                         + ' for D' + bore + ' (2019 US p.338)')
+    if row['ordering_conflict'] == 'true':
+        raise ValueError('CONFLICT: p.338 D18 tapped-only footnote and shared availability cells')
+    if typ not in row['types'].split('|'):
+        raise ValueError(typ + ' unavailable: p.338 availability columns and starred-width rule')
+    material = next(r for r in _rows('through-holes-types') if r['type'] == typ)
+    return dict(row, type=typ, material=material['material'], finish=material['finish'],
+                screw_material=material['screw_material'], mounting=material['mounting'])
+
+
+def through_samples():
+    """Enumerate unambiguous catalog codes for future reader parity."""
+    return [typ + row['D'] + '-' + row['B']
+            for row in _rows('through-holes') if row['ordering_conflict'] == 'false'
+            for typ in row['types'].split('|')]

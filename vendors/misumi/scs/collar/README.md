@@ -38,3 +38,10 @@ combinations. `counterbored_selection()` selects unambiguous availability dots;
 availability table prints a percent sign. Dimension-table asterisks and
 availability-table asterisks disagree in several rows; no general star-based
 availability rule is inferred. These are source audit helpers, not model support.
+
+The page 338 audit adds 52 dimensional rows for two through-hole and two
+coarse-tapped variants. `through_selection()` and `through_samples()` audit
+unambiguous ordering combinations. All D18 combinations remain refused: the
+shared D18/D20 availability cells and starred widths conflict with the D18
+`tapped only` footnote. M is the clamp screw; M1 is the independent mounting
+thread. No aluminum equivalence is inferred from a product URL.
