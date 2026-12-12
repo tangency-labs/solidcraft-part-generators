@@ -511,3 +511,41 @@ class CGInvalidComponentBounds(unittest.TestCase):
             measurement = {'bodies': bodies}
             self.assertIsNone(self.checker.single_body_bounds(measurement))
             self.assertEqual(self.checker.assembly_bounds(measurement), (None, []))
+
+
+class CGCoverStrip(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location('hiwin_cg_cover_check', PATH.with_name('check.py'))
+        cls.checker = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.checker)
+
+    def test_page_149_inventory(self):
+        self.assertEqual(len(self.checker.COVER_JIGS), 12)
+        for row in self.checker.COVER_JIGS.values():
+            self.assertEqual((row['source'], row['page']), ('CG149', '149'))
+            self.assertAlmostEqual(float(row['H3']), float(row['HC'])+float(row['H2']))
+            self.assertAlmostEqual(float(row['N']), float(row['N1'])+float(row['N2']))
+            self.assertAlmostEqual(float(row['HC']), float(cg.BLOCKS['CGH'+row['size']+'CA']['HR'])+0.2)
+
+    def test_standard_plastic_jig_rows_for_every_size_and_mounting(self):
+        for size in cg.SIZES:
+            length = 570 if size == 45 else 280
+            for mounting in ('R', 'T'):
+                for code in (f'CGR{size}{mounting}{length}P+CS',
+                             f'CGH{size}CA1{mounting}{length}ZAP+CS'):
+                    with self.subTest(code=code):
+                        part = cg.parse(code)
+                        requirements = {n: (v, s) for n,v,s in self.checker.requirements(part)}
+                        for label in self.checker.COVER_LABELS:
+                            expected = float(self.checker.COVER_JIGS['plastic'+str(size)][label])
+                            self.assertEqual(requirements['cover_jig.'+label], (expected, 'CG149 p.149'))
+                        rows = self.checker.evaluate(part, {}).rows
+                        jig_rows = [r for r in rows if r[1].startswith('cover_jig.')]
+                        self.assertEqual(len(jig_rows), 8)
+                        self.assertTrue(all(r[0] is False for r in jig_rows))
+
+    def test_other_protection_does_not_claim_cover_dimensions(self):
+        for suffix in ('', '+RC'):
+            part = cg.parse('CGR25R280P'+suffix)
+            self.assertFalse(any(n.startswith('cover_jig.') for n,_,_ in self.checker.requirements(part)))

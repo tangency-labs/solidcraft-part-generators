@@ -21,3 +21,9 @@ is preserved in `data/seal-lengths.csv`; sealed assemblies remain refused.
 Page 141 does not establish hole offsets from the extended block ends, so
 those longitudinal position rows are declared GAPs. Transverse positions,
 pattern spans, diameters and measured depths remain independently checked.
+
+Cover-strip codes (`+CS`) additionally require the eight printed dimensions
+of the standard plastic end jig and covered rail on page 149, section (6).
+The checker does not substitute the bare rail height for HC. These rows fail
+until independently measured geometry is available. The optional metal end jig
+has its own cited transcription, but no ordering selector is claimed for it.

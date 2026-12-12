@@ -57,3 +57,9 @@ name = "Overall block length with standard and double seals"
 source = "CG141"
 status = "labelled"
 note = "Table 2-8-18. DD+CS differs from DD for sizes 30 and 35. Total length does not establish seal extension at each end."
+
+[[dimension]]
+name = "Cover strip and end jig dimensions"
+source = "CG149"
+status = "labelled"
+note = "Section (6): H3, HC, H2, N, N1, N2, B and B1 for all six sizes, separately for standard plastic and optional metal end jigs. HC is the rail height with cover strip. No metal jig ordering selector is printed on page 133."
