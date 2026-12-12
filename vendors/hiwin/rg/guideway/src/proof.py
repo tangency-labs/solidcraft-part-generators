@@ -17,11 +17,11 @@ def drawing(code):
     p = parse(code)
     if p.kind == 'rail':
         raise ValueError('GAP: isolated rail end view is not printed; side hole section cannot prove an end section')
-    # X=0 is inside a standalone block. For a set select the centre of its
-    # first block, rather than cutting the empty end of the rail.
-    at = 0
+    # Select the existing front end-envelope face, rather than an interior
+    # section through mounting bores. This remains a diagnostic comparison.
+    at = -p.block['L']/2
     if p.kind == 'set':
-        at = p.rail_length/2 - (p.n_blocks-1)*(p.block['L']+10)/2
+        at += p.rail_length/2 - (p.n_blocks-1)*(p.block['L']+10)/2
     return dict(DRAWINGS[p.series, p.size], size_mm=(p.block['W'], p.block['H']),
                 origin_mm=(0, p.block['H']/2), plane='x', at=at, pad=.1,
                 source_html='HIWIN 2024 printed p.'+('166' if p.series == 'RGH' else '168'))

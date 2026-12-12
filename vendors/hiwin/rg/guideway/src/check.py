@@ -27,9 +27,19 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
         actual = max(b['max'][0] for b in boxes)-min(b['min'][0] for b in boxes) if all(boxes) else None
         rows.num(name+' L overall end envelope', part.block['L'], actual, .005, 'S17 p.161/166/168')
         box = boxes[0]
-        rows.num(name+' N rail-side overhang', part.block['N'],
-                 (box['max'][1]-box['min'][1]-part.rail['WR'])/2 if box else None,
-                 .005, 'S17 p.166/168')
+        rail_box = bodies.get('Rail', {}).get('bbox', {})
+        if part.kind == 'block':
+            rows.gap(name+' N rail-side overhang', part.block['N'],
+                     bodies.get(name, {}).get('volume_mm3'), 'S17 p.166/168',
+                     'Standalone block has no rail; channel-side face measurement is not implemented. Shown value is body volume mm3, not N.')
+        else:
+            # N is each overhang, not half the difference of nominal widths.
+            # Separate sides also detect a displaced block or rail.
+            for side, actual in (
+                    ('left', rail_box['min'][1]-box['min'][1] if box and rail_box else None),
+                    ('right', box['max'][1]-rail_box['max'][1] if box and rail_box else None)):
+                rows.num(name+' N '+side+' rail-side overhang', part.block['N'],
+                         actual, .005, 'S17 p.166/168')
     def omission(label, expected, body, source, reason):
         # Like HNT: volume is evidence of a built body, not a dimension proxy.
         rows.gap(label+' (body volume mm3 shown)', expected,

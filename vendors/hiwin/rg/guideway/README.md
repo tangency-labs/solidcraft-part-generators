@@ -31,3 +31,9 @@ not claim checks of an absent rail.
 These measurements still require execution against built models in CI.
 Unknown accessories, repeated accessories and incompatible dust codes are refused
 by the independent catalogue reader using pp.152-153.
+
+Assembly N overhangs use the measured rail and block bounds on each side,
+so rail width errors and block displacement cannot hide behind nominal WR.
+Standalone N remains a GAP pending channel-side face measurements.
+Diagnostic end-view planes select the first block's front end-envelope face;
+they do not establish a like-for-like outline match.

@@ -112,7 +112,7 @@ class RGIndependentRows(unittest.TestCase):
     def test_proof_registration_covers_both_series_all_sizes(self):
         self.assertEqual(len(self.proof.DRAWINGS), 16)
         self.assertEqual(self.proof.drawing('RGW45CC')['plane'], 'x')
-        self.assertEqual(self.proof.drawing('RGW45CC')['at'], 0)
+        self.assertEqual(self.proof.drawing('RGW45CC')['at'], -rg.parse('RGW45CC').block['L']/2)
         with self.assertRaisesRegex(ValueError, 'GAP'):
             self.proof.drawing('RGR15R160')
 
@@ -226,3 +226,47 @@ class RGRailLengthMeasurements(unittest.TestCase):
         self.assertTrue(any('ratio has not been measured' in n for n in notes))
         notes = RGIndependentRows.proof.notes('RGW45CC', {}, {'scale_x_vs_y': 1.25})
         self.assertTrue(any('1.250000' in n for n in notes))
+
+
+class RGOverhangMeasurements(unittest.TestCase):
+    def test_each_side_uses_measured_rail_and_block(self):
+        RGIndependentRows.setUpClass()
+        part = rg.parse('RGH20CA2R1000ZAH')
+        rail = dict(min=[0, -10, 0], max=[1000, 10, 21])
+        block = dict(min=[400, -22, 5], max=[457.5, 22, 34])
+        measurement = dict(bodies=[dict(name='Rail', bbox=rail),
+                                  dict(name='Block 1', bbox=block)])
+        def overhangs():
+            return {r[1]: r[0] for r in RGIndependentRows.check.evaluate(
+                part, measurement, {}).rows if r[1].startswith('Block 1 N ')}
+        self.assertTrue(all(v is True for v in overhangs().values()))
+        rail['min'][1] -= 1
+        self.assertIs(overhangs()['Block 1 N left rail-side overhang'], False)
+        self.assertIs(overhangs()['Block 1 N right rail-side overhang'], True)
+        rail['min'][1] += 1
+        block['min'][1] += 1
+        block['max'][1] += 1
+        self.assertTrue(all(v is False for v in overhangs().values()))
+        measurement['bodies'].pop(0)
+        self.assertTrue(all(v is False for v in overhangs().values()))
+
+    def test_standalone_overhang_is_an_explicit_gap(self):
+        from runtime.check import GAP
+        RGIndependentRows.setUpClass()
+        rows = RGIndependentRows.check.evaluate(rg.parse('RGW45CC'), dict(bodies=[
+            dict(name='Block 1', volume_mm3=1000,
+                 bbox=dict(min=[-53, -60, 8], max=[53, 60, 60]))]), {}).rows
+        row = next(r for r in rows if 'N rail-side overhang' in r[1])
+        self.assertEqual(row[0], GAP)
+
+    def test_proof_plane_is_front_face_for_every_registered_block(self):
+        RGIndependentRows.setUpClass()
+        for line in (DIRECTORY/'codes.txt').read_text().splitlines():
+            if not line or line.startswith(('#', '!')): continue
+            part = rg.parse(line.split()[0])
+            if not part.block: continue
+            centre = 0 if part.kind == 'block' else (
+                part.rail_length/2-(part.n_blocks-1)*(part.block['L']+10)/2)
+            with self.subTest(code=part.code):
+                self.assertAlmostEqual(RGIndependentRows.proof.drawing(part.code)['at'],
+                                       centre-part.block['L']/2)
