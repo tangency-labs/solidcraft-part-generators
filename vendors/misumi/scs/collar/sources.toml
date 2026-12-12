@@ -1,0 +1,44 @@
+[meta]
+clean_room = "Supplied public 2019 US catalogue pages only; no CAD or other-region dimensions used."
+
+[[source]]
+id = "US332"
+catalogue = "MISUMI FA catalogue 2019 US: Slit standard"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0332.pdf"
+pages = "332; PDF page index 0"
+
+[[source]]
+id = "US334"
+catalogue = "MISUMI FA catalogue 2019 US: Split standard"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0334.pdf"
+pages = "334; PDF page index 0"
+
+[[source]]
+id = "US337"
+catalogue = "MISUMI FA catalogue 2019 US: Counterbored mounting holes"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0336.pdf"
+pages = "337; PDF page index 0"
+
+[[source]]
+id = "US338"
+catalogue = "MISUMI FA catalogue 2019 US: Through mounting holes"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0338.pdf"
+pages = "338; PDF page index 0"
+
+[[source]]
+id = "US343"
+catalogue = "MISUMI FA catalogue 2019 US: Urethane slit and split"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0342.pdf"
+pages = "343; PDF page index 0"
+
+[[source]]
+id = "US347"
+catalogue = "MISUMI FA catalogue 2019 US: Bearing fixing slit"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0346.pdf"
+pages = "347; PDF page index 0"
+
+[[source]]
+id = "US_LOOKUP"
+catalogue = "Supplied MISUMI US ordering-code resolution audit, checked 2026-12-11"
+url = "https://us.misumi-ec.com/"
+pages = "Not a dimensional source; exact-code lookup only"
