@@ -14,7 +14,7 @@ or the printed clearance diameter for B mounting; `thread_depth` is populated
 only where the table explicitly prints M×l. `NONE` means absent, not zero.
 Mass columns use kg and kg/m, respectively. Other dimension columns use mm.
 
-`src/catalog.py` decodes ordering fields independently of future design
+`src/catalogue.py` decodes ordering fields independently of future design
 tables. It retains special-part and accessory requests; it does not certify
 that a rail has a valid end-cut pattern or that requested geometry is supported.
 It checks the printed 100–4000 mm range (p.95 table 2-5-3).
@@ -59,8 +59,11 @@ bounds. H is an assembly datum height, so a detached block thickness cannot
 certify it. Block mounting pitches B/C, nominal hole diameter and transverse offset B1
 are also measured from four vertical mounting axes forming a rectangle. Split
 walls are deduplicated; missing holes and malformed rectangles cannot certify
-the pattern. An asymmetric pattern cannot certify B1. Thread depth is not
-inferred from cylinder origins. Assembly bounds independently establish each block L/W/H/H1/N and rail
+the pattern. An asymmetric pattern cannot certify B1. Nominal blind mounting depth is measured only when all four holes have full
+circular rims at the top and at equal blind bottoms. Through holes, missing
+or duplicate rims and split arcs cannot certify thread_depth. This measures
+the nominal hole depth, not helical thread detail; cylinder origins supply
+no depth datum. Assembly bounds independently establish each block L/W/H/H1/N and rail
 WR/HR/length when the rail datum is unambiguous. Remaining block dimensions
 and assembly holes remain unimplemented: their rows fail rather than
 borrowing expected dimensions.
@@ -76,7 +79,7 @@ rail dimensional blank in every listed size. The blank includes the printed
 WR/HR envelope and nominal d/D/h bores at pitch P and symmetric end distance E.
 It has **no raceways** and is not a functional guideway. It is deliberately
 unregistered. `src/rail.py` supplies the independent, narrower acceptance
-boundary; `src/catalog.py` remains the full catalog grammar decoder.
+boundary; `src/catalogue.py` remains the full catalog grammar decoder.
 
 Only standard HGR top-mounted rails, accuracy C/H/P metadata, and lengths
 L = 2E + nP within 100–4000 mm are supported by this staged reader. Other

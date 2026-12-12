@@ -134,7 +134,7 @@ def counterbore_depth(edges, stations, diameters, bottom, top, midline):
     return sum(depths)/len(depths)
 
 
-def block_measurements(measurement, faces=()):
+def block_measurements(measurement, faces=(), edges=()):
     """Observe the bare block envelope, without confusing H with thickness.
 
     H is the assembled height above the rail mounting datum. A detached
@@ -177,10 +177,46 @@ def block_measurements(measurement, faces=()):
     result.update(B=y1-y0, C=x1-x0, nominal_hole=2*radii[0])
     # B1 is the transverse edge offset on both sides. An off-centre pattern
     # can establish its own pitch but cannot establish the symmetric offset.
-    edges = (y0-lo[1], hi[1]-y1)
-    if abs(edges[0]-edges[1]) <= 1e-6:
-        result['B1'] = edges[0]
+    offsets = (y0-lo[1], hi[1]-y1)
+    if abs(offsets[0]-offsets[1]) <= 1e-6:
+        result['B1'] = offsets[0]
+    depth = mounting_depth(edges, points, 2*radii[0], lo[2], hi[2])
+    if depth is not None:
+        result['thread_depth'] = depth
     return result
+
+
+def mounting_depth(edges, points, diameter, bottom, top):
+    """Observe nominal blind mounting depth, not a thread's helical detail.
+
+    Each of the four mounting axes needs a closed rim at the top and a
+    second at the same blind depth. Through holes, split arcs, duplicate
+    rims and unequal bottoms do not establish the printed nominal depth.
+    Cylinder origins have no role in locating the blind bottoms.
+    """
+    rings = []
+    for edge in edges:
+        a, b, m = (edge.get(key) for key in ('start', 'end', 'mid'))
+        if a is None or b is None or m is None:
+            continue
+        if math.dist(a, b) > 1e-7 or abs(a[2]-m[2]) > 1e-7:
+            continue
+        radius = math.dist(a, m)/2
+        if radius <= 0 or abs(edge.get('length', 0)-2*math.pi*radius) > 1e-6:
+            continue
+        if abs(2*radius-diameter) <= 1e-6:
+            rings.append(tuple((a[i]+m[i])/2 for i in range(3)))
+    depths = []
+    for x, y in points:
+        levels = sorted(z for cx, cy, z in rings
+                        if abs(cx-x) <= 1e-6 and abs(cy-y) <= 1e-6)
+        if (len(levels) != 2 or abs(levels[1]-top) > 1e-6 or
+                not bottom+1e-6 < levels[0] < top-1e-6):
+            return None
+        depths.append(top-levels[0])
+    if len(depths) != 4 or max(depths)-min(depths) > 1e-6:
+        return None
+    return sum(depths)/len(depths)
 
 
 def assembly_measurements(measurement, count):
@@ -229,7 +265,7 @@ def evaluate(part, measurement, faces, edges=()):
     if part.kind == 'rail':
         measured = rail_measurements(measurement, faces, edges)
     elif part.kind == 'block':
-        measured = block_measurements(measurement, faces)
+        measured = block_measurements(measurement, faces, edges)
     assembly = assembly_measurements(measurement, part.count) if part.kind == 'assembly' else None
     pending = []
     for spec in specifications(part):

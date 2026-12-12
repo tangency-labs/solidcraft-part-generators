@@ -283,6 +283,63 @@ class IndependentCheckTests(unittest.TestCase):
                 # Losing one wall must not leave a certifiable rectangle.
                 self.assertNotIn('B', self.check.block_measurements(model, faces[2:]))
 
+    def test_every_printed_nominal_depth_has_an_independent_observation(self):
+        import math
+        for key, row in qh.BLOCKS.items():
+            if row['thread_depth'] == 'NONE':
+                continue
+            with self.subTest(block=key):
+                width, length = float(row['W']), float(row['L'])
+                depth, radius = float(row['thread_depth']), float(row['nominal_hole'])/2
+                top = depth+20
+                model = dict(bodies=[dict(closed=True, bbox=dict(
+                    min=[0, -width/2, 3], max=[length, width/2, top]))])
+                points = [(length/2+x, y)
+                          for x in (-float(row['C'])/2, float(row['C'])/2)
+                          for y in (-float(row['B'])/2, float(row['B'])/2)]
+                faces = [dict(cylinder=dict(radius=radius, origin=[x, y, -99],
+                                           axis=[0, 0, -1])) for x, y in points]
+                edges = [dict(start=[x+radius, y, z], end=[x+radius, y, z],
+                              mid=[x-radius, y, z], length=2*math.pi*radius)
+                         for x, y in points for z in (top-depth, top)]
+                observed = self.check.block_measurements(model, faces, edges)
+                self.assertAlmostEqual(observed['thread_depth'], depth)
+                rows = {r[1]: r for r in self.check.evaluate(
+                    qh.catalogue(key+'ZAC'), model, faces, edges).rows}
+                self.assertIs(rows['block thread_depth'][0], True)
+
+    def test_nominal_mounting_depth_uses_rims_not_axis_origins(self):
+        import math
+        model = {'bodies': [dict(closed=True, bbox=dict(
+            min=[10, -40, 7], max=[110, 40, 37]))]}
+        points = [(x, y) for x in (30, 90) for y in (-25, 25)]
+        faces = [dict(cylinder=dict(radius=2.5, origin=[x, y, -1000],
+                                   axis=[0, 0, 1])) for x, y in points]
+        def rims(depth):
+            return [dict(start=[x+2.5, y, z], end=[x+2.5, y, z],
+                         mid=[x-2.5, y, z], length=5*math.pi)
+                    for x, y in points for z in (37-depth, 37)]
+        for depth in (6, 8.125):
+            edges = rims(depth)
+            observed = self.check.block_measurements(model, faces, edges)
+            self.assertEqual(observed['thread_depth'], depth)
+        # Printed QHH20CA depth is 6 mm; an observed 8.125 must fail.
+        rows = {r[1]: r for r in self.check.evaluate(
+            qh.catalogue('QHH20CAZAC'), model, faces, rims(8.125)).rows}
+        self.assertIs(rows['block thread_depth'][0], False)
+        self.assertEqual(rows['block thread_depth'][3], '8.1250')
+        missing = rims(6)[1:]
+        duplicate = rims(6)+[rims(6)[0]]
+        partial = rims(6)
+        partial[0]['length'] /= 2
+        unequal = rims(6)
+        for key in ('start', 'end', 'mid'):
+            unequal[0][key][2] += 1
+        for invalid in ([], missing, duplicate, partial, unequal, rims(30)):
+            with self.subTest(edges=len(invalid)):
+                self.assertNotIn('thread_depth', self.check.block_measurements(
+                    model, faces, invalid))
+
     def test_block_pattern_observes_errors_without_catalogue_selection(self):
         model = {'bodies': [dict(closed=True, bbox=dict(
             min=[0, -40, 0], max=[100, 40, 30]))]}
