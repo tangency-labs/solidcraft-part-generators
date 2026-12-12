@@ -42,3 +42,6 @@ id = "US_LOOKUP"
 catalogue = "Supplied MISUMI US ordering-code resolution audit, checked 2026-12-11"
 url = "https://us.misumi-ec.com/"
 pages = "Not a dimensional source; exact-code lookup only"
+
+[transcription]
+slit_standard = "US332, printed page 332: lower dimensional and availability table; upper drawing for common dimensions. Slash retains parenthesised alternative, colon retains interval, NONE retains dash. No material assignment inferred for alternatives."

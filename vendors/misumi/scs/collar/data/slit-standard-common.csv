@@ -1,0 +1,11 @@
+key,value,unit,applies,source,page,status
+bore_lower_deviation,0.01,mm,all,US332,2019 US p.332,labelled
+bore_upper_deviation,0.05,mm,all,US332,2019 US p.332,labelled
+outer_diameter_tolerance,0.1,mm,all,US332,2019 US p.332,labelled
+width_tolerance,0.1,mm,all,US332,2019 US p.332,labelled
+perpendicularity,0.02,mm,all,US332,2019 US p.332,labelled
+screw_axial_position,0.5,B,all,US332,2019 US p.332,labelled
+counterbore_diameter,2,R,all,US332,2019 US p.332,labelled
+chamfer_small,0.5,mm,D3:D25,US332,2019 US p.332,labelled
+chamfer_medium,1,mm,D30:D60,US332,2019 US p.332,labelled
+chamfer_large,1.5,mm,D80:D100,US332,2019 US p.332,labelled

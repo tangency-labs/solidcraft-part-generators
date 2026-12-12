@@ -35,7 +35,7 @@ def copy_tools(root, tools=(), runtime=False, schema=False):
 
 def run_tool(root, name, *args, **extra):
     return subprocess.run([sys.executable, str(Path(root) / "tools" / name), *args], capture_output=True, text=True,
-                          cwd=str(root), env=env(**extra))
+                          cwd=str(root), env=env(GIT_CEILING_DIRECTORIES=str(Path(root).resolve().parent), **extra))
 
 
 def write(root, rel, text):

@@ -12,3 +12,13 @@ US standard code only when the lookup found one.
 The dimensional sources to use are the 2019 US catalogue pages in `sources.toml`.
 No Economy Series dimensions, builder, screenshots or check results were copied.
 See the root `LANE-NOTES.md` for the unresolved source conflict and remaining work.
+
+The page 332 transcription now records all 45 printed size rows in
+`data/slit-standard.csv`, including unavailable D60, D80 and D100 rows (empty
+`types`). Availability is separate from dimensions. A slash retains a printed
+parenthesised alternative; it does not select a material. A colon retains the
+printed Z interval; `NONE` means the table prints a dash, not zero. Interpretation
+of the parenthesised alternatives remains unresolved, so these are audit data,
+not model configurations. `slit-standard-common.csv` records the labelled
+geometric tolerances, chamfers and dimensional relationships. Surface roughness
+is a manufacturing requirement, not a geometric measurement.
