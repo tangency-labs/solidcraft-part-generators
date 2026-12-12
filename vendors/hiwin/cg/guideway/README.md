@@ -8,8 +8,8 @@ This folder is incomplete and is not an insertable generator. It contains cited 
 from any future design tables. Its evaluator requires independent measurements:
 missing values fail, and mass rows are declared GAPs pending a cited material
 density. The rail-only measurement adapter extracts body bounds and cylinder axes from
-SolidCraft results, checking every station and both end distances. It does not
-yet measure depths or thread pitch, or extract block/assembly dimensions.
+SolidCraft results, checking every station and both end distances. Circular boundary edges independently measure top counterbore and bottom blind-hole
+depths at every station. Thread pitch and block/assembly dimensions remain unmeasured.
 Synthetic regression tests exercise this adapter; no built model has been checked.
 Bottom-mounted rails use the distinct dimensions on printed page 149.
 Matched rail-set numerals are preserved by the ordering-code parser; special E

@@ -5,6 +5,7 @@ Absent geometric measurements fail. Mass remains an explicit GAP until a
 catalogue material and independent density source have been established.
 """
 import csv
+import math
 from pathlib import Path
 from runtime.check import Rows, GAP, hole_cylinders, run_measure
 
@@ -61,7 +62,7 @@ def rail_measurements(measurement, faces, mounting):
     No design parameters or catalogue dimensions are used for extraction.
     A single rail body is required. Cylinder groups use measured radii, so a
     wrong diameter cannot be silently replaced by its expected value.
-    Axial depths require separate face probes and are deliberately absent.
+    Axial depths are extracted separately from circular boundary edges.
     """
     bodies = measurement.get('bodies', [])
     if len(bodies) != 1 or not bodies[0].get('closed'):
@@ -91,17 +92,99 @@ def rail_measurements(measurement, faces, mounting):
     return result, stations
 
 
-def evaluate_rail(part, measurement, faces):
+def circular_boundaries(edges):
+    """Recover horizontal circular boundaries from measured edge geometry.
+
+    Three points and the measured arc length must agree. Straight edges,
+    non-circular curves and tilted circles cannot establish a hole depth.
+    Split arcs at the same height are merged later at their cylinder axis.
+    """
+    from runtime.proof.section import Edge
+    circles = []
+    for edge in edges:
+        points = [edge.get(k) for k in ('start', 'mid', 'end')]
+        if any(p is None or len(p) != 3 for p in points):
+            continue
+        a, m, b = points
+        if max(p[2] for p in points)-min(p[2] for p in points) > 1e-7:
+            continue
+        if abs(math.dist(a, b)-edge['length']) < 1e-9:
+            continue
+        try:
+            arc = Edge(a[:2], b[:2], m[:2])
+        except (ZeroDivisionError, ValueError):
+            continue
+        if abs(arc.length()-edge['length']) > 1e-7*max(1, edge['length']):
+            continue
+        circles.append((arc.c[0], arc.c[1], arc.r, a[2]))
+    return circles
+
+
+def rail_depths(measurement, faces, edges, mounting):
+    """Return (station from first end, depth or None) from boundary levels.
+
+    A depth needs precisely two measured levels at its measured cylinder.
+    Top counterbores must open at the top; bottom blind holes at the bottom.
+    No expected dimension selects or repairs a measured depth.
+    """
+    bodies = measurement.get('bodies', [])
+    if len(bodies) != 1 or not bodies[0].get('closed'):
+        return []
+    bounds = bodies[0].get('bbox', {})
+    lo, hi = bounds.get('min'), bounds.get('max')
+    if lo is None or hi is None:
+        return []
+    cylinders = [c for c in hole_cylinders(faces, tol=1e-7)
+                 if abs(c['axis'][2]) > 1-1e-9]
+    radii = sorted(set(c['radius'] for c in cylinders))
+    if len(radii) != (1 if mounting == 'T' else 2):
+        return []
+    radius = radii[-1]
+    circles = circular_boundaries(edges)
+    result = []
+    for cylinder in cylinders:
+        if cylinder['radius'] != radius:
+            continue
+        x, y, _ = cylinder['origin']
+        levels = sorted({round(z, 7) for cx, cy, r, z in circles
+                         if abs(cx-x) < 1e-7 and abs(cy-y) < 1e-7
+                         and abs(r-radius) < 1e-7})
+        depth = None
+        if len(levels) == 2:
+            bottom, top = levels
+            if mounting == 'R' and abs(top-hi[2]) < 1e-7 and lo[2] < bottom < top:
+                depth = top-bottom
+            if mounting == 'T' and abs(bottom-lo[2]) < 1e-7 and bottom < top < hi[2]:
+                depth = top-bottom
+        result.append((y-lo[1], depth))
+    return sorted(result, key=lambda row: row[0])
+
+
+def evaluate_rail(part, measurement, faces, edges=()):
     """Check every station, both ends and both diameters of top rail holes."""
     if part.kind != 'rail':
         raise ValueError('rail measurement adapter requires a rail-only code')
     measured, stations = rail_measurements(measurement, faces, part.mounting)
+    depths = rail_depths(measurement, faces, edges, part.mounting)
+    label = 'rail.depth' if part.mounting == 'T' else 'rail.h'
+    valid_depths = [depth for _, depth in depths]
+    if valid_depths and all(d is not None for d in valid_depths):
+        # Individual rows below also reject a wrong depth at any station.
+        measured[label] = valid_depths[0]
     rows = evaluate(part, measured)
     source = 'CG144 p.144 table 2-8-25 and equation 2.1'
     spec = BOTTOM[str(part.size)] if part.mounting == 'T' else BLOCKS[f'CGH{part.size}CA']
     pitch, end = float(spec['P']), float(spec['E'])
     count = round((part.length-2*end)/pitch)+1
     rows.eq('rail mounting station count', count, len(stations), source)
+    depth_source = spec['source'] + ' p.' + spec['page']
+    rows.eq('rail depth station count', count, len(depths), depth_source)
+    for i in range(count):
+        y, depth = depths[i] if i < len(depths) else (None, None)
+        rows.num(f'rail depth {i+1} station', end+i*pitch, y, 1e-6, source)
+        rows.num(f'rail depth {i+1}', float(spec['depth' if part.mounting == 'T' else 'h']),
+                 depth, 1e-6, depth_source)
+
     for i in range(count):
         station = stations[i] if i < len(stations) else (None, None)
         rows.num(f'rail hole {i+1} from first end', end+i*pitch, station[0], 1e-6, source)
@@ -133,7 +216,10 @@ def check(part, design, out):
     replies = run_measure(design, [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},
+        {'command': 'model.edges', 'params': {'body': part.code}},
     ], out, 'cg-rail')
     reply = replies[1]
     faces = reply['faces'] if isinstance(reply, dict) else reply[0]['faces']
-    return evaluate_rail(part, replies[0], faces)
+    edge_reply = replies[2]
+    edges = edge_reply['edges'] if isinstance(edge_reply, dict) else edge_reply[0]['edges']
+    return evaluate_rail(part, replies[0], faces, edges)

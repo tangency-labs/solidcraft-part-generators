@@ -157,3 +157,74 @@ class CGRailMeasurements(unittest.TestCase):
         body, faces = self.fixture()
         for bad in ({}, {'bodies': body['bodies']*2}, {'bodies': [{'closed': False}]}):
             self.assertEqual(self.checker.rail_measurements(bad, faces, 'R'), ({}, []))
+
+
+class CGRailDepths(unittest.TestCase):
+    setUpClass = classmethod(CGChecks.setUpClass.__func__)
+
+    @staticmethod
+    def circle(x, y, z, radius):
+        import math
+        return {'start': [x+radius, y, z], 'mid': [x-radius, y, z],
+                'end': [x+radius, y, z], 'length': 2*math.pi*radius}
+
+    def fixture(self, size, mounting):
+        row = self.checker.BOTTOM[str(size)] if mounting == 'T' else cg.BLOCKS[f'CGH{size}CA']
+        pitch, end = float(row['P']), float(row['E'])
+        length = 2*end+2*pitch
+        width, height = float(row['WR']), float(row['HR'])
+        body = {'bodies': [{'closed': True, 'bbox': {
+            'min': [10, 100, 4], 'max': [10+width, 100+length, 4+height]}}]}
+        x = 10+width/2
+        faces, edges = [], []
+        for station in range(3):
+            y = 100+end+station*pitch
+            radii = [float(row['thread_d'])/2] if mounting == 'T' else [float(row['d'])/2, float(row['D'])/2]
+            for radius in radii:
+                faces.append({'cylinder': {'radius': radius, 'origin': [x,y,9], 'axis': [0,0,1]}})
+            radius = radii[-1]
+            levels = (4, 4+float(row['depth'])) if mounting == 'T' else (4+height-float(row['h']), 4+height)
+            edges.extend(self.circle(x,y,z,radius) for z in levels)
+        part = cg.parse(f'CGR{size}{mounting}{int(length)}P')
+        return part, body, faces, edges
+
+    def test_every_size_and_mounting_depth(self):
+        for size in cg.SIZES:
+            for mounting in ('R', 'T'):
+                with self.subTest(size=size, mounting=mounting):
+                    part, body, faces, edges = self.fixture(size, mounting)
+                    rows = self.checker.evaluate_rail(part, body, faces, edges).rows
+                    depth_rows = [r for r in rows if r[1] in ('rail.h', 'rail.depth') or r[1].startswith('rail depth')]
+                    self.assertEqual(len(depth_rows), 8)
+                    self.assertTrue(all(r[0] is True for r in depth_rows), depth_rows)
+                    # Boundary duplication must not create another depth level.
+                    self.assertEqual(self.checker.rail_depths(body, faces, edges, mounting),
+                                     self.checker.rail_depths(body, faces, edges*2, mounting))
+
+    def test_corrupt_boundary_cannot_pass(self):
+        for mounting in ('R', 'T'):
+            for fault in ('missing', 'depth', 'axis', 'length', 'tilted', 'extra'):
+                with self.subTest(mounting=mounting, fault=fault):
+                    part, body, faces, edges = self.fixture(25, mounting)
+                    if fault == 'missing':
+                        del edges[2]
+                    elif fault == 'length':
+                        edges[2]['length'] += .1
+                    elif fault == 'tilted':
+                        edges[2]['mid'][2] += .1
+                    elif fault == 'extra':
+                        e = edges[2]
+                        edges.append(self.circle(21.5,e['start'][1],12,faces[0]['cylinder']['radius'] if mounting == 'T' else 5.5))
+                    else:
+                        axis = 2 if fault == 'depth' else 0
+                        for key in ('start','mid','end'):
+                            edges[2][key][axis] += .1
+                    rows = self.checker.evaluate_rail(part, body, faces, edges).rows
+                    self.assertTrue(any(r[0] is False for r in rows if r[1] == 'rail depth 2'))
+
+    def test_straight_edges_do_not_measure_depth(self):
+        part, body, faces, edges = self.fixture(25, 'R')
+        for edge in edges:
+            edge['end'] = edge['mid'][:]
+            edge['length'] /= 3.141592653589793
+        self.assertEqual(self.checker.circular_boundaries(edges), [])
