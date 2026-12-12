@@ -30,6 +30,12 @@ def evaluate(part, measurement, faces, counterbore_depth=None):
         rows.num(name+' N rail-side overhang', part.block['N'],
                  (box['max'][1]-box['min'][1]-part.rail['WR'])/2 if box else None,
                  .005, 'S17 p.166/168')
+    def omission(label, expected, body, source, reason):
+        # Like HNT: volume is evidence of a built body, not a dimension proxy.
+        rows.gap(label+' (body volume mm3 shown)', expected,
+                 bodies.get(body, {}).get('volume_mm3'), source,
+                 reason+' Shown value is body volume, not this dimension.')
+
     # No catalogue field silently disappears from the proof requirements.
     names = ['rails'] + ([part.series.lower()] if part.block else [])
     for name in names:
@@ -41,8 +47,12 @@ def evaluate(part, measurement, faces, counterbore_depth=None):
                 except (ValueError, TypeError): continue
                 if name == 'rails' and key in ('WR', 'HR', 'D', 'd', 'h', 'P', 'Es') and part.kind != 'block': continue
                 if name != 'rails' and key in ('W', 'H', 'H1', 'N'): continue
+                if name != 'rails':
+                    active = ('ca' if part.series == 'RGH' else 'cc') if part.load == 'C' else ('ha' if part.series == 'RGH' else 'hc')
+                    if '_' in key and not key.endswith('_'+active): continue
+                    if key in ('B', 'B1', 'C1') or key == 'C' or key == 'C_'+active or key == 'L1_'+active or key == 'L_'+active: continue
                 if expected is not None:
-                    rows.gap(name+' '+key, expected, None, row['source']+' '+row['page'], 'Independent feature measurement not implemented; envelope checks above do not prove this field.')
+                    omission(name+' '+key, expected, 'Rail' if name == 'rails' and part.kind != 'block' else 'Block 1', row['source']+' '+row['page'], 'Feature not modelled independently; envelope checks do not prove this field.')
     source = 'S17 p.165-168'
     if part.kind != 'block':
         holes = [h for h in hole_cylinders(faces.get('Rail', [])) if abs(h['axis'][2]) > .999]
@@ -65,6 +75,19 @@ def evaluate(part, measurement, faces, counterbore_depth=None):
         b = part.block
         expected = [(centre+sign*b['C']/2, y*b['B']/2) for sign in (-1, 1) for y in (-1, 1)]
         expected += [(centre+sign*(b['C1'] or b['C'])/2, 0) for sign in (-1, 1)]
+        # Pair positions independently of the expected pattern: do not echo parameters.
+        outer = [h for h in holes if abs(h['origin'][1]) > .005]
+        inner = [h for h in holes if abs(h['origin'][1]) <= .005]
+        def span(group, axis, count):
+            return max(h['origin'][axis] for h in group)-min(h['origin'][axis] for h in group) if len(group) == count else None
+        width = box['max'][1]-box['min'][1] if box else None
+        pitch_b = span(outer, 1, 4)
+        for label, spec, actual in [
+                ('B', b['B'], pitch_b),
+                ('B1', b['B1'], (width-pitch_b)/2 if width is not None and pitch_b is not None else None),
+                ('C', b['C'], span(outer, 0, 4)),
+                ('C1' if b['C1'] else 'C centre row', b['C1'] or b['C'], span(inner, 0, 2))]:
+            rows.num(name+' '+label, spec, actual, .005, source)
         remaining = list(holes)
         for j, (x, y) in enumerate(expected):
             hole = min(remaining, key=lambda h: (h['origin'][0]-x)**2+(h['origin'][1]-y)**2) if remaining else None
@@ -79,8 +102,8 @@ def evaluate(part, measurement, faces, counterbore_depth=None):
             if key == 'rail_kg_m':
                 if part.kind == 'block' or mass_seen: continue
                 mass_seen = True
-            rows.gap(r['series']+' '+key, num(r[key]), None, r['source']+' '+r['page'],
-                     'No independent density source in the supplied catalogue; no mass claim.' if key.endswith(('kg', 'kg_m')) else 'Auxiliary feature measurement not implemented.')
+            omission(r['series']+' '+key, num(r[key]), 'Rail' if key == 'rail_kg_m' else 'Block 1', r['source']+' '+r['page'],
+                     'Mass not represented: roller tracks and internal reliefs are omitted; block end components are approximate envelopes with no material split. No mass match is claimed.' if key.endswith(('kg', 'kg_m')) else 'Auxiliary feature not modelled.')
     return rows
 
 

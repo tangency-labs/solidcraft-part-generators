@@ -202,4 +202,4 @@ source = ["S17"]
 source_text = "S17 p.166 table (1), p.168 table (3), Dimensions of Block and Weight columns"
 page = "p.166 table (1); p.168 table (3)"
 status = "labelled"
-note = "Supplement to unchanged workbench tables. Shared cells repeated for each load class. Printed masses transcribed; density is not supplied, so mass checks remain explicit GAPs rather than fitted passes. K1, K2, G, H2 and H3 are not modelled. Diagnostic end-view clips use 0.5 pt vector strokes; no drawn-only dimension or scale-correct outline claim."
+note = "Supplement to unchanged workbench tables. Shared cells repeated for each load class. Printed masses transcribed; omitted roller tracks, internal reliefs and approximate end envelopes prevent a mass-match claim. Mass GAPs display body volume explicitly, not kilograms; a cited density and mass comparison remain outstanding. K1, K2, G, H2 and H3 are not modelled. Diagnostic end-view clips use 0.5 pt vector strokes; no drawn-only dimension or scale-correct outline claim."

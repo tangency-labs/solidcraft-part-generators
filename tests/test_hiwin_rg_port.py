@@ -81,6 +81,34 @@ class RGIndependentRows(unittest.TestCase):
         self.assertTrue(any('block_kg' in r[1] and r[0] is not True for r in rows))
         self.assertTrue(any('H3' in r[1] and r[0] is not True for r in rows))
 
+    def test_omissions_are_gaps_only_with_observed_body(self):
+        from runtime.check import GAP
+        p = rg.parse('RGW45CC')
+        measurement = {'bodies': [dict(name='Block 1', volume_mm3=100000,
+            bbox=dict(min=[-53, -60, 8], max=[53, 60, 60]))]}
+        rows = self.check.evaluate(p, measurement, {}).rows
+        omissions = [r for r in rows if 'body volume mm3 shown' in r[1]]
+        self.assertTrue(omissions)
+        self.assertTrue(all(r[0] == GAP for r in omissions))
+        self.assertTrue(all('body volume' in r[-1] for r in omissions))
+        missing = self.check.evaluate(p, {'bodies': []}, {}).rows
+        self.assertTrue(all(r[0] is False for r in missing if 'body volume mm3 shown' in r[1]))
+
+    def test_hole_pattern_dimensions_respond_to_mutation(self):
+        p = rg.parse('RGW45CC')
+        b = p.block
+        centres = [(x*b['C']/2, y*b['B']/2) for x in (-1, 1) for y in (-1, 1)]
+        centres += [(x*b['C1']/2, 0) for x in (-1, 1)]
+        faces = [dict(cylinder=dict(origin=[x, y, 60], axis=[0, 0, 1], radius=6)) for x, y in centres]
+        measurement = dict(bodies=[dict(name='Block 1', bbox=dict(min=[-53, -60, 8], max=[53, 60, 60]))])
+        def pattern():
+            return {r[1]: r[0] for r in self.check.evaluate(p, measurement, {'Block 1': faces}).rows}
+        for key in ('B', 'B1', 'C', 'C1'):
+            self.assertIs(pattern()['Block 1 '+key], True)
+        faces[0]['cylinder']['origin'][1] -= 1
+        self.assertIs(pattern()['Block 1 B'], False)
+        self.assertIs(pattern()['Block 1 B1'], False)
+
     def test_proof_registration_covers_both_series_all_sizes(self):
         self.assertEqual(len(self.proof.DRAWINGS), 16)
         self.assertEqual(self.proof.drawing('RGW45CC')['plane'], 'x')
