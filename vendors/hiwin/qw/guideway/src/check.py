@@ -4,7 +4,7 @@ Unmeasured block dimensions and masses remain explicit GAP rows.
 No model is built here; these hooks do not establish complete catalogue fit.
 """
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
-from .catalogue import BLOCK_PATTERNS, DIMENSIONS
+from .catalogue import BLOCK_PATTERNS, DIMENSIONS, read
 
 
 def evaluate_rail(part, measurement, faces, depths=None):
@@ -167,6 +167,38 @@ def evaluate_block(part, measurement, faces=None):
                        'independent feature measurement not implemented'))
             rows.rows.append((GAP, label, spec['value'], '-', '', source,
                               'DECLARED GAP: '+reason))
+    rows.rows.extend(auxiliary_rows(part).rows)
+    return rows
+
+
+def auxiliary_rows(part):
+    """Expose printed accessory dimensions without granting unmeasured passes.
+
+    Installation shoulders and corner limits on p.127 belong to the mating
+    support, not the inserted part. They are deliberately not part dimensions.
+    O-ring tolerance is a band on its width, not a second geometric feature.
+    """
+    rows = Rows()
+    if part.kind == 'rail':
+        return rows
+    tables = [
+        ('lubrication.csv', ('oring_do', 'oring_width', 'Tmax')),
+        ('seals.csv', ('t1', 't2')),
+    ]
+    for filename, labels in tables:
+        for spec in read(filename):
+            if spec['size'] != part.size:
+                continue
+            source = spec['source']+' p.'+spec['page']
+            for label in labels:
+                note = 'DECLARED GAP: accessory feature measurement not implemented'
+                if label == 'oring_width':
+                    note += '; printed tolerance +/-'+spec['oring_tolerance']+' mm'
+                rows.rows.append((GAP, label, spec[label], '-', '', source, note))
+    protection = part.protection
+    rows.rows.append((GAP, 'maximum protection projection length',
+                      protection['max_length'], '-', '', 'S126 p.126',
+                      'DECLARED GAP: screw/lip projection measurement not implemented'))
     return rows
 
 

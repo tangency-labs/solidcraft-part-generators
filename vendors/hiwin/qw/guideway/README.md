@@ -11,7 +11,7 @@ for QWH17/21/27/35CA (printed p.129) and QWW17/21/27/35CC (printed p.130).
 `data/rails.csv` records p.128 length rules. Each row cites its source and printed
 page. A dash is retained as not applicable, never converted to zero.
 
-`src/catalog.py` independently recognizes p.120 block, rail and matched assembly
+`src/catalogue.py` independently recognizes p.120 block, rail and matched assembly
 codes, including special requests and options. Recognition does not promise
 geometry for special requests. Equal-end-distance non-standard rails use Eq.2.3
 with positive E no greater than P/2; a particular custom E needs manufacturer
@@ -64,3 +64,11 @@ The base length L remains an explicit GAP because the protected envelope does
 not measure it independently. Tests reject an unchanged SS envelope for each
 option on all eight models. Maximum projection lengths, seal thicknesses and
 protection geometry remain unmeasured; this correction does not validate them.
+
+Accessory dimensions from pp.124–126 now have explicit GAP rows in every
+applicable block check: o-ring diameter and width (with the printed width
+tolerance), maximum lubrication drilling depth, seal and scraper thickness,
+and the selected protection's maximum projection length. These rows carry
+no measured value or pass credit. Size 17 has no p.124 lubrication row;
+no value is extrapolated from another size. Installation support dimensions
+on p.127 remain reference data, not measurements of the inserted part.

@@ -169,11 +169,14 @@ class QWBlockMeasurementTests(unittest.TestCase):
                     expected = set(spec) - {'W', 'L', 'H', 'H1', 'WR', 'WB', 'HR',
                                                   'D', 'h', 'd', 'P', 'E', 'rail_kg_m'}
                     expected = {label for label in expected if spec[label] != '-'}
+                    expected.update({'t1', 't2', 'maximum protection projection length'})
+                    if size != '17':
+                        expected.update({'oring_do', 'oring_width', 'Tmax'})
                     self.assertEqual(set(gaps), expected)
                     self.assertIn('no cited material density', gaps['block_kg'][-1])
                     self.assertTrue(all(r[3] == '-' for r in gaps.values()))
                     self.assertTrue(all(r[5] == ('S129 p.129' if family == 'H' else 'S130 p.130')
-                                        for r in rows[1:]))
+                                        for r in rows[1:] if r[1] in spec))
                     # Every claimed envelope label must reject a geometric defect.
                     for label, end, axis in [('W', 'max', 0), ('L', 'max', 1),
                                              ('H', 'max', 2), ('H1', 'min', 2)]:
@@ -184,6 +187,29 @@ class QWBlockMeasurementTests(unittest.TestCase):
                         self.assertIs(next(r[0] for r in result if r[1] == label), False)
                     missing = self.evaluate(part, {}).rows
                     self.assertTrue(all(r[0] is False for r in missing if r[1] in checked))
+
+    def test_accessory_dimensions_are_cited_gaps_without_pass_credit(self):
+        from qw_block_test.check import auxiliary_rows
+        for model in qw.BLOCK_PATTERNS:
+            for option in ('SS', 'ZZ', 'DD', 'KK'):
+                suffix = '' if option == 'SS' else '+'+option
+                part = qw.parse(model+'ZAC'+suffix)
+                result = auxiliary_rows(part).rows
+                with self.subTest(model=model, option=option):
+                    self.assertTrue(all(r[0] == 'GAP' and r[3] == '-' for r in result))
+                    expected = {}
+                    for table, labels in [('lubrication.csv', ('oring_do', 'oring_width', 'Tmax')),
+                                          ('seals.csv', ('t1', 't2'))]:
+                        for spec in qw.read(table):
+                            if spec['size'] == part.size:
+                                for label in labels:
+                                    expected[label] = (spec[label], spec['source']+' p.'+spec['page'])
+                    expected['maximum protection projection length'] = (part.protection['max_length'], 'S126 p.126')
+                    self.assertEqual({r[1]: (r[2], r[5]) for r in result}, expected)
+                    width = next((r for r in result if r[1] == 'oring_width'), None)
+                    if width:
+                        self.assertIn('tolerance +/-0.15 mm', width[-1])
+        self.assertEqual(auxiliary_rows(qw.parse('QWR17R110C')).rows, [])
 
     def test_protection_length_uses_selected_catalog_table(self):
         for model in qw.BLOCK_PATTERNS:
