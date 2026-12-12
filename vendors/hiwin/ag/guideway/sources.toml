@@ -1,0 +1,1128 @@
+[meta]
+clean_room = "Supplied catalogue pages only; no CAD or web access."
+
+[[source]]
+id = "S203"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024): Ordering grammar"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "203 (PDF page 206)"
+
+[[source]]
+id = "S204"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024): Rail types and accuracy"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "204 (PDF page 207)"
+
+[[source]]
+id = "S207"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024): Accessory lengths"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "207 (PDF page 210)"
+
+[[source]]
+id = "S208"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024): Installation clearances"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "208 (PDF page 211)"
+
+[[source]]
+id = "S209"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024): Length rules"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "209 (PDF page 212)"
+
+[[source]]
+id = "S210"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024): Dimensions for AG series"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "210 (PDF page 213)"
+
+[[dimension]]
+id = 1
+item = "AG20H H"
+value = 57
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 2
+item = "AG20H H1"
+value = 4.6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 3
+item = "AG20H N"
+value = 42.6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 4
+item = "AG20H L"
+value = 92.2
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 5
+item = "AG20H L1"
+value = 65.2
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 6
+item = "AG20H L2"
+value = 43
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 7
+item = "AG20H K1"
+value = 5
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 8
+item = "AG20H K2"
+value = 6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 9
+item = "AG20H B"
+value = 56
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 10
+item = "AG20H B1"
+value = 4.6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 11
+item = "AG20H C"
+value = 24
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 12
+item = "AG20H C1"
+value = 13
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 13
+item = "AG20H C3"
+value = 7.2
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 14
+item = "AG20H C4"
+value = 37
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 15
+item = "AG20H M"
+value = 5
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 16
+item = "AG20H l"
+value = 8
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 17
+item = "AG20H H2"
+value = 24
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 18
+item = "AG20H H3"
+value = 34
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 19
+item = "AG20H G"
+value = 12
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 20
+item = "AG20H WR"
+value = 20
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 21
+item = "AG20H HR"
+value = 17.5
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 22
+item = "AG20H D"
+value = 9.5
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 23
+item = "AG20H h"
+value = 8.5
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 24
+item = "AG20H d"
+value = 6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 25
+item = "AG20H P"
+value = 60
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 26
+item = "AG25C H"
+value = 70
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 27
+item = "AG25C H1"
+value = 5.5
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 28
+item = "AG25C N"
+value = 40.5
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 29
+item = "AG25C L"
+value = 84
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 30
+item = "AG25C L1"
+value = 58
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 31
+item = "AG25C L2"
+value = 46.4
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 32
+item = "AG25C K1"
+value = 4.2
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 33
+item = "AG25C K2"
+value = 6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 34
+item = "AG25C B"
+value = 34
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 35
+item = "AG25C B1"
+value = 12
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 36
+item = "AG25C C3"
+value = 16.2
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 37
+item = "AG25C C4"
+value = 52
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 38
+item = "AG25C M"
+value = 6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 39
+item = "AG25C l"
+value = 10
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 40
+item = "AG25C H2"
+value = 30
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 41
+item = "AG25C H3"
+value = 31
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 42
+item = "AG25C G"
+value = 12
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 43
+item = "AG25C WR"
+value = 23
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 44
+item = "AG25C HR"
+value = 22
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 45
+item = "AG25C D"
+value = 11
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 46
+item = "AG25C h"
+value = 9
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 47
+item = "AG25C d"
+value = 7
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 48
+item = "AG25C P"
+value = 60
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 49
+item = "AG25H H"
+value = 70
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 50
+item = "AG25H H1"
+value = 5.5
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 51
+item = "AG25H N"
+value = 50.8
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 52
+item = "AG25H L"
+value = 104.6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 53
+item = "AG25H L1"
+value = 78.6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 54
+item = "AG25H L2"
+value = 64
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 55
+item = "AG25H K1"
+value = 7.3
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 56
+item = "AG25H K2"
+value = 6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 57
+item = "AG25H B"
+value = 34
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 58
+item = "AG25H B1"
+value = 12
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 59
+item = "AG25H C"
+value = 26
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 60
+item = "AG25H C1"
+value = 18
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 61
+item = "AG25H C3"
+value = 8.2
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 62
+item = "AG25H C4"
+value = 44
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 63
+item = "AG25H M"
+value = 6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 64
+item = "AG25H l"
+value = 10
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 65
+item = "AG25H H2"
+value = 30
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 66
+item = "AG25H H3"
+value = 31
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 67
+item = "AG25H G"
+value = 12
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 68
+item = "AG25H WR"
+value = 23
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 69
+item = "AG25H HR"
+value = 22
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 70
+item = "AG25H D"
+value = 11
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 71
+item = "AG25H h"
+value = 9
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 72
+item = "AG25H d"
+value = 7
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 73
+item = "AG25H P"
+value = 60
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 74
+item = "AG30C H"
+value = 82
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 75
+item = "AG30C H1"
+value = 6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 76
+item = "AG30C N"
+value = 49
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 77
+item = "AG30C L"
+value = 97.4
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 78
+item = "AG30C L1"
+value = 70
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 79
+item = "AG30C L2"
+value = 58
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 80
+item = "AG30C K1"
+value = 5.25
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 81
+item = "AG30C K2"
+value = 6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 82
+item = "AG30C B"
+value = 40
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 83
+item = "AG30C B1"
+value = 15
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 84
+item = "AG30C C3"
+value = 19.2
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 85
+item = "AG30C C4"
+value = 61
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 86
+item = "AG30C M"
+value = 6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 87
+item = "AG30C l"
+value = 10
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 88
+item = "AG30C H2"
+value = 35.5
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 89
+item = "AG30C H3"
+value = 31.2
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 90
+item = "AG30C G"
+value = 12
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 91
+item = "AG30C WR"
+value = 28
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 92
+item = "AG30C HR"
+value = 26
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 93
+item = "AG30C D"
+value = 14
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 94
+item = "AG30C h"
+value = 12
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 95
+item = "AG30C d"
+value = 9
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 96
+item = "AG30C P"
+value = 80
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 97
+item = "AG30H H"
+value = 82
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 98
+item = "AG30H H1"
+value = 6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 99
+item = "AG30H N"
+value = 60.5
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 100
+item = "AG30H L"
+value = 120.4
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 101
+item = "AG30H L1"
+value = 93
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 102
+item = "AG30H L2"
+value = 76
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 103
+item = "AG30H K1"
+value = 8.5
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 104
+item = "AG30H K2"
+value = 6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 105
+item = "AG30H B"
+value = 40
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 106
+item = "AG30H B1"
+value = 15
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 107
+item = "AG30H C"
+value = 32
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 108
+item = "AG30H C1"
+value = 21
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 109
+item = "AG30H C3"
+value = 11.2
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 110
+item = "AG30H C4"
+value = 53
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 111
+item = "AG30H M"
+value = 6
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 112
+item = "AG30H l"
+value = 10
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 113
+item = "AG30H H2"
+value = 35.5
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 114
+item = "AG30H H3"
+value = 31.2
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 115
+item = "AG30H G"
+value = 12
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 116
+item = "AG30H WR"
+value = 28
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 117
+item = "AG30H HR"
+value = 26
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 118
+item = "AG30H D"
+value = 14
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 119
+item = "AG30H h"
+value = 12
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 120
+item = "AG30H d"
+value = 9
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+
+[[dimension]]
+id = 121
+item = "AG30H P"
+value = 80
+status = "labelled"
+source = ["S210"]
+page = "210: section 2-12-12 dimension table"
+note = "Printed nominal dimension; built-model measurement pending."
+

@@ -1,0 +1,47 @@
+"""Catalogue grammar and independent nominal requirements, not a geometry builder."""
+import csv
+import re
+from pathlib import Path
+from dataclasses import dataclass
+DATA = Path(__file__).resolve().parents[1] / 'data'
+def read(name):
+    with (DATA / name).open() as stream:
+        return list(csv.DictReader(stream))
+SIZES = {r['model']: r for r in read('dimensions.csv')}
+LENGTHS = {r['size']: r for r in read('lengths.csv')}
+@dataclass(frozen=True)
+class CatalogueCode:
+    code: str
+    model: str
+    blocks: int
+    x_length: int
+    y_length: int
+    preload: str
+    options: str
+
+def parse_catalogue(code):
+    code = code.strip().upper()
+    match = re.fullmatch(r'AG(20|25|30)(C|H)(E?)([1-9][0-9]*)(R|T)([0-9]+)(E?)/(R|T)([0-9]+)(E?)(Z0|ZA|ZB)P([IVX]+)(?:\+([A-Z0-9/+]+))?', code)
+    if not match:
+        raise ValueError('p.203: AG requires size, load, block count, two rail mounting types and lengths, preload Z0/ZA/ZB, precision P and matched-set Roman numeral')
+    size, load, special, count, xm, xl, xe, ym, yl, ye, preload, rails, opts = match.groups()
+    model = 'AG' + size + load
+    if model not in SIZES:
+        raise ValueError('p.210: AG20C is not in the dimension table')
+    if special or xe or ye:
+        raise ValueError('p.203: special block/rail E requires manufacturer dimensions; not modelled')
+    if rails not in ('I','II','III','IV','V','VI','VII','VIII','IX','X'):
+        raise ValueError('p.203: invalid or unsupported matched-set Roman numeral')
+    if opts:
+        raise ValueError('p.203/207: accessory combination requires separate dimensional validation; not modelled')
+    for length in (int(xl), int(yl)):
+        row = LENGTHS[size]
+        if length > 1200 or length < 100:
+            raise ValueError('p.203/209: rail length must be 100 to 1200 mm; AG30 1640/2040 entries conflict with maximum')
+        if (length - 40) % int(row['pitch']):
+            raise ValueError('p.209: standard end distance 20 mm requires L=(n-1)P+40; special end distances not modelled')
+    return CatalogueCode(code, model, int(count), int(xl), int(yl), preload, opts or '')
+
+def parse(code):
+    parse_catalogue(code)
+    raise ValueError('AG geometry not modelled: vector profiles and perpendicular rail/block interfaces await measurement; no fit guarantee')
