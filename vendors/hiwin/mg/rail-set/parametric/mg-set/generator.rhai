@@ -24,8 +24,8 @@ fn tnum(tbl, row, col) {
 fn resolve(fields) {
     let size = fields.size.to_string();
     let key = size + fields.block_type;
-    let length = parse_float(fields.length.to_string());
-    let count = parse_int(fields.blocks.to_string());
+    let length = fields.rail_mm.to_float();
+    let count = fields.blocks;
     if count < 1 || count > 4 { refuse("invalid", "one to four blocks supported"); }
     let maximum = tnum("rails", size, "max_len");
     if length > maximum { refuse("invalid", "p.85 maximum single rail length exceeded"); }
@@ -41,6 +41,6 @@ fn resolve(fields) {
     let bl = tnum("blocks", key, "L");
     if count*bl+(count-1)*10 > length { refuse("invalid", "blocks do not fit on rail"); }
     let params = #{rail_length: length, block_count: count, hole_count: holes, end_distance: end_dist};
-    let props = #{part_number: "MGN"+key+fields.blocks+"R"+fields.length, description: "HIWIN MGN, G99TE24-2410 pp.78,85,88. Simplified envelope; raceways, seals and nipples not modeled. Not made, endorsed or checked by HIWIN."};
+    let props = #{part_number: "MGN"+key+fields.blocks.to_string()+"R"+fields.rail_mm.to_string(), description: "HIWIN MGN, G99TE24-2410 pp.78,85,88. Simplified envelope; raceways, seals and nipples not modeled. Not made, endorsed or checked by HIWIN."};
     #{configuration: key.to_string(), parameters: params, properties: props}
 }

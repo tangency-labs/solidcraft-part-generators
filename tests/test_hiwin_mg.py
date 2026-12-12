@@ -12,15 +12,25 @@ sys.modules[spec.name] = mg
 spec.loader.exec_module(mg)
 
 class HiwinMG(unittest.TestCase):
-    def test_reader_uses_string_parsers_for_text_fields_and_table_values(self):
-        # Host text parameters and stringified table cells have no to_float
-        # or to_int methods. Keep both conversion paths on Rhai's parsers.
+    def test_reader_numeric_captures_for_all_sample_codes(self):
+        from runtime.fieldtemplate import load
+        templates = load(GEN/'parametric/mg-set')
+        for line in (GEN/'codes.txt').read_text().splitlines():
+            code = line.split('#')[0].strip()
+            if not code or code.startswith('!'):
+                continue
+            code = code.split()[0]
+            with self.subTest(code=code):
+                _, fields = templates.match(code)
+                part = mg.parse(code)
+                self.assertIsInstance(fields['rail_mm'], int)
+                self.assertIsInstance(fields['blocks'], int)
+                self.assertEqual(fields['rail_mm'], part.rail_length)
+                self.assertEqual(fields['blocks'], part.n_blocks)
+                self.assertNotIn('length', fields)
         reader = (GEN/'parametric/mg-set/generator.rhai').read_text()
-        self.assertIn('parse_float(value.to_string())', reader)
-        self.assertIn('parse_float(fields.length.to_string())', reader)
-        self.assertIn('parse_int(fields.blocks.to_string())', reader)
-        self.assertNotIn('.to_float()', reader)
-        self.assertNotIn('.to_int()', reader)
+        self.assertIn('fields.rail_mm.to_float()', reader)
+        self.assertNotIn('fields.length', reader)
 
     def test_length_equation_for_every_size(self):
         for size, rail in mg.RAILS.items():
