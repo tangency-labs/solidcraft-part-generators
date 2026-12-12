@@ -1,13 +1,13 @@
-"""HIWIN HG series (heavy load ball type) linear guideway: ordering-code parser and catalogue dimensions.
+"""HIWIN HG series (heavy load ball type) linear guideway: ordering-code parser and catalog dimensions.
 
-Source (every number below): HIWIN "Linear Guideway" catalogue G99TE24-2410 (2024), HG Series, Heavy Load Ball Type,
+Source (every number below): HIWIN "Linear Guideway" catalog G99TE24-2410 (2024), HG Series, Heavy Load Ball Type,
 https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf   (id S7 in sources.toml; printed page numbers)
-  - model number grammar: section 2-1-3, catalogue p.22-23
+  - model number grammar: section 2-1-3, catalog p.22-23
   - rail standard/maximum lengths, pitch P, end distance Es, L = (n-1)*P + 2*E: section 2-1-12, Table 2-1-27, p.37
   - block and rail dimensions: section 2-1-13 "Dimensions for HIWIN HG Series" tables (1) HGH-CA/HA, (3) HGW-CA/HA,
     (4) HGW-CB/HB, (5) HGW-CC/HC, (6) HGR-T, p.38-43
-Public catalogue facts only; no vendor CAD used. The ball-groove profile of rail and block and the flange outline of the
-HGW block are not given as dimensions, so the generated parts are the catalogue envelopes (WR x HR rail; W x L x (H - H1)
+Public catalog facts only; no vendor CAD used. The ball-groove profile of rail and block and the flange outline of the
+HGW block are not given as dimensions, so the generated parts are the catalog envelopes (WR x HR rail; W x L x (H - H1)
 block with the rail channel cut out) with exact mounting holes; the part description says so.
 """
 from __future__ import annotations
@@ -36,6 +36,10 @@ _HGH = {}   # H, H1, N, W, B, B1, (C, L1, L) CA, (C, L1, L) HA, thread, depth l
 for _r in read_csv(DATA / "hgh.csv"):
     _HGH[_r["size"]] = (num(_r["H"]), num(_r["H1"]), num(_r["N"]), num(_r["W"]), num(_r["B"]), num(_r["B1"]),
                         _cls(_r, "ca"), _cls(_r, "ha"), _r["M"], num(_r["l"]))
+_HGL = {}
+for _r in read_csv(DATA / "hgl.csv"):
+    _HGL[_r["size"]] = (num(_r["H"]), num(_r["H1"]), num(_r["N"]), num(_r["W"]), num(_r["B"]), num(_r["B1"]),
+                       _cls(_r, "ca"), _cls(_r, "ha"), _r["M"], num(_r["l"]))
 _HGW = {}   # H, H1, N, W, B, B1, CA, HA, thread M, T (thread length), CB through-hole diameter
 for _r in read_csv(DATA / "hgw.csv"):
     _HGW[_r["size"]] = (num(_r["H"]), num(_r["H1"]), num(_r["N"]), num(_r["W"]), num(_r["B"]), num(_r["B1"]),
@@ -51,21 +55,21 @@ STAINLESS_OK = set(_PARAMS["stainless_sizes"].split("|"))   # model number note 
 
 def block_dims(kind: str, size: str, load: str, mount: str) -> dict:
     """kind H or W; load C or H; mount A, B, C. Raises CodeError / NotModelled."""
-    if kind == "L":
-        raise NotModelled("HGL (low square type) is valid HIWIN grammar; its table (2) is not drawn here")
-    if kind == "H":
+    if kind in ("H", "L"):
+        if kind == "L" and size not in _HGL:
+            raise CodeError("block type L: size not listed, S7 p.39 table (2)")
         if mount != "A":
-            raise CodeError(f"HGH is mounted from the top only: HGH{size}{load}A (the catalogue lists HGH-CA / HGH-HA)")
-        H, H1, N, W, B, B1, ca, ha, M, l = _HGH[size]
+            raise CodeError(f"block mounting: HGH/HGL use A only, S7 pp.38-39: HGH{size}{load}A (the catalog lists HGH-CA / HGH-HA)")
+        H, H1, N, W, B, B1, ca, ha, M, l = (_HGL if kind == "L" else _HGH)[size]
         cl = ca if load == "C" else ha
         if cl is None:
-            raise CodeError(f"HGH{size}{load}A is not in the catalogue table (HG15 has the heavy load C block only)")
+            raise CodeError(f"HG{kind}{size}{load}A load class: not listed for this size, S7 pp.38-42 (HG15 has C only)")
         C, L1, L = cl
         return dict(H=H, H1=H1, N=N, W=W, B=B, B1=B1, C=C, L1=L1, L=L, M=M, M_depth=l, hole="thread")
     H, H1, N, W, B, B1, ca, ha, M, T, dB = _HGW[size]
     cl = ca if load == "C" else ha
     if cl is None:
-        raise CodeError(f"HGW{size}{load}{mount} is not in the catalogue table (HG15 has the heavy load C block only)")
+        raise CodeError(f"HGW{size}{load}{mount} load class: not listed for this size, S7 pp.38-42 (HG15 has C only)")
     C, L1, L = cl
     d = dict(H=H, H1=H1, N=N, W=W, B=B, B1=B1, C=C, L1=L1, L=L)
     if mount == "B":
@@ -78,7 +82,7 @@ def block_dims(kind: str, size: str, load: str, mount: str) -> dict:
 SET = re.compile(
     r"^HG(?P<kind>[HWL])\s*(?P<size>\d{2})\s*(?P<load>[CH])\s*(?P<mount>[ABC])\s*(?P<eblock>E)?\s*(?P<n>\d+)\s*"
     r"(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)\s*(?P<erail>E)?\s*(?P<preload>Z0|ZA|ZB)?\s*(?P<prec>SP|UP|[CHP])?\s*"
-    r"(?P<mat>M)?\s*(?P<rails>I{1,4})?\s*(?:\+\s*(?P<opt>.*))?$", re.I)
+    r"(?P<mat>M)?\s*(?P<rails>I+)?\s*(?:\+\s*(?P<opt>.*))?$", re.I)
 RAIL = re.compile(
     r"^HGR\s*(?P<size>\d{2})\s*(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)\s*(?P<erail>E)?\s*(?P<prec>[CHP])?\s*"
     r"(?P<mat>M)?\s*(?:\+\s*(?P<opt>.*))?$", re.I)
@@ -109,7 +113,7 @@ class HgSet:
 
 def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
     """L = (n-1)P + 2E (Eq. 2.1, p.37): standard E when it fits exactly, otherwise the most holes with Es <= E <= P/2
-    (the catalogue recommends E no greater than P/2; Es is used as the smallest end distance)."""
+    (the catalog recommends E no greater than P/2; Es is used as the smallest end distance)."""
     n = int((length - 2 * Es) // P) + 1
     E = (length - (n - 1) * P) / 2
     while E > P / 2 + 1e-9 and E - P / 2 >= Es:
@@ -123,13 +127,13 @@ def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
 
 def _rail_checks(size, length, stainless):
     if size not in RAILS:
-        raise CodeError(f"HG size {size}: catalogue sizes are {', '.join(SIZES)}")
+        raise CodeError(f"HG size {size}: catalog sizes are {', '.join(SIZES)}")
     lim = MAX_LEN_STAINLESS if stainless else MAX_LEN
     if length > lim:
-        raise CodeError(f"rail length {length:g} mm above the maximum {lim:g} mm" + (" for stainless HGR15/20/25 (Table 2-1-27 note 4)" if stainless else ""))
+        raise CodeError(f"rail length {length:g} mm above the maximum {lim:g} mm (S7 p.37 table 2-1-27)" + (" for stainless HGR15/20/25 (Table 2-1-27 note 4)" if stainless else ""))
     r = RAILS[size]
     if length < 2 * r["Es"]:
-        raise CodeError(f"rail length {length:g} mm below 2 x Es = {2 * r['Es']:g} mm")
+        raise CodeError(f"rail length {length:g} mm below 2 x Es = {2 * r['Es']:g} mm (S7 p.37 table 2-1-27)")
 
 def _material(m, size, load):
     if not m:
@@ -150,11 +154,11 @@ def _options(m):
         if len(set(tokens) & {'ZZ', 'KK', 'DD'}) > 1:
             raise CodeError('choose one dust-protection option ZZ, KK or DD, p.23')
     if groups.get('erail') or groups.get('eblock'):
-        raise NotModelled('E denotes a special block or rail, p.23; special geometry is not modelled')
+        raise NotModelled('E denotes a special block or rail, p.23; special geometry is not modeled')
     if groups.get('rails'):
-        raise NotModelled('Roman numerals denote matched rails, p.23; multi-rail axes are not modelled')
-    if opt:
-        raise NotModelled('Catalogue accessories, p.23, are not modelled')
+        raise NotModelled('Roman numerals denote matched rails, p.23; multi-rail axes are not modeled')
+    if opt and (m.re is RAIL or 'RC' in tokens):
+        raise NotModelled('RC reinforced cap: accessory not modeled, S7 p.23')
 
 
 def parse(code: str) -> HgSet:
@@ -170,7 +174,7 @@ def parse(code: str) -> HgSet:
         _rail_checks(size, length, mat == "stainless steel")
         r = RAILS[size]
         n, E = holes_for(length, r["P"], r["Es"])
-        notes = ["E: special rail (non-standard), modelled as standard"] if m["erail"] else []
+        notes = ["E: special rail (non-standard), modeled as standard"] if m["erail"] else []
         return HgSet(code=code, kind="rail", series="HGR", size=size, load=None, mount=None, rail_mount=rm, n_blocks=0,
                      rail_length=length, holes=n, end_distance=E, preload=None, precision=(m["prec"] or "").upper() or None,
                      material=mat, options=m["opt"], block=None, rail=r, notes=notes)
@@ -179,7 +183,7 @@ def parse(code: str) -> HgSet:
         _options(m)
         size = m["size"]
         if size not in RAILS:
-            raise CodeError(f"HG size {size}: catalogue sizes are {', '.join(SIZES)}")
+            raise CodeError(f"HG size {size}: catalog sizes are {', '.join(SIZES)}")
         b = block_dims(m["kind"].upper(), size, m["load"].upper(), m["mount"].upper())
         length = float(m["length"]); rm = m["rm"].upper()
         mat = _material(m["mat"], size, m["load"].upper())
@@ -188,12 +192,12 @@ def parse(code: str) -> HgSet:
         n, E = holes_for(length, r["P"], r["Es"])
         nb = int(m["n"])
         if nb < 1:
-            raise CodeError("a set has at least one block (the digit before R is the number of blocks per rail)")
+            raise CodeError("block count: at least one per rail, S7 p.23")
         if nb * b["L"] + (nb - 1) * BLOCK_GAP > length:
-            raise CodeError(f"{nb} blocks of {b['L']:g} mm with {BLOCK_GAP:g} mm gaps do not fit on a {length:g} mm rail")
+            raise CodeError(f"{nb} blocks of {b['L']:g} mm with {BLOCK_GAP:g} mm gaps do not fit on a {length:g} mm rail (block count fit rule, S7 pp.23,38-42; 10 mm display gap)")
         notes = []
-        if m["erail"]: notes.append("E: special rail (non-standard), modelled as standard")
-        if m["eblock"]: notes.append("E: special block, modelled as standard")
+        if m["erail"]: notes.append("E: special rail (non-standard), modeled as standard")
+        if m["eblock"]: notes.append("E: special block, modeled as standard")
         return HgSet(code=code, kind="set", series="HG" + m["kind"].upper(), size=size, load=m["load"].upper(),
                      mount=m["mount"].upper(), rail_mount=rm, n_blocks=nb, rail_length=length, holes=n, end_distance=E,
                      preload=(m["preload"] or "").upper() or None, precision=(m["prec"] or "").upper() or None,
@@ -203,15 +207,30 @@ def parse(code: str) -> HgSet:
         _options(m)
         size = m["size"]
         if size not in RAILS:
-            raise CodeError(f"HG size {size}: catalogue sizes are {', '.join(SIZES)}")
+            raise CodeError(f"HG size {size}: catalog sizes are {', '.join(SIZES)}")
         b = block_dims(m["kind"].upper(), size, m["load"].upper(), m["mount"].upper())
         mat = _material(m["mat"], size, m["load"].upper())
-        notes = ["E: special block, modelled as standard"] if m["eblock"] else []
+        notes = ["E: special block, modeled as standard"] if m["eblock"] else []
         return HgSet(code=code, kind="block", series="HG" + m["kind"].upper(), size=size, load=m["load"].upper(),
                      mount=m["mount"].upper(), rail_mount=None, n_blocks=1, rail_length=0.0, holes=0, end_distance=0.0,
                      preload=(m["preload"] or "").upper() or None, precision=(m["prec"] or "").upper() or None,
                      material=mat, options=m["opt"], block=b, rail=RAILS[size], notes=notes)
+    if c.startswith('HG') and not c.startswith('HGR'):
+        if len(c) < 3 or c[2] not in 'HWL':
+            raise CodeError('block type: H, W or L, S7 p.23')
+        if c[3:5] not in SIZES:
+            raise CodeError('size: expected catalog model size, S7 p.23')
+        if c[5:6] not in ('C', 'H'):
+            raise CodeError('load class: C or H, S7 p.23')
+        if c[6:7] not in ('A', 'B', 'C'):
+            raise CodeError('block mounting: A, B or C, S7 p.23')
+        tail = c[7:]
+        if tail and tail[0].isdigit() and not re.match(r'\d+[RT]', tail):
+            raise CodeError('rail mounting: R or T after block count, S7 p.23')
+        if 'Z' in tail and not re.search(r'Z[0AB]', tail):
+            raise CodeError('preload: Z0, ZA, or assembly ZB, S7 p.23')
+        raise CodeError('accuracy/suffix order: preload, accuracy, material, matched rails, accessories, S7 p.23')
     raise CodeError(f"{code!r}: model-number rule p.23 (interchangeable C/H/P; blocks Z0/ZA): expected a set HG<H|W><size><C|H><A|B|C><n>R<length>[Z0|ZA|ZB][C|H|P], e.g. HGH20CA2R1000ZAH, "
                     "a rail HGR<size>R<length>, e.g. HGR25R1600, or a block HGW25CC")
 
-BLOCK_GAP = 10.0    # mm between neighbouring blocks on one rail: an illustration choice, not a catalogue value
+BLOCK_GAP = 10.0    # mm between neighbouring blocks on one rail: an illustration choice, not a catalog value

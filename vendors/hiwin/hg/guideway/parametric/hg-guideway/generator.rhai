@@ -3,13 +3,7 @@ fn resolve(fields) {
     let code = fields.ordering_code.to_upper();
     code.replace(" ", "");
     if code.starts_with("HGR") { return rail(code); }
-    let row = table("codes", code, "configuration");
-    if row == () {
-        let reason = table("refusals", code, "reason");
-        if reason != () { refuse("invalid", reason.to_string()); }
-        refuse("not_modelled", "Catalog grammar p.22-23: this code has no modelled configuration; see sample codes");
-    }
-    #{ configuration: row.to_string(), parameters: #{ ordering_code: code }, properties: #{ part_number: code, description: "HIWIN HG draft catalog envelopes, G99TE24-2410 p.38-43. Flange and raceways not modelled; end envelopes appearance, approximate. Not made, endorsed or checked by HIWIN." } }
+    block_or_set(code)
 }
 fn fields(configuration, parameters) {
     #{ ordering_code: parameters.ordering_code }
@@ -78,4 +72,123 @@ fn rail(code) {
         params[prefix+"rail_tap_depth"] = table("rails", size, "hT").to_string();
     }
     #{ configuration: config, parameters: params, properties: #{ part_number: code, description: "HIWIN HG standard rail envelope, S7 pp.23,37-43. Raceways not modeled." } }
+}
+
+// Model number fields: S7 printed pp.22-23. Dimensions: pp.38-43.
+fn take_field(tail, values) {
+    for value in values {
+        if tail.starts_with(value) { return value; }
+    }
+    ""
+}
+fn block_or_set(code) {
+    if code.len() < 7 { refuse("invalid", "block fields: HG<type><size><load><mount>, S7 p.23"); }
+    let kind = code.sub_string(2,1);
+    if !["H","W","L"].contains(kind) { refuse("invalid", "block type: H, W or L, S7 p.23"); }
+    let size = code.sub_string(3,2);
+    if table("rails",size,"WR") == () { refuse("invalid", "size: 15,20,25,30,35,45,55,65, S7 p.23"); }
+    let load = code.sub_string(5,1);
+    if load != "C" && load != "H" { refuse("invalid", "load class: C or H, S7 p.23"); }
+    let mount = code.sub_string(6,1);
+    if !["A","B","C"].contains(mount) { refuse("invalid", "block mounting: A, B or C, S7 p.23"); }
+    if kind != "W" && mount != "A" { refuse("invalid", "block mounting: square blocks use A only, S7 pp.38-39"); }
+    let stem = code.sub_string(0,7);
+    if table("blocks",stem,"H") == () { refuse("invalid", "block type/load/size: combination not listed, S7 pp.38-42"); }
+    let tail = code.sub_string(7);
+    if tail.starts_with("E") { refuse("not_modelled", "special block E: dimensions unspecified, S7 p.23"); }
+    let digits = "";
+    while tail.len()>0 {
+        let ch = tail.sub_string(0,1);
+        if !"0123456789".contains(ch) { break; }
+        digits += ch; tail = tail.sub_string(1);
+    }
+    let assembly = digits != "";
+    let count = 1;
+    let mounting = "NONE";
+    let length = 0.0;
+    let rail_result = ();
+    if assembly {
+        count = parse_int(digits);
+        if count < 1 { refuse("invalid", "block count: at least one per rail, S7 p.23"); }
+        mounting = tail.sub_string(0,1);
+        if mounting != "R" && mounting != "T" { refuse("invalid", "rail mounting: R or T after block count, S7 p.23"); }
+        tail = tail.sub_string(1);
+        let len_text = "";
+        while tail.len()>0 {
+            let ch = tail.sub_string(0,1);
+            if !"0123456789.".contains(ch) { break; }
+            len_text += ch; tail = tail.sub_string(1);
+        }
+        // rail() checks decimal syntax, pitch and length bounds.
+        rail_result = rail("HGR"+size+mounting+len_text);
+        length = parse_float(len_text);
+        if tail.starts_with("E") { refuse("not_modelled", "special rail E: dimensions unspecified, S7 p.23"); }
+    }
+    let preload = take_field(tail,["Z0","ZA","ZB"]);
+    tail = tail.sub_string(preload.len());
+    if !assembly && preload == "ZB" { refuse("invalid", "preload: interchangeable blocks allow Z0 or ZA, S7 p.23"); }
+    if tail.starts_with("Z") { refuse("invalid", "preload: Z0, ZA, or assembly ZB, S7 p.23"); }
+    let accuracy = take_field(tail,["SP","UP","C","H","P"]);
+    tail = tail.sub_string(accuracy.len());
+    if !assembly && (accuracy == "SP" || accuracy == "UP") { refuse("invalid", "accuracy: interchangeable blocks allow C/H/P, S7 p.23"); }
+    let material = "carbon steel";
+    if tail.starts_with("M") {
+        if !["15","20","25"].contains(size) || load != "C" { refuse("invalid", "material M: HG15C,20C,25C only, S7 p.23 note 5"); }
+        material = "stainless steel"; tail = tail.sub_string(1);
+        if length > 2000.0 { refuse("invalid", "rail length: stainless maximum 2000 mm, S7 p.37"); }
+    }
+    let matched = "NONE";
+    if tail.starts_with("I") {
+        matched = take_field(tail,["IIII","III","II","I"]);
+        tail = tail.sub_string(matched.len());
+        if !assembly { refuse("invalid", "matched rails: assembly only, S7 p.23"); }
+        refuse("not_modelled", "matched rails: multi-rail axes not modeled, S7 p.23 note 1");
+    }
+    let options = "NONE";
+    if tail.starts_with("+") {
+        options = tail.sub_string(1);
+        let normalized = options; normalized.replace("/","+");
+        let seen = []; let dust = false;
+        for token in normalized.split("+") {
+            if !["ZZ","KK","DD","E2","SE","RC"].contains(token) || seen.contains(token) { refuse("invalid", "suffix: unique ZZ,KK,DD,E2,SE,RC symbols, S7 p.23"); }
+            if ["ZZ","KK","DD"].contains(token) {
+                if dust { refuse("invalid", "dust seal: choose one ZZ,KK,DD, S7 p.23 note 2"); }
+                dust = true;
+            }
+            if token == "RC" { refuse("not_modelled", "RC reinforced cap: accessory not modeled, S7 p.23"); }
+            seen.push(token);
+        }
+        tail = "";
+    }
+    if tail != "" { refuse("invalid", "accuracy/suffix order: preload, accuracy, material, matched rails, accessories, S7 p.23"); }
+    let topology = "block";
+    if assembly { topology = "set"+mounting; }
+    if mount == "B" { topology += "B"; } else { topology += "A"; }
+    let prefix = "g"+topology+"_";
+    let params = #{ ordering_code: code };
+    if assembly {
+        let rp = "c3_";
+        if mounting == "T" { rp = "c4_"; }
+        for key in rail_result.parameters.keys() {
+            if key != "ordering_code" { params[prefix+key.sub_string(rp.len())] = rail_result.parameters[key]; }
+        }
+    }
+    let overall = num(table("blocks",stem,"L"));
+    if assembly && count*overall+(count-1)*10.0 > length { refuse("invalid", "block count fit: envelopes plus 10 mm display gaps exceed rail, S7 pp.23,38-42"); }
+    let center = 0.0;
+    if assembly { center = (length-(count-1)*(overall+10.0))/2.0; }
+    params[prefix+"block0_centre"] = center.to_string();
+    params[prefix+"block_count"] = count.to_string();
+    params[prefix+"block_step"] = (overall+10.0).to_string();
+    let mapping = #{ steel_length: "L1", width: "W", top: "H", bottom: "H1", overall_length: "L", spacing_b: "B", spacing_c: "C", tap_depth: "depth" };
+    for key in mapping.keys() { params[prefix+"block0_"+key] = table("blocks",stem,mapping[key]).to_string(); }
+    params[prefix+"block_bore"] = table("blocks",stem,"bore").to_string();
+    if mount == "B" { params[prefix+"block0_hole_d"] = table("blocks",stem,"bore").to_string(); }
+    params[prefix+"block0_channel_width"] = table("rails",size,"WR").to_string();
+    params[prefix+"block0_channel_top"] = table("rails",size,"HR").to_string();
+    if preload == "" { preload = "NONE"; }
+    if accuracy == "" { accuracy = "NONE"; }
+    params["preload_code"] = preload; params["accuracy_code"] = accuracy;
+    params["material_code"] = material; params["accessory_code"] = options;
+    #{ configuration: topology, parameters: params, properties: #{ part_number: code, description: "HIWIN HG catalog envelopes, S7 pp.23,38-43. Seal and accessory geometry not modeled. End envelopes appearance, approximate. Not made, endorsed or checked by HIWIN." } }
 }

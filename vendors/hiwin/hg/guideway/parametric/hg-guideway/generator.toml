@@ -25,6 +25,132 @@ c4_rail_tap_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 c4_dynamic_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 c4_hole_count = { type = "int", min = 1, max = 100 }
 
+gblockA_block0_centre = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockA_block0_steel_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockA_block0_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockA_block0_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockA_block0_bottom = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockA_block0_channel_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockA_block0_channel_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockA_block0_overall_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockA_block0_spacing_b = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockA_block0_spacing_c = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockA_block0_tap_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockA_block_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockA_block_count = { type = "int", min = 0, max = 4000 }
+gblockA_block_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockB_block0_centre = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockB_block0_steel_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockB_block0_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockB_block0_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockB_block0_bottom = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockB_block0_channel_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockB_block0_channel_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockB_block0_overall_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockB_block0_spacing_b = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockB_block0_spacing_c = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockB_block0_hole_d = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockB_block_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockB_block_count = { type = "int", min = 0, max = 4000 }
+gblockB_block_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_dynamic_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_hole_count = { type = "int", min = 0, max = 4000 }
+gsetRA_rail_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_rail_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_rail_height = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_pitch = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_end_distance = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_rail_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_counterbore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_counterbore_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_block0_centre = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_block0_steel_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_block0_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_block0_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_block0_bottom = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_block0_channel_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_block0_channel_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_block0_overall_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_block0_spacing_b = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_block0_spacing_c = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_block0_tap_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_block_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRA_block_count = { type = "int", min = 0, max = 4000 }
+gsetRA_block_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_dynamic_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_hole_count = { type = "int", min = 0, max = 4000 }
+gsetRB_rail_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_rail_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_rail_height = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_pitch = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_end_distance = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_rail_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_counterbore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_counterbore_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_block0_centre = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_block0_steel_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_block0_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_block0_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_block0_bottom = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_block0_channel_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_block0_channel_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_block0_overall_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_block0_spacing_b = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_block0_spacing_c = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_block0_hole_d = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_block_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRB_block_count = { type = "int", min = 0, max = 4000 }
+gsetRB_block_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_dynamic_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_hole_count = { type = "int", min = 0, max = 4000 }
+gsetTA_rail_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_rail_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_rail_height = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_pitch = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_end_distance = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_rail_tap_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_block0_centre = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_block0_steel_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_block0_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_block0_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_block0_bottom = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_block0_channel_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_block0_channel_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_block0_overall_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_block0_spacing_b = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_block0_spacing_c = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_block0_tap_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_block_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTA_block_count = { type = "int", min = 0, max = 4000 }
+gsetTA_block_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_dynamic_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_hole_count = { type = "int", min = 0, max = 4000 }
+gsetTB_rail_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_rail_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_rail_height = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_pitch = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_end_distance = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_rail_tap_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_block0_centre = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_block0_steel_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_block0_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_block0_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_block0_bottom = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_block0_channel_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_block0_channel_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_block0_overall_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_block0_spacing_b = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_block0_spacing_c = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_block0_hole_d = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_block_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTB_block_count = { type = "int", min = 0, max = 4000 }
+gsetTB_block_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+
+preload_code = { type = "text", min = 1, max = 128 }
+accuracy_code = { type = "text", min = 1, max = 128 }
+material_code = { type = "text", min = 1, max = 128 }
+accessory_code = { type = "text", min = 1, max = 128 }
+
 [[template]]
 pattern = "{ordering_code}"
 
@@ -129,3 +255,39 @@ source = "S7"
 page = "p.38-43"
 status = "needs_review"
 note = "Envelope draft; catalog detail and CI pending"
+
+[rows."blockA"]
+source = "S7"
+page = "p.23,38-43"
+status = "needs_review"
+note = "Parameter-driven catalog envelope; CI pending"
+
+[rows."blockB"]
+source = "S7"
+page = "p.23,38-43"
+status = "needs_review"
+note = "Parameter-driven catalog envelope; CI pending"
+
+[rows."setRA"]
+source = "S7"
+page = "p.23,38-43"
+status = "needs_review"
+note = "Parameter-driven catalog envelope; CI pending"
+
+[rows."setRB"]
+source = "S7"
+page = "p.23,38-43"
+status = "needs_review"
+note = "Parameter-driven catalog envelope; CI pending"
+
+[rows."setTA"]
+source = "S7"
+page = "p.23,38-43"
+status = "needs_review"
+note = "Parameter-driven catalog envelope; CI pending"
+
+[rows."setTB"]
+source = "S7"
+page = "p.23,38-43"
+status = "needs_review"
+note = "Parameter-driven catalog envelope; CI pending"

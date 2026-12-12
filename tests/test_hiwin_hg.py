@@ -137,7 +137,7 @@ class OrderingRuleTests(unittest.TestCase):
 
     def test_specials_and_accessories_are_not_standard_geometry(self):
         for code in ('HGH20CAE', 'HGR20R1000E', 'HGH20CA2R1000II',
-                     'HGH20CA+DD/E2', 'HGR20R1000+RC'):
+                     'HGR20R1000+RC'):
             with self.subTest(code=code), self.assertRaises(HG.NotModelled):
                 HG.parse(code)
         for code in ('HGH20CA+BOGUS', 'HGH20CA+DD/KK', 'HGR20R1000+DD',
@@ -150,22 +150,12 @@ class OrderingRuleTests(unittest.TestCase):
         part = HG.parse('hg h 20 c a 2 r 1000 za h')
         self.assertEqual((part.size, part.preload, part.precision), ('20', 'ZA', 'H'))
 
-    def test_reader_aliases_preserve_all_geometry(self):
-        module = importlib.import_module('vendors.hiwin.hg.guideway.src.tables')
-        rows = module.tables('hg-guideway')['codes.csv'][1:]
-        mapping = dict(rows)
-        self.assertEqual(len(mapping), len(rows))
-        self.assertIn('HGH20CAZAPM', mapping)
-        self.assertIn('HGH20CA2R1000ZBUP', mapping)
-        self.assertNotIn('HGR20R1000SP', mapping)
-        self.assertNotIn('HGH65CAM', mapping)
-        self.assertNotIn('HGR20R1060', mapping)
-        for code, configuration in rows:
-            with self.subTest(code=code):
-                actual, reference = HG.parse(code), HG.parse(configuration)
-                for field in ('kind', 'size', 'load', 'mount', 'rail_mount',
-                              'n_blocks', 'rail_length', 'holes', 'end_distance', 'block', 'rail'):
-                    self.assertEqual(getattr(actual, field), getattr(reference, field))
+    def test_seal_options_preserve_envelope(self):
+        reference = HG.parse('HGH20CA')
+        for option in ('ZZ', 'KK', 'DD', 'DD/E2', 'SE'):
+            part = HG.parse('HGH20CA+'+option)
+            self.assertEqual(part.block, reference.block)
+            self.assertEqual(part.options, option)
 
 
 class HoleDepthTests(unittest.TestCase):
@@ -258,40 +248,18 @@ class ReaderLookupTests(unittest.TestCase):
         # even though Python's similarly named method returns a string.
         self.assertNotRegex(reader, r'let\s+code\s*=[^;]*\.replace\(')
         self.assertRegex(reader, r'let code = fields.ordering_code.to_upper\(\);\s*code.replace\(" ", ""\);')
-        self.assertIn('table("codes", code, "configuration")', reader)
-        self.assertIn('configuration: row.to_string()', reader)
+        self.assertIn('block_or_set(code)', reader)
+        self.assertNotIn('table("codes"', reader)
 
-    def test_all_sample_lookups_have_recipe_and_manifest_rows(self):
-        import csv
+    def test_topologies_have_recipe_and_manifest_rows(self):
         import tomllib
         design = ROOT/'parametric/hg-guideway'
         recipe = json.loads((design/'hg-guideway.recipe.json').read_text())
-        configs = {c['params']['name'] for c in recipe['commands']
-                   if c['command'] == 'config.row'}
+        configs = {c['params']['name'] for c in recipe['commands'] if c['command']=='config.row'}
         manifest = tomllib.loads((design/'generator.toml').read_text())
-        with (design/'tables/codes.csv').open(newline='') as stream:
-            entries = list(csv.DictReader(stream))
-        lookup = {r['key']: r['configuration'] for r in entries}
-        self.assertEqual(len(lookup), len(entries), 'duplicate lookup keys')
-        with (design/'tables/refusals.csv').open(newline='') as stream:
-            refusals = {r['key']: r['reason'] for r in csv.DictReader(stream)}
-        for line in (ROOT/'codes.txt').read_text().splitlines():
-            code = line.split('#')[0].strip()
-            if not code:
-                continue
-            with self.subTest(code=code):
-                if code.startswith('!'):
-                    self.assertNotIn(code[1:], lookup)
-                    self.assertTrue(refusals[code[1:]])
-                else:
-                    # Both mixed case and embedded spaces normalize to the key.
-                    for supplied in (code, ' '.join(code.lower())):
-                        target = lookup[supplied.upper().replace(' ', '')]
-                        self.assertIn(target, configs)
-                        self.assertIn(target, manifest['rows'])
-        for target in lookup.values():
-            self.assertIn(target, configs)
-            self.assertIn(target, manifest['rows'])
+        for topology in ('blockA','blockB','setRA','setRB','setTA','setTB'):
+            self.assertIn(topology, configs)
+            self.assertIn(topology, manifest['rows'])
 
 
 class BlockPatternDatumTests(unittest.TestCase):

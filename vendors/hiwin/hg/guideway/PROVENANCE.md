@@ -12,7 +12,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 | Id | Document | URL | Pages used |
 |----|----------|-----|-----------|
-| S7 | HIWIN "Linear Guideway" catalogue, form G99TE24-2410 (2024), HG Series, Heavy Load Ball Type (section 2-1); page numbers are the printed ones, PDF page = printed + 3 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | p.22-23 (2-1-3 model number), p.37 (2-1-12, Table 2-1-27 rail lengths, Eq. 2.1), p.38-43 (2-1-13 dimension tables (1), (3), (4), (5), (6); (2) HGL on p.39 is not used) |
+| S7 | HIWIN "Linear Guideway" catalog, form G99TE24-2410 (2024), HG Series, Heavy Load Ball Type (section 2-1); page numbers are the printed ones, PDF page = printed + 3 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | p.22-23 (2-1-3 model number), p.37 (2-1-12, Table 2-1-27 rail lengths, Eq. 2.1), p.38-43 (2-1-13 dimension tables (1), (3), (4), (5), (6); (2) HGL on p.39 is not used) |
 
 13 cited rows (2 approximate, 11 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
@@ -34,14 +34,15 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 Data tables (every row cites a source id and page):
 
-- `data/block-details.csv`: 60 rows
+- `data/block-details.csv`: 71 rows
 - `data/hgh.csv`: 8 rows
+- `data/hgl.csv`: 6 rows
 - `data/hgw.csv`: 8 rows
 - `data/params.csv`: 3 rows
 - `data/rail-masses.csv`: 16 rows
 - `data/rails.csv`: 8 rows
 
-Sources hash: `sha256:2f5dba8d3f015b8b2f5791250dc340dc37e3b05f20e092122656d095fb4ea99f` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:fe60979a0d927abc4c91cb0407b17a029c22e8135735082951205c6c5e7b2da4` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -57,10 +58,10 @@ Sources hash: `sha256:2f5dba8d3f015b8b2f5791250dc340dc37e3b05f20e092122656d095fb
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- Draft envelope geometry only; flange steps and raceways await catalogue vector measurement. No drawing-match claim.
-- Sample geometries and their catalogue preload, accuracy and material suffixes are insertable; other lengths, counts and block types remain not modelled by the reader.
-- Seals, grease nipples, end caps, screws, chamfers, preload and accuracy effects are not modelled. Block end envelopes are appearance, approximate.
-- Mass is a GAP: balls, seals, end caps, flange steps and rail raceways are omitted; envelope volumes do not represent complete catalogue parts.
+- Draft envelope geometry only; flange steps and raceways await catalog vector measurement. No drawing-match claim.
+- Standard block and assembly fields drive nominal envelope parameters; special E geometry, matched multi-rail axes and RC accessories remain unsupported.
+- Seals, grease nipples, end caps, screws, chamfers, preload and accuracy effects are not modeled. Block end envelopes are appearance, approximate.
+- Mass is a GAP: balls, seals, end caps, flange steps and rail raceways are omitted; envelope volumes do not represent complete catalog parts.
 - Block placement and 10 mm spacing are illustration choices.
 
 ## Stamp stored on a placed part
@@ -70,7 +71,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.hg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:2f5dba8d3f015b8b2f5791250dc340dc37e3b05f20e092122656d095fb4ea99f"
+  "sources_hash": "sha256:fe60979a0d927abc4c91cb0407b17a029c22e8135735082951205c6c5e7b2da4"
 }
 ```
 
