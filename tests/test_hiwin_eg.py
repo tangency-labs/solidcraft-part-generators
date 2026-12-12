@@ -160,8 +160,19 @@ class EgCatalogue(unittest.TestCase):
             self.assertEqual(set(proof.DRAWINGS), set(eg.SIZES))
             spec = proof.drawing('EGR15R160')
             self.assertEqual((spec['plane'], spec['at'], spec['page']), ('x', 0, 60))
-            with self.assertRaisesRegex(ValueError, 'Block end-view'):
-                proof.drawing('EGH20CA')
+            self.assertEqual(len(proof.BLOCK_DRAWINGS), 10)
+            for size in eg.SIZES:
+                for series in ('EGH', 'EGW'):
+                    for load in ('S', 'C'):
+                        code = f'{series}{size}{load}A'
+                        part = eg.parse(code)
+                        spec = proof.drawing(code)
+                        self.assertEqual((spec['plane'], spec['at']), ('z', part.block['H']))
+                        self.assertEqual(spec['size_mm'], (part.block['L'], part.block['W']))
+                        self.assertEqual(spec['origin_mm'], (0, 0))
+                        dims = proof.dimensions(code, {'bbox': [-part.block['L']/2,
+                            part.block['L']/2, -part.block['W']/2, part.block['W']/2]}, {})
+                        self.assertTrue(all(d['ours'] == d['printed'] for d in dims))
 
     def test_reader_tables_have_unique_keys(self):
         import csv
