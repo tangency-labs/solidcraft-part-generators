@@ -1,0 +1,67 @@
+"""Offline QW catalogue transcription and grammar checks (standard library only)."""
+import importlib.util
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location('qw_catalogue', ROOT / 'vendors/hiwin/qw/guideway/src/catalogue.py')
+qw = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = qw
+SPEC.loader.exec_module(qw)
+
+
+class QWCatalogueTests(unittest.TestCase):
+    def test_all_sizes_and_types(self):
+        for size in qw.RAILS:
+            for typ, mounting in [('H', 'A'), ('W', 'C')]:
+                p = qw.parse(f'QW{typ}{size}C{mounting}ZAC+DD+RC')
+                self.assertEqual(p.size, size)
+                self.assertEqual(p.kind, 'block')
+                self.assertIn('WB', p.spec)
+                self.assertEqual(float(p.spec['W']), float(p.spec['WR']) + 2 * float(p.spec['N']))
+                self.assertEqual(float(p.spec['W']), float(p.spec['B']) + 2 * float(p.spec['B1']))
+
+    def test_matched_assembly_and_special_requests(self):
+        p = qw.parse('QWW27CCE2R1600EZAPII+KK+RC')
+        self.assertEqual((p.count, p.length, p.axis_rails), (2, 1600, 'II'))
+        self.assertTrue(p.special_block and p.special_rail)
+
+    def test_standard_rail_equation(self):
+        for size, r in qw.RAILS.items():
+            for length in r['standard_lengths'].split('|') + [r['max_standard']]:
+                p = qw.parse(f'WER{size}R{length}P')
+                holes = p.rail_holes()
+                self.assertEqual(holes[0], int(r['end']))
+                self.assertEqual(p.length - holes[-1], int(r['end']))
+                self.assertTrue(all(b-a == int(r['pitch']) for a, b in zip(holes, holes[1:])))
+
+    def test_nonstandard_end_distance(self):
+        for size, r in qw.RAILS.items():
+            for length in (100, 101, 777, 4000):
+                p = qw.parse(f'QWR{size}R{length}C')
+                holes = p.rail_holes()
+                self.assertGreater(holes[0], 0)
+                self.assertLessEqual(holes[0], int(r['pitch'])/2)
+                self.assertEqual(holes[0], length-holes[-1])
+
+    def test_refusals_name_rules(self):
+        for code in ['QWH15CAZAC', 'QWH17CCZAC', 'QWW21CAZAC', 'QWW27CCZBC',
+                     'QWH35CAZASP', 'QWR17R99C', 'QWR35R4001P', 'QWR17R110C+KK',
+                     'QWH17CAZAC+DD+KK', 'QWH17CAZAC+RC+ZZ', 'QWH17CA0R110ZAC']:
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'p'):
+                qw.parse(code)
+
+    def test_citations_and_missing_labels(self):
+        self.assertEqual(len({r['model'] for r in qw.DIMENSIONS}), 8)
+        for r in qw.DIMENSIONS:
+            self.assertEqual(r['source'], 'S' + r['page'])
+            if r['value'] == '-':
+                self.assertEqual(r['label'], 'K1')
+                self.assertIn('17', r['model'])
+            else:
+                self.assertEqual(r['status'], 'labelled')
+
+
+if __name__ == '__main__':
+    unittest.main()

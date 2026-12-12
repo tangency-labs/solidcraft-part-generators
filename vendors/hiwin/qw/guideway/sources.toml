@@ -1,0 +1,1947 @@
+[meta]
+clean_room = "Supplied public catalogue pages only; no CAD, web access or vendor images."
+edition_note = "HIWIN G99TE24-2410 (2024); printed pages; full PDF index is printed page + 2."
+
+[[source]]
+id = "S120"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "120"
+
+[[source]]
+id = "S121"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "121"
+
+[[source]]
+id = "S123"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "123"
+
+[[source]]
+id = "S125"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "125"
+
+[[source]]
+id = "S126"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "126"
+
+[[source]]
+id = "S127"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "127"
+
+[[source]]
+id = "S128"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "128"
+
+[[source]]
+id = "S129"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "129"
+
+[[source]]
+id = "S130"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "130"
+
+[[dimension]]
+id = 1
+item = "QWH17CA H"
+value = "17"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 2
+item = "QWH17CA H1"
+value = "2.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 3
+item = "QWH17CA N"
+value = "8.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 4
+item = "QWH17CA W"
+value = "50"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 5
+item = "QWH17CA B"
+value = "29"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 6
+item = "QWH17CA B1"
+value = "10.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 7
+item = "QWH17CA C"
+value = "15"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 8
+item = "QWH17CA L1"
+value = "38"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 9
+item = "QWH17CA L"
+value = "51"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 11
+item = "QWH17CA K2"
+value = "2.45"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 12
+item = "QWH17CA G"
+value = "4.9"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 13
+item = "QWH17CA M"
+value = "M4x5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 14
+item = "QWH17CA T"
+value = "6"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 15
+item = "QWH17CA H2"
+value = "4"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 16
+item = "QWH17CA H3"
+value = "3"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 17
+item = "QWH17CA WR"
+value = "33"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 18
+item = "QWH17CA WB"
+value = "18"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 19
+item = "QWH17CA HR"
+value = "9.3"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 20
+item = "QWH17CA D"
+value = "7.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 21
+item = "QWH17CA h"
+value = "5.3"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 22
+item = "QWH17CA d"
+value = "4.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 23
+item = "QWH17CA P"
+value = "40"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 24
+item = "QWH17CA E"
+value = "15"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 25
+item = "QWH17CA block_kg"
+value = ".12"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 26
+item = "QWH17CA rail_kg_m"
+value = "2.2"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 27
+item = "QWH21CA H"
+value = "21"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 28
+item = "QWH21CA H1"
+value = "3"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 29
+item = "QWH21CA N"
+value = "8.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 30
+item = "QWH21CA W"
+value = "54"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 31
+item = "QWH21CA B"
+value = "31"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 32
+item = "QWH21CA B1"
+value = "11.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 33
+item = "QWH21CA C"
+value = "19"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 34
+item = "QWH21CA L1"
+value = "41.7"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 35
+item = "QWH21CA L"
+value = "59"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 36
+item = "QWH21CA K1"
+value = "14.68"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 37
+item = "QWH21CA K2"
+value = "3.65"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 38
+item = "QWH21CA G"
+value = "12"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 39
+item = "QWH21CA M"
+value = "M5x6"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 40
+item = "QWH21CA T"
+value = "8"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 41
+item = "QWH21CA H2"
+value = "4.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 42
+item = "QWH21CA H3"
+value = "4.2"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 43
+item = "QWH21CA WR"
+value = "37"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 44
+item = "QWH21CA WB"
+value = "22"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 45
+item = "QWH21CA HR"
+value = "11"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 46
+item = "QWH21CA D"
+value = "7.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 47
+item = "QWH21CA h"
+value = "5.3"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 48
+item = "QWH21CA d"
+value = "4.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 49
+item = "QWH21CA P"
+value = "50"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 50
+item = "QWH21CA E"
+value = "15"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 51
+item = "QWH21CA block_kg"
+value = ".2"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 52
+item = "QWH21CA rail_kg_m"
+value = "3"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 53
+item = "QWH27CA H"
+value = "27"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 54
+item = "QWH27CA H1"
+value = "4"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 55
+item = "QWH27CA N"
+value = "10"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 56
+item = "QWH27CA W"
+value = "62"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 57
+item = "QWH27CA B"
+value = "46"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 58
+item = "QWH27CA B1"
+value = "8"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 59
+item = "QWH27CA C"
+value = "32"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 60
+item = "QWH27CA L1"
+value = "56.6"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 61
+item = "QWH27CA L"
+value = "73.2"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 62
+item = "QWH27CA K1"
+value = "15.45"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 63
+item = "QWH27CA K2"
+value = "3.15"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 64
+item = "QWH27CA G"
+value = "12"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 65
+item = "QWH27CA M"
+value = "M6x6"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 66
+item = "QWH27CA T"
+value = "10"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 67
+item = "QWH27CA H2"
+value = "6"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 68
+item = "QWH27CA H3"
+value = "5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 69
+item = "QWH27CA WR"
+value = "42"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 70
+item = "QWH27CA WB"
+value = "24"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 71
+item = "QWH27CA HR"
+value = "15"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 72
+item = "QWH27CA D"
+value = "7.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 73
+item = "QWH27CA h"
+value = "5.3"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 74
+item = "QWH27CA d"
+value = "4.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 75
+item = "QWH27CA P"
+value = "60"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 76
+item = "QWH27CA E"
+value = "20"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 77
+item = "QWH27CA block_kg"
+value = ".35"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 78
+item = "QWH27CA rail_kg_m"
+value = "4.7"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 79
+item = "QWH35CA H"
+value = "35"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 80
+item = "QWH35CA H1"
+value = "4"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 81
+item = "QWH35CA N"
+value = "15.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 82
+item = "QWH35CA W"
+value = "100"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 83
+item = "QWH35CA B"
+value = "76"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 84
+item = "QWH35CA B1"
+value = "12"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 85
+item = "QWH35CA C"
+value = "50"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 86
+item = "QWH35CA L1"
+value = "83"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 87
+item = "QWH35CA L"
+value = "107"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 88
+item = "QWH35CA K1"
+value = "21.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 89
+item = "QWH35CA K2"
+value = "5.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 90
+item = "QWH35CA G"
+value = "12"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 91
+item = "QWH35CA M"
+value = "M8x8"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 92
+item = "QWH35CA T"
+value = "13"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 93
+item = "QWH35CA H2"
+value = "8"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 94
+item = "QWH35CA H3"
+value = "6.5"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 95
+item = "QWH35CA WR"
+value = "69"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 96
+item = "QWH35CA WB"
+value = "40"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 97
+item = "QWH35CA HR"
+value = "19"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 98
+item = "QWH35CA D"
+value = "11"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 99
+item = "QWH35CA h"
+value = "9"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 100
+item = "QWH35CA d"
+value = "7"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 101
+item = "QWH35CA P"
+value = "80"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 102
+item = "QWH35CA E"
+value = "20"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 103
+item = "QWH35CA block_kg"
+value = "1.1"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 104
+item = "QWH35CA rail_kg_m"
+value = "9.7"
+status = "labelled"
+source = ["S129"]
+page = "129: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 105
+item = "QWW17CC H"
+value = "17"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 106
+item = "QWW17CC H1"
+value = "2.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 107
+item = "QWW17CC N"
+value = "13.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 108
+item = "QWW17CC W"
+value = "60"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 109
+item = "QWW17CC B"
+value = "53"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 110
+item = "QWW17CC B1"
+value = "3.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 111
+item = "QWW17CC C"
+value = "26"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 112
+item = "QWW17CC L1"
+value = "38"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 113
+item = "QWW17CC L"
+value = "51"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 115
+item = "QWW17CC K2"
+value = "2.45"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 116
+item = "QWW17CC G"
+value = "4.9"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 117
+item = "QWW17CC M"
+value = "M4"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 118
+item = "QWW17CC T"
+value = "5.1"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 119
+item = "QWW17CC T1"
+value = "6"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 120
+item = "QWW17CC H2"
+value = "4"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 121
+item = "QWW17CC H3"
+value = "3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 122
+item = "QWW17CC WR"
+value = "33"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 123
+item = "QWW17CC WB"
+value = "18"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 124
+item = "QWW17CC HR"
+value = "9.3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 125
+item = "QWW17CC D"
+value = "7.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 126
+item = "QWW17CC h"
+value = "5.3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 127
+item = "QWW17CC d"
+value = "4.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 128
+item = "QWW17CC P"
+value = "40"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 129
+item = "QWW17CC E"
+value = "15"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 130
+item = "QWW17CC block_kg"
+value = ".13"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 131
+item = "QWW17CC rail_kg_m"
+value = "2.2"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 132
+item = "QWW21CC H"
+value = "21"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 133
+item = "QWW21CC H1"
+value = "3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 134
+item = "QWW21CC N"
+value = "15.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 135
+item = "QWW21CC W"
+value = "68"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 136
+item = "QWW21CC B"
+value = "60"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 137
+item = "QWW21CC B1"
+value = "4"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 138
+item = "QWW21CC C"
+value = "29"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 139
+item = "QWW21CC L1"
+value = "41.7"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 140
+item = "QWW21CC L"
+value = "59"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 141
+item = "QWW21CC K1"
+value = "9.68"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 142
+item = "QWW21CC K2"
+value = "3.65"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 143
+item = "QWW21CC G"
+value = "12"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 144
+item = "QWW21CC M"
+value = "M5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 145
+item = "QWW21CC T"
+value = "7.3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 146
+item = "QWW21CC T1"
+value = "8"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 147
+item = "QWW21CC H2"
+value = "4.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 148
+item = "QWW21CC H3"
+value = "4.2"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 149
+item = "QWW21CC WR"
+value = "37"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 150
+item = "QWW21CC WB"
+value = "22"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 151
+item = "QWW21CC HR"
+value = "11"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 152
+item = "QWW21CC D"
+value = "7.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 153
+item = "QWW21CC h"
+value = "5.3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 154
+item = "QWW21CC d"
+value = "4.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 155
+item = "QWW21CC P"
+value = "50"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 156
+item = "QWW21CC E"
+value = "15"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 157
+item = "QWW21CC block_kg"
+value = ".23"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 158
+item = "QWW21CC rail_kg_m"
+value = "3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 159
+item = "QWW27CC H"
+value = "27"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 160
+item = "QWW27CC H1"
+value = "4"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 161
+item = "QWW27CC N"
+value = "19"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 162
+item = "QWW27CC W"
+value = "80"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 163
+item = "QWW27CC B"
+value = "70"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 164
+item = "QWW27CC B1"
+value = "5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 165
+item = "QWW27CC C"
+value = "40"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 166
+item = "QWW27CC L1"
+value = "56.6"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 167
+item = "QWW27CC L"
+value = "73.2"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 168
+item = "QWW27CC K1"
+value = "11.45"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 169
+item = "QWW27CC K2"
+value = "3.15"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 170
+item = "QWW27CC G"
+value = "12"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 171
+item = "QWW27CC M"
+value = "M6"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 172
+item = "QWW27CC T"
+value = "8"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 173
+item = "QWW27CC T1"
+value = "10"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 174
+item = "QWW27CC H2"
+value = "6"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 175
+item = "QWW27CC H3"
+value = "5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 176
+item = "QWW27CC WR"
+value = "42"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 177
+item = "QWW27CC WB"
+value = "24"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 178
+item = "QWW27CC HR"
+value = "15"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 179
+item = "QWW27CC D"
+value = "7.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 180
+item = "QWW27CC h"
+value = "5.3"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 181
+item = "QWW27CC d"
+value = "4.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 182
+item = "QWW27CC P"
+value = "60"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 183
+item = "QWW27CC E"
+value = "20"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 184
+item = "QWW27CC block_kg"
+value = ".43"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 185
+item = "QWW27CC rail_kg_m"
+value = "4.7"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 186
+item = "QWW35CC H"
+value = "35"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 187
+item = "QWW35CC H1"
+value = "4"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 188
+item = "QWW35CC N"
+value = "25.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 189
+item = "QWW35CC W"
+value = "120"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 190
+item = "QWW35CC B"
+value = "107"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 191
+item = "QWW35CC B1"
+value = "6.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 192
+item = "QWW35CC C"
+value = "60"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 193
+item = "QWW35CC L1"
+value = "83"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 194
+item = "QWW35CC L"
+value = "107"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 195
+item = "QWW35CC K1"
+value = "16.50"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 196
+item = "QWW35CC K2"
+value = "5.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 197
+item = "QWW35CC G"
+value = "12"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 198
+item = "QWW35CC M"
+value = "M8"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 199
+item = "QWW35CC T"
+value = "11.2"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 200
+item = "QWW35CC T1"
+value = "14"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 201
+item = "QWW35CC H2"
+value = "8"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 202
+item = "QWW35CC H3"
+value = "6.5"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 203
+item = "QWW35CC WR"
+value = "69"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 204
+item = "QWW35CC WB"
+value = "40"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 205
+item = "QWW35CC HR"
+value = "19"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 206
+item = "QWW35CC D"
+value = "11"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 207
+item = "QWW35CC h"
+value = "9"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 208
+item = "QWW35CC d"
+value = "7"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 209
+item = "QWW35CC P"
+value = "80"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 210
+item = "QWW35CC E"
+value = "20"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 211
+item = "QWW35CC block_kg"
+value = "1.26"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
+
+[[dimension]]
+id = 212
+item = "QWW35CC rail_kg_m"
+value = "9.7"
+status = "labelled"
+source = ["S130"]
+page = "130: section 2-7-13 dimension table"
+note = "Transcribed printed requirement; built geometry has not been verified."
