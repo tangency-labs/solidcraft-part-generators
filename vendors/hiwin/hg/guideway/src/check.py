@@ -1,4 +1,6 @@
 """Independent body-bound and cylindrical mounting-interface measurements."""
+from math import dist, pi
+
 from runtime.check import GAP, Rows, run_measure, hole_cylinders, uniq
 from .catalogue import parse, DATA
 from runtime.table import read_csv
@@ -48,6 +50,43 @@ def mounting(rows, faces, part, block=None, box=None):
                 rows.num(f'rail {label} P {i}', r['P'], xs[i]-xs[i-1], .005, 'S7 p.37')
 
 
+def hole_depths(rows, edges, faces, part, block=None):
+    """Measure depths between circular boundary edges of each cylindrical hole.
+
+    Full circles are recognised by closure and circumference, not edge names.
+    Split arcs are deliberately not inferred: missing boundary data fails.
+    """
+    source = 'S7 p.38-43'
+    if block is not None:
+        if block['hole'] == 'through':
+            return  # Flange thickness remains a declared T/T1/T2 GAP.
+        diameter = block['hole_d'] if block['hole'] == 'through' else float(block['M'][1:])
+        expected = block['H']-block['H1'] if block['hole'] == 'through' else block['M_depth']
+        label = 'block mounting depth'
+    else:
+        diameter = part.rail['D'] if part.rail_mount == 'R' else float(part.rail['S'][1:])
+        expected = part.rail['h'] if part.rail_mount == 'R' else part.rail['hT']
+        label = 'rail h' if part.rail_mount == 'R' else 'rail hT'
+    holes = [h for h in hole_cylinders(faces)
+             if abs(h['axis'][2]) > .999 and abs(2*h['radius']-diameter) < .005]
+    rows.eq(label+' axis count', 4 if block is not None else part.holes, len(holes), source)
+    for i, hole in enumerate(holes):
+        levels = []
+        for edge in edges:
+            a, b, mid = (edge[k] for k in ('start', 'end', 'mid'))
+            if dist(a, b) > 1e-6 or abs(a[2]-mid[2]) > 1e-6:
+                continue
+            if abs(edge['length']-pi*diameter) > .005:
+                continue
+            centre = [(a[k]+mid[k])/2 for k in (0, 1)]
+            if dist(centre, hole['origin'][:2]) < .005:
+                levels.append(a[2])
+        levels = uniq(levels)
+        actual = levels[-1]-levels[0] if len(levels) == 2 else None
+        rows.num(label+' '+str(i+1), expected, actual, .005, source,
+                 'Nominal cylindrical extent between measured circular boundaries')
+
+
 def check(part, design, out):
     result = run_measure(design, [{'command': 'inspect.measure', 'params': {}}], out, 'hg-envelope')
     bodies = {b['name']: b for b in result[0]['bodies']}
@@ -55,6 +94,8 @@ def check(part, design, out):
     selected = [(n,b) for n,b in bodies.items() if n.endswith('_Rail') or any(n.endswith('_Block'+str(i+1)) for i in range(part.n_blocks))]
     face_results = run_measure(design, [{'command':'model.faces','params':{'body':n}} for n,b in selected], out, 'hg-mounting') if selected else []
     faces = {n: (v['faces'] if isinstance(v,dict) else v[0]['faces']) for (n,b),v in zip(selected,face_results)}
+    edge_results = run_measure(design, [{'command':'model.edges','params':{'body':n}} for n,b in selected], out, 'hg-depths') if selected else []
+    edges = {n: v['edges'] for (n,b),v in zip(selected,edge_results)}
     rail = next((b for n, b in bodies.items() if n.endswith('_Rail')), None)
     if part.kind != 'block':
         for axis, key, expected in [(0, 'length', part.rail_length), (1, 'WR', part.rail['WR']), (2, 'HR', part.rail['HR'])]:
@@ -62,6 +103,7 @@ def check(part, design, out):
             actual = box['max'][axis]-box['min'][axis] if box else None
             rows.num('rail '+key, expected, actual, .005, 'S7 p.37-43')
         mounting(rows, faces.get(rail['name'],[]) if rail else [], part)
+        hole_depths(rows, edges.get(rail['name'],[]) if rail else [], faces.get(rail['name'],[]) if rail else [], part)
     if part.kind != 'rail':
         for i in range(part.n_blocks):
             block = next((b for n, b in bodies.items() if n.endswith('_Block'+str(i+1))), None)
@@ -85,6 +127,7 @@ def check(part, design, out):
             rows.num('block '+str(i+1)+' L', part.block['L'], length, .005,
                      'S7 p.38-42', 'Overall end envelopes; end shape is appearance, approximate')
             mounting(rows, faces.get(block['name'],[]) if block else [], part, part.block, box)
+            hole_depths(rows, edges.get(block['name'],[]) if block else [], faces.get(block['name'],[]) if block else [], part, part.block)
     catalogue_gaps(rows, part)
     omission(rows, 'catalogue outline', 0, 'S7 p.38-43', 'Vector measurement and per-size overlays pending; flange steps and raceways not modelled.')
     return rows
@@ -105,15 +148,9 @@ def catalogue_gaps(rows, part):
                          'Printed datum; stepped body/accessory interface is not yet measured independently.')
         omission(rows, 'block mass kg', float(detail['mass_kg']), source,
                  'Printed mass includes omitted balls, seals and end caps; the current block envelope and unmodelled flange/raceways cannot support a complete-component mass comparison.')
-        if part.block['hole'] == 'thread':
-            omission(rows, 'block nominal M depth', part.block['M_depth'], source,
-                     'Recipe requests nominal cylindrical holes; blind depth measurement is not implemented.')
     if part.kind != 'block':
         key = 'HGR' + part.size + part.rail_mount
         detail = next(r for r in read_csv(DATA/'rail-masses.csv') if r['key'] == key)
         source = detail['source'] + ' ' + detail['page']
         omission(rows, 'rail mass kg/m', float(detail['mass_kg_m']), source,
                  'Rail raceways are omitted: envelope volume is not the catalogue rail section. Mass comparison awaits the complete drawn profile and a cited material density; no density fitting.')
-        label = 'h' if part.rail_mount == 'R' else 'hT'
-        omission(rows, 'rail '+label, part.rail[label], source,
-                 'Printed hole depth; independent cylindrical extent measurement is not implemented.')

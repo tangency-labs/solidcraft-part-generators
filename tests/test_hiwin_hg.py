@@ -166,3 +166,35 @@ class OrderingRuleTests(unittest.TestCase):
                 for field in ('kind', 'size', 'load', 'mount', 'rail_mount',
                               'n_blocks', 'rail_length', 'holes', 'end_distance', 'block', 'rail'):
                     self.assertEqual(getattr(actual, field), getattr(reference, field))
+
+
+class HoleDepthTests(unittest.TestCase):
+    def measure(self, code, depth, missing=False, shifted=False):
+        from math import pi
+        from runtime.check import Rows
+        checker = importlib.import_module('vendors.hiwin.hg.guideway.src.check')
+        part = HG.parse(code)
+        block = part.block if part.kind == 'block' else None
+        diameter = float(block['M'][1:]) if block else (part.rail['D'] if part.rail_mount == 'R' else float(part.rail['S'][1:]))
+        count = 4 if block else part.holes
+        faces, edges = [], []
+        for i in range(count):
+            x = i*60
+            faces.append(dict(cylinder=dict(radius=diameter/2, axis=[0,0,1], origin=[x,0,0])))
+            for z in ([0] if missing else [0, depth]):
+                centre = x+1 if shifted else x
+                edges.append(dict(start=[centre+diameter/2,0,z], end=[centre+diameter/2,0,z],
+                                  mid=[centre-diameter/2,0,z], length=pi*diameter))
+        rows = Rows()
+        checker.hole_depths(rows, edges, faces, part, block)
+        return rows.rows
+
+    def test_catalogue_depth_and_wrong_depth(self):
+        for code, depth in [('HGR20R1000', 8.5), ('HGR25T640', 12), ('HGH20CA', 6)]:
+            with self.subTest(code=code):
+                self.assertTrue(all(r[0] is True for r in self.measure(code, depth)))
+                self.assertTrue(any(r[0] is False for r in self.measure(code, depth+1)))
+
+    def test_missing_or_wrong_axis_boundaries_fail(self):
+        self.assertTrue(any(r[0] is False for r in self.measure('HGR20R1000', 8.5, missing=True)))
+        self.assertTrue(any(r[0] is False for r in self.measure('HGR20R1000', 8.5, shifted=True)))
