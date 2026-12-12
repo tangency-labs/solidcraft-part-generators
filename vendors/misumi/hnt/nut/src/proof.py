@@ -68,9 +68,11 @@ def notes(code, props, drw):
 
 def _hooks(code):
     code = code.upper()
-    if 'HNTASN8' in code:
+    if 'HNTU' in code:
+        from . import hntu_proof as h
+    elif 'HNTASN8' in code:
         from . import hntasn_proof as h
-    elif code.startswith(('HNST', 'SHNTE')):
+    elif code.startswith(('HNST', 'SHNTE', 'HNTE')):
         from . import stopper_proof as h
     elif 'HNTA' in code:
         from . import hnta_proof as h

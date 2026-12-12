@@ -1,6 +1,6 @@
 id = "misumi.hnt.nut"
 name = "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers"
-version = "0.3.0"
+version = "0.4.0"
 kind = "generator"
 min_host_version = "0.55.0"
 preview_code = "HNTT6-6"
@@ -11,7 +11,7 @@ check = "check:check"
 shots = "shots"
 
 [declares]
-labels = ["Insertion nut", "Stopper", "HNTT6", "HNTT8", "HNST6", "HNST8", "SHNTE6", "SHNTE8", "HNTASN8"]
+labels = ["Insertion nut", "Stopper", "HNTT6", "HNTT8", "HNST6", "HNST8", "SHNTE6", "SHNTE8", "HNTE6", "HNTE8", "HNTASN8"]
 keywords = ["nut", "aluminium frame", "slot 8", "slot 10"]
 vendor = "MISUMI"
 
@@ -48,12 +48,12 @@ negative_examples = ["HNST5", "HNSTT6", "SHNST6", "HNST68"]
 [[declares.matches]]
 id = "shnte-nut"
 generator = "shnte"
-pattern = '^SHNTE[68](?:-[0-9]+)?$'
+pattern = '^S?HNTE[68](?:-[0-9]+)?$'
 flags = "i"
 confidence = "exact"
 params = {}
-examples = ["SHNTE6-3", "SHNTE6-6", "SHNTE8-3", "SHNTE8-8"]
-negative_examples = ["HNTE6-5", "SHNTE5-5", "SHNTE7-7", "SHNTU6-6"]
+examples = ["SHNTE6-3", "SHNTE6-6", "SHNTE8-3", "SHNTE8-8", "HNTE6-6", "HNTE8-8"]
+negative_examples = ["HNTE10-3", "SHNTE5-5", "SHNTE7-7", "SHNTU6-6"]
 
 [[declares.matches]]
 id = "hntasn8-nut"
@@ -65,8 +65,28 @@ params = {}
 examples = ["HNTASN8-4", "HNTASN8-8", "PACK-HNTASN8-6"]
 negative_examples = ["HNTASN6-6", "HNTAT8-8", "HNTASN7-7"]
 
+[[declares.matches]]
+id = "hntu-nut"
+generator = "hntu"
+pattern = '^(?:PACK-)?(?:HNTU[VZ]?[68]|SHNTU6)(?:-[0-9]+)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["HNTU6-6"]
+negative_examples = ["HNTU5-5"]
+
+[[declares.matches]]
+id = "shntu8-nut"
+generator = "hntu"
+pattern = '^(?:PACK-)?SHNTU8(?:-[0-9]+)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SHNTU8-8"]
+negative_examples = ["HNTU5-5"]
+
 [inputs]
-type = { choices = ["HNTT6", "HNTT8", "PACK-HNTT6", "PACK-HNTT8", "HNTTSS6", "HNTTSS8", "HNTTZ6", "HNTTZ8", "HNTA6", "PACK-HNTA6", "HNTAV6", "HNTAZ6", "HNTASS6", "HNTA8", "PACK-HNTA8", "HNTAV8", "HNTAZ8", "HNTASS8", "HNTASN6", "PACK-HNTASN6", "HNST6", "HNST8", "SHNTE6", "SHNTE8", "HNTASN8", "PACK-HNTASN8"] }
+type = { choices = ["HNTT6", "HNTT8", "PACK-HNTT6", "PACK-HNTT8", "HNTTSS6", "HNTTSS8", "HNTTZ6", "HNTTZ8", "HNTA6", "PACK-HNTA6", "HNTAV6", "HNTAZ6", "HNTASS6", "HNTA8", "PACK-HNTA8", "HNTAV8", "HNTAZ8", "HNTASS8", "HNTASN6", "PACK-HNTASN6", "HNST6", "HNST8", "SHNTE6", "SHNTE8", "HNTASN8", "PACK-HNTASN8", "HNTE6", "HNTE8", "HNTU6", "HNTUV6", "HNTUZ6", "SHNTU6", "PACK-HNTU6", "PACK-SHNTU6", "HNTU8", "HNTUV8", "HNTUZ8", "SHNTU8", "PACK-HNTU8", "PACK-SHNTU8"] }
 
 [guarantee]
-not_guaranteed = ["HNTA6/HNTA8 are post-assembly nuts; both designs await CI validation. No omitted-thread default is printed. HNTA8 tip radius is derived within measured uncertainty to fit adjacent rounds; side outline remains a GAP.", "Both sizes need review: insertion and geometry await CI.", "Catalogue calls these pre-assembly nuts, not post-assembly nuts.", "Side artwork conflicts with printed shoulder and neck dimensions, especially on HNTT8; printed labels win. No drawing-match claim.", "Flank positions and rounds are drawn-only, normalised separately from two printed dimensions; circular rounds approximate anisotropic artwork.", "SHNST6/SHNST8 are not modelled: the pages draw one isometric sheet clip with three overall sizes and no section. HNTE6/HNTE8 and the other siblings are not claimed.", "HNST: outer corner rounds are drawn-only; clip tabs, notches and the bow of the side view are not modelled. SHNTE: the stopper thickness is not printed (drawn-only, from crest_z to the shoulder), flank and rounds are drawn-only, and the printed nut width is fused into the stopper so it has a declared gap. HNTASN8 prints T 6.0 on the shared HNTA8 artwork: the printed T wins.", "Thread is a nominal cylindrical hole; helices, lead-in and coating thickness are not modelled. No lead-in drawing or coating thickness is supplied.", "No mass or material density is printed; neither is invented. PACK codes insert one nut, with package quantity metadata."]
+not_guaranteed = ["HNTU: drawn-only flanks; detents, ball, spring and recess not modelled. SHNTU8 material CONFLICT: 316 in ordering table versus 304 in material table. CI validation pending.", "HNTA6/HNTA8 are post-assembly nuts; both designs await CI validation. No omitted-thread default is printed. HNTA8 tip radius is derived within measured uncertainty to fit adjacent rounds; side outline remains a GAP.", "Both sizes need review: insertion and geometry await CI.", "Catalogue calls these pre-assembly nuts, not post-assembly nuts.", "Side artwork conflicts with printed shoulder and neck dimensions, especially on HNTT8; printed labels win. No drawing-match claim.", "Flank positions and rounds are drawn-only, normalised separately from two printed dimensions; circular rounds approximate anisotropic artwork.", "SHNST6/SHNST8 are not modelled: the pages draw one isometric sheet clip with three overall sizes and no section. HNTE6/HNTE8 share the SHNTE geometry; the other siblings are not claimed.", "HNST: outer corner rounds are drawn-only; clip tabs, notches and the bow of the side view are not modelled. SHNTE: the stopper thickness is not printed (drawn-only, from crest_z to the shoulder), flank and rounds are drawn-only, and the printed nut width is fused into the stopper so it has a declared gap. HNTASN8 prints T 6.0 on the shared HNTA8 artwork: the printed T wins.", "Thread is a nominal cylindrical hole; helices, lead-in and coating thickness are not modelled. No lead-in drawing or coating thickness is supplied.", "No mass or material density is printed; neither is invented. PACK codes insert one nut, with package quantity metadata."]

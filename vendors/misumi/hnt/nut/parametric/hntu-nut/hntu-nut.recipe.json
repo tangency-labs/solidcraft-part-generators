@@ -1,0 +1,223 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "HNTU6",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "16",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width",
+        "expression": "15",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "neck",
+        "expression": "7.8",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thickness",
+        "expression": "6.8",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shoulder",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_x",
+        "expression": "5",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thread_d",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bottom_half",
+        "expression": "3.821121",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "crest_z",
+        "expression": "4.473118",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Insertion nut"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "SeatingSection"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-bottom_half",
+            0
+          ],
+          [
+            "-width/2",
+            "crest_z"
+          ],
+          [
+            "-width/2",
+            "shoulder"
+          ],
+          [
+            "-neck/2",
+            "shoulder"
+          ],
+          [
+            "-neck/2",
+            "thickness"
+          ],
+          [
+            "neck/2",
+            "thickness"
+          ],
+          [
+            "neck/2",
+            "shoulder"
+          ],
+          [
+            "width/2",
+            "shoulder"
+          ],
+          [
+            "width/2",
+            "crest_z"
+          ],
+          [
+            "bottom_half",
+            0
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "length",
+        "name": "SeatingBody",
+        "body_name": "Nut"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "thread_d",
+        "height": "thickness+2",
+        "base": [
+          "hole_x",
+          0,
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "NominalThreadHole"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "length",
+          "width",
+          "neck",
+          "thickness",
+          "shoulder",
+          "hole_x",
+          "thread_d",
+          "bottom_half",
+          "crest_z"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "6",
+        "values": {
+          "param:length": "16",
+          "param:width": "15",
+          "param:neck": "7.8",
+          "param:thickness": "6.8",
+          "param:shoulder": "6",
+          "param:hole_x": "5",
+          "param:thread_d": "6",
+          "param:bottom_half": "3.821121",
+          "param:crest_z": "4.473118"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8",
+        "values": {
+          "param:length": "18",
+          "param:width": "17",
+          "param:neck": "9.8",
+          "param:thickness": "9",
+          "param:shoulder": "6",
+          "param:hole_x": "6",
+          "param:thread_d": "8",
+          "param:bottom_half": "4.575259",
+          "param:crest_z": "5.091986"
+        }
+      }
+    }
+  ]
+}

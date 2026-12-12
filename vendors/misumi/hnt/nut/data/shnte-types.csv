@@ -1,3 +1,5 @@
 key,size,material,stopper_material,surface,default_m,source,page,status
 SHNTE6,6,304 stainless steel,polyamide,NONE,NONE,S5,2757,labelled
 SHNTE8,8,304 stainless steel,polyamide,NONE,NONE,S6,2797,labelled
+HNTE6,6,1010 carbon steel,polyamide,trivalent chromate,NONE,S5,2757,labelled
+HNTE8,8,1010 carbon steel,polyamide,trivalent chromate,NONE,S6,2797,labelled

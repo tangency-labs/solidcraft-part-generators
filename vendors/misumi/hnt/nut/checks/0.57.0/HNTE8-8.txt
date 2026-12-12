@@ -1,0 +1,14 @@
+== HNTE8-8
+PASS      one closed nut                                   spec         1  got          1           [S6 2019 US p.2797]
+PASS      stopper length                                   spec        20  got    20.0000  +-0.005  [S6 2019 US p.2797]
+PASS      stopper width                                    spec      19.4  got    19.4000  +-0.005  [S6 2019 US p.2797]
+PASS      thickness                                        spec         9  got     9.0000  +-0.005  [S6 2019 US p.2797]
+PASS      length                                           spec      17.2  got    17.2000  +-0.005  [S6 2019 US p.2797]
+PASS      neck                                             spec       9.8  got     9.8000  +-0.005  [S6 2019 US p.2797]
+PASS      shoulder                                         spec         6  got     6.0000  +-0.005  [S6 2019 US p.2797]
+PASS      nominal thread hole M8                           spec         8  got     8.0000  +-0.005  [S6 2019 US p.2797]
+PASS      hole centre 0                                    spec       8.6  got     8.6000  +-0.005  [S6 2019 US p.2797; centred in drawing]
+PASS      hole centre 1                                    spec         0  got     0.0000  +-0.005  [S6 2019 US p.2797; centred in drawing]
+GAP       nut width 17.2 (fused into the stopper)          spec      17.2  got  1977.9497           [S6 2019 US p.2797] DECLARED GAP: The printed width is the plateau the stopper surrounds; the stopper fuses to it, so no face of that width is left to measure. No tuned value.
+GAP       stopper thickness and side outline (drawn-only)  spec         0  got  1977.9497           [S6 2019 US p.2797] DECLARED GAP: The page prints no stopper thickness; it is drawn from crest_z to the printed shoulder (data/shnte-outline.csv). Flank and rounds are drawn-only; no drawing-match claim. No mass is printed.
+10/10 passed, 2 declared gaps (GAP rows: shown, not counted)
