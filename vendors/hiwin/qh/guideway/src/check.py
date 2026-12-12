@@ -63,16 +63,22 @@ def rail_measurements(measurement, faces):
     diameters = sorted({2*h['radius'] for h in holes})
     if len(diameters) != 2:
         return result
-    result['d'], result['D'] = diameters
     small = sorted(h['origin'][0] for h in holes if 2*h['radius'] == diameters[0])
     large = sorted(h['origin'][0] for h in holes if 2*h['radius'] == diameters[1])
     if len(small) != len(large) or any(abs(a-b) > .005 for a, b in zip(small, large)):
         return result
+    # A pair of cylindrical walls establishes a counterbore only when both
+    # radii occupy the same stations. Do not certify d/D from orphan walls.
     # Both radii must describe internal holes with centres inside the rail.
     # A coaxial boss outside the envelope is not a mounting hole.
-    if any(x-diameters[1]/2 <= lo[0] or x+diameters[1]/2 >= hi[0]
-           for x in large):
+    if (diameters[0] <= 0 or diameters[1] >= hi[1]-lo[1] or
+            any(x-diameters[1]/2 <= lo[0] or x+diameters[1]/2 >= hi[0]
+                for x in large)):
         return result
+    # Intersecting neighboring counterbores are not separate mounting holes.
+    if any(b-a <= diameters[1] for a, b in zip(large, large[1:])):
+        return result
+    result['d'], result['D'] = diameters
     ends = [small[0]-lo[0], hi[0]-small[-1]]
     if abs(ends[0]-ends[1]) <= .005:
         result['E'] = sum(ends)/2

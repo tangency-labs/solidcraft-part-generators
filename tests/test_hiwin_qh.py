@@ -161,6 +161,38 @@ class IndependentCheckTests(unittest.TestCase):
         self.assertNotIn('d', self.check.rail_measurements(model, faces))
 
 
+    def test_invalid_counterbores_cannot_certify_diameters(self):
+        model = {'bodies': [dict(closed=True, bbox=dict(
+            min=[0, -11.5, 0], max=[160, 11.5, 22]))]}
+        cases = {
+            'orphan bore': [(20, 3.5), (20, 5.5), (80, 5.5)],
+            'different axes': [(20, 3.5), (21, 5.5)],
+            'open at end': [(4, 3.5), (4, 5.5)],
+            'open at sides': [(20, 3.5), (20, 12)],
+            'overlapping stations': [(x, r) for x in (20, 25)
+                                     for r in (3.5, 5.5)],
+        }
+        for reason, cylinders in cases.items():
+            with self.subTest(reason=reason):
+                faces = [dict(cylinder=dict(radius=r, origin=[x, 0, 0],
+                                            axis=[0, 0, 1]))
+                         for x, r in cylinders]
+                observed = self.check.rail_measurements(model, faces)
+                for label in ('d', 'D', 'P', 'E'):
+                    self.assertNotIn(label, observed)
+                self.assertEqual(observed['length'], 160)
+
+    def test_single_station_measures_ends_but_not_pitch(self):
+        model = {'bodies': [dict(closed=True, bbox=dict(
+            min=[0, -11.5, 0], max=[40, 11.5, 22]))]}
+        faces = [dict(cylinder=dict(radius=r, origin=[20, 0, 0],
+                                    axis=[0, 0, 1])) for r in (3.5, 5.5)]
+        observed = self.check.rail_measurements(model, faces)
+        self.assertEqual(observed['E'], 20)
+        self.assertEqual(observed['d'], 7)
+        self.assertEqual(observed['D'], 11)
+        self.assertNotIn('P', observed)
+
     def test_block_envelope_does_not_certify_assembly_height(self):
         part = qh.catalogue('QHW25CAZAH')
         model = {'bodies': [dict(closed=True, bbox=dict(
