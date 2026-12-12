@@ -7,7 +7,9 @@ Aluminum excludes 8M and 10M (p.294). Bores are H7, replacing the Economy refere
 old check results were reused. E-/C-prefixed codes are refused; known US
 standard equivalents are named without silently substituting them.
 
-Set-screw taps are omitted. Their printed dimensions and unimplemented face
-probes produce runtime GAP rows. No geometry verification, overlay, public
+Set-screw taps are omitted. Their printed thread diameter and active axial
+position produce runtime GAP rows. Flange thickness uses an independent
+face-distance probe on the annulus, away from the sleeve and mounting holes;
+its geometry validation is pending CI. No geometry verification, overlay, public
 proof or preview has been produced locally. This generator is not Checked.
 See LANE-NOTES.md for outstanding scope and source mapping.

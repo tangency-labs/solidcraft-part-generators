@@ -29,7 +29,7 @@ class STH(unittest.TestCase):
     def test_missing_geometry_fails_and_gaps_remain_gaps(self):
         rows = c.evaluate(s.parse('STHRB12'), {}, []).rows
         self.assertTrue(any(row[0] is False for row in rows))
-        self.assertEqual(sum(row[0] == 'GAP' for row in rows), 3)
+        self.assertEqual(sum(row[0] == 'GAP' for row in rows), 2)
 
     def test_round_flange_holes_fit_all_sizes(self):
         # No fillets are used. Hole edges must fit inside the round flange.
@@ -43,7 +43,7 @@ class STH(unittest.TestCase):
         faces += [dict(cylinder=dict(radius=2.25, axis=[1,0,0], origin=[0,y,z]))
                   for y,z in ((13,0),(-13,0),(0,13),(0,-13))]
         measurement = dict(bodies=[dict(closed=True, bbox=dict(min=[0,-18,-18], max=[24,18,18]))])
-        rows = c.evaluate(s.parse('STHRB12'), measurement, faces).rows
+        rows = c.evaluate(s.parse('STHRB12'), measurement, faces, 6).rows
         self.assertFalse([row for row in rows if row[0] is False])
         # A missing sleeve must not be accepted as a measured wall thickness.
         rows = c.evaluate(s.parse('STHRB12'), measurement, faces[1:]).rows
@@ -70,3 +70,63 @@ class STH(unittest.TestCase):
                      'STHRB', '12', 'STHRB12T'):
             with self.assertRaises(ValueError):
                 s.parse(code)
+
+    def test_flange_probe_lies_on_both_faces_for_every_size(self):
+        from math import hypot
+        for size, spec in s.SIZES.items():
+            part = s.parse('STHRB'+size)
+            points = [item['point'] for item in c.thickness_probe(part)['params']['items']]
+            self.assertEqual([point[0] for point in points], [0, float(spec['flange_t'])])
+            for _, y, z in points:
+                self.assertGreater(hypot(y, z), float(spec['sleeve_d'])/2)
+                self.assertLess(hypot(y, z), float(spec['flange_d'])/2)
+                for hy, hz in ((1,0),(-1,0),(0,1),(0,-1)):
+                    self.assertGreater(hypot(y-hy*float(spec['pitch'])/2,
+                                             z-hz*float(spec['pitch'])/2),
+                                       float(spec['hole_d'])/2)
+
+    def test_flange_thickness_is_measured_and_missing_probe_fails(self):
+        part = s.parse('STHRB12')
+        for actual, success in ((6, True), (5, False), (None, False)):
+            rows = c.evaluate(part, {}, [], actual).rows
+            row = next(row for row in rows if row[1] == 'flange thickness T')
+            self.assertIs(row[0], success)
+            self.assertNotIn('flange_t', {r[1] for r in rows if r[0] == 'GAP'})
+
+    def test_checker_passes_actual_face_distance_to_evaluator(self):
+        from unittest.mock import patch
+        results = [{}, {'faces': []}, {'distance_mm': 5.75}]
+        with patch.object(c, 'run_measure', return_value=results) as measure:
+            rows = c.check(s.parse('STHRB12'), 'design', 'out').rows
+        self.assertEqual(len(measure.call_args.args[1]), 3)
+        row = next(row for row in rows if row[1] == 'flange thickness T')
+        self.assertIs(row[0], False)
+
+    def test_all_catalog_sizes_and_lengths_have_independent_rows(self):
+        for typ, type_row in s.TYPES.items():
+            for size, spec in s.SIZES.items():
+                try:
+                    part = s.parse(typ+size)
+                except ValueError:
+                    continue
+                bore = float(size.rstrip('M'))/2
+                sleeve = float(spec['sleeve_d'])/2
+                flange = float(spec['flange_d'])/2
+                pitch = float(spec['pitch'])/2
+                length = float(spec['long_length' if type_row['long_sleeve'] == 'true' else 'length'])
+                faces = [dict(cylinder=dict(radius=r, axis=[1,0,0], origin=[0,0,0]))
+                         for r in (bore, sleeve, flange)]
+                faces += [dict(cylinder=dict(radius=float(spec['hole_d'])/2,
+                                            axis=[1,0,0], origin=[0,y,z]))
+                          for y,z in ((pitch,0),(-pitch,0),(0,pitch),(0,-pitch))]
+                measurement = dict(bodies=[dict(closed=True, bbox=dict(
+                    min=[0,-flange,-flange], max=[length,flange,flange]))])
+                with self.subTest(code=part.code):
+                    rows = c.evaluate(part, measurement, faces, float(spec['flange_t'])).rows
+                    self.assertFalse([row for row in rows if row[0] is False])
+                    # A translated mounting datum must fail even at the same envelope size.
+                    measurement['bodies'][0]['bbox']['min'][0] = 1
+                    measurement['bodies'][0]['bbox']['max'][0] += 1
+                    rows = c.evaluate(part, measurement, faces, float(spec['flange_t'])).rows
+                    datum = next(row for row in rows if row[1] == 'mounting face X')
+                    self.assertIs(datum[0], False)

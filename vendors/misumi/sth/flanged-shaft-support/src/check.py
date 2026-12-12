@@ -2,7 +2,7 @@
 from runtime.check import Rows, run_measure, hole_cylinders
 from .support import TYPES
 
-def evaluate(part, measurement, faces):
+def evaluate(part, measurement, faces, flange_thickness=None):
     r = Rows()
     s = part.spec
     source = 'S294 p.294'
@@ -14,6 +14,9 @@ def evaluate(part, measurement, faces):
     for axis, name, expected in [(0,'length',float(s['long_length' if long else 'length'])), (1,'flange diameter Y',float(s['flange_d'])), (2,'flange diameter Z',float(s['flange_d']))]:
         actual = None if lo[axis] is None else hi[axis]-lo[axis]
         r.num(name, expected, actual, .005, source)
+    r.num('flange thickness T', float(s['flange_t']), flange_thickness, .005, source)
+    # Locate the mounting face as well as checking the envelope size.
+    r.num('mounting face X', 0, lo[0], .005, source)
     holes = [h for h in hole_cylinders(faces) if abs(h['axis'][0]) > .999]
     central = [h for h in holes if abs(h['origin'][1])+abs(h['origin'][2]) < .005]
     central.sort(key=lambda h: h['radius'])
@@ -35,11 +38,28 @@ def evaluate(part, measurement, faces):
         actual = max(positions)-min(positions) if len(positions) == 4 else None
         r.num(label, float(s['pitch']), actual, .005, source)
     screw_key = 'long_screw_at' if long else 'screw_at'
-    for key in ('flange_t', screw_key, 'thread_d'):
+    for key in (screw_key, 'thread_d'):
         r.rows.append(('GAP', key, s[key], '-', '', source, 'DECLARED GAP: independent probes not implemented; taps omitted. No measured pass claimed.'))
     return r
 
+def thickness_probe(part):
+    """Opposite planar flange faces, midway between sleeve and flange rim.
+
+    The diagonal avoids the four mounting holes on the coordinate axes.
+    This is a face-distance measurement, not a subtraction of table values.
+    """
+    s = part.spec
+    from math import sqrt
+    diagonal = (float(s['sleeve_d']) + float(s['flange_d'])) / (4*sqrt(2))
+    return {'command': 'inspect.measure', 'params': {'items': [
+        {'type': 'face', 'body': part.code, 'point': [x, diagonal, diagonal]}
+        for x in (0, float(s['flange_t']))]}}
+
+
 def check(part, design, out):
-    result = run_measure(design,[{'command':'inspect.measure','params':{}},{'command':'model.faces','params':{'body':part.code}}],out,'sth-support')
-    faces = result[1]['faces'] if isinstance(result[1],dict) else result[1][0]['faces']
-    return evaluate(part,result[0],faces)
+    result = run_measure(design, [
+        {'command': 'inspect.measure', 'params': {}},
+        {'command': 'model.faces', 'params': {'body': part.code}},
+        thickness_probe(part)], out, 'sth-support')
+    faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
+    return evaluate(part, result[0], faces, result[2].get('distance_mm'))
