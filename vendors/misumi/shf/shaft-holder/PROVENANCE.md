@@ -15,7 +15,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S307 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf | 307 |
 | S308 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/ | US product availability |
 
-255 cited rows (255 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+256 cited rows (256 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -274,6 +274,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 270 | SHST D35 selectable H and configurable range | 25\|30\|40\|50\|60; configurable 25 to 60 in 0.1 mm increments | S307 | 2019 US p.307 standard slit support table | labelled |
 | 271 | SHST D40 selectable H and configurable range | 30\|40\|50\|60\|80; configurable 30 to 80 in 0.1 mm increments | S307 | 2019 US p.307 standard slit support table | labelled |
 | 272 | SHST D50 selectable H and configurable range | 40\|50\|60\|80; configurable 40 to 80 in 0.1 mm increments | S307 | 2019 US p.307 standard slit support table | labelled |
+| 273 | SHST D3 and D4 deeper slit | 4 | S307 | 2019 US p.307 standard slit drawing note | labelled |
 
 Data tables (every row cites a source id and page):
 
@@ -281,7 +282,7 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 17 rows
 - `data/types.csv`: 10 rows
 
-Sources hash: `sha256:94c91e9b6e28da5fb193377bd8bd0471cf9f7732be078790e4f0d44b6fb13f55` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:b7ff1965b3e69ad4a14b1e5fe9b34f4786c4100bf22e1935041fc144eebaa654` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -299,7 +300,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Draft: standard SHST only; wide, side slit and SHA geometry remain unmodelled.
 - Clamp screw, counterbore, tapped hole, surface roughness and manufacturing tolerances are not modelled.
-- D3 and D4 deeper slit extension is not modelled. No mass or density is printed for this type.
+- No mass or density is printed for this type.
 
 ## Stamp stored on a placed part
 
@@ -308,7 +309,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shf.shaft-holder",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:94c91e9b6e28da5fb193377bd8bd0471cf9f7732be078790e4f0d44b6fb13f55"
+  "sources_hash": "sha256:b7ff1965b3e69ad4a14b1e5fe9b34f4786c4100bf22e1935041fc144eebaa654"
 }
 ```
 

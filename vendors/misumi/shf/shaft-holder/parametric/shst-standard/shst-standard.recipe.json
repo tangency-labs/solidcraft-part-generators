@@ -11,6 +11,14 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "slit_extension",
+        "expression": "0",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "shaft_d",
         "expression": "8",
         "unit": "mm"
@@ -173,11 +181,11 @@
       "params": {
         "length": "depth+2",
         "width": "slit_width",
-        "height": "top_extra",
+        "height": "top_extra+shaft_d/2+slit_extension",
         "corner": [
           -1,
           "-slit_width/2",
-          "shaft_height"
+          "shaft_height-shaft_d/2-slit_extension"
         ],
         "operation": "cut",
         "name": "ClampingSlit"
@@ -226,7 +234,8 @@
           "hole_pitch",
           "mount_d",
           "slit_width",
-          "shaft_height"
+          "shaft_height",
+          "slit_extension"
         ],
         "features": []
       }
@@ -244,7 +253,8 @@
           "param:stem_width": "10",
           "param:hole_pitch": "18",
           "param:mount_d": "3.5",
-          "param:slit_width": "1.5"
+          "param:slit_width": "1.5",
+          "param:slit_extension": "4"
         }
       }
     },
@@ -261,7 +271,8 @@
           "param:stem_width": "10",
           "param:hole_pitch": "18",
           "param:mount_d": "3.5",
-          "param:slit_width": "1.5"
+          "param:slit_width": "1.5",
+          "param:slit_extension": "4"
         }
       }
     },
@@ -278,7 +289,8 @@
           "param:stem_width": "10",
           "param:hole_pitch": "18",
           "param:mount_d": "3.5",
-          "param:slit_width": "1.5"
+          "param:slit_width": "1.5",
+          "param:slit_extension": "0"
         }
       }
     },
@@ -295,7 +307,8 @@
           "param:stem_width": "10",
           "param:hole_pitch": "18",
           "param:mount_d": "3.5",
-          "param:slit_width": "1.5"
+          "param:slit_width": "1.5",
+          "param:slit_extension": "0"
         }
       }
     },
@@ -312,7 +325,8 @@
           "param:stem_width": "18",
           "param:hole_pitch": "30",
           "param:mount_d": "4.5",
-          "param:slit_width": "2"
+          "param:slit_width": "2",
+          "param:slit_extension": "0"
         }
       }
     },
@@ -329,7 +343,8 @@
           "param:stem_width": "18",
           "param:hole_pitch": "30",
           "param:mount_d": "4.5",
-          "param:slit_width": "2"
+          "param:slit_width": "2",
+          "param:slit_extension": "0"
         }
       }
     },
@@ -346,7 +361,8 @@
           "param:stem_width": "18",
           "param:hole_pitch": "30",
           "param:mount_d": "4.5",
-          "param:slit_width": "2"
+          "param:slit_width": "2",
+          "param:slit_extension": "0"
         }
       }
     },
@@ -363,7 +379,8 @@
           "param:stem_width": "18",
           "param:hole_pitch": "30",
           "param:mount_d": "4.5",
-          "param:slit_width": "2"
+          "param:slit_width": "2",
+          "param:slit_extension": "0"
         }
       }
     },
@@ -380,7 +397,8 @@
           "param:stem_width": "30",
           "param:hole_pitch": "42",
           "param:mount_d": "4.5",
-          "param:slit_width": "2"
+          "param:slit_width": "2",
+          "param:slit_extension": "0"
         }
       }
     },
@@ -397,7 +415,8 @@
           "param:stem_width": "30",
           "param:hole_pitch": "42",
           "param:mount_d": "4.5",
-          "param:slit_width": "2"
+          "param:slit_width": "2",
+          "param:slit_extension": "0"
         }
       }
     },
@@ -414,7 +433,8 @@
           "param:stem_width": "35",
           "param:hole_pitch": "50",
           "param:mount_d": "6.6",
-          "param:slit_width": "2"
+          "param:slit_width": "2",
+          "param:slit_extension": "0"
         }
       }
     },
@@ -431,7 +451,8 @@
           "param:stem_width": "35",
           "param:hole_pitch": "50",
           "param:mount_d": "6.6",
-          "param:slit_width": "2"
+          "param:slit_width": "2",
+          "param:slit_extension": "0"
         }
       }
     },
@@ -448,7 +469,8 @@
           "param:stem_width": "35",
           "param:hole_pitch": "50",
           "param:mount_d": "6.6",
-          "param:slit_width": "2"
+          "param:slit_width": "2",
+          "param:slit_extension": "0"
         }
       }
     },
@@ -465,7 +487,8 @@
           "param:stem_width": "45",
           "param:hole_pitch": "65",
           "param:mount_d": "9",
-          "param:slit_width": "3"
+          "param:slit_width": "3",
+          "param:slit_extension": "0"
         }
       }
     },
@@ -482,7 +505,8 @@
           "param:stem_width": "45",
           "param:hole_pitch": "65",
           "param:mount_d": "9",
-          "param:slit_width": "3"
+          "param:slit_width": "3",
+          "param:slit_extension": "0"
         }
       }
     },
@@ -499,7 +523,8 @@
           "param:stem_width": "60",
           "param:hole_pitch": "80",
           "param:mount_d": "9",
-          "param:slit_width": "3"
+          "param:slit_width": "3",
+          "param:slit_extension": "0"
         }
       }
     },
@@ -516,7 +541,8 @@
           "param:stem_width": "75",
           "param:hole_pitch": "100",
           "param:mount_d": "14",
-          "param:slit_width": "3"
+          "param:slit_width": "3",
+          "param:slit_extension": "0"
         }
       }
     }

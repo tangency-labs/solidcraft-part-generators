@@ -47,7 +47,9 @@ fn resolve(fields) {
     params.hole_pitch = num(table("sizes", size, "L1")).to_string();
     params.mount_d = num(table("sizes", size, "mount_d")).to_string();
     params.slit_width = num(table("sizes", size, "slit")).to_string();
-    let props = #{ part_number: code, material: table("types",typ,"material"), surface: table("types",typ,"finish"), description: "MISUMI 2019 US p.307. Clamp hardware and small-size slit extension omitted. https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf Not made, endorsed or checked by MISUMI." };
+    params.slit_extension = "0";
+    if size == "3" || size == "4" { params.slit_extension = "4"; }
+    let props = #{ part_number: code, material: table("types",typ,"material"), surface: table("types",typ,"finish"), description: "MISUMI 2019 US p.307. Clamp hardware omitted. https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf Not made, endorsed or checked by MISUMI." };
     #{ configuration: size.to_string(), parameters: params, properties: props }
 }
 fn fields(configuration, parameters) { #{ code: parameters.code } }

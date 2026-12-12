@@ -2305,3 +2305,12 @@ source = ["S307"]
 page = "2019 US p.307 standard slit support table"
 note = "H tolerance ±0.02 mm. Parenthesised heights are for no dowel hole only."
 
+
+[[dimension]]
+id = 273
+item = "SHST D3 and D4 deeper slit"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit drawing note"
+note = "Slit extends 4 mm below the bore bottom for D3 and D4; other sizes end at the bore. Geometry validation pending CI."

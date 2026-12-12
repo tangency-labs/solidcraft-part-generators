@@ -5,7 +5,8 @@ from runtime.check import Rows, run_measure, hole_cylinders
 def evaluate(part, measurement, faces):
     rows = Rows()
     s = {k: float(v) for k, v in part.spec.items()
-         if k not in ('key', 'source', 'page', 'heights')}
+         if k in ('D', 'L', 'top_extra', 'T', 'S', 'W', 'L1', 'mount_d',
+                  'E', 'screw_d', 'd2', 'd1', 'counter_depth', 'slit')}
     source = 'S307 2019 US p.307 standard slit support table'
     bodies = measurement.get('bodies', [])
     rows.eq('one closed support', 1, len(bodies) if all(b.get('closed') for b in bodies) else 0, source)

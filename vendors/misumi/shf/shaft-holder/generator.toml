@@ -24,4 +24,4 @@ negative_examples = ["E-SHSTM8-25", "SHA10"]
 [inputs]
 type = { choices = ["SHSTB", "SHSTM", "SHSTS", "SHSTA", "SHSTD", "SHSTBH", "SHSTMH", "SHSTSH", "SHSTAH", "SHSTDH"] }
 [guarantee]
-not_guaranteed = ["Draft: standard SHST only; wide, side slit and SHA geometry remain unmodelled.", "Clamp screw, counterbore, tapped hole, surface roughness and manufacturing tolerances are not modelled.", "D3 and D4 deeper slit extension is not modelled. No mass or density is printed for this type."]
+not_guaranteed = ["Draft: standard SHST only; wide, side slit and SHA geometry remain unmodelled.", "Clamp screw, counterbore, tapped hole, surface roughness and manufacturing tolerances are not modelled.", "No mass or density is printed for this type."]

@@ -37,3 +37,41 @@ class ShaftSupportTests(unittest.TestCase):
             self.assertGreater(float(s['L']),float(s['W']))
             self.assertGreater(float(s['top_extra']),float(s['D'])/2)
             self.assertGreater((float(s['L'])-float(s['L1']))/2,float(s['mount_d'])/2)
+
+    def test_checker_reads_catalogue_metadata(self):
+        check_spec = importlib.util.spec_from_file_location('shf_check_test', GEN/'src/check.py')
+        checker = importlib.util.module_from_spec(check_spec)
+        check_spec.loader.exec_module(checker)
+        for size, s in holder.SIZES.items():
+            h = float(s['heights'].split('|')[0])
+            part = holder.parse(f'SHSTB{size}-{h:g}')
+            depth, length = float(s['T']), float(s['L'])
+            faces = [{'cylinder': {'radius': float(s['D'])/2,
+                      'axis': [1, 0, 0], 'origin': [depth, 0, h]}}]
+            for sign in (-1, 1):
+                faces.append({'cylinder': {'radius': float(s['mount_d'])/2,
+                    'axis': [0, 0, 1], 'origin': [depth/2, sign*float(s['L1'])/2, 0]}})
+            measurement = {'bodies': [{'closed': True, 'bbox': {
+                'min': [0, -length/2, 0], 'max': [depth, length/2, h+float(s['top_extra'])]}}]}
+            with self.subTest(size=size):
+                rows = checker.evaluate(part, measurement, faces).rows
+                self.assertFalse([r for r in rows if r[0] is False])
+                self.assertTrue([r for r in rows if r[0] == 'GAP'])
+                # Wrong dimensions must fail rather than becoming omissions.
+                faces[0]['cylinder']['radius'] += 1
+                bad = checker.evaluate(part, measurement, faces).rows
+                self.assertTrue(any(r[1] == 'D' and r[0] is False for r in bad))
+
+    def test_small_size_slit_depth(self):
+        recipe = json.loads((GEN/'parametric/shst-standard/shst-standard.recipe.json').read_text())
+        for command in recipe['commands']:
+            if command['command'] != 'config.row':
+                continue
+            row = command['params']
+            values = row['values']
+            extension = float(values['param:slit_extension'])
+            self.assertEqual(extension, 4 if row['name'] in ('3', '4') else 0)
+            s = holder.SIZES[row['name']]
+            # At the minimum printed height, the deeper cut retains a base.
+            bottom = min(map(float, s['heights'].split('|')))-float(s['D'])/2-extension
+            self.assertGreater(bottom, 0)
