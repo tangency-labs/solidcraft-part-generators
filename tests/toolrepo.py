@@ -12,6 +12,9 @@ GIT_ENV = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@users.noreply.github.c
 def env(**extra):
     e = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     e.update(GIT_ENV)
+    # Scratch repositories may live below the worktree; keep Git from
+    # discovering the real repository when a fixture has no .git directory.
+    e["GIT_CEILING_DIRECTORIES"] = str(REPO)
     e["SC_PARTS_PRIVATE_WORDS"] = os.devnull       # never read a maintainer's own words
     e.update(extra)
     return e

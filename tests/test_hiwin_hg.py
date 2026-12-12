@@ -249,3 +249,46 @@ class HoleDepthTests(unittest.TestCase):
                     rows = self.measure(code, rail['h'], **changed)
                     self.assertTrue(any(r[0] is False and 'd bore' in r[1] for r in rows))
                     self.assertTrue(all(r[0] is True for r in rows if 'd bore' not in r[1]))
+
+
+class ReaderLookupTests(unittest.TestCase):
+    def test_normalization_keeps_string_after_rhai_mutator(self):
+        reader = (ROOT/'parametric/hg-guideway/generator.rhai').read_text()
+        # replace() returns unit in Rhai. Assigning its result loses the key
+        # even though Python's similarly named method returns a string.
+        self.assertNotRegex(reader, r'let\s+code\s*=[^;]*\.replace\(')
+        self.assertRegex(reader, r'let code = fields.ordering_code.to_upper\(\);\s*code.replace\(" ", ""\);')
+        self.assertIn('table("codes", code, "configuration")', reader)
+        self.assertIn('configuration: row.to_string()', reader)
+
+    def test_all_sample_lookups_have_recipe_and_manifest_rows(self):
+        import csv
+        import tomllib
+        design = ROOT/'parametric/hg-guideway'
+        recipe = json.loads((design/'hg-guideway.recipe.json').read_text())
+        configs = {c['params']['name'] for c in recipe['commands']
+                   if c['command'] == 'config.row'}
+        manifest = tomllib.loads((design/'generator.toml').read_text())
+        with (design/'tables/codes.csv').open(newline='') as stream:
+            entries = list(csv.DictReader(stream))
+        lookup = {r['key']: r['configuration'] for r in entries}
+        self.assertEqual(len(lookup), len(entries), 'duplicate lookup keys')
+        with (design/'tables/refusals.csv').open(newline='') as stream:
+            refusals = {r['key']: r['reason'] for r in csv.DictReader(stream)}
+        for line in (ROOT/'codes.txt').read_text().splitlines():
+            code = line.split('#')[0].strip()
+            if not code:
+                continue
+            with self.subTest(code=code):
+                if code.startswith('!'):
+                    self.assertNotIn(code[1:], lookup)
+                    self.assertTrue(refusals[code[1:]])
+                else:
+                    # Both mixed case and embedded spaces normalize to the key.
+                    for supplied in (code, ' '.join(code.lower())):
+                        target = lookup[supplied.upper().replace(' ', '')]
+                        self.assertIn(target, configs)
+                        self.assertIn(target, manifest['rows'])
+        for target in lookup.values():
+            self.assertIn(target, configs)
+            self.assertIn(target, manifest['rows'])
