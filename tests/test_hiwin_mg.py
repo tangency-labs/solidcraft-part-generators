@@ -32,6 +32,13 @@ class HiwinMG(unittest.TestCase):
         self.assertIn('fields.rail_mm.to_float()', reader)
         self.assertNotIn('fields.length', reader)
 
+    def test_reader_preserves_numeric_table_values(self):
+        # Match the established HFS conversion: never stringify host numbers.
+        reader = (GEN/"parametric/mg-set/generator.rhai").read_text()
+        self.assertNotIn("parse_float(value.to_string())", reader)
+        self.assertIn('if type_of(value) == "string" { return parse_float(value); }', reader)
+        self.assertIn("value.to_float()", reader)
+
     def test_length_equation_for_every_size(self):
         for size, rail in mg.RAILS.items():
             for length in range(int(2*rail['Es']), int(rail['max_len'])+1):
