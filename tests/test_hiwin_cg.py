@@ -264,6 +264,40 @@ class CGBlockMeasurements(unittest.TestCase):
                     for label in ('B', 'C', 'C1', 'M'):
                         self.assertIs(next(r for r in rows if r[1] == 'block.'+label)[0], False)
 
+    def test_six_hole_flanges_every_size(self):
+        for model, spec in cg.BLOCKS.items():
+            if not model.endswith('C'):
+                continue
+            with self.subTest(model=model):
+                body, faces = self.fixture(model)
+                width, length, c1, diameter = (float(spec[k]) for k in ('W', 'L', 'C1', 'M'))
+                faces.extend({'cylinder': {'radius': diameter/2,
+                              'origin': [10+width/2, 100+y, 9], 'axis': [0, 0, 1]}}
+                             for y in ((length-c1)/2, (length+c1)/2))
+                part = cg.parse(model+'Z0C')
+                rows = self.checker.evaluate_block(part, body, faces).rows
+                selected = [r for r in rows if r[1] in
+                            {'block.B', 'block.B1', 'block.C', 'block.C1', 'block.M',
+                             'block mounting hole count'} or r[1].startswith('block hole ')]
+                self.assertEqual(len(selected), 24)
+                self.assertTrue(all(r[0] is True for r in selected), selected)
+                for defect in ('missing', 'shift', 'diameter', 'extra'):
+                    import copy
+                    bad = copy.deepcopy(faces)
+                    if defect == 'missing':
+                        bad.pop()
+                    elif defect == 'shift':
+                        bad[-1]['cylinder']['origin'][1] += 1
+                    elif defect == 'diameter':
+                        bad[-1]['cylinder']['radius'] += .2
+                    else:
+                        bad.append({'cylinder': {'radius': diameter/2,
+                                   'origin': [10+width/2, 100+length/2, 9], 'axis': [0, 0, 1]}})
+                    failed = self.checker.evaluate_block(part, body, bad).rows
+                    self.assertTrue(any(r[0] is False for r in failed if
+                                    r[1].startswith('block hole ') or
+                                    r[1] == 'block mounting hole count'), defect)
+
     def test_grid_defects_fail(self):
         for defect in ('missing', 'extra', 'shift_x', 'shift_y', 'diameter', 'tilted'):
             with self.subTest(defect=defect):

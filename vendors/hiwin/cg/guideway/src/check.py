@@ -214,7 +214,7 @@ def block_measurements(measurement, faces):
 
     Coordinates are relative to the measured body, so translation cannot
     supply an assembly-height datum. No catalogue value selects cylinders.
-    Multi-grid blocks remain ambiguous and are rejected by the count check.
+    Six-hole flanges have outer rows at C and a centre row at C1.
     """
     bodies = measurement.get('bodies', [])
     if len(bodies) != 1 or not bodies[0].get('closed'):
@@ -228,14 +228,20 @@ def block_measurements(measurement, faces):
              if abs(c['axis'][2]) > 1-1e-9]
     stations = sorted((c['origin'][0]-lo[0], c['origin'][1]-lo[1],
                        2*c['radius']) for c in holes)
-    if len(stations) != 4:
-        return result, stations
     xs = sorted({round(x, 7) for x, _, _ in stations})
     ys = sorted({round(y, 7) for _, y, _ in stations})
     diameters = {d for _, _, d in stations}
-    if len(xs) == len(ys) == 2 and len(diameters) == 1:
-        result.update({'block.B': xs[1]-xs[0], 'block.C': ys[1]-ys[0],
+    pairs = {(round(x, 7), round(y, 7)) for x, y, _ in stations}
+    rectangular = len(stations) == 4 and len(pairs) == 4 and len(xs) == len(ys) == 2
+    flange = (len(stations) == 6 and len(pairs) == 6 and len(xs) == 3 and len(ys) == 4
+              and pairs == {(xs[0], ys[0]), (xs[0], ys[3]),
+                            (xs[2], ys[0]), (xs[2], ys[3]),
+                            (xs[1], ys[1]), (xs[1], ys[2])})
+    if (rectangular or flange) and len(diameters) == 1:
+        result.update({'block.B': xs[-1]-xs[0], 'block.C': ys[-1]-ys[0],
                        'block.B1': xs[0], 'block.M': diameters.pop()})
+    if flange and len({d for _, _, d in stations}) == 1:
+        result['block.C1'] = ys[2]-ys[1]
     return result, stations
 
 
@@ -270,7 +276,7 @@ def evaluate_block(part, measurement, faces, edges=()):
     if part.kind != 'block':
         raise ValueError('block measurement adapter requires a block-only code')
     measured, stations = block_measurements(measurement, faces)
-    if part.model.endswith('C'):
+    if part.model.endswith('C') and 'block.C1' not in measured:
         measured = {k: v for k, v in measured.items() if k in ('block.W', 'block.L')}
     depths = block_depths(measurement, faces, edges)
     spec = BLOCKS[part.model]
@@ -278,14 +284,15 @@ def evaluate_block(part, measurement, faces, edges=()):
         measured['block.l'] = depths[0][2]
     rows = evaluate(part, measured)
     source = spec['source'] + ' p.' + spec['page']
-    # CC/HC blocks also print C1; their second mounting pattern is not yet
-    # extracted. Do not apply the four-hole A pattern to those variants.
-    if part.model.endswith('C'):
-        return rows
-    rows.eq('block mounting hole count', 4, len(stations), source)
+    flange = part.model.endswith('C')
+    rows.eq('block mounting hole count', 6 if flange else 4, len(stations), source)
     width, length, b, c = (float(spec[k]) for k in ('W', 'L', 'B', 'C'))
-    expected = sorted((x, y) for x in ((width-b)/2, (width+b)/2)
-                      for y in ((length-c)/2, (length+c)/2))
+    expected = [(x, y) for x in ((width-b)/2, (width+b)/2)
+                for y in ((length-c)/2, (length+c)/2)]
+    if flange:
+        c1 = float(spec['C1'])
+        expected.extend((width/2, y) for y in ((length-c1)/2, (length+c1)/2))
+    expected.sort()
     for i, (x, y) in enumerate(expected):
         actual = stations[i] if i < len(stations) else (None, None, None)
         for label, wanted, got in (('X', x, actual[0]), ('Y', y, actual[1]),
