@@ -1,0 +1,191 @@
+format = "solidcraft-generator/2"
+id = "straight"
+name = "MISUMI US standard straight linear bushings"
+license = "CC0-1.0"
+model = "straight.sc"
+[parameters]
+part_type = { type = "text", min = 3, max = 5, escape = "[A-Za-z]" }
+size = { type = "integer", min = 3, max = 50 }
+grease = { type = "text", min = 1, max = 1, escape = "[LGH]" }
+[[template]]
+pattern = '{part_type}{size}[{grease}]'
+
+[rows."single3"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."single4"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."single5"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."single6"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."single8"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."single10"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."single12"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."single13"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."single16"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."single20"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."single25"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."single30"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."single35"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."single40"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."single50"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."double3"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."double4"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."double5"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."double6"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."double8"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."double10"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."double12"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."double13"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."double16"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."double20"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."double25"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."double30"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."double35"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."double40"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"
+
+[rows."double50"]
+source = "S1"
+page = "375"
+status = "needs_review"
+note = "Envelope draft; omitted grooves and rounds"

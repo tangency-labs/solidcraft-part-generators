@@ -1,0 +1,27 @@
+id = "misumi.lb.linear-bushing"
+name = "MISUMI US standard straight linear bushings (draft)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "LMU12"
+[entry]
+parse = "bushing:parse"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["Linear bushing", "LMU", "LMUW"]
+keywords = ["linear bearing", "shaft", "bushing"]
+vendor = "MISUMI"
+[[declares.matches]]
+id = "straight"
+generator = "bushing"
+pattern = '^(?:S?LMUW?)[0-9]+[LGH]?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["LMU12", "LMUW12", "SLMU12", "SLMUW12"]
+negative_examples = ["E-LB12DUU", "LMU7", "SLMU50"]
+[inputs]
+type = { choices = ["LMU", "LMUW", "SLMU", "SLMUW"] }
+[guarantee]
+not_guaranteed = ["Draft envelope only: retaining grooves and end rounds not modelled", "Balls, retainer, seals and lubrication not modelled", "Flanged, pilot, centre flanged, compact, short and treated types pending", "Printed tolerances and load ratings pending transcription", "Mass comparison GAP: no sourced density; no drawing overlay yet"]

@@ -1,0 +1,5 @@
+key,shape,material,finish,max_size,source,page,status
+LMU,single,52100 bearing steel,NONE,50,S1,375,labelled
+LMUW,double,52100 bearing steel,NONE,50,S1,375,labelled
+SLMU,single,440C stainless steel equivalent,NONE,30,S1,375,labelled
+SLMUW,double,440C stainless steel equivalent,NONE,30,S1,375,labelled

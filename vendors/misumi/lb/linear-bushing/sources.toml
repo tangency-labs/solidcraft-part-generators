@@ -1,0 +1,2060 @@
+[meta]
+clean_room = "2019 US catalogue tables only; no CAD or Economy dimensions."
+edition_note = "Draft standard straight envelope; not checked."
+[[source]]
+id = "S1"
+catalogue = "MISUMI FA 2019 US standard straight single and double dimension tables"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf"
+pages = "375"
+
+[[dimension]]
+id = 1
+item = "single3 shaft_d"
+value = 3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 2
+item = "single3 outer_d"
+value = 7
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 3
+item = "single3 length"
+value = 10
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 7
+item = "single3 end_r"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 8
+item = "single3 mass_g"
+value = 1.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 9
+item = "single4 shaft_d"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 10
+item = "single4 outer_d"
+value = 8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 11
+item = "single4 length"
+value = 12
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 15
+item = "single4 end_r"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 16
+item = "single4 mass_g"
+value = 2
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 17
+item = "single5 shaft_d"
+value = 5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 18
+item = "single5 outer_d"
+value = 10
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 19
+item = "single5 length"
+value = 15
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 20
+item = "single5 groove_span"
+value = 8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 21
+item = "single5 groove_w"
+value = 1.1
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 22
+item = "single5 groove_d"
+value = 9.6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 23
+item = "single5 end_r"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 24
+item = "single5 mass_g"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 25
+item = "single6 shaft_d"
+value = 6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 26
+item = "single6 outer_d"
+value = 12
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 27
+item = "single6 length"
+value = 19
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 28
+item = "single6 groove_span"
+value = 11.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 29
+item = "single6 groove_w"
+value = 1.1
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 30
+item = "single6 groove_d"
+value = 11.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 31
+item = "single6 end_r"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 32
+item = "single6 mass_g"
+value = 8.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 33
+item = "single8 shaft_d"
+value = 8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 34
+item = "single8 outer_d"
+value = 15
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 35
+item = "single8 length"
+value = 24
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 36
+item = "single8 groove_span"
+value = 15.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 37
+item = "single8 groove_w"
+value = 1.1
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 38
+item = "single8 groove_d"
+value = 14.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 39
+item = "single8 end_r"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 40
+item = "single8 mass_g"
+value = 17
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 41
+item = "single10 shaft_d"
+value = 10
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 42
+item = "single10 outer_d"
+value = 19
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 43
+item = "single10 length"
+value = 29
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 44
+item = "single10 groove_span"
+value = 19.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 45
+item = "single10 groove_w"
+value = 1.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 46
+item = "single10 groove_d"
+value = 18
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 47
+item = "single10 end_r"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 48
+item = "single10 mass_g"
+value = 31
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 49
+item = "single12 shaft_d"
+value = 12
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 50
+item = "single12 outer_d"
+value = 21
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 51
+item = "single12 length"
+value = 30
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 52
+item = "single12 groove_span"
+value = 20.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 53
+item = "single12 groove_w"
+value = 1.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 54
+item = "single12 groove_d"
+value = 20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 55
+item = "single12 end_r"
+value = 0.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 56
+item = "single12 mass_g"
+value = 41
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 57
+item = "single13 shaft_d"
+value = 13
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 58
+item = "single13 outer_d"
+value = 23
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 59
+item = "single13 length"
+value = 32
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 60
+item = "single13 groove_span"
+value = 22
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 61
+item = "single13 groove_w"
+value = 1.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 62
+item = "single13 groove_d"
+value = 22
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 63
+item = "single13 end_r"
+value = 0.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 64
+item = "single13 mass_g"
+value = 46
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 65
+item = "single16 shaft_d"
+value = 16
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 66
+item = "single16 outer_d"
+value = 28
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 67
+item = "single16 length"
+value = 37
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 68
+item = "single16 groove_span"
+value = 23.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 69
+item = "single16 groove_w"
+value = 1.6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 70
+item = "single16 groove_d"
+value = 27
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 71
+item = "single16 end_r"
+value = 0.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 72
+item = "single16 mass_g"
+value = 73
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 73
+item = "single20 shaft_d"
+value = 20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 74
+item = "single20 outer_d"
+value = 32
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 75
+item = "single20 length"
+value = 42
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 76
+item = "single20 groove_span"
+value = 27.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 77
+item = "single20 groove_w"
+value = 1.6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 78
+item = "single20 groove_d"
+value = 30.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 79
+item = "single20 end_r"
+value = 0.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 80
+item = "single20 mass_g"
+value = 98
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 81
+item = "single25 shaft_d"
+value = 25
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 82
+item = "single25 outer_d"
+value = 40
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 83
+item = "single25 length"
+value = 59
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 84
+item = "single25 groove_span"
+value = 37.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 85
+item = "single25 groove_w"
+value = 1.85
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 86
+item = "single25 groove_d"
+value = 38
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 87
+item = "single25 end_r"
+value = 1.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 88
+item = "single25 mass_g"
+value = 236
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 89
+item = "single30 shaft_d"
+value = 30
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 90
+item = "single30 outer_d"
+value = 45
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 91
+item = "single30 length"
+value = 64
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 92
+item = "single30 groove_span"
+value = 40.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 93
+item = "single30 groove_w"
+value = 1.85
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 94
+item = "single30 groove_d"
+value = 43
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 95
+item = "single30 end_r"
+value = 1.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 96
+item = "single30 mass_g"
+value = 262
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 97
+item = "single35 shaft_d"
+value = 35
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 98
+item = "single35 outer_d"
+value = 52
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 99
+item = "single35 length"
+value = 70
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 100
+item = "single35 groove_span"
+value = 45.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 101
+item = "single35 groove_w"
+value = 2.1
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 102
+item = "single35 groove_d"
+value = 49
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 103
+item = "single35 end_r"
+value = 1.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 104
+item = "single35 mass_g"
+value = 425
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 105
+item = "single40 shaft_d"
+value = 40
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 106
+item = "single40 outer_d"
+value = 60
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 107
+item = "single40 length"
+value = 80
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 108
+item = "single40 groove_span"
+value = 56.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 109
+item = "single40 groove_w"
+value = 2.1
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 110
+item = "single40 groove_d"
+value = 57
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 111
+item = "single40 end_r"
+value = 1.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 112
+item = "single40 mass_g"
+value = 654
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 113
+item = "single50 shaft_d"
+value = 50
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 114
+item = "single50 outer_d"
+value = 80
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 115
+item = "single50 length"
+value = 100
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 116
+item = "single50 groove_span"
+value = 68.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 117
+item = "single50 groove_w"
+value = 2.6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 118
+item = "single50 groove_d"
+value = 76.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 119
+item = "single50 end_r"
+value = 1.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 120
+item = "single50 mass_g"
+value = 1700
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 121
+item = "double3 shaft_d"
+value = 3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 122
+item = "double3 outer_d"
+value = 7
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 123
+item = "double3 length"
+value = 19
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 127
+item = "double3 end_r"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 128
+item = "double3 mass_g"
+value = 3.2
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 129
+item = "double4 shaft_d"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 130
+item = "double4 outer_d"
+value = 8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 131
+item = "double4 length"
+value = 23
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 135
+item = "double4 end_r"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 136
+item = "double4 mass_g"
+value = 4.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 137
+item = "double5 shaft_d"
+value = 5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 138
+item = "double5 outer_d"
+value = 10
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 139
+item = "double5 length"
+value = 28
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 140
+item = "double5 groove_span"
+value = 18.2
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 141
+item = "double5 groove_w"
+value = 1.1
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 142
+item = "double5 groove_d"
+value = 9.6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 143
+item = "double5 end_r"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 144
+item = "double5 mass_g"
+value = 11
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 145
+item = "double6 shaft_d"
+value = 6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 146
+item = "double6 outer_d"
+value = 12
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 147
+item = "double6 length"
+value = 35
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 148
+item = "double6 groove_span"
+value = 24.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 149
+item = "double6 groove_w"
+value = 1.1
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 150
+item = "double6 groove_d"
+value = 11.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 151
+item = "double6 end_r"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 152
+item = "double6 mass_g"
+value = 16
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 153
+item = "double8 shaft_d"
+value = 8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 154
+item = "double8 outer_d"
+value = 15
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 155
+item = "double8 length"
+value = 45
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 156
+item = "double8 groove_span"
+value = 32.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 157
+item = "double8 groove_w"
+value = 1.1
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 158
+item = "double8 groove_d"
+value = 14.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 159
+item = "double8 end_r"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 160
+item = "double8 mass_g"
+value = 31
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 161
+item = "double10 shaft_d"
+value = 10
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 162
+item = "double10 outer_d"
+value = 19
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 163
+item = "double10 length"
+value = 55
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 164
+item = "double10 groove_span"
+value = 41.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 165
+item = "double10 groove_w"
+value = 1.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 166
+item = "double10 groove_d"
+value = 18
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 167
+item = "double10 end_r"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 168
+item = "double10 mass_g"
+value = 62
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 169
+item = "double12 shaft_d"
+value = 12
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 170
+item = "double12 outer_d"
+value = 21
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 171
+item = "double12 length"
+value = 57
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 172
+item = "double12 groove_span"
+value = 43.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 173
+item = "double12 groove_w"
+value = 1.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 174
+item = "double12 groove_d"
+value = 20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 175
+item = "double12 end_r"
+value = 0.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 176
+item = "double12 mass_g"
+value = 80
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 177
+item = "double13 shaft_d"
+value = 13
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 178
+item = "double13 outer_d"
+value = 23
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 179
+item = "double13 length"
+value = 61
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 180
+item = "double13 groove_span"
+value = 43.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 181
+item = "double13 groove_w"
+value = 1.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 182
+item = "double13 groove_d"
+value = 22
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 183
+item = "double13 end_r"
+value = 0.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 184
+item = "double13 mass_g"
+value = 90
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 185
+item = "double16 shaft_d"
+value = 16
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 186
+item = "double16 outer_d"
+value = 28
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 187
+item = "double16 length"
+value = 70
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 188
+item = "double16 groove_span"
+value = 49.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 189
+item = "double16 groove_w"
+value = 1.6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 190
+item = "double16 groove_d"
+value = 27
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 191
+item = "double16 end_r"
+value = 0.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 192
+item = "double16 mass_g"
+value = 145
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 193
+item = "double20 shaft_d"
+value = 20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 194
+item = "double20 outer_d"
+value = 32
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 195
+item = "double20 length"
+value = 80
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 196
+item = "double20 groove_span"
+value = 57.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 197
+item = "double20 groove_w"
+value = 1.6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 198
+item = "double20 groove_d"
+value = 30.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 199
+item = "double20 end_r"
+value = 0.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 200
+item = "double20 mass_g"
+value = 180
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 201
+item = "double25 shaft_d"
+value = 25
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 202
+item = "double25 outer_d"
+value = 40
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 203
+item = "double25 length"
+value = 112
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 204
+item = "double25 groove_span"
+value = 78.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 205
+item = "double25 groove_w"
+value = 1.85
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 206
+item = "double25 groove_d"
+value = 38
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 207
+item = "double25 end_r"
+value = 1.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 208
+item = "double25 mass_g"
+value = 440
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 209
+item = "double30 shaft_d"
+value = 30
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 210
+item = "double30 outer_d"
+value = 45
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 211
+item = "double30 length"
+value = 123
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 212
+item = "double30 groove_span"
+value = 85.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 213
+item = "double30 groove_w"
+value = 1.85
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 214
+item = "double30 groove_d"
+value = 43
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 215
+item = "double30 end_r"
+value = 1.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 216
+item = "double30 mass_g"
+value = 480
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 217
+item = "double35 shaft_d"
+value = 35
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 218
+item = "double35 outer_d"
+value = 52
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 219
+item = "double35 length"
+value = 135
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 220
+item = "double35 groove_span"
+value = 94.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 221
+item = "double35 groove_w"
+value = 2.1
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 222
+item = "double35 groove_d"
+value = 49
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 223
+item = "double35 end_r"
+value = 1.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 224
+item = "double35 mass_g"
+value = 795
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 225
+item = "double40 shaft_d"
+value = 40
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 226
+item = "double40 outer_d"
+value = 60
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 227
+item = "double40 length"
+value = 151
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 228
+item = "double40 groove_span"
+value = 116.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 229
+item = "double40 groove_w"
+value = 2.1
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 230
+item = "double40 groove_d"
+value = 57
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 231
+item = "double40 end_r"
+value = 1.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 232
+item = "double40 mass_g"
+value = 1170
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 233
+item = "double50 shaft_d"
+value = 50
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 234
+item = "double50 outer_d"
+value = 80
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 235
+item = "double50 length"
+value = 192
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 236
+item = "double50 groove_span"
+value = 142.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 237
+item = "double50 groove_w"
+value = 2.6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 238
+item = "double50 groove_d"
+value = 76.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 239
+item = "double50 end_r"
+value = 1.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 240
+item = "double50 mass_g"
+value = 3100
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
