@@ -4,7 +4,7 @@ Unmeasured block dimensions and masses remain explicit GAP rows.
 No model is built here; these hooks do not establish complete catalogue fit.
 """
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
-from .catalogue import DIMENSIONS
+from .catalogue import BLOCK_PATTERNS, DIMENSIONS
 
 
 def evaluate_rail(part, measurement, faces, depths=None):
@@ -103,7 +103,7 @@ def evaluate_block(part, measurement, faces=None):
         'H': hi[2] if hi else None,
         'H1': lo[2] if lo else None,
     }
-    # Four nominal vertical mounting bores, measured from actual cylinder axes.
+    # Printed four/six nominal mounting bores, measured from cylinder axes.
     # Sorting each column separately preserves the correspondence if a bore
     # has moved. Neither the centre nor the edge offsets use a design table.
     spec = part.spec
@@ -112,25 +112,31 @@ def evaluate_block(part, measurement, faces=None):
         holes = sorted((h for h in hole_cylinders(faces)
                         if abs(h['axis'][2]) > .999),
                        key=lambda h: (h['origin'][0], h['origin'][1]))
-        rows.eq('four nominal mounting holes', 4, len(holes), source)
-        valid = len(holes) == 4
+        expected_count = int(BLOCK_PATTERNS[part.model]['hole_count'])
+        per_column = expected_count // 2
+        rows.eq('nominal mounting hole count', expected_count, len(holes), source)
+        valid = len(holes) == expected_count
         centres = [h['origin'] for h in holes] if valid else []
         diameter = float(spec['M'].split('x')[0][1:])
-        for i in range(4):
+        for i in range(expected_count):
             rows.num(f'M nominal diameter {i+1}', diameter,
                      2*holes[i]['radius'] if valid else None, .005, source)
         for column in range(2):
             rows.num(f'C column {column+1}', float(spec['C']),
-                     centres[2*column+1][1]-centres[2*column][1] if valid else None,
+                     centres[per_column*(column+1)-1][1]-centres[per_column*column][1] if valid else None,
                      .005, source)
-        for line in range(2):
+        for line in range(per_column):
             left = centres[line] if valid else None
-            right = centres[2+line] if valid else None
+            right = centres[per_column+line] if valid else None
             rows.num(f'B row {line+1}', float(spec['B']),
                      right[0]-left[0] if valid else None, .005, source)
             for side, value in [('left', left[0]-lo[0] if left and lo else None),
                                 ('right', hi[0]-right[0] if right and hi else None)]:
                 rows.num(f'B1 {side} row {line+1}', float(spec['B1']), value, .005, source)
+        if per_column == 3:
+            rows.rows.append((GAP, 'middle mounting row longitudinal position',
+                              'drawn-only', '-', '', source,
+                              'DECLARED GAP: no printed ordinate; vector measurement required'))
     # Rail labels belong to the separate rail checker, not the block body.
     rail_labels = {'WR', 'WB', 'HR', 'D', 'h', 'd', 'P', 'E', 'rail_kg_m'}
     for spec in DIMENSIONS:

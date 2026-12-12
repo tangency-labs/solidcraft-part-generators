@@ -198,7 +198,9 @@ class QWBlockMeasurementTests(unittest.TestCase):
                 faces = [{'cylinder': {'radius': float(spec['M'].split('x')[0][1:])/2,
                                       'axis': [0, 0, 1], 'origin': [x, y, 0]}}
                          for x in (-float(spec['B'])/2, float(spec['B'])/2)
-                         for y in (-float(spec['C'])/2, float(spec['C'])/2)]
+                         for y in ((-float(spec['C'])/2, float(spec['C'])/2)
+                                   if int(qw.BLOCK_PATTERNS[part.model]['hole_count']) == 4 else
+                                   (-float(spec['C'])/2, 0, float(spec['C'])/2))]
                 with self.subTest(model=part.model):
                     result = self.evaluate(part, measurement, faces).rows
                     self.assertTrue(all(r[0] is True for r in result if r[0] != 'GAP'))
@@ -206,13 +208,14 @@ class QWBlockMeasurementTests(unittest.TestCase):
                     # M still declares a GAP: nominal diameter does not prove
                     # the printed blind depth or any thread pitch/helix.
                     self.assertTrue(any(r[0] == 'GAP' and r[1] == 'M' for r in result))
-                    for index in range(4):
+                    for index in range(len(faces)):
                         for axis, label in [(0, 'B'), (1, 'C')]:
                             changed = copy.deepcopy(faces)
                             changed[index]['cylinder']['origin'][axis] += .1
                             failed = self.evaluate(part, measurement, changed).rows
-                            self.assertTrue(any(r[0] is False and r[1].startswith(label+' ')
-                                                for r in failed))
+                            if axis == 0 or faces[index]['cylinder']['origin'][1] != 0:
+                                self.assertTrue(any(r[0] is False and r[1].startswith(label+' ')
+                                                    for r in failed))
                         changed = copy.deepcopy(faces)
                         changed[index]['cylinder']['radius'] += .1
                         failed = self.evaluate(part, measurement, changed).rows
@@ -233,8 +236,38 @@ class QWBlockMeasurementTests(unittest.TestCase):
                     self.assertTrue(all(r[0] is True for r in result if r[0] != 'GAP'))
                     for missing in ([], faces[:-1]):
                         result = self.evaluate(part, measurement, missing).rows
-                        self.assertTrue(any(r[0] is False and r[1] == 'four nominal mounting holes'
+                        self.assertTrue(any(r[0] is False and r[1] == 'nominal mounting hole count'
                                             for r in result))
+
+    def test_printed_hole_counts_and_four_hole_regression(self):
+        # The shared drawings label QWH27/35 and QWW21/27/35 as 6-M.
+        # C spans the outside rows; it is not the adjacent-row interval.
+        expected = {'QWH17CA': 4, 'QWH21CA': 4, 'QWH27CA': 6,
+                    'QWH35CA': 6, 'QWW17CC': 4, 'QWW21CC': 6,
+                    'QWW27CC': 6, 'QWW35CC': 6}
+        self.assertEqual({key: int(row['hole_count'])
+                          for key, row in qw.BLOCK_PATTERNS.items()}, expected)
+        for model, count in expected.items():
+            part = qw.parse(model+'ZAC')
+            spec = part.spec
+            width, length = float(spec['W']), float(spec['L'])
+            measurement = {'bodies': [{'closed': True, 'bbox': {
+                'min': [-width/2, -length/2, float(spec['H1'])],
+                'max': [width/2, length/2, float(spec['H'])]}}]}
+            faces = [{'cylinder': {
+                'radius': float(spec['M'].split('x')[0][1:])/2,
+                'axis': [0, 0, 1], 'origin': [x, y, 0]}}
+                for x in (-float(spec['B'])/2, float(spec['B'])/2)
+                for y in (-float(spec['C'])/2, float(spec['C'])/2)]
+            result = self.evaluate(part, measurement, faces).rows
+            self.assertIs(next(r[0] for r in result
+                               if r[1] == 'nominal mounting hole count'), count == 4)
+            pattern = qw.BLOCK_PATTERNS[model]
+            self.assertEqual(pattern['source'], 'S'+pattern['page'])
+            self.assertEqual(pattern['page'], '129' if model.startswith('QWH') else '130')
+            if count == 6:
+                self.assertTrue(any(r[0] == 'GAP' and r[1] ==
+                                    'middle mounting row longitudinal position' for r in result))
 
     def test_rail_depth_probe_stays_on_annulus_and_top(self):
         from unittest.mock import patch

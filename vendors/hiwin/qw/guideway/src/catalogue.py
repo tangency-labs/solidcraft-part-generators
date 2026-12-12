@@ -14,6 +14,7 @@ def read(name):
 
 RAILS = {r['size']: r for r in read('rails.csv')}
 DIMENSIONS = read('dimensions.csv')
+BLOCK_PATTERNS = {r['model']: r for r in read('block-patterns.csv')}
 PROTECTION = {(r['size'], r['option']): r for r in read('protection.csv')}
 MOUNTING = {r['size']: r for r in read('mounting.csv')}
 

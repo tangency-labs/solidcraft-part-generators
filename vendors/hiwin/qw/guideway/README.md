@@ -50,3 +50,10 @@ pitch and equal end distances. The checker tests every through bore and its
 coaxial counterbore at the measured X/Y position, and measures WB, P and both
 end distances directly from those positions. Synthetic tests reject the old
 centreline pattern, missing bores and displaced counterbores for all four sizes.
+
+Mounting hole counts are transcribed separately in `data/block-patterns.csv`:
+QWH17/21CA and QWW17CC have four; QWH27/35CA and QWW21/27/35CC have six
+(pp.129–130). C measures between the outside rows on six-hole blocks, while B
+and B1 are checked on all three transverse rows. The middle row's longitudinal
+ordinate is drawn-only and remains a declared GAP pending vector measurement;
+it is not inferred as half C. Nominal diameter is checked on every hole.
