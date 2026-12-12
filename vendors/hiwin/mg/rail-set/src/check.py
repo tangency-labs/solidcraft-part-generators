@@ -20,14 +20,27 @@ def floor_depth(faces, top, centres):
 def check(part, design, out):
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':'Rail'}}]
-    commands += [{'command':'model.faces','params':{'body':f'Block {i+1}'}} for i in range(part.n_blocks)]
+    commands += [{'command':'model.faces','params':{'body':name}}
+                 for i in range(part.n_blocks)
+                 for name in (f'Block {i+1}', f'End region {i+1} start', f'End region {i+1} end')]
     result = run_measure(design, commands, out, slug(part.code))
     bodies = {b['name']:b for b in result[0]['bodies']}
     rows = Rows()
     src = 'S4 p.88 table 2-4-19 (1)'
-    rows.eq('body count', part.n_blocks+1, len(bodies), src)
+    rows.eq('body count', 3*part.n_blocks+1, len(bodies), src)
+    # Central and end-region solids retain separate measurable L1 faces.
+    envelopes = dict(bodies)
+    for i in range(part.n_blocks):
+        names = (f'Block {i+1}', f'End region {i+1} start', f'End region {i+1} end')
+        boxes = [bodies.get(n, {}).get('bbox') for n in names]
+        if all(boxes):
+            envelopes[names[0]] = dict(bbox={
+                'min':[min(b['min'][a] for b in boxes) for a in range(3)],
+                'max':[max(b['max'][a] for b in boxes) for a in range(3)]})
+        else:
+            envelopes[names[0]] = {}
     for name, expected in [('Rail', [part.rail_length,part.rail['WR'],part.rail['HR']])]+[(f'Block {i+1}',[part.block['L'],part.block['W'],part.block['H']-part.block['H1']]) for i in range(part.n_blocks)]:
-        box = bodies.get(name,{}).get('bbox')
+        box = envelopes.get(name,{}).get('bbox')
         for axis, value in enumerate(expected):
             got = box['max'][axis]-box['min'][axis] if box else None
             rows.num(name+' envelope '+str(axis), value, got, .005, src)
@@ -54,7 +67,9 @@ def check(part, design, out):
         for label, expected, got in [
             ('H',part.block['H'],hi[2]), ('H1',part.block['H1'],lo[2])]:
             rows.num(name+' '+label,expected,got,.005,src)
-        holes = [h for h in hole_cylinders(result[i+2]['faces']) if abs(h['axis'][2]) > .999]
+        rows.num(name+' L1', part.block['L1'],
+                 hi[0]-lo[0] if box else None, .005, src)
+        holes = [h for h in hole_cylinders(result[3*i+2]['faces']) if abs(h['axis'][2]) > .999]
         rows.eq(name+' mounting hole count',4,len(holes),src)
         xs = uniq([h['origin'][0] for h in holes])
         ys = uniq([h['origin'][1] for h in holes])
@@ -66,11 +81,12 @@ def check(part, design, out):
                  (-part.rail['WR']/2-lo[1]) if lo[1] is not None else None,.005,src)
         for j,hole in enumerate(holes):
             rows.num(name+' M nominal '+str(j),float(part.block['M'][1:]),2*hole['radius'],.005,src)
-        depths = floor_depth(result[i+2]['faces'],part.block['H'],
+        depths = floor_depth(result[3*i+2]['faces'],part.block['H'],
                              [h['origin'][:2] for h in holes])
         for j,depth in enumerate(depths):
             rows.num(name+' M depth '+str(j),part.block['M_depth'],depth,.005,src)
-        lube = [h for h in hole_cylinders(result[i+2]['faces']) if abs(h['axis'][0]) > .999]
+        end_faces = [f for r in result[3*i+3:3*i+5] for f in r['faces']]
+        lube = [h for h in hole_cylinders(end_faces) if abs(h['axis'][0]) > .999]
         rows.eq(name+' lubrication axis count',1,len(lube),src)
         from .catalogue import LOOK
         look = LOOK[(part.size,part.block_type)]
@@ -79,7 +95,7 @@ def check(part, design, out):
                      2*hole['radius'],.005,src)
             rows.num(name+' H2 '+str(j),look['H2'],part.block['H']-hole['origin'][2],.005,src)
         # Separate each missing printed requirement: these are never passes.
-        for label, expected in [('L1',part.block['L1']),('L Max',look['Lmax']),
+        for label, expected in [('L Max',look['Lmax']),
                                 ('G',look['G'])]:
             if expected is not None:
                 rows.gap(name+' '+label+' (volume mm3 shown)',expected,

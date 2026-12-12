@@ -37,7 +37,7 @@ class HiwinMG(unittest.TestCase):
             checker = importlib.import_module('hiwin_gap_test.check')
             part = mg.parse('MGN12H1R300', caps=True)
             bodies = [dict(name=name, volume_mm3=100) for name in ('Rail', 'Block 1')]
-            result = [dict(bodies=bodies), dict(faces=[]), dict(faces=[])]
+            result = [dict(bodies=bodies)]+[dict(faces=[]) for _ in range(4)]
             with patch.object(checker, 'run_measure', return_value=result):
                 rows = checker.check(part, None, None).rows
             declared = [r for r in rows if r[-1].startswith('DECLARED GAP:')]
@@ -97,7 +97,7 @@ class HiwinMG(unittest.TestCase):
         with patch.dict(sys.modules, {'hiwin_check_test':package}):
             checker = importlib.import_module('hiwin_check_test.check')
             part = mg.parse('MGN12H2R300')
-            result = [{'bodies':[]}, {'faces':[]}, {'faces':[]}, {'faces':[]}]
+            result = [{'bodies':[]}]+[{'faces':[]} for _ in range(7)]
             with patch.object(checker, 'run_measure', return_value=result):
                 rows = checker.check(part,None,None)
             # The row API serialises all missing geometry as failed or GAP.
@@ -130,3 +130,38 @@ class HiwinMG(unittest.TestCase):
                 values = command['params']['values']
                 self.assertEqual(float(values['param:lube_drop']),look['H2'])
                 self.assertEqual(float(values['param:lube_d']),3 if key[:-1]=='15' else look['Gn'])
+
+    def test_central_lengths_and_end_region_suppression(self):
+        import json
+        commands = json.loads((GEN/'parametric/mg-set/mg-set.recipe.json').read_text())['commands']
+        regions = [c['params'] for c in commands if c['command']=='solid.box'
+                   and c['params']['name'].startswith('EndRegion')]
+        self.assertEqual(len(regions), 8)
+        rules = next(c['params']['rules'] for c in commands if c['command']=='config.rule')
+        for region in regions:
+            effects = [r['effect'] for r in rules if r['effect']['feature']==region['name']]
+            self.assertEqual({e['value'] for e in effects}, {False,True})
+        for c in commands:
+            if c['command']=='config.row':
+                key=c['params']['name']
+                block=mg.BLOCKS[(key[:-1],key[-1])]
+                self.assertEqual(float(c['params']['values']['param:central_length']),block['L1'])
+                self.assertGreater((block['L']-block['L1'])/2, 0)
+
+    def test_l1_is_measured_not_echoed_from_configuration(self):
+        import importlib
+        import types
+        from unittest.mock import patch
+        package = types.ModuleType('hiwin_l1_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_l1_test':package}):
+            checker = importlib.import_module('hiwin_l1_test.check')
+            part = mg.parse('MGN12H1R300')
+            for length in (part.block['L1'], part.block['L1']+1):
+                body = dict(name='Block 1', volume_mm3=100,
+                            bbox={'min':[100,-13.5,3], 'max':[100+length,13.5,13]})
+                result = [dict(bodies=[body])]+[dict(faces=[]) for _ in range(4)]
+                with patch.object(checker, 'run_measure', return_value=result):
+                    rows = checker.check(part,None,None).rows
+                row = next(r for r in rows if r[1]=='Block 1 L1')
+                self.assertEqual(row[0], length==part.block['L1'])

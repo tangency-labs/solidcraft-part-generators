@@ -87,8 +87,8 @@ id = 42
 item = "Bolt caps for the rail mounting holes, MGN12 and MGN15: O6.15, thickness 1.2, \"included with the rail package\"; no model-number symbol"
 value = ""
 source = ["S4"]
-source_text = "S4 p.82, Table 2-4-9 and its text. Modelled flush, thickness 1.2, diameter = counterbore D (the O6.15 is a 0.15 press fit; the model avoids a false interference), not modelled in the recipe"
-page = "p.82, Table 2-4-9 and its text. Modelled flush, thickness 1.2, diameter = counterbore D (the O6.15 is a 0.15 press fit; the model avoids a false interference), not modelled in the recipe"
+source_text = "S4 p.82, Table 2-4-9 and its text. Not modelled in the recipe; printed diameter 6.15 and thickness 1.2 remain requirements, without substituting counterbore diameter"
+page = "p.82, Table 2-4-9 and its text. Not modelled in the recipe; printed diameter 6.15 and thickness 1.2 remain requirements, without substituting counterbore diameter"
 status = "labelled"
 note = "labelled"
 
@@ -102,3 +102,13 @@ source_text = "S4 p.88 prints Gn and H2 only; depth is not published"
 page = "88"
 status = "approximate"
 note = "Appearance, approximate: blind nominal cylinder, not an internal lubrication passage or a modelled nipple. No depth check. Gn and H2 alone are checked."
+
+[[dimension]]
+id = 44
+item = "Separate central and end-region bodies"
+value = "central length L1; each end length (L-L1)/2"
+source = ["S4"]
+source_text = "S4 p.88 table 2-4-19 (1), L1 and L"
+page = "88"
+status = "derived"
+note = "Central length and total length are printed. End regions are centred; their unchanged envelope cross section is appearance, approximate. Seals, internal passages and end-region steps are not modelled."
