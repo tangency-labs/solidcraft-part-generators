@@ -7,6 +7,24 @@ model = "hg-guideway.sc"
 [parameters]
 ordering_code = { type = "text", min = 1, max = 128 }
 
+c3_rail_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+c3_rail_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+c3_rail_height = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+c3_pitch = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+c3_end_distance = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+c3_rail_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+c3_counterbore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+c3_counterbore_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+c3_hole_count = { type = "int", min = 1, max = 100 }
+c4_rail_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+c4_rail_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+c4_rail_height = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+c4_pitch = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+c4_end_distance = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+c4_rail_tap_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+c4_dynamic_bore = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+c4_hole_count = { type = "int", min = 1, max = 100 }
+
 [[template]]
 pattern = "{ordering_code}"
 

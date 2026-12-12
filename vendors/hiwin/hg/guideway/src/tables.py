@@ -44,4 +44,11 @@ def tables(design):
                         aliases.setdefault(alias, body)
     explicit = {row[0] for row in codes[1:]}
     codes.extend([alias, config] for alias, config in sorted(aliases.items()) if alias not in explicit)
-    return {'codes.csv': codes, 'refusals.csv': refusals}
+    from runtime.table import read_csv
+    rail_rows = read_csv(Path(__file__).parents[1]/'data/rails.csv')
+    headers = ['key', 'WR', 'HR', 'D', 'h', 'd', 'P', 'Es', 'tap', 'hT']
+    rails = [headers]
+    for row in rail_rows:
+        rails.append([row['size']] + [row[k] for k in headers[1:7]] +
+                     [row['Es'], row['S'][1:], row['hT']])
+    return {'codes.csv': codes, 'refusals.csv': refusals, 'rails.csv': rails}
