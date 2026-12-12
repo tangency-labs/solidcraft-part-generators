@@ -7,10 +7,11 @@ The data includes eight rail sizes and 43 block variants: 15 CRGH square blocks,
 size 15 blocks are not tabulated. Square blocks use CA/HA; flange blocks use
 CC/HC. Each data row cites its own printed dimension table.
 
-The recipe contains rectangular envelopes for every tabulated block. Only L, W,
+The recipe contains rectangular envelopes for every tabulated block. L, W,
 H (top above the rail datum) and H1 (bottom clearance) are measured. Square blocks have four nominal bores at printed B/C pitches and tap depth.
-Diameter and centres are independently checked from cylinder faces. Depth remains
-a GAP until an independent bottom-face probe exists. Flange mounting and C1/T1
+Diameter, centres and B1 edge offsets are independently checked from cylinder
+faces and body bounds. Each tap depth is checked by a floor-to-top face-distance
+probe; missing or incorrect measurements fail. CI must validate the face picks. Flange mounting and C1/T1
 remain GAPs. Missing or incorrect envelope measurements fail. No fit, mounting,
 mass or drawing proof is claimed. Density is not established, so published block
 masses remain GAPs; no density has been selected to match an envelope.

@@ -46,7 +46,7 @@ class CRGTests(unittest.TestCase):
         check = import_module('crg_check_test.check')
         for model, spec in reader.BLOCKS.items():
             part = reader.parse(model+'ZAP+CS')
-            measurement = {'bodies': [{'bbox': {'min': [0, -float(spec['W'])/2, float(spec['H1'])],
+            measurement = {'bodies': [{'closed': True, 'bbox': {'min': [0, -float(spec['W'])/2, float(spec['H1'])],
                                                'max': [float(spec['L']), float(spec['W'])/2, float(spec['H'])]}}]}
             faces = []
             if spec.get('tap_depth'):
@@ -56,21 +56,42 @@ class CRGTests(unittest.TestCase):
                         faces.append({'cylinder': {'axis': [0, 0, 1],
                                       'origin': [x, y, float(spec['H'])],
                                       'radius': float(spec['nominal_M'])/2}})
-            result = check.evaluate(part, measurement, faces).rows
+            depths = [float(spec['tap_depth'])]*4 if spec.get('tap_depth') else []
+            result = check.evaluate(part, measurement, faces, depths).rows
+            commands = check.depth_commands(part)
+            self.assertEqual(len(commands), len(depths))
+            if depths:
+                bad_depths = depths.copy()
+                bad_depths[2] += 1
+                self.assertTrue(any(r[0] is False for r in check.evaluate(part, measurement, faces, bad_depths).rows))
+                self.assertTrue(any(r[0] is False for r in check.evaluate(part, measurement, faces).rows))
+                for command, depth in zip(commands, depths):
+                    floor, top = command['params']['items']
+                    self.assertAlmostEqual(top['point'][2]-floor['point'][2], depth)
+                    self.assertGreater(abs(top['point'][1]-floor['point'][1]), float(spec['nominal_M'])/2)
             if faces:
                 self.assertTrue(any(r[0] is False for r in check.evaluate(part, measurement).rows))
                 faces[0]['cylinder']['radius'] += 1
-                self.assertTrue(any(r[0] is False for r in check.evaluate(part, measurement, faces).rows))
+                self.assertTrue(any(r[0] is False for r in check.evaluate(part, measurement, faces, depths).rows))
                 faces[0]['cylinder']['radius'] -= 1
             self.assertFalse(any(r[0] is False for r in result), model)
+            measurement['bodies'][0]['closed'] = False
+            self.assertTrue(any(r[0] is False and r[1] == 'closed measured body'
+                                for r in check.evaluate(part, measurement, faces, depths).rows))
+            measurement['bodies'][0]['closed'] = True
+            if faces:
+                faces[0]['cylinder']['origin'][1] += 1
+                self.assertTrue(any(r[0] is False and r[1] == 'B1 hole 1'
+                                    for r in check.evaluate(part, measurement, faces, depths).rows))
+                faces[0]['cylinder']['origin'][1] -= 1
             gaps = {r[1] for r in result if r[0] == 'GAP'}
             self.assertIn('block mass kg', gaps)
-            for key in ('B', 'C', 'nominal_M', 'C1', 'T1', 'tap_depth'):
-                if spec.get(key) and not (spec.get('tap_depth') and key in ('B', 'C', 'nominal_M')):
+            for key in ('B', 'C', 'nominal_M', 'B1', 'C1', 'T1', 'tap_depth'):
+                if spec.get(key) and not (spec.get('tap_depth') and key in ('B', 'C', 'nominal_M', 'B1', 'tap_depth')):
                     self.assertIn(key, gaps)
             missing = check.evaluate(part, {}).rows
             self.assertTrue(any(r[0] is False for r in missing), model)
-            broken = {'bodies': [{'bbox': {'min': [0, 0, 0], 'max': [1, 1, 1]}}]}
+            broken = {'bodies': [{'closed': True, 'bbox': {'min': [0, 0, 0], 'max': [1, 1, 1]}}]}
             self.assertTrue(any(r[0] is False for r in check.evaluate(part, broken).rows))
 
     def test_refusal_rules(self):
