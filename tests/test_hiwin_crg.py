@@ -90,6 +90,17 @@ class CRGTests(unittest.TestCase):
                 faces[0]['cylinder']['origin'][1] -= 1
             gaps = {r[1] for r in result if r[0] == 'GAP'}
             self.assertIn('block mass kg', gaps)
+            rail = reader.RAILS[part.size]
+            for label in ('WR', 'HR', 'HC', 'D', 'h', 'd', 'P', 'E', 'mass kg/m'):
+                name = 'companion rail ' + label
+                matching = [r for r in result if r[1] == name]
+                self.assertEqual(len(matching), 1)
+                row = matching[0]
+                self.assertEqual(row[0], 'GAP')
+                self.assertEqual(row[3], '-')
+                key = 'rail_kg_m' if label == 'mass kg/m' else label
+                self.assertEqual(row[2], f"{float(rail[key]):.4g}")
+                self.assertIn('printed p.' + rail['page'], row[5])
             for key in ('B', 'C', 'nominal_M', 'B1', 'C1', 'T1', 'tap_depth'):
                 if spec.get(key) and not (spec.get('tap_depth') and key in ('B', 'C', 'nominal_M', 'B1', 'tap_depth')):
                     self.assertIn(key, gaps)

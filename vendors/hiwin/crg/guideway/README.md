@@ -14,7 +14,10 @@ faces and body bounds. Each tap depth is checked by a floor-to-top face-distance
 probe; missing or incorrect measurements fail. CI must validate the face picks. Flange mounting and C1/T1
 remain GAPs. Missing or incorrect envelope measurements fail. No fit, mounting,
 mass or drawing proof is claimed. Density is not established, so published block
-masses remain GAPs; no density has been selected to match an envelope.
+masses remain GAPs; no density has been selected to match an envelope. The
+checker also reports each companion rail label (WR, HR, HC, D, h, d, P, E)
+and rail kg/m as explicit GAPs: no rail is present in a block insertion.
+[DIMENSIONS.md](DIMENSIONS.md) lists the dimension/source coverage and codes.
 
 Interchangeable blocks accept Z0/ZA preload and H/P accuracy with +CS. ZB and
 SP/UP require matched assemblies. Special blocks, seal extensions, rails and

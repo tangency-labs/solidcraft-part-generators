@@ -1,6 +1,6 @@
 """Independent model measurements; omitted labels remain GAPs."""
 from runtime.check import GAP, Rows, run_measure, hole_cylinders
-from .guideway import BLOCKS
+from .guideway import BLOCKS, RAILS
 
 def declared_gap(rows, name, expected, source, reason):
     # An unimplemented probe has no measurement. Keep it visible without
@@ -64,6 +64,15 @@ def evaluate(part, measurement, faces=None, depths=()):
         else:
             declared_gap(rows, key, float(spec[key]), source, 'Not independently measured; incomplete envelope design')
     declared_gap(rows, 'block mass kg', float(spec['block_kg']), source, 'No catalogue density established; internal rolling system omitted')
+    # These are companion-rail specifications, not measurements of the block.
+    # A block-only insertion cannot establish the rail interface or kg/m.
+    rail = RAILS[part.size]
+    rail_source = f"{rail['source']}, G99TE24-2410 (2024), printed p.{rail['page']}"
+    for label in ('WR', 'HR', 'HC', 'D', 'h', 'd', 'P', 'E'):
+        declared_gap(rows, 'companion rail ' + label, float(rail[label]), rail_source,
+                     'Companion rail is not modelled; no independent rail measurement')
+    declared_gap(rows, 'companion rail mass kg/m', float(rail['rail_kg_m']), rail_source,
+                 'Companion rail is not modelled; no stated, cited density')
     return rows
 
 def depth_commands(part):
