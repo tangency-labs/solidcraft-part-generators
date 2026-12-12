@@ -291,6 +291,43 @@ class QWBlockMeasurementTests(unittest.TestCase):
                         self.assertTrue(any(r[0] is False and r[1] == 'nominal mounting hole count'
                                             for r in result))
 
+    def test_column_shear_fails_even_when_printed_spacings_match(self):
+        import copy
+        for model, pattern in qw.BLOCK_PATTERNS.items():
+            part = qw.parse(model+'ZAC')
+            spec = part.spec
+            width, length = float(spec['W']), float(spec['L'])
+            measurement = {'bodies': [{'closed': True, 'bbox': {
+                'min': [-width/2, -length/2, float(spec['H1'])],
+                'max': [width/2, length/2, float(spec['H'])]}}]}
+            ordinates = [-float(spec['C'])/2, float(spec['C'])/2]
+            if int(pattern['hole_count']) == 6:
+                ordinates.insert(1, 0)  # Synthetic fixture, not a catalog ordinate.
+            faces = [{'cylinder': {
+                'radius': float(spec['M'].split('x')[0][1:])/2,
+                'axis': [0, 0, 1], 'origin': [x, y, 0]}}
+                for x in (-float(spec['B'])/2, float(spec['B'])/2)
+                for y in ordinates]
+            with self.subTest(model=model):
+                good = self.evaluate(part, measurement, faces).rows
+                self.assertTrue(all(r[0] is True for r in good
+                                    if r[1].startswith('mounting row alignment')))
+                gap = next(r for r in good if r[1] == 'mounting pattern longitudinal location')
+                self.assertEqual((gap[0], gap[3]), ('GAP', '-'))
+                self.assertEqual(gap[5], pattern['source']+' p.'+pattern['page'])
+                changed = copy.deepcopy(faces)
+                for face in changed:
+                    if face['cylinder']['origin'][0] > 0:
+                        face['cylinder']['origin'][1] += .1
+                bad = self.evaluate(part, measurement, changed).rows
+                self.assertTrue(all(r[0] is False for r in bad
+                                    if r[1].startswith('mounting row alignment')))
+                self.assertTrue(all(r[0] is True for r in bad
+                                    if r[1].startswith(('B row', 'B1 ', 'C column'))))
+                missing = self.evaluate(part, measurement, []).rows
+                self.assertTrue(all(r[0] is False for r in missing
+                                    if r[1].startswith('mounting row alignment')))
+
     def test_printed_hole_counts_and_four_hole_regression(self):
         # The shared drawings label QWH27/35 and QWW21/27/35 as 6-M.
         # C spans the outside rows; it is not the adjacent-row interval.

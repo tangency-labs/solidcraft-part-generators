@@ -72,3 +72,9 @@ and the selected protection's maximum projection length. These rows carry
 no measured value or pass credit. Size 17 has no p.124 lubrication row;
 no value is extrapolated from another size. Installation support dimensions
 on p.127 remain reference data, not measurements of the inserted part.
+
+Corresponding mounting holes are also checked for transverse row alignment.
+Shifting one whole column preserves B, B1 and C but fails this topology check.
+The mounting pattern's longitudinal location relative to the block ends remains
+an explicit drawn-only GAP: printed C establishes spacing, not the end offset.
+No symmetry-derived offset is presented as a printed dimension.

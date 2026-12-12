@@ -141,6 +141,19 @@ def evaluate_block(part, measurement, faces=None):
             for side, value in [('left', left[0]-lo[0] if left and lo else None),
                                 ('right', hi[0]-right[0] if right and hi else None)]:
                 rows.num(f'B1 {side} row {line+1}', float(spec['B1']), value, .005, source)
+        # C alone cannot reject a sheared pattern: shifting one entire
+        # column preserves both C values, B and B1. Corresponding bores must
+        # also share a transverse row, as shown in the mounting views.
+        for line in range(per_column):
+            left = centres[line] if valid else None
+            right = centres[per_column+line] if valid else None
+            rows.num(f'mounting row alignment {line+1}', 0,
+                     right[1]-left[1] if valid else None, .005, source,
+                     'Mounting-view row alignment; no longitudinal ordinate inferred')
+        rows.rows.append((GAP, 'mounting pattern longitudinal location',
+                          'drawn-only', '-', '', source,
+                          'DECLARED GAP: C fixes spacing, not position relative to block ends; '
+                          'vector measurement required'))
         if per_column == 3:
             rows.rows.append((GAP, 'middle mounting row longitudinal position',
                               'drawn-only', '-', '', source,
