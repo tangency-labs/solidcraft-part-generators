@@ -1,0 +1,47 @@
+[[source]]
+id = "CG133"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "133 (printed); PDF page 136"
+
+[[source]]
+id = "CG144"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "144 (printed); PDF page 147"
+
+[[source]]
+id = "CG145"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "145 (printed); PDF page 148"
+
+[[source]]
+id = "CG146"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "146 (printed); PDF page 149"
+
+[[source]]
+id = "CG147"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "147 (printed); PDF page 150"
+
+[[source]]
+id = "CG148"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "148 (printed); PDF page 151"
+
+[[source]]
+id = "CG149"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "149 (printed); PDF page 152"
+
+[[dimension]]
+name = "Block, rail and assembly dimensions and published masses"
+source = "CG145, CG146, CG147, CG148"
+status = "labelled"
+note = "Transcription of dimension tables; no geometry verification claimed."

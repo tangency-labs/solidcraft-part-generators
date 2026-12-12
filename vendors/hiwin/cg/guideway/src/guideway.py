@@ -1,0 +1,83 @@
+"""Catalogue ordering rules, independently of any design tables.
+
+Pages 133 and 144, HIWIN G99TE24-2410. Special parts require a separate
+manufacturer drawing and are refused rather than assigned standard geometry.
+"""
+import csv
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parents[1] / 'data'
+with (DATA / 'blocks.csv').open() as stream:
+    BLOCKS = {r['model']: r for r in csv.DictReader(stream)}
+SIZES = (15, 20, 25, 30, 35, 45)
+
+
+def rail_pattern(size, length):
+    """Standard equal end distances only; no invented custom E value."""
+    pitch = 60 if size <= 25 else 80 if size <= 35 else 105
+    end = 22.5 if size == 45 else 20
+    intervals = (length - 2 * end) / pitch
+    if length > 4000 or intervals < 0 or abs(intervals-round(intervals)) > 1e-9:
+        raise ValueError('p.144: standard rail requires L=(n-1)P+2E, L<=4000; custom E requires a drawing')
+    return pitch, end, round(intervals) + 1
+
+
+@dataclass(frozen=True)
+class Part:
+    code: str
+    kind: str
+    size: int
+    model: str | None
+    length: int | None
+    count: int
+    mounting: str | None
+    preload: str | None
+    accuracy: str
+    options: tuple
+
+
+def parse(code):
+    text = code.upper().strip()
+    bits = text.split('+')
+    base, options = bits[0], tuple(bits[1:])
+    if any(o not in ('DD', 'CS', 'RC') for o in options) or len(set(options)) != len(options):
+        raise ValueError('p.133: dust options are DD, CS and RC, without duplicates')
+    if 'CS' in options and 'RC' in options:
+        raise ValueError('p.133: select cover strip CS or reinforced cap RC')
+    rail = re.fullmatch(r'CGR(15|20|25|30|35|45)(R|T)(\d+)(C|H|P)', base)
+    if rail:
+        size, mounting, length, accuracy = rail.groups()
+        size, length = int(size), int(length)
+        rail_pattern(size, length)
+        if 'DD' in options:
+            raise ValueError('p.133: DD is a block seal option')
+        return Part(text, 'rail', size, None, length, 0, mounting, None, accuracy, options)
+    block = re.fullmatch(r'(CG[HWL](15|20|25|30|35|45)[CH][AC])(.*)', base)
+    if not block:
+        raise ValueError('p.133: expected CG[HWL]<size>[CH][AC] block or CGR<size>[RT]<length><accuracy> rail')
+    model, size, tail = block.groups()
+    if model not in BLOCKS:
+        raise ValueError('pp.145–148: this block type, size, load and mounting combination has no dimension row')
+    single = re.fullmatch(r'(Z0|ZA)(C|H|P)', tail)
+    if single:
+        if any(o in options for o in ('CS','RC')):
+            raise ValueError('p.133: CS and RC apply to rails or assemblies')
+        preload, accuracy = single.groups()
+        return Part(text, 'block', int(size), model, None, 1, None, preload, accuracy, options)
+    assembly = re.fullmatch(r'(\d+)(R|T)(\d+)(Z0|ZA|ZB)(SP|UP|C|H|P)(VIII|VII|VI|IV|III|II|IX|V|I)?', tail)
+    if not assembly:
+        raise ValueError('p.133: interchangeable block needs Z0/ZA and C/H/P; assembly needs count, R/T, length, preload and accuracy; special E requires its own drawing')
+    count, mounting, length, preload, accuracy, matched = assembly.groups()
+    count, length = int(count), int(length)
+    if count < 1:
+        raise ValueError('p.133: an assembly needs at least one block')
+    rail_pattern(int(size), length)
+    block_length = float(BLOCKS[model]['L'])
+    if 'DD' in options:
+        # Table 2-8-18 prints the overall sealed block length separately.
+        raise ValueError('p.141: DD assembly length needs accessory geometry, currently unavailable')
+    if count * block_length > length:
+        raise ValueError('pp.144–148: blocks cannot fit on the specified rail length')
+    return Part(text, 'assembly', int(size), model, length, count, mounting, preload, accuracy, options)
