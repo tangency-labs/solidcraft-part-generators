@@ -9,7 +9,7 @@ from .catalogue import BLOCKS, BOTTOM, read
 ASSEMBLY = ('H', 'H1', 'N')
 BLOCK = ('W', 'B', 'B1', 'C', 'L1', 'L', 'K1', 'K2', 'G', 'Mxl', 'M',
          'T', 'T1', 'H2', 'H3')
-RAIL = ('WR', 'WB', 'HR', 'D', 'h', 'd', 'P', 'E', 'S')
+RAIL = ('WR', 'WB', 'HR', 'D', 'h', 'd', 'P', 'E', 'S', 'bolt')
 
 
 def specification_rows():
@@ -32,7 +32,7 @@ def specification_rows():
     for table, labels in [('protection', ('SS', 'SS_max', 'ZZ', 'ZZ_max', 'DD', 'DD_max',
                                            'KK', 'KK_max', 'scraper_t2', 'cap_D', 'cap_H')),
                           ('seals', ('seal_t1',)),
-                          ('lengths', ('P', 'E', 'max_length', 'max_standard_length'))]:
+                          ('lengths', ('standard_lengths', 'P', 'E', 'max_length', 'max_standard_length'))]:
         for spec in read(table):
             for label in labels:
                 rows.append(dict(model='WE' + spec['size'], label=label,

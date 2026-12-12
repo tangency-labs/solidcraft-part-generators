@@ -21,7 +21,7 @@ PRECISION = r'(?P<accuracy>SP|UP|C|H|P)'
 PRELOAD = r'(?P<preload>Z0|ZA|ZB)'
 BLOCK = r'WE(?P<shape>H|W)' + SIZE + r'C(?P<mount>A|C)(?P<special_block>E?)'
 RAIL = r'WER' + SIZE + r'(?P<rail_mount>R|T)(?P<length>[0-9]+)(?P<special_rail>E?)' + PRECISION
-ASSEMBLY = BLOCK + r'(?P<count>[1-9][0-9]*)(?P<rail_mount>R|T)(?P<length>[0-9]+)(?P<special_rail>E?)' + PRELOAD + PRECISION + r'(?P<matched>III|II|IV|V|VI|VII|VIII|IX|X)?'
+ASSEMBLY = BLOCK + r'(?P<count>[1-9][0-9]*)(?P<rail_mount>R|T)(?P<length>[0-9]+)(?P<special_rail>E?)' + PRELOAD + PRECISION + r'(?P<matched>[IVXLCDM]+)?'
 
 
 @dataclass(frozen=True)
@@ -35,6 +35,24 @@ class Part:
     length: int = 0
     stations: int = 0
     end: float = 0
+
+
+def matched_rails(symbol):
+    """p.62: canonical Roman numerals; a single rail has no symbol.
+
+    No maximum number of matched rails is printed. Do not impose the previous
+    reader's arbitrary ten-rail limit.
+    """
+    if not symbol:
+        return 1
+    if not re.fullmatch(r'M*(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})', symbol):
+        raise ValueError('p.62: matched rails require a canonical Roman numeral')
+    values = dict(I=1, V=5, X=10, L=50, C=100, D=500, M=1000)
+    total = sum(-values[c] if i + 1 < len(symbol) and values[c] < values[symbol[i + 1]]
+                else values[c] for i, c in enumerate(symbol))
+    if total == 1:
+        raise ValueError('p.62: a single matched rail uses no symbol, not I')
+    return total
 
 
 def rail_layout(size, length):
@@ -70,6 +88,10 @@ def parse(code, **opts):
             break
     if kind is None:
         raise ValueError('p.62: expected WE block, rail or non-interchangeable assembly grammar; sizes 17,21,27,35,50')
+    if kind == 'assembly':
+        matched_rails(fields['matched'])
+    if kind == 'block' and 'RC' in options:
+        raise ValueError('p.62: RC reinforced caps belong to rails or assemblies, not standalone blocks')
     size = int(fields['size'])
     if fields.get('special_block') or fields.get('special_rail'):
         raise ValueError('p.62: special E parts require a customer drawing; standard dimensions cannot define them')

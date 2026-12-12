@@ -87,3 +87,35 @@ class Catalogue(unittest.TestCase):
 
     def test_optional_pdf_dependency_is_not_loaded(self):
         self.assertNotIn('pypdf', {name for name in sys.modules if name.startswith('hiwin_we_test.')})
+
+    def test_matched_rail_numerals(self):
+        from hiwin_we_test.catalogue import matched_rails
+        for symbol, count in [('', 1), ('II', 2), ('IV', 4), ('IX', 9),
+                              ('XI', 11), ('XL', 40), ('XC', 90), ('CD', 400),
+                              ('CM', 900), ('MMXXIV', 2024)]:
+            self.assertEqual(matched_rails(symbol), count)
+            parse('WEW27CC2R1600ZAP' + symbol)
+        for symbol in ('I', 'IIII', 'VX', 'IC', 'IIV', 'XXC'):
+            with self.subTest(symbol=symbol), self.assertRaisesRegex(ValueError, 'p.62'):
+                parse('WEW27CC2R1600ZAP' + symbol)
+
+    def test_standalone_block_cannot_order_rail_caps(self):
+        with self.assertRaisesRegex(ValueError, 'RC reinforced caps'):
+            parse('WEH17CAZAP+RC')
+        self.assertEqual(parse('WER17R110P+RC').options, ('RC',))
+        self.assertEqual(parse('WEH17CA1R110ZAP+RC').options, ('RC',))
+
+    def test_inventory_covers_all_dimension_cells(self):
+        # Keep this independent of the checker's label lists: new catalogue
+        # dimensions must not silently disappear from the inventory.
+        from hiwin_we_test.catalogue import read
+        metadata = {'model', 'source', 'page', 'load_dynamic', 'load_static',
+                    'MR', 'MP', 'MY'}
+        actual = {(r['model'], r['label'], r['expected']) for r in specification_rows()}
+        for name in ('square', 'flange', 'bottom'):
+            for spec in read(name):
+                for label, value in spec.items():
+                    if label not in metadata and value != '-':
+                        self.assertIn((spec['model'], label, value), actual)
+        for spec in read('lengths'):
+            self.assertIn(('WE' + spec['size'], 'standard_lengths', spec['standard_lengths']), actual)

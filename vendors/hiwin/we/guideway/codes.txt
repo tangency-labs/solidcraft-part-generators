@@ -28,3 +28,7 @@ WEW50CC2R1000ZBUPII+KK+RC
 !WEH27CAZBP # Interchangeable preload excludes ZB
 !WER35R4001P # Maximum length is 4000
 !WER50R1000EP # Special rail requires customer drawing
+WEW27CC2R1600ZAPXI
+!WEW27CC2R1600ZAPI # Single rail omits the numeral
+!WEW27CC2R1600ZAPIIII # Matched rails use canonical Roman numerals
+!WEH17CAZAP+RC # Reinforced caps belong to rails, not standalone blocks
