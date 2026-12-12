@@ -23,6 +23,9 @@ class STH(unittest.TestCase):
                 elif typ.endswith('L') and float(row['long_length']) == 0:
                     with self.assertRaisesRegex(ValueError, 'starred sizes'):
                         s.parse(typ+size)
+                elif size not in s.AVAILABILITY[typ]:
+                    with self.assertRaisesRegex(ValueError, 'Available Types table'):
+                        s.parse(typ+size)
                 else:
                     self.assertEqual(s.parse(typ+size).spec, row)
 
@@ -130,3 +133,35 @@ class STH(unittest.TestCase):
                     rows = c.evaluate(part, measurement, faces, float(spec['flange_t'])).rows
                     datum = next(row for row in rows if row[1] == 'mounting face X')
                     self.assertIs(datum[0], False)
+
+    def test_available_types_table_restricts_aluminum_finishes(self):
+        # Independent transcription of p.294 availability, rather than the
+        # dimension table (which also covers other materials and finishes).
+        expected = {
+            'ATHR': {'6','8','10','12','13','15','16','18','20','25','30','35','40','50'},
+            'BTHR': {'6','8','10','12','15','16','20','25','35','40'},
+        }
+        for typ, allowed in expected.items():
+            self.assertEqual(s.AVAILABILITY[typ], allowed)
+            for size in s.SIZES:
+                with self.subTest(code=typ+size):
+                    if size in allowed:
+                        self.assertEqual(s.parse(typ+size).size, size)
+                    else:
+                        with self.assertRaises(ValueError):
+                            s.parse(typ+size)
+
+    def test_sample_codes_obey_catalog_availability(self):
+        from pathlib import Path
+        codes = (Path(s.__file__).parent.parent/'codes.txt').read_text().splitlines()
+        accepted = set()
+        for code in codes:
+            if not code or code.startswith('#'):
+                continue
+            if code.startswith('!'):
+                with self.assertRaises(ValueError):
+                    s.parse(code[1:])
+            else:
+                accepted.add(s.parse(code).code)
+        self.assertEqual(accepted, {typ+size for typ, sizes in s.AVAILABILITY.items()
+                                    for size in sizes})

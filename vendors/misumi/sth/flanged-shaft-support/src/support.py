@@ -9,6 +9,7 @@ def read(name):
         return list(csv.DictReader(f))
 SIZES = {r['key']: r for r in read('sizes')}
 TYPES = {r['key']: r for r in read('types')}
+AVAILABILITY = {r['key']: set(r['sizes'].split('|')) for r in read('availability')}
 KNOWN_TYPES = {r['key'] for r in read('known-types')}
 REFUSED = {r['key']: r['standard'] for r in read('refused')}
 @dataclass(frozen=True)
@@ -37,4 +38,6 @@ def parse(code, **opts):
         raise ValueError('6061 aluminum not available for 8M or 10M (US p.294)')
     if TYPES[typ]['long_sleeve'] == 'true' and float(SIZES[size]['long_length']) == 0:
         raise ValueError('long sleeve only for starred sizes 12, 16, 20, 25, 30 (US p.294)')
+    if size not in AVAILABILITY[typ]:
+        raise ValueError('type/size not available in 2019 US p.294 Available Types table')
     return Support(code, typ, size)

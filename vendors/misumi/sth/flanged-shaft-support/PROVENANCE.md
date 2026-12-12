@@ -253,19 +253,20 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 Data tables (every row cites a source id and page):
 
+- `data/availability.csv`: 8 rows
 - `data/known-types.csv`: 125 rows
 - `data/refused.csv`: 50 rows
 - `data/sizes.csv`: 19 rows
 - `data/types.csv`: 8 rows
 
-Sources hash: `sha256:a7e01e2eb6fb502129b0c2779e8e0c8e10fc0a3cc3f40631c565d7696705f82f` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:6fe7f14068b90d65ed1a57d60f4a899bbc09de3491f05351b9e5266780f8e11b` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 63.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 73.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -286,7 +287,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sth.flanged-shaft-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:a7e01e2eb6fb502129b0c2779e8e0c8e10fc0a3cc3f40631c565d7696705f82f"
+  "sources_hash": "sha256:6fe7f14068b90d65ed1a57d60f4a899bbc09de3491f05351b9e5266780f8e11b"
 }
 ```
 
