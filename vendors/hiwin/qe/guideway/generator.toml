@@ -1,0 +1,25 @@
+id = "hiwin.qe.guideway"
+name = "HIWIN QE quiet low-profile guideway"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "QEH15CAZAC"
+
+[entry]
+parse = "guideway:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["QE linear guideway"]
+keywords = ["linear guide", "SynchMotion", "low profile"]
+vendor = "HIWIN"
+
+[inputs]
+size = { choices = ["15", "20", "25", "30", "35"] }
+block_type = { choices = ["H", "W"] }
+load_type = { choices = ["S", "C"] }
+mounting = { choices = ["A", "B"] }
+
+[guarantee]
+not_guaranteed = ["NOT MODELLED: recipe geometry, independent measurements and vector proof are incomplete. Do not use for fit or function.", "Mass is a GAP: no cited density in the supplied chapter.", "Seals, nipples, end caps, retainers, balls and raceways are not modelled.", "Bottom-mount rails and special E variants require additional drawings.", "Cut length and end-distance compatibility is not established."]

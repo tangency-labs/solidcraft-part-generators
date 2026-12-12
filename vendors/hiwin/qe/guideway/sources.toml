@@ -1,0 +1,6158 @@
+[meta]
+clean_room = "Public catalogue pages only; no manufacturer CAD or images."
+
+[[source]]
+id = "S108"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "108"
+
+[[source]]
+id = "S109"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "109"
+
+[[source]]
+id = "S114"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "114"
+
+[[source]]
+id = "S116"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "116"
+
+[[source]]
+id = "S117"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "117"
+
+[[source]]
+id = "S118"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "118"
+
+[[dimension]]
+id = 1
+item = "QEH15SA:H"
+value = 24
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 2
+item = "QEH15SA:H1"
+value = 4
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 3
+item = "QEH15SA:WR"
+value = 15
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 4
+item = "QEH15SA:HR"
+value = 12.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 5
+item = "QEH15SA:D"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 6
+item = "QEH15SA:h"
+value = 4.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 7
+item = "QEH15SA:d"
+value = 3.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 8
+item = "QEH15SA:P"
+value = 60
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 9
+item = "QEH15SA:E"
+value = 20
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 10
+item = "QEH15SA:K2"
+value = 3.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 11
+item = "QEH15SA:G"
+value = 5.7
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 12
+item = "QEH15SA:H2"
+value = 5.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 13
+item = "QEH15SA:H3"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 14
+item = "QEH15SA:rail_kg_m"
+value = 1.25
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 15
+item = "QEH15SA:L1"
+value = 23.1
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 16
+item = "QEH15SA:L"
+value = 40.1
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 17
+item = "QEH15SA:K1"
+value = 14.8
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 18
+item = "QEH15SA:N"
+value = 9.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 19
+item = "QEH15SA:W"
+value = 34
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 20
+item = "QEH15SA:B"
+value = 26
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 21
+item = "QEH15SA:B1"
+value = 4
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 22
+item = "QEH15SA:hole_d"
+value = 4
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 23
+item = "QEH15SA:hole_depth"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 24
+item = "QEH15SA:T"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 25
+item = "QEH15SA:block_kg"
+value = 0.09
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 26
+item = "QEH15CA:H"
+value = 24
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 27
+item = "QEH15CA:H1"
+value = 4
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 28
+item = "QEH15CA:WR"
+value = 15
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 29
+item = "QEH15CA:HR"
+value = 12.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 30
+item = "QEH15CA:D"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 31
+item = "QEH15CA:h"
+value = 4.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 32
+item = "QEH15CA:d"
+value = 3.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 33
+item = "QEH15CA:P"
+value = 60
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 34
+item = "QEH15CA:E"
+value = 20
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 35
+item = "QEH15CA:K2"
+value = 3.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 36
+item = "QEH15CA:G"
+value = 5.7
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 37
+item = "QEH15CA:H2"
+value = 5.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 38
+item = "QEH15CA:H3"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 39
+item = "QEH15CA:rail_kg_m"
+value = 1.25
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 40
+item = "QEH15CA:L1"
+value = 39.8
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 41
+item = "QEH15CA:L"
+value = 56.8
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 42
+item = "QEH15CA:K1"
+value = 10.15
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 43
+item = "QEH15CA:C"
+value = 26
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 44
+item = "QEH15CA:N"
+value = 9.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 45
+item = "QEH15CA:W"
+value = 34
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 46
+item = "QEH15CA:B"
+value = 26
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 47
+item = "QEH15CA:B1"
+value = 4
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 48
+item = "QEH15CA:hole_d"
+value = 4
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 49
+item = "QEH15CA:hole_depth"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 50
+item = "QEH15CA:T"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 51
+item = "QEH15CA:block_kg"
+value = 0.15
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 52
+item = "QEW15SA:H"
+value = 24
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 53
+item = "QEW15SA:H1"
+value = 4
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 54
+item = "QEW15SA:WR"
+value = 15
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 55
+item = "QEW15SA:HR"
+value = 12.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 56
+item = "QEW15SA:D"
+value = 6
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 57
+item = "QEW15SA:h"
+value = 4.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 58
+item = "QEW15SA:d"
+value = 3.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 59
+item = "QEW15SA:P"
+value = 60
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 60
+item = "QEW15SA:E"
+value = 20
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 61
+item = "QEW15SA:K2"
+value = 3.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 62
+item = "QEW15SA:G"
+value = 5.7
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 63
+item = "QEW15SA:H2"
+value = 5.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 64
+item = "QEW15SA:H3"
+value = 6
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 65
+item = "QEW15SA:rail_kg_m"
+value = 1.25
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 66
+item = "QEW15SA:L1"
+value = 23.1
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 67
+item = "QEW15SA:L"
+value = 40.1
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 68
+item = "QEW15SA:K1"
+value = 14.8
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 69
+item = "QEW15SA:N"
+value = 18.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 70
+item = "QEW15SA:W"
+value = 52
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 71
+item = "QEW15SA:B"
+value = 41
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 72
+item = "QEW15SA:B1"
+value = 5.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 73
+item = "QEW15SA:hole_d"
+value = 5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 74
+item = "QEW15SA:T"
+value = 5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 75
+item = "QEW15SA:T1"
+value = 7
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 76
+item = "QEW15SA:block_kg"
+value = 0.12
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 77
+item = "QEW15CA:H"
+value = 24
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 78
+item = "QEW15CA:H1"
+value = 4
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 79
+item = "QEW15CA:WR"
+value = 15
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 80
+item = "QEW15CA:HR"
+value = 12.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 81
+item = "QEW15CA:D"
+value = 6
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 82
+item = "QEW15CA:h"
+value = 4.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 83
+item = "QEW15CA:d"
+value = 3.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 84
+item = "QEW15CA:P"
+value = 60
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 85
+item = "QEW15CA:E"
+value = 20
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 86
+item = "QEW15CA:K2"
+value = 3.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 87
+item = "QEW15CA:G"
+value = 5.7
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 88
+item = "QEW15CA:H2"
+value = 5.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 89
+item = "QEW15CA:H3"
+value = 6
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 90
+item = "QEW15CA:rail_kg_m"
+value = 1.25
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 91
+item = "QEW15CA:L1"
+value = 39.8
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 92
+item = "QEW15CA:L"
+value = 56.8
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 93
+item = "QEW15CA:K1"
+value = 10.15
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 94
+item = "QEW15CA:C"
+value = 26
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 95
+item = "QEW15CA:N"
+value = 18.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 96
+item = "QEW15CA:W"
+value = 52
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 97
+item = "QEW15CA:B"
+value = 41
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 98
+item = "QEW15CA:B1"
+value = 5.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 99
+item = "QEW15CA:hole_d"
+value = 5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 100
+item = "QEW15CA:T"
+value = 5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 101
+item = "QEW15CA:T1"
+value = 7
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 102
+item = "QEW15CA:block_kg"
+value = 0.21
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 103
+item = "QEW15SB:H"
+value = 24
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 104
+item = "QEW15SB:H1"
+value = 4
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 105
+item = "QEW15SB:WR"
+value = 15
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 106
+item = "QEW15SB:HR"
+value = 12.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 107
+item = "QEW15SB:D"
+value = 6
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 108
+item = "QEW15SB:h"
+value = 4.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 109
+item = "QEW15SB:d"
+value = 3.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 110
+item = "QEW15SB:P"
+value = 60
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 111
+item = "QEW15SB:E"
+value = 20
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 112
+item = "QEW15SB:K2"
+value = 3.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 113
+item = "QEW15SB:G"
+value = 5.7
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 114
+item = "QEW15SB:H2"
+value = 5.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 115
+item = "QEW15SB:H3"
+value = 6
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 116
+item = "QEW15SB:rail_kg_m"
+value = 1.25
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 117
+item = "QEW15SB:L1"
+value = 23.1
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 118
+item = "QEW15SB:L"
+value = 40.1
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 119
+item = "QEW15SB:K1"
+value = 14.8
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 120
+item = "QEW15SB:N"
+value = 18.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 121
+item = "QEW15SB:W"
+value = 52
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 122
+item = "QEW15SB:B"
+value = 41
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 123
+item = "QEW15SB:B1"
+value = 5.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 124
+item = "QEW15SB:hole_d"
+value = 4.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 125
+item = "QEW15SB:T"
+value = 5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 126
+item = "QEW15SB:T1"
+value = 7
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 127
+item = "QEW15SB:block_kg"
+value = 0.12
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 128
+item = "QEW15CB:H"
+value = 24
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 129
+item = "QEW15CB:H1"
+value = 4
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 130
+item = "QEW15CB:WR"
+value = 15
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 131
+item = "QEW15CB:HR"
+value = 12.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 132
+item = "QEW15CB:D"
+value = 6
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 133
+item = "QEW15CB:h"
+value = 4.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 134
+item = "QEW15CB:d"
+value = 3.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 135
+item = "QEW15CB:P"
+value = 60
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 136
+item = "QEW15CB:E"
+value = 20
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 137
+item = "QEW15CB:K2"
+value = 3.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 138
+item = "QEW15CB:G"
+value = 5.7
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 139
+item = "QEW15CB:H2"
+value = 5.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 140
+item = "QEW15CB:H3"
+value = 6
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 141
+item = "QEW15CB:rail_kg_m"
+value = 1.25
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 142
+item = "QEW15CB:L1"
+value = 39.8
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 143
+item = "QEW15CB:L"
+value = 56.8
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 144
+item = "QEW15CB:K1"
+value = 10.15
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 145
+item = "QEW15CB:C"
+value = 26
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 146
+item = "QEW15CB:N"
+value = 18.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 147
+item = "QEW15CB:W"
+value = 52
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 148
+item = "QEW15CB:B"
+value = 41
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 149
+item = "QEW15CB:B1"
+value = 5.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 150
+item = "QEW15CB:hole_d"
+value = 4.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 151
+item = "QEW15CB:T"
+value = 5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 152
+item = "QEW15CB:T1"
+value = 7
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 153
+item = "QEW15CB:block_kg"
+value = 0.21
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 154
+item = "QEH20SA:H"
+value = 28
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 155
+item = "QEH20SA:H1"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 156
+item = "QEH20SA:WR"
+value = 20
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 157
+item = "QEH20SA:HR"
+value = 15.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 158
+item = "QEH20SA:D"
+value = 9.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 159
+item = "QEH20SA:h"
+value = 8.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 160
+item = "QEH20SA:d"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 161
+item = "QEH20SA:P"
+value = 60
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 162
+item = "QEH20SA:E"
+value = 20
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 163
+item = "QEH20SA:K2"
+value = 4.15
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 164
+item = "QEH20SA:G"
+value = 12
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 165
+item = "QEH20SA:H2"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 166
+item = "QEH20SA:H3"
+value = 6.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 167
+item = "QEH20SA:rail_kg_m"
+value = 2.08
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 168
+item = "QEH20SA:L1"
+value = 29
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 169
+item = "QEH20SA:L"
+value = 50
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 170
+item = "QEH20SA:K1"
+value = 18.75
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 171
+item = "QEH20SA:N"
+value = 11
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 172
+item = "QEH20SA:W"
+value = 42
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 173
+item = "QEH20SA:B"
+value = 32
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 174
+item = "QEH20SA:B1"
+value = 5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 175
+item = "QEH20SA:hole_d"
+value = 5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 176
+item = "QEH20SA:hole_depth"
+value = 7
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 177
+item = "QEH20SA:T"
+value = 7.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 178
+item = "QEH20SA:block_kg"
+value = 0.15
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 179
+item = "QEH20CA:H"
+value = 28
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 180
+item = "QEH20CA:H1"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 181
+item = "QEH20CA:WR"
+value = 20
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 182
+item = "QEH20CA:HR"
+value = 15.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 183
+item = "QEH20CA:D"
+value = 9.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 184
+item = "QEH20CA:h"
+value = 8.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 185
+item = "QEH20CA:d"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 186
+item = "QEH20CA:P"
+value = 60
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 187
+item = "QEH20CA:E"
+value = 20
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 188
+item = "QEH20CA:K2"
+value = 4.15
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 189
+item = "QEH20CA:G"
+value = 12
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 190
+item = "QEH20CA:H2"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 191
+item = "QEH20CA:H3"
+value = 6.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 192
+item = "QEH20CA:rail_kg_m"
+value = 2.08
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 193
+item = "QEH20CA:L1"
+value = 48.1
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 194
+item = "QEH20CA:L"
+value = 69.1
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 195
+item = "QEH20CA:K1"
+value = 12.3
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 196
+item = "QEH20CA:C"
+value = 32
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 197
+item = "QEH20CA:N"
+value = 11
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 198
+item = "QEH20CA:W"
+value = 42
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 199
+item = "QEH20CA:B"
+value = 32
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 200
+item = "QEH20CA:B1"
+value = 5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 201
+item = "QEH20CA:hole_d"
+value = 5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 202
+item = "QEH20CA:hole_depth"
+value = 7
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 203
+item = "QEH20CA:T"
+value = 7.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 204
+item = "QEH20CA:block_kg"
+value = 0.23
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 205
+item = "QEW20SA:H"
+value = 28
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 206
+item = "QEW20SA:H1"
+value = 6
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 207
+item = "QEW20SA:WR"
+value = 20
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 208
+item = "QEW20SA:HR"
+value = 15.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 209
+item = "QEW20SA:D"
+value = 9.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 210
+item = "QEW20SA:h"
+value = 8.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 211
+item = "QEW20SA:d"
+value = 6
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 212
+item = "QEW20SA:P"
+value = 60
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 213
+item = "QEW20SA:E"
+value = 20
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 214
+item = "QEW20SA:K2"
+value = 4.15
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 215
+item = "QEW20SA:G"
+value = 12
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 216
+item = "QEW20SA:H2"
+value = 6
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 217
+item = "QEW20SA:H3"
+value = 6.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 218
+item = "QEW20SA:rail_kg_m"
+value = 2.08
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 219
+item = "QEW20SA:L1"
+value = 29
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 220
+item = "QEW20SA:L"
+value = 50
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 221
+item = "QEW20SA:K1"
+value = 18.75
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 222
+item = "QEW20SA:N"
+value = 19.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 223
+item = "QEW20SA:W"
+value = 59
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 224
+item = "QEW20SA:B"
+value = 49
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 225
+item = "QEW20SA:B1"
+value = 5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 226
+item = "QEW20SA:hole_d"
+value = 6
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 227
+item = "QEW20SA:T"
+value = 7
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 228
+item = "QEW20SA:T1"
+value = 9
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 229
+item = "QEW20SA:block_kg"
+value = 0.19
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 230
+item = "QEW20CA:H"
+value = 28
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 231
+item = "QEW20CA:H1"
+value = 6
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 232
+item = "QEW20CA:WR"
+value = 20
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 233
+item = "QEW20CA:HR"
+value = 15.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 234
+item = "QEW20CA:D"
+value = 9.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 235
+item = "QEW20CA:h"
+value = 8.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 236
+item = "QEW20CA:d"
+value = 6
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 237
+item = "QEW20CA:P"
+value = 60
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 238
+item = "QEW20CA:E"
+value = 20
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 239
+item = "QEW20CA:K2"
+value = 4.15
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 240
+item = "QEW20CA:G"
+value = 12
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 241
+item = "QEW20CA:H2"
+value = 6
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 242
+item = "QEW20CA:H3"
+value = 6.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 243
+item = "QEW20CA:rail_kg_m"
+value = 2.08
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 244
+item = "QEW20CA:L1"
+value = 48.1
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 245
+item = "QEW20CA:L"
+value = 69.1
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 246
+item = "QEW20CA:K1"
+value = 12.3
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 247
+item = "QEW20CA:C"
+value = 32
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 248
+item = "QEW20CA:N"
+value = 19.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 249
+item = "QEW20CA:W"
+value = 59
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 250
+item = "QEW20CA:B"
+value = 49
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 251
+item = "QEW20CA:B1"
+value = 5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 252
+item = "QEW20CA:hole_d"
+value = 6
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 253
+item = "QEW20CA:T"
+value = 7
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 254
+item = "QEW20CA:T1"
+value = 9
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 255
+item = "QEW20CA:block_kg"
+value = 0.31
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 256
+item = "QEW20SB:H"
+value = 28
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 257
+item = "QEW20SB:H1"
+value = 6
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 258
+item = "QEW20SB:WR"
+value = 20
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 259
+item = "QEW20SB:HR"
+value = 15.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 260
+item = "QEW20SB:D"
+value = 9.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 261
+item = "QEW20SB:h"
+value = 8.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 262
+item = "QEW20SB:d"
+value = 6
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 263
+item = "QEW20SB:P"
+value = 60
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 264
+item = "QEW20SB:E"
+value = 20
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 265
+item = "QEW20SB:K2"
+value = 4.15
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 266
+item = "QEW20SB:G"
+value = 12
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 267
+item = "QEW20SB:H2"
+value = 6
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 268
+item = "QEW20SB:H3"
+value = 6.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 269
+item = "QEW20SB:rail_kg_m"
+value = 2.08
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 270
+item = "QEW20SB:L1"
+value = 29
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 271
+item = "QEW20SB:L"
+value = 50
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 272
+item = "QEW20SB:K1"
+value = 18.75
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 273
+item = "QEW20SB:N"
+value = 19.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 274
+item = "QEW20SB:W"
+value = 59
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 275
+item = "QEW20SB:B"
+value = 49
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 276
+item = "QEW20SB:B1"
+value = 5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 277
+item = "QEW20SB:hole_d"
+value = 5.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 278
+item = "QEW20SB:T"
+value = 7
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 279
+item = "QEW20SB:T1"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 280
+item = "QEW20SB:block_kg"
+value = 0.19
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 281
+item = "QEW20CB:H"
+value = 28
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 282
+item = "QEW20CB:H1"
+value = 6
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 283
+item = "QEW20CB:WR"
+value = 20
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 284
+item = "QEW20CB:HR"
+value = 15.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 285
+item = "QEW20CB:D"
+value = 9.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 286
+item = "QEW20CB:h"
+value = 8.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 287
+item = "QEW20CB:d"
+value = 6
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 288
+item = "QEW20CB:P"
+value = 60
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 289
+item = "QEW20CB:E"
+value = 20
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 290
+item = "QEW20CB:K2"
+value = 4.15
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 291
+item = "QEW20CB:G"
+value = 12
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 292
+item = "QEW20CB:H2"
+value = 6
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 293
+item = "QEW20CB:H3"
+value = 6.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 294
+item = "QEW20CB:rail_kg_m"
+value = 2.08
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 295
+item = "QEW20CB:L1"
+value = 48.1
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 296
+item = "QEW20CB:L"
+value = 69.1
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 297
+item = "QEW20CB:K1"
+value = 12.3
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 298
+item = "QEW20CB:C"
+value = 32
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 299
+item = "QEW20CB:N"
+value = 19.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 300
+item = "QEW20CB:W"
+value = 59
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 301
+item = "QEW20CB:B"
+value = 49
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 302
+item = "QEW20CB:B1"
+value = 5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 303
+item = "QEW20CB:hole_d"
+value = 5.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 304
+item = "QEW20CB:T"
+value = 7
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 305
+item = "QEW20CB:T1"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 306
+item = "QEW20CB:block_kg"
+value = 0.31
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 307
+item = "QEH25SA:H"
+value = 33
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 308
+item = "QEH25SA:H1"
+value = 6.2
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 309
+item = "QEH25SA:WR"
+value = 23
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 310
+item = "QEH25SA:HR"
+value = 18
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 311
+item = "QEH25SA:D"
+value = 11
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 312
+item = "QEH25SA:h"
+value = 9
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 313
+item = "QEH25SA:d"
+value = 7
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 314
+item = "QEH25SA:P"
+value = 60
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 315
+item = "QEH25SA:E"
+value = 20
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 316
+item = "QEH25SA:K2"
+value = 5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 317
+item = "QEH25SA:G"
+value = 12
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 318
+item = "QEH25SA:H2"
+value = 8
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 319
+item = "QEH25SA:H3"
+value = 8
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 320
+item = "QEH25SA:rail_kg_m"
+value = 2.67
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 321
+item = "QEH25SA:L1"
+value = 35.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 322
+item = "QEH25SA:L"
+value = 60.1
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 323
+item = "QEH25SA:K1"
+value = 21.9
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 324
+item = "QEH25SA:N"
+value = 12.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 325
+item = "QEH25SA:W"
+value = 48
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 326
+item = "QEH25SA:B"
+value = 35
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 327
+item = "QEH25SA:B1"
+value = 6.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 328
+item = "QEH25SA:hole_d"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 329
+item = "QEH25SA:hole_depth"
+value = 9
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 330
+item = "QEH25SA:T"
+value = 8
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 331
+item = "QEH25SA:block_kg"
+value = 0.24
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 332
+item = "QEH25CA:H"
+value = 33
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 333
+item = "QEH25CA:H1"
+value = 6.2
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 334
+item = "QEH25CA:WR"
+value = 23
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 335
+item = "QEH25CA:HR"
+value = 18
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 336
+item = "QEH25CA:D"
+value = 11
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 337
+item = "QEH25CA:h"
+value = 9
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 338
+item = "QEH25CA:d"
+value = 7
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 339
+item = "QEH25CA:P"
+value = 60
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 340
+item = "QEH25CA:E"
+value = 20
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 341
+item = "QEH25CA:K2"
+value = 5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 342
+item = "QEH25CA:G"
+value = 12
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 343
+item = "QEH25CA:H2"
+value = 8
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 344
+item = "QEH25CA:H3"
+value = 8
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 345
+item = "QEH25CA:rail_kg_m"
+value = 2.67
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 346
+item = "QEH25CA:L1"
+value = 59
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 347
+item = "QEH25CA:L"
+value = 83.6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 348
+item = "QEH25CA:K1"
+value = 16.15
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 349
+item = "QEH25CA:C"
+value = 35
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 350
+item = "QEH25CA:N"
+value = 12.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 351
+item = "QEH25CA:W"
+value = 48
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 352
+item = "QEH25CA:B"
+value = 35
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 353
+item = "QEH25CA:B1"
+value = 6.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 354
+item = "QEH25CA:hole_d"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 355
+item = "QEH25CA:hole_depth"
+value = 9
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 356
+item = "QEH25CA:T"
+value = 8
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 357
+item = "QEH25CA:block_kg"
+value = 0.4
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 358
+item = "QEW25SA:H"
+value = 33
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 359
+item = "QEW25SA:H1"
+value = 6.2
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 360
+item = "QEW25SA:WR"
+value = 23
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 361
+item = "QEW25SA:HR"
+value = 18
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 362
+item = "QEW25SA:D"
+value = 11
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 363
+item = "QEW25SA:h"
+value = 9
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 364
+item = "QEW25SA:d"
+value = 7
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 365
+item = "QEW25SA:P"
+value = 60
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 366
+item = "QEW25SA:E"
+value = 20
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 367
+item = "QEW25SA:K2"
+value = 5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 368
+item = "QEW25SA:G"
+value = 12
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 369
+item = "QEW25SA:H2"
+value = 8
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 370
+item = "QEW25SA:H3"
+value = 8
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 371
+item = "QEW25SA:rail_kg_m"
+value = 2.67
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 372
+item = "QEW25SA:L1"
+value = 35.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 373
+item = "QEW25SA:L"
+value = 60.1
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 374
+item = "QEW25SA:K1"
+value = 21.9
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 375
+item = "QEW25SA:N"
+value = 25
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 376
+item = "QEW25SA:W"
+value = 73
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 377
+item = "QEW25SA:B"
+value = 60
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 378
+item = "QEW25SA:B1"
+value = 6.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 379
+item = "QEW25SA:hole_d"
+value = 8
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 380
+item = "QEW25SA:T"
+value = 7.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 381
+item = "QEW25SA:T1"
+value = 10
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 382
+item = "QEW25SA:block_kg"
+value = 0.34
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 383
+item = "QEW25CA:H"
+value = 33
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 384
+item = "QEW25CA:H1"
+value = 6.2
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 385
+item = "QEW25CA:WR"
+value = 23
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 386
+item = "QEW25CA:HR"
+value = 18
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 387
+item = "QEW25CA:D"
+value = 11
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 388
+item = "QEW25CA:h"
+value = 9
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 389
+item = "QEW25CA:d"
+value = 7
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 390
+item = "QEW25CA:P"
+value = 60
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 391
+item = "QEW25CA:E"
+value = 20
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 392
+item = "QEW25CA:K2"
+value = 5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 393
+item = "QEW25CA:G"
+value = 12
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 394
+item = "QEW25CA:H2"
+value = 8
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 395
+item = "QEW25CA:H3"
+value = 8
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 396
+item = "QEW25CA:rail_kg_m"
+value = 2.67
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 397
+item = "QEW25CA:L1"
+value = 59
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 398
+item = "QEW25CA:L"
+value = 83.6
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 399
+item = "QEW25CA:K1"
+value = 16.15
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 400
+item = "QEW25CA:C"
+value = 35
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 401
+item = "QEW25CA:N"
+value = 25
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 402
+item = "QEW25CA:W"
+value = 73
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 403
+item = "QEW25CA:B"
+value = 60
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 404
+item = "QEW25CA:B1"
+value = 6.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 405
+item = "QEW25CA:hole_d"
+value = 8
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 406
+item = "QEW25CA:T"
+value = 7.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 407
+item = "QEW25CA:T1"
+value = 10
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 408
+item = "QEW25CA:block_kg"
+value = 0.58
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 409
+item = "QEW25SB:H"
+value = 33
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 410
+item = "QEW25SB:H1"
+value = 6.2
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 411
+item = "QEW25SB:WR"
+value = 23
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 412
+item = "QEW25SB:HR"
+value = 18
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 413
+item = "QEW25SB:D"
+value = 11
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 414
+item = "QEW25SB:h"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 415
+item = "QEW25SB:d"
+value = 7
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 416
+item = "QEW25SB:P"
+value = 60
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 417
+item = "QEW25SB:E"
+value = 20
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 418
+item = "QEW25SB:K2"
+value = 5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 419
+item = "QEW25SB:G"
+value = 12
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 420
+item = "QEW25SB:H2"
+value = 8
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 421
+item = "QEW25SB:H3"
+value = 8
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 422
+item = "QEW25SB:rail_kg_m"
+value = 2.67
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 423
+item = "QEW25SB:L1"
+value = 35.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 424
+item = "QEW25SB:L"
+value = 60.1
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 425
+item = "QEW25SB:K1"
+value = 21.9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 426
+item = "QEW25SB:N"
+value = 25
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 427
+item = "QEW25SB:W"
+value = 73
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 428
+item = "QEW25SB:B"
+value = 60
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 429
+item = "QEW25SB:B1"
+value = 6.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 430
+item = "QEW25SB:hole_d"
+value = 7
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 431
+item = "QEW25SB:T"
+value = 7.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 432
+item = "QEW25SB:T1"
+value = 10
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 433
+item = "QEW25SB:block_kg"
+value = 0.34
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 434
+item = "QEW25CB:H"
+value = 33
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 435
+item = "QEW25CB:H1"
+value = 6.2
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 436
+item = "QEW25CB:WR"
+value = 23
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 437
+item = "QEW25CB:HR"
+value = 18
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 438
+item = "QEW25CB:D"
+value = 11
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 439
+item = "QEW25CB:h"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 440
+item = "QEW25CB:d"
+value = 7
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 441
+item = "QEW25CB:P"
+value = 60
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 442
+item = "QEW25CB:E"
+value = 20
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 443
+item = "QEW25CB:K2"
+value = 5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 444
+item = "QEW25CB:G"
+value = 12
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 445
+item = "QEW25CB:H2"
+value = 8
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 446
+item = "QEW25CB:H3"
+value = 8
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 447
+item = "QEW25CB:rail_kg_m"
+value = 2.67
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 448
+item = "QEW25CB:L1"
+value = 59
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 449
+item = "QEW25CB:L"
+value = 83.6
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 450
+item = "QEW25CB:K1"
+value = 16.15
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 451
+item = "QEW25CB:C"
+value = 35
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 452
+item = "QEW25CB:N"
+value = 25
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 453
+item = "QEW25CB:W"
+value = 73
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 454
+item = "QEW25CB:B"
+value = 60
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 455
+item = "QEW25CB:B1"
+value = 6.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 456
+item = "QEW25CB:hole_d"
+value = 7
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 457
+item = "QEW25CB:T"
+value = 7.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 458
+item = "QEW25CB:T1"
+value = 10
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 459
+item = "QEW25CB:block_kg"
+value = 0.58
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 460
+item = "QEH30SA:H"
+value = 42
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 461
+item = "QEH30SA:H1"
+value = 10
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 462
+item = "QEH30SA:WR"
+value = 28
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 463
+item = "QEH30SA:HR"
+value = 23
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 464
+item = "QEH30SA:D"
+value = 11
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 465
+item = "QEH30SA:h"
+value = 9
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 466
+item = "QEH30SA:d"
+value = 7
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 467
+item = "QEH30SA:P"
+value = 80
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 468
+item = "QEH30SA:E"
+value = 20
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 469
+item = "QEH30SA:K2"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 470
+item = "QEH30SA:G"
+value = 12
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 471
+item = "QEH30SA:H2"
+value = 8
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 472
+item = "QEH30SA:H3"
+value = 9
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 473
+item = "QEH30SA:rail_kg_m"
+value = 4.35
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 474
+item = "QEH30SA:L1"
+value = 41.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 475
+item = "QEH30SA:L"
+value = 67.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 476
+item = "QEH30SA:K1"
+value = 25.75
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 477
+item = "QEH30SA:N"
+value = 16
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 478
+item = "QEH30SA:W"
+value = 60
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 479
+item = "QEH30SA:B"
+value = 40
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 480
+item = "QEH30SA:B1"
+value = 10
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 481
+item = "QEH30SA:hole_d"
+value = 8
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 482
+item = "QEH30SA:hole_depth"
+value = 12
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 483
+item = "QEH30SA:T"
+value = 9
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 484
+item = "QEH30SA:block_kg"
+value = 0.44
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 485
+item = "QEH30CA:H"
+value = 42
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 486
+item = "QEH30CA:H1"
+value = 10
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 487
+item = "QEH30CA:WR"
+value = 28
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 488
+item = "QEH30CA:HR"
+value = 23
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 489
+item = "QEH30CA:D"
+value = 11
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 490
+item = "QEH30CA:h"
+value = 9
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 491
+item = "QEH30CA:d"
+value = 7
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 492
+item = "QEH30CA:P"
+value = 80
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 493
+item = "QEH30CA:E"
+value = 20
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 494
+item = "QEH30CA:K2"
+value = 6
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 495
+item = "QEH30CA:G"
+value = 12
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 496
+item = "QEH30CA:H2"
+value = 8
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 497
+item = "QEH30CA:H3"
+value = 9
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 498
+item = "QEH30CA:rail_kg_m"
+value = 4.35
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 499
+item = "QEH30CA:L1"
+value = 70.1
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 500
+item = "QEH30CA:L"
+value = 96.1
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 501
+item = "QEH30CA:K1"
+value = 20.05
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 502
+item = "QEH30CA:C"
+value = 40
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 503
+item = "QEH30CA:N"
+value = 16
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 504
+item = "QEH30CA:W"
+value = 60
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 505
+item = "QEH30CA:B"
+value = 40
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 506
+item = "QEH30CA:B1"
+value = 10
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 507
+item = "QEH30CA:hole_d"
+value = 8
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 508
+item = "QEH30CA:hole_depth"
+value = 12
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 509
+item = "QEH30CA:T"
+value = 9
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 510
+item = "QEH30CA:block_kg"
+value = 0.75
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 511
+item = "QEW30SA:H"
+value = 42
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 512
+item = "QEW30SA:H1"
+value = 10
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 513
+item = "QEW30SA:WR"
+value = 28
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 514
+item = "QEW30SA:HR"
+value = 23
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 515
+item = "QEW30SA:D"
+value = 11
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 516
+item = "QEW30SA:h"
+value = 9
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 517
+item = "QEW30SA:d"
+value = 7
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 518
+item = "QEW30SA:P"
+value = 80
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 519
+item = "QEW30SA:E"
+value = 20
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 520
+item = "QEW30SA:K2"
+value = 6
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 521
+item = "QEW30SA:G"
+value = 12
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 522
+item = "QEW30SA:H2"
+value = 8
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 523
+item = "QEW30SA:H3"
+value = 9
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 524
+item = "QEW30SA:rail_kg_m"
+value = 4.35
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 525
+item = "QEW30SA:L1"
+value = 41.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 526
+item = "QEW30SA:L"
+value = 67.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 527
+item = "QEW30SA:K1"
+value = 25.75
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 528
+item = "QEW30SA:N"
+value = 31
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 529
+item = "QEW30SA:W"
+value = 90
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 530
+item = "QEW30SA:B"
+value = 72
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 531
+item = "QEW30SA:B1"
+value = 9
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 532
+item = "QEW30SA:hole_d"
+value = 10
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 533
+item = "QEW30SA:T"
+value = 7
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 534
+item = "QEW30SA:T1"
+value = 10
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 535
+item = "QEW30SA:block_kg"
+value = 0.61
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 536
+item = "QEW30CA:H"
+value = 42
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 537
+item = "QEW30CA:H1"
+value = 10
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 538
+item = "QEW30CA:WR"
+value = 28
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 539
+item = "QEW30CA:HR"
+value = 23
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 540
+item = "QEW30CA:D"
+value = 11
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 541
+item = "QEW30CA:h"
+value = 9
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 542
+item = "QEW30CA:d"
+value = 7
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 543
+item = "QEW30CA:P"
+value = 80
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 544
+item = "QEW30CA:E"
+value = 20
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 545
+item = "QEW30CA:K2"
+value = 6
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 546
+item = "QEW30CA:G"
+value = 12
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 547
+item = "QEW30CA:H2"
+value = 8
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 548
+item = "QEW30CA:H3"
+value = 9
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 549
+item = "QEW30CA:rail_kg_m"
+value = 4.35
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 550
+item = "QEW30CA:L1"
+value = 70.1
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 551
+item = "QEW30CA:L"
+value = 96.1
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 552
+item = "QEW30CA:K1"
+value = 20.05
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 553
+item = "QEW30CA:C"
+value = 40
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 554
+item = "QEW30CA:N"
+value = 31
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 555
+item = "QEW30CA:W"
+value = 90
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 556
+item = "QEW30CA:B"
+value = 72
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 557
+item = "QEW30CA:B1"
+value = 9
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 558
+item = "QEW30CA:hole_d"
+value = 10
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 559
+item = "QEW30CA:T"
+value = 7
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 560
+item = "QEW30CA:T1"
+value = 10
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 561
+item = "QEW30CA:block_kg"
+value = 1.03
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 562
+item = "QEW30SB:H"
+value = 42
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 563
+item = "QEW30SB:H1"
+value = 10
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 564
+item = "QEW30SB:WR"
+value = 28
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 565
+item = "QEW30SB:HR"
+value = 23
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 566
+item = "QEW30SB:D"
+value = 11
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 567
+item = "QEW30SB:h"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 568
+item = "QEW30SB:d"
+value = 7
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 569
+item = "QEW30SB:P"
+value = 80
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 570
+item = "QEW30SB:E"
+value = 20
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 571
+item = "QEW30SB:K2"
+value = 6
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 572
+item = "QEW30SB:G"
+value = 12
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 573
+item = "QEW30SB:H2"
+value = 8
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 574
+item = "QEW30SB:H3"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 575
+item = "QEW30SB:rail_kg_m"
+value = 4.35
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 576
+item = "QEW30SB:L1"
+value = 41.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 577
+item = "QEW30SB:L"
+value = 67.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 578
+item = "QEW30SB:K1"
+value = 25.75
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 579
+item = "QEW30SB:N"
+value = 31
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 580
+item = "QEW30SB:W"
+value = 90
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 581
+item = "QEW30SB:B"
+value = 72
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 582
+item = "QEW30SB:B1"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 583
+item = "QEW30SB:hole_d"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 584
+item = "QEW30SB:T"
+value = 7
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 585
+item = "QEW30SB:T1"
+value = 10
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 586
+item = "QEW30SB:block_kg"
+value = 0.61
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 587
+item = "QEW30CB:H"
+value = 42
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 588
+item = "QEW30CB:H1"
+value = 10
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 589
+item = "QEW30CB:WR"
+value = 28
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 590
+item = "QEW30CB:HR"
+value = 23
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 591
+item = "QEW30CB:D"
+value = 11
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 592
+item = "QEW30CB:h"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 593
+item = "QEW30CB:d"
+value = 7
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 594
+item = "QEW30CB:P"
+value = 80
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 595
+item = "QEW30CB:E"
+value = 20
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 596
+item = "QEW30CB:K2"
+value = 6
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 597
+item = "QEW30CB:G"
+value = 12
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 598
+item = "QEW30CB:H2"
+value = 8
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 599
+item = "QEW30CB:H3"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 600
+item = "QEW30CB:rail_kg_m"
+value = 4.35
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 601
+item = "QEW30CB:L1"
+value = 70.1
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 602
+item = "QEW30CB:L"
+value = 96.1
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 603
+item = "QEW30CB:K1"
+value = 20.05
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 604
+item = "QEW30CB:C"
+value = 40
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 605
+item = "QEW30CB:N"
+value = 31
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 606
+item = "QEW30CB:W"
+value = 90
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 607
+item = "QEW30CB:B"
+value = 72
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 608
+item = "QEW30CB:B1"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 609
+item = "QEW30CB:hole_d"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 610
+item = "QEW30CB:T"
+value = 7
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 611
+item = "QEW30CB:T1"
+value = 10
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 612
+item = "QEW30CB:block_kg"
+value = 1.03
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 613
+item = "QEH35SA:H"
+value = 48
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 614
+item = "QEH35SA:H1"
+value = 11
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 615
+item = "QEH35SA:WR"
+value = 34
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 616
+item = "QEH35SA:HR"
+value = 27.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 617
+item = "QEH35SA:D"
+value = 14
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 618
+item = "QEH35SA:h"
+value = 12
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 619
+item = "QEH35SA:d"
+value = 9
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 620
+item = "QEH35SA:P"
+value = 80
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 621
+item = "QEH35SA:E"
+value = 20
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 622
+item = "QEH35SA:K2"
+value = 6.25
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 623
+item = "QEH35SA:G"
+value = 12
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 624
+item = "QEH35SA:H2"
+value = 8.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 625
+item = "QEH35SA:H3"
+value = 8.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 626
+item = "QEH35SA:rail_kg_m"
+value = 6.14
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 627
+item = "QEH35SA:L1"
+value = 51
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 628
+item = "QEH35SA:L"
+value = 76
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 629
+item = "QEH35SA:K1"
+value = 30.3
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 630
+item = "QEH35SA:N"
+value = 18
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 631
+item = "QEH35SA:W"
+value = 70
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 632
+item = "QEH35SA:B"
+value = 50
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 633
+item = "QEH35SA:B1"
+value = 10
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 634
+item = "QEH35SA:hole_d"
+value = 8
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 635
+item = "QEH35SA:hole_depth"
+value = 12
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 636
+item = "QEH35SA:T"
+value = 10
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 637
+item = "QEH35SA:block_kg"
+value = 0.77
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 638
+item = "QEH35CA:H"
+value = 48
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 639
+item = "QEH35CA:H1"
+value = 11
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 640
+item = "QEH35CA:WR"
+value = 34
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 641
+item = "QEH35CA:HR"
+value = 27.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 642
+item = "QEH35CA:D"
+value = 14
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 643
+item = "QEH35CA:h"
+value = 12
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 644
+item = "QEH35CA:d"
+value = 9
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 645
+item = "QEH35CA:P"
+value = 80
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 646
+item = "QEH35CA:E"
+value = 20
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 647
+item = "QEH35CA:K2"
+value = 6.25
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 648
+item = "QEH35CA:G"
+value = 12
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 649
+item = "QEH35CA:H2"
+value = 8.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 650
+item = "QEH35CA:H3"
+value = 8.5
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 651
+item = "QEH35CA:rail_kg_m"
+value = 6.14
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 652
+item = "QEH35CA:L1"
+value = 83
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 653
+item = "QEH35CA:L"
+value = 108
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 654
+item = "QEH35CA:K1"
+value = 21.3
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 655
+item = "QEH35CA:C"
+value = 50
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 656
+item = "QEH35CA:N"
+value = 18
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 657
+item = "QEH35CA:W"
+value = 70
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 658
+item = "QEH35CA:B"
+value = 50
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 659
+item = "QEH35CA:B1"
+value = 10
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 660
+item = "QEH35CA:hole_d"
+value = 8
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 661
+item = "QEH35CA:hole_depth"
+value = 12
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 662
+item = "QEH35CA:T"
+value = 10
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 663
+item = "QEH35CA:block_kg"
+value = 1.19
+status = "labelled"
+source = ["S116"]
+page = "116: dimension table"
+
+[[dimension]]
+id = 664
+item = "QEW35SA:H"
+value = 48
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 665
+item = "QEW35SA:H1"
+value = 11
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 666
+item = "QEW35SA:WR"
+value = 34
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 667
+item = "QEW35SA:HR"
+value = 27.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 668
+item = "QEW35SA:D"
+value = 14
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 669
+item = "QEW35SA:h"
+value = 12
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 670
+item = "QEW35SA:d"
+value = 9
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 671
+item = "QEW35SA:P"
+value = 80
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 672
+item = "QEW35SA:E"
+value = 20
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 673
+item = "QEW35SA:K2"
+value = 6.25
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 674
+item = "QEW35SA:G"
+value = 12
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 675
+item = "QEW35SA:H2"
+value = 8.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 676
+item = "QEW35SA:H3"
+value = 8.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 677
+item = "QEW35SA:rail_kg_m"
+value = 6.14
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 678
+item = "QEW35SA:L1"
+value = 51
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 679
+item = "QEW35SA:L"
+value = 76
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 680
+item = "QEW35SA:K1"
+value = 30.3
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 681
+item = "QEW35SA:N"
+value = 33
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 682
+item = "QEW35SA:W"
+value = 100
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 683
+item = "QEW35SA:B"
+value = 82
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 684
+item = "QEW35SA:B1"
+value = 9
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 685
+item = "QEW35SA:hole_d"
+value = 10
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 686
+item = "QEW35SA:T"
+value = 10
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 687
+item = "QEW35SA:T1"
+value = 13
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 688
+item = "QEW35SA:block_kg"
+value = 0.77
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 689
+item = "QEW35CA:H"
+value = 48
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 690
+item = "QEW35CA:H1"
+value = 11
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 691
+item = "QEW35CA:WR"
+value = 34
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 692
+item = "QEW35CA:HR"
+value = 27.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 693
+item = "QEW35CA:D"
+value = 14
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 694
+item = "QEW35CA:h"
+value = 12
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 695
+item = "QEW35CA:d"
+value = 9
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 696
+item = "QEW35CA:P"
+value = 80
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 697
+item = "QEW35CA:E"
+value = 20
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 698
+item = "QEW35CA:K2"
+value = 6.25
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 699
+item = "QEW35CA:G"
+value = 12
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 700
+item = "QEW35CA:H2"
+value = 8.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 701
+item = "QEW35CA:H3"
+value = 8.5
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 702
+item = "QEW35CA:rail_kg_m"
+value = 6.14
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 703
+item = "QEW35CA:L1"
+value = 83
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 704
+item = "QEW35CA:L"
+value = 108
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 705
+item = "QEW35CA:K1"
+value = 21.3
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 706
+item = "QEW35CA:C"
+value = 50
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 707
+item = "QEW35CA:N"
+value = 33
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 708
+item = "QEW35CA:W"
+value = 100
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 709
+item = "QEW35CA:B"
+value = 82
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 710
+item = "QEW35CA:B1"
+value = 9
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 711
+item = "QEW35CA:hole_d"
+value = 10
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 712
+item = "QEW35CA:T"
+value = 10
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 713
+item = "QEW35CA:T1"
+value = 13
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 714
+item = "QEW35CA:block_kg"
+value = 1.19
+status = "labelled"
+source = ["S117"]
+page = "117: dimension table"
+
+[[dimension]]
+id = 715
+item = "QEW35SB:H"
+value = 48
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 716
+item = "QEW35SB:H1"
+value = 11
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 717
+item = "QEW35SB:WR"
+value = 34
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 718
+item = "QEW35SB:HR"
+value = 27.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 719
+item = "QEW35SB:D"
+value = 14
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 720
+item = "QEW35SB:h"
+value = 12
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 721
+item = "QEW35SB:d"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 722
+item = "QEW35SB:P"
+value = 80
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 723
+item = "QEW35SB:E"
+value = 20
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 724
+item = "QEW35SB:K2"
+value = 6.25
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 725
+item = "QEW35SB:G"
+value = 12
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 726
+item = "QEW35SB:H2"
+value = 8.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 727
+item = "QEW35SB:H3"
+value = 8.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 728
+item = "QEW35SB:rail_kg_m"
+value = 6.14
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 729
+item = "QEW35SB:L1"
+value = 51
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 730
+item = "QEW35SB:L"
+value = 76
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 731
+item = "QEW35SB:K1"
+value = 30.3
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 732
+item = "QEW35SB:N"
+value = 33
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 733
+item = "QEW35SB:W"
+value = 100
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 734
+item = "QEW35SB:B"
+value = 82
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 735
+item = "QEW35SB:B1"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 736
+item = "QEW35SB:hole_d"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 737
+item = "QEW35SB:T"
+value = 10
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 738
+item = "QEW35SB:T1"
+value = 13
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 739
+item = "QEW35SB:block_kg"
+value = 0.77
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 740
+item = "QEW35CB:H"
+value = 48
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 741
+item = "QEW35CB:H1"
+value = 11
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 742
+item = "QEW35CB:WR"
+value = 34
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 743
+item = "QEW35CB:HR"
+value = 27.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 744
+item = "QEW35CB:D"
+value = 14
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 745
+item = "QEW35CB:h"
+value = 12
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 746
+item = "QEW35CB:d"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 747
+item = "QEW35CB:P"
+value = 80
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 748
+item = "QEW35CB:E"
+value = 20
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 749
+item = "QEW35CB:K2"
+value = 6.25
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 750
+item = "QEW35CB:G"
+value = 12
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 751
+item = "QEW35CB:H2"
+value = 8.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 752
+item = "QEW35CB:H3"
+value = 8.5
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 753
+item = "QEW35CB:rail_kg_m"
+value = 6.14
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 754
+item = "QEW35CB:L1"
+value = 83
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 755
+item = "QEW35CB:L"
+value = 108
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 756
+item = "QEW35CB:K1"
+value = 21.3
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 757
+item = "QEW35CB:C"
+value = 50
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 758
+item = "QEW35CB:N"
+value = 33
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 759
+item = "QEW35CB:W"
+value = 100
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 760
+item = "QEW35CB:B"
+value = 82
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 761
+item = "QEW35CB:B1"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 762
+item = "QEW35CB:hole_d"
+value = 9
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 763
+item = "QEW35CB:T"
+value = 10
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 764
+item = "QEW35CB:T1"
+value = 13
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"
+
+[[dimension]]
+id = 765
+item = "QEW35CB:block_kg"
+value = 1.19
+status = "labelled"
+source = ["S118"]
+page = "118: dimension table"

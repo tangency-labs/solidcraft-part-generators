@@ -1,0 +1,17 @@
+format = "solidcraft-generator/2"
+id = "qe-guideway"
+name = "HIWIN QE guideway (not modelled)"
+license = "CC0-1.0"
+model = "qe-guideway.sc"
+
+[parameters]
+code = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9+]" }
+
+[[template]]
+pattern = '{code}'
+
+[rows."unavailable"]
+source = "S116"
+page = "116–118"
+status = "not_modelled"
+note = "Geometry and vector proof incomplete; insertion refuses."
