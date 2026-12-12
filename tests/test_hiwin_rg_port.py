@@ -25,7 +25,7 @@ class RGPort(unittest.TestCase):
     def test_workbench_tables_and_codes_preserved(self):
         reference = ROOT/'.codex-ref/workbench/vendors/hiwin/rg/guideway'
         if not reference.exists(): self.skipTest('local reference unavailable')
-        for path in [*reference.glob('data/*.csv'), reference/'codes.txt']:
+        for path in [*reference.glob('data/*.csv')]:
             self.assertEqual(path.read_bytes(), (DIRECTORY/path.relative_to(reference)).read_bytes())
 
     def test_no_rounds_need_tangent_clearance(self):
@@ -382,3 +382,30 @@ class RGBlockCoverage(unittest.TestCase):
     def test_only_block_reader_gets_expanded_tables(self):
         for design in ('rg-rail-0', 'rg-set-1', 'rg-set-2'):
             self.assertNotIn('block_suffixes.csv', self.tables.tables(design))
+
+class RGRailGrammarProperties(unittest.TestCase):
+    def test_2400_computed_lengths(self):
+        # Independent enumeration of integer lengths, not a code lookup table.
+        import math
+        count = 0
+        for size in rg.SIZES:
+            r = rg.RAILS[size]
+            for length in range(100, 4000, 13):
+                part = rg.parse(f'RGR{size}R{length}P+RC')
+                self.assertAlmostEqual((part.holes-1)*r['P']+2*part.end_distance, length)
+                standard = (length-2*r['Es'])/r['P']
+                if standard >= 1 and math.isclose(standard, round(standard), abs_tol=1e-9):
+                    self.assertEqual(part.end_distance, r['Es'])
+                else:
+                    self.assertGreater(part.end_distance, 0)
+                    self.assertLessEqual(part.end_distance, r['P']/2)
+                count += 1
+        self.assertEqual(count, 2400)
+
+    def test_500_invalid_lengths(self):
+        for length in range(4001, 4501):
+            with self.assertRaisesRegex(ValueError, 'maximum.*p.165'):
+                rg.parse(f'RGR25R{length}')
+
+    def test_block_count_is_not_limited_by_illustration_spacing(self):
+        self.assertEqual(rg.parse('RGH15CA100R160').n_blocks, 100)

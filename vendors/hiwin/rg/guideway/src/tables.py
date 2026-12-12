@@ -52,6 +52,10 @@ def tables(design):
             p = parse(code)
             if design == f'rg-{p.kind}-{p.n_blocks}': good.append([code, code])
     out = {'codes.csv': good, 'refusals.csv': bad}
+    if design == 'rg-rail-0':
+        from .catalogue import RAILS
+        out['rails.csv'] = [['key', *next(iter(RAILS.values())).keys()]] + [
+            [size, *row.values()] for size, row in RAILS.items()]
     if design == 'rg-block-1':
         existing = {r[0] for r in good}
         good.extend([code, code] for code in block_configurations() if code not in existing)

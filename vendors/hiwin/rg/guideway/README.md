@@ -9,8 +9,11 @@ The standalone block reader covers all 30 printed RGH/RGW rows and their SS
 (default), ZZ, DD and KK lengths (120 dimensional configurations). It accepts
 optional E, Z0/ZA, H/P and E2 suffixes from pp.152-153; these preserve the
 standard envelope apart from the printed dust length. Special features remain
-unmodeled. Rail and assembly readers still require registered sample codes;
-their wider grammar remains unfinished.
+unmodeled. The rail reader computes dimensions for any numeric length from 100 through
+4000 mm using p.165, including nonstandard end distances and optional E, H/P
+and RC. Assembly readers still require registered sample codes; their wider
+grammar remains unfinished. Rail reverse fields preserve size and length but
+do not preserve metadata-only suffixes.
 
 Printed dimensions come from form G99TE24-2410, chapter 2-9: model numbers
 pp.152-153, length rules p.165, RGH p.166, RGW p.168, dust lengths p.161.

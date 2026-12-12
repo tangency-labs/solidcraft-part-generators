@@ -108,27 +108,24 @@ class RgSet:
     material: str = "carbon steel"      # the RG chapter prints no stainless option
 
 def end_range(P: float, Es: float) -> tuple[float, float]:
-    """(smallest, largest) end distance E of a NON-standard rail length. The catalogue text (p.165) says only "specify the E-value to
-    be no greater than 1/2 the pitch (P)", so the largest is P/2. It prints no smallest value; as in the HG and EG generators the
-    standard distance Es is used as the smallest, except where Es > P/2 (RGR15 / 20 / 25: Es = 20, P/2 = 15), where P/2 is used.
-    A standard length (Table 2-9-29: 160, 220, 340 ... ) has E = Es exactly and is accepted even when Es > P/2."""
-    return min(Es, P / 2), P / 2
+    """Nonstandard E has no printed minimum; p.165 caps it at P/2."""
+    return 0.0, P / 2
 
 def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
-    """L = (n-1)P + 2E (p.165): the most holes whose end distance E is the standard Es or lies within end_range."""
-    lo, hi = end_range(P, Es)
-    n = int((length - 2 * lo + 1e-9) // P) + 1
-    E = (length - (n - 1) * P) / 2
-    if n < 2 or E < lo - 1e-9:
-        raise CodeError(f"rail length {length:g} leaves end distance {E:.2f} mm, below the smallest end distance {lo:g} mm (p.165)")
-    if abs(E - Es) > 1e-9 and E > hi + 1e-9:
-        raise CodeError(f"rail length {length:g} leaves end distance {E:.2f} mm, above P/2 = {hi:g} mm and not the standard "
-                        f"Es = {Es:g} mm (an unstable rail end, p.165)")
-    return n, E
+    """Prefer standard Es; otherwise center the largest pattern with positive E.
+
+    S17 p.165 gives L=(n-1)P+2E and E<=P/2 for nonstandard rails.
+    Zero E would place a hole on the cut face, so use E=P/2 at pitch multiples.
+    """
+    standard = (length - 2 * Es) / P
+    if standard >= 1 and abs(standard - round(standard)) < 1e-9:
+        return round(standard) + 1, Es
+    n = int((length - 1e-9) // P) + 1
+    return n, (length - (n - 1) * P) / 2
 
 def _size(size):
     if size not in RAILS:
-        raise CodeError(f"RG size {size}: catalogue sizes are {', '.join(SIZES)}")
+        raise CodeError(f"RG size {size}: catalogue sizes are {', '.join(SIZES)} (p.152-153)")
 
 def _rail_mount(rm):
     if rm.upper() == "T":
@@ -139,9 +136,9 @@ def _rail_mount(rm):
 def _rail_checks(size, length):
     _size(size)
     if length > MAX_LEN:
-        raise CodeError(f"rail length {length:g} mm above the maximum {MAX_LEN:g} mm (Table 2-9-29)")
+        raise CodeError(f"rail length {length:g} mm above the maximum {MAX_LEN:g} mm (Table 2-9-29, p.165)")
     if length < MIN_LEN:
-        raise CodeError(f"rail length {length:g} mm below the catalogue minimum {MIN_LEN:g} mm (Table 2-9-2)")
+        raise CodeError(f"rail length {length:g} mm below the catalogue minimum {MIN_LEN:g} mm (Table 2-9-2, p.153)")
 
 def _options(opt):
     """Options after '+': ('ZZ' | 'DD' | 'KK' | None, rest). The dust-protection code gives the block length of Table 2-9-22; the
@@ -201,9 +198,7 @@ def parse(code: str) -> RgSet:
         n, E = holes_for(length, r["P"], r["Es"])
         nb = int(m["n"])
         if nb < 1:
-            raise CodeError("a set has at least one block (the digit before R is the number of blocks per rail)")
-        if nb * b["L"] + (nb - 1) * BLOCK_GAP > length:
-            raise CodeError(f"{nb} blocks of {b['L']:g} mm with {BLOCK_GAP:g} mm gaps do not fit on a {length:g} mm rail")
+            raise CodeError("a set has at least one block (the digit before R is the number of blocks per rail; p.152)")
         notes = []
         if m["erail"]: notes.append("E: special rail (non-standard), modelled as standard")
         if m["eblock"]: notes.append("E: special block, modelled as standard")
