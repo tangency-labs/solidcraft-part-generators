@@ -5,6 +5,7 @@ Absent measurements fail. Mass is explicitly a GAP because the supplied
 chapter gives no density; volume is never used to fit one.
 """
 from dataclasses import dataclass
+import math
 
 from runtime.check import Rows, hole_cylinders, run_measure
 from .catalogue import BLOCKS, RAILS
@@ -56,16 +57,21 @@ def rail_measurements(measurement, faces):
         return {}
     result = {'WR': hi[1]-lo[1], 'HR': hi[2]-lo[2], 'length': hi[0]-lo[0]}
     holes = hole_cylinders(faces)
-    if not holes or any(abs(h['axis'][2]) < .999 or
+    if not holes or any(math.hypot(h['axis'][0], h['axis'][1]) > 1e-6 or
                         abs(h['origin'][1]-(hi[1]+lo[1])/2) > .005 for h in holes):
         return result
-    diameters = sorted({round(2*h['radius'], 6) for h in holes})
+    diameters = sorted({2*h['radius'] for h in holes})
     if len(diameters) != 2:
         return result
     result['d'], result['D'] = diameters
-    small = sorted(h['origin'][0] for h in holes if abs(2*h['radius']-diameters[0]) < .000001)
-    large = sorted(h['origin'][0] for h in holes if abs(2*h['radius']-diameters[1]) < .000001)
+    small = sorted(h['origin'][0] for h in holes if 2*h['radius'] == diameters[0])
+    large = sorted(h['origin'][0] for h in holes if 2*h['radius'] == diameters[1])
     if len(small) != len(large) or any(abs(a-b) > .005 for a, b in zip(small, large)):
+        return result
+    # Both radii must describe internal holes with centres inside the rail.
+    # A coaxial boss outside the envelope is not a mounting hole.
+    if any(x-diameters[1]/2 <= lo[0] or x+diameters[1]/2 >= hi[0]
+           for x in large):
         return result
     ends = [small[0]-lo[0], hi[0]-small[-1]]
     if abs(ends[0]-ends[1]) <= .005:
@@ -78,9 +84,31 @@ def rail_measurements(measurement, faces):
     return result
 
 
+def block_measurements(measurement):
+    """Observe the bare block envelope, without confusing H with thickness.
+
+    H is the assembled height above the rail mounting datum. A detached
+    block's bounding box cannot establish that datum or the saddle clearance.
+    L and W are the overall longitudinal and transverse dimensions only.
+    Multiple bodies need explicit component identification before measuring.
+    """
+    bodies = measurement.get('bodies', [])
+    if len(bodies) != 1 or not bodies[0].get('closed'):
+        return {}
+    bbox = bodies[0].get('bbox', {})
+    lo, hi = bbox.get('min'), bbox.get('max')
+    if lo is None or hi is None:
+        return {}
+    return {'L': hi[0]-lo[0], 'W': hi[1]-lo[1]}
+
+
 def evaluate(part, measurement, faces):
     rows = Rows()
-    measured = rail_measurements(measurement, faces) if part.kind == 'rail' else {}
+    measured = {}
+    if part.kind == 'rail':
+        measured = rail_measurements(measurement, faces)
+    elif part.kind == 'block':
+        measured = block_measurements(measurement)
     for spec in specifications(part):
         name = spec.component+' '+spec.label
         if spec.unit != 'mm':
@@ -90,7 +118,7 @@ def evaluate(part, measurement, faces):
             rows.rows.append(('GAP', name, str(spec.expected), '-', '', spec.source,
                               'DECLARED GAP: chapter 2-5 supplies no material density; no mass conversion or density fitting performed.'))
         else:
-            actual = measured.get(spec.label) if spec.component == 'rail' else None
+            actual = measured.get(spec.label) if spec.component == part.kind else None
             rows.num(name, spec.expected, actual, .005, spec.source,
                      'Geometric measurement unavailable' if actual is None else '')
     if part.kind == 'rail':

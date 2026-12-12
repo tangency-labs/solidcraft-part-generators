@@ -52,8 +52,10 @@ requires coaxial bores/counterbores and rejects uneven pitches. Counterbore
 depth is not inferred from arbitrary cylinder origins. The 0.005 mm numerical
 comparison allowance is a geometry residual, not a manufacturing tolerance.
 
-Block measurements, counterbore depth and assembly measurements remain
-unimplemented: their rows fail rather than borrowing expected dimensions.
+Detached single-body block length L and width W are measured from its
+bounds. H is an assembly datum height, so a detached block thickness cannot
+certify it. Remaining block measurements, counterbore depth and assembly
+measurements remain unimplemented: their rows fail rather than borrowing expected dimensions.
 Mass rows are explicit GAPs with no numeric observation: the supplied QH
 chapter states no density. This spec inventory does not make the generator
 insertable or Checked. Tests use synthetic measurement replies only; no
@@ -76,3 +78,10 @@ the ordered rail. No fillets are modelled: installation radius limits in
 p.102 constrain the mating surfaces. `src/tables.py` deterministically derives
 the package table from the cited rail data. Recipe execution, suppression
 behaviour and actual SolidCraft measurement still require CI validation.
+
+Rail hole axes must be parallel to Z within a transverse direction residual
+of 1e-6. This is a numerical geometry condition, not a catalogue angular
+tolerance. Hole diameters retain their measured precision; no rounding is
+performed before comparison. Counterbores crossing the rail ends cannot
+certify the station pattern. These observations still require CI execution
+against real inserted geometry.

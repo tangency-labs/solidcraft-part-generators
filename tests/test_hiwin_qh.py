@@ -159,3 +159,37 @@ class IndependentCheckTests(unittest.TestCase):
         # A misplaced hole cannot certify a centreline mounting pattern.
         faces[0]['cylinder']['origin'][1] = 1
         self.assertNotIn('d', self.check.rail_measurements(model, faces))
+
+
+    def test_block_envelope_does_not_certify_assembly_height(self):
+        part = qh.catalogue('QHW25CAZAH')
+        model = {'bodies': [dict(closed=True, bbox=dict(
+            min=[10, -40, 7], max=[110, 40, 43]))]}
+        measured = self.check.block_measurements(model)
+        self.assertEqual(measured, dict(L=100, W=80))
+        rows = {r[1]: r for r in self.check.evaluate(part, model, []).rows}
+        self.assertEqual(rows['block L'][3], '100.0000')
+        self.assertEqual(rows['block W'][3], '80.0000')
+        self.assertIs(rows['block H'][0], False)
+        self.assertEqual(rows['block H'][3], '-')
+        for bodies in ([], model['bodies']*2, [dict(closed=False)]):
+            self.assertEqual(self.check.block_measurements(dict(bodies=bodies)), {})
+
+    def test_tilted_holes_cannot_certify_nominal_diameters(self):
+        model = {'bodies': [dict(closed=True, bbox=dict(
+            min=[0, -11.5, 0], max=[160, 11.5, 22]))]}
+        faces = [dict(cylinder=dict(radius=r, origin=[x, 0, 0], axis=[.01, 0, 1]))
+                 for x in (20, 80, 140) for r in (3.5, 5.5)]
+        observed = self.check.rail_measurements(model, faces)
+        self.assertNotIn('d', observed)
+        self.assertNotIn('P', observed)
+
+    def test_bore_diameters_are_not_rounded(self):
+        model = {'bodies': [dict(closed=True, bbox=dict(
+            min=[0, -11.5, 0], max=[160, 11.5, 22]))]}
+        faces = [dict(cylinder=dict(radius=r, origin=[x, 0, 0], axis=[0, 0, 1]))
+                 for x in (20, 80, 140) for r in (3.500000123, 5.500000123)]
+        observed = self.check.rail_measurements(model, faces)
+        self.assertEqual(observed['d'], 7.000000246)
+        self.assertEqual(observed['D'], 11.000000246)
+        self.assertEqual(observed['P'], 60)
