@@ -241,3 +241,45 @@ class RailMeasurements(unittest.TestCase):
         for bodies in ([], measurement['bodies'] * 2,
                        [dict(measurement['bodies'][0], closed=False)]):
             self.assertEqual(check.rail_measurements(part, {'bodies': bodies}, faces), {})
+
+    def test_depth_commands_cover_each_observed_shoulder(self):
+        for size in ('15', '20', '25', '30', '35'):
+            check, part, measurement, faces = self.fixture(size)
+            commands = check.depth_commands(part, measurement, faces)
+            self.assertEqual(len(commands), len(faces)//2)
+            for command in commands:
+                self.assertEqual(command['command'], 'inspect.measure')
+                top, shoulder = command['params']['items']
+                self.assertEqual(top['body'], part.code)
+                self.assertEqual(top['point'][1], shoulder['point'][1])
+                self.assertGreater(top['point'][0], float(part.spec['D'])/2)
+                self.assertGreater(shoulder['point'][0], float(part.spec['d'])/2)
+                self.assertLess(shoulder['point'][0], float(part.spec['D'])/2)
+            self.assertEqual(check.depth_commands(part, {'bodies': []}, faces), [])
+            self.assertEqual(check.depth_commands(part, measurement, faces[:-1]), [])
+
+    def test_depth_needs_every_finite_measurement_and_keeps_worst(self):
+        from vendors.hiwin.qe.guideway.src import check
+        self.assertEqual(check.measured_depth([{'distance_mm': 4.5}], 1, 4.5), 4.5)
+        self.assertEqual(check.measured_depth(
+            [{'distance_mm': 4.6}, {'distance_mm': 4.3}], 2, 4.5), 4.3)
+        for replies, count in (([], 0), ([], 1), ([{}], 1),
+                               ([{'distance_mm': None}], 1),
+                               ([{'distance_mm': float('nan')}], 1),
+                               ([{'distance_mm': float('inf')}], 1),
+                               ([{'distance_mm': -1}], 1),
+                               ([{'distance_mm': True}], 1),
+                               ([{'distance_mm': '4.5'}], 1)):
+            self.assertIsNone(check.measured_depth(replies, count, 4.5))
+
+    def test_check_uses_returned_depth_not_probe_spacing(self):
+        from unittest.mock import patch
+        check, part, measurement, faces = self.fixture()
+        count = len(check.depth_commands(part, measurement, faces))
+        for depth, expected in ((4.5, True), (4.8, False), (None, False)):
+            with patch.object(check, 'run_measure', side_effect=[
+                    [measurement, {'faces': faces}],
+                    [{'distance_mm': depth} for _ in range(count)]]) as run:
+                rows = check.check(part, 'unused.sc', ROOT/'.lane').rows
+            self.assertEqual(run.call_count, 2)
+            self.assertIs(next(r[0] for r in rows if r[1] == 'h'), expected)

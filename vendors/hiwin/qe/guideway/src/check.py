@@ -1,5 +1,6 @@
-"""Fail-closed catalogue ledger; unmeasured dimensions remain GAPs."""
+"""Fail-closed catalog ledger; unmeasured dimensions remain GAPs."""
 import csv
+import math
 from runtime.check import Rows, run_measure, hole_cylinders
 from .guideway import DATA
 
@@ -11,10 +12,10 @@ MASS_DIMENSIONS = frozenset(('block_kg', 'rail_kg_m'))
 
 
 def spec_rows(part):
-    """Select catalogue rows for the requested component, without design tables."""
+    """Select catalog rows for the requested component, without design tables."""
     if part.kind != 'block':
         # Ordered cut length is an independent envelope requirement. The
-        # catalogue range does not establish pitch-compatible end distances.
+        # catalog range does not establish pitch-compatible end distances.
         yield dict(model='rail', dimension='rail_length', value=str(part.length),
                    source='S109', page='109')
     model = part.block or 'QEH'+part.size+'CA'
@@ -28,7 +29,7 @@ def spec_rows(part):
             continue
         if row['dimension'] == 'L':
             # Standard and optional protection lengths have the same definition;
-            # the parenthesised maximum includes screws and seal lips separately.
+            # the parenthesized maximum includes screws and seal lips separately.
             protection = part.protection_spec
             for label in ('L', 'L_max'):
                 yield dict(row, dimension=label, value=protection[label],
@@ -95,9 +96,45 @@ def rail_measurements(part, measurement, faces):
     result['E'] = worst('E', [stations[0][0]-lo[1], hi[1]-stations[-1][0]])
     if len(stations) > 1:
         result['P'] = worst('P', [b[0]-a[0] for a, b in zip(stations, stations[1:])])
-    # Cylinder origins do not encode finite wall depth. h needs a separate
-    # face-distance probe and deliberately remains a missing measurement.
+    # Cylinder origins do not encode finite wall depth. h is supplied only by
+    # the separate face-distance probes in check().
     return result
+
+
+def depth_commands(part, measurement, faces):
+    """Probe each observed counterbore shoulder against the rail top face.
+
+    Use the independent catalog only to select points inside the annular
+    shoulder. The returned distance, never the point separation, supplies h.
+    Missing faces must remain failed measurements in SolidCraft.
+    """
+    actual = rail_measurements(part, measurement, faces)
+    if not all(k in actual for k in ('d', 'D', 'P', 'E')):
+        return []
+    spec = {r['dimension']: float(r['value']) for r in spec_rows(part)
+            if r['dimension'] in ('d', 'D', 'h')}
+    bounds = measurement['bodies'][0]['bbox']
+    top = bounds['max'][2]
+    center = (bounds['min'][0] + bounds['max'][0])/2
+    shoulder_x = center + (spec['d'] + spec['D'])/4
+    top_x = center + (actual['D'] + actual['WR'])/4
+    stations = sorted({c['origin'][1] for c in hole_cylinders(faces)})
+    return [{'command': 'inspect.measure', 'params': {'items': [
+        {'type': 'face', 'body': part.code, 'point': [top_x, y, top]},
+        {'type': 'face', 'body': part.code,
+         'point': [shoulder_x, y, top-spec['h']]}]}}
+        for y in stations]
+
+
+def measured_depth(replies, count, expected):
+    """All shoulders must respond; retain the worst error across the rail."""
+    if not count or len(replies) != count:
+        return None
+    values = [reply.get('distance_mm') for reply in replies]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float))
+           or not math.isfinite(v) or v < 0 for v in values):
+        return None
+    return max(values, key=lambda v: abs(v-expected))
 
 
 def check(part, design, out):
@@ -108,4 +145,11 @@ def check(part, design, out):
         {'command': 'model.faces', 'params': {'body': part.code}},
     ], out, 'qe-rail')
     faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
-    return evaluate(part, rail_measurements(part, result[0], faces))
+    actual = rail_measurements(part, result[0], faces)
+    commands = depth_commands(part, result[0], faces)
+    if commands:
+        depths = run_measure(design, commands, out, 'qe-rail-depth')
+        expected = next(float(r['value']) for r in spec_rows(part)
+                        if r['dimension'] == 'h')
+        actual['h'] = measured_depth(depths, len(commands), expected)
+    return evaluate(part, actual)
