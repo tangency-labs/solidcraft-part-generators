@@ -29,13 +29,13 @@ RGR35R1000H
 RGR45R570P
 RGR55R780
 RGR65R1270P
-!RGH20CC  # RGH is mounted from the top only: RGH20CA (the catalogue lists RGH-CA / RGH-HA)
-!RGW20CA  # RGW has mounting code C (top or bottom): RGW20CC (the catalogue lists RGW-CC / RGW-HC)
-!RGH15HA  # no RGH15HA row in the catalogue table (the RG15 tables list the heavy load C block only)
-!RGW15HC1R160  # no RGW15HC row in the catalogue table
-!RGR20T640  # bottom-mounted rail: the catalogue prints no tapped-hole dimensions for it
+!RGH20CC  # RGH is mounted from the top only: RGH20CA (the catalog lists RGH-CA / RGH-HA)
+!RGW20CA  # RGW has mounting code C (top or bottom): RGW20CC (the catalog lists RGW-CC / RGW-HC)
+!RGH15HA  # no RGH15HA row in the catalog table (the RG15 tables list the heavy load C block only)
+!RGW15HC1R160  # no RGW15HC row in the catalog table
+!RGR20T640  # bottom-mounted rail: the catalog prints no tapped-hole dimensions for it
 !RGR25R4500  # rail length 4500 mm above the maximum 4000 mm
-!RGR25R60  # rail length 60 mm below the catalogue minimum 100 mm
+!RGR25R60  # rail length 60 mm below the catalog minimum 100 mm
 RGR25R1010  # nonstandard E computed under p.165; no printed minimum E
 RGR25R995  # nonstandard E computed under p.165; no printed minimum E
 RGR30R1020  # nonstandard E computed under p.165; no printed minimum E
@@ -45,3 +45,25 @@ RGR30R1020  # nonstandard E computed under p.165; no printed minimum E
 RGW35CC2R240  # p.152 imposes no length-based block-count limit; illustration may overhang
 !RGL25CA1R640  # RGL (square, low) is valid HIWIN grammar; its table is not drawn here
 !RGH20CAM  # the RG chapter has no stainless option
+
+# Parameterized block and assembly field coverage (S17 p.152)
+RGH25CA+E2
+RGH25CAE2R1007.5EZ0HI+ZZ/E2+RC
+RGH25CAZAP+DD/E2
+RGH25CAE7R1021.5ZBSPIII+KK/E2+RC
+RGH25CAZ0H+E2
+RGH25CAE1R1035.5EZ0+ZZ/E2+RC
+RGH25CA+DD/E2
+RGH25CAE3R1049.5EZBPII+KK/E2+RC
+RGH25CAZAP+E2
+RGH25CAE100R1063.5Z0UPIV+ZZ/E2+RC
+RGH25CAZ0H+DD/E2
+RGH25CAE2R1077.5EZBHI+KK/E2+RC
+RGH25CAE7R1091.5EZ0SPIII+ZZ/E2+RC
+RGH25CAE1R1105.5ZB+KK/E2+RC
+RGH25CAE3R1119.5EZ0PII+ZZ/E2+RC
+RGH25CAE100R1133.5EZBUPIV+KK/E2+RC
+!RGS25CA  # type S parsed; geometry not modeled (pp.169-170)
+!RGF25CC  # type F parsed; geometry not modeled (pp.169-170)
+!RGS25CA+E2  # E2 excluded by p.152 note 4
+!RGF25CC+E2  # E2 excluded by p.152 note 4

@@ -172,6 +172,15 @@
       }
     },
     {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_count",
+        "expression": "1",
+        "unit": "",
+        "comment": "Blocks per rail; S17 p.152"
+      }
+    },
+    {
       "command": "component.create",
       "params": {
         "name": "Guideway"
@@ -266,7 +275,7 @@
         "width": "block_width",
         "height": "block_height-block_bottom",
         "corner": [
-          "(rail_length/2+(0-(1-1)/2)*(block_length+10))-body_length/2",
+          "(rail_length/2+(0-(block_count-1)/2)*(block_length+10))-body_length/2",
           "-block_width/2",
           "block_bottom"
         ],
@@ -282,7 +291,7 @@
         "width": "block_width",
         "height": "block_height-block_bottom",
         "corner": [
-          "(rail_length/2+(0-(1-1)/2)*(block_length+10))-block_length/2",
+          "(rail_length/2+(0-(block_count-1)/2)*(block_length+10))-block_length/2",
           "-block_width/2",
           "block_bottom"
         ],
@@ -298,7 +307,7 @@
         "width": "rail_width",
         "height": "rail_height-block_bottom",
         "corner": [
-          "((rail_length/2+(0-(1-1)/2)*(block_length+10))-block_length/2)-1",
+          "((rail_length/2+(0-(block_count-1)/2)*(block_length+10))-block_length/2)-1",
           "-rail_width/2",
           "block_bottom"
         ],
@@ -316,7 +325,7 @@
         "width": "block_width",
         "height": "block_height-block_bottom",
         "corner": [
-          "(rail_length/2+(0-(1-1)/2)*(block_length+10))+body_length/2",
+          "(rail_length/2+(0-(block_count-1)/2)*(block_length+10))+body_length/2",
           "-block_width/2",
           "block_bottom"
         ],
@@ -332,7 +341,7 @@
         "width": "rail_width",
         "height": "rail_height-block_bottom",
         "corner": [
-          "((rail_length/2+(0-(1-1)/2)*(block_length+10))+body_length/2)-1",
+          "((rail_length/2+(0-(block_count-1)/2)*(block_length+10))+body_length/2)-1",
           "-rail_width/2",
           "block_bottom"
         ],
@@ -350,7 +359,7 @@
         "width": "rail_width",
         "height": "rail_height-block_bottom",
         "corner": [
-          "(rail_length/2+(0-(1-1)/2)*(block_length+10))-body_length/2-1",
+          "(rail_length/2+(0-(block_count-1)/2)*(block_length+10))-body_length/2-1",
           "-rail_width/2",
           "block_bottom"
         ],
@@ -388,7 +397,7 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "(rail_length/2+(0-(1-1)/2)*(block_length+10))+-1*hole_c/2",
+          "(rail_length/2+(0-(block_count-1)/2)*(block_length+10))+-1*hole_c/2",
           "-1*hole_b/2"
         ]
       }
@@ -397,7 +406,7 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "(rail_length/2+(0-(1-1)/2)*(block_length+10))+-1*hole_c/2",
+          "(rail_length/2+(0-(block_count-1)/2)*(block_length+10))+-1*hole_c/2",
           "1*hole_b/2"
         ]
       }
@@ -406,7 +415,7 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "(rail_length/2+(0-(1-1)/2)*(block_length+10))+1*hole_c/2",
+          "(rail_length/2+(0-(block_count-1)/2)*(block_length+10))+1*hole_c/2",
           "-1*hole_b/2"
         ]
       }
@@ -415,7 +424,7 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "(rail_length/2+(0-(1-1)/2)*(block_length+10))+1*hole_c/2",
+          "(rail_length/2+(0-(block_count-1)/2)*(block_length+10))+1*hole_c/2",
           "1*hole_b/2"
         ]
       }
@@ -424,7 +433,7 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "(rail_length/2+(0-(1-1)/2)*(block_length+10))+-1*hole_axis/2",
+          "(rail_length/2+(0-(block_count-1)/2)*(block_length+10))+-1*hole_axis/2",
           0
         ]
       }
@@ -433,7 +442,7 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "(rail_length/2+(0-(1-1)/2)*(block_length+10))+1*hole_axis/2",
+          "(rail_length/2+(0-(block_count-1)/2)*(block_length+10))+1*hole_axis/2",
           0
         ]
       }
@@ -452,6 +461,54 @@
           "Block 1"
         ],
         "name": "Block 1 nominal mounting bores"
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "bodies": [
+          "Block 1"
+        ],
+        "dir1": [
+          1,
+          0,
+          0
+        ],
+        "count1": "block_count",
+        "spacing1": "block_length+10",
+        "name": "Block 1 instances"
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "bodies": [
+          "Block 1 front end envelope (appearance, approximate)"
+        ],
+        "dir1": [
+          1,
+          0,
+          0
+        ],
+        "count1": "block_count",
+        "spacing1": "block_length+10",
+        "name": "Block 1 front end envelope (appearance, approximate) instances"
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "bodies": [
+          "Block 1 rear end envelope (appearance, approximate)"
+        ],
+        "dir1": [
+          1,
+          0,
+          0
+        ],
+        "count1": "block_count",
+        "spacing1": "block_length+10",
+        "name": "Block 1 rear end envelope (appearance, approximate) instances"
       }
     },
     {
@@ -476,7 +533,8 @@
           "hole_c",
           "hole_axis",
           "thread_d",
-          "thread_depth"
+          "thread_depth",
+          "block_count"
         ],
         "features": []
       }

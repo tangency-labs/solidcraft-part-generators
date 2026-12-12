@@ -1,17 +1,17 @@
-"""HIWIN RG series (high rigidity roller type) linear guideway: ordering-code parser and catalogue dimensions.
+"""HIWIN RG series (high rigidity roller type) linear guideway: ordering-code parser and catalog dimensions.
 
-Source (every number below): HIWIN "Linear Guideway" catalogue G99TE24-2410 (2024), RG Series, High Rigidity Roller Type,
+Source (every number below): HIWIN "Linear Guideway" catalog G99TE24-2410 (2024), RG Series, High Rigidity Roller Type,
 https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf   (id S17 in sources.toml; printed page numbers)
-  - model number grammar: section 2-9-3, catalogue p.152-153; block and rail types: Tables 2-9-2 and 2-9-3, p.153-154
+  - model number grammar: section 2-9-3, catalog p.152-153; block and rail types: Tables 2-9-2 and 2-9-3, p.153-154
   - preload classes and stiffness: section 2-9-6, p.156-157 (Tables 2-9-13, 2-9-14)
   - dust-protection codes and the block length they give: section 2-9-8, p.160-161 (Table 2-9-22)
   - rail standard/maximum lengths, pitch P, end distance Es, L = (n-1)*P + 2*E: section 2-9-12, Table 2-9-29, p.165
   - block and rail dimensions: section 2-9-13 "Dimensions for RG series" tables (1) RGH-CA/HA p.166, (3) RGW-CC/HC p.168
-Public catalogue facts only; no vendor CAD used. The roller tracks of rail and block and the flange outline of the RGW block are
-not given as dimensions, so the generated parts are the catalogue envelopes (WR x HR rail; W x L1 x (H - H1) block with the rail
+Public catalog facts only; no vendor CAD used. The roller tracks of rail and block and the flange outline of the RGW block are
+not given as dimensions, so the generated parts are the catalog envelopes (WR x HR rail; W x L1 x (H - H1) block with the rail
 channel cut out, end caps and seals to the length L) with exact mounting holes.
 
-Block naming: the second letter of a catalogue block name is the load class (C heavy, H super heavy), the third the mounting
+Block naming: the second letter of a catalog block name is the load class (C heavy, H super heavy), the third the mounting
 (A from the top, C from the top or the bottom). The tables list RGH-CA / RGH-HA (square, mounting A) and RGW-CC / RGW-HC (flange,
 mounting C). Every block drawing carries the legend "6-Mxl" (RGH) or "6-M" (RGW): six mounting holes. RGH: two columns C apart
 times three rows (the two flank rows at B apart and one row on the rail axis). RGW: four flange holes (C x B) and two holes on the
@@ -54,15 +54,15 @@ def block_dims(kind: str, size: str, load: str, mount: str) -> dict:
     """kind H (square) or W (flange); load C (heavy) or H (super heavy); mount A or C. Raises CodeError / NotModelled."""
     if kind in ("L", "S", "F"):
         raise NotModelled(f"RG{kind} ({ {'L': 'square, low', 'S': 'square, ultra low', 'F': 'flange, ultra low'}[kind] }) is valid HIWIN grammar; "
-                          "its dimension table is not drawn here (RGH and RGW only)")
+                          "its dimension table is not modeled here (pp.167,169-170; RGH and RGW only)")
     if kind == "H" and mount != "A":
-        raise CodeError(f"RGH is mounted from the top only: RGH{size}{load}A (the catalogue lists RGH-CA / RGH-HA)")
+        raise CodeError(f"RGH is mounted from the top only: RGH{size}{load}A (p.166 lists RGH-CA / RGH-HA)")
     if kind == "W" and mount != "C":
-        raise CodeError(f"RGW has mounting code C (top or bottom): RGW{size}{load}C (the catalogue lists RGW-CC / RGW-HC)")
+        raise CodeError(f"RGW has mounting code C (top or bottom): RGW{size}{load}C (p.168 lists RGW-CC / RGW-HC)")
     row = (_RGH if kind == "H" else _RGW)[size]
     cl = _cls(row, ("ca" if kind == "H" else "cc") if load == "C" else ("ha" if kind == "H" else "hc"))
     if cl is None:
-        raise CodeError(f"RG{kind}{size}{load}{mount} is not in the catalogue table (no row for it: the RG15 tables list the heavy load C block only)")
+        raise CodeError(f"RG{kind}{size}{load}{mount} is not in the catalog table (no row for it: the RG15 tables list the heavy load C block only; pp.166,168)")
     C, L1, L = cl
     d = dict(H=num(row["H"]), H1=num(row["H1"]), N=num(row["N"]), W=num(row["W"]), B=num(row["B"]), B1=num(row["B1"]),
              C=C, L1=L1, L=L, n_holes=6)
@@ -77,7 +77,7 @@ def block_dims(kind: str, size: str, load: str, mount: str) -> dict:
 SET = re.compile(
     r"^RG(?P<kind>[HWLSF])\s*(?P<size>\d{2})\s*(?P<load>[CH])\s*(?P<mount>[AC])\s*(?P<eblock>E)?\s*(?P<n>\d+)\s*"
     r"(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)\s*(?P<erail>E)?\s*(?P<preload>Z0|ZA|ZB)?\s*(?P<prec>SP|UP|[CHP])?\s*"
-    r"(?P<rails>I{1,4})?\s*(?:\+\s*(?P<opt>.*))?$", re.I)
+    r"(?P<rails>[IVXLCDM]+)?\s*(?:\+\s*(?P<opt>.*))?$", re.I)
 RAIL = re.compile(
     r"^RGR\s*(?P<size>\d{2})\s*(?P<rm>[RT])\s*(?P<length>\d+(?:\.\d+)?)\s*(?P<erail>E)?\s*(?P<prec>SP|UP|[CHP])?\s*"
     r"(?:\+\s*(?P<opt>.*))?$", re.I)
@@ -125,11 +125,11 @@ def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
 
 def _size(size):
     if size not in RAILS:
-        raise CodeError(f"RG size {size}: catalogue sizes are {', '.join(SIZES)} (p.152-153)")
+        raise CodeError(f"RG size {size}: catalog sizes are {', '.join(SIZES)} (p.152-153)")
 
 def _rail_mount(rm):
     if rm.upper() == "T":
-        raise NotModelled("RGR rail mounted from the bottom (T) is valid HIWIN grammar, but the catalogue prints no tapped-hole "
+        raise NotModelled("RGR rail mounted from the bottom (T) is valid HIWIN grammar, but the catalog prints no tapped-hole "
                           "dimensions for it (the rail columns on p.166-170 are the top-mounted R rail), so it is not drawn")
     return "R"
 
@@ -138,7 +138,7 @@ def _rail_checks(size, length):
     if length > MAX_LEN:
         raise CodeError(f"rail length {length:g} mm above the maximum {MAX_LEN:g} mm (Table 2-9-29, p.165)")
     if length < MIN_LEN:
-        raise CodeError(f"rail length {length:g} mm below the catalogue minimum {MIN_LEN:g} mm (Table 2-9-2, p.153)")
+        raise CodeError(f"rail length {length:g} mm below the catalog minimum {MIN_LEN:g} mm (Table 2-9-2, p.153)")
 
 def _options(opt):
     """Options after '+': ('ZZ' | 'DD' | 'KK' | None, rest). The dust-protection code gives the block length of Table 2-9-22; the
@@ -156,6 +156,8 @@ def _options(opt):
 def _block(m, size):
     """Block dimensions for a parsed set / block code, with the preload and accuracy validity of the model number."""
     kind, load, mount = m["kind"].upper(), m["load"].upper(), m["mount"].upper()
+    if kind in ('S', 'F') and m['opt'] and 'E2' in re.split(r'[/+]', m['opt'].upper()):
+        raise CodeError('E2 does not apply to RGS/RGF (p.152 note 4)')
     b = block_dims(kind, size, load, mount)
     dust, _ = _options(m["opt"])
     if m.re is BLOCK and m['opt'] and 'RC' in re.split(r'[/+]', m['opt'].upper()):
@@ -182,7 +184,7 @@ def parse(code: str) -> RgSet:
         prec = _precision(m["prec"], ("H", "P"), "a rail ordered alone (interchangeable rail)")
         r = RAILS[size]
         n, E = holes_for(length, r["P"], r["Es"])
-        notes = ["E: special rail (non-standard), modelled as standard"] if m["erail"] else []
+        notes = ["E: special rail (non-standard), modeled as standard"] if m["erail"] else []
         return RgSet(code=code, kind="rail", series="RGR", size=size, load=None, mount=None, rail_mount=rm, n_blocks=0,
                      rail_length=length, holes=n, end_distance=E, preload=None, precision=prec, dust=None,
                      options=m["opt"], block=None, rail=r, notes=notes)
@@ -196,12 +198,16 @@ def parse(code: str) -> RgSet:
         prec = _precision(m["prec"], ("H", "P", "SP", "UP"), "a rail with blocks (non-interchangeable set)")
         r = RAILS[size]
         n, E = holes_for(length, r["P"], r["Es"])
+        if m['rails']:
+            roman = m['rails'].upper()
+            if not re.fullmatch(r'M*(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})', roman):
+                raise CodeError('matched rails require canonical Roman numerals (p.152)')
         nb = int(m["n"])
         if nb < 1:
             raise CodeError("a set has at least one block (the digit before R is the number of blocks per rail; p.152)")
         notes = []
-        if m["erail"]: notes.append("E: special rail (non-standard), modelled as standard")
-        if m["eblock"]: notes.append("E: special block, modelled as standard")
+        if m["erail"]: notes.append("E: special rail (non-standard), modeled as standard")
+        if m["eblock"]: notes.append("E: special block, modeled as standard")
         return RgSet(code=code, kind="set", series="RG" + m["kind"].upper(), size=size, load=m["load"].upper(),
                      mount=m["mount"].upper(), rail_mount=rm, n_blocks=nb, rail_length=length, holes=n, end_distance=E,
                      preload=(m["preload"] or "").upper() or None, precision=prec, dust=dust,
@@ -216,11 +222,35 @@ def parse(code: str) -> RgSet:
             raise CodeError("the interchangeable block form has preload Z0 or ZA only (model number, p.152); ZB belongs to a set "
                             "(non-interchangeable)")
         prec = _precision(m["prec"], ("H", "P"), "an interchangeable block")
-        notes = ["E: special block, modelled as standard"] if m["eblock"] else []
+        notes = ["E: special block, modeled as standard"] if m["eblock"] else []
         return RgSet(code=code, kind="block", series="RG" + m["kind"].upper(), size=size, load=m["load"].upper(),
                      mount=m["mount"].upper(), rail_mount=None, n_blocks=1, rail_length=0.0, holes=0, end_distance=0.0,
                      preload=pre, precision=prec, dust=dust, options=m["opt"], block=b, rail=RAILS[size], notes=notes)
+    compact = re.sub(r"\s+", "", c.upper())
+    if compact.startswith('RG') and not compact.startswith('RGR'):
+        if len(compact) < 7:
+            raise CodeError('block fields require type, size, load and mounting (p.152)')
+        if compact[2] not in 'HWLSF':
+            raise CodeError('block type must be H,W,L,S,F (p.152)')
+        _size(compact[3:5])
+        if compact[5] not in 'CH':
+            raise CodeError('load class must be C or H (p.152)')
+        if compact[6] not in 'AC':
+            raise CodeError('mounting must be A or C (p.152)')
+        raise CodeError('preload, accuracy, count, rail mounting or suffix violates model number field order (p.152)')
+    compact = re.sub(r"\s+", "", c.upper())
+    if compact.startswith('RG') and not compact.startswith('RGR'):
+        if len(compact) < 7:
+            raise CodeError('block fields require type, size, load and mounting (p.152)')
+        if compact[2] not in 'HWLSF':
+            raise CodeError('block type must be H,W,L,S,F (p.152)')
+        _size(compact[3:5])
+        if compact[5] not in 'CH':
+            raise CodeError('load class must be C or H (p.152)')
+        if compact[6] not in 'AC':
+            raise CodeError('mounting must be A or C (p.152)')
+        raise CodeError('preload, accuracy, count, rail mounting or suffix violates model number field order (p.152)')
     raise CodeError(f"{code!r}: expected a set RG<H|W><size><C|H><A|C><n>R<length>[Z0|ZA|ZB][H|P|SP|UP], e.g. RGH20CA2R1000ZAH, "
                     "a rail RGR<size>R<length>, e.g. RGR25R1240, or a block RGW25CC")
 
-BLOCK_GAP = 10.0    # mm between neighbouring blocks on one rail: an illustration choice, not a catalogue value
+BLOCK_GAP = 10.0    # mm between neighbouring blocks on one rail: an illustration choice, not a catalog value

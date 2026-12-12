@@ -409,3 +409,33 @@ class RGRailGrammarProperties(unittest.TestCase):
 
     def test_block_count_is_not_limited_by_illustration_spacing(self):
         self.assertEqual(rg.parse('RGH15CA100R160').n_blocks, 100)
+
+class RGBlockAssemblyProperties(unittest.TestCase):
+    def test_fixture_contract(self):
+        import json
+        cases = json.loads((DIRECTORY/'grammar-cases.json').read_text())
+        self.assertGreaterEqual(len(cases['valid']), 2000)
+        self.assertGreaterEqual(len(cases['invalid']), 500)
+        for case in cases['valid']:
+            with self.subTest(code=case['code']):
+                part = rg.parse(case['code'])
+                for field, attr in [('kind','kind'), ('size','size'), ('load','load'),
+                                    ('count','n_blocks'), ('preload','preload'),
+                                    ('accuracy','precision'), ('dust','dust'),
+                                    ('length','rail_length'), ('block','block')]:
+                    self.assertEqual(getattr(part, attr), case[field])
+                if part.kind == 'set':
+                    self.assertAlmostEqual((part.holes-1)*part.rail['P']+2*part.end_distance,
+                                           case['length'])
+        for case in cases['invalid']:
+            with self.subTest(code=case['code']), self.assertRaisesRegex(ValueError, 'p\\.15[23]|p\\.165'):
+                rg.parse(case['code'])
+
+    def test_non_sample_dimension_tables(self):
+        RGBlockCoverage.setUpClass()
+        for design in ('rg-block-1','rg-set-1','rg-set-2'):
+            tables = RGBlockCoverage.tables.tables(design)
+            self.assertEqual(len(tables['dimensions.csv'])-1, 120)
+            reader = (DIRECTORY/'parametric'/design/'generator.rhai').read_text()
+            self.assertNotIn('table("codes"', reader)
+            self.assertIn('table("dimensions"', reader)

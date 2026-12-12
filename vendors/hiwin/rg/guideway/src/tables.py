@@ -60,4 +60,14 @@ def tables(design):
         existing = {r[0] for r in good}
         good.extend([code, code] for code in block_configurations() if code not in existing)
         out['block_suffixes.csv'] = [['key', 'dust']] + list(block_suffixes())
+    from .catalogue import RAILS
+    out['rails.csv'] = [['key', *next(iter(RAILS.values())).keys()]] + [
+        [size, *row.values()] for size, row in RAILS.items()]
+    dims = [['key', 'block_width', 'block_height', 'block_bottom', 'block_length',
+             'body_length', 'hole_b', 'hole_c', 'hole_axis', 'thread_d', 'thread_depth']]
+    for code in block_configurations():
+        b = parse(code).block
+        dims.append([code[2:], b['W'], b['H'], b['H1'], b['L'], b['L1'],
+                     b['B'], b['C'], b['C1'] or b['C'], b['M'][1:], b['M_depth']])
+    out['dimensions.csv'] = dims
     return out
