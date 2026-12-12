@@ -52,3 +52,11 @@ implemented. A bottom-mount rail remains a GAP rather than using the wrong
 counterbore requirements. Matched-set multiplicity is not inferred by this
 pair-level contract. Tests perturb every block label for every size to check
 that wrong available measurements fail.
+
+`src/rail_measure.py` now extracts envelope, hole counts, nominal bore and
+counterbore diameters, and axial/transverse hole centres from one rail body's
+SolidCraft measurement and face responses. It accepts translated X/Y rails
+and deduplicates split cylindrical walls. Wrong geometry and missing required
+geometry fail; counterbore depth remains a declared GAP because infinite
+cylinder axes do not measure the trimmed wall's extent. This adapter has only
+fixture validation and is not connected to an insertion model.
