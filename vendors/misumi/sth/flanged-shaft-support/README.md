@@ -1,9 +1,9 @@
 # MISUMI US flanged shaft supports
 
 Version 0.1.0 is an incomplete port: only round standard and long sleeves on
-2019 US p.294 have recipes. Six steel/stainless finishes and all 19 standard
+2019 US p.294 have recipes. Six steel/stainless types and two aluminium finishes and all 19 standard
 size designations are registered; long sleeves accept only 12, 16, 20, 25, 30.
-Bores are H7, replacing the Economy reference's H8. No Economy dimensions or
+Aluminium excludes 8M and 10M (p.294). Bores are H7, replacing the Economy reference's H8. No Economy dimensions or
 old check results were reused. E-/C-prefixed codes are refused; known US
 standard equivalents are named without silently substituting them.
 

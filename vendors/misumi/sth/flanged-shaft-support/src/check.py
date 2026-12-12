@@ -16,7 +16,13 @@ def evaluate(part, measurement, faces):
         r.num(name, expected, actual, .005, source)
     holes = [h for h in hole_cylinders(faces) if abs(h['axis'][0]) > .999]
     central = [h for h in holes if abs(h['origin'][1])+abs(h['origin'][2]) < .005]
-    bore = central[0] if len(central)==1 else None
+    central.sort(key=lambda h: h['radius'])
+    bore = central[0] if len(central) == 3 else None
+    sleeve = central[1] if len(central) == 3 else None
+    sleeve_d = 2* sleeve['radius'] if sleeve else None
+    wall = sleeve['radius']-bore['radius'] if sleeve and bore else None
+    r.num('sleeve diameter D1', float(s['sleeve_d']), sleeve_d, .005, source)
+    r.num('sleeve wall N', float(s['wall']), wall, .005, source)
     r.num('H7 bore nominal', float(part.size.rstrip('M')), 2*bore['radius'] if bore else None, .005, source, 'H7 tolerance +'+s['bore_tol']+'/0 mm')
     mounting = [h for h in holes if h not in central]
     r.eq('mounting hole count', 4, len(mounting), source)
@@ -24,7 +30,7 @@ def evaluate(part, measurement, faces):
         pitch = float(s['pitch'])
         found = [h for h in mounting if abs(h['origin'][1]-y*pitch/2)<.005 and abs(h['origin'][2]-z*pitch/2)<.005]
         r.num('mounting hole '+str(i+1),float(s['hole_d']),2*found[0]['radius'] if len(found)==1 else None,.005,source)
-    for key in ('wall','sleeve_d','flange_t','screw_at','long_screw_at','thread_d'):
+    for key in ('flange_t','screw_at','long_screw_at','thread_d'):
         r.rows.append(('GAP', key, s[key], '-', '', source, 'DECLARED GAP: independent probes not implemented; taps omitted. No measured pass claimed.'))
     return r
 

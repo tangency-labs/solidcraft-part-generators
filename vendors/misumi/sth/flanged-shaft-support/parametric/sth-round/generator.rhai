@@ -17,6 +17,9 @@ fn resolve(fields) {
     if long_sleeve == () { refuse("unmodelled", "valid type, not modelled"); }
     let length = table("sizes", size, "length");
     if length == () { refuse("invalid", "size not listed in 2019 US p.294"); }
+    if (typ == "ATHR" || typ == "BTHR") && (size == "8M" || size == "10M") {
+        refuse("invalid", "6061 aluminium not available for 8M or 10M (US p.294)");
+    }
     let row = size;
     if long_sleeve.to_string() == "true" {
         length = table("sizes", size, "long_length");

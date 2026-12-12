@@ -32,6 +32,8 @@ def parse(code, **opts):
             raise ValueError('valid type, not modelled')
         raise ValueError('unknown shaft-support type')
     if size not in SIZES: raise ValueError('size not listed in 2019 US p.294')
+    if typ in ('ATHR', 'BTHR') and size in ('8M', '10M'):
+        raise ValueError('6061 aluminium not available for 8M or 10M (US p.294)')
     if TYPES[typ]['long_sleeve'] == 'true' and float(SIZES[size]['long_length']) == 0:
         raise ValueError('long sleeve only for starred sizes 12, 16, 20, 25, 30 (US p.294)')
     return Support(code, typ, size)
