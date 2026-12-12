@@ -169,7 +169,7 @@ class OrderingRuleTests(unittest.TestCase):
 
 
 class HoleDepthTests(unittest.TestCase):
-    def measure(self, code, depth, missing=False, shifted=False, z_shift=0, edge_scale=1):
+    def measure(self, code, depth, missing=False, shifted=False, z_shift=0, edge_scale=1, bore_shift=0, bore_missing=False):
         from math import pi
         from runtime.check import Rows
         checker = importlib.import_module('vendors.hiwin.hg.guideway.src.check')
@@ -189,6 +189,16 @@ class HoleDepthTests(unittest.TestCase):
                 centre = x+1 if shifted else x
                 edges.append(dict(start=[centre+edge_scale*diameter/2,0,z], end=[centre+edge_scale*diameter/2,0,z],
                                   mid=[centre-edge_scale*diameter/2,0,z], length=pi*diameter))
+        if block is None and part.rail_mount == 'R':
+            d = part.rail['d']
+            for i in range(count):
+                x = i*60
+                faces.append(dict(cylinder=dict(radius=d/2, axis=[0,0,1], origin=[x,0,0])))
+                levels = [0] if bore_missing else [0, part.rail['HR']-part.rail['h']]
+                for z in levels:
+                    z += bore_shift
+                    edges.append(dict(start=[x+d/2,0,z], end=[x+d/2,0,z],
+                                      mid=[x-d/2,0,z], length=pi*d))
         rows = Rows()
         checker.hole_depths(rows, edges, faces, part, block)
         return rows.rows
@@ -227,3 +237,15 @@ class HoleDepthTests(unittest.TestCase):
                              else part.rail['hT'])
                     self.assertTrue(all(r[0] is True for r in self.measure(code, depth)))
                     self.assertTrue(any(r[0] is False for r in self.measure(code, depth, z_shift=-1)))
+
+    def test_clearance_bore_boundaries_for_every_size(self):
+        for size in HG.SIZES:
+            rail = HG.RAILS[size]
+            code = 'HGR'+size+'R'+format(4*rail['P']+2*rail['Es'], 'g')
+            with self.subTest(code=code):
+                correct = self.measure(code, rail['h'])
+                self.assertTrue(all(r[0] is True for r in correct))
+                for changed in ({'bore_shift': 1}, {'bore_missing': True}):
+                    rows = self.measure(code, rail['h'], **changed)
+                    self.assertTrue(any(r[0] is False and 'd bore' in r[1] for r in rows))
+                    self.assertTrue(all(r[0] is True for r in rows if 'd bore' not in r[1]))

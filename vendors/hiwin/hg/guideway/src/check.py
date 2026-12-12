@@ -50,14 +50,23 @@ def mounting(rows, faces, part, block=None, box=None):
                 rows.num(f'rail {label} P {i}', r['P'], xs[i]-xs[i-1], .005, 'S7 p.37')
 
 
-def hole_depths(rows, edges, faces, part, block=None):
+def hole_depths(rows, edges, faces, part, block=None, *, rail_bore=False):
     """Measure depths between circular boundary edges of each cylindrical hole.
 
     Full circles are recognised by closure and circumference, not edge names.
     Split arcs are deliberately not inferred: missing boundary data fails.
     """
     source = 'S7 p.38-43'
-    if block is not None:
+    if block is None and part.rail_mount == 'R' and not rail_bore:
+        # The lower clearance bore and upper counterbore have separate walls.
+        # Checking h alone would miss a blind or vertically displaced d bore.
+        hole_depths(rows, edges, faces, part, rail_bore=True)
+    if rail_bore:
+        diameter = part.rail['d']
+        bottom, top = 0, part.rail['HR']-part.rail['h']
+        expected = top-bottom
+        label = 'rail d bore depth'
+    elif block is not None:
         if block['hole'] == 'through':
             return  # Flange thickness remains a declared T/T1/T2 GAP.
         diameter = block['hole_d'] if block['hole'] == 'through' else float(block['M'][1:])
