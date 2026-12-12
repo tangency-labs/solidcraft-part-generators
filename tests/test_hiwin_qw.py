@@ -357,3 +357,49 @@ class QWBlockMeasurementTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class QWProofTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import types
+        cls.package = '_qw_proof_tests'
+        package = types.ModuleType(cls.package)
+        package.__path__ = [str(ROOT / 'vendors/hiwin/qw/guideway/src')]
+        sys.modules[cls.package] = package
+        sys.modules[cls.package + '.catalogue'] = qw
+        spec = importlib.util.spec_from_file_location(
+            cls.package + '.proof', Path(package.__path__[0]) / 'proof.py')
+        cls.proof = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.proof)
+
+    @classmethod
+    def tearDownClass(cls):
+        for name in list(sys.modules):
+            if name == cls.package or name.startswith(cls.package + '.'):
+                del sys.modules[name]
+
+    def test_every_size_uses_its_own_printed_scales_and_full_pdf_page(self):
+        self.assertEqual(set(self.proof.DRAWINGS), {r['model'] for r in qw.DIMENSIONS})
+        for model in self.proof.DRAWINGS:
+            code = model + '1R1000ZAC'
+            d = self.proof.drawing(code)
+            spec = qw.parse(code).spec
+            self.assertEqual(d['size_mm'], (float(spec['W']), float(spec['H'])))
+            self.assertEqual(d['page'], 131 if model.startswith('QWH') else 132)
+            self.assertEqual((d['plane'], d['stroke_pt']), ('y', .41))
+            self.assertEqual(d['origin_mm'], (0, float(spec['H'])/2))
+
+    def test_refuses_unlike_views_and_unsupported_variants(self):
+        for code in ['QWR17R110C', 'QWH17CAZAC', 'QWH17CA1T1000ZAC',
+                     'QWH17CAE1R1000ZAC', 'QWH17CA1R1000ZAC+DD']:
+            with self.subTest(code=code), self.assertRaises(ValueError):
+                self.proof.drawing(code)
+
+    def test_notes_disclose_scale_uncertainty_and_gaps(self):
+        notes = ' '.join(self.proof.notes('QWH17CA1R1000ZAC', {},
+                         {'scale_x_vs_y': 1.012345, 'stroke_mm': .2}))
+        self.assertIn('1.012345', notes)
+        self.assertIn('+/-0.100000 mm', notes)
+        self.assertIn('DECLARED GAP', notes)
+        self.assertEqual(self.proof.independent('QWH17CA1R1000ZAC', {}, {}), [])

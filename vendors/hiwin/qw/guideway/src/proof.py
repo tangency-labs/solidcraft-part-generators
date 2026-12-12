@@ -1,0 +1,65 @@
+"""Diagnostic assembly end-view overlays; imports remain usable without pypdf.
+
+The catalog reuses artwork across sizes. Isotropic scaling preserves distortion;
+these overlays are not evidence that an interior section matches an end cap.
+"""
+from .catalogue import parse
+
+URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
+# Clips are page points, top-left origin. Full-document PDF index = printed + 2.
+# tools/proof strokes checked all five distinct clips: outlines use 0.41 pt.
+DRAWINGS = {
+    'QWH17CA': dict(page=131, clip=[217, 162, 291, 188]),
+    'QWH21CA': dict(page=131, clip=[216, 348, 294, 379]),
+    'QWH27CA': dict(page=131, clip=[206, 566, 295, 606]),
+    'QWH35CA': dict(page=131, clip=[206, 566, 295, 606]),
+    'QWW17CC': dict(page=132, clip=[197, 262, 278, 287]),
+    'QWW21CC': dict(page=132, clip=[164, 508, 276, 542]),
+    'QWW27CC': dict(page=132, clip=[164, 508, 276, 542]),
+    'QWW35CC': dict(page=132, clip=[164, 508, 276, 542]),
+}
+for _spec in DRAWINGS.values():
+    _spec.update(url=URL, stroke_pt=.41)
+
+
+def drawing(code):
+    part = parse(code)
+    if part.kind != 'assembly':
+        raise ValueError('pp.129–130 end views show an assembly, not a standalone rail or block')
+    if part.special_block or part.special_rail or part.options or part.mounting != 'R':
+        raise ValueError('pp.129–130 end views show standard top-mounted assemblies without options')
+    spec = part.spec
+    return dict(DRAWINGS[part.model], size_mm=(float(spec['W']), float(spec['H'])),
+                origin_mm=(0, float(spec['H'])/2), plane='y', at=0, pad=.1,
+                source_html='HIWIN G99TE24-2410 (2024), printed p.' +
+                ('129' if part.model.startswith('QWH') else '130'))
+
+
+def dimensions(code, props, drw):
+    # Only extents independently measured by the section engine are used here.
+    # Other labels must come from feature probes, never from this scaled artwork.
+    part = parse(code)
+    x0, x1, z0, z1 = props['bbox']
+    return [dict(item=label, tier=1, printed=float(part.spec[label]),
+                 drawing=None, ours=value, tol=.005,
+                 note='Printed assembly envelope; diagnostic end-view overlay')
+            for label, value in [('W', x1-x0), ('H', z1-z0)]]
+
+
+def independent(code, props, build):
+    return []  # No cited density/composition: mass remains a checker GAP.
+
+
+def notes(code, props, drw):
+    ratio = drw['scale_x_vs_y']
+    uncertainty = drw['stroke_mm']/2
+    return [
+        f'End-view x/y scale ratio: {ratio:.6f}; isotropic scale retained.',
+        f'Half-stroke uncertainty at this size: +/-{uncertainty:.6f} mm.',
+        'Printed W and H set the two axis scales; they are not independent drawing checks.',
+        'DECLARED GAP: external end-view artwork includes caps, hidden lines and accessories; '
+        'an interior section is diagnostic only. Section station and outline selection require '
+        'validation against a built assembly before a match can be claimed.',
+        'No drawn-only value has been back-solved. No density or material composition is '
+        'cited; printed masses remain GAPs, with no pass credit.',
+    ]
