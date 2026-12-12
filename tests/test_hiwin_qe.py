@@ -166,3 +166,78 @@ class GrammarCoverage(unittest.TestCase):
                     self.assertIs(row[0], expected)
         block = qe.parse('QEH15CAZAC')
         self.assertNotIn('rail_length', {r['dimension'] for r in check.spec_rows(block)})
+
+
+class RailMeasurements(unittest.TestCase):
+    """Synthetic face replies test probes without requiring SolidCraft."""
+
+    def fixture(self, size='15'):
+        from vendors.hiwin.qe.guideway.src import check
+        part = qe.parse(f'EGR{size}R1000C')
+        s = {k: float(v) for k, v in part.spec.items()
+             if k in ('WR', 'HR', 'd', 'D', 'P', 'E')}
+        measurement = {'bodies': [{'closed': True, 'bbox': {
+            'min': [-s['WR']/2, 0, 0], 'max': [s['WR']/2, 1000, s['HR']]}}]}
+        faces = []
+        y = s['E']
+        while y <= 1000-s['E']:
+            for label in ('d', 'D'):
+                faces.append({'cylinder': dict(radius=s[label]/2,
+                                               origin=[0, y, 7], axis=[0, 0, 1])})
+            y += s['P']
+        return check, part, measurement, faces
+
+    def test_all_sizes_and_unmeasured_depth(self):
+        for size in ('15', '20', '25', '30', '35'):
+            check, part, measurement, faces = self.fixture(size)
+            actual = check.rail_measurements(part, measurement, faces)
+            rows = {r[1]: r[0] for r in check.evaluate(part, actual).rows}
+            for label in ('WR', 'HR', 'rail_length', 'd', 'D', 'E', 'P'):
+                self.assertIs(rows[label], True, (size, label))
+            self.assertIs(rows['h'], False)
+            self.assertEqual(rows['rail_kg_m'], 'GAP')
+
+    def test_split_walls_and_reversed_axes(self):
+        import copy
+        check, part, measurement, faces = self.fixture()
+        split = copy.deepcopy(faces)
+        for face in split:
+            face['cylinder']['axis'] = [0, 0, -2]
+            face['cylinder']['origin'][2] = -13
+        self.assertEqual(check.rail_measurements(part, measurement, faces),
+                         check.rail_measurements(part, measurement, faces + split))
+
+    def test_errors_cannot_be_averaged_away(self):
+        for label in ('d', 'D', 'P', 'E'):
+            check, part, measurement, faces = self.fixture()
+            if label in ('d', 'D'):
+                offset = 0 if label == 'd' else 1
+                faces[4+offset]['cylinder']['radius'] += .1
+                faces[6+offset]['cylinder']['radius'] -= .1
+            else:
+                indexes = (4, 5) if label == 'P' else (-2, -1)
+                for i in indexes:
+                    faces[i]['cylinder']['origin'][1] += .2
+            actual = check.rail_measurements(part, measurement, faces)
+            row = next(r for r in check.evaluate(part, actual).rows if r[1] == label)
+            self.assertIs(row[0], False, label)
+
+    def test_missing_off_axis_or_unpaired_holes_fail(self):
+        for defect in ('missing', 'unpaired', 'off_centre', 'tilted'):
+            check, part, measurement, faces = self.fixture()
+            if defect == 'missing':
+                del faces[4:6]
+            elif defect == 'unpaired':
+                del faces[4]
+            elif defect == 'off_centre':
+                faces[4]['cylinder']['origin'][0] = 1
+            else:
+                faces[4]['cylinder']['axis'] = [0, 1, 0]
+            rows = check.evaluate(part, check.rail_measurements(part, measurement, faces)).rows
+            self.assertTrue(any(r[0] is False for r in rows if r[1] in ('d', 'D', 'P')))
+
+    def test_absent_or_multiple_or_open_bodies(self):
+        check, part, measurement, faces = self.fixture()
+        for bodies in ([], measurement['bodies'] * 2,
+                       [dict(measurement['bodies'][0], closed=False)]):
+            self.assertEqual(check.rail_measurements(part, {'bodies': bodies}, faces), {})
