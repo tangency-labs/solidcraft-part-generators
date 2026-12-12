@@ -91,3 +91,38 @@ class PrintedAuditTests(unittest.TestCase):
         for size in HG.SIZES:
             self.assertGreater(float(rows['HGR'+size+'T']['mass_kg_m']),
                                float(rows['HGR'+size+'R']['mass_kg_m']))
+
+
+class DeclaredOmissionTests(unittest.TestCase):
+    def test_every_sample_omission_is_gap_without_fabricated_actual(self):
+        from runtime.check import GAP, Rows
+        checker = importlib.import_module('vendors.hiwin.hg.guideway.src.check')
+        for line in (ROOT/'codes.txt').read_text().splitlines():
+            code = line.split('#')[0].strip()
+            if not code or code.startswith('!'):
+                continue
+            with self.subTest(code=code):
+                rows = Rows()
+                checker.catalogue_gaps(rows, HG.parse(code))
+                self.assertTrue(rows.rows)
+                self.assertTrue(all(r[0] == GAP for r in rows.rows))
+                self.assertTrue(all(r[3] == '-' for r in rows.rows))
+                self.assertTrue(all(r[5] and r[6] for r in rows.rows))
+
+    def test_missing_model_still_fails_despite_declared_omissions(self):
+        from unittest.mock import patch
+        from runtime.check import GAP
+        checker = importlib.import_module('vendors.hiwin.hg.guideway.src.check')
+        with patch.object(checker, 'run_measure', return_value=[{'bodies': []}]):
+            rows = checker.check(HG.parse('HGR20R1000'), 'unused', 'unused')
+        self.assertTrue(any(r[0] is False for r in rows.rows))
+        self.assertTrue(any(r[0] == GAP for r in rows.rows))
+        outline = next(r for r in rows.rows if r[1] == 'catalogue outline')
+        self.assertEqual(outline[0], GAP)
+        self.assertEqual(outline[3], '-')
+
+    def test_omission_requires_explanation(self):
+        from runtime.check import Rows
+        checker = importlib.import_module('vendors.hiwin.hg.guideway.src.check')
+        with self.assertRaises(ValueError):
+            checker.omission(Rows(), 'unimplemented', 1, 'S7 p.38', ' ')

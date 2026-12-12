@@ -43,7 +43,7 @@ def independent(code, props, build):
     key = 'HGR'+part.size+part.rail_mount
     row = next(r for r in read_csv(DATA/'rail-masses.csv') if r['key'] == key)
     return [dict(item='Rail mass kg/m', published=float(row['mass_kg_m']),
-                 ours=None, tol_pct=0, gap='No independent density in supplied catalogue pages.',
+                 ours=None, tol_pct=0, gap='Rail raceways omitted; envelope volume is not the catalogue section.',
                  how=row['source']+' '+row['page']+'; no density fitting')]
 
 
@@ -54,5 +54,5 @@ def notes(code, props, drw):
         f"{drw.get('scale_x_vs_y', 1):.6f}; half-stroke uncertainty: {drw.get('stroke_mm', 0)/2:.6f} mm. No back-solving or tuning.",
         'Top-mounted rails use the same external profile schematic; hidden bottom-mount thread lines are excluded by stroke width. No hole comparison claimed by this section.',
         'GAP: block overlays and complete flange/raceway geometry remain unverified.',
-        'GAP: catalogue masses are transcribed, but independent density is unavailable.'
+        'GAP: block balls, seals and end caps and rail raceways are omitted; envelope volumes cannot establish catalogue masses.'
     ]

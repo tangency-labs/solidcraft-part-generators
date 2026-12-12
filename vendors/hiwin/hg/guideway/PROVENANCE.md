@@ -60,7 +60,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Draft envelope geometry only; flange steps and raceways await catalogue vector measurement. No drawing-match claim.
 - Only the sample codes are currently insertable; other catalogue-valid codes are not modelled by the design reader.
 - Seals, grease nipples, end caps, screws, chamfers, preload and accuracy effects are not modelled. Block end envelopes are appearance, approximate.
-- Mass is a GAP: no independently sourced density has been established.
+- Mass is a GAP: balls, seals, end caps, flange steps and rail raceways are omitted; envelope volumes do not represent complete catalogue parts.
 - Block placement and 10 mm spacing are illustration choices.
 
 ## Stamp stored on a placed part
