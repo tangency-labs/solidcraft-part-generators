@@ -27,12 +27,21 @@ fn resolve(fields) {
     }
     let material = table("types", typ, "material");
     if material == () {
-        let known = ["RSFJ", "ZSFJ", "PSFG", "PSSFG", "SFJT", "SSFJT", "PSFJT", "PSSFJT", "SFJC", "SSFJC", "PSFJC", "PSSFJC", "SFJW", "SSFJW", "PSFJW", "PSSFJW", "SFJZ", "SSFJZ", "PSFJZ", "PSSFJZ", "SFPG", "SSFPG", "PSFPG", "PSSFPG", "SFPH", "SSFPH", "PSFPH", "PSSFPH", "PFPGH"];
+        let known = ["PSFG", "PSSFG", "SFJT", "SSFJT", "PSFJT", "PSSFJT", "SFJC", "SSFJC", "PSFJC", "PSSFJC", "SFJW", "SSFJW", "PSFJW", "PSSFJW", "SFJZ", "SSFJZ", "PSFJZ", "PSSFJZ", "SFPG", "SSFPG", "PSFPG", "PSSFPG", "SFPH", "SSFPH", "PSFPH", "PSSFPH", "PFPGH"];
         if known.contains(typ) { refuse("unmodelled", "valid type, not modelled"); }
         refuse("invalid", "type not listed in the modelled US tables");
     }
     let minimum = table("sizes", size, "l_min");
     if minimum == () { refuse("invalid", "diameter not listed on US p.202"); }
+    let stock_key = typ + size;
+    if typ == "RSFJ" || typ == "ZSFJ" {
+        if table("stock", stock_key, "l_min") == () {
+            refuse("invalid", "diameter not listed for " + typ + " on US p.202");
+        }
+    }
+    if typ == "ZSFJ" && alt != "NONE" {
+        refuse("unmodelled", "ZSFJ stocked fixed dimensions only (US p.202); alterations not modelled");
+    }
     if alt != "NONE" && alt != "LKC" {
         refuse("unmodelled", "alteration not modelled; only LKC is supported (US p.203)");
     }
@@ -45,12 +54,25 @@ fn resolve(fields) {
     }
     minimum = tnum("sizes", size, "l_min");
     let maximum = tnum("sizes", size, "l_max");
+    if typ == "RSFJ" || typ == "ZSFJ" {
+        minimum = tnum("stock", stock_key, "l_min");
+        maximum = tnum("stock", stock_key, "l_max");
+    }
+    if typ == "ZSFJ" {
+        let allowed = table("stock", stock_key, "fixed_lengths").to_string().split("|");
+        let stocked = false;
+        for item in allowed {
+            if item.to_float() == length { stocked = true; }
+        }
+        if !stocked { refuse("invalid", "ZSFJ requires a stocked fixed length (US p.202)"); }
+    }
     if length < minimum || length > maximum {
         refuse("invalid", "L outside diameter-specific US p.202 range");
     }
     let desc = "MISUMI 2019 US pp.202–203. End chamfers not modelled. Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: typ, diameter: fields.size, length: fields.length, alts: alt };
-    let props = #{ part_number: pn, material: material.to_string(), description: desc };
+    let finish = table("types", typ, "finish").to_string();
+    let props = #{ part_number: pn, finish: finish, material: material.to_string(), description: desc };
     #{ configuration: size.to_string(), parameters: params, properties: props }
 }
 fn fields(configuration, parameters) {

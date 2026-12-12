@@ -11,13 +11,13 @@ spec = importlib.util.spec_from_file_location('sfj_test', SRC / '__init__.py', s
 package = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = package
 spec.loader.exec_module(package)
-from sfj_test.shaft import parse, SIZES, TYPES, REFUSALS
+from sfj_test.shaft import parse, SIZES, TYPES, REFUSALS, STOCK
 from sfj_test.check import evaluate
 
 
 class ShaftTests(unittest.TestCase):
     def test_every_size_and_finish_boundaries(self):
-        for typ in TYPES:
+        for typ in TYPES.keys() - {'RSFJ', 'ZSFJ'}:
             for size, row in SIZES.items():
                 for length in (row['l_min'], row['l_max']):
                     with self.subTest(typ=typ, size=size, length=length):
@@ -25,6 +25,28 @@ class ShaftTests(unittest.TestCase):
                 for length in (float(row['l_min'])-1, float(row['l_max'])+1):
                     with self.assertRaisesRegex(ValueError, 'range'):
                         parse(f'{typ}{size}-{length}')
+
+    def test_special_stock_tables(self):
+        for key, row in STOCK.items():
+            typ = 'RSFJ' if key.startswith('R') else 'ZSFJ'
+            size = key[len(typ):]
+            lengths = (row['l_min'], row['l_max'])
+            if typ == 'ZSFJ':
+                lengths = row['fixed_lengths'].split('|')
+            for length in lengths:
+                part = parse(f'{key}-{length}')
+                self.assertEqual(part.spec['l_max'], row['l_max'])
+                self.assertEqual(part.spec['g6_lower'], SIZES[size]['g6_lower'])
+            for length in (int(row['l_min'])-1, int(row['l_max'])+1):
+                with self.assertRaises(ValueError):
+                    parse(f'{key}-{length}')
+            if typ == 'RSFJ':
+                self.assertTrue(parse(f'{key}-{row["l_min"]}.1-LKC').precision)
+        for code in ('RSFJ35-100', 'RSFJ40-100', 'RSFJ50-100',
+                     'RSFJ6-19', 'RSFJ6-501', 'ZSFJ6-100',
+                     'ZSFJ12-200', 'ZSFJ10-100-LKC'):
+            with self.subTest(code=code), self.assertRaises(ValueError):
+                parse(code)
 
     def test_economy_refusal_and_suggestions(self):
         for code, row in REFUSALS.items():

@@ -16,7 +16,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S203 | MISUMI FA 2019 US straight shaft alterations | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf | 203 |
 | S204 | MISUMI US ordering-code resolution supplied with the task; availability only, not dimensions | https://us.misumi-ec.com/ | Ordering-code lookup checked 2026-12-11 |
 
-120 cited rows (120 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+157 cited rows (157 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -140,21 +140,59 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 118 | D50 h5_lower | -0.011 | S202 | 202, straight shaft ordering table | published |
 | 119 | D50 c_max | 1 | S202 | 202, straight shaft ordering table | published |
 | 120 | LKC increment and length tolerance | 0.1 mm increment; ±0.03 below 200; ±0.05 below 500; ±0.1 otherwise | S203 | 203, LKC alteration table | published |
+| 121 | RSFJ3 l_min | 10 | S202 | 202, low temperature black chrome ordering table | published |
+| 122 | RSFJ3 l_max | 400 | S202 | 202, low temperature black chrome ordering table | published |
+| 123 | RSFJ4 l_min | 10 | S202 | 202, low temperature black chrome ordering table | published |
+| 124 | RSFJ4 l_max | 400 | S202 | 202, low temperature black chrome ordering table | published |
+| 125 | RSFJ5 l_min | 10 | S202 | 202, low temperature black chrome ordering table | published |
+| 126 | RSFJ5 l_max | 400 | S202 | 202, low temperature black chrome ordering table | published |
+| 127 | RSFJ6 l_min | 20 | S202 | 202, low temperature black chrome ordering table | published |
+| 128 | RSFJ6 l_max | 500 | S202 | 202, low temperature black chrome ordering table | published |
+| 129 | RSFJ8 l_min | 20 | S202 | 202, low temperature black chrome ordering table | published |
+| 130 | RSFJ8 l_max | 500 | S202 | 202, low temperature black chrome ordering table | published |
+| 131 | RSFJ10 l_min | 20 | S202 | 202, low temperature black chrome ordering table | published |
+| 132 | RSFJ10 l_max | 500 | S202 | 202, low temperature black chrome ordering table | published |
+| 133 | RSFJ12 l_min | 20 | S202 | 202, low temperature black chrome ordering table | published |
+| 134 | RSFJ12 l_max | 500 | S202 | 202, low temperature black chrome ordering table | published |
+| 135 | RSFJ13 l_min | 25 | S202 | 202, low temperature black chrome ordering table | published |
+| 136 | RSFJ13 l_max | 500 | S202 | 202, low temperature black chrome ordering table | published |
+| 137 | RSFJ15 l_min | 25 | S202 | 202, low temperature black chrome ordering table | published |
+| 138 | RSFJ15 l_max | 500 | S202 | 202, low temperature black chrome ordering table | published |
+| 139 | RSFJ16 l_min | 30 | S202 | 202, low temperature black chrome ordering table | published |
+| 140 | RSFJ16 l_max | 500 | S202 | 202, low temperature black chrome ordering table | published |
+| 141 | RSFJ18 l_min | 30 | S202 | 202, low temperature black chrome ordering table | published |
+| 142 | RSFJ18 l_max | 500 | S202 | 202, low temperature black chrome ordering table | published |
+| 143 | RSFJ20 l_min | 30 | S202 | 202, low temperature black chrome ordering table | published |
+| 144 | RSFJ20 l_max | 500 | S202 | 202, low temperature black chrome ordering table | published |
+| 145 | RSFJ25 l_min | 35 | S202 | 202, low temperature black chrome ordering table | published |
+| 146 | RSFJ25 l_max | 500 | S202 | 202, low temperature black chrome ordering table | published |
+| 147 | RSFJ30 l_min | 35 | S202 | 202, low temperature black chrome ordering table | published |
+| 148 | RSFJ30 l_max | 500 | S202 | 202, low temperature black chrome ordering table | published |
+| 149 | ZSFJ10 l_min | 100 | S202 | 202, fixed length ordering table | published |
+| 150 | ZSFJ10 l_max | 100 | S202 | 202, fixed length ordering table | published |
+| 151 | ZSFJ10 fixed_lengths | 100 | S202 | 202, fixed length ordering table | published |
+| 152 | ZSFJ12 l_min | 100 | S202 | 202, fixed length ordering table | published |
+| 153 | ZSFJ12 l_max | 300 | S202 | 202, fixed length ordering table | published |
+| 154 | ZSFJ12 fixed_lengths | 100\|300 | S202 | 202, fixed length ordering table | published |
+| 155 | ZSFJ20 l_min | 200 | S202 | 202, fixed length ordering table | published |
+| 156 | ZSFJ20 l_max | 300 | S202 | 202, fixed length ordering table | published |
+| 157 | ZSFJ20 fixed_lengths | 200\|300 | S202 | 202, fixed length ordering table | published |
 
 Data tables (every row cites a source id and page):
 
 - `data/refusals.csv`: 22 rows
 - `data/sizes.csv`: 17 rows
-- `data/types.csv`: 8 rows
+- `data/stock.csv`: 17 rows
+- `data/types.csv`: 10 rows
 
-Sources hash: `sha256:56d1eea6ffefc624747bf844ea25eb7773e68f3c66714ed870f3d6639e67c21e` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:a8b63f93635a6f5c9e03a093bbc1b8556652eb396800c3dc450f5fd50817977e` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 27.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 33.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -176,7 +214,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sfj.shaft",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:56d1eea6ffefc624747bf844ea25eb7773e68f3c66714ed870f3d6639e67c21e"
+  "sources_hash": "sha256:a8b63f93635a6f5c9e03a093bbc1b8556652eb396800c3dc450f5fd50817977e"
 }
 ```
 

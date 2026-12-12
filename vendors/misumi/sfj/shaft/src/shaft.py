@@ -9,6 +9,7 @@ def read(name):
     with (DATA / name).open(newline='') as stream:
         return list(csv.DictReader(stream))
 SIZES = {r['key']: r for r in read('sizes.csv')}
+STOCK = {r['key']: r for r in read('stock.csv')}
 TYPES = {r['key']: r for r in read('types.csv')}
 REFUSALS = {r['key']: r for r in read('refusals.csv')}
 @dataclass(frozen=True)
@@ -20,7 +21,18 @@ class Shaft:
     precision: bool
     @property
     def spec(self):
-        return SIZES[self.size]
+        return spec_for(self.part_type, self.size)
+
+def spec_for(typ, size):
+    if size not in SIZES:
+        raise ValueError('diameter not listed on US p.202')
+    spec = dict(SIZES[size])
+    if typ in ('RSFJ', 'ZSFJ'):
+        stock = STOCK.get(typ + size)
+        if stock is None:
+            raise ValueError('diameter not listed for ' + typ + ' on US p.202')
+        spec.update(stock)
+    return spec
 
 def parse(code, **opts):
     code = code.strip().upper()
@@ -35,11 +47,12 @@ def parse(code, **opts):
         raise ValueError('expected TYPEdiameter-length[-LKC]')
     typ, size, length, alt = match.groups()
     if typ not in TYPES:
-        if typ in {'RSFJ','ZSFJ','PSFG','PSSFG','SFJT','SSFJT','PSFJT','PSSFJT','SFJC','SSFJC','PSFJC','PSSFJC','SFJW','SSFJW','PSFJW','PSSFJW','SFJZ','SSFJZ','PSFJZ','PSSFJZ','SFPG','SSFPG','PSFPG','PSSFPG','SFPH','SSFPH','PSFPH','PSSFPH','PFPGH'}:
+        if typ in {'PSFG','PSSFG','SFJT','SSFJT','PSFJT','PSSFJT','SFJC','SSFJC','PSFJC','PSSFJC','SFJW','SSFJW','PSFJW','PSSFJW','SFJZ','SSFJZ','PSFJZ','PSSFJZ','SFPG','SSFPG','PSFPG','PSSFPG','SFPH','SSFPH','PSFPH','PSSFPH','PFPGH'}:
             raise ValueError('valid type, not modelled')
         raise ValueError('type not listed in the modelled US tables')
-    if size not in SIZES:
-        raise ValueError('diameter not listed on US p.202')
+    spec = spec_for(typ, size)
+    if typ == 'ZSFJ' and alt is not None:
+        raise ValueError('ZSFJ stocked fixed dimensions only (US p.202); alterations not modelled')
     if alt not in (None, 'LKC'):
         raise ValueError('alteration not modelled; only LKC is supported (US p.203)')
     try:
@@ -49,7 +62,8 @@ def parse(code, **opts):
     increment = Decimal('.1') if alt else Decimal(1)
     if value % increment:
         raise ValueError('L requires 1 mm increments, or 0.1 mm with LKC (US pp.202–203)')
-    spec = SIZES[size]
     if not Decimal(spec['l_min']) <= value <= Decimal(spec['l_max']):
         raise ValueError('L outside diameter-specific US p.202 range')
+    if typ == 'ZSFJ' and value not in {Decimal(v) for v in spec['fixed_lengths'].split('|')}:
+        raise ValueError('ZSFJ requires a stocked fixed length (US p.202)')
     return Shaft(code, typ, size, float(value), bool(alt))

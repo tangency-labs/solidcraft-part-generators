@@ -979,3 +979,299 @@ value = "0.1 mm increment; ±0.03 below 200; ±0.05 below 500; ±0.1 otherwise"
 source = ["S203"]
 page = "203, LKC alteration table"
 status = "published"
+
+[[dimension]]
+id = 121
+item = "RSFJ3 l_min"
+value = "10"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 122
+item = "RSFJ3 l_max"
+value = "400"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 123
+item = "RSFJ4 l_min"
+value = "10"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 124
+item = "RSFJ4 l_max"
+value = "400"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 125
+item = "RSFJ5 l_min"
+value = "10"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 126
+item = "RSFJ5 l_max"
+value = "400"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 127
+item = "RSFJ6 l_min"
+value = "20"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 128
+item = "RSFJ6 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 129
+item = "RSFJ8 l_min"
+value = "20"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 130
+item = "RSFJ8 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 131
+item = "RSFJ10 l_min"
+value = "20"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 132
+item = "RSFJ10 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 133
+item = "RSFJ12 l_min"
+value = "20"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 134
+item = "RSFJ12 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 135
+item = "RSFJ13 l_min"
+value = "25"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 136
+item = "RSFJ13 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 137
+item = "RSFJ15 l_min"
+value = "25"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 138
+item = "RSFJ15 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 139
+item = "RSFJ16 l_min"
+value = "30"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 140
+item = "RSFJ16 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 141
+item = "RSFJ18 l_min"
+value = "30"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 142
+item = "RSFJ18 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 143
+item = "RSFJ20 l_min"
+value = "30"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 144
+item = "RSFJ20 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 145
+item = "RSFJ25 l_min"
+value = "35"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 146
+item = "RSFJ25 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 147
+item = "RSFJ30 l_min"
+value = "35"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 148
+item = "RSFJ30 l_max"
+value = "500"
+source = ["S202"]
+page = "202, low temperature black chrome ordering table"
+status = "published"
+
+[[dimension]]
+id = 149
+item = "ZSFJ10 l_min"
+value = "100"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 150
+item = "ZSFJ10 l_max"
+value = "100"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 151
+item = "ZSFJ10 fixed_lengths"
+value = "100"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 152
+item = "ZSFJ12 l_min"
+value = "100"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 153
+item = "ZSFJ12 l_max"
+value = "300"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 154
+item = "ZSFJ12 fixed_lengths"
+value = "100|300"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 155
+item = "ZSFJ20 l_min"
+value = "200"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 156
+item = "ZSFJ20 l_max"
+value = "300"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
+
+[[dimension]]
+id = 157
+item = "ZSFJ20 fixed_lengths"
+value = "200|300"
+source = ["S202"]
+page = "202, fixed length ordering table"
+status = "published"
