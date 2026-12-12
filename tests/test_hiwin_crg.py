@@ -49,13 +49,13 @@ class CRGTests(unittest.TestCase):
             measurement = {'bodies': [{'closed': True, 'bbox': {'min': [0, -float(spec['W'])/2, float(spec['H1'])],
                                                'max': [float(spec['L']), float(spec['W'])/2, float(spec['H'])]}}]}
             faces = []
-            if spec.get('tap_depth'):
-                for x in ((float(spec['L'])-float(spec['C']))/2,
-                          (float(spec['L'])+float(spec['C']))/2):
-                    for y in (-float(spec['B'])/2, 0, float(spec['B'])/2):
-                        faces.append({'cylinder': {'axis': [0, 0, 1],
-                                      'origin': [x, y, float(spec['H'])],
-                                      'radius': float(spec['nominal_M'])/2}})
+            for side in (-1, 1):
+                for y in (-float(spec['B'])/2, 0, float(spec['B'])/2):
+                    pitch = spec['C1'] if y == 0 and spec['C1'] else spec['C']
+                    x = (float(spec['L']) + side*float(pitch))/2
+                    faces.append({'cylinder': {'axis': [0, 0, 1],
+                                  'origin': [x, y, float(spec['H'])],
+                                  'radius': float(spec['nominal_M'])/2}})
             depths = [float(spec['tap_depth'])]*6 if spec.get('tap_depth') else []
             result = check.evaluate(part, measurement, faces, depths).rows
             commands = check.depth_commands(part)
@@ -69,6 +69,11 @@ class CRGTests(unittest.TestCase):
                     floor, top = command['params']['items']
                     self.assertAlmostEqual(top['point'][2]-floor['point'][2], depth)
                     self.assertGreater(abs(top['point'][1]-floor['point'][1]), float(spec['nominal_M'])/2)
+            if not spec['tap_depth']:
+                faces[1]['cylinder']['origin'][0] += 1
+                bad = check.evaluate(part, measurement, faces).rows
+                self.assertTrue(any(r[0] is False and r[1] == 'C1' for r in bad))
+                faces[1]['cylinder']['origin'][0] -= 1
             if faces:
                 # The former four-corner pattern must fail the printed 6-M rule.
                 corners = [face for face in faces if face['cylinder']['origin'][1] != 0]
@@ -102,7 +107,7 @@ class CRGTests(unittest.TestCase):
                 self.assertEqual(row[2], f"{float(rail[key]):.4g}")
                 self.assertIn('printed p.' + rail['page'], row[5])
             for key in ('B', 'C', 'nominal_M', 'B1', 'C1', 'T1', 'tap_depth'):
-                if spec.get(key) and not (spec.get('tap_depth') and key in ('B', 'C', 'nominal_M', 'B1', 'tap_depth')):
+                if spec.get(key) and key not in ('B', 'C', 'nominal_M', 'B1', 'tap_depth', 'C1'):
                     self.assertIn(key, gaps)
             missing = check.evaluate(part, {}).rows
             self.assertTrue(any(r[0] is False for r in missing), model)
@@ -138,7 +143,10 @@ class CRGTests(unittest.TestCase):
             spec = reader.BLOCKS[row['name']]
             square = bool(spec['tap_depth'])
             for cut in cuts:
-                self.assertEqual(row['values']['suppress:'+cut['name']], not square)
+                self.assertFalse(row['values']['suppress:'+cut['name']])
+            self.assertEqual(float(row['values']['param:center_pitch_x']), float(spec['C1'] or spec['C']))
+            if not square:
+                self.assertEqual(float(row['values']['param:hole_depth']), float(spec['H'])-float(spec['H1']))
             if square:
                 self.assertLess(float(spec['tap_depth']), float(spec['H'])-float(spec['H1']))
                 self.assertLess(float(spec['nominal_M']), float(spec['B']))

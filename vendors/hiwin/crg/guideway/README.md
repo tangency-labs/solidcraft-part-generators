@@ -1,6 +1,6 @@
 # HIWIN CRG guideway
 
-Version 0.1.0 remains incomplete: block envelopes with nominal square-block mounting bores, not usable guideway geometry.
+Version 0.1.0 remains incomplete: block envelopes with nominal mounting bores, not usable guideway geometry.
 Sources: HIWIN Linear Guideway G99TE24-2410 (2024), printed pp.173, 183–185.
 The data includes eight rail sizes and 43 block variants: 15 CRGH square blocks,
 13 CRGL low square blocks and 15 CRGW flange blocks. CRGL65 and super-heavy
@@ -9,10 +9,11 @@ CC/HC. Each data row cites its own printed dimension table.
 
 The recipe contains rectangular envelopes for every tabulated block. L, W,
 H (top above the rail datum) and H1 (bottom clearance) are measured. Square blocks have six nominal bores (the printed 6-M × l pattern) at printed B/C pitches and tap depth.
-Diameter, centres and B1 edge offsets are independently checked from cylinder
+Diameter, centers and B1 edge offsets are independently checked from cylinder
 faces and body bounds. Each tap depth is checked by a floor-to-top face-distance
-probe; missing or incorrect measurements fail. CI must validate the face picks. Flange mounting and C1/T1
-remain GAPs. Missing or incorrect envelope measurements fail. No fit, mounting,
+probe; missing or incorrect measurements fail. CI must validate the face picks. Flange blocks have six nominal through bores: four outer holes use C and
+two center-row holes use C1 (p.185). C1 is independently measured. T1 and
+the flange profile remain GAPs. Missing or incorrect envelope measurements fail. No fit, mounting,
 mass or drawing proof is claimed. Density is not established, so published block
 masses remain GAPs; no density has been selected to match an envelope. The
 checker also reports each companion rail label (WR, HR, HC, D, h, d, P, E)
@@ -25,7 +26,7 @@ assemblies are refused explicitly because their geometry is not implemented.
 No fillets or drawn-only values are used; no back-solving or source conflict
 is claimed. Printed labels take precedence over drawing proportions.
 
-Pending: rail and assembly recipes and grammar, flange mounting holes, flange
+Pending: rail and assembly recipes and grammar, flange
 and seating profiles, cover-strip fixtures, independent probes for the remaining
 labels, vector crops, stroke widths and two-axis scales. CI must build and
 inspect the recipe. DRAWINGS is empty and no overlay agreement is claimed.

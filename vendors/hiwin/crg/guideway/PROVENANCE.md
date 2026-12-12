@@ -44,9 +44,9 @@ Sources hash: `sha256:65fbbbfc9e0e65cef63d138131e8444fdb325acde5a65a7124e66aca48
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
 - INCOMPLETE: envelope only; not suitable for fit or function
-- Rail, assemblies and options are not modelled; CRGL and CRGW are envelopes only
-- Flange mounting holes, rail seating, rollers, seals, end caps, grease nipples and cover strip are not modelled
-- Beyond block envelopes, square-block nominal mounting diameters, centres, B/C pitches, B1 edge offsets and mounting depths are checked; remaining labels are GAPs; mass and vector proof remain GAPs
+- Rail, assemblies and options are not modeled; block profiles are incomplete
+- Flange profile, rail seating, rollers, seals, end caps, grease nipples and cover strip are not modeled
+- Beyond block envelopes, nominal mounting diameters, centers, B/C pitches, B1 edge offsets, flange C1 pitch and square-block mounting depths are checked; remaining labels are GAPs; mass and vector proof remain GAPs
 
 ## Stamp stored on a placed part
 

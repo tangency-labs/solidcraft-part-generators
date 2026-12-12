@@ -3,6 +3,15 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "center_pitch_x",
+        "expression": "26",
+        "unit": "mm",
+        "comment": "Printed flange center-row pitch C1, p.185"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "hole_pitch_y",
         "expression": "26",
         "unit": "mm",
@@ -187,7 +196,7 @@
         "diameter": "hole_d",
         "height": "hole_depth",
         "base": [
-          "(body_length-hole_pitch_x)/2",
+          "(body_length-center_pitch_x)/2",
           "0",
           "clearance+body_height-hole_depth"
         ],
@@ -202,7 +211,7 @@
         "diameter": "hole_d",
         "height": "hole_depth",
         "base": [
-          "(body_length+hole_pitch_x)/2",
+          "(body_length+center_pitch_x)/2",
           "0",
           "clearance+body_height-hole_depth"
         ],
@@ -222,7 +231,8 @@
           "hole_d",
           "hole_depth",
           "hole_pitch_x",
-          "hole_pitch_y"
+          "hole_pitch_y",
+          "center_pitch_x"
         ],
         "features": [
           "NominalMount00",
@@ -252,7 +262,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "26"
         }
       }
     },
@@ -274,7 +285,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "36"
         }
       }
     },
@@ -296,7 +308,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
         }
       }
     },
@@ -318,7 +331,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
         }
       }
     },
@@ -340,7 +354,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
         }
       }
     },
@@ -362,7 +377,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
         }
       }
     },
@@ -384,7 +400,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
         }
       }
     },
@@ -406,7 +423,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
         }
       }
     },
@@ -428,7 +446,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "72"
         }
       }
     },
@@ -450,7 +469,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
         }
       }
     },
@@ -472,7 +492,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "80"
         }
       }
     },
@@ -494,7 +515,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "75"
         }
       }
     },
@@ -516,7 +538,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "95"
         }
       }
     },
@@ -538,7 +561,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "70"
         }
       }
     },
@@ -560,7 +584,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "120"
         }
       }
     },
@@ -582,7 +607,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "26"
         }
       }
     },
@@ -596,15 +622,16 @@
           "param:body_height": "20.0",
           "param:clearance": "4",
           "param:hole_d": "5",
-          "param:hole_depth": "1",
+          "param:hole_depth": "20.0",
           "param:hole_pitch_x": "30",
           "param:hole_pitch_y": "38",
-          "suppress:NominalMount00": true,
-          "suppress:NominalMount01": true,
-          "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true,
-          "suppress:NominalMount02": true,
-          "suppress:NominalMount12": true
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "26"
         }
       }
     },
@@ -626,7 +653,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "36"
         }
       }
     },
@@ -640,15 +668,16 @@
           "param:body_height": "25.0",
           "param:clearance": "5",
           "param:hole_d": "6",
-          "param:hole_depth": "1",
+          "param:hole_depth": "25.0",
           "param:hole_pitch_x": "40",
           "param:hole_pitch_y": "53",
-          "suppress:NominalMount00": true,
-          "suppress:NominalMount01": true,
-          "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true,
-          "suppress:NominalMount02": true,
-          "suppress:NominalMount12": true
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
         }
       }
     },
@@ -670,7 +699,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
         }
       }
     },
@@ -684,15 +714,16 @@
           "param:body_height": "25.0",
           "param:clearance": "5",
           "param:hole_d": "6",
-          "param:hole_depth": "1",
+          "param:hole_depth": "25.0",
           "param:hole_pitch_x": "40",
           "param:hole_pitch_y": "53",
-          "suppress:NominalMount00": true,
-          "suppress:NominalMount01": true,
-          "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true,
-          "suppress:NominalMount02": true,
-          "suppress:NominalMount12": true
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
         }
       }
     },
@@ -714,7 +745,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
         }
       }
     },
@@ -728,15 +760,16 @@
           "param:body_height": "30.5",
           "param:clearance": "5.5",
           "param:hole_d": "8",
-          "param:hole_depth": "1",
+          "param:hole_depth": "30.5",
           "param:hole_pitch_x": "45",
           "param:hole_pitch_y": "57",
-          "suppress:NominalMount00": true,
-          "suppress:NominalMount01": true,
-          "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true,
-          "suppress:NominalMount02": true,
-          "suppress:NominalMount12": true
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
         }
       }
     },
@@ -758,7 +791,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
         }
       }
     },
@@ -772,15 +806,16 @@
           "param:body_height": "30.5",
           "param:clearance": "5.5",
           "param:hole_d": "8",
-          "param:hole_depth": "1",
+          "param:hole_depth": "30.5",
           "param:hole_pitch_x": "45",
           "param:hole_pitch_y": "57",
-          "suppress:NominalMount00": true,
-          "suppress:NominalMount01": true,
-          "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true,
-          "suppress:NominalMount02": true,
-          "suppress:NominalMount12": true
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
         }
       }
     },
@@ -802,7 +837,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
         }
       }
     },
@@ -816,15 +852,16 @@
           "param:body_height": "36.0",
           "param:clearance": "6",
           "param:hole_d": "10",
-          "param:hole_depth": "1",
+          "param:hole_depth": "36.0",
           "param:hole_pitch_x": "52",
           "param:hole_pitch_y": "72",
-          "suppress:NominalMount00": true,
-          "suppress:NominalMount01": true,
-          "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true,
-          "suppress:NominalMount02": true,
-          "suppress:NominalMount12": true
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "44"
         }
       }
     },
@@ -846,7 +883,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
         }
       }
     },
@@ -860,15 +898,16 @@
           "param:body_height": "36.0",
           "param:clearance": "6",
           "param:hole_d": "10",
-          "param:hole_depth": "1",
+          "param:hole_depth": "36.0",
           "param:hole_pitch_x": "52",
           "param:hole_pitch_y": "72",
-          "suppress:NominalMount00": true,
-          "suppress:NominalMount01": true,
-          "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true,
-          "suppress:NominalMount02": true,
-          "suppress:NominalMount12": true
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "44"
         }
       }
     },
@@ -890,7 +929,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
         }
       }
     },
@@ -904,15 +944,16 @@
           "param:body_height": "41.5",
           "param:clearance": "6.5",
           "param:hole_d": "10",
-          "param:hole_depth": "1",
+          "param:hole_depth": "41.5",
           "param:hole_pitch_x": "62",
           "param:hole_pitch_y": "82",
-          "suppress:NominalMount00": true,
-          "suppress:NominalMount01": true,
-          "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true,
-          "suppress:NominalMount02": true,
-          "suppress:NominalMount12": true
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "52"
         }
       }
     },
@@ -934,7 +975,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "72"
         }
       }
     },
@@ -948,15 +990,16 @@
           "param:body_height": "41.5",
           "param:clearance": "6.5",
           "param:hole_d": "10",
-          "param:hole_depth": "1",
+          "param:hole_depth": "41.5",
           "param:hole_pitch_x": "62",
           "param:hole_pitch_y": "82",
-          "suppress:NominalMount00": true,
-          "suppress:NominalMount01": true,
-          "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true,
-          "suppress:NominalMount02": true,
-          "suppress:NominalMount12": true
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "52"
         }
       }
     },
@@ -978,7 +1021,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
         }
       }
     },
@@ -992,15 +1036,16 @@
           "param:body_height": "52.0",
           "param:clearance": "8",
           "param:hole_d": "12",
-          "param:hole_depth": "1",
+          "param:hole_depth": "52.0",
           "param:hole_pitch_x": "80",
           "param:hole_pitch_y": "100",
-          "suppress:NominalMount00": true,
-          "suppress:NominalMount01": true,
-          "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true,
-          "suppress:NominalMount02": true,
-          "suppress:NominalMount12": true
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
         }
       }
     },
@@ -1022,7 +1067,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "80"
         }
       }
     },
@@ -1036,15 +1082,16 @@
           "param:body_height": "52.0",
           "param:clearance": "8",
           "param:hole_d": "12",
-          "param:hole_depth": "1",
+          "param:hole_depth": "52.0",
           "param:hole_pitch_x": "80",
           "param:hole_pitch_y": "100",
-          "suppress:NominalMount00": true,
-          "suppress:NominalMount01": true,
-          "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true,
-          "suppress:NominalMount02": true,
-          "suppress:NominalMount12": true
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
         }
       }
     },
@@ -1066,7 +1113,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "75"
         }
       }
     },
@@ -1080,15 +1128,16 @@
           "param:body_height": "60.0",
           "param:clearance": "10",
           "param:hole_d": "14",
-          "param:hole_depth": "1",
+          "param:hole_depth": "60.0",
           "param:hole_pitch_x": "95",
           "param:hole_pitch_y": "116",
-          "suppress:NominalMount00": true,
-          "suppress:NominalMount01": true,
-          "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true,
-          "suppress:NominalMount02": true,
-          "suppress:NominalMount12": true
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "70"
         }
       }
     },
@@ -1110,7 +1159,8 @@
           "suppress:NominalMount10": false,
           "suppress:NominalMount11": false,
           "suppress:NominalMount02": false,
-          "suppress:NominalMount12": false
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "95"
         }
       }
     },
@@ -1124,15 +1174,16 @@
           "param:body_height": "60.0",
           "param:clearance": "10",
           "param:hole_d": "14",
-          "param:hole_depth": "1",
+          "param:hole_depth": "60.0",
           "param:hole_pitch_x": "95",
           "param:hole_pitch_y": "116",
-          "suppress:NominalMount00": true,
-          "suppress:NominalMount01": true,
-          "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true,
-          "suppress:NominalMount02": true,
-          "suppress:NominalMount12": true
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "70"
         }
       }
     },
@@ -1146,15 +1197,16 @@
           "param:body_height": "78.0",
           "param:clearance": "12",
           "param:hole_d": "16",
-          "param:hole_depth": "1",
+          "param:hole_depth": "78.0",
           "param:hole_pitch_x": "110",
           "param:hole_pitch_y": "142",
-          "suppress:NominalMount00": true,
-          "suppress:NominalMount01": true,
-          "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true,
-          "suppress:NominalMount02": true,
-          "suppress:NominalMount12": true
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "82"
         }
       }
     },
@@ -1168,15 +1220,16 @@
           "param:body_height": "78.0",
           "param:clearance": "12",
           "param:hole_d": "16",
-          "param:hole_depth": "1",
+          "param:hole_depth": "78.0",
           "param:hole_pitch_x": "110",
           "param:hole_pitch_y": "142",
-          "suppress:NominalMount00": true,
-          "suppress:NominalMount01": true,
-          "suppress:NominalMount10": true,
-          "suppress:NominalMount11": true,
-          "suppress:NominalMount02": true,
-          "suppress:NominalMount12": true
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "82"
         }
       }
     }
