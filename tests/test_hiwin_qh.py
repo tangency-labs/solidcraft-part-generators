@@ -193,3 +193,38 @@ class IndependentCheckTests(unittest.TestCase):
         self.assertEqual(observed['d'], 7.000000246)
         self.assertEqual(observed['D'], 11.000000246)
         self.assertEqual(observed['P'], 60)
+
+
+    def test_block_mounting_pattern_for_every_printed_variant(self):
+        for key, row in qh.BLOCKS.items():
+            with self.subTest(block=key):
+                width, length = float(row['W']), float(row['L'])
+                transverse, longitudinal = float(row['B']), float(row['C'])
+                radius = float(row['nominal_hole'])/2
+                model = {'bodies': [dict(closed=True, bbox=dict(
+                    min=[0, -width/2, 0], max=[length, width/2, 30]))]}
+                faces = [dict(cylinder=dict(radius=radius,
+                         origin=[length/2+x, y, z], axis=[0, 0, direction]))
+                         for x in (-longitudinal/2, longitudinal/2)
+                         for y in (-transverse/2, transverse/2)
+                         for z, direction in ((0, 1), (30, -1))]
+                observed = self.check.block_measurements(model, faces)
+                for label in ('B', 'B1', 'C', 'nominal_hole'):
+                    self.assertAlmostEqual(observed[label], float(row[label]))
+                self.assertNotIn('thread_depth', observed)
+                # Losing one wall must not leave a certifiable rectangle.
+                self.assertNotIn('B', self.check.block_measurements(model, faces[2:]))
+
+    def test_block_pattern_observes_errors_without_catalogue_selection(self):
+        model = {'bodies': [dict(closed=True, bbox=dict(
+            min=[0, -40, 0], max=[100, 40, 30]))]}
+        faces = [dict(cylinder=dict(radius=3.123456,
+                 origin=[x, y, 0], axis=[0, 0, 1]))
+                 for x in (20, 70) for y in (-25, 26)]
+        observed = self.check.block_measurements(model, faces)
+        self.assertEqual(observed['B'], 51)
+        self.assertEqual(observed['C'], 50)
+        self.assertEqual(observed['nominal_hole'], 6.246912)
+        self.assertNotIn('B1', observed)
+        faces[0]['cylinder']['origin'][0] += 1
+        self.assertNotIn('B', self.check.block_measurements(model, faces))

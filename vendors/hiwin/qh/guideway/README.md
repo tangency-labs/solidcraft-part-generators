@@ -54,8 +54,12 @@ comparison allowance is a geometry residual, not a manufacturing tolerance.
 
 Detached single-body block length L and width W are measured from its
 bounds. H is an assembly datum height, so a detached block thickness cannot
-certify it. Remaining block measurements, counterbore depth and assembly
-measurements remain unimplemented: their rows fail rather than borrowing expected dimensions.
+certify it. Block mounting pitches B/C, nominal hole diameter and transverse offset B1
+are also measured from four vertical mounting axes forming a rectangle. Split
+walls are deduplicated; missing holes and malformed rectangles cannot certify
+the pattern. An asymmetric pattern cannot certify B1. Thread depth is not
+inferred from cylinder origins. Remaining block measurements, counterbore depth
+and assembly measurements remain unimplemented: their rows fail rather than borrowing expected dimensions.
 Mass rows are explicit GAPs with no numeric observation: the supplied QH
 chapter states no density. This spec inventory does not make the generator
 insertable or Checked. Tests use synthetic measurement replies only; no

@@ -84,7 +84,7 @@ def rail_measurements(measurement, faces):
     return result
 
 
-def block_measurements(measurement):
+def block_measurements(measurement, faces=()):
     """Observe the bare block envelope, without confusing H with thickness.
 
     H is the assembled height above the rail mounting datum. A detached
@@ -99,7 +99,38 @@ def block_measurements(measurement):
     lo, hi = bbox.get('min'), bbox.get('max')
     if lo is None or hi is None:
         return {}
-    return {'L': hi[0]-lo[0], 'W': hi[1]-lo[1]}
+    result = {'L': hi[0]-lo[0], 'W': hi[1]-lo[1]}
+    # Select vertical mounting axes; longitudinal lubrication bores do not
+    # belong to this pattern. Require the complete rectangle, without using
+    # an expected pitch, diameter or position to select favourable faces.
+    holes = [h for h in hole_cylinders(faces)
+             if math.hypot(h['axis'][0], h['axis'][1]) <= 1e-6]
+    if len(holes) != 4:
+        return result
+    radii = [h['radius'] for h in holes]
+    if min(radii) <= 0 or max(radii)-min(radii) > 1e-6:
+        return result
+    points = sorted((h['origin'][0], h['origin'][1]) for h in holes)
+    left, right = points[:2], points[2:]
+    if (abs(left[0][0]-left[1][0]) > 1e-6 or
+            abs(right[0][0]-right[1][0]) > 1e-6 or
+            abs(left[0][1]-right[0][1]) > 1e-6 or
+            abs(left[1][1]-right[1][1]) > 1e-6):
+        return result
+    x0, y0 = left[0]
+    x1, y1 = right[1]
+    radius = max(radii)
+    if (x1 <= x0 or y1 <= y0 or
+            x0-radius <= lo[0] or x1+radius >= hi[0] or
+            y0-radius <= lo[1] or y1+radius >= hi[1]):
+        return result
+    result.update(B=y1-y0, C=x1-x0, nominal_hole=2*radii[0])
+    # B1 is the transverse edge offset on both sides. An off-centre pattern
+    # can establish its own pitch but cannot establish the symmetric offset.
+    edges = (y0-lo[1], hi[1]-y1)
+    if abs(edges[0]-edges[1]) <= 1e-6:
+        result['B1'] = edges[0]
+    return result
 
 
 def evaluate(part, measurement, faces):
@@ -108,7 +139,7 @@ def evaluate(part, measurement, faces):
     if part.kind == 'rail':
         measured = rail_measurements(measurement, faces)
     elif part.kind == 'block':
-        measured = block_measurements(measurement)
+        measured = block_measurements(measurement, faces)
     for spec in specifications(part):
         name = spec.component+' '+spec.label
         if spec.unit != 'mm':
@@ -121,7 +152,7 @@ def evaluate(part, measurement, faces):
             actual = measured.get(spec.label) if spec.component == part.kind else None
             rows.num(name, spec.expected, actual, .005, spec.source,
                      'Geometric measurement unavailable' if actual is None else '')
-    if part.kind == 'rail':
+    if part.kind in ('rail', 'assembly'):
         rows.num('rail ordered length', part.length, measured.get('length'), .005,
                  'S94 p.94 ordering length; S95 p.95 table 2-5-3 range')
     return rows
