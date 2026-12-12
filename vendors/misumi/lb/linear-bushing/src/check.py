@@ -25,7 +25,7 @@ def check(part, design, out):
     rows.num('shaft bore', float(part.spec['shaft_d']), bore, .005, 'S1 p.375')
     for key in ('groove_span','groove_w','groove_d','end_r','mass_g'):
         if key.startswith('groove_') and float(part.spec['groove_w']) == 0:
-            continue  # Catalogue dash: absent, not a printed zero dimension.
+            continue  # Catalog dash: absent, not a printed zero dimension.
         # No dimension measurement exists for an omitted feature. Rows.gap treats
         # None as a failed measurement, so record an explicit declaration rather
         # than substituting volume (mm3) for a length (mm) or mass (g).

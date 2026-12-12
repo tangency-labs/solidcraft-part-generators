@@ -270,7 +270,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Draft envelope only: retaining grooves and end rounds not modelled
 - Balls, retainer, seals and lubrication not modelled
-- Flanged, pilot, centre flanged, compact, short and treated types pending
+- Flanged, pilot, center flanged, compact, short and treated types pending
 - Printed tolerances and load ratings pending transcription
 - Mass comparison GAP: no sourced density; no drawing overlay yet
 

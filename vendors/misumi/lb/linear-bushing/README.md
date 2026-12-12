@@ -7,3 +7,10 @@ The recipe makes only the outer cylinder and shaft bore. This is an incomplete p
 The checker distinguishes the bore from the outside cylindrical wall and groups
 split faces before measuring. Omitted dimensions remain GAP rows without a
 measured value; absent grooves are not treated as printed zero dimensions.
+
+Ordering codes use an unpadded shaft size and at most one grease suffix (L, G
+or H). Unknown types are invalid; recognized types from pages 374–378 and
+the remaining page 375 options are refused as valid types not yet modeled.
+Length, tapping and finish alterations are refused. Grease suffixes remain
+part of the inserted part number. These rules do not establish geometry
+coverage for the pending types.

@@ -1,4 +1,4 @@
-"""Reproducible tables from cited catalogue data."""
+"""Reproducible tables from cited catalog data."""
 from .bushing import read
 def tables(design):
     if design != 'straight':
