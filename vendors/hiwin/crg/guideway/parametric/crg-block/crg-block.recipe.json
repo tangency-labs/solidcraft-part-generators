@@ -247,7 +247,7 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGH15CA",
+        "name": "CRGH15CA|Z0|H",
         "values": {
           "param:body_length": "68",
           "param:body_width": "34",
@@ -270,7 +270,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGH20CA",
+        "name": "CRGH15CA|Z0|P",
+        "values": {
+          "param:body_length": "68",
+          "param:body_width": "34",
+          "param:body_height": "24.0",
+          "param:clearance": "4",
+          "param:hole_d": "4",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "26",
+          "param:hole_pitch_y": "26",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "26"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH15CA|ZA|H",
+        "values": {
+          "param:body_length": "68",
+          "param:body_width": "34",
+          "param:body_height": "24.0",
+          "param:clearance": "4",
+          "param:hole_d": "4",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "26",
+          "param:hole_pitch_y": "26",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "26"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH15CA|ZA|P",
+        "values": {
+          "param:body_length": "68",
+          "param:body_width": "34",
+          "param:body_height": "24.0",
+          "param:clearance": "4",
+          "param:hole_d": "4",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "26",
+          "param:hole_pitch_y": "26",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "26"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH20CA|Z0|H",
         "values": {
           "param:body_length": "86",
           "param:body_width": "44",
@@ -293,7 +362,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGH20HA",
+        "name": "CRGH20CA|Z0|P",
+        "values": {
+          "param:body_length": "86",
+          "param:body_width": "44",
+          "param:body_height": "29.0",
+          "param:clearance": "5",
+          "param:hole_d": "5",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "36",
+          "param:hole_pitch_y": "32",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "36"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH20CA|ZA|H",
+        "values": {
+          "param:body_length": "86",
+          "param:body_width": "44",
+          "param:body_height": "29.0",
+          "param:clearance": "5",
+          "param:hole_d": "5",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "36",
+          "param:hole_pitch_y": "32",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "36"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH20CA|ZA|P",
+        "values": {
+          "param:body_length": "86",
+          "param:body_width": "44",
+          "param:body_height": "29.0",
+          "param:clearance": "5",
+          "param:hole_d": "5",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "36",
+          "param:hole_pitch_y": "32",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "36"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH20HA|Z0|H",
         "values": {
           "param:body_length": "106",
           "param:body_width": "44",
@@ -316,7 +454,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGH25CA",
+        "name": "CRGH20HA|Z0|P",
+        "values": {
+          "param:body_length": "106",
+          "param:body_width": "44",
+          "param:body_height": "29.0",
+          "param:clearance": "5",
+          "param:hole_d": "5",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "32",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH20HA|ZA|H",
+        "values": {
+          "param:body_length": "106",
+          "param:body_width": "44",
+          "param:body_height": "29.0",
+          "param:clearance": "5",
+          "param:hole_d": "5",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "32",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH20HA|ZA|P",
+        "values": {
+          "param:body_length": "106",
+          "param:body_width": "44",
+          "param:body_height": "29.0",
+          "param:clearance": "5",
+          "param:hole_d": "5",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "32",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH25CA|Z0|H",
         "values": {
           "param:body_length": "97.9",
           "param:body_width": "48",
@@ -339,7 +546,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGH25HA",
+        "name": "CRGH25CA|Z0|P",
+        "values": {
+          "param:body_length": "97.9",
+          "param:body_width": "48",
+          "param:body_height": "34.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "35",
+          "param:hole_pitch_y": "35",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH25CA|ZA|H",
+        "values": {
+          "param:body_length": "97.9",
+          "param:body_width": "48",
+          "param:body_height": "34.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "35",
+          "param:hole_pitch_y": "35",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH25CA|ZA|P",
+        "values": {
+          "param:body_length": "97.9",
+          "param:body_width": "48",
+          "param:body_height": "34.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "35",
+          "param:hole_pitch_y": "35",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH25HA|Z0|H",
         "values": {
           "param:body_length": "114.4",
           "param:body_width": "48",
@@ -362,7 +638,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGH30CA",
+        "name": "CRGH25HA|Z0|P",
+        "values": {
+          "param:body_length": "114.4",
+          "param:body_width": "48",
+          "param:body_height": "34.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "35",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH25HA|ZA|H",
+        "values": {
+          "param:body_length": "114.4",
+          "param:body_width": "48",
+          "param:body_height": "34.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "35",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH25HA|ZA|P",
+        "values": {
+          "param:body_length": "114.4",
+          "param:body_width": "48",
+          "param:body_height": "34.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "35",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH30CA|Z0|H",
         "values": {
           "param:body_length": "109.8",
           "param:body_width": "60",
@@ -385,7 +730,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGH30HA",
+        "name": "CRGH30CA|Z0|P",
+        "values": {
+          "param:body_length": "109.8",
+          "param:body_width": "60",
+          "param:body_height": "39.0",
+          "param:clearance": "6",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:hole_pitch_x": "40",
+          "param:hole_pitch_y": "40",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH30CA|ZA|H",
+        "values": {
+          "param:body_length": "109.8",
+          "param:body_width": "60",
+          "param:body_height": "39.0",
+          "param:clearance": "6",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:hole_pitch_x": "40",
+          "param:hole_pitch_y": "40",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH30CA|ZA|P",
+        "values": {
+          "param:body_length": "109.8",
+          "param:body_width": "60",
+          "param:body_height": "39.0",
+          "param:clearance": "6",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:hole_pitch_x": "40",
+          "param:hole_pitch_y": "40",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH30HA|Z0|H",
         "values": {
           "param:body_length": "131.8",
           "param:body_width": "60",
@@ -408,7 +822,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGH35CA",
+        "name": "CRGH30HA|Z0|P",
+        "values": {
+          "param:body_length": "131.8",
+          "param:body_width": "60",
+          "param:body_height": "39.0",
+          "param:clearance": "6",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:hole_pitch_x": "60",
+          "param:hole_pitch_y": "40",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH30HA|ZA|H",
+        "values": {
+          "param:body_length": "131.8",
+          "param:body_width": "60",
+          "param:body_height": "39.0",
+          "param:clearance": "6",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:hole_pitch_x": "60",
+          "param:hole_pitch_y": "40",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH30HA|ZA|P",
+        "values": {
+          "param:body_length": "131.8",
+          "param:body_width": "60",
+          "param:body_height": "39.0",
+          "param:clearance": "6",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:hole_pitch_x": "60",
+          "param:hole_pitch_y": "40",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH35CA|Z0|H",
         "values": {
           "param:body_length": "124",
           "param:body_width": "70",
@@ -431,7 +914,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGH35HA",
+        "name": "CRGH35CA|Z0|P",
+        "values": {
+          "param:body_length": "124",
+          "param:body_width": "70",
+          "param:body_height": "48.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "12",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "50",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH35CA|ZA|H",
+        "values": {
+          "param:body_length": "124",
+          "param:body_width": "70",
+          "param:body_height": "48.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "12",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "50",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH35CA|ZA|P",
+        "values": {
+          "param:body_length": "124",
+          "param:body_width": "70",
+          "param:body_height": "48.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "12",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "50",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH35HA|Z0|H",
         "values": {
           "param:body_length": "151.5",
           "param:body_width": "70",
@@ -454,7 +1006,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGH45CA",
+        "name": "CRGH35HA|Z0|P",
+        "values": {
+          "param:body_length": "151.5",
+          "param:body_width": "70",
+          "param:body_height": "48.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "12",
+          "param:hole_pitch_x": "72",
+          "param:hole_pitch_y": "50",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "72"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH35HA|ZA|H",
+        "values": {
+          "param:body_length": "151.5",
+          "param:body_width": "70",
+          "param:body_height": "48.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "12",
+          "param:hole_pitch_x": "72",
+          "param:hole_pitch_y": "50",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "72"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH35HA|ZA|P",
+        "values": {
+          "param:body_length": "151.5",
+          "param:body_width": "70",
+          "param:body_height": "48.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "12",
+          "param:hole_pitch_x": "72",
+          "param:hole_pitch_y": "50",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "72"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH45CA|Z0|H",
         "values": {
           "param:body_length": "153.2",
           "param:body_width": "86",
@@ -477,7 +1098,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGH45HA",
+        "name": "CRGH45CA|Z0|P",
+        "values": {
+          "param:body_length": "153.2",
+          "param:body_width": "86",
+          "param:body_height": "62.0",
+          "param:clearance": "8",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:hole_pitch_x": "60",
+          "param:hole_pitch_y": "60",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH45CA|ZA|H",
+        "values": {
+          "param:body_length": "153.2",
+          "param:body_width": "86",
+          "param:body_height": "62.0",
+          "param:clearance": "8",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:hole_pitch_x": "60",
+          "param:hole_pitch_y": "60",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH45CA|ZA|P",
+        "values": {
+          "param:body_length": "153.2",
+          "param:body_width": "86",
+          "param:body_height": "62.0",
+          "param:clearance": "8",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:hole_pitch_x": "60",
+          "param:hole_pitch_y": "60",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH45HA|Z0|H",
         "values": {
           "param:body_length": "187",
           "param:body_width": "86",
@@ -500,7 +1190,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGH55CA",
+        "name": "CRGH45HA|Z0|P",
+        "values": {
+          "param:body_length": "187",
+          "param:body_width": "86",
+          "param:body_height": "62.0",
+          "param:clearance": "8",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:hole_pitch_x": "80",
+          "param:hole_pitch_y": "60",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "80"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH45HA|ZA|H",
+        "values": {
+          "param:body_length": "187",
+          "param:body_width": "86",
+          "param:body_height": "62.0",
+          "param:clearance": "8",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:hole_pitch_x": "80",
+          "param:hole_pitch_y": "60",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "80"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH45HA|ZA|P",
+        "values": {
+          "param:body_length": "187",
+          "param:body_width": "86",
+          "param:body_height": "62.0",
+          "param:clearance": "8",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:hole_pitch_x": "80",
+          "param:hole_pitch_y": "60",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "80"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH55CA|Z0|H",
         "values": {
           "param:body_length": "183.7",
           "param:body_width": "100",
@@ -523,7 +1282,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGH55HA",
+        "name": "CRGH55CA|Z0|P",
+        "values": {
+          "param:body_length": "183.7",
+          "param:body_width": "100",
+          "param:body_height": "70.0",
+          "param:clearance": "10",
+          "param:hole_d": "12",
+          "param:hole_depth": "18",
+          "param:hole_pitch_x": "75",
+          "param:hole_pitch_y": "75",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "75"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH55CA|ZA|H",
+        "values": {
+          "param:body_length": "183.7",
+          "param:body_width": "100",
+          "param:body_height": "70.0",
+          "param:clearance": "10",
+          "param:hole_d": "12",
+          "param:hole_depth": "18",
+          "param:hole_pitch_x": "75",
+          "param:hole_pitch_y": "75",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "75"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH55CA|ZA|P",
+        "values": {
+          "param:body_length": "183.7",
+          "param:body_width": "100",
+          "param:body_height": "70.0",
+          "param:clearance": "10",
+          "param:hole_d": "12",
+          "param:hole_depth": "18",
+          "param:hole_pitch_x": "75",
+          "param:hole_pitch_y": "75",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "75"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH55HA|Z0|H",
         "values": {
           "param:body_length": "232",
           "param:body_width": "100",
@@ -546,7 +1374,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGH65CA",
+        "name": "CRGH55HA|Z0|P",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "100",
+          "param:body_height": "70.0",
+          "param:clearance": "10",
+          "param:hole_d": "12",
+          "param:hole_depth": "18",
+          "param:hole_pitch_x": "95",
+          "param:hole_pitch_y": "75",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "95"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH55HA|ZA|H",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "100",
+          "param:body_height": "70.0",
+          "param:clearance": "10",
+          "param:hole_d": "12",
+          "param:hole_depth": "18",
+          "param:hole_pitch_x": "95",
+          "param:hole_pitch_y": "75",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "95"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH55HA|ZA|P",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "100",
+          "param:body_height": "70.0",
+          "param:clearance": "10",
+          "param:hole_d": "12",
+          "param:hole_depth": "18",
+          "param:hole_pitch_x": "95",
+          "param:hole_pitch_y": "75",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "95"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH65CA|Z0|H",
         "values": {
           "param:body_length": "232",
           "param:body_width": "126",
@@ -569,7 +1466,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGH65HA",
+        "name": "CRGH65CA|Z0|P",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "126",
+          "param:body_height": "78.0",
+          "param:clearance": "12",
+          "param:hole_d": "16",
+          "param:hole_depth": "20",
+          "param:hole_pitch_x": "70",
+          "param:hole_pitch_y": "76",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "70"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH65CA|ZA|H",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "126",
+          "param:body_height": "78.0",
+          "param:clearance": "12",
+          "param:hole_d": "16",
+          "param:hole_depth": "20",
+          "param:hole_pitch_x": "70",
+          "param:hole_pitch_y": "76",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "70"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH65CA|ZA|P",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "126",
+          "param:body_height": "78.0",
+          "param:clearance": "12",
+          "param:hole_d": "16",
+          "param:hole_depth": "20",
+          "param:hole_pitch_x": "70",
+          "param:hole_pitch_y": "76",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "70"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH65HA|Z0|H",
         "values": {
           "param:body_length": "295",
           "param:body_width": "126",
@@ -592,7 +1558,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGL15CA",
+        "name": "CRGH65HA|Z0|P",
+        "values": {
+          "param:body_length": "295",
+          "param:body_width": "126",
+          "param:body_height": "78.0",
+          "param:clearance": "12",
+          "param:hole_d": "16",
+          "param:hole_depth": "20",
+          "param:hole_pitch_x": "120",
+          "param:hole_pitch_y": "76",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "120"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH65HA|ZA|H",
+        "values": {
+          "param:body_length": "295",
+          "param:body_width": "126",
+          "param:body_height": "78.0",
+          "param:clearance": "12",
+          "param:hole_d": "16",
+          "param:hole_depth": "20",
+          "param:hole_pitch_x": "120",
+          "param:hole_pitch_y": "76",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "120"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH65HA|ZA|P",
+        "values": {
+          "param:body_length": "295",
+          "param:body_width": "126",
+          "param:body_height": "78.0",
+          "param:clearance": "12",
+          "param:hole_d": "16",
+          "param:hole_depth": "20",
+          "param:hole_pitch_x": "120",
+          "param:hole_pitch_y": "76",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "120"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL15CA|Z0|H",
         "values": {
           "param:body_length": "68",
           "param:body_width": "34",
@@ -615,7 +1650,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGW15CC",
+        "name": "CRGL15CA|Z0|P",
+        "values": {
+          "param:body_length": "68",
+          "param:body_width": "34",
+          "param:body_height": "20.0",
+          "param:clearance": "4",
+          "param:hole_d": "4",
+          "param:hole_depth": "5.5",
+          "param:hole_pitch_x": "26",
+          "param:hole_pitch_y": "26",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "26"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL15CA|ZA|H",
+        "values": {
+          "param:body_length": "68",
+          "param:body_width": "34",
+          "param:body_height": "20.0",
+          "param:clearance": "4",
+          "param:hole_d": "4",
+          "param:hole_depth": "5.5",
+          "param:hole_pitch_x": "26",
+          "param:hole_pitch_y": "26",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "26"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL15CA|ZA|P",
+        "values": {
+          "param:body_length": "68",
+          "param:body_width": "34",
+          "param:body_height": "20.0",
+          "param:clearance": "4",
+          "param:hole_d": "4",
+          "param:hole_depth": "5.5",
+          "param:hole_pitch_x": "26",
+          "param:hole_pitch_y": "26",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "26"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW15CC|Z0|H",
         "values": {
           "param:body_length": "68",
           "param:body_width": "47",
@@ -638,7 +1742,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGL20CA",
+        "name": "CRGW15CC|Z0|P",
+        "values": {
+          "param:body_length": "68",
+          "param:body_width": "47",
+          "param:body_height": "20.0",
+          "param:clearance": "4",
+          "param:hole_d": "5",
+          "param:hole_depth": "20.0",
+          "param:hole_pitch_x": "30",
+          "param:hole_pitch_y": "38",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "26"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW15CC|ZA|H",
+        "values": {
+          "param:body_length": "68",
+          "param:body_width": "47",
+          "param:body_height": "20.0",
+          "param:clearance": "4",
+          "param:hole_d": "5",
+          "param:hole_depth": "20.0",
+          "param:hole_pitch_x": "30",
+          "param:hole_pitch_y": "38",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "26"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW15CC|ZA|P",
+        "values": {
+          "param:body_length": "68",
+          "param:body_width": "47",
+          "param:body_height": "20.0",
+          "param:clearance": "4",
+          "param:hole_d": "5",
+          "param:hole_depth": "20.0",
+          "param:hole_pitch_x": "30",
+          "param:hole_pitch_y": "38",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "26"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL20CA|Z0|H",
         "values": {
           "param:body_length": "86",
           "param:body_width": "44",
@@ -661,7 +1834,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGW20CC",
+        "name": "CRGL20CA|Z0|P",
+        "values": {
+          "param:body_length": "86",
+          "param:body_width": "44",
+          "param:body_height": "25.0",
+          "param:clearance": "5",
+          "param:hole_d": "5",
+          "param:hole_depth": "6",
+          "param:hole_pitch_x": "36",
+          "param:hole_pitch_y": "32",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "36"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL20CA|ZA|H",
+        "values": {
+          "param:body_length": "86",
+          "param:body_width": "44",
+          "param:body_height": "25.0",
+          "param:clearance": "5",
+          "param:hole_d": "5",
+          "param:hole_depth": "6",
+          "param:hole_pitch_x": "36",
+          "param:hole_pitch_y": "32",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "36"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL20CA|ZA|P",
+        "values": {
+          "param:body_length": "86",
+          "param:body_width": "44",
+          "param:body_height": "25.0",
+          "param:clearance": "5",
+          "param:hole_d": "5",
+          "param:hole_depth": "6",
+          "param:hole_pitch_x": "36",
+          "param:hole_pitch_y": "32",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "36"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW20CC|Z0|H",
         "values": {
           "param:body_length": "86",
           "param:body_width": "63",
@@ -684,7 +1926,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGL20HA",
+        "name": "CRGW20CC|Z0|P",
+        "values": {
+          "param:body_length": "86",
+          "param:body_width": "63",
+          "param:body_height": "25.0",
+          "param:clearance": "5",
+          "param:hole_d": "6",
+          "param:hole_depth": "25.0",
+          "param:hole_pitch_x": "40",
+          "param:hole_pitch_y": "53",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW20CC|ZA|H",
+        "values": {
+          "param:body_length": "86",
+          "param:body_width": "63",
+          "param:body_height": "25.0",
+          "param:clearance": "5",
+          "param:hole_d": "6",
+          "param:hole_depth": "25.0",
+          "param:hole_pitch_x": "40",
+          "param:hole_pitch_y": "53",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW20CC|ZA|P",
+        "values": {
+          "param:body_length": "86",
+          "param:body_width": "63",
+          "param:body_height": "25.0",
+          "param:clearance": "5",
+          "param:hole_d": "6",
+          "param:hole_depth": "25.0",
+          "param:hole_pitch_x": "40",
+          "param:hole_pitch_y": "53",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL20HA|Z0|H",
         "values": {
           "param:body_length": "106",
           "param:body_width": "44",
@@ -707,7 +2018,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGW20HC",
+        "name": "CRGL20HA|Z0|P",
+        "values": {
+          "param:body_length": "106",
+          "param:body_width": "44",
+          "param:body_height": "25.0",
+          "param:clearance": "5",
+          "param:hole_d": "5",
+          "param:hole_depth": "6",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "32",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL20HA|ZA|H",
+        "values": {
+          "param:body_length": "106",
+          "param:body_width": "44",
+          "param:body_height": "25.0",
+          "param:clearance": "5",
+          "param:hole_d": "5",
+          "param:hole_depth": "6",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "32",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL20HA|ZA|P",
+        "values": {
+          "param:body_length": "106",
+          "param:body_width": "44",
+          "param:body_height": "25.0",
+          "param:clearance": "5",
+          "param:hole_d": "5",
+          "param:hole_depth": "6",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "32",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW20HC|Z0|H",
         "values": {
           "param:body_length": "106",
           "param:body_width": "63",
@@ -730,7 +2110,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGL25CA",
+        "name": "CRGW20HC|Z0|P",
+        "values": {
+          "param:body_length": "106",
+          "param:body_width": "63",
+          "param:body_height": "25.0",
+          "param:clearance": "5",
+          "param:hole_d": "6",
+          "param:hole_depth": "25.0",
+          "param:hole_pitch_x": "40",
+          "param:hole_pitch_y": "53",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW20HC|ZA|H",
+        "values": {
+          "param:body_length": "106",
+          "param:body_width": "63",
+          "param:body_height": "25.0",
+          "param:clearance": "5",
+          "param:hole_d": "6",
+          "param:hole_depth": "25.0",
+          "param:hole_pitch_x": "40",
+          "param:hole_pitch_y": "53",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW20HC|ZA|P",
+        "values": {
+          "param:body_length": "106",
+          "param:body_width": "63",
+          "param:body_height": "25.0",
+          "param:clearance": "5",
+          "param:hole_d": "6",
+          "param:hole_depth": "25.0",
+          "param:hole_pitch_x": "40",
+          "param:hole_pitch_y": "53",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL25CA|Z0|H",
         "values": {
           "param:body_length": "97.9",
           "param:body_width": "48",
@@ -753,7 +2202,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGW25CC",
+        "name": "CRGL25CA|Z0|P",
+        "values": {
+          "param:body_length": "97.9",
+          "param:body_width": "48",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "35",
+          "param:hole_pitch_y": "35",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL25CA|ZA|H",
+        "values": {
+          "param:body_length": "97.9",
+          "param:body_width": "48",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "35",
+          "param:hole_pitch_y": "35",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL25CA|ZA|P",
+        "values": {
+          "param:body_length": "97.9",
+          "param:body_width": "48",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "35",
+          "param:hole_pitch_y": "35",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "35"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW25CC|Z0|H",
         "values": {
           "param:body_length": "97.9",
           "param:body_width": "70",
@@ -776,7 +2294,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGL25HA",
+        "name": "CRGW25CC|Z0|P",
+        "values": {
+          "param:body_length": "97.9",
+          "param:body_width": "70",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "30.5",
+          "param:hole_pitch_x": "45",
+          "param:hole_pitch_y": "57",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW25CC|ZA|H",
+        "values": {
+          "param:body_length": "97.9",
+          "param:body_width": "70",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "30.5",
+          "param:hole_pitch_x": "45",
+          "param:hole_pitch_y": "57",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW25CC|ZA|P",
+        "values": {
+          "param:body_length": "97.9",
+          "param:body_width": "70",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "30.5",
+          "param:hole_pitch_x": "45",
+          "param:hole_pitch_y": "57",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL25HA|Z0|H",
         "values": {
           "param:body_length": "114.4",
           "param:body_width": "48",
@@ -799,7 +2386,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGW25HC",
+        "name": "CRGL25HA|Z0|P",
+        "values": {
+          "param:body_length": "114.4",
+          "param:body_width": "48",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "35",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL25HA|ZA|H",
+        "values": {
+          "param:body_length": "114.4",
+          "param:body_width": "48",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "35",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL25HA|ZA|P",
+        "values": {
+          "param:body_length": "114.4",
+          "param:body_width": "48",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "35",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW25HC|Z0|H",
         "values": {
           "param:body_length": "114.4",
           "param:body_width": "70",
@@ -822,7 +2478,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGL30CA",
+        "name": "CRGW25HC|Z0|P",
+        "values": {
+          "param:body_length": "114.4",
+          "param:body_width": "70",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "30.5",
+          "param:hole_pitch_x": "45",
+          "param:hole_pitch_y": "57",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW25HC|ZA|H",
+        "values": {
+          "param:body_length": "114.4",
+          "param:body_width": "70",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "30.5",
+          "param:hole_pitch_x": "45",
+          "param:hole_pitch_y": "57",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW25HC|ZA|P",
+        "values": {
+          "param:body_length": "114.4",
+          "param:body_width": "70",
+          "param:body_height": "30.5",
+          "param:clearance": "5.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "30.5",
+          "param:hole_pitch_x": "45",
+          "param:hole_pitch_y": "57",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL30CA|Z0|H",
         "values": {
           "param:body_length": "109.8",
           "param:body_width": "60",
@@ -845,7 +2570,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGW30CC",
+        "name": "CRGL30CA|Z0|P",
+        "values": {
+          "param:body_length": "109.8",
+          "param:body_width": "60",
+          "param:body_height": "36.0",
+          "param:clearance": "6",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:hole_pitch_x": "40",
+          "param:hole_pitch_y": "40",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL30CA|ZA|H",
+        "values": {
+          "param:body_length": "109.8",
+          "param:body_width": "60",
+          "param:body_height": "36.0",
+          "param:clearance": "6",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:hole_pitch_x": "40",
+          "param:hole_pitch_y": "40",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL30CA|ZA|P",
+        "values": {
+          "param:body_length": "109.8",
+          "param:body_width": "60",
+          "param:body_height": "36.0",
+          "param:clearance": "6",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:hole_pitch_x": "40",
+          "param:hole_pitch_y": "40",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "40"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW30CC|Z0|H",
         "values": {
           "param:body_length": "109.8",
           "param:body_width": "90",
@@ -868,7 +2662,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGL30HA",
+        "name": "CRGW30CC|Z0|P",
+        "values": {
+          "param:body_length": "109.8",
+          "param:body_width": "90",
+          "param:body_height": "36.0",
+          "param:clearance": "6",
+          "param:hole_d": "10",
+          "param:hole_depth": "36.0",
+          "param:hole_pitch_x": "52",
+          "param:hole_pitch_y": "72",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "44"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW30CC|ZA|H",
+        "values": {
+          "param:body_length": "109.8",
+          "param:body_width": "90",
+          "param:body_height": "36.0",
+          "param:clearance": "6",
+          "param:hole_d": "10",
+          "param:hole_depth": "36.0",
+          "param:hole_pitch_x": "52",
+          "param:hole_pitch_y": "72",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "44"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW30CC|ZA|P",
+        "values": {
+          "param:body_length": "109.8",
+          "param:body_width": "90",
+          "param:body_height": "36.0",
+          "param:clearance": "6",
+          "param:hole_d": "10",
+          "param:hole_depth": "36.0",
+          "param:hole_pitch_x": "52",
+          "param:hole_pitch_y": "72",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "44"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL30HA|Z0|H",
         "values": {
           "param:body_length": "131.8",
           "param:body_width": "60",
@@ -891,7 +2754,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGW30HC",
+        "name": "CRGL30HA|Z0|P",
+        "values": {
+          "param:body_length": "131.8",
+          "param:body_width": "60",
+          "param:body_height": "36.0",
+          "param:clearance": "6",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:hole_pitch_x": "60",
+          "param:hole_pitch_y": "40",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL30HA|ZA|H",
+        "values": {
+          "param:body_length": "131.8",
+          "param:body_width": "60",
+          "param:body_height": "36.0",
+          "param:clearance": "6",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:hole_pitch_x": "60",
+          "param:hole_pitch_y": "40",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL30HA|ZA|P",
+        "values": {
+          "param:body_length": "131.8",
+          "param:body_width": "60",
+          "param:body_height": "36.0",
+          "param:clearance": "6",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:hole_pitch_x": "60",
+          "param:hole_pitch_y": "40",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW30HC|Z0|H",
         "values": {
           "param:body_length": "131.8",
           "param:body_width": "90",
@@ -914,7 +2846,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGL35CA",
+        "name": "CRGW30HC|Z0|P",
+        "values": {
+          "param:body_length": "131.8",
+          "param:body_width": "90",
+          "param:body_height": "36.0",
+          "param:clearance": "6",
+          "param:hole_d": "10",
+          "param:hole_depth": "36.0",
+          "param:hole_pitch_x": "52",
+          "param:hole_pitch_y": "72",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "44"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW30HC|ZA|H",
+        "values": {
+          "param:body_length": "131.8",
+          "param:body_width": "90",
+          "param:body_height": "36.0",
+          "param:clearance": "6",
+          "param:hole_d": "10",
+          "param:hole_depth": "36.0",
+          "param:hole_pitch_x": "52",
+          "param:hole_pitch_y": "72",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "44"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW30HC|ZA|P",
+        "values": {
+          "param:body_length": "131.8",
+          "param:body_width": "90",
+          "param:body_height": "36.0",
+          "param:clearance": "6",
+          "param:hole_d": "10",
+          "param:hole_depth": "36.0",
+          "param:hole_pitch_x": "52",
+          "param:hole_pitch_y": "72",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "44"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL35CA|Z0|H",
         "values": {
           "param:body_length": "124",
           "param:body_width": "70",
@@ -937,7 +2938,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGW35CC",
+        "name": "CRGL35CA|Z0|P",
+        "values": {
+          "param:body_length": "124",
+          "param:body_width": "70",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "12",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "50",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL35CA|ZA|H",
+        "values": {
+          "param:body_length": "124",
+          "param:body_width": "70",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "12",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "50",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL35CA|ZA|P",
+        "values": {
+          "param:body_length": "124",
+          "param:body_width": "70",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "12",
+          "param:hole_pitch_x": "50",
+          "param:hole_pitch_y": "50",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW35CC|Z0|H",
         "values": {
           "param:body_length": "124",
           "param:body_width": "100",
@@ -960,7 +3030,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGL35HA",
+        "name": "CRGW35CC|Z0|P",
+        "values": {
+          "param:body_length": "124",
+          "param:body_width": "100",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "10",
+          "param:hole_depth": "41.5",
+          "param:hole_pitch_x": "62",
+          "param:hole_pitch_y": "82",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "52"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW35CC|ZA|H",
+        "values": {
+          "param:body_length": "124",
+          "param:body_width": "100",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "10",
+          "param:hole_depth": "41.5",
+          "param:hole_pitch_x": "62",
+          "param:hole_pitch_y": "82",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "52"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW35CC|ZA|P",
+        "values": {
+          "param:body_length": "124",
+          "param:body_width": "100",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "10",
+          "param:hole_depth": "41.5",
+          "param:hole_pitch_x": "62",
+          "param:hole_pitch_y": "82",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "52"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL35HA|Z0|H",
         "values": {
           "param:body_length": "151.5",
           "param:body_width": "70",
@@ -983,7 +3122,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGW35HC",
+        "name": "CRGL35HA|Z0|P",
+        "values": {
+          "param:body_length": "151.5",
+          "param:body_width": "70",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "12",
+          "param:hole_pitch_x": "72",
+          "param:hole_pitch_y": "50",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "72"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL35HA|ZA|H",
+        "values": {
+          "param:body_length": "151.5",
+          "param:body_width": "70",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "12",
+          "param:hole_pitch_x": "72",
+          "param:hole_pitch_y": "50",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "72"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL35HA|ZA|P",
+        "values": {
+          "param:body_length": "151.5",
+          "param:body_width": "70",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "8",
+          "param:hole_depth": "12",
+          "param:hole_pitch_x": "72",
+          "param:hole_pitch_y": "50",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "72"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW35HC|Z0|H",
         "values": {
           "param:body_length": "151.5",
           "param:body_width": "100",
@@ -1006,7 +3214,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGL45CA",
+        "name": "CRGW35HC|Z0|P",
+        "values": {
+          "param:body_length": "151.5",
+          "param:body_width": "100",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "10",
+          "param:hole_depth": "41.5",
+          "param:hole_pitch_x": "62",
+          "param:hole_pitch_y": "82",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "52"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW35HC|ZA|H",
+        "values": {
+          "param:body_length": "151.5",
+          "param:body_width": "100",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "10",
+          "param:hole_depth": "41.5",
+          "param:hole_pitch_x": "62",
+          "param:hole_pitch_y": "82",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "52"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW35HC|ZA|P",
+        "values": {
+          "param:body_length": "151.5",
+          "param:body_width": "100",
+          "param:body_height": "41.5",
+          "param:clearance": "6.5",
+          "param:hole_d": "10",
+          "param:hole_depth": "41.5",
+          "param:hole_pitch_x": "62",
+          "param:hole_pitch_y": "82",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "52"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL45CA|Z0|H",
         "values": {
           "param:body_length": "153.2",
           "param:body_width": "86",
@@ -1029,7 +3306,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGW45CC",
+        "name": "CRGL45CA|Z0|P",
+        "values": {
+          "param:body_length": "153.2",
+          "param:body_width": "86",
+          "param:body_height": "52.0",
+          "param:clearance": "8",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:hole_pitch_x": "60",
+          "param:hole_pitch_y": "60",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL45CA|ZA|H",
+        "values": {
+          "param:body_length": "153.2",
+          "param:body_width": "86",
+          "param:body_height": "52.0",
+          "param:clearance": "8",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:hole_pitch_x": "60",
+          "param:hole_pitch_y": "60",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL45CA|ZA|P",
+        "values": {
+          "param:body_length": "153.2",
+          "param:body_width": "86",
+          "param:body_height": "52.0",
+          "param:clearance": "8",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:hole_pitch_x": "60",
+          "param:hole_pitch_y": "60",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW45CC|Z0|H",
         "values": {
           "param:body_length": "153.2",
           "param:body_width": "120",
@@ -1052,7 +3398,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGL45HA",
+        "name": "CRGW45CC|Z0|P",
+        "values": {
+          "param:body_length": "153.2",
+          "param:body_width": "120",
+          "param:body_height": "52.0",
+          "param:clearance": "8",
+          "param:hole_d": "12",
+          "param:hole_depth": "52.0",
+          "param:hole_pitch_x": "80",
+          "param:hole_pitch_y": "100",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW45CC|ZA|H",
+        "values": {
+          "param:body_length": "153.2",
+          "param:body_width": "120",
+          "param:body_height": "52.0",
+          "param:clearance": "8",
+          "param:hole_d": "12",
+          "param:hole_depth": "52.0",
+          "param:hole_pitch_x": "80",
+          "param:hole_pitch_y": "100",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW45CC|ZA|P",
+        "values": {
+          "param:body_length": "153.2",
+          "param:body_width": "120",
+          "param:body_height": "52.0",
+          "param:clearance": "8",
+          "param:hole_d": "12",
+          "param:hole_depth": "52.0",
+          "param:hole_pitch_x": "80",
+          "param:hole_pitch_y": "100",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL45HA|Z0|H",
         "values": {
           "param:body_length": "187",
           "param:body_width": "86",
@@ -1075,7 +3490,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGW45HC",
+        "name": "CRGL45HA|Z0|P",
+        "values": {
+          "param:body_length": "187",
+          "param:body_width": "86",
+          "param:body_height": "52.0",
+          "param:clearance": "8",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:hole_pitch_x": "80",
+          "param:hole_pitch_y": "60",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "80"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL45HA|ZA|H",
+        "values": {
+          "param:body_length": "187",
+          "param:body_width": "86",
+          "param:body_height": "52.0",
+          "param:clearance": "8",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:hole_pitch_x": "80",
+          "param:hole_pitch_y": "60",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "80"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL45HA|ZA|P",
+        "values": {
+          "param:body_length": "187",
+          "param:body_width": "86",
+          "param:body_height": "52.0",
+          "param:clearance": "8",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:hole_pitch_x": "80",
+          "param:hole_pitch_y": "60",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "80"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW45HC|Z0|H",
         "values": {
           "param:body_length": "187",
           "param:body_width": "120",
@@ -1098,7 +3582,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGL55CA",
+        "name": "CRGW45HC|Z0|P",
+        "values": {
+          "param:body_length": "187",
+          "param:body_width": "120",
+          "param:body_height": "52.0",
+          "param:clearance": "8",
+          "param:hole_d": "12",
+          "param:hole_depth": "52.0",
+          "param:hole_pitch_x": "80",
+          "param:hole_pitch_y": "100",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW45HC|ZA|H",
+        "values": {
+          "param:body_length": "187",
+          "param:body_width": "120",
+          "param:body_height": "52.0",
+          "param:clearance": "8",
+          "param:hole_d": "12",
+          "param:hole_depth": "52.0",
+          "param:hole_pitch_x": "80",
+          "param:hole_pitch_y": "100",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW45HC|ZA|P",
+        "values": {
+          "param:body_length": "187",
+          "param:body_width": "120",
+          "param:body_height": "52.0",
+          "param:clearance": "8",
+          "param:hole_d": "12",
+          "param:hole_depth": "52.0",
+          "param:hole_pitch_x": "80",
+          "param:hole_pitch_y": "100",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "60"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL55CA|Z0|H",
         "values": {
           "param:body_length": "183.7",
           "param:body_width": "100",
@@ -1121,7 +3674,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGW55CC",
+        "name": "CRGL55CA|Z0|P",
+        "values": {
+          "param:body_length": "183.7",
+          "param:body_width": "100",
+          "param:body_height": "60.0",
+          "param:clearance": "10",
+          "param:hole_d": "12",
+          "param:hole_depth": "18",
+          "param:hole_pitch_x": "75",
+          "param:hole_pitch_y": "75",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "75"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL55CA|ZA|H",
+        "values": {
+          "param:body_length": "183.7",
+          "param:body_width": "100",
+          "param:body_height": "60.0",
+          "param:clearance": "10",
+          "param:hole_d": "12",
+          "param:hole_depth": "18",
+          "param:hole_pitch_x": "75",
+          "param:hole_pitch_y": "75",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "75"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL55CA|ZA|P",
+        "values": {
+          "param:body_length": "183.7",
+          "param:body_width": "100",
+          "param:body_height": "60.0",
+          "param:clearance": "10",
+          "param:hole_d": "12",
+          "param:hole_depth": "18",
+          "param:hole_pitch_x": "75",
+          "param:hole_pitch_y": "75",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "75"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW55CC|Z0|H",
         "values": {
           "param:body_length": "183.7",
           "param:body_width": "140",
@@ -1144,7 +3766,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGL55HA",
+        "name": "CRGW55CC|Z0|P",
+        "values": {
+          "param:body_length": "183.7",
+          "param:body_width": "140",
+          "param:body_height": "60.0",
+          "param:clearance": "10",
+          "param:hole_d": "14",
+          "param:hole_depth": "60.0",
+          "param:hole_pitch_x": "95",
+          "param:hole_pitch_y": "116",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "70"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW55CC|ZA|H",
+        "values": {
+          "param:body_length": "183.7",
+          "param:body_width": "140",
+          "param:body_height": "60.0",
+          "param:clearance": "10",
+          "param:hole_d": "14",
+          "param:hole_depth": "60.0",
+          "param:hole_pitch_x": "95",
+          "param:hole_pitch_y": "116",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "70"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW55CC|ZA|P",
+        "values": {
+          "param:body_length": "183.7",
+          "param:body_width": "140",
+          "param:body_height": "60.0",
+          "param:clearance": "10",
+          "param:hole_d": "14",
+          "param:hole_depth": "60.0",
+          "param:hole_pitch_x": "95",
+          "param:hole_pitch_y": "116",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "70"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL55HA|Z0|H",
         "values": {
           "param:body_length": "232",
           "param:body_width": "100",
@@ -1167,7 +3858,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGW55HC",
+        "name": "CRGL55HA|Z0|P",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "100",
+          "param:body_height": "60.0",
+          "param:clearance": "10",
+          "param:hole_d": "12",
+          "param:hole_depth": "18",
+          "param:hole_pitch_x": "95",
+          "param:hole_pitch_y": "75",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "95"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL55HA|ZA|H",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "100",
+          "param:body_height": "60.0",
+          "param:clearance": "10",
+          "param:hole_d": "12",
+          "param:hole_depth": "18",
+          "param:hole_pitch_x": "95",
+          "param:hole_pitch_y": "75",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "95"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGL55HA|ZA|P",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "100",
+          "param:body_height": "60.0",
+          "param:clearance": "10",
+          "param:hole_d": "12",
+          "param:hole_depth": "18",
+          "param:hole_pitch_x": "95",
+          "param:hole_pitch_y": "75",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "95"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW55HC|Z0|H",
         "values": {
           "param:body_length": "232",
           "param:body_width": "140",
@@ -1190,7 +3950,76 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGW65CC",
+        "name": "CRGW55HC|Z0|P",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "140",
+          "param:body_height": "60.0",
+          "param:clearance": "10",
+          "param:hole_d": "14",
+          "param:hole_depth": "60.0",
+          "param:hole_pitch_x": "95",
+          "param:hole_pitch_y": "116",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "70"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW55HC|ZA|H",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "140",
+          "param:body_height": "60.0",
+          "param:clearance": "10",
+          "param:hole_d": "14",
+          "param:hole_depth": "60.0",
+          "param:hole_pitch_x": "95",
+          "param:hole_pitch_y": "116",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "70"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW55HC|ZA|P",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "140",
+          "param:body_height": "60.0",
+          "param:clearance": "10",
+          "param:hole_d": "14",
+          "param:hole_depth": "60.0",
+          "param:hole_pitch_x": "95",
+          "param:hole_pitch_y": "116",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "70"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW65CC|Z0|H",
         "values": {
           "param:body_length": "232",
           "param:body_width": "170",
@@ -1213,7 +4042,145 @@
     {
       "command": "config.row",
       "params": {
-        "name": "CRGW65HC",
+        "name": "CRGW65CC|Z0|P",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "170",
+          "param:body_height": "78.0",
+          "param:clearance": "12",
+          "param:hole_d": "16",
+          "param:hole_depth": "78.0",
+          "param:hole_pitch_x": "110",
+          "param:hole_pitch_y": "142",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "82"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW65CC|ZA|H",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "170",
+          "param:body_height": "78.0",
+          "param:clearance": "12",
+          "param:hole_d": "16",
+          "param:hole_depth": "78.0",
+          "param:hole_pitch_x": "110",
+          "param:hole_pitch_y": "142",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "82"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW65CC|ZA|P",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "170",
+          "param:body_height": "78.0",
+          "param:clearance": "12",
+          "param:hole_d": "16",
+          "param:hole_depth": "78.0",
+          "param:hole_pitch_x": "110",
+          "param:hole_pitch_y": "142",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "82"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW65HC|Z0|H",
+        "values": {
+          "param:body_length": "295",
+          "param:body_width": "170",
+          "param:body_height": "78.0",
+          "param:clearance": "12",
+          "param:hole_d": "16",
+          "param:hole_depth": "78.0",
+          "param:hole_pitch_x": "110",
+          "param:hole_pitch_y": "142",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "82"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW65HC|Z0|P",
+        "values": {
+          "param:body_length": "295",
+          "param:body_width": "170",
+          "param:body_height": "78.0",
+          "param:clearance": "12",
+          "param:hole_d": "16",
+          "param:hole_depth": "78.0",
+          "param:hole_pitch_x": "110",
+          "param:hole_pitch_y": "142",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "82"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW65HC|ZA|H",
+        "values": {
+          "param:body_length": "295",
+          "param:body_width": "170",
+          "param:body_height": "78.0",
+          "param:clearance": "12",
+          "param:hole_d": "16",
+          "param:hole_depth": "78.0",
+          "param:hole_pitch_x": "110",
+          "param:hole_pitch_y": "142",
+          "suppress:NominalMount00": false,
+          "suppress:NominalMount01": false,
+          "suppress:NominalMount10": false,
+          "suppress:NominalMount11": false,
+          "suppress:NominalMount02": false,
+          "suppress:NominalMount12": false,
+          "param:center_pitch_x": "82"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGW65HC|ZA|P",
         "values": {
           "param:body_length": "295",
           "param:body_width": "170",

@@ -161,7 +161,7 @@ class CRGTests(unittest.TestCase):
         for command in recipe['commands']:
             if command['command'] != 'config.row': continue
             row = command['params']
-            spec = reader.BLOCKS[row['name']]
+            spec = reader.BLOCKS[row['name'].split('|')[0]]
             square = bool(spec['tap_depth'])
             for cut in cuts:
                 self.assertFalse(row['values']['suppress:'+cut['name']])
@@ -172,3 +172,28 @@ class CRGTests(unittest.TestCase):
                 self.assertLess(float(spec['tap_depth']), float(spec['H'])-float(spec['H1']))
                 self.assertLess(float(spec['nominal_M']), float(spec['B']))
                 self.assertLess(float(spec['nominal_M']), float(spec['C']))
+
+
+class CRGIdentityTests(unittest.TestCase):
+    def test_ordering_identity_configurations(self):
+        import tomllib
+        folder = ROOT / 'parametric/crg-block'
+        recipe = json.loads((folder / 'crg-block.recipe.json').read_text())
+        rows = {c['params']['name']: c['params']['values']
+                for c in recipe['commands'] if c['command'] == 'config.row'}
+        metadata = tomllib.loads((folder / 'generator.toml').read_text())['rows']
+        expected = {model+'|'+preload+'|'+accuracy
+                    for model in reader.BLOCKS
+                    for preload in ('Z0', 'ZA') for accuracy in ('H', 'P')}
+        self.assertEqual(set(rows), expected)
+        self.assertEqual(set(metadata), expected)
+        for model in reader.BLOCKS:
+            base = rows[model+'|ZA|P']
+            for preload in ('Z0', 'ZA'):
+                for accuracy in ('H', 'P'):
+                    identity = model+'|'+preload+'|'+accuracy
+                    self.assertEqual(rows[identity], base)
+                    part = reader.parse(model+preload+accuracy+'+CS')
+                    self.assertEqual((part.model, part.preload, part.accuracy),
+                                     (model, preload, accuracy))
+                    self.assertEqual(metadata[identity]['page'], reader.BLOCKS[model]['page'])

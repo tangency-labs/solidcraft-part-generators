@@ -32,3 +32,8 @@ Pending: rail and assembly recipes and grammar, flange
 and seating profiles, cover-strip fixtures, independent probes for the remaining
 labels, vector crops, stroke widths and two-axis scales. CI must build and
 inspect the recipe. DRAWINGS is empty and no overlay agreement is claimed.
+
+Interchangeable block configurations preserve both preload (Z0/ZA) and
+accuracy (H/P) when reconstructing the ordering code (S173, printed p.173).
+The four combinations share geometry; this preserves ordering identity and
+does not establish the mechanical preload or accuracy of a simplified model.
