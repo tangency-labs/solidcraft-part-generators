@@ -106,7 +106,7 @@ class ShaftSupportTests(unittest.TestCase):
             for height in row['heights'].split('|'):
                 part = holder.parse(f'SHSTB{size}-{height}')
                 def run(design, commands, out, name):
-                    self.assertEqual(len(commands), 6)
+                    self.assertEqual(len(commands), 7 if size in ('3', '4') else 6)
                     for command in commands[2:5]:
                         points = [item['point'] for item in command['params']['items']]
                         self.assertEqual(points[0][0], float(row['T'])/4)
@@ -124,7 +124,13 @@ class ShaftSupportTests(unittest.TestCase):
                     y = commands[2]['params']['items'][0]['point'][1]
                     self.assertGreater(y, float(row['W'])/2)
                     self.assertLess(y, float(row['L1'])/2-float(row['mount_d'])/2)
-                    return [{'bodies': []}, {'faces': []}]+[{'distance_mm': float(row[k])} for k in ('S','W','slit','counter_depth')]
+                    results = [{'bodies': []}, {'faces': []}]+[{'distance_mm': float(row[k])} for k in ('S','W','slit','counter_depth')]
+                    if size in ('3', '4'):
+                        bottom, floor = [i['point'] for i in commands[6]['params']['items']]
+                        self.assertEqual(bottom, [float(row['T'])/4, 0, 0])
+                        self.assertAlmostEqual(floor[2], part.height-float(row['D'])/2-4)
+                        results.append({'distance_mm': floor[2]})
+                    return results
                 with patch.object(checker, 'run_measure', side_effect=run):
                     checker.check(part, None, None)
 
@@ -150,3 +156,16 @@ class ShaftSupportTests(unittest.TestCase):
                     with self.subTest(size=size, dimension=key, error=error):
                         rows = checker.evaluate(part, measurement, faces).rows
                         self.assertTrue(any(r[1] == label and r[0] is False for r in rows))
+
+    def test_small_slit_extension_measurement_is_not_a_gap(self):
+        check_spec = importlib.util.spec_from_file_location('shf_extension_test', GEN/'src/check.py')
+        checker = importlib.util.module_from_spec(check_spec)
+        check_spec.loader.exec_module(checker)
+        for size in ('3', '4'):
+            part = holder.parse(f'SHSTB{size}-15')
+            measurement = {'bodies': [{'closed': True, 'bbox': {
+                'min': [0, -13, 0], 'max': [8, 13, 26]}}]}
+            for actual in (4, 3, None):
+                rows = checker.evaluate(part, measurement, [], {'slit extension': actual}).rows
+                row = next(r for r in rows if r[1] == 'slit extension')
+                self.assertIs(row[0], actual == 4)

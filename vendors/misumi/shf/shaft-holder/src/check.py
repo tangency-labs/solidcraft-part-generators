@@ -21,10 +21,12 @@ def evaluate(part, measurement, faces, planar=None):
     bore = shaft[0] if len(shaft)==1 else None
     rows.num('D',s['D'],2*bore['radius'] if bore else None,.005,source)
     rows.num('H',part.height,bore['origin'][2] if bore else None,.02,source)
+    rows.num('shaft center L/2', 0, bore['origin'][1] if bore else None, .005, source)
     mounts = sorted([h for h in holes if abs(h['axis'][2])>.999],key=lambda h:h['origin'][1])
     rows.eq('mounting hole count',2,len(mounts),source)
     for i,h in enumerate(mounts):
         rows.num('mount d '+str(i),s['mount_d'],2*h['radius'],.005,source)
+        rows.num('mount center T/2 '+str(i), s['T']/2, h['origin'][0], .005, source)
         rows.num('mount center '+str(i),(-1 if i==0 else 1)*s['L1']/2,h['origin'][1],.005,source)
     rows.num('L1', s['L1'],
              mounts[1]['origin'][1]-mounts[0]['origin'][1] if len(mounts) == 2 else None,
@@ -50,8 +52,11 @@ def evaluate(part, measurement, faces, planar=None):
         else:
             rows.num(key, s[key], planar.get(key), .005, source)
     if part.size in ('3','4'):
-        rows.rows.append(('GAP','slit extension','4','-','',source,
-                          'DECLARED GAP: additional slit below bore measurement not implemented'))
+        if planar is None:
+            rows.rows.append(('GAP','slit extension','4','-','',source,
+                              'DECLARED GAP: planar probe results unavailable'))
+        else:
+            rows.num('slit extension', 4, planar.get('slit extension'), .005, source)
     return rows
 
 
@@ -74,6 +79,13 @@ def check(part, design, out):
          [s['T']/2, s['W']/2-s['counter_depth'],
           part.height+s['E']+(s['d1']+s['d2'])/4]),
     ]
+    keys = ['S', 'W', 'slit', 'counter_depth']
+    if part.size in ('3', '4'):
+        # The cut floor is a real face below the bore. Measure from the
+        # underside datum, then subtract its height from H-D/2.
+        floor_z = part.height-s['D']/2-4
+        pairs.append(([x, 0, 0], [x, 0, floor_z]))
+        keys.append('slit extension')
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':part.code}}]
     for a, b in pairs:
@@ -83,5 +95,7 @@ def check(part, design, out):
     result = run_measure(design, commands, out, 'shaft-support')
     faces = result[1]['faces'] if isinstance(result[1],dict) else result[1][0]['faces']
     planar = {key: result[i+2].get('distance_mm')
-              for i, key in enumerate(('S', 'W', 'slit', 'counter_depth'))}
+              for i, key in enumerate(keys)}
+    if 'slit extension' in planar and planar['slit extension'] is not None:
+        planar['slit extension'] = part.height-s['D']/2-planar['slit extension']
     return evaluate(part,result[0],faces,planar)
