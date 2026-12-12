@@ -8,6 +8,23 @@ code = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.+]" }
 rail_length = { type = "decimal", min = 100, max = 4000, unit = "mm" }
 rail_end = { type = "decimal", min = 20, max = 40, unit = "mm" }
 rail_count = { type = "int", min = 1, max = 67 }
+rail_w = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+rail_h = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+rail_d = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+rail_cb = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+rail_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+rail_pitch = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block_w = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block_h = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block_bottom = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+steel_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+hole_b = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+hole_c = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+hole_d = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+hole_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+centre1 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+centre2 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 [[template]]
 pattern = "{code}"
 

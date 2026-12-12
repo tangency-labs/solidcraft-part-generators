@@ -60,12 +60,12 @@ Sources hash: `sha256:2fc7b826740c18385798e830994d3d0e7d358cc8dad850f9d665a56dcc
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- Catalogue envelopes only: flange outline, ball raceways, seals, lubrication fittings and end-cap shape not modelled
+- Catalog envelopes only: flange outline, ball raceways, seals, lubrication fittings and end-cap shape not modeled
 - End extensions are appearance, approximate; no split into caps and seals
-- Nominal mounting bores only; thread helices not modelled
-- Rail length grammar exposed; blocks and assemblies accept only codes.txt configurations
-- Mass GAP: raceway and recirculation voids are not modelled; block plastic end caps and seals are excluded
-- K1, K2, G, T, T1, H2 and H3 feature geometry and drawing overlays pending; not modelled
+- Nominal mounting bores only; thread helices not modeled
+- Rail, block and one/two-block assembly ordering fields exposed; special parts, accessories and multi-rail sets are refused
+- Mass GAP: raceway and recirculation voids are not modeled; block plastic end caps and seals are excluded
+- K1, K2, G, T, T1, H2 and H3 feature geometry and drawing overlays pending; not modeled
 - Block spacing uses an approximate 10 mm illustration gap
 
 ## Stamp stored on a placed part

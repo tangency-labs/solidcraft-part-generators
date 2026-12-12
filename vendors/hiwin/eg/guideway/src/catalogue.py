@@ -153,6 +153,16 @@ def _preload(pre, size):
 
 def parse(code: str) -> EgSet:
     c = code.strip()
+    # Special parts require their own drawing; standard envelopes cannot prove them.
+    candidate = RAIL.match(c) or SET.match(c) or BLOCK.match(c)
+    if candidate:
+        fields = candidate.groupdict()
+        if fields.get("erail") or fields.get("eblock"):
+            raise NotModelled("Special block/rail E requires its specified drawing (p.45)")
+        if fields.get("rails"):
+            raise NotModelled("Matched multi-rail axis sets require multiple rails (p.45 note 1)")
+        if fields.get("opt") is not None:
+            raise NotModelled("Optional dust protection and accessories require separate geometry (p.45 note 2)")
     m = RAIL.match(c)
     if m:
         size = m["size"]; length = float(m["length"]); rm = _rail_mount(m["rm"])

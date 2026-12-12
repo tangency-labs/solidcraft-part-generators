@@ -11,11 +11,9 @@ fn resolve(fields) {
     let reason = table("refusals", code, "reason");
     if reason != () { refuse("invalid", reason.to_string()); }
     if code.starts_with("EGR") { return rail(code); }
-    let kind = table("configurations", code, "kind");
-    if kind == () { refuse("not_modelled", "Outside the enumerated EG configurations; see p.44-46 ordering rules and codes.txt refusals"); }
-    let props = #{ part_number: code, description: "HIWIN EG catalogue envelope, p.57-59. Nominal mounting bores; thread helix, flange profile and raceways not modelled. Not made, endorsed or checked by HIWIN." };
-    #{ configuration: code.to_string(), parameters: #{ code: code }, properties: props }
+    block_or_set(code)
 }
+
 fn fields(configuration, parameters) {
     #{ code: parameters.code.to_string() }
 }
@@ -26,7 +24,7 @@ fn rail(code) {
     let pitch = table("rails", size, "P");
     if pitch == () { refuse("invalid", "EG rail sizes are 15, 20, 25, 30, 35 (p.45)"); }
     let mounting = code.sub_string(5, 1);
-    if mounting == "T" { refuse("not_modelled", "Bottom rail mounting T has no printed tapped-hole dimensions (pp.57-59)"); }
+    if mounting == "T" { refuse("not_modeled", "Bottom rail mounting T has no printed tapped-hole dimensions (pp.57-59)"); }
     if mounting != "R" && mounting != "U" { refuse("invalid", "Rail mounting must be R/U (top) or T (bottom), p.45"); }
     let pos = 6;
     let dots = 0;
@@ -44,7 +42,7 @@ fn rail(code) {
     }
     let length = parse_float(number);
     let suffix = code.sub_string(pos);
-    if suffix.starts_with("E") { refuse("not_modelled", "Special rail E requires a separately specified drawing (p.45)"); }
+    if suffix.starts_with("E") { refuse("not_modeled", "Special rail E requires a separately specified drawing (p.45)"); }
     // Interchangeable rails permit C, H or P, unlike matched assemblies.
     if suffix.starts_with("C") || suffix.starts_with("H") || suffix.starts_with("P") {
         suffix = suffix.sub_string(1);
@@ -52,12 +50,12 @@ fn rail(code) {
     let stainless = false;
     if suffix.starts_with("M") { stainless = true; suffix = suffix.sub_string(1); }
     if stainless && size != "15" { refuse("invalid", "Stainless M is available only for EG15C (p.45 note 4)"); }
-    if suffix.starts_with("+") { refuse("not_modelled", "Optional rail accessories require separate geometry (p.45)"); }
+    if suffix.starts_with("+") { refuse("not_modeled", "Optional rail accessories require separate geometry (p.45)"); }
     if suffix != "" { refuse("invalid", "Interchangeable rail precision must be C, H or P, followed only by material M (p.45)"); }
     let maximum = tnum("params", "max_len", "value");
     if stainless { maximum = tnum("params", "max_len_stainless", "value"); }
     let minimum = tnum("params", "min_len", "value");
-    if length < minimum || length > maximum { refuse("invalid", "Rail length outside catalogue minimum/maximum (pp.46,56; stainless note 4)"); }
+    if length < minimum || length > maximum { refuse("invalid", "Rail length outside catalog minimum/maximum (pp.46,56; stainless note 4)"); }
     let step = tnum("rails", size, "P");
     let es = tnum("rails", size, "Es");
     let count = ((length-2.0*es)/step).floor().to_int()+1;
@@ -73,5 +71,112 @@ fn rail(code) {
     let params = #{ code: code, rail_length: length.to_string()+" mm",
                    rail_end: end_distance.to_string()+" mm", rail_count: count.to_string() };
     #{ configuration: base.to_string(), parameters: params,
-       properties: #{ part_number: code, description: "HIWIN EG rail, printed dimensions pp.56-59. Raceway profile not modelled. Not made, endorsed or checked by HIWIN." } }
+       properties: #{ part_number: code, description: "HIWIN EG rail, printed dimensions pp.56-59. Raceway profile not modeled. Not made, endorsed or checked by HIWIN." } }
+}
+
+// Model-number fields are independent of geometry configurations (printed p.45).
+fn block_or_set(code) {
+    let series = code.sub_string(0, 3);
+    let size = code.sub_string(3, 2);
+    if series != "EGH" && series != "EGW" { refuse("invalid", "Block type must be H or W (p.45)"); }
+    if table("rails", size, "P") == () { refuse("invalid", "EG sizes are 15, 20, 25, 30, 35 (p.45)"); }
+    let load = code.sub_string(5, 1);
+    let mounting = code.sub_string(6, 1);
+    if load != "S" && load != "C" { refuse("invalid", "Load type must be S or C (p.45)"); }
+    if mounting != "A" && mounting != "B" { refuse("invalid", "Block mounting must be A or B (p.45)"); }
+    if series == "EGH" && mounting != "A" { refuse("invalid", "EGH supports top mounting A only (p.57)"); }
+    let tail = code.sub_string(7);
+    if tail.starts_with("E") { refuse("not_modeled", "Special block E requires its specified drawing (p.45)"); }
+    let pos = 0;
+    while pos < tail.len() && "0123456789".contains(tail.sub_string(pos, 1)) { pos += 1; }
+    let assembled = pos > 0;
+    let count = 1;
+    let rail_result = ();
+    let length = 0.0;
+    if assembled {
+        count = parse_int(tail.sub_string(0, pos));
+        if count < 1 { refuse("invalid", "An assembly requires at least one block (p.45)"); }
+        tail = tail.sub_string(pos);
+        let rm = tail.sub_string(0, 1);
+        if rm == "T" { refuse("not_modeled", "Bottom rail T has no printed tapped-hole dimensions (pp.57-59)"); }
+        if rm != "R" && rm != "U" { refuse("invalid", "Rail mounting must be R/U or T (p.45)"); }
+        pos = 1;
+        while pos < tail.len() && "0123456789.".contains(tail.sub_string(pos, 1)) { pos += 1; }
+        let length_text = tail.sub_string(1, pos-1);
+        // Reuse rail validation, including decimal syntax and Eq.2.2.
+        rail_result = rail("EGR"+size+rm+length_text);
+        length = parse_float(length_text);
+        tail = tail.sub_string(pos);
+        if tail.starts_with("E") { refuse("not_modeled", "Special rail E requires its specified drawing (p.45)"); }
+    }
+    if tail.starts_with("Z0") || tail.starts_with("ZA") { tail = tail.sub_string(2); }
+    else if tail.starts_with("ZB") {
+        if !assembled { refuse("invalid", "Interchangeable blocks permit preload Z0 or ZA only (p.45)"); }
+        tail = tail.sub_string(2);
+    }
+    if tail.starts_with("SP") || tail.starts_with("UP") {
+        if !assembled { refuse("invalid", "Interchangeable block precision is C, H or P (p.45)"); }
+        tail = tail.sub_string(2);
+    } else if tail.starts_with("C") || tail.starts_with("H") || tail.starts_with("P") { tail = tail.sub_string(1); }
+    if tail.starts_with("M") {
+        if size != "15" || load != "C" { refuse("invalid", "Stainless M is available only for EG15C (p.45 note 4)"); }
+        if assembled && length > tnum("params", "max_len_stainless", "value") { refuse("invalid", "Stainless rail exceeds maximum length (p.56 note 4)"); }
+        tail = tail.sub_string(1);
+    }
+    if assembled {
+        // The symbol counts matched rails; this design inserts one rail.
+        if tail.starts_with("I") { refuse("not_modeled", "Matched multi-rail axis sets require multiple rails (p.45 note 1)"); }
+    }
+    if tail.starts_with("+") { refuse("not_modeled", "Optional dust protection and accessories require separate geometry (p.45 note 2)"); }
+    if tail != "" { refuse("invalid", "Unrecognized or out-of-order model-number fields (p.45)"); }
+    let tbl = "egh";
+    if series == "EGW" { tbl = "egw"; }
+    let variant = "sa";
+    if load == "C" { variant = "ca"; }
+    let block_length = tnum(tbl, size, "L_"+variant);
+    if assembled && count.to_float()*block_length+(count-1).to_float()*10.0 > length { refuse("invalid", "Blocks with the approximate 10 mm spacing do not fit on this rail"); }
+    if count > 2 { refuse("not_modeled", "Recipe supports at most two blocks per rail; p.45 count is otherwise valid"); }
+    let base = "EGW35SA";
+    if load == "C" { base = "EGH20CA"; }
+    if assembled {
+        base = "EGH15SA1R280ZAC";
+        if load == "C" { base = "EGH15CA1R280ZBP"; }
+        if count == 2 {
+            base = "EGH25SA2R460ZBP";
+            if load == "C" { base = "EGH20CA2R1000ZAH"; }
+        }
+    }
+    let params = #{ code: code };
+    if assembled {
+        params = rail_result.parameters; params.code = code;
+        for pair in [["rail_d", "d"], ["rail_cb", "D"], ["rail_depth", "h"], ["rail_pitch", "P"]] {
+            params[pair[0]] = tnum("rails", size, pair[1]).to_string()+" mm";
+        }
+    }
+    for pair in [["rail_w", "WR"], ["rail_h", "HR"]] {
+        params[pair[0]] = tnum("rails", size, pair[1]).to_string()+" mm";
+    }
+    for pair in [["block_w", "W"], ["block_h", "H"], ["block_bottom", "H1"], ["hole_b", "B"]] {
+        params[pair[0]] = tnum(tbl, size, pair[1]).to_string()+" mm";
+    }
+    params.block_length = block_length.to_string()+" mm";
+    params.steel_length = tnum(tbl, size, "L1_"+variant).to_string()+" mm";
+    let hole_c = 0.0;
+    if load == "C" { hole_c = tnum(tbl, size, "C_ca"); }
+    params.hole_c = hole_c.to_string()+" mm";
+    let diameter = parse_float(table(tbl, size, "M").to_string().sub_string(1));
+    let depth = tnum(tbl, size, "T");
+    if series == "EGH" { depth = tnum(tbl, size, "l"); }
+    if mounting == "B" {
+        diameter = tnum(tbl, size, "hole_d_b");
+        depth = tnum(tbl, size, "H")-tnum(tbl, size, "H1");
+    }
+    params.hole_d = diameter.to_string()+" mm";
+    params.hole_depth = depth.to_string()+" mm";
+    let center = length/2.0;
+    let offset = (count-1).to_float()*(block_length+10.0)/2.0;
+    params.centre1 = (center-offset).to_string()+" mm";
+    params.centre2 = (center+offset).to_string()+" mm";
+    #{ configuration: base.to_string(), parameters: params,
+       properties: #{ part_number: code, description: "HIWIN EG catalog envelope, pp.57-59. Nominal mounting bores. Raceway and flange profiles not modeled; end caps and block spacing appearance, approximate. Not made, endorsed or checked by HIWIN." } }
 }

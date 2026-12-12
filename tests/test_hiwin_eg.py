@@ -49,6 +49,28 @@ class EgCatalogue(unittest.TestCase):
         with self.assertRaisesRegex(eg.CodeError, 'maximum 2000'):
             eg.parse('EGR15R2001M')
 
+    def test_special_parts_and_accessories_are_never_standard_envelopes(self):
+        for code in ('EGR15R160E', 'EGH20CAE', 'EGH20CAE1R640',
+                     'EGH20CA1R640E', 'EGR15R160+RC', 'EGH20CA+E2',
+                     'EGH20CA1R640II', 'EGH20CA1R640+DD'):
+            with self.subTest(code=code), self.assertRaises(eg.NotModelled):
+                eg.parse(code)
+
+    def test_model_number_fields_across_block_sizes(self):
+        for size in eg.SIZES:
+            for kind, mount in (('H', 'A'), ('W', 'A'), ('W', 'B')):
+                for load in ('S', 'C'):
+                    for suffix in ('', 'Z0C', 'ZAH'):
+                        with self.subTest(size=size, kind=kind, mount=mount, load=load, suffix=suffix):
+                            block = eg.parse(f'EG{kind}{size}{load}{mount}{suffix}')
+                            self.assertEqual(block.block['n_holes'], 2 if load == 'S' else 4)
+                            assembly = eg.parse(f'EG{kind}{size}{load}{mount}2U1000ZBSP')
+                            self.assertEqual(assembly.n_blocks, 2)
+                            self.assertEqual(assembly.block, block.block)
+        for code in ('EGH20CAZB', 'EGW25SASP', 'EGH15SAM', 'EGW20CAM'):
+            with self.subTest(code=code), self.assertRaises(eg.CodeError):
+                eg.parse(code)
+
     def test_no_fillets_to_overrun_edges(self):
         import json
         recipe = DIR / 'parametric/eg-guideway/eg-guideway.recipe.json'
