@@ -13,15 +13,20 @@ model was available; the comparison is with the inherited recipe.
 | Flange mounting | nominal_M, B, B1, C, C1 | S185, p.185 | Six nominal bore axes and diameters; outer rows use C, center row uses C1; built result awaits CI |
 | Remaining flange block | N, L1, K1, K2, G, T, T1, H2, H3 | S185, p.185 | GAP |
 | Block mass | block_kg | S183/S184/S185, pp.183–185 | GAP: no cited density or complete internals |
-| Companion rail | WR, HR, HC, D, h, d, P, E | S183, p.183 | GAP: rail not modelled |
-| Companion rail mass | rail_kg_m | S183, p.183 | GAP: rail not modelled; no cited density |
+| Companion rail | WR, HR, HC, D, h, d, P, E | S183, p.183 | GAP: rail not modeled |
+| Companion rail mass | rail_kg_m | S183, p.183 | GAP: rail not modeled; no cited density |
 
 Companion-rail rows explicitly describe an absent companion component; they do
 not claim that a block insertion contains a rail. HC includes the cover strip.
 A GAP has no measured value and never counts as a pass. Missing or incorrect
 measurements of the implemented block features remain failures.
 
-## Catalogue codes
+Flange mounting-plane separation is now checked at six locations, including
+C1 center-row positions, against H minus H1 (S185, p.185). This derived envelope
+consistency check is not the printed T dimension or proof that each bore is
+open through the body. The flange profile and T remain GAPs.
+
+## Catalog codes
 
 | Printed page | Source | Block codes |
 | --- | --- | --- |

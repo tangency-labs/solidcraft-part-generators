@@ -1,4 +1,4 @@
-"""Catalogue transcription and incomplete-envelope regression checks."""
+"""Catalog transcription and incomplete-envelope regression checks."""
 import importlib.util
 import json
 import unittest
@@ -56,7 +56,8 @@ class CRGTests(unittest.TestCase):
                     faces.append({'cylinder': {'axis': [0, 0, 1],
                                   'origin': [x, y, float(spec['H'])],
                                   'radius': float(spec['nominal_M'])/2}})
-            depths = [float(spec['tap_depth'])]*6 if spec.get('tap_depth') else []
+            depth = float(spec['tap_depth']) if spec.get('tap_depth') else float(spec['H'])-float(spec['H1'])
+            depths = [depth]*6
             result = check.evaluate(part, measurement, faces, depths).rows
             commands = check.depth_commands(part)
             self.assertEqual(len(commands), len(depths))
@@ -68,7 +69,13 @@ class CRGTests(unittest.TestCase):
                 for command, depth in zip(commands, depths):
                     floor, top = command['params']['items']
                     self.assertAlmostEqual(top['point'][2]-floor['point'][2], depth)
-                    self.assertGreater(abs(top['point'][1]-floor['point'][1]), float(spec['nominal_M'])/2)
+                    if spec.get('tap_depth'):
+                        self.assertGreater(abs(top['point'][1]-floor['point'][1]), float(spec['nominal_M'])/2)
+                    else:
+                        self.assertEqual(top['point'][:2], floor['point'][:2])
+                        self.assertEqual(floor['point'][2], float(spec['H1']))
+                        hole = faces[commands.index(command)]['cylinder']['origin']
+                        self.assertGreater(abs(floor['point'][1]-hole[1]), float(spec['nominal_M'])/2)
             if not spec['tap_depth']:
                 faces[1]['cylinder']['origin'][0] += 1
                 bad = check.evaluate(part, measurement, faces).rows

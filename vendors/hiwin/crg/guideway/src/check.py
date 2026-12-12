@@ -46,12 +46,16 @@ def evaluate(part, measurement, faces=None, depths=()):
     if not square:
         actual = abs(holes[4]['origin'][0]-holes[1]['origin'][0]) if len(holes) == 6 else None
         rows.num('C1', float(spec['C1']), actual, .005, source)
-    if square:
-        for index in range(6):
-            rows.num(f'tap_depth hole {index+1}', float(spec['tap_depth']),
-                     depths[index] if index < len(depths) else None, .005, source)
+    for index in range(6):
+        # Flange depth is an envelope consistency check, not the printed T
+        # dimension: the flange profile has not yet been modeled.
+        expected_depth = (float(spec['tap_depth']) if square else
+                          float(spec['H']) - float(spec['H1']))
+        label = 'tap_depth' if square else 'envelope mounting plane separation'
+        rows.num(f'{label} hole {index+1}', expected_depth,
+                 depths[index] if index < len(depths) else None, .005, source)
     for index, hole in enumerate(holes):
-        # The edge offset B1 is a labelled dimension, independently read
+        # The edge offset B1 is a labeled dimension, independently read
         # from the outer side plane and the adjacent bore axis.
         y = hole['origin'][1]
         if index % 3 == 1:
@@ -80,24 +84,27 @@ def evaluate(part, measurement, faces=None, depths=()):
     return rows
 
 def depth_commands(part):
-    """Pick each blind bore floor and the adjacent upper mounting plane.
+    """Pick the lower and upper mounting planes beside each bore.
 
-    Catalogue values locate the probes; only the returned face distance is a
-    measurement. A missing floor or a failed pick cannot become a GAP/pass.
+    Catalog values locate the probes; only the returned face distance is a
+    measurement. Blind bores use their floor; through bores use adjacent
+    bottom material because no face exists in the opening.
     """
     spec = BLOCKS[part.model]
-    if not spec.get('tap_depth'):
-        return []
+    square = bool(spec.get('tap_depth'))
     length, pitch, width_pitch, top, depth, diameter = (
-        float(spec[k]) for k in ('L', 'C', 'B', 'H', 'tap_depth', 'nominal_M'))
+        float(spec[k]) for k in ('L', 'C', 'B', 'H', 'H1', 'nominal_M'))
+    depth = float(spec['tap_depth']) if square else top-depth
     commands = []
-    for x in ((length-pitch)/2, (length+pitch)/2):
+    for side in (-1, 1):
         for y in (-width_pitch/2, 0, width_pitch/2):
+            bore_pitch = float(spec['C1']) if y == 0 and not square else pitch
+            x = (length + side*bore_pitch)/2
             # Move towards the center, outside the circular opening while
             # staying on the top plane even for the narrowest edge offset.
             adjacent_y = y + (diameter if y < 0 else -diameter)
             commands.append({'command': 'inspect.measure', 'params': {'items': [
-                {'type': 'face', 'body': 'Block', 'point': [x, y, top-depth]},
+                {'type': 'face', 'body': 'Block', 'point': [x, y if square else adjacent_y, top-depth]},
                 {'type': 'face', 'body': 'Block', 'point': [x, adjacent_y, top]}]}})
     return commands
 
