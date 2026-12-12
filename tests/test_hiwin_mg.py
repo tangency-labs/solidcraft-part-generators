@@ -12,6 +12,16 @@ sys.modules[spec.name] = mg
 spec.loader.exec_module(mg)
 
 class HiwinMG(unittest.TestCase):
+    def test_reader_uses_string_parsers_for_text_fields_and_table_values(self):
+        # Host text parameters and stringified table cells have no to_float
+        # or to_int methods. Keep both conversion paths on Rhai's parsers.
+        reader = (GEN/'parametric/mg-set/generator.rhai').read_text()
+        self.assertIn('parse_float(value.to_string())', reader)
+        self.assertIn('parse_float(fields.length.to_string())', reader)
+        self.assertIn('parse_int(fields.blocks.to_string())', reader)
+        self.assertNotIn('.to_float()', reader)
+        self.assertNotIn('.to_int()', reader)
+
     def test_length_equation_for_every_size(self):
         for size, rail in mg.RAILS.items():
             for length in range(int(2*rail['Es']), int(rail['max_len'])+1):
