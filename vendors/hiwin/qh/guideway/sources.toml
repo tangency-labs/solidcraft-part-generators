@@ -1,0 +1,6078 @@
+[meta]
+clean_room = "Public catalogue pages only; no CAD or vendor imagery."
+
+[[source]]
+id = "S94"
+catalogue = "HIWIN Linear Guideway, G99TE24-2410 (2024)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "94 (printed); PDF page 97"
+
+[[source]]
+id = "S100"
+catalogue = "HIWIN Linear Guideway, G99TE24-2410 (2024)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "100 (printed); PDF page 103"
+
+[[source]]
+id = "S102"
+catalogue = "HIWIN Linear Guideway, G99TE24-2410 (2024)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "102 (printed); PDF page 105"
+
+[[source]]
+id = "S103"
+catalogue = "HIWIN Linear Guideway, G99TE24-2410 (2024)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "103 (printed); PDF page 106"
+
+[[source]]
+id = "S104"
+catalogue = "HIWIN Linear Guideway, G99TE24-2410 (2024)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "104 (printed); PDF page 107"
+
+[[source]]
+id = "S105"
+catalogue = "HIWIN Linear Guideway, G99TE24-2410 (2024)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "105 (printed); PDF page 108"
+
+[[source]]
+id = "S106"
+catalogue = "HIWIN Linear Guideway, G99TE24-2410 (2024)"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "106 (printed); PDF page 109"
+
+[[dimension]]
+id = "QHH15CA-H"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, H = 28; printed table label"
+
+[[dimension]]
+id = "QHH15CA-H1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, H1 = 4; printed table label"
+
+[[dimension]]
+id = "QHH15CA-N"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, N = 9.5; printed table label"
+
+[[dimension]]
+id = "QHH15CA-W"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, W = 34; printed table label"
+
+[[dimension]]
+id = "QHH15CA-B"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, B = 26; printed table label"
+
+[[dimension]]
+id = "QHH15CA-B1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, B1 = 4; printed table label"
+
+[[dimension]]
+id = "QHH15CA-C"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, C = 26; printed table label"
+
+[[dimension]]
+id = "QHH15CA-L1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, L1 = 39.4; printed table label"
+
+[[dimension]]
+id = "QHH15CA-L"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, L = 61.4; printed table label"
+
+[[dimension]]
+id = "QHH15CA-K1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, K1 = 10; printed table label"
+
+[[dimension]]
+id = "QHH15CA-K2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, K2 = 5; printed table label"
+
+[[dimension]]
+id = "QHH15CA-G"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, G = 5.3; printed table label"
+
+[[dimension]]
+id = "QHH15CA-nominal_hole"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, nominal_hole = 4; printed table label"
+
+[[dimension]]
+id = "QHH15CA-thread_depth"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, thread_depth = 5; printed table label"
+
+[[dimension]]
+id = "QHH15CA-T"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, T = 6; printed table label"
+
+[[dimension]]
+id = "QHH15CA-H2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, H2 = 7.95; printed table label"
+
+[[dimension]]
+id = "QHH15CA-H3"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, H3 = 8.2; printed table label"
+
+[[dimension]]
+id = "QHH15CA-block_kg"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH15CA, block_kg = .18; printed table label"
+
+[[dimension]]
+id = "QHH20CA-H"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, H = 30; printed table label"
+
+[[dimension]]
+id = "QHH20CA-H1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, H1 = 4.6; printed table label"
+
+[[dimension]]
+id = "QHH20CA-N"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, N = 12; printed table label"
+
+[[dimension]]
+id = "QHH20CA-W"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, W = 44; printed table label"
+
+[[dimension]]
+id = "QHH20CA-B"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, B = 32; printed table label"
+
+[[dimension]]
+id = "QHH20CA-B1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, B1 = 6; printed table label"
+
+[[dimension]]
+id = "QHH20CA-C"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, C = 36; printed table label"
+
+[[dimension]]
+id = "QHH20CA-L1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, L1 = 50.5; printed table label"
+
+[[dimension]]
+id = "QHH20CA-L"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, L = 76.7; printed table label"
+
+[[dimension]]
+id = "QHH20CA-K1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, K1 = 11.75; printed table label"
+
+[[dimension]]
+id = "QHH20CA-K2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHH20CA-G"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHH20CA-nominal_hole"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, nominal_hole = 5; printed table label"
+
+[[dimension]]
+id = "QHH20CA-thread_depth"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, thread_depth = 6; printed table label"
+
+[[dimension]]
+id = "QHH20CA-T"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, T = 8; printed table label"
+
+[[dimension]]
+id = "QHH20CA-H2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, H2 = 6; printed table label"
+
+[[dimension]]
+id = "QHH20CA-H3"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, H3 = 6; printed table label"
+
+[[dimension]]
+id = "QHH20CA-block_kg"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20CA, block_kg = .29; printed table label"
+
+[[dimension]]
+id = "QHH20HA-H"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, H = 30; printed table label"
+
+[[dimension]]
+id = "QHH20HA-H1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, H1 = 4.6; printed table label"
+
+[[dimension]]
+id = "QHH20HA-N"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, N = 12; printed table label"
+
+[[dimension]]
+id = "QHH20HA-W"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, W = 44; printed table label"
+
+[[dimension]]
+id = "QHH20HA-B"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, B = 32; printed table label"
+
+[[dimension]]
+id = "QHH20HA-B1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, B1 = 6; printed table label"
+
+[[dimension]]
+id = "QHH20HA-C"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, C = 50; printed table label"
+
+[[dimension]]
+id = "QHH20HA-L1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, L1 = 65.2; printed table label"
+
+[[dimension]]
+id = "QHH20HA-L"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, L = 91.4; printed table label"
+
+[[dimension]]
+id = "QHH20HA-K1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, K1 = 12.1; printed table label"
+
+[[dimension]]
+id = "QHH20HA-K2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHH20HA-G"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHH20HA-nominal_hole"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, nominal_hole = 5; printed table label"
+
+[[dimension]]
+id = "QHH20HA-thread_depth"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, thread_depth = 6; printed table label"
+
+[[dimension]]
+id = "QHH20HA-T"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, T = 8; printed table label"
+
+[[dimension]]
+id = "QHH20HA-H2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, H2 = 6; printed table label"
+
+[[dimension]]
+id = "QHH20HA-H3"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, H3 = 6; printed table label"
+
+[[dimension]]
+id = "QHH20HA-block_kg"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH20HA, block_kg = 0.38; printed table label"
+
+[[dimension]]
+id = "QHH25CA-H"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, H = 40; printed table label"
+
+[[dimension]]
+id = "QHH25CA-H1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, H1 = 5.5; printed table label"
+
+[[dimension]]
+id = "QHH25CA-N"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, N = 12.5; printed table label"
+
+[[dimension]]
+id = "QHH25CA-W"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, W = 48; printed table label"
+
+[[dimension]]
+id = "QHH25CA-B"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, B = 35; printed table label"
+
+[[dimension]]
+id = "QHH25CA-B1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, B1 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHH25CA-C"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, C = 35; printed table label"
+
+[[dimension]]
+id = "QHH25CA-L1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, L1 = 58; printed table label"
+
+[[dimension]]
+id = "QHH25CA-L"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, L = 83.4; printed table label"
+
+[[dimension]]
+id = "QHH25CA-K1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, K1 = 15.7; printed table label"
+
+[[dimension]]
+id = "QHH25CA-K2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHH25CA-G"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHH25CA-nominal_hole"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, nominal_hole = 6; printed table label"
+
+[[dimension]]
+id = "QHH25CA-thread_depth"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, thread_depth = 8; printed table label"
+
+[[dimension]]
+id = "QHH25CA-T"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, T = 8; printed table label"
+
+[[dimension]]
+id = "QHH25CA-H2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, H2 = 10; printed table label"
+
+[[dimension]]
+id = "QHH25CA-H3"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, H3 = 9; printed table label"
+
+[[dimension]]
+id = "QHH25CA-block_kg"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25CA, block_kg = .50; printed table label"
+
+[[dimension]]
+id = "QHH25HA-H"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, H = 40; printed table label"
+
+[[dimension]]
+id = "QHH25HA-H1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, H1 = 5.5; printed table label"
+
+[[dimension]]
+id = "QHH25HA-N"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, N = 12.5; printed table label"
+
+[[dimension]]
+id = "QHH25HA-W"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, W = 48; printed table label"
+
+[[dimension]]
+id = "QHH25HA-B"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, B = 35; printed table label"
+
+[[dimension]]
+id = "QHH25HA-B1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, B1 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHH25HA-C"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, C = 50; printed table label"
+
+[[dimension]]
+id = "QHH25HA-L1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, L1 = 78.6; printed table label"
+
+[[dimension]]
+id = "QHH25HA-L"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, L = 104; printed table label"
+
+[[dimension]]
+id = "QHH25HA-K1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, K1 = 18.5; printed table label"
+
+[[dimension]]
+id = "QHH25HA-K2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHH25HA-G"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHH25HA-nominal_hole"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, nominal_hole = 6; printed table label"
+
+[[dimension]]
+id = "QHH25HA-thread_depth"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, thread_depth = 8; printed table label"
+
+[[dimension]]
+id = "QHH25HA-T"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, T = 8; printed table label"
+
+[[dimension]]
+id = "QHH25HA-H2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, H2 = 10; printed table label"
+
+[[dimension]]
+id = "QHH25HA-H3"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, H3 = 9; printed table label"
+
+[[dimension]]
+id = "QHH25HA-block_kg"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH25HA, block_kg = 0.68; printed table label"
+
+[[dimension]]
+id = "QHH30CA-H"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, H = 45; printed table label"
+
+[[dimension]]
+id = "QHH30CA-H1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, H1 = 6; printed table label"
+
+[[dimension]]
+id = "QHH30CA-N"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, N = 16; printed table label"
+
+[[dimension]]
+id = "QHH30CA-W"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, W = 60; printed table label"
+
+[[dimension]]
+id = "QHH30CA-B"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, B = 40; printed table label"
+
+[[dimension]]
+id = "QHH30CA-B1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, B1 = 10; printed table label"
+
+[[dimension]]
+id = "QHH30CA-C"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, C = 40; printed table label"
+
+[[dimension]]
+id = "QHH30CA-L1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, L1 = 70; printed table label"
+
+[[dimension]]
+id = "QHH30CA-L"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, L = 97.4; printed table label"
+
+[[dimension]]
+id = "QHH30CA-K1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, K1 = 19.5; printed table label"
+
+[[dimension]]
+id = "QHH30CA-K2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, K2 = 6.25; printed table label"
+
+[[dimension]]
+id = "QHH30CA-G"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHH30CA-nominal_hole"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, nominal_hole = 8; printed table label"
+
+[[dimension]]
+id = "QHH30CA-thread_depth"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, thread_depth = 10; printed table label"
+
+[[dimension]]
+id = "QHH30CA-T"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, T = 8.5; printed table label"
+
+[[dimension]]
+id = "QHH30CA-H2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, H2 = 9.5; printed table label"
+
+[[dimension]]
+id = "QHH30CA-H3"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, H3 = 9; printed table label"
+
+[[dimension]]
+id = "QHH30CA-block_kg"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30CA, block_kg = .87; printed table label"
+
+[[dimension]]
+id = "QHH30HA-H"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, H = 45; printed table label"
+
+[[dimension]]
+id = "QHH30HA-H1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, H1 = 6; printed table label"
+
+[[dimension]]
+id = "QHH30HA-N"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, N = 16; printed table label"
+
+[[dimension]]
+id = "QHH30HA-W"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, W = 60; printed table label"
+
+[[dimension]]
+id = "QHH30HA-B"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, B = 40; printed table label"
+
+[[dimension]]
+id = "QHH30HA-B1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, B1 = 10; printed table label"
+
+[[dimension]]
+id = "QHH30HA-C"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, C = 60; printed table label"
+
+[[dimension]]
+id = "QHH30HA-L1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, L1 = 93; printed table label"
+
+[[dimension]]
+id = "QHH30HA-L"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, L = 120.4; printed table label"
+
+[[dimension]]
+id = "QHH30HA-K1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, K1 = 21.75; printed table label"
+
+[[dimension]]
+id = "QHH30HA-K2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, K2 = 6.25; printed table label"
+
+[[dimension]]
+id = "QHH30HA-G"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHH30HA-nominal_hole"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, nominal_hole = 8; printed table label"
+
+[[dimension]]
+id = "QHH30HA-thread_depth"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, thread_depth = 10; printed table label"
+
+[[dimension]]
+id = "QHH30HA-T"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, T = 8.5; printed table label"
+
+[[dimension]]
+id = "QHH30HA-H2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, H2 = 9.5; printed table label"
+
+[[dimension]]
+id = "QHH30HA-H3"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, H3 = 9; printed table label"
+
+[[dimension]]
+id = "QHH30HA-block_kg"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH30HA, block_kg = 1.15; printed table label"
+
+[[dimension]]
+id = "QHH35CA-H"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, H = 55; printed table label"
+
+[[dimension]]
+id = "QHH35CA-H1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, H1 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHH35CA-N"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, N = 18; printed table label"
+
+[[dimension]]
+id = "QHH35CA-W"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, W = 70; printed table label"
+
+[[dimension]]
+id = "QHH35CA-B"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, B = 50; printed table label"
+
+[[dimension]]
+id = "QHH35CA-B1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, B1 = 10; printed table label"
+
+[[dimension]]
+id = "QHH35CA-C"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, C = 50; printed table label"
+
+[[dimension]]
+id = "QHH35CA-L1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, L1 = 80; printed table label"
+
+[[dimension]]
+id = "QHH35CA-L"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, L = 113.6; printed table label"
+
+[[dimension]]
+id = "QHH35CA-K1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, K1 = 19; printed table label"
+
+[[dimension]]
+id = "QHH35CA-K2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, K2 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHH35CA-G"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHH35CA-nominal_hole"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, nominal_hole = 8; printed table label"
+
+[[dimension]]
+id = "QHH35CA-thread_depth"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, thread_depth = 12; printed table label"
+
+[[dimension]]
+id = "QHH35CA-T"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, T = 10.2; printed table label"
+
+[[dimension]]
+id = "QHH35CA-H2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, H2 = 15.5; printed table label"
+
+[[dimension]]
+id = "QHH35CA-H3"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, H3 = 13.5; printed table label"
+
+[[dimension]]
+id = "QHH35CA-block_kg"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35CA, block_kg = 1.44; printed table label"
+
+[[dimension]]
+id = "QHH35HA-H"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, H = 55; printed table label"
+
+[[dimension]]
+id = "QHH35HA-H1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, H1 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHH35HA-N"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, N = 18; printed table label"
+
+[[dimension]]
+id = "QHH35HA-W"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, W = 70; printed table label"
+
+[[dimension]]
+id = "QHH35HA-B"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, B = 50; printed table label"
+
+[[dimension]]
+id = "QHH35HA-B1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, B1 = 10; printed table label"
+
+[[dimension]]
+id = "QHH35HA-C"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, C = 72; printed table label"
+
+[[dimension]]
+id = "QHH35HA-L1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, L1 = 105.8; printed table label"
+
+[[dimension]]
+id = "QHH35HA-L"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, L = 139.4; printed table label"
+
+[[dimension]]
+id = "QHH35HA-K1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, K1 = 20.9; printed table label"
+
+[[dimension]]
+id = "QHH35HA-K2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, K2 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHH35HA-G"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHH35HA-nominal_hole"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, nominal_hole = 8; printed table label"
+
+[[dimension]]
+id = "QHH35HA-thread_depth"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, thread_depth = 12; printed table label"
+
+[[dimension]]
+id = "QHH35HA-T"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, T = 10.2; printed table label"
+
+[[dimension]]
+id = "QHH35HA-H2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, H2 = 15.5; printed table label"
+
+[[dimension]]
+id = "QHH35HA-H3"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, H3 = 13.5; printed table label"
+
+[[dimension]]
+id = "QHH35HA-block_kg"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH35HA, block_kg = 1.9; printed table label"
+
+[[dimension]]
+id = "QHH45CA-H"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, H = 70; printed table label"
+
+[[dimension]]
+id = "QHH45CA-H1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, H1 = 9.2; printed table label"
+
+[[dimension]]
+id = "QHH45CA-N"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, N = 20.5; printed table label"
+
+[[dimension]]
+id = "QHH45CA-W"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, W = 86; printed table label"
+
+[[dimension]]
+id = "QHH45CA-B"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, B = 60; printed table label"
+
+[[dimension]]
+id = "QHH45CA-B1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, B1 = 13; printed table label"
+
+[[dimension]]
+id = "QHH45CA-C"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, C = 60; printed table label"
+
+[[dimension]]
+id = "QHH45CA-L1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, L1 = 97; printed table label"
+
+[[dimension]]
+id = "QHH45CA-L"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, L = 139.4; printed table label"
+
+[[dimension]]
+id = "QHH45CA-K1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, K1 = 23; printed table label"
+
+[[dimension]]
+id = "QHH45CA-K2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, K2 = 10; printed table label"
+
+[[dimension]]
+id = "QHH45CA-G"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, G = 12.9; printed table label"
+
+[[dimension]]
+id = "QHH45CA-nominal_hole"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, nominal_hole = 10; printed table label"
+
+[[dimension]]
+id = "QHH45CA-thread_depth"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, thread_depth = 17; printed table label"
+
+[[dimension]]
+id = "QHH45CA-T"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, T = 16; printed table label"
+
+[[dimension]]
+id = "QHH45CA-H2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, H2 = 18.5; printed table label"
+
+[[dimension]]
+id = "QHH45CA-H3"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, H3 = 20; printed table label"
+
+[[dimension]]
+id = "QHH45CA-block_kg"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45CA, block_kg = 2.72; printed table label"
+
+[[dimension]]
+id = "QHH45HA-H"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, H = 70; printed table label"
+
+[[dimension]]
+id = "QHH45HA-H1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, H1 = 9.2; printed table label"
+
+[[dimension]]
+id = "QHH45HA-N"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, N = 20.5; printed table label"
+
+[[dimension]]
+id = "QHH45HA-W"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, W = 86; printed table label"
+
+[[dimension]]
+id = "QHH45HA-B"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, B = 60; printed table label"
+
+[[dimension]]
+id = "QHH45HA-B1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, B1 = 13; printed table label"
+
+[[dimension]]
+id = "QHH45HA-C"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, C = 80; printed table label"
+
+[[dimension]]
+id = "QHH45HA-L1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, L1 = 128.8; printed table label"
+
+[[dimension]]
+id = "QHH45HA-L"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, L = 171.2; printed table label"
+
+[[dimension]]
+id = "QHH45HA-K1"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, K1 = 29.09; printed table label"
+
+[[dimension]]
+id = "QHH45HA-K2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, K2 = 10; printed table label"
+
+[[dimension]]
+id = "QHH45HA-G"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, G = 12.9; printed table label"
+
+[[dimension]]
+id = "QHH45HA-nominal_hole"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, nominal_hole = 10; printed table label"
+
+[[dimension]]
+id = "QHH45HA-thread_depth"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, thread_depth = 17; printed table label"
+
+[[dimension]]
+id = "QHH45HA-T"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, T = 16; printed table label"
+
+[[dimension]]
+id = "QHH45HA-H2"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, H2 = 18.5; printed table label"
+
+[[dimension]]
+id = "QHH45HA-H3"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, H3 = 20; printed table label"
+
+[[dimension]]
+id = "QHH45HA-block_kg"
+source = "S103"
+page = "103"
+kind = "published"
+note = "blocks.csv: QHH45HA, block_kg = 3.59; printed table label"
+
+[[dimension]]
+id = "QHW15CA-H"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, H = 24; printed table label"
+
+[[dimension]]
+id = "QHW15CA-H1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, H1 = 4; printed table label"
+
+[[dimension]]
+id = "QHW15CA-N"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, N = 16; printed table label"
+
+[[dimension]]
+id = "QHW15CA-W"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, W = 47; printed table label"
+
+[[dimension]]
+id = "QHW15CA-B"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, B = 38; printed table label"
+
+[[dimension]]
+id = "QHW15CA-B1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, B1 = 4.5; printed table label"
+
+[[dimension]]
+id = "QHW15CA-C"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, C = 30; printed table label"
+
+[[dimension]]
+id = "QHW15CA-L1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, L1 = 39.4; printed table label"
+
+[[dimension]]
+id = "QHW15CA-L"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, L = 61.4; printed table label"
+
+[[dimension]]
+id = "QHW15CA-K1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, K1 = 8; printed table label"
+
+[[dimension]]
+id = "QHW15CA-K2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, K2 = 5; printed table label"
+
+[[dimension]]
+id = "QHW15CA-G"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, G = 5.3; printed table label"
+
+[[dimension]]
+id = "QHW15CA-nominal_hole"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, nominal_hole = 5; printed table label"
+
+[[dimension]]
+id = "QHW15CA-T"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, T = 6; printed table label"
+
+[[dimension]]
+id = "QHW15CA-H2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, H2 = 3.95; printed table label"
+
+[[dimension]]
+id = "QHW15CA-H3"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, H3 = 4.2; printed table label"
+
+[[dimension]]
+id = "QHW15CA-block_kg"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, block_kg = .17; printed table label"
+
+[[dimension]]
+id = "QHW15CA-T1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW15CA, T1 = 8.9; printed table label"
+
+[[dimension]]
+id = "QHW15CB-H"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, H = 24; printed table label"
+
+[[dimension]]
+id = "QHW15CB-H1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, H1 = 4; printed table label"
+
+[[dimension]]
+id = "QHW15CB-N"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, N = 16; printed table label"
+
+[[dimension]]
+id = "QHW15CB-W"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, W = 47; printed table label"
+
+[[dimension]]
+id = "QHW15CB-B"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, B = 38; printed table label"
+
+[[dimension]]
+id = "QHW15CB-B1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, B1 = 4.5; printed table label"
+
+[[dimension]]
+id = "QHW15CB-C"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, C = 30; printed table label"
+
+[[dimension]]
+id = "QHW15CB-L1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, L1 = 39.4; printed table label"
+
+[[dimension]]
+id = "QHW15CB-L"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, L = 61.4; printed table label"
+
+[[dimension]]
+id = "QHW15CB-K1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, K1 = 8; printed table label"
+
+[[dimension]]
+id = "QHW15CB-K2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, K2 = 5; printed table label"
+
+[[dimension]]
+id = "QHW15CB-G"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, G = 5.3; printed table label"
+
+[[dimension]]
+id = "QHW15CB-nominal_hole"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, nominal_hole = 4.5; printed table label"
+
+[[dimension]]
+id = "QHW15CB-T"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, T = 6; printed table label"
+
+[[dimension]]
+id = "QHW15CB-H2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, H2 = 3.95; printed table label"
+
+[[dimension]]
+id = "QHW15CB-H3"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, H3 = 4.2; printed table label"
+
+[[dimension]]
+id = "QHW15CB-block_kg"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, block_kg = .17; printed table label"
+
+[[dimension]]
+id = "QHW15CB-T2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, T2 = 6.95; printed table label"
+
+[[dimension]]
+id = "QHW15CB-T1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW15CB, T1 = 8.9; printed table label"
+
+[[dimension]]
+id = "QHW15CC-H"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, H = 24; printed table label"
+
+[[dimension]]
+id = "QHW15CC-H1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, H1 = 4; printed table label"
+
+[[dimension]]
+id = "QHW15CC-N"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, N = 16; printed table label"
+
+[[dimension]]
+id = "QHW15CC-W"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, W = 47; printed table label"
+
+[[dimension]]
+id = "QHW15CC-B"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, B = 38; printed table label"
+
+[[dimension]]
+id = "QHW15CC-B1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, B1 = 4.5; printed table label"
+
+[[dimension]]
+id = "QHW15CC-C"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, C = 30; printed table label"
+
+[[dimension]]
+id = "QHW15CC-L1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, L1 = 39.4; printed table label"
+
+[[dimension]]
+id = "QHW15CC-L"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, L = 61.4; printed table label"
+
+[[dimension]]
+id = "QHW15CC-K1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, K1 = 8; printed table label"
+
+[[dimension]]
+id = "QHW15CC-K2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, K2 = 5; printed table label"
+
+[[dimension]]
+id = "QHW15CC-G"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, G = 5.3; printed table label"
+
+[[dimension]]
+id = "QHW15CC-nominal_hole"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, nominal_hole = 5; printed table label"
+
+[[dimension]]
+id = "QHW15CC-T"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, T = 6; printed table label"
+
+[[dimension]]
+id = "QHW15CC-H2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, H2 = 3.95; printed table label"
+
+[[dimension]]
+id = "QHW15CC-H3"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, H3 = 4.2; printed table label"
+
+[[dimension]]
+id = "QHW15CC-block_kg"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, block_kg = .17; printed table label"
+
+[[dimension]]
+id = "QHW15CC-T2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, T2 = 6.95; printed table label"
+
+[[dimension]]
+id = "QHW15CC-T1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW15CC, T1 = 8.9; printed table label"
+
+[[dimension]]
+id = "QHW20CA-H"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, H = 30; printed table label"
+
+[[dimension]]
+id = "QHW20CA-H1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, H1 = 4.6; printed table label"
+
+[[dimension]]
+id = "QHW20CA-N"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, N = 21.5; printed table label"
+
+[[dimension]]
+id = "QHW20CA-W"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, W = 63; printed table label"
+
+[[dimension]]
+id = "QHW20CA-B"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, B = 53; printed table label"
+
+[[dimension]]
+id = "QHW20CA-B1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, B1 = 5; printed table label"
+
+[[dimension]]
+id = "QHW20CA-C"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, C = 40; printed table label"
+
+[[dimension]]
+id = "QHW20CA-L1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, L1 = 50.5; printed table label"
+
+[[dimension]]
+id = "QHW20CA-L"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, L = 76.7; printed table label"
+
+[[dimension]]
+id = "QHW20CA-K1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, K1 = 9.75; printed table label"
+
+[[dimension]]
+id = "QHW20CA-K2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20CA-G"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW20CA-nominal_hole"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, nominal_hole = 6; printed table label"
+
+[[dimension]]
+id = "QHW20CA-T"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, T = 8; printed table label"
+
+[[dimension]]
+id = "QHW20CA-H2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, H2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20CA-H3"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, H3 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20CA-block_kg"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, block_kg = .40; printed table label"
+
+[[dimension]]
+id = "QHW20CA-T1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20CA, T1 = 10; printed table label"
+
+[[dimension]]
+id = "QHW20CB-H"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, H = 30; printed table label"
+
+[[dimension]]
+id = "QHW20CB-H1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, H1 = 4.6; printed table label"
+
+[[dimension]]
+id = "QHW20CB-N"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, N = 21.5; printed table label"
+
+[[dimension]]
+id = "QHW20CB-W"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, W = 63; printed table label"
+
+[[dimension]]
+id = "QHW20CB-B"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, B = 53; printed table label"
+
+[[dimension]]
+id = "QHW20CB-B1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, B1 = 5; printed table label"
+
+[[dimension]]
+id = "QHW20CB-C"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, C = 40; printed table label"
+
+[[dimension]]
+id = "QHW20CB-L1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, L1 = 50.5; printed table label"
+
+[[dimension]]
+id = "QHW20CB-L"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, L = 76.7; printed table label"
+
+[[dimension]]
+id = "QHW20CB-K1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, K1 = 9.75; printed table label"
+
+[[dimension]]
+id = "QHW20CB-K2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20CB-G"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW20CB-nominal_hole"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, nominal_hole = 6; printed table label"
+
+[[dimension]]
+id = "QHW20CB-T"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, T = 8; printed table label"
+
+[[dimension]]
+id = "QHW20CB-H2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, H2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20CB-H3"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, H3 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20CB-block_kg"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, block_kg = .40; printed table label"
+
+[[dimension]]
+id = "QHW20CB-T2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, T2 = 9.5; printed table label"
+
+[[dimension]]
+id = "QHW20CB-T1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20CB, T1 = 10; printed table label"
+
+[[dimension]]
+id = "QHW20CC-H"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, H = 30; printed table label"
+
+[[dimension]]
+id = "QHW20CC-H1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, H1 = 4.6; printed table label"
+
+[[dimension]]
+id = "QHW20CC-N"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, N = 21.5; printed table label"
+
+[[dimension]]
+id = "QHW20CC-W"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, W = 63; printed table label"
+
+[[dimension]]
+id = "QHW20CC-B"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, B = 53; printed table label"
+
+[[dimension]]
+id = "QHW20CC-B1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, B1 = 5; printed table label"
+
+[[dimension]]
+id = "QHW20CC-C"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, C = 40; printed table label"
+
+[[dimension]]
+id = "QHW20CC-L1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, L1 = 50.5; printed table label"
+
+[[dimension]]
+id = "QHW20CC-L"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, L = 76.7; printed table label"
+
+[[dimension]]
+id = "QHW20CC-K1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, K1 = 9.75; printed table label"
+
+[[dimension]]
+id = "QHW20CC-K2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20CC-G"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW20CC-nominal_hole"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, nominal_hole = 6; printed table label"
+
+[[dimension]]
+id = "QHW20CC-T"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, T = 8; printed table label"
+
+[[dimension]]
+id = "QHW20CC-H2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, H2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20CC-H3"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, H3 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20CC-block_kg"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, block_kg = .40; printed table label"
+
+[[dimension]]
+id = "QHW20CC-T2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, T2 = 9.5; printed table label"
+
+[[dimension]]
+id = "QHW20CC-T1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20CC, T1 = 10; printed table label"
+
+[[dimension]]
+id = "QHW20HA-H"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, H = 30; printed table label"
+
+[[dimension]]
+id = "QHW20HA-H1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, H1 = 4.6; printed table label"
+
+[[dimension]]
+id = "QHW20HA-N"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, N = 21.5; printed table label"
+
+[[dimension]]
+id = "QHW20HA-W"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, W = 63; printed table label"
+
+[[dimension]]
+id = "QHW20HA-B"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, B = 53; printed table label"
+
+[[dimension]]
+id = "QHW20HA-B1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, B1 = 5; printed table label"
+
+[[dimension]]
+id = "QHW20HA-C"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, C = 40; printed table label"
+
+[[dimension]]
+id = "QHW20HA-L1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, L1 = 65.2; printed table label"
+
+[[dimension]]
+id = "QHW20HA-L"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, L = 91.4; printed table label"
+
+[[dimension]]
+id = "QHW20HA-K1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, K1 = 17.1; printed table label"
+
+[[dimension]]
+id = "QHW20HA-K2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20HA-G"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW20HA-nominal_hole"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, nominal_hole = 6; printed table label"
+
+[[dimension]]
+id = "QHW20HA-T"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, T = 8; printed table label"
+
+[[dimension]]
+id = "QHW20HA-H2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, H2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20HA-H3"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, H3 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20HA-block_kg"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, block_kg = 0.52; printed table label"
+
+[[dimension]]
+id = "QHW20HA-T1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW20HA, T1 = 10; printed table label"
+
+[[dimension]]
+id = "QHW20HB-H"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, H = 30; printed table label"
+
+[[dimension]]
+id = "QHW20HB-H1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, H1 = 4.6; printed table label"
+
+[[dimension]]
+id = "QHW20HB-N"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, N = 21.5; printed table label"
+
+[[dimension]]
+id = "QHW20HB-W"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, W = 63; printed table label"
+
+[[dimension]]
+id = "QHW20HB-B"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, B = 53; printed table label"
+
+[[dimension]]
+id = "QHW20HB-B1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, B1 = 5; printed table label"
+
+[[dimension]]
+id = "QHW20HB-C"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, C = 40; printed table label"
+
+[[dimension]]
+id = "QHW20HB-L1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, L1 = 65.2; printed table label"
+
+[[dimension]]
+id = "QHW20HB-L"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, L = 91.4; printed table label"
+
+[[dimension]]
+id = "QHW20HB-K1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, K1 = 17.1; printed table label"
+
+[[dimension]]
+id = "QHW20HB-K2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20HB-G"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW20HB-nominal_hole"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, nominal_hole = 6; printed table label"
+
+[[dimension]]
+id = "QHW20HB-T"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, T = 8; printed table label"
+
+[[dimension]]
+id = "QHW20HB-H2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, H2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20HB-H3"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, H3 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20HB-block_kg"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, block_kg = 0.52; printed table label"
+
+[[dimension]]
+id = "QHW20HB-T2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, T2 = 9.5; printed table label"
+
+[[dimension]]
+id = "QHW20HB-T1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW20HB, T1 = 10; printed table label"
+
+[[dimension]]
+id = "QHW20HC-H"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, H = 30; printed table label"
+
+[[dimension]]
+id = "QHW20HC-H1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, H1 = 4.6; printed table label"
+
+[[dimension]]
+id = "QHW20HC-N"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, N = 21.5; printed table label"
+
+[[dimension]]
+id = "QHW20HC-W"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, W = 63; printed table label"
+
+[[dimension]]
+id = "QHW20HC-B"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, B = 53; printed table label"
+
+[[dimension]]
+id = "QHW20HC-B1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, B1 = 5; printed table label"
+
+[[dimension]]
+id = "QHW20HC-C"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, C = 40; printed table label"
+
+[[dimension]]
+id = "QHW20HC-L1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, L1 = 65.2; printed table label"
+
+[[dimension]]
+id = "QHW20HC-L"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, L = 91.4; printed table label"
+
+[[dimension]]
+id = "QHW20HC-K1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, K1 = 17.1; printed table label"
+
+[[dimension]]
+id = "QHW20HC-K2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20HC-G"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW20HC-nominal_hole"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, nominal_hole = 6; printed table label"
+
+[[dimension]]
+id = "QHW20HC-T"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, T = 8; printed table label"
+
+[[dimension]]
+id = "QHW20HC-H2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, H2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20HC-H3"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, H3 = 6; printed table label"
+
+[[dimension]]
+id = "QHW20HC-block_kg"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, block_kg = 0.52; printed table label"
+
+[[dimension]]
+id = "QHW20HC-T2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, T2 = 9.5; printed table label"
+
+[[dimension]]
+id = "QHW20HC-T1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW20HC, T1 = 10; printed table label"
+
+[[dimension]]
+id = "QHW25CA-H"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, H = 36; printed table label"
+
+[[dimension]]
+id = "QHW25CA-H1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, H1 = 5.5; printed table label"
+
+[[dimension]]
+id = "QHW25CA-N"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, N = 23.5; printed table label"
+
+[[dimension]]
+id = "QHW25CA-W"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, W = 70; printed table label"
+
+[[dimension]]
+id = "QHW25CA-B"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, B = 57; printed table label"
+
+[[dimension]]
+id = "QHW25CA-B1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, B1 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW25CA-C"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, C = 45; printed table label"
+
+[[dimension]]
+id = "QHW25CA-L1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, L1 = 58; printed table label"
+
+[[dimension]]
+id = "QHW25CA-L"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, L = 83.4; printed table label"
+
+[[dimension]]
+id = "QHW25CA-K1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, K1 = 10.7; printed table label"
+
+[[dimension]]
+id = "QHW25CA-K2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW25CA-G"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW25CA-nominal_hole"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, nominal_hole = 8; printed table label"
+
+[[dimension]]
+id = "QHW25CA-T"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, T = 8; printed table label"
+
+[[dimension]]
+id = "QHW25CA-H2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, H2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW25CA-H3"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, H3 = 5; printed table label"
+
+[[dimension]]
+id = "QHW25CA-block_kg"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, block_kg = .59; printed table label"
+
+[[dimension]]
+id = "QHW25CA-T1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25CA, T1 = 14; printed table label"
+
+[[dimension]]
+id = "QHW25CB-H"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, H = 36; printed table label"
+
+[[dimension]]
+id = "QHW25CB-H1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, H1 = 5.5; printed table label"
+
+[[dimension]]
+id = "QHW25CB-N"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, N = 23.5; printed table label"
+
+[[dimension]]
+id = "QHW25CB-W"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, W = 70; printed table label"
+
+[[dimension]]
+id = "QHW25CB-B"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, B = 57; printed table label"
+
+[[dimension]]
+id = "QHW25CB-B1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, B1 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW25CB-C"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, C = 45; printed table label"
+
+[[dimension]]
+id = "QHW25CB-L1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, L1 = 58; printed table label"
+
+[[dimension]]
+id = "QHW25CB-L"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, L = 83.4; printed table label"
+
+[[dimension]]
+id = "QHW25CB-K1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, K1 = 10.7; printed table label"
+
+[[dimension]]
+id = "QHW25CB-K2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW25CB-G"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW25CB-nominal_hole"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, nominal_hole = 7; printed table label"
+
+[[dimension]]
+id = "QHW25CB-T"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, T = 8; printed table label"
+
+[[dimension]]
+id = "QHW25CB-H2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, H2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW25CB-H3"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, H3 = 5; printed table label"
+
+[[dimension]]
+id = "QHW25CB-block_kg"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, block_kg = .59; printed table label"
+
+[[dimension]]
+id = "QHW25CB-T2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, T2 = 10; printed table label"
+
+[[dimension]]
+id = "QHW25CB-T1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25CB, T1 = 14; printed table label"
+
+[[dimension]]
+id = "QHW25CC-H"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, H = 36; printed table label"
+
+[[dimension]]
+id = "QHW25CC-H1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, H1 = 5.5; printed table label"
+
+[[dimension]]
+id = "QHW25CC-N"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, N = 23.5; printed table label"
+
+[[dimension]]
+id = "QHW25CC-W"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, W = 70; printed table label"
+
+[[dimension]]
+id = "QHW25CC-B"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, B = 57; printed table label"
+
+[[dimension]]
+id = "QHW25CC-B1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, B1 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW25CC-C"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, C = 45; printed table label"
+
+[[dimension]]
+id = "QHW25CC-L1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, L1 = 58; printed table label"
+
+[[dimension]]
+id = "QHW25CC-L"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, L = 83.4; printed table label"
+
+[[dimension]]
+id = "QHW25CC-K1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, K1 = 10.7; printed table label"
+
+[[dimension]]
+id = "QHW25CC-K2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW25CC-G"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW25CC-nominal_hole"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, nominal_hole = 8; printed table label"
+
+[[dimension]]
+id = "QHW25CC-T"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, T = 8; printed table label"
+
+[[dimension]]
+id = "QHW25CC-H2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, H2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW25CC-H3"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, H3 = 5; printed table label"
+
+[[dimension]]
+id = "QHW25CC-block_kg"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, block_kg = .59; printed table label"
+
+[[dimension]]
+id = "QHW25CC-T2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, T2 = 10; printed table label"
+
+[[dimension]]
+id = "QHW25CC-T1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25CC, T1 = 14; printed table label"
+
+[[dimension]]
+id = "QHW25HA-H"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, H = 36; printed table label"
+
+[[dimension]]
+id = "QHW25HA-H1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, H1 = 5.5; printed table label"
+
+[[dimension]]
+id = "QHW25HA-N"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, N = 23.5; printed table label"
+
+[[dimension]]
+id = "QHW25HA-W"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, W = 70; printed table label"
+
+[[dimension]]
+id = "QHW25HA-B"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, B = 57; printed table label"
+
+[[dimension]]
+id = "QHW25HA-B1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, B1 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW25HA-C"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, C = 45; printed table label"
+
+[[dimension]]
+id = "QHW25HA-L1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, L1 = 78.6; printed table label"
+
+[[dimension]]
+id = "QHW25HA-L"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, L = 104; printed table label"
+
+[[dimension]]
+id = "QHW25HA-K1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, K1 = 21; printed table label"
+
+[[dimension]]
+id = "QHW25HA-K2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW25HA-G"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW25HA-nominal_hole"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, nominal_hole = 8; printed table label"
+
+[[dimension]]
+id = "QHW25HA-T"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, T = 8; printed table label"
+
+[[dimension]]
+id = "QHW25HA-H2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, H2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW25HA-H3"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, H3 = 5; printed table label"
+
+[[dimension]]
+id = "QHW25HA-block_kg"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, block_kg = 0.8; printed table label"
+
+[[dimension]]
+id = "QHW25HA-T1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW25HA, T1 = 14; printed table label"
+
+[[dimension]]
+id = "QHW25HB-H"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, H = 36; printed table label"
+
+[[dimension]]
+id = "QHW25HB-H1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, H1 = 5.5; printed table label"
+
+[[dimension]]
+id = "QHW25HB-N"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, N = 23.5; printed table label"
+
+[[dimension]]
+id = "QHW25HB-W"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, W = 70; printed table label"
+
+[[dimension]]
+id = "QHW25HB-B"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, B = 57; printed table label"
+
+[[dimension]]
+id = "QHW25HB-B1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, B1 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW25HB-C"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, C = 45; printed table label"
+
+[[dimension]]
+id = "QHW25HB-L1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, L1 = 78.6; printed table label"
+
+[[dimension]]
+id = "QHW25HB-L"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, L = 104; printed table label"
+
+[[dimension]]
+id = "QHW25HB-K1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, K1 = 21; printed table label"
+
+[[dimension]]
+id = "QHW25HB-K2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW25HB-G"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW25HB-nominal_hole"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, nominal_hole = 7; printed table label"
+
+[[dimension]]
+id = "QHW25HB-T"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, T = 8; printed table label"
+
+[[dimension]]
+id = "QHW25HB-H2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, H2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW25HB-H3"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, H3 = 5; printed table label"
+
+[[dimension]]
+id = "QHW25HB-block_kg"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, block_kg = 0.8; printed table label"
+
+[[dimension]]
+id = "QHW25HB-T2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, T2 = 10; printed table label"
+
+[[dimension]]
+id = "QHW25HB-T1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW25HB, T1 = 14; printed table label"
+
+[[dimension]]
+id = "QHW25HC-H"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, H = 36; printed table label"
+
+[[dimension]]
+id = "QHW25HC-H1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, H1 = 5.5; printed table label"
+
+[[dimension]]
+id = "QHW25HC-N"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, N = 23.5; printed table label"
+
+[[dimension]]
+id = "QHW25HC-W"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, W = 70; printed table label"
+
+[[dimension]]
+id = "QHW25HC-B"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, B = 57; printed table label"
+
+[[dimension]]
+id = "QHW25HC-B1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, B1 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW25HC-C"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, C = 45; printed table label"
+
+[[dimension]]
+id = "QHW25HC-L1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, L1 = 78.6; printed table label"
+
+[[dimension]]
+id = "QHW25HC-L"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, L = 104; printed table label"
+
+[[dimension]]
+id = "QHW25HC-K1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, K1 = 21; printed table label"
+
+[[dimension]]
+id = "QHW25HC-K2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, K2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW25HC-G"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW25HC-nominal_hole"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, nominal_hole = 8; printed table label"
+
+[[dimension]]
+id = "QHW25HC-T"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, T = 8; printed table label"
+
+[[dimension]]
+id = "QHW25HC-H2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, H2 = 6; printed table label"
+
+[[dimension]]
+id = "QHW25HC-H3"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, H3 = 5; printed table label"
+
+[[dimension]]
+id = "QHW25HC-block_kg"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, block_kg = 0.8; printed table label"
+
+[[dimension]]
+id = "QHW25HC-T2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, T2 = 10; printed table label"
+
+[[dimension]]
+id = "QHW25HC-T1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW25HC, T1 = 14; printed table label"
+
+[[dimension]]
+id = "QHW30CA-H"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, H = 42; printed table label"
+
+[[dimension]]
+id = "QHW30CA-H1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, H1 = 6; printed table label"
+
+[[dimension]]
+id = "QHW30CA-N"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, N = 31; printed table label"
+
+[[dimension]]
+id = "QHW30CA-W"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, W = 90; printed table label"
+
+[[dimension]]
+id = "QHW30CA-B"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, B = 72; printed table label"
+
+[[dimension]]
+id = "QHW30CA-B1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, B1 = 9; printed table label"
+
+[[dimension]]
+id = "QHW30CA-C"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, C = 52; printed table label"
+
+[[dimension]]
+id = "QHW30CA-L1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, L1 = 70; printed table label"
+
+[[dimension]]
+id = "QHW30CA-L"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, L = 97.4; printed table label"
+
+[[dimension]]
+id = "QHW30CA-K1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, K1 = 13.5; printed table label"
+
+[[dimension]]
+id = "QHW30CA-K2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, K2 = 6.25; printed table label"
+
+[[dimension]]
+id = "QHW30CA-G"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW30CA-nominal_hole"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, nominal_hole = 10; printed table label"
+
+[[dimension]]
+id = "QHW30CA-T"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, T = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW30CA-H2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, H2 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW30CA-H3"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, H3 = 6; printed table label"
+
+[[dimension]]
+id = "QHW30CA-block_kg"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, block_kg = 1.09; printed table label"
+
+[[dimension]]
+id = "QHW30CA-T1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30CA, T1 = 16; printed table label"
+
+[[dimension]]
+id = "QHW30CB-H"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, H = 42; printed table label"
+
+[[dimension]]
+id = "QHW30CB-H1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, H1 = 6; printed table label"
+
+[[dimension]]
+id = "QHW30CB-N"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, N = 31; printed table label"
+
+[[dimension]]
+id = "QHW30CB-W"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, W = 90; printed table label"
+
+[[dimension]]
+id = "QHW30CB-B"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, B = 72; printed table label"
+
+[[dimension]]
+id = "QHW30CB-B1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, B1 = 9; printed table label"
+
+[[dimension]]
+id = "QHW30CB-C"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, C = 52; printed table label"
+
+[[dimension]]
+id = "QHW30CB-L1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, L1 = 70; printed table label"
+
+[[dimension]]
+id = "QHW30CB-L"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, L = 97.4; printed table label"
+
+[[dimension]]
+id = "QHW30CB-K1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, K1 = 13.5; printed table label"
+
+[[dimension]]
+id = "QHW30CB-K2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, K2 = 6.25; printed table label"
+
+[[dimension]]
+id = "QHW30CB-G"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW30CB-nominal_hole"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, nominal_hole = 9; printed table label"
+
+[[dimension]]
+id = "QHW30CB-T"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, T = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW30CB-H2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, H2 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW30CB-H3"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, H3 = 6; printed table label"
+
+[[dimension]]
+id = "QHW30CB-block_kg"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, block_kg = 1.09; printed table label"
+
+[[dimension]]
+id = "QHW30CB-T2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, T2 = 10; printed table label"
+
+[[dimension]]
+id = "QHW30CB-T1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30CB, T1 = 16; printed table label"
+
+[[dimension]]
+id = "QHW30CC-H"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, H = 42; printed table label"
+
+[[dimension]]
+id = "QHW30CC-H1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, H1 = 6; printed table label"
+
+[[dimension]]
+id = "QHW30CC-N"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, N = 31; printed table label"
+
+[[dimension]]
+id = "QHW30CC-W"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, W = 90; printed table label"
+
+[[dimension]]
+id = "QHW30CC-B"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, B = 72; printed table label"
+
+[[dimension]]
+id = "QHW30CC-B1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, B1 = 9; printed table label"
+
+[[dimension]]
+id = "QHW30CC-C"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, C = 52; printed table label"
+
+[[dimension]]
+id = "QHW30CC-L1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, L1 = 70; printed table label"
+
+[[dimension]]
+id = "QHW30CC-L"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, L = 97.4; printed table label"
+
+[[dimension]]
+id = "QHW30CC-K1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, K1 = 13.5; printed table label"
+
+[[dimension]]
+id = "QHW30CC-K2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, K2 = 6.25; printed table label"
+
+[[dimension]]
+id = "QHW30CC-G"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW30CC-nominal_hole"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, nominal_hole = 10; printed table label"
+
+[[dimension]]
+id = "QHW30CC-T"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, T = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW30CC-H2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, H2 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW30CC-H3"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, H3 = 6; printed table label"
+
+[[dimension]]
+id = "QHW30CC-block_kg"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, block_kg = 1.09; printed table label"
+
+[[dimension]]
+id = "QHW30CC-T2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, T2 = 10; printed table label"
+
+[[dimension]]
+id = "QHW30CC-T1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30CC, T1 = 16; printed table label"
+
+[[dimension]]
+id = "QHW30HA-H"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, H = 42; printed table label"
+
+[[dimension]]
+id = "QHW30HA-H1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, H1 = 6; printed table label"
+
+[[dimension]]
+id = "QHW30HA-N"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, N = 31; printed table label"
+
+[[dimension]]
+id = "QHW30HA-W"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, W = 90; printed table label"
+
+[[dimension]]
+id = "QHW30HA-B"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, B = 72; printed table label"
+
+[[dimension]]
+id = "QHW30HA-B1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, B1 = 9; printed table label"
+
+[[dimension]]
+id = "QHW30HA-C"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, C = 52; printed table label"
+
+[[dimension]]
+id = "QHW30HA-L1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, L1 = 93; printed table label"
+
+[[dimension]]
+id = "QHW30HA-L"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, L = 120.4; printed table label"
+
+[[dimension]]
+id = "QHW30HA-K1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, K1 = 25.75; printed table label"
+
+[[dimension]]
+id = "QHW30HA-K2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, K2 = 6.25; printed table label"
+
+[[dimension]]
+id = "QHW30HA-G"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW30HA-nominal_hole"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, nominal_hole = 10; printed table label"
+
+[[dimension]]
+id = "QHW30HA-T"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, T = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW30HA-H2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, H2 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW30HA-H3"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, H3 = 6; printed table label"
+
+[[dimension]]
+id = "QHW30HA-block_kg"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, block_kg = 1.44; printed table label"
+
+[[dimension]]
+id = "QHW30HA-T1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW30HA, T1 = 16; printed table label"
+
+[[dimension]]
+id = "QHW30HB-H"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, H = 42; printed table label"
+
+[[dimension]]
+id = "QHW30HB-H1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, H1 = 6; printed table label"
+
+[[dimension]]
+id = "QHW30HB-N"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, N = 31; printed table label"
+
+[[dimension]]
+id = "QHW30HB-W"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, W = 90; printed table label"
+
+[[dimension]]
+id = "QHW30HB-B"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, B = 72; printed table label"
+
+[[dimension]]
+id = "QHW30HB-B1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, B1 = 9; printed table label"
+
+[[dimension]]
+id = "QHW30HB-C"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, C = 52; printed table label"
+
+[[dimension]]
+id = "QHW30HB-L1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, L1 = 93; printed table label"
+
+[[dimension]]
+id = "QHW30HB-L"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, L = 120.4; printed table label"
+
+[[dimension]]
+id = "QHW30HB-K1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, K1 = 25.75; printed table label"
+
+[[dimension]]
+id = "QHW30HB-K2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, K2 = 6.25; printed table label"
+
+[[dimension]]
+id = "QHW30HB-G"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW30HB-nominal_hole"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, nominal_hole = 9; printed table label"
+
+[[dimension]]
+id = "QHW30HB-T"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, T = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW30HB-H2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, H2 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW30HB-H3"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, H3 = 6; printed table label"
+
+[[dimension]]
+id = "QHW30HB-block_kg"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, block_kg = 1.44; printed table label"
+
+[[dimension]]
+id = "QHW30HB-T2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, T2 = 10; printed table label"
+
+[[dimension]]
+id = "QHW30HB-T1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW30HB, T1 = 16; printed table label"
+
+[[dimension]]
+id = "QHW30HC-H"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, H = 42; printed table label"
+
+[[dimension]]
+id = "QHW30HC-H1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, H1 = 6; printed table label"
+
+[[dimension]]
+id = "QHW30HC-N"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, N = 31; printed table label"
+
+[[dimension]]
+id = "QHW30HC-W"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, W = 90; printed table label"
+
+[[dimension]]
+id = "QHW30HC-B"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, B = 72; printed table label"
+
+[[dimension]]
+id = "QHW30HC-B1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, B1 = 9; printed table label"
+
+[[dimension]]
+id = "QHW30HC-C"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, C = 52; printed table label"
+
+[[dimension]]
+id = "QHW30HC-L1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, L1 = 93; printed table label"
+
+[[dimension]]
+id = "QHW30HC-L"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, L = 120.4; printed table label"
+
+[[dimension]]
+id = "QHW30HC-K1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, K1 = 25.75; printed table label"
+
+[[dimension]]
+id = "QHW30HC-K2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, K2 = 6.25; printed table label"
+
+[[dimension]]
+id = "QHW30HC-G"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW30HC-nominal_hole"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, nominal_hole = 10; printed table label"
+
+[[dimension]]
+id = "QHW30HC-T"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, T = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW30HC-H2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, H2 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW30HC-H3"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, H3 = 6; printed table label"
+
+[[dimension]]
+id = "QHW30HC-block_kg"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, block_kg = 1.44; printed table label"
+
+[[dimension]]
+id = "QHW30HC-T2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, T2 = 10; printed table label"
+
+[[dimension]]
+id = "QHW30HC-T1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW30HC, T1 = 16; printed table label"
+
+[[dimension]]
+id = "QHW35CA-H"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, H = 48; printed table label"
+
+[[dimension]]
+id = "QHW35CA-H1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, H1 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHW35CA-N"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, N = 33; printed table label"
+
+[[dimension]]
+id = "QHW35CA-W"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, W = 100; printed table label"
+
+[[dimension]]
+id = "QHW35CA-B"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, B = 82; printed table label"
+
+[[dimension]]
+id = "QHW35CA-B1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, B1 = 9; printed table label"
+
+[[dimension]]
+id = "QHW35CA-C"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, C = 62; printed table label"
+
+[[dimension]]
+id = "QHW35CA-L1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, L1 = 80; printed table label"
+
+[[dimension]]
+id = "QHW35CA-L"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, L = 113.6; printed table label"
+
+[[dimension]]
+id = "QHW35CA-K1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, K1 = 13; printed table label"
+
+[[dimension]]
+id = "QHW35CA-K2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, K2 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHW35CA-G"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW35CA-nominal_hole"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, nominal_hole = 10; printed table label"
+
+[[dimension]]
+id = "QHW35CA-T"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, T = 10.1; printed table label"
+
+[[dimension]]
+id = "QHW35CA-H2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, H2 = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW35CA-H3"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, H3 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW35CA-block_kg"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, block_kg = 1.56; printed table label"
+
+[[dimension]]
+id = "QHW35CA-T1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35CA, T1 = 18; printed table label"
+
+[[dimension]]
+id = "QHW35CB-H"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, H = 48; printed table label"
+
+[[dimension]]
+id = "QHW35CB-H1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, H1 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHW35CB-N"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, N = 33; printed table label"
+
+[[dimension]]
+id = "QHW35CB-W"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, W = 100; printed table label"
+
+[[dimension]]
+id = "QHW35CB-B"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, B = 82; printed table label"
+
+[[dimension]]
+id = "QHW35CB-B1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, B1 = 9; printed table label"
+
+[[dimension]]
+id = "QHW35CB-C"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, C = 62; printed table label"
+
+[[dimension]]
+id = "QHW35CB-L1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, L1 = 80; printed table label"
+
+[[dimension]]
+id = "QHW35CB-L"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, L = 113.6; printed table label"
+
+[[dimension]]
+id = "QHW35CB-K1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, K1 = 13; printed table label"
+
+[[dimension]]
+id = "QHW35CB-K2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, K2 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHW35CB-G"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW35CB-nominal_hole"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, nominal_hole = 9; printed table label"
+
+[[dimension]]
+id = "QHW35CB-T"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, T = 10.1; printed table label"
+
+[[dimension]]
+id = "QHW35CB-H2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, H2 = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW35CB-H3"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, H3 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW35CB-block_kg"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, block_kg = 1.56; printed table label"
+
+[[dimension]]
+id = "QHW35CB-T2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, T2 = 13; printed table label"
+
+[[dimension]]
+id = "QHW35CB-T1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35CB, T1 = 18; printed table label"
+
+[[dimension]]
+id = "QHW35CC-H"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, H = 48; printed table label"
+
+[[dimension]]
+id = "QHW35CC-H1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, H1 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHW35CC-N"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, N = 33; printed table label"
+
+[[dimension]]
+id = "QHW35CC-W"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, W = 100; printed table label"
+
+[[dimension]]
+id = "QHW35CC-B"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, B = 82; printed table label"
+
+[[dimension]]
+id = "QHW35CC-B1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, B1 = 9; printed table label"
+
+[[dimension]]
+id = "QHW35CC-C"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, C = 62; printed table label"
+
+[[dimension]]
+id = "QHW35CC-L1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, L1 = 80; printed table label"
+
+[[dimension]]
+id = "QHW35CC-L"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, L = 113.6; printed table label"
+
+[[dimension]]
+id = "QHW35CC-K1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, K1 = 13; printed table label"
+
+[[dimension]]
+id = "QHW35CC-K2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, K2 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHW35CC-G"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW35CC-nominal_hole"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, nominal_hole = 10; printed table label"
+
+[[dimension]]
+id = "QHW35CC-T"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, T = 10.1; printed table label"
+
+[[dimension]]
+id = "QHW35CC-H2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, H2 = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW35CC-H3"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, H3 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW35CC-block_kg"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, block_kg = 1.56; printed table label"
+
+[[dimension]]
+id = "QHW35CC-T2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, T2 = 13; printed table label"
+
+[[dimension]]
+id = "QHW35CC-T1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35CC, T1 = 18; printed table label"
+
+[[dimension]]
+id = "QHW35HA-H"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, H = 48; printed table label"
+
+[[dimension]]
+id = "QHW35HA-H1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, H1 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHW35HA-N"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, N = 33; printed table label"
+
+[[dimension]]
+id = "QHW35HA-W"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, W = 100; printed table label"
+
+[[dimension]]
+id = "QHW35HA-B"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, B = 82; printed table label"
+
+[[dimension]]
+id = "QHW35HA-B1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, B1 = 9; printed table label"
+
+[[dimension]]
+id = "QHW35HA-C"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, C = 62; printed table label"
+
+[[dimension]]
+id = "QHW35HA-L1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, L1 = 105.8; printed table label"
+
+[[dimension]]
+id = "QHW35HA-L"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, L = 139.4; printed table label"
+
+[[dimension]]
+id = "QHW35HA-K1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, K1 = 25.9; printed table label"
+
+[[dimension]]
+id = "QHW35HA-K2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, K2 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHW35HA-G"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW35HA-nominal_hole"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, nominal_hole = 10; printed table label"
+
+[[dimension]]
+id = "QHW35HA-T"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, T = 10.1; printed table label"
+
+[[dimension]]
+id = "QHW35HA-H2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, H2 = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW35HA-H3"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, H3 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW35HA-block_kg"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, block_kg = 2.06; printed table label"
+
+[[dimension]]
+id = "QHW35HA-T1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW35HA, T1 = 18; printed table label"
+
+[[dimension]]
+id = "QHW35HB-H"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, H = 48; printed table label"
+
+[[dimension]]
+id = "QHW35HB-H1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, H1 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHW35HB-N"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, N = 33; printed table label"
+
+[[dimension]]
+id = "QHW35HB-W"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, W = 100; printed table label"
+
+[[dimension]]
+id = "QHW35HB-B"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, B = 82; printed table label"
+
+[[dimension]]
+id = "QHW35HB-B1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, B1 = 9; printed table label"
+
+[[dimension]]
+id = "QHW35HB-C"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, C = 62; printed table label"
+
+[[dimension]]
+id = "QHW35HB-L1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, L1 = 105.8; printed table label"
+
+[[dimension]]
+id = "QHW35HB-L"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, L = 139.4; printed table label"
+
+[[dimension]]
+id = "QHW35HB-K1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, K1 = 25.9; printed table label"
+
+[[dimension]]
+id = "QHW35HB-K2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, K2 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHW35HB-G"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW35HB-nominal_hole"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, nominal_hole = 9; printed table label"
+
+[[dimension]]
+id = "QHW35HB-T"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, T = 10.1; printed table label"
+
+[[dimension]]
+id = "QHW35HB-H2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, H2 = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW35HB-H3"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, H3 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW35HB-block_kg"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, block_kg = 2.06; printed table label"
+
+[[dimension]]
+id = "QHW35HB-T2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, T2 = 13; printed table label"
+
+[[dimension]]
+id = "QHW35HB-T1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW35HB, T1 = 18; printed table label"
+
+[[dimension]]
+id = "QHW35HC-H"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, H = 48; printed table label"
+
+[[dimension]]
+id = "QHW35HC-H1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, H1 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHW35HC-N"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, N = 33; printed table label"
+
+[[dimension]]
+id = "QHW35HC-W"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, W = 100; printed table label"
+
+[[dimension]]
+id = "QHW35HC-B"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, B = 82; printed table label"
+
+[[dimension]]
+id = "QHW35HC-B1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, B1 = 9; printed table label"
+
+[[dimension]]
+id = "QHW35HC-C"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, C = 62; printed table label"
+
+[[dimension]]
+id = "QHW35HC-L1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, L1 = 105.8; printed table label"
+
+[[dimension]]
+id = "QHW35HC-L"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, L = 139.4; printed table label"
+
+[[dimension]]
+id = "QHW35HC-K1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, K1 = 25.9; printed table label"
+
+[[dimension]]
+id = "QHW35HC-K2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, K2 = 7.5; printed table label"
+
+[[dimension]]
+id = "QHW35HC-G"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, G = 12; printed table label"
+
+[[dimension]]
+id = "QHW35HC-nominal_hole"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, nominal_hole = 10; printed table label"
+
+[[dimension]]
+id = "QHW35HC-T"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, T = 10.1; printed table label"
+
+[[dimension]]
+id = "QHW35HC-H2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, H2 = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW35HC-H3"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, H3 = 6.5; printed table label"
+
+[[dimension]]
+id = "QHW35HC-block_kg"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, block_kg = 2.06; printed table label"
+
+[[dimension]]
+id = "QHW35HC-T2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, T2 = 13; printed table label"
+
+[[dimension]]
+id = "QHW35HC-T1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW35HC, T1 = 18; printed table label"
+
+[[dimension]]
+id = "QHW45CA-H"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, H = 60; printed table label"
+
+[[dimension]]
+id = "QHW45CA-H1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, H1 = 9.2; printed table label"
+
+[[dimension]]
+id = "QHW45CA-N"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, N = 37.5; printed table label"
+
+[[dimension]]
+id = "QHW45CA-W"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, W = 120; printed table label"
+
+[[dimension]]
+id = "QHW45CA-B"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, B = 100; printed table label"
+
+[[dimension]]
+id = "QHW45CA-B1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, B1 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45CA-C"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, C = 80; printed table label"
+
+[[dimension]]
+id = "QHW45CA-L1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, L1 = 97; printed table label"
+
+[[dimension]]
+id = "QHW45CA-L"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, L = 139.4; printed table label"
+
+[[dimension]]
+id = "QHW45CA-K1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, K1 = 13; printed table label"
+
+[[dimension]]
+id = "QHW45CA-K2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, K2 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45CA-G"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, G = 12.9; printed table label"
+
+[[dimension]]
+id = "QHW45CA-nominal_hole"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, nominal_hole = 12; printed table label"
+
+[[dimension]]
+id = "QHW45CA-T"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, T = 15.1; printed table label"
+
+[[dimension]]
+id = "QHW45CA-H2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, H2 = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW45CA-H3"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, H3 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45CA-block_kg"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, block_kg = 2.79; printed table label"
+
+[[dimension]]
+id = "QHW45CA-T1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45CA, T1 = 22; printed table label"
+
+[[dimension]]
+id = "QHW45CB-H"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, H = 60; printed table label"
+
+[[dimension]]
+id = "QHW45CB-H1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, H1 = 9.2; printed table label"
+
+[[dimension]]
+id = "QHW45CB-N"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, N = 37.5; printed table label"
+
+[[dimension]]
+id = "QHW45CB-W"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, W = 120; printed table label"
+
+[[dimension]]
+id = "QHW45CB-B"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, B = 100; printed table label"
+
+[[dimension]]
+id = "QHW45CB-B1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, B1 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45CB-C"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, C = 80; printed table label"
+
+[[dimension]]
+id = "QHW45CB-L1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, L1 = 97; printed table label"
+
+[[dimension]]
+id = "QHW45CB-L"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, L = 139.4; printed table label"
+
+[[dimension]]
+id = "QHW45CB-K1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, K1 = 13; printed table label"
+
+[[dimension]]
+id = "QHW45CB-K2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, K2 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45CB-G"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, G = 12.9; printed table label"
+
+[[dimension]]
+id = "QHW45CB-nominal_hole"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, nominal_hole = 11; printed table label"
+
+[[dimension]]
+id = "QHW45CB-T"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, T = 15.1; printed table label"
+
+[[dimension]]
+id = "QHW45CB-H2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, H2 = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW45CB-H3"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, H3 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45CB-block_kg"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, block_kg = 2.79; printed table label"
+
+[[dimension]]
+id = "QHW45CB-T2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, T2 = 15; printed table label"
+
+[[dimension]]
+id = "QHW45CB-T1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45CB, T1 = 22; printed table label"
+
+[[dimension]]
+id = "QHW45CC-H"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, H = 60; printed table label"
+
+[[dimension]]
+id = "QHW45CC-H1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, H1 = 9.2; printed table label"
+
+[[dimension]]
+id = "QHW45CC-N"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, N = 37.5; printed table label"
+
+[[dimension]]
+id = "QHW45CC-W"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, W = 120; printed table label"
+
+[[dimension]]
+id = "QHW45CC-B"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, B = 100; printed table label"
+
+[[dimension]]
+id = "QHW45CC-B1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, B1 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45CC-C"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, C = 80; printed table label"
+
+[[dimension]]
+id = "QHW45CC-L1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, L1 = 97; printed table label"
+
+[[dimension]]
+id = "QHW45CC-L"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, L = 139.4; printed table label"
+
+[[dimension]]
+id = "QHW45CC-K1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, K1 = 13; printed table label"
+
+[[dimension]]
+id = "QHW45CC-K2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, K2 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45CC-G"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, G = 12.9; printed table label"
+
+[[dimension]]
+id = "QHW45CC-nominal_hole"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, nominal_hole = 12; printed table label"
+
+[[dimension]]
+id = "QHW45CC-T"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, T = 15.1; printed table label"
+
+[[dimension]]
+id = "QHW45CC-H2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, H2 = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW45CC-H3"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, H3 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45CC-block_kg"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, block_kg = 2.79; printed table label"
+
+[[dimension]]
+id = "QHW45CC-T2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, T2 = 15; printed table label"
+
+[[dimension]]
+id = "QHW45CC-T1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45CC, T1 = 22; printed table label"
+
+[[dimension]]
+id = "QHW45HA-H"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, H = 60; printed table label"
+
+[[dimension]]
+id = "QHW45HA-H1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, H1 = 9.2; printed table label"
+
+[[dimension]]
+id = "QHW45HA-N"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, N = 37.5; printed table label"
+
+[[dimension]]
+id = "QHW45HA-W"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, W = 120; printed table label"
+
+[[dimension]]
+id = "QHW45HA-B"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, B = 100; printed table label"
+
+[[dimension]]
+id = "QHW45HA-B1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, B1 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45HA-C"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, C = 80; printed table label"
+
+[[dimension]]
+id = "QHW45HA-L1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, L1 = 128.8; printed table label"
+
+[[dimension]]
+id = "QHW45HA-L"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, L = 171.2; printed table label"
+
+[[dimension]]
+id = "QHW45HA-K1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, K1 = 28.9; printed table label"
+
+[[dimension]]
+id = "QHW45HA-K2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, K2 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45HA-G"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, G = 12.9; printed table label"
+
+[[dimension]]
+id = "QHW45HA-nominal_hole"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, nominal_hole = 12; printed table label"
+
+[[dimension]]
+id = "QHW45HA-T"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, T = 15.1; printed table label"
+
+[[dimension]]
+id = "QHW45HA-H2"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, H2 = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW45HA-H3"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, H3 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45HA-block_kg"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, block_kg = 3.69; printed table label"
+
+[[dimension]]
+id = "QHW45HA-T1"
+source = "S104"
+page = "104"
+kind = "published"
+note = "blocks.csv: QHW45HA, T1 = 22; printed table label"
+
+[[dimension]]
+id = "QHW45HB-H"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, H = 60; printed table label"
+
+[[dimension]]
+id = "QHW45HB-H1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, H1 = 9.2; printed table label"
+
+[[dimension]]
+id = "QHW45HB-N"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, N = 37.5; printed table label"
+
+[[dimension]]
+id = "QHW45HB-W"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, W = 120; printed table label"
+
+[[dimension]]
+id = "QHW45HB-B"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, B = 100; printed table label"
+
+[[dimension]]
+id = "QHW45HB-B1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, B1 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45HB-C"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, C = 80; printed table label"
+
+[[dimension]]
+id = "QHW45HB-L1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, L1 = 128.8; printed table label"
+
+[[dimension]]
+id = "QHW45HB-L"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, L = 171.2; printed table label"
+
+[[dimension]]
+id = "QHW45HB-K1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, K1 = 28.9; printed table label"
+
+[[dimension]]
+id = "QHW45HB-K2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, K2 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45HB-G"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, G = 12.9; printed table label"
+
+[[dimension]]
+id = "QHW45HB-nominal_hole"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, nominal_hole = 11; printed table label"
+
+[[dimension]]
+id = "QHW45HB-T"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, T = 15.1; printed table label"
+
+[[dimension]]
+id = "QHW45HB-H2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, H2 = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW45HB-H3"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, H3 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45HB-block_kg"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, block_kg = 3.69; printed table label"
+
+[[dimension]]
+id = "QHW45HB-T2"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, T2 = 15; printed table label"
+
+[[dimension]]
+id = "QHW45HB-T1"
+source = "S105"
+page = "105"
+kind = "published"
+note = "blocks.csv: QHW45HB, T1 = 22; printed table label"
+
+[[dimension]]
+id = "QHW45HC-H"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, H = 60; printed table label"
+
+[[dimension]]
+id = "QHW45HC-H1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, H1 = 9.2; printed table label"
+
+[[dimension]]
+id = "QHW45HC-N"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, N = 37.5; printed table label"
+
+[[dimension]]
+id = "QHW45HC-W"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, W = 120; printed table label"
+
+[[dimension]]
+id = "QHW45HC-B"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, B = 100; printed table label"
+
+[[dimension]]
+id = "QHW45HC-B1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, B1 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45HC-C"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, C = 80; printed table label"
+
+[[dimension]]
+id = "QHW45HC-L1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, L1 = 128.8; printed table label"
+
+[[dimension]]
+id = "QHW45HC-L"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, L = 171.2; printed table label"
+
+[[dimension]]
+id = "QHW45HC-K1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, K1 = 28.9; printed table label"
+
+[[dimension]]
+id = "QHW45HC-K2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, K2 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45HC-G"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, G = 12.9; printed table label"
+
+[[dimension]]
+id = "QHW45HC-nominal_hole"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, nominal_hole = 12; printed table label"
+
+[[dimension]]
+id = "QHW45HC-T"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, T = 15.1; printed table label"
+
+[[dimension]]
+id = "QHW45HC-H2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, H2 = 8.5; printed table label"
+
+[[dimension]]
+id = "QHW45HC-H3"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, H3 = 10; printed table label"
+
+[[dimension]]
+id = "QHW45HC-block_kg"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, block_kg = 3.69; printed table label"
+
+[[dimension]]
+id = "QHW45HC-T2"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, T2 = 15; printed table label"
+
+[[dimension]]
+id = "QHW45HC-T1"
+source = "S106"
+page = "106"
+kind = "published"
+note = "blocks.csv: QHW45HC, T1 = 22; printed table label"
+
+[[dimension]]
+id = "15-WR"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 15, WR = 15; printed table label"
+
+[[dimension]]
+id = "15-HR"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 15, HR = 15; printed table label"
+
+[[dimension]]
+id = "15-D"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 15, D = 7.5; printed table label"
+
+[[dimension]]
+id = "15-h"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 15, h = 5.3; printed table label"
+
+[[dimension]]
+id = "15-d"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 15, d = 4.5; printed table label"
+
+[[dimension]]
+id = "15-P"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 15, P = 60; printed table label"
+
+[[dimension]]
+id = "15-E"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 15, E = 20; printed table label"
+
+[[dimension]]
+id = "15-rail_kg_m"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 15, rail_kg_m = 1.45; printed table label"
+
+[[dimension]]
+id = "20-WR"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 20, WR = 20; printed table label"
+
+[[dimension]]
+id = "20-HR"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 20, HR = 17.5; printed table label"
+
+[[dimension]]
+id = "20-D"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 20, D = 9.5; printed table label"
+
+[[dimension]]
+id = "20-h"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 20, h = 8.5; printed table label"
+
+[[dimension]]
+id = "20-d"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 20, d = 6; printed table label"
+
+[[dimension]]
+id = "20-P"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 20, P = 60; printed table label"
+
+[[dimension]]
+id = "20-E"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 20, E = 20; printed table label"
+
+[[dimension]]
+id = "20-rail_kg_m"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 20, rail_kg_m = 2.21; printed table label"
+
+[[dimension]]
+id = "25-WR"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 25, WR = 23; printed table label"
+
+[[dimension]]
+id = "25-HR"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 25, HR = 22; printed table label"
+
+[[dimension]]
+id = "25-D"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 25, D = 11; printed table label"
+
+[[dimension]]
+id = "25-h"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 25, h = 9; printed table label"
+
+[[dimension]]
+id = "25-d"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 25, d = 7; printed table label"
+
+[[dimension]]
+id = "25-P"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 25, P = 60; printed table label"
+
+[[dimension]]
+id = "25-E"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 25, E = 20; printed table label"
+
+[[dimension]]
+id = "25-rail_kg_m"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 25, rail_kg_m = 3.21; printed table label"
+
+[[dimension]]
+id = "30-WR"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 30, WR = 28; printed table label"
+
+[[dimension]]
+id = "30-HR"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 30, HR = 26; printed table label"
+
+[[dimension]]
+id = "30-D"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 30, D = 14; printed table label"
+
+[[dimension]]
+id = "30-h"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 30, h = 12; printed table label"
+
+[[dimension]]
+id = "30-d"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 30, d = 9; printed table label"
+
+[[dimension]]
+id = "30-P"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 30, P = 80; printed table label"
+
+[[dimension]]
+id = "30-E"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 30, E = 20; printed table label"
+
+[[dimension]]
+id = "30-rail_kg_m"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 30, rail_kg_m = 4.47; printed table label"
+
+[[dimension]]
+id = "35-WR"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 35, WR = 34; printed table label"
+
+[[dimension]]
+id = "35-HR"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 35, HR = 29; printed table label"
+
+[[dimension]]
+id = "35-D"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 35, D = 14; printed table label"
+
+[[dimension]]
+id = "35-h"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 35, h = 12; printed table label"
+
+[[dimension]]
+id = "35-d"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 35, d = 9; printed table label"
+
+[[dimension]]
+id = "35-P"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 35, P = 80; printed table label"
+
+[[dimension]]
+id = "35-E"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 35, E = 20; printed table label"
+
+[[dimension]]
+id = "35-rail_kg_m"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 35, rail_kg_m = 6.30; printed table label"
+
+[[dimension]]
+id = "45-WR"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 45, WR = 45; printed table label"
+
+[[dimension]]
+id = "45-HR"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 45, HR = 38; printed table label"
+
+[[dimension]]
+id = "45-D"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 45, D = 20; printed table label"
+
+[[dimension]]
+id = "45-h"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 45, h = 17; printed table label"
+
+[[dimension]]
+id = "45-d"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 45, d = 14; printed table label"
+
+[[dimension]]
+id = "45-P"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 45, P = 105; printed table label"
+
+[[dimension]]
+id = "45-E"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 45, E = 22.5; printed table label"
+
+[[dimension]]
+id = "45-rail_kg_m"
+source = "S103"
+page = "103"
+kind = "published"
+note = "rails.csv: 45, rail_kg_m = 10.41; printed table label"
