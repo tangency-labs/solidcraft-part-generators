@@ -19,8 +19,7 @@ The data tables preserve thread designations and the catalog's absent K1
 values for size 17. Load ratings and rated moments are retained as catalog
 metadata, not geometric dimensions.
 
-The `parametric/we-rail` development design covers all 39 listed
-standard top-mounted rail lengths and the five maximum standard lengths across the five sizes, accuracy C/H/P. It uses rectangular
+The `parametric/we-rail` development design covers 340 top-mounted rail lengths across the five sizes, accuracy C/H/P. Each length is within 100–4000 mm and satisfies Eq.2.3 using the printed standard end distance. This includes every listed and maximum standard length. It uses rectangular
 envelopes and nominal counterbores; raceways, rounds and chamfers are not
 modeled. Its reader refuses every other code explicitly. CI has not built it.
 
@@ -29,7 +28,7 @@ vector drawing measurements and proof hooks, fillet-fit tests and CI-generated p
 this worktree to compare against. No manufacturer CAD was consulted.
 
 The separate `parametric/we-bottom-rail` development design covers the same
-44 lengths with bottom mounting T and accuracy C/H/P (S1 pp.72,75). Two blind
+340 lengths with bottom mounting T and accuracy C/H/P (S1 pp.72,75). Two blind
 holes per station use the printed S nominal major diameter and h depth from
 the underside. Thread helices are not modeled. The independent checker
 measures the rail envelope, cylindrical hole walls, pattern and blind floor

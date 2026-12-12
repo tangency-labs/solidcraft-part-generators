@@ -8,7 +8,10 @@ def tables(design):
         lengths = read('lengths')
         rows = [['code', 'size', 'configuration', 'source', 'page']]
         for row in lengths:
-            for length in dict.fromkeys(row['standard_lengths'].split('|') + [row['max_standard_length']]):
+            for value in range(100, int(row['max_length']) + 1):
+                if (value - 2 * int(row['E'])) % int(row['P']):
+                    continue
+                length = str(value)
                 for accuracy in ('C', 'H', 'P'):
                     rows.append(['WER' + row['size'] + mounting + length + accuracy,
                                  row['size'], row['size'] + '_' + length, 'S1', '62,72' if mounting == 'R' else '62,72,75'])

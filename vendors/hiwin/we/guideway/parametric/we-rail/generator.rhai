@@ -1,9 +1,9 @@
-// Development subset only: listed and maximum standard lengths per size, top mounting.
+// Development subset only: lengths with standard end distance per size, top mounting.
 fn resolve(fields) {
     let code = fields.ordering_code.to_upper();
     let configuration = table("rail_codes", code, "configuration");
     if configuration == () {
-        refuse("unsupported", "Development rail design: only p.72 listed and maximum standard lengths, top mounting R, accuracy C/H/P; blocks, other lengths and options await modeling");
+        refuse("unsupported", "Development rail design: only p.72 lengths with standard end distance, top mounting R, accuracy C/H/P; blocks, other lengths and options await modeling");
     }
     let params = #{ ordering_code: code };
     let props = #{ part_number: code, description: "HIWIN WE rail development envelope. S1 pp.72-73. Raceway geometry, rounds and chamfers not modeled. Nominal mounting holes. Not made or checked by HIWIN." };

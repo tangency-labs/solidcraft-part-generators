@@ -129,7 +129,8 @@ class RailRecipe(unittest.TestCase):
         configs = [c['params'] for c in commands if c['command'] == 'config.row']
         self.assertEqual({c['name'] for c in configs},
                          {str(size) + '_' + length for size, row in LENGTHS.items()
-                          for length in dict.fromkeys(row['standard_lengths'].split('|') + [row['max_standard_length']])})
+                          for length in map(str, range(100, int(row['max_length']) + 1))
+                          if (int(length) - 2 * int(row['E'])) % int(row['P']) == 0})
         for config in configs:
             size = int(config['name'].split('_')[0])
             spec = BLOCKS[f'WEH{size}CA']
@@ -141,9 +142,9 @@ class RailRecipe(unittest.TestCase):
                 self.assertEqual(float(values['param:' + param]), float(spec[label]))
             length = int(values['param:rail_length'])
             count, end = rail_layout(size, length)
-            self.assertGreaterEqual(count, 3)
+            self.assertGreaterEqual(count, 2)
             self.assertEqual(end, float(spec['E']))
-            self.assertEqual(sum(not v for k, v in values.items() if k.startswith('suppress:')), 4 * (count - 3))
+            self.assertEqual(sum(not v for k, v in values.items() if k.startswith('suppress:')), 4 * count)
             self.assertLess(float(spec['D']), float(spec['WB']))
             self.assertLess(float(spec['h']), float(spec['HR']))
         # No fillets are authored: no guessed radius or tangent-fit claim.
@@ -275,7 +276,9 @@ class BottomRailRecipe(unittest.TestCase):
         commands = json.loads((path / 'we-bottom-rail.recipe.json').read_text())['commands']
         holes = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
         configs = [c['params'] for c in commands if c['command'] == 'config.row']
-        self.assertEqual(len(configs), 44)
+        self.assertEqual(len(configs), sum(
+            (length - 2 * int(row['E'])) % int(row['P']) == 0
+            for row in LENGTHS.values() for length in range(100, 4001)))
         for config in configs:
             size, length = map(int, config['name'].split('_'))
             part = parse(f'WER{size}T{length}P')

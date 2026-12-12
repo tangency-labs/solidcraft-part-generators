@@ -32,3 +32,10 @@ WEW27CC2R1600ZAPXI
 !WEW27CC2R1600ZAPI # Single rail omits the numeral
 !WEW27CC2R1600ZAPIIII # Matched rails use canonical Roman numerals
 !WEH17CAZAP+RC # Reinforced caps belong to rails, not standalone blocks
+
+# Additional standard-end lengths, p.72 Eq.2.3 (not listed examples)
+WER17R150C
+WER21T180H
+WER27R160P
+WER35T120C
+WER50R120H

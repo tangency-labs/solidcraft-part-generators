@@ -493,7 +493,7 @@ Sources hash: `sha256:2e477b493f3f6886a851e53b1bfe91598cc4c74659a3d528d5fa565f7e
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
 - Development only: neither recipe has been built or independently checked against SolidCraft geometry.
-- Only listed and maximum standard rail lengths are insertable; other lengths, blocks, assemblies and options remain unfinished.
+- Rail lengths from 100 to 4000 mm with the printed standard end distance are insertable; nonstandard end distances, blocks, assemblies and options remain unfinished.
 - Raceways, rounds and chamfers are omitted. Rectangular rail envelope only; no drawing-match claim.
 - Mounting holes use nominal diameters; bottom-mounted thread helices are omitted.
 - Mass is a declared GAP: no cited material density. Seals, caps, grease nipples and rolling elements are omitted.
