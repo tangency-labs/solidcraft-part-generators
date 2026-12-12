@@ -180,14 +180,19 @@ class EgCatalogue(unittest.TestCase):
             self.assertEqual(set(proof.DRAWINGS), set(eg.SIZES))
             spec = proof.drawing('EGR15R160')
             self.assertEqual((spec['plane'], spec['at'], spec['page']), ('x', 0, 60))
-            self.assertEqual(len(proof.BLOCK_DRAWINGS), 10)
+            self.assertEqual(len(proof.BLOCK_DRAWINGS), 30)
             for size in eg.SIZES:
-                for series in ('EGH', 'EGW'):
+                for series, mount in (('EGH', 'A'), ('EGW', 'A'), ('EGW', 'B')):
                     for load in ('S', 'C'):
-                        code = f'{series}{size}{load}A'
+                        code = f'{series}{size}{load}{mount}'
                         part = eg.parse(code)
                         spec = proof.drawing(code)
                         self.assertEqual((spec['plane'], spec['at']), ('z', part.block['H']))
+                        self.assertEqual(spec['page'], 59 if series == 'EGH' else (60 if mount == 'A' else 61))
+                        self.assertIn(f'{series}-{load}{mount}', spec['source_html'])
+                        other_load = 'C' if load == 'S' else 'S'
+                        self.assertNotEqual(spec['clip'], proof.drawing(
+                            f'{series}{size}{other_load}{mount}')['clip'])
                         self.assertEqual(spec['size_mm'], (part.block['L'], part.block['W']))
                         self.assertEqual(spec['origin_mm'], (0, 0))
                         dims = proof.dimensions(code, {'bbox': [-part.block['L']/2,

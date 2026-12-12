@@ -12,14 +12,19 @@ DRAWINGS = {
 }
 
 
-# Printed pp.57-58 CA top views. The same schematic is scaled independently
-# for each size; short blocks retain the CA artwork as an explicit diagnostic.
+# Top views on printed pp.57-59, in PDF points. Each load and mounting
+# variant uses its own artwork; the catalog repeats one schematic per size.
+BLOCK_VIEWS = {
+    ('EGH', 'C', 'A'): (59, [259.3, 222.8, 370.3, 286.8]),
+    ('EGH', 'S', 'A'): (59, [424.6, 222.8, 504.5, 286.8]),
+    ('EGW', 'C', 'A'): (60, [252.9, 211, 359.5, 304.5]),
+    ('EGW', 'S', 'A'): (60, [408.5, 211, 484.3, 304.5]),
+    ('EGW', 'C', 'B'): (61, [285.3, 198, 391.8, 292]),
+    ('EGW', 'S', 'B'): (61, [440.3, 198, 516.3, 292]),
+}
 BLOCK_DRAWINGS = {
-    (series, size): dict(url=URL, page=page, clip=clip, stroke_pt=.5)
-    for series, page, clip in [
-        ('EGH', 59, [258, 222, 371, 287]),
-        ('EGW', 60, [252.9, 202, 359.5, 304.5]),
-    ]
+    (series, size, load, mount): dict(url=URL, page=page, clip=clip, stroke_pt=.5)
+    for (series, load, mount), (page, clip) in BLOCK_VIEWS.items()
     for size in ('15', '20', '25', '30', '35')
 }
 
@@ -27,11 +32,11 @@ BLOCK_DRAWINGS = {
 def drawing(code):
     part = parse(code)
     if part.kind == 'block':
-        return dict(BLOCK_DRAWINGS[part.series, part.size], plane='z',
+        return dict(BLOCK_DRAWINGS[part.series, part.size, part.load, part.mount], plane='z',
                     at=part.block['H'], pad=.1,
                     size_mm=(part.block['L'], part.block['W']), origin_mm=(0, 0),
-                    source_html='S15 printed p.'+('57' if part.series == 'EGH' else '58')+
-                    ', CA top view; schematic diagnostic')
+                    source_html=f'S15 printed p.{BLOCK_VIEWS[part.series, part.load, part.mount][0]-2}, '
+                    f'{part.series}-{part.load}{part.mount} top view; schematic diagnostic')
     return dict(DRAWINGS[part.size], plane='x', at=0, pad=.1,
                 source_html='S15 printed p.58, rail end section only')
 
@@ -61,8 +66,9 @@ def independent(code, props, build):
 def notes(code, props, drw):
     if parse(code).kind == 'block':
         return [
-            'Diagnostic CA top-view artwork, scaled separately to printed L and W for each size. '
-            'Short blocks reuse CA artwork; hole count and outline differences are expected.',
+            'Diagnostic top-view artwork for the ordered load and mounting variant, scaled '
+            'separately to printed L and W for each size. Schematic artwork is not a '
+            'dimensioned profile; outline differences remain expected.',
             f"Drawing x/y scale ratio: {drw['scale_x_vs_y']:.5f}; "
             f"half-stroke uncertainty: {drw['stroke_mm']/2:.4f} mm. No back-solving.",
             'Section at the existing top face Z=H. End hardware, flange contours and raceways '
