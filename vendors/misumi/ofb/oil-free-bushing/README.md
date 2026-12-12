@@ -41,3 +41,13 @@ fields mean not applicable. `src/flange.py` validates ordering membership;
 these rows still need recipes, independent geometry checks and drawing overlays.
 G6 MPTP/MPTNP types are outside this preparatory parser. Guide and end-treatment
 ranges, accessory specifications and finish labels remain outstanding.
+
+The unregistered `parametric/ofb-straight` design now provides nominal MPBZ and
+MPBZU cylindrical envelopes for every prepared size, with discrete-length
+validation in its Rhai reader. Its tables are derived by `src/tables.py`.
+`src/check.py` independently measures bore, outside diameter, length and radial
+wall from inserted geometry. Guide/end-treatment and fit/finish rows are runtime
+GAP declarations, so the envelope checks cannot imply full catalog compliance.
+This is still an incomplete generator: registration, the remaining geometries,
+complete dimension transcription and drawing overlays are outstanding. No model
+has been built or checked in SolidCraft.

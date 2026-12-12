@@ -1,0 +1,515 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "MPBZ",
+        "unit": "text",
+        "comment": "2019 US pp.442\u2013443; end treatments not modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "size_code",
+        "expression": "5",
+        "unit": "text",
+        "comment": "2019 US pp.442\u2013443; end treatments not modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_d",
+        "expression": "5",
+        "unit": "mm",
+        "comment": "2019 US pp.442\u2013443; end treatments not modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_d",
+        "expression": "9",
+        "unit": "mm",
+        "comment": "2019 US pp.442\u2013443; end treatments not modeled"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "8",
+        "unit": "mm",
+        "comment": "2019 US pp.442\u2013443; end treatments not modeled"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Straight oil-free bushing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "outer_d",
+        "height": "length",
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "axis": "X",
+        "name": "OutsideEnvelope",
+        "body_name": "Bushing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "length+2",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "ThroughBore"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "bore_d",
+          "outer_d"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ5",
+        "values": {
+          "param:bore_d": "5",
+          "param:outer_d": "9"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ6",
+        "values": {
+          "param:bore_d": "6",
+          "param:outer_d": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ8",
+        "values": {
+          "param:bore_d": "8",
+          "param:outer_d": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ10",
+        "values": {
+          "param:bore_d": "10",
+          "param:outer_d": "14"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ12",
+        "values": {
+          "param:bore_d": "12",
+          "param:outer_d": "18"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ13",
+        "values": {
+          "param:bore_d": "13",
+          "param:outer_d": "19"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ15",
+        "values": {
+          "param:bore_d": "15",
+          "param:outer_d": "21"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ16",
+        "values": {
+          "param:bore_d": "16",
+          "param:outer_d": "22"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ18",
+        "values": {
+          "param:bore_d": "18",
+          "param:outer_d": "24"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ20",
+        "values": {
+          "param:bore_d": "20",
+          "param:outer_d": "28"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ20A",
+        "values": {
+          "param:bore_d": "20",
+          "param:outer_d": "30"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ25",
+        "values": {
+          "param:bore_d": "25",
+          "param:outer_d": "33"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ25A",
+        "values": {
+          "param:bore_d": "25",
+          "param:outer_d": "35"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ30",
+        "values": {
+          "param:bore_d": "30",
+          "param:outer_d": "38"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ32",
+        "values": {
+          "param:bore_d": "32",
+          "param:outer_d": "42"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ35",
+        "values": {
+          "param:bore_d": "35",
+          "param:outer_d": "44"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ38",
+        "values": {
+          "param:bore_d": "38",
+          "param:outer_d": "48"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ40",
+        "values": {
+          "param:bore_d": "40",
+          "param:outer_d": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ45",
+        "values": {
+          "param:bore_d": "45",
+          "param:outer_d": "55"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ50",
+        "values": {
+          "param:bore_d": "50",
+          "param:outer_d": "62"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ55",
+        "values": {
+          "param:bore_d": "55",
+          "param:outer_d": "70"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ60",
+        "values": {
+          "param:bore_d": "60",
+          "param:outer_d": "75"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ65",
+        "values": {
+          "param:bore_d": "65",
+          "param:outer_d": "80"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ70",
+        "values": {
+          "param:bore_d": "70",
+          "param:outer_d": "85"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ80",
+        "values": {
+          "param:bore_d": "80",
+          "param:outer_d": "96"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ90",
+        "values": {
+          "param:bore_d": "90",
+          "param:outer_d": "110"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZ100",
+        "values": {
+          "param:bore_d": "100",
+          "param:outer_d": "120"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZU5",
+        "values": {
+          "param:bore_d": "5",
+          "param:outer_d": "7"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZU6",
+        "values": {
+          "param:bore_d": "6",
+          "param:outer_d": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZU8",
+        "values": {
+          "param:bore_d": "8",
+          "param:outer_d": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZU10",
+        "values": {
+          "param:bore_d": "10",
+          "param:outer_d": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZU12",
+        "values": {
+          "param:bore_d": "12",
+          "param:outer_d": "15"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZU13",
+        "values": {
+          "param:bore_d": "13",
+          "param:outer_d": "16"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZU15",
+        "values": {
+          "param:bore_d": "15",
+          "param:outer_d": "18"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZU16",
+        "values": {
+          "param:bore_d": "16",
+          "param:outer_d": "20"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZU18",
+        "values": {
+          "param:bore_d": "18",
+          "param:outer_d": "22"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZU20",
+        "values": {
+          "param:bore_d": "20",
+          "param:outer_d": "24"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZU25",
+        "values": {
+          "param:bore_d": "25",
+          "param:outer_d": "29"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZU30",
+        "values": {
+          "param:bore_d": "30",
+          "param:outer_d": "34"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZU35",
+        "values": {
+          "param:bore_d": "35",
+          "param:outer_d": "40"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZU40",
+        "values": {
+          "param:bore_d": "40",
+          "param:outer_d": "45"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPBZU50",
+        "values": {
+          "param:bore_d": "50",
+          "param:outer_d": "55"
+        }
+      }
+    }
+  ]
+}
