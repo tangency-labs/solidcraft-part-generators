@@ -260,3 +260,32 @@ class IndependentCheckTests(unittest.TestCase):
         self.assertNotIn('B1', observed)
         faces[0]['cylinder']['origin'][0] += 1
         self.assertNotIn('B', self.check.block_measurements(model, faces))
+
+    def test_assembly_datums_and_each_block_are_independent(self):
+        def body(lo, hi):
+            return dict(closed=True, bbox=dict(min=lo, max=hi))
+        rail = body([10, -11.5, 7], [170, 11.5, 29])
+        first = body([20, -35, 13], [80, 35, 43])
+        second = body([90, -35, 13], [150, 35, 44])
+        model = dict(bodies=[second, rail, first])
+        observed = self.check.assembly_measurements(model, 2)
+        self.assertEqual(observed[0]['length'], 160)
+        self.assertEqual(observed[1][0], dict(L=60, W=70, H=36, H1=6, N=23.5))
+        self.assertEqual(observed[1][1]['H'], 37)
+        part = qh.catalogue('QHW25CA2R160ZAP')
+        rows = {r[1]: r for r in self.check.evaluate(part, model, []).rows}
+        self.assertEqual(rows['block 1 H'][3], '36.0000')
+        self.assertEqual(rows['block 2 H'][3], '37.0000')
+        self.assertEqual(rows['rail ordered length'][3], '160.0000')
+        self.assertIs(rows['rail h'][0], False)
+        self.assertEqual(rows['block 1 block_kg'][0], 'GAP')
+        self.assertEqual(rows['block 2 block_kg'][0], 'GAP')
+        # Off-center geometry cannot establish a symmetric N dimension.
+        second['bbox']['max'][1] += 1
+        self.assertNotIn('N', self.check.assembly_measurements(model, 2)[1][1])
+        for invalid in ([rail, first], [rail, first, first, second],
+                        [first, second], [rail, rail, first]):
+            self.assertIsNone(self.check.assembly_measurements(dict(bodies=invalid), 2))
+        # A block outside the rail cannot supply assembled datum observations.
+        second['bbox']['min'][0] = -1
+        self.assertIsNone(self.check.assembly_measurements(model, 2))

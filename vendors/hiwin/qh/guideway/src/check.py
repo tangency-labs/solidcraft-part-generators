@@ -139,6 +139,46 @@ def block_measurements(measurement, faces=()):
     return result
 
 
+def assembly_measurements(measurement, count):
+    """Identify a rail by geometric containment, without catalog dimensions.
+
+    The rail alone reaches the lowest Z datum. Every separate block must lie
+    within its length and overhang both sides. Ambiguous or fused components
+    cannot establish component dimensions. Faces need body-specific queries
+    before mounting patterns can be checked in an assembly.
+    """
+    bodies = measurement.get('bodies', [])
+    if len(bodies) != count+1 or any(not b.get('closed') for b in bodies):
+        return None
+    bounds = [b.get('bbox', {}) for b in bodies]
+    if any('min' not in b or 'max' not in b for b in bounds):
+        return None
+    datum = min(b['min'][2] for b in bounds)
+    candidates = [i for i, b in enumerate(bounds) if abs(b['min'][2]-datum) <= .005]
+    if len(candidates) != 1:
+        return None
+    index = candidates[0]
+    rail_body = bodies[index]
+    lo, hi = bounds[index]['min'], bounds[index]['max']
+    observations = []
+    for i, body in enumerate(bodies):
+        if i == index:
+            continue
+        a, b = bounds[i]['min'], bounds[i]['max']
+        if not (lo[0] <= a[0] < b[0] <= hi[0] and
+                a[1] < lo[1] < hi[1] < b[1] and lo[2] < a[2] < hi[2] < b[2]):
+            return None
+        observed = block_measurements({'bodies': [body]})
+        observed.update(H=b[2]-lo[2], H1=a[2]-lo[2])
+        offsets = (lo[1]-a[1], b[1]-hi[1])
+        if abs(offsets[0]-offsets[1]) <= .005:
+            observed['N'] = sum(offsets)/2
+        observations.append((a[0], observed))
+    observations.sort(key=lambda item: item[0])
+    return (rail_measurements({'bodies': [rail_body]}, []),
+            [item[1] for item in observations])
+
+
 def evaluate(part, measurement, faces):
     rows = Rows()
     measured = {}
@@ -146,8 +186,17 @@ def evaluate(part, measurement, faces):
         measured = rail_measurements(measurement, faces)
     elif part.kind == 'block':
         measured = block_measurements(measurement, faces)
+    assembly = assembly_measurements(measurement, part.count) if part.kind == 'assembly' else None
+    pending = []
     for spec in specifications(part):
-        name = spec.component+' '+spec.label
+        if part.kind == 'assembly' and spec.component == 'block':
+            for i in range(part.count):
+                observed = assembly[1][i] if assembly else {}
+                pending.append((spec, 'block '+str(i+1)+' '+spec.label, observed))
+        else:
+            observed = assembly[0] if assembly and spec.component == 'rail' else measured
+            pending.append((spec, spec.component+' '+spec.label, observed))
+    for spec, name, observed in pending:
         if spec.unit != 'mm':
             # Rows.gap treats a missing measured mass as FAIL. No measured mass
             # exists without density, so declare the unavailable quantity
@@ -155,11 +204,12 @@ def evaluate(part, measurement, faces):
             rows.rows.append(('GAP', name, str(spec.expected), '-', '', spec.source,
                               'DECLARED GAP: chapter 2-5 supplies no material density; no mass conversion or density fitting performed.'))
         else:
-            actual = measured.get(spec.label) if spec.component == part.kind else None
+            actual = observed.get(spec.label)
             rows.num(name, spec.expected, actual, .005, spec.source,
                      'Geometric measurement unavailable' if actual is None else '')
     if part.kind in ('rail', 'assembly'):
-        rows.num('rail ordered length', part.length, measured.get('length'), .005,
+        rows.num('rail ordered length', part.length,
+                 (assembly[0] if assembly else measured).get('length'), .005,
                  'S94 p.94 ordering length; S95 p.95 table 2-5-3 range')
     return rows
 
