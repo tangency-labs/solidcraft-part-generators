@@ -13,3 +13,12 @@ The complete recipe port is outstanding. Missing US chapter spreads prevent
 re-sourcing the required SHBZ/SHFZ samples; the available spreads cover only
 442–443, 446–447 and 460–461. No workbench dimensions or manufacturer CAD were
 used. No geometry, fit, finish or tolerance guarantee is made by this preparation.
+
+The straight ordering tables are now transcribed in `data/straight-sizes.csv`:
+27 MPBZ sizes (including 20A and 25A) on printed page 442 and 15 MPBZU sizes
+on page 443. Each row cites its source and records bore d, outside diameter D,
+wall N and every discrete length L. `src/straight.py` independently validates
+these ordering combinations; it does not insert or build geometry. No arbitrary
+length increments, taps or alterations are accepted. Tolerances, end treatments,
+inlet guides and material specifications still require separate transcription
+before these rows can support a complete design.
