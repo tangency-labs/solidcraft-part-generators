@@ -1,0 +1,22 @@
+# HIWIN WE guideway catalogue groundwork
+
+This directory is incomplete and is **not a registered or insertable generator**.
+No model, dimensional check or drawing proof has passed. Do not publish it as
+Checked. The intended generator id is `hiwin.we.guideway`, version `0.1.0`.
+
+The independent Python reader covers blocks, rails and matched assemblies from
+G99TE24-2410 (2024), printed page 62. Data covers all five sizes in the tables on
+pages 73–75, with the equal-end rail length equation on page 72. Special E parts
+are refused because they require a customer drawing. Protection and reinforced
+cap options are metadata only. No dimensions are inferred from photographs.
+
+`src/check.py` inventories printed dimensional cells and published masses as
+GAPs. It does not measure a model. No material density has been assumed or fitted.
+The data tables preserve thread designations and the catalogue's absent K1
+values for size 17. Load ratings and rated moments are retained as catalogue
+metadata, not geometric dimensions.
+
+Remaining work: SolidCraft recipe and Rhai reader, independent geometry probes,
+vector drawing measurements and proof hooks, fillet-fit tests, registration,
+shots, provenance and CI-generated preview. There is no workbench generator in
+this worktree to compare against. No manufacturer CAD was consulted.

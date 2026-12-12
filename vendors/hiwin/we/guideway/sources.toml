@@ -1,0 +1,9 @@
+[meta]
+clean_room = "Supplied public catalogue pages only. No CAD, web access, logos or manufacturer images."
+edition_note = "G99TE24-2410, 2024; printed page numbers."
+
+[[source]]
+id = "S1"
+catalogue = "HIWIN Linear Guideway catalogue G99TE24-2410, chapter 2-3"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "62-75 (PDF page number = printed page + 3)"

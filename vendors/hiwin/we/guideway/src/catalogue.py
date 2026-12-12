@@ -1,0 +1,92 @@
+"""Independent WE ordering-code reader, using printed catalogue tables only."""
+import csv
+import re
+from dataclasses import dataclass
+from pathlib import Path
+
+DATA = Path(__file__).resolve().parents[1] / 'data'
+
+
+def read(name):
+    with (DATA / (name + '.csv')).open(newline='') as stream:
+        return list(csv.DictReader(stream))
+
+
+BLOCKS = {r['model']: r for name in ('square', 'flange') for r in read(name)}
+BOTTOM = {int(re.search(r'\d+', r['model'])[0]): r for r in read('bottom')}
+LENGTHS = {int(r['size']): r for r in read('lengths')}
+SIZE = r'(?P<size>17|21|27|35|50)'
+PRECISION = r'(?P<accuracy>SP|UP|C|H|P)'
+PRELOAD = r'(?P<preload>Z0|ZA|ZB)'
+BLOCK = r'WE(?P<shape>H|W)' + SIZE + r'C(?P<mount>A|C)(?P<special_block>E?)'
+RAIL = r'WER' + SIZE + r'(?P<rail_mount>R|T)(?P<length>[0-9]+)(?P<special_rail>E?)' + PRECISION
+ASSEMBLY = BLOCK + r'(?P<count>[1-9][0-9]*)(?P<rail_mount>R|T)(?P<length>[0-9]+)(?P<special_rail>E?)' + PRELOAD + PRECISION + r'(?P<matched>III|II|IV|V|VI|VII|VIII|IX|X)?'
+
+
+@dataclass(frozen=True)
+class Part:
+    code: str
+    kind: str
+    size: int
+    spec: dict
+    fields: dict
+    options: tuple
+    length: int = 0
+    stations: int = 0
+    end: float = 0
+
+
+def rail_layout(size, length):
+    """Equal end distances, Eq. 2.3; two transverse holes at each station."""
+    row = LENGTHS[size]
+    pitch, standard_end = int(row['P']), int(row['E'])
+    if not 100 <= length <= int(row['max_length']):
+        raise ValueError('pp.63,72: rail length must be 100 to 4000 mm')
+    if (length - 2 * standard_end) % pitch == 0:
+        count = (length - 2 * standard_end) // pitch + 1
+        end = standard_end
+    else:
+        count = (length - 1) // pitch + 1
+        end = (length - (count - 1) * pitch) / 2
+    if not 0 < end <= pitch / 2:
+        raise ValueError('p.72 Eq.2.3: end distance must be positive and at most half the pitch')
+    return count, end
+
+
+def parse(code, **opts):
+    code = code.strip().upper()
+    pieces = code.split('+')
+    base, options = pieces[0], tuple(pieces[1:])
+    if len(set(options)) != len(options) or any(o not in ('ZZ', 'KK', 'DD', 'RC') for o in options):
+        raise ValueError('p.62: options are ZZ, KK, DD and RC, without repetition')
+    if len(set(options) & {'ZZ', 'KK', 'DD'}) > 1:
+        raise ValueError('p.62: choose one dust-protection option')
+    kind = None
+    for candidate, pattern in [('rail', RAIL), ('block', BLOCK + PRELOAD + PRECISION), ('assembly', ASSEMBLY)]:
+        match = re.fullmatch(pattern, base)
+        if match:
+            kind, fields = candidate, match.groupdict()
+            break
+    if kind is None:
+        raise ValueError('p.62: expected WE block, rail or non-interchangeable assembly grammar; sizes 17,21,27,35,50')
+    size = int(fields['size'])
+    if fields.get('special_block') or fields.get('special_rail'):
+        raise ValueError('p.62: special E parts require a customer drawing; standard dimensions cannot define them')
+    if kind != 'assembly' and fields['accuracy'] in ('SP', 'UP'):
+        raise ValueError('p.62: interchangeable parts support accuracy C, H or P only')
+    if kind == 'block' and fields['preload'] == 'ZB':
+        raise ValueError('p.62: interchangeable blocks support preload Z0 or ZA only')
+    if kind == 'rail' and any(o != 'RC' for o in options):
+        raise ValueError('p.62: rail options allow RC only; seals belong to blocks')
+    if kind != 'rail':
+        model = 'WE' + fields['shape'] + str(size) + 'C' + fields['mount']
+        if model not in BLOCKS:
+            raise ValueError('pp.73-74: square blocks use CA; flange blocks use CC')
+        spec = BLOCKS[model]
+    else:
+        spec = BOTTOM[size] if fields['rail_mount'] == 'T' else BLOCKS['WEH' + str(size) + 'CA']
+    length = int(fields.get('length', 0))
+    stations, end = rail_layout(size, length) if length else (0, 0)
+    if kind == 'assembly' and int(fields['count']) * float(spec['L']) > length:
+        raise ValueError('p.73/74: block envelopes cannot fit on this rail length')
+    return Part(code, kind, size, spec, fields, options, length, stations, end)
