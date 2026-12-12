@@ -129,7 +129,7 @@ class RailRecipe(unittest.TestCase):
         configs = [c['params'] for c in commands if c['command'] == 'config.row']
         self.assertEqual({c['name'] for c in configs},
                          {str(size) + '_' + length for size, row in LENGTHS.items()
-                          for length in row['standard_lengths'].split('|')})
+                          for length in dict.fromkeys(row['standard_lengths'].split('|') + [row['max_standard_length']])})
         for config in configs:
             size = int(config['name'].split('_')[0])
             spec = BLOCKS[f'WEH{size}CA']
@@ -193,3 +193,75 @@ class RailRecipe(unittest.TestCase):
             part = parse(row[0])
             self.assertEqual(part.kind, 'rail')
             self.assertEqual(str(part.size), str(row[1]))
+
+
+class RailMeasurements(unittest.TestCase):
+    def fixture(self, size=17):
+        part = parse(f'WER{size}R' + LENGTHS[size]['standard_lengths'].split('|')[0] + 'P')
+        s = part.spec
+        body = {'bodies': [{'closed': True, 'bbox': {
+            'min': [-float(s['WR']) / 2, 0, 0],
+            'max': [float(s['WR']) / 2, part.length, float(s['HR'])]}}]}
+        faces = []
+        for station in range(part.stations):
+            for side in (-1, 1):
+                for key in ('d', 'D'):
+                    faces.append({'cylinder': {'radius': float(s[key]) / 2,
+                        'origin': [side * float(s['WB']) / 2,
+                                   part.end + station * float(s['P']), 123],
+                        'axis': [0, 0, -1]}})
+        return part, body, faces, [float(s['h'])] * (2 * part.stations)
+
+    def evaluate(self, fixture):
+        from hiwin_we_test.check import evaluate_rail
+        return evaluate_rail(*fixture).rows
+
+    def test_all_sizes_have_independent_passing_rail_rows_and_explicit_gaps(self):
+        for size in LENGTHS:
+            rows = self.evaluate(self.fixture(size))
+            self.assertFalse(any(row[0] is False for row in rows), size)
+            self.assertEqual([row[1] for row in rows if row[0] == 'GAP'],
+                             ['rail kg/m', 'raceway outline'])
+
+    def test_missing_geometry_and_each_wrong_interface_fail(self):
+        import copy
+        fixture = self.fixture()
+        broken = []
+        for field, delta in [('radius', .1), ('origin', .1), ('axis', .1)]:
+            changed = copy.deepcopy(fixture)
+            cyl = changed[2][0]['cylinder']
+            if field == 'radius':
+                cyl[field] += delta
+            else:
+                cyl[field][0] += delta
+            broken.append(changed)
+        changed = copy.deepcopy(fixture)
+        changed[1]['bodies'][0]['bbox']['max'][0] += 1
+        broken.append(changed)
+        changed = copy.deepcopy(fixture)
+        changed[2].pop()
+        broken.append(changed)
+        changed = copy.deepcopy(fixture)
+        changed[3][0] += .1
+        broken.append(changed)
+        changed = copy.deepcopy(fixture)
+        changed[3].clear()
+        broken.append(changed)
+        changed = copy.deepcopy(fixture)
+        changed[1]['bodies'].clear()
+        broken.append(changed)
+        for index, changed in enumerate(broken):
+            self.assertTrue(any(row[0] is False for row in self.evaluate(changed)), index)
+
+    def test_split_cylindrical_faces_do_not_inflate_hole_count(self):
+        import copy
+        fixture = self.fixture()
+        fixture[2].extend(copy.deepcopy(fixture[2]))
+        self.assertFalse(any(row[0] is False for row in self.evaluate(fixture)))
+
+    def test_bottom_mounting_does_not_use_top_mount_probes(self):
+        from hiwin_we_test.check import evaluate_rail
+        part, body, faces, depths = self.fixture()
+        part = parse('WER17T110P')
+        with self.assertRaisesRegex(ValueError, 'top-mounted'):
+            evaluate_rail(part, body, faces, depths)

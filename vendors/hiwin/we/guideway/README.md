@@ -14,17 +14,17 @@ envelope on p.69; reinforced cap geometry remains unmodelled. The reader
 checks assembly fit against the maximum envelope, including screws and lips. No dimensions are inferred from photographs.
 
 `src/check.py` inventories printed dimensional cells and published masses as
-GAPs. It does not measure a model. No material density has been assumed or fitted.
+GAPs. Its top-mounted rail checker now probes built body bounds, all bore axes and diameters, row and longitudinal pitch, end distances and every counterbore floor. These probes have offline synthetic fault tests but have not been executed against SolidCraft geometry. The inventory remains GAP until an actual build is measured. No material density has been assumed or fitted.
 The data tables preserve thread designations and the catalogue's absent K1
 values for size 17. Load ratings and rated moments are retained as catalogue
 metadata, not geometric dimensions.
 
 The unregistered `parametric/we-rail` development design covers all 39 listed
-standard top-mounted rail lengths across the five sizes, accuracy C/H/P. It uses rectangular
+standard top-mounted rail lengths and the five maximum standard lengths across the five sizes, accuracy C/H/P. It uses rectangular
 envelopes and nominal counterbores; raceways, rounds and chamfers are not
 modelled. Its reader refuses every other code explicitly. CI has not built it.
 
-Remaining work: full rail, block and assembly recipes and Rhai readers, independent geometry probes,
+Remaining work: full rail, block and assembly recipes and Rhai readers, block and assembly geometry probes,
 vector drawing measurements and proof hooks, fillet-fit tests, registration,
 shots, provenance and CI-generated preview. There is no workbench generator in
 this worktree to compare against. No manufacturer CAD was consulted.

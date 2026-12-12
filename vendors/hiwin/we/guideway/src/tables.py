@@ -7,7 +7,7 @@ def tables(design):
         lengths = read('lengths')
         rows = [['code', 'size', 'configuration', 'source', 'page']]
         for row in lengths:
-            for length in row['standard_lengths'].split('|'):
+            for length in dict.fromkeys(row['standard_lengths'].split('|') + [row['max_standard_length']]):
                 for accuracy in ('C', 'H', 'P'):
                     rows.append(['WER' + row['size'] + 'R' + length + accuracy,
                                  row['size'], row['size'] + '_' + length, 'S1', '62,72'])

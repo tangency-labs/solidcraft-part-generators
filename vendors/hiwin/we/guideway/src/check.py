@@ -1,7 +1,7 @@
 """Catalogue dimension inventory; unfinished geometry must remain a GAP.
 
-This inventory intentionally supplies no measured values. A future SolidCraft
-checker must replace each gap with an independent probe of the inserted model.
+This inventory intentionally supplies no measured values. The top-rail checker
+below supplies independent probes; the remaining inventory still needs probes.
 It must never substitute a design parameter for an actual measurement.
 """
 from .catalogue import BLOCKS, BOTTOM, read
@@ -40,3 +40,107 @@ def specification_rows():
                                  status='GAP', measured=None,
                                  reason='Independent SolidCraft geometry probe not implemented'))
     return rows
+
+
+def evaluate_rail(part, measurement, faces, depths):
+    """Check top-mounted rail geometry; no recipe parameters are consulted.
+
+    Cylinder axes locate every bore independently. Annular counterbore floors
+    are measured against the top face, rather than inferred from cylinder
+    origins (which may lie anywhere along their axes).
+    """
+    import math
+    from runtime.check import Rows, hole_cylinders
+    if part.kind != 'rail' or part.fields['rail_mount'] != 'R':
+        raise ValueError('Rail geometry probes currently require a top-mounted R rail')
+    rows = Rows()
+    spec = part.spec
+    source = f"S1 G99TE24-2410 printed p.{spec['page']}"
+    length_source = 'S1 G99TE24-2410 printed p.72 Table 2-3-20'
+    bodies = measurement.get('bodies', [])
+    rows.eq('one closed rail', 1,
+            len(bodies) if all(b.get('closed') for b in bodies) else 0, source)
+    bounds = bodies[0].get('bbox', {}) if len(bodies) == 1 else {}
+    lo, hi = bounds.get('min'), bounds.get('max')
+    for axis, label, expected in [(0, 'WR', float(spec['WR'])),
+                                  (1, 'rail length', part.length),
+                                  (2, 'HR', float(spec['HR']))]:
+        actual = hi[axis] - lo[axis] if lo and hi else None
+        rows.num(label, expected, actual, .005, source if axis != 1 else length_source)
+    cylinders = hole_cylinders(faces)
+    vertical = [h for h in cylinders if abs(h['axis'][2]) > .999999]
+    rows.eq('vertical cylindrical walls', 4 * part.stations, len(vertical), source)
+    rows.eq('other cylindrical walls', 0, len(cylinders) - len(vertical), source)
+    rows.eq('counterbore floor measurements', 2 * part.stations, len(depths), source)
+    # Locate by axis line only; a wrong diameter must fail its own row and
+    # must not disappear through radius-based filtering.
+    used = set()
+    positions = []
+    for station in range(part.stations):
+        for side in (-1, 1):
+            x = side * float(spec['WB']) / 2
+            y = part.end + station * float(spec['P'])
+            label = f'station {station + 1} {"left" if side < 0 else "right"}'
+            candidates = [(i, h) for i, h in enumerate(vertical)
+                          if math.hypot(h['origin'][0] - x, h['origin'][1] - y) < .005]
+            candidates.sort(key=lambda item: item[1]['radius'])
+            rows.eq(label + ' coaxial walls', 2, len(candidates), source)
+            for index, key in enumerate(('d', 'D')):
+                found = candidates[index] if len(candidates) == 2 else None
+                if found:
+                    used.add(found[0])
+                rows.num(label + ' ' + key, float(spec[key]),
+                         2 * found[1]['radius'] if found else None, .005, source)
+            point = candidates[0][1]['origin'] if len(candidates) == 2 else None
+            positions.append(point)
+            rows.num(label + ' transverse position', x, point[0] if point else None, .005, source)
+            rows.num(label + ' longitudinal position', y, point[1] if point else None, .005, length_source)
+            depth_index = 2 * station + (side + 1) // 2
+            rows.num(label + ' h', float(spec['h']),
+                     depths[depth_index] if depth_index < len(depths) else None, .005, source)
+    rows.eq('unmatched cylindrical walls', 0, len(vertical) - len(used), source)
+    for station in range(part.stations):
+        left, right = positions[2 * station:2 * station + 2]
+        rows.num(f'station {station + 1} WB', float(spec['WB']),
+                 right[0] - left[0] if left and right else None, .005, source)
+        if station:
+            previous = positions[2 * (station - 1)]
+            rows.num(f'station {station + 1} P', float(spec['P']),
+                     left[1] - previous[1] if left and previous else None, .005, length_source)
+    for name, point, edge in [('first E', positions[0], 0),
+                               ('last E', positions[-2], 1)]:
+        actual = None
+        if point and lo and hi:
+            actual = point[1] - lo[1] if edge == 0 else hi[1] - point[1]
+        rows.num(name, part.end, actual, .5, length_source,
+                 'Printed standard E tolerance +/-0.5 mm; equal ends selected for non-standard lengths')
+    # No density is supplied by these tables. A volume is not a mass
+    # measurement; never insert a guessed density to turn this into a pass.
+    rows.rows.append(('GAP', 'rail kg/m', spec['rail_kg_m'], '-', '', source,
+                      'DECLARED GAP: no cited material density; mass not checked'))
+    rows.rows.append(('GAP', 'raceway outline', '-', '-', '', source,
+                      'DECLARED GAP: drawn-only section features not yet modelled or measured'))
+    return rows
+
+
+def check(part, design, out):
+    """Entry point for independent probes of the existing development rail."""
+    from runtime.check import run_measure
+    if part.kind != 'rail' or part.fields['rail_mount'] != 'R':
+        raise ValueError('Independent built-model checks for blocks, assemblies and T rails are not implemented')
+    spec = part.spec
+    commands = [{'command': 'inspect.measure', 'params': {}},
+                {'command': 'model.faces', 'params': {'body': part.code}}]
+    for station in range(part.stations):
+        y = part.end + station * float(spec['P'])
+        for side in (-1, 1):
+            x = side * float(spec['WB']) / 2
+            annulus_x = x + (float(spec['D']) + float(spec['d'])) / 4
+            commands.append({'command': 'inspect.measure', 'params': {'items': [
+                {'type': 'face', 'body': part.code, 'point': [0, y, float(spec['HR'])]},
+                {'type': 'face', 'body': part.code,
+                 'point': [annulus_x, y, float(spec['HR']) - float(spec['h'])]}]}})
+    result = run_measure(design, commands, out, 'we-rail')
+    face_result = result[1]
+    faces = face_result['faces'] if isinstance(face_result, dict) else face_result[0]['faces']
+    return evaluate_rail(part, result[0], faces, [r.get('distance_mm') for r in result[2:]])
