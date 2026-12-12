@@ -130,7 +130,7 @@ source = []
 source_text = "-"
 page = "-"
 status = "approximate"
-note = "approximate (no ball-groove, flange or end-cap outline is dimensioned)"
+note = "approximate envelope simplification; printed flange datums exist in pp.40-42 and are retained in block-details.csv, but are not implemented in the envelope recipe"
 
 [[dimension]]
 id = 88
@@ -153,3 +153,9 @@ text = "Source count for family 2: 13 rows (76-88): 11 published, 2 approximate 
 
 [[note]]
 text = "Not drawn: HGL (low square type, table (2); refused as not modelled), end seals / scrapers / bolt caps, accuracy and preload effects (recorded in the code only)."
+
+[[note]]
+text = "Additional transcription: data/block-details.csv records K1, K2, G, T, T1, T2, H2, H3 and block kg from printed p.38 table (1) and pp.40-42 tables (3)-(5). Shared table cells apply to both load classes. T2 is absent from table (3). data/rail-masses.csv distinguishes top-mounted rail kg/m (p.38 table (1)) from bottom-mounted rail kg/m (p.43 table (6)). No density is inferred."
+
+[[note]]
+text = "Rail diagnostic proof: printed p.43 vector clip [115,255,167,305] points, outline stroke 0.5 pt; hidden lines 0.2 pt excluded. Two printed scales WR and HR are applied per size to the shared schematic; the proof reports their ratio and half-stroke uncertainty. No back-solving. Block path selection remains a GAP."

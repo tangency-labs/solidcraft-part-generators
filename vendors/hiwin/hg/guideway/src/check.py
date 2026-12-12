@@ -1,6 +1,7 @@
 """Independent body-bound and cylindrical mounting-interface measurements."""
 from runtime.check import Rows, run_measure, hole_cylinders, uniq
-from .catalogue import parse
+from .catalogue import parse, DATA
+from runtime.table import read_csv
 
 
 def mounting(rows, faces, part, block=None, box=None):
@@ -58,8 +59,48 @@ def check(part, design, out):
                 ('H', part.block['H'], box['max'][2] if box else None),
                 ('H1', part.block['H1'], box['min'][2] if box else None)]:
                 rows.num('block '+str(i+1)+' '+key, expected, actual, .005, 'S7 p.38-42')
+            # End envelopes are separate appearance bodies. Measure their union
+            # with the steel body, rather than substituting the requested L.
+            ends = []
+            if block:
+                prefix = block['name'].rsplit('Block', 1)[0] + 'block' + str(i) + '_End'
+                ends = [b['bbox'] for n, b in bodies.items()
+                        if n.startswith(prefix) and '(appearance, approximate)' in n]
+            overall = ([box] if box else []) + ends
+            length = (max(b['max'][0] for b in overall)-min(b['min'][0] for b in overall)
+                      if box and len(ends) == 2 else None)
+            rows.num('block '+str(i+1)+' L', part.block['L'], length, .005,
+                     'S7 p.38-42', 'Overall end envelopes; end shape is appearance, approximate')
             mounting(rows, faces.get(block['name'],[]) if block else [], part, part.block, box)
-    rows.gap('remaining labelled dimensions', 0, None, 'S7 p.38-43', 'Depths, flange steps and accessory datums still need independent measurements and complete geometry.')
+    catalogue_gaps(rows, part)
     rows.gap('catalogue outline', 0, None, 'S7 p.38-43', 'Vector measurement and per-size overlays pending; flange steps and raceways not modelled.')
-    rows.gap('published mass', 0, None, 'S7 p.38-43', 'Block kg and rail kg/m are printed; independent material density and complete geometry are unavailable. No mass comparison claimed.')
     return rows
+
+
+def catalogue_gaps(rows, part):
+    """Keep each unmeasured printed datum visible, including its expected value.
+
+    These are GAP rows, never substitutions of design parameters for measurements.
+    """
+    if part.kind != 'rail':
+        key = part.series + part.size + part.load + part.mount
+        detail = next(r for r in read_csv(DATA/'block-details.csv') if r['key'] == key)
+        source = detail['source'] + ' ' + detail['page']
+        for label in ('K1', 'K2', 'G', 'T', 'T1', 'T2', 'H2', 'H3'):
+            if detail[label]:
+                rows.gap('block '+label, float(detail[label]), None, source,
+                         'Printed datum; stepped body/accessory interface is not yet measured independently.')
+        rows.gap('block mass kg', float(detail['mass_kg']), None, source,
+                 'No density for the complete mixed-component block is established by the supplied catalogue pages. No density inferred from model volume.')
+        if part.block['hole'] == 'thread':
+            rows.gap('block nominal M depth', part.block['M_depth'], None, source,
+                     'Recipe requests nominal cylindrical holes; blind depth measurement is not implemented.')
+    if part.kind != 'block':
+        key = 'HGR' + part.size + part.rail_mount
+        detail = next(r for r in read_csv(DATA/'rail-masses.csv') if r['key'] == key)
+        source = detail['source'] + ' ' + detail['page']
+        rows.gap('rail mass kg/m', float(detail['mass_kg_m']), None, source,
+                 'No independently stated material density in the supplied pages; no mass comparison or density fitting.')
+        label = 'h' if part.rail_mount == 'R' else 'hT'
+        rows.gap('rail '+label, part.rail[label], None, source,
+                 'Printed hole depth; independent cylindrical extent measurement is not implemented.')

@@ -17,7 +17,9 @@ are carried over. No product photographs or appearance references are used.
 Not modelled: flange steps, ball raceways, seals, nipples, screws, detailed end caps,
 accuracy and preload effects, HGL, and special options. End envelopes are appearance,
 approximate; their overall length follows printed L. Assembly placement and 10 mm
-spacing are illustration choices. Mass and outline checks are declared gaps.
+spacing are illustration choices. Printed masses are recorded separately for blocks, top-mounted rails and bottom-mounted rails. Mass remains a GAP because the supplied pages do not establish an independent density. Rail end-face overlays use the p.43 vector schematic for each size, report two-axis scale distortion and half-stroke uncertainty, and remain diagnostic because the raceways are omitted. Block overlays remain a GAP.
+
+The independent checker lists K1, K2, G, T, T1, T2, H2 and H3 individually where printed, with their expected values and exact page citations; unmeasured datums remain GAP rows. These rows do not establish compliance.
 
 No public proof or preview is claimed. CI must build and validate this draft.
 Not made, endorsed or checked by HIWIN.

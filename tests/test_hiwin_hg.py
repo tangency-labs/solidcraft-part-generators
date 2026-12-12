@@ -29,8 +29,10 @@ class GuidewayTests(unittest.TestCase):
 
     def test_proof_import_has_no_pdf_dependency(self):
         proof = importlib.import_module('vendors.hiwin.hg.guideway.src.proof')
+        self.assertEqual(set(proof.DRAWINGS), set(HG.SIZES))
+        self.assertEqual(proof.drawing('HGR20R1000')['at'], 0)
         with self.assertRaisesRegex(ValueError, 'GAP'):
-            proof.drawing('HGR20R1000')
+            proof.drawing('HGH20CA')
 
 
 class MountingMeasurementTests(unittest.TestCase):
@@ -61,3 +63,31 @@ class MountingMeasurementTests(unittest.TestCase):
         holes = [c['params'] for c in recipe['commands'] if c['command']=='solid.hole']
         self.assertTrue(holes)
         self.assertTrue(all('thread' not in h and 'diameter' in h for h in holes))
+
+
+class PrintedAuditTests(unittest.TestCase):
+    def test_each_sample_has_printed_detail_and_mass_rows(self):
+        from runtime.check import Rows
+        checker = importlib.import_module('vendors.hiwin.hg.guideway.src.check')
+        for line in (ROOT/'codes.txt').read_text().splitlines():
+            code = line.split('#')[0].strip()
+            if not code or code.startswith('!'):
+                continue
+            with self.subTest(code=code):
+                part = HG.parse(code)
+                rows = Rows()
+                checker.catalogue_gaps(rows, part)
+                labels = [r[1] for r in rows.rows]
+                if part.kind != 'rail':
+                    self.assertIn('block K1', labels)
+                    self.assertIn('block H3', labels)
+                    self.assertIn('block mass kg', labels)
+                if part.kind != 'block':
+                    self.assertIn('rail mass kg/m', labels)
+
+    def test_top_and_bottom_rail_mass_are_distinct(self):
+        from runtime.table import read_csv
+        rows = {r['key']: r for r in read_csv(ROOT/'data/rail-masses.csv')}
+        for size in HG.SIZES:
+            self.assertGreater(float(rows['HGR'+size+'T']['mass_kg_m']),
+                               float(rows['HGR'+size+'R']['mass_kg_m']))
