@@ -117,7 +117,7 @@ class DeclaredOmissionTests(unittest.TestCase):
             rows = checker.check(HG.parse('HGR20R1000'), 'unused', 'unused')
         self.assertTrue(any(r[0] is False for r in rows.rows))
         self.assertTrue(any(r[0] == GAP for r in rows.rows))
-        outline = next(r for r in rows.rows if r[1] == 'catalogue outline')
+        outline = next(r for r in rows.rows if r[1] == 'catalog outline')
         self.assertEqual(outline[0], GAP)
         self.assertEqual(outline[3], '-')
 
@@ -292,3 +292,56 @@ class ReaderLookupTests(unittest.TestCase):
         for target in lookup.values():
             self.assertIn(target, configs)
             self.assertIn(target, manifest['rows'])
+
+
+class BlockPatternDatumTests(unittest.TestCase):
+    def measure(self, code, dx=0, dy=0, diagonal=False, rail_shift=0,
+                missing_rail=False):
+        from runtime.check import Rows
+        checker = importlib.import_module('vendors.hiwin.hg.guideway.src.check')
+        part = HG.parse(code)
+        b = part.block
+        radius = b['hole_d']/2 if b['hole'] == 'through' else float(b['M'][1:])/2
+        faces = [dict(cylinder=dict(radius=radius, axis=[0, 0, 1],
+                     origin=[sx*b['C']/2+dx, sy*b['B']/2+dy, b['H']]))
+                 for sx, sy in ((-1, -1), (-1, 1), (1, -1), (1, 1))]
+        if diagonal:
+            faces[1] = faces[0]
+            faces[2] = faces[3]
+        box = dict(min=[-b['L1']/2, -b['W']/2, b['H1']],
+                   max=[b['L1']/2, b['W']/2, b['H']])
+        rail_box = None if missing_rail else dict(
+            min=[0, -part.rail['WR']/2+rail_shift, 0],
+            max=[part.rail_length, part.rail['WR']/2+rail_shift, part.rail['HR']])
+        rows = Rows()
+        checker.mounting(rows, faces, part, b, box, rail_box)
+        return rows.rows
+
+    def test_every_block_table_pattern_and_translations(self):
+        from runtime.check import GAP
+        for size in HG.SIZES:
+            for kind, mounts in (('H', 'A'), ('W', 'ABC')):
+                for load in ('C', 'H') if size != '15' else ('C',):
+                    for mount in mounts:
+                        code = 'HG'+kind+size+load+mount
+                        with self.subTest(code=code):
+                            rows = self.measure(code)
+                            self.assertTrue(all(r[0] is True or r[0] == GAP for r in rows))
+                            self.assertEqual([r[1] for r in rows if r[0] == GAP], ['block N'])
+                            for change, label in ((dict(dx=1), 'C end margin'),
+                                                  (dict(dy=1), 'B1'),
+                                                  (dict(diagonal=True), 'grid')):
+                                bad = self.measure(code, **change)
+                                self.assertTrue(any(r[0] is False and label in r[1] for r in bad))
+
+    def test_assembly_N_uses_both_measured_rail_edges(self):
+        for size in HG.SIZES:
+            r = HG.RAILS[size]
+            code = 'HGH'+size+'CA1R'+format(8*r['P']+2*r['Es'], 'g')
+            with self.subTest(code=code):
+                self.assertTrue(all(row[0] is True for row in self.measure(code)))
+                for changes in (dict(rail_shift=1), dict(missing_rail=True)):
+                    rows = self.measure(code, **changes)
+                    failures = [row for row in rows if row[0] is False]
+                    self.assertEqual(len(failures), 2)
+                    self.assertTrue(all('assembly N' in row[1] for row in failures))

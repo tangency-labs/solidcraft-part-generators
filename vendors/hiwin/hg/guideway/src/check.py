@@ -19,7 +19,7 @@ def omission(rows, name, expected, source, reason):
                       'DECLARED GAP: ' + reason))
 
 
-def mounting(rows, faces, part, block=None, box=None):
+def mounting(rows, faces, part, block=None, box=None, rail_box=None):
     """Measure axes from model faces; never use design parameters as actuals."""
     holes = [h for h in hole_cylinders(faces) if abs(h['axis'][2]) > .999]
     source = 'S7 p.38-43'
@@ -32,8 +32,36 @@ def mounting(rows, faces, part, block=None, box=None):
         ys = uniq([h['origin'][1] for h in holes])
         rows.num('block C', block['C'], xs[-1]-xs[0] if len(xs)==2 else None, .005, source)
         rows.num('block B', block['B'], ys[-1]-ys[0] if len(ys)==2 else None, .005, source)
-        rows.num('block B1', block['B1'], ys[0]-box['min'][1] if len(ys)==2 and box else None, .005, source)
-        rows.num('assembly N', block['N'], None if box is None else (-part.rail['WR']/2-box['min'][1]), .005, source)
+        # Spacing alone accepts a translated pattern, or four cylinders at only
+        # two diagonal positions. Require each printed B/C grid intersection.
+        for x in xs:
+            for y in ys:
+                rows.eq('block mounting grid '+str(x)+','+str(y), 1,
+                        sum(abs(h['origin'][0]-x)<.005 and
+                            abs(h['origin'][1]-y)<.005 for h in holes), source)
+        for side, index in (('left', 0), ('right', -1)):
+            margin = None
+            if len(ys) == 2 and box:
+                margin = (ys[0]-box['min'][1] if index == 0
+                          else box['max'][1]-ys[-1])
+            rows.num('block B1 '+side, block['B1'], margin, .005, source)
+            # The plan view centers C on L1: two equal derived end margins.
+            end = None
+            if len(xs) == 2 and box:
+                end = (xs[0]-box['min'][0] if index == 0
+                       else box['max'][0]-xs[-1])
+            rows.num('block C end margin '+side, (block['L1']-block['C'])/2,
+                     end, .005, source, 'Derived from printed L1 and centered C')
+        if part.kind == 'set':
+            for side in ('left', 'right'):
+                actual = None
+                if box and rail_box:
+                    actual = (rail_box['min'][1]-box['min'][1] if side == 'left'
+                              else box['max'][1]-rail_box['max'][1])
+                rows.num('assembly N '+side, block['N'], actual, .005, source)
+        else:
+            omission(rows, 'block N', block['N'], source,
+                     'Standalone channel side faces are not yet measured; no rail body is present.')
     else:
         r = part.rail
         diameters = [('d', r['d']), ('D', r['D'])] if part.rail_mount == 'R' else [('S nominal diameter', float(r['S'][1:]))]
@@ -42,7 +70,7 @@ def mounting(rows, faces, part, block=None, box=None):
             rows.eq('rail '+label+' hole count', part.holes, len(group), source)
             for i, h in enumerate(group):
                 rows.num(f'rail {label} diameter {i+1}', diameter, 2*h['radius'], .005, source)
-                rows.num(f'rail {label} centreline {i+1}', 0, h['origin'][1], .005, source)
+                rows.num(f'rail {label} centerline {i+1}', 0, h['origin'][1], .005, source)
             xs = uniq([h['origin'][0] for h in group])
             rows.num('rail '+label+' E left', part.end_distance, xs[0] if xs else None, .005, 'S7 p.37')
             rows.num('rail '+label+' E right', part.end_distance, part.rail_length-xs[-1] if xs else None, .005, 'S7 p.37')
@@ -146,10 +174,11 @@ def check(part, design, out):
                       if box and len(ends) == 2 else None)
             rows.num('block '+str(i+1)+' L', part.block['L'], length, .005,
                      'S7 p.38-42', 'Overall end envelopes; end shape is appearance, approximate')
-            mounting(rows, faces.get(block['name'],[]) if block else [], part, part.block, box)
+            mounting(rows, faces.get(block['name'],[]) if block else [], part, part.block, box,
+                     rail['bbox'] if rail else None)
             hole_depths(rows, edges.get(block['name'],[]) if block else [], faces.get(block['name'],[]) if block else [], part, part.block)
     catalogue_gaps(rows, part)
-    omission(rows, 'catalogue outline', 0, 'S7 p.38-43', 'Vector measurement and per-size overlays pending; flange steps and raceways not modelled.')
+    omission(rows, 'catalog outline', 0, 'S7 p.38-43', 'Vector measurement and per-size overlays pending; flange steps and raceways not modelled.')
     return rows
 
 
