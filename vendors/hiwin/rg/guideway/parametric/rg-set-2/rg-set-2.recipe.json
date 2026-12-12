@@ -278,6 +278,74 @@
     {
       "command": "solid.box",
       "params": {
+        "length": "(block_length-body_length)/2",
+        "width": "block_width",
+        "height": "block_height-block_bottom",
+        "corner": [
+          "(rail_length/2+(0-(2-1)/2)*(block_length+10))-block_length/2",
+          "-block_width/2",
+          "block_bottom"
+        ],
+        "operation": "new",
+        "body_name": "Block 1 front end envelope (appearance, approximate)",
+        "name": "Block 1 front end envelope (appearance, approximate)"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(block_length-body_length)/2+2",
+        "width": "rail_width",
+        "height": "rail_height-block_bottom",
+        "corner": [
+          "((rail_length/2+(0-(2-1)/2)*(block_length+10))-block_length/2)-1",
+          "-rail_width/2",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1 front end envelope (appearance, approximate)"
+        ],
+        "name": "Block 1 front end envelope (appearance, approximate) rail clearance"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(block_length-body_length)/2",
+        "width": "block_width",
+        "height": "block_height-block_bottom",
+        "corner": [
+          "(rail_length/2+(0-(2-1)/2)*(block_length+10))+body_length/2",
+          "-block_width/2",
+          "block_bottom"
+        ],
+        "operation": "new",
+        "body_name": "Block 1 rear end envelope (appearance, approximate)",
+        "name": "Block 1 rear end envelope (appearance, approximate)"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(block_length-body_length)/2+2",
+        "width": "rail_width",
+        "height": "rail_height-block_bottom",
+        "corner": [
+          "((rail_length/2+(0-(2-1)/2)*(block_length+10))+body_length/2)-1",
+          "-rail_width/2",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1 rear end envelope (appearance, approximate)"
+        ],
+        "name": "Block 1 rear end envelope (appearance, approximate) rail clearance"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
         "length": "body_length+2",
         "width": "rail_width",
         "height": "rail_height-block_bottom",
@@ -400,6 +468,74 @@
         "operation": "new",
         "body_name": "Block 2",
         "name": "Block 2"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(block_length-body_length)/2",
+        "width": "block_width",
+        "height": "block_height-block_bottom",
+        "corner": [
+          "(rail_length/2+(1-(2-1)/2)*(block_length+10))-block_length/2",
+          "-block_width/2",
+          "block_bottom"
+        ],
+        "operation": "new",
+        "body_name": "Block 2 front end envelope (appearance, approximate)",
+        "name": "Block 2 front end envelope (appearance, approximate)"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(block_length-body_length)/2+2",
+        "width": "rail_width",
+        "height": "rail_height-block_bottom",
+        "corner": [
+          "((rail_length/2+(1-(2-1)/2)*(block_length+10))-block_length/2)-1",
+          "-rail_width/2",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 2 front end envelope (appearance, approximate)"
+        ],
+        "name": "Block 2 front end envelope (appearance, approximate) rail clearance"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(block_length-body_length)/2",
+        "width": "block_width",
+        "height": "block_height-block_bottom",
+        "corner": [
+          "(rail_length/2+(1-(2-1)/2)*(block_length+10))+body_length/2",
+          "-block_width/2",
+          "block_bottom"
+        ],
+        "operation": "new",
+        "body_name": "Block 2 rear end envelope (appearance, approximate)",
+        "name": "Block 2 rear end envelope (appearance, approximate)"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "(block_length-body_length)/2+2",
+        "width": "rail_width",
+        "height": "rail_height-block_bottom",
+        "corner": [
+          "((rail_length/2+(1-(2-1)/2)*(block_length+10))+body_length/2)-1",
+          "-rail_width/2",
+          "block_bottom"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 2 rear end envelope (appearance, approximate)"
+        ],
+        "name": "Block 2 rear end envelope (appearance, approximate) rail clearance"
       }
     },
     {

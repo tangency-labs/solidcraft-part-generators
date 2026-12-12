@@ -58,6 +58,22 @@ class RGIndependentRows(unittest.TestCase):
         faces[0]['cylinder']['radius'] += .5
         self.assertTrue(any(r[0] is False for r in rows(faces) if r[1].startswith('rail d')))
 
+    def test_overall_length_requires_both_end_envelopes(self):
+        p = rg.parse('RGW45CC')
+        def box(lo, hi):
+            return dict(bbox=dict(min=[lo, -60, 8], max=[hi, 60, 60]))
+        bodies = [dict(name='Block 1', **box(-53, 53)),
+                  dict(name='Block 1 front end envelope (appearance, approximate)', **box(-76.6, -53)),
+                  dict(name='Block 1 rear end envelope (appearance, approximate)', **box(53, 76.6))]
+        def length_row():
+            return next(r for r in self.check.evaluate(p, dict(bodies=bodies), {}).rows
+                        if 'L overall' in r[1])
+        self.assertIs(length_row()[0], True)
+        bodies[-1]['bbox']['max'][0] += 1
+        self.assertIs(length_row()[0], False)
+        bodies.pop()
+        self.assertIs(length_row()[0], False)
+
     def test_missing_geometry_never_passes(self):
         p = rg.parse('RGW45CC')
         rows = self.check.evaluate(p, {'bodies': []}, {}).rows

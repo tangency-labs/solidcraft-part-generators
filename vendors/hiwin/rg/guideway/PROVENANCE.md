@@ -64,8 +64,8 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Draft: only registered sample configurations are accepted by the design readers
 - GAP: drawn-only outlines and flange geometry have not been measured
-- End caps, seals, nipples, roller tracks and chamfers are not modelled
-- GAP: overall block length L and auxiliary labelled dimensions are not represented by the steel envelope
+- End components have appearance, approximate transverse envelopes to printed length L; seals, nipples, roller tracks and chamfers are not modelled
+- GAP: auxiliary labelled dimensions are not represented by the steel envelope
 - Mounting bores are nominal cylinders; thread helices are not modelled; RGW depth T is an interpretation
 - GAP: mass, density and drawing overlays await independent proof
 - Block spacing of 10 mm is appearance, approximate

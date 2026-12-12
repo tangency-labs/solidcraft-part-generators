@@ -19,6 +19,17 @@ def evaluate(part, measurement, faces, counterbore_depth=None):
             rows.num(f'Block {i+1} {label}', part.block[label], box['max'][axis]-box['min'][axis] if box else None, .005, 'S17 p.166/168')
         for label, bound in [('H', 'max'), ('H1', 'min')]:
             rows.num(f'Block {i+1} {label}', part.block[label], box[bound][2] if box else None, .005, 'S17 p.166/168')
+    for i in range(part.n_blocks):
+        name = f'Block {i+1}'
+        boxes = [bodies.get(name+suffix, {}).get('bbox') for suffix in (
+            '', ' front end envelope (appearance, approximate)',
+            ' rear end envelope (appearance, approximate)')]
+        actual = max(b['max'][0] for b in boxes)-min(b['min'][0] for b in boxes) if all(boxes) else None
+        rows.num(name+' L overall end envelope', part.block['L'], actual, .005, 'S17 p.161/166/168')
+        box = boxes[0]
+        rows.num(name+' N rail-side overhang', part.block['N'],
+                 (box['max'][1]-box['min'][1]-part.rail['WR'])/2 if box else None,
+                 .005, 'S17 p.166/168')
     # No catalogue field silently disappears from the proof requirements.
     names = ['rails'] + ([part.series.lower()] if part.block else [])
     for name in names:
@@ -29,7 +40,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None):
                 try: expected = float(value)
                 except (ValueError, TypeError): continue
                 if name == 'rails' and key in ('WR', 'HR', 'D', 'd', 'h', 'P', 'Es') and part.kind != 'block': continue
-                if name != 'rails' and key in ('W', 'H', 'H1'): continue
+                if name != 'rails' and key in ('W', 'H', 'H1', 'N'): continue
                 if expected is not None:
                     rows.gap(name+' '+key, expected, None, row['source']+' '+row['page'], 'Independent feature measurement not implemented; envelope checks above do not prove this field.')
     source = 'S17 p.165-168'
@@ -74,7 +85,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None):
 
 
 def check(part, design, out):
-    names = (['Rail'] if part.kind != 'block' else []) + [f'Block {i+1}' for i in range(part.n_blocks)]
+    names = (['Rail'] if part.kind != 'block' else []) + [f'Block {i+1}'+suffix for i in range(part.n_blocks) for suffix in ('', ' front end envelope (appearance, approximate)', ' rear end envelope (appearance, approximate)')]
     commands = [{'command': 'inspect.measure', 'params': {}}]
     commands += [{'command': 'model.faces', 'params': {'body': name}} for name in names]
     if part.kind != 'block':

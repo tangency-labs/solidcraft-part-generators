@@ -13,10 +13,11 @@ pp.152-153, length rules p.165, RGH p.166, RGW p.168, dust lengths p.161.
 Design rows remain needs_review. These are envelope models, not Checked parts.
 
 GAPs: drawn-only profiles and flange outlines; auxiliary labelled dimensions;
-complete length L including end components; blind mounting depth measurements;
+blind mounting depth measurements;
 block mass and rail mass per metre with an independently cited density (printed masses are now transcribed);
-like-for-like drawing overlays and public proofs. Diagnostic end-view hooks cover both series and all sizes, with explicit limitations. Seals, caps, nipples, tracks and
-chamfers are not modelled. Threads are nominal cylindrical bores. RGW depth T
+like-for-like drawing overlays and public proofs. Diagnostic end-view hooks cover both series and all sizes, with explicit limitations. End-component transverse envelopes are appearance, approximate; their longitudinal
+extents give the printed L independently of steel length L1. Seals, nipples, tracks
+and chamfers are not modelled. Threads are nominal cylindrical bores. RGW depth T
 is an interpretation, not a proved tapped depth. Block spacing is an approximate
 10 mm illustration choice. E, E2 and RC details are not modelled. Bottom-mounted
 rails, RGL, RGS and RGF remain explicitly outside the modelled scope.
