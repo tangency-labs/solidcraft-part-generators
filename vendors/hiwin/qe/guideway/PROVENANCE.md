@@ -19,7 +19,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S117 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 117 |
 | S118 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 118 |
 
-765 cited rows (765 labelled). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+845 cited rows (845 labelled). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -788,13 +788,94 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 763 | QEW35CB:T | 10 | S118 | 118: dimension table | labelled |
 | 764 | QEW35CB:T1 | 13 | S118 | 118: dimension table | labelled |
 | 765 | QEW35CB:block_kg | 1.19 | S118 | 118: dimension table | labelled |
+| 766 | QE15S:SS:L | 40.1 | S114 | 114: table 2-6-13 | labelled |
+| 767 | QE15S:SS:L_max | 42.9 | S114 | 114: table 2-6-13 | labelled |
+| 768 | QE15S:ZZ:L | 42.1 | S114 | 114: table 2-6-13 | labelled |
+| 769 | QE15S:ZZ:L_max | 46.5 | S114 | 114: table 2-6-13 | labelled |
+| 770 | QE15S:DD:L | 44.1 | S114 | 114: table 2-6-13 | labelled |
+| 771 | QE15S:DD:L_max | 46.9 | S114 | 114: table 2-6-13 | labelled |
+| 772 | QE15S:KK:L | 46.1 | S114 | 114: table 2-6-13 | labelled |
+| 773 | QE15S:KK:L_max | 50.5 | S114 | 114: table 2-6-13 | labelled |
+| 774 | QE15C:SS:L | 56.8 | S114 | 114: table 2-6-13 | labelled |
+| 775 | QE15C:SS:L_max | 59.6 | S114 | 114: table 2-6-13 | labelled |
+| 776 | QE15C:ZZ:L | 58.8 | S114 | 114: table 2-6-13 | labelled |
+| 777 | QE15C:ZZ:L_max | 63.2 | S114 | 114: table 2-6-13 | labelled |
+| 778 | QE15C:DD:L | 60.8 | S114 | 114: table 2-6-13 | labelled |
+| 779 | QE15C:DD:L_max | 63.6 | S114 | 114: table 2-6-13 | labelled |
+| 780 | QE15C:KK:L | 62.8 | S114 | 114: table 2-6-13 | labelled |
+| 781 | QE15C:KK:L_max | 67.2 | S114 | 114: table 2-6-13 | labelled |
+| 782 | QE20S:SS:L | 50.0 | S114 | 114: table 2-6-13 | labelled |
+| 783 | QE20S:SS:L_max | 54.0 | S114 | 114: table 2-6-13 | labelled |
+| 784 | QE20S:ZZ:L | 52.0 | S114 | 114: table 2-6-13 | labelled |
+| 785 | QE20S:ZZ:L_max | 58.0 | S114 | 114: table 2-6-13 | labelled |
+| 786 | QE20S:DD:L | 54.0 | S114 | 114: table 2-6-13 | labelled |
+| 787 | QE20S:DD:L_max | 58.0 | S114 | 114: table 2-6-13 | labelled |
+| 788 | QE20S:KK:L | 56.0 | S114 | 114: table 2-6-13 | labelled |
+| 789 | QE20S:KK:L_max | 62.0 | S114 | 114: table 2-6-13 | labelled |
+| 790 | QE20C:SS:L | 69.1 | S114 | 114: table 2-6-13 | labelled |
+| 791 | QE20C:SS:L_max | 73.1 | S114 | 114: table 2-6-13 | labelled |
+| 792 | QE20C:ZZ:L | 71.1 | S114 | 114: table 2-6-13 | labelled |
+| 793 | QE20C:ZZ:L_max | 77.1 | S114 | 114: table 2-6-13 | labelled |
+| 794 | QE20C:DD:L | 73.1 | S114 | 114: table 2-6-13 | labelled |
+| 795 | QE20C:DD:L_max | 77.1 | S114 | 114: table 2-6-13 | labelled |
+| 796 | QE20C:KK:L | 75.1 | S114 | 114: table 2-6-13 | labelled |
+| 797 | QE20C:KK:L_max | 81.1 | S114 | 114: table 2-6-13 | labelled |
+| 798 | QE25S:SS:L | 60.1 | S114 | 114: table 2-6-13 | labelled |
+| 799 | QE25S:SS:L_max | 63.5 | S114 | 114: table 2-6-13 | labelled |
+| 800 | QE25S:ZZ:L | 62.1 | S114 | 114: table 2-6-13 | labelled |
+| 801 | QE25S:ZZ:L_max | 68.1 | S114 | 114: table 2-6-13 | labelled |
+| 802 | QE25S:DD:L | 65.1 | S114 | 114: table 2-6-13 | labelled |
+| 803 | QE25S:DD:L_max | 68.5 | S114 | 114: table 2-6-13 | labelled |
+| 804 | QE25S:KK:L | 67.1 | S114 | 114: table 2-6-13 | labelled |
+| 805 | QE25S:KK:L_max | 73.1 | S114 | 114: table 2-6-13 | labelled |
+| 806 | QE25C:SS:L | 83.6 | S114 | 114: table 2-6-13 | labelled |
+| 807 | QE25C:SS:L_max | 87.0 | S114 | 114: table 2-6-13 | labelled |
+| 808 | QE25C:ZZ:L | 85.6 | S114 | 114: table 2-6-13 | labelled |
+| 809 | QE25C:ZZ:L_max | 91.6 | S114 | 114: table 2-6-13 | labelled |
+| 810 | QE25C:DD:L | 88.6 | S114 | 114: table 2-6-13 | labelled |
+| 811 | QE25C:DD:L_max | 92.0 | S114 | 114: table 2-6-13 | labelled |
+| 812 | QE25C:KK:L | 90.6 | S114 | 114: table 2-6-13 | labelled |
+| 813 | QE25C:KK:L_max | 96.6 | S114 | 114: table 2-6-13 | labelled |
+| 814 | QE30S:SS:L | 67.5 | S114 | 114: table 2-6-13 | labelled |
+| 815 | QE30S:SS:L_max | 71.3 | S114 | 114: table 2-6-13 | labelled |
+| 816 | QE30S:ZZ:L | 69.5 | S114 | 114: table 2-6-13 | labelled |
+| 817 | QE30S:ZZ:L_max | 75.5 | S114 | 114: table 2-6-13 | labelled |
+| 818 | QE30S:DD:L | 72.5 | S114 | 114: table 2-6-13 | labelled |
+| 819 | QE30S:DD:L_max | 76.3 | S114 | 114: table 2-6-13 | labelled |
+| 820 | QE30S:KK:L | 74.5 | S114 | 114: table 2-6-13 | labelled |
+| 821 | QE30S:KK:L_max | 80.5 | S114 | 114: table 2-6-13 | labelled |
+| 822 | QE30C:SS:L | 96.1 | S114 | 114: table 2-6-13 | labelled |
+| 823 | QE30C:SS:L_max | 99.9 | S114 | 114: table 2-6-13 | labelled |
+| 824 | QE30C:ZZ:L | 98.1 | S114 | 114: table 2-6-13 | labelled |
+| 825 | QE30C:ZZ:L_max | 104.1 | S114 | 114: table 2-6-13 | labelled |
+| 826 | QE30C:DD:L | 101.1 | S114 | 114: table 2-6-13 | labelled |
+| 827 | QE30C:DD:L_max | 104.9 | S114 | 114: table 2-6-13 | labelled |
+| 828 | QE30C:KK:L | 103.1 | S114 | 114: table 2-6-13 | labelled |
+| 829 | QE30C:KK:L_max | 109.1 | S114 | 114: table 2-6-13 | labelled |
+| 830 | QE35S:SS:L | 76.0 | S114 | 114: table 2-6-13 | labelled |
+| 831 | QE35S:SS:L_max | 80.0 | S114 | 114: table 2-6-13 | labelled |
+| 832 | QE35S:ZZ:L | 79.0 | S114 | 114: table 2-6-13 | labelled |
+| 833 | QE35S:ZZ:L_max | 85.0 | S114 | 114: table 2-6-13 | labelled |
+| 834 | QE35S:DD:L | 80.0 | S114 | 114: table 2-6-13 | labelled |
+| 835 | QE35S:DD:L_max | 84.0 | S114 | 114: table 2-6-13 | labelled |
+| 836 | QE35S:KK:L | 83.0 | S114 | 114: table 2-6-13 | labelled |
+| 837 | QE35S:KK:L_max | 89.0 | S114 | 114: table 2-6-13 | labelled |
+| 838 | QE35C:SS:L | 108.0 | S114 | 114: table 2-6-13 | labelled |
+| 839 | QE35C:SS:L_max | 112 | S114 | 114: table 2-6-13 | labelled |
+| 840 | QE35C:ZZ:L | 111.0 | S114 | 114: table 2-6-13 | labelled |
+| 841 | QE35C:ZZ:L_max | 117.0 | S114 | 114: table 2-6-13 | labelled |
+| 842 | QE35C:DD:L | 112.0 | S114 | 114: table 2-6-13 | labelled |
+| 843 | QE35C:DD:L_max | 116.0 | S114 | 114: table 2-6-13 | labelled |
+| 844 | QE35C:KK:L | 115.0 | S114 | 114: table 2-6-13 | labelled |
+| 845 | QE35C:KK:L_max | 121.0 | S114 | 114: table 2-6-13 | labelled |
 
 Data tables (every row cites a source id and page):
 
 - `data/blocks.csv`: 30 rows
 - `data/dimensions.csv`: 765 rows
+- `data/protection.csv`: 40 rows
 
-Sources hash: `sha256:c89ea54008e5d1ffe8d38ea5172e55bce13515e3174d11fb6ee6fb0fbd5aa20b` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:be5f08d438cab22c6a38852e1e7c3fc3f3191c0e8dd06dece084515bc32142c4` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -823,7 +904,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.qe.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:c89ea54008e5d1ffe8d38ea5172e55bce13515e3174d11fb6ee6fb0fbd5aa20b"
+  "sources_hash": "sha256:be5f08d438cab22c6a38852e1e7c3fc3f3191c0e8dd06dece084515bc32142c4"
 }
 ```
 

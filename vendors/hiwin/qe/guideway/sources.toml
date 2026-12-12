@@ -6156,3 +6156,643 @@ value = 1.19
 status = "labelled"
 source = ["S118"]
 page = "118: dimension table"
+
+[[dimension]]
+id = 766
+item = "QE15S:SS:L"
+value = 40.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 767
+item = "QE15S:SS:L_max"
+value = 42.9
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 768
+item = "QE15S:ZZ:L"
+value = 42.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 769
+item = "QE15S:ZZ:L_max"
+value = 46.5
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 770
+item = "QE15S:DD:L"
+value = 44.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 771
+item = "QE15S:DD:L_max"
+value = 46.9
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 772
+item = "QE15S:KK:L"
+value = 46.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 773
+item = "QE15S:KK:L_max"
+value = 50.5
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 774
+item = "QE15C:SS:L"
+value = 56.8
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 775
+item = "QE15C:SS:L_max"
+value = 59.6
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 776
+item = "QE15C:ZZ:L"
+value = 58.8
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 777
+item = "QE15C:ZZ:L_max"
+value = 63.2
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 778
+item = "QE15C:DD:L"
+value = 60.8
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 779
+item = "QE15C:DD:L_max"
+value = 63.6
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 780
+item = "QE15C:KK:L"
+value = 62.8
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 781
+item = "QE15C:KK:L_max"
+value = 67.2
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 782
+item = "QE20S:SS:L"
+value = 50.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 783
+item = "QE20S:SS:L_max"
+value = 54.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 784
+item = "QE20S:ZZ:L"
+value = 52.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 785
+item = "QE20S:ZZ:L_max"
+value = 58.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 786
+item = "QE20S:DD:L"
+value = 54.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 787
+item = "QE20S:DD:L_max"
+value = 58.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 788
+item = "QE20S:KK:L"
+value = 56.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 789
+item = "QE20S:KK:L_max"
+value = 62.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 790
+item = "QE20C:SS:L"
+value = 69.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 791
+item = "QE20C:SS:L_max"
+value = 73.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 792
+item = "QE20C:ZZ:L"
+value = 71.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 793
+item = "QE20C:ZZ:L_max"
+value = 77.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 794
+item = "QE20C:DD:L"
+value = 73.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 795
+item = "QE20C:DD:L_max"
+value = 77.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 796
+item = "QE20C:KK:L"
+value = 75.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 797
+item = "QE20C:KK:L_max"
+value = 81.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 798
+item = "QE25S:SS:L"
+value = 60.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 799
+item = "QE25S:SS:L_max"
+value = 63.5
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 800
+item = "QE25S:ZZ:L"
+value = 62.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 801
+item = "QE25S:ZZ:L_max"
+value = 68.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 802
+item = "QE25S:DD:L"
+value = 65.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 803
+item = "QE25S:DD:L_max"
+value = 68.5
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 804
+item = "QE25S:KK:L"
+value = 67.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 805
+item = "QE25S:KK:L_max"
+value = 73.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 806
+item = "QE25C:SS:L"
+value = 83.6
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 807
+item = "QE25C:SS:L_max"
+value = 87.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 808
+item = "QE25C:ZZ:L"
+value = 85.6
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 809
+item = "QE25C:ZZ:L_max"
+value = 91.6
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 810
+item = "QE25C:DD:L"
+value = 88.6
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 811
+item = "QE25C:DD:L_max"
+value = 92.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 812
+item = "QE25C:KK:L"
+value = 90.6
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 813
+item = "QE25C:KK:L_max"
+value = 96.6
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 814
+item = "QE30S:SS:L"
+value = 67.5
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 815
+item = "QE30S:SS:L_max"
+value = 71.3
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 816
+item = "QE30S:ZZ:L"
+value = 69.5
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 817
+item = "QE30S:ZZ:L_max"
+value = 75.5
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 818
+item = "QE30S:DD:L"
+value = 72.5
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 819
+item = "QE30S:DD:L_max"
+value = 76.3
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 820
+item = "QE30S:KK:L"
+value = 74.5
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 821
+item = "QE30S:KK:L_max"
+value = 80.5
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 822
+item = "QE30C:SS:L"
+value = 96.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 823
+item = "QE30C:SS:L_max"
+value = 99.9
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 824
+item = "QE30C:ZZ:L"
+value = 98.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 825
+item = "QE30C:ZZ:L_max"
+value = 104.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 826
+item = "QE30C:DD:L"
+value = 101.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 827
+item = "QE30C:DD:L_max"
+value = 104.9
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 828
+item = "QE30C:KK:L"
+value = 103.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 829
+item = "QE30C:KK:L_max"
+value = 109.1
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 830
+item = "QE35S:SS:L"
+value = 76.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 831
+item = "QE35S:SS:L_max"
+value = 80.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 832
+item = "QE35S:ZZ:L"
+value = 79.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 833
+item = "QE35S:ZZ:L_max"
+value = 85.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 834
+item = "QE35S:DD:L"
+value = 80.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 835
+item = "QE35S:DD:L_max"
+value = 84.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 836
+item = "QE35S:KK:L"
+value = 83.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 837
+item = "QE35S:KK:L_max"
+value = 89.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 838
+item = "QE35C:SS:L"
+value = 108.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 839
+item = "QE35C:SS:L_max"
+value = 112
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 840
+item = "QE35C:ZZ:L"
+value = 111.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 841
+item = "QE35C:ZZ:L_max"
+value = 117.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 842
+item = "QE35C:DD:L"
+value = 112.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 843
+item = "QE35C:DD:L_max"
+value = 116.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 844
+item = "QE35C:KK:L"
+value = 115.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"
+
+[[dimension]]
+id = 845
+item = "QE35C:KK:L_max"
+value = 121.0
+status = "labelled"
+source = ["S114"]
+page = "114: table 2-6-13"

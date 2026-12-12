@@ -67,3 +67,24 @@ class QE(unittest.TestCase):
             missing = check.evaluate(part, {}).rows
             self.assertTrue(all(r[0] is False for r in missing
                                 if r[1] not in check.MASS_DIMENSIONS))
+
+    def test_protection_lengths_all_variants(self):
+        import importlib
+        check = importlib.import_module('vendors.hiwin.qe.guideway.src.check')
+        self.assertEqual(len(qe.PROTECTION), 40)
+        for key in qe.BLOCKS:
+            for option in ('SS', 'ZZ', 'DD', 'KK'):
+                suffix = '' if option == 'SS' else '+' + option
+                part = qe.parse(key + 'ZAC' + suffix)
+                selected = {r['dimension']: r for r in check.spec_rows(part)}
+                self.assertEqual(selected['L']['source'], 'S114')
+                self.assertEqual(selected['L_max']['page'], '114')
+                self.assertEqual(selected['L']['value'], part.protection_spec['L'])
+                self.assertGreater(float(selected['L_max']['value']),
+                                   float(selected['L']['value']))
+        part = qe.parse('QEH15CAZAC+KK')
+        self.assertEqual(part.protection_spec['L'], '62.8')
+        self.assertEqual(part.protection_spec['L_max'], '67.2')
+        rail = qe.parse('EGR15R1000C')
+        self.assertIsNone(rail.protection_spec)
+        self.assertNotIn('L_max', {r['dimension'] for r in check.spec_rows(rail)})

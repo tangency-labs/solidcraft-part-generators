@@ -8,6 +8,9 @@ DATA = Path(__file__).resolve().parents[1]/'data'
 with (DATA/'blocks.csv').open(newline='') as f:
     BLOCKS = {r['key']: r for r in csv.DictReader(f)}
 
+with (DATA/'protection.csv').open(newline='') as f:
+    PROTECTION = {r['key']: r for r in csv.DictReader(f)}
+
 @dataclass(frozen=True)
 class Guideway:
     code: str
@@ -22,6 +25,16 @@ class Guideway:
     rail_mounting: str | None
     material: str
     rails_per_axis: int
+
+    @property
+    def protection(self):
+        return next((x for x in self.options if x in ('ZZ', 'DD', 'KK')), 'SS')
+
+    @property
+    def protection_spec(self):
+        if self.block is None:
+            return None
+        return PROTECTION[f'QE{self.size}{self.block[-2]}:{self.protection}']
 
     @property
     def spec(self):

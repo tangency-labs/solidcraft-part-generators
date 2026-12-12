@@ -21,7 +21,15 @@ def spec_rows(part):
             continue
         if part.kind == 'block' and rail:
             continue
-        yield row
+        if row['dimension'] == 'L':
+            # Standard and optional protection lengths have the same definition;
+            # the parenthesised maximum includes screws and seal lips separately.
+            protection = part.protection_spec
+            for label in ('L', 'L_max'):
+                yield dict(row, dimension=label, value=protection[label],
+                           source=protection['source'], page=protection['page'])
+        else:
+            yield row
 
 
 def evaluate(part, measurements):

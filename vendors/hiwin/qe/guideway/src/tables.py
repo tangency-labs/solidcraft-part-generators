@@ -5,5 +5,8 @@ from pathlib import Path
 def tables(design):
     if design != 'qe-guideway':
         raise ValueError(design)
-    with (Path(__file__).resolve().parents[1]/'data/blocks.csv').open(newline='') as f:
-        return {'blocks.csv': list(csv.reader(f))}
+    result = {}
+    for name in ('blocks.csv', 'protection.csv'):
+        with (Path(__file__).resolve().parents[1]/'data'/name).open(newline='') as f:
+            result[name] = list(csv.reader(f))
+    return result

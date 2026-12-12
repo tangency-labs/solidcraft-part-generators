@@ -11,6 +11,12 @@ The Python reader implements the page 108 grammar and refuses special drawings,
 bottom-mount rails without dimensions and invalid mounting combinations.
 
 No geometry, public proof or preview has been built. The independent checker
-reports missing measurements as GAPs. The supplied pages give no density;
+fails missing dimension measurements; only mass is a declared GAP. The supplied pages give no density;
 mass remains a GAP. Rail cut lengths and end distances need further evidence.
 No vendor CAD, photographs, logos or page images are included.
+
+Printed p.114 table 2-6-13 is transcribed in `data/protection.csv`: standard
+SS and ZZ/DD/KK lengths for every size and load class. The checker selects
+L by protection option and checks the parenthesised maximum separately as
+L_max; the latter includes screws and seal lips, rather than the same envelope
+as L. These are catalogue expectations awaiting independent model measurements.
