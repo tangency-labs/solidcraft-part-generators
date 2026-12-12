@@ -22,6 +22,16 @@ def evaluate(part, measurement, faces=None, depths=()):
     if low and high:
         measured = dict(zip(('L', 'W', 'body_height'), [b-a for a,b in zip(low, high)]))
         measured.update(H=high[2], H1=low[2])
+    # The hole centers use X=0 at the left end and Y=0 at the rail
+    # centerline. Length alone cannot establish either end's relationship
+    # to that interface: a displaced envelope can retain the right length.
+    for label, axis, expected_low, expected_high in (
+            ('L', 0, 0., float(spec['L'])),
+            ('W', 1, -float(spec['W'])/2, float(spec['W'])/2)):
+        rows.num(label + ' minimum datum', expected_low,
+                 low[axis] if low else None, .005, source)
+        rows.num(label + ' maximum datum', expected_high,
+                 high[axis] if high else None, .005, source)
     square = bool(spec.get('tap_depth'))
     # All blocks carry six nominal mounting bores (pp.183–185).
     holes = [h for h in hole_cylinders(faces or []) if abs(h['axis'][2]) > .999]
@@ -59,7 +69,7 @@ def evaluate(part, measurement, faces=None, depths=()):
         # from the outer side plane and the adjacent bore axis.
         y = hole['origin'][1]
         if index % 3 == 1:
-            continue  # Centre-row holes do not carry the B1 edge dimension.
+            continue  # Center-row holes do not carry the B1 edge dimension.
         actual = min(abs(y-low[1]), abs(high[1]-y)) if low and high else None
         rows.num(f'B1 hole {index+1}', float(spec['B1']), actual, .005, source)
     for key in ('H' ,'H1','N','W','B','B1','K2','G','nominal_M','tap_depth','T','H2','H3','C','L1','L','K1','C1','T1'):

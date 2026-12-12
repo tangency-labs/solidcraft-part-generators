@@ -7,7 +7,7 @@ model was available; the comparison is with the inherited recipe.
 
 | Component | Labels | Source | Current check |
 | --- | --- | --- | --- |
-| All block envelopes | H, H1, W, L | S183/S184/S185, pp.183–185 | Bounding-box measurements; built result awaits CI |
+| All block envelopes | H, H1, W, L | S183/S184/S185, pp.183–185 | Bounding-box dimensions and both X/Y end datums relative to mounting centers; built result awaits CI |
 | Square mounting | nominal_M, tap_depth, B, C, B1 | S183/S184, pp.183–184 | Six cylinder axes/diameters and six face-distance probes; built result awaits CI |
 | Remaining square block | N, L1, K1, K2, G, T, H2, H3 | S183/S184, pp.183–184 | GAP |
 | Flange mounting | nominal_M, B, B1, C, C1 | S185, p.185 | Six nominal bore axes and diameters; outer rows use C, center row uses C1; built result awaits CI |

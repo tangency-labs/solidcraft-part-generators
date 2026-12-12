@@ -91,6 +91,20 @@ class CRGTests(unittest.TestCase):
                 self.assertTrue(any(r[0] is False for r in check.evaluate(part, measurement, faces, depths).rows))
                 faces[0]['cylinder']['radius'] -= 1
             self.assertFalse(any(r[0] is False for r in result), model)
+            # Keep the measured length while moving the entire envelope.
+            # Hole centers remain at their catalog locations. The former
+            # length-only test could accept this longitudinal displacement.
+            for axis, label in ((0, 'L'), (1, 'W')):
+                bbox = measurement['bodies'][0]['bbox']
+                for bound in ('min', 'max'):
+                    bbox[bound][axis] += 1
+                moved = check.evaluate(part, measurement, faces, depths).rows
+                for suffix in (' minimum datum', ' maximum datum'):
+                    self.assertTrue(any(r[0] is False and r[1] == label+suffix
+                                        for r in moved), model)
+                for bound in ('min', 'max'):
+                    bbox[bound][axis] -= 1
+
             measurement['bodies'][0]['closed'] = False
             self.assertTrue(any(r[0] is False and r[1] == 'closed measured body'
                                 for r in check.evaluate(part, measurement, faces, depths).rows))
