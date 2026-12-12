@@ -13,6 +13,26 @@ spec.loader.exec_module(eg)
 
 
 class EgCatalogue(unittest.TestCase):
+    def test_reader_overrides_are_declared_design_parameters(self):
+        """Guard the parameter boundary that previously broke every CI build."""
+        import json
+        import re
+        design = DIR / 'parametric/eg-guideway'
+        recipe = json.loads((design / 'eg-guideway.recipe.json').read_text())
+        declared = {c['params']['name'] for c in recipe['commands']
+                    if c['command'] == 'parameters.add'}
+        reader = (design / 'generator.rhai').read_text()
+        # Check direct writes, map initialization and the table-driven pairs.
+        emitted = set(re.findall(r'params\.(\w+)\s*=', reader))
+        for literal in re.findall(r'let params = #\{(.*?)\};', reader, re.S):
+            emitted.update(re.findall(r'(\w+)\s*:', literal))
+        emitted.update(re.findall(r'\[\[?"(\w+)", "[^"]+"\]', reader))
+        self.assertTrue(emitted, 'No reader parameter writes found')
+        self.assertEqual(emitted - declared, set())
+        self.assertNotIn('code', emitted)
+        self.assertNotIn('params.code', reader)
+        self.assertIn('part_number: code', reader)
+
     def test_codes(self):
         for line in (DIR / 'codes.txt').read_text().splitlines():
             code = line.split('#')[0].strip()

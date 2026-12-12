@@ -15,7 +15,8 @@ fn resolve(fields) {
 }
 
 fn fields(configuration, parameters) {
-    #{ code: parameters.code.to_string() }
+    // Geometry does not retain precision, preload or material ordering fields.
+    refuse("not_modeled", "Formatting an EG ordering code from geometry alone cannot recover precision, preload or material; retain the original part_number property")
 }
 
 // Printed ordering grammar pp.45-46 and length rule p.56, Eq.2.2.
@@ -68,7 +69,7 @@ fn rail(code) {
     if size == "20" || size == "30" { base += "1000"; }
     if size == "25" { base += "640"; }
     if size == "35" { base += "840"; }
-    let params = #{ code: code, rail_length: length.to_string()+" mm",
+    let params = #{ rail_length: length.to_string()+" mm",
                    rail_end: end_distance.to_string()+" mm", rail_count: count.to_string() };
     #{ configuration: base.to_string(), parameters: params,
        properties: #{ part_number: code, description: "HIWIN EG rail, printed dimensions pp.56-59. Raceway profile not modeled. Not made, endorsed or checked by HIWIN." } }
@@ -146,9 +147,9 @@ fn block_or_set(code) {
             if load == "C" { base = "EGH20CA2R1000ZAH"; }
         }
     }
-    let params = #{ code: code };
+    let params = #{};
     if assembled {
-        params = rail_result.parameters; params.code = code;
+        params = rail_result.parameters;
         for pair in [["rail_d", "d"], ["rail_cb", "D"], ["rail_depth", "h"], ["rail_pitch", "P"]] {
             params[pair[0]] = tnum("rails", size, pair[1]).to_string()+" mm";
         }
