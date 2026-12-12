@@ -4,7 +4,7 @@ from runtime.table import read_csv, num
 from .catalogue import DATA
 
 
-def evaluate(part, measurement, faces, counterbore_depth=None):
+def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=()):
     """Only body bounds and measured cylinder axes supply actual dimensions."""
     bodies = {b['name']: b for b in measurement['bodies']}
     rows = Rows()
@@ -50,6 +50,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None):
                 if name != 'rails':
                     active = ('ca' if part.series == 'RGH' else 'cc') if part.load == 'C' else ('ha' if part.series == 'RGH' else 'hc')
                     if '_' in key and not key.endswith('_'+active): continue
+                    if key == 'l' and part.series == 'RGH': continue
                     if key in ('B', 'B1', 'C1') or key == 'C' or key == 'C_'+active or key == 'L1_'+active or key == 'L_'+active: continue
                 if expected is not None:
                     omission(name+' '+key, expected, 'Rail' if name == 'rails' and part.kind != 'block' else 'Block 1', row['source']+' '+row['page'], 'Feature not modelled independently; envelope checks do not prove this field.')
@@ -88,6 +89,11 @@ def evaluate(part, measurement, faces, counterbore_depth=None):
                 ('C', b['C'], span(outer, 0, 4)),
                 ('C1' if b['C1'] else 'C centre row', b['C1'] or b['C'], span(inner, 0, 2))]:
             rows.num(name+' '+label, spec, actual, .005, source)
+        for j in range(6):
+            index = i*6+j
+            actual = mounting_depths[index] if index < len(mounting_depths) else None
+            rows.num(f'{name} hole {j+1} nominal bore depth', b['M_depth'], actual,
+                     .005, 'S17 p.166 l' if part.series == 'RGH' else 'S17 p.168 T (nominal bore interpretation)')
         remaining = list(holes)
         for j, (x, y) in enumerate(expected):
             hole = min(remaining, key=lambda h: (h['origin'][0]-x)**2+(h['origin'][1]-y)**2) if remaining else None
@@ -117,8 +123,25 @@ def check(part, design, out):
         top = [part.end_distance+r['D']/2+1, 0, r['HR']]
         commands.append({'command': 'inspect.measure', 'params': {'items': [
             {'type': 'face', 'body': 'Rail', 'point': q} for q in (floor, top)]}})
+    # Each floor is selected at the bore axis. The neighbouring top face lies
+    # outside its nominal radius, so the measured separation is independent
+    # of the cylinder's unbounded surface origin.
+    for i in range(part.n_blocks):
+        b = part.block
+        centre = 0 if part.kind == 'block' else (part.rail_length/2 + (i-(part.n_blocks-1)/2)*(b['L']+10))
+        positions = [(centre+x*b['C']/2, y*b['B']/2) for x in (-1, 1) for y in (-1, 1)]
+        positions += [(centre+x*(b['C1'] or b['C'])/2, 0) for x in (-1, 1)]
+        for x, y in positions:
+            commands.append({'command': 'inspect.measure', 'params': {'items': [
+                {'type': 'face', 'body': f'Block {i+1}', 'point': point} for point in (
+                    [x, y, b['H']-b['M_depth']],
+                    [x, y+float(b['M'][1:])/2+1, b['H']])]}})
     result = run_measure(design, commands, out, 'rg')
     faces = {}
     for name, reply in zip(names, result[1:]):
         faces[name] = reply['faces'] if isinstance(reply, dict) else reply[0]['faces']
-    return evaluate(part, result[0], faces, result[-1].get('distance_mm') if part.kind != 'block' else None)
+    offset = 1+len(names)
+    rail_depth = result[offset].get('distance_mm') if part.kind != 'block' else None
+    offset += int(part.kind != 'block')
+    return evaluate(part, result[0], faces, rail_depth,
+                    [reply.get('distance_mm') for reply in result[offset:]])

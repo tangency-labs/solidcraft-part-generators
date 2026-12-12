@@ -133,3 +133,46 @@ class RGGrammar(unittest.TestCase):
                 rg.parse(code)
         self.assertEqual(rg.parse('RGR25R640+RC').options, 'RC')
         self.assertEqual(rg.parse('RGW25CC1R640+KK/E2+RC').dust, 'KK')
+
+class RGMountingDepth(unittest.TestCase):
+    def test_depth_is_independent_of_nominal_parameters(self):
+        RGIndependentRows.setUpClass()
+        for code in ('RGH20CA', 'RGW45CC'):
+            part = rg.parse(code)
+            depth = part.block['M_depth']
+            def depths(actual):
+                return [r for r in RGIndependentRows.check.evaluate(
+                    part, {'bodies': []}, {}, mounting_depths=actual).rows
+                    if 'nominal bore depth' in r[1]]
+            self.assertEqual(len(depths([depth]*6)), 6)
+            self.assertTrue(all(r[0] is True for r in depths([depth]*6)))
+            self.assertTrue(all(r[0] is False for r in depths([depth+1]*6)))
+            self.assertTrue(all(r[0] is False for r in depths([])))
+
+    def test_measure_commands_keep_rail_and_block_depths_separate(self):
+        from unittest.mock import patch
+        RGIndependentRows.setUpClass()
+        checker = RGIndependentRows.check
+        for code in ('RGH20CA', 'RGH20CA2R1000ZAH', 'RGR15R160'):
+            part = rg.parse(code)
+            captured = []
+            def measure(design, commands, out, prefix):
+                captured.extend(commands)
+                names = (int(part.kind != 'block') + 3*part.n_blocks)
+                replies = [dict(bodies=[])] + [dict(faces=[])]*names
+                if part.kind != 'block':
+                    replies.append(dict(distance_mm=part.rail['h']))
+                replies += [dict(distance_mm=part.block['M_depth']) for _ in range(6*part.n_blocks)]
+                return replies
+            with patch.object(checker, 'run_measure', side_effect=measure):
+                rows = checker.check(part, None, None).rows
+            depths = [r for r in rows if 'nominal bore depth' in r[1]]
+            self.assertEqual(len(depths), 6*part.n_blocks)
+            self.assertTrue(all(r[0] is True for r in depths))
+            if part.kind != 'block':
+                self.assertIs(next(r[0] for r in rows if r[1] == 'rail h counterbore depth'), True)
+            floor_commands = captured[1+int(part.kind != 'block')+3*part.n_blocks+int(part.kind != 'block'):]
+            self.assertEqual(len(floor_commands), 6*part.n_blocks)
+            for command in floor_commands:
+                items = command['params']['items']
+                self.assertAlmostEqual(items[1]['point'][2]-items[0]['point'][2], part.block['M_depth'])
