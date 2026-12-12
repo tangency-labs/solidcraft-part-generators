@@ -58,7 +58,7 @@ class LinearBushingDraft(unittest.TestCase):
 
 
 class LinearBushingCheck(unittest.TestCase):
-    def measure(self, code='LMU12', bore=6, split=False, eccentric=False, root=True):
+    def measure(self, code='LMU12', bore=6, split=False, eccentric=False, root=True, distances=None):
         from unittest.mock import patch
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         part = gen.module('bushing').parse(code)
@@ -76,6 +76,10 @@ class LinearBushingCheck(unittest.TestCase):
         result = [dict(bodies=[dict(closed=True, volume_mm3=100,
                        bbox=dict(min=[0, -outer, -outer],
                                  max=[float(spec['length']), outer, outer]))]), dict(faces=faces)]
+        if float(spec['groove_w']):
+            if distances is None:
+                distances = [float(spec['groove_w'])] * 2 + [float(spec['groove_span'])]
+            result.extend(dict(distance_mm=d) for d in distances)
         checker = gen.module('check')
         with patch.object(checker, 'run_measure', return_value=result):
             return checker.check(part, None, None).rows
@@ -94,8 +98,16 @@ class LinearBushingCheck(unittest.TestCase):
     def test_omissions_are_gaps_without_invented_measurements(self):
         gaps = [r for r in self.measure() if r[0] == 'GAP']
         self.assertEqual({r[1] for r in gaps},
-                         {'groove_span', 'groove_w', 'end_r', 'mass_g'})
+                         {'end_r', 'mass_g'})
         self.assertTrue(all(r[3] == '-' for r in gaps))
+
+    def test_wrong_or_missing_groove_measurements_fail(self):
+        for distances in ([1.4, 1.3, 20.4], [1.3, 1.4, 20.4],
+                          [1.3, 1.3, 20.5], [None, None, None], []):
+            with self.subTest(distances=distances):
+                rows = self.measure(distances=distances)
+                self.assertTrue(any(r[0] is False and r[1].startswith('groove_')
+                                    for r in rows))
 
     def test_absent_grooves_have_no_dimension_rows(self):
         rows = self.measure(code='LMU3', bore=1.5)
