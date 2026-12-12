@@ -161,14 +161,66 @@ def block_measurements(measurement):
     return dict(W=hi[0]-lo[0], L_max=hi[1]-lo[1], H=hi[2], H1=lo[2])
 
 
+def block_hole_measurements(part, measurement, faces):
+    """Measure the nominal mounting pattern, independently of design tables.
+
+    Short S blocks have two holes; C blocks have four (pp.116–118).
+    Split cylinder walls are consolidated before counting. No bore depth is
+    inferred from the infinite cylinder's origin.
+    """
+    if not block_measurements(measurement):
+        return {}
+    cylinders = hole_cylinders(faces)
+    expected_count = 2 if part.block[-2] == 'S' else 4
+    if len(cylinders) != expected_count:
+        return {}
+    if any(abs(c['axis'][2]) < .999999 for c in cylinders):
+        return {}
+    spec = {r['dimension']: float(r['value']) for r in spec_rows(part)
+            if r['dimension'] in ('B', 'B1', 'C', 'hole_d')}
+    bounds = measurement['bodies'][0]['bbox']
+    center_x = sum((bounds['min'][0], bounds['max'][0]))/2
+    center_y = sum((bounds['min'][1], bounds['max'][1]))/2
+    # Check each expected quadrant separately; a bounding rectangle alone can
+    # hide a missing corner or an interior hole.
+    groups = {}
+    for cylinder in cylinders:
+        x, y, _ = cylinder['origin']
+        side = -1 if x < center_x else 1
+        end = 0 if expected_count == 2 else (-1 if y < center_y else 1)
+        if (side, end) in groups:
+            return {}
+        groups[side, end] = cylinder
+    if len({key[0] for key in groups}) != 2:
+        return {}
+
+    def worst(label, values):
+        return max(values, key=lambda value: abs(value-spec[label]))
+
+    result = {'hole_d': worst('hole_d', [2*c['radius'] for c in cylinders]),
+              'B': worst('B', [2*abs(c['origin'][0]-center_x) for c in cylinders]),
+              'B1': worst('B1', [min(c['origin'][0]-bounds['min'][0],
+                                     bounds['max'][0]-c['origin'][0])
+                                for c in cylinders])}
+    if expected_count == 4:
+        result['C'] = worst('C', [2*abs(c['origin'][1]-center_y) for c in cylinders])
+    elif any(abs(c['origin'][1]-center_y) > .005 for c in cylinders):
+        return {}
+    return result
+
+
 def check(part, design, out):
     if part.kind == 'assembly':
         return evaluate(part, {})
     if part.kind == 'block':
         result = run_measure(design, [
             {'command': 'inspect.measure', 'params': {}},
+            {'command': 'model.faces', 'params': {'body': part.code}},
         ], out, 'qe-block')
-        return evaluate(part, block_measurements(result[0]))
+        actual = block_measurements(result[0])
+        faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
+        actual.update(block_hole_measurements(part, result[0], faces))
+        return evaluate(part, actual)
     result = run_measure(design, [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},

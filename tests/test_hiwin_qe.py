@@ -326,9 +326,60 @@ class BlockMeasurements(unittest.TestCase):
         from vendors.hiwin.qe.guideway.src import check
         measurement = {'bodies': [{'closed': True, 'bbox': {
             'min': [-17, -30, 4], 'max': [17, 30, 24]}}]}
-        with patch.object(check, 'run_measure', return_value=[measurement]) as run:
+        with patch.object(check, 'run_measure', return_value=[measurement, {'faces': []}]) as run:
             rows = check.check(qe.parse('QEH15CAZAC'), 'design', 'output').rows
         self.assertEqual(run.call_args.args[1], [
-            {'command': 'inspect.measure', 'params': {}}])
+            {'command': 'inspect.measure', 'params': {}},
+            {'command': 'model.faces', 'params': {'body': 'QEH15CAZAC'}}])
         self.assertTrue(next(r[0] for r in rows if r[1] == 'W'))
         self.assertFalse(next(r[0] for r in rows if r[1] == 'L_max'))
+
+
+class BlockHoleMeasurements(unittest.TestCase):
+    def fixture(self, model):
+        from vendors.hiwin.qe.guideway.src import check
+        part = qe.parse(model+'ZAC')
+        spec = part.spec
+        width, height, bottom = (float(spec[k]) for k in ('W', 'H', 'H1'))
+        measurement = {'bodies': [{'closed': True, 'bbox': {
+            'min': [-width/2, -100, bottom], 'max': [width/2, 100, height]}}]}
+        ys = [0] if model[-2] == 'S' else [-float(spec['C'])/2, float(spec['C'])/2]
+        faces = [{'cylinder': {'radius': float(spec['hole_d'])/2,
+                              'axis': [0, 0, 1], 'origin': [x, y, height]}}
+                 for x in [-float(spec['B'])/2, float(spec['B'])/2] for y in ys]
+        return check, part, measurement, faces
+
+    def test_every_variant(self):
+        for model in qe.BLOCKS:
+            check, part, measurement, faces = self.fixture(model)
+            actual = check.block_hole_measurements(part, measurement, faces)
+            labels = ('B', 'B1', 'hole_d') if model[-2] == 'S' else ('B', 'B1', 'C', 'hole_d')
+            for label in labels:
+                self.assertAlmostEqual(actual[label], float(part.spec[label]), msg=(model, label))
+
+    def test_pattern_defects(self):
+        for defect in ('missing', 'duplicate_corner', 'tilted', 'diameter', 'spacing'):
+            check, part, measurement, faces = self.fixture('QEH15CA')
+            if defect == 'missing':
+                faces.pop()
+            elif defect == 'duplicate_corner':
+                faces[0]['cylinder']['origin'] = [-1, -1, 24]
+            elif defect == 'tilted':
+                faces[0]['cylinder']['axis'] = [1, 0, 0]
+            elif defect == 'diameter':
+                faces[0]['cylinder']['radius'] += .1
+            else:
+                faces[0]['cylinder']['origin'][0] += .1
+            actual = check.block_hole_measurements(part, measurement, faces)
+            rows = check.evaluate(part, actual).rows
+            self.assertTrue(any(r[0] is False for r in rows if r[1] in ('B', 'C', 'hole_d')), defect)
+
+    def test_split_walls(self):
+        import copy
+        check, part, measurement, faces = self.fixture('QEW35CB')
+        split = copy.deepcopy(faces)
+        for face in split:
+            face['cylinder']['axis'] = [0, 0, -2]
+            face['cylinder']['origin'][2] = -19
+        self.assertEqual(check.block_hole_measurements(part, measurement, faces),
+                         check.block_hole_measurements(part, measurement, faces+split))
