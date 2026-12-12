@@ -1,0 +1,101 @@
+format = "solidcraft-generator/2"
+id = "crg-block"
+name = "HIWIN CRGH envelope (incomplete)"
+license = "CC0-1.0"
+model = "crg-block.sc"
+[parameters]
+model_code = { type = "choice", values = ["CRGH15CA", "CRGH20CA", "CRGH20HA", "CRGH25CA", "CRGH25HA", "CRGH30CA", "CRGH30HA", "CRGH35CA", "CRGH35HA", "CRGH45CA", "CRGH45HA", "CRGH55CA", "CRGH55HA", "CRGH65CA", "CRGH65HA"] }
+preload_code = { type = "choice", values = ["Z0", "ZA"] }
+accuracy_code = { type = "choice", values = ["H", "P"] }
+[[template]]
+pattern = '{model_code}{preload_code}{accuracy_code}+CS'
+
+[rows."CRGH15CA"]
+source = "S183"
+page = "183"
+status = "needs_review"
+note = "Envelope only; mounting, rail seating and end geometry incomplete"
+
+[rows."CRGH20CA"]
+source = "S183"
+page = "183"
+status = "needs_review"
+note = "Envelope only; mounting, rail seating and end geometry incomplete"
+
+[rows."CRGH20HA"]
+source = "S183"
+page = "183"
+status = "needs_review"
+note = "Envelope only; mounting, rail seating and end geometry incomplete"
+
+[rows."CRGH25CA"]
+source = "S183"
+page = "183"
+status = "needs_review"
+note = "Envelope only; mounting, rail seating and end geometry incomplete"
+
+[rows."CRGH25HA"]
+source = "S183"
+page = "183"
+status = "needs_review"
+note = "Envelope only; mounting, rail seating and end geometry incomplete"
+
+[rows."CRGH30CA"]
+source = "S183"
+page = "183"
+status = "needs_review"
+note = "Envelope only; mounting, rail seating and end geometry incomplete"
+
+[rows."CRGH30HA"]
+source = "S183"
+page = "183"
+status = "needs_review"
+note = "Envelope only; mounting, rail seating and end geometry incomplete"
+
+[rows."CRGH35CA"]
+source = "S183"
+page = "183"
+status = "needs_review"
+note = "Envelope only; mounting, rail seating and end geometry incomplete"
+
+[rows."CRGH35HA"]
+source = "S183"
+page = "183"
+status = "needs_review"
+note = "Envelope only; mounting, rail seating and end geometry incomplete"
+
+[rows."CRGH45CA"]
+source = "S183"
+page = "183"
+status = "needs_review"
+note = "Envelope only; mounting, rail seating and end geometry incomplete"
+
+[rows."CRGH45HA"]
+source = "S183"
+page = "183"
+status = "needs_review"
+note = "Envelope only; mounting, rail seating and end geometry incomplete"
+
+[rows."CRGH55CA"]
+source = "S183"
+page = "183"
+status = "needs_review"
+note = "Envelope only; mounting, rail seating and end geometry incomplete"
+
+[rows."CRGH55HA"]
+source = "S183"
+page = "183"
+status = "needs_review"
+note = "Envelope only; mounting, rail seating and end geometry incomplete"
+
+[rows."CRGH65CA"]
+source = "S183"
+page = "183"
+status = "needs_review"
+note = "Envelope only; mounting, rail seating and end geometry incomplete"
+
+[rows."CRGH65HA"]
+source = "S183"
+page = "183"
+status = "needs_review"
+note = "Envelope only; mounting, rail seating and end geometry incomplete"

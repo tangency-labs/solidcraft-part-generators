@@ -1,0 +1,27 @@
+id = "hiwin.crg.guideway"
+name = "HIWIN CRG guideway (incomplete envelope)"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "CRGH15CAZAP+CS"
+[entry]
+parse = "guideway:parse"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["CRG", "Roller guideway"]
+keywords = ["linear guideway", "roller"]
+vendor = "HIWIN"
+[[declares.matches]]
+id = "crg-block"
+generator = "guideway"
+pattern = '^CRGH(?:15|20|25|30|35|45|55|65)(?:CA|HA)(?:Z0|ZA)[HP]\+CS$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["CRGH15CAZAP+CS"]
+negative_examples = ["CRGH15HAZAP+CS"]
+[inputs]
+model_code = { choices = ["CRGH15CA", "CRGH20CA", "CRGH20HA", "CRGH25CA", "CRGH25HA", "CRGH30CA", "CRGH30HA", "CRGH35CA", "CRGH35HA", "CRGH45CA", "CRGH45HA", "CRGH55CA", "CRGH55HA", "CRGH65CA", "CRGH65HA"] }
+[guarantee]
+not_guaranteed = ["INCOMPLETE: envelope only; not suitable for fit or function", "Rail, CRGL, CRGW, assemblies and options are not modelled", "Mounting holes, rail seating, rollers, seals, end caps, grease nipples and cover strip are not modelled", "Every dimension except block envelope width and length remains a GAP; mass and vector proof remain GAPs"]

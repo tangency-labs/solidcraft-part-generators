@@ -1,0 +1,281 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "body_length",
+        "expression": "68",
+        "unit": "mm",
+        "comment": "Printed p.183; envelope only"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "body_width",
+        "expression": "34",
+        "unit": "mm",
+        "comment": "Printed p.183; envelope only"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "body_height",
+        "expression": "24",
+        "unit": "mm",
+        "comment": "Printed p.183; envelope only"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "clearance",
+        "expression": "4",
+        "unit": "mm",
+        "comment": "Printed p.183; envelope only"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Block envelope (incomplete)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "Envelope"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-body_width/2",
+            "clearance"
+          ],
+          [
+            "body_width/2",
+            "clearance"
+          ],
+          [
+            "body_width/2",
+            "clearance+body_height"
+          ],
+          [
+            "-body_width/2",
+            "clearance+body_height"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "body_length",
+        "name": "Envelope",
+        "body_name": "Block"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "body_length",
+          "body_width",
+          "body_height",
+          "clearance"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH15CA",
+        "values": {
+          "param:body_length": "68",
+          "param:body_width": "34",
+          "param:body_height": "24.0",
+          "param:clearance": "4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH20CA",
+        "values": {
+          "param:body_length": "86",
+          "param:body_width": "44",
+          "param:body_height": "29.0",
+          "param:clearance": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH20HA",
+        "values": {
+          "param:body_length": "106",
+          "param:body_width": "44",
+          "param:body_height": "29.0",
+          "param:clearance": "5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH25CA",
+        "values": {
+          "param:body_length": "97.9",
+          "param:body_width": "48",
+          "param:body_height": "34.5",
+          "param:clearance": "5.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH25HA",
+        "values": {
+          "param:body_length": "114.4",
+          "param:body_width": "48",
+          "param:body_height": "34.5",
+          "param:clearance": "5.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH30CA",
+        "values": {
+          "param:body_length": "109.8",
+          "param:body_width": "60",
+          "param:body_height": "39.0",
+          "param:clearance": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH30HA",
+        "values": {
+          "param:body_length": "131.8",
+          "param:body_width": "60",
+          "param:body_height": "39.0",
+          "param:clearance": "6"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH35CA",
+        "values": {
+          "param:body_length": "124",
+          "param:body_width": "70",
+          "param:body_height": "48.5",
+          "param:clearance": "6.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH35HA",
+        "values": {
+          "param:body_length": "151.5",
+          "param:body_width": "70",
+          "param:body_height": "48.5",
+          "param:clearance": "6.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH45CA",
+        "values": {
+          "param:body_length": "153.2",
+          "param:body_width": "86",
+          "param:body_height": "62.0",
+          "param:clearance": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH45HA",
+        "values": {
+          "param:body_length": "187",
+          "param:body_width": "86",
+          "param:body_height": "62.0",
+          "param:clearance": "8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH55CA",
+        "values": {
+          "param:body_length": "183.7",
+          "param:body_width": "100",
+          "param:body_height": "70.0",
+          "param:clearance": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH55HA",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "100",
+          "param:body_height": "70.0",
+          "param:clearance": "10"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH65CA",
+        "values": {
+          "param:body_length": "232",
+          "param:body_width": "126",
+          "param:body_height": "78.0",
+          "param:clearance": "12"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CRGH65HA",
+        "values": {
+          "param:body_length": "295",
+          "param:body_width": "126",
+          "param:body_height": "78.0",
+          "param:clearance": "12"
+        }
+      }
+    }
+  ]
+}
