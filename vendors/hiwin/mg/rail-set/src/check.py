@@ -59,7 +59,10 @@ def check(part, design, out):
     groups = cyl_groups(rail_faces)
     for key in ('d','D'):
         holes = groups.get(round(part.rail[key]/2,3),[])
-        xs = uniq([o[0] for o,a in holes if abs(a[2]) > .999])
+        vertical = [o for o,a in holes if abs(a[2]) > .999]
+        xs = uniq([o[0] for o in vertical])
+        for j, origin in enumerate(vertical):
+            rows.num('rail '+key+' transverse center '+str(j),0,origin[1],.005,src)
         rows.eq('rail '+key+' hole count',part.holes,len(xs),src)
         # Independent distances use measured bounds, so a translated or short
         # rail cannot pass merely because the cylinder axes match parameters.
@@ -99,6 +102,19 @@ def check(part, design, out):
         ys = uniq([h['origin'][1] for h in holes])
         for label, expected, values in [('B',part.block['B'],ys),('C',part.block['C'],xs)]:
             rows.num(name+' '+label,expected,values[-1]-values[0] if len(values)==2 else None,.005,src)
+        # Axis projections alone cannot prove a rectangular four-hole pattern:
+        # check every corner, including multiplicity, against the measured body.
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                matches = []
+                if box:
+                    x = (lo[0]+hi[0])/2 + sx*part.block['C']/2
+                    y = (lo[1]+hi[1])/2 + sy*part.block['B']/2
+                    matches = [h for h in holes
+                               if abs(h['origin'][0]-x) <= .005
+                               and abs(h['origin'][1]-y) <= .005]
+                rows.eq(name+' mounting corner '+str(sx)+','+str(sy),
+                        1,len(matches),src+'; symmetric B/C pattern in top view')
         # Both margins are printed B1. Checking only the left margin and
         # pitch can miss a mounting pattern displaced along the rail.
         for side, actual in [

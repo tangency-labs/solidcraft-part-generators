@@ -1,4 +1,4 @@
-"""Catalogue data preservation and rail-length arithmetic for the MG port."""
+"""Catalog data preservation and rail-length arithmetic for the MG port."""
 import importlib.util
 from pathlib import Path
 import sys
@@ -66,7 +66,7 @@ class HiwinMG(unittest.TestCase):
                 mg.parse(code)
 
     def test_recipe_rounds_fit(self):
-        # No rounds are presently modelled: verify that this stays explicit.
+        # No rounds are presently modeled: verify that this stays explicit.
         import json
         recipe = json.loads((GEN/'parametric/mg-set/mg-set.recipe.json').read_text())
         self.assertFalse(any(c['command'] in ('sketch.fillet', 'solid.fillet') for c in recipe['commands']))
@@ -233,6 +233,59 @@ class HiwinMG(unittest.TestCase):
                             self.assertTrue(all(r[0] == expected for r in margins))
                         pitches = [r for r in rows if r[1] in ('Block 1 B','Block 1 C')]
                         self.assertTrue(all(r[0] is True for r in pitches))
+
+    def test_rail_bores_must_be_on_transverse_center(self):
+        import importlib
+        import types
+        from unittest.mock import patch
+        package = types.ModuleType('hiwin_center_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_center_test':package}):
+            checker = importlib.import_module('hiwin_center_test.check')
+            for size in mg.RAILS:
+                part = mg.parse('MGN'+size+'C1R100')
+                for offset in (0,1):
+                    groups = {round(part.rail[k]/2,3):[
+                        ([part.end_distance+i*part.rail['P'],offset,0],[0,0,1])
+                        for i in range(part.holes)] for k in ('d','D')}
+                    result = [dict(bodies=[])]+[dict(faces=[]) for _ in range(4)]
+                    with patch.object(checker,'run_measure',return_value=result), \
+                         patch.object(checker,'cyl_groups',return_value=groups):
+                        rows = checker.check(part,None,None).rows
+                    centers = [r for r in rows if ' transverse center ' in r[1]]
+                    self.assertEqual(len(centers),2*part.holes)
+                    self.assertTrue(all(r[0] == (offset==0) for r in centers))
+
+    def test_missing_mounting_corners_cannot_pass_spacing_alone(self):
+        import importlib
+        import types
+        from unittest.mock import patch
+        package = types.ModuleType('hiwin_corner_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_corner_test': package}):
+            checker = importlib.import_module('hiwin_corner_test.check')
+            for size, block_type in mg.BLOCKS:
+                part = mg.parse('MGN'+size+block_type+'1R200')
+                b = part.block
+                body = dict(name='Block 1', bbox={
+                    'min':[100-b['L1']/2,-b['W']/2,b['H1']],
+                    'max':[100+b['L1']/2,b['W']/2,b['H']]})
+                result = [dict(bodies=[body])]+[dict(faces=[]) for _ in range(4)]
+                for malformed in (False, True):
+                    corners = [(-1,-1),(-1,1),(1,-1),(1,1)]
+                    if malformed:
+                        corners = [(-1,-1),(-1,-1),(1,1),(1,1)]
+                    holes = [dict(origin=[100+sx*b['C']/2,sy*b['B']/2,b['H']],
+                                  axis=[0,0,1],radius=float(b['M'][1:])/2)
+                             for sx,sy in corners]
+                    with patch.object(checker,'run_measure',return_value=result), \
+                         patch.object(checker,'hole_cylinders',side_effect=[[],holes,[],[]]):
+                        rows = checker.check(part,None,None).rows
+                    dimensions = [r for r in rows if r[1] in ('Block 1 B','Block 1 C')]
+                    self.assertTrue(all(r[0] is True for r in dimensions))
+                    corners = [r for r in rows if ' mounting corner ' in r[1]]
+                    self.assertEqual(len(corners),4)
+                    self.assertTrue(all(r[0] == (not malformed) for r in corners))
 
     def test_opposite_lubrication_bores_remain_separate(self):
         import importlib
