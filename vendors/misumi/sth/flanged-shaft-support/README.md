@@ -14,3 +14,10 @@ face-distance probe on the annulus, away from the sleeve and mounting holes;
 its geometry validation is pending CI. No geometry verification, overlay, public
 proof or preview has been produced locally. This generator is not Checked.
 See LANE-NOTES.md for outstanding scope and source mapping.
+
+The US p.295 `-MB` option registers supplied set screws as accessory metadata:
+two screws for standard sleeves, four for long sleeves. Thread and length
+follow the alteration table. Black oxide and black anodized supports include
+black oxide 4137 alloy steel screws; other finishes include stainless steel
+screws. Supplied screws are not modeled and receive no geometry pass.
+Only one `-MB` suffix is accepted; other alterations are refused.

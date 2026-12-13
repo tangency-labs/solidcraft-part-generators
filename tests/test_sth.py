@@ -69,7 +69,7 @@ class STH(unittest.TestCase):
             self.assertNotIn(absent, gaps)
 
     def test_malformed_and_unsupported_options_are_refused(self):
-        for code in ('STHRB012', 'STHRB12M', 'STHRB12-MB', 'STHRB12.0',
+        for code in ('STHRB012', 'STHRB12M', 'STHRB12-XX', 'STHRB12.0',
                      'STHRB', '12', 'STHRB12T'):
             with self.assertRaises(ValueError):
                 s.parse(code)
@@ -164,4 +164,24 @@ class STH(unittest.TestCase):
             else:
                 accepted.add(s.parse(code).code)
         self.assertEqual(accepted, {typ+size for typ, sizes in s.AVAILABILITY.items()
+                                    for size in sizes} | {typ+size+"-MB" for typ, sizes in s.AVAILABILITY.items()
                                     for size in sizes})
+
+    def test_mb_accessory_catalog_rules(self):
+        from dataclasses import replace
+        for typ, sizes in s.AVAILABILITY.items():
+            for size in sizes:
+                base = s.parse(typ+size)
+                part = s.parse(typ+size+'-MB')
+                self.assertEqual(replace(part, code=base.code, accessory='NONE'), base)
+                self.assertIsNone(base.screws)
+                gaps = [r for r in c.evaluate(part, {}, []).rows if r[0] == 'GAP' and r[1].startswith('MB ')]
+                self.assertEqual(len(gaps), 3)
+                self.assertTrue(all(r[5] == 'S295 p.295' for r in gaps))
+                expected = (3,3) if size in ('3','4','5','6','8','10') else (4,3) if size in ('8M','10M','12','13','15','16') else (5,4) if size in ('18','20','25') else (6,5)
+                self.assertEqual((part.screws['thread_d'], part.screws['length']), expected)
+                self.assertEqual(part.screws['count'], 4 if typ.endswith('L') else 2)
+                self.assertEqual(part.screws['material'], '4137 Alloy Steel' if typ in ('STHRB','STHRBL','BTHR') else 'Stainless Steel')
+        for code in ('STHRB12-MB-MB', 'STHRB12-', 'STHRB12-X', 'ATHR3-MB'):
+            with self.assertRaises(ValueError):
+                s.parse(code)

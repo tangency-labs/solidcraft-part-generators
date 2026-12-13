@@ -17,8 +17,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S296 | MISUMI FA 2019 US: shaft support type and material tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0296.pdf | 296-297; PDF page index 0 |
 | S298 | MISUMI FA 2019 US: shaft support type and material tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0298.pdf | 298-299; PDF page index 0 |
 | S300 | MISUMI FA 2019 US: shaft support type and material tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0300.pdf | 300-301; PDF page index 0 |
+| S295 | MISUMI FA 2019 US: Hex Socket Set Screw included alteration table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf | 295; PDF page index 0 |
 
-228 cited rows (228 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+232 cited rows (232 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -250,23 +251,28 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 226 | Round flange 50 pitch | 85 | S294 | 294: standard and long sleeve dimensions table | labelled |
 | 227 | Round flange 50 hole_d | 9 | S294 | 294: standard and long sleeve dimensions table | labelled |
 | 228 | Round flange 50 bore_tol | 0.025 | S294 | 294: standard and long sleeve dimensions table | labelled |
+| 1001 | MB supplied screw M3 length | 3 | S295 | 295: Alterations, Hex Socket Set Screw included | labelled |
+| 1002 | MB supplied screw M4 length | 3 | S295 | 295: Alterations, Hex Socket Set Screw included | labelled |
+| 1003 | MB supplied screw M5 length | 4 | S295 | 295: Alterations, Hex Socket Set Screw included | labelled |
+| 1004 | MB supplied screw M6 length | 5 | S295 | 295: Alterations, Hex Socket Set Screw included | labelled |
 
 Data tables (every row cites a source id and page):
 
+- `data/accessories.csv`: 19 rows
 - `data/availability.csv`: 8 rows
 - `data/known-types.csv`: 125 rows
 - `data/refused.csv`: 50 rows
 - `data/sizes.csv`: 19 rows
 - `data/types.csv`: 8 rows
 
-Sources hash: `sha256:6fe7f14068b90d65ed1a57d60f4a899bbc09de3491f05351b9e5266780f8e11b` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:b96876e2aac74705ca1edf4cd3cb9ff79ab7a107f8e19bfd825658af3f700429` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 73.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 77.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -276,7 +282,7 @@ Sources hash: `sha256:6fe7f14068b90d65ed1a57d60f4a899bbc09de3491f05351b9e5266780
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Incomplete port: square, compact, thick sleeve, end mounting and slit/clamp geometries remain unimplemented.
-- Set-screw taps and their angular placement are not modelled; printed thread and axial positions are runtime GAP rows.
+- Supplied MB screws are metadata only, not modeled. Set-screw taps and their angular placement are not modelled; printed thread and axial positions are runtime GAP rows.
 - No chamfers, surface finish thickness or supplied screws modelled. Geometry, proof overlays and preview await CI.
 - No mass or density published on p.294; no mass check claimed.
 
@@ -287,7 +293,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sth.flanged-shaft-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:6fe7f14068b90d65ed1a57d60f4a899bbc09de3491f05351b9e5266780f8e11b"
+  "sources_hash": "sha256:b96876e2aac74705ca1edf4cd3cb9ff79ab7a107f8e19bfd825658af3f700429"
 }
 ```
 

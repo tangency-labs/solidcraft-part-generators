@@ -6,13 +6,18 @@ fn resolve(fields) {
         if hint != () { message += "; US standard code: " + hint.to_string(); }
         refuse("invalid", message);
     }
+    let ordering = code.split("-");
+    if ordering.len() > 2 || (ordering.len() == 2 && ordering[1] != "MB") {
+        refuse("invalid", "ordering rule: only one MB accessory alteration is available (US p.295)");
+    }
+    let base_code = ordering[0];
     let pos = 0;
-    for ch in code.chars() {
+    for ch in base_code.chars() {
         if ch >= '0' && ch <= '9' { break; }
         pos += 1;
     }
-    let typ = code.sub_string(0, pos);
-    let size = code.sub_string(pos);
+    let typ = base_code.sub_string(0, pos);
+    let size = base_code.sub_string(pos);
     let long_sleeve = table("types", typ, "long_sleeve");
     if long_sleeve == () {
         let known = table("known-types", typ, "source");
@@ -37,6 +42,17 @@ fn resolve(fields) {
     let material = table("types", typ, "material");
     let surface = table("types", typ, "surface");
     let desc = "MISUMI 2019 US p.294; H7 bore. Set-screw taps not modelled. Not made, endorsed or checked by MISUMI.";
+    if ordering.len() == 2 {
+        let screw_d = table("accessories", size, "thread_d").to_string();
+        let screw_length = table("accessories", size, "length").to_string();
+        let count = "2";
+        if long_sleeve.to_string() == "true" { count = "4"; }
+        let screw_material = "Stainless Steel";
+        if surface == "Black oxide" || surface == "Black anodize" {
+            screw_material = "4137 Alloy Steel (Black Oxide)";
+        }
+        desc += " MB accessory: " + count + " M" + screw_d + " x " + screw_length + " mm set screws, " + screw_material + "; supplied screws not modeled (US p.295).";
+    }
     #{ configuration: row.to_string(), parameters: #{ code: code }, properties: #{ part_number: code, material: material, surface: surface, description: desc } }
 }
 fn fields(configuration, parameters) { #{ code: parameters.code } }

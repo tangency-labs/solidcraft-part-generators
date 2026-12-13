@@ -2085,3 +2085,45 @@ pages = "300-301; PDF page index 0"
 # Ordering availability is transcribed separately from the dimensions table.
 # data/availability.csv cites S294: printed p.294 Standard Available Types
 # and Long Sleeve tables. A dimension row does not establish type availability.
+
+[[source]]
+id = "S295"
+catalogue = "MISUMI FA 2019 US: Hex Socket Set Screw included alteration table"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf"
+pages = "295; PDF page index 0"
+
+[[dimension]]
+id = 1001
+item = "MB supplied screw M3 length"
+value = 3
+status = "labelled"
+source = ["S295"]
+page = "295: Alterations, Hex Socket Set Screw included"
+note = "Nominal M3 x 3 mm accessory; no screw geometry or dimension pass claimed. Standard quantity 2, long sleeve quantity 4. Black oxide and black anodized supports include black oxide 4137 alloy steel screws; other supports include stainless steel screws."
+
+[[dimension]]
+id = 1002
+item = "MB supplied screw M4 length"
+value = 3
+status = "labelled"
+source = ["S295"]
+page = "295: Alterations, Hex Socket Set Screw included"
+note = "Nominal M4 x 3 mm accessory; no screw geometry or dimension pass claimed. Standard quantity 2, long sleeve quantity 4. Black oxide and black anodized supports include black oxide 4137 alloy steel screws; other supports include stainless steel screws."
+
+[[dimension]]
+id = 1003
+item = "MB supplied screw M5 length"
+value = 4
+status = "labelled"
+source = ["S295"]
+page = "295: Alterations, Hex Socket Set Screw included"
+note = "Nominal M5 x 4 mm accessory; no screw geometry or dimension pass claimed. Standard quantity 2, long sleeve quantity 4. Black oxide and black anodized supports include black oxide 4137 alloy steel screws; other supports include stainless steel screws."
+
+[[dimension]]
+id = 1004
+item = "MB supplied screw M6 length"
+value = 5
+status = "labelled"
+source = ["S295"]
+page = "295: Alterations, Hex Socket Set Screw included"
+note = "Nominal M6 x 5 mm accessory; no screw geometry or dimension pass claimed. Standard quantity 2, long sleeve quantity 4. Black oxide and black anodized supports include black oxide 4137 alloy steel screws; other supports include stainless steel screws."

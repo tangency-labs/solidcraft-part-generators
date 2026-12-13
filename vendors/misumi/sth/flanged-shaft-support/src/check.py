@@ -40,6 +40,10 @@ def evaluate(part, measurement, faces, flange_thickness=None):
     screw_key = 'long_screw_at' if long else 'screw_at'
     for key in (screw_key, 'thread_d'):
         r.rows.append(('GAP', key, s[key], '-', '', source, 'DECLARED GAP: independent probes not implemented; taps omitted. No measured pass claimed.'))
+    if part.screws is not None:
+        for key in ('thread_d', 'length', 'count'):
+            r.rows.append(('GAP', 'MB supplied screw '+key, str(part.screws[key]), '-', '',
+                           'S295 p.295', 'DECLARED GAP: supplied accessory is metadata only; screws not modeled.'))
     return r
 
 def thickness_probe(part):
