@@ -15,6 +15,59 @@ from hiwin_we_test.catalogue import BLOCKS, BOTTOM, LENGTHS, parse, rail_layout,
 from hiwin_we_test.tables import tables
 
 
+class SpecCheckEntry(unittest.TestCase):
+    """Exercise CI's module-level measurement wrapper without running SolidCraft."""
+
+    def test_inserted_body_references_use_the_wrapped_measurement(self):
+        import importlib
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        from runtime.model import spec_check
+        entry = importlib.import_module('hiwin_we_test.check')
+        codes = ('WER17R110C', 'WER17T110C', 'WEH17CAZAP',
+                 'WEW27CCZ0H', 'WEH35CA2R1000ZAP', 'WEW27CC2T1600ZAP')
+        for code in codes:
+            with self.subTest(code=code):
+                part = parse(code)
+                calls = []
+                result = object()
+
+                def measure(design, commands, out, name):
+                    calls.append(commands)
+                    if len(calls) == 1:
+                        return [{'bodies': [{'name': code}]}]
+                    return [{'faces': []}]
+
+                gen = SimpleNamespace(manifest={'entry': {'check': 'check:check'}},
+                                      module=lambda name: entry, check=entry.check)
+                with patch.object(entry, 'run_measure', measure), \
+                     patch.object(entry, 'evaluate_carriage', return_value=result), \
+                     patch.object(entry, 'evaluate_rail', return_value=result), \
+                     patch.object(entry, 'evaluate_bottom_rail', return_value=result), \
+                     patch.object(entry, 'rail_depths', return_value=[]):
+                    self.assertIs(spec_check(gen, part, Path('host.sc'), Path('out'),
+                                             'InsertedBody', code), result)
+                    self.assertIs(entry.run_measure, measure)
+                self.assertEqual(calls, [
+                    [{'command': 'inspect.measure', 'params': {}}],
+                    [{'command': 'model.faces', 'params': {'body': 'InsertedBody'}}]])
+
+    def test_measurement_error_restores_the_entry_hook(self):
+        import importlib
+        from types import SimpleNamespace
+        from unittest.mock import Mock, patch
+        from runtime.model import spec_check
+        entry = importlib.import_module('hiwin_we_test.check')
+        gen = SimpleNamespace(manifest={'entry': {'check': 'check:check'}},
+                              module=lambda name: entry, check=entry.check)
+        measure = Mock(side_effect=RuntimeError('measurement failed'))
+        with patch.object(entry, 'run_measure', measure):
+            with self.assertRaisesRegex(RuntimeError, 'measurement failed'):
+                spec_check(gen, parse('WER17R110C'), Path('host.sc'), Path('out'),
+                           'InsertedBody', 'WER17R110C')
+            self.assertIs(entry.run_measure, measure)
+
+
 class Catalogue(unittest.TestCase):
     def test_all_printed_models(self):
         self.assertEqual(len(BLOCKS), 10)

@@ -8,6 +8,8 @@ import math
 import re
 from dataclasses import replace
 
+from runtime.check import run_measure
+
 from .catalogue import BLOCKS, BOTTOM, read
 
 TOL = .005
@@ -446,7 +448,6 @@ def evaluate_carriage(part, bodies, faces):
 
 def check(part, design, out):
     """Measure the inserted design: all bodies first, then each body's faces."""
-    from runtime.check import run_measure
     name = 'we-' + part.kind
     bodies = run_measure(design, [{'command': 'inspect.measure', 'params': {}}], out, name)[0].get('bodies', [])
     commands = [{'command': 'model.faces', 'params': {'body': b['name']}} for b in bodies]
