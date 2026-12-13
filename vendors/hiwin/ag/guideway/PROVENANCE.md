@@ -166,7 +166,7 @@ Sources hash: `sha256:e3549ab8834a9ba528d0ba3807b073029f140d91f8f3a690cdd0203235
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- Incomplete diagnostic recipe: rectangular rail envelopes only; blocks, rail mounting holes and perpendicular mating interfaces are missing. No fit guarantee.
+- Incomplete diagnostic recipe: rectangular rail envelopes with nominal mounting bores and counterbores; blocks and perpendicular mating interfaces are missing. No fit guarantee.
 - Bottom-mount rail dimensions require HG chapter validation.
 - Seals, grease nipples, end caps, circulation and raceways are not modeled.
 - Mass and density are not published in the supplied chapter; mass rows are declared GAPs.

@@ -100,3 +100,28 @@ def evaluate(model, faces, longitudinal=0, edges=None):
                 rows.num(prefix + f'row {index+1} hole {n+1} offset',
                          expected, actual, .005, source)
     return rows
+
+
+def envelope(model, body, longitudinal=0):
+    """Measure printed L from the selected block's complete bounding box.
+
+    End caps belong to the printed total length even when their shape is
+    simplified. Do not substitute the assembly box or the metal core L1.
+    Other envelope labels use different datums and are deliberately left to
+    separate probes. Invalid or missing bounds fail rather than declare GAP.
+    """
+    if longitudinal not in (0, 1):
+        raise ValueError('Block longitudinal axis must be X or Y')
+    bounds = body.get('bbox', {})
+    lo, hi = bounds.get('min'), bounds.get('max')
+    valid = (isinstance(lo, (list, tuple)) and isinstance(hi, (list, tuple))
+             and len(lo) == len(hi) == 3)
+    if valid:
+        valid = all(isinstance(v, (int, float)) and not isinstance(v, bool)
+                    and math.isfinite(v) for v in (*lo, *hi))
+    if valid:
+        valid = all(a < b for a, b in zip(lo, hi))
+    actual = hi[longitudinal] - lo[longitudinal] if valid else None
+    rows = Rows()
+    rows.num('block L', float(SIZES[model]['L']), actual, .005, 'S210 p.210')
+    return rows

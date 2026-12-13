@@ -86,10 +86,12 @@ def evaluate_geometry(part, measured):
         mounting = block_measure.evaluate(part.model, probe.get('faces', []),
                                          0 if axis == 'x' else 1,
                                          probe.get('edges'))
+        mounting.rows.extend(block_measure.envelope(
+            part.model, probe.get('body', {}), 0 if axis == 'x' else 1).rows)
         # A geometric requirement replaces its unavailable summary probe.
         # Keep the individual hole/face rows, including failures: collapsing
         # them to one value could conceal a defect on the other mounting face.
-        inspected = {label for label in ('M', 'B', 'C', 'l')
+        inspected = {label for label in ('M', 'B', 'C', 'l', 'L')
                      if any(row[1].endswith(' ' + label)
                             for row in mounting.rows)}
         rows.rows = [row for row in rows.rows

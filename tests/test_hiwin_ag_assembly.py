@@ -115,3 +115,22 @@ class AssemblyLedger(unittest.TestCase):
                     rows = dimensions(model, incomplete).rows
                     self.assertIs(next(row[0] for row in rows if row[1] == key), False)
                     self.assertEqual(sum(row[0] == 'GAP' for row in rows), 2)
+
+    def test_live_block_length_replaces_summary_and_missing_bounds_fail(self):
+        from ag_assembly_tests.assembly import evaluate_geometry
+        for model in SIZES:
+            part, probes = self.fixture(model)
+            for axis in ('x', 'y'):
+                coordinate = 0 if axis == 'x' else 1
+                lo, hi = [5., 7., 11.], [6., 8., 12.]
+                hi[coordinate] = lo[coordinate] + float(SIZES[model]['L'])
+                body = {'closed': True, 'bbox': {'min': lo, 'max': hi}}
+                for valid in (True, False):
+                    if not valid:
+                        body.pop('bbox')
+                    probes['block_geometry'] = [(axis, {'body': body, 'faces': []})]
+                    rows = evaluate_geometry(part, probes).rows
+                    length = [r for r in rows if r[1] == 'block 1 L']
+                    with self.subTest(model=model, axis=axis, valid=valid):
+                        self.assertEqual(len(length), 1)
+                        self.assertIs(length[0][0], valid)

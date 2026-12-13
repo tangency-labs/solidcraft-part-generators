@@ -23,7 +23,9 @@ from these records; the checker reads the source records independently.
 measure envelopes, nominal bores, counterbores, depths, hole counts, centers,
 pitches and end distances. Block probes measure nominal mounting-hole
 patterns on both perpendicular faces and depths from complete circular rims.
-These extracted rows replace unavailable summary rows for M, B, C and l;
+Block total length L is measured from its complete bounding box, independently
+of core length L1. These extracted rows replace unavailable summary rows for
+L, M, B, C and l;
 individual hole failures remain visible. Other block dimensions remain failed
 requirements until measured. Fixture tests verify the probes, not built parts.
 

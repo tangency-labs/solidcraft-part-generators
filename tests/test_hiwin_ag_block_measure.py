@@ -161,3 +161,27 @@ class BlockDepthTests(unittest.TestCase):
                     with self.subTest(model=model, axis=axis):
                         rows = evaluate(model, fixture(model, axis), axis, bad).rows
                         self.assertTrue(any(r[0] is False for r in rows))
+
+
+class BlockEnvelopeTests(unittest.TestCase):
+    def test_total_length_all_sizes_axes_and_translation(self):
+        from ag_rail_tests.block_measure import envelope
+        for model, spec in SIZES.items():
+            for axis in (0, 1):
+                lo, hi = [17., -23., 61.], [18., -22., 62.]
+                hi[axis] = lo[axis] + float(spec['L'])
+                body = {'bbox': {'min': lo, 'max': hi}}
+                with self.subTest(model=model, axis=axis):
+                    self.assertIs(envelope(model, body, axis).rows[0][0], True)
+                    hi[axis] = lo[axis] + float(spec['L1'])
+                    self.assertIs(envelope(model, body, axis).rows[0][0], False)
+
+    def test_missing_reversed_nonfinite_and_flat_bounds_fail(self):
+        from ag_rail_tests.block_measure import envelope
+        for bounds in ({}, {'min': [], 'max': []},
+                       {'min': [0, 0, 0], 'max': [92.2, 1, 0]},
+                       {'min': [0, 0, 0], 'max': [-92.2, 1, 1]},
+                       {'min': [0, 0, 0], 'max': [92.2, float('nan'), 1]},
+                       {'min': [0, 0, 0], 'max': [92.2, True, 1]}):
+            with self.subTest(bounds=bounds):
+                self.assertIs(envelope('AG20H', {'bbox': bounds}).rows[0][0], False)
