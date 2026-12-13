@@ -47,3 +47,10 @@ No fillets are authored, so there are no fillet tangent lengths to fit.
 Offline tests check active hole counts, separation, edge margins, positive
 cut depths, and clearance from the approximate rail opening for every row.
 These tests establish arithmetic constraints only, not successful host builds.
+
+Malformed cylinder inspection data invalidates the entire nominal hole pattern.
+Nonfinite coordinates, nonpositive radii, incomplete vectors, and zero axes
+leave hole dimensions unmeasured and failing; they cannot produce a matching
+subset of holes. Cylinder axis magnitude does not change the measurements.
+Synthetic regression tests cover both rail counterbores and block mounting
+holes, including suppression of depth probes after an invalid inspection.

@@ -535,3 +535,63 @@ class PackageTableKeys(unittest.TestCase):
                 with patch.object(pathlib.Path, 'open', mock_open(read_data=contents)):
                     with self.assertRaisesRegex(ValueError, reason):
                         tables('qe-guideway')
+
+
+class InvalidCylinderMeasurements(unittest.TestCase):
+    def test_invalid_surface_invalidates_whole_pattern(self):
+        import copy
+        from vendors.hiwin.qe.guideway.src import check
+        rail_fixture = RailMeasurements().fixture()
+        block_fixture = BlockHoleMeasurements().fixture('QEH15CA')
+        defects = [None, False, {}, {'radius': 2},
+                   {'radius': 2, 'axis': [0, 0, 0], 'origin': [0, 0, 0]}]
+        valid = {'radius': 2, 'axis': [0, 0, 1], 'origin': [0, 20, 0]}
+        for key in ('radius', 'axis', 'origin'):
+            for value in (True, '2', float('nan'), float('inf'), None):
+                bad = copy.deepcopy(valid)
+                bad[key] = value if key == 'radius' else [0, value, 1]
+                defects.append(bad)
+        for radius in (0, -2):
+            defects.append(dict(valid, radius=radius))
+        for key in ('axis', 'origin'):
+            for vector in ([], [0, 1], [0, 0, 1, 0], 'XYZ'):
+                defects.append(dict(valid, **{key: vector}))
+        # cylinder=None denotes an ordinary noncylindrical face; exclude it
+        # from malformed cylinders and exercise malformed face records instead.
+        for bad in defects[1:]:
+            for fixture, probe in ((rail_fixture, check.rail_measurements),
+                                   (block_fixture, check.block_hole_measurements)):
+                _, part, measurement, faces = fixture
+                with self.subTest(code=part.code, cylinder=bad):
+                    damaged = faces + [{'cylinder': bad}]
+                    actual = probe(part, measurement, damaged)
+                    self.assertNotIn('hole_d', actual)
+                    self.assertNotIn('d', actual)
+        for faces in (None, {}, [None], [False]):
+            self.assertIsNone(check.measured_cylinders(faces))
+        self.assertEqual(check.measured_cylinders([{'cylinder': None}, {}]), [])
+
+    def test_invalid_inspection_does_not_schedule_depth_probes(self):
+        from vendors.hiwin.qe.guideway.src import check
+        for fixture, commands in ((RailMeasurements().fixture(), check.depth_commands),
+                                  (BlockHoleMeasurements().fixture('QEH15CA'),
+                                   check.block_depth_commands)):
+            _, part, measurement, faces = fixture
+            self.assertEqual(commands(part, measurement,
+                                      faces + [{'cylinder': {'radius': 2}}]), [])
+
+
+    def test_axis_magnitude_does_not_change_measurements(self):
+        import copy
+        from vendors.hiwin.qe.guideway.src import check
+        for fixture, probe in ((RailMeasurements().fixture(), check.rail_measurements),
+                              (BlockHoleMeasurements().fixture('QEH15CA'),
+                               check.block_hole_measurements)):
+            _, part, measurement, faces = fixture
+            baseline = probe(part, measurement, faces)
+            for scale in (1e-200, -1e-200, 1e200, -1e200):
+                changed = copy.deepcopy(faces)
+                for face in changed:
+                    face['cylinder']['axis'] = [0, 0, scale]
+                with self.subTest(code=part.code, scale=scale):
+                    self.assertEqual(probe(part, measurement, changed), baseline)

@@ -1,4 +1,4 @@
-"""Fail-closed catalog ledger; unmeasured dimensions remain GAPs."""
+"""Independent catalog checks; only uncited material density is a mass GAP."""
 import csv
 import math
 from runtime.check import Rows, run_measure, hole_cylinders
@@ -78,6 +78,44 @@ def closed_bounds(measurement):
     return lo, hi
 
 
+def measured_cylinders(faces):
+    """Validate inspection data before consolidating split cylindrical walls.
+
+    An invalid surface must invalidate the pattern, rather than disappear
+    and leave a matching subset. Infinite axes and nonpositive radii cannot
+    establish nominal hole dimensions. An empty list is a valid inspection
+    result with no measurable bores; None signals malformed inspection data.
+    """
+    if not isinstance(faces, list):
+        return None
+    normalized = []
+    for face in faces:
+        if not isinstance(face, dict):
+            return None
+        cylinder = face.get('cylinder')
+        if cylinder is None:
+            continue
+        if not isinstance(cylinder, dict):
+            return None
+        radius = cylinder.get('radius')
+        if (isinstance(radius, bool) or not isinstance(radius, (int, float))
+                or not math.isfinite(radius) or radius <= 0):
+            return None
+        for key in ('axis', 'origin'):
+            vector = cylinder.get(key)
+            if not isinstance(vector, (list, tuple)) or len(vector) != 3:
+                return None
+            if any(isinstance(v, bool) or not isinstance(v, (int, float))
+                   or not math.isfinite(v) for v in vector):
+                return None
+        norm = math.hypot(*cylinder['axis'])
+        if not math.isfinite(norm) or norm == 0:
+            return None
+        axis = [v/norm for v in cylinder['axis']]
+        normalized.append({'cylinder': dict(cylinder, axis=axis)})
+    return hole_cylinders(normalized)
+
+
 def rail_measurements(part, measurement, faces):
     """Probe a rail in XYZ = width, length, height; never use design tables.
 
@@ -90,7 +128,7 @@ def rail_measurements(part, measurement, faces):
         return {}
     lo, hi = bounds
     result = dict(WR=hi[0]-lo[0], rail_length=hi[1]-lo[1], HR=hi[2]-lo[2])
-    cylinders = hole_cylinders(faces)
+    cylinders = measured_cylinders(faces)
     # A rail has only vertical mounting bores. Unexpected cylinders must not
     # disappear through a filter and leave an apparently correct subset.
     if not cylinders or any(abs(c['axis'][2]) < .999999 for c in cylinders):
@@ -138,7 +176,7 @@ def depth_commands(part, measurement, faces):
     center = (bounds['min'][0] + bounds['max'][0])/2
     shoulder_x = center + (spec['d'] + spec['D'])/4
     top_x = center + (actual['D'] + actual['WR'])/4
-    stations = sorted({c['origin'][1] for c in hole_cylinders(faces)})
+    stations = sorted({c['origin'][1] for c in measured_cylinders(faces)})
     return [{'command': 'inspect.measure', 'params': {'items': [
         {'type': 'face', 'body': part.code, 'point': [top_x, y, top]},
         {'type': 'face', 'body': part.code,
@@ -180,9 +218,9 @@ def block_hole_measurements(part, measurement, faces):
     """
     if not block_measurements(measurement):
         return {}
-    cylinders = hole_cylinders(faces)
+    cylinders = measured_cylinders(faces)
     expected_count = 2 if part.block[-2] == 'S' else 4
-    if len(cylinders) != expected_count:
+    if cylinders is None or len(cylinders) != expected_count:
         return {}
     if any(abs(c['axis'][2]) < .999999 for c in cylinders):
         return {}
@@ -237,7 +275,7 @@ def block_depth_commands(part, measurement, faces):
     top = bounds['max'][2]
     center_x = (bounds['min'][0]+bounds['max'][0])/2
     commands = []
-    for cylinder in hole_cylinders(faces):
+    for cylinder in measured_cylinders(faces):
         x, y, _ = cylinder['origin']
         # The outward land lies halfway between the bore rim and block edge.
         edge = bounds['min'][0] if x < center_x else bounds['max'][0]
