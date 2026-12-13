@@ -14,7 +14,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |----|----------|-----|-----------|
 | S1 | MISUMI FA 2019 US standard straight single and double dimension tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf | 374–375 |
 
-663 cited rows (663 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+689 cited rows (26 derived, 663 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -681,6 +681,32 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1433 | LMUWR seal_max_c | 120 | S1 | 375 | labelled |
 | 1434 | LMUWR finish | Low temperature black chrome plating | S1 | 375 | labelled |
 | 1435 | LMUWR minimum shaft size | 5 | S1 | 374 | labelled |
+| 1436 | single5 groove_first_end_land | 2.4 | S1 | 375 | derived |
+| 1437 | single6 groove_first_end_land | 2.75 | S1 | 375 | derived |
+| 1438 | single8 groove_first_end_land | 3.25 | S1 | 375 | derived |
+| 1439 | single10 groove_first_end_land | 3.5 | S1 | 375 | derived |
+| 1440 | single12 groove_first_end_land | 3.5 | S1 | 375 | derived |
+| 1441 | single13 groove_first_end_land | 3.7 | S1 | 375 | derived |
+| 1442 | single16 groove_first_end_land | 5.25 | S1 | 375 | derived |
+| 1443 | single20 groove_first_end_land | 5.75 | S1 | 375 | derived |
+| 1444 | single25 groove_first_end_land | 9 | S1 | 375 | derived |
+| 1445 | single30 groove_first_end_land | 9.75 | S1 | 375 | derived |
+| 1446 | single35 groove_first_end_land | 10.25 | S1 | 375 | derived |
+| 1447 | single40 groove_first_end_land | 9.75 | S1 | 375 | derived |
+| 1448 | single50 groove_first_end_land | 13 | S1 | 375 | derived |
+| 1449 | double5 groove_first_end_land | 3.8 | S1 | 375 | derived |
+| 1450 | double6 groove_first_end_land | 4 | S1 | 375 | derived |
+| 1451 | double8 groove_first_end_land | 5 | S1 | 375 | derived |
+| 1452 | double10 groove_first_end_land | 5.5 | S1 | 375 | derived |
+| 1453 | double12 groove_first_end_land | 5.5 | S1 | 375 | derived |
+| 1454 | double13 groove_first_end_land | 7.5 | S1 | 375 | derived |
+| 1455 | double16 groove_first_end_land | 8.5 | S1 | 375 | derived |
+| 1456 | double20 groove_first_end_land | 9.5 | S1 | 375 | derived |
+| 1457 | double25 groove_first_end_land | 15 | S1 | 375 | derived |
+| 1458 | double30 groove_first_end_land | 17 | S1 | 375 | derived |
+| 1459 | double35 groove_first_end_land | 18 | S1 | 375 | derived |
+| 1460 | double40 groove_first_end_land | 15 | S1 | 375 | derived |
+| 1461 | double50 groove_first_end_land | 22 | S1 | 375 | derived |
 
 Data tables (every row cites a source id and page):
 
@@ -691,7 +717,7 @@ Data tables (every row cites a source id and page):
 - `data/tolerances.csv`: 30 rows
 - `data/types.csv`: 17 rows
 
-Sources hash: `sha256:bc94670f19f3e519575560212346c88db916523f80e76389bfba136411882cb8` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:1f951caacfe3f00bf2fdecb3a8b2784689379a83177a16c83debca9d7ae36c60` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -720,7 +746,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lb.linear-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:bc94670f19f3e519575560212346c88db916523f80e76389bfba136411882cb8"
+  "sources_hash": "sha256:1f951caacfe3f00bf2fdecb3a8b2784689379a83177a16c83debca9d7ae36c60"
 }
 ```
 

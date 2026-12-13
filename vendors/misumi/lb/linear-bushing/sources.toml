@@ -5972,3 +5972,237 @@ status = "labelled"
 source = ["S1"]
 page = "374"
 note = "Black chrome applicability table: double shaft sizes 5–30 mm; single sizes 3–30 mm. This restriction wins over the shared dimension table."
+
+[[dimension]]
+id = 1436
+item = "single5 groove_first_end_land"
+value = 2.4
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1437
+item = "single6 groove_first_end_land"
+value = 2.75
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1438
+item = "single8 groove_first_end_land"
+value = 3.25
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1439
+item = "single10 groove_first_end_land"
+value = 3.5
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1440
+item = "single12 groove_first_end_land"
+value = 3.5
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1441
+item = "single13 groove_first_end_land"
+value = 3.7
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1442
+item = "single16 groove_first_end_land"
+value = 5.25
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1443
+item = "single20 groove_first_end_land"
+value = 5.75
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1444
+item = "single25 groove_first_end_land"
+value = 9
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1445
+item = "single30 groove_first_end_land"
+value = 9.75
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1446
+item = "single35 groove_first_end_land"
+value = 10.25
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1447
+item = "single40 groove_first_end_land"
+value = 9.75
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1448
+item = "single50 groove_first_end_land"
+value = 13
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1449
+item = "double5 groove_first_end_land"
+value = 3.8
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1450
+item = "double6 groove_first_end_land"
+value = 4
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1451
+item = "double8 groove_first_end_land"
+value = 5
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1452
+item = "double10 groove_first_end_land"
+value = 5.5
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1453
+item = "double12 groove_first_end_land"
+value = 5.5
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1454
+item = "double13 groove_first_end_land"
+value = 7.5
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1455
+item = "double16 groove_first_end_land"
+value = 8.5
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1456
+item = "double20 groove_first_end_land"
+value = 9.5
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1457
+item = "double25 groove_first_end_land"
+value = 15
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1458
+item = "double30 groove_first_end_land"
+value = 17
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1459
+item = "double35 groove_first_end_land"
+value = 18
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1460
+item = "double40 groove_first_end_land"
+value = 15
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[dimension]]
+id = 1461
+item = "double50 groove_first_end_land"
+value = 22
+status = "derived"
+source = ["S1"]
+page = "375"
+note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."

@@ -6,11 +6,13 @@ The recipe makes the shaft bore and, for sizes 5 and larger, two retaining groov
 
 The checker distinguishes the bore from the outside cylindrical wall and groups
 split faces before measuring. Groove-root diameter has an independent cylindrical-face check. Both groove widths and the spacing between inner groove walls use independent
-face-distance measurements; omitted end rounds
+face-distance measurements. A fourth measurement locates the first groove from
+the first end: the centered nominal layout gives `(L-B)/2-W`. This is a
+derived layout consistency check, not a separately printed tolerance; omitted end rounds
 and mass also remain GAP rows without a measured value; absent grooves are not treated as printed zero dimensions.
 
 Ordering codes use an unpadded shaft size and at most one grease suffix (L, G
-or H). Unknown types are invalid; 181 recognized pending types from catalog spreads 374–391 are refused as valid types not yet modeled.
+or H). Unknown types are invalid; 179 recognized pending types from catalog spreads 374–391 are refused as valid types not yet modeled.
 Length, tapping and finish alterations are refused. Grease suffixes remain
 part of the inserted part number. These rules do not establish geometry
 coverage for the pending types.

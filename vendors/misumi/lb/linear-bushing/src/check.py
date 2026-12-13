@@ -53,6 +53,11 @@ def check(part, design, out):
             commands.append({'command': 'inspect.measure', 'params': {'items': [
                 {'type': 'face', 'body': part.code, 'point': [a, radial, 0]},
                 {'type': 'face', 'body': part.code, 'point': [b, radial, 0]}]}})
+        # An end-annulus point outside the bore selects the first end face.
+        # Width and spacing alone do not locate the pair along the sleeve.
+        commands.append({'command': 'inspect.measure', 'params': {'items': [
+            {'type': 'face', 'body': part.code, 'point': [0, radial, 0]},
+            {'type': 'face', 'body': part.code, 'point': [first-width, radial, 0]}]}})
     result = run_measure(design, commands, out, part.design_name)
     measurement, faces = result[:2]
     faces = faces['faces'] if isinstance(faces, dict) else faces[0]['faces']
@@ -91,6 +96,11 @@ def check(part, design, out):
                                              ('groove_span', 'groove_span'))):
             dimension(rows, part, name, key,
                       distances[index] if index < len(distances) else None)
+        expected_land = (float(part.spec['length']) - float(part.spec['groove_span']))/2 - float(part.spec['groove_w'])
+        rows.num('groove_first_end_land', expected_land,
+                 distances[3] if len(distances) > 3 else None, .005, 'S1 p.375',
+                 'Nominal layout consistency: centered groove pair gives (L-B)/2-W; '
+                 'derived from printed dimensions, not an additional catalog tolerance.')
     for key in ('end_r','mass_g'):
         # No independent measurement exists for these dimensions. Rows.gap treats
         # None as a failed measurement, so record an explicit declaration rather

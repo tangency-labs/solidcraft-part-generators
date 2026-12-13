@@ -132,7 +132,8 @@ class LinearBushingCheck(unittest.TestCase):
                                  max=[float(spec['length'])+axial_shift, outer, outer]))]), dict(faces=faces)]
         if float(spec['groove_w']):
             if distances is None:
-                distances = [float(spec['groove_w'])] * 2 + [float(spec['groove_span'])]
+                distances = [float(spec['groove_w'])] * 2 + [float(spec['groove_span']),
+                    (float(spec['length'])-float(spec['groove_span']))/2-float(spec['groove_w'])]
             result.extend(dict(distance_mm=d) for d in distances)
         checker = gen.module('check')
         with patch.object(checker, 'run_measure', return_value=result):
@@ -196,6 +197,14 @@ class LinearBushingCheck(unittest.TestCase):
                 rows = self.measure(distances=distances)
                 self.assertTrue(any(r[0] is False and r[1].startswith('groove_')
                                     for r in rows))
+
+    def test_shifted_groove_pair_fails_even_with_correct_widths_and_spacing(self):
+        for end_land in (None, 2.3, 4.3):
+            with self.subTest(end_land=end_land):
+                rows = self.measure(distances=[1.3, 1.3, 20.4, end_land])
+                self.assertFalse(next(r[0] for r in rows if r[1] == 'groove_first_end_land'))
+                self.assertTrue(all(r[0] for r in rows
+                                    if r[1] in ('groove_w first', 'groove_w last', 'groove_span')))
 
     def test_absent_grooves_have_no_dimension_rows(self):
         rows = self.measure(code='LMU3', bore=1.5)
