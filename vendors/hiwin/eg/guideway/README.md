@@ -19,7 +19,10 @@ per rail. Interchangeable blocks permit Z0/ZA and C/H/P; matched assemblies
 also permit ZB and SP/UP. Stainless is limited to EG15C. Special drawings,
 accessories and multi-rail sets require separate geometry and are refused.
 The recipe supplies catalog envelopes, nominal mounting bores and approximate
-end extensions. Supplied CI feedback reports passing insertion and spec checks
+end extensions. A lubrication fitting envelope retains the printed G extension
+and H2 center height; its square 1 mm transverse shape is appearance, approximate.
+The checker measures G against the end-cap face and H2 against the steel top;
+missing or shifted fitting geometry fails these rows. Supplied CI feedback reports passing insertion and spec checks
 for the 30 listed codes and their refused examples. Declared GAPs remain
 unverified geometry and do not establish a catalog match.
 No manufacturer CAD or photographs are included. See `not_guaranteed` and

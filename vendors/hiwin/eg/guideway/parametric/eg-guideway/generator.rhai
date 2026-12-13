@@ -157,9 +157,10 @@ fn block_or_set(code) {
     for pair in [["rail_w", "WR"], ["rail_h", "HR"]] {
         params[pair[0]] = tnum("rails", size, pair[1]).to_string()+" mm";
     }
-    for pair in [["block_w", "W"], ["block_h", "H"], ["block_bottom", "H1"], ["hole_b", "B"]] {
+    for pair in [["grease_length", "G"], ["grease_drop", "H2"], ["block_w", "W"], ["block_h", "H"], ["block_bottom", "H1"], ["hole_b", "B"]] {
         params[pair[0]] = tnum(tbl, size, pair[1]).to_string()+" mm";
     }
+    params.grease_width = tnum("params", "grease_width", "value").to_string()+" mm";
     params.block_length = block_length.to_string()+" mm";
     params.steel_length = tnum(tbl, size, "L1_"+variant).to_string()+" mm";
     let hole_c = 0.0;
@@ -179,5 +180,5 @@ fn block_or_set(code) {
     params.centre1 = (center-offset).to_string()+" mm";
     params.centre2 = (center+offset).to_string()+" mm";
     #{ configuration: base.to_string(), parameters: params,
-       properties: #{ part_number: code, description: "HIWIN EG catalog envelope, pp.57-59. Nominal mounting bores. Raceway and flange profiles not modeled; end caps and block spacing appearance, approximate. Not made, endorsed or checked by HIWIN." } }
+       properties: #{ part_number: code, description: "HIWIN EG catalog envelope, pp.57-59. Nominal mounting bores. Raceway and flange profiles not modeled; end caps, lubrication fitting shape and block spacing appearance, approximate. Not made, endorsed or checked by HIWIN." } }
 }

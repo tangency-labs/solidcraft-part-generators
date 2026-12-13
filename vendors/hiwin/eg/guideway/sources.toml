@@ -169,7 +169,17 @@ text = "\"Published\" = printed in a catalogue table or text. All dimensions are
 text = "modelling choices where the catalogue gives no dimension."
 
 [[note]]
-text = "Source count for family EG: 15 rows (1200-1214): 13 published, 2 approximate (rows 1206 and 1213 carry an approximate part too); one document (S15, the same catalogue as S7)."
+text = "Source count for family EG: 16 rows (1200-1215): 13 published, 3 approximate (rows 1206 and 1213 carry an approximate part too); one document (S15, the same catalogue as S7)."
 
 [[note]]
 text = "Not drawn: the bottom-mounted T rail (no tapped-hole dimensions are printed), the dust-protection block lengths ZZ / DD / KK (p.53), end seals / scrapers / bolt caps, accuracy and preload effects (recorded in the code only)."
+
+[[dimension]]
+id = 1215
+item = "Lubrication fitting transverse envelope width and height"
+value = "1 mm"
+source = []
+source_text = "-"
+page = "-"
+status = "approximate"
+note = "Appearance only, approximate square envelope; not a fitting diameter or drawn-only measurement. G extension and H2 center height independently retain printed values from S15 pp.57-59."

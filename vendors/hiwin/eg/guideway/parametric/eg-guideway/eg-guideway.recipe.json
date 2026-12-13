@@ -3,6 +3,33 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "grease_length",
+        "expression": "5.7",
+        "unit": "mm",
+        "comment": "G/H2: S15 pp.57-59; transverse width is appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "grease_drop",
+        "expression": "5.5",
+        "unit": "mm",
+        "comment": "G/H2: S15 pp.57-59; transverse width is appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "grease_width",
+        "expression": "1",
+        "unit": "mm",
+        "comment": "G/H2: S15 pp.57-59; transverse width is appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "rail_length",
         "expression": "280.0",
         "unit": "mm",
@@ -737,6 +764,38 @@
       }
     },
     {
+      "command": "solid.box",
+      "params": {
+        "length": "grease_length",
+        "width": "grease_width",
+        "height": "grease_width",
+        "corner": [
+          "centre1-block_length/2-grease_length",
+          "-grease_width/2",
+          "block_h-grease_drop-grease_width/2"
+        ],
+        "operation": "new",
+        "body_name": "Block 1 Grease (appearance, approximate)",
+        "name": "block1GreaseEnvelope"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "grease_length",
+        "width": "grease_width",
+        "height": "grease_width",
+        "corner": [
+          "centre2-block_length/2-grease_length",
+          "-grease_width/2",
+          "block_h-grease_drop-grease_width/2"
+        ],
+        "operation": "new",
+        "body_name": "Block 2 Grease (appearance, approximate)",
+        "name": "block2GreaseEnvelope"
+      }
+    },
+    {
       "command": "config.configure",
       "params": {
         "params": [
@@ -759,7 +818,10 @@
           "hole_d",
           "hole_depth",
           "centre1",
-          "centre2"
+          "centre2",
+          "grease_length",
+          "grease_drop",
+          "grease_width"
         ],
         "features": [
           "RailEnvelope",
@@ -780,7 +842,9 @@
           "block2End1",
           "block2EndChannel1",
           "block2ShortMountingBores",
-          "block2LongMountingBores"
+          "block2LongMountingBores",
+          "block1GreaseEnvelope",
+          "block2GreaseEnvelope"
         ]
       }
     },
@@ -827,7 +891,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "5.7",
+          "param:grease_drop": "5.5",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -874,7 +943,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "5.7",
+          "param:grease_drop": "5.5",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -921,7 +995,12 @@
           "suppress:block2End1": false,
           "suppress:block2EndChannel1": false,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": false
+          "suppress:block2LongMountingBores": false,
+          "param:grease_length": "12",
+          "param:grease_drop": "6",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": false
         }
       }
     },
@@ -968,7 +1047,12 @@
           "suppress:block2End1": false,
           "suppress:block2EndChannel1": false,
           "suppress:block2ShortMountingBores": false,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "12",
+          "param:grease_drop": "8",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": false
         }
       }
     },
@@ -1015,7 +1099,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "12",
+          "param:grease_drop": "8",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -1062,7 +1151,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "12",
+          "param:grease_drop": "8.5",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -1109,7 +1203,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "5.7",
+          "param:grease_drop": "5.5",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -1156,7 +1255,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "12",
+          "param:grease_drop": "6",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -1203,7 +1307,12 @@
           "suppress:block2End1": false,
           "suppress:block2EndChannel1": false,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": false
+          "suppress:block2LongMountingBores": false,
+          "param:grease_length": "12",
+          "param:grease_drop": "8",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": false
         }
       }
     },
@@ -1250,7 +1359,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "12",
+          "param:grease_drop": "8",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -1297,7 +1411,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "12",
+          "param:grease_drop": "8",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -1344,7 +1463,12 @@
           "suppress:block2End1": false,
           "suppress:block2EndChannel1": false,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": false
+          "suppress:block2LongMountingBores": false,
+          "param:grease_length": "12",
+          "param:grease_drop": "8.5",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": false
         }
       }
     },
@@ -1391,7 +1515,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "12",
+          "param:grease_drop": "8.5",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -1438,7 +1567,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "5.7",
+          "param:grease_drop": "5.5",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -1485,7 +1619,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "12",
+          "param:grease_drop": "6",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -1532,7 +1671,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "5.7",
+          "param:grease_drop": "5.5",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": true,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -1579,7 +1723,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "12",
+          "param:grease_drop": "6",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": true,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -1626,7 +1775,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "12",
+          "param:grease_drop": "8",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": true,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -1673,7 +1827,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "12",
+          "param:grease_drop": "8",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": true,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -1720,7 +1879,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "12",
+          "param:grease_drop": "8.5",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": true,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -1767,7 +1931,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "5.7",
+          "param:grease_drop": "5.5",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": true,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     },
@@ -1814,7 +1983,12 @@
           "suppress:block2End1": true,
           "suppress:block2EndChannel1": true,
           "suppress:block2ShortMountingBores": true,
-          "suppress:block2LongMountingBores": true
+          "suppress:block2LongMountingBores": true,
+          "param:grease_length": "12",
+          "param:grease_drop": "6",
+          "param:grease_width": "1",
+          "suppress:block1GreaseEnvelope": false,
+          "suppress:block2GreaseEnvelope": true
         }
       }
     }

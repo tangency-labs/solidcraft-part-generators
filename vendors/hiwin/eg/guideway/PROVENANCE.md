@@ -14,7 +14,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |----|----------|-----|-----------|
 | S15 | HIWIN "Linear Guideway" catalogue, form G99TE24-2410 (2024), EG Series, Low Profile Ball Type (section 2-2); the same document as S7 (HG series generator), cited separately for this generator; page numbers are the printed ones, PDF page = printed + 3 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | p.44-45 (2-2-3 model number), p.46 (2-2-4 Tables 2-2-1 and 2-2-2), p.49 (2-2-6 preload), p.54 (Tables 2-2-18, 2-2-19), p.56 (2-2-12, Table 2-2-22, Eq. 2.2), p.57-59 (2-2-13 dimension tables (1) EGH-SA/CA, (2) EGW-SA/CA, (3) EGW-SB/CB) |
 
-15 cited rows (2 approximate, 13 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+16 cited rows (3 approximate, 13 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -33,6 +33,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1212 | Preload classes: interchangeable Z0, ZA; non-interchangeable Z0, ZA, ZB, for all sizes 15-35 (Table 2-2-9 prints ZB stiffness for EG15S and EG15C; the "-" in the EG15 ZB column of the tolerance tables only means no tolerance value) |  | S15 | p.49; p.54 Tables 2-2-18, 2-2-19 | published |
 | 1213 | Block envelope W x L1 x (H - H1) with the rail channel cut to the rail envelope WR x (HR - H1); rail drawn as a WR x HR box |  |  | - | approximate |
 | 1214 | Gap of 10 mm between two blocks on one rail |  |  | - | approximate |
+| 1215 | Lubrication fitting transverse envelope width and height | 1 mm |  | - | approximate |
 
 Data tables (every row cites a source id and page):
 
@@ -40,11 +41,11 @@ Data tables (every row cites a source id and page):
 - `data/egh.csv`: 5 rows
 - `data/egw.csv`: 5 rows
 - `data/masses.csv`: 10 rows
-- `data/params.csv`: 4 rows
+- `data/params.csv`: 5 rows
 - `data/rails.csv`: 5 rows
 - `data/refusals.csv`: 8 rows
 
-Sources hash: `sha256:535980c02dd121da5ddd1507f04220a98f31cbe3b5775a9cfaed758fb3a41ec6` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:fed3be93a6d7138dde4f0ce0975da636ff5f41d5339a886645bdb1571b455c63` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -60,12 +61,12 @@ Sources hash: `sha256:535980c02dd121da5ddd1507f04220a98f31cbe3b5775a9cfaed758fb3
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- Catalog envelopes only: flange outline, ball raceways, seals, lubrication fittings and end-cap shape not modeled
+- Catalog envelopes only: flange outline, ball raceways, seals and end-cap shape not modeled; lubrication fitting shape is appearance, approximate
 - End extensions are appearance, approximate; no split into caps and seals
 - Nominal mounting bores only; thread helices not modeled
 - Rail, block and one/two-block assembly ordering fields exposed; special parts, accessories and multi-rail sets are refused
 - Mass GAP: raceway and recirculation voids are not modeled; block plastic end caps and seals are excluded
-- K1, K2, G, T, T1, H2 and H3 feature geometry pending; not modeled
+- K1, K2, T, T1 and H3 feature geometry pending; not modeled
 - Block spacing uses an approximate 10 mm illustration gap
 
 ## Stamp stored on a placed part
@@ -75,7 +76,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.eg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:535980c02dd121da5ddd1507f04220a98f31cbe3b5775a9cfaed758fb3a41ec6"
+  "sources_hash": "sha256:fed3be93a6d7138dde4f0ce0975da636ff5f41d5339a886645bdb1571b455c63"
 }
 ```
 

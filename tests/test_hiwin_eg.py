@@ -188,7 +188,7 @@ class EgCatalogue(unittest.TestCase):
         with patch.object(checker, 'run_measure', return_value=[{'bodies': bodies}]):
             rows = checker.check(eg.parse('EGH20CA2R1000ZAH'), None, None).rows
         gaps = {row[1]: row for row in rows if row[0] == 'GAP'}
-        for dimension in ('K1', 'K2', 'G', 'T', 'H2', 'H3'):
+        for dimension in ('K1', 'K2', 'T', 'H3'):
             self.assertIn('Block '+dimension, gaps)
             self.assertIn('Block 2 '+dimension, gaps)
         masses = [row for row in gaps.values() if 'mass kg (' in row[1]]
@@ -470,6 +470,39 @@ class EgIndependentPositions(unittest.TestCase):
                 ys = [r for r in positions if r[1].endswith(' Y')]
                 self.assertTrue(all(r[0] is (shift == 0) for r in ys))
 
+    def test_grease_datums_use_measured_bounds_for_every_size(self):
+        from unittest.mock import patch
+        for size in eg.SIZES:
+            for series, mount in (('EGH', 'A'), ('EGW', 'A'), ('EGW', 'B')):
+                for load in ('S', 'C'):
+                    part = eg.parse(f'{series}{size}{load}{mount}')
+                    raw = (eg._EGH if series == 'EGH' else eg._EGW)[size]
+                    length, height = part.block['L'], part.block['H']
+                    extension, drop = float(raw['G']), float(raw['H2'])
+                    for shift, missing in ((0, False), (1, False), (0, True)):
+                        # Translate every datum away from the recipe origin.
+                        center, top = 123, height+17
+                        end = center-length/2
+                        bodies = [dict(name='Block 1', bbox=dict(
+                            min=[center-part.block['L1']/2, -50, 17],
+                            max=[center+part.block['L1']/2, 50, top])),
+                            dict(name='Block 1 End -1 (appearance, approximate)',
+                                 bbox=dict(min=[end, -50, 17], max=[end+1, 50, top]))]
+                        if not missing:
+                            bodies.append(dict(name='Block 1 Grease (appearance, approximate)',
+                                bbox=dict(min=[end-extension+shift, -.5, top-drop-.5+shift],
+                                          max=[end+shift, .5, top-drop+.5+shift])))
+                        with self.subTest(size=size, series=series, load=load,
+                                          mount=mount, shift=shift, missing=missing):
+                            with patch.object(self.checker, 'run_measure',
+                                              return_value=[{'bodies': bodies}]):
+                                rows = self.checker.check(part, None, None).rows
+                            datums = [r for r in rows if r[1] in (
+                                'Block 1 G', 'Block 1 H2', 'Block 1 grease attachment')]
+                            self.assertEqual(len(datums), 3)
+                            self.assertTrue(all(r[0] is (shift == 0 and not missing)
+                                                for r in datums))
+
     def test_unmodeled_printed_features_are_declared_gaps(self):
         from unittest.mock import patch
         from runtime.check import GAP
@@ -477,7 +510,7 @@ class EgIndependentPositions(unittest.TestCase):
             with patch.object(self.checker, 'run_measure', return_value=[{'bodies': []}]):
                 rows = self.checker.check(eg.parse(code), None, None).rows
             features = [r for r in rows if r[1] in {
-                'Block '+label for label in ('K1', 'K2', 'G', 'T', 'T1', 'H2', 'H3')}]
+                'Block '+label for label in ('K1', 'K2', 'T', 'T1', 'H3')}]
             self.assertTrue(features)
             self.assertTrue(all(r[0] == GAP and r[3] == '-' for r in features))
 
