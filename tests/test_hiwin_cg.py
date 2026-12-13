@@ -362,6 +362,34 @@ class CGBlockMeasurements(unittest.TestCase):
                     for label in ('B', 'C', 'C1', 'M'):
                         self.assertIs(next(r for r in rows if r[1] == 'block.'+label)[0], False)
 
+    def test_block_height_difference_all_rows_and_translations(self):
+        import copy
+        for model, spec in cg.BLOCKS.items():
+            part = cg.parse(model+'Z0C')
+            body, faces = self.fixture(model)
+            height = float(spec['H'])-float(spec['H1'])
+            for offset in (-150, 0, 207):
+                valid = copy.deepcopy(body)
+                box = valid['bodies'][0]['bbox']
+                box['min'][2] = offset
+                box['max'][2] = offset+height
+                for fault in (None, 'short', 'tall', 'missing', 'open'):
+                    bad = copy.deepcopy(valid)
+                    if fault == 'missing':
+                        bad['bodies'] = []
+                    elif fault == 'open':
+                        bad['bodies'][0]['closed'] = False
+                    elif fault:
+                        bad['bodies'][0]['bbox']['max'][2] += .1 if fault == 'tall' else -.1
+                    with self.subTest(model=model, offset=offset, fault=fault):
+                        rows = self.checker.evaluate_block(part, bad, faces).rows
+                        row = next(r for r in rows if r[1] == 'block height H-H1')
+                        self.assertIs(row[0], fault is None)
+                        self.assertIn(spec['source']+' p.'+spec['page'], row[5])
+                        # A translated thickness must never supply the rail datum.
+                        for label in ('block.H', 'block.H1'):
+                            self.assertIs(next(r for r in rows if r[1] == label)[0], False)
+
     def test_six_hole_flanges_every_size(self):
         for model, spec in cg.BLOCKS.items():
             if not model.endswith('C'):

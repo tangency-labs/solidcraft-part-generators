@@ -19,6 +19,8 @@ Assembly geometry, DD seals, cover strips, reinforced caps, grease nipples and
 end caps remain unfinished or not modeled. The Python checker inventories
 printed dimensions independently from `data/`, never from design tables.
 Missing measurements fail; printed masses are GAPs without a cited density.
+Block-only checks compare measured envelope height with the printed difference
+H-H1. That difference does not establish either assembly datum separately.
 Nominal threaded holes do not establish thread pitch. Assembly codes remain in
 `codes.txt` so CI exposes their missing recipe support instead of hiding it.
 

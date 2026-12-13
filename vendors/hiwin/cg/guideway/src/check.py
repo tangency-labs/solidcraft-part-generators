@@ -319,6 +319,11 @@ def evaluate_block(part, measurement, faces, edges=()):
         measured['block.l'] = depths[0][2]
     rows = evaluate(part, measured)
     source = spec['source'] + ' p.' + spec['page']
+    bounds = single_body_bounds(measurement)
+    rows.num('block height H-H1', float(spec['H'])-float(spec['H1']),
+             bounds[1][2]-bounds[0][2] if bounds else None, 1e-6, source,
+             'Difference of printed assembly datums H and H1; measured block envelope height. '
+             'This does not establish either assembly datum separately.')
     flange = part.model.endswith('C')
     rows.eq('block mounting hole count', 6 if flange else 4, len(stations), source)
     width, length, b, c = (float(spec[k]) for k in ('W', 'L', 'B', 'C'))
