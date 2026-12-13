@@ -10,7 +10,6 @@ import math
 from runtime.check import Rows, hole_cylinders, uniq
 from runtime.proof.section import Edge
 from .rail import requirements
-from .check import declared_gap
 
 
 def rim_levels(cylinder, edges):
@@ -64,6 +63,8 @@ def rim_levels(cylinder, edges):
 
 
 def evaluate(part, axis, body, faces, edges=None):
+    if axis not in ('x', 'y'):
+        raise ValueError('Rail axis must be x or y')
     spec = requirements(part, axis)
     rows = Rows()
     source = 'S210 p.210'
@@ -77,8 +78,28 @@ def evaluate(part, axis, body, faces, edges=None):
         value = hi[coordinate] - lo[coordinate] if lo and hi else None
         rows.num(prefix + name, spec[name], value, .005,
                  'S209 p.209' if name == 'length' else source)
-    holes = hole_cylinders(faces)
-    vertical = [h for h in holes if abs(h['axis'][2]) > .999999]
+    valid_faces = []
+    invalid = 0
+    for face in faces:
+        cylinder = face.get('cylinder')
+        if cylinder:
+            direction = cylinder.get('axis', [])
+            valid = (len(direction) == 3
+                     and all(isinstance(v, (int, float)) and not isinstance(v, bool)
+                             and math.isfinite(v) for v in direction))
+            if not valid or not math.isfinite(math.hypot(*direction)) or math.hypot(*direction) == 0:
+                invalid += 1
+                continue
+        valid_faces.append(face)
+    if invalid:
+        rows.eq(prefix + 'valid cylinder axes', 0, invalid, source)
+    holes = hole_cylinders(valid_faces)
+    def is_vertical(hole):
+        direction = hole['axis']
+        norm = math.sqrt(sum(value*value for value in direction))
+        return (math.isfinite(norm) and norm > 0
+                and all(abs(direction[i]/norm) <= 1e-7 for i in (0, 1)))
+    vertical = [h for h in holes if is_vertical(h)]
     rows.eq(prefix + 'non-vertical cylindrical walls', 0, len(holes)-len(vertical), source)
     # Group coaxial cylinders without using expected diameters to select them:
     # otherwise a wrongly sized hole could silently disappear from the check.
@@ -136,6 +157,7 @@ def evaluate(part, axis, body, faces, edges=None):
         pitch = positions[index+1]-positions[index] if index+1 < len(positions) else None
         rows.num(prefix + 'pitch ' + str(index+1), spec['pitch'], pitch, .005, end_source)
     if edges is None:
-        declared_gap(rows, prefix + 'counterbore depth', spec['counterbore_depth'], source,
-                     'Cylinder axes do not establish trimmed face extent; model.edges not supplied')
+        # h is printed: unavailable inspection is a failed requirement.
+        rows.num(prefix + 'counterbore depth', spec['counterbore_depth'],
+                 None, .005, source)
     return rows

@@ -37,7 +37,28 @@ class RailMeasurementTests(unittest.TestCase):
                         face['cylinder']['origin'][2] += 3
                     rows = evaluate(part, axis, body, faces + split).rows
                     self.assertTrue(all(r[0] is True for r in rows[:-1]))
-                    self.assertEqual(rows[-1][0], 'GAP')
+                    self.assertIs(rows[-1][0], False)
+                    self.assertTrue(rows[-1][1].endswith('counterbore depth'))
+
+    def test_tilted_and_degenerate_axes_fail(self):
+        part, body, faces = self.fixture('AG25H', 'x')
+        for direction in ([.001, 0, 1], [0, .001, -1], [0, 0, 0], [0, 0, float('nan')]):
+            with self.subTest(direction=direction):
+                changed = copy.deepcopy(faces)
+                changed[0]['cylinder']['axis'] = direction
+                rows = evaluate(part, 'x', body, changed).rows
+                self.assertTrue(any(r[0] is False for r in rows
+                                    if r[1].endswith(('non-vertical cylindrical walls',
+                                                     'valid cylinder axes'))))
+
+    def test_scaled_vertical_axes_and_invalid_orientation(self):
+        part, body, faces = self.fixture('AG25H', 'x')
+        for face in faces:
+            face['cylinder']['axis'] = [0, 0, -3]
+        rows = evaluate(part, 'x', body, faces).rows
+        self.assertTrue(all(r[0] is True for r in rows[:-1]))
+        with self.assertRaisesRegex(ValueError, 'axis'):
+            evaluate(part, 'z', body, faces)
 
     def test_wrong_geometry_fails(self):
         part, body, faces = self.fixture('AG25H', 'x')

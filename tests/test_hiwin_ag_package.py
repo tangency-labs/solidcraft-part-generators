@@ -52,3 +52,16 @@ class PackageLimitsTests(unittest.TestCase):
             reader.write_text('let thread_d = 1;\nlet row = #{flange: 2};\n'
                               'for i in 0..2 { }\n')
             self.assertEqual(audit(base), [])
+
+    def test_check_entry_requires_top_level_measure_import(self):
+        scratch = Path(__file__).resolve().parents[1] / '.lane'
+        with tempfile.TemporaryDirectory(dir=scratch) as directory:
+            base = Path(directory) / 'guideway'
+            shutil.copytree(BASE, base, ignore=shutil.ignore_patterns('__pycache__'))
+            checker = base / 'src/check.py'
+            for source in ('from other import run_measure',
+                           'def check():\n    from runtime.check import run_measure'):
+                checker.write_text(source)
+                self.assertIn('entry check: top-level run_measure import missing', audit(base))
+            checker.write_text('from runtime.check import run_measure')
+            self.assertEqual(audit(base), [])

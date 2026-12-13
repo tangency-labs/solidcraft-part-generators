@@ -1,4 +1,5 @@
 """Offline package limits; does not build or validate an inserted model."""
+import ast
 import csv
 import json
 import re
@@ -77,6 +78,15 @@ def audit(base=BASE):
         module = entry.split(':')[0]
         if not (base / 'src' / (module + '.py')).is_file():
             errors.append(f'entry {name}: missing module {module}')
+    check_module = manifest['entry']['check'].split(':')[0]
+    check_path = base / 'src' / (check_module + '.py')
+    if check_path.is_file():
+        tree = ast.parse(check_path.read_text())
+        if not any(isinstance(node, ast.ImportFrom)
+                   and node.module == 'runtime.check'
+                   and any(alias.name == 'run_measure' for alias in node.names)
+                   for node in tree.body):
+            errors.append('entry check: top-level run_measure import missing')
     for recipe in sorted(base.glob('parametric/*/*.recipe.json')):
         commands = json.loads(recipe.read_text())['commands']
         parameters = {c['params']['name']: c['params'] for c in commands

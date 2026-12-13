@@ -21,7 +21,9 @@ from these records; the checker reads the source records independently.
 
 `src/check.py` requests named body, face and edge inspections. Rail probes
 measure envelopes, nominal bores, counterbores, depths, hole counts, centers,
-pitches and end distances. Block probes measure nominal mounting-hole
+pitches and end distances. Missing counterbore edge measurements fail the
+printed depth requirement; they do not declare a GAP. Tilted or malformed
+cylinder axes also fail. Block probes measure nominal mounting-hole
 patterns on both perpendicular faces and depths from complete circular rims.
 Block total length L is measured from its complete bounding box, independently
 of core length L1. These extracted rows replace unavailable summary rows for
@@ -39,5 +41,6 @@ No drawn-only values have been inferred, tuned or back-solved.
 Run `python3 -m vendors.hiwin.ag.guideway.src.package_audit` for the offline
 package gate: reader depth, file sizes, parameter count, arithmetic references,
 configuration targets, table-cell sizes, entry modules, reserved Rhai names
-and loops starting on their own lines. This gate does not
+loops starting on their own lines, and the check module's top-level
+`run_measure` import. This gate does not
 validate geometry or replace native reader execution. CI supplies preview.png.
