@@ -1,4 +1,4 @@
-# Validation status
+# Check records
 
-No built-model checks have been run. This directory contains no passing check
-claims. Public-code insertion and independent specification checks require CI.
+This folder holds no check records yet. CI inserts every code of `codes.txt`
+with SolidCraft and runs `src/check.py` on the result.

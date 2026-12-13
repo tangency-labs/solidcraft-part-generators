@@ -1,1 +1,1 @@
-"""HIWIN QH catalogue evidence; geometry implementation remains outstanding."""
+"""HIWIN QH ordering codes, independent checks and proof definitions."""

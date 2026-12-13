@@ -22,7 +22,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S99 | HIWIN Linear Guideway, G99TE24-2410 (2024) | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 99 (printed); PDF page 102 |
 | S95 | HIWIN Linear Guideway, G99TE24-2410 (2024) | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 95 (printed); PDF page 98 |
 
-1017 cited rows (1017 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+1058 cited rows (41 measured, 1017 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -1043,24 +1043,67 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1015 | accessory-lengths.csv: 45H, DD_max = 178.4 mm; printed table label |  | S100 | 100 | published |
 | 1016 | accessory-lengths.csv: 45H, KK = 186.2 mm; printed table label |  | S100 | 100 | published |
 | 1017 | accessory-lengths.csv: 45H, KK_max = 186.2 mm; printed table label |  | S100 | 100 | published |
+| 1018 | drawn.csv: cap_drop_h = 0.125 x H; drawn-only, square block end cap top below the block top; size 25 side view |  | S103 | 103 | measured |
+| 1019 | drawn.csv: cap_drop_w = 0.028 x H; drawn-only, flange block end cap top below the block top; size 25 side view |  | S104 | 104 | measured |
+| 1020 | drawn.csv: cap_inset_h = 0.0167 x W; drawn-only, square block end cap side inside the block side; size 25 end view |  | S103 | 103 | measured |
+| 1021 | drawn.csv: cap_ratio_w = 0.663 x W/2; drawn-only, flange block end cap half width; size 25 end view |  | S104 | 104 | measured |
+| 1022 | drawn.csv: notch_h = 0.0096 x W; drawn-only, square block side step below depth T; size 25 end view |  | S103 | 103 | measured |
+| 1023 | drawn.csv: notch_w = 0.0072 x W; drawn-only, flange side step below depth T; size 25 end view |  | S104 | 104 | measured |
+| 1024 | drawn.csv: body_top_w = 0.779 x W/2; drawn-only, flange block body half width under the flange; size 25 end view |  | S104 | 104 | measured |
+| 1025 | drawn.csv: body_bot_w = 0.675 x W/2; drawn-only, flange block body half width at the bottom; size 25 end view |  | S104 | 104 | measured |
+| 1026 | drawn.csv: nipple_ratio = 0.261 x WR; drawn-only, grease nipple diameter; size 25 end view |  | S103 | 103 | measured |
+| 1027 | drawn.csv: side_port_d = 1.5 mm; drawn-only, side lubrication port diameter; appearance only |  | S103 | 103 | measured |
+| 1028 | drawn.csv: port_depth = 1 mm; drawn-only, top lubrication port depth; appearance only |  | S103 | 103 | measured |
+| 1029 | drawn.csv: pocket_ratio = 1.5 x hole; drawn-only, underside relief diameter below a flange hole; appearance only |  | S104 | 104 | measured |
+| 1030 | drawn.csv: block_gap = 5 mm; drawn-only, display gap between blocks; not a catalog dimension |  | S103 | 103 | measured |
+| 1031 | profiles.csv: rail-00 y = -1.751, z = 0.499 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1032 | profiles.csv: rail-01 y = 1.751, z = 0.499 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1033 | profiles.csv: rail-02 y = 2.25, z = 0 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1034 | profiles.csv: rail-03 y = 10, z = 0 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1035 | profiles.csv: rail-04 y = 11.5, z = 1.498 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1036 | profiles.csv: rail-05 y = 11.5, z = 6.1 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1037 | profiles.csv: rail-06 y = 7.8, z = 9.8 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1038 | profiles.csv: rail-07 y = 7.8, z = 13.38 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1039 | profiles.csv: rail-08 y = 9.05, z = 14.62 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1040 | profiles.csv: rail-09 y = 9.73, z = 15.97 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1041 | profiles.csv: rail-10 y = 11.08, z = 16.66 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1042 | profiles.csv: rail-11 y = 11.5, z = 17.08 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1043 | profiles.csv: rail-12 y = 11.5, z = 18.91 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1044 | profiles.csv: rail-13 y = 11.07, z = 19.34 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1045 | profiles.csv: rail-14 y = 9.73, z = 20.03 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1046 | profiles.csv: rail-15 y = 9.05, z = 21.36 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1047 | profiles.csv: rail-16 y = 8.41, z = 22 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1048 | profiles.csv: channel-00 y = 11.84, z = 7.74 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1049 | profiles.csv: channel-01 y = 9.2, z = 10.38 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1050 | profiles.csv: channel-02 y = 9.2, z = 12.8 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1051 | profiles.csv: channel-03 y = 10.35, z = 13.96 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1052 | profiles.csv: channel-04 y = 10.35, z = 14.55 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1053 | profiles.csv: channel-05 y = 11.74, z = 15.34 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1054 | profiles.csv: channel-06 y = 12.9, z = 16.5 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1055 | profiles.csv: channel-07 y = 12.9, z = 19.49 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1056 | profiles.csv: channel-08 y = 11.74, z = 20.65 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1057 | profiles.csv: channel-09 y = 10.35, z = 22.04 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
+| 1058 | profiles.csv: channel-10 y = 8.99, z = 23.4 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm |  | S103 | 103 | measured |
 
 Data tables (every row cites a source id and page):
 
 - `data/accessory-lengths.csv`: 11 rows
 - `data/blocks.csv`: 44 rows
+- `data/drawn.csv`: 13 rows
 - `data/installation.csv`: 6 rows
 - `data/lubrication.csv`: 6 rows
+- `data/profiles.csv`: 28 rows
 - `data/rails.csv`: 6 rows
 - `data/seals.csv`: 6 rows
 
-Sources hash: `sha256:15c485f41abfe7aa31cf9e6b3c0a7743c3476448d559f4d303ac6834deee6fab` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:d9fd93013aae792d5bf0551c5505ce885dcd5933cfd872d479c9369b7bd75f16` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 10.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 26.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -1069,12 +1112,13 @@ Sources hash: `sha256:15c485f41abfe7aa31cf9e6b3c0a7743c3476448d559f4d303ac6834de
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- Incomplete, needs review: only the rail dimensional blank has a recipe; blocks and assemblies cannot yet be inserted.
-- The Python catalog decoder covers more codes than the design reader. Codes without a design must fail insertion, never count as checked.
-- Rail raceways are absent. The blank is not a functional guideway and has no fit guarantee.
-- Only standard HGR top mounting with symmetric printed end distances is implemented in the rail recipe. Other end cuts, options and accessories are not modeled.
-- Seals, grease nipples and end caps are not modeled. No drawn-only dimensions, vector scales or drawing overlays have been established.
-- Printed masses are GAPs: the supplied chapter gives no density. Accuracy and preload performance are not guaranteed.
+- Rail raceways and the block channel follow the catalog end view (drawn-only, scaled from size 25): appearance, approximate, with no fit, preload or accuracy guarantee.
+- End caps, end seals (only their printed thickness), grease nipple diameter, lubrication ports and the underside relief of CB and CC blocks are appearance, approximate.
+- Top face recesses, chamfers, end cap screws, scrapers, seal lips and the SynchMotion ball train are not modeled.
+- Mounting holes are nominal cylinders; no thread helices.
+- Rails of length 2E + nP only, top mounting only. Special E parts, bottom mounted rails, multi-rail axis sets, E2 units, RC caps and more than 4 blocks per rail are refused.
+- Several blocks are spaced evenly with an illustrative gap.
+- Masses are declared GAPs: the catalog chapter states no density.
 
 ## Stamp stored on a placed part
 
@@ -1083,7 +1127,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.qh.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:15c485f41abfe7aa31cf9e6b3c0a7743c3476448d559f4d303ac6834deee6fab"
+  "sources_hash": "sha256:d9fd93013aae792d5bf0551c5505ce885dcd5933cfd872d479c9369b7bd75f16"
 }
 ```
 

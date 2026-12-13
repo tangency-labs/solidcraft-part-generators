@@ -1,101 +1,68 @@
-# HIWIN QH catalog evidence
+# HIWIN QH quiet heavy-load linear guideway
 
-This directory is incomplete preparation for `hiwin.qh.guideway` version 0.1.0.
-Its root manifest registers the checker and catalog evidence for CI discovery.
-It is not Checked or ready for publication; block and assembly insertion is absent.
+`hiwin.qh.guideway` 0.1.0: type a model number and get the rail, the block or
+the rail with its blocks. Source: HIWIN Linear Guideway catalog G99TE24-2410
+(2024), printed pages 94-106 (PDF page = printed page + 3). Status: needs
+review. Not made, endorsed or checked by HIWIN.
 
-The only source is HIWIN Linear Guideway G99TE24-2410 (2024), printed
-pages 94–95, 99–100, 102 and 103–106. Printed page numbers are used throughout; the full
-catalog's one-based PDF page number is printed page + 3.
+## Codes
 
-`data/blocks.csv` expands the merged dimension-table cells for all 44 listed
-block variants. `data/rails.csv` records the six shared rail sections from
-page 103. `nominal_hole` records the nominal thread diameter for A/C mounting
-or the printed clearance diameter for B mounting; `thread_depth` is populated
-only where the table explicitly prints M×l. `NONE` means absent, not zero.
-Mass columns use kg and kg/m, respectively. Other dimension columns use mm.
+| Part | Model number (p.94) | Example |
+| --- | --- | --- |
+| Rail | `HGR` or `QHR`, size, `R`, length, accuracy `C/H/P`, `M` | `HGR25R640C` |
+| Block | `QHH`/`QHW`, size, `C/H` load, `A/B/C` mounting, `Z0/ZA`, accuracy, `M` | `QHW25CCZAH` |
+| Rail with blocks | block, count, `R`, length, `Z0/ZA/ZB`, accuracy `C/H/P/SP/UP`, `M` | `QHH25CA2R640ZAC` |
 
-`src/catalogue.py` decodes ordering fields independently of future design
-tables. It retains special-part and accessory requests; it does not certify
-that a rail has a valid end-cut pattern or that requested geometry is supported.
-It checks the printed 100–4000 mm range (p.95 table 2-5-3).
-It must not be used as the insertion reader without those additional checks.
+Dust protection `+ZZ`, `+KK` or `+DD` sets the block length from p.100 table
+2-5-17. `codes.txt` has every block row alone and on a rail, every rail size and
+the refused examples.
 
-Not guaranteed: all geometry, drawn-only raceways and rounds, size-specific rail length
-availability and end-distance rules, accessory geometry and lengths, mass
-validation, accuracy and preload performance. No density is assumed. Printed
-block and rail masses remain unverified GAPs, not passes. No drawing scales
-or vector measurements have yet been established. No geometry has been
-back-solved or tuned. No manufacturer CAD or imagery was used or included.
+Refused, with the rule in the message: special `E` parts, bottom mounted `T`
+rails (no hole dimensions in this chapter), matched rail sets `II/III/IV`, `E2`
+units, `RC` caps, more than 4 blocks per rail, blocks that do not fit, lengths
+that are not 2E + nP, lengths outside 100-4000 mm, `ZB` on size 15, stainless
+above size 25 and unlisted block rows.
 
-Not made, endorsed or checked by HIWIN.
+## Model
 
-Additional transcriptions: `lubrication.csv` (p.99 table 2-5-14),
-`seals.csv` (p.100 tables 2-5-15/16), `accessory-lengths.csv` (p.100
-table 2-5-17, including the parenthesised maximum lengths) and
-`installation.csv` (p.102 table 2-5-21). Installation fillet values are
-maximum radii for the mating mounting surfaces, not rail or block rounds.
-O-ring tolerances and maximum piercing depths do not define a standard
-block's top lubrication hole. These data are not geometric checks.
+Rail along X, width along Y, rail bottom at Z = 0. A block inserted alone keeps
+that datum, so H and H1 are the printed assembly heights.
 
-`codes.txt` exercises every block row and every rail size in the Python
-decoder, plus the three printed p.94 examples and refused combinations.
-The printed assembly accessory syntax `+KK/E2+RC` is retained verbatim;
-RC is a separate option group, not a slash-separated block accessory.
-Pages 89–90 of the supplied reference set belong to MG; QH starts on p.91.
+| Printed label | Geometry |
+| --- | --- |
+| WR, HR | rail section extents |
+| D, h, d, P, E | counterbored holes along the rail |
+| H, H1, W, L1 | steel block body |
+| N | block side minus rail side (assembly only) |
+| B, B1, C, Mxl, M, Ø | four nominal mounting holes; blind to l on square blocks |
+| T | side step below the top face |
+| T1 | flange thickness (flange blocks) |
+| T2 | hole length above the underside relief (CB and CC blocks) |
+| L, end seal t1 | end caps with their end seals |
+| G, H2 | grease nipple projection and axis height |
+| K1, K2, H3 | top and side lubrication ports in the end caps |
 
-`src/check.py` now supplies independent spec rows for every populated numeric
-cell of the block and rail tables. It reads only catalog data. Rail width,
-height, bore diameters, pitch, end distances and ordered length are measured
-from a single closed body's bounds and deduplicated cylindrical faces. The
-rail runs along X, width along Y and its mounting datum is Z=0. The checker
-requires coaxial bores/counterbores and rejects uneven pitches. Counterbore
-depth is measured from full circular boundary rings at the bottom, shoulder
-and top of every station, never from arbitrary cylinder origins. Missing rims,
-unequal depths and extra levels leave depth unavailable. Split arcs must cover
-each circular rim exactly once, with matching measured lengths. The 0.005 mm numerical
-comparison allowance is a geometry residual, not a manufacturing tolerance.
+Drawn-only values are in `data/drawn.csv` and `data/profiles.csv`. The p.103
+and p.104 end views are to scale at size 25 (x/y ratio 1.000 on the rail);
+other sizes scale the profiles with their printed WR and HR. These values are
+appearance, approximate, and carry a half-stroke uncertainty of about 0.18 mm
+at size 25. Printed labels win where the drawing differs (the p.103 view draws
+the T step near 13.5 mm on a size where the table prints 8).
 
-Detached single-body block length L and width W are measured from its
-bounds. H is an assembly datum height, so a detached block thickness cannot
-certify it. Block mounting pitches B/C, nominal hole diameter and transverse offset B1
-are also measured from four vertical mounting axes forming a rectangle. Split
-walls are deduplicated; missing holes and malformed rectangles cannot certify
-the pattern. An asymmetric pattern cannot certify B1. Nominal blind mounting depth is measured only when all four holes have full
-circular rims at the top and at equal blind bottoms. Through holes, missing
-or duplicate rims and incomplete arcs cannot certify thread_depth. This measures
-the nominal hole depth, not helical thread detail; cylinder origins supply
-no depth datum. Assembly bounds independently establish each block L/W/H/H1/N and rail
-WR/HR/length when the rail datum is unambiguous. Blocks with intersecting
-longitudinal intervals cannot supply assembly observations; touching end faces
-are allowed. This checks component placement, not raceway clearance. Remaining block dimensions
-and assembly holes remain unimplemented: their rows fail rather than
-borrowing expected dimensions.
-Mass rows are explicit GAPs with no numeric observation: the supplied QH
-chapter states no density. This spec inventory does not make the generator
-insertable or Checked. Tests use synthetic measurement replies only; no
-SolidCraft geometry has been built or checked.
+## Checks
 
-## Staged rail design
+`src/check.py` reads `data/` only and measures the built bodies: one row per
+printed value of every block row and rail size. It has not yet run against
+SolidCraft; CI does that. Printed masses (block kg, rail kg/m) are declared
+GAPs, because the chapter states no density. N on a block inserted alone is a
+GAP too and is checked on the assembly codes.
 
-`parametric/qh-rail` now contains a SolidCraft recipe and Rhai reader for a
-rail dimensional blank in every listed size. The blank includes the printed
-WR/HR envelope and nominal d/D/h bores at pitch P and symmetric end distance E.
-It has **no raceways** and is not a functional guideway. It is registered for CI discovery with explicit limitations in the root manifest. `src/rail.py` supplies the independent, narrower acceptance
-boundary; `src/catalogue.py` remains the full catalog grammar decoder.
+`src/proof.py` compares model end sections with the catalog end views. No
+public proof or preview picture has been produced yet.
 
-Only standard HGR top-mounted rails, accuracy C/H/P metadata, and lengths
-L = 2E + nP within 100–4000 mm are supported by this staged reader. Other
-end-cut patterns are refused as unimplemented, not claimed to be unsold.
-The recipe reserves 67 bore/counterbore pairs and suppresses stations beyond
-the ordered rail. No fillets are modeled: installation radius limits in
-p.102 constrain the mating surfaces. `src/tables.py` deterministically derives
-the package table from the cited rail data. Recipe execution, suppression
-behavior and actual SolidCraft measurement still require CI validation.
+## Not guaranteed
 
-Rail hole axes must be parallel to Z within a transverse direction residual
-of 1e-6. This is a numerical geometry condition, not a catalog angular
-tolerance. Hole diameters retain their measured precision; no rounding is
-performed before comparison. Counterbores crossing the rail ends cannot
-certify the station pattern. These observations still require CI execution
-against real inserted geometry.
+Raceways and the block channel, end caps, seals, ports, nipple diameter and the
+underside relief are approximate. Top face recesses, chamfers, screws,
+scrapers, seal lips and the ball train are not modeled. Installation, seal and
+O-ring tables (pp.99-102) are recorded in `data/` for reference.

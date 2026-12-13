@@ -9207,3 +9207,372 @@ page = "100"
 status = "published"
 note = "accessory-lengths.csv: 45H, KK_max = 186.2 mm; printed table label"
 item = "accessory-lengths.csv: 45H, KK_max = 186.2 mm; printed table label"
+
+[[dimension]]
+id = 1018
+key = "drawn-cap_drop_h"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "drawn.csv: cap_drop_h = 0.125 x H; drawn-only, square block end cap top below the block top; size 25 side view"
+item = "drawn.csv: cap_drop_h = 0.125 x H; drawn-only, square block end cap top below the block top; size 25 side view"
+
+[[dimension]]
+id = 1019
+key = "drawn-cap_drop_w"
+source = ["S104"]
+page = "104"
+status = "measured"
+note = "drawn.csv: cap_drop_w = 0.028 x H; drawn-only, flange block end cap top below the block top; size 25 side view"
+item = "drawn.csv: cap_drop_w = 0.028 x H; drawn-only, flange block end cap top below the block top; size 25 side view"
+
+[[dimension]]
+id = 1020
+key = "drawn-cap_inset_h"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "drawn.csv: cap_inset_h = 0.0167 x W; drawn-only, square block end cap side inside the block side; size 25 end view"
+item = "drawn.csv: cap_inset_h = 0.0167 x W; drawn-only, square block end cap side inside the block side; size 25 end view"
+
+[[dimension]]
+id = 1021
+key = "drawn-cap_ratio_w"
+source = ["S104"]
+page = "104"
+status = "measured"
+note = "drawn.csv: cap_ratio_w = 0.663 x W/2; drawn-only, flange block end cap half width; size 25 end view"
+item = "drawn.csv: cap_ratio_w = 0.663 x W/2; drawn-only, flange block end cap half width; size 25 end view"
+
+[[dimension]]
+id = 1022
+key = "drawn-notch_h"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "drawn.csv: notch_h = 0.0096 x W; drawn-only, square block side step below depth T; size 25 end view"
+item = "drawn.csv: notch_h = 0.0096 x W; drawn-only, square block side step below depth T; size 25 end view"
+
+[[dimension]]
+id = 1023
+key = "drawn-notch_w"
+source = ["S104"]
+page = "104"
+status = "measured"
+note = "drawn.csv: notch_w = 0.0072 x W; drawn-only, flange side step below depth T; size 25 end view"
+item = "drawn.csv: notch_w = 0.0072 x W; drawn-only, flange side step below depth T; size 25 end view"
+
+[[dimension]]
+id = 1024
+key = "drawn-body_top_w"
+source = ["S104"]
+page = "104"
+status = "measured"
+note = "drawn.csv: body_top_w = 0.779 x W/2; drawn-only, flange block body half width under the flange; size 25 end view"
+item = "drawn.csv: body_top_w = 0.779 x W/2; drawn-only, flange block body half width under the flange; size 25 end view"
+
+[[dimension]]
+id = 1025
+key = "drawn-body_bot_w"
+source = ["S104"]
+page = "104"
+status = "measured"
+note = "drawn.csv: body_bot_w = 0.675 x W/2; drawn-only, flange block body half width at the bottom; size 25 end view"
+item = "drawn.csv: body_bot_w = 0.675 x W/2; drawn-only, flange block body half width at the bottom; size 25 end view"
+
+[[dimension]]
+id = 1026
+key = "drawn-nipple_ratio"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "drawn.csv: nipple_ratio = 0.261 x WR; drawn-only, grease nipple diameter; size 25 end view"
+item = "drawn.csv: nipple_ratio = 0.261 x WR; drawn-only, grease nipple diameter; size 25 end view"
+
+[[dimension]]
+id = 1027
+key = "drawn-side_port_d"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "drawn.csv: side_port_d = 1.5 mm; drawn-only, side lubrication port diameter; appearance only"
+item = "drawn.csv: side_port_d = 1.5 mm; drawn-only, side lubrication port diameter; appearance only"
+
+[[dimension]]
+id = 1028
+key = "drawn-port_depth"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "drawn.csv: port_depth = 1 mm; drawn-only, top lubrication port depth; appearance only"
+item = "drawn.csv: port_depth = 1 mm; drawn-only, top lubrication port depth; appearance only"
+
+[[dimension]]
+id = 1029
+key = "drawn-pocket_ratio"
+source = ["S104"]
+page = "104"
+status = "measured"
+note = "drawn.csv: pocket_ratio = 1.5 x hole; drawn-only, underside relief diameter below a flange hole; appearance only"
+item = "drawn.csv: pocket_ratio = 1.5 x hole; drawn-only, underside relief diameter below a flange hole; appearance only"
+
+[[dimension]]
+id = 1030
+key = "drawn-block_gap"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "drawn.csv: block_gap = 5 mm; drawn-only, display gap between blocks; not a catalog dimension"
+item = "drawn.csv: block_gap = 5 mm; drawn-only, display gap between blocks; not a catalog dimension"
+
+[[dimension]]
+id = 1031
+key = "profile-rail-00"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-00 y = -1.751, z = 0.499 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-00 y = -1.751, z = 0.499 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1032
+key = "profile-rail-01"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-01 y = 1.751, z = 0.499 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-01 y = 1.751, z = 0.499 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1033
+key = "profile-rail-02"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-02 y = 2.25, z = 0 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-02 y = 2.25, z = 0 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1034
+key = "profile-rail-03"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-03 y = 10, z = 0 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-03 y = 10, z = 0 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1035
+key = "profile-rail-04"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-04 y = 11.5, z = 1.498 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-04 y = 11.5, z = 1.498 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1036
+key = "profile-rail-05"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-05 y = 11.5, z = 6.1 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-05 y = 11.5, z = 6.1 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1037
+key = "profile-rail-06"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-06 y = 7.8, z = 9.8 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-06 y = 7.8, z = 9.8 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1038
+key = "profile-rail-07"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-07 y = 7.8, z = 13.38 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-07 y = 7.8, z = 13.38 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1039
+key = "profile-rail-08"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-08 y = 9.05, z = 14.62 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-08 y = 9.05, z = 14.62 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1040
+key = "profile-rail-09"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-09 y = 9.73, z = 15.97 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-09 y = 9.73, z = 15.97 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1041
+key = "profile-rail-10"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-10 y = 11.08, z = 16.66 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-10 y = 11.08, z = 16.66 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1042
+key = "profile-rail-11"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-11 y = 11.5, z = 17.08 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-11 y = 11.5, z = 17.08 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1043
+key = "profile-rail-12"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-12 y = 11.5, z = 18.91 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-12 y = 11.5, z = 18.91 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1044
+key = "profile-rail-13"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-13 y = 11.07, z = 19.34 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-13 y = 11.07, z = 19.34 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1045
+key = "profile-rail-14"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-14 y = 9.73, z = 20.03 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-14 y = 9.73, z = 20.03 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1046
+key = "profile-rail-15"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-15 y = 9.05, z = 21.36 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-15 y = 9.05, z = 21.36 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1047
+key = "profile-rail-16"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: rail-16 y = 8.41, z = 22 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: rail-16 y = 8.41, z = 22 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1048
+key = "profile-channel-00"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: channel-00 y = 11.84, z = 7.74 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: channel-00 y = 11.84, z = 7.74 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1049
+key = "profile-channel-01"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: channel-01 y = 9.2, z = 10.38 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: channel-01 y = 9.2, z = 10.38 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1050
+key = "profile-channel-02"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: channel-02 y = 9.2, z = 12.8 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: channel-02 y = 9.2, z = 12.8 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1051
+key = "profile-channel-03"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: channel-03 y = 10.35, z = 13.96 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: channel-03 y = 10.35, z = 13.96 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1052
+key = "profile-channel-04"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: channel-04 y = 10.35, z = 14.55 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: channel-04 y = 10.35, z = 14.55 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1053
+key = "profile-channel-05"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: channel-05 y = 11.74, z = 15.34 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: channel-05 y = 11.74, z = 15.34 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1054
+key = "profile-channel-06"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: channel-06 y = 12.9, z = 16.5 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: channel-06 y = 12.9, z = 16.5 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1055
+key = "profile-channel-07"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: channel-07 y = 12.9, z = 19.49 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: channel-07 y = 12.9, z = 19.49 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1056
+key = "profile-channel-08"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: channel-08 y = 11.74, z = 20.65 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: channel-08 y = 11.74, z = 20.65 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1057
+key = "profile-channel-09"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: channel-09 y = 10.35, z = 22.04 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: channel-09 y = 10.35, z = 22.04 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+
+[[dimension]]
+id = 1058
+key = "profile-channel-10"
+source = ["S103"]
+page = "103"
+status = "measured"
+note = "profiles.csv: channel-10 y = 8.99, z = 23.4 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"
+item = "profiles.csv: channel-10 y = 8.99, z = 23.4 mm at size 25; drawn-only, p.103 end view vertex, half stroke 0.18 mm"

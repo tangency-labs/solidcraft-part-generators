@@ -1,12 +1,12 @@
 id = "hiwin.qh.guideway"
-name = "HIWIN QH quiet heavy-load linear guideway"
+name = "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.57.0"
-preview_code = "HGR25R100C"
+preview_code = "QHH25CA2R640ZAC"
 
 [entry]
-parse = "catalogue:catalogue"
+parse = "guideway:parse"
 check = "check:check"
 shots = "shots"
 
@@ -17,23 +17,29 @@ vendor = "HIWIN"
 
 [[declares.matches]]
 id = "qh-guideway"
-generator = "qh-rail"
-pattern = '^(?:QH[HWR]|HGR)(?:15|20|25|30|35|45)[A-Z0-9+/]*$'
+generator = "qh-guideway"
+pattern = '^(?:QH[HW]\s*(?:15|20|25|30|35|45)[CH][ABC]|(?:HG|QH)R(?:15|20|25|30|35|45)[RT])[A-Z0-9+/]*$'
+flags = "i"
 confidence = "possible"
 params = {}
-examples = ["HGR25R100C", "QHH25CAZAH"]
+examples = ["QHH25CA2R640ZAC", "QHW25CCZAH", "HGR25R640C"]
 negative_examples = ["MGN15C", "HGR55R100C", "QHH10CAZAH"]
 
 [inputs]
+series = { choices = ["QHH", "QHW", "HGR"] }
 size = { choices = ["15", "20", "25", "30", "35", "45"] }
-component = { choices = ["rail", "block", "assembly"] }
+load = { choices = ["C", "H"] }
+mount = { choices = ["A", "B", "C"] }
+blocks = { min = 1, max = 4 }
+length_mm = { min = 100, max = 4000 }
 
 [guarantee]
 not_guaranteed = [
-  "Incomplete, needs review: only the rail dimensional blank has a recipe; blocks and assemblies cannot yet be inserted.",
-  "The Python catalog decoder covers more codes than the design reader. Codes without a design must fail insertion, never count as checked.",
-  "Rail raceways are absent. The blank is not a functional guideway and has no fit guarantee.",
-  "Only standard HGR top mounting with symmetric printed end distances is implemented in the rail recipe. Other end cuts, options and accessories are not modeled.",
-  "Seals, grease nipples and end caps are not modeled. No drawn-only dimensions, vector scales or drawing overlays have been established.",
-  "Printed masses are GAPs: the supplied chapter gives no density. Accuracy and preload performance are not guaranteed.",
+  "Rail raceways and the block channel follow the catalog end view (drawn-only, scaled from size 25): appearance, approximate, with no fit, preload or accuracy guarantee.",
+  "End caps, end seals (only their printed thickness), grease nipple diameter, lubrication ports and the underside relief of CB and CC blocks are appearance, approximate.",
+  "Top face recesses, chamfers, end cap screws, scrapers, seal lips and the SynchMotion ball train are not modeled.",
+  "Mounting holes are nominal cylinders; no thread helices.",
+  "Rails of length 2E + nP only, top mounting only. Special E parts, bottom mounted rails, multi-rail axis sets, E2 units, RC caps and more than 4 blocks per rail are refused.",
+  "Several blocks are spaced evenly with an illustrative gap.",
+  "Masses are declared GAPs: the catalog chapter states no density.",
 ]
