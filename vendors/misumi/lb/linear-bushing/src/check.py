@@ -5,6 +5,7 @@ from .bushing import read
 
 TOLERANCES = {r["key"]: r for r in read("tolerances")}
 ACCURACY = {r["key"]: r for r in read("accuracy")}
+MATERIALS = {r["key"]: r for r in read("materials")}
 RATINGS = {r["key"]: r for r in read("ratings")}
 
 
@@ -78,4 +79,8 @@ def check(part, design, out):
             ('ball_rows', 'Internal rolling elements are not modeled.')):
         rows.rows.append(('GAP', key, ACCURACY[part.size][key], '-', '',
                           'S1 p.375', 'DECLARED GAP: ' + reason))
+    for key, value in MATERIALS[part.part_type].items():
+        if key not in ('key', 'source', 'page', 'status'):
+            rows.rows.append(('GAP', key, value, '-', '', 'S1 p.375',
+                              'DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.'))
     return rows

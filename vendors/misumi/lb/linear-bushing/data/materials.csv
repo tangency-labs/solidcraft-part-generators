@@ -1,0 +1,5 @@
+key,outer_material,hardness_min_hrc,balls_material,retainer_material,ambient_min_c,ambient_max_c,seal_material,seal_min_c,seal_max_c,source,page,status
+LMU,52100 bearing steel,58,52100 bearing steel,Plastic (Duracon M90 equivalent),-20,80,Nitrile rubber,-20,120,S1,375,labelled
+LMUW,52100 bearing steel,58,52100 bearing steel,Plastic (Duracon M90 equivalent),-20,80,Nitrile rubber,-20,120,S1,375,labelled
+SLMU,440C stainless steel equivalent,56,440C stainless steel equivalent,Plastic (Duracon M90 equivalent),-20,80,Nitrile rubber,-20,120,S1,375,labelled
+SLMUW,440C stainless steel equivalent,56,440C stainless steel equivalent,Plastic (Duracon M90 equivalent),-20,80,Nitrile rubber,-20,120,S1,375,labelled

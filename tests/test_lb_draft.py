@@ -121,7 +121,9 @@ class LinearBushingCheck(unittest.TestCase):
     def test_omissions_are_gaps_without_invented_measurements(self):
         gaps = [r for r in self.measure() if r[0] == 'GAP']
         self.assertEqual({r[1] for r in gaps},
-                         {'end_r', 'mass_g', 'dynamic_n', 'static_n', 'eccentricity_max', 'ball_rows'})
+                         {'end_r', 'mass_g', 'dynamic_n', 'static_n', 'eccentricity_max', 'ball_rows'} |
+                         ({'outer_material', 'hardness_min_hrc', 'balls_material', 'retainer_material',
+                           'ambient_min_c', 'ambient_max_c', 'seal_material', 'seal_min_c', 'seal_max_c'}))
         self.assertTrue(all(r[3] == '-' for r in gaps))
 
     def test_wrong_or_missing_groove_measurements_fail(self):
@@ -224,3 +226,23 @@ class LinearBushingAccuracy(unittest.TestCase):
                     self.assertEqual(float(accuracy[shape+str(size)]['eccentricity_max']), expected)
             for size, count in ((16, 4), (20, 5), (25, 6), (50, 6)):
                 self.assertEqual(int(accuracy[shape+str(size)]['ball_rows']), count)
+
+
+class LinearBushingMaterials(unittest.TestCase):
+    def test_material_properties_have_individual_catalog_citations(self):
+        import tomllib
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        materials = gen.module('check').MATERIALS
+        self.assertEqual(set(materials), set(gen.module('bushing').TYPES))
+        citations = {r['item']: r for r in tomllib.loads(
+            (gen.dir / 'sources.toml').read_text())['dimension']}
+        for typ, row in materials.items():
+            self.assertEqual(row['outer_material'], gen.module('bushing').TYPES[typ]['material'])
+            self.assertEqual(row['hardness_min_hrc'], '56' if typ.startswith('S') else '58')
+            for field, value in row.items():
+                if field in ('key', 'source', 'page', 'status'):
+                    continue
+                citation = citations[typ + ' ' + field]
+                self.assertEqual(str(citation['value']), value)
+                self.assertEqual(citation['source'], ['S1'])
+                self.assertEqual(citation['page'], '375')

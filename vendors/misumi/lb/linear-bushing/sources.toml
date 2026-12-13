@@ -4317,3 +4317,327 @@ status = "labelled"
 source = ["S1"]
 page = "375"
 note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1252
+item = "LMU outer_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1253
+item = "LMU hardness_min_hrc"
+value = 58
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1254
+item = "LMU balls_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1255
+item = "LMU retainer_material"
+value = "Plastic (Duracon M90 equivalent)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1256
+item = "LMU ambient_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1257
+item = "LMU ambient_max_c"
+value = 80
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1258
+item = "LMU seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1259
+item = "LMU seal_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1260
+item = "LMU seal_max_c"
+value = 120
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1261
+item = "LMUW outer_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1262
+item = "LMUW hardness_min_hrc"
+value = 58
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1263
+item = "LMUW balls_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1264
+item = "LMUW retainer_material"
+value = "Plastic (Duracon M90 equivalent)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1265
+item = "LMUW ambient_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1266
+item = "LMUW ambient_max_c"
+value = 80
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1267
+item = "LMUW seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1268
+item = "LMUW seal_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1269
+item = "LMUW seal_max_c"
+value = 120
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1270
+item = "SLMU outer_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1271
+item = "SLMU hardness_min_hrc"
+value = 56
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1272
+item = "SLMU balls_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1273
+item = "SLMU retainer_material"
+value = "Plastic (Duracon M90 equivalent)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1274
+item = "SLMU ambient_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1275
+item = "SLMU ambient_max_c"
+value = 80
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1276
+item = "SLMU seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1277
+item = "SLMU seal_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1278
+item = "SLMU seal_max_c"
+value = 120
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1279
+item = "SLMUW outer_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1280
+item = "SLMUW hardness_min_hrc"
+value = 56
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1281
+item = "SLMUW balls_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1282
+item = "SLMUW retainer_material"
+value = "Plastic (Duracon M90 equivalent)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1283
+item = "SLMUW ambient_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1284
+item = "SLMUW ambient_max_c"
+value = 80
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1285
+item = "SLMUW seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1286
+item = "SLMUW seal_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1287
+item = "SLMUW seal_max_c"
+value = 120
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."

@@ -14,7 +14,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |----|----------|-----|-----------|
 | S1 | MISUMI FA 2019 US standard straight single and double dimension tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf | 375 |
 
-479 cited rows (479 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+515 cited rows (515 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -497,16 +497,53 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1249 | double40 ball_rows | 6 | S1 | 375 | labelled |
 | 1250 | double50 eccentricity_max | 0.025 | S1 | 375 | labelled |
 | 1251 | double50 ball_rows | 6 | S1 | 375 | labelled |
+| 1252 | LMU outer_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1253 | LMU hardness_min_hrc | 58 | S1 | 375 | labelled |
+| 1254 | LMU balls_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1255 | LMU retainer_material | Plastic (Duracon M90 equivalent) | S1 | 375 | labelled |
+| 1256 | LMU ambient_min_c | -20 | S1 | 375 | labelled |
+| 1257 | LMU ambient_max_c | 80 | S1 | 375 | labelled |
+| 1258 | LMU seal_material | Nitrile rubber | S1 | 375 | labelled |
+| 1259 | LMU seal_min_c | -20 | S1 | 375 | labelled |
+| 1260 | LMU seal_max_c | 120 | S1 | 375 | labelled |
+| 1261 | LMUW outer_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1262 | LMUW hardness_min_hrc | 58 | S1 | 375 | labelled |
+| 1263 | LMUW balls_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1264 | LMUW retainer_material | Plastic (Duracon M90 equivalent) | S1 | 375 | labelled |
+| 1265 | LMUW ambient_min_c | -20 | S1 | 375 | labelled |
+| 1266 | LMUW ambient_max_c | 80 | S1 | 375 | labelled |
+| 1267 | LMUW seal_material | Nitrile rubber | S1 | 375 | labelled |
+| 1268 | LMUW seal_min_c | -20 | S1 | 375 | labelled |
+| 1269 | LMUW seal_max_c | 120 | S1 | 375 | labelled |
+| 1270 | SLMU outer_material | 440C stainless steel equivalent | S1 | 375 | labelled |
+| 1271 | SLMU hardness_min_hrc | 56 | S1 | 375 | labelled |
+| 1272 | SLMU balls_material | 440C stainless steel equivalent | S1 | 375 | labelled |
+| 1273 | SLMU retainer_material | Plastic (Duracon M90 equivalent) | S1 | 375 | labelled |
+| 1274 | SLMU ambient_min_c | -20 | S1 | 375 | labelled |
+| 1275 | SLMU ambient_max_c | 80 | S1 | 375 | labelled |
+| 1276 | SLMU seal_material | Nitrile rubber | S1 | 375 | labelled |
+| 1277 | SLMU seal_min_c | -20 | S1 | 375 | labelled |
+| 1278 | SLMU seal_max_c | 120 | S1 | 375 | labelled |
+| 1279 | SLMUW outer_material | 440C stainless steel equivalent | S1 | 375 | labelled |
+| 1280 | SLMUW hardness_min_hrc | 56 | S1 | 375 | labelled |
+| 1281 | SLMUW balls_material | 440C stainless steel equivalent | S1 | 375 | labelled |
+| 1282 | SLMUW retainer_material | Plastic (Duracon M90 equivalent) | S1 | 375 | labelled |
+| 1283 | SLMUW ambient_min_c | -20 | S1 | 375 | labelled |
+| 1284 | SLMUW ambient_max_c | 80 | S1 | 375 | labelled |
+| 1285 | SLMUW seal_material | Nitrile rubber | S1 | 375 | labelled |
+| 1286 | SLMUW seal_min_c | -20 | S1 | 375 | labelled |
+| 1287 | SLMUW seal_max_c | 120 | S1 | 375 | labelled |
 
 Data tables (every row cites a source id and page):
 
 - `data/accuracy.csv`: 30 rows
+- `data/materials.csv`: 4 rows
 - `data/ratings.csv`: 30 rows
 - `data/sizes.csv`: 30 rows
 - `data/tolerances.csv`: 30 rows
 - `data/types.csv`: 4 rows
 
-Sources hash: `sha256:77a04a5ca26ca8f7caac25130c837a452d2b2a05b90c99bd3855d1bee9b4d78a` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:78495b284c3f3320c467804d055851da37098ea98eb8a109a1aca939991e17ab` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -535,7 +572,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lb.linear-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:77a04a5ca26ca8f7caac25130c837a452d2b2a05b90c99bd3855d1bee9b4d78a"
+  "sources_hash": "sha256:78495b284c3f3320c467804d055851da37098ea98eb8a109a1aca939991e17ab"
 }
 ```
 

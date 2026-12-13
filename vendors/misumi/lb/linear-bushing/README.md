@@ -18,3 +18,10 @@ coverage for the pending types.
 The independent checker uses the printed unilateral tolerance bands for shaft diameter, untreated outside diameter, length and groove spacing. `data/tolerances.csv` records the magnitude of each negative deviation; the upper deviation is zero. Groove width and root diameter have no printed tolerance on page 375 and retain the dimensional precision check. `data/ratings.csv` transcribes dynamic/static loads and the double type static moment. These ratings are physical-testing GAPs; geometry cannot establish bearing capacity. Both tables cite S1, printed page 375. Treated outside-diameter tolerance bands are outside the current untreated-type coverage.
 
 `data/accuracy.csv` records the printed maximum eccentricity and ball-row count for every single and double size (S1, page 375). These are declared GAP rows: nominal sleeve geometry cannot establish physical bearing accuracy, and rolling elements are omitted. No synthetic measurement is substituted.
+
+`data/materials.csv` records the cylinder and ball materials, minimum cylinder
+hardness, plastic retainer, nitrile seals and ambient/seal temperature limits for
+all four modeled types (S1, page 375). Each property has an individual citation
+and an independent spec row. These rows are declared GAPs: the simplified solid
+cannot certify materials, hardness or operating performance. No density is
+inferred from these properties.
