@@ -2,7 +2,7 @@
 
 Version 0.1.0 transcribes the standard straight single and double envelope and retaining-groove dimensions from printed page 375 of the 2019 US catalog. LMU, LMUW, SLMU and SLMUW are registered with grease suffixes L/G/H. No Economy dimensions are used.
 
-The recipe makes the shaft bore and, for sizes 5 and larger, two retaining grooves from the printed B, W and D1 dimensions. Sizes 3 and 4 have no retaining grooves. This is an incomplete port, requires review and has no Checked claim. End rounds, internal components, other treatments and all flange shapes remain pending. Runtime gaps expose the omitted dimensions. No mass result, proof overlay or rendered preview has been fabricated.
+The recipe makes the shaft bore and, for sizes 5 and larger, two retaining grooves from the printed B, W and D1 dimensions. Sizes 3 and 4 have no retaining grooves. This is an incomplete port, requires review and has no Checked claim. End rounds, internal components, black chrome treatment and all flange shapes remain pending. Runtime gaps expose the omitted dimensions. No mass result, proof overlay or rendered preview has been fabricated.
 
 The checker distinguishes the bore from the outside cylindrical wall and groups
 split faces before measuring. Groove-root diameter has an independent cylindrical-face check. Both groove widths and the spacing between inner groove walls use independent
@@ -10,18 +10,18 @@ face-distance measurements; omitted end rounds
 and mass also remain GAP rows without a measured value; absent grooves are not treated as printed zero dimensions.
 
 Ordering codes use an unpadded shaft size and at most one grease suffix (L, G
-or H). Unknown types are invalid; 185 recognized pending types from catalog spreads 374–391 are refused as valid types not yet modeled.
+or H). Unknown types are invalid; 181 recognized pending types from catalog spreads 374–391 are refused as valid types not yet modeled.
 Length, tapping and finish alterations are refused. Grease suffixes remain
 part of the inserted part number. These rules do not establish geometry
 coverage for the pending types.
 
-The independent checker uses the printed unilateral tolerance bands for shaft diameter, untreated outside diameter, length and groove spacing. `data/tolerances.csv` records the magnitude of each negative deviation; the upper deviation is zero. Groove width and root diameter have no printed tolerance on page 375 and retain the dimensional precision check. `data/ratings.csv` transcribes dynamic/static loads and the double type static moment. These ratings are physical-testing GAPs; geometry cannot establish bearing capacity. Both tables cite S1, printed page 375. Treated outside-diameter tolerance bands are outside the current untreated-type coverage.
+The independent checker uses the printed unilateral tolerance bands for shaft diameter, untreated outside diameter, length and groove spacing. `data/tolerances.csv` records the magnitude of each negative deviation; the upper deviation is zero. Groove width and root diameter have no printed tolerance on page 375 and retain the dimensional precision check. `data/ratings.csv` transcribes dynamic/static loads and the double type static moment. These ratings are physical-testing GAPs; geometry cannot establish bearing capacity. Both tables cite S1, printed page 375. Nickel-plated types use the separate printed surface-treated outside-diameter bands.
 
 `data/accuracy.csv` records the printed maximum eccentricity and ball-row count for every single and double size (S1, page 375). These are declared GAP rows: nominal sleeve geometry cannot establish physical bearing accuracy, and rolling elements are omitted. No synthetic measurement is substituted.
 
 `data/materials.csv` records the cylinder and ball materials, minimum cylinder
 hardness, plastic or stainless steel retainer, nitrile seals and ambient/seal temperature limits for
-all eleven modeled types (S1, page 375). Each property has an individual citation
+all fifteen modeled types (S1, page 375). Each property has an individual citation
 and an independent spec row. These rows are declared GAPs: the simplified solid
 cannot certify materials, hardness or operating performance. No density is
 inferred from these properties.
@@ -51,8 +51,17 @@ Page 375 also supplies untreated no-seal types LMU-N, LMUF-N and LMUW-N,
 and stainless-retainer types LMUF, LMUWF, SLMUS and SLMUWS. Each has samples
 for shaft sizes 3–30 and default/L/G/H grease. These types share the existing
 single/double recipe rows; sizes 35–50 are available only for LMU and LMUW
-among the modeled types. The catalog states no seals for any type at sizes
+among the untreated modeled types. The catalog states no seals for any type at sizes
 3 and 4. No-seal types omit seal temperature specifications. Stainless
 retainers raise the printed ambient upper limit to 110°C for LMUF/LMUWF
 and 120°C for SLMUS/SLMUWS. These are physical-property GAPs, not temperature
-performance established by geometry. Plated types remain pending.
+performance established by geometry. Black chrome types remain pending.
+
+Nickel-plated LMUM/LMUWM cover sizes 3–50; LMUMF/LMUWMF cover sizes
+3–30, each with default/L/G/H grease samples (S1, page 375). The outer
+cylinder remains 52100 bearing steel; balls are 440C stainless steel
+equivalent. Plastic retainers use the printed Duracon M9 equivalent
+designation; F types use stainless steel retainers. Finish is returned by
+the recipe reader and declared as a certification GAP by the checker.
+The treated outside-diameter bands apply to the same nominal geometry;
+no plating thickness is invented or added to the printed diameter.

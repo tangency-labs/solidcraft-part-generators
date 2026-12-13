@@ -10,3 +10,7 @@ LMUW-N,double,52100 bearing steel,NONE,30,S1,375,labelled
 LMUWF,double,52100 bearing steel,NONE,30,S1,375,labelled
 SLMUS,single,440C stainless steel equivalent,NONE,30,S1,375,labelled
 SLMUWS,double,440C stainless steel equivalent,NONE,30,S1,375,labelled
+LMUM,single,52100 bearing steel,Electroless nickel plating,50,S1,375,labelled
+LMUMF,single,52100 bearing steel,Electroless nickel plating,30,S1,375,labelled
+LMUWM,double,52100 bearing steel,Electroless nickel plating,50,S1,375,labelled
+LMUWMF,double,52100 bearing steel,Electroless nickel plating,30,S1,375,labelled

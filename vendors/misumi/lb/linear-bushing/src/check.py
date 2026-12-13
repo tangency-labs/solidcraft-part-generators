@@ -1,7 +1,7 @@
 """Independent envelope, bore and retaining-groove checks; remaining gaps are explicit."""
 import math
 from runtime.check import Rows, run_measure, hole_cylinders
-from .bushing import read
+from .bushing import read, TYPES
 
 TOLERANCES = {r["key"]: r for r in read("tolerances")}
 ACCURACY = {r["key"]: r for r in read("accuracy")}
@@ -12,7 +12,10 @@ RATINGS = {r["key"]: r for r in read("ratings")}
 def dimension(rows, part, name, key, actual):
     """Check the printed unilateral band, including both boundary values."""
     nominal = float(part.spec[key])
-    minus = float(TOLERANCES[part.size].get(key + "_minus") or 0)
+    band = key + "_minus"
+    if key == "outer_d" and TYPES[part.part_type]["finish"] != "NONE":
+        band = "outer_d_treated_minus"
+    minus = float(TOLERANCES[part.size].get(band) or 0)
     if minus:
         rows.num(name, nominal - minus/2, actual, minus/2 + 1e-9,
                  "S1 p.375", f"Printed nominal {nominal:g} mm; deviations -{minus:g}/+0 mm")
@@ -104,6 +107,9 @@ def check(part, design, out):
             ('ball_rows', 'Internal rolling elements are not modeled.')):
         rows.rows.append(('GAP', key, ACCURACY[part.size][key], '-', '',
                           'S1 p.375', 'DECLARED GAP: ' + reason))
+    if TYPES[part.part_type]['finish'] != 'NONE':
+        rows.rows.append(('GAP', 'finish', TYPES[part.part_type]['finish'], '-', '',
+                          'S1 p.375', 'DECLARED GAP: Surface treatment requires material certification.'))
     for key, value in MATERIALS[part.part_type].items():
         if key.startswith('seal_') and float(part.spec['shaft_d']) <= 4:
             continue  # Page 375: no seals for any type at shaft sizes 3 and 4.

@@ -14,7 +14,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |----|----------|-----|-----------|
 | S1 | MISUMI FA 2019 US standard straight single and double dimension tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf | 375 |
 
-572 cited rows (572 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+642 cited rows (642 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -590,24 +590,94 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1342 | SLMUWS seal_material | Nitrile rubber | S1 | 375 | labelled |
 | 1343 | SLMUWS seal_min_c | -20 | S1 | 375 | labelled |
 | 1344 | SLMUWS seal_max_c | 120 | S1 | 375 | labelled |
+| 1345 | LMUM outer_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1346 | LMUM hardness_min_hrc | 58 | S1 | 375 | labelled |
+| 1347 | LMUM balls_material | 440C stainless steel equivalent | S1 | 375 | labelled |
+| 1348 | LMUM retainer_material | Plastic (Duracon M9 equivalent) | S1 | 375 | labelled |
+| 1349 | LMUM ambient_min_c | -20 | S1 | 375 | labelled |
+| 1350 | LMUM ambient_max_c | 80 | S1 | 375 | labelled |
+| 1351 | LMUM seal_material | Nitrile rubber | S1 | 375 | labelled |
+| 1352 | LMUM seal_min_c | -20 | S1 | 375 | labelled |
+| 1353 | LMUM seal_max_c | 120 | S1 | 375 | labelled |
+| 1354 | LMUMF outer_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1355 | LMUMF hardness_min_hrc | 58 | S1 | 375 | labelled |
+| 1356 | LMUMF balls_material | 440C stainless steel equivalent | S1 | 375 | labelled |
+| 1357 | LMUMF retainer_material | Stainless steel (JIS SUS) | S1 | 375 | labelled |
+| 1358 | LMUMF ambient_min_c | -20 | S1 | 375 | labelled |
+| 1359 | LMUMF ambient_max_c | 110 | S1 | 375 | labelled |
+| 1360 | LMUMF seal_material | Nitrile rubber | S1 | 375 | labelled |
+| 1361 | LMUMF seal_min_c | -20 | S1 | 375 | labelled |
+| 1362 | LMUMF seal_max_c | 120 | S1 | 375 | labelled |
+| 1363 | LMUWM outer_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1364 | LMUWM hardness_min_hrc | 58 | S1 | 375 | labelled |
+| 1365 | LMUWM balls_material | 440C stainless steel equivalent | S1 | 375 | labelled |
+| 1366 | LMUWM retainer_material | Plastic (Duracon M9 equivalent) | S1 | 375 | labelled |
+| 1367 | LMUWM ambient_min_c | -20 | S1 | 375 | labelled |
+| 1368 | LMUWM ambient_max_c | 80 | S1 | 375 | labelled |
+| 1369 | LMUWM seal_material | Nitrile rubber | S1 | 375 | labelled |
+| 1370 | LMUWM seal_min_c | -20 | S1 | 375 | labelled |
+| 1371 | LMUWM seal_max_c | 120 | S1 | 375 | labelled |
+| 1372 | LMUWMF outer_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1373 | LMUWMF hardness_min_hrc | 58 | S1 | 375 | labelled |
+| 1374 | LMUWMF balls_material | 440C stainless steel equivalent | S1 | 375 | labelled |
+| 1375 | LMUWMF retainer_material | Stainless steel (JIS SUS) | S1 | 375 | labelled |
+| 1376 | LMUWMF ambient_min_c | -20 | S1 | 375 | labelled |
+| 1377 | LMUWMF ambient_max_c | 110 | S1 | 375 | labelled |
+| 1378 | LMUWMF seal_material | Nitrile rubber | S1 | 375 | labelled |
+| 1379 | LMUWMF seal_min_c | -20 | S1 | 375 | labelled |
+| 1380 | LMUWMF seal_max_c | 120 | S1 | 375 | labelled |
+| 1381 | LMUM finish | Electroless nickel plating | S1 | 375 | labelled |
+| 1382 | LMUMF finish | Electroless nickel plating | S1 | 375 | labelled |
+| 1383 | LMUWM finish | Electroless nickel plating | S1 | 375 | labelled |
+| 1384 | LMUWMF finish | Electroless nickel plating | S1 | 375 | labelled |
+| 1385 | single3 outer_d_treated_minus | 0.015 | S1 | 375 | labelled |
+| 1386 | single4 outer_d_treated_minus | 0.015 | S1 | 375 | labelled |
+| 1387 | single5 outer_d_treated_minus | 0.015 | S1 | 375 | labelled |
+| 1388 | single6 outer_d_treated_minus | 0.018 | S1 | 375 | labelled |
+| 1389 | single8 outer_d_treated_minus | 0.018 | S1 | 375 | labelled |
+| 1390 | single10 outer_d_treated_minus | 0.021 | S1 | 375 | labelled |
+| 1391 | single12 outer_d_treated_minus | 0.021 | S1 | 375 | labelled |
+| 1392 | single13 outer_d_treated_minus | 0.021 | S1 | 375 | labelled |
+| 1393 | single16 outer_d_treated_minus | 0.021 | S1 | 375 | labelled |
+| 1394 | single20 outer_d_treated_minus | 0.025 | S1 | 375 | labelled |
+| 1395 | single25 outer_d_treated_minus | 0.025 | S1 | 375 | labelled |
+| 1396 | single30 outer_d_treated_minus | 0.025 | S1 | 375 | labelled |
+| 1397 | single35 outer_d_treated_minus | 0.03 | S1 | 375 | labelled |
+| 1398 | single40 outer_d_treated_minus | 0.03 | S1 | 375 | labelled |
+| 1399 | single50 outer_d_treated_minus | 0.03 | S1 | 375 | labelled |
+| 1400 | double3 outer_d_treated_minus | 0.015 | S1 | 375 | labelled |
+| 1401 | double4 outer_d_treated_minus | 0.015 | S1 | 375 | labelled |
+| 1402 | double5 outer_d_treated_minus | 0.015 | S1 | 375 | labelled |
+| 1403 | double6 outer_d_treated_minus | 0.018 | S1 | 375 | labelled |
+| 1404 | double8 outer_d_treated_minus | 0.018 | S1 | 375 | labelled |
+| 1405 | double10 outer_d_treated_minus | 0.021 | S1 | 375 | labelled |
+| 1406 | double12 outer_d_treated_minus | 0.021 | S1 | 375 | labelled |
+| 1407 | double13 outer_d_treated_minus | 0.021 | S1 | 375 | labelled |
+| 1408 | double16 outer_d_treated_minus | 0.021 | S1 | 375 | labelled |
+| 1409 | double20 outer_d_treated_minus | 0.025 | S1 | 375 | labelled |
+| 1410 | double25 outer_d_treated_minus | 0.025 | S1 | 375 | labelled |
+| 1411 | double30 outer_d_treated_minus | 0.025 | S1 | 375 | labelled |
+| 1412 | double35 outer_d_treated_minus | 0.03 | S1 | 375 | labelled |
+| 1413 | double40 outer_d_treated_minus | 0.03 | S1 | 375 | labelled |
+| 1414 | double50 outer_d_treated_minus | 0.03 | S1 | 375 | labelled |
 
 Data tables (every row cites a source id and page):
 
 - `data/accuracy.csv`: 30 rows
-- `data/materials.csv`: 11 rows
+- `data/materials.csv`: 15 rows
 - `data/ratings.csv`: 30 rows
 - `data/sizes.csv`: 30 rows
 - `data/tolerances.csv`: 30 rows
-- `data/types.csv`: 11 rows
+- `data/types.csv`: 15 rows
 
-Sources hash: `sha256:161135d6f68128994934c17c273229c360d1bcbd7df177699a401a7087fbd73f` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:10615fef6b26e70ffc8272d09f4e2353616c7aca0f425e7fa9ae348d67efac9b` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 252.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 251.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -618,7 +688,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Retaining grooves awaiting CI validation; end rounds not modeled
 - Balls, retainer, seals and lubrication not modeled
-- Flanged, pilot, center flanged, compact, short and treated types pending
+- Flanged, pilot, center flanged, compact, short and black chrome types pending
 - Printed tolerance bands checked; load ratings are declared physical-testing GAPs
 - Mass comparison GAP: no sourced density; outer-rim overlay only; axial overlays pending
 
@@ -629,7 +699,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lb.linear-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:161135d6f68128994934c17c273229c360d1bcbd7df177699a401a7087fbd73f"
+  "sources_hash": "sha256:10615fef6b26e70ffc8272d09f4e2353616c7aca0f425e7fa9ae348d67efac9b"
 }
 ```
 

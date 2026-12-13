@@ -5154,3 +5154,633 @@ status = "labelled"
 source = ["S1"]
 page = "375"
 note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1345
+item = "LMUM outer_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1346
+item = "LMUM hardness_min_hrc"
+value = "58"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1347
+item = "LMUM balls_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1348
+item = "LMUM retainer_material"
+value = "Plastic (Duracon M9 equivalent)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1349
+item = "LMUM ambient_min_c"
+value = "-20"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1350
+item = "LMUM ambient_max_c"
+value = "80"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1351
+item = "LMUM seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1352
+item = "LMUM seal_min_c"
+value = "-20"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1353
+item = "LMUM seal_max_c"
+value = "120"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1354
+item = "LMUMF outer_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1355
+item = "LMUMF hardness_min_hrc"
+value = "58"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1356
+item = "LMUMF balls_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1357
+item = "LMUMF retainer_material"
+value = "Stainless steel (JIS SUS)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1358
+item = "LMUMF ambient_min_c"
+value = "-20"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1359
+item = "LMUMF ambient_max_c"
+value = "110"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1360
+item = "LMUMF seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1361
+item = "LMUMF seal_min_c"
+value = "-20"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1362
+item = "LMUMF seal_max_c"
+value = "120"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1363
+item = "LMUWM outer_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1364
+item = "LMUWM hardness_min_hrc"
+value = "58"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1365
+item = "LMUWM balls_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1366
+item = "LMUWM retainer_material"
+value = "Plastic (Duracon M9 equivalent)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1367
+item = "LMUWM ambient_min_c"
+value = "-20"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1368
+item = "LMUWM ambient_max_c"
+value = "80"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1369
+item = "LMUWM seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1370
+item = "LMUWM seal_min_c"
+value = "-20"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1371
+item = "LMUWM seal_max_c"
+value = "120"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1372
+item = "LMUWMF outer_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1373
+item = "LMUWMF hardness_min_hrc"
+value = "58"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1374
+item = "LMUWMF balls_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1375
+item = "LMUWMF retainer_material"
+value = "Stainless steel (JIS SUS)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1376
+item = "LMUWMF ambient_min_c"
+value = "-20"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1377
+item = "LMUWMF ambient_max_c"
+value = "110"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1378
+item = "LMUWMF seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1379
+item = "LMUWMF seal_min_c"
+value = "-20"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1380
+item = "LMUWMF seal_max_c"
+value = "120"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1381
+item = "LMUM finish"
+value = "Electroless nickel plating"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1382
+item = "LMUMF finish"
+value = "Electroless nickel plating"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1383
+item = "LMUWM finish"
+value = "Electroless nickel plating"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1384
+item = "LMUWMF finish"
+value = "Electroless nickel plating"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1385
+item = "single3 outer_d_treated_minus"
+value = "0.015"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1386
+item = "single4 outer_d_treated_minus"
+value = "0.015"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1387
+item = "single5 outer_d_treated_minus"
+value = "0.015"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1388
+item = "single6 outer_d_treated_minus"
+value = "0.018"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1389
+item = "single8 outer_d_treated_minus"
+value = "0.018"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1390
+item = "single10 outer_d_treated_minus"
+value = "0.021"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1391
+item = "single12 outer_d_treated_minus"
+value = "0.021"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1392
+item = "single13 outer_d_treated_minus"
+value = "0.021"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1393
+item = "single16 outer_d_treated_minus"
+value = "0.021"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1394
+item = "single20 outer_d_treated_minus"
+value = "0.025"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1395
+item = "single25 outer_d_treated_minus"
+value = "0.025"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1396
+item = "single30 outer_d_treated_minus"
+value = "0.025"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1397
+item = "single35 outer_d_treated_minus"
+value = "0.03"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1398
+item = "single40 outer_d_treated_minus"
+value = "0.03"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1399
+item = "single50 outer_d_treated_minus"
+value = "0.03"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1400
+item = "double3 outer_d_treated_minus"
+value = "0.015"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1401
+item = "double4 outer_d_treated_minus"
+value = "0.015"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1402
+item = "double5 outer_d_treated_minus"
+value = "0.015"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1403
+item = "double6 outer_d_treated_minus"
+value = "0.018"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1404
+item = "double8 outer_d_treated_minus"
+value = "0.018"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1405
+item = "double10 outer_d_treated_minus"
+value = "0.021"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1406
+item = "double12 outer_d_treated_minus"
+value = "0.021"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1407
+item = "double13 outer_d_treated_minus"
+value = "0.021"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1408
+item = "double16 outer_d_treated_minus"
+value = "0.021"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1409
+item = "double20 outer_d_treated_minus"
+value = "0.025"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1410
+item = "double25 outer_d_treated_minus"
+value = "0.025"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1411
+item = "double30 outer_d_treated_minus"
+value = "0.025"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1412
+item = "double35 outer_d_treated_minus"
+value = "0.03"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1413
+item = "double40 outer_d_treated_minus"
+value = "0.03"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+
+[[dimension]]
+id = 1414
+item = "double50 outer_d_treated_minus"
+value = "0.03"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or nickel-plated type material table."

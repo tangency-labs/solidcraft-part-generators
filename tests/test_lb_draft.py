@@ -355,3 +355,36 @@ class LinearBushingRetainerOptions(unittest.TestCase):
             for bad in ('012', '12X', '12LG', '12-TAP', '12-30'):
                 with self.assertRaisesRegex(ValueError, 'ordering rule'):
                     mod.parse(typ + bad)
+
+class LinearBushingNickelOptions(unittest.TestCase):
+    def test_nickel_materials_sizes_and_treated_tolerance(self):
+        from runtime.check import Rows
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        mod, checker = gen.module('bushing'), gen.module('check')
+        for typ, shape, limit, metal in (
+                ('LMUM', 'single', 50, False), ('LMUMF', 'single', 30, True),
+                ('LMUWM', 'double', 50, False), ('LMUWMF', 'double', 30, True)):
+            material = checker.MATERIALS[typ]
+            self.assertEqual(material['balls_material'], '440C stainless steel equivalent')
+            self.assertEqual('Stainless steel' in material['retainer_material'], metal)
+            self.assertEqual(mod.TYPES[typ]['finish'], 'Electroless nickel plating')
+            for size in (3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50):
+                if size > limit:
+                    with self.assertRaisesRegex(ValueError, 'size not in type table'):
+                        mod.parse(typ + str(size))
+                    continue
+                for grease in ('', 'L', 'G', 'H'):
+                    self.assertEqual(mod.parse(typ + str(size) + grease).size, shape + str(size))
+                part = mod.parse(typ + str(size))
+                band = .015 if size <= 5 else .018 if size <= 8 else .021 if size <= 16 else .025 if size <= 30 else .030
+                nominal = float(part.spec['outer_d'])
+                for actual, accepted in ((nominal, True), (nominal-band, True),
+                                          (nominal-band-.0001, False), (nominal+.0001, False)):
+                    rows = Rows()
+                    checker.dimension(rows, part, 'treated outside', 'outer_d', actual)
+                    self.assertIs(rows.rows[0][0], accepted)
+                # A diameter allowed only by the treated band fails untreated parts.
+                plain = mod.parse(('LMUW' if shape == 'double' else 'LMU') + str(size))
+                rows = Rows()
+                checker.dimension(rows, plain, 'untreated outside', 'outer_d', nominal-band)
+                self.assertIs(rows.rows[0][0], False)
