@@ -703,6 +703,40 @@ class ProofDefinitionTests(unittest.TestCase):
                 self.assertGreater(min(spec['size_mm']), 0)
         self.assertEqual(len(proof.DRAWINGS), 30)
 
+    def test_sections_use_the_printed_end_view_datums(self):
+        for code in VALID:
+            part = guideway.parse(code)
+            spec = proof.drawing(code)
+            with self.subTest(code=code):
+                self.assertEqual(spec['plane'], 'x')
+                if part.kind == 'rail':
+                    rail = catalogue.RAILS[part.size]
+                    width, height = float(rail['WR']), float(rail['HR'])
+                    # The section must miss both neighboring counterbores.
+                    first = float(rail['E'])
+                    second = first + float(rail['P'])
+                    radius = float(rail['D'])/2
+                    self.assertGreater(spec['at'], first+radius)
+                    self.assertLess(spec['at'], second-radius)
+                    self.assertLess(spec['at'], part.length)
+                    self.assertTrue(spec['rail_only'])
+                    self.assertFalse(spec['block_only'])
+                    center = height/2
+                else:
+                    block = catalogue.BLOCKS[part.block]
+                    width, height = float(block['W']), float(block['H'])
+                    bottom = float(block['H1']) if part.kind == 'block' else 0
+                    center = (height+bottom)/2
+                    height -= bottom
+                    expected_at = 0 if part.kind == 'block' else part.centers[0]
+                    self.assertEqual(spec['at'], expected_at)
+                    # Mid-body sections exclude end caps, seals and end nipples.
+                    self.assertGreater(float(block['L1'])/2, 0)
+                    self.assertFalse(spec['rail_only'])
+                    self.assertEqual(spec['block_only'], part.kind == 'block')
+                self.assertEqual(spec['size_mm'], (width, height))
+                self.assertEqual(spec['origin_mm'], (0, center))
+
     def test_notes_disclose_rescaled_reference_for_every_size(self):
         for code in VALID:
             with self.subTest(code=code):
