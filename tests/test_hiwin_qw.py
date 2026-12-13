@@ -278,6 +278,21 @@ class QWMeasurementTests(unittest.TestCase):
                 self.assertIsNone(self.check.flange_depth(
                     faces, item['point'], diameter, top, bottom))
 
+    def test_ci_observed_planes_do_not_bound_printed_flange(self):
+        observations = json.loads((ROOT / 'tests/fixtures/hiwin_qw_ci_flange.json').read_text())
+        checked = set()
+        for item in observations:
+            part = qw.parse(item['code'])
+            top = float(part.spec['H'])
+            required_z = top - item['expected']
+            for face in item['faces']:
+                with self.subTest(code=item['code'], point=item['point']):
+                    observed_z = face['centroid'][2]
+                    self.assertGreater(abs(observed_z - required_z), self.check.TOL)
+                    self.assertAlmostEqual(top - observed_z, float(part.spec['T']))
+            checked.add(part.size)
+        self.assertEqual(checked, set(qw.RAILS))
+
     def test_flange_ceiling_uses_measured_pocket_radius(self):
         for code in all_block_codes():
             if not code.startswith('QWW'):
@@ -314,7 +329,8 @@ class QWMeasurementTests(unittest.TestCase):
             self.assertIs(row[0], False)
             self.assertEqual(row[3], '-')
             for field in ('keys', 'centroid', 'normal', 'cylinder', 'radius',
-                          'measured depth candidates'):
+                          'measured depth candidates', 'printed T1 requires ceiling Z=',
+                          'below measured top Z='):
                 self.assertIn(field, row[6])
 
     def test_flange_ceiling_does_not_depend_on_surface_normal_sign(self):
