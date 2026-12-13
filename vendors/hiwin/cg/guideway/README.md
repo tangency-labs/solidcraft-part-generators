@@ -8,7 +8,11 @@ Checked guarantee. No SolidCraft geometry or drawing match has passed locally.
 
 The `cg-block` recipe provides all 42 printed block configurations' envelopes,
 rectangular rail clearances (appearance, approximate), and nominal mounting
-holes. Other printed block features remain unfinished. The `cg-guideway`
+holes. CC/HC outer mounting holes use the printed T1 axial span from
+page 148; center holes retain their separate depth into the clearance. The
+exterior flange underside is unfinished, so the hole span alone does not
+establish a passing flange-thickness measurement. Other printed block
+features remain unfinished. The `cg-guideway`
 recipe provides all six rail sizes, top counterbored and bottom blind nominal
 mounting holes, and every standard length permitted by printed page 144.
 Each standard length selects a configuration that suppresses unused stations;

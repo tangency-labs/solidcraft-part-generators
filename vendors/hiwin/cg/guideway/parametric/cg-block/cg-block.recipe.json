@@ -172,6 +172,15 @@
       }
     },
     {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_hole_depth",
+        "expression": "6",
+        "unit": "mm",
+        "comment": "Outer mounting-hole axial span: printed T1 on S148 p.148; other blocks use printed l where provided."
+      }
+    },
+    {
       "command": "component.create",
       "params": {
         "name": "Block"
@@ -211,11 +220,11 @@
       "command": "solid.cylinder",
       "params": {
         "diameter": "hole_d",
-        "height": "hole_depth",
+        "height": "outer_hole_depth",
         "base": [
           "-hole_span_x/2",
           "(block_length-hole_span_y)/2",
-          "assembly_height-hole_depth"
+          "assembly_height-outer_hole_depth"
         ],
         "axis": "Z",
         "operation": "cut",
@@ -226,11 +235,11 @@
       "command": "solid.cylinder",
       "params": {
         "diameter": "hole_d",
-        "height": "hole_depth",
+        "height": "outer_hole_depth",
         "base": [
           "-hole_span_x/2",
           "(block_length+hole_span_y)/2",
-          "assembly_height-hole_depth"
+          "assembly_height-outer_hole_depth"
         ],
         "axis": "Z",
         "operation": "cut",
@@ -241,11 +250,11 @@
       "command": "solid.cylinder",
       "params": {
         "diameter": "hole_d",
-        "height": "hole_depth",
+        "height": "outer_hole_depth",
         "base": [
           "hole_span_x/2",
           "(block_length-hole_span_y)/2",
-          "assembly_height-hole_depth"
+          "assembly_height-outer_hole_depth"
         ],
         "axis": "Z",
         "operation": "cut",
@@ -256,11 +265,11 @@
       "command": "solid.cylinder",
       "params": {
         "diameter": "hole_d",
-        "height": "hole_depth",
+        "height": "outer_hole_depth",
         "base": [
           "hole_span_x/2",
           "(block_length+hole_span_y)/2",
-          "assembly_height-hole_depth"
+          "assembly_height-outer_hole_depth"
         ],
         "axis": "Z",
         "operation": "cut",
@@ -325,7 +334,8 @@
           "hole_span_y",
           "hole_d",
           "hole_depth",
-          "center_span"
+          "center_span",
+          "outer_hole_depth"
         ],
         "features": [
           "MountingHole5",
@@ -350,7 +360,8 @@
           "param:hole_depth": "6",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "6"
         }
       }
     },
@@ -371,7 +382,8 @@
           "param:hole_depth": "6",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "6"
         }
       }
     },
@@ -392,7 +404,8 @@
           "param:hole_depth": "6",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "6"
         }
       }
     },
@@ -413,7 +426,8 @@
           "param:hole_depth": "8",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "8"
         }
       }
     },
@@ -434,7 +448,8 @@
           "param:hole_depth": "8",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "8"
         }
       }
     },
@@ -455,7 +470,8 @@
           "param:hole_depth": "10",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "10"
         }
       }
     },
@@ -476,7 +492,8 @@
           "param:hole_depth": "10",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "10"
         }
       }
     },
@@ -497,7 +514,8 @@
           "param:hole_depth": "13",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "13"
         }
       }
     },
@@ -518,7 +536,8 @@
           "param:hole_depth": "13",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "13"
         }
       }
     },
@@ -539,7 +558,8 @@
           "param:hole_depth": "17",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "17"
         }
       }
     },
@@ -560,7 +580,8 @@
           "param:hole_depth": "17",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "17"
         }
       }
     },
@@ -581,7 +602,8 @@
           "param:hole_depth": "6",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "6"
         }
       }
     },
@@ -602,7 +624,8 @@
           "param:hole_depth": "8",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "8"
         }
       }
     },
@@ -623,7 +646,8 @@
           "param:hole_depth": "8",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "8"
         }
       }
     },
@@ -644,7 +668,8 @@
           "param:hole_depth": "10",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "10"
         }
       }
     },
@@ -665,7 +690,8 @@
           "param:hole_depth": "10",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "10"
         }
       }
     },
@@ -686,7 +712,8 @@
           "param:hole_depth": "13",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "13"
         }
       }
     },
@@ -707,7 +734,8 @@
           "param:hole_depth": "13",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "13"
         }
       }
     },
@@ -728,7 +756,8 @@
           "param:hole_depth": "17",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "17"
         }
       }
     },
@@ -749,7 +778,8 @@
           "param:hole_depth": "17",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "17"
         }
       }
     },
@@ -770,7 +800,8 @@
           "param:hole_depth": "19.9",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "6.5"
         }
       }
     },
@@ -791,7 +822,8 @@
           "param:hole_depth": "25.35",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "7.7"
         }
       }
     },
@@ -812,7 +844,8 @@
           "param:hole_depth": "25.35",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "7.7"
         }
       }
     },
@@ -833,7 +866,8 @@
           "param:hole_depth": "29.9",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "9.3"
         }
       }
     },
@@ -854,7 +888,8 @@
           "param:hole_depth": "29.9",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "9.3"
         }
       }
     },
@@ -875,7 +910,8 @@
           "param:hole_depth": "35.0",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "12"
         }
       }
     },
@@ -896,7 +932,8 @@
           "param:hole_depth": "35.0",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "12"
         }
       }
     },
@@ -917,7 +954,8 @@
           "param:hole_depth": "40.4",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "13.1"
         }
       }
     },
@@ -938,7 +976,8 @@
           "param:hole_depth": "40.4",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "13.1"
         }
       }
     },
@@ -959,7 +998,8 @@
           "param:hole_depth": "50.3",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "15"
         }
       }
     },
@@ -980,7 +1020,8 @@
           "param:hole_depth": "50.3",
           "param:center_span": "1",
           "suppress:MountingHole5": true,
-          "suppress:MountingHole6": true
+          "suppress:MountingHole6": true,
+          "param:outer_hole_depth": "15"
         }
       }
     },
@@ -1001,7 +1042,8 @@
           "param:hole_depth": "19.9",
           "param:center_span": "26",
           "suppress:MountingHole5": false,
-          "suppress:MountingHole6": false
+          "suppress:MountingHole6": false,
+          "param:outer_hole_depth": "6.5"
         }
       }
     },
@@ -1022,7 +1064,8 @@
           "param:hole_depth": "25.35",
           "param:center_span": "35",
           "suppress:MountingHole5": false,
-          "suppress:MountingHole6": false
+          "suppress:MountingHole6": false,
+          "param:outer_hole_depth": "7.7"
         }
       }
     },
@@ -1043,7 +1086,8 @@
           "param:hole_depth": "25.35",
           "param:center_span": "35",
           "suppress:MountingHole5": false,
-          "suppress:MountingHole6": false
+          "suppress:MountingHole6": false,
+          "param:outer_hole_depth": "7.7"
         }
       }
     },
@@ -1064,7 +1108,8 @@
           "param:hole_depth": "29.9",
           "param:center_span": "40",
           "suppress:MountingHole5": false,
-          "suppress:MountingHole6": false
+          "suppress:MountingHole6": false,
+          "param:outer_hole_depth": "9.3"
         }
       }
     },
@@ -1085,7 +1130,8 @@
           "param:hole_depth": "29.9",
           "param:center_span": "40",
           "suppress:MountingHole5": false,
-          "suppress:MountingHole6": false
+          "suppress:MountingHole6": false,
+          "param:outer_hole_depth": "9.3"
         }
       }
     },
@@ -1106,7 +1152,8 @@
           "param:hole_depth": "35.0",
           "param:center_span": "44",
           "suppress:MountingHole5": false,
-          "suppress:MountingHole6": false
+          "suppress:MountingHole6": false,
+          "param:outer_hole_depth": "12"
         }
       }
     },
@@ -1127,7 +1174,8 @@
           "param:hole_depth": "35.0",
           "param:center_span": "44",
           "suppress:MountingHole5": false,
-          "suppress:MountingHole6": false
+          "suppress:MountingHole6": false,
+          "param:outer_hole_depth": "12"
         }
       }
     },
@@ -1148,7 +1196,8 @@
           "param:hole_depth": "40.4",
           "param:center_span": "52",
           "suppress:MountingHole5": false,
-          "suppress:MountingHole6": false
+          "suppress:MountingHole6": false,
+          "param:outer_hole_depth": "13.1"
         }
       }
     },
@@ -1169,7 +1218,8 @@
           "param:hole_depth": "40.4",
           "param:center_span": "52",
           "suppress:MountingHole5": false,
-          "suppress:MountingHole6": false
+          "suppress:MountingHole6": false,
+          "param:outer_hole_depth": "13.1"
         }
       }
     },
@@ -1190,7 +1240,8 @@
           "param:hole_depth": "50.3",
           "param:center_span": "60",
           "suppress:MountingHole5": false,
-          "suppress:MountingHole6": false
+          "suppress:MountingHole6": false,
+          "param:outer_hole_depth": "15"
         }
       }
     },
@@ -1211,7 +1262,8 @@
           "param:hole_depth": "50.3",
           "param:center_span": "60",
           "suppress:MountingHole5": false,
-          "suppress:MountingHole6": false
+          "suppress:MountingHole6": false,
+          "param:outer_hole_depth": "15"
         }
       }
     }

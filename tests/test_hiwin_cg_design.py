@@ -203,3 +203,34 @@ class CGReaderParserTraps(unittest.TestCase):
         for source in ('let thread = 1;', '#{ default: 1 }', 'fn eval() {}'):
             self.assertTrue(module.reader_errors(source))
         self.assertEqual(module.reader_errors('#{ thread_d: 1 }'), [])
+
+
+class CGFlangeSpans(unittest.TestCase):
+    def test_outer_holes_use_printed_t1_without_shortening_center_holes(self):
+        """S148 T1 is a flange span, not the full block envelope height."""
+        import json
+        commands = json.loads((GEN / 'parametric/cg-block/cg-block.recipe.json').read_text())['commands']
+        configs = {c['params']['name']: c['params']['values'] for c in commands
+                   if c['command'] == 'config.row'}
+        holes = {c['params']['name']: c['params'] for c in commands
+                 if c['command'] == 'solid.cylinder'}
+        with (GEN / 'data/blocks.csv').open() as stream:
+            rows = list(csv.DictReader(stream))
+        for row in rows:
+            values = configs[row['model']]
+            with self.subTest(model=row['model']):
+                outer = float(values['param:outer_hole_depth'])
+                if row['T1']:
+                    self.assertEqual(outer, float(row['T1']))
+                    self.assertLess(outer, float(values['param:hole_depth']))
+                    # Center holes reach the clearance; they are not flange holes.
+                    self.assertEqual(float(values['param:hole_depth']),
+                                     float(row['H'])-float(row['H1']))
+                else:
+                    self.assertEqual(outer, float(values['param:hole_depth']))
+                self.assertGreater(outer, 0)
+                self.assertLessEqual(outer, float(row['H'])-float(row['H1']))
+        for i in range(1, 7):
+            depth = 'outer_hole_depth' if i <= 4 else 'hole_depth'
+            self.assertEqual(holes[f'MountingHole{i}']['height'], depth)
+            self.assertEqual(holes[f'MountingHole{i}']['base'][2], 'assembly_height-'+depth)
