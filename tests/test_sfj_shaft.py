@@ -738,6 +738,35 @@ class SteppedTests(unittest.TestCase):
                 wrong = evaluate_tapped(part, {'bodies': [body]}, steps=dict(steps, F=1), **measured).rows
                 self.assertTrue(any(r[0] is False and r[1] == 'F step length' for r in wrong))
 
+    def test_overall_nominal_length_cannot_hide_inside_lkc_tolerance(self):
+        # Hold every shoulder distance correct while perturbing the envelope.
+        # This catches a misplaced end even when the individual probes pass.
+        for key in STEP:
+            for length in (100, 200, 500):
+                for lkc in ('', '-LKC'):
+                    p = int(STEP[key]['p_max'])
+                    if lkc and int(key[2:]) - p <= 2:
+                        p -= 1
+                    if p < int(STEP[key]['p_min_g6']):
+                        continue
+                    part = parse(stepped_code('SF' + key[:2], key,
+                                              length=length, p=p) + lkc)
+                    for error in (0, -.01, .01, None):
+                        measurement = {} if error is None else {'bodies': [{
+                            'closed': True,
+                            'bbox': {'min': [-part.step_f, -int(part.size)/2, -int(part.size)/2],
+                                     'max': [part.length + part.step_t + error,
+                                             int(part.size)/2, int(part.size)/2]}}]}
+                        rows = evaluate_tapped(part, measurement,
+                                              steps={'F': part.step_f, 'L': part.length,
+                                                     'T': part.step_t}).rows
+                        overall = next(r for r in rows if r[1] == '(Y) overall length')
+                        nominal = next(r for r in rows if r[1] == 'L nominal geometry')
+                        with self.subTest(code=part.code, error=error):
+                            self.assertIs(overall[0], error == 0)
+                            self.assertIs(nominal[0], True)
+                            self.assertIn('p.' + STEP[key]['page'], overall[5])
+
     def test_step_wall_measurements_reach_their_own_rows(self):
         from unittest.mock import patch
         from sfj_test.check import check_tapped

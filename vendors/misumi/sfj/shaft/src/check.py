@@ -58,10 +58,10 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
     for axis, expected in enumerate((origin, -diameter/2, z_min)):
         rows.num('stock datum ' + 'XYZ'[axis], expected, lo[axis], .002, 'Recipe convention: D portion starts at X=0, axis on Y=Z=0')
     steps = steps or {}
-    band = .03 if part.length < 200 else .05 if part.length < 500 else .1
     length = steps.get('L') if stepped else spans[0]
     if stepped:
-        rows.num('(Y) overall length', part.total, spans[0], band if part.precision else .002, src)
+        rows.num('(Y) overall length', part.total, spans[0], .002, src,
+                 'Derived nominal envelope F + L + T; LKC changes manufacturing tolerance only.')
         rows.num('F step length', part.step_f, steps.get('F'), .002, src)
         if part.step_t:
             rows.num('T step length', part.step_t, steps.get('T'), .002, src)
