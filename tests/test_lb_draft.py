@@ -137,6 +137,45 @@ class LinearBushingCheck(unittest.TestCase):
         with patch.object(checker, 'run_measure', return_value=result):
             return checker.check(part, None, None).rows
 
+    def test_every_sample_has_independent_dimension_rows(self):
+        gen = next(g for g in registry.generators()
+                   if g.id == 'misumi.lb.linear-bushing')
+        reader = gen.module('bushing')
+        for code in (gen.dir / 'codes.txt').read_text().splitlines():
+            if not code or code.startswith(('!', '#')):
+                continue
+            part = reader.parse(code)
+            with self.subTest(code=code):
+                rows = self.measure(code, bore=float(part.spec['shaft_d'])/2)
+                self.assertFalse([r for r in rows if r[0] is False])
+                indexed = {r[1]: r for r in rows}
+                for field in ('length0', 'outer_d1', 'outer_d2', 'shaft bore'):
+                    self.assertIs(indexed[field][0], True)
+                if float(part.spec['groove_w']):
+                    for field in ('groove_d', 'groove_w first',
+                                  'groove_w last', 'groove_span'):
+                        self.assertIs(indexed[field][0], True)
+                for field in ('end_r', 'mass_g'):
+                    row = indexed[field]
+                    self.assertEqual(row[0], 'GAP')
+                    self.assertEqual(float(row[2]), float(part.spec[field]))
+                    self.assertEqual(row[5], 'S1 p.375')
+                for table, fields in (
+                        ('ratings', ('dynamic_n', 'static_n', 'static_moment_nm')),
+                        ('accuracy', ('eccentricity_max', 'ball_rows'))):
+                    source_row = next(r for r in reader.read(table)
+                                      if r['key'] == part.size)
+                    for field in fields:
+                        if not source_row[field]:
+                            continue
+                        row = indexed[field]
+                        self.assertEqual(row[0], 'GAP')
+                        self.assertEqual(float(row[2]), float(source_row[field]))
+                        self.assertEqual(row[5], 'S1 p.375')
+                self.assertIn('density', indexed['mass_g'][6])
+                self.assertIn('rounds', indexed['end_r'][6])
+                self.assertNotIn('density', indexed['end_r'][6])
+
     def test_displaced_outer_envelope_fails_transverse_datum(self):
         from unittest.mock import patch
         gen = next(g for g in registry.generators()

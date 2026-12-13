@@ -123,12 +123,14 @@ def check(part, design, out):
                  distances[3] if len(distances) > 3 else None, .005, 'S1 p.375',
                  'Nominal layout consistency: centered groove pair gives (L-B)/2-W; '
                  'derived from printed dimensions, not an additional catalog tolerance.')
-    for key in ('end_r','mass_g'):
+    for key, reason in (
+            ('end_r', 'End rounds are not modeled.'),
+            ('mass_g', 'No cited material density; internal rolling elements and seals are omitted.')):
         # No independent measurement exists for these dimensions. Rows.gap treats
         # None as a failed measurement, so record an explicit declaration rather
         # than substituting volume (mm3) for a length (mm) or mass (g).
         rows.rows.append(('GAP', key, f"{float(part.spec[key]):.4g}", '-', '',
-                          'S1 p.375', 'DECLARED GAP: End rounds not modeled; mass has no sourced density.'))
+                          'S1 p.375', 'DECLARED GAP: ' + reason))
     for key in ('dynamic_n', 'static_n', 'static_moment_nm'):
         value = RATINGS[part.size][key]
         if value:
