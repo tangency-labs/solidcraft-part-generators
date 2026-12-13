@@ -34,7 +34,7 @@ def evaluate(part, measurement, faces=None, depths=()):
                  high[axis] if high else None, .005, source)
     square = bool(spec.get('tap_depth'))
     # All blocks carry six nominal mounting bores (pp.183–185).
-    holes = [h for h in hole_cylinders(faces or []) if abs(h['axis'][2]) > .999]
+    holes = hole_cylinders(faces or [])
     rows.eq('six nominal mounting holes', 6, len(holes), source)
     # Pair by spatial order; the expected centers come from the catalog,
     # never from the recipe's configuration table.
@@ -47,6 +47,16 @@ def evaluate(part, measurement, faces=None, depths=()):
         hole = holes[index] if index < len(holes) else None
         rows.num(f'nominal_M hole {index+1}', float(spec['nominal_M']),
                  2*hole['radius'] if hole else None, .005, source)
+        # A nominal mounting bore is normal to the mounting plane. Measure
+        # lateral drift over its specified depth rather than accepting a
+        # direction merely because its Z component is close to one.
+        bore_depth = (float(spec['tap_depth']) if square else
+                      float(spec['H']) - float(spec['H1']))
+        direction = hole['axis'] if hole else None
+        for axis in (0, 1):
+            drift = (bore_depth * direction[axis] / abs(direction[2])
+                     if direction and abs(direction[2]) > 1e-12 else None)
+            rows.num(f'hole {index+1} axis drift {axis}', 0., drift, .005, source)
         for axis, expected in enumerate((x, y)):
             rows.num(f'hole {index+1} center {axis}', expected,
                      hole['origin'][axis] if hole else None, .005, source)

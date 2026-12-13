@@ -10,7 +10,10 @@ CC/HC. Each data row cites its own printed dimension table.
 The recipe contains rectangular envelopes for every tabulated block. L, W,
 H (top above the rail datum) and H1 (bottom clearance) are measured. Square blocks have six nominal bores (the printed 6-M × l pattern) at printed B/C pitches and tap depth.
 Diameter, centers and B1 edge offsets are independently checked from cylinder
-faces and body bounds. Both envelope end positions and side positions are
+faces and body bounds. Each mounting axis must have no more than 0.005 mm
+lateral drift over its nominal bore depth, using the same model-measurement
+tolerance as the bore positions. Extra cylindrical features fail the six-bore
+count; split walls and reversed cylinder directions count as one bore. Both envelope end positions and side positions are
 checked against the mounting-center datum; a displaced envelope fails even
 when its overall length and width are unchanged. Each tap depth is checked by a floor-to-top face-distance
 probe; missing or incorrect measurements fail. CI must validate the face picks. Flange blocks have six nominal through bores: four outer holes use C and

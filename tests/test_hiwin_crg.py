@@ -59,6 +59,28 @@ class CRGTests(unittest.TestCase):
             depth = float(spec['tap_depth']) if spec.get('tap_depth') else float(spec['H'])-float(spec['H1'])
             depths = [depth]*6
             result = check.evaluate(part, measurement, faces, depths).rows
+            # Cylinder direction sign and split walls do not change a bore.
+            from copy import deepcopy
+            split = deepcopy(faces)
+            for face in split:
+                cylinder = face['cylinder']
+                cylinder['axis'] = [0, 0, -1]
+                cylinder['origin'][2] += 3
+            equivalent = check.evaluate(part, measurement, faces+split, depths).rows
+            self.assertFalse(any(r[0] is False for r in equivalent), model)
+            # Even a small tilt that passed the old abs(axis.z) > .999
+            # filter must fail. Keep the origin at the printed center.
+            for axis in (0, 1):
+                tilted = deepcopy(faces)
+                tilted[0]['cylinder']['axis'][axis] = .01
+                result_tilted = check.evaluate(part, measurement, tilted, depths).rows
+                self.assertTrue(any(r[0] is False and 'axis drift' in r[1]
+                                    for r in result_tilted), model)
+            extra = deepcopy(faces)
+            extra.append({'cylinder': {'axis': [1, 0, 0],
+                         'origin': [0, 0, 10], 'radius': 1}})
+            self.assertTrue(any(r[0] is False and r[1] == 'six nominal mounting holes'
+                                for r in check.evaluate(part, measurement, extra, depths).rows))
             commands = check.depth_commands(part)
             self.assertEqual(len(commands), len(depths))
             if depths:
