@@ -162,6 +162,8 @@ def notes(code, props, drw):
                      'The blocks and cover strip are checked by the independent spec rows, not this overlay.')
     elif part.kind == 'rail' and part.cover:
         lines.append('The overlay compares the steel rail only; HC is checked from the separate cover-strip body by the spec checker.')
+    lines.append('The maximum-L projections and end-seal outlines are appearance approximations; '
+                 'the spec checker measures only their printed axial dimensions. Scrapers and second seals are omitted.')
     lines.append('Block and rail masses are declared gaps: the catalog states no density.')
     if part.kind != 'block':
         lines.append('No rail-only end view is printed: the rail outline is taken out of the assembly view.')

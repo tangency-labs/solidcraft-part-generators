@@ -30,6 +30,10 @@ def body_names(part):
     if part.kind != 'rail':
         for i in range(1, part.count + 1):
             names += [f'Block {i}', f'Block {i} front cap', f'Block {i} rear cap', f'Block {i} nipple']
+            names += [f'Block {i} {end} end seal (appearance outline, approximate)'
+                      for end in ('front', 'rear')]
+            names += [f'Block {i} {end} maximum projection (appearance, approximate)'
+                      for end in ('front', 'rear')]
     return names
 
 
@@ -116,9 +120,18 @@ def block_rows(rows, part, index, boxes, faces):
     rear = boxes.get(f'Block {index} rear cap')
     nipple = boxes.get(f'Block {index} nipple')
     length = PROTECTION_LENGTHS['CRG' + part.size + part.model[-2], part.protection]
-    overall = sub(rear['max'][0] if rear else None, front['min'][0] if front else None)
+    front_seal = boxes.get(f'Block {index} front end seal (appearance outline, approximate)')
+    rear_seal = boxes.get(f'Block {index} rear end seal (appearance outline, approximate)')
+    overall = sub(rear_seal['max'][0] if rear_seal else None,
+                  front_seal['min'][0] if front_seal else None)
     rows.num(tag + 'L', float(length['L']), overall, TOL,
              f"{cite(length)}, table 2-10-17 ({part.protection})")
+    for end, cap_box, seal_box, cap_side, seal_side in (
+            ('front', front, front_seal, 'min', 'max'),
+            ('rear', rear, rear_seal, 'max', 'min')):
+        rows.num(tag + end + ' cap meets end seal', 0,
+                 sub(cap_box[cap_side][0] if cap_box else None,
+                     seal_box[seal_side][0] if seal_box else None), TOL, source)
     rows.num(tag + 'L1', float(spec['L1']), span(body, 0), TOL, source)
     rows.num(tag + 'W', float(spec['W']), span(body, 1), TOL, source)
     low = body['min'] if body else None
@@ -153,7 +166,7 @@ def block_rows(rows, part, index, boxes, faces):
         rows.num(tag + 'C1', float(spec['C1']), extent(mid, 0), TOL, source)
     else:
         rows.num(tag + 'center row pitch C', float(spec['C']), extent(mid, 0), TOL, source)
-    middle = sub(front['min'][0] if front else None, -float(length['L'])/2)
+    middle = sub(front_seal['min'][0] if front_seal else None, -float(length['L'])/2)
     for label, points in (('outer', outer), ('center row', mid)):
         offset = (min(p[0] for p in points) + max(p[0] for p in points))/2 if points else None
         rows.num(tag + label + ' holes centered in L', 0, sub(offset, middle), TOL, source)
@@ -222,17 +235,24 @@ def block_rows(rows, part, index, boxes, faces):
              sub(low[0] if low else None, side[0] if side else None), TOL, source)
     rows.num(tag + 'H3', float(spec['H3']), sub(top, side[2] if side else None), TOL, source)
     rows.num(tag + 'G', float(spec['G']),
-             sub(front['min'][0] if front else None, nipple['min'][0] if nipple else None),
+             sub(front_seal['min'][0] if front_seal else None, nipple['min'][0] if nipple else None),
              TOL, source)
     axis = (nipple['min'][2] + nipple['max'][2])/2 if nipple else None
     rows.num(tag + 'H2', float(spec['H2']), sub(top, axis), TOL, source)
 
     seals = 'S179, G99TE24-2410 (2024), printed p.179'
-    declared_gap(rows, tag + 'maximum L with screw heads and seal lips', length['maximum_L'],
-                 seals, 'screw heads and seal lips are not modeled')
-    for label in ('t1', 't2'):
+    projections = [boxes.get(f'Block {index} {end} maximum projection (appearance, approximate)')
+                   for end in ('front', 'rear')]
+    maximum = sub(projections[1]['max'][0] if projections[1] else None,
+                  projections[0]['min'][0] if projections[0] else None)
+    rows.num(tag + 'maximum L with screw heads and seal lips',
+             float(length['maximum_L']), maximum, TOL, seals)
+    for end, seal in (('front', front_seal), ('rear', rear_seal)):
+        rows.num(tag + end + ' end seal t1', float(PROTECTION_THICKNESS[part.size]['t1']),
+                 span(seal, 0), TOL, seals)
+    for label in ('t2',):
         declared_gap(rows, tag + 'dust protection ' + label, PROTECTION_THICKNESS[part.size][label],
-                     seals, 'end seals and scrapers have no separate bodies')
+                     seals, 'scrapers have no separate bodies')
     declared_gap(rows, tag + 'block mass kg', spec['block_kg'], source,
                  'the catalog states no density; rollers and internal passages are omitted')
 

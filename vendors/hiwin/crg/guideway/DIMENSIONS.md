@@ -48,8 +48,9 @@ all required bodies.
 | Label | Source | Reason |
 | --- | --- | --- |
 | Block kg, rail kg/m | pp.183-185 | the catalog states no density; rollers and passages are omitted |
-| Maximum L | p.179 table 2-10-17 | screw heads and seal lips not modeled |
-| t1, t2 | p.179 tables 2-10-15, 2-10-16 | seals and scrapers have no separate bodies |
+| Maximum L | p.179 table 2-10-17 | measured between appearance projection bodies; lateral placement and diameter approximate |
+| t1 | p.179 table 2-10-15 | measured axial span of each separate end seal; outline and placement approximate |
+| t2 | p.179 table 2-10-16 | declared GAP: scrapers have no separate bodies |
 
 ## Codes by printed page
 

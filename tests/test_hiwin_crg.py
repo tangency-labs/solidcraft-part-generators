@@ -404,7 +404,7 @@ class Fit(unittest.TestCase):
         rail_width, rail_height, strip = (float(rail[k]) for k in ('WR', 'HR', 'HC'))
         channel_top, channel_half = 1.028*rail_height, 1.044*rail_width/2
         cap = (n['blk_len'] - n['body_len'])/2
-        self.assertGreater(cap, n['port_l'] + n['port_dia']/2)
+        self.assertGreater(cap - n['seal_t'], n['port_l'] + n['port_dia']/2)
         self.assertGreater(channel_top, strip)
         self.assertGreater(n['cap_top'] - 1, channel_top)
         for pitch, depth_ in ((n['pitch_c'], n['outer_depth']), (n['pitch_mid'], n['mid_depth'])):
@@ -414,6 +414,7 @@ class Fit(unittest.TestCase):
         port = n['blk_len']/2 - n['pitch_c']/2 - n['port_c']
         self.assertGreater(port, n['port_dia']/2)
         self.assertLess(port, cap - n['port_dia']/2)
+        self.assertGreater(port - n['port_dia']/2, n['seal_t'])
         self.assertGreater(n['blk_top'] - n['nip_h'] - n['nip_dia']/2, strip)
         self.assertLess(n['blk_top'] - n['port_h'] + n['port_dia']/2, n['cap_top'])
         self.assertGreater(n['blk_top'] - n['side_t'], n['blk_bot'] + n['wing'])
@@ -450,6 +451,23 @@ class Checker(unittest.TestCase):
                 self.assertTrue(any('axis position' in label for label in failed))
                 self.assertTrue(all(r[0] is True for r in rows.rows
                                     if r[1] in ('B', 'C', 'C1', 'B1', 'six mounting holes')))
+
+    def test_seal_thickness_is_measured_for_every_size_and_option(self):
+        import copy
+        for model in reader.BLOCKS:
+            for option in ('', '+ZZ', '+DD', '+KK'):
+                part = reader.parse(model + 'ZAP' + option + '+CS')
+                measured, faces, _ = interpret(part)
+                for end in ('front', 'rear'):
+                    label = end + ' end seal t1'
+                    rows = check.evaluate(part, measured, faces).rows
+                    self.assertIs(next(r[0] for r in rows if r[1] == label), True)
+                    changed = copy.deepcopy(measured)
+                    seal = next(b for b in changed['bodies']
+                                if end + ' end seal' in b['name'])
+                    seal['bbox']['max'][0] += .1
+                    rows = check.evaluate(part, changed, faces).rows
+                    self.assertIs(next(r[0] for r in rows if r[1] == label), False)
 
     def test_every_model_protection_length_is_measured(self):
         accepted = set(codes()[0])

@@ -42,11 +42,13 @@ is 0.1 to 0.2 mm. Nothing is back-solved.
 End caps, grease fitting shape and diameter, port diameters and depth, bolt
 relief diameter, side chamfers, cover strip width, the flange center-row hole
 depth and the G + 5 mm running gap between blocks are appearance only. Rollers,
-seals as separate bodies and thread helices are not modeled.
+second seals, scrapers and thread helices are not modeled. End seals are separate
+bodies with printed t1 thickness. Their lateral outline and placement use the
+approximate cap envelope. Small appearance cylinders represent the printed
+maximum-L projections; their diameter and lateral placement are approximate.
 
 ## Declared gaps
 
-Block mass and rail kg/m (no stated density), maximum lengths with screw heads
-and seal lips, and seal thicknesses t1 and t2. A gap is never counted as a pass.
+Block mass and rail kg/m (no stated density), and scraper thickness t2. A gap is never counted as a pass.
 The end jigs (p.186) and mating-surface limits r1, r2, E1, E2 (p.182) are not
 part of the guideway; they are recorded in `data/` only.

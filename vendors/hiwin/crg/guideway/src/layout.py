@@ -4,7 +4,7 @@ The checker never uses these: it measures the model against the catalog
 tables. They serve the offline tests (the parts must fit together for every
 size) since the Rhai reader only runs inside SolidCraft.
 """
-from .guideway import BLOCKS, RAILS, PROTECTION_LENGTHS, standard_rail_layout
+from .guideway import BLOCKS, RAILS, PROTECTION_LENGTHS, PROTECTION_THICKNESS, standard_rail_layout
 
 # Appearance ratios shared with generator.rhai. None is a catalog dimension.
 INSET = .007       # side relief below T, per width W
@@ -34,6 +34,7 @@ def block(model, protection='SS'):
     depth = float(row['T1'] if flange else row['tap_depth'])
     return {
         'blk_len': float(PROTECTION_LENGTHS['CRG' + size + model[-2], protection]['L']),
+        'seal_t': float(PROTECTION_THICKNESS[size]['t1']), 'max_len': float(PROTECTION_LENGTHS['CRG' + size + model[-2], protection]['maximum_L']),
         'body_len': n['L1'], 'blk_w': n['W'], 'cap_w': cap, 'blk_top': n['H'], 'blk_bot': n['H1'],
         'cap_top': float(BLOCKS[f'CRGW{size}CC']['H']), 'side_t': n['T'],
         'flange_t': depth if flange else n['T'], 'inset': INSET*n['W'],

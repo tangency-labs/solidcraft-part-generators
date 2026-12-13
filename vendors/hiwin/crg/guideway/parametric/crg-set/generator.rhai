@@ -222,6 +222,8 @@ fn block_values(values, item) {
         outer_depth = parse_float(table("blocks", model, "tap_depth").to_string());
         mid_depth = outer_depth;
     }
+    values = put(values, "seal_t", num(table("sizes", size, "seal_t")));
+    values = put(values, "max_len", num(table("lengths", key, "maximum_L")));
     values = put(values, "blk_len", overall);
     values = put(values, "body_len", body);
     values = put(values, "blk_w", width);

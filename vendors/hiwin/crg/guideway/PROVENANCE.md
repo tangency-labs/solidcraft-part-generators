@@ -53,11 +53,11 @@ Sources hash: `sha256:4d711d114ca813c275b679d9f28cfcf65b4bff30cf779baa6b8bf508f6
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
 - The rail raceway profile and the block channel are drawn-only values read from the p.183 end view; rollers are not modeled
-- End caps, seal extensions, grease fitting shape and diameter, lube ports, bolt relief diameter, side chamfers and cover strip width are appearance, approximate
+- End caps, seal outlines and placement, maximum-length projection shape and placement, grease fitting shape and diameter, lube ports, bolt relief diameter, side chamfers and cover strip width are appearance, approximate
 - The flange center-row hole depth is taken as T; thread helices are not modeled
 - The running gap between blocks (G + 5 mm) and the block position on the rail are not catalog dimensions
 - Rail lengths other than 2E + (n - 1)P, special E blocks and rails, and more than 4 blocks per rail are refused
-- Preload and accuracy are recorded in the code only; maximum lengths with screw heads, seal thicknesses t1 and t2, and masses are declared gaps
+- Preload and accuracy are recorded in the code only; scraper thickness t2 and masses are declared gaps; second seals and scrapers are omitted
 
 ## Stamp stored on a placed part
 
