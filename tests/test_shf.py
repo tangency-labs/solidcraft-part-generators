@@ -169,3 +169,22 @@ class ShaftSupportTests(unittest.TestCase):
                 rows = checker.evaluate(part, measurement, [], {'slit extension': actual}).rows
                 row = next(r for r in rows if r[1] == 'slit extension')
                 self.assertIs(row[0], actual == 4)
+
+    def test_printed_tapped_jaw_extents_are_declared_gaps(self):
+        check_spec = importlib.util.spec_from_file_location('shf_tap_test', GEN/'src/check.py')
+        checker = importlib.util.module_from_spec(check_spec)
+        check_spec.loader.exec_module(checker)
+        depths = {'15': 8, '16': 8, '30': 16, '35': 16, '40': 16, '50': 24}
+        for size, s in holder.SIZES.items():
+            with self.subTest(size=size):
+                expected = depths.get(size, 0)
+                self.assertEqual(int(s['tap_depth']), expected)
+                self.assertEqual(s['tap_mode'], 'blind' if expected else 'through')
+                part = holder.parse(f"SHSTB{size}-{s['heights'].split('|')[0]}")
+                measurement = {'bodies': [{'closed': True, 'bbox': {
+                    'min': [0, 0, 0], 'max': [float(s['T']), float(s['L']),
+                                              part.height+float(s['top_extra'])]}}]}
+                rows = checker.evaluate(part, measurement, []).rows
+                gap = next(row for row in rows if row[1] == 'tapped jaw extent')
+                self.assertEqual(gap[0], 'GAP')
+                self.assertEqual(gap[2], str(expected)+' mm' if expected else 'Through')

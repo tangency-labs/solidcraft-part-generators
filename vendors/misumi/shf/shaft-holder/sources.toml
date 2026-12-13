@@ -2314,3 +2314,57 @@ status = "labelled"
 source = ["S307"]
 page = "2019 US p.307 standard slit drawing note"
 note = "Slit extends 4 mm below the bore bottom for D3 and D4; other sizes end at the bore. Geometry validation pending CI."
+
+[[dimension]]
+id = 274
+item = "SHST D15 tapped jaw depth"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table, Tightening Screw M"
+note = "Printed M4 Depth 8; tapped jaw geometry remains a declared GAP. Zero in tap_depth denotes Through, never a zero-depth hole."
+
+[[dimension]]
+id = 275
+item = "SHST D16 tapped jaw depth"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table, Tightening Screw M"
+note = "Printed M4 Depth 8; tapped jaw geometry remains a declared GAP. Zero in tap_depth denotes Through, never a zero-depth hole."
+
+[[dimension]]
+id = 276
+item = "SHST D30 tapped jaw depth"
+value = 16
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table, Tightening Screw M"
+note = "Printed M8 Depth 16; tapped jaw geometry remains a declared GAP. Zero in tap_depth denotes Through, never a zero-depth hole."
+
+[[dimension]]
+id = 277
+item = "SHST D35 tapped jaw depth"
+value = 16
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table, Tightening Screw M"
+note = "Printed M8 Depth 16; tapped jaw geometry remains a declared GAP. Zero in tap_depth denotes Through, never a zero-depth hole."
+
+[[dimension]]
+id = 278
+item = "SHST D40 tapped jaw depth"
+value = 16
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table, Tightening Screw M"
+note = "Printed M8 Depth 16; tapped jaw geometry remains a declared GAP. Zero in tap_depth denotes Through, never a zero-depth hole."
+
+[[dimension]]
+id = 279
+item = "SHST D50 tapped jaw depth"
+value = 24
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 standard slit support table, Tightening Screw M"
+note = "Printed M12 Depth 24; tapped jaw geometry remains a declared GAP. Zero in tap_depth denotes Through, never a zero-depth hole."

@@ -45,6 +45,11 @@ def evaluate(part, measurement, faces, planar=None):
     for key in ('screw_d',):
         rows.rows.append(('GAP',key,str(s[key]),'-','',source,
                           'DECLARED GAP: tapped jaw and screw hardware not modeled'))
+    tap_mode = part.spec['tap_mode']
+    rows.rows.append(('GAP', 'tapped jaw extent',
+                      part.spec['tap_depth']+' mm' if tap_mode == 'blind' else 'Through',
+                      '-', '', source,
+                      'DECLARED GAP: printed Tightening Screw M extent; tapped jaw not modeled'))
     for key in ('S', 'W', 'slit', 'counter_depth'):
         if planar is None:
             rows.rows.append(('GAP', key, str(s[key]), '-', '', source,

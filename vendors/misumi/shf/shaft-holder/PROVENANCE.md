@@ -15,7 +15,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S307 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf | 307 |
 | S308 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/ | US product availability |
 
-256 cited rows (256 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+262 cited rows (262 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -275,6 +275,12 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 271 | SHST D40 selectable H and configurable range | 30\|40\|50\|60\|80; configurable 30 to 80 in 0.1 mm increments | S307 | 2019 US p.307 standard slit support table | labelled |
 | 272 | SHST D50 selectable H and configurable range | 40\|50\|60\|80; configurable 40 to 80 in 0.1 mm increments | S307 | 2019 US p.307 standard slit support table | labelled |
 | 273 | SHST D3 and D4 deeper slit | 4 | S307 | 2019 US p.307 standard slit drawing note | labelled |
+| 274 | SHST D15 tapped jaw depth | 8 | S307 | 2019 US p.307 standard slit support table, Tightening Screw M | labelled |
+| 275 | SHST D16 tapped jaw depth | 8 | S307 | 2019 US p.307 standard slit support table, Tightening Screw M | labelled |
+| 276 | SHST D30 tapped jaw depth | 16 | S307 | 2019 US p.307 standard slit support table, Tightening Screw M | labelled |
+| 277 | SHST D35 tapped jaw depth | 16 | S307 | 2019 US p.307 standard slit support table, Tightening Screw M | labelled |
+| 278 | SHST D40 tapped jaw depth | 16 | S307 | 2019 US p.307 standard slit support table, Tightening Screw M | labelled |
+| 279 | SHST D50 tapped jaw depth | 24 | S307 | 2019 US p.307 standard slit support table, Tightening Screw M | labelled |
 
 Data tables (every row cites a source id and page):
 
@@ -282,7 +288,7 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 17 rows
 - `data/types.csv`: 10 rows
 
-Sources hash: `sha256:63d25f2d84efb3352221185b4f13b37a96ad90348443445e6dda528226393285` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:e8ab246cd7d166e01a82d8599973a81d674c02f5f30c93c156e2ad5bad53529c` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -309,7 +315,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shf.shaft-holder",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:63d25f2d84efb3352221185b4f13b37a96ad90348443445e6dda528226393285"
+  "sources_hash": "sha256:e8ab246cd7d166e01a82d8599973a81d674c02f5f30c93c156e2ad5bad53529c"
 }
 ```
 
