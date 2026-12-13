@@ -279,6 +279,20 @@ class QWMeasurementTests(unittest.TestCase):
                 rows = self.check.evaluate_block(part, measurement, faces, nipple)
                 self.assertTrue(any(name.startswith('T1 ') for name in self.failures(rows)))
 
+    def test_missing_flange_ceiling_reports_measured_face_schema(self):
+        part = qw.parse('QWW17CCZAC')
+        measurement, faces, nipple = fake_block(part)
+        faces = [f for f in faces if (f.get('plane_normal') or [0, 0, 0])[2] >= 0]
+        rows = self.check.evaluate_block(part, measurement, faces, nipple)
+        unresolved = [r for r in rows.rows if r[1].startswith('T1 ')]
+        self.assertTrue(unresolved)
+        for row in unresolved:
+            self.assertIs(row[0], False)
+            self.assertEqual(row[3], '-')
+            for field in ('keys', 'centroid', 'normal', 'cylinder', 'radius',
+                          'measured depth candidates'):
+                self.assertIn(field, row[6])
+
     def test_flange_ceiling_does_not_depend_on_surface_normal_sign(self):
         for code in all_block_codes():
             if not code.startswith('QWW'):

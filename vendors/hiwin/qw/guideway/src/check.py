@@ -187,12 +187,22 @@ def evaluate_block(part, measurement, faces, nipple=None):
                 thickness = flange_depth(faces, point, diameter, top, lo[2]) if point else None
                 diagnostic = ''
                 if thickness is None and point:
-                    nearby = [(f.get('centroid'), f.get('plane_normal')) for f in faces
-                              if f.get('centroid') and f.get('plane_normal')
-                              and abs(f['plane_normal'][2]) > .999
-                              and abs(f['centroid'][0] - point[0]) < diameter
-                              and abs(f['centroid'][1] - point[1]) < diameter]
-                    diagnostic = f'Unresolved access ceiling at {point}: nearby horizontal faces {nearby}'
+                    # Include measured cylinders as well as planes: an absent pocket
+                    # and an unsuitable plane probe require different recipe fixes.
+                    nearby = []
+                    for index, face in enumerate(faces):
+                        center = face.get('centroid')
+                        cylinder = face.get('cylinder')
+                        origin = cylinder.get('origin') if cylinder else None
+                        if any(p and abs(p[0] - point[0]) < diameter
+                               and abs(p[1] - point[1]) < diameter
+                               for p in (center, origin)):
+                            nearby.append(dict(index=index, keys=sorted(face),
+                                               centroid=center, normal=face.get('plane_normal'),
+                                               cylinder=cylinder))
+                    diagnostic = (f'Unresolved access ceiling at {point}: nearby horizontal faces '
+                                  f'and cylinders {nearby}; measured depth candidates '
+                                  f'{floor_depths(faces, point[0], point[1], diameter, top, lo[2])}')
                 rows.num(f'T1 flange thickness {i+1}', float(spec['T1']),
                          thickness, TOL, source, diagnostic)
         else:
