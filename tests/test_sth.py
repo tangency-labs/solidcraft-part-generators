@@ -247,3 +247,23 @@ class STH(unittest.TestCase):
         rows = c.evaluate(s.parse('STHRBT12'), {}, faces).rows
         self.assertTrue(all(row[0] is False for row in rows if row[1] in
                             {'mounting hole '+str(i) for i in range(1,5)}))
+
+    def test_proof_has_front_face_overlay_for_every_size_without_pdf_dependency(self):
+        from unittest.mock import patch
+        import sys
+        # Keep the optional dependency unavailable for the entire import/use.
+        with patch.dict(sys.modules, {'pypdf': None}):
+            proof = importlib.import_module(BASE+'proof')
+            self.assertEqual(set(proof.DRAWINGS), set(s.SIZES))
+            for typ, sizes in s.AVAILABILITY.items():
+                for size in sizes:
+                    code = typ+size
+                    spec = proof.drawing(code)
+                    self.assertEqual((spec['plane'], spec['at']), ('x', 0))
+                    diameter = float(s.SIZES[size]['flange_d'])
+                    self.assertEqual(spec['size_mm'], (diameter, diameter))
+                    rows = proof.dimensions(code, {'bbox': [-diameter/2, diameter/2,
+                                                            -diameter/2, diameter/2]}, {})
+                    self.assertTrue(all(row['ours'] == row['printed'] for row in rows))
+                    self.assertTrue(any('DECLARED GAP' in note for note in proof.notes(code, {}, {})))
+                    self.assertEqual(proof.independent(code, {}, {}), [])

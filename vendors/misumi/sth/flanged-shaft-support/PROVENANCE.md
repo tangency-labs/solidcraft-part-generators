@@ -293,7 +293,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Incomplete port: square, compact, thick sleeve, end mounting and slit/clamp geometries remain unimplemented.
 - Supplied MB screws are metadata only, not modeled. Set-screw taps and their angular placement are not modeled; printed thread and axial positions are runtime GAP rows.
 - Tapped mounting M1 is modeled as nominal cylinders; thread helices are a runtime GAP.
-- No chamfers, surface finish thickness or supplied screws modeled. Geometry, proof overlays and preview await CI.
+- No chamfers, surface finish thickness or supplied screws modeled. Geometry, diagnostic front overlays and preview await CI; side overlays are absent.
 - No mass or density published on p.294; no mass check claimed.
 
 ## Stamp stored on a placed part

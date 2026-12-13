@@ -26,3 +26,9 @@ Round tapped mounting types STHRBT, STHRT and SSTHRT accept only 8M, 10M,
 12, 15, 16, 20, 25 and 30 (p.294 starred sizes). M1 is represented by
 nominal-diameter cylinders with an independent diameter check. Thread
 helices remain a declared GAP; no thread-form verification is claimed.
+
+Front-face diagnostic overlays are registered for every round size in `src/proof.py`.
+They use the shared p.294 front schematic, a 0.570 pt outline, and the printed
+H envelope in both axes. The half-stroke uncertainty and x/y scale ratio are
+reported by vector extraction. Sleeve circles behind X=0 are not section edges;
+the comparison is a declared diagnostic GAP, pending CI and side overlays.
