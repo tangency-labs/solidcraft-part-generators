@@ -25,11 +25,14 @@ fn tnum(tbl, key, column) {
     if rule_3 {
         refuse("invalid", missing);
     }
-    cell.to_string().to_float()
+    let receiver_1 = cell.to_string();
+    receiver_1.to_float()
 }
 fn thread_key(text, row) {
     let listed = false;
-    for item in table("step", row, "m_options").to_string().split("|") {
+    let receiver_2 = table("step", row, "m_options");
+    let receiver_3 = receiver_2.to_string();
+    for item in receiver_3.split("|") {
         let rule_4 = item == text;
         if rule_4 { listed = true; }
     }
@@ -80,7 +83,8 @@ fn resolve(fields) {
         refuse("invalid", "type not listed in the modeled US stepped tables");
     }
     base = base.to_string();
-    let family = table("step_types", typ, "family").to_string();
+    let receiver_4 = table("step_types", typ, "family");
+    let family = receiver_4.to_string();
     let row = family + size;
     let rule_15 = table("step", row, "l_min") == ();
     if rule_15 { refuse("invalid", "diameter not listed for stepped shafts (US pp.248, 252)"); }
@@ -103,7 +107,8 @@ fn resolve(fields) {
             }
             refuse("unmodelled", "alteration not modeled for stepped shafts; only LKC (US pp.249, 253)");
     }
-    let g6 = table("types", base, "tolerance").to_string() == "g6";
+    let receiver_5 = table("types", base, "tolerance");
+    let g6 = receiver_5.to_string() == "g6";
     let diameter = size.to_float();
     let step_p = count(p_text, "P requires 1 mm increments (US pp.248, 252)");
     let step_f = count(f_text, "F requires 1 mm increments (US pp.248, 252)");
@@ -133,7 +138,8 @@ fn resolve(fields) {
     if rule_28 { scale = 10.0; }
     let length = length_text.to_float();
     let scaled = length * scale;
-    let rule_29 = (scaled - scaled.round()).abs() > 0.000001;
+    let receiver_6 = (scaled - scaled.round());
+    let rule_29 = receiver_6.abs() > 0.000001;
     if rule_29 { refuse("invalid", "L requires 1 mm increments, or 0.1 mm with LKC (US pp.248, 252)"); }
     let rule_30 = precision && diameter - step_p <= 2.0;
     if rule_30 { refuse("invalid", "LKC is not applicable when D - P <= 2 (US pp.249, 253)"); }
@@ -157,7 +163,8 @@ fn resolve(fields) {
     if rule_37 { refuse("invalid", "total length Y requires M x 2 per tapped end (US pp.248, 252)"); }
     let rule_38 = both && 2.5 * tap_m + 2.5 * tap_n >= total;
     if rule_38 { refuse("unmodelled", "tap pilot holes from both ends meet (US p.252); the through bore is not modeled"); }
-    let flat_length = table("flats", size, "flat_length").to_string();
+    let receiver_7 = table("flats", size, "flat_length");
+    let flat_length = receiver_7.to_string();
     let rule_39 = sc + flat_length.to_float() > length;
     if rule_39 { refuse("invalid", "SC + l1 must be <= L (US pp.248, 252)"); }
 
@@ -170,11 +177,14 @@ fn resolve(fields) {
     let rule_41 = both;
     if rule_41 { both_ends = 1; right_length = step_t; }
     let desc = "MISUMI 2019 US pp.248, 252. Thread is cosmetic on a tap drill bore; chamfers and step relief not modeled. Not made, endorsed or checked by MISUMI.";
+    let receiver_8 = table("flats", size, "width");
     let params = #{ part_type: typ, diameter: size, length: length_text, alts: alt, tap_m: tap_m, tap_n: tap_n,
-        pilot_l: pilot_l, pilot_r: pilot_r, flats: 1, flat_at: sc_text, flat_width: table("flats", size, "width").to_string(),
+        pilot_l: pilot_l, pilot_r: pilot_r, flats: 1, flat_at: sc_text, flat_width: receiver_8.to_string(),
         flat_length: flat_length, step_d: p_text, step_f: f_text, step_t: right_length, both_ends: both_ends };
-    let finish = table("types", base, "finish").to_string();
-    let material = table("types", base, "material").to_string();
+    let receiver_9 = table("types", base, "finish");
+    let finish = receiver_9.to_string();
+    let receiver_10 = table("types", base, "material");
+    let material = receiver_10.to_string();
     let props = #{ part_number: pn, finish: finish, material: material, description: desc };
     #{ configuration: size, parameters: params, properties: props }
 }
@@ -189,7 +199,8 @@ fn fields(configuration, parameters) {
     let rule_43 = parameters.alts != "NONE";
     if rule_43 { alt = parameters.alts; }
     let second = ();
-    let rule_44 = parameters.both_ends.to_string().to_float() > 0.0;
+    let receiver_11 = parameters.both_ends.to_string();
+    let rule_44 = receiver_11.to_float() > 0.0;
     if rule_44 { second = number_text(parameters.step_t); }
     #{ part_type: parameters.part_type, size: parameters.diameter, length: parameters.length,
        step_f: number_text(parameters.step_f), step_p: number_text(parameters.step_d), thread_m: number_text(parameters.tap_m),

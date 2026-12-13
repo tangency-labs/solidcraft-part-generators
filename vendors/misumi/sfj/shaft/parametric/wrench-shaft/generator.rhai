@@ -122,7 +122,8 @@ fn resolve(fields) {
     if rule_24 { scale = 10.0; }
     let length = fields.length.to_float();
     let scaled = length * scale;
-    let rule_25 = (scaled - scaled.round()).abs() > 0.000001;
+    let receiver_1 = (scaled - scaled.round());
+    let rule_25 = receiver_1.abs() > 0.000001;
     if rule_25 {
         refuse("invalid", "L requires 1 mm increments, or 0.1 mm with LKC (US pp.202–203)");
     }
@@ -135,7 +136,9 @@ fn resolve(fields) {
     }
     let rule_27 = typ == "ZSFJ";
     if rule_27 {
-        let allowed = table("stock", stock_key, "fixed_lengths").to_string().split("|");
+        let receiver_2 = table("stock", stock_key, "fixed_lengths");
+        let receiver_3 = receiver_2.to_string();
+        let allowed = receiver_3.split("|");
         let stocked = false;
         for item in allowed {
             let rule_28 = item.to_float() == length;
@@ -152,8 +155,11 @@ fn resolve(fields) {
     let rule_31 = position + flat_length > length;
     if rule_31 { refuse("invalid", "SC + l1 must be <= L (US p.203)"); }
     let desc = "MISUMI 2019 US pp.202–203. End chamfers not modeled. Not made, endorsed or checked by MISUMI.";
-    let params = #{ part_type: typ, diameter: fields.size, length: fields.length, alts: alt, flat_at: sc, flat_width: table("flats", size, "width").to_string(), flat_length: table("flats", size, "flat_length").to_string() };
-    let finish = table("types", typ, "finish").to_string();
+    let receiver_4 = table("flats", size, "width");
+    let receiver_5 = table("flats", size, "flat_length");
+    let params = #{ part_type: typ, diameter: fields.size, length: fields.length, alts: alt, flat_at: sc, flat_width: receiver_4.to_string(), flat_length: receiver_5.to_string() };
+    let receiver_6 = table("types", typ, "finish");
+    let finish = receiver_6.to_string();
     let props = #{ part_number: pn, finish: finish, material: material.to_string(), description: desc };
     #{ configuration: size.to_string(), parameters: params, properties: props }
 }

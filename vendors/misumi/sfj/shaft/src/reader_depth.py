@@ -10,10 +10,11 @@ def measure(source):
     accumulate until a statement or sibling argument ends; enclosing costs are
     retained. This is a budget, not a reimplementation of Rhai's parser.
     """
+    clean = _strip(source)
     stack = []
     chain = 0
     maximum = 0
-    for match in re.finditer(r'&&|\|\||==|!=|<=|>=|\+=|-=|\belse\b|[()\[\]{};, +*/%<>!-]', _strip(source)):
+    for match in re.finditer(r'&&|\|\||==|!=|<=|>=|\+=|-=|\belse\b|[()\[\]{};, +*/%<>!-]', clean):
         token = match.group()
         if token.isspace() or token in ('+=', '-='):
             continue
@@ -29,7 +30,13 @@ def measure(source):
         else:
             chain += 1
         maximum = max(maximum, 2 + 2*len(stack) + sum(stack) + chain)
-    return maximum + 2 * len(re.findall(r"\belse\s+if\b", _strip(source)))
+    # A completed call followed by a method call still encloses the receiver
+    # expression in Rhai. Delimiters alone treat these as sibling calls and
+    # miss arbitrarily long chains. Charge every link in a statement, including
+    # links separated by newlines; semicolons end the expression.
+    receiver_cost = max((2 * len(re.findall(r"[)\]]\s*\.", statement))
+                         for statement in clean.split(';')), default=0)
+    return maximum + receiver_cost + 2 * len(re.findall(r"\belse\s+if\b", clean))
 
 
 def report(directory):

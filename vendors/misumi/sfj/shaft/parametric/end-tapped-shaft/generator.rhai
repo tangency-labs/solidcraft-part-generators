@@ -25,17 +25,22 @@ fn tnum(tbl, key, column) {
     if rule_3 {
         refuse("invalid", missing);
     }
-    cell.to_string().to_float()
+    let receiver_1 = cell.to_string();
+    receiver_1.to_float()
 }
 fn thread_key(text, row, base) {
     let listed = false;
-    for item in table("tap", row, "m_options").to_string().split("|") {
+    let receiver_2 = table("tap", row, "m_options");
+    let receiver_3 = receiver_2.to_string();
+    for item in receiver_3.split("|") {
         let rule_4 = item == text;
         if rule_4 { listed = true; }
     }
     let rule_5 = !listed;
     if rule_5 { refuse("invalid", "M is not in the thread selection for this diameter (US pp.204-211)"); }
-    let rule_6 = table("types", base, "tolerance").to_string() == "h5" && table("tap", row, "m_g6_only").to_string() == text;
+    let receiver_4 = table("types", base, "tolerance");
+    let receiver_5 = table("tap", row, "m_g6_only");
+    let rule_6 = receiver_4.to_string() == "h5" && receiver_5.to_string() == text;
     if rule_6 {
         refuse("invalid", "M" + text + " applies to g6 diameter tolerance only (US p.204 note)");
     }
@@ -135,10 +140,12 @@ fn resolve(fields) {
     if rule_28 { scale = 10.0; }
     let length = length_text.to_float();
     let scaled = length * scale;
-    let rule_29 = (scaled - scaled.round()).abs() > 0.000001;
+    let receiver_6 = (scaled - scaled.round());
+    let rule_29 = receiver_6.abs() > 0.000001;
     if rule_29 { refuse("invalid", "L requires 1 mm increments, or 0.1 mm with LKC (US pp.204-211)"); }
     let minimum = tnum("tap", row, "l_min");
-    let rule_30 = table("types", base, "tolerance").to_string() == "g6";
+    let receiver_7 = table("types", base, "tolerance");
+    let rule_30 = receiver_7.to_string() == "g6";
     if rule_30 { minimum = tnum("tap", row, "l_min_g6"); }
     let maximum = tnum("tap", row, "l_max");
     let diameter = size.to_float();
@@ -166,8 +173,10 @@ fn resolve(fields) {
     if rule_37 {
         flats = 1;
         flat_at = sc;
-        flat_width = table("flats", size, "width").to_string();
-        flat_length = table("flats", size, "flat_length").to_string();
+        let receiver_8 = table("flats", size, "width");
+        flat_width = receiver_8.to_string();
+        let receiver_9 = table("flats", size, "flat_length");
+        flat_length = receiver_9.to_string();
         let rule_38 = sc.to_float() + flat_length.to_float() > length;
         if rule_38 { refuse("invalid", "SC + l1 must be <= L (US pp.206, 210)"); }
     }
@@ -180,8 +189,10 @@ fn resolve(fields) {
     let desc = "MISUMI 2019 US pp.204-211. Thread is cosmetic on a tap drill bore; end chamfers not modeled. Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: typ, diameter: size, length: length_text, alts: alt, tap_m: tap_m, tap_n: tap_n,
         pilot_l: pilot_l, pilot_r: pilot_r, flats: flats, flat_at: flat_at, flat_width: flat_width, flat_length: flat_length };
-    let finish = table("types", base, "finish").to_string();
-    let material = table("types", base, "material").to_string();
+    let receiver_10 = table("types", base, "finish");
+    let finish = receiver_10.to_string();
+    let receiver_11 = table("types", base, "material");
+    let material = receiver_11.to_string();
     let props = #{ part_number: pn, finish: finish, material: material, description: desc };
     #{ configuration: size, parameters: params, properties: props }
 }
@@ -196,7 +207,8 @@ fn fields(configuration, parameters) {
     let rule_42 = parameters.alts != "NONE";
     if rule_42 { alt = parameters.alts; }
     let second = ();
-    let rule_43 = parameters.tap_n.to_string().to_float() > 0.0;
+    let receiver_12 = parameters.tap_n.to_string();
+    let rule_43 = receiver_12.to_float() > 0.0;
     if rule_43 { second = number_text(parameters.tap_n); }
     #{ part_type: parameters.part_type, size: parameters.diameter, length: parameters.length,
        thread_m: number_text(parameters.tap_m), thread_n: second, alts: alt }

@@ -63,6 +63,21 @@ class ShaftTests(unittest.TestCase):
         self.assertGreater(measure('fn f(x) { x[x[x[0]]] }'),
                            measure('fn f(x) { x[0] }'))
 
+    def test_reader_depth_counts_method_receivers(self):
+        from sfj_test.reader_depth import measure
+        for reader in (SRC.parent / 'parametric').glob('*/generator.rhai'):
+            import re
+            for literal in re.findall(r'#[{]([^{}]*)[}]', reader.read_text()):
+                self.assertNotRegex(literal, r'\blet\b')
+        simple = 'fn f(x) { x.to_string(); }'
+        chained = 'fn f(x) { x.to_string().trim().to_upper(); }'
+        self.assertGreater(measure(chained), measure(simple))
+        self.assertEqual(measure(chained), measure(chained.replace('.', '\n.')))
+        self.assertLess(measure('fn f(x) { x.f().g(); x.f().g(); }'),
+                        measure('fn f(x) { x.f().g().f().g(); }'))
+        self.assertGreater(measure('fn f(x) { x[0].f().g(); }'),
+                           measure('fn f(x) { x[0]; }'))
+
     def test_recipe_parameters_and_configuration_targets(self):
         import re
         # Numeric geometry fields may contain parameter expressions. Text fields

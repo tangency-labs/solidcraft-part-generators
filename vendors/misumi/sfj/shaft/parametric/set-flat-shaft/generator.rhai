@@ -132,7 +132,8 @@ fn resolve(fields) {
     if rule_24 { scale = 10.0; }
     let length = fields.length.to_float();
     let scaled = length * scale;
-    let rule_25 = (scaled - scaled.round()).abs() > 0.000001;
+    let receiver_1 = (scaled - scaled.round());
+    let rule_25 = receiver_1.abs() > 0.000001;
     if rule_25 {
         refuse("invalid", "L requires 1 mm increments, or 0.1 mm with LKC (US pp.202–203)");
     }
@@ -145,7 +146,9 @@ fn resolve(fields) {
     }
     let rule_27 = typ == "ZSFJ";
     if rule_27 {
-        let allowed = table("stock", stock_key, "fixed_lengths").to_string().split("|");
+        let receiver_2 = table("stock", stock_key, "fixed_lengths");
+        let receiver_3 = receiver_2.to_string();
+        let allowed = receiver_3.split("|");
         let stocked = false;
         for item in allowed {
             let rule_28 = item.to_float() == length;
@@ -166,8 +169,10 @@ fn resolve(fields) {
     let rule_33 = cut_start == 1.0 || cut_start + cut_length > length;
     if rule_33 { refuse("invalid", "A must be 0 or >=2, and A+FC <= L (US p.203)"); }
     let desc = "MISUMI 2019 US pp.202–203. End chamfers not modeled. Not made, endorsed or checked by MISUMI.";
-    let params = #{ part_type: typ, diameter: fields.size, length: fields.length, alts: alt, cut_length: fc, cut_start: apos, cut_depth: table("set_flats", size, "depth").to_string() };
-    let finish = table("types", typ, "finish").to_string();
+    let receiver_4 = table("set_flats", size, "depth");
+    let params = #{ part_type: typ, diameter: fields.size, length: fields.length, alts: alt, cut_length: fc, cut_start: apos, cut_depth: receiver_4.to_string() };
+    let receiver_5 = table("types", typ, "finish");
+    let finish = receiver_5.to_string();
     let props = #{ part_number: pn, finish: finish, material: material.to_string(), description: desc };
     #{ configuration: size.to_string(), parameters: params, properties: props }
 }
