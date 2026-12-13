@@ -1,0 +1,14 @@
+key,pitch,pilot,source,page,status
+2,0.4,1.6,S261,ISO 261 coarse series,derived
+2.6,0.45,2.1,S261,ISO 261 coarse series,derived
+3,0.5,2.5,S261,ISO 261 coarse series,derived
+4,0.7,3.3,S261,ISO 261 coarse series,derived
+5,0.8,4.2,S261,ISO 261 coarse series,derived
+6,1,5,S261,ISO 261 coarse series,derived
+8,1.25,6.8,S261,ISO 261 coarse series,derived
+10,1.5,8.5,S261,ISO 261 coarse series,derived
+12,1.75,10.2,S261,ISO 261 coarse series,derived
+16,2,14,S261,ISO 261 coarse series,derived
+20,2.5,17.5,S261,ISO 261 coarse series,derived
+24,3,21,S261,ISO 261 coarse series,derived
+30,3.5,26.5,S261,ISO 261 coarse series,derived

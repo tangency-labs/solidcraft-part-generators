@@ -19,7 +19,7 @@ fn resolve(fields) {
     if alt != "NONE" { pn += "-" + alt; }
     if typ.starts_with("E-") || typ.starts_with("C-") {
         let suggestion = table("refusals", pn, "standard");
-        let message = "not sold on MISUMI US (2019 US catalogue)";
+        let message = "not sold on MISUMI US (2019 US catalog)";
         if suggestion != () && suggestion.to_string() != "NONE" {
             message += "; US standard code: " + suggestion.to_string();
         }
@@ -29,6 +29,14 @@ fn resolve(fields) {
     if material == () {
         let known = table("unmodelled", typ, "source");
         if known != () { refuse("unmodelled", "valid type, not modelled"); }
+        if typ.ends_with("PG") || typ.ends_with("PU") || typ.ends_with("PH") || typ.ends_with("HU") {
+            refuse("invalid", "stepped types are ordered L-F-P-M[-T]-SC[-LKC] (US pp.248, 252); F, P, T and SC in 1 mm increments");
+        }
+        for letter in ["T", "C", "W", "Z"] {
+            if typ.len() > 1 && typ.ends_with(letter) && table("types", typ.sub_string(0, typ.len() - 1), "material") != () {
+                refuse("invalid", "tapped types need a thread after L, for example -M4 (US pp.204-211)");
+            }
+        }
         refuse("invalid", "type not listed in the modelled US tables");
     }
     let minimum = table("sizes", size, "l_min");

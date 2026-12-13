@@ -1,10 +1,165 @@
 """Measure the inserted stock independently of the design tables."""
 from math import pi, acos, sqrt
 from runtime.check import Rows, run_measure
-from .shaft import TYPES, FLATS, DEPTHS
+from .shaft import TYPES, FLATS, DEPTHS, STEP
 
 
-def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=None):
+def segment_area(radius, chord):
+    """Area of the circular segment beyond a chord at `chord` from the axis."""
+    return radius**2 * acos(chord/radius) - chord*sqrt(radius**2-chord**2)
+
+
+def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_width=None, sc_distance=None, flat_area=None,
+                    steps=None):
+    """Rows of a tapped shaft. `walls` are the measured wall areas of the pilot bores, left end first."""
+    pages = {'T': '204', 'C': '206', 'W': '208', 'Z': '210', 'PG': '248', 'PH': '252'}
+    src = f'S1{pages[part.family]} p.{pages[part.family]}'
+    stepped = bool(part.step_f)
+    origin = -part.step_f
+    rows = Rows()
+    bodies = measurement.get('bodies', [])
+    rows.eq('one closed shaft', 1, len(bodies) if all(b.get('closed') for b in bodies) else 0, src)
+    body = bodies[0] if bodies else {}
+    bounds = body.get('bbox', {})
+    lo, hi = bounds.get('min', [None]*3), bounds.get('max', [None]*3)
+    spans = [None if a is None or b is None else b-a for a, b in zip(lo, hi)]
+    diameter = float(part.size)
+    tolerance = TYPES[part.base_type]['tolerance']
+    spec = part.spec
+    rows.num('Y diameter', diameter, spans[1], .002, src, 'Nominal model')
+    flat_at_end = part.wrench and part.flat_at == 0 and float(FLATS[part.size]['flat_length']) >= part.length
+    rows.num('Z diameter', float(FLATS[part.size]['width']) if flat_at_end else diameter, spans[2], .002, src)
+    for axis, expected in enumerate((origin, -diameter/2)):
+        rows.num('stock datum ' + 'XY'[axis], expected, lo[axis], .002, 'Recipe convention: D portion starts at X=0, axis on Y=Z=0')
+    steps = steps or {}
+    band = .03 if part.length < 200 else .05 if part.length < 500 else .1
+    length = steps.get('L') if stepped else spans[0]
+    if stepped:
+        rows.num('(Y) overall length', part.total, spans[0], band if part.precision else .002, src)
+        rows.num('F step length', part.step_f, steps.get('F'), .002, src)
+        if part.step_t:
+            rows.num('T step length', part.step_t, steps.get('T'), .002, src)
+        hits = [2*f['cylinder']['radius'] for f in faces if f.get('cylinder')]
+        rows.num('P step diameter', part.step_p, min(hits, key=lambda v: abs(v-part.step_p), default=None), .002, src)
+        rows.gap('R step relief maximum', float(STEP[part.family + part.size]['r_max']), 0 if bodies else None, src,
+                 'Only an upper bound is printed; the step corner is modelled sharp.')
+        volume_steps = pi * part.step_p**2 * (part.step_f + part.step_t) / 4
+    else:
+        volume_steps = 0
+    if part.precision:
+        rows.num('L (LKC)', part.length, length, band, src)
+    else:
+        rows.num('L nominal geometry', part.length, length, .002, src)
+        rows.gap('general L tolerance', part.length, length, src + ' referring to p.198',
+                 'General tolerance page is outside the supplied source set.')
+    for label in ('lower', 'upper'):
+        deviation = float(spec[tolerance + '_' + label])
+        rows.gap(f'D {tolerance} {label} limit', diameter + deviation, spans[1], src,
+                 'Nominal diameter only; manufactured diameter tolerance is not modelled.')
+    rows.gap('end chamfer C maximum', float(spec['c_max']), 0 if bodies else None, src,
+             'Chamfer geometry is not modelled; only an upper bound is printed.')
+    volume = pi * diameter**2 * part.length / 4 + volume_steps
+    ends = ('left M', 'right N')
+    cylinders = [2*f['cylinder']['radius'] for f in faces if f.get('cylinder')]
+    for index, thread in enumerate(part.threads):
+        end = ends[index]
+        hole, depth, thread_depth = part.pilot(thread)
+        volume -= pi * hole**2 * depth / 4
+        nearest = min(cylinders, key=lambda d: abs(d - hole), default=None)
+        rows.num(f'{end}{thread} pilot bore diameter (tap drill)', hole, nearest, .002, 'S261 ISO 261 coarse pitch',
+                 'Derived: nominal diameter minus pitch.')
+        area = walls[index] if index < len(walls) else None
+        rows.num(f'{end}{thread} pilot bore wall area', pi*hole*depth, area, pi*hole*depth*1e-4, src,
+                 'Derived depth min(2.5 x M, L); the page prints only when the pilot hole goes through.')
+        rows.gap(f'{end}{thread} pilot bore depth and point', depth, None if area is None else area/(pi*hole), src,
+                 'Depth is not dimensioned; drill point is modelled flat. Appearance only.')
+        found = [t for t in threads if t.get('designation') == f'M{thread}'
+                 and (t['start'] < origin + .01 if index == 0 else t['end'] > part.length + part.step_t - .01)]
+        if thread == '2.6':
+            rows.gap(f'{end}{thread} thread', 2.6, len(found), src,
+                     'M2.6 is not an ISO 261 preferred size; the pilot bore is modelled without a thread feature.')
+            continue
+        rows.eq(f'{end}{thread} thread present', 1, len(found), src)
+        got = found[0]['end'] - found[0]['start'] if found else None
+        rows.num(f'{end}{thread} effective thread length M x 2', thread_depth, got, .01, src)
+    expected_threads = sum(1 for t in part.threads if t != '2.6')
+    rows.eq('thread feature count', expected_threads, len(threads), src)
+    if part.wrench:
+        flat = FLATS[part.size]
+        width, axial = float(flat['width']), float(flat['flat_length'])
+        volume -= 2 * segment_area(diameter/2, width/2) * axial
+        rows.num('SC wrench width W', width, flat_width, .002, src + ' wrench flats table')
+        area = 2 * sqrt((diameter/2)**2 - (width/2)**2) * axial
+        rows.num('SC axial length l1 (flat face area)', area, flat_area, area*1e-4, src + ' wrench flats table',
+                 'Area of one flat = chord x l1.')
+        if part.flat_at:
+            rows.num('SC axial position', part.flat_at, sc_distance, .002, src)
+        else:
+            rows.gap('SC axial position', 0, sc_distance if sc_distance is not None else 0, src,
+                     'SC=0 leaves no shoulder to measure from; the volume and face area rows still apply.')
+    rows.num('nominal tapped shaft volume', volume, body.get('volume_mm3'), volume*1e-6, 'Derived from the printed D, L, W, l1',
+             'Numerical integration allowance 1 ppm; chamfers omitted, thread cosmetic.')
+    return rows
+
+
+def check_tapped(part, design, out):
+    diameter = float(part.size)
+    commands = [{'command': 'inspect.measure', 'params': {}},
+                {'command': 'model.faces', 'params': {'body': part.code}},
+                {'command': 'model.threads', 'params': {}}]
+    def face(point):
+        return {'type': 'face', 'body': part.code, 'point': point}
+    items = []
+    for index, thread in enumerate(part.threads):
+        hole, depth, _ = part.pilot(thread)
+        x = -part.step_f + depth/2 if index == 0 else part.length + part.step_t - depth/2
+        items.append(face([x, hole/2, 0]))
+    commands += [{'command': 'inspect.measure', 'params': {'items': [item]}} for item in items]
+    extra = []
+    if part.wrench:
+        flat = FLATS[part.size]
+        width, axial = float(flat['width']), float(flat['flat_length'])
+        x = part.flat_at + axial/2
+        extra.append('width')
+        commands.append({'command': 'inspect.measure', 'params': {'items': [face([x, 0, -width/2]), face([x, 0, width/2])]}})
+        extra.append('area')
+        commands.append({'command': 'inspect.measure', 'params': {'items': [face([x, 0, width/2])]}})
+        if part.flat_at:
+            hole = part.pilot(part.threads[0])[0]
+            extra.append('position')
+            commands.append({'command': 'inspect.measure', 'params': {'items': [
+                face([0, ((part.step_p if part.step_f else hole) + diameter)/4, 0]),
+                face([part.flat_at, 0, (width + diameter)/4])]}})
+    if part.step_f:
+        hole, step = part.pilot(part.threads[0])[0], part.step_p
+        ring = (step + diameter)/4
+        end_left = face([-part.step_f, (hole + step)/4, 0])
+        shoulder = face([0, ring, 0])
+        extra.append('F')
+        commands.append({'command': 'inspect.measure', 'params': {'items': [end_left, shoulder]}})
+        if part.step_t:
+            right = face([part.length, ring, 0])
+            extra.append('T')
+            commands.append({'command': 'inspect.measure', 'params': {'items': [
+                face([part.length + part.step_t, (hole + step)/4, 0]), right]}})
+        else:
+            right = face([part.length, diameter/4, 0])
+        extra.append('L')
+        commands.append({'command': 'inspect.measure', 'params': {'items': [shoulder, right]}})
+    result = run_measure(design, commands, out, 'shaft-tapped')
+    faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
+    count = len(part.threads)
+    walls = [r['items'][0].get('area_mm2') for r in result[3:3+count]]
+    values = dict(zip(extra, result[3+count:]))
+    width = values.get('width', {}).get('distance_mm')
+    area = values['area']['items'][0].get('area_mm2') if 'area' in values else None
+    distance = values.get('position', {}).get('distance_mm')
+    steps = {k: values[k].get('distance_mm') for k in ('F', 'T', 'L') if k in values}
+    return evaluate_tapped(part, result[0], faces, result[2]['threads'], walls, width, distance, area, steps)
+
+
+def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=None, positions=None):
+    positions = positions or {}
     rows = Rows()
     bodies = measurement.get('bodies', [])
     rows.eq('one closed shaft', 1, len(bodies) if all(b.get('closed') for b in bodies) else 0, 'S202 p.202')
@@ -39,8 +194,7 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
         inferred = None if actual_volume is None else (pi*radius**2*part.length-actual_volume)/(2*segment)
         rows.num('SC axial length l1 (from removed volume)', axial, inferred, .002,
                  'S203 p.203 wrench flats table', 'Two circular segments; W separately measured between planar faces.')
-        rows.rows.append(('GAP', 'SC axial position', f'{part.flat_at:g}', '-', '',
-                          'S203 p.203', 'DECLARED GAP: Axial position probe not implemented; volume alone cannot establish position.'))
+        position(rows, 'SC axial position', part.flat_at, positions.get('SC'))
     if part.flat_length is not None:
         radius = diameter/2
         depth = float(DEPTHS[part.size]['depth'])
@@ -60,18 +214,16 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
                 rows.rows.append(('GAP', 'WFC ' + location + ' individual length', str(part.flat_length), '-', '',
                                   'S203 p.203', 'DECLARED GAP: total removed volume establishes only combined length.'))
             rows.num('WFC second depth h', depth, second_depth, .002, 'S203 p.203 set screw flat table')
-            rows.rows.append(('GAP', 'WFC position E', str(part.flat_end), '-', '',
-                              'S203 p.203', 'DECLARED GAP: axial position probe not implemented.'))
+            position(rows, 'WFC position E', part.flat_end, positions.get('E'))
             rows.rows.append(('GAP', 'WFC relative orientation', 'random', '-', '',
                               'S203 p.203', 'DECLARED GAP: coplanar depiction is appearance only.'))
-        rows.rows.append(('GAP', prefix + ' position A' , str(part.flat_start), '-', '',
-                          'S203 p.203', 'DECLARED GAP: axial position probe not implemented.'))
+        position(rows, prefix + ' position A', part.flat_start, positions.get('A'))
     rows.num('nominal shaft volume' , volume, body.get('volume_mm3'),
              volume * 1e-6, 'Derived from D and L, S202 p.202',
              'Numerical integration allowance 1 ppm; end chamfers explicitly omitted.')
     for axis, expected in enumerate((0, -diameter/2, -diameter/2)):
         rows.num('stock datum ' + 'XYZ'[axis], expected, lo[axis], .002,
-                 'Recipe convention: start face X=0, centre Y=Z=0')
+                 'Recipe convention: start face X=0, center Y=Z=0')
     # A nominal model does not demonstrate a manufactured tolerance interval.
     # Preserve both printed limits as omissions rather than reporting a pass.
     for label, deviation in (('lower', lower), ('upper', upper)):
@@ -91,7 +243,33 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
     return rows
 
 
+def position(rows, name, spec, got):
+    if spec:
+        rows.num(name, spec, got, .002, 'S203 p.203')
+    else:
+        rows.gap(name, 0, 0 if got is None else got, 'S203 p.203',
+                 'A cut starting at the end leaves no shoulder to measure from.')
+
+
+def shoulder_probes(part):
+    """(name, two face points) of each end face to cut shoulder distance."""
+    diameter = float(part.size)
+    probes = []
+    if part.flat_at:
+        width = float(FLATS[part.size]['width'])
+        probes.append(('SC', [0, 0, 0], [part.flat_at, 0, (width + diameter)/4]))
+    if part.flat_length is not None:
+        z = diameter/2 - float(DEPTHS[part.size]['depth'])/2
+        if part.flat_start:
+            probes.append(('A', [0, 0, 0], [part.flat_start, 0, z]))
+        if part.flat_end:
+            probes.append(('E', [part.length, 0, 0], [part.length - part.flat_end, 0, z]))
+    return probes
+
+
 def check(part, design, out):
+    if part.family:
+        return check_tapped(part, design, out)
     commands = [{'command': 'inspect.measure', 'params': {}}]
     if part.flat_at is not None:
         flat = FLATS[part.size]
@@ -112,7 +290,12 @@ def check(part, design, out):
             commands.append({'command': 'inspect.measure', 'params': {'items': [
                 {'type': 'face', 'body': part.code, 'point': [x, 0, z]}
                 for z in (-diameter/2, diameter/2-depth)]}})
+    probes = shoulder_probes(part)
+    for _, *points in probes:
+        commands.append({'command': 'inspect.measure', 'params': {'items': [
+            {'type': 'face', 'body': part.code, 'point': p} for p in points]}})
     result = run_measure(design, commands, out, 'shaft-stock')
+    positions = {name: r.get('distance_mm') for (name, *_), r in zip(probes, result[len(result)-len(probes):])}
     width = result[1].get('distance_mm') if len(result) > 1 else None
     depth = None
     if part.flat_length is not None and width is not None:
@@ -122,4 +305,4 @@ def check(part, design, out):
         distance = result[2].get('distance_mm')
         if distance is not None:
             second = float(part.size)-distance
-    return evaluate(part, result[0], width, depth, second)
+    return evaluate(part, result[0], width, depth, second, positions)

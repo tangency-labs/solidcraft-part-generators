@@ -1,4 +1,5 @@
 """US stock boundaries and Economy refusals, independent of SolidCraft."""
+import json
 from math import pi
 import importlib.util
 from pathlib import Path
@@ -12,7 +13,8 @@ package = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = package
 spec.loader.exec_module(package)
 from sfj_test.shaft import parse, SIZES, TYPES, REFUSALS, STOCK, FLATS, UNMODELLED
-from sfj_test.check import evaluate
+from sfj_test.check import evaluate, evaluate_tapped
+from sfj_test.shaft import TAP, STEP, STEP_TYPES
 
 
 class ShaftTests(unittest.TestCase):
@@ -73,7 +75,7 @@ class ShaftTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 parse(code)
         with self.assertRaisesRegex(ValueError, 'valid type, not modelled'):
-            parse('PSFJT12-60-M6')
+            parse('PSFGT12-60-M6')
 
     def test_checker_detects_wrong_envelope(self):
         part = parse('SFJ6-20-LKC')
@@ -118,7 +120,16 @@ class ShaftTests(unittest.TestCase):
         from unittest.mock import patch
         with patch.dict(sys.modules, {'pypdf': None}):
             from sfj_test import proof
-            self.assertEqual(proof.DRAWINGS, {})
+            self.assertEqual(set(proof.DRAWINGS), {'straight', 'T', 'C', 'W', 'Z', 'PG', 'PH'})
+            for code in ('SFJ6-20', 'SFJT12-100-M5', 'SFJC12-100-M5-SC10', 'SFJW12-100-M5-N5',
+                         'SFJZ12-100-M5-N5-SC10', 'SFPG20-100-F10-P16-M6-SC0', 'SFPH20-100-F10-P16-M6-T10-SC5'):
+                drawing = proof.drawing(code)
+                size = float(parse(code).size)
+                self.assertEqual((drawing['size_mm'], drawing['plane'], drawing['at']), ((size, size), 'x', 0))
+                notes = ' '.join(proof.notes(code, {}, {}))
+                self.assertIn('not to scale', notes)
+                row, = proof.dimensions(code, {'bbox': (-size/2, size/2, -size/2, size/2)}, {})
+                self.assertEqual(row['ours'], size)
 
 
 class WrenchFlatTests(unittest.TestCase):
@@ -137,7 +148,8 @@ class WrenchFlatTests(unittest.TestCase):
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'CONFLICT: US p.203'):
                 parse(code)
         for reader in (SRC.parent / 'parametric').glob('*/generator.rhai'):
-            self.assertIn('CONFLICT: US p.203', reader.read_text())
+            if reader.parent.name != 'end-stepped-shaft':    # pp.249 and 253 offer no WSC
+                self.assertIn('CONFLICT: US p.203', reader.read_text())
 
     def test_invalid_sc_grammar(self):
         for code in ('SFJ3-100-SC0', 'SFJ6-20-SC-1', 'SFJ6-20-SC1.5',
@@ -155,7 +167,7 @@ class WrenchFlatTests(unittest.TestCase):
             volume = pi*radius**2*100-2*segment*float(flat['flat_length'])
             body = {'closed': True, 'volume_mm3': volume,
                     'bbox': {'min': [0,-radius,-radius], 'max': [100,radius,radius]}}
-            rows = evaluate(part, {'bodies': [body]}, 2*half).rows
+            rows = evaluate(part, {'bodies': [body]}, 2*half, positions={'SC': 5}).rows
             self.assertFalse(any(r[0] is False for r in rows))
             bad = evaluate(part, {'bodies': [body]}, 2*half+1).rows
             self.assertTrue(any(r[0] is False and 'width W' in r[1] for r in bad))
@@ -192,12 +204,14 @@ class SetFlatTests(unittest.TestCase):
             segment = radius**2*acos(chord/radius)-chord*sqrt(radius**2-chord**2)
             body = {'closed': True, 'volume_mm3': pi*radius**2*100-5*segment,
                     'bbox': {'min': [0,-radius,-radius], 'max': [100,radius,radius]}}
-            rows = evaluate(part, {'bodies': [body]}, flat_depth=depth).rows
+            rows = evaluate(part, {'bodies': [body]}, flat_depth=depth, positions={'A': 2}).rows
             self.assertFalse(any(r[0] is False for r in rows))
             bad = evaluate(part, {'bodies': [body]}, flat_depth=depth+1).rows
             self.assertTrue(any(r[0] is False and r[1] == 'FC depth h' for r in bad))
             position = next(r for r in rows if r[1] == 'FC position A')
-            self.assertEqual(position[0], 'GAP')
+            self.assertIs(position[0], True)
+            unmeasured = evaluate(part, {'bodies': [body]}, flat_depth=depth).rows
+            self.assertIs(next(r for r in unmeasured if r[1] == 'FC position A')[0], False)
 
     def test_registered_samples(self):
         for line in (SRC.parent / 'codes.txt').read_text().splitlines():
@@ -248,9 +262,182 @@ class TwoSetFlatTests(unittest.TestCase):
             segment = radius**2*acos(chord/radius)-chord*sqrt(radius**2-chord**2)
             body = {'closed': True, 'volume_mm3': pi*radius**2*100-10*segment,
                     'bbox': {'min': [0,-radius,-radius], 'max': [100,radius,radius]}}
-            rows = evaluate(part, {'bodies': [body]}, flat_depth=depth, second_depth=depth).rows
+            rows = evaluate(part, {'bodies': [body]}, flat_depth=depth, second_depth=depth,
+                            positions={'E': 2}).rows
             self.assertFalse(any(r[0] is False for r in rows))
             gaps = [r for r in rows if r[0] == 'GAP' and r[1].startswith('WFC')]
-            self.assertEqual(len(gaps), 5)
+            self.assertEqual(len(gaps), 4)
             rows = evaluate(part, {'bodies': [body]}, flat_depth=depth, second_depth=depth+1).rows
             self.assertTrue(any(r[0] is False and r[1] == 'WFC second depth h' for r in rows))
+
+
+class TappedTests(unittest.TestCase):
+    def body(self, part):
+        from math import acos, sqrt
+        radius = int(part.size)/2
+        volume = pi*radius**2*part.length
+        for thread in part.threads:
+            hole, depth, _ = part.pilot(thread)
+            volume -= pi*hole**2*depth/4
+        height = radius
+        if part.wrench:
+            half = float(FLATS[part.size]['width'])/2
+            volume -= 2*float(FLATS[part.size]['flat_length'])*(radius**2*acos(half/radius)-half*sqrt(radius**2-half**2))
+        return {'closed': True, 'volume_mm3': volume,
+                'bbox': {'min': [0, -radius, -height], 'max': [part.length, radius, height]}}
+
+    def measured(self, part):
+        from math import sqrt
+        faces = [{'cylinder': {'radius': part.pilot(t)[0]/2}} for t in part.threads]
+        threads = [{'designation': 'M'+t, 'start': 0 if i == 0 else part.length-part.pilot(t)[2],
+                    'end': part.pilot(t)[2] if i == 0 else part.length}
+                   for i, t in enumerate(part.threads) if t != '2.6']
+        walls = [pi*part.pilot(t)[0]*part.pilot(t)[1] for t in part.threads]
+        kw = {}
+        if part.wrench:
+            width, ell = [float(FLATS[part.size][k]) for k in ('width', 'flat_length')]
+            kw = dict(flat_width=width, sc_distance=part.flat_at,
+                      flat_area=2*sqrt((int(part.size)/2)**2-(width/2)**2)*ell)
+        return dict(faces=faces, threads=threads, walls=walls, **kw)
+
+    def test_every_size_thread_and_family(self):
+        for key, row in TAP.items():
+            family, size = key[0], key[1:]
+            for thread in row['m_options'].split('|'):
+                second = f'-N{thread}' if family in 'WZ' else ''
+                flat = '-SC5' if family in 'CZ' else ''
+                part = parse(f'SFJ{family}{size}-200-M{thread}{second}{flat}')
+                with self.subTest(code=part.code):
+                    rows = evaluate_tapped(part, {'bodies': [self.body(part)]}, **self.measured(part)).rows
+                    self.assertEqual([r[1] for r in rows if r[0] is False], [])
+
+    def test_wrong_thread_and_depth_fail(self):
+        part = parse('SFJW12-100-M5-N8')
+        good = self.measured(part)
+        body = {'bodies': [self.body(part)]}
+        for key, value in (('threads', good['threads'][:1]), ('walls', [w*1.1 for w in good['walls']]), ('faces', [])):
+            with self.subTest(key=key):
+                rows = evaluate_tapped(part, body, **dict(good, **{key: value})).rows
+                self.assertTrue(any(r[0] is False for r in rows))
+
+    def test_every_length_boundary(self):
+        for key, row in TAP.items():
+            family, size = key[0], key[1:]
+            thread = [m for m in row['m_options'].split('|') if m != row['m_g6_only']][0]
+            tail = f'M{thread}' + (f'-N{thread}' if family in 'WZ' else '') + ('-SC0' if family in 'CZ' else '')
+            for typ, low in (('SFJ', row['l_min_g6']), ('SFU', row['l_min'])):
+                low, high = int(low), int(row['l_max'])
+                for length, ok in ((low-1, False), (high+1, False), (high, True)):
+                    with self.subTest(code=f'{typ}{family}{size}-{length}-{tail}'):
+                        if ok:
+                            parse(f'{typ}{family}{size}-{length}-{tail}')
+                        else:
+                            with self.assertRaisesRegex(ValueError, 'range'):
+                                parse(f'{typ}{family}{size}-{length}-{tail}')
+
+    def test_refusals_name_the_rule(self):
+        for code, rule in (('SFJT6-30', 'thread after L'), ('SFJW6-30-M3', 'require M and N'),
+                           ('SFJT6-30-M3-N3', 'M only'), ('SFJT6-30-M4', 'selection'),
+                           ('SFUT12-100-M3', 'g6 diameter'), ('SFJC10-100-M5', 'require SC'),
+                           ('SFJC10-107-M5-SC100', r'SC \+ l1'), ('SFJW30-60-M20-N20', 'M x 2'),
+                           ('SFJW30-90-M20-N20', 'meet'), ('RSFJT35-100-M8', 'D <= 30'),
+                           ('SFJT10-100-M5-MSC8', 'not modelled'), ('SFJ10-100-M5', 'tapped types only'),
+                           ('E-PSFJT6-30-M3', 'not sold')):
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, rule):
+                parse(code)
+
+    def test_recipe_has_a_rule_pair_per_switched_feature(self):
+        path = SRC.parent / 'parametric/end-tapped-shaft/end-tapped-shaft.recipe.json'
+        commands = json.loads(path.read_text())['commands']
+        built = [c['params']['name'] for c in commands if c['command'] in ('solid.cylinder', 'solid.thread', 'solid.box')]
+        rules = [r for c in commands if c['command'] == 'config.rule' for r in c['params']['rules']]
+        self.assertEqual({r['effect']['feature'] for r in rules}, set(built))
+        self.assertEqual(len(rules), 2*len(built))
+        for command in commands:
+            if command['command'] == 'solid.thread':
+                p = command['params']
+                self.assertEqual((p['faces'][0]['body'], p['single_face_selection']), ('Shaft', True))
+                self.assertEqual(p['length'], 2*float(p['designation'][1:]))
+
+
+def stepped_code(typ, key, **over):
+    row = STEP[key]
+    thread = row['m_options'].split('|')[0]
+    values = dict(length=100, f=10, p=max(int(row['p_min']), int(float(thread))+3), m=thread, t=10, sc=5)
+    values.update(over)
+    both = key.startswith('PH')
+    tail = f"-T{values['t']}" if both else ''
+    return f"{typ}{key[2:]}-{values['length']}-F{values['f']}-P{values['p']}-M{values['m']}{tail}-SC{values['sc']}"
+
+
+class SteppedTests(unittest.TestCase):
+    def test_every_size_and_type(self):
+        for typ, entry in STEP_TYPES.items():
+            for key in STEP:
+                if not key.startswith(entry['family']) or (entry['base'] == 'RSFJ' and int(key[2:]) > 30):
+                    continue
+                with self.subTest(typ=typ, key=key):
+                    self.assertEqual(parse(stepped_code(typ, key)).base_type, entry['base'])
+
+    def test_printed_boundaries(self):
+        for key, row in STEP.items():
+            family = key[:2]
+            typ = 'SF'+family
+            p = int(row['p_max'])
+            factor = int(row['f_factor_g6'])
+            good = [dict(p=int(row['p_min_g6'])), dict(p=p, f=factor*p, length=500), dict(f=2),
+                    dict(length=int(row['l_max']), f=2, t=2), dict(sc=100-int(FLATS[key[2:]]['flat_length']))]
+            bad = [dict(p=int(row['p_min_g6'])-1), dict(p=p+1), dict(f=1), dict(p=p, f=factor*p+1, length=500),
+                   dict(length=int(row['l_max'])+1, f=2, t=2), dict(length=24),
+                   dict(sc=101-int(FLATS[key[2:]]['flat_length']))]
+            if row['p_min'] != row['p_min_g6']:
+                with self.assertRaises(ValueError):
+                    parse(stepped_code(f'SF{family[0]}U' if family == 'PG' else 'SFHU', key, p=int(row['p_min_g6'])))
+            for over in good:
+                with self.subTest(key=key, good=over):
+                    parse(stepped_code(typ, key, **over))
+            for over in bad:
+                with self.subTest(key=key, bad=over), self.assertRaises(ValueError):
+                    parse(stepped_code(typ, key, **over))
+
+    def test_refusals_name_the_rule(self):
+        for code, rule in (('SFPG20-100-F10-P18-M10-SC5', 'P outside'), ('SFPG20-100-F10-P12-M10-SC5', r'M \+ 3'),
+                           ('SFPG20-100-F10-P16-M3-SC5', 'thread selection'), ('SFPH20-100-F10-P16-M10-SC5', 'require T'),
+                           ('SFPG20-100-F10-P16-M10-T10-SC5', 'no T'), ('SFPG20-100.5-F10-P16-M10-SC5', 'increments'),
+                           ('SFPG20-100-F10-P17-M10-SC5-LKC', None), ('SFPG8-100-F10-P6-M3-SC5-LKC', 'D - P'),
+                           ('SFPG20-100-F10-P16-M10-SC5-FC10', 'only LKC'), ('SFPG20-500', 'ordered'),
+                           ('SFPG30-100-F2-P9-M5-SC5', None), ('SFPH30-25-F5-P11-M8-T5-SC0', 'meet')):
+            with self.subTest(code=code):
+                if rule is None:
+                    parse(code)
+                else:
+                    with self.assertRaisesRegex(ValueError, rule):
+                        parse(code)
+
+    def test_checker_rows(self):
+        for code in ('SFPG20-100-F25-P16-M10-SC10', 'SFPH20-100.5-F25-P16-M10-T20-SC0-LKC', 'SFPH8-50-F5-P6-M3-T5-SC5'):
+            part = parse(code)
+            helper = TappedTests()
+            body = helper.body(part)
+            body['volume_mm3'] += pi*part.step_p**2*(part.step_f+part.step_t)/4
+            body['bbox']['min'][0] = -part.step_f
+            body['bbox']['max'][0] = part.length + part.step_t
+            measured = helper.measured(part)
+            for thread in measured['threads']:
+                width = thread['end'] - thread['start']
+                thread['start'] = -part.step_f if thread['start'] == 0 else part.length + part.step_t - width
+                thread['end'] = thread['start'] + width
+            measured['faces'].append({'cylinder': {'radius': part.step_p/2}})
+            steps = {'F': part.step_f, 'L': part.length, 'T': part.step_t}
+            with self.subTest(code=code):
+                rows = evaluate_tapped(part, {'bodies': [body]}, steps=steps, **measured).rows
+                self.assertEqual([r[1] for r in rows if r[0] is False], [])
+                wrong = evaluate_tapped(part, {'bodies': [body]}, steps=dict(steps, F=1), **measured).rows
+                self.assertTrue(any(r[0] is False and r[1] == 'F step length' for r in wrong))
+
+    def test_recipe_has_a_rule_pair_per_switched_feature(self):
+        path = SRC.parent / 'parametric/end-stepped-shaft/end-stepped-shaft.recipe.json'
+        commands = json.loads(path.read_text())['commands']
+        built = {c['params']['name'] for c in commands if c['command'] in ('solid.cylinder', 'solid.thread', 'solid.box')}
+        rules = [r for c in commands if c['command'] == 'config.rule' for r in c['params']['rules']]
+        self.assertEqual({r['effect']['feature'] for r in rules}, built - {'StepLeft'})

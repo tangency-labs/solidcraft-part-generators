@@ -1,3 +1,3 @@
 # Checks pending
 
-No SolidCraft checks have run. CI must build and check the draft recipes.
+No SolidCraft checks have run yet. CI builds the recipes and checks them.
