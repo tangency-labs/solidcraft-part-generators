@@ -70,8 +70,10 @@ class BronzeChecks(unittest.TestCase):
                 rows = evaluate(code, measurement, faces).rows
                 self.assertFalse(any(r[0] is False for r in rows))
                 gaps = {r[1] for r in rows if r[0] == 'GAP'}
-                self.assertEqual(gaps, {'H flange diameter', 't flange thickness'}
-                                 if code.startswith('SHFZ') else set())
+                expected = {'bore end rounds (2)', 'inlet guide angle', 'inlet guide axial length'}
+                expected |= ({'t flange thickness', 'flange outer chamfers (2)', 'shoulder root round'}
+                             if code.startswith('SHFZ') else {'outside end chamfer'})
+                self.assertEqual(gaps, expected)
                 self.assertTrue(all(r[5] == 'US449 2019 US p.449' for r in rows))
 
     def test_missing_geometry_fails_real_checks(self):
@@ -99,3 +101,35 @@ class BronzeChecks(unittest.TestCase):
         for code in ('E-SHBZ10-12', 'E-SHFZ30-50'):
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'US standard code:'):
                 catalogue(code)
+
+    def test_flange_diameter_is_measured_and_missing_surface_fails(self):
+        from ofb_bronze_src.bronze_check import evaluate
+        for code in samples():
+            if not code.startswith('SHFZ'):
+                continue
+            with self.subTest(code=code):
+                measurement, faces = self.geometry(code)
+                for delta in (None, 0.1, -0.1):
+                    changed = faces[:-1] if delta is None else faces[:-1] + [
+                        {'cylinder': dict(faces[-1]['cylinder'],
+                                          radius=faces[-1]['cylinder']['radius'] + delta)}]
+                    row = next(r for r in evaluate(code, measurement, changed).rows
+                               if r[1] == 'H flange diameter')
+                    self.assertIs(row[0], False)
+
+    def test_end_detail_ranges_are_individual_declared_gaps(self):
+        from ofb_bronze_src.bronze_check import evaluate
+        for code in ('SHBZ10-12', 'SHBR10-12', 'SHFZ10-12'):
+            rows = {r[1]: r for r in evaluate(code, {}, []).rows}
+            expected = {'bore end rounds (2)': 'R0.5 to R2 mm',
+                        'inlet guide angle': '15 deg',
+                        'inlet guide axial length': '1 to 2.5 mm'}
+            if code.startswith('SHFZ'):
+                expected.update({'flange outer chamfers (2)': 'C0.3 to C0.5 mm',
+                                 'shoulder root round': 'R0.3 to R0.5 mm'})
+            else:
+                expected['outside end chamfer'] = 'C0.3 to C0.5 mm'
+            for label, printed in expected.items():
+                self.assertEqual(rows[label][0], 'GAP')
+                self.assertEqual(rows[label][2], printed)
+                self.assertEqual(rows[label][5], 'US449 2019 US p.449')

@@ -1,6 +1,6 @@
 """Independent bronze fit checks from US449, without design-table access.
 
-Flange dimensions remain declared gaps until their geometry is implemented.
+Shoulder thickness and end details remain declared gaps until implemented.
 End details are not yet transcribed; this is not a complete catalog check.
 """
 import math
@@ -47,10 +47,25 @@ def evaluate(code, measurement, faces):
              (outer_band[1] - outer_band[0] + bore_band[1] - bore_band[0])/4,
              source, 'Reference wall interval propagated from printed diameter fits.')
     if spec['flange_d_mm']:
-        for label, printed in (
-            ('H flange diameter', spec['flange_d_mm']),
-            ('t flange thickness', '%g to %g' % limits(float(spec['flange_t_mm']), 'flange_t')),
-        ):
-            rows.rows.append((GAP, label, printed, '-', '', source,
-                              'Printed dimension; flange measurement not implemented.'))
+        flange = 2*radii[-1] if len(radii) >= 3 else None
+        rows.num('H flange diameter', float(spec['flange_d_mm']), flange, 0, source,
+                 'Printed nominal H; no tolerance stated. Exact nominal check, not a fit guarantee.')
+        rows.rows.append((GAP, 't flange thickness',
+                          '%g to %g' % limits(float(spec['flange_t_mm']), 'flange_t'),
+                          '-', '', source, 'Printed dimension; shoulder measurement not implemented.'))
+    # These labels appear in the section views, not in the size table. Keep
+    # every omitted feature visible instead of silently passing an envelope.
+    details = [
+        ('bore end rounds (2)', 'R0.5 to R2 mm'),
+        ('inlet guide angle', '15 deg'),
+        ('inlet guide axial length', '1 to 2.5 mm'),
+    ]
+    if spec['type'] == 'SHFZ':
+        details += [('flange outer chamfers (2)', 'C0.3 to C0.5 mm'),
+                    ('shoulder root round', 'R0.3 to R0.5 mm')]
+    else:
+        details += [('outside end chamfer', 'C0.3 to C0.5 mm')]
+    for label, printed in details:
+        rows.rows.append((GAP, label, printed, '-', '', source,
+                          'Printed section-view dimension; end treatment not modeled.'))
     return rows
