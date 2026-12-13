@@ -119,3 +119,11 @@ Missing rims, extra rim levels and wrong depth fail; duplicate or overlapping
 partial arcs cannot establish a complete rim. This checks nominal cylindrical
 hole depth, not thread engagement. Without edges, depth remains uninspected.
 These probes still have fixture validation only.
+
+Nominal block mounting inspection also checks the complete in-plane pattern:
+H blocks have a three-hole row and a two-hole row separated by printed C;
+C blocks have one two-hole row. Every row spans B and shares the same
+longitudinal midpoint. A displaced middle hole or wrong row separation fails
+even when hole count and overall span remain correct. Reversed rows and
+unordered inspection faces are supported. These are fixture-tested inspection
+rules, not claims about a built part or thread engagement.

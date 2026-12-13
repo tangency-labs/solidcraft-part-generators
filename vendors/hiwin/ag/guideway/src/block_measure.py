@@ -11,7 +11,7 @@ from .catalogue import SIZES
 
 
 def evaluate(model, faces, longitudinal=0, edges=None):
-    """Check M, B and mounting-hole multiplicity on both mounting faces.
+    """Check M, B, C and mounting-hole patterns on both mounting faces.
 
     Cylinder groups are selected by direction, never by expected radius or
     position. Split walls on one infinite cylinder are deduplicated by the
@@ -69,4 +69,34 @@ def evaluate(model, faces, longitudinal=0, edges=None):
         positions = [h['origin'][longitudinal] for h in holes]
         span = max(positions)-min(positions) if len(positions) >= 2 else None
         rows.num(prefix + 'B', float(spec['B']), span, .005, source)
+        # Check the complete pattern, not just its bounding span. Cylinder
+        # origins may move along their axes, so use only in-plane coordinates.
+        across = next(i for i in range(3) if i not in (axis, longitudinal))
+        bands = []
+        for hole in sorted(holes, key=lambda h: h['origin'][across]):
+            value = hole['origin'][across]
+            if not bands or abs(value - bands[-1][0]) > .005:
+                bands.append((value, []))
+            bands[-1][1].append(hole['origin'][longitudinal])
+        rows.eq(prefix + 'row count', 2 if model.endswith('H') else 1,
+                len(bands), source)
+        if model.endswith('H'):
+            spacing = bands[1][0]-bands[0][0] if len(bands) == 2 else None
+            rows.num(prefix + 'C', float(spec['C']), spacing, .005, source)
+        # Either mounting face can reverse the transverse row order. The
+        # H pattern has one three-hole row and one two-hole row; C has one
+        # two-hole row. All rows share the same longitudinal midpoint.
+        sizes = sorted(len(band[1]) for band in bands)
+        rows.eq(prefix + 'row populations', [2, 3] if model.endswith('H') else [2],
+                sizes, source)
+        center = (min(positions)+max(positions))/2 if positions else 0
+        for index, (_, values) in enumerate(bands):
+            ordered = sorted(values)
+            offsets = [-float(spec['B'])/2, float(spec['B'])/2]
+            if len(ordered) == 3:
+                offsets.insert(1, 0)
+            for n, expected in enumerate(offsets):
+                actual = ordered[n]-center if n < len(ordered) else None
+                rows.num(prefix + f'row {index+1} hole {n+1} offset',
+                         expected, actual, .005, source)
     return rows

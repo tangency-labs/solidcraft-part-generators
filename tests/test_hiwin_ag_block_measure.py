@@ -70,6 +70,49 @@ class BlockMeasurementTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'axis'):
             evaluate('AG20H', [], 2)
 
+    def test_mirrored_patterns_and_unordered_faces(self):
+        for model in SIZES:
+            for longitudinal in (0, 1):
+                for reflected in (0, 1, 2):
+                    faces = list(reversed(fixture(model, longitudinal)))
+                    for face in faces:
+                        cylinder = face['cylinder']
+                        cylinder['origin'][reflected] *= -1
+                        cylinder['axis'][reflected] *= -1
+                    with self.subTest(model=model, longitudinal=longitudinal,
+                                      reflected=reflected):
+                        self.assertTrue(all(r[0] is True for r in
+                                            evaluate(model, faces, longitudinal).rows))
+
+    def test_pattern_defects_preserve_count_and_overall_span(self):
+        for model in SIZES:
+            for longitudinal in (0, 1):
+                for mounting in (1-longitudinal, 2):
+                    across = next(i for i in range(3)
+                                  if i not in (mounting, longitudinal))
+                    original = fixture(model, longitudinal)
+                    group = [i for i, f in enumerate(original)
+                             if f['cylinder']['axis'][mounting]]
+                    mutations = []
+                    shifted = copy.deepcopy(original)
+                    shifted[group[0]]['cylinder']['origin'][across] += 1
+                    mutations.append(shifted)
+                    if model.endswith('H'):
+                        shifted = copy.deepcopy(original)
+                        shifted[group[2]]['cylinder']['origin'][longitudinal] += 1
+                        mutations.append(shifted)
+                        shifted = copy.deepcopy(original)
+                        for index in group[3:]:
+                            shifted[index]['cylinder']['origin'][across] += 1
+                        mutations.append(shifted)
+                    for faces in mutations:
+                        with self.subTest(model=model, axis=longitudinal,
+                                          mounting=mounting):
+                            rows = evaluate(model, faces, longitudinal).rows
+                            self.assertTrue(any(r[0] is False for r in rows))
+                            self.assertTrue(all(r[0] is True for r in rows
+                                                if r[1].endswith(' B')))
+
 
 class BlockDepthTests(unittest.TestCase):
     def edges(self, model, longitudinal, split):
