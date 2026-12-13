@@ -1,7 +1,9 @@
 """Measure the inserted stock independently of the design tables."""
 from math import pi, acos, sqrt
 from runtime.check import Rows, run_measure
-from .shaft import TYPES, FLATS, DEPTHS, STEP
+from .shaft import TYPES, FLATS, DEPTHS, STEP, read
+
+STEP_TOLERANCES = {r["key"]: r for r in read("step-tolerances.csv")}
 
 
 def segment_area(radius, chord):
@@ -43,6 +45,13 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
         rows.num('P step diameter', part.step_p, min(hits, key=lambda v: abs(v-part.step_p), default=None), .002, src)
         rows.gap('R step relief maximum', float(STEP[part.family + part.size]['r_max']), 0 if bodies else None, src,
                  'Only an upper bound is printed; the step corner is modelled sharp.')
+        limits = STEP_TOLERANCES[part.family]
+        for label in ('concentricity', 'perpendicularity'):
+            rows.rows.append(('GAP', 'step ' + label + ' tolerance', limits[label], '-', '',
+                              limits['source'] + ' p.' + limits['page'] + ' standard type drawing',
+                              'DECLARED GAP: Manufacturing tolerance is not modeled; nominal geometry '
+                              'does not verify it. LKC changes length tolerance only; '
+                              'precision V types are outside scope.'))
         volume_steps = pi * part.step_p**2 * (part.step_f + part.step_t) / 4
     else:
         volume_steps = 0
@@ -92,6 +101,9 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
         area = 2 * sqrt((diameter/2)**2 - (width/2)**2) * axial
         rows.num('SC axial length l1 (flat face area)', area, flat_area, area*1e-4, src + ' wrench flats table',
                  'Area of one flat = chord x l1.')
+        chord_width = 2 * sqrt((diameter/2)**2 - (width/2)**2)
+        rows.num('SC axial length l1', axial, None if flat_area is None else flat_area/chord_width,
+                 .002, src + ' wrench flats table', 'Measured flat face area divided by chord width.')
         if part.flat_at:
             rows.num('SC axial position', part.flat_at, sc_distance, .002, src)
         else:

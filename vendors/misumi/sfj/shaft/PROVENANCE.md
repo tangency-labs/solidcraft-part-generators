@@ -24,7 +24,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S1202 | MISUMI FA 2019 US shafts type table (availability only) | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf | 202 |
 | S261 | ISO 261 metric coarse pitch series; tap drill = nominal diameter minus pitch | https://www.iso.org/standard/4165.html | coarse pitch series |
 
-745 cited rows (40 derived, 705 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+749 cited rows (40 derived, 709 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -773,6 +773,10 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 743 | PH50 f_factor_h5 | 4 | S1252 | 252, standard type table | published |
 | 744 | PH50 m_options | 6\|8\|10\|12\|16\|20\|24\|30 | S1252 | 252, standard type table | published |
 | 745 | PH50 r_max | 0.5 | S1252 | 252, standard type table | published |
+| 746 | PG standard type concentricity tolerance | 0.1 | S1248 | 248, standard type drawing | published |
+| 747 | PG standard type perpendicularity tolerance | 0.2 | S1248 | 248, standard type drawing | published |
+| 748 | PH standard type concentricity tolerance | 0.1 | S1252 | 252, standard type drawing | published |
+| 749 | PH standard type perpendicularity tolerance | 0.2 | S1252 | 252, standard type drawing | published |
 
 Data tables (every row cites a source id and page):
 
@@ -780,6 +784,7 @@ Data tables (every row cites a source id and page):
 - `data/refusals.csv`: 22 rows
 - `data/set-flats.csv`: 17 rows
 - `data/sizes.csv`: 17 rows
+- `data/step-tolerances.csv`: 2 rows
 - `data/step-types.csv`: 18 rows
 - `data/step.csv`: 26 rows
 - `data/stock.csv`: 17 rows
@@ -788,7 +793,7 @@ Data tables (every row cites a source id and page):
 - `data/types.csv`: 10 rows
 - `data/unmodelled.csv`: 58 rows
 
-Sources hash: `sha256:80cc6aa4efaf7d97e11829de83897116643e6a8567752e1d6743f950c610d7f2` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:65c060459df6e10f89d585146037d29cf110c2069a289391c79adbbc9e399d75` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -809,7 +814,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Material, hardness and finish are metadata; no physical guarantee.
 - Cross-drilled holes, precision V types, f8 types, two-location wrench flats and other alterations are not modelled in this draft.
 - Tapped shafts: threads are cosmetic on a tap drill bore (ISO 261 pitch); pilot bore depth and drill point are not printed; M2.6 has no thread feature; codes whose two pilot bores would meet are refused.
-- Stepped shafts: the step relief R and chamfers are upper bounds only and not modelled.
+- Stepped shafts: step relief R and chamfers are upper bounds only and not modeled; standard type concentricity (0.1 mm) and perpendicularity (0.2 mm) tolerances are not modeled (US pp.248, 252).
 - WFC relative orientation is random; coplanar depiction is appearance only.
 - Drawing overlays and SolidCraft checks pending; this draft is not Checked.
 
@@ -820,7 +825,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sfj.shaft",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:80cc6aa4efaf7d97e11829de83897116643e6a8567752e1d6743f950c610d7f2"
+  "sources_hash": "sha256:65c060459df6e10f89d585146037d29cf110c2069a289391c79adbbc9e399d75"
 }
 ```
 

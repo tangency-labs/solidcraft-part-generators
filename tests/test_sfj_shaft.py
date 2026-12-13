@@ -442,6 +442,32 @@ class SteppedTests(unittest.TestCase):
                 wrong = evaluate_tapped(part, {'bodies': [body]}, steps=dict(steps, F=1), **measured).rows
                 self.assertTrue(any(r[0] is False and r[1] == 'F step length' for r in wrong))
 
+    def test_standard_geometric_tolerances_are_gaps_for_every_size(self):
+        for key in STEP:
+            for lkc in ('', '-LKC'):
+                if lkc and int(key[2:]) - max(int(STEP[key]['p_min']), 6) <= 2:
+                    continue
+                part = parse(stepped_code('SF' + key[:2], key) + lkc)
+                rows = evaluate_tapped(part, {}).rows
+                limits = [r for r in rows if r[1] in
+                          ('step concentricity tolerance', 'step perpendicularity tolerance')]
+                with self.subTest(code=part.code):
+                    self.assertEqual(len(limits), 2)
+                    self.assertTrue(all(r[0] == 'GAP' for r in limits))
+                    self.assertTrue(all('standard type drawing' in r[5] for r in limits))
+
+    def test_sc_length_has_an_independent_millimeter_row(self):
+        part = parse('SFJC12-100-M5-SC5')
+        helper = TappedTests()
+        measured = helper.measured(part)
+        body = {'bodies': [helper.body(part)]}
+        for factor in (1, 1.1):
+            rows = evaluate_tapped(part, body, **dict(measured, flat_area=measured['flat_area']*factor)).rows
+            row = next(r for r in rows if r[1] == 'SC axial length l1')
+            self.assertIs(row[0], factor == 1)
+        rows = evaluate_tapped(part, body, **dict(measured, flat_area=None)).rows
+        self.assertIs(next(r for r in rows if r[1] == 'SC axial length l1')[0], False)
+
     def test_recipe_has_a_rule_pair_per_switched_feature(self):
         path = SRC.parent / 'parametric/end-stepped-shaft/end-stepped-shaft.recipe.json'
         commands = json.loads(path.read_text())['commands']

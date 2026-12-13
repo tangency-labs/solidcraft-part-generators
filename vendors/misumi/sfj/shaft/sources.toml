@@ -6028,3 +6028,35 @@ value = "0.5"
 source = ["S1252"]
 page = "252, standard type table"
 status = "published"
+
+[[dimension]]
+id = 746
+item = "PG standard type concentricity tolerance"
+value = "0.1"
+source = ["S1248"]
+page = "248, standard type drawing"
+status = "published"
+
+[[dimension]]
+id = 747
+item = "PG standard type perpendicularity tolerance"
+value = "0.2"
+source = ["S1248"]
+page = "248, standard type drawing"
+status = "published"
+
+[[dimension]]
+id = 748
+item = "PH standard type concentricity tolerance"
+value = "0.1"
+source = ["S1252"]
+page = "252, standard type drawing"
+status = "published"
+
+[[dimension]]
+id = 749
+item = "PH standard type perpendicularity tolerance"
+value = "0.2"
+source = ["S1252"]
+page = "252, standard type drawing"
+status = "published"
