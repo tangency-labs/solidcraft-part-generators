@@ -12,6 +12,7 @@ import operator
 import re
 import sys
 import types
+import tomllib
 import unittest
 from pathlib import Path
 
@@ -289,9 +290,29 @@ class Package(unittest.TestCase):
                                          (design, expression))
 
     def test_package_files_are_small(self):
-        for path in (GEN / 'parametric').rglob('*'):
-            if path.is_file():
+        for path in GEN.rglob('*'):
+            if path.is_file() and '__pycache__' not in path.parts:
                 self.assertLess(path.stat().st_size, 200*1024, path.name)
+
+    def test_entry_modules_exist(self):
+        metadata = tomllib.loads((GEN / 'generator.toml').read_text())
+        for entry in metadata['entry'].values():
+            module = entry.split(':', 1)[0]
+            self.assertTrue((GEN / 'src' / (module + '.py')).is_file(), module)
+
+    def test_configuration_targets_exist(self):
+        for design in DESIGNS.values():
+            commands = recipe(design)
+            rows = {c['params']['name'] for c in commands if c['command'] == 'config.row'}
+            configured = next(c['params'] for c in commands
+                              if c['command'] == 'config.configure')
+            targets = set(configured['params']) | set(configured['features'])
+            for command in commands:
+                params = command['params']
+                if command['command'] == 'config.activate':
+                    self.assertIn(params['name'], rows, design)
+                elif command['command'] == 'config.column':
+                    self.assertIn(params['target'], targets, design)
 
     def test_tables_match_the_data(self):
         for design in DESIGNS.values():
