@@ -256,7 +256,7 @@ class EgCatalogue(unittest.TestCase):
                         other_load = 'C' if load == 'S' else 'S'
                         self.assertNotEqual(spec['clip'], proof.drawing(
                             f'{series}{size}{other_load}{mount}')['clip'])
-                        self.assertEqual(spec['size_mm'], (part.block['L'], part.block['W']))
+                        self.assertEqual(spec['size_mm'], (part.block['W'], part.block['L']))
                         self.assertEqual(spec['origin_mm'], (0, 0))
                         dims = proof.dimensions(code, {'bbox': [-part.block['L']/2,
                             part.block['L']/2, -part.block['W']/2, part.block['W']/2]}, {})
@@ -594,3 +594,38 @@ class EgEvidence(unittest.TestCase):
                                     {'stroke_mm': stroke, 'scale_x_vs_y': 1.07576})
                 self.assertIn(f'{stroke/2:.4f} mm', ' '.join(notes))
                 self.assertIn('not to scale', ' '.join(notes))
+
+
+class EgBlockOverlay(unittest.TestCase):
+    module = staticmethod(EgEvidence.module)
+    def test_vectors_and_raster_share_the_section_rotation(self):
+        from unittest.mock import patch
+        import types
+        import copy
+        proof = self.module('proof')
+        path = [['l', [(2, 3), (5, 7)]]]
+        original = dict(segments=path, all_paths_mm=[['stroke', .2, path]],
+                        clip_mm=[(-4, -8), (4, 8)], scale_x_vs_y=1.2)
+        drawing = types.ModuleType('runtime.proof.drawing')
+        calls = []
+        def outline(*args):
+            calls.append(args)
+            return copy.deepcopy(original)
+        drawing.outline = outline
+        # Stub the complete PDF-dependent module for the whole operation.
+        with patch.dict(sys.modules, {'runtime.proof.drawing': drawing}):
+            with patch('runtime.proof.drawing', drawing, create=True):
+                for series, mount in [('EGH', 'A'), ('EGW', 'A'), ('EGW', 'B')]:
+                    for size in eg.SIZES:
+                        for load in ('S', 'C'):
+                            code = f'{series}{size}{load}{mount}'
+                            part = eg.parse(code)
+                            result = proof.outline(code, None, proof.drawing(code))
+                            self.assertEqual(calls[-1][4], (part.block['W'], part.block['L']))
+                            expected = [['l', [(3, -2), (7, -5)]]]
+                            self.assertEqual(result['segments'], expected)
+                            self.assertEqual(result['all_paths_mm'][0][2], expected)
+                            self.assertEqual(result['raster_clip_mm'], original['clip_mm'])
+                            self.assertEqual(result['raster_transform'], [0, 1, -1, 0, 0, 0])
+                            self.assertEqual(result['clip_mm'], [(-8, 4), (8, -4)])
+                            self.assertEqual(result['scale_x_vs_y'], 1.2)
