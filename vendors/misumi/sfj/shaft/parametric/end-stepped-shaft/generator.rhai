@@ -1,3 +1,7 @@
+fn number(value) {
+    let text = value.to_string();
+    parse_float(text)
+}
 fn unique_option(used, label) {
     if used { refuse("invalid", "duplicate " + label); }
 }
@@ -26,7 +30,7 @@ fn tnum(tbl, key, column) {
         refuse("invalid", missing);
     }
     let receiver_1 = cell.to_string();
-    receiver_1.to_float()
+    number(receiver_1)
 }
 fn thread_key(text, row) {
     let listed = false;
@@ -38,12 +42,12 @@ fn thread_key(text, row) {
     }
     let rule_5 = !listed;
     if rule_5 { refuse("invalid", "M" + text + " is not in the thread selection for this diameter (US pp.248, 252)"); }
-    text.to_float()
+    number(text)
 }
 fn count(text, message) {
     let rule_6 = !whole(text);
     if rule_6 { refuse("invalid", message); }
-    text.to_float()
+    number(text)
 }
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
@@ -79,7 +83,7 @@ fn resolve(fields) {
     let rule_13 = base == ();
     if rule_13 {
         let rule_14 = table("unmodelled", typ, "source") != ();
-        if rule_14 { refuse("unmodelled", "valid type, not modeled"); }
+        if rule_14 { refuse("not_modelled", "valid type, not modeled"); }
         refuse("invalid", "type not listed in the modeled US stepped tables");
     }
     base = base.to_string();
@@ -105,11 +109,11 @@ fn resolve(fields) {
                 precision = true;
                 continue;
             }
-            refuse("unmodelled", "alteration not modeled for stepped shafts; only LKC (US pp.249, 253)");
+            refuse("not_modelled", "alteration not modeled for stepped shafts; only LKC (US pp.249, 253)");
     }
     let receiver_5 = table("types", base, "tolerance");
     let g6 = receiver_5.to_string() == "g6";
-    let diameter = size.to_float();
+    let diameter = number(size);
     let step_p = count(p_text, "P requires 1 mm increments (US pp.248, 252)");
     let step_f = count(f_text, "F requires 1 mm increments (US pp.248, 252)");
     let step_t = 0.0;
@@ -136,7 +140,7 @@ fn resolve(fields) {
     let scale = 1.0;
     let rule_28 = precision;
     if rule_28 { scale = 10.0; }
-    let length = length_text.to_float();
+    let length = number(length_text);
     let scaled = length * scale;
     let receiver_6 = (scaled - scaled.round());
     let rule_29 = receiver_6.abs() > 0.000001;
@@ -162,10 +166,10 @@ fn resolve(fields) {
     let rule_37 = 2.0 * tap_m + 2.0 * tap_n > total;
     if rule_37 { refuse("invalid", "total length Y requires M x 2 per tapped end (US pp.248, 252)"); }
     let rule_38 = both && 2.5 * tap_m + 2.5 * tap_n >= total;
-    if rule_38 { refuse("unmodelled", "tap pilot holes from both ends meet (US p.252); the through bore is not modeled"); }
+    if rule_38 { refuse("not_modelled", "tap pilot holes from both ends meet (US p.252); the through bore is not modeled"); }
     let receiver_7 = table("flats", size, "flat_length");
     let flat_length = receiver_7.to_string();
-    let rule_39 = sc + flat_length.to_float() > length;
+    let rule_39 = sc + number(flat_length) > length;
     if rule_39 { refuse("invalid", "SC + l1 must be <= L (US pp.248, 252)"); }
 
     let pilot_l = 2.5 * tap_m;
@@ -200,7 +204,7 @@ fn fields(configuration, parameters) {
     if rule_43 { alt = parameters.alts; }
     let second = ();
     let receiver_11 = parameters.both_ends.to_string();
-    let rule_44 = receiver_11.to_float() > 0.0;
+    let rule_44 = number(receiver_11) > 0.0;
     if rule_44 { second = number_text(parameters.step_t); }
     #{ part_type: parameters.part_type, size: parameters.diameter, length: parameters.length,
        step_f: number_text(parameters.step_f), step_p: number_text(parameters.step_d), thread_m: number_text(parameters.tap_m),

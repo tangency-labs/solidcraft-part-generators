@@ -104,7 +104,11 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
         end = ends[index]
         hole, depth, thread_depth = part.pilot(thread)
         volume -= pi * hole**2 * depth / 4
+        # Each blind bore must supply its own cylindrical face. Reusing the
+        # nearest face lets one correct bore hide a wrong second bore.
         nearest = min(cylinders, key=lambda d: abs(d - hole), default=None)
+        if nearest is not None:
+            cylinders.remove(nearest)
         rows.num(f'{end}{thread} pilot bore diameter (tap drill)', hole, nearest, .002, 'S261 ISO 261 coarse pitch',
                  'Derived: nominal diameter minus pitch.')
         area = walls[index] if index < len(walls) else None

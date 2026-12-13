@@ -158,6 +158,9 @@ class ShaftTests(unittest.TestCase):
             for parameter in manifest.get('parameters', {}).values():
                 self.assertIn(parameter['type'], {'choice', 'map', 'int', 'decimal', 'text'})
             reader = (design / 'generator.rhai').read_text()
+            self.assertNotRegex(reader, r'\.to_(?:float|int)\(')
+            self.assertNotIn('refuse("unmodelled",', reader)
+            self.assertIn('parse_float(text)', reader)
             self.assertFalse(re.search(r'\.(?:trim|make_upper|pad|truncate)\([^;\n]*\)\s*\.', reader))
             for name in re.findall(r'\b(?:let|const)\s+(\w+)', reader):
                 self.assertNotIn(name, reserved)
@@ -624,6 +627,25 @@ class TappedTests(unittest.TestCase):
             with self.subTest(key=key):
                 rows = evaluate_tapped(part, body, **dict(good, **{key: value})).rows
                 self.assertTrue(any(r[0] is False for r in rows))
+
+    def test_two_bores_cannot_reuse_one_correct_cylinder(self):
+        for code in ('SFJW12-100-M5-N5', 'SFJW12-100-M5-N8'):
+            part = parse(code)
+            for end in range(2):
+                measured = self.measured(part)
+                # Keep all volume, thread and wall-area measurements correct.
+                # Only the selected bore diameter is wrong or missing.
+                for missing in (False, True):
+                    faces = [dict(f) for f in measured['faces']]
+                    if missing:
+                        del faces[end]
+                    else:
+                        faces[end] = {'cylinder': {'radius': 0.25}}
+                    with self.subTest(code=code, end=end, missing=missing):
+                        rows = evaluate_tapped(part, {'bodies': [self.body(part)]},
+                                              **dict(measured, faces=faces)).rows
+                        self.assertTrue(any(r[0] is False and 'pilot bore diameter' in r[1]
+                                            for r in rows))
 
     def test_displaced_thread_with_correct_length_fails(self):
         for code in ('SFJW12-100-M5-N8', 'SFPH20-100-F25-P16-M10-T20-SC5'):

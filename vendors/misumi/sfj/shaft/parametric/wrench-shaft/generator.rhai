@@ -1,3 +1,7 @@
+fn number(value) {
+    let text = value.to_string();
+    parse_float(text)
+}
 fn unique_option(used, label) {
     if used { refuse("invalid", "duplicate " + label); }
 }
@@ -8,7 +12,7 @@ fn digit_ok(digit) {
 fn unknown_type(typ) {
         let known = table("unmodelled", typ, "source");
         let rule_8 = known != ();
-        if rule_8 { refuse("unmodelled", "valid type, not modeled"); }
+        if rule_8 { refuse("not_modelled", "valid type, not modeled"); }
         let rule_9 = typ.ends_with("PG") || typ.ends_with("PU") || typ.ends_with("PH") || typ.ends_with("HU");
         if rule_9 {
             refuse("invalid", "stepped types are ordered L-F-P-M[-T]-SC[-LKC] (US pp.248, 252); F, P, T and SC in 1 mm increments");
@@ -38,7 +42,7 @@ fn tnum(tbl, key, column) {
     if rule_2 {
         refuse("invalid", missing);
     }
-    cell.to_float()
+    number(cell)
 }
 // Dimensions are from the US table; Economy prefixes are always refused.
 fn resolve(fields) {
@@ -78,13 +82,13 @@ fn resolve(fields) {
     }
     let rule_14 = typ == "ZSFJ" && alt != "NONE";
     if rule_14 {
-        refuse("unmodelled", "ZSFJ stocked fixed dimensions only (US p.202); alterations not modeled");
+        refuse("not_modelled", "ZSFJ stocked fixed dimensions only (US p.202); alterations not modeled");
     }
     let options = alt.split("-");
     for option in options {
         let rule_15 = option.starts_with("WSC");
         if rule_15 {
-            refuse("unmodelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification");
+            refuse("not_modelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification");
         }
     }
     let precision = false;
@@ -104,23 +108,23 @@ fn resolve(fields) {
             sc = option.sub_string(2);
             continue;
         }
-        { refuse("unmodelled", "only SC and LKC are supported (US p.203)"); }
+        { refuse("not_modelled", "only SC and LKC are supported (US p.203)"); }
     }
     let rule_20 = sc == "NONE";
-    if rule_20 { refuse("unmodelled", "this design requires SC"); }
+    if rule_20 { refuse("not_modelled", "this design requires SC"); }
     let rule_21 = table("flats", size, "width") == ();
     if rule_21 { refuse("invalid", "SC requires D>=6 (US p.203)"); }
     for digit in sc.chars() {
         let rule_22 = digit_ok(digit);
         if rule_22 { refuse("invalid", "SC requires nonnegative 1 mm increments (US p.203)"); }
     }
-    let position = sc.to_float();
+    let position = number(sc);
     let rule_23 = position < 0.0 || position != position.round();
     if rule_23 { refuse("invalid", "SC requires nonnegative 1 mm increments (US p.203)"); }
     let scale = 1.0;
     let rule_24 = precision;
     if rule_24 { scale = 10.0; }
-    let length = fields.length.to_float();
+    let length = number(fields.length);
     let scaled = length * scale;
     let receiver_1 = (scaled - scaled.round());
     let rule_25 = receiver_1.abs() > 0.000001;
@@ -141,7 +145,7 @@ fn resolve(fields) {
         let allowed = receiver_3.split("|");
         let stocked = false;
         for item in allowed {
-            let rule_28 = item.to_float() == length;
+            let rule_28 = number(item) == length;
             if rule_28 { stocked = true; }
         }
         let rule_29 = !stocked;

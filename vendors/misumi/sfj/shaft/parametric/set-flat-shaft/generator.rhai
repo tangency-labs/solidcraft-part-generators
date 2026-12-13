@@ -1,3 +1,7 @@
+fn number(value) {
+    let text = value.to_string();
+    parse_float(text)
+}
 fn require_integer(number, message) {
     for digit in number.chars() {
         let bad = digit_ok(digit);
@@ -14,7 +18,7 @@ fn digit_ok(digit) {
 fn unknown_type(typ) {
         let known = table("unmodelled", typ, "source");
         let rule_8 = known != ();
-        if rule_8 { refuse("unmodelled", "valid type, not modeled"); }
+        if rule_8 { refuse("not_modelled", "valid type, not modeled"); }
         let rule_9 = typ.ends_with("PG") || typ.ends_with("PU") || typ.ends_with("PH") || typ.ends_with("HU");
         if rule_9 {
             refuse("invalid", "stepped types are ordered L-F-P-M[-T]-SC[-LKC] (US pp.248, 252); F, P, T and SC in 1 mm increments");
@@ -44,7 +48,7 @@ fn tnum(tbl, key, column) {
     if rule_2 {
         refuse("invalid", missing);
     }
-    cell.to_float()
+    number(cell)
 }
 // Dimensions are from the US table; Economy prefixes are always refused.
 fn resolve(fields) {
@@ -84,13 +88,13 @@ fn resolve(fields) {
     }
     let rule_14 = typ == "ZSFJ" && alt != "NONE";
     if rule_14 {
-        refuse("unmodelled", "ZSFJ stocked fixed dimensions only (US p.202); alterations not modeled");
+        refuse("not_modelled", "ZSFJ stocked fixed dimensions only (US p.202); alterations not modeled");
     }
     let options = alt.split("-");
     for option in options {
         let rule_15 = option.starts_with("WSC");
         if rule_15 {
-            refuse("unmodelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification");
+            refuse("not_modelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification");
         }
     }
     let precision = false;
@@ -118,19 +122,19 @@ fn resolve(fields) {
             apos = option.sub_string(1);
             continue;
         }
-        { refuse("unmodelled", "only FC-A and LKC are supported (US p.203)"); }
+        { refuse("not_modelled", "only FC-A and LKC are supported (US p.203)"); }
     }
     let rule_22 = fc == "NONE" || apos == "NONE";
     if rule_22 { refuse("invalid", "FC requires one FC length and one A position (US p.203)"); }
     for number in [fc, apos] {
         require_integer(number, "FC and A require nonnegative 1 mm increments (US p.203)");
     }
-    let cut_length = fc.to_float();
-    let cut_start = apos.to_float();
+    let cut_length = number(fc);
+    let cut_start = number(apos);
     let scale = 1.0;
     let rule_24 = precision;
     if rule_24 { scale = 10.0; }
-    let length = fields.length.to_float();
+    let length = number(fields.length);
     let scaled = length * scale;
     let receiver_1 = (scaled - scaled.round());
     let rule_25 = receiver_1.abs() > 0.000001;
@@ -151,7 +155,7 @@ fn resolve(fields) {
         let allowed = receiver_3.split("|");
         let stocked = false;
         for item in allowed {
-            let rule_28 = item.to_float() == length;
+            let rule_28 = number(item) == length;
             if rule_28 { stocked = true; }
         }
         let rule_29 = !stocked;
@@ -161,7 +165,7 @@ fn resolve(fields) {
     if rule_30 {
         refuse("invalid", "L outside diameter-specific US p.202 range");
     }
-    let diameter = fields.size.to_float();
+    let diameter = number(fields.size);
     let rule_31 = cut_length <= 0.0 || cut_length > 3.0*diameter;
     if rule_31 { refuse("invalid", "FC must be positive and <= 3xD (US p.203)"); }
     let rule_32 = 2.0*cut_length > 3.0*diameter && 2.0*cut_length > length;

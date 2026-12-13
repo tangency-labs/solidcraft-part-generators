@@ -1,3 +1,7 @@
+fn number(value) {
+    let text = value.to_string();
+    parse_float(text)
+}
 fn unique_option(used, label) {
     if used { refuse("invalid", "duplicate " + label); }
 }
@@ -26,7 +30,7 @@ fn tnum(tbl, key, column) {
         refuse("invalid", missing);
     }
     let receiver_1 = cell.to_string();
-    receiver_1.to_float()
+    number(receiver_1)
 }
 fn thread_key(text, row, base) {
     let listed = false;
@@ -44,7 +48,7 @@ fn thread_key(text, row, base) {
     if rule_6 {
         refuse("invalid", "M" + text + " applies to g6 diameter tolerance only (US p.204 note)");
     }
-    text.to_float()
+    number(text)
 }
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
@@ -85,7 +89,7 @@ fn resolve(fields) {
     let rule_14 = family == "NONE" || base == "ZSFJ" || missing_base;
     if rule_14 {
         let rule_15 = table("unmodelled", typ, "source") != ();
-        if rule_15 { refuse("unmodelled", "valid type, not modeled"); }
+        if rule_15 { refuse("not_modelled", "valid type, not modeled"); }
         let rule_16 = table("types", typ, "material") != ();
         if rule_16 { refuse("invalid", "a thread applies to the tapped types only (T, C, W, Z; US pp.204-211)"); }
         refuse("invalid", "type not listed in the modeled US tables");
@@ -127,10 +131,10 @@ fn resolve(fields) {
         }
         let rule_26 = option.starts_with("WSC");
         if rule_26 {
-                refuse("unmodelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification");
+                refuse("not_modelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification");
                 continue;
             }
-            refuse("unmodelled", "alteration not modeled for tapped shafts; only LKC, and SC on wrench flat types (US pp.204-211)");
+            refuse("not_modelled", "alteration not modeled for tapped shafts; only LKC, and SC on wrench flat types (US pp.204-211)");
     }
     let rule_27 = flat && sc == "NONE";
     if rule_27 { refuse("invalid", "wrench flat types require SC (US pp.206, 210)"); }
@@ -138,7 +142,7 @@ fn resolve(fields) {
     let scale = 1.0;
     let rule_28 = precision;
     if rule_28 { scale = 10.0; }
-    let length = length_text.to_float();
+    let length = number(length_text);
     let scaled = length * scale;
     let receiver_6 = (scaled - scaled.round());
     let rule_29 = receiver_6.abs() > 0.000001;
@@ -148,7 +152,7 @@ fn resolve(fields) {
     let rule_30 = receiver_7.to_string() == "g6";
     if rule_30 { minimum = tnum("tap", row, "l_min_g6"); }
     let maximum = tnum("tap", row, "l_max");
-    let diameter = size.to_float();
+    let diameter = number(size);
     let rule_31 = base == "RSFJ";
     if rule_31 {
         let rule_32 = diameter > 30.0;
@@ -162,7 +166,7 @@ fn resolve(fields) {
     if rule_35 { refuse("invalid", "L requires M x 2 + N x 2 <= L (US pp.204-211)"); }
     let rule_36 = both && 2.5 * tap_m + 2.5 * tap_n >= length;
     if rule_36 {
-        refuse("unmodelled", "tap pilot holes from both ends meet (US pp.208, 210); the through bore is not modeled");
+        refuse("not_modelled", "tap pilot holes from both ends meet (US pp.208, 210); the through bore is not modeled");
     }
 
     let flats = 0;
@@ -177,7 +181,7 @@ fn resolve(fields) {
         flat_width = receiver_8.to_string();
         let receiver_9 = table("flats", size, "flat_length");
         flat_length = receiver_9.to_string();
-        let rule_38 = sc.to_float() + flat_length.to_float() > length;
+        let rule_38 = number(sc) + number(flat_length) > length;
         if rule_38 { refuse("invalid", "SC + l1 must be <= L (US pp.206, 210)"); }
     }
     let pilot_l = 2.5 * tap_m;
@@ -208,7 +212,7 @@ fn fields(configuration, parameters) {
     if rule_42 { alt = parameters.alts; }
     let second = ();
     let receiver_12 = parameters.tap_n.to_string();
-    let rule_43 = receiver_12.to_float() > 0.0;
+    let rule_43 = number(receiver_12) > 0.0;
     if rule_43 { second = number_text(parameters.tap_n); }
     #{ part_type: parameters.part_type, size: parameters.diameter, length: parameters.length,
        thread_m: number_text(parameters.tap_m), thread_n: second, alts: alt }

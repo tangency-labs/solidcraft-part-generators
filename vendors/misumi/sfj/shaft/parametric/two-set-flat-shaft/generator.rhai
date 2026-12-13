@@ -1,3 +1,7 @@
+fn number(value) {
+    let text = value.to_string();
+    parse_float(text)
+}
 fn require_integer(number, message) {
     for digit in number.chars() {
         let bad = digit_ok(digit);
@@ -14,7 +18,7 @@ fn digit_ok(digit) {
 fn unknown_type(typ) {
         let known = table("unmodelled", typ, "source");
         let rule_8 = known != ();
-        if rule_8 { refuse("unmodelled", "valid type, not modeled"); }
+        if rule_8 { refuse("not_modelled", "valid type, not modeled"); }
         let rule_9 = typ.ends_with("PG") || typ.ends_with("PU") || typ.ends_with("PH") || typ.ends_with("HU");
         if rule_9 {
             refuse("invalid", "stepped types are ordered L-F-P-M[-T]-SC[-LKC] (US pp.248, 252); F, P, T and SC in 1 mm increments");
@@ -44,7 +48,7 @@ fn tnum(tbl, key, column) {
     if rule_2 {
         refuse("invalid", missing);
     }
-    cell.to_float()
+    number(cell)
 }
 // Dimensions are from the US table; Economy prefixes are always refused.
 fn resolve(fields) {
@@ -84,13 +88,13 @@ fn resolve(fields) {
     }
     let rule_14 = typ == "ZSFJ" && alt != "NONE";
     if rule_14 {
-        refuse("unmodelled", "ZSFJ stocked fixed dimensions only (US p.202); alterations not modeled");
+        refuse("not_modelled", "ZSFJ stocked fixed dimensions only (US p.202); alterations not modeled");
     }
     let options = alt.split("-");
     for option in options {
         let rule_15 = option.starts_with("WSC");
         if rule_15 {
-            refuse("unmodelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification");
+            refuse("not_modelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification");
         }
     }
     let precision = false;
@@ -126,19 +130,19 @@ fn resolve(fields) {
             epos = option.sub_string(1);
             continue;
         }
-        { refuse("unmodelled", "only WFC-A-E and LKC are supported (US p.203)"); }
+        { refuse("not_modelled", "only WFC-A-E and LKC are supported (US p.203)"); }
     }
     let rule_24 = fc == "NONE" || apos == "NONE" || epos == "NONE";
     if rule_24 { refuse("invalid", "WFC requires one length, A and E (US p.203)"); }
     for number in [fc, apos, epos] {
         require_integer(number, "WFC, A and E require nonnegative 1 mm increments (US p.203)");
     }
-    let cut_length = fc.to_float();
-    let cut_start = apos.to_float();
+    let cut_length = number(fc);
+    let cut_start = number(apos);
     let scale = 1.0;
     let rule_26 = precision;
     if rule_26 { scale = 10.0; }
-    let length = fields.length.to_float();
+    let length = number(fields.length);
     let scaled = length * scale;
     let receiver_1 = (scaled - scaled.round());
     let rule_27 = receiver_1.abs() > 0.000001;
@@ -159,7 +163,7 @@ fn resolve(fields) {
         let allowed = receiver_3.split("|");
         let stocked = false;
         for item in allowed {
-            let rule_30 = item.to_float() == length;
+            let rule_30 = number(item) == length;
             if rule_30 { stocked = true; }
         }
         let rule_31 = !stocked;
@@ -169,14 +173,14 @@ fn resolve(fields) {
     if rule_32 {
         refuse("invalid", "L outside diameter-specific US p.202 range");
     }
-    let diameter = fields.size.to_float();
+    let diameter = number(fields.size);
     let rule_33 = cut_length <= 0.0 || cut_length > 3.0*diameter;
     if rule_33 { refuse("invalid", "WFC must be positive and <= 3xD (US p.203)"); }
     let rule_34 = 2.0*cut_length > 3.0*diameter && 4.0*cut_length > length;
     if rule_34 { refuse("invalid", "when 1.5xD < WFC, 2WFC must be <= L/2 (US p.203)"); }
     let rule_35 = cut_start == 1.0 || cut_start + cut_length > length;
     if rule_35 { refuse("invalid", "A must be 0 or >=2, and A+FC <= L (US p.203)"); }
-    let cut_end = epos.to_float();
+    let cut_end = number(epos);
     let separation_end = cut_start + 2.0*cut_length + cut_end + 2.0;
     let rule_36 = cut_end == 1.0 || separation_end >= length;
     if rule_36 {
