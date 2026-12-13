@@ -161,6 +161,50 @@ class IndependentCheckTests(unittest.TestCase):
         self.assertNotIn('d', self.check.rail_measurements(model, faces))
 
 
+    def test_split_rims_require_complete_nonoverlapping_coverage(self):
+        import math
+        def arc(start, stop, x=30, y=5, z=22.7, radius=5.5):
+            def point(t):
+                return [x+radius*math.cos(t), y+radius*math.sin(t), z]
+            return dict(start=point(start), mid=point((start+stop)/2),
+                        end=point(stop), length=radius*abs(stop-start))
+        for n in (2, 3, 7):
+            arcs = [arc(.2+i*2*math.pi/n, .2+(i+1)*2*math.pi/n)
+                    for i in range(n)]
+            with self.subTest(pieces=n):
+                rims = self.check.circular_rims(arcs)
+                self.assertEqual(len(rims), 1)
+                for actual, expected in zip(rims[0], (30, 5, 22.7, 5.5)):
+                    self.assertAlmostEqual(actual, expected)
+                self.assertEqual(self.check.circular_rims(arcs[:-1]), [])
+                self.assertEqual(self.check.circular_rims(arcs+[arcs[0]]), [])
+        # Two identical semicircles have the right total length, but no ring.
+        half = arc(0, math.pi)
+        self.assertEqual(self.check.circular_rims([half, half]), [])
+        # Reversing individual arcs preserves the observed coverage.
+        halves = [arc(0, math.pi), arc(2*math.pi, math.pi)]
+        self.assertEqual(len(self.check.circular_rims(halves)), 1)
+        halves[0]['length'] += .1
+        self.assertEqual(self.check.circular_rims(halves), [])
+
+    def test_split_rims_establish_counterbore_and_mounting_depth(self):
+        import math
+        def ring(x, y, z, radius):
+            def point(t):
+                return [x+radius*math.cos(t), y+radius*math.sin(t), z]
+            return [dict(start=point(i*math.pi), mid=point((i+.5)*math.pi),
+                         end=point((i+1)*math.pi), length=radius*math.pi)
+                    for i in range(2)]
+        edges = [e for x in (30, 90, 150)
+                 for r, zs in ((3.5, (7, 22.7)), (5.5, (22.7, 29)))
+                 for z in zs for e in ring(x, 5, z, r)]
+        self.assertAlmostEqual(self.check.counterbore_depth(
+            edges, [30, 90, 150], [7, 11], 7, 29, 5), 6.3)
+        points = [(x, y) for x in (30, 90) for y in (-25, 25)]
+        edges = [e for x, y in points for z in (31, 37)
+                 for e in ring(x, y, z, 2.5)]
+        self.assertAlmostEqual(self.check.mounting_depth(edges, points, 5, 7, 37), 6)
+
     def test_depth_from_boundary_rings_not_axis_origins(self):
         import copy
         import math

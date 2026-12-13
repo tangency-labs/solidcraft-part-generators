@@ -94,26 +94,79 @@ def rail_measurements(measurement, faces, edges=()):
     return result
 
 
+
+def circular_rims(edges):
+    """Recover horizontal circular rims from complete, nonoverlapping arcs.
+
+    Three measured points define each arc's circle. Measured arc length must
+    agree with its angular sweep. Coverage must be exactly one revolution;
+    equal total length alone cannot hide overlapping arcs and missing sectors.
+    No catalog dimension participates in reconstruction.
+    """
+    groups = []
+    tau = 2*math.pi
+    for edge in edges:
+        points = [edge.get(k) for k in ('start', 'mid', 'end')]
+        if any(p is None for p in points):
+            continue
+        a, m, b = points
+        if max(p[2] for p in points)-min(p[2] for p in points) > 1e-7:
+            continue
+        if math.dist(a, b) <= 1e-7:
+            cx, cy = (a[0]+m[0])/2, (a[1]+m[1])/2
+            radius = math.dist(a, m)/2
+            intervals = [(0, tau)]
+            sweep = tau
+        else:
+            ux, uy = m[0]-a[0], m[1]-a[1]
+            vx, vy = b[0]-a[0], b[1]-a[1]
+            det = 2*(ux*vy-uy*vx)
+            if abs(det) < 1e-12:
+                continue
+            u2, v2 = ux*ux+uy*uy, vx*vx+vy*vy
+            cx = a[0]+(u2*vy-v2*uy)/det
+            cy = a[1]+(ux*v2-vx*u2)/det
+            radius = math.hypot(a[0]-cx, a[1]-cy)
+            start, middle, end = [math.atan2(p[1]-cy, p[0]-cx) % tau for p in points]
+            sweep = (end-start) % tau
+            if (middle-start) % tau > sweep:
+                start, sweep = end, tau-sweep
+            stop = start+sweep
+            intervals = [(start, min(stop, tau))]
+            if stop > tau:
+                intervals.append((0, stop-tau))
+        if radius <= 0 or abs(edge.get('length', 0)-radius*sweep) > 1e-6:
+            continue
+        circle = (cx, cy, a[2], radius)
+        group = next((g for g in groups if all(abs(x-y) <= 1e-7
+                     for x, y in zip(g[0], circle))), None)
+        if group is None:
+            group = [circle, []]
+            groups.append(group)
+        group[1].extend(intervals)
+    rims = []
+    for circle, intervals in groups:
+        cursor = 0
+        valid = True
+        for start, stop in sorted(intervals):
+            if abs(start-cursor) > 1e-7:
+                valid = False
+                break
+            cursor = stop
+        if valid and abs(cursor-tau) <= 1e-7:
+            rims.append(circle)
+    return rims
+
+
 def counterbore_depth(edges, stations, diameters, bottom, top, midline):
     """Observe full circular bore rims, independently of the cylinder origins.
 
     Require four rings per station: small at bottom and shoulder, large at
     shoulder and top. Extra levels, incomplete rings, missing rims or unequal
-    shoulders leave depth unavailable. Split arcs are not certified here.
+    shoulders leave depth unavailable. Split arcs require exact circle coverage.
     """
-    rings = []
-    for edge in edges:
-        a, b, m = (edge.get(key) for key in ('start', 'end', 'mid'))
-        if a is None or b is None or m is None:
-            continue
-        if math.dist(a, b) > 1e-7 or abs(a[2]-m[2]) > 1e-7:
-            continue
-        radius = math.dist(a, m)/2
-        if radius <= 0 or abs(edge.get('length', 0)-2*math.pi*radius) > 1e-6:
-            continue
-        center = [(a[i]+m[i])/2 for i in range(3)]
-        if abs(center[1]-midline) <= .005:
-            rings.append((center[0], center[2], 2*radius))
+    rings = [(x, z, 2*r) for x, y, z, r in circular_rims(edges)
+             if abs(y-midline) <= .005]
     depths = []
     for station in stations:
         levels = []
@@ -190,22 +243,12 @@ def mounting_depth(edges, points, diameter, bottom, top):
     """Observe nominal blind mounting depth, not a thread's helical detail.
 
     Each of the four mounting axes needs a closed rim at the top and a
-    second at the same blind depth. Through holes, split arcs, duplicate
+    second at the same blind depth. Through holes, incomplete arcs, duplicate
     rims and unequal bottoms do not establish the printed nominal depth.
     Cylinder origins have no role in locating the blind bottoms.
     """
-    rings = []
-    for edge in edges:
-        a, b, m = (edge.get(key) for key in ('start', 'end', 'mid'))
-        if a is None or b is None or m is None:
-            continue
-        if math.dist(a, b) > 1e-7 or abs(a[2]-m[2]) > 1e-7:
-            continue
-        radius = math.dist(a, m)/2
-        if radius <= 0 or abs(edge.get('length', 0)-2*math.pi*radius) > 1e-6:
-            continue
-        if abs(2*radius-diameter) <= 1e-6:
-            rings.append(tuple((a[i]+m[i])/2 for i in range(3)))
+    rings = [(x, y, z) for x, y, z, r in circular_rims(edges)
+             if abs(2*r-diameter) <= 1e-6]
     depths = []
     for x, y in points:
         levels = sorted(z for cx, cy, z in rings

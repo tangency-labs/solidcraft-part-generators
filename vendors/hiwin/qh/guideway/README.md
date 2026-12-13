@@ -51,7 +51,8 @@ rail runs along X, width along Y and its mounting datum is Z=0. The checker
 requires coaxial bores/counterbores and rejects uneven pitches. Counterbore
 depth is measured from full circular boundary rings at the bottom, shoulder
 and top of every station, never from arbitrary cylinder origins. Missing rims,
-unequal depths, extra levels and split arcs leave depth unavailable. The 0.005 mm numerical
+unequal depths and extra levels leave depth unavailable. Split arcs must cover
+each circular rim exactly once, with matching measured lengths. The 0.005 mm numerical
 comparison allowance is a geometry residual, not a manufacturing tolerance.
 
 Detached single-body block length L and width W are measured from its
@@ -61,7 +62,7 @@ are also measured from four vertical mounting axes forming a rectangle. Split
 walls are deduplicated; missing holes and malformed rectangles cannot certify
 the pattern. An asymmetric pattern cannot certify B1. Nominal blind mounting depth is measured only when all four holes have full
 circular rims at the top and at equal blind bottoms. Through holes, missing
-or duplicate rims and split arcs cannot certify thread_depth. This measures
+or duplicate rims and incomplete arcs cannot certify thread_depth. This measures
 the nominal hole depth, not helical thread detail; cylinder origins supply
 no depth datum. Assembly bounds independently establish each block L/W/H/H1/N and rail
 WR/HR/length when the rail datum is unambiguous. Remaining block dimensions
