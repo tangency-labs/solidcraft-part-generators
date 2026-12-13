@@ -1,8 +1,8 @@
 # Check records
 
-The supplied CI feedback reports all 119 QH codes passing with SolidCraft
-0.57. This folder does not yet contain the resulting machine-generated check
-records. The CI summary alone does not grant the Checked level.
+All 119 QH codes passed with SolidCraft 0.57 at an earlier revision. This folder
+does not yet contain the machine-generated check records, and a CI summary alone
+does not grant the Checked level.
 
 Retain the CI-produced `checks/<version>/` records here, then run
 `tools/provenance vendors/hiwin/qh/guideway` and

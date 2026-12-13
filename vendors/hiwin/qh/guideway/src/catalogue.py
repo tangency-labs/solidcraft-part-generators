@@ -1,6 +1,6 @@
 """Read published QH ordering fields independently of any design tables.
 
-This catalogue decoder is not permission to insert geometry: unsupported options
+This catalog decoder is not permission to insert geometry: unsupported options
 must be refused by a future design reader rather than silently discarded.
 """
 import csv

@@ -1,4 +1,4 @@
-"""Offline catalogue transcription and ordering grammar regression checks."""
+"""Offline catalog transcription and ordering grammar regression checks."""
 import importlib.util
 from pathlib import Path
 import sys
