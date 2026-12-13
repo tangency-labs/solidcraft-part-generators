@@ -419,3 +419,42 @@ class BlockDepthMeasurements(unittest.TestCase):
                 rows = check.check(part, 'design', 'output').rows
             self.assertIs(next(r[0] for r in rows if r[1] == 'hole_depth'), passed)
             self.assertEqual(run.call_args.args[3], 'qe-block-depth')
+
+class BlockRecipeFit(unittest.TestCase):
+    """Offline geometric constraints; these do not replace a SolidCraft build."""
+
+    def test_every_block_configuration_has_valid_mounting_cuts(self):
+        import json
+        commands = json.loads((ROOT/'vendors/hiwin/qe/guideway/parametric/qe-guideway/qe-guideway.recipe.json').read_text())['commands']
+        rows = [c['params'] for c in commands if c['command'] == 'config.row']
+        self.assertEqual({r['name'] for r in rows},
+                         {key+':'+option for key in qe.BLOCKS
+                          for option in ('SS', 'ZZ', 'DD', 'KK')})
+        holes = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
+        self.assertEqual(len(holes), 4)
+        for row in rows:
+            with self.subTest(configuration=row['name']):
+                env = {k[6:]: float(v) for k,v in row['values'].items()
+                       if k.startswith('param:')}
+                def number(expression):
+                    # Only the authored arithmetic expressions, with no builtins.
+                    return eval(str(expression), {'__builtins__': {}}, env)
+                self.assertGreater(env['rail_height'], env['bottom_height'])
+                self.assertGreater(env['assembly_height'], env['rail_height'])
+                active = [h for h in holes if not row['values'].get('suppress:'+h['name'], False)]
+                expected = 2 if row['name'].split(':')[0][-2] == 'S' else 4
+                self.assertEqual(len(active), expected)
+                centers = []
+                for hole in active:
+                    x,y,z = map(number, hole['base'])
+                    radius = number(hole['diameter'])/2
+                    self.assertGreater(radius, 0)
+                    self.assertGreater(number(hole['height']), 0)
+                    self.assertLess(abs(x)+radius, env['block_width']/2)
+                    self.assertLess(abs(y)+radius, env['block_length']/2)
+                    self.assertGreater(abs(x)-radius, env['rail_width']/2)
+                    self.assertGreaterEqual(z, env['bottom_height']-1e-9)
+                    self.assertAlmostEqual(z+number(hole['height']), env['assembly_height'])
+                    for px,py,pr in centers:
+                        self.assertGreater((x-px)**2+(y-py)**2, (radius+pr)**2)
+                    centers.append((x,y,radius))

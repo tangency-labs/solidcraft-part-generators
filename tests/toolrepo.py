@@ -12,6 +12,11 @@ GIT_ENV = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@users.noreply.github.c
 def env(**extra):
     e = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     e.update(GIT_ENV)
+    # Keep temporary repositories isolated when scratch space is inside a
+    # worktree. Otherwise git can discover the enclosing repository and lint
+    # silently scans its tracked files instead of the temporary fixture.
+    if "GIT_CEILING_DIRECTORIES" in os.environ:
+        e["GIT_CEILING_DIRECTORIES"] = os.environ["GIT_CEILING_DIRECTORIES"]
     e["SC_PARTS_PRIVATE_WORDS"] = os.devnull       # never read a maintainer's own words
     e.update(extra)
     return e

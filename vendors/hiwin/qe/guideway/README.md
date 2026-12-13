@@ -1,6 +1,7 @@
 # HIWIN QE quiet low-profile guideway
 
-Version 0.1.0 is an incomplete catalog transcription, not a usable generator.
+Version 0.1.0 contains a catalog transcription and an incomplete block recipe.
+It is not a usable generator.
 Insertion refuses every code. No Checked or Reviewed claim is made.
 
 The source is HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6.
@@ -35,3 +36,14 @@ finite hole floor and uses their measured face distance. Every floor must
 respond; missing or incorrect depths fail. QEW through holes do not receive
 a blind-depth probe. These probes have synthetic unit coverage only; no built
 geometry has been verified.
+
+The block recipe now has 120 configurations: all 30 printed block variants
+with SS, ZZ, DD, or KK protection lengths. Nominal mounting bores use the
+printed diameter, pattern, and QEH blind depth. Short blocks suppress the
+second hole row. The protected bounding box and rectangular rail clearance
+are explicitly appearance, approximate: they do not reproduce the flange,
+raceway, seal, or end-cap outlines. They must not be used as a finished part.
+No fillets are authored, so there are no fillet tangent lengths to fit.
+Offline tests check active hole counts, separation, edge margins, positive
+cut depths, and clearance from the approximate rail opening for every row.
+These tests establish arithmetic constraints only, not successful host builds.

@@ -891,9 +891,10 @@ Sources hash: `sha256:be5f08d438cab22c6a38852e1e7c3fc3f3191c0e8dd06dece084515bc3
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- NOT MODELLED: recipe geometry, independent measurements and vector proof are incomplete. Do not use for fit or function.
+- NOT MODELED: recipe geometry, independent measurements and vector proof are incomplete. Do not use for fit or function.
+- Block bounding envelope and rectangular rail clearance are appearance, approximate; flange and raceway profiles are unfinished.
 - Mass is a GAP: no cited density in the supplied chapter.
-- Seals, nipples, end caps, retainers, balls and raceways are not modelled.
+- Seals, nipples, end caps, retainers, balls and raceways are not modeled.
 - Bottom-mount rails and special E variants require additional drawings.
 - Cut length and end-distance compatibility is not established.
 
