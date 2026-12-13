@@ -174,6 +174,25 @@ def self_intersects(loop):
 
 
 class RecipeGeometryTests(unittest.TestCase):
+    def test_every_activation_names_an_existing_row(self):
+        recipes = list((GEN/'parametric').rglob('*.recipe.json'))
+        self.assertTrue(recipes)
+        for path in recipes:
+            commands = json.loads(path.read_text())['commands']
+            defined = set()
+            activations = 0
+            for command in commands:
+                args = command['params']
+                if command['command'] == 'config.row':
+                    defined.add(args['name'])
+                elif command['command'] == 'config.activate':
+                    with self.subTest(recipe=path.name, params=args):
+                        self.assertIn('row', args)
+                        self.assertNotIn('name', args)
+                        self.assertIn(args['row'], defined)
+                    activations += 1
+            self.assertGreater(activations, 0)
+
     def test_every_loop_of_every_code_is_simple(self):
         for code in VALID:
             part = guideway.parse(code)
