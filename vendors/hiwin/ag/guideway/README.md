@@ -102,3 +102,12 @@ measurement commands remain outstanding.
 Absent raw rail inspections retain the full per-dimension requirement ledger
 for each axis, rather than collapsing all missing measurements into one GAP.
 These rows remain declarations and are never counted as passes.
+
+`src/block_measure.py` checks nominal mounting-hole cylinders on both
+perpendicular block faces. The caller supplies the selected block's faces and
+longitudinal axis. Diameter M, span B and the printed 2x5 (H) or 2x2 (C)
+hole count are measured without selecting cylinders by expected diameter or
+position. Split walls and reversed axes are supported. Unexpected cylinder
+directions, missing holes, extra diameters and wrong spans fail. This adapter
+has fixture validation only; it does not measure thread engagement or the
+remaining block labels and is not connected to insertion.
