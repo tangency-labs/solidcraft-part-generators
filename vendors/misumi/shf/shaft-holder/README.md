@@ -16,3 +16,8 @@ The tapped jaw uses the printed M nominal diameter as a cylindrical thread
 envelope, not as a tapping drill diameter. Blind depths are measured from the
 slit wall; through-hole extent still has a declared GAP. The model does not
 establish thread fit, pitch or minor diameter.
+
+Per-size proof hooks locate the shared p.307 front-view schematic at the
+extrusion start face x=0. Printed L and H1 calibrate both axes; proof notes
+report the scale ratio and half-stroke uncertainty for the requested size and
+height. These overlays are diagnostic and have not been executed in CI.
