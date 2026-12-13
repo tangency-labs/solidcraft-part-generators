@@ -102,6 +102,9 @@ def dimensions(code, props, drw):
         elif hypot(*first.c) > .005:
             circles.append(first)
     source = 'MISUMI 2019 US p.'+part.spec['page']
+    rows.append(dict(item='Mounting hole count', tier=1, printed=4,
+                     drawing=None, ours=len(circles) if 'loops' in props else None, tol=0,
+                     note=source+'; printed 4-hole pattern; closed noncentral section loops'))
     nominal = float(part.size.rstrip('M'))
     deviation = float(part.spec['bore_tol'])
     # The proof renderer supports symmetric bands only. Express the printed

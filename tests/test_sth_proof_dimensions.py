@@ -36,7 +36,7 @@ class FrontDimensions(unittest.TestCase):
                     part = support.parse(typ+size)
                     with self.subTest(code=part.code):
                         rows = proof.dimensions(part.code, section(part), {})
-                        self.assertEqual(len(rows), 11 if part.square else 9)
+                        self.assertEqual(len(rows), 12 if part.square else 10)
                         for row in rows:
                             from runtime.proof.page import evaluate
                             self.assertTrue(evaluate(row)[1])
@@ -137,3 +137,28 @@ class FrontDimensions(unittest.TestCase):
             row = next(r for r in proof.dimensions(part.code, props, {})
                        if r['item'].startswith('Bore D'))
             self.assertIsNone(row['ours'])
+
+
+class MountingPatternCount(unittest.TestCase):
+    def test_extra_missing_and_duplicate_holes_fail_independently(self):
+        from runtime.proof.page import evaluate
+        for typ, sizes in (('STHRB', support.SIZES), ('STHSB', support.SQUARE_SIZES),
+                           ('STHRBN', support.THICK_SIZES),
+                           ('STHSBN', support.THICK_SQUARE_SIZES)):
+            for size in sizes:
+                part = support.parse(typ+size)
+                for mode in ('complete', 'extra', 'duplicate', 'missing'):
+                    props = section(part)
+                    if mode == 'extra':
+                        props['loops'].append(circle(1, 1, .1))
+                    elif mode == 'duplicate':
+                        props['loops'].append(props['loops'][-1])
+                    elif mode == 'missing':
+                        props['loops'].pop()
+                    row = next(row for row in proof.dimensions(part.code, props, {})
+                               if row['item'] == 'Mounting hole count')
+                    with self.subTest(code=part.code, mode=mode):
+                        self.assertEqual(row['ours'], 4 if mode == 'complete' else
+                                         3 if mode == 'missing' else 5)
+                        self.assertEqual(evaluate(row)[1], mode == 'complete')
+                        self.assertIn('p.'+part.spec['page'], row['note'])
