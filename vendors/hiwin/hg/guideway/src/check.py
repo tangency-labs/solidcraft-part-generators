@@ -132,8 +132,11 @@ def side_steps(rows, edges, part, box):
         middle = (box['min'][1]+box['max'][1])/2
         half = (box['max'][1]-box['min'][1])/2
         for edge in edges:
-            a, b = edge['start'], edge['end']
-            if not (abs(a[1]-b[1]) < 1e-6 and abs(a[2]-b[2]) < 1e-6
+            a, b, mid = (edge[k] for k in ('start', 'end', 'mid'))
+            if not (abs(a[0]-b[0]) > .005
+                    and dist(mid, [(x+y)/2 for x, y in zip(a, b)]) < 1e-6
+                    and abs(edge['length']-dist(a, b)) < 1e-6
+                    and abs(a[1]-b[1]) < 1e-6 and abs(a[2]-b[2]) < 1e-6
                     and abs(min(a[0], b[0])-box['min'][0]) < .005
                     and abs(max(a[0], b[0])-box['max'][0]) < .005):
                 continue

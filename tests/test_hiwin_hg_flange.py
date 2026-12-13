@@ -1,6 +1,7 @@
 """Flange steps: printed T, T1 and T2 per block, their features and their independent rows."""
 import importlib
 import json
+from math import dist
 from pathlib import Path
 import unittest
 
@@ -27,7 +28,8 @@ def fixture(part, dt=0, dt1=0):
         points += [(-half+step, z_t1), (half, z_t1)]
     else:
         points += [(-half+step, b['H1']), (half, b['H1'])]
-    edges = [dict(start=[box['min'][0], y, z], end=[box['max'][0], y, z]) for y, z in points]
+    edges = [dict(start=[box['min'][0], y, z], end=[box['max'][0], y, z],
+                  mid=[0, y, z], length=b['L1']) for y, z in points]
     return box, edges
 
 
@@ -49,6 +51,23 @@ class FlangeTests(unittest.TestCase):
                 if part.series == 'HGW':
                     self.assertTrue(any(r[0] is False for r in self.measure(part, *fixture(part, dt1=.5))))
                 self.assertTrue(all(r[0] is False for r in self.measure(part, None, [])))
+
+    def test_curved_and_short_step_boundaries_fail(self):
+        for key in BLOCKS:
+            part = HG.parse(key)
+            for damage in ('midpoint', 'length', 'span'):
+                with self.subTest(code=key, damage=damage):
+                    box, edges = fixture(part)
+                    for edge in edges:
+                        if damage == 'midpoint':
+                            edge['mid'][2] += .1
+                        elif damage == 'length':
+                            edge['length'] += .1
+                        else:
+                            edge['end'][0] -= .1
+                            edge['mid'] = [(a+b)/2 for a, b in zip(edge['start'], edge['end'])]
+                            edge['length'] = dist(edge['start'], edge['end'])
+                    self.assertTrue(all(r[0] is False for r in self.measure(part, box, edges)))
 
     def test_mounting_depths_follow_the_printed_column(self):
         for row in read_csv(HG.DATA/'block-details.csv'):
