@@ -19,15 +19,20 @@ DRAWINGS = {(family, size): dict(url=URL, page=page + 2, clip=clip, stroke_pt=.5
             for family, (page, clip) in VIEWS.items() for size in SIZES}
 
 
+def comparison_kind(code):
+    """runtime.proof.build reads the first body: Block 1 or Rail."""
+    return 'block' if parse(code).kind == 'block' else 'rail'
+
+
 def drawing(code):
     part = parse(code)
     family = part.model[:4] if part.model else 'CRGH'
     view = dict(DRAWINGS[family, part.size])
     rail = RAILS[part.size]
-    if part.kind == 'rail':
+    if part.kind != 'block':
         height = float(rail['HR'])
         width = float(rail['WR'])
-        at = float(rail['E']) + float(rail['P'])/2
+        at = 0.0
     else:
         spec = BLOCKS[part.model]
         width, height = float(spec['W']), float(spec['H'])
@@ -37,25 +42,13 @@ def drawing(code):
 
 
 def section_x(part, spec):
-    """A plane through the middle of the first block that misses every bore."""
+    """End face of the first block body, whose edges the proof runner reads.
+
+    model.edges reports existing edges; it does not slice an interior plane.
+    Assemblies use the rail (the first body), so this is for standalone blocks.
+    """
     length = float(PROTECTION_LENGTHS['CRG' + part.size + part.model[-2], part.protection]['L'])
-    middle = length/2
-    rail_holes = []
-    if part.kind == 'assembly':
-        gap = float(spec['G']) + 5
-        middle += (part.length - part.count*length - (part.count - 1)*gap)/2
-        rail = RAILS[part.size]
-        pitch, end = float(rail['P']), float(rail['E'])
-        rail_holes = [(end + k*pitch, float(rail['D'])/2)
-                      for k in range(round((part.length - 2*end)/pitch) + 1)]
-    block_radius = float(spec['nominal_M'])/2
-    pitches = [float(spec['C']), float(spec['C1'] or spec['C'])]
-    block_holes = [(middle + side*p/2, block_radius) for p in pitches for side in (-1, 1)]
-    for step in range(int(float(spec['L1']))):
-        for x in (middle + step/2, middle - step/2):
-            if all(abs(x - hole) > radius + .2 for hole, radius in rail_holes + block_holes):
-                return x
-    raise ValueError('no section plane between the bores')
+    return (length - float(spec['L1']))/2
 
 
 def inside(path, clip):
@@ -106,7 +99,7 @@ def frame(paths, kind, spec):
 
 def outline(code, pdf, spec):
     from runtime.proof.pdfvec import page_paths
-    kind = parse(code).kind
+    kind = comparison_kind(code)
     paths = page_paths(str(pdf), spec['page'])
     sx, sy, centre, to_mm = frame(paths, kind, spec)
     mean = (sx + sy)/2
@@ -136,10 +129,10 @@ def dimensions(code, props, drw):
     part = parse(code)
     u0, u1, v0, v1 = props['bbox']
     # Section coordinates on an X plane are global Y and Z; Z = 0 is the rail base.
-    if part.kind == 'rail':
+    if part.kind != 'block':
         rail = RAILS[part.size]
         values = [('WR', rail['WR'], u1 - u0),
-                  ('HC' if part.cover else 'HR', rail['HC' if part.cover else 'HR'], v1)]
+                  ('HR', rail['HR'], v1)]
     else:
         spec = BLOCKS[part.model]
         values = [('W', spec['W'], u1 - u0), ('H', spec['H'], v1)]
@@ -156,7 +149,7 @@ def independent(code, props, build):
 def notes(code, props, drw):
     part = parse(code)
     lines = ['The end view is one schematic shared by every size of its table: it shows the '
-             'front face, with screws, grease fitting and hidden lines that the section does not have.']
+             'front face, with screws, grease fitting and hidden lines that the body end face does not have.']
     ratio = drw.get('scale_x_vs_y')
     if ratio is not None:
         lines.append(f'Drawing x/y scale ratio {ratio:.4f} (1 is to scale). Each axis is scaled by its '
@@ -164,7 +157,12 @@ def notes(code, props, drw):
                      f"Y ±{drw['uncertainty_y']:.3f} mm.")
     lines.append('The rail raceway profile and the channel around it are drawn-only, read from the p.183 '
                  'end view (data/profile.csv). No value is back-solved and none is tuned.')
+    if part.kind == 'assembly':
+        lines.append('This overlay compares only the rail end face, the first body read by the proof runner. '
+                     'The blocks and cover strip are checked by the independent spec rows, not this overlay.')
+    elif part.kind == 'rail' and part.cover:
+        lines.append('The overlay compares the steel rail only; HC is checked from the separate cover-strip body by the spec checker.')
     lines.append('Block and rail masses are declared gaps: the catalog states no density.')
-    if part.kind == 'rail':
+    if part.kind != 'block':
         lines.append('No rail-only end view is printed: the rail outline is taken out of the assembly view.')
     return lines

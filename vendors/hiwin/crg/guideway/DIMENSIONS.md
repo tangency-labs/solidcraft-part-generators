@@ -35,6 +35,14 @@ the inserted model from body bounds and faces and compares it with these tables.
   difference).
 - Printed labels win over drawn proportions.
 
+## Proof frames
+
+See [DRAWINGS.md](DRAWINGS.md) for vector stroke checks, per-model x/y scales
+and half-stroke uncertainties. The proof compares an existing end face of the
+first body: the block body for block codes, the steel rail for rail and assembly
+codes. Full assembly overlays remain outstanding; spec checks still measure
+all required bodies.
+
 ## Gaps
 
 | Label | Source | Reason |

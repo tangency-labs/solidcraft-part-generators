@@ -522,6 +522,32 @@ class Proof(unittest.TestCase):
             self.assertEqual(spec['plane'], 'x')
         self.assertEqual(len(proof.DRAWINGS), 24)
 
+    def test_proof_uses_an_existing_face_of_the_first_body(self):
+        # The shared runner reads only the first body's edges, not a slice of
+        # all bodies. Verify the selected plane is an actual extrusion end.
+        for code in codes()[0]:
+            part = reader.parse(code)
+            spec = proof.drawing(code)
+            commands = recipe(DESIGNS[part.kind])
+            names = layout.parameters(part)
+            plane = next(c['params']['plane'] for c in commands
+                         if c['command'] == 'sketch.create')
+            self.assertAlmostEqual(spec['at'], value(plane['origin'][0], names), msg=code)
+            rail = part.kind != 'block'
+            self.assertEqual(proof.comparison_kind(code), 'rail' if rail else 'block')
+            row = reader.RAILS[part.size] if rail else part.spec
+            self.assertEqual(spec['size_mm'],
+                             tuple(float(row[k]) for k in (('WR', 'HR') if rail else ('W', 'H'))))
+
+    def test_assembly_proof_does_not_claim_to_measure_block_or_strip(self):
+        code = 'CRGW35CC2R440ZAPII+CS'
+        rail = reader.RAILS['35']
+        props = {'bbox': (-float(rail['WR'])/2, float(rail['WR'])/2, 0, float(rail['HR']))}
+        rows = proof.dimensions(code, props, {})
+        self.assertEqual([r['item'] for r in rows], ['WR', 'HR'])
+        self.assertTrue(all(abs(r['printed'] - r['ours']) < .005 for r in rows))
+        self.assertTrue(any('only the rail' in note for note in proof.notes(code, props, {})))
+
     def test_the_rail_outline_is_the_chain_from_the_lowest_stroke(self):
         def stroke(a, b):
             return {'op': 'stroke', 'width': .5, 'items': [('l', a, b)]}
