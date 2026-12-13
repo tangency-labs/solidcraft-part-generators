@@ -55,7 +55,8 @@ fn resolve(fields) {
         if surface == "Black oxide" || surface == "Black anodize" {
             screw_material = "4137 Alloy Steel (Black Oxide)";
         }
-        desc += " MB accessory: " + count + " M" + screw_d + " x " + screw_length + " mm set screws, " + screw_material + "; supplied screws not modeled (US p.297).";
+        desc += " MB accessory: " + count + " M" + screw_d + " x " + screw_length + " mm set screws, ";
+        desc += screw_material + "; supplied screws not modeled (US p.297).";
     }
     #{ configuration: row.to_string(), parameters: #{ code: code }, properties: #{ part_number: code, material: material, surface: surface, description: desc } }
 }

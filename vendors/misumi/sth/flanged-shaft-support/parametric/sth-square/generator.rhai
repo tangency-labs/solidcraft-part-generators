@@ -40,7 +40,7 @@ fn resolve(fields) {
         if mounting_d == () { refuse("invalid", "tapped mounting holes only for starred sizes 8M, 10M, 12, 15, 16, 20, 25, 30 (US p.294)"); }
         row += "T";
     }
-    let available = table("square-availability", typ, "square-sizes").to_string().split("|");
+    let available = table("square-availability", typ, "sizes").to_string().split("|");
     if !available.contains(size) {
         refuse("invalid", "type/size not available in 2019 US p.294 Available Types table");
     }
@@ -57,7 +57,8 @@ fn resolve(fields) {
         if surface == "Black oxide" || surface == "Black anodize" {
             screw_material = "4137 Alloy Steel (Black Oxide)";
         }
-        desc += " MB accessory: " + count + " M" + screw_d + " x " + screw_length + " mm set screws, " + screw_material + "; supplied screws not modeled (US p.295).";
+        desc += " MB accessory: " + count + " M" + screw_d + " x " + screw_length + " mm set screws, ";
+        desc += screw_material + "; supplied screws not modeled (US p.295).";
     }
     #{ configuration: row.to_string(), parameters: #{ code: code }, properties: #{ part_number: code, material: material, surface: surface, description: desc } }
 }
