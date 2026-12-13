@@ -57,6 +57,15 @@ def check(part, design, out):
             rows.num(name+' envelope '+str(axis), value, got, .005, src)
     rail_faces = result[1]['faces']
     groups = cyl_groups(rail_faces)
+    # Classify the two rail bore diameters by measured size, independently
+    # of the expected values. Selecting by the catalog radius would hide a
+    # wrong diameter behind a missing-hole count instead of measuring it.
+    measured_radii = sorted(radius for radius, axes in groups.items()
+                            if any(abs(axis[2]) > .999 for _, axis in axes))
+    rows.eq('rail bore diameter groups', 2, len(measured_radii), src)
+    for index, label in enumerate(('d', 'D')):
+        actual = 2*measured_radii[index] if len(measured_radii) == 2 else None
+        rows.num('rail '+label+' diameter', part.rail[label], actual, .005, src)
     for key in ('d','D'):
         holes = groups.get(round(part.rail[key]/2,3),[])
         vertical = [o for o,a in holes if abs(a[2]) > .999]

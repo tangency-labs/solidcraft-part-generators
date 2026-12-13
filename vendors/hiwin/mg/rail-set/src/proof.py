@@ -1,7 +1,7 @@
 """End-view diagnostic overlays; printed labels take precedence over artwork."""
 from .catalogue import parse
 URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
-# Original catalogue PDF page index 91 = printed p.88. Local extracts use page 0.
+# Original catalog PDF page index 91 = printed p.88. Local extracts use page 0.
 # tools/proof strokes on both clips identifies the outline stroke as 0.46 pt.
 DRAWINGS = {
     size: dict(url=URL, page=91, clip=clip, stroke_pt=.46,
@@ -32,5 +32,5 @@ def independent(code, props, build):
 
 def notes(code, props, drw):
     return [f"End-view x/y scale ratio: {drw.get('scale_x_vs_y',1):.6f}; shared schematic for MGN7/9/12, not an independent size drawing.",
-            'GAP: overlay is diagnostic. Raceway, end-region steps, screws and seal lips remain unmodelled; no drawing-match claim.',
+            'GAP: overlay is diagnostic. Raceway, end-region steps, screws and seal lips remain unmodeled; no drawing-match claim.',
             'GAP: printed block kg and rail kg/m are listed in the checker; plastic end caps, seals and steel raceways are omitted; volume is diagnostic only.']

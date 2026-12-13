@@ -72,6 +72,29 @@ class HiwinMG(unittest.TestCase):
             self.assertTrue(all(r[0] == GAP for r in declared))
             self.assertTrue(any(r[0] is False for r in rows))
 
+    def test_rail_diameters_measure_wrong_geometry_for_every_size(self):
+        import importlib
+        import types
+        from unittest.mock import patch
+        package = types.ModuleType('hiwin_diameter_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_diameter_test': package}):
+            checker = importlib.import_module('hiwin_diameter_test.check')
+            for size in mg.RAILS:
+                part = mg.parse('MGN'+size+'C1R100')
+                for error in (0, .2):
+                    groups = {round((part.rail[k]+error)/2, 3): [
+                        ([part.end_distance+j*part.rail['P'], 0, 0], [0, 0, 1])
+                        for j in range(part.holes)] for k in ('d', 'D')}
+                    result = [dict(bodies=[])] + [dict(faces=[]) for _ in range(4)]
+                    with patch.object(checker, 'run_measure', return_value=result), \
+                         patch.object(checker, 'cyl_groups', return_value=groups):
+                        rows = checker.check(part, None, None).rows
+                    measured = [r for r in rows if r[1] in
+                                ('rail d diameter', 'rail D diameter')]
+                    self.assertEqual(len(measured), 2)
+                    self.assertTrue(all(r[0] == (error == 0) for r in measured))
+
     def test_original_refusals(self):
         for code in ('MGN12H2R3000', 'MGN7C1R700'):
             with self.assertRaisesRegex(ValueError, 'max single length'):

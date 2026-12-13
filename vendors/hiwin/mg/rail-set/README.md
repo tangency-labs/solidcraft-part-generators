@@ -5,7 +5,7 @@ Source: HIWIN Linear Guideway G99TE24-2410 (2024), printed pp.78, 82, 85, 88.
 Catalogue rows are retained unchanged in data/. No manufacturer CAD or images are included.
 
 SolidCraft builds the design from parametric/mg-set/mg-set.recipe.json; Python only
-reads catalogue requirements and checks inserted geometry. Derived reader tables are
+reads catalog requirements and checks inserted geometry. Derived reader tables are
 reproduced with tools/tables. Preview and public check evidence await CI.
 
 This draft is incomplete and is not Checked. The block is an envelope with a rail

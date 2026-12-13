@@ -52,7 +52,7 @@ Sources hash: `sha256:2a7d11f8da1c74188a9396cd39e5ef0a13bc0c826c7dd6b1aa5c1f80f0
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
 - Awaiting CI geometry and proof validation; not Checked.
-- Ball raceways, chamfers, seals, grease nipples, screws and recirculation are not modelled. Lubrication interfaces have printed nominal diameter and H2; bore depth is appearance, approximate (1 mm), not a catalogue claim. Separate central and end-region bodies expose printed L1; end-region cross sections are appearance, approximate. L Max remains a declared gap.
+- Ball raceways, chamfers, seals, grease nipples, screws and recirculation are not modeled. Lubrication interfaces have printed nominal diameter and H2; bore depth is appearance, approximate (1 mm), not a catalog claim. Separate central and end-region bodies expose printed L1; end-region cross sections are appearance, approximate. L Max remains a declared gap.
 - Thread holes are nominal cylinders without helices. Rail channel is an envelope clearance (appearance, approximate).
 - Printed masses are declared gaps because plastic end caps, seals and raceways are omitted; no density is fitted.
 - Special E blocks and rails, multiple rails, accessories and MGW are outside this design. Bolt caps option awaits geometry implementation.

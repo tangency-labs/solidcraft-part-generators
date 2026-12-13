@@ -1,12 +1,12 @@
-"""HIWIN MGN miniature linear guide: ordering-code parser and catalogue dimensions.
+"""HIWIN MGN miniature linear guide: ordering-code parser and catalog dimensions.
 
-Source (every number is in data/*.csv, each row citing sources.toml): HIWIN "Linear Guideways" catalogue, form G99TE24-2410 (c) 2024, MG Series chapter 2-4,
+Source (every number is in data/*.csv, each row citing sources.toml): HIWIN "Linear Guideways" catalog, form G99TE24-2410 (c) 2024, MG Series chapter 2-4,
 https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf (printed page numbers; PDF page = printed + 3)
-  - model-number grammar: section 2-4-10, catalogue p.78
+  - model-number grammar: section 2-4-10, catalog p.78
   - rail standard/max lengths, pitch P, end distance Es, L = (n-1)*P + 2*E: section 2-4-17 (Table 2-4-15), p.85
   - block and rail dimensions: section 2-4-19 (p.88) "Dimensions for MGN/MGW Series", table (1) MGN-C / MGN-H
-Public catalogue facts only; no vendor CAD used. The rail's ball-groove profile is NOT given in the
-catalogue, so the generated rail is the catalogue envelope (WR x HR) with exact mounting holes; say so in
+Public catalog facts only; no vendor CAD used. The rail's ball-groove profile is NOT given in the
+catalog, so the generated rail is the catalog envelope (WR x HR) with exact mounting holes; say so in
 the part description.
 """
 from __future__ import annotations
@@ -75,7 +75,7 @@ def parse(code: str, caps: bool = False) -> MgnSet:
     if (size, block) not in BLOCKS:
         raise ValueError(f"MGN{size}{block}: size not in this table (have 7, 9, 12, 15)")
     if m["eblock"] or m["erail"] or m["options"] or len(m["rails"] or "I") > 1:
-        raise ValueError("p.78 special geometry, accessories and multiple rails are not modelled")
+        raise ValueError("p.78 special geometry, accessories and multiple rails are not modeled")
     if not 1 <= int(m["n_blocks"]) <= 4:
         raise ValueError("supported block count is one to four")
     if caps and size not in CAP_SIZES:
@@ -92,8 +92,8 @@ def parse(code: str, caps: bool = False) -> MgnSet:
     if count*block_length+(count-1)*10 > L:
         raise ValueError("blocks do not fit on rail (10 mm illustration spacing)")
     notes = []
-    if m["erail"]: notes.append("E: special rail (non-standard), modelled as standard")
-    if m["eblock"]: notes.append("E: special block, modelled as standard")
+    if m["erail"]: notes.append("E: special rail (non-standard), modeled as standard")
+    if m["eblock"]: notes.append("E: special block, modeled as standard")
     if L > rail["max_std"]: notes.append("longer than max standard length")
     return MgnSet(code=code, size=size, block_type=block, n_blocks=int(m["n_blocks"]), rail_length=L,
                   holes=n, end_distance=E, preload=(m["preload"] or "").upper() or None,
