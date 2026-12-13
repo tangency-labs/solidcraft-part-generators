@@ -127,8 +127,12 @@ def check(part, design, out):
                      if abs(h['axis'][2]) > .999]
             rows.eq(label+'mounting hole count', part.block['n_holes'], len(holes), block_source)
             nominal = part.block.get('hole_d', float(part.block['M'][1:]))
-            for j, hole in enumerate(holes):
-                rows.num(label+f'mounting diameter {j+1}', nominal, 2*hole['radius'], .005, block_source)
+            # Emit every expected bore even when the kernel finds none. A
+            # missing interface must retain its dimension row as a failure.
+            for j in range(part.block['n_holes']):
+                hole = holes[j] if j < len(holes) else None
+                rows.num(label+f'mounting diameter {j+1}', nominal,
+                         2*hole['radius'] if hole else None, .005, block_source)
             centre = 0 if part.kind == 'block' else (
                 part.rail_length/2 + (i-(part.n_blocks-1)/2)*(part.block['L']+10))
             expected_xs = [centre] if part.load == 'S' else [

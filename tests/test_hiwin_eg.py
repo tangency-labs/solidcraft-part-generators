@@ -332,6 +332,28 @@ class EgIndependentPositions(unittest.TestCase):
         sys.modules[name] = package
         cls.checker = importlib.import_module(name + '.check')
 
+    def test_missing_and_wrong_bores_retain_every_diameter_row(self):
+        from unittest.mock import patch
+        for size in eg.SIZES:
+            for series, mount in (('EGH', 'A'), ('EGW', 'A'), ('EGW', 'B')):
+                for load in ('S', 'C'):
+                    part = eg.parse(f'{series}{size}{load}{mount}')
+                    nominal = part.block.get('hole_d', float(part.block['M'][1:]))
+                    count = part.block['n_holes']
+                    for found, diameter in ((0, nominal), (count-1, nominal),
+                                            (count, nominal+1), (count, nominal)):
+                        with self.subTest(code=f'{series}{size}{load}{mount}', found=found, diameter=diameter):
+                            faces = [{'cylinder': {'axis': [0, 0, 1],
+                                      'origin': [j, 0, part.block['H']],
+                                      'radius': diameter/2}} for j in range(found)]
+                            with patch.object(self.checker, 'run_measure', return_value=[
+                                    {'bodies': []}, {'faces': faces}]):
+                                rows = self.checker.check(part, None, None).rows
+                            bores = [r for r in rows if 'mounting diameter' in r[1]]
+                            self.assertEqual(len(bores), count)
+                            self.assertEqual(sum(r[0] is True for r in bores),
+                                             found if diameter == nominal else 0)
+
     def test_whole_pattern_shift_fails_even_when_spacing_is_correct(self):
         from unittest.mock import patch
         part = eg.parse('EGH20CA')
