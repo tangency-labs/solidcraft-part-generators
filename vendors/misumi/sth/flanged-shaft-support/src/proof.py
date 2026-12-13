@@ -75,7 +75,7 @@ def dimensions(code, props, drw):
             for axis, value in [('Y', u1-u0), ('Z', v1-v0)]]
     # Only closed circular inner loops are holes. The outer rim and sleeve
     # silhouette must never be mistaken for mounting bores.
-    from math import hypot, pi, sqrt
+    from math import hypot, pi, sqrt, isfinite
     circles = []
     for loop in props.get('loops', [])[1:]:
         if not loop or not all(edge.arc for edge in loop):
@@ -84,7 +84,17 @@ def dimensions(code, props, drw):
         if not all(hypot(edge.c[0]-first.c[0], edge.c[1]-first.c[1]) < 1e-6
                    and abs(edge.r-first.r) < 1e-6 for edge in loop):
             continue
-        if abs(sum(abs(edge.sw) for edge in loop)-2*pi) > 1e-6:
+        # A sweep total alone accepts repeated semicircles and overlapping
+        # arcs. Require an oriented, connected loop that traverses once.
+        if not all(isfinite(value) for edge in loop
+                   for value in (*edge.a, *edge.b, *edge.c, edge.r, edge.sw)):
+            continue
+        if first.r <= 0 or not all(edge.sw*first.sw > 0 for edge in loop):
+            continue
+        if not all(hypot(edge.b[0]-following.a[0], edge.b[1]-following.a[1]) < 1e-6
+                   for edge, following in zip(loop, loop[1:]+loop[:1])):
+            continue
+        if abs(abs(sum(edge.sw for edge in loop))-2*pi) > 1e-6:
             continue
         if hypot(*first.c) > .005:
             circles.append(first)
