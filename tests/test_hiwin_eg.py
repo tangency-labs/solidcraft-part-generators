@@ -1,4 +1,4 @@
-"""Offline regression for the preserved EG catalogue and refusal list."""
+"""Offline regression for the preserved EG catalog and refusal list."""
 import importlib.util
 import pathlib
 import sys
@@ -13,6 +13,19 @@ spec.loader.exec_module(eg)
 
 
 class EgCatalogue(unittest.TestCase):
+    def test_assembly_count_matches_recipe_capacity(self):
+        for size in eg.SIZES:
+            for series, mount in (('EGH', 'A'), ('EGW', 'A'), ('EGW', 'B')):
+                for load in ('S', 'C'):
+                    prefix = f'{series}{size}{load}{mount}'
+                    for count in (1, 2):
+                        with self.subTest(code=prefix, count=count):
+                            self.assertEqual(eg.parse(f'{prefix}{count}R1000').n_blocks, count)
+                    for count in (3, 4):
+                        with self.subTest(code=prefix, count=count):
+                            with self.assertRaisesRegex(eg.NotModelled, 'at most two blocks.*p.45'):
+                                eg.parse(f'{prefix}{count}R1000')
+
     def test_reader_overrides_are_declared_design_parameters(self):
         """Guard the parameter boundary that previously broke every CI build."""
         import json

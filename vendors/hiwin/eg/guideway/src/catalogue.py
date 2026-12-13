@@ -1,17 +1,17 @@
-"""HIWIN EG series (low profile ball type) linear guideway: ordering-code parser and catalogue dimensions.
+"""HIWIN EG series (low profile ball type) linear guideway: ordering-code parser and catalog dimensions.
 
-Source (every number below): HIWIN "Linear Guideway" catalogue G99TE24-2410 (2024), EG Series, Low Profile Ball Type,
+Source (every number below): HIWIN "Linear Guideway" catalog G99TE24-2410 (2024), EG Series, Low Profile Ball Type,
 https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf   (id S15 in sources.toml; printed page numbers)
-  - model number grammar: section 2-2-3, catalogue p.44-45; block and rail types: Tables 2-2-1 and 2-2-2, p.46
+  - model number grammar: section 2-2-3, catalog p.44-45; block and rail types: Tables 2-2-1 and 2-2-2, p.46
   - preload classes: section 2-2-6, p.49 (Tables 2-2-8, 2-2-9: ZB stiffness is printed for every size, EG15 included)
   - rail standard/maximum lengths, pitch P, end distance Es, L = (n-1)*P + 2*E: section 2-2-12, Table 2-2-22, p.56
   - block and rail dimensions: section 2-2-13 "Dimensions for HIWIN EG Series" tables (1) EGH-SA/CA, (2) EGW-SA/CA,
     (3) EGW-SB/CB, p.57-59
-Public catalogue facts only; no vendor CAD used. The ball-groove profile of rail and block and the flange outline of the
-EGW block are not given as dimensions, so the generated parts are the catalogue envelopes (WR x HR rail; W x L1 x (H - H1)
+Public catalog facts only; no vendor CAD used. The ball-groove profile of rail and block and the flange outline of the
+EGW block are not given as dimensions, so the generated parts are the catalog envelopes (WR x HR rail; W x L1 x (H - H1)
 block with the rail channel cut out, end caps and seals to the length L) with exact mounting holes.
 
-Block naming: the second letter of a catalogue block name is the load class (S medium load = short block, C heavy load = long
+Block naming: the second letter of a catalog block name is the load class (S medium load = short block, C heavy load = long
 block), the third is the mounting (A from the top, B from the bottom, i.e. through holes). The short S blocks have two mounting
 holes (2-MxL / 2-M in the drawings, C printed as "-"), the long C blocks four (4-MxL / 4-M).
 """
@@ -118,7 +118,7 @@ def _size(size):
 
 def _rail_mount(rm):
     if rm.upper() == "T":
-        raise NotModelled("EGR rail mounted from the bottom (T) is valid HIWIN grammar, but the catalogue prints no tapped-hole "
+        raise NotModelled("EGR rail mounted from the bottom (T) is valid HIWIN grammar, but the catalog prints no tapped-hole "
                           "dimensions for it (tables (1)-(3) on p.57-59 are the top-mounted R rail), so it is not drawn")
     return "R"
 
@@ -169,7 +169,7 @@ def parse(code: str) -> EgSet:
         _rail_checks(size, length, mat == "stainless steel")
         r = RAILS[size]
         n, E = holes_for(length, r["P"], r["Es"], r["D"])
-        notes = ["E: special rail (non-standard), modelled as standard"] if m["erail"] else []
+        notes = ["E: special rail (non-standard), modeled as standard"] if m["erail"] else []
         return EgSet(code=code, kind="rail", series="EGR", size=size, load=None, mount=None, rail_mount=rm, n_blocks=0,
                      rail_length=length, holes=n, end_distance=E, preload=None, precision=(m["prec"] or "").upper() or None,
                      material=mat, options=_options(m["opt"]), block=None, rail=r, notes=notes)
@@ -188,9 +188,11 @@ def parse(code: str) -> EgSet:
             raise CodeError("a set has at least one block (the digit before R is the number of blocks per rail)")
         if nb * b["L"] + (nb - 1) * BLOCK_GAP > length:
             raise CodeError(f"{nb} blocks of {b['L']:g} mm with {BLOCK_GAP:g} mm gaps do not fit on a {length:g} mm rail")
+        if nb > 2:
+            raise NotModelled("Recipe supports at most two blocks per rail; p.45 count is otherwise valid")
         notes = []
-        if m["erail"]: notes.append("E: special rail (non-standard), modelled as standard")
-        if m["eblock"]: notes.append("E: special block, modelled as standard")
+        if m["erail"]: notes.append("E: special rail (non-standard), modeled as standard")
+        if m["eblock"]: notes.append("E: special block, modeled as standard")
         return EgSet(code=code, kind="set", series="EG" + m["kind"].upper(), size=size, load=m["load"].upper(),
                      mount=m["mount"].upper(), rail_mount=rm, n_blocks=nb, rail_length=length, holes=n, end_distance=E,
                      preload=_preload(m["preload"], size), precision=(m["prec"] or "").upper() or None,
@@ -201,7 +203,7 @@ def parse(code: str) -> EgSet:
         _size(size)
         b = block_dims(m["kind"].upper(), size, m["load"].upper(), m["mount"].upper())
         mat = _material(m["mat"], size, m["load"].upper())
-        notes = ["E: special block, modelled as standard"] if m["eblock"] else []
+        notes = ["E: special block, modeled as standard"] if m["eblock"] else []
         return EgSet(code=code, kind="block", series="EG" + m["kind"].upper(), size=size, load=m["load"].upper(),
                      mount=m["mount"].upper(), rail_mount=None, n_blocks=1, rail_length=0.0, holes=0, end_distance=0.0,
                      preload=_preload(m["preload"], size), precision=(m["prec"] or "").upper() or None,
@@ -209,4 +211,4 @@ def parse(code: str) -> EgSet:
     raise CodeError(f"{code!r}: expected a set EG<H|W><size><C|S><A|B><n>R<length>[Z0|ZA|ZB][C|H|P], e.g. EGH20CA2R1000ZAH, "
                     "a rail EGR<size>R<length>, e.g. EGR25R1600, or a block EGW25CA")
 
-BLOCK_GAP = 10.0    # mm between neighbouring blocks on one rail: an illustration choice, not a catalogue value
+BLOCK_GAP = 10.0    # mm between neighboring blocks on one rail: an illustration choice, not a catalog value
