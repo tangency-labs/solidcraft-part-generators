@@ -1,13 +1,14 @@
 # HIWIN AG angle guideway catalog foundation
 
-Version planned: 0.1.0. This is not an insertable generator and is not registered.
+Version 0.1.0 is registered for CI diagnosis. The recipe currently creates only
+two rectangular rail envelopes. It is incomplete and has no fit guarantee.
 The supplied 2024 catalog defines a matched assembly of perpendicular rails;
 standalone block and rail ordering codes are not published in this chapter.
 
 The dimension ledger transcribes all five rows of the p.210 table, including
 nominal mounting thread diameter and engagement. A dash means not applicable.
 The independent specification ledger emits GAPs for unavailable measurements.
-No model, mass check, drawing match or fit guarantee is claimed.
+No validated assembly, mass check, drawing match or fit guarantee is claimed.
 
 Page 209 conflicts with itself for AG30 lengths 1640 and 2040 mm. The parser
 refuses these against the explicit 1200 mm maximum. Standard end distances are
@@ -15,8 +16,9 @@ refuses these against the explicit 1200 mm maximum. Standard end distances are
 Accessories, seals, grease nipples, end caps, internal circulation and raceways
 are not modeled. No guessed density or tuned drawing dimensions are used.
 
-The full recipe, native reader validation, vector measurements and independent
-model probes remain required before registration. Preview and public proofs require CI.
+The full assembly recipe, native reader validation, vector measurements and
+independent model probes remain outstanding. Missing model measurements FAIL
+the registered checker; they cannot make an incomplete model pass. Preview and public proofs require CI.
 
 The p.210 merged L2 cells apply to both load types: 46.4 mm for AG25
 and 58 mm for AG30. Their H-load hole patterns differ from C-load:

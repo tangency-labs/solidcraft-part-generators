@@ -19,7 +19,7 @@ class AssemblyLedger(unittest.TestCase):
     def fixture(self, model):
         part = parse_catalogue(f'{model}2R1000/R1000Z0PII')
         block = {key: float(value) for key, value in SIZES[model].items()
-                 if key not in ('model', 'source', 'page') and value != '-'}
+                 if key not in ('model', 'source', 'page', 'status') and value != '-'}
         probes = {'blocks': [dict(block) for _ in range(4)]}
         for axis in ('x', 'y'):
             probes[axis] = requirements(part, axis)

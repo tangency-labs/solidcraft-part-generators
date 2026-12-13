@@ -15,7 +15,7 @@ def declared_gap(rows, name, expected, source, reason):
 def specifications(model):
     row = SIZES[model]
     return [(key, float(value), 'S210 p.210') for key, value in row.items()
-            if key not in ('model', 'source', 'page') and value != '-']
+            if key not in ('model', 'source', 'page', 'status') and value != '-']
 
 def evaluate(model, measured):
     """Only an absent inspection declares measurement GAPs; incomplete ones fail."""
@@ -34,4 +34,6 @@ def evaluate(model, measured):
     return rows
 
 def check(part, design, out):
-    return evaluate(part.model, None)
+    # The diagnostic recipe has no complete assembly inspection yet. An
+    # inserted model must fail missing dimensions rather than declare a GAP.
+    return evaluate(part.model, {})

@@ -48,6 +48,6 @@ def parse_catalogue(code):
             raise ValueError('p.209: standard end distance 20 mm requires L=(n-1)P+40; special end distances not modelled')
     return CatalogueCode(code, model, int(count), int(xl), int(yl), preload, opts or '', xm, ym, matched_rails)
 
-def parse(code):
-    parse_catalogue(code)
-    raise ValueError('AG geometry not modelled: vector profiles and perpendicular rail/block interfaces await measurement; no fit guarantee')
+def parse(code, **opts):
+    """Return the independent specification for the diagnostic insertion."""
+    return parse_catalogue(code)

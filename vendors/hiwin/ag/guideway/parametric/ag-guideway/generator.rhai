@@ -1,5 +1,5 @@
 // AG matched assemblies, G99TE24-2410 pp.203,209–210.
-// Reader foundation: insertion still requires the unfinished recipe.
+// Diagnostic rail envelopes only; full geometry remains unfinished.
 fn roman_count(text) {
     let tokens = ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"];
     let values = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];

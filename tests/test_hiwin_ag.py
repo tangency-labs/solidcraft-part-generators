@@ -29,8 +29,7 @@ class AGCatalogueTests(unittest.TestCase):
             for preload in ('Z0','ZA','ZB'):
                 code = model + '2R1000/R1000' + preload + 'PII'
                 self.assertEqual(ag.parse_catalogue(code).model, model)
-                with self.assertRaisesRegex(ValueError, 'geometry not modelled'):
-                    ag.parse(code)
+                self.assertEqual(ag.parse(code), ag.parse_catalogue(code))
 
     def test_refusals(self):
         for code in ('AG20C2R1000/R1000Z0PII', 'AG30H2R1640/R1000Z0PII',
@@ -71,7 +70,7 @@ class AGCatalogueTests(unittest.TestCase):
         cited = {r['item']: r for r in citations}
         for model, row in ag.SIZES.items():
             for key, value in row.items():
-                if key in ('model', 'source', 'page') or value == '-':
+                if key in ('model', 'source', 'page', 'status') or value == '-':
                     continue
                 with self.subTest(model=model, dimension=key):
                     citation = cited[model + ' ' + key]
@@ -140,3 +139,30 @@ class AGCatalogueTests(unittest.TestCase):
                 key, value, _ = expected[0]
                 bad = check.evaluate(model, {key: value + 1}).rows
                 self.assertIs(bad[0][0], False)
+
+class AGRegistrationTests(unittest.TestCase):
+    def test_registered_codes_have_recipe_rows(self):
+        import json
+        from runtime.registry import Generator
+        base = SRC.parent
+        generator = Generator(base)
+        recipe = json.loads((base / 'parametric/ag-guideway/ag-guideway.recipe.json').read_text())
+        rows = {c['params']['name']: c['params']['values'] for c in recipe['commands']
+                if c['command'] == 'config.row'}
+        for code in generator.codes():
+            if code.valid:
+                part = generator.parse(code.code)
+                self.assertEqual(float(rows[part.model]['param:rail_width']),
+                                 float(ag.SIZES[part.model]['WR']))
+            else:
+                with self.assertRaises(ValueError):
+                    generator.parse(code.code)
+
+    def test_inserted_missing_measurements_fail(self):
+        from vendors.hiwin.ag.guideway.src.check import check
+        from runtime.check import GAP
+        rows = check(ag.parse('AG25H2R1000/R1000Z0PII'), None, None).rows
+        dimensions = [r for r in rows if 'mass' not in r[1]]
+        self.assertTrue(dimensions)
+        self.assertTrue(all(r[0] is False for r in dimensions))
+        self.assertEqual(sum(r[0] == GAP for r in rows), 2)

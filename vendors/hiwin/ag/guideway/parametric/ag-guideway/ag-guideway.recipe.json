@@ -1,0 +1,261 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "model_code",
+        "expression": "AG25H",
+        "unit": "text",
+        "comment": "Ordering metadata, p.203; not geometry"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_count",
+        "expression": "2",
+        "unit": "",
+        "comment": "Ordering metadata, p.203; not geometry"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_mounting",
+        "expression": "R",
+        "unit": "text",
+        "comment": "Ordering metadata, p.203; not geometry"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_mounting",
+        "expression": "R",
+        "unit": "text",
+        "comment": "Ordering metadata, p.203; not geometry"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "preload",
+        "expression": "Z0",
+        "unit": "text",
+        "comment": "Ordering metadata, p.203; not geometry"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "matched_set",
+        "expression": "II",
+        "unit": "text",
+        "comment": "Ordering metadata, p.203; not geometry"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "matched_count",
+        "expression": "2",
+        "unit": "",
+        "comment": "Ordering metadata, p.203; not geometry"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_width",
+        "expression": "23",
+        "unit": "mm",
+        "comment": "S210 p.210 rail envelope; lengths S209 p.209"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_height",
+        "expression": "22",
+        "unit": "mm",
+        "comment": "S210 p.210 rail envelope; lengths S209 p.209"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "x_length",
+        "expression": "1000",
+        "unit": "mm",
+        "comment": "S210 p.210 rail envelope; lengths S209 p.209"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "y_length",
+        "expression": "1000",
+        "unit": "mm",
+        "comment": "S210 p.210 rail envelope; lengths S209 p.209"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "X rail envelope (incomplete)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "XRailSection"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-rail_width/2",
+            0
+          ],
+          [
+            "rail_width/2",
+            0
+          ],
+          [
+            "rail_width/2",
+            "rail_height"
+          ],
+          [
+            "-rail_width/2",
+            "rail_height"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "x_length",
+        "name": "XRailEnvelope",
+        "body_name": "XRail"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Y rail envelope (incomplete)"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XZ",
+        "name": "YRailSection"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-rail_width/2",
+            0
+          ],
+          [
+            "rail_width/2",
+            0
+          ],
+          [
+            "rail_width/2",
+            "rail_height"
+          ],
+          [
+            "-rail_width/2",
+            "rail_height"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "y_length",
+        "name": "YRailEnvelope",
+        "body_name": "YRail"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "rail_width",
+          "rail_height"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "AG20H",
+        "values": {
+          "param:rail_width": "20",
+          "param:rail_height": "17.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "AG25C",
+        "values": {
+          "param:rail_width": "23",
+          "param:rail_height": "22"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "AG25H",
+        "values": {
+          "param:rail_width": "23",
+          "param:rail_height": "22"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "AG30C",
+        "values": {
+          "param:rail_width": "28",
+          "param:rail_height": "26"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "AG30H",
+        "values": {
+          "param:rail_width": "28",
+          "param:rail_height": "26"
+        }
+      }
+    }
+  ]
+}
