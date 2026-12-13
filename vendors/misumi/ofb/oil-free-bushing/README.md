@@ -125,3 +125,9 @@ p.448 (MPIZ/MPITZ, MPCZ/MPCTZ, MPWZ/MPWTZ), and p.450
 (SHTZ/SHTNZ, MPNT/MPNTW) are explicitly refused as valid types, not modeled.
 This is a type inventory only; it validates no size or option. In particular,
 SHTZ/SHTNZ are flanged bronze bushings, not thrust washers.
+
+The US housing and pillow-block types on printed pages 451–459 are explicitly
+refused as valid types, not modeled. This includes the listed non-contact seal
+variants and the four dust-seal variants on page 452. These refusals identify
+the printed type only; they do not validate a requested size or option. The
+source inventory is in sources.toml (S451–S459).

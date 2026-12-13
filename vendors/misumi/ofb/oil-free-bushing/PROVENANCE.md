@@ -21,6 +21,15 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S445 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0444.pdf | 445: MPFZ/MPFZU type labels |
 | S448 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0448.pdf | 448: MPIZ/MPITZ, MPCZ/MPCTZ and MPWZ/MPWTZ type labels |
 | S450 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0450.pdf | 450: SHTZ/SHTNZ and MPNT/MPNTW type labels |
+| S451 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0450.pdf | 451: MFMSC MFKSC MFNSC MFMWC MFKWC MFNWC type labels and listed seal variants |
+| S452 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0452.pdf | 452: MFMS MFKS MFNS MFMW MFKW MFNW MFML MFKL type labels and listed seal variants |
+| S453 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0452.pdf | 453: MFIMSC MFIKSC MFINSC MFIMWC MFIKWC MFINWC type labels and listed seal variants |
+| S454 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0454.pdf | 454: MFIMS MFIKS MFINS MFIMW MFIKW MFINW MFIML MFIKL type labels and listed seal variants |
+| S455 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0454.pdf | 455: MFCMW MFCKW MFCNW MFST type labels and listed seal variants |
+| S456 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0456.pdf | 456: MPBA MPCA MPRA MPSA type labels and listed seal variants |
+| S457 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0456.pdf | 457: MHCTS MHCTW MHCAS MHCAW type labels and listed seal variants |
+| S458 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0458.pdf | 458: MHUTS MHUTW MHUAS MHUAW type labels and listed seal variants |
+| S459 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0458.pdf | 459: SMZ SMZF SMZH MHSR type labels and listed seal variants |
 
 0 cited rows (). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
@@ -37,14 +46,14 @@ Data tables (every row cites a source id and page):
 - `data/straight-end-details.csv`: 9 rows
 - `data/straight-sizes.csv`: 42 rows
 
-Sources hash: `sha256:47ee55abcf8ea47f4f95c0444ff996f25a9fe31a04097761e22a80004b0b9e60` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:89e8320e270f10f561c25610c6129e128934920516e350fec98762d210e1769e` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 52.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 144.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -66,7 +75,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.ofb.oil-free-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:47ee55abcf8ea47f4f95c0444ff996f25a9fe31a04097761e22a80004b0b9e60"
+  "sources_hash": "sha256:89e8320e270f10f561c25610c6129e128934920516e350fec98762d210e1769e"
 }
 ```
 

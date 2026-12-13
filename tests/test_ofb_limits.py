@@ -89,6 +89,10 @@ class InsertionLimits(unittest.TestCase):
         for folder in sorted((ROOT / 'parametric').iterdir()):
             source = (folder / 'generator.rhai').read_text()
             manifest = tomllib.loads((folder / 'generator.toml').read_text())
+            self.assertTrue(all(value['type'] in {'choice', 'map', 'int', 'decimal', 'text'}
+                                for value in manifest['parameters'].values()))
+            self.assertNotRegex(_strip(source),
+                r'\.(?:trim|make_upper|pad|truncate)\s*\([^)]*\)\s*\.')
             output = re.search(r'let params = #\{(.*?)\};', source, re.S)
             self.assertIsNotNone(output, folder.name)
             keys = set(re.findall(r'\b(\w+)\s*:', output.group(1)))
@@ -98,6 +102,7 @@ class InsertionLimits(unittest.TestCase):
             for row in manifest['rows'].values():
                 self.assertIn(row['status'], {'verified', 'needs_review', 'not_modelled'})
             for table in (folder / 'tables').glob('*.csv'):
+                self.assertRegex(table.stem, r'^[A-Za-z0-9_]+$')
                 with table.open(newline='') as stream:
                     for row in csv.reader(stream):
                         self.assertTrue(all(len(cell) <= 512 for cell in row))

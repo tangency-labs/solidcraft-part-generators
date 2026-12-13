@@ -1,5 +1,8 @@
 """Registered OFB routing must preserve independent ordering rules."""
 import unittest
+import tomllib
+
+from runtime.fieldtemplate import Template
 from pathlib import Path
 from unittest.mock import patch
 
@@ -95,6 +98,15 @@ class InsertedBodyMeasurements(unittest.TestCase):
 class AdditionalUSRefusals(unittest.TestCase):
     def test_known_types_have_registered_refusals(self):
         groups = {
+            '451': ('MFMSC', 'MFMSC-S', 'MFKSC', 'MFKSC-S', 'MFNSC', 'MFNSC-S', 'MFMWC', 'MFMWC-S', 'MFKWC', 'MFKWC-S', 'MFNWC', 'MFNWC-S'),
+            '452': ('MFMS', 'MFMS-S', 'MFKS', 'MFKS-S', 'MFNS', 'MFNS-S', 'MFMW', 'MFMW-S', 'MFKW', 'MFKW-S', 'MFNW', 'MFNW-S', 'MFML', 'MFML-S', 'MFKL', 'MFKL-S', 'MFMS-DS', 'MFNS-DS', 'MFMW-DS', 'MFNW-DS'),
+            '453': ('MFIMSC', 'MFIMSC-S', 'MFIKSC', 'MFIKSC-S', 'MFINSC', 'MFINSC-S', 'MFIMWC', 'MFIMWC-S', 'MFIKWC', 'MFIKWC-S', 'MFINWC', 'MFINWC-S'),
+            '454': ('MFIMS', 'MFIMS-S', 'MFIKS', 'MFIKS-S', 'MFINS', 'MFINS-S', 'MFIMW', 'MFIMW-S', 'MFIKW', 'MFIKW-S', 'MFINW', 'MFINW-S', 'MFIML', 'MFIML-S', 'MFIKL', 'MFIKL-S'),
+            '455': ('MFCMW', 'MFCMW-S', 'MFCKW', 'MFCKW-S', 'MFCNW', 'MFCNW-S', 'MFST', 'MFST-S'),
+            '456': ('MPBA', 'MPCA', 'MPRA', 'MPSA'),
+            '457': ('MHCTS', 'MHCTS-S', 'MHCTW', 'MHCTW-S', 'MHCAS', 'MHCAS-S', 'MHCAW', 'MHCAW-S'),
+            '458': ('MHUTS', 'MHUTS-S', 'MHUTW', 'MHUTW-S', 'MHUAS', 'MHUAS-S', 'MHUAW', 'MHUAW-S'),
+            '459': ('SMZ', 'SMZF', 'SMZH', 'MHSR'),
             '444': ('MPBR', 'MPBRU', 'MPBP', 'MPBPU'),
             '445': ('MPFZ', 'MPFZU'),
             '448': ('MPIZ', 'MPITZ', 'MPCZ', 'MPCTZ', 'MPWZ', 'MPWTZ'),
@@ -110,6 +122,14 @@ class AdditionalUSRefusals(unittest.TestCase):
                             'valid type, not modeled.*p.' + page):
                         generator.parse(code)
                     for folder in (generator.dir / 'parametric').iterdir():
+                        manifest = tomllib.loads((folder / 'generator.toml').read_text())
+                        template = Template.parse(manifest['template'][0]['pattern'],
+                            choices={key: value['values'] for key, value in manifest['parameters'].items()
+                                     if value['type'] == 'choice'},
+                            parameters=manifest['parameters'])
+                        fields = template.match(code)
+                        self.assertIsNotNone(fields)
+                        self.assertEqual(fields['part_type'], kind)
                         script = (folder / 'generator.rhai').read_text()
                         self.assertIn('"' + kind + '"', script)
                         self.assertLess(script.index('valid type, not modeled'),
