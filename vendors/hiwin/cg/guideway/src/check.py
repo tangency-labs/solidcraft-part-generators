@@ -24,6 +24,7 @@ def read_rows(filename, key):
 BLOCKS = read_rows('blocks.csv', 'model')
 BOTTOM = read_rows('bottom-rails.csv', 'size')
 SEALS = read_rows('seal-lengths.csv', 'family')
+BOLT_CAPS = read_rows('bolt-caps.csv', 'size')
 COVER_JIGS = read_rows('cover-end-jigs.csv', 'model')
 COVER_LABELS = ('H3', 'HC', 'H2', 'N', 'N1', 'N2', 'B', 'B1')
 
@@ -47,6 +48,10 @@ def requirements(part):
         for label in labels:
             yield 'rail.' + label, float(rail[label]), rail['source'] + ' p.' + rail['page']
         yield 'rail.L', part.length, 'S144 p.144 equation 2.1'
+        if part.mounting == 'R' and not set(part.options) & {'CS', 'RC'}:
+            cap = BOLT_CAPS[str(part.size)]
+            for label in ('D', 'H'):
+                yield 'bolt_cap.' + label, float(cap[label]), cap['source'] + ' p.' + cap['page']
         if 'CS' in part.options:
             # Page 149 explicitly identifies the plastic end jig as standard.
             # The metal jig is optional, without a code selector on page 133.

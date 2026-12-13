@@ -21,7 +21,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S149 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 149 (printed); PDF page 152 |
 | S141 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 141 (printed); PDF page 144 |
 
-4 cited rows (3 labelled, 1 measured). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+5 cited rows (4 labelled, 1 measured). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -29,17 +29,19 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | cg-dimensions-2 | Overall block length with standard and double seals |  | S141 |  | labelled |
 | cg-dimensions-3 | Cover strip and end jig dimensions |  | S149 |  | labelled |
 | cg-dimensions-4 | Bottom-rail end-view scale audit |  | S149 |  | measured |
+| cg-bolt-caps | Rail mounting-hole bolt-cap diameter D and thickness H, table 2-8-17 |  | S141 |  | labelled |
 
 Data tables (every row cites a source id and page):
 
 - `data/blocks.csv`: 42 rows
+- `data/bolt-caps.csv`: 6 rows
 - `data/bottom-rails.csv`: 6 rows
 - `data/cover-end-jigs.csv`: 12 rows
 - `data/end-view-scales.csv`: 6 rows
 - `data/lengths.csv`: 6 rows
 - `data/seal-lengths.csv`: 11 rows
 
-Sources hash: `sha256:c7f0445478f02ec1d70a4849e569cd24802a3607bd3eabb18c0456b42a32ae64` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:033f4202cd7f12034b75f25705dc8163ba91e0ee665fbe6f38d2b7213d693af7` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -69,7 +71,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.cg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:c7f0445478f02ec1d70a4849e569cd24802a3607bd3eabb18c0456b42a32ae64"
+  "sources_hash": "sha256:033f4202cd7f12034b75f25705dc8163ba91e0ee665fbe6f38d2b7213d693af7"
 }
 ```
 

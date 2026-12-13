@@ -134,6 +134,26 @@ class CGChecks(unittest.TestCase):
             self.assertEqual(seal['source'], 'S141')
             self.assertEqual(seal['page'], '141')
 
+    def test_standard_bolt_caps_every_size_and_applicability(self):
+        expected = {15: (7.65, 1.1), 20: (9.65, 2.5), 25: (11.15, 2.5),
+                    30: (14.20, 3.5), 35: (14.20, 3.5), 45: (20.25, 4.5)}
+        for size, dimensions in expected.items():
+            length = 570 if size == 45 else 280
+            for prefix in (f'CGR{size}R{length}C', f'CGH{size}CA1R{length}Z0C'):
+                with self.subTest(code=prefix):
+                    part = cg.parse(prefix)
+                    specs = {n: (v, s) for n, v, s in self.checker.requirements(part)}
+                    for label, value in zip(('D', 'H'), dimensions):
+                        self.assertEqual(specs['bolt_cap.'+label], (value, 'S141 p.141'))
+                    rows = [r for r in self.checker.evaluate(part, {}).rows
+                            if r[1].startswith('bolt_cap.')]
+                    self.assertEqual(len(rows), 2)
+                    self.assertTrue(all(r[0] is False for r in rows))
+            for code in (f'CGH{size}CAZ0C', f'CGR{size}T{length}C',
+                         f'CGR{size}R{length}C+CS', f'CGR{size}R{length}C+RC'):
+                self.assertFalse(any(n.startswith('bolt_cap.') for n, _, _
+                                     in self.checker.requirements(cg.parse(code))))
+
     def test_bottom_rail_uses_page_149(self):
         part = cg.parse('CGR25T280P')
         specs = {name: (value, source) for name, value, source in self.checker.requirements(part)}
@@ -249,7 +269,7 @@ class CGRailDepths(unittest.TestCase):
                     self.assertEqual(pitch[0], GAP)
                     self.assertEqual(pitch[3], '-')
                     self.assertFalse(any(r[0] is False for r in rows
-                                         if r[1] != 'rail.thread_pitch'), rows)
+                                         if r[1].startswith('rail.') and r[1] != 'rail.thread_pitch'), rows)
                     broken = self.checker.evaluate_rail(part, body, [], []).rows
                     self.assertIs(next(r for r in broken if r[1] == 'rail.P')[0], False)
                     self.assertIs(next(r for r in broken if r[1] == 'rail mounting station count')[0], False)

@@ -22,6 +22,10 @@ remain unfinished. Neither recipe contains fillets or invented radii.
 Assembly geometry, DD seals, cover strips, reinforced caps, grease nipples and
 end caps remain unfinished or not modeled. The Python checker inventories
 printed dimensions independently from `data/`, never from design tables.
+Standard rail bolt-cap diameter and thickness are inventoried from page 141,
+table 2-8-17, for all six sizes. Plain top-mounted rails and assemblies require
+these measurements; bottom-mounted rails, CS and RC do not use these standard
+cap requirements. Cap geometry is not modeled and these requirements fail.
 Missing measurements fail; printed masses are GAPs without a cited density.
 Block-only checks compare measured envelope height with the printed difference
 H-H1. That difference does not establish either assembly datum separately.
