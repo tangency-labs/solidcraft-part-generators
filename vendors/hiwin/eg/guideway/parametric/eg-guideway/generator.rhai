@@ -157,7 +157,7 @@ fn block_or_set(code) {
     for pair in [["rail_w", "WR"], ["rail_h", "HR"]] {
         params[pair[0]] = tnum("rails", size, pair[1]).to_string()+" mm";
     }
-    for pair in [["grease_length", "G"], ["grease_drop", "H2"], ["block_w", "W"], ["block_h", "H"], ["block_bottom", "H1"], ["hole_b", "B"]] {
+    for pair in [["fastener_offset", "K2"], ["fastener_drop", "H3"], ["grease_length", "G"], ["grease_drop", "H2"], ["block_w", "W"], ["block_h", "H"], ["block_bottom", "H1"], ["hole_b", "B"]] {
         params[pair[0]] = tnum(tbl, size, pair[1]).to_string()+" mm";
     }
     params.grease_width = tnum("params", "grease_width", "value").to_string()+" mm";

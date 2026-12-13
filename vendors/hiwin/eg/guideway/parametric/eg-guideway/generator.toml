@@ -28,6 +28,8 @@ centre2 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 grease_length = { type = "decimal", min = 0, max = 20, unit = "mm" }
 grease_drop = { type = "decimal", min = 0, max = 20, unit = "mm" }
 grease_width = { type = "decimal", min = 0, max = 20, unit = "mm" }
+fastener_offset = { type = "decimal", min = 0, max = 20, unit = "mm" }
+fastener_drop = { type = "decimal", min = 0, max = 20, unit = "mm" }
 [[template]]
 pattern = "{code}"
 

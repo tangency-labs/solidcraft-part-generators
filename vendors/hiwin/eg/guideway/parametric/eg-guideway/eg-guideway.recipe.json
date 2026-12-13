@@ -3,6 +3,24 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "fastener_drop",
+        "expression": "6",
+        "unit": "mm",
+        "comment": "K2/H3: S15 pp.57-59; fastener envelope size appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "fastener_offset",
+        "expression": "3.5",
+        "unit": "mm",
+        "comment": "K2/H3: S15 pp.57-59; fastener envelope size appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "grease_length",
         "expression": "5.7",
         "unit": "mm",
@@ -796,6 +814,70 @@
       }
     },
     {
+      "command": "solid.box",
+      "params": {
+        "length": "grease_width",
+        "width": "grease_width",
+        "height": "grease_width",
+        "corner": [
+          "centre1+-1*(steel_length/2+fastener_offset)-grease_width/2",
+          "-grease_width/2",
+          "block_h-fastener_drop-grease_width/2"
+        ],
+        "operation": "new",
+        "body_name": "Block 1 Fastener -1 (appearance, approximate)",
+        "name": "block1Fastener-1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "grease_width",
+        "width": "grease_width",
+        "height": "grease_width",
+        "corner": [
+          "centre1+1*(steel_length/2+fastener_offset)-grease_width/2",
+          "-grease_width/2",
+          "block_h-fastener_drop-grease_width/2"
+        ],
+        "operation": "new",
+        "body_name": "Block 1 Fastener 1 (appearance, approximate)",
+        "name": "block1Fastener1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "grease_width",
+        "width": "grease_width",
+        "height": "grease_width",
+        "corner": [
+          "centre2+-1*(steel_length/2+fastener_offset)-grease_width/2",
+          "-grease_width/2",
+          "block_h-fastener_drop-grease_width/2"
+        ],
+        "operation": "new",
+        "body_name": "Block 2 Fastener -1 (appearance, approximate)",
+        "name": "block2Fastener-1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "grease_width",
+        "width": "grease_width",
+        "height": "grease_width",
+        "corner": [
+          "centre2+1*(steel_length/2+fastener_offset)-grease_width/2",
+          "-grease_width/2",
+          "block_h-fastener_drop-grease_width/2"
+        ],
+        "operation": "new",
+        "body_name": "Block 2 Fastener 1 (appearance, approximate)",
+        "name": "block2Fastener1"
+      }
+    },
+    {
       "command": "config.configure",
       "params": {
         "params": [
@@ -821,7 +903,9 @@
           "centre2",
           "grease_length",
           "grease_drop",
-          "grease_width"
+          "grease_width",
+          "fastener_offset",
+          "fastener_drop"
         ],
         "features": [
           "RailEnvelope",
@@ -844,7 +928,11 @@
           "block2ShortMountingBores",
           "block2LongMountingBores",
           "block1GreaseEnvelope",
-          "block2GreaseEnvelope"
+          "block2GreaseEnvelope",
+          "block1Fastener-1",
+          "block1Fastener1",
+          "block2Fastener-1",
+          "block2Fastener1"
         ]
       }
     },
@@ -896,7 +984,13 @@
           "param:grease_drop": "5.5",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "3.5",
+          "param:fastener_drop": "6",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -948,7 +1042,13 @@
           "param:grease_drop": "5.5",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "3.5",
+          "param:fastener_drop": "6",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1000,7 +1100,13 @@
           "param:grease_drop": "6",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": false
+          "suppress:block2GreaseEnvelope": false,
+          "param:fastener_offset": "4.15",
+          "param:fastener_drop": "6",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": false,
+          "suppress:block2Fastener1": false
         }
       }
     },
@@ -1052,7 +1158,13 @@
           "param:grease_drop": "8",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": false
+          "suppress:block2GreaseEnvelope": false,
+          "param:fastener_offset": "4.55",
+          "param:fastener_drop": "8",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": false,
+          "suppress:block2Fastener1": false
         }
       }
     },
@@ -1104,7 +1216,13 @@
           "param:grease_drop": "8",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "6",
+          "param:fastener_drop": "9",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1156,7 +1274,13 @@
           "param:grease_drop": "8.5",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "7",
+          "param:fastener_drop": "8.5",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1208,7 +1332,13 @@
           "param:grease_drop": "5.5",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "3.5",
+          "param:fastener_drop": "6",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1260,7 +1390,13 @@
           "param:grease_drop": "6",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "4.15",
+          "param:fastener_drop": "6",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1312,7 +1448,13 @@
           "param:grease_drop": "8",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": false
+          "suppress:block2GreaseEnvelope": false,
+          "param:fastener_offset": "4.55",
+          "param:fastener_drop": "8",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": false,
+          "suppress:block2Fastener1": false
         }
       }
     },
@@ -1364,7 +1506,13 @@
           "param:grease_drop": "8",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "4.55",
+          "param:fastener_drop": "8",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1416,7 +1564,13 @@
           "param:grease_drop": "8",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "6",
+          "param:fastener_drop": "9",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1468,7 +1622,13 @@
           "param:grease_drop": "8.5",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": false
+          "suppress:block2GreaseEnvelope": false,
+          "param:fastener_offset": "7",
+          "param:fastener_drop": "8.5",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": false,
+          "suppress:block2Fastener1": false
         }
       }
     },
@@ -1520,7 +1680,13 @@
           "param:grease_drop": "8.5",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "7",
+          "param:fastener_drop": "8.5",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1572,7 +1738,13 @@
           "param:grease_drop": "5.5",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "3.5",
+          "param:fastener_drop": "6",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1624,7 +1796,13 @@
           "param:grease_drop": "6",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "4.15",
+          "param:fastener_drop": "6",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1676,7 +1854,13 @@
           "param:grease_drop": "5.5",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": true,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "3.5",
+          "param:fastener_drop": "6",
+          "suppress:block1Fastener-1": true,
+          "suppress:block1Fastener1": true,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1728,7 +1912,13 @@
           "param:grease_drop": "6",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": true,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "4.15",
+          "param:fastener_drop": "6",
+          "suppress:block1Fastener-1": true,
+          "suppress:block1Fastener1": true,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1780,7 +1970,13 @@
           "param:grease_drop": "8",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": true,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "4.55",
+          "param:fastener_drop": "8",
+          "suppress:block1Fastener-1": true,
+          "suppress:block1Fastener1": true,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1832,7 +2028,13 @@
           "param:grease_drop": "8",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": true,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "6",
+          "param:fastener_drop": "9",
+          "suppress:block1Fastener-1": true,
+          "suppress:block1Fastener1": true,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1884,7 +2086,13 @@
           "param:grease_drop": "8.5",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": true,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "7",
+          "param:fastener_drop": "8.5",
+          "suppress:block1Fastener-1": true,
+          "suppress:block1Fastener1": true,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1936,7 +2144,13 @@
           "param:grease_drop": "5.5",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": true,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "3.5",
+          "param:fastener_drop": "6",
+          "suppress:block1Fastener-1": true,
+          "suppress:block1Fastener1": true,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     },
@@ -1988,7 +2202,13 @@
           "param:grease_drop": "6",
           "param:grease_width": "1",
           "suppress:block1GreaseEnvelope": false,
-          "suppress:block2GreaseEnvelope": true
+          "suppress:block2GreaseEnvelope": true,
+          "param:fastener_offset": "4.15",
+          "param:fastener_drop": "6",
+          "suppress:block1Fastener-1": false,
+          "suppress:block1Fastener1": false,
+          "suppress:block2Fastener-1": true,
+          "suppress:block2Fastener1": true
         }
       }
     }

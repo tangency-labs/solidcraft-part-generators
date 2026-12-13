@@ -214,6 +214,21 @@ def check(part, design, out):
                      hi[2]-(grease_lo[2]+grease_hi[2])/2
                      if hi[2] is not None and grease_lo[2] is not None and grease_hi[2] is not None else None,
                      .005, block_source)
+            for side in (-1, 1):
+                fastener = bodies.get(
+                    f'Block {i+1} Fastener {side} (appearance, approximate)', {}).get('bbox', {})
+                fmin, fmax = fastener.get('min'), fastener.get('max')
+                fx = (fmin[0]+fmax[0])/2 if fmin and fmax else None
+                fz = (fmin[2]+fmax[2])/2 if fmin and fmax else None
+                steel_end = lo[0] if side == -1 else hi[0]
+                for dim, expected, actual in (
+                    ('K2', num(raw['K2']), side*(fx-steel_end)
+                     if fx is not None and steel_end is not None else None),
+                    ('H3', num(raw['H3']), hi[2]-fz
+                     if fz is not None and hi[2] is not None else None)):
+                    rows.num(label+dim+f' side {side}', expected, actual, .005, block_source)
+                rows.num(label+f'fastener center Y side {side}', 0,
+                         (fmin[1]+fmax[1])/2 if fmin and fmax else None, .005, block_source)
             # A correct span alone permits both faces to shift together.
             # Anchor each printed length to the independently measured mounting
             # pattern, retaining a failure when either face or axis is absent.
@@ -228,7 +243,7 @@ def check(part, design, out):
         raw = (_EGH if part.series == 'EGH' else _EGW)[part.size]
         for block_index in range(part.n_blocks):
             gap_prefix = 'Block ' if block_index == 0 else f'Block {block_index+1} '
-            for label in ('K1', 'K2', 'T', 'T1', 'H3'):
+            for label in ('K1', 'T', 'T1'):
                 if label == 'T' and part.series == 'EGW' and part.mount == 'A':
                     continue  # Measured mounting depth below.
                 if label == 'T1' and part.series == 'EGH':

@@ -188,7 +188,7 @@ class EgCatalogue(unittest.TestCase):
         with patch.object(checker, 'run_measure', return_value=[{'bodies': bodies}]):
             rows = checker.check(eg.parse('EGH20CA2R1000ZAH'), None, None).rows
         gaps = {row[1]: row for row in rows if row[0] == 'GAP'}
-        for dimension in ('K1', 'K2', 'T', 'H3'):
+        for dimension in ('K1', 'T'):
             self.assertIn('Block '+dimension, gaps)
             self.assertIn('Block 2 '+dimension, gaps)
         masses = [row for row in gaps.values() if 'mass kg (' in row[1]]
@@ -502,6 +502,29 @@ class EgIndependentPositions(unittest.TestCase):
                             self.assertEqual(len(datums), 3)
                             self.assertTrue(all(r[0] is (shift == 0 and not missing)
                                                 for r in datums))
+
+    def test_side_fastener_datums_all_sizes(self):
+        from unittest.mock import patch
+        for size in eg.SIZES:
+            for series, mount in (('EGH', 'A'), ('EGW', 'A'), ('EGW', 'B')):
+                for load in ('S', 'C'):
+                    part = eg.parse(f'{series}{size}{load}{mount}')
+                    raw = (eg._EGH if series == 'EGH' else eg._EGW)[size]
+                    for shift in (0, 1, None):
+                        bodies = [dict(name='Block 1', bbox=dict(
+                            min=[100, -50, 17], max=[100+part.block['L1'], 50, 80]))]
+                        for side in (-1, 1):
+                            x = (100 if side == -1 else 100+part.block['L1'])+side*float(raw['K2'])
+                            z = 80-float(raw['H3'])
+                            if shift is not None:
+                                bodies.append(dict(name=f'Block 1 Fastener {side} (appearance, approximate)',
+                                    bbox=dict(min=[x-.5+shift, -.5, z-.5+shift],
+                                              max=[x+.5+shift, .5, z+.5+shift])))
+                        with patch.object(self.checker, 'run_measure', return_value=[{'bodies': bodies}]):
+                            rows = self.checker.check(part, None, None).rows
+                        datums = [r for r in rows if r[1].startswith(('Block 1 K2 side', 'Block 1 H3 side'))]
+                        self.assertEqual(len(datums), 4)
+                        self.assertTrue(all(r[0] is (shift == 0) for r in datums))
 
     def test_unmodeled_printed_features_are_declared_gaps(self):
         from unittest.mock import patch
