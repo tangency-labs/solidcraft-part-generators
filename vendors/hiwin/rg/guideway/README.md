@@ -11,8 +11,8 @@ optional E, Z0/ZA, H/P and E2 suffixes from pp.152-153; these preserve the
 standard envelope apart from the printed dust length. Special features remain
 unmodeled. The rail reader computes dimensions for any numeric length from 100 through
 4000 mm using p.165, including nonstandard end distances and optional E, H/P
-and RC. Assembly readers still require registered sample codes; their wider
-grammar remains unfinished. Rail reverse fields preserve size and length but
+and RC. Assembly readers compute dimensions for the supported explicit block counts
+(1, 2, 3, 7 and 100), using the model-number grammar on pp.152-153. Rail reverse fields preserve size and length but
 do not preserve metadata-only suffixes.
 
 Printed dimensions come from form G99TE24-2410, chapter 2-9: model numbers
@@ -62,3 +62,8 @@ matched-rail Roman suffix is read.
 K1/K2 end-port locations, G projection, and H2/H3 axis heights follow the printed
 dimension lines on pp.166/168, with independent checks for every block. Port
 diameters/depths and grease fitting shape are appearance, approximate.
+
+Proof dimension rows measure W and the top height H from the rail-base datum.
+Standalone sections also measure H1; an assembly envelope includes the rail
+and cannot independently establish the block underside. These rows do not
+establish an outline match.

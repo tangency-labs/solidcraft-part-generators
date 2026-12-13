@@ -40,8 +40,19 @@ def outline(code, pdf, spec):
 def dimensions(code, props, drw):
     p = parse(code)
     u0, u1, v0, v1 = props['bbox']
-    return [dict(item='W', tier=1, printed=p.block['W'], drawing=None,
-                 ours=u1-u0, tol=.005, note='Printed table width')]
+    # Section coordinates on an X plane are global Y/Z. H is measured
+    # from the rail-base datum, even when the standalone block has no rail.
+    # Subtracting the lower bound would incorrectly report H-H1 as H.
+    values = [('W', p.block['W'], u1-u0, 'Printed table width'),
+              ('H', p.block['H'], v1, 'Printed top height from rail-base datum')]
+    if p.kind == 'block':
+        values.append(('H1', p.block['H1'], v0,
+                       'Printed block underside height from rail-base datum'))
+    # An assembly section includes the rail down to Z=0. Its envelope cannot
+    # establish the block underside, so H1 remains in the independent checker.
+    return [dict(item=label, tier=1, printed=expected, drawing=None,
+                 ours=actual, tol=.005, note=note)
+            for label, expected, actual, note in values]
 
 
 def independent(code, props, build):

@@ -679,3 +679,31 @@ class RGFittingDatum(unittest.TestCase):
                     self.assertTrue(all(r[0] is False for r in projection_rows()))
                     bodies[:] = bodies[::2]
                     self.assertTrue(all(r[0] is False for r in projection_rows()))
+
+
+class RGProofDatumRows(unittest.TestCase):
+    setUpClass = classmethod(RGIndependentRows.setUpClass.__func__)
+    def test_vertical_rows_use_rail_base_for_every_size_and_load(self):
+        from runtime.table import read_csv
+        for detail in read_csv(DIRECTORY/'data/supplement.csv'):
+            mount = 'A' if detail['series'] == 'RGH' else 'C'
+            prefix = detail['series']+detail['size']+detail['load']+mount
+            for suffix in ('', '2R1000ZAH'):
+                code = prefix+suffix
+                part = rg.parse(code)
+                b = part.block
+                bottom = b['H1'] if part.kind == 'block' else 0
+                props = dict(bbox=[-b['W']/2, b['W']/2, bottom, b['H']])
+                rows = {r['item']: r for r in self.proof.dimensions(code, props, {})}
+                with self.subTest(code=code):
+                    self.assertEqual(set(rows), {'W', 'H', 'H1'} if not suffix else {'W', 'H'})
+                    for row in rows.values():
+                        self.assertEqual(row['ours'], row['printed'])
+                    # Translating the section preserves its height and width,
+                    # but must change both datum-based vertical measurements.
+                    props['bbox'][2] += 1
+                    props['bbox'][3] += 1
+                    shifted = {r['item']: r for r in self.proof.dimensions(code, props, {})}
+                    self.assertEqual(shifted['H']['ours']-shifted['H']['printed'], 1)
+                    if not suffix:
+                        self.assertEqual(shifted['H1']['ours']-shifted['H1']['printed'], 1)

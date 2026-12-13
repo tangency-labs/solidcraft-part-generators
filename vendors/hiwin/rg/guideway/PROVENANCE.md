@@ -62,7 +62,7 @@ Sources hash: `sha256:5e73ed1184d29ab071cce4507bc84f48f839e75a0a92a22b6c1dcb905c
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- Draft: rail and assembly readers accept registered samples only; standalone blocks cover the printed RGH/RGW rows
+- Draft: rail and block dimensions are computed from catalog rows; assemblies support explicit counts 1, 2, 3, 7 and 100
 - GAP: drawn-only outlines and flange geometry have not been measured
 - End components have appearance, approximate transverse envelopes to printed length L; seals, roller tracks and chamfers are not modeled; port diameters/depths and grease fitting shape are appearance, approximate
 - K1/K2/G/H2/H3 locations are modeled; GAP: T/T1 flange and end-face details remain incomplete

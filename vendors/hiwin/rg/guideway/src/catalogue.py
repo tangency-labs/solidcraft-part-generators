@@ -238,18 +238,6 @@ def parse(code: str) -> RgSet:
         if compact[6] not in 'AC':
             raise CodeError('mounting must be A or C (p.152)')
         raise CodeError('preload, accuracy, count, rail mounting or suffix violates model number field order (p.152)')
-    compact = re.sub(r"\s+", "", c.upper())
-    if compact.startswith('RG') and not compact.startswith('RGR'):
-        if len(compact) < 7:
-            raise CodeError('block fields require type, size, load and mounting (p.152)')
-        if compact[2] not in 'HWLSF':
-            raise CodeError('block type must be H,W,L,S,F (p.152)')
-        _size(compact[3:5])
-        if compact[5] not in 'CH':
-            raise CodeError('load class must be C or H (p.152)')
-        if compact[6] not in 'AC':
-            raise CodeError('mounting must be A or C (p.152)')
-        raise CodeError('preload, accuracy, count, rail mounting or suffix violates model number field order (p.152)')
     raise CodeError(f"{code!r}: expected a set RG<H|W><size><C|H><A|C><n>R<length>[Z0|ZA|ZB][H|P|SP|UP], e.g. RGH20CA2R1000ZAH, "
                     "a rail RGR<size>R<length>, e.g. RGR25R1240, or a block RGW25CC")
 
