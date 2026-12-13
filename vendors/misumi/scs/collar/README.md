@@ -75,7 +75,9 @@ tests, but no geometry has been built or measured.
 This remains an incomplete draft: clamp threads, chamfers, independent runtime
 spec rows, drawing overlays and material/finish properties are outstanding.
 There is no root registration until those requirements are met. In particular,
-the draft reader is not the public Economy Series refusal handler.
+the draft reader now routes E-/C- codes to the mandatory Economy Series
+refusal before parsing US sizes, using a reproducible migration table. This
+remains unregistered and needs CI execution in SolidCraft.
 
 `src/check.py` now provides independent p.332 bounds and an observation
 evaluator for the slit draft. It preserves printed tolerances and the Z

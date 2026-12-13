@@ -7,5 +7,9 @@ def tables(design):
         raise ValueError(design)
     rows = [r for r in _rows('slit-standard') if r['types']
             and not any('/' in r[k] for k in ('D1', 'M', 'd', 'R', 'X', 'Y'))]
-    return {'sizes.csv': [['key', 'types']] + [
+    from .migration import MIGRATION
+    migration = [['key', 'standard_code']] + [
+        [code, row['standard_code'] or 'NONE']
+        for code, row in sorted(MIGRATION.items())]
+    return {'migration.csv': migration, 'sizes.csv': [['key', 'types']] + [
         [r['D'] + '-' + r['B'], r['types']] for r in rows]}

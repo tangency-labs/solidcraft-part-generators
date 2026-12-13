@@ -5,9 +5,14 @@ license = "CC0-1.0"
 model = "scs-slit.sc"
 
 [parameters]
+market = { type = "text", min = 1, max = 1, escape = "[EC]" }
+economy_code = { type = "text", min = 1, max = 100, escape = "[A-Za-z0-9-]" }
 part_type = { type = "text", min = 3, max = 6, escape = "[A-Za-z]" }
 bore = { type = "text", min = 1, max = 3, escape = "[0-9]" }
 width_code = { type = "text", min = 1, max = 3, escape = "[0-9]" }
+
+[[template]]
+pattern = '{market: E|C}\-{economy_code}'
 
 [[template]]
 pattern = '{part_type}{bore}-{width_code}'

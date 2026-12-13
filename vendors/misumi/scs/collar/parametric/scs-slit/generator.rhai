@@ -1,5 +1,14 @@
 // Draft only. Root registration is withheld until all printed features exist.
 fn resolve(fields) {
+    if fields.market != () {
+        let code = fields.market.to_string() + "-" + fields.economy_code.to_string().to_upper();
+        let standard = table("migration", code, "standard_code");
+        let message = "not sold on MISUMI US (2019 US catalogue)";
+        if standard != () && standard.to_string() != "NONE" {
+            message += "; US standard code: " + standard.to_string();
+        }
+        refuse("invalid", message);
+    }
     let typ = fields.part_type.to_upper();
     let key = fields.bore.to_string() + "-" + fields.width_code.to_string();
     let types = table("sizes", key, "types");
