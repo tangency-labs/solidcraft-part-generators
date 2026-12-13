@@ -239,3 +239,51 @@ class UrethaneCatalog(unittest.TestCase):
                     z = list(map(float, row['Z'].split(':')))
                     self.assertEqual(z, sorted(z))
                     self.assertEqual(row['page'], '2019 US p.343')
+
+
+class ShoulderCatalog(unittest.TestCase):
+    def test_availability_and_widths(self):
+        from vendors.misumi.scs.collar.src.catalog import _rows, shoulder_samples, shoulder_selection
+        rows = _rows('shoulder')
+        self.assertEqual(len(rows), 50)
+        self.assertEqual(len({(r['D'], r['Ds']) for r in rows}), 50)
+        samples = shoulder_samples()
+        self.assertEqual(len(samples), len(set(samples)))
+        for r in rows:
+            self.assertEqual(r['source'], 'US347')
+            self.assertEqual(r['page'], '2019 US p.347')
+            self.assertLess(float(r['D']), float(r['Ds']))
+            self.assertLess(float(r['Ds']), float(r['D1']))
+            self.assertLess(float(r['b']), float(r['B']))
+            self.assertLess(float(r['B']), float(r['B1']))
+            for typ in ('SCSBN', 'PSCSBN', 'SSCSBN', 'SCSLS', 'PSCSLS', 'SSCSLS'):
+                code = typ + r['D'] + '-' + r['Ds']
+                with self.subTest(code=code):
+                    if typ in r['types'].split('|'):
+                        selected = shoulder_selection(code)
+                        self.assertIn(code, samples)
+                        self.assertEqual(selected['width'], r['B1'] if typ.endswith('LS') else r['B'])
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'availability columns'):
+                            shoulder_selection(code)
+
+    def test_aluminum_conflict_preserved(self):
+        from vendors.misumi.scs.collar.src.catalog import _rows, shoulder_selection
+        for r in _rows('shoulder'):
+            for typ in ('SCSNAW', 'SCSNAB', 'SCSLAW', 'SCSLAB'):
+                with self.assertRaisesRegex(ValueError, 'CONFLICT'):
+                    shoulder_selection(typ + r['D'] + '-' + r['Ds'])
+        starred = {(r['D'], r['Ds']) for r in _rows('shoulder') if r['starred'] == 'true'}
+        self.assertEqual(len(starred), 19)
+        self.assertIn(('6', '9'), starred)
+
+    def test_ordering_refusals(self):
+        from vendors.misumi.scs.collar.src.catalog import shoulder_selection
+        for code, message in [('SCSBN10-15', 'Ds must'), ('SCSBN11-14', 'D must'),
+                              ('SCSBN10', 'shoulder rule'), ('SCSBN10-14-X', 'shoulder rule'),
+                              ('SCSBN10-14.0', 'shoulder rule'),
+                              ('C-SCSBNAW10-14', 'not sold on MISUMI US')]:
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, message):
+                shoulder_selection(code)
+        self.assertEqual(shoulder_selection('SCSBN10-14')['M'], 'M4')
+        self.assertEqual(shoulder_selection('SCSLS50-57')['width'], '26')

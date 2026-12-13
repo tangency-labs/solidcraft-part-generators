@@ -157,3 +157,37 @@ def urethane_samples():
             if not any(c['family'] == family and c['D'] == r['D']
                        for c in _rows('urethane-conflicts'))
             for typ in r['types'].split('|')]
+
+
+def shoulder_selection(code):
+    """Select p.347 evidence; aluminum availability remains a source conflict."""
+    code = code.strip().upper()
+    message = refusal(code)
+    if message:
+        raise ValueError(message)
+    match = re.fullmatch(r'(PSCSBN|SSCSBN|SCSBN|PSCSLS|SSCSLS|SCSLS|SCSNAW|SCSNAB|SCSLAW|SCSLAB)([1-9][0-9]*)-([1-9][0-9]*)', code)
+    if not match:
+        raise ValueError('shoulder rule: TYPE<D>-<Ds>, integer D and Ds; no added options')
+    typ, bore, shoulder = match.groups()
+    sizes = [r for r in _rows('shoulder') if r['D'] == bore]
+    if not sizes:
+        raise ValueError('D must be listed in the 2019 US p.347 table')
+    row = next((r for r in sizes if r['Ds'] == shoulder), None)
+    if row is None:
+        raise ValueError('Ds must be one of ' + ', '.join(r['Ds'] for r in sizes)
+                         + ' for D' + bore + ' (2019 US p.347)')
+    if typ in ('SCSNAW', 'SCSNAB', 'SCSLAW', 'SCSLAB'):
+        raise ValueError('CONFLICT: p.347 aluminum type note allows starred Ds; footnote excludes starred Ds')
+    if typ not in row['types'].split('|'):
+        raise ValueError(typ + ' unavailable in p.347 availability columns')
+    material = next(r for r in _rows('shoulder-types') if r['type'] == typ)
+    return dict(row, type=typ, width=row['B'] if material['shoulder'] == 'short' else row['B1'],
+                material=material['material'], finish=material['finish'],
+                screw_material=material['screw_material'])
+
+
+def shoulder_samples():
+    """Enumerate unambiguous steel and stainless codes, not geometry support."""
+    return [typ + r['D'] + '-' + r['Ds'] for r in _rows('shoulder')
+            for typ in r['types'].split('|')
+            if typ not in ('SCSNAW', 'SCSNAB', 'SCSLAW', 'SCSLAB')]

@@ -52,3 +52,12 @@ Standard codes omit width; compact codes require their printed width suffix.
 Standard D12 remains a source conflict: D1 is 35 in the main table and 40 in
 the size-comparison table. Its codes are refused pending clarification.
 These audit tables do not provide an insertable collar design.
+
+The p.347 bearing-fixing audit adds 50 size/shoulder rows, common drawing
+labels and all ten material/finish types. The ordering suffix is shoulder
+diameter Ds; short and long shoulder types use widths B and B1 respectively.
+`shoulder_selection()` and `shoulder_samples()` audit steel and stainless
+availability. All aluminum combinations remain refused with CONFLICT: the
+type note permits only starred Ds while the footnote excludes starred Ds.
+The original dots and stars remain in the data; no rule has been chosen to
+resolve that contradiction. These tables do not establish model support.
