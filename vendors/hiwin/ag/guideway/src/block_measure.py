@@ -10,14 +10,16 @@ from runtime.check import Rows, hole_cylinders
 from .catalogue import SIZES
 
 
-def evaluate(model, faces, longitudinal=0):
+def evaluate(model, faces, longitudinal=0, edges=None):
     """Check M, B and mounting-hole multiplicity on both mounting faces.
 
     Cylinder groups are selected by direction, never by expected radius or
     position. Split walls on one infinite cylinder are deduplicated by the
     runtime helper. Translation and reversed cylinder axes have no effect.
-    Other printed dimensions require separate probes; this is not a complete
-    block check. Noncylindrical faces are ignored.
+    Optional model edges establish nominal hole depth l from two complete
+    circular rims. Without edges, depth is not inspected. This is not a thread
+    engagement check. Other printed dimensions require separate probes; this
+    is not a complete block check. Noncylindrical faces are ignored.
     """
     if longitudinal not in (0, 1):
         raise ValueError('Block longitudinal axis must be X or Y')
@@ -48,6 +50,22 @@ def evaluate(model, faces, longitudinal=0):
         for index, hole in enumerate(holes):
             rows.num(prefix + str(index+1) + ' M', float(spec['M']),
                      2*hole['radius'], .005, source)
+        if edges is not None:
+            # Permute the mounting axis onto Z so the same complete-circle
+            # reconstruction used for rail counterbores measures blind holes.
+            # Cylinder origins alone cannot establish a trimmed depth.
+            from .rail_measure import rim_levels
+            order = [i for i in range(3) if i != axis] + [axis]
+            projected = [dict(edge, **{
+                key: [edge[key][i] for i in order]
+                for key in ('start', 'end', 'mid')}) for edge in edges]
+            for index, hole in enumerate(holes):
+                cylinder = dict(hole, origin=[hole['origin'][i] for i in order])
+                levels = rim_levels(cylinder, projected)
+                label = prefix + str(index+1) + ' '
+                rows.eq(label + 'rim levels', 2, len(levels), source)
+                depth = levels[1]-levels[0] if len(levels) == 2 else None
+                rows.num(label + 'l', float(spec['l']), depth, .005, source)
         positions = [h['origin'][longitudinal] for h in holes]
         span = max(positions)-min(positions) if len(positions) >= 2 else None
         rows.num(prefix + 'B', float(spec['B']), span, .005, source)

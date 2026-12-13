@@ -1,5 +1,6 @@
 """Independent nominal mounting-hole probes for all five AG block sizes."""
 import copy
+import math
 import unittest
 
 from test_hiwin_ag_rail import SIZES
@@ -68,3 +69,52 @@ class BlockMeasurementTests(unittest.TestCase):
     def test_invalid_orientation_refused(self):
         with self.assertRaisesRegex(ValueError, 'axis'):
             evaluate('AG20H', [], 2)
+
+
+class BlockDepthTests(unittest.TestCase):
+    def edges(self, model, longitudinal, split):
+        edges = []
+        for face in fixture(model, longitudinal):
+            hole = face['cylinder']
+            axis = next(i for i, v in enumerate(hole['axis']) if v)
+            across = [i for i in range(3) if i != axis]
+            for depth in (0, float(SIZES[model]['l'])):
+                count = 4 if split else 2
+                for n in range(count):
+                    def point(t):
+                        p = hole['origin'].copy()
+                        p[axis] += depth
+                        p[across[0]] += hole['radius'] * math.cos(t)
+                        p[across[1]] += hole['radius'] * math.sin(t)
+                        return p
+                    a, b = 2*math.pi*n/count, 2*math.pi*(n+1)/count
+                    edges.append(dict(start=point(a), end=point(b),
+                                      mid=point((a+b)/2), length=hole['radius']*(b-a)))
+        return edges
+
+    def test_every_size_axis_and_split_rims(self):
+        for model in SIZES:
+            for axis in (0, 1):
+                for split in (False, True):
+                    with self.subTest(model=model, axis=axis, split=split):
+                        edges = self.edges(model, axis, split)
+                        # Duplicated edges do not change the reconstructed rims.
+                        rows = evaluate(model, fixture(model, axis), axis, edges+edges).rows
+                        self.assertTrue(all(r[0] is True for r in rows))
+                        depths = [r for r in rows if r[1].endswith(' l')]
+                        self.assertEqual(len(depths), 10 if model.endswith('H') else 4)
+
+    def test_incomplete_and_incorrect_depths_fail(self):
+        for model in SIZES:
+            for axis in (0, 1):
+                edges = self.edges(model, axis, True)
+                broken = copy.deepcopy(edges)
+                # Move the first rim without changing its circular shape.
+                direction = 1-axis
+                for edge in broken[:4]:
+                    for key in ('start', 'end', 'mid'):
+                        edge[key][direction] += 1
+                for bad in ([], edges[1:], broken, edges[:3]*4+edges[4:]):
+                    with self.subTest(model=model, axis=axis):
+                        rows = evaluate(model, fixture(model, axis), axis, bad).rows
+                        self.assertTrue(any(r[0] is False for r in rows))

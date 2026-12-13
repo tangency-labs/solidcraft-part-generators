@@ -111,3 +111,11 @@ position. Split walls and reversed axes are supported. Unexpected cylinder
 directions, missing holes, extra diameters and wrong spans fail. This adapter
 has fixture validation only; it does not measure thread engagement or the
 remaining block labels and is not connected to insertion.
+
+When block `model.edges` responses are supplied, the mounting-hole adapter
+also checks printed nominal depth `l` on every hole. It permutes each mounting
+axis onto the circular-rim probe axis and requires two complete circular rims.
+Missing rims, extra rim levels and wrong depth fail; duplicate or overlapping
+partial arcs cannot establish a complete rim. This checks nominal cylindrical
+hole depth, not thread engagement. Without edges, depth remains uninspected.
+These probes still have fixture validation only.
