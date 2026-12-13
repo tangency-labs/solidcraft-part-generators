@@ -96,6 +96,31 @@ class ShaftTests(unittest.TestCase):
                     conditions(params['rules'])
             self.assertLessEqual(len(declared), 64)
 
+    def test_reader_schema_and_parser_traps(self):
+        import csv
+        import re
+        import tomllib
+        reserved = set('thread fn let const import export private static shared go spawn sync async await yield package super module default void null case public protected new use with is var match goto exit print debug eval'.split())
+        for design in (SRC.parent / 'parametric').iterdir():
+            if not design.is_dir():
+                continue
+            manifest = tomllib.loads((design / 'generator.toml').read_text())
+            # Parameter types belong to the reader manifest, not recipe units.
+            for parameter in manifest.get('parameters', {}).values():
+                self.assertIn(parameter['type'], {'choice', 'map', 'int', 'decimal', 'text'})
+            reader = (design / 'generator.rhai').read_text()
+            self.assertFalse(re.search(r'\.(?:trim|make_upper|pad|truncate)\([^;\n]*\)\s*\.', reader))
+            for name in re.findall(r'\b(?:let|const)\s+(\w+)', reader):
+                self.assertNotIn(name, reserved)
+            for table in (design / 'tables').glob('*.csv'):
+                self.assertRegex(table.stem, r'^[A-Za-z0-9_]+$')
+                with table.open(newline='') as stream:
+                    for row in csv.reader(stream):
+                        self.assertTrue(all(len(cell) <= 512 for cell in row))
+            commands = json.loads(next(design.glob('*.recipe.json')).read_text())['commands']
+            self.assertFalse(any('fillet' in step['command'] for step in commands),
+                             'Adding rounds requires an exhaustive edge-fit test for every size')
+
     def test_published_unmodelled_types(self):
         for typ, row in UNMODELLED.items():
             with self.subTest(typ=typ), self.assertRaisesRegex(ValueError, 'valid type, not modeled'):
@@ -334,7 +359,8 @@ class SetFlatTests(unittest.TestCase):
             segment = radius**2*acos(chord/radius)-chord*sqrt(radius**2-chord**2)
             body = {'closed': True, 'volume_mm3': pi*radius**2*100-5*segment,
                     'bbox': {'min': [0,-radius,-radius], 'max': [100,radius,radius]}}
-            rows = evaluate(part, {'bodies': [body]}, flat_depth=depth, positions={'A': 2}).rows
+            rows = evaluate(part, {'bodies': [body]}, flat_depth=depth, positions={'A': 2},
+                            flat_areas=[2*sqrt(radius**2-chord**2)*5]).rows
             self.assertFalse(any(r[0] is False for r in rows))
             bad = evaluate(part, {'bodies': [body]}, flat_depth=depth+1).rows
             self.assertTrue(any(r[0] is False and r[1] == 'FC depth h' for r in bad))
@@ -342,6 +368,38 @@ class SetFlatTests(unittest.TestCase):
             self.assertIs(position[0], True)
             unmeasured = evaluate(part, {'bodies': [body]}, flat_depth=depth).rows
             self.assertIs(next(r for r in unmeasured if r[1] == 'FC position A')[0], False)
+
+    def test_fc_face_length_is_independent_of_total_volume(self):
+        from math import sqrt
+        from sfj_test.shaft import DEPTHS
+        for size in SIZES:
+            part = parse(f'SFJ{size}-100-FC5-A2')
+            radius = int(size)/2
+            chord = radius-float(DEPTHS[size]['depth'])
+            width = 2*sqrt(radius**2-chord**2)
+            for length in (None, 4, 5, 6):
+                with self.subTest(size=size, measured_length=length):
+                    areas = [] if length is None else [width*length]
+                    rows = evaluate(part, {}, flat_areas=areas).rows
+                    row = next(r for r in rows if r[1] == 'FC individual axial length')
+                    self.assertIs(row[0], length == 5)
+
+    def test_fc_probe_routing_with_and_without_shoulder(self):
+        from unittest.mock import patch
+        from sfj_test.check import check
+        for start in (0, 2):
+            part = parse(f'SFJ20-100-FC5-A{start}')
+            result = [{}, {'distance_mm': 2}]
+            if start:
+                result.append({'distance_mm': start})
+            result.append({'items': [{'area_mm2': 60}]})
+            with patch('sfj_test.check.run_measure', return_value=result) as measure, \
+                    patch('sfj_test.check.evaluate') as evaluated:
+                check(part, None, None)
+            commands = measure.call_args.args[1]
+            self.assertEqual(commands[-1]['params']['items'][0]['point'], [start+2.5, 0, 8])
+            self.assertEqual(evaluated.call_args.args[-1], [60])
+            self.assertEqual(evaluated.call_args.args[-2], {'A': start} if start else {})
 
     def test_registered_samples(self):
         for line in (SRC.parent / 'codes.txt').read_text().splitlines():
@@ -363,7 +421,8 @@ class SetFlatTests(unittest.TestCase):
         segment = radius**2*acos(chord/radius)-chord*sqrt(radius**2-chord**2)
         body = {'closed': True, 'volume_mm3': (pi*radius**2-segment)*30,
                 'bbox': {'min': [0,-10,-10], 'max': [30,10,8]}}
-        rows = evaluate(part, {'bodies': [body]}, flat_depth=depth).rows
+        rows = evaluate(part, {'bodies': [body]}, flat_depth=depth,
+                        flat_areas=[2*sqrt(radius**2-chord**2)*30]).rows
         self.assertFalse(any(r[0] is False for r in rows))
 
 
@@ -478,6 +537,15 @@ class TappedTests(unittest.TestCase):
                     label = ('left M' if index == 0 else 'right N') + part.threads[index]
                     self.assertIn(label + ' thread at end face', failures)
                     self.assertNotIn(label + ' effective thread length M x 2', failures)
+
+    def test_displaced_tapped_axis_fails_z_datum(self):
+        part = parse('SFJT12-100-M5')
+        body = self.body(part)
+        body['bbox']['min'][2] += 1
+        body['bbox']['max'][2] += 1
+        rows = evaluate_tapped(part, {'bodies': [body]}, **self.measured(part)).rows
+        self.assertIs(next(r for r in rows if r[1] == 'Z diameter')[0], True)
+        self.assertIs(next(r for r in rows if r[1] == 'stock datum Z')[0], False)
 
     def test_missing_or_different_pilot_depth_is_a_gap(self):
         part = parse('SFJW12-100-M5-N8')

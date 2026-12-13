@@ -47,13 +47,13 @@ fn resolve(fields) {
         if suggestion != () && suggestion.to_string() != "NONE" { message += "; US standard code: " + suggestion.to_string(); }
         refuse("invalid", message);
     }
-    let base = table("step-types", typ, "base");
+    let base = table("step_types", typ, "base");
     if base == () {
         if table("unmodelled", typ, "source") != () { refuse("unmodelled", "valid type, not modeled"); }
         refuse("invalid", "type not listed in the modeled US stepped tables");
     }
     base = base.to_string();
-    let family = table("step-types", typ, "family").to_string();
+    let family = table("step_types", typ, "family").to_string();
     let row = family + size;
     if table("step", row, "l_min") == () { refuse("invalid", "diameter not listed for stepped shafts (US pp.248, 252)"); }
     let both = family == "PH";

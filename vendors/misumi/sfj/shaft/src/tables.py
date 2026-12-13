@@ -14,5 +14,5 @@ def tables(design):
     for name in names:
         rows = read(name)
         columns = list(rows[0])
-        out[name] = [columns] + [[r[c] for c in columns] for r in rows]
+        out[name.replace("-", "_")] = [columns] + [[r[c] for c in columns] for r in rows]
     return out

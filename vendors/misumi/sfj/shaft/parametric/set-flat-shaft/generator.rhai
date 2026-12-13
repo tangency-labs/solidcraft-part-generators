@@ -108,7 +108,7 @@ fn resolve(fields) {
     if 2.0*cut_length > 3.0*diameter && 2.0*cut_length > length { refuse("invalid", "when 1.5xD < FC, FC must be <= L/2 (US p.203)"); }
     if cut_start == 1.0 || cut_start + cut_length > length { refuse("invalid", "A must be 0 or >=2, and A+FC <= L (US p.203)"); }
     let desc = "MISUMI 2019 US pp.202–203. End chamfers not modeled. Not made, endorsed or checked by MISUMI.";
-    let params = #{ part_type: typ, diameter: fields.size, length: fields.length, alts: alt, cut_length: fc, cut_start: apos, cut_depth: table("set-flats", size, "depth").to_string() };
+    let params = #{ part_type: typ, diameter: fields.size, length: fields.length, alts: alt, cut_length: fc, cut_start: apos, cut_depth: table("set_flats", size, "depth").to_string() };
     let finish = table("types", typ, "finish").to_string();
     let props = #{ part_number: pn, finish: finish, material: material.to_string(), description: desc };
     #{ configuration: size.to_string(), parameters: params, properties: props }

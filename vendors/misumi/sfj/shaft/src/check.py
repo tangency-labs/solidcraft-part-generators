@@ -41,8 +41,9 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
     rows.num('Y diameter', diameter, spans[1], .002, src, 'Nominal model')
     flat_at_end = part.wrench and part.flat_at == 0 and float(FLATS[part.size]['flat_length']) >= part.length
     rows.num('Z diameter', float(FLATS[part.size]['width']) if flat_at_end else diameter, spans[2], .002, src)
-    for axis, expected in enumerate((origin, -diameter/2)):
-        rows.num('stock datum ' + 'XY'[axis], expected, lo[axis], .002, 'Recipe convention: D portion starts at X=0, axis on Y=Z=0')
+    z_min = -float(FLATS[part.size]['width'])/2 if flat_at_end else -diameter/2
+    for axis, expected in enumerate((origin, -diameter/2, z_min)):
+        rows.num('stock datum ' + 'XYZ'[axis], expected, lo[axis], .002, 'Recipe convention: D portion starts at X=0, axis on Y=Z=0')
     steps = steps or {}
     band = .03 if part.length < 200 else .05 if part.length < 500 else .1
     length = steps.get('L') if stepped else spans[0]
@@ -265,8 +266,14 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
         length_label = 'WFC mean axial length (from total removed volume)' if count == 2 else 'FC axial length (from removed volume)'
         rows.num(length_label, part.flat_length, inferred, .002,
                  'S203 p.203', 'Depth independently measured between flat and opposite cylindrical tangent.')
+        chord_width = 2 * sqrt(radius**2-chord**2)
+        if part.flat_end is None:
+            area = flat_areas[0] if flat_areas else None
+            rows.num('FC individual axial length', part.flat_length,
+                     None if area is None else area/chord_width, .002,
+                     'S203 p.203 FC alteration',
+                     'Flat face area divided by chord width; depth separately measured.')
         if part.flat_end is not None:
-            chord_width = 2 * sqrt(radius**2-chord**2)
             for index, location in enumerate(('left', 'right')):
                 area = flat_areas[index] if index < len(flat_areas) else None
                 actual_length = None if area is None else area/chord_width
@@ -355,10 +362,12 @@ def check(part, design, out):
         commands.append({'command': 'inspect.measure', 'params': {'items': [
             {'type': 'face', 'body': part.code, 'point': p} for p in points]}})
     area_count = 0
-    if part.flat_end is not None:
+    if part.flat_length is not None:
         z = float(part.size)/2 - float(DEPTHS[part.size]['depth'])
-        for x in (part.flat_start + part.flat_length/2,
-                  part.length - part.flat_end - part.flat_length/2):
+        centers = [part.flat_start + part.flat_length/2]
+        if part.flat_end is not None:
+            centers.append(part.length - part.flat_end - part.flat_length/2)
+        for x in centers:
             commands.append({'command': 'inspect.measure', 'params': {'items': [
                 {'type': 'face', 'body': part.code, 'point': [x, 0, z]}]}})
             area_count += 1

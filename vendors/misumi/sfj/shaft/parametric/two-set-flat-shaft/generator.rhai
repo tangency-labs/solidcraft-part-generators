@@ -116,7 +116,7 @@ fn resolve(fields) {
         refuse("invalid", "A and E must be 0 or >=2; machined areas require >2 mm separation (US p.203)");
     }
     let desc = "MISUMI 2019 US pp.202–203. End chamfers not modeled. Relative flat orientation is random in the catalog; coplanar depiction is appearance only. Not made, endorsed or checked by MISUMI.";
-    let params = #{ part_type: typ, diameter: fields.size, length: fields.length, alts: alt, cut_length: fc, cut_start: apos, cut_end: epos, cut_depth: table("set-flats", size, "depth").to_string() };
+    let params = #{ part_type: typ, diameter: fields.size, length: fields.length, alts: alt, cut_length: fc, cut_start: apos, cut_end: epos, cut_depth: table("set_flats", size, "depth").to_string() };
     let finish = table("types", typ, "finish").to_string();
     let props = #{ part_number: pn, finish: finish, material: material.to_string(), description: desc };
     #{ configuration: size.to_string(), parameters: params, properties: props }
