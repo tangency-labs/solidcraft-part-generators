@@ -18,6 +18,23 @@ def dimension(rows, part, name, key, actual):
                  "S1 p.375", f"Printed nominal {nominal:g} mm; deviations -{minus:g}/+0 mm")
     else:
         rows.num(name, nominal, actual, .005, "S1 p.375")
+def sleeve_volume(spec):
+    """Exact volume of the declared simplified sleeve, excluding end rounds.
+
+    This is a geometry consistency check, not a mass or full-bearing check.
+    All inputs come from the independently read catalog rows. Catalog dashes
+    for absent grooves are tested before using root or width values.
+    """
+    outside, bore, length = (float(spec[k]) for k in
+                             ('outer_d', 'shaft_d', 'length'))
+    volume = math.pi / 4 * (outside**2 - bore**2) * length
+    width = float(spec['groove_w'])
+    if width:
+        root = float(spec['groove_d'])
+        volume -= math.pi / 4 * (outside**2 - root**2) * 2 * width
+    return volume
+
+
 def check(part, design, out):
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':part.code}}]
@@ -42,6 +59,14 @@ def check(part, design, out):
     body = bodies[0] if bodies else {}
     bounds = body.get('bbox', {})
     lo, hi = bounds.get('min'), bounds.get('max')
+    # Length alone permits an otherwise correct sleeve translated along X.
+    # The proof section and face probes require the first end at X=0.
+    rows.num('first end axial datum', 0, lo[0] if lo else None,
+             .005, 'S1 p.375', 'Recipe datum for the catalog length and groove probes')
+    rows.num('simplified sleeve volume', sleeve_volume(part.spec),
+             body.get('volume_mm3'), .002, 'S1 p.375',
+             'Exact annular sleeve less two retaining grooves; excludes end rounds, '
+             'seals and rolling elements. Geometry consistency only; not a mass check.')
     for axis, key in ((0,'length'),(1,'outer_d'),(2,'outer_d')):
         dimension(rows, part, key+str(axis), key, hi[axis]-lo[axis] if lo and hi else None)
     # The helper groups cylindrical surfaces, including the outside of the sleeve.

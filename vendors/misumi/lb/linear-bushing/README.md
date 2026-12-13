@@ -34,3 +34,14 @@ and is not a full drawing-match claim. Seals, retainer and rolling elements
 are excluded. Mass remains a declared checker GAP without a cited density.
 Axial overlays, end-round geometry and generated public proof artifacts remain
 outstanding; CI must validate the hook against the built section.
+
+
+The checker also compares the exact volume of the declared simplified sleeve
+with SolidCraft's measured volume, to detect extra material or hidden cavities.
+The expected value is the full annular sleeve minus the two groove annuli where
+present; it uses only independently read catalog dimensions. The 0.002 mm³
+comparison precision is a geometry consistency check, not a catalog tolerance
+or a mass comparison. The first end must lie at the recipe datum X=0 so that
+proof sections and groove probes select the intended faces. End rounds remain
+a declared GAP and are excluded from this simplified-volume formula; adding
+them requires updating the formula as well as their independent checks.

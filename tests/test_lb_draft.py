@@ -108,7 +108,7 @@ class LinearBushingDraft(unittest.TestCase):
 
 
 class LinearBushingCheck(unittest.TestCase):
-    def measure(self, code='LMU12', bore=6, split=False, eccentric=False, root=True, distances=None):
+    def measure(self, code='LMU12', bore=6, split=False, eccentric=False, root=True, distances=None, volume_delta=0, axial_shift=0):
         from unittest.mock import patch
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         part = gen.module('bushing').parse(code)
@@ -123,9 +123,10 @@ class LinearBushingCheck(unittest.TestCase):
         if root and float(spec['groove_w']):
             faces.append(dict(cylinder=dict(radius=float(spec['groove_d'])/2,
                                            axis=[1, 0, 0], origin=[0, 0, 0])))
-        result = [dict(bodies=[dict(closed=True, volume_mm3=100,
-                       bbox=dict(min=[0, -outer, -outer],
-                                 max=[float(spec['length']), outer, outer]))]), dict(faces=faces)]
+        checker = gen.module('check')
+        result = [dict(bodies=[dict(closed=True, volume_mm3=checker.sleeve_volume(spec)+volume_delta,
+                       bbox=dict(min=[axial_shift, -outer, -outer],
+                                 max=[float(spec['length'])+axial_shift, outer, outer]))]), dict(faces=faces)]
         if float(spec['groove_w']):
             if distances is None:
                 distances = [float(spec['groove_w'])] * 2 + [float(spec['groove_span'])]
@@ -133,6 +134,38 @@ class LinearBushingCheck(unittest.TestCase):
         checker = gen.module('check')
         with patch.object(checker, 'run_measure', return_value=result):
             return checker.check(part, None, None).rows
+
+    def test_hidden_cavities_and_extra_material_fail_volume(self):
+        for delta in (-1, 1):
+            rows = self.measure(volume_delta=delta)
+            self.assertFalse(next(r[0] for r in rows
+                                  if r[1] == 'simplified sleeve volume'))
+
+    def test_translated_sleeve_fails_axial_datum(self):
+        for shift in (-1, 1):
+            rows = self.measure(axial_shift=shift)
+            self.assertFalse(next(r[0] for r in rows
+                                  if r[1] == 'first end axial datum'))
+            self.assertTrue(next(r[0] for r in rows if r[1] == 'length0'))
+
+    def test_volume_uses_independent_data_for_every_size(self):
+        import math
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        checker = gen.module('check')
+        for key, spec in gen.module('bushing').SIZES.items():
+            # Independently sum the central land, two end lands and roots.
+            outside, bore, length, span, width, root = (
+                float(spec[k]) for k in ('outer_d', 'shaft_d', 'length',
+                                         'groove_span', 'groove_w', 'groove_d'))
+            annulus = math.pi*(outside**2-bore**2)/4
+            if width:
+                expected = annulus * span
+                expected += annulus * (length-span-2*width)
+                expected += math.pi*(root**2-bore**2)/4 * 2*width
+            else:
+                expected = annulus*length
+            with self.subTest(size=key):
+                self.assertAlmostEqual(checker.sleeve_volume(spec), expected, places=8)
 
     def test_bore_ignores_outer_and_groups_split_surfaces(self):
         for split in (False, True):
