@@ -68,8 +68,9 @@ def independent(code, props, build):
 def notes(code, props, drw):
     if parse(code).kind == 'block':
         return [
-            'Diagnostic top-view artwork for the ordered load and mounting variant, scaled '
-            'separately to printed L and W for each size. Schematic artwork is not a '
+            'Diagnostic top-view artwork for the ordered load and mounting variant. Printed '
+            'L and W set two independent scales; their isotropic mean places the outline. '
+            'Schematic artwork is not a '
             'dimensioned profile; outline differences remain expected.',
             f"Drawing x/y scale ratio: {drw['scale_x_vs_y']:.5f}; "
             f"half-stroke uncertainty: {drw['stroke_mm']/2:.4f} mm. No back-solving.",

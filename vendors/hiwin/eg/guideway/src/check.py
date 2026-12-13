@@ -161,7 +161,23 @@ def check(part, design, out):
                 if len(ys) == 2 and lo[1] is not None:
                     actual = ys[0]-lo[1] if side == 0 else hi[1]-ys[-1]
                 rows.num(label+f'B1 side {side+1}', part.block['B1'], actual, .005, block_source)
-            rows.num(label+'N', part.block['N'], -lo[1]-part.rail['WR']/2 if lo[1] is not None else None, .005, block_source)
+            # Assemblies have an actual rail datum. Using its nominal width
+            # here would hide a displaced rail even when every envelope passes.
+            if part.kind != 'block':
+                rail_bounds = bodies.get('Rail', {}).get('bbox', {})
+                rail_lo = rail_bounds.get('min', [None]*3)[1]
+                rail_hi = rail_bounds.get('max', [None]*3)[1]
+            else:
+                # A standalone block has no inserted rail; report the nominal
+                # rail datum explicitly rather than claiming it was measured.
+                rail_lo, rail_hi = -part.rail['WR']/2, part.rail['WR']/2
+            for side, actual in enumerate((
+                    rail_lo-lo[1] if rail_lo is not None and lo[1] is not None else None,
+                    hi[1]-rail_hi if rail_hi is not None and hi[1] is not None else None)):
+                suffix = '' if side == 0 else ' side 2'
+                datum_note = '' if part.kind != 'block' else ' (nominal rail datum)'
+                rows.num(label+'N'+suffix, part.block['N'], actual, .005,
+                         block_source+datum_note)
             if part.block['C'] is not None:
                 rows.num(label+'C', part.block['C'], xs[-1]-xs[0] if len(xs) == 2 else None, .005, block_source)
             ends = [bodies.get(f'Block {i+1} End {side} (appearance, approximate)', {}).get('bbox', {})

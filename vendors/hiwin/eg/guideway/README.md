@@ -28,7 +28,8 @@ No historical workbench check or review is presented as validation of this recip
 
 Diagnostic overlays cover each rail size and each EGH/EGW block size. Block
 overlays select separate SA/CA or SB/CB top views for the ordered mounting
-and load type, scaled to printed L and W. Expected outline differences remain
+and load type. Printed L and W establish two independent scales; the outline
+uses their isotropic mean, retaining schematic distortion. Expected outline differences remain
 visible. The section is
 at the existing top face Z=H. These overlays do not prove omitted end hardware
 or flange contours. Finished public proofs and validation of future geometry changes require CI.

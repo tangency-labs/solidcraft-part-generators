@@ -346,6 +346,23 @@ class EgIndependentPositions(unittest.TestCase):
             self.assertEqual(len(positions), 4)
             self.assertTrue(all(r[0] is (shift == 0) for r in positions))
 
+    def test_assembly_n_uses_both_measured_rail_edges(self):
+        from unittest.mock import patch
+        part = eg.parse('EGH20CA2R1000ZAH')
+        for shift in (0, 1, None):
+            bodies = [{'name': f'Block {i}', 'bbox': {
+                'min': [0, -21, 6], 'max': [100, 21, 28]}}
+                for i in (1, 2)]
+            if shift is not None:
+                bodies.append({'name': 'Rail', 'bbox': {
+                    'min': [0, -10+shift, 0], 'max': [1000, 10+shift, 15.5]}})
+            with patch.object(self.checker, 'run_measure', return_value=[{'bodies': bodies}]):
+                rows = self.checker.check(part, None, None).rows
+            offsets = [r for r in rows if r[1] in {
+                f'Block {i} N{suffix}' for i in (1, 2) for suffix in ('', ' side 2')}]
+            self.assertEqual(len(offsets), 4)
+            self.assertTrue(all(r[0] is (shift == 0) for r in offsets))
+
     def test_kernel_rounding_does_not_reverse_mounting_pair(self):
         from unittest.mock import patch
         for code in ('EGW35SA', 'EGH20CA', 'EGW15CBZAP'):
