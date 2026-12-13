@@ -753,3 +753,29 @@ class RGPackageMetadata(unittest.TestCase):
             for message in ('parameter type', 'row status', 'table name', '512 characters', 'in-place string'):
                 with self.subTest(message=message):
                     self.assertTrue(any(message in error for error in errors), errors)
+
+
+class RGExpressionAudit(unittest.TestCase):
+    def test_nested_plane_coordinates_are_checked(self):
+        from vendors.hiwin.rg.guideway.src.package_audit import expression_tokens
+        plane = dict(origin=[0, 0, 'block_height + missing_height'],
+                     x_dir=[1, 0, 0], y_dir=[0, 1, 0])
+        self.assertEqual(set(expression_tokens(plane)),
+                         {'block_height', 'missing_height'})
+
+    def test_recipe_parameter_names_are_parser_safe(self):
+        import json
+        from vendors.hiwin.rg.guideway.src.package_audit import UNIT_NAMES, RESERVED_NAMES
+        for path in DIRECTORY.glob('parametric/*/*.recipe.json'):
+            names = {c['params']['name'] for c in json.loads(path.read_text())['commands']
+                     if c['command'] == 'parameters.add'}
+            with self.subTest(design=path.parent.name):
+                self.assertFalse(names & (UNIT_NAMES | RESERVED_NAMES))
+
+    def test_forbidden_names_are_rejected(self):
+        from vendors.hiwin.rg.guideway.src.package_audit import parameter_name_errors
+        for name in ('mm', 'in', 'deg', 'thread', 'default', 'fn'):
+            with self.subTest(name=name):
+                self.assertEqual(parameter_name_errors([name], 'recipe'),
+                                 [f'recipe: forbidden parameter name {name}'])
+        self.assertEqual(parameter_name_errors(['thread_d', 'block_height'], 'recipe'), [])

@@ -7,6 +7,13 @@ import tomllib
 
 from .reader_depth import budgets
 
+UNIT_NAMES = {'m', 'mm', 'cm', 'in', 'ft', 'deg', 'rad'}
+RESERVED_NAMES = set((
+    'thread fn let const import export private static shared go spawn sync async '
+    'await yield package super module default void null case public protected new '
+    'use with is var match goto exit print debug eval'
+).split())
+
 ROOT = Path(__file__).resolve().parents[1]
 EXPRESSION_KEYS = {
     'expression', 'length', 'width', 'height', 'diameter', 'depth', 'corner',
@@ -17,9 +24,8 @@ EXPRESSION_KEYS = {
 
 def expression_tokens(value):
     if isinstance(value, dict):
-        for key, item in value.items():
-            if key in EXPRESSION_KEYS:
-                yield from expression_tokens(item)
+        for item in value.values():
+            yield from expression_tokens(item)
     elif isinstance(value, list):
         for item in value:
             yield from expression_tokens(item)
@@ -55,6 +61,11 @@ def package_metadata_errors(root):
     return errors
 
 
+def parameter_name_errors(names, prefix):
+    return [f'{prefix}: forbidden parameter name {name}'
+            for name in sorted(set(names) & (UNIT_NAMES | RESERVED_NAMES))]
+
+
 def audit(root=ROOT):
     """Return failures without running SolidCraft or importing PDF packages."""
     errors = package_metadata_errors(root)
@@ -69,6 +80,7 @@ def audit(root=ROOT):
         rows = {c['params']['name'] for c in commands
                 if c['command'] == 'config.row'}
         prefix = str(path.relative_to(root))
+        errors.extend(parameter_name_errors(declared, prefix))
         if len(declared) > 64:
             errors.append(f'{prefix}: parameter count {len(declared)} exceeds 64')
         for command in commands:
