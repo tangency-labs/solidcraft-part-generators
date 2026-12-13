@@ -23,6 +23,9 @@ class STH(unittest.TestCase):
                 elif typ.endswith('L') and float(row['long_length']) == 0:
                     with self.assertRaisesRegex(ValueError, 'starred sizes'):
                         s.parse(typ+size)
+                elif typ.endswith('T') and size not in s.MOUNTING_TAPS:
+                    with self.assertRaisesRegex(ValueError, 'tapped mounting holes only for starred sizes'):
+                        s.parse(typ+size)
                 elif size not in s.AVAILABILITY[typ]:
                     with self.assertRaisesRegex(ValueError, 'Available Types table'):
                         s.parse(typ+size)
@@ -119,7 +122,7 @@ class STH(unittest.TestCase):
                 length = float(spec['long_length' if type_row['long_sleeve'] == 'true' else 'length'])
                 faces = [dict(cylinder=dict(radius=r, axis=[1,0,0], origin=[0,0,0]))
                          for r in (bore, sleeve, flange)]
-                faces += [dict(cylinder=dict(radius=float(spec['hole_d'])/2,
+                faces += [dict(cylinder=dict(radius=part.mounting_d/2,
                                             axis=[1,0,0], origin=[0,y,z]))
                           for y,z in ((pitch,0),(-pitch,0),(0,pitch),(0,-pitch))]
                 measurement = dict(bodies=[dict(closed=True, bbox=dict(
@@ -181,7 +184,7 @@ class STH(unittest.TestCase):
                 expected = (3,3) if size in ('3','4','5','6','8','10') else (4,3) if size in ('8M','10M','12','13','15','16') else (5,4) if size in ('18','20','25') else (6,5)
                 self.assertEqual((part.screws['thread_d'], part.screws['length']), expected)
                 self.assertEqual(part.screws['count'], 4 if typ.endswith('L') else 2)
-                self.assertEqual(part.screws['material'], '4137 Alloy Steel' if typ in ('STHRB','STHRBL','BTHR') else 'Stainless Steel')
+                self.assertEqual(part.screws['material'], '4137 Alloy Steel' if typ in ('STHRB','STHRBL','BTHR','STHRBT') else 'Stainless Steel')
         for code in ('STHRB12-MB-MB', 'STHRB12-', 'STHRB12-X', 'ATHR3-MB'):
             with self.assertRaises(ValueError):
                 s.parse(code)
@@ -221,3 +224,26 @@ class STH(unittest.TestCase):
                 self.assertEqual(sum(bool(p.fullmatch(line)) for p in patterns), 1)
         for invented in ('SSTHRB12', 'SSTHRBL12'):
             self.assertFalse(any(p.fullmatch(invented) for p in patterns))
+
+    def test_tapped_mounting_catalog_and_recipe_rows(self):
+        import json
+        from pathlib import Path
+        expected = {'8M':4, '10M':4, '12':4, '15':4, '16':4, '20':5, '25':5, '30':6}
+        root = Path(s.__file__).parent.parent
+        commands = json.loads((root/'parametric/sth-round/sth-round.recipe.json').read_text())['commands']
+        rows = {cmd['params']['name']: cmd['params']['values'] for cmd in commands if cmd['command'] == 'config.row'}
+        for typ in ('STHRBT', 'STHRT', 'SSTHRT'):
+            self.assertEqual(s.AVAILABILITY[typ], set(expected))
+            for size, diameter in expected.items():
+                part = s.parse(typ+size)
+                self.assertEqual(part.mounting_d, diameter)
+                self.assertEqual(float(rows[size+'T']['param:hole_d']), diameter)
+                self.assertEqual(rows[size+'T']['param:length'], s.SIZES[size]['length'])
+                gaps = {row[1] for row in c.evaluate(part, {}, []).rows if row[0] == 'GAP'}
+                self.assertIn('mounting thread M1 detail', gaps)
+        # A through hole at d1 must fail the tapped nominal diameter test.
+        faces = [dict(cylinder=dict(radius=2.25, axis=[1,0,0], origin=[0,y,z]))
+                 for y,z in ((13,0),(-13,0),(0,13),(0,-13))]
+        rows = c.evaluate(s.parse('STHRBT12'), {}, faces).rows
+        self.assertTrue(all(row[0] is False for row in rows if row[1] in
+                            {'mounting hole '+str(i) for i in range(1,5)}))

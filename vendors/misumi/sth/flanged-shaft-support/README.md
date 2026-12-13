@@ -1,7 +1,7 @@
 # MISUMI US flanged shaft supports
 
 Version 0.1.0 is an incomplete port: only round standard and long sleeves on
-2019 US p.294 have recipes. Six steel/stainless types and two aluminum finishes and all 19 standard
+2019 US p.294 have recipes. Nine steel/stainless types and two aluminum finishes and all 19 standard
 size designations are registered; long sleeves accept only 12, 16, 20, 25, 30.
 Aluminum excludes 3–5, 8M and 10M; black anodize also excludes 13, 18, 30
 and 50 (p.294 Available Types table). Bores are H7, replacing the Economy reference's H8. No Economy dimensions or
@@ -21,3 +21,8 @@ follow the alteration table. Black oxide and black anodized supports include
 black oxide 4137 alloy steel screws; other finishes include stainless steel
 screws. Supplied screws are not modeled and receive no geometry pass.
 Only one `-MB` suffix is accepted; other alterations are refused.
+
+Round tapped mounting types STHRBT, STHRT and SSTHRT accept only 8M, 10M,
+12, 15, 16, 20, 25 and 30 (p.294 starred sizes). M1 is represented by
+nominal-diameter cylinders with an independent diameter check. Thread
+helices remain a declared GAP; no thread-form verification is claimed.

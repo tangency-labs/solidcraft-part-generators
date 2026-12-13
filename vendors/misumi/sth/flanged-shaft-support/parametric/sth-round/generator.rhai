@@ -35,6 +35,11 @@ fn resolve(fields) {
         if length == 0 { refuse("invalid", "long sleeve only for starred sizes 12, 16, 20, 25, 30 (US p.294)"); }
         row += "L";
     }
+    if typ.ends_with("T") {
+        let mounting_d = table("mounting-taps", size, "thread_d");
+        if mounting_d == () { refuse("invalid", "tapped mounting holes only for starred sizes 8M, 10M, 12, 15, 16, 20, 25, 30 (US p.294)"); }
+        row += "T";
+    }
     let available = table("availability", typ, "sizes").to_string().split("|");
     if !available.contains(size) {
         refuse("invalid", "type/size not available in 2019 US p.294 Available Types table");
@@ -42,6 +47,7 @@ fn resolve(fields) {
     let material = table("types", typ, "material");
     let surface = table("types", typ, "surface");
     let desc = "MISUMI 2019 US p.294; H7 bore. Set-screw taps not modelled. Not made, endorsed or checked by MISUMI.";
+    if typ.ends_with("T") { desc += " Mounting threads are nominal cylinders; helices not modeled (M1, US p.294)."; }
     if ordering.len() == 2 {
         let screw_d = table("accessories", size, "thread_d").to_string();
         let screw_length = table("accessories", size, "length").to_string();

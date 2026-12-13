@@ -2127,3 +2127,75 @@ status = "labelled"
 source = ["S295"]
 page = "295: Alterations, Hex Socket Set Screw included"
 note = "Nominal M6 x 5 mm accessory; no screw geometry or dimension pass claimed. Standard quantity 2, long sleeve quantity 4. Black oxide and black anodized supports include black oxide 4137 alloy steel screws; other supports include stainless steel screws."
+
+[[dimension]]
+id = 1100
+item = "Round tapped mounting 8M M1 nominal diameter"
+value = 4
+status = "labelled"
+source = ["S294"]
+page = "294: Standard with Tapped Mounting Holes"
+note = "Only starred sizes; STHRBT, STHRT, SSTHRT. Nominal cylinder; helices are a declared GAP."
+
+[[dimension]]
+id = 1101
+item = "Round tapped mounting 10M M1 nominal diameter"
+value = 4
+status = "labelled"
+source = ["S294"]
+page = "294: Standard with Tapped Mounting Holes"
+note = "Only starred sizes; STHRBT, STHRT, SSTHRT. Nominal cylinder; helices are a declared GAP."
+
+[[dimension]]
+id = 1102
+item = "Round tapped mounting 12 M1 nominal diameter"
+value = 4
+status = "labelled"
+source = ["S294"]
+page = "294: Standard with Tapped Mounting Holes"
+note = "Only starred sizes; STHRBT, STHRT, SSTHRT. Nominal cylinder; helices are a declared GAP."
+
+[[dimension]]
+id = 1103
+item = "Round tapped mounting 15 M1 nominal diameter"
+value = 4
+status = "labelled"
+source = ["S294"]
+page = "294: Standard with Tapped Mounting Holes"
+note = "Only starred sizes; STHRBT, STHRT, SSTHRT. Nominal cylinder; helices are a declared GAP."
+
+[[dimension]]
+id = 1104
+item = "Round tapped mounting 16 M1 nominal diameter"
+value = 4
+status = "labelled"
+source = ["S294"]
+page = "294: Standard with Tapped Mounting Holes"
+note = "Only starred sizes; STHRBT, STHRT, SSTHRT. Nominal cylinder; helices are a declared GAP."
+
+[[dimension]]
+id = 1105
+item = "Round tapped mounting 20 M1 nominal diameter"
+value = 5
+status = "labelled"
+source = ["S294"]
+page = "294: Standard with Tapped Mounting Holes"
+note = "Only starred sizes; STHRBT, STHRT, SSTHRT. Nominal cylinder; helices are a declared GAP."
+
+[[dimension]]
+id = 1106
+item = "Round tapped mounting 25 M1 nominal diameter"
+value = 5
+status = "labelled"
+source = ["S294"]
+page = "294: Standard with Tapped Mounting Holes"
+note = "Only starred sizes; STHRBT, STHRT, SSTHRT. Nominal cylinder; helices are a declared GAP."
+
+[[dimension]]
+id = 1107
+item = "Round tapped mounting 30 M1 nominal diameter"
+value = 6
+status = "labelled"
+source = ["S294"]
+page = "294: Standard with Tapped Mounting Holes"
+note = "Only starred sizes; STHRBT, STHRT, SSTHRT. Nominal cylinder; helices are a declared GAP."

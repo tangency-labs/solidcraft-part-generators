@@ -19,7 +19,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S300 | MISUMI FA 2019 US: shaft support type and material tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0300.pdf | 300-301; PDF page index 0 |
 | S295 | MISUMI FA 2019 US: Hex Socket Set Screw included alteration table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf | 295; PDF page index 0 |
 
-232 cited rows (232 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+240 cited rows (240 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -255,24 +255,33 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1002 | MB supplied screw M4 length | 3 | S295 | 295: Alterations, Hex Socket Set Screw included | labelled |
 | 1003 | MB supplied screw M5 length | 4 | S295 | 295: Alterations, Hex Socket Set Screw included | labelled |
 | 1004 | MB supplied screw M6 length | 5 | S295 | 295: Alterations, Hex Socket Set Screw included | labelled |
+| 1100 | Round tapped mounting 8M M1 nominal diameter | 4 | S294 | 294: Standard with Tapped Mounting Holes | labelled |
+| 1101 | Round tapped mounting 10M M1 nominal diameter | 4 | S294 | 294: Standard with Tapped Mounting Holes | labelled |
+| 1102 | Round tapped mounting 12 M1 nominal diameter | 4 | S294 | 294: Standard with Tapped Mounting Holes | labelled |
+| 1103 | Round tapped mounting 15 M1 nominal diameter | 4 | S294 | 294: Standard with Tapped Mounting Holes | labelled |
+| 1104 | Round tapped mounting 16 M1 nominal diameter | 4 | S294 | 294: Standard with Tapped Mounting Holes | labelled |
+| 1105 | Round tapped mounting 20 M1 nominal diameter | 5 | S294 | 294: Standard with Tapped Mounting Holes | labelled |
+| 1106 | Round tapped mounting 25 M1 nominal diameter | 5 | S294 | 294: Standard with Tapped Mounting Holes | labelled |
+| 1107 | Round tapped mounting 30 M1 nominal diameter | 6 | S294 | 294: Standard with Tapped Mounting Holes | labelled |
 
 Data tables (every row cites a source id and page):
 
 - `data/accessories.csv`: 19 rows
-- `data/availability.csv`: 8 rows
+- `data/availability.csv`: 11 rows
 - `data/known-types.csv`: 125 rows
+- `data/mounting-taps.csv`: 8 rows
 - `data/refused.csv`: 50 rows
 - `data/sizes.csv`: 19 rows
-- `data/types.csv`: 8 rows
+- `data/types.csv`: 11 rows
 
-Sources hash: `sha256:b96876e2aac74705ca1edf4cd3cb9ff79ab7a107f8e19bfd825658af3f700429` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:5c472baad7f4b6bd38ac77cd97ec74d3ec5cf4b345a4fb36ee5d7920a021fe0c` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 77.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 101.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -283,6 +292,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Incomplete port: square, compact, thick sleeve, end mounting and slit/clamp geometries remain unimplemented.
 - Supplied MB screws are metadata only, not modeled. Set-screw taps and their angular placement are not modeled; printed thread and axial positions are runtime GAP rows.
+- Tapped mounting M1 is modeled as nominal cylinders; thread helices are a runtime GAP.
 - No chamfers, surface finish thickness or supplied screws modeled. Geometry, proof overlays and preview await CI.
 - No mass or density published on p.294; no mass check claimed.
 
@@ -293,7 +303,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sth.flanged-shaft-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:b96876e2aac74705ca1edf4cd3cb9ff79ab7a107f8e19bfd825658af3f700429"
+  "sources_hash": "sha256:5c472baad7f4b6bd38ac77cd97ec74d3ec5cf4b345a4fb36ee5d7920a021fe0c"
 }
 ```
 

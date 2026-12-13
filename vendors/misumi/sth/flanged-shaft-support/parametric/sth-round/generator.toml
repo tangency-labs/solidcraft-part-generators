@@ -151,3 +151,51 @@ source = "S294"
 page = "294"
 status = "needs_review"
 note = "Set-screw taps omitted; CI pending"
+
+[rows."8MT"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted; CI pending"
+
+[rows."10MT"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted; CI pending"
+
+[rows."12T"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted; CI pending"
+
+[rows."15T"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted; CI pending"
+
+[rows."16T"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted; CI pending"
+
+[rows."20T"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted; CI pending"
+
+[rows."25T"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted; CI pending"
+
+[rows."30T"]
+source = "S294"
+page = "294"
+status = "needs_review"
+note = "M1 nominal mounting cylinders; helices and set-screw taps omitted; CI pending"

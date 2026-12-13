@@ -32,11 +32,14 @@ def evaluate(part, measurement, faces, flange_thickness=None):
     for i, (y,z) in enumerate([(1,0),(-1,0),(0,1),(0,-1)]):
         pitch = float(s['pitch'])
         found = [h for h in mounting if abs(h['origin'][1]-y*pitch/2)<.005 and abs(h['origin'][2]-z*pitch/2)<.005]
-        r.num('mounting hole '+str(i+1),float(s['hole_d']),2*found[0]['radius'] if len(found)==1 else None,.005,source)
+        r.num('mounting hole '+str(i+1),part.mounting_d,2*found[0]['radius'] if len(found)==1 else None,.005,source)
     for axis, label in ((1, 'mounting pitch Y P'), (2, 'mounting pitch Z P')):
         positions = [h['origin'][axis] for h in mounting]
         actual = max(positions)-min(positions) if len(positions) == 4 else None
         r.num(label, float(s['pitch']), actual, .005, source)
+    if part.part_type.endswith('T'):
+        r.rows.append(('GAP', 'mounting thread M1 detail', str(part.mounting_d), '-', '', source,
+                       'DECLARED GAP: nominal mounting cylinders only; thread helices not modeled.'))
     screw_key = 'long_screw_at' if long else 'screw_at'
     for key in (screw_key, 'thread_d'):
         r.rows.append(('GAP', key, s[key], '-', '', source, 'DECLARED GAP: independent probes not implemented; taps omitted. No measured pass claimed.'))

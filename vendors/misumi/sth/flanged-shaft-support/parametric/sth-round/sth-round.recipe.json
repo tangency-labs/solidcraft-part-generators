@@ -534,6 +534,126 @@
           "param:length": "50"
         }
       }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8MT",
+        "values": {
+          "param:sleeve_d": "12",
+          "param:flange_d": "28",
+          "param:flange_t": "5",
+          "param:pitch": "20",
+          "param:hole_d": "4",
+          "param:bore_d": "8",
+          "param:length": "16"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "10MT",
+        "values": {
+          "param:sleeve_d": "14",
+          "param:flange_d": "30",
+          "param:flange_t": "5",
+          "param:pitch": "22",
+          "param:hole_d": "4",
+          "param:bore_d": "10",
+          "param:length": "20"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "12T",
+        "values": {
+          "param:sleeve_d": "16",
+          "param:flange_d": "36",
+          "param:flange_t": "6",
+          "param:pitch": "26",
+          "param:hole_d": "4",
+          "param:bore_d": "12",
+          "param:length": "24"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15T",
+        "values": {
+          "param:sleeve_d": "20",
+          "param:flange_d": "40",
+          "param:flange_t": "6",
+          "param:pitch": "30",
+          "param:hole_d": "4",
+          "param:bore_d": "15",
+          "param:length": "30"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "16T",
+        "values": {
+          "param:sleeve_d": "22",
+          "param:flange_d": "42",
+          "param:flange_t": "6",
+          "param:pitch": "32",
+          "param:hole_d": "4",
+          "param:bore_d": "16",
+          "param:length": "32"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20T",
+        "values": {
+          "param:sleeve_d": "28",
+          "param:flange_d": "50",
+          "param:flange_t": "8",
+          "param:pitch": "39",
+          "param:hole_d": "5",
+          "param:bore_d": "20",
+          "param:length": "32"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25T",
+        "values": {
+          "param:sleeve_d": "33",
+          "param:flange_d": "55",
+          "param:flange_t": "8",
+          "param:pitch": "44",
+          "param:hole_d": "5",
+          "param:bore_d": "25",
+          "param:length": "38"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30T",
+        "values": {
+          "param:sleeve_d": "38",
+          "param:flange_d": "66",
+          "param:flange_t": "10",
+          "param:pitch": "52",
+          "param:hole_d": "6",
+          "param:bore_d": "30",
+          "param:length": "38"
+        }
+      }
     }
   ]
 }
