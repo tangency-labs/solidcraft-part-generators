@@ -220,6 +220,11 @@ def check(part, design, out):
             nipple = bodies.get(f'Grease nipple {i+1}', {}).get('bbox')
             rows.num(name+' G', look['G'],
                      whole['min'][0]-nipple['min'][0] if whole and nipple else None, .005, src)
+            # A correct tip projection alone permits a detached or shortened
+            # nipple. Its opposite end must meet the measured L envelope.
+            rows.num(name+' nipple join', 0,
+                     nipple['max'][0]-whole['min'][0] if whole and nipple else None,
+                     .005, src+'; G measured from the L end face')
         declared_gap(rows,name+' mass kg (volume mm3 shown)',look['block_kg'],
                  bodies.get(name,{}).get('volume_mm3'),src,
                  'Plastic end caps, seals and steel raceways are omitted. A single steel density cannot represent this assembly; measured volume is diagnostic only, not kg.')

@@ -505,6 +505,26 @@ class HiwinMG(unittest.TestCase):
                     if size == '15':
                         self.assertEqual(rows['Block 1 G'][0], error == 0)
 
+    def test_nipple_tip_projection_cannot_hide_a_detached_end(self):
+        def body(name, x0, x1):
+            return dict(name=name, bbox=dict(min=[x0, -1, 0], max=[x1, 1, 1]))
+        for kind in ('C', 'H'):
+            block = mg.BLOCKS[('15', kind)]
+            length, central = block['L'], block['L1']
+            projection = mg.LOOK[('15', kind)]['G']
+            base = [body('Block 1', -central/2, central/2),
+                    body('End region 1 start', -length/2, -central/2),
+                    body('End region 1 end', central/2, length/2)]
+            for error in (0, -.2, .2):
+                bodies = base + [body('Grease nipple 1', -length/2-projection,
+                                      -length/2+error)]
+                _, rows = self.check_with('MGN15'+kind+'1R200', bodies)
+                with self.subTest(kind=kind, error=error):
+                    self.assertTrue(rows['Block 1 G'][0])
+                    self.assertEqual(rows['Block 1 nipple join'][0], error == 0)
+            _, rows = self.check_with('MGN15'+kind+'1R200', base)
+            self.assertIs(rows['Block 1 nipple join'][0], False)
+
     def test_seal_lips_cannot_translate_with_correct_total_span(self):
         def body(name, x0, x1):
             return dict(name=name, bbox=dict(min=[x0, -1, 0], max=[x1, 1, 1]))
