@@ -1,4 +1,5 @@
 """Offline insertion contract checks for the EG package."""
+import ast
 import csv
 import json
 import re
@@ -94,3 +95,63 @@ class EgPackage(unittest.TestCase):
                 elif kind == 'config.column':
                     target = params['target']
                     self.assertIn(target, parameters | features)
+
+    def test_check_entry_imports_measure_at_top_level(self):
+        manifest = tomllib.loads((PACKAGE / 'generator.toml').read_text())
+        module = manifest['entry']['check'].split(':')[0]
+        tree = ast.parse((PACKAGE / 'src' / (module + '.py')).read_text())
+        self.assertTrue(any(isinstance(node, ast.ImportFrom)
+                            and node.module == 'runtime.check'
+                            and any(alias.name == 'run_measure' for alias in node.names)
+                            for node in tree.body))
+
+    def test_recipe_expression_names(self):
+        # Check numeric fields only: names, labels and body references are text.
+        fields = {
+            'parameters.add': ('expression',),
+            'solid.box': ('length', 'width', 'height', 'corner'),
+            'sketch.create': ('plane',),
+            'sketch.point': ('point',),
+            'solid.hole': ('diameter', 'depth', 'cb_depth', 'cb_diameter'),
+            'solid.pattern.rectangular': ('dir1', 'count1', 'spacing1'),
+        }
+        def strings(value):
+            if isinstance(value, str):
+                yield value
+            elif isinstance(value, list):
+                for item in value:
+                    yield from strings(item)
+            elif isinstance(value, dict):
+                for item in value.values():
+                    yield from strings(item)
+
+        for path in (PACKAGE / 'parametric').rglob('*.recipe.json'):
+            commands = json.loads(path.read_text())['commands']
+            declared = {c['params']['name'] for c in commands
+                        if c['command'] == 'parameters.add'}
+            units = {'m', 'mm', 'cm', 'in', 'ft', 'deg', 'rad'}
+            self.assertFalse(declared & units)
+            for command in commands:
+                kind = command['command']
+                if kind.startswith(('solid.', 'sketch.', 'parameters.')):
+                    # New feature commands need an explicit numeric-field audit.
+                    self.assertIn(kind, set(fields) | {'sketch.finish'})
+                for field in fields.get(kind, ()):
+                    for expression in strings(command['params'].get(field)):
+                        names = set(re.findall(r'[A-Za-z_][A-Za-z_0-9]*', expression))
+                        with self.subTest(command=kind, field=field, expression=expression):
+                            self.assertFalse(names - declared - units,
+                                             'Undeclared recipe expression name')
+            manifest = tomllib.loads((path.parent / 'generator.toml').read_text())
+            self.assertFalse(declared - manifest['parameters'].keys())
+            reader = (path.parent / 'generator.rhai').read_text()
+            assigned = set(re.findall(r'params\.([A-Za-z_][A-Za-z_0-9]*)\s*=', reader))
+            self.assertFalse(assigned - declared)
+
+    def test_no_unaudited_rounds(self):
+        # EG currently has no rounds. Any addition must first supply the
+        # size-by-size tangent-length fit audit required by the recipe rules.
+        for path in (PACKAGE / 'parametric').rglob('*.recipe.json'):
+            commands = json.loads(path.read_text())['commands']
+            self.assertFalse([c['command'] for c in commands
+                              if 'fillet' in c['command'] or 'chamfer' in c['command']])
