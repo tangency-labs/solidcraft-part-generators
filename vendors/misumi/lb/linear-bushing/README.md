@@ -86,3 +86,10 @@ This keeps two-digit sizes such as LMU13, LMU16, LMU25 and LMU35 intact;
 all four sizes are printed on page 375, with the type limits in its ordering
 matrix. Recognized pending types still receive the explicit unmodeled-type
 refusal. This grammar check does not certify their geometry.
+
+The independent source inventory `data/short_sizes.csv` transcribes the seven
+LMUT/SLMUT rows on printed page 374 (S2). It includes dr, D, L, R, f, (r),
+eccentricity, ball rows, load ratings, mass and the three unilateral tolerance
+bands. R and (r) are distinct printed labels. This inventory does not enable
+short-type insertion: those types retain the explicit valid-type refusal until
+their R/f features and short topology, checker and overlays are implemented.

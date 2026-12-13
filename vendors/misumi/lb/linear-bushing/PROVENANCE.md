@@ -13,8 +13,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | Id | Document | URL | Pages used |
 |----|----------|-----|-----------|
 | S1 | MISUMI FA 2019 US standard straight single and double dimension tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf | 374–375 |
+| S2 | MISUMI FA 2019 US straight short-type dimension table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf | 374 |
 
-689 cited rows (26 derived, 663 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+787 cited rows (26 derived, 761 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -707,17 +708,116 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1459 | double35 groove_first_end_land | 18 | S1 | 375 | derived |
 | 1460 | double40 groove_first_end_land | 15 | S1 | 375 | derived |
 | 1461 | double50 groove_first_end_land | 22 | S1 | 375 | derived |
+| 1462 | short6 shaft_d | 6 | S2 | 374 | labelled |
+| 1463 | short6 outer_d | 12 | S2 | 374 | labelled |
+| 1464 | short6 length | 16 | S2 | 374 | labelled |
+| 1465 | short6 printed_r | 1 | S2 | 374 | labelled |
+| 1466 | short6 printed_f | 0.3 | S2 | 374 | labelled |
+| 1467 | short6 end_r | 0.4 | S2 | 374 | labelled |
+| 1468 | short6 eccentricity_max | 0.012 | S2 | 374 | labelled |
+| 1469 | short6 ball_rows | 4 | S2 | 374 | labelled |
+| 1470 | short6 dynamic_n | 113 | S2 | 374 | labelled |
+| 1471 | short6 static_n | 155 | S2 | 374 | labelled |
+| 1472 | short6 mass_g | 6.6 | S2 | 374 | labelled |
+| 1473 | short6 shaft_d_minus | 0.009 | S2 | 374 | labelled |
+| 1474 | short6 outer_d_minus | 0.011 | S2 | 374 | labelled |
+| 1475 | short6 length_minus | 0.2 | S2 | 374 | labelled |
+| 1476 | short8 shaft_d | 8 | S2 | 374 | labelled |
+| 1477 | short8 outer_d | 15 | S2 | 374 | labelled |
+| 1478 | short8 length | 20 | S2 | 374 | labelled |
+| 1479 | short8 printed_r | 1 | S2 | 374 | labelled |
+| 1480 | short8 printed_f | 0.3 | S2 | 374 | labelled |
+| 1481 | short8 end_r | 0.4 | S2 | 374 | labelled |
+| 1482 | short8 eccentricity_max | 0.012 | S2 | 374 | labelled |
+| 1483 | short8 ball_rows | 4 | S2 | 374 | labelled |
+| 1484 | short8 dynamic_n | 155 | S2 | 374 | labelled |
+| 1485 | short8 static_n | 226 | S2 | 374 | labelled |
+| 1486 | short8 mass_g | 14.7 | S2 | 374 | labelled |
+| 1487 | short8 shaft_d_minus | 0.009 | S2 | 374 | labelled |
+| 1488 | short8 outer_d_minus | 0.011 | S2 | 374 | labelled |
+| 1489 | short8 length_minus | 0.2 | S2 | 374 | labelled |
+| 1490 | short10 shaft_d | 10 | S2 | 374 | labelled |
+| 1491 | short10 outer_d | 19 | S2 | 374 | labelled |
+| 1492 | short10 length | 25 | S2 | 374 | labelled |
+| 1493 | short10 printed_r | 1.2 | S2 | 374 | labelled |
+| 1494 | short10 printed_f | 0.4 | S2 | 374 | labelled |
+| 1495 | short10 end_r | 0.4 | S2 | 374 | labelled |
+| 1496 | short10 eccentricity_max | 0.012 | S2 | 374 | labelled |
+| 1497 | short10 ball_rows | 4 | S2 | 374 | labelled |
+| 1498 | short10 dynamic_n | 254 | S2 | 374 | labelled |
+| 1499 | short10 static_n | 359 | S2 | 374 | labelled |
+| 1500 | short10 mass_g | 26.1 | S2 | 374 | labelled |
+| 1501 | short10 shaft_d_minus | 0.009 | S2 | 374 | labelled |
+| 1502 | short10 outer_d_minus | 0.013 | S2 | 374 | labelled |
+| 1503 | short10 length_minus | 0.2 | S2 | 374 | labelled |
+| 1504 | short12 shaft_d | 12 | S2 | 374 | labelled |
+| 1505 | short12 outer_d | 21 | S2 | 374 | labelled |
+| 1506 | short12 length | 25 | S2 | 374 | labelled |
+| 1507 | short12 printed_r | 1.2 | S2 | 374 | labelled |
+| 1508 | short12 printed_f | 0.4 | S2 | 374 | labelled |
+| 1509 | short12 end_r | 0.8 | S2 | 374 | labelled |
+| 1510 | short12 eccentricity_max | 0.012 | S2 | 374 | labelled |
+| 1511 | short12 ball_rows | 4 | S2 | 374 | labelled |
+| 1512 | short12 dynamic_n | 317 | S2 | 374 | labelled |
+| 1513 | short12 static_n | 407 | S2 | 374 | labelled |
+| 1514 | short12 mass_g | 28.6 | S2 | 374 | labelled |
+| 1515 | short12 shaft_d_minus | 0.009 | S2 | 374 | labelled |
+| 1516 | short12 outer_d_minus | 0.013 | S2 | 374 | labelled |
+| 1517 | short12 length_minus | 0.2 | S2 | 374 | labelled |
+| 1518 | short13 shaft_d | 13 | S2 | 374 | labelled |
+| 1519 | short13 outer_d | 23 | S2 | 374 | labelled |
+| 1520 | short13 length | 25 | S2 | 374 | labelled |
+| 1521 | short13 printed_r | 1.2 | S2 | 374 | labelled |
+| 1522 | short13 printed_f | 0.4 | S2 | 374 | labelled |
+| 1523 | short13 end_r | 0.8 | S2 | 374 | labelled |
+| 1524 | short13 eccentricity_max | 0.012 | S2 | 374 | labelled |
+| 1525 | short13 ball_rows | 4 | S2 | 374 | labelled |
+| 1526 | short13 dynamic_n | 320 | S2 | 374 | labelled |
+| 1527 | short13 static_n | 413 | S2 | 374 | labelled |
+| 1528 | short13 mass_g | 36.3 | S2 | 374 | labelled |
+| 1529 | short13 shaft_d_minus | 0.009 | S2 | 374 | labelled |
+| 1530 | short13 outer_d_minus | 0.013 | S2 | 374 | labelled |
+| 1531 | short13 length_minus | 0.2 | S2 | 374 | labelled |
+| 1532 | short16 shaft_d | 16 | S2 | 374 | labelled |
+| 1533 | short16 outer_d | 28 | S2 | 374 | labelled |
+| 1534 | short16 length | 30 | S2 | 374 | labelled |
+| 1535 | short16 printed_r | 1.5 | S2 | 374 | labelled |
+| 1536 | short16 printed_f | 0.5 | S2 | 374 | labelled |
+| 1537 | short16 end_r | 0.8 | S2 | 374 | labelled |
+| 1538 | short16 eccentricity_max | 0.012 | S2 | 374 | labelled |
+| 1539 | short16 ball_rows | 4 | S2 | 374 | labelled |
+| 1540 | short16 dynamic_n | 582 | S2 | 374 | labelled |
+| 1541 | short16 static_n | 724 | S2 | 374 | labelled |
+| 1542 | short16 mass_g | 60 | S2 | 374 | labelled |
+| 1543 | short16 shaft_d_minus | 0.009 | S2 | 374 | labelled |
+| 1544 | short16 outer_d_minus | 0.013 | S2 | 374 | labelled |
+| 1545 | short16 length_minus | 0.2 | S2 | 374 | labelled |
+| 1546 | short20 shaft_d | 20 | S2 | 374 | labelled |
+| 1547 | short20 outer_d | 32 | S2 | 374 | labelled |
+| 1548 | short20 length | 35 | S2 | 374 | labelled |
+| 1549 | short20 printed_r | 1.5 | S2 | 374 | labelled |
+| 1550 | short20 printed_f | 0.5 | S2 | 374 | labelled |
+| 1551 | short20 end_r | 0.8 | S2 | 374 | labelled |
+| 1552 | short20 eccentricity_max | 0.015 | S2 | 374 | labelled |
+| 1553 | short20 ball_rows | 5 | S2 | 374 | labelled |
+| 1554 | short20 dynamic_n | 777 | S2 | 374 | labelled |
+| 1555 | short20 static_n | 1034 | S2 | 374 | labelled |
+| 1556 | short20 mass_g | 81.6 | S2 | 374 | labelled |
+| 1557 | short20 shaft_d_minus | 0.01 | S2 | 374 | labelled |
+| 1558 | short20 outer_d_minus | 0.016 | S2 | 374 | labelled |
+| 1559 | short20 length_minus | 0.2 | S2 | 374 | labelled |
 
 Data tables (every row cites a source id and page):
 
 - `data/accuracy.csv`: 30 rows
 - `data/materials.csv`: 17 rows
 - `data/ratings.csv`: 30 rows
+- `data/short_sizes.csv`: 7 rows
 - `data/sizes.csv`: 30 rows
 - `data/tolerances.csv`: 30 rows
 - `data/types.csv`: 17 rows
 
-Sources hash: `sha256:1f951caacfe3f00bf2fdecb3a8b2784689379a83177a16c83debca9d7ae36c60` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:88bb8028452f0c6b76e41e922951bb5b56eea5d6867a7620f8780029f15703ef` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -746,7 +846,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lb.linear-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:1f951caacfe3f00bf2fdecb3a8b2784689379a83177a16c83debca9d7ae36c60"
+  "sources_hash": "sha256:88bb8028452f0c6b76e41e922951bb5b56eea5d6867a7620f8780029f15703ef"
 }
 ```
 

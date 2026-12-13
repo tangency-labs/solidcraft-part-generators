@@ -6206,3 +6206,891 @@ status = "derived"
 source = ["S1"]
 page = "375"
 note = "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve."
+
+[[source]]
+id = "S2"
+catalogue = "MISUMI FA 2019 US straight short-type dimension table"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf"
+pages = "374"
+
+[[dimension]]
+id = 1462
+item = "short6 shaft_d"
+value = 6
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1463
+item = "short6 outer_d"
+value = 12
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1464
+item = "short6 length"
+value = 16
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1465
+item = "short6 printed_r"
+value = 1
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1466
+item = "short6 printed_f"
+value = 0.3
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1467
+item = "short6 end_r"
+value = 0.4
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1468
+item = "short6 eccentricity_max"
+value = 0.012
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1469
+item = "short6 ball_rows"
+value = 4
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1470
+item = "short6 dynamic_n"
+value = 113
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1471
+item = "short6 static_n"
+value = 155
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1472
+item = "short6 mass_g"
+value = 6.6
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1473
+item = "short6 shaft_d_minus"
+value = 0.009
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1474
+item = "short6 outer_d_minus"
+value = 0.011
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1475
+item = "short6 length_minus"
+value = 0.2
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1476
+item = "short8 shaft_d"
+value = 8
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1477
+item = "short8 outer_d"
+value = 15
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1478
+item = "short8 length"
+value = 20
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1479
+item = "short8 printed_r"
+value = 1
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1480
+item = "short8 printed_f"
+value = 0.3
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1481
+item = "short8 end_r"
+value = 0.4
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1482
+item = "short8 eccentricity_max"
+value = 0.012
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1483
+item = "short8 ball_rows"
+value = 4
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1484
+item = "short8 dynamic_n"
+value = 155
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1485
+item = "short8 static_n"
+value = 226
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1486
+item = "short8 mass_g"
+value = 14.7
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1487
+item = "short8 shaft_d_minus"
+value = 0.009
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1488
+item = "short8 outer_d_minus"
+value = 0.011
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1489
+item = "short8 length_minus"
+value = 0.2
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1490
+item = "short10 shaft_d"
+value = 10
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1491
+item = "short10 outer_d"
+value = 19
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1492
+item = "short10 length"
+value = 25
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1493
+item = "short10 printed_r"
+value = 1.2
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1494
+item = "short10 printed_f"
+value = 0.4
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1495
+item = "short10 end_r"
+value = 0.4
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1496
+item = "short10 eccentricity_max"
+value = 0.012
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1497
+item = "short10 ball_rows"
+value = 4
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1498
+item = "short10 dynamic_n"
+value = 254
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1499
+item = "short10 static_n"
+value = 359
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1500
+item = "short10 mass_g"
+value = 26.1
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1501
+item = "short10 shaft_d_minus"
+value = 0.009
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1502
+item = "short10 outer_d_minus"
+value = 0.013
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1503
+item = "short10 length_minus"
+value = 0.2
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1504
+item = "short12 shaft_d"
+value = 12
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1505
+item = "short12 outer_d"
+value = 21
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1506
+item = "short12 length"
+value = 25
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1507
+item = "short12 printed_r"
+value = 1.2
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1508
+item = "short12 printed_f"
+value = 0.4
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1509
+item = "short12 end_r"
+value = 0.8
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1510
+item = "short12 eccentricity_max"
+value = 0.012
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1511
+item = "short12 ball_rows"
+value = 4
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1512
+item = "short12 dynamic_n"
+value = 317
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1513
+item = "short12 static_n"
+value = 407
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1514
+item = "short12 mass_g"
+value = 28.6
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1515
+item = "short12 shaft_d_minus"
+value = 0.009
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1516
+item = "short12 outer_d_minus"
+value = 0.013
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1517
+item = "short12 length_minus"
+value = 0.2
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1518
+item = "short13 shaft_d"
+value = 13
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1519
+item = "short13 outer_d"
+value = 23
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1520
+item = "short13 length"
+value = 25
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1521
+item = "short13 printed_r"
+value = 1.2
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1522
+item = "short13 printed_f"
+value = 0.4
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1523
+item = "short13 end_r"
+value = 0.8
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1524
+item = "short13 eccentricity_max"
+value = 0.012
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1525
+item = "short13 ball_rows"
+value = 4
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1526
+item = "short13 dynamic_n"
+value = 320
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1527
+item = "short13 static_n"
+value = 413
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1528
+item = "short13 mass_g"
+value = 36.3
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1529
+item = "short13 shaft_d_minus"
+value = 0.009
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1530
+item = "short13 outer_d_minus"
+value = 0.013
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1531
+item = "short13 length_minus"
+value = 0.2
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1532
+item = "short16 shaft_d"
+value = 16
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1533
+item = "short16 outer_d"
+value = 28
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1534
+item = "short16 length"
+value = 30
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1535
+item = "short16 printed_r"
+value = 1.5
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1536
+item = "short16 printed_f"
+value = 0.5
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1537
+item = "short16 end_r"
+value = 0.8
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1538
+item = "short16 eccentricity_max"
+value = 0.012
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1539
+item = "short16 ball_rows"
+value = 4
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1540
+item = "short16 dynamic_n"
+value = 582
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1541
+item = "short16 static_n"
+value = 724
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1542
+item = "short16 mass_g"
+value = 60
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1543
+item = "short16 shaft_d_minus"
+value = 0.009
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1544
+item = "short16 outer_d_minus"
+value = 0.013
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1545
+item = "short16 length_minus"
+value = 0.2
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1546
+item = "short20 shaft_d"
+value = 20
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1547
+item = "short20 outer_d"
+value = 32
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1548
+item = "short20 length"
+value = 35
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1549
+item = "short20 printed_r"
+value = 1.5
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1550
+item = "short20 printed_f"
+value = 0.5
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1551
+item = "short20 end_r"
+value = 0.8
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1552
+item = "short20 eccentricity_max"
+value = 0.015
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1553
+item = "short20 ball_rows"
+value = 5
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1554
+item = "short20 dynamic_n"
+value = 777
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1555
+item = "short20 static_n"
+value = 1034
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1556
+item = "short20 mass_g"
+value = 81.6
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1557
+item = "short20 shaft_d_minus"
+value = 0.01
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1558
+item = "short20 outer_d_minus"
+value = 0.016
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
+
+[[dimension]]
+id = 1559
+item = "short20 length_minus"
+value = 0.2
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled."
