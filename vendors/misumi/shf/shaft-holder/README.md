@@ -38,3 +38,7 @@ holes, with independent dimension checks and per-size diagnostic overlays.
 D8, 10, 12, 13, 16, 20, 25, 30, 35 and 40 are supported. D15 is not listed
 for standard SHWT. Configurable heights use 0.1 mm increments within each
 printed range; selectable types accept only printed heights.
+
+Wide side-slit SHWTBN/MN/SN/AN D8–25 now use the printed US p.308 table.
+All selectable heights are sampled. Wide D30–40 requires a separate two-clamp
+design and remains refused. SHA remains unfinished. No geometry proof is claimed.

@@ -22,9 +22,9 @@ params = {}
 examples = ["SHSTM8-25", "SHSTB12-15"]
 negative_examples = ["E-SHSTM8-25", "SHA10"]
 [inputs]
-type = { choices = ["SHWTB", "SHWTM", "SHWTS", "SHWTA", "SHWTBH", "SHWTMH", "SHWTSH", "SHWTAH", "SHSTB", "SHSTM", "SHSTS", "SHSTA", "SHSTD", "SHSTBH", "SHSTMH", "SHSTSH", "SHSTAH", "SHSTDH", "SHSTBN", "SHSTMN", "SHSTSN", "SHSTAN", "SHSTBK", "SHSTMK", "SHSTSK"] }
+type = { choices = ["SHWTBN", "SHWTMN", "SHWTSN", "SHWTAN", "SHWTB", "SHWTM", "SHWTS", "SHWTA", "SHWTBH", "SHWTMH", "SHWTSH", "SHWTAH", "SHSTB", "SHSTM", "SHSTS", "SHSTA", "SHSTD", "SHSTBH", "SHSTMH", "SHSTSH", "SHSTAH", "SHSTDH", "SHSTBN", "SHSTMN", "SHSTSN", "SHSTAN", "SHSTBK", "SHSTMK", "SHSTSK"] }
 [guarantee]
-not_guaranteed = ["Draft: standard, wide and dowel SHST; wide side slit and SHA geometry remain unmodeled.", "Clamp screw, thread helix, thread minor diameter, surface roughness and manufacturing tolerances are not modeled.", "No mass or density is printed for this type."]
+not_guaranteed = ["Draft: standard, wide and dowel SHST; wide side slit D30-40 and SHA geometry remain unmodeled.", "Clamp screw, thread helix, thread minor diameter, surface roughness and manufacturing tolerances are not modeled.", "No mass or density is printed for this type."]
 
 [[declares.matches]]
 id = "shst-wide"
@@ -55,3 +55,13 @@ confidence = "exact"
 params = {}
 examples = ["SHWTM8-25", "SHWTMH8-25.6"]
 negative_examples = ["SHWTB15-20", "SHWTM8-25.6"]
+
+[[declares.matches]]
+id = "shwt-wide"
+generator = "holder"
+pattern = '^SHWT[BMSA]N[0-9]+-[0-9]+$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SHWTMN8-25"]
+negative_examples = ["SHWTMN30-40"]

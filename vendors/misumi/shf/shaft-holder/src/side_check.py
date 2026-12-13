@@ -5,6 +5,7 @@ SOURCE = 'S308_SIDE 2019 US p.308 standard side slit table'
 
 
 def evaluate(part, measurement, faces, planar=None):
+    SOURCE = part.spec["source"] + " 2019 US p.308 side slit table"
     rows = Rows()
     s = part.spec
     def num(key):

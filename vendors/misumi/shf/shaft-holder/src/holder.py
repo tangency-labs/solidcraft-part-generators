@@ -13,6 +13,8 @@ DOWEL_SIZES = {r['key']: r for r in read('dowel_sizes')}
 DOWEL_TYPES = {r['key']: r for r in read('dowel_types')}
 TYPES = {r['key']: r for r in read('types')}
 WIDE_TYPES = {r['key']: r for r in read('wide_types')}
+SIDE_WIDE_SIZES = {r['key']: r for r in read('side_wide_sizes')}
+SIDE_WIDE_TYPES = {r['key']: r for r in read('side_wide_types')}
 SIDE_SIZES = {r['key']: r for r in read('side_sizes')}
 SIDE_TYPES = {r['key']: r for r in read('side_types')}
 REFUSED = {r['key']: r['standard'] for r in read('refused')}
@@ -23,7 +25,7 @@ class Holder:
     size: str
     height: float
     @property
-    def spec(self): return (SIDE_SIZES if self.part_type in SIDE_TYPES else WIDE_SIZES if self.part_type in WIDE_TYPES else DOWEL_SIZES if self.part_type in DOWEL_TYPES else SIZES)[self.size]
+    def spec(self): return (SIDE_WIDE_SIZES if self.part_type in SIDE_WIDE_TYPES else SIDE_SIZES if self.part_type in SIDE_TYPES else WIDE_SIZES if self.part_type in WIDE_TYPES else DOWEL_SIZES if self.part_type in DOWEL_TYPES else SIZES)[self.size]
 def parse(code, **opts):
     if opts:
         raise ValueError('Ordering options must be encoded in the catalog code; external alterations are not supported')
@@ -31,17 +33,18 @@ def parse(code, **opts):
     if code.startswith(('E-', 'C-')):
         extra = '; US standard code: '+REFUSED[code] if code in REFUSED else ''
         raise ValueError('not sold on MISUMI US (2019 US catalogue)'+extra)
-    m = re.fullmatch(r'(SHWT[BMSA]H?|SHST[BMSAD]H?|SHST[BMSA]N|SHST[BMS]K)([0-9]+)-([0-9]+(?:\.[0-9])?)', code, flags=re.ASCII)
+    m = re.fullmatch(r'(SHWT[BMSA]N|SHWT[BMSA]H?|SHST[BMSAD]H?|SHST[BMSA]N|SHST[BMS]K)([0-9]+)-([0-9]+(?:\.[0-9])?)', code, flags=re.ASCII)
     if not m:
         if re.match(r'(SHWT|SHA|SHF|SHT|SHPT|SHST[BMS]K|SHST[BMSA]N)',code):
             raise ValueError(code + ': valid type, not modeled')
         raise ValueError('Use SHST type, D and H; alterations are not supported')
     typ, size, h = m.groups()
-    sizes = SIDE_SIZES if typ in SIDE_TYPES else WIDE_SIZES if typ in WIDE_TYPES else DOWEL_SIZES if typ in DOWEL_TYPES else SIZES
-    if size not in sizes: raise ValueError('D must be a size in the 2019 US p.308 table' if typ in SIDE_TYPES else 'D must be a size in the 2019 US p.307 table')
+    sizes = SIDE_WIDE_SIZES if typ in SIDE_WIDE_TYPES else SIDE_SIZES if typ in SIDE_TYPES else WIDE_SIZES if typ in WIDE_TYPES else DOWEL_SIZES if typ in DOWEL_TYPES else SIZES
+    if typ in SIDE_WIDE_TYPES and int(size) >= 30: raise ValueError(code + ': valid type, not modeled; two-clamp wide geometry')
+    if size not in sizes: raise ValueError('D must be a size in the 2019 US p.308 table' if typ in SIDE_TYPES or typ in SIDE_WIDE_TYPES else 'D must be a size in the 2019 US p.307 table')
     row = sizes[size]; height = float(h)
     heights = [float(v) for v in row['heights'].split('|')]
-    if (SIDE_TYPES if typ in SIDE_TYPES else WIDE_TYPES if typ in WIDE_TYPES else DOWEL_TYPES if typ in DOWEL_TYPES else TYPES)[typ]['mode'] == 'H':
+    if (SIDE_WIDE_TYPES if typ in SIDE_WIDE_TYPES else SIDE_TYPES if typ in SIDE_TYPES else WIDE_TYPES if typ in WIDE_TYPES else DOWEL_TYPES if typ in DOWEL_TYPES else TYPES)[typ]['mode'] == 'H':
         if not min(heights) <= height <= max(heights):
             raise ValueError('H outside the printed configurable range (0.1 mm increments)')
     elif height not in heights:

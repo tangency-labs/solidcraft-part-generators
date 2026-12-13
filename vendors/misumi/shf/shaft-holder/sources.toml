@@ -6582,3 +6582,1425 @@ value = 80
 status = "labelled"
 source = ["S308_SIDE"]
 page = "2019 US p.308 standard side slit table"
+
+[[source]]
+id = "S308_WIDE"
+catalogue = "MISUMI 2019 US Shaft Supports"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0308.pdf"
+pages = "308"
+
+[[dimension]]
+id = 772
+item = "SHWT wide D8 D"
+value = 8
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 773
+item = "SHWT wide D8 L"
+value = 62
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 774
+item = "SHWT wide D8 top_extra"
+value = 10
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 775
+item = "SHWT wide D8 T"
+value = 15
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 776
+item = "SHWT wide D8 S"
+value = 6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 777
+item = "SHWT wide D8 W"
+value = 38
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 778
+item = "SHWT wide D8 L1"
+value = 50
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 779
+item = "SHWT wide D8 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 780
+item = "SHWT wide D8 E"
+value = 11
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 781
+item = "SHWT wide D8 screw_d"
+value = 6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 782
+item = "SHWT wide D8 d2"
+value = 6.6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 783
+item = "SHWT wide D8 d1"
+value = 11
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 784
+item = "SHWT wide D8 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 785
+item = "SHWT wide D8 slit"
+value = 2
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 786
+item = "SHWT wide D8 tap_depth"
+value = 12
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 787
+item = "SHWT wide D8 H 10"
+value = 10
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 788
+item = "SHWT wide D8 H 15"
+value = 15
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 789
+item = "SHWT wide D8 H 20"
+value = 20
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 790
+item = "SHWT wide D8 H 25"
+value = 25
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 791
+item = "SHWT wide D8 H 30"
+value = 30
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 792
+item = "SHWT wide D8 H 40"
+value = 40
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 793
+item = "SHWT wide D10 D"
+value = 10
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 794
+item = "SHWT wide D10 L"
+value = 62
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 795
+item = "SHWT wide D10 top_extra"
+value = 11
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 796
+item = "SHWT wide D10 T"
+value = 15
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 797
+item = "SHWT wide D10 S"
+value = 6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 798
+item = "SHWT wide D10 W"
+value = 38
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 799
+item = "SHWT wide D10 L1"
+value = 50
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 800
+item = "SHWT wide D10 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 801
+item = "SHWT wide D10 E"
+value = 12
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 802
+item = "SHWT wide D10 screw_d"
+value = 6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 803
+item = "SHWT wide D10 d2"
+value = 6.6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 804
+item = "SHWT wide D10 d1"
+value = 11
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 805
+item = "SHWT wide D10 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 806
+item = "SHWT wide D10 slit"
+value = 2
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 807
+item = "SHWT wide D10 tap_depth"
+value = 12
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 808
+item = "SHWT wide D10 H 10"
+value = 10
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 809
+item = "SHWT wide D10 H 15"
+value = 15
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 810
+item = "SHWT wide D10 H 20"
+value = 20
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 811
+item = "SHWT wide D10 H 25"
+value = 25
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 812
+item = "SHWT wide D10 H 30"
+value = 30
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 813
+item = "SHWT wide D10 H 40"
+value = 40
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 814
+item = "SHWT wide D10 H 50"
+value = 50
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 815
+item = "SHWT wide D10 H 60"
+value = 60
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 816
+item = "SHWT wide D12 D"
+value = 12
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 817
+item = "SHWT wide D12 L"
+value = 62
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 818
+item = "SHWT wide D12 top_extra"
+value = 12
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 819
+item = "SHWT wide D12 T"
+value = 18
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 820
+item = "SHWT wide D12 S"
+value = 6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 821
+item = "SHWT wide D12 W"
+value = 38
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 822
+item = "SHWT wide D12 L1"
+value = 50
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 823
+item = "SHWT wide D12 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 824
+item = "SHWT wide D12 E"
+value = 12
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 825
+item = "SHWT wide D12 screw_d"
+value = 6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 826
+item = "SHWT wide D12 d2"
+value = 6.6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 827
+item = "SHWT wide D12 d1"
+value = 11
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 828
+item = "SHWT wide D12 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 829
+item = "SHWT wide D12 slit"
+value = 2
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 830
+item = "SHWT wide D12 tap_depth"
+value = 12
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 831
+item = "SHWT wide D12 H 10"
+value = 10
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 832
+item = "SHWT wide D12 H 15"
+value = 15
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 833
+item = "SHWT wide D12 H 20"
+value = 20
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 834
+item = "SHWT wide D12 H 25"
+value = 25
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 835
+item = "SHWT wide D12 H 30"
+value = 30
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 836
+item = "SHWT wide D12 H 40"
+value = 40
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 837
+item = "SHWT wide D12 H 50"
+value = 50
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 838
+item = "SHWT wide D12 H 60"
+value = 60
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 839
+item = "SHWT wide D13 D"
+value = 13
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 840
+item = "SHWT wide D13 L"
+value = 62
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 841
+item = "SHWT wide D13 top_extra"
+value = 12
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 842
+item = "SHWT wide D13 T"
+value = 18
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 843
+item = "SHWT wide D13 S"
+value = 6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 844
+item = "SHWT wide D13 W"
+value = 38
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 845
+item = "SHWT wide D13 L1"
+value = 50
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 846
+item = "SHWT wide D13 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 847
+item = "SHWT wide D13 E"
+value = 12
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 848
+item = "SHWT wide D13 screw_d"
+value = 6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 849
+item = "SHWT wide D13 d2"
+value = 6.6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 850
+item = "SHWT wide D13 d1"
+value = 11
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 851
+item = "SHWT wide D13 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 852
+item = "SHWT wide D13 slit"
+value = 2
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 853
+item = "SHWT wide D13 tap_depth"
+value = 12
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 854
+item = "SHWT wide D13 H 15"
+value = 15
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 855
+item = "SHWT wide D13 H 20"
+value = 20
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 856
+item = "SHWT wide D13 H 25"
+value = 25
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 857
+item = "SHWT wide D13 H 30"
+value = 30
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 858
+item = "SHWT wide D13 H 40"
+value = 40
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 859
+item = "SHWT wide D13 H 50"
+value = 50
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 860
+item = "SHWT wide D13 H 60"
+value = 60
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 861
+item = "SHWT wide D15 D"
+value = 15
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 862
+item = "SHWT wide D15 L"
+value = 62
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 863
+item = "SHWT wide D15 top_extra"
+value = 14
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 864
+item = "SHWT wide D15 T"
+value = 20
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 865
+item = "SHWT wide D15 S"
+value = 6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 866
+item = "SHWT wide D15 W"
+value = 38
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 867
+item = "SHWT wide D15 L1"
+value = 50
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 868
+item = "SHWT wide D15 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 869
+item = "SHWT wide D15 E"
+value = 12
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 870
+item = "SHWT wide D15 screw_d"
+value = 6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 871
+item = "SHWT wide D15 d2"
+value = 6.6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 872
+item = "SHWT wide D15 d1"
+value = 11
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 873
+item = "SHWT wide D15 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 874
+item = "SHWT wide D15 slit"
+value = 2
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 875
+item = "SHWT wide D15 tap_depth"
+value = 12
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 876
+item = "SHWT wide D15 H 15"
+value = 15
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 877
+item = "SHWT wide D15 H 20"
+value = 20
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 878
+item = "SHWT wide D15 H 25"
+value = 25
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 879
+item = "SHWT wide D15 H 30"
+value = 30
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 880
+item = "SHWT wide D15 H 40"
+value = 40
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 881
+item = "SHWT wide D15 H 50"
+value = 50
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 882
+item = "SHWT wide D15 H 60"
+value = 60
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 883
+item = "SHWT wide D16 D"
+value = 16
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 884
+item = "SHWT wide D16 L"
+value = 62
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 885
+item = "SHWT wide D16 top_extra"
+value = 14
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 886
+item = "SHWT wide D16 T"
+value = 20
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 887
+item = "SHWT wide D16 S"
+value = 6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 888
+item = "SHWT wide D16 W"
+value = 38
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 889
+item = "SHWT wide D16 L1"
+value = 50
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 890
+item = "SHWT wide D16 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 891
+item = "SHWT wide D16 E"
+value = 12
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 892
+item = "SHWT wide D16 screw_d"
+value = 6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 893
+item = "SHWT wide D16 d2"
+value = 6.6
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 894
+item = "SHWT wide D16 d1"
+value = 11
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 895
+item = "SHWT wide D16 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 896
+item = "SHWT wide D16 slit"
+value = 2
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 897
+item = "SHWT wide D16 tap_depth"
+value = 12
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 898
+item = "SHWT wide D16 H 15"
+value = 15
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 899
+item = "SHWT wide D16 H 20"
+value = 20
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 900
+item = "SHWT wide D16 H 25"
+value = 25
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 901
+item = "SHWT wide D16 H 30"
+value = 30
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 902
+item = "SHWT wide D16 H 40"
+value = 40
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 903
+item = "SHWT wide D16 H 50"
+value = 50
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 904
+item = "SHWT wide D16 H 60"
+value = 60
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 905
+item = "SHWT wide D20 D"
+value = 20
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 906
+item = "SHWT wide D20 L"
+value = 85
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 907
+item = "SHWT wide D20 top_extra"
+value = 18
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 908
+item = "SHWT wide D20 T"
+value = 25
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 909
+item = "SHWT wide D20 S"
+value = 8
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 910
+item = "SHWT wide D20 W"
+value = 53
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 911
+item = "SHWT wide D20 L1"
+value = 70
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 912
+item = "SHWT wide D20 mount_d"
+value = 9
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 913
+item = "SHWT wide D20 E"
+value = 18
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 914
+item = "SHWT wide D20 screw_d"
+value = 8
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 915
+item = "SHWT wide D20 d2"
+value = 9
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 916
+item = "SHWT wide D20 d1"
+value = 14
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 917
+item = "SHWT wide D20 counter_depth"
+value = 9
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 918
+item = "SHWT wide D20 slit"
+value = 2
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 919
+item = "SHWT wide D20 tap_depth"
+value = 16
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 920
+item = "SHWT wide D20 H 20"
+value = 20
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 921
+item = "SHWT wide D20 H 25"
+value = 25
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 922
+item = "SHWT wide D20 H 30"
+value = 30
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 923
+item = "SHWT wide D20 H 40"
+value = 40
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 924
+item = "SHWT wide D20 H 50"
+value = 50
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 925
+item = "SHWT wide D20 H 60"
+value = 60
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 926
+item = "SHWT wide D20 H 80"
+value = 80
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 927
+item = "SHWT wide D25 D"
+value = 25
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 928
+item = "SHWT wide D25 L"
+value = 85
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 929
+item = "SHWT wide D25 top_extra"
+value = 18
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 930
+item = "SHWT wide D25 T"
+value = 30
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 931
+item = "SHWT wide D25 S"
+value = 8
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 932
+item = "SHWT wide D25 W"
+value = 53
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 933
+item = "SHWT wide D25 L1"
+value = 70
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 934
+item = "SHWT wide D25 mount_d"
+value = 9
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 935
+item = "SHWT wide D25 E"
+value = 18
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 936
+item = "SHWT wide D25 screw_d"
+value = 8
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 937
+item = "SHWT wide D25 d2"
+value = 9
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 938
+item = "SHWT wide D25 d1"
+value = 14
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 939
+item = "SHWT wide D25 counter_depth"
+value = 9
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 940
+item = "SHWT wide D25 slit"
+value = 2
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 941
+item = "SHWT wide D25 tap_depth"
+value = 16
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 942
+item = "SHWT wide D25 H 20"
+value = 20
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 943
+item = "SHWT wide D25 H 25"
+value = 25
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 944
+item = "SHWT wide D25 H 30"
+value = 30
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 945
+item = "SHWT wide D25 H 40"
+value = 40
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 946
+item = "SHWT wide D25 H 50"
+value = 50
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 947
+item = "SHWT wide D25 H 60"
+value = 60
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"
+
+[[dimension]]
+id = 948
+item = "SHWT wide D25 H 80"
+value = 80
+status = "labelled"
+source = ["S308_WIDE"]
+page = "2019 US p.308 wide side slit table"

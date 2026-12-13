@@ -1,0 +1,29 @@
+"""US p.308 wide side-slit table and independent reader contracts."""
+import unittest
+from test_shf import holder
+
+class WideSideTests(unittest.TestCase):
+    def test_all_single_clamp_sizes_and_materials(self):
+        self.assertEqual(set(holder.SIDE_WIDE_SIZES), {'8','10','12','13','15','16','20','25'})
+        for typ in holder.SIDE_WIDE_TYPES:
+            for size, row in holder.SIDE_WIDE_SIZES.items():
+                for height in row['heights'].split('|'):
+                    p = holder.parse(f'{typ}{size}-{height}')
+                    self.assertEqual(p.spec['source'], 'S308_WIDE')
+                    self.assertEqual(p.spec, row)
+        self.assertEqual(holder.SIDE_WIDE_TYPES['SHWTAN']['material'], '5052 Aluminum Alloy')
+
+    def test_refusals(self):
+        for code in ('SHWTMN30-40','SHWTMN35-40','SHWTMN40-40'):
+            with self.assertRaisesRegex(ValueError, 'two-clamp wide geometry'):
+                holder.parse(code)
+        for code in ('SHWTMN8-25.1','SHWTMN8-80','SHWTMNH8-25','SHWTMN6-20'):
+            with self.assertRaises(ValueError): holder.parse(code)
+
+    def test_proof_metadata(self):
+        from test_shf_proof import load
+        proof = load()
+        for size in holder.SIDE_WIDE_SIZES:
+            p = proof.drawing(f'SHWTMN{size}-30')
+            self.assertEqual(p['clip'], [306,420,357,466])
+            self.assertEqual((p['plane'],p['at']), ('x',0))

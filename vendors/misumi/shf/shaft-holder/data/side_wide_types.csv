@@ -1,0 +1,5 @@
+key,mode,material,finish,source,page,status
+SHWTBN,select,1045 Carbon Steel or Equivalent,Black Oxide,S308_WIDE,2019 US p.308,needs_review
+SHWTMN,select,1045 Carbon Steel or Equivalent,Electroless Nickel Plating,S308_WIDE,2019 US p.308,needs_review
+SHWTSN,select,304 Stainless Steel,None,S308_WIDE,2019 US p.308,needs_review
+SHWTAN,select,5052 Aluminum Alloy,Clear Anodize,S308_WIDE,2019 US p.308,needs_review
