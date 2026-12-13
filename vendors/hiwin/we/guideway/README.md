@@ -19,7 +19,7 @@ The data tables preserve thread designations and the catalog's absent K1
 values for size 17. Load ratings and rated moments are retained as catalog
 metadata, not geometric dimensions.
 
-The `parametric/we-rail` development design covers every integer top-mounted rail length from 100–4000 mm across the five sizes, accuracy C/H/P. Each layout satisfies Eq.2.3 with equal end distances no greater than half the pitch. Printed standard ends are retained where possible. This includes every listed and maximum standard length. It uses rectangular
+The `parametric/we-rail` development design covers top-mounted rail lengths from 100–4000 mm whose equal-end holes fit across the five sizes, accuracy C/H/P. Each layout satisfies Eq.2.3 with equal end distances no greater than half the pitch. Printed standard ends are retained where possible. This includes every listed and maximum standard length. It uses rectangular
 envelopes and nominal counterbores; raceways, rounds and chamfers are not
 modeled. Its reader refuses every other code explicitly. CI has not built it.
 
@@ -27,8 +27,8 @@ Remaining work: full rail, block and assembly recipes and Rhai readers, block an
 vector drawing measurements and proof hooks, fillet-fit tests and CI-generated preview. There is no workbench generator in
 this worktree to compare against. No manufacturer CAD was consulted.
 
-The separate `parametric/we-bottom-rail` development design covers the same
-integer lengths from 100–4000 mm with bottom mounting T and accuracy C/H/P (S1 pp.72,75). Two blind
+The separate `parametric/we-bottom-rail` development design covers
+integer lengths from 100–4000 mm whose equal-end holes fit with bottom mounting T and accuracy C/H/P (S1 pp.72,75). Two blind
 holes per station use the printed S nominal major diameter and h depth from
 the underside. Thread helices are not modeled. The independent checker
 measures the rail envelope, cylindrical hole walls, pattern and blind floor
@@ -43,10 +43,18 @@ scales, their ratio and half-stroke uncertainty; the overlay preserves an
 isotropic scale. Raceways remain an explicit gap and this is no drawing-match
 claim. Top-mounted rail, block and assembly proof views remain unfinished.
 
-Both rail readers now cover every integer length from 100 through 4000 mm
+Both rail readers consider integer lengths from 100 through 4000 mm
 using p.72 Eq.2.3. Configuration rows select the hole-station topology;
 reader parameters supply the requested length and equal end distances.
 The extra 21_100 row covers two stations at E=25 mm, which no standard-end
 row in the previous design represented. Existing standard-length rows stay
 unchanged. Geometry
 execution and parameter override behavior still require PR CI validation.
+
+Equal-end layouts that touch or cut through an end face are refused. The end
+clearance must exceed half the printed counterbore D for top mounting, or half
+the nominal thread S diameter for bottom mounting (S1 pp.73,75). This is a
+geometric containment condition, not a catalog minimum E. The p.72 constraint
+E <= P/2 leaves no alternative symmetric station count in those cases. Custom
+end arrangements require agreement with HIWIN. For example, 121 mm size 17
+rails have E=0.5 mm and are refused for both mounting types.

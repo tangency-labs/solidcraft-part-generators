@@ -50,3 +50,7 @@ WER50R4000H
 # Canonical length fields, pp.63,72
 !WER17R0110P # Length field must not have leading zeros
 !WEW27CC2R01000ZAP # Assembly length field must not have leading zeros
+
+# Equal-end holes intersect the rail end; custom ends need agreement.
+!WER17R121C
+!WER17T121C

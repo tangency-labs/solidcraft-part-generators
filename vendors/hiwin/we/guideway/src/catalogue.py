@@ -72,6 +72,19 @@ def rail_layout(size, length):
     return count, end
 
 
+def rail_holes_fit(size, end, mounting):
+    """Strictly contain nominal holes within the selected equal-end envelope.
+
+    This is a geometric fit condition, not a new catalog minimum E. A layout
+    that fails needs a custom end arrangement agreed with the manufacturer.
+    """
+    if mounting == 'R':
+        diameter = float(BLOCKS['WEH' + str(size) + 'CA']['D'])
+    else:
+        diameter = float(re.match(r'M([0-9.]+)', BOTTOM[size]['S'])[1])
+    return end > diameter / 2
+
+
 def parse(code, **opts):
     code = code.strip().upper()
     pieces = code.split('+')
@@ -113,6 +126,8 @@ def parse(code, **opts):
         raise ValueError('pp.63,72: rail length must be 100 to 4000 mm, without leading zeros')
     length = int(length_text or 0)
     stations, end = rail_layout(size, length) if length else (0, 0)
+    if length and not rail_holes_fit(size, end, fields['rail_mount']):
+        raise ValueError('pp.72-75: selected equal-end layout intersects a nominal mounting hole; custom end distances require HIWIN agreement')
     if kind == 'assembly' and int(fields['count']) * float(spec['L']) > length:
         raise ValueError('p.73/74: block envelopes cannot fit on this rail length')
     if kind != 'rail':

@@ -1,5 +1,5 @@
 """Design table projection; no SolidCraft or optional PDF dependencies."""
-from .catalogue import read, rail_layout
+from .catalogue import read, rail_layout, rail_holes_fit
 
 
 def tables(design):
@@ -10,6 +10,8 @@ def tables(design):
         for row in lengths:
             for value in range(100, int(row['max_length']) + 1):
                 count, end = rail_layout(int(row['size']), value)
+                if not rail_holes_fit(int(row['size']), end, mounting):
+                    continue
                 template_length = (count - 1) * int(row['P']) + 2 * int(row['E'])
                 if template_length < 100:
                     template_length = 100

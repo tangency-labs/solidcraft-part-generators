@@ -11,7 +11,7 @@ SPEC = importlib.util.spec_from_file_location(
 PKG = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = PKG
 SPEC.loader.exec_module(PKG)
-from hiwin_we_test.catalogue import BLOCKS, BOTTOM, LENGTHS, parse, rail_layout
+from hiwin_we_test.catalogue import BLOCKS, BOTTOM, LENGTHS, parse, rail_layout, rail_holes_fit
 from hiwin_we_test.check import specification_rows
 from hiwin_we_test.tables import tables
 
@@ -424,7 +424,10 @@ class AllRailLengths(unittest.TestCase):
             configs = {c['params']['name']: c['params']['values']
                        for c in commands if c['command'] == 'config.row'}
             rows = next(iter(tables(design).values()))
-            self.assertEqual(len(rows) - 1, 5 * 3901 * 3)
+            mounting = 'R' if design == 'we-rail' else 'T'
+            expected = sum(rail_holes_fit(size, rail_layout(size, length)[1], mounting)
+                           for size in LENGTHS for length in range(100, 4001)) * 3
+            self.assertEqual(len(rows) - 1, expected)
             for row in rows[1:]:
                 part = parse(row[0])
                 values = configs[row[2]]
@@ -457,3 +460,23 @@ class RailOptionParity(unittest.TestCase):
             mounting = 'R' if entry['id'] == 'we-rail' else 'T'
             for size in BOTTOM:
                 self.assertIsNotNone(re.fullmatch(entry['pattern'], f'WER{size}{mounting}1000P+RC'))
+
+
+class RailEndFit(unittest.TestCase):
+    def test_tangent_and_breakthrough_holes_are_refused(self):
+        for size in LENGTHS:
+            for mounting in ('R', 'T'):
+                for length in range(100, 4001):
+                    _, end = rail_layout(size, length)
+                    code = f'WER{size}{mounting}{length}C'
+                    if rail_holes_fit(size, end, mounting):
+                        self.assertEqual(parse(code).end, end)
+                    else:
+                        with self.assertRaisesRegex(ValueError, 'nominal mounting hole'):
+                            parse(code)
+
+    def test_top_counterbores_and_bottom_nominal_threads_use_their_own_radius(self):
+        self.assertFalse(rail_holes_fit(17, 3, 'R'))
+        self.assertTrue(rail_holes_fit(17, 3, 'T'))
+        self.assertFalse(rail_holes_fit(17, 3.75, 'R'))
+        self.assertFalse(rail_holes_fit(17, 2, 'T'))

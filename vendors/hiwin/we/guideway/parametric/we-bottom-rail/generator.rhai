@@ -58,7 +58,7 @@ fn resolve(fields) {
     let rail_length = parse_int(code.sub_string(6, code.len() - 7));
     let end_distance = table("bottom_rail_codes", code, "end_distance");
     if configuration == () || end_distance == () {
-        refuse("end_distance", "p.72 Eq.2.3: no equal-end station layout is available");
+        refuse("end_distance", "pp.72-75: selected equal-end layout intersects a nominal mounting hole; custom end distances require HIWIN agreement");
     }
     let params = #{ ordering_code: ordering_code, rail_length: rail_length.to_string(), end_distance: end_distance.to_string() };
     let props = #{ part_number: ordering_code, description: "HIWIN WE rail development envelope. S1 pp.72,75. Raceway geometry, rounds and chamfers not modeled. Nominal blind thread envelopes; thread helices not modeled. RC caps are omitted (appearance, approximate). Not made or checked by HIWIN." };
