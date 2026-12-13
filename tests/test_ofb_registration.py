@@ -27,7 +27,7 @@ class Registration(unittest.TestCase):
 
     def test_unsupported_geometries_are_explicit(self):
         generator = registry.find('MPTSZ10-20')
-        for code in ('MPTSZ10-20', 'MPTNZ10-20', 'MDZB10-20'):
+        for code in ('MPTSZ10-20', 'MDZB10-20'):
             with self.subTest(code=code):
                 with self.assertRaisesRegex(ValueError, 'valid type, not modeled'):
                     generator.parse(code)

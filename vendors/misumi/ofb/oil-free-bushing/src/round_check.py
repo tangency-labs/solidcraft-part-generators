@@ -13,7 +13,7 @@ from .flange_check import evaluate as envelope
 
 def positions(spec):
     """Printed mounting coordinates; compact holes use F/A, not round P.C.D."""
-    if spec['type'] == 'SHTNZ':
+    if spec['type'] in ('SHTNZ', 'MPTNZ'):
         a = float(spec['compact_height_mm'])/2
         if spec['hole_count'] == '2':
             return [(0, a), (0, -a)]
@@ -28,13 +28,13 @@ def positions(spec):
 
 def evaluate(code, measurement, faces, flange_thickness=None, recess_depths=()):
     spec = catalogue(code)
-    if spec['type'] not in ('MPTZ', 'SHTZ', 'SHTNZ'):
+    if spec['type'] not in ('MPTZ', 'MPTNZ', 'SHTZ', 'SHTNZ'):
         raise ValueError('round flange checker requires MPTZ or SHTZ')
     rows = envelope(code, measurement, faces)
     measured = {'H flange diameter', 'T flange thickness', 't counterbore depth',
                 'd1 mounting clearance diameter', 'd2 counterbore diameter',
                 'P.C.D. mounting circle', 'mounting hole count'}
-    if spec['type'] == 'SHTNZ':
+    if spec['type'] in ('SHTNZ', 'MPTNZ'):
         measured.update(('F compact flat spacing', 'A compact flange height'))
     rows.rows = [r for r in rows.rows if r[1] not in measured]
     source = spec['source'] + ' 2019 US p.' + spec['page']
@@ -51,7 +51,7 @@ def evaluate(code, measurement, faces, flange_thickness=None, recess_depths=()):
     count = int(spec['hole_count'])
     pitch = float(spec['pcd_mm'])
     locations = positions(spec)
-    if spec['type'] == 'SHTNZ':
+    if spec['type'] in ('SHTNZ', 'MPTNZ'):
         bodies = measurement.get('bodies', [])
         bbox = bodies[0].get('bbox', {}) if len(bodies) == 1 else {}
         low, high = bbox.get('min'), bbox.get('max')
@@ -70,7 +70,7 @@ def evaluate(code, measurement, faces, flange_thickness=None, recess_depths=()):
         # A separate center check prevents a diameter match at the wrong pitch.
         candidates = [c for c in off_axis
                       if math.hypot(c['origin'][1]-y, c['origin'][2]-z) <= .005]
-        if spec['type'] == 'SHTNZ':
+        if spec['type'] in ('SHTNZ', 'MPTNZ'):
             for axis, coordinate, label in [(1, y, 'F mounting coordinate'),
                                              (2, z, 'A mounting coordinate')]:
                 rows.num(label + ' ' + str(index+1), coordinate,

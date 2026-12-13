@@ -39,7 +39,7 @@ class BronzeFlange(unittest.TestCase):
         module = gen.module('bronze_flange')
         self.assertEqual(set(module.COMPACT), {'6', '8', '10', '12', '16', '20', '25', '30'})
         for code in module.samples():
-            if not code.startswith('SHTNZ'):
+            if not code.startswith(('SHTNZ', 'MPTNZ')):
                 continue
             with self.subTest(code=code):
                 spec = gen.parse(code).spec
@@ -59,8 +59,9 @@ class BronzeFlange(unittest.TestCase):
     def test_compact_measurements_reject_wrong_mounting_pattern(self):
         gen = registry.find('SHTNZ16-25')
         checker = gen.module('round_check')
-        for code in gen.module('bronze_flange').samples():
-            if not code.startswith('SHTNZ'):
+        for code in gen.module('bronze_flange').samples() + [
+                c for c in gen.module('flange').samples() if c.startswith('MPTNZ')]:
+            if not code.startswith(('SHTNZ', 'MPTNZ')):
                 continue
             spec = gen.parse(code).spec
             def midpoint(field, prefix):
@@ -93,20 +94,21 @@ class BronzeFlange(unittest.TestCase):
         import json
         import math
         gen = registry.find('SHTNZ16-25')
-        specs = gen.module('bronze_flange').COMPACT
+        specs = {'SHTNZ'+s: r for s, r in gen.module('bronze_flange').COMPACT.items()}
+        specs.update({k+s: r for (k, s), r in gen.module('flange').SIZES.items() if k == 'MPTNZ'})
         owners = set()
         for count in (2, 4):
             folder = gen.dir / 'parametric' / ('ofb-compact-'+str(count))
             commands = json.loads((folder / (folder.name+'.recipe.json')).read_text())['commands']
             configs = {c['params']['name']: c['params']['values'] for c in commands
                        if c['command'] == 'config.row'}
-            expected = {'SHTNZ'+s for s, r in specs.items() if int(r['hole_count']) == count}
+            expected = {s for s, r in specs.items() if int(r['hole_count']) == count}
             self.assertEqual(set(configs), expected)
             self.assertFalse(owners.intersection(configs))
             owners.update(configs)
             self.assertFalse(any('fillet' in c['command'] for c in commands))
             for key, values in configs.items():
-                row = specs[key[5:]]
+                row = specs[key]
                 self.assertEqual(float(values['param:flat_width']), float(row['outer_mm'])+6)
                 self.assertEqual(float(values['param:mount_a']), float(row['compact_height_mm']))
                 self.assertEqual(float(values['param:mount_f']), float(row['flat_spacing_mm'] or 0))
@@ -120,4 +122,4 @@ class BronzeFlange(unittest.TestCase):
                 for i, a in enumerate(points):
                     for b in points[i+1:]:
                         self.assertGreater(math.dist(a, b), 2*radius)
-        self.assertEqual(len(owners), 8)
+        self.assertEqual(len(owners), 20)

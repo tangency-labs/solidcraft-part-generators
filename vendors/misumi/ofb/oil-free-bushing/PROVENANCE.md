@@ -51,14 +51,14 @@ Data tables (every row cites a source id and page):
 - `data/straight-end-details.csv`: 9 rows
 - `data/straight-sizes.csv`: 42 rows
 
-Sources hash: `sha256:5c4cfc1ebafb4cacb59fcf8aed5e35b40f45af94623cdd113552f7870b0f397d` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:9ace9d55d17c38fd2a3e180cf738b45060734157516a63e518a197166f8a524b` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 152.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 154.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -70,7 +70,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Draft: SolidCraft insertion and face measurement hooks await CI validation.
 - Printed end treatments and guides are not modeled; independent checks declare GAP rows.
 - Graphite distribution and surface texture are not modeled.
-- Page 447 square and compact flange types and other US types are valid types, not modeled.
+- Page 447 square flange types and other US types are valid types, not modeled.
 - Drawing overlays and independent mass validation remain outstanding; no density is assumed.
 
 ## Stamp stored on a placed part
@@ -80,7 +80,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.ofb.oil-free-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:5c4cfc1ebafb4cacb59fcf8aed5e35b40f45af94623cdd113552f7870b0f397d"
+  "sources_hash": "sha256:9ace9d55d17c38fd2a3e180cf738b45060734157516a63e518a197166f8a524b"
 }
 ```
 

@@ -32,7 +32,7 @@ catalogue = "MISUMI FA 2019 US: F7 flange integrated oil-free bushings"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0446_001.pdf"
 pages = "447: MPTZ/MPTSZ/MPTNZ F7 ordering table and dimensioned views"
 status = "published"
-notes = "d F7, D h7, L, H, T, t, d1, d2, P.C.D., W, F and A transcribed independently. W applies to square flanges; F and A to compact flanges. Mounting hole count from the views. Length deviations -0.3/-0.1 mm; T deviations -0.1/0 mm. High Tensile Brass Alloy with graphite. End treatments and guide detail are transcribed in flange-end-details.csv, including detail A opposite-side extent 2-4 mm. They remain unmodeled runtime GAP rows. No mass or density claim."
+notes = "d F7, D h7, L, H, T, t, d1, d2, P.C.D., W, F and A transcribed independently. W applies to square flanges; F and A to compact flanges. MPTNZ compact recipes now cover every listed size and length; MPTSZ square recipes remain outstanding. Mounting hole count from the views. Length deviations -0.3/-0.1 mm; T deviations -0.1/0 mm. High Tensile Brass Alloy with graphite. End treatments and guide detail are transcribed in flange-end-details.csv, including detail A opposite-side extent 2-4 mm. They remain unmodeled runtime GAP rows. No mass or density claim."
 
 [[source]]
 id = "S1"
