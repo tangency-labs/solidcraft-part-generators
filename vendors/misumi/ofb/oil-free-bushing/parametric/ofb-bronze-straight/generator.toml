@@ -5,7 +5,7 @@ license = "CC0-1.0"
 model = "ofb-bronze-straight.sc"
 
 [parameters]
-part_type = { type = "choice", values = ["MPBZ", "MPBZU", "SHBZ", "SHBR", "SHFZ", "MPTZ", "MPTSZ", "MPTNZ", "MPGZ", "MPSZ", "MPKZ", "MPTP", "MPTNP", "MDZB", "MDZF", "MDZW", "BFLB", "MDRA", "MDRAW", "C-MUBZ", "C-MUBZU", "C-MUFZ", "C-MUFZU", "C-MUTNZ", "C-MUTSZ", "C-MUTZ", "E-MUGZ", "E-SHBZ", "E-SHFZ", "E-SHTNZ", "E-SHTZ"] }
+part_type = { type = "choice", values = ["MPBR", "MPBRU", "MPBP", "MPBPU", "MPFZ", "MPFZU", "MPIZ", "MPITZ", "MPCZ", "MPCTZ", "MPWZ", "MPWTZ", "SHTZ", "SHTNZ", "MPNT", "MPNTW", "MPBZ", "MPBZU", "SHBZ", "SHBR", "SHFZ", "MPTZ", "MPTSZ", "MPTNZ", "MPGZ", "MPSZ", "MPKZ", "MPTP", "MPTNP", "MDZB", "MDZF", "MDZW", "BFLB", "MDRA", "MDRAW", "C-MUBZ", "C-MUBZU", "C-MUFZ", "C-MUFZU", "C-MUTNZ", "C-MUTSZ", "C-MUTZ", "E-MUGZ", "E-SHBZ", "E-SHFZ", "E-SHTNZ", "E-SHTZ"] }
 size_code = { type = "text", min = 1, max = 4, escape = "[A-Za-z0-9]" }
 length = { type = "int", min = 1, max = 200 }
 

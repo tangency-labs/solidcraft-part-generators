@@ -41,3 +41,35 @@ url = "https://us.misumi-ec.com/"
 pages = "US code resolution checked 2026-12-11; availability only"
 status = "published"
 notes = "Supplied availability lookup, not a dimensional source. Economy prefixes are unavailable; only exact resolved counterparts are named."
+
+[[source]]
+id = "S444"
+catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0444.pdf"
+pages = "444: MPBR/MPBRU and MPBP/MPBPU type labels"
+status = "published"
+notes = "Type inventory only. No dimensions transcribed or geometry claimed; valid types are refused as not modeled, without size or option validation."
+
+[[source]]
+id = "S445"
+catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0444.pdf"
+pages = "445: MPFZ/MPFZU type labels"
+status = "published"
+notes = "Type inventory only. No dimensions transcribed or geometry claimed; valid types are refused as not modeled, without size or option validation."
+
+[[source]]
+id = "S448"
+catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0448.pdf"
+pages = "448: MPIZ/MPITZ, MPCZ/MPCTZ and MPWZ/MPWTZ type labels"
+status = "published"
+notes = "Type inventory only. No dimensions transcribed or geometry claimed; valid types are refused as not modeled, without size or option validation."
+
+[[source]]
+id = "S450"
+catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0450.pdf"
+pages = "450: SHTZ/SHTNZ and MPNT/MPNTW type labels"
+status = "published"
+notes = "Type inventory only. No dimensions transcribed or geometry claimed; valid types are refused as not modeled, without size or option validation."

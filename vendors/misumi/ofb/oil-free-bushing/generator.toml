@@ -18,7 +18,7 @@ vendor = "MISUMI"
 [[declares.matches]]
 id = "ofb-us"
 generator = "part"
-pattern = '^(?:[EC]-)?(?:MPBZU?|MPTSZ|MPTNZ|MPTZ|SHBZ|SHBR|SHFZ|MPGZ|MPSZ|MPKZ|MPTNP|MPTP|MDZB|MDZF|MDZW|BFLB|MDRAW|MDRA|MUBZU?|MUTSZ|MUTNZ|MUTZ|MUFZU?|MUGZ|SHTNZ|SHTZ)[0-9].*$'
+pattern = '^(?:[EC]-)?(?:MPBR|MPBRU|MPBP|MPBPU|MPFZ|MPFZU|MPIZ|MPITZ|MPCZ|MPCTZ|MPWZ|MPWTZ|SHTZ|SHTNZ|MPNT|MPNTW|MPBZU?|MPTSZ|MPTNZ|MPTZ|SHBZ|SHBR|SHFZ|MPGZ|MPSZ|MPKZ|MPTNP|MPTP|MDZB|MDZF|MDZW|BFLB|MDRAW|MDRA|MUBZU?|MUTSZ|MUTNZ|MUTZ|MUFZU?|MUGZ|SHTNZ|SHTZ)[0-9].*$'
 flags = "i"
 confidence = "exact"
 params = {}
@@ -29,4 +29,4 @@ negative_examples = ["HBLFS6", "HNTT8-6"]
 type = { choices = ["MPBZ", "MPBZU", "SHBZ", "SHBR", "SHFZ", "MPTZ"] }
 
 [guarantee]
-not_guaranteed = ["Draft: SolidCraft insertion and face measurement hooks await CI validation.", "Printed end treatments and guides are not modeled; independent checks declare GAP rows.", "Graphite distribution and surface texture are not modeled.", "Square and compact flange types and other US types are valid types, not modelled.", "Drawing overlays and independent mass validation remain outstanding; no density is assumed."]
+not_guaranteed = ["Draft: SolidCraft insertion and face measurement hooks await CI validation.", "Printed end treatments and guides are not modeled; independent checks declare GAP rows.", "Graphite distribution and surface texture are not modeled.", "Square and compact flange types and other US types are valid types, not modeled.", "Drawing overlays and independent mass validation remain outstanding; no density is assumed."]

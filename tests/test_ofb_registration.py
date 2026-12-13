@@ -26,7 +26,7 @@ class Registration(unittest.TestCase):
         generator = registry.find('MPTSZ10-20')
         for code in ('MPTSZ10-20', 'MPTNZ10-20', 'MDZB10-20'):
             with self.subTest(code=code):
-                with self.assertRaisesRegex(ValueError, 'valid type, not modelled'):
+                with self.assertRaisesRegex(ValueError, 'valid type, not modeled'):
                     generator.parse(code)
 
     def test_no_alterations(self):
@@ -90,3 +90,29 @@ class InsertedBodyMeasurements(unittest.TestCase):
                 model.spec_check(generator, generator.parse('SHBZ10-12'),
                                  Path('unused.sc'), '.lane', 'InsertedBushing', 'SHBZ10-12')
             self.assertIs(module.run_measure, hook)
+
+
+class AdditionalUSRefusals(unittest.TestCase):
+    def test_known_types_have_registered_refusals(self):
+        groups = {
+            '444': ('MPBR', 'MPBRU', 'MPBP', 'MPBPU'),
+            '445': ('MPFZ', 'MPFZU'),
+            '448': ('MPIZ', 'MPITZ', 'MPCZ', 'MPCTZ', 'MPWZ', 'MPWTZ'),
+            '450': ('SHTZ', 'SHTNZ', 'MPNT', 'MPNTW'),
+        }
+        for page, types in groups.items():
+            for kind in types:
+                code = kind + '10-20'
+                with self.subTest(code=code):
+                    generator = registry.find(code)
+                    self.assertEqual(generator.id, 'misumi.ofb.oil-free-bushing')
+                    with self.assertRaisesRegex(ValueError,
+                            'valid type, not modeled.*p.' + page):
+                        generator.parse(code)
+                    for folder in (generator.dir / 'parametric').iterdir():
+                        script = (folder / 'generator.rhai').read_text()
+                        self.assertIn('"' + kind + '"', script)
+                        self.assertLess(script.index('valid type, not modeled'),
+                                        script.index('table("sizes"'))
+                    with self.assertRaisesRegex(ValueError, 'not sold on MISUMI US'):
+                        generator.parse('E-' + code)

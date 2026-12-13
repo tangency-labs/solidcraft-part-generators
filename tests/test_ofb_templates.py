@@ -55,7 +55,9 @@ class ReaderTemplates(unittest.TestCase):
                 self.assertEqual(len(owners), 1, owners)
 
     def test_known_unsupported_types_reach_explicit_refusal(self):
-        types = ('MPGZ', 'MPSZ', 'MPKZ', 'MPTP', 'MPTNP', 'MPTSZ', 'MPTNZ',
+        types = ('MPBR', 'MPBRU', 'MPBP', 'MPBPU', 'MPFZ', 'MPFZU',
+                 'MPIZ', 'MPITZ', 'MPCZ', 'MPCTZ', 'MPWZ', 'MPWTZ',
+                 'SHTZ', 'SHTNZ', 'MPNT', 'MPNTW', 'MPGZ', 'MPSZ', 'MPKZ', 'MPTP', 'MPTNP', 'MPTSZ', 'MPTNZ',
                  'MDZB', 'MDZF', 'MDZW', 'BFLB', 'MDRA', 'MDRAW')
         for folder, template, _ in self.designs():
             for kind in types:
@@ -64,5 +66,5 @@ class ReaderTemplates(unittest.TestCase):
                     self.assertIsNotNone(fields)
                     self.assertEqual(fields['part_type'], kind)
             script = (folder / 'generator.rhai').read_text()
-            self.assertLess(script.index('valid type, not modelled'),
+            self.assertLess(script.index('valid type, not modeled'),
                             script.index('table("sizes"'))

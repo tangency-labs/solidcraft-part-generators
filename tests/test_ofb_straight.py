@@ -60,7 +60,7 @@ class OrderingRouting(unittest.TestCase):
         from ofb_straight_src.ordering import NOT_MODELLED, catalogue
         for kind, page in NOT_MODELLED.items():
             with self.subTest(kind=kind), self.assertRaisesRegex(
-                    ValueError, 'valid type, not modelled.*p.' + page):
+                    ValueError, 'valid type, not modeled.*p.' + page):
                 catalogue(kind + '10-20')
         for code in ('E-SHBZ10-12', 'C-MPTZ12-30'):
             with self.assertRaisesRegex(ValueError, 'not sold on MISUMI US'):

@@ -10,9 +10,10 @@ fn resolve(fields) {
         if rejected == "E-SHFZ30-50" { message += "; US standard code: SHFZ30-50"; }
         refuse("invalid", message);
     }
-    let unmodeled = ["MPGZ", "MPSZ", "MPKZ", "MPTP", "MPTNP", "MPTSZ", "MPTNZ",
+    let unmodeled = ["MPBR", "MPBRU", "MPBP", "MPBPU", "MPFZ", "MPFZU", "MPIZ", "MPITZ", "MPCZ", "MPCTZ", "MPWZ", "MPWTZ", "SHTZ", "SHTNZ", "MPNT", "MPNTW",
+                     "MPGZ", "MPSZ", "MPKZ", "MPTP", "MPTNP", "MPTSZ", "MPTNZ",
                      "MDZB", "MDZF", "MDZW", "BFLB", "MDRA", "MDRAW"];
-    if unmodeled.contains(typ) { refuse("invalid", typ + ": valid type, not modelled"); }
+    if unmodeled.contains(typ) { refuse("invalid", typ + ": valid type, not modeled"); }
     let key = typ + size;
     let lengths = table("sizes", key, "lengths");
     if lengths == () { refuse("invalid", "size not listed on 2019 US p.449"); }

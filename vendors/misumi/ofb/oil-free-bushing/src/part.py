@@ -17,7 +17,7 @@ def parse(code, **opts):
         raise ValueError('no ordering alterations are listed for these US types')
     spec = ordering.catalogue(code)
     if spec['type'] in ('MPTSZ', 'MPTNZ'):
-        raise ValueError(spec['type'] + ': valid type, not modelled (2019 US p.447)')
+        raise ValueError(spec['type'] + ': valid type, not modeled (2019 US p.447)')
     return Part(code.strip().upper(), spec)
 
 

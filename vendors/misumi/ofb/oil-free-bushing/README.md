@@ -119,3 +119,9 @@ checks and CI camera views. `codes.txt` enumerates every prepared size and
 length, plus Economy, unfinished type and invalid-length refusals. No Checked
 status is claimed. Square and compact flange ordering tables remain available
 for future recipes, but the registered reader refuses these types explicitly.
+
+US types on pp.444–445 (MPBR/MPBRU, MPBP/MPBPU, MPFZ/MPFZU),
+p.448 (MPIZ/MPITZ, MPCZ/MPCTZ, MPWZ/MPWTZ), and p.450
+(SHTZ/SHTNZ, MPNT/MPNTW) are explicitly refused as valid types, not modeled.
+This is a type inventory only; it validates no size or option. In particular,
+SHTZ/SHTNZ are flanged bronze bushings, not thrust washers.
