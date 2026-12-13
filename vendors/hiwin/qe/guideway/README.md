@@ -2,7 +2,7 @@
 
 Version 0.1.0 contains a catalog transcription and an incomplete block recipe.
 It is not a usable generator.
-Block codes now select their configuration rows; standalone rail codes select the new rail design. Assemblies still refuse insertion. No Checked or Reviewed claim is made.
+Block codes now select their configuration rows; standalone rail codes select the new rail design. Two-block assemblies now select a separate recipe with block centers at one-quarter and three-quarters of the rail length. Other block counts still refuse insertion. Assembly mounting-hole probes remain unfinished. No Checked or Reviewed claim is made.
 
 The source is HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6.
 Printed pages 116–118 give 30 block variants across sizes 15, 20, 25, 30 and 35.

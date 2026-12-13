@@ -63,7 +63,7 @@ def evaluate(part, measurements):
             # a numeric pass or a failed measurement disguised as a GAP.
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
                               'DECLARED GAP: no cited material density.'))
-        elif (part.kind == 'rail' and name == 'E'
+        elif (part.kind != 'block' and name == 'E'
               and (part.length-2*float(row['value'])) % float(part.spec['P']) != 0):
             # Equal printed end distances require L = 2E + nP. The chapter
             # gives no cut-end rule for other lengths. Keep the printed value
@@ -72,7 +72,7 @@ def evaluate(part, measurements):
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
                               'DECLARED GAP: ordered length cannot have printed E '
                               'at both ends at printed pitch; cut-end rule is not established.'))
-        elif part.kind == 'block' and name in UNMODELED_BLOCK_DIMENSIONS:
+        elif part.kind != 'rail' and name in UNMODELED_BLOCK_DIMENSIONS:
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
                               'DECLARED GAP: '+UNMODELED_BLOCK_DIMENSIONS[name]))
         elif (part.kind == 'rail' and name == 'P'
@@ -345,9 +345,43 @@ def block_depth_commands(part, measurement, faces):
     return commands
 
 
+def assembly_measurements(part, measurement):
+    """Check all three separate bodies; never infer their sizes from the recipe.
+
+    The rail is identified by the lowest Z bound. Both blocks must be closed
+    and disjoint in Y. Retain the worst residual so one correct block cannot
+    hide an incorrect sibling. Hole and shoulder probes remain outstanding.
+    """
+    bodies = measurement.get('bodies', [])
+    if len(bodies) != 3:
+        return {}
+    bounds = [closed_bounds({'bodies': [body]}) for body in bodies]
+    if any(bound is None for bound in bounds):
+        return {}
+    ordered = sorted(zip(bounds, bodies), key=lambda item: item[0][0][2])
+    (rail_lo, rail_hi), rail = ordered[0]
+    blocks = sorted(ordered[1:], key=lambda item: item[0][0][1])
+    if rail_hi[2] >= min(bound[1][2] for bound, _ in blocks):
+        return {}
+    if blocks[0][0][1][1] >= blocks[1][0][0][1]:
+        return {}
+    actual = dict(WR=rail_hi[0]-rail_lo[0], HR=rail_hi[2]-rail_lo[2],
+                  rail_length=rail_hi[1]-rail_lo[1])
+    expected = {r['dimension']: float(r['value']) for r in spec_rows(part)
+                if r['dimension'] in ('W', 'H', 'H1', 'L_max')}
+    probes = [block_measurements({'bodies': [body]}) for _, body in blocks]
+    for label, value in expected.items():
+        actual[label] = max((probe[label] for probe in probes),
+                            key=lambda observed: abs(observed-value))
+    return actual
+
+
 def check(part, design, out):
     if part.kind == 'assembly':
-        return evaluate(part, {})
+        result = run_measure(design, [
+            {'command': 'inspect.measure', 'params': {}},
+        ], out, 'qe-assembly')
+        return evaluate(part, assembly_measurements(part, result[0]))
     if part.kind == 'block':
         result = run_measure(design, [
             {'command': 'inspect.measure', 'params': {}},

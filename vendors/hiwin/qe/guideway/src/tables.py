@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 
 def tables(design):
-    if design not in ('qe-guideway', 'qe-rail'):
+    if design not in ('qe-guideway', 'qe-rail', 'qe-assembly'):
         raise ValueError(design)
     result = {}
     for name in ('blocks.csv', 'protection.csv'):

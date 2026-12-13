@@ -67,7 +67,7 @@ class QE(unittest.TestCase):
             missing = check.evaluate(part, {}).rows
             self.assertTrue(all(r[0] is False for r in missing
                                 if r[1] not in check.MASS_DIMENSIONS
-                                and not (part.kind == 'block' and
+                                and not (part.kind != 'rail' and
                                          r[1] in check.UNMODELED_BLOCK_DIMENSIONS)))
 
     def test_explicit_feature_gaps_all_blocks_and_protection_options(self):

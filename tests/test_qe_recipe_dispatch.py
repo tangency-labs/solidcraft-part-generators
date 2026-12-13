@@ -43,3 +43,33 @@ class RecipeDispatch(unittest.TestCase):
         for recipe in (ROOT/'parametric').glob('*/*.recipe.json'):
             commands = json.loads(recipe.read_text())['commands']
             self.assertFalse(any('fillet' in c['command'] for c in commands))
+
+    def test_two_block_assembly_has_separate_bodies_and_complete_rows(self):
+        folder = ROOT/'parametric/qe-assembly'
+        commands = json.loads((folder/'qe-assembly.recipe.json').read_text())['commands']
+        bodies = [c['params']['body_name'] for c in commands
+                  if c['command'] == 'solid.box' and 'body_name' in c['params']]
+        self.assertEqual(bodies, ['Rail', 'Block1', 'Block2'])
+        manifest = tomllib.loads((folder/'generator.toml').read_text())
+        rows = {c['params']['name'] for c in commands if c['command'] == 'config.row'}
+        self.assertEqual(set(manifest['rows']), rows)
+        self.assertEqual(len(rows), 120)
+        self.assertLess((folder/'qe-assembly.recipe.json').stat().st_size, 200*1024)
+
+    def test_assembly_envelopes_keep_worst_block_and_reject_missing_bodies(self):
+        from vendors.hiwin.qe.guideway.src.guideway import parse
+        from vendors.hiwin.qe.guideway.src.check import assembly_measurements
+        part = parse('QEH15CA2R1000ZAP')
+        def body(lo, hi):
+            return {'closed': True, 'bbox': {'min': lo, 'max': hi}}
+        rail = body([-7.5, -500, 0], [7.5, 500, 12.5])
+        first = body([-17, -279.8, 4], [17, -220.2, 24])
+        second = body([-17, 220.2, 4], [18, 279.8, 24])
+        measurement = {'bodies': [second, rail, first]}
+        actual = assembly_measurements(part, measurement)
+        self.assertEqual(actual['WR'], 15)
+        self.assertEqual(actual['rail_length'], 1000)
+        self.assertEqual(actual['W'], 35)
+        self.assertEqual(assembly_measurements(part, {'bodies': [rail, first]}), {})
+        second['closed'] = False
+        self.assertEqual(assembly_measurements(part, measurement), {})
