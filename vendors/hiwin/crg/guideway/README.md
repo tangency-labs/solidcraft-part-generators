@@ -44,3 +44,14 @@ does not establish the mechanical preload or accuracy of a simplified model.
 The standard plastic and optional metal end jigs are not modeled. All their
 printed dimensions (S186, p.186) are recorded separately in `data/end-jigs.csv`
 and appear as explicit GAP rows, including the cover-strip height HC.
+
+The independent checker reader also exposes `ordering(code)` to decode the
+printed p.173 ordering fields before checking model availability. It separates
+interchangeable blocks, interchangeable rails (including the p.174 variant
+without a cover strip), and matched assemblies. Special block/rail markers,
+block count, matched rail count in Roman numerals, preload, accuracy, and dust
+protection remain distinct fields. The p.174 rail length range is 100–4000 mm;
+this range alone does not establish an end distance or mounting hole count.
+`parse(code)` continues to refuse rails, assemblies, special blocks, and optional
+protection because their recipes are unfinished. Decoding a request does not
+claim that its geometry has been built or checked.

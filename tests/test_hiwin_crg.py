@@ -346,3 +346,45 @@ class CRGProtectionTests(unittest.TestCase):
             self.assertIs(next(r for r in rows if r[1] == nominal[1])[0], False)
             rows = check.evaluate(part, {}).rows
             self.assertIs(next(r for r in rows if r[1] == nominal[1])[0], False)
+
+class CRGOrderingTests(unittest.TestCase):
+    def test_printed_examples(self):
+        request = reader.ordering('CRGW35CCE2R1640EZAPII+KK+CS')
+        self.assertEqual((request.kind, request.model, request.blocks, request.length,
+                          request.preload, request.accuracy, request.matched_rails,
+                          request.protection, request.special_block, request.special_rail),
+                         ('assembly', 'CRGW35CC', 2, 1640, 'ZA', 'P', 'II', 'KK', True, True))
+        for code, cover in [('CRGR25R1240EP+CS', True), ('CRGR25R1200EP', False)]:
+            request = reader.ordering(code)
+            self.assertEqual((request.kind, request.size, request.accuracy,
+                              request.special_rail, request.cover_strip),
+                             ('rail', '25', 'P', True, cover))
+        request = reader.ordering('CRGW25CCEZAP+KK+CS')
+        self.assertEqual((request.kind, request.special_block, request.protection),
+                         ('block', True, 'KK'))
+
+    def test_lengths_and_precision(self):
+        for size in reader.RAILS:
+            for length in (100, 4000):
+                for accuracy in ('H', 'P'):
+                    request = reader.ordering(f'CRGR{size}R{length}{accuracy}+CS')
+                    self.assertEqual(request.length, length)
+            for length in (99, 4001):
+                with self.assertRaisesRegex(ValueError, 'p.174'):
+                    reader.ordering(f'CRGR{size}R{length}P+CS')
+        for preload in ('Z0', 'ZA', 'ZB'):
+            for accuracy in ('H', 'P', 'SP', 'UP'):
+                request = reader.ordering(f'CRGH20CA2R1000{preload}{accuracy}II+CS')
+                self.assertEqual((request.preload, request.accuracy), (preload, accuracy))
+        for bad in ('CRGR20R1000SP+CS', 'CRGR20B1000P+CS',
+                    'CRGH20CA0R1000ZAPII+CS', 'CRGH20CA2R1000ZAPIIII+CS',
+                    'CRGH20CA2R1000ZAPII+SS+CS', 'CRGW20CAZAP+CS'):
+            with self.assertRaises(ValueError, msg=bad):
+                reader.ordering(bad)
+
+    def test_decoder_does_not_claim_unbuilt_geometry(self):
+        for code in ('CRGR20R1000P+CS', 'CRGH20CA2R1000ZBP II+CS'.replace(' ', ''),
+                     'CRGW25CCEZAP+KK+CS'):
+            reader.ordering(code)
+            with self.assertRaises(ValueError):
+                reader.parse(code)
