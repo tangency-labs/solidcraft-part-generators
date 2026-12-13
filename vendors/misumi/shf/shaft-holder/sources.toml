@@ -4756,3 +4756,48 @@ status = "labelled"
 source = ["S307"]
 page = "2019 US p.307 upper table Q and l1"
 note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 564
+item = "SHST shaft parallelism to A"
+value = 0.02
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 front and side drawings"
+note = "Manufacturing callout; nominal geometry cannot establish production variation."
+
+[[dimension]]
+id = 565
+item = "SHST end face perpendicularity to A"
+value = 0.05
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 front and side drawings"
+note = "Printed 0.05/100; manufacturing callout, not an absolute 0.05 mm length tolerance."
+
+[[dimension]]
+id = 566
+item = "SHST surface roughness fine"
+value = 1.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 front and side drawings"
+note = "Printed drawing surface callout; not modeled."
+
+[[dimension]]
+id = 567
+item = "SHST surface roughness medium"
+value = 6.3
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 front and side drawings"
+note = "Printed drawing surface callout; not modeled."
+
+[[dimension]]
+id = 568
+item = "SHST surface roughness general"
+value = 25
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 front and side drawings"
+note = "Printed drawing surface callout; not modeled."

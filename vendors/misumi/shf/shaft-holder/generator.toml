@@ -24,7 +24,7 @@ negative_examples = ["E-SHSTM8-25", "SHA10"]
 [inputs]
 type = { choices = ["SHSTB", "SHSTM", "SHSTS", "SHSTA", "SHSTD", "SHSTBH", "SHSTMH", "SHSTSH", "SHSTAH", "SHSTDH", "SHSTBN", "SHSTMN", "SHSTSN", "SHSTAN", "SHSTBK", "SHSTMK", "SHSTSK"] }
 [guarantee]
-not_guaranteed = ["Draft: standard and wide SHST; side slit and SHA geometry remain unmodeled.", "Clamp screw, thread helix, thread minor diameter, surface roughness and manufacturing tolerances are not modeled.", "No mass or density is printed for this type."]
+not_guaranteed = ["Draft: standard, wide and dowel SHST; side slit and SHA geometry remain unmodeled.", "Clamp screw, thread helix, thread minor diameter, surface roughness and manufacturing tolerances are not modeled.", "No mass or density is printed for this type."]
 
 [[declares.matches]]
 id = "shst-wide"

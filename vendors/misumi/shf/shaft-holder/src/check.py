@@ -10,6 +10,20 @@ def evaluate(part, measurement, faces, planar=None):
          if k in ('D', 'L', 'top_extra', 'T', 'S', 'W', 'L1', 'mount_d',
                   'E', 'screw_d', 'd2', 'd1', 'counter_depth', 'slit')}
     source = 'S307 2019 US p.307 slit support table'
+    # Nominal CAD cannot establish manufacturing variation or surface finish.
+    # Keep the printed callouts visible as runtime declarations rather than
+    # silently treating the nominal diameter rows as tolerance verification.
+    callouts = [
+        ('shaft fit', 'H7; may become H8 after slit machining'),
+        ('shaft parallelism to A', '0.02 mm'),
+        ('end face perpendicularity to A', '0.05/100 mm'),
+        ('surface roughness', '1.6 / 6.3 / 25'),
+    ]
+    if part.part_type.endswith('K'):
+        callouts.append(('dowel fit', 'H7'))
+    for name, value in callouts:
+        rows.rows.append(('GAP', name, value, '-', '', source,
+                          'DECLARED GAP: manufacturing callout; nominal geometry only'))
     bodies = measurement.get('bodies', [])
     rows.eq('one closed support', 1, len(bodies) if all(b.get('closed') for b in bodies) else 0, source)
     if not bodies:

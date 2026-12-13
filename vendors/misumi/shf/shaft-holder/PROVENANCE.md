@@ -15,7 +15,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S307 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf | 307 |
 | S308 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/ | US product availability |
 
-536 cited rows (536 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+541 cited rows (541 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -555,6 +555,11 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 561 | SHST dowel D40 dowel_depth | 7 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
 | 562 | SHST dowel D50 dowel_d | 5 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
 | 563 | SHST dowel D50 dowel_depth | 7 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 564 | SHST shaft parallelism to A | 0.02 | S307 | 2019 US p.307 front and side drawings | labelled |
+| 565 | SHST end face perpendicularity to A | 0.05 | S307 | 2019 US p.307 front and side drawings | labelled |
+| 566 | SHST surface roughness fine | 1.6 | S307 | 2019 US p.307 front and side drawings | labelled |
+| 567 | SHST surface roughness medium | 6.3 | S307 | 2019 US p.307 front and side drawings | labelled |
+| 568 | SHST surface roughness general | 25 | S307 | 2019 US p.307 front and side drawings | labelled |
 
 Data tables (every row cites a source id and page):
 
@@ -566,7 +571,7 @@ Data tables (every row cites a source id and page):
 - `data/wide_sizes.csv`: 12 rows
 - `data/wide_types.csv`: 4 rows
 
-Sources hash: `sha256:8fc521543399d8c773c9ef7ad214e6c692084a7d2e05ea2bb8ede4a167746200` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:a69c56d404d5f5f4b3a405228df0b12329b564ebb0e14f7229e31a4ef83af03f` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -582,7 +587,7 @@ Sources hash: `sha256:8fc521543399d8c773c9ef7ad214e6c692084a7d2e05ea2bb8ede4a167
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Draft: standard and wide SHST; side slit and SHA geometry remain unmodeled.
+- Draft: standard, wide and dowel SHST; side slit and SHA geometry remain unmodeled.
 - Clamp screw, thread helix, thread minor diameter, surface roughness and manufacturing tolerances are not modeled.
 - No mass or density is printed for this type.
 
@@ -593,7 +598,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shf.shaft-holder",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:8fc521543399d8c773c9ef7ad214e6c692084a7d2e05ea2bb8ede4a167746200"
+  "sources_hash": "sha256:a69c56d404d5f5f4b3a405228df0b12329b564ebb0e14f7229e31a4ef83af03f"
 }
 ```
 
