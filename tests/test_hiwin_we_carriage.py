@@ -231,6 +231,32 @@ class Recipe(unittest.TestCase):
         self.assertEqual(failures(rows('WEW50CC2R1000ZAP', rename)), [])
 
 
+class PrintedGapCoverage(unittest.TestCase):
+    def test_protection_dimensions_remain_cited_gaps_for_every_option(self):
+        from runtime.check import Rows
+        for model in catalogue.BLOCKS:
+            for option in ('SS', 'ZZ', 'DD', 'KK'):
+                code = model + 'ZAP' + ('' if option == 'SS' else '+' + option)
+                with self.subTest(code=code):
+                    part = catalogue.parse(code)
+                    result = Rows()
+                    check.block_gaps(part, result)
+                    gaps = {r[1]: r for r in result.rows}
+                    printed = catalogue.PROTECTION[part.size]
+                    for label, value, page in (
+                            ('L maximum', printed[option + '_max'], '69'),
+                            ('scraper_t2', printed['scraper_t2'], '69'),
+                            ('cap_D', printed['cap_D'], '69'),
+                            ('cap_H', printed['cap_H'], '69'),
+                            ('block kg', part.spec['block_kg'], part.spec['page'])):
+                        row = gaps[label]
+                        self.assertEqual(row[0], 'GAP')
+                        self.assertEqual(row[2], value)
+                        self.assertIn('printed p.' + page, row[5])
+                        self.assertIn('DECLARED GAP:', row[6])
+                    self.assertEqual(part.spec['L'], printed[option])
+
+
 class Design(unittest.TestCase):
     def test_reader_parameters_exist_and_rows_match_the_manifest(self):
         import tomllib

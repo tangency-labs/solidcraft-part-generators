@@ -89,7 +89,7 @@ def dimensions(code, props, drw):
     part = parse(code)
     u0, u1, v0, v1 = props['bbox']
     if part.kind == 'rail':
-        page, values = '75', [('WR', float(part.spec['WR']), v1 - v0), ('HR', float(part.spec['HR']), u1 - u0)]
+        page, values = part.spec['page'], [('WR', float(part.spec['WR']), v1 - v0), ('HR', float(part.spec['HR']), u1 - u0)]
     else:
         page = part.spec['page']
         values = [('W', float(part.spec['W']), v1 - v0), ('H', float(part.spec['H']), u1),
@@ -121,7 +121,7 @@ def notes(code, props, drw):
     if rail:
         result += ['DECLARED GAP: raceways, underside relief and rounds are not yet modeled. '
                    'This overlay is diagnostic and establishes no drawing-match claim.',
-                   f"DECLARED GAP: printed rail mass {part.spec['rail_kg_m']} kg/m (S1 p.75); "
+                   f"DECLARED GAP: printed rail mass {part.spec['rail_kg_m']} kg/m (S1 p.{part.spec['page']}); "
                    'no cited material density, so no mass calculation or pass is supplied.',
                    'Hidden thread paths are excluded from the outer end-section comparison. '
                    'Mounting holes have nominal cylindrical envelopes; thread helices are omitted.']

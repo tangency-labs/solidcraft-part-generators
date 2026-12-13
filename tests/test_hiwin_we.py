@@ -317,6 +317,16 @@ class BottomRailProof(unittest.TestCase):
                 self.assertIn(text, notes)
         self.assertEqual(proof.drawing('WEH17CA2R1000ZAP')['at'], 250)
 
+    def test_rail_dimension_citations_follow_the_mounting_table(self):
+        from hiwin_we_test import proof
+        for size in BOTTOM:
+            for mount, page in (('R', '73'), ('T', '75')):
+                code = f'WER{size}{mount}1000P'
+                part = parse(code)
+                w, h = (float(part.spec[k]) for k in ('WR', 'HR'))
+                rows = proof.dimensions(code, {'bbox': [0, h, -w / 2, w / 2]}, {})
+                self.assertTrue(all('printed p.' + page + ';' in r['note'] for r in rows))
+
     def test_top_rail_has_no_end_view(self):
         from hiwin_we_test import proof
         with self.assertRaisesRegex(ValueError, 'p.75'):
