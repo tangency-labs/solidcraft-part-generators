@@ -20,7 +20,14 @@ def evaluate(part, measurement, faces, planar=None):
     shaft = [h for h in holes if abs(h['axis'][0])>.999]
     bore = shaft[0] if len(shaft)==1 else None
     rows.num('D',s['D'],2*bore['radius'] if bore else None,.005,source)
-    rows.num('H',part.height,bore['origin'][2] if bore else None,.02,source)
+    rows.num('H',part.height,bore['origin'][2]-lo[2] if bore else None,.02,source)
+    rows.num('H1-H', s['top_extra'], hi[2]-bore['origin'][2] if bore else None,
+             .005, source)
+    # The recipe's origin is the underside datum A, on the extrusion start.
+    # An offset body must not pass envelope checks merely because its size fits.
+    for label, actual in [('extrusion start', lo[0]), ('datum A', lo[2]),
+                          ('foot center', (lo[1]+hi[1])/2)]:
+        rows.num(label, 0, actual, .005, source)
     rows.num('shaft center L/2', 0, bore['origin'][1] if bore else None, .005, source)
     mounts = sorted([h for h in holes if abs(h['axis'][2])>.999],key=lambda h:h['origin'][1])
     rows.eq('mounting hole count',2,len(mounts),source)

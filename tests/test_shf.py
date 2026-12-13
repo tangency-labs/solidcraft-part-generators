@@ -188,3 +188,28 @@ class ShaftSupportTests(unittest.TestCase):
                 gap = next(row for row in rows if row[1] == 'tapped jaw extent')
                 self.assertEqual(gap[0], 'GAP')
                 self.assertEqual(gap[2], str(expected)+' mm' if expected else 'Through')
+
+
+class ShaftSupportGrammarTests(unittest.TestCase):
+    def test_numeric_spellings_are_ordering_codes(self):
+        for tail in ('+20', '-20', '2e1', '20.', '.20', '20.00', 'nan', 'inf'):
+            with self.subTest(tail=tail), self.assertRaises(ValueError):
+                holder.parse('SHSTBH8-'+tail)
+        self.assertEqual(holder.parse('SHSTBH8-20.0').height, 20)
+
+    def test_top_above_bore_has_an_independent_row(self):
+        check_spec = importlib.util.spec_from_file_location('shf_top_test', GEN/'src/check.py')
+        checker = importlib.util.module_from_spec(check_spec)
+        check_spec.loader.exec_module(checker)
+        for size, s in holder.SIZES.items():
+            part = holder.parse(f"SHSTB{size}-{s['heights'].split('|')[0]}")
+            for error in (0, 1):
+                measurement = {'bodies': [{'closed': True, 'bbox': {
+                    'min': [0, -float(s['L'])/2, 0],
+                    'max': [float(s['T']), float(s['L'])/2,
+                            part.height+float(s['top_extra'])+error]}}]}
+                faces = [{'cylinder': {'radius': float(s['D'])/2,
+                          'axis': [1, 0, 0], 'origin': [0, 0, part.height]}}]
+                rows = checker.evaluate(part, measurement, faces).rows
+                with self.subTest(size=size, error=error):
+                    self.assertIs(next(r[0] for r in rows if r[1] == 'H1-H'), error == 0)

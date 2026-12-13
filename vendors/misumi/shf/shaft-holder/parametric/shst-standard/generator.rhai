@@ -3,6 +3,21 @@ fn num(value) {
     if value.to_string() == "" { refuse("invalid", "a table value has no value"); }
     parse_float(value.to_string())
 }
+// Keep the ordering grammar identical to the independent catalog reader.
+// parse_float alone also accepts exponent notation and signed values.
+fn digits(text) {
+    if text == "" { return false; }
+    for ch in text.chars() {
+        if !"0123456789".contains(ch.to_string()) { return false; }
+    }
+    true
+}
+fn height_text(text) {
+    let pieces = text.split(".");
+    if pieces.len() == 1 { return digits(pieces[0]); }
+    if pieces.len() != 2 { return false; }
+    digits(pieces[0]) && pieces[1].len() == 1 && digits(pieces[1])
+}
 // US p.307: standard slit supports only.
 fn resolve(fields) {
     let code = fields.code.to_upper();
@@ -23,12 +38,15 @@ fn resolve(fields) {
     }
     if typ == "" { refuse("unsupported", "valid type, not modeled"); }
     let size = chunks[0].sub_string(typ.len());
+    if !digits(size) || !height_text(chunks[1]) {
+        refuse("invalid", "Use integer D and H with at most one decimal digit; no signs or exponents");
+    }
     let values = table("sizes", size, "heights");
     if values == () { refuse("invalid", "D must be a size in the 2019 US p.307 table"); }
     let h = parse_float(chunks[1]);
     let hs = values.to_string().split("|");
     let mode = table("types", typ, "mode");
-    if mode == "H" {
+    if mode.to_string() == "H" {
         if h < parse_float(hs[0]) || h > parse_float(hs[hs.len()-1]) || abs(h*10.0-round(h*10.0)) > 0.000001 {
             refuse("invalid", "H outside printed range or 0.1 mm increments");
         }
