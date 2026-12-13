@@ -14,9 +14,9 @@ DRAWINGS = {
     'QWH27CA': dict(page=131, clip=[206, 566, 295, 606]),
     'QWH35CA': dict(page=131, clip=[206, 566, 295, 606]),
     'QWW17CC': dict(page=132, clip=[197, 262, 278, 287]),
-    'QWW21CC': dict(page=132, clip=[164, 508, 276, 542]),
-    'QWW27CC': dict(page=132, clip=[164, 508, 276, 542]),
-    'QWW35CC': dict(page=132, clip=[164, 508, 276, 542]),
+    'QWW21CC': dict(page=132, clip=[164, 507, 278.5, 542]),
+    'QWW27CC': dict(page=132, clip=[164, 507, 278.5, 542]),
+    'QWW35CC': dict(page=132, clip=[164, 507, 278.5, 542]),
 }
 for _spec in DRAWINGS.values():
     _spec.update(url=URL, stroke_pt=.41)
@@ -30,7 +30,8 @@ def drawing(code):
         raise ValueError('pp.129–130 end views show standard top-mounted assemblies without options')
     spec = part.spec
     return dict(DRAWINGS[part.model], size_mm=(float(spec['W']), float(spec['H'])),
-                origin_mm=(0, float(spec['H'])/2), plane='y', at=0, pad=.1,
+                origin_mm=(0, float(spec['H'])/2), plane='y',
+                at=part.block_starts()[0] + part.block_length/2, pad=.1,
                 source_html='HIWIN G99TE24-2410 (2024), printed p.' +
                 ('129' if part.model.startswith('QWH') else '130'))
 
@@ -57,9 +58,9 @@ def notes(code, props, drw):
         f'End-view x/y scale ratio: {ratio:.6f}; isotropic scale retained.',
         f'Half-stroke uncertainty at this size: +/-{uncertainty:.6f} mm.',
         'Printed W and H set the two axis scales; they are not independent drawing checks.',
-        'DECLARED GAP: external end-view artwork includes caps, hidden lines and accessories; '
-        'an interior section is diagnostic only. Section station and outline selection require '
-        'validation against a built assembly before a match can be claimed.',
-        'No drawn-only value has been back-solved. No density or material composition is '
-        'cited; printed masses remain GAPs, with no pass credit.',
+        'The end view shows end caps, hidden lines and fittings; a section through the middle of a block '
+        'compares the outline and rail section only. Block and rail sections were read from these views, '
+        'so agreement is not an independent confirmation.',
+        'H35 uses the 27 artwork and W21 and W27 the 35 artwork, scaled between printed dimensions.',
+        'No density or material composition is cited; printed masses remain GAPs, with no pass credit.',
     ]

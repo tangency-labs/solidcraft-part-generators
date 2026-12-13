@@ -3,7 +3,7 @@ name = "HIWIN QW quiet wide-rail guideway"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.57.0"
-preview_code = "QWR17R110C"
+preview_code = "QWH27CA2R460Z0P"
 [entry]
 parse = "catalogue:parse"
 check = "check:check"
@@ -13,24 +13,33 @@ labels = ["QW", "Linear guideway"]
 keywords = ["rail", "SynchMotion", "wide rail"]
 vendor = "HIWIN"
 [[declares.matches]]
-id = "qw-guideway"
+id = "qw-rail"
 generator = "catalogue"
-pattern = '^(?:QW|WE)R(?:17|21|27|35)R[0-9]+[CHP]$'
+pattern = '^(?:QW|WE)R(?:17|21|27|35)R[0-9]+[CHP](?:\+RC)?$'
 flags = "i"
 confidence = "exact"
 params = {}
-examples = ["QWR17R110C", "WER21R130P", "QWR27R220H", "WER35R280P"]
+examples = ["QWR17R110C", "WER21R130P", "QWR27R220H", "WER35R280P+RC"]
 negative_examples = ["QWR15R110C", "QWR17T110C"]
 [[declares.matches]]
 id = "qw-block"
 generator = "catalogue"
-pattern = '^QW(?:H(?:17|21|27|35)CA|W(?:17|21|27|35)CC)(?:Z0|ZA)[CHP]$'
+pattern = '^QW(?:H(?:17|21|27|35)CA|W(?:17|21|27|35)CC)(?:Z0|ZA)[CHP](?:\+(?:ZZ|DD|KK))?$'
 flags = "i"
 confidence = "exact"
 params = {}
-examples = ["QWH17CAZ0C", "QWW35CCZAH"]
+examples = ["QWH17CAZ0C", "QWW35CCZAH+KK"]
 negative_examples = ["QWH17CCZ0C", "QWW17CAZ0C"]
+[[declares.matches]]
+id = "qw-assembly"
+generator = "catalogue"
+pattern = '^QW(?:H(?:17|21|27|35)CA|W(?:17|21|27|35)CC)[1-9][0-9]*R[0-9]+(?:Z0|ZA|ZB)(?:SP|UP|C|H|P)(?:II|III|IV|V|VI|VII|VIII|IX|X)?(?:\+(?:ZZ|DD|KK))?(?:\+RC)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["QWH27CA2R460Z0P", "QWW27CC2R1600ZAPII+KK+RC"]
+negative_examples = ["QWH27CA0R460Z0P", "QWH27CA2T460Z0P"]
 [inputs]
 size = { choices = ["17", "21", "27", "35"] }
 [guarantee]
-not_guaranteed = ["Work in progress: top-mounted rails and block envelopes have recipes. Assemblies, T mounting, E special requests, axis sets and RC caps are not modeled.", "Block mounting holes, flange steps and body/end-cap detail are unfinished. Rectangular block rail clearance is appearance, approximate.", "Rail raceways and section relief are not modeled. Rectangular envelope and printed counterbored mounting pattern await CI validation.", "No cited material density: rail and block masses are declared GAPs. No Checked or drawing-match claim.", "Seals, grease nipples and end caps are not modeled. Diagnostic assembly overlays are not validated."]
+not_guaranteed = ["Block outline, rail section, rail clearance, end caps, side screw holes and grease fitting are read from the end views or approximate; they carry no dimension check.", "H35, W21 and W27 block outlines are scaled from a shared drawing between printed dimensions.", "Seals, scrapers, lubrication recess, reinforced caps (RC) and drill points are not modeled. Preload and precision do not change the geometry.", "Block positions along the rail are a display choice (equal gaps).", "No material density is cited: block and rail masses are declared gaps.", "Special (E) blocks and rails and bottom-mounted (T) rails are refused."]

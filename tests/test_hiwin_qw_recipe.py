@@ -1,56 +1,187 @@
-"""Offline rail recipe invariants; insertion is validated separately in CI."""
+"""Offline recipe and reader invariants; insertion itself is validated in CI.
+
+The readers cannot run without SolidCraft, so these tests evaluate the recipe
+expressions with the committed table values and check the geometry they give.
+"""
+import ast
+import csv
+import itertools
 import json
 from pathlib import Path
+import re
+import sys
+import tomllib
 import unittest
 
-ROOT = Path(__file__).resolve().parents[1] / 'vendors/hiwin/qw/guideway'
+REPO = Path(__file__).resolve().parents[1]
+ROOT = REPO / 'vendors/hiwin/qw/guideway/parametric'
+sys.path.insert(0, str(REPO))
+from runtime import fieldtemplate  # noqa: E402
+DESIGNS = ('qw-guideway', 'qw-block', 'qw-assembly')
+MODELS = [f'QWH{s}CA' for s in ('17', '21', '27', '35')] + [f'QWW{s}CC' for s in ('17', '21', '27', '35')]
 
 
-class RailRecipeTests(unittest.TestCase):
-    def test_every_hole_count_has_both_coaxial_rows(self):
-        commands = json.loads((ROOT / 'parametric/qw-guideway/qw-guideway.recipe.json').read_text())['commands']
-        bores = {c['params']['name']: c['params'] for c in commands
-                 if c['command'] == 'solid.cylinder'}
-        self.assertEqual(len(bores), 400)
-        rows = [c['params'] for c in commands if c['command'] == 'config.row']
-        self.assertEqual([r['name'] for r in rows], [str(n) for n in range(2, 101)])
+def commands(design):
+    return json.loads((ROOT / design / f'{design}.recipe.json').read_text())['commands']
+
+
+def table(design, name):
+    with (ROOT / design / 'tables' / f'{name}.csv').open(newline='') as stream:
+        return {r['key']: r for r in csv.DictReader(stream)}
+
+
+def parameters(design):
+    return {c['params']['name']: c['params'] for c in commands(design) if c['command'] == 'parameters.add'}
+
+
+def number(expression, values):
+    """Arithmetic over parameter names, as the recipe writes it."""
+    def walk(node):
+        if isinstance(node, ast.Constant):
+            return node.value
+        if isinstance(node, ast.Name):
+            return values[node.id]
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            return -walk(node.operand)
+        ops = {ast.Add: float.__add__, ast.Sub: float.__sub__, ast.Mult: float.__mul__, ast.Div: float.__truediv__}
+        return ops[type(node.op)](float(walk(node.left)), float(walk(node.right)))
+    return float(walk(ast.parse(str(expression), mode='eval').body))
+
+
+def values_for(model, design):
+    """Parameter values a reader would set for one model, from the committed tables."""
+    size = model[3:5]
+    block, rail = table(design, 'blocks')[model], table(design, 'rails')[size]
+    values = {}
+    for name in parameters(design):
+        for row in (block, rail):
+            if name in row and row[name] not in ('NONE', '-', ''):
+                try:
+                    values[name] = float(row[name])
+                except ValueError:
+                    pass
+                break
+    values.update(block_length=float(table(design, 'protection')[size + '-SS']['length']),
+                  block_start=0.0, rail_length=1000.0, end_distance=20.0, hole_count=2.0,
+                  block_count=2.0, block_pitch=300.0)
+    return values
+
+
+def profile(design, sketch, values):
+    cmds = commands(design)
+    at = next(i for i, c in enumerate(cmds) if c['command'] == 'sketch.create' and c['params']['name'] == sketch)
+    line = cmds[at + 1]['params']
+    assert line['closed']
+    return [(number(x, values), -number(z, values)) for x, z in line['points']]
+
+
+def cross(o, a, b):
+    return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+
+class RecipeTests(unittest.TestCase):
+    def test_every_section_is_a_simple_polygon_for_every_size(self):
+        sketches = {'qw-guideway': ['RailSection'], 'qw-block': ['BlockSection', 'RailClearance'],
+                    'qw-assembly': ['RailSection', 'BlockSection', 'RailClearance']}
+        for design, model in itertools.product(DESIGNS, MODELS):
+            if design == 'qw-guideway' and model.startswith('QWW'):
+                continue
+            values = (values_for(model, design) if design != 'qw-guideway' else
+                      {k: float(v) for k, v in table(design, 'rails')[model[3:5]].items()
+                       if k in parameters(design)})
+            for sketch in sketches[design]:
+                points = profile(design, sketch, values)
+                edges = list(zip(points, points[1:] + points[:1]))
+                with self.subTest(design=design, model=model, sketch=sketch):
+                    self.assertTrue(all(abs(a[0] - b[0]) + abs(a[1] - b[1]) > .01 for a, b in edges))
+                    for (i, (a, b)), (j, (c, d)) in itertools.combinations(enumerate(edges), 2):
+                        if j - i in (1, len(edges) - 1):
+                            continue
+                        crossing = (cross(a, b, c) * cross(a, b, d) < -1e-9 and
+                                    cross(c, d, a) * cross(c, d, b) < -1e-9)
+                        self.assertFalse(crossing, (i, j, a, b, c, d))
+
+    def test_holes_stay_inside_the_block_and_clear_of_the_rail(self):
+        for model in MODELS:
+            v = values_for(model, 'qw-block')
+            flange = model.startswith('QWW')
+            with self.subTest(model=model):
+                half = v['mount_span_x'] / 2
+                self.assertLess(half + v['mount_d'] / 2, v['block_width'] / 2)
+                self.assertLess(v['mount_span_y'] + v['mount_d'], v['body_length'])
+                self.assertGreater(v['hole_depth'], v['thread_depth'])
+                if v['cols'] == 3:
+                    # The middle column is blind above the rail clearance.
+                    self.assertGreater(v['assembly_height'] - v['hole_depth'], v['rail_height'] + .5)
+                    self.assertEqual(v['s_zc'], v['assembly_height'])
+                if flange:
+                    self.assertGreater(half - v['pocket_d'] / 2, v['rail_width'] / 2 + .3)
+                    self.assertGreater(v['assembly_height'] - v['ear'], v['block_base'])
+                cap = (v['block_length'] - v['body_length']) / 2
+                self.assertGreater(cap, v['end_offset_k2'] + v['side_d'] / 2)
+                nipple_bottom = v['assembly_height'] - v['height_h2'] - v['nipple_d'] / 2
+                self.assertGreater(nipple_bottom, v['rail_height'])
+
+    def test_rail_holes_are_one_counterbored_hole_patterned(self):
+        for design in ('qw-guideway', 'qw-assembly'):
+            by_name = {c['params'].get('name'): c['params'] for c in commands(design)}
+            self.assertEqual(by_name['RailHole']['type'], 'counterbore')
+            self.assertEqual((by_name['RailHoles']['count1'], by_name['RailHoles']['count2']), ('hole_count', 2))
+            self.assertEqual(parameters(design)['hole_count']['unit'], '')
+
+    def test_blocks_are_patterned_bodies_and_pockets_are_flange_only(self):
+        pattern = next(c['params'] for c in commands('qw-assembly') if c['params'].get('name') == 'MoreBlocks')
+        self.assertEqual((pattern['bodies'], pattern['count1']), (['Block', 'Nipple'], 'block_count'))
+        for design in ('qw-block', 'qw-assembly'):
+            rows = {c['params']['name']: c['params']['values'] for c in commands(design)
+                    if c['command'] == 'config.row'}
+            self.assertEqual(set(rows), set(MODELS))
+            for model, values in rows.items():
+                self.assertEqual(values, {'suppress:Pocket': model.startswith('QWH'),
+                                          'suppress:Pockets': model.startswith('QWH')})
+
+    def test_every_reader_column_is_a_table_column_and_a_parameter(self):
+        for design in DESIGNS:
+            script = (ROOT / design / 'generator.rhai').read_text()
+            declared = set(parameters(design))
+            assigned = set(re.findall(r'params\.([a-z_0-9]+) =', script))
+            for loop, source in re.findall(r'for column in \[(.*?)\] \{\s*params\[column\] = table\("(\w+)"',
+                                           script, re.S):
+                names = re.findall(r'"(\w+)"', loop)
+                self.assertTrue(set(names) <= set(next(iter(table(design, source).values()))), (design, names))
+                assigned |= set(names)
+            assigned |= set(re.findall(r'[{,]\s*([a-z_]+): (?:fields|layout)', script))
+            with self.subTest(design=design):
+                self.assertEqual(declared - assigned, set())
+                self.assertEqual(assigned - declared, set())
+
+    def test_rows_and_size_values_match_the_tables(self):
+        rails = table('qw-guideway', 'rails')
+        rows = [c['params'] for c in commands('qw-guideway') if c['command'] == 'config.row']
+        self.assertEqual([r['name'] for r in rows], list(rails))
         for row in rows:
-            count = int(row['name'])
-            active = [name for name in bores if not row['values']['suppress:'+name]]
-            self.assertEqual(len(active), 4*count)
-            for i in range(1, 101):
-                for side in ('Left', 'Right'):
-                    through = 'Through'+side+str(i)
-                    counter = 'Counterbore'+side+str(i)
-                    self.assertEqual(bores[through]['base'][:2], bores[counter]['base'][:2])
-                    self.assertEqual(row['values']['suppress:'+through], i > count)
-                    self.assertEqual(row['values']['suppress:'+counter], i > count)
+            for name, value in row['values'].items():
+                self.assertEqual(value, rails[row['name']][name.removeprefix('param:')], (row['name'], name))
 
-    def test_no_unjustified_rounds(self):
-        commands = json.loads((ROOT / 'parametric/qw-guideway/qw-guideway.recipe.json').read_text())['commands']
-        self.assertFalse(any('fillet' in c['command'] for c in commands))
+    def test_every_valid_code_fits_exactly_one_design_template(self):
+        templates = {design: fieldtemplate.load(ROOT / design) for design in DESIGNS}
+        kinds = {'qw-guideway': 'mounting', 'qw-block': 'preload', 'qw-assembly': 'count'}
+        for line in (ROOT.parent / 'codes.txt').read_text().splitlines():
+            if not line or line.startswith(('#', '!')):
+                continue
+            code = line.split()[0]
+            matches = {d: t.match(code) for d, t in templates.items() if t.match(code) is not None}
+            with self.subTest(code=code):
+                self.assertEqual(len(matches), 1, matches)
+                design, (_, fields) = next(iter(matches.items()))
+                self.assertIn(kinds[design], fields)
+
+    def test_script_size_and_no_fillets(self):
+        for design in DESIGNS:
+            self.assertLess(len((ROOT / design / 'generator.rhai').read_bytes()), 32 * 1024)
+            tomllib.loads((ROOT / design / 'generator.toml').read_text())
+            self.assertFalse(any('fillet' in c['command'] for c in commands(design)))
 
 
-class BlockRecipeTests(unittest.TestCase):
-    def test_all_printed_envelopes_leave_connected_roof(self):
-        import csv
-        design = ROOT / 'parametric/qw-block'
-        commands = json.loads((design / 'qw-block.recipe.json').read_text())['commands']
-        configurations = {c['params']['name'] for c in commands if c['command'] == 'config.row'}
-        with (design / 'tables/blocks.csv').open() as stream:
-            blocks = list(csv.DictReader(stream))
-        with (design / 'tables/rails.csv').open() as stream:
-            rails = {r['key']: r for r in csv.DictReader(stream)}
-        self.assertEqual(configurations, {r['key'] for r in blocks})
-        self.assertEqual(len(configurations), 8)
-        for block in blocks:
-            rail = rails[block['key'][3:5]]
-            self.assertGreater(float(block['assembly_height']), float(rail['rail_height']))
-            self.assertGreater(float(rail['rail_height']), float(block['block_base']))
-            self.assertGreater(float(block['block_width']), float(rail['rail_width']))
-        boxes = [c['params'] for c in commands if c['command'] == 'solid.box']
-        self.assertEqual(boxes[0]['corner'][2], 'block_base')
-        self.assertEqual(boxes[0]['height'], 'assembly_height-block_base')
-        self.assertEqual(boxes[1]['height'], 'rail_height-block_base')
-        self.assertEqual(boxes[1]['operation'], 'cut')
-        self.assertFalse(any('fillet' in c['command'] for c in commands))
+if __name__ == '__main__':
+    unittest.main()

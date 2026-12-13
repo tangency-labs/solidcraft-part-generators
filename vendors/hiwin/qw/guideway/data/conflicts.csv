@@ -1,0 +1,5 @@
+profile,row,why,source,page,status
+QWH21CA,K1,"printed K1 14.68 contradicts printed L1 41.7, C 19 and K2 3.65: (L1-C)/2+K2 = 15; holes are placed from L1 and K2",S129,129,needs_review
+QWH35CA,K1,"printed K1 21.5 contradicts printed L1 83, C 50 and K2 5.5: (L1-C)/2+K2 = 22; holes are placed from L1 and K2",S129,129,needs_review
+QWW21CC,K1,"printed K1 9.68 contradicts printed L1 41.7, C 29 and K2 3.65: (L1-C)/2+K2 = 10; holes are placed from L1 and K2",S130,130,needs_review
+QWW35CC,K1,"printed K1 16.50 contradicts printed L1 83, C 60 and K2 5.5: (L1-C)/2+K2 = 17; holes are placed from L1 and K2",S130,130,needs_review

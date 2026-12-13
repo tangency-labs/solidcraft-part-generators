@@ -23,7 +23,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S130 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 130 |
 | S124 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 124 |
 
-282 cited rows (282 labelled). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+514 cited rows (54 derived, 282 labelled, 178 measured). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -309,25 +309,259 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 282 | QW35 oring_width | 1.5 | S124 | 124: table 2-7-8 | labelled |
 | 283 | QW35 oring_tolerance | 0.15 | S124 | 124: table 2-7-8 | labelled |
 | 284 | QW35 Tmax | 7.6 | S124 | 124: table 2-7-8 | labelled |
+| 285 | 17 rail r_a | 3 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 286 | 17 rail r_b | 3.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 287 | 17 rail r_d | 0.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 288 | 17 rail r_c | 0.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 289 | 17 rail r_s | 1.64 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 290 | 17 rail r_t | 15.49 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 291 | 17 rail r_x0 | 16.36 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 292 | 17 rail r_z0 | 1.94 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 293 | 17 rail r_x1 | 14.78 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 294 | 17 rail r_z1 | 3.38 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 295 | 17 rail r_x2 | 14.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 296 | 17 rail r_z2 | 4.04 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 297 | 17 rail r_x3 | 14.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 298 | 17 rail r_z3 | 4.61 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 299 | 17 rail r_x4 | 14.76 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 300 | 17 rail r_z4 | 5.24 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 301 | 17 rail r_x5 | 16.4 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 302 | 17 rail r_z5 | 7.13 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 303 | 17 rail r_x6 | 16.4 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 304 | 17 rail r_z6 | 8.06 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 305 | 21 rail r_a | 5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 306 | 21 rail r_b | 5.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 307 | 21 rail r_d | 0.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 308 | 21 rail r_c | 0.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 309 | 21 rail r_s | 2.51 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 310 | 21 rail r_t | 17.08 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 311 | 21 rail r_x0 | 18.33 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 312 | 21 rail r_z0 | 2.87 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 313 | 21 rail r_x1 | 16.48 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 314 | 21 rail r_z1 | 4.67 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 315 | 21 rail r_x2 | 16.17 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 316 | 21 rail r_z2 | 5.41 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 317 | 21 rail r_x3 | 16.17 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 318 | 21 rail r_z3 | 5.72 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 319 | 21 rail r_x4 | 16.46 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 320 | 21 rail r_z4 | 6.44 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 321 | 21 rail r_x5 | 18.47 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 322 | 21 rail r_z5 | 8.66 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 323 | 21 rail r_x6 | 18.45 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 324 | 21 rail r_z6 | 9.38 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 325 | 27 rail r_a | 5.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 326 | 27 rail r_b | 6 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 327 | 27 rail r_d | 0.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 328 | 27 rail r_c | 1 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 329 | 27 rail r_s | 3.38 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 330 | 27 rail r_t | 18.8 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 331 | 27 rail r_x0 | 20.87 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 332 | 27 rail r_z0 | 3.98 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 333 | 27 rail r_x1 | 18.72 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 334 | 27 rail r_z1 | 6.14 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 335 | 27 rail r_x2 | 18.4 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 336 | 27 rail r_z2 | 6.92 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 337 | 27 rail r_x3 | 18.4 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 338 | 27 rail r_z3 | 7.85 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 339 | 27 rail r_x4 | 18.72 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 340 | 27 rail r_z4 | 8.63 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 341 | 27 rail r_x5 | 20.89 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 342 | 27 rail r_z5 | 10.94 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 343 | 27 rail r_x6 | 20.9 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 344 | 27 rail r_z6 | 12.62 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 345 | 35 rail r_a | 10 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 346 | 35 rail r_b | 10.7 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 347 | 35 rail r_d | 0.7 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 348 | 35 rail r_c | 0.8 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 349 | 35 rail r_s | 2.39 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 350 | 35 rail r_t | 31.78 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 351 | 35 rail r_x0 | 34.06 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 352 | 35 rail r_z0 | 3.44 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 353 | 35 rail r_x1 | 31.37 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 354 | 35 rail r_z1 | 5.99 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 355 | 35 rail r_x2 | 30.9 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 356 | 35 rail r_z2 | 7.13 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 357 | 35 rail r_x3 | 30.9 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 358 | 35 rail r_z3 | 9.56 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 359 | 35 rail r_x4 | 31.39 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 360 | 35 rail r_z4 | 10.73 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 361 | 35 rail r_x5 | 34.4 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 362 | 35 rail r_z5 | 13.85 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 363 | 35 rail r_x6 | 34.4 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 364 | 35 rail r_z6 | 16.13 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 365 | QWH17CA block s_zc | 16.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 366 | QWH17CA block s_a | 1 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 367 | QWH17CA block s_b | 2 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 368 | QWH17CA block s_zr | 16.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 369 | QWH17CA block s_c | 7.58 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 370 | QWH17CA block s_d | 8.53 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 371 | QWH17CA block s_e1z | 11 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 372 | QWH17CA block s_e2x | 24.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 373 | QWH17CA block s_e2z | 10.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 374 | QWH17CA block s_ux | 24.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 375 | QWH17CA block s_uz | 10.4 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 376 | QWH17CA block s_p1x | 24.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 377 | QWH17CA block s_p1z | 6.75 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 378 | QWH17CA block s_p2x | 24.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 379 | QWH17CA block s_p2z | 3.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 380 | QWH17CA block s_p3x | 23.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 381 | QWH21CA block s_zc | 20.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 382 | QWH21CA block s_a | 3.28 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 383 | QWH21CA block s_b | 3.53 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 384 | QWH21CA block s_zr | 20.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 385 | QWH21CA block s_c | 9.58 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 386 | QWH21CA block s_d | 10.53 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 387 | QWH21CA block s_e1z | 13 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 388 | QWH21CA block s_e2x | 26.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 389 | QWH21CA block s_e2z | 12.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 390 | QWH21CA block s_ux | 26.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 391 | QWH21CA block s_uz | 12.4 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 392 | QWH21CA block s_p1x | 26.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 393 | QWH21CA block s_p1z | 8 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 394 | QWH21CA block s_p2x | 26.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 395 | QWH21CA block s_p2z | 4 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 396 | QWH21CA block s_p3x | 25.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 397 | QWH27CA block s_zc | 27 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 398 | QWH27CA block s_a | 6.23 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 399 | QWH27CA block s_b | 7.18 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 400 | QWH27CA block s_zr | 26.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 401 | QWH27CA block s_c | 16.08 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 402 | QWH27CA block s_d | 17.03 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 403 | QWH27CA block s_e1z | 17 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 404 | QWH27CA block s_e2x | 30.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 405 | QWH27CA block s_e2z | 16.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 406 | QWH27CA block s_ux | 30.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 407 | QWH27CA block s_uz | 16.4 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 408 | QWH27CA block s_p1x | 30.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 409 | QWH27CA block s_p1z | 10.5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 410 | QWH27CA block s_p2x | 30.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 411 | QWH27CA block s_p2z | 5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 412 | QWH27CA block s_p3x | 29.7 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 413 | QWH35CA block s_zc | 35 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 414 | QWH35CA block s_a | 10.23 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 415 | QWH35CA block s_b | 11.8 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 416 | QWH35CA block s_zr | 34.33 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 417 | QWH35CA block s_c | 26.42 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 418 | QWH35CA block s_d | 27.98 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 419 | QWH35CA block s_e1z | 21.67 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 420 | QWH35CA block s_e2x | 49.55 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 421 | QWH35CA block s_e2z | 21.27 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 422 | QWH35CA block s_ux | 49.55 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 423 | QWH35CA block s_uz | 20.87 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 424 | QWH35CA block s_p1x | 49.55 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 425 | QWH35CA block s_p1z | 12.86 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 426 | QWH35CA block s_p2x | 49.55 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 427 | QWH35CA block s_p2z | 5.36 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 428 | QWH35CA block s_p3x | 48.05 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 429 | QWW17CC block s_zc | 17 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 430 | QWW17CC block s_a | 6.48 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 431 | QWW17CC block s_b | 7.43 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 432 | QWW17CC block s_zr | 16.5 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 433 | QWW17CC block s_c | 17.08 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 434 | QWW17CC block s_d | 18.03 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 435 | QWW17CC block s_e1z | 11.9 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 436 | QWW17CC block s_e2x | 29.38 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 437 | QWW17CC block s_ux | 27.75 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 438 | QWW17CC block s_p1x | 25.82 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 439 | QWW17CC block s_p1z | 9.34 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 440 | QWW17CC block s_p2x | 24.76 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 441 | QWW17CC block s_p2z | 3.38 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 442 | QWW17CC block s_p3x | 23.71 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 443 | QWW17CC block s_e2z | 11 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 444 | QWW17CC block s_uz | 11 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 445 | QWW21CC block s_zc | 21 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 446 | QWW21CC block s_a | 6.58 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 447 | QWW21CC block s_b | 7.09 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 448 | QWW21CC block s_zr | 20.71 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 449 | QWW21CC block s_c | 16.51 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 450 | QWW21CC block s_d | 17.01 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 451 | QWW21CC block s_e1z | 14.6 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 452 | QWW21CC block s_e2x | 32.6 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 453 | QWW21CC block s_ux | 32.42 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 454 | QWW21CC block s_p1x | 30.06 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 455 | QWW21CC block s_p1z | 10.48 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 456 | QWW21CC block s_p2x | 28.62 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 457 | QWW21CC block s_p2z | 4.35 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 458 | QWW21CC block s_p3x | 27.11 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 459 | QWW21CC block s_e2z | 13 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 460 | QWW21CC block s_uz | 13 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 461 | QWW27CC block s_zc | 27 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 462 | QWW27CC block s_a | 7.47 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 463 | QWW27CC block s_b | 8.05 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 464 | QWW27CC block s_zr | 26.64 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 465 | QWW27CC block s_c | 18.74 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 466 | QWW27CC block s_d | 19.31 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 467 | QWW27CC block s_e1z | 19 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 468 | QWW27CC block s_e2x | 38.25 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 469 | QWW27CC block s_ux | 38.02 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 470 | QWW27CC block s_p1x | 35.07 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 471 | QWW27CC block s_p1z | 14.28 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 472 | QWW27CC block s_p2x | 33.32 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 473 | QWW27CC block s_p2z | 5.86 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 474 | QWW27CC block s_p3x | 31.48 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 475 | QWW27CC block s_e2z | 17 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 476 | QWW27CC block s_uz | 17 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 477 | QWW35CC block s_zc | 35 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 478 | QWW35CC block s_a | 12.28 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 479 | QWW35CC block s_b | 13.23 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 480 | QWW35CC block s_zr | 34.5 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 481 | QWW35CC block s_c | 30.78 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 482 | QWW35CC block s_d | 31.73 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 483 | QWW35CC block s_e1z | 23.8 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 484 | QWW35CC block s_e2x | 57.72 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 485 | QWW35CC block s_ux | 57.43 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 486 | QWW35CC block s_p1x | 53.59 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 487 | QWW35CC block s_p1z | 18.02 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 488 | QWW35CC block s_p2x | 51.22 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 489 | QWW35CC block s_p2z | 6.54 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 490 | QWW35CC block s_p3x | 48.72 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 491 | QWW35CC block s_e2z | 21 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 492 | QWW35CC block s_uz | 21 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 493 | QWH17CA block drill_d | 3.3 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 494 | QWH17CA block nipple_d | 4 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 495 | QWH17CA block side_d | 3 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 496 | QWH21CA block drill_d | 4.2 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 497 | QWH21CA block nipple_d | 8 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 498 | QWH21CA block side_d | 3 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 499 | QWH27CA block drill_d | 5 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 500 | QWH27CA block nipple_d | 8 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 501 | QWH27CA block side_d | 3 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 502 | QWH35CA block drill_d | 6.8 | S129 | 129: scaled from the shared end view between printed dimensions | derived |
+| 503 | QWH35CA block nipple_d | 8 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 504 | QWH35CA block side_d | 3 | S129 | 129: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 505 | QWW17CC block drill_d | 3.3 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 506 | QWW17CC block nipple_d | 4 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 507 | QWW17CC block side_d | 3 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 508 | QWW21CC block drill_d | 4.2 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 509 | QWW21CC block nipple_d | 8 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 510 | QWW21CC block side_d | 3 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 511 | QWW27CC block drill_d | 5 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 512 | QWW27CC block nipple_d | 8 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 513 | QWW27CC block side_d | 3 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 514 | QWW35CC block drill_d | 6.8 | S130 | 130: scaled from the shared end view between printed dimensions | derived |
+| 515 | QWW35CC block nipple_d | 8 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
+| 516 | QWW35CC block side_d | 3 | S130 | 130: vector coordinates of the end view, scaled by the printed width and height | measured |
 
 Data tables (every row cites a source id and page):
 
 - `data/block-patterns.csv`: 8 rows
+- `data/conflicts.csv`: 4 rows
 - `data/dimensions.csv`: 212 rows
 - `data/lubrication.csv`: 3 rows
 - `data/mounting.csv`: 4 rows
 - `data/protection.csv`: 16 rows
 - `data/rails.csv`: 4 rows
 - `data/seals.csv`: 4 rows
+- `data/sections.csv`: 232 rows
 
-Sources hash: `sha256:bb1f110b1c59b9eccb6600ae30c8ac8799786d4c8c2ed49d58389862217ef369` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:537b68d4788eb86505a8c0a8ff559173d959f873eb9159f207cbebcbe812208a` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 17.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -336,11 +570,12 @@ Sources hash: `sha256:bb1f110b1c59b9eccb6600ae30c8ac8799786d4c8c2ed49d5838986221
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- Work in progress: top-mounted rails and block envelopes have recipes. Assemblies, T mounting, E special requests, axis sets and RC caps are not modeled.
-- Block mounting holes, flange steps and body/end-cap detail are unfinished. Rectangular block rail clearance is appearance, approximate.
-- Rail raceways and section relief are not modeled. Rectangular envelope and printed counterbored mounting pattern await CI validation.
-- No cited material density: rail and block masses are declared GAPs. No Checked or drawing-match claim.
-- Seals, grease nipples and end caps are not modeled. Diagnostic assembly overlays are not validated.
+- Block outline, rail section, rail clearance, end caps, side screw holes and grease fitting are read from the end views or approximate; they carry no dimension check.
+- H35, W21 and W27 block outlines are scaled from a shared drawing between printed dimensions.
+- Seals, scrapers, lubrication recess, reinforced caps (RC) and drill points are not modeled. Preload and precision do not change the geometry.
+- Block positions along the rail are a display choice (equal gaps).
+- No material density is cited: block and rail masses are declared gaps.
+- Special (E) blocks and rails and bottom-mounted (T) rails are refused.
 
 ## Stamp stored on a placed part
 
@@ -349,7 +584,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.qw.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:bb1f110b1c59b9eccb6600ae30c8ac8799786d4c8c2ed49d58389862217ef369"
+  "sources_hash": "sha256:537b68d4788eb86505a8c0a8ff559173d959f873eb9159f207cbebcbe812208a"
 }
 ```
 

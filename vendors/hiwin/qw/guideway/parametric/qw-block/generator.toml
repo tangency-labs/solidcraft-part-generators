@@ -1,61 +1,64 @@
 format = "solidcraft-generator/2"
 id = "qw-block"
-name = "HIWIN QW block envelopes"
+name = "HIWIN QW blocks"
 license = "CC0-1.0"
 model = "qw-block.sc"
+
 [parameters]
 block_type = { type = "choice", values = ["H", "W"] }
-size = { type = "choice", values = ["17", "21", "27", "35"] }
+size = { type = "int", min = 0, max = 99 }
 flange = { type = "choice", values = ["A", "C"] }
-preload = { type = "choice", values = ["Z0", "ZA"] }
-accuracy = { type = "choice", values = ["C", "H", "P"] }
+preload = { type = "choice", values = ["Z0", "ZA", "ZB"] }
+accuracy = { type = "choice", values = ["C", "H", "P", "SP", "UP"] }
+protection = { type = "choice", values = ["ZZ", "KK", "DD"] }
+
 [[template]]
-pattern = 'QW{block_type}{size}C{flange}{preload}{accuracy}'
+pattern = 'QW{block_type}{size}C{flange}[E:special]{preload}{accuracy}[+{protection}][+RC:rc]'
 
 [rows."QWH17CA"]
 source = "S129"
 page = "129"
 status = "needs_review"
-note = "Printed envelope only; mounting features remain unfinished"
+note = "Printed dimensions; drawn section awaits CI"
 
 [rows."QWH21CA"]
 source = "S129"
 page = "129"
 status = "needs_review"
-note = "Printed envelope only; mounting features remain unfinished"
+note = "Printed dimensions; drawn section awaits CI"
 
 [rows."QWH27CA"]
 source = "S129"
 page = "129"
 status = "needs_review"
-note = "Printed envelope only; mounting features remain unfinished"
+note = "Printed dimensions; drawn section awaits CI"
 
 [rows."QWH35CA"]
 source = "S129"
 page = "129"
 status = "needs_review"
-note = "Printed envelope only; mounting features remain unfinished"
+note = "Printed dimensions; drawn section awaits CI"
 
 [rows."QWW17CC"]
 source = "S130"
 page = "130"
 status = "needs_review"
-note = "Printed envelope only; mounting features remain unfinished"
+note = "Printed dimensions; drawn section awaits CI"
 
 [rows."QWW21CC"]
 source = "S130"
 page = "130"
 status = "needs_review"
-note = "Printed envelope only; mounting features remain unfinished"
+note = "Printed dimensions; drawn section awaits CI"
 
 [rows."QWW27CC"]
 source = "S130"
 page = "130"
 status = "needs_review"
-note = "Printed envelope only; mounting features remain unfinished"
+note = "Printed dimensions; drawn section awaits CI"
 
 [rows."QWW35CC"]
 source = "S130"
 page = "130"
 status = "needs_review"
-note = "Printed envelope only; mounting features remain unfinished"
+note = "Printed dimensions; drawn section awaits CI"

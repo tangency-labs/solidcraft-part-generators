@@ -60,15 +60,30 @@ class Part:
             end = (self.length - (count - 1) * pitch) / 2
         if count < 2 or not 0 < end <= pitch / 2:
             raise ValueError('p.128 Eq.2.3 requires positive E <= P/2')
+        counterbore = float(next(r['value'] for r in DIMENSIONS
+                                 if r['model'] == 'QWH' + self.size + 'CA' and r['label'] == 'D'))
+        if 2 * end < counterbore:
+            raise ValueError('p.128: this length leaves the end hole breaking out of the rail; a custom E is needed')
         return tuple(end + pitch * i for i in range(count))
 
+    @property
+    def block_length(self):
+        """Overall length with the selected protection (p.126; SS is L of pp.129-130)."""
+        option = next((o for o in self.options if o in ('ZZ', 'DD', 'KK')), 'SS')
+        return float(PROTECTION[self.size, option]['length'])
 
-def parse(code, **opts):
-    """Parse p.120 fields, retaining special requests without inventing geometry.
+    def block_starts(self):
+        """Display positions of the blocks along the rail: equal gaps. Not a catalogue dimension."""
+        if self.kind != 'assembly':
+            return (0.0,)
+        gap = (self.length - self.count * self.block_length) / (self.count + 1.0)
+        if gap < float(self.spec['G']):
+            raise ValueError('p.120: that many blocks with their grease fittings do not fit on this rail length')
+        return tuple(gap + i * (gap + self.block_length) for i in range(self.count))
 
-    Special blocks/rails and bottom-mounted rails require manufacturer details;
-    catalogue recognition does not imply that geometry exists for these options.
-    """
+
+def recognize(code):
+    """Read the p.120 grammar, including requests this generator does not model."""
     code = re.sub(r'\s+', '', code.upper())
     segments = code.split('+')
     base, options = segments[0], tuple(segments[1:])
@@ -78,39 +93,52 @@ def parse(code, **opts):
         raise ValueError('p.120 options: one of ZZ/DD/KK, optionally followed by RC')
     if 'RC' in options and options[-1] != 'RC':
         raise ValueError('p.120 reinforced cap RC follows dust protection')
-    rail = re.fullmatch(r'(?:QW|WE)R(17|21|27|35)(R|T)(\d+)(E?)(C|H|P)', base)
+    rail = re.fullmatch(r'(?:QW|WE)R(17|21|27|35)(R|T)([1-9]\d*)(E?)(C|H|P)', base)
     if rail:
         size, mounting, length, special, accuracy = rail.groups()
         if any(o != 'RC' for o in options):
-            raise ValueError('p.120 rail options permit RC only')
-        part = Part(code, 'rail', size, length=int(length), accuracy=accuracy,
+            raise ValueError('p.120: ZZ, KK and DD are block dust protection, not rail options')
+        return Part(code, 'rail', size, length=int(length), accuracy=accuracy,
                     mounting=mounting, special_rail=bool(special), options=options)
-    else:
-        block = re.fullmatch(r'QW(H|W)(17|21|27|35)C(A|C)(E?)(.*)', base)
-        if not block:
-            raise ValueError('p.120 requires QWH/QWW block size 17/21/27/35 or QWR/WER rail')
-        typ, size, flange, special, tail = block.groups()
-        if (typ, flange) not in (('H', 'A'), ('W', 'C')):
-            raise ValueError('pp.129–130: square QWH-CA; flange QWW-CC')
-        model = 'QW' + typ + size + 'C' + flange
-        assembly = re.fullmatch(r'(\d+)(R|T)(\d+)(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(I{2,3}|IV|V|VI{0,3}|IX|X)?', tail)
-        if assembly:
-            count, mounting, length, sr, preload, accuracy, axis = assembly.groups()
-            if int(count) < 1:
-                raise ValueError('p.120 number of blocks per rail must be positive')
-            part = Part(code, 'assembly', size, model, int(length), int(count),
-                        preload, accuracy, mounting, bool(special), bool(sr), axis or '', options)
-        else:
-            interchangeable = re.fullmatch(r'(Z0|ZA)(C|H|P)', tail)
-            if not interchangeable:
-                raise ValueError('p.120 interchangeable block: Z0/ZA and C/H/P; matched assembly: count, R/T, length, Z0/ZA/ZB, accuracy, optional axis set')
-            preload, accuracy = interchangeable.groups()
-            part = Part(code, 'block', size, model, preload=preload, accuracy=accuracy,
-                        special_block=bool(special), options=options)
-    if part.length:
+    block = re.fullmatch(r'QW(H|W)(17|21|27|35)C(A|C)(E?)(.*)', base)
+    if not block:
+        raise ValueError('p.120 requires QWH/QWW block size 17/21/27/35 or QWR/WER rail')
+    typ, size, flange, special, tail = block.groups()
+    if (typ, flange) not in (('H', 'A'), ('W', 'C')):
+        raise ValueError('pp.129\u2013130: square QWH-CA; flange QWW-CC')
+    model = 'QW' + typ + size + 'C' + flange
+    assembly = re.fullmatch(
+        r'([1-9]\d{0,2}|0)(R|T)([1-9]\d*)(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(VIII|VII|VI|IV|IX|III|II|V|X)?', tail)
+    if assembly:
+        count, mounting, length, sr, preload, accuracy, axis = assembly.groups()
+        if int(count) < 1:
+            raise ValueError('p.120 number of blocks per rail must be positive')
+        return Part(code, 'assembly', size, model, int(length), int(count),
+                    preload, accuracy, mounting, bool(special), bool(sr), axis or '', options)
+    interchangeable = re.fullmatch(r'(Z0|ZA)(C|H|P)', tail)
+    if not interchangeable:
+        raise ValueError('p.120 interchangeable block: Z0/ZA and C/H/P; matched assembly: count, R/T, length, '
+                         'Z0/ZA/ZB, accuracy, optional axis set')
+    preload, accuracy = interchangeable.groups()
+    if 'RC' in options:
+        raise ValueError('p.120: RC is a rail or matched-set option, not a block option')
+    return Part(code, 'block', size, model, preload=preload, accuracy=accuracy,
+                special_block=bool(special), options=options)
+
+
+def parse(code, **opts):
+    """The code as this generator models it; the same refusals as the design readers."""
+    part = recognize(code)
+    if part.special_block:
+        raise ValueError('p.120: E is a special block; its dimensions come from the manufacturer')
+    if part.mounting == 'T':
+        raise ValueError('p.120: T (bottom-mounted) rail; the chapter prints no bottom-hole dimensions')
+    if part.special_rail:
+        raise ValueError('p.120: E is a special rail; its dimensions come from the manufacturer')
+    if part.kind != 'block':
         if not 100 <= part.length <= int(RAILS[part.size]['max_length']):
-            raise ValueError('pp.121,128 rail length must be 100–4000 mm')
+            raise ValueError('pp.121,128 rail length must be 100\u20134000 mm')
         part.rail_holes()
-    elif part.kind != 'block':
-        raise ValueError('pp.121,128 rail length must be 100–4000 mm')
+    if part.kind == 'assembly':
+        part.block_starts()
     return part

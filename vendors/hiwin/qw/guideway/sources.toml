@@ -2527,3 +2527,2092 @@ value = "7.6"
 status = "labelled"
 source = ["S124"]
 page = "124: table 2-7-8"
+
+# Drawn section values (data/sections.csv)
+[[dimension]]
+id = 285
+item = "17 rail r_a"
+value = "3"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 286
+item = "17 rail r_b"
+value = "3.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 287
+item = "17 rail r_d"
+value = "0.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 288
+item = "17 rail r_c"
+value = "0.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 289
+item = "17 rail r_s"
+value = "1.64"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 290
+item = "17 rail r_t"
+value = "15.49"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 291
+item = "17 rail r_x0"
+value = "16.36"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 292
+item = "17 rail r_z0"
+value = "1.94"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 293
+item = "17 rail r_x1"
+value = "14.78"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 294
+item = "17 rail r_z1"
+value = "3.38"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 295
+item = "17 rail r_x2"
+value = "14.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 296
+item = "17 rail r_z2"
+value = "4.04"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 297
+item = "17 rail r_x3"
+value = "14.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 298
+item = "17 rail r_z3"
+value = "4.61"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 299
+item = "17 rail r_x4"
+value = "14.76"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 300
+item = "17 rail r_z4"
+value = "5.24"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 301
+item = "17 rail r_x5"
+value = "16.4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 302
+item = "17 rail r_z5"
+value = "7.13"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 303
+item = "17 rail r_x6"
+value = "16.4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 304
+item = "17 rail r_z6"
+value = "8.06"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 305
+item = "21 rail r_a"
+value = "5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 306
+item = "21 rail r_b"
+value = "5.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 307
+item = "21 rail r_d"
+value = "0.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 308
+item = "21 rail r_c"
+value = "0.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 309
+item = "21 rail r_s"
+value = "2.51"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 310
+item = "21 rail r_t"
+value = "17.08"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 311
+item = "21 rail r_x0"
+value = "18.33"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 312
+item = "21 rail r_z0"
+value = "2.87"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 313
+item = "21 rail r_x1"
+value = "16.48"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 314
+item = "21 rail r_z1"
+value = "4.67"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 315
+item = "21 rail r_x2"
+value = "16.17"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 316
+item = "21 rail r_z2"
+value = "5.41"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 317
+item = "21 rail r_x3"
+value = "16.17"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 318
+item = "21 rail r_z3"
+value = "5.72"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 319
+item = "21 rail r_x4"
+value = "16.46"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 320
+item = "21 rail r_z4"
+value = "6.44"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 321
+item = "21 rail r_x5"
+value = "18.47"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 322
+item = "21 rail r_z5"
+value = "8.66"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 323
+item = "21 rail r_x6"
+value = "18.45"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 324
+item = "21 rail r_z6"
+value = "9.38"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 325
+item = "27 rail r_a"
+value = "5.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 326
+item = "27 rail r_b"
+value = "6"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 327
+item = "27 rail r_d"
+value = "0.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 328
+item = "27 rail r_c"
+value = "1"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 329
+item = "27 rail r_s"
+value = "3.38"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 330
+item = "27 rail r_t"
+value = "18.8"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 331
+item = "27 rail r_x0"
+value = "20.87"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 332
+item = "27 rail r_z0"
+value = "3.98"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 333
+item = "27 rail r_x1"
+value = "18.72"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 334
+item = "27 rail r_z1"
+value = "6.14"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 335
+item = "27 rail r_x2"
+value = "18.4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 336
+item = "27 rail r_z2"
+value = "6.92"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 337
+item = "27 rail r_x3"
+value = "18.4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 338
+item = "27 rail r_z3"
+value = "7.85"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 339
+item = "27 rail r_x4"
+value = "18.72"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 340
+item = "27 rail r_z4"
+value = "8.63"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 341
+item = "27 rail r_x5"
+value = "20.89"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 342
+item = "27 rail r_z5"
+value = "10.94"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 343
+item = "27 rail r_x6"
+value = "20.9"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 344
+item = "27 rail r_z6"
+value = "12.62"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 345
+item = "35 rail r_a"
+value = "10"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 346
+item = "35 rail r_b"
+value = "10.7"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 347
+item = "35 rail r_d"
+value = "0.7"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 348
+item = "35 rail r_c"
+value = "0.8"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 349
+item = "35 rail r_s"
+value = "2.39"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 350
+item = "35 rail r_t"
+value = "31.78"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 351
+item = "35 rail r_x0"
+value = "34.06"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 352
+item = "35 rail r_z0"
+value = "3.44"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 353
+item = "35 rail r_x1"
+value = "31.37"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 354
+item = "35 rail r_z1"
+value = "5.99"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 355
+item = "35 rail r_x2"
+value = "30.9"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 356
+item = "35 rail r_z2"
+value = "7.13"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 357
+item = "35 rail r_x3"
+value = "30.9"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 358
+item = "35 rail r_z3"
+value = "9.56"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 359
+item = "35 rail r_x4"
+value = "31.39"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 360
+item = "35 rail r_z4"
+value = "10.73"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 361
+item = "35 rail r_x5"
+value = "34.4"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 362
+item = "35 rail r_z5"
+value = "13.85"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 363
+item = "35 rail r_x6"
+value = "34.4"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 364
+item = "35 rail r_z6"
+value = "16.13"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 365
+item = "QWH17CA block s_zc"
+value = "16.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 366
+item = "QWH17CA block s_a"
+value = "1"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 367
+item = "QWH17CA block s_b"
+value = "2"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 368
+item = "QWH17CA block s_zr"
+value = "16.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 369
+item = "QWH17CA block s_c"
+value = "7.58"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 370
+item = "QWH17CA block s_d"
+value = "8.53"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 371
+item = "QWH17CA block s_e1z"
+value = "11"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 372
+item = "QWH17CA block s_e2x"
+value = "24.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 373
+item = "QWH17CA block s_e2z"
+value = "10.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 374
+item = "QWH17CA block s_ux"
+value = "24.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 375
+item = "QWH17CA block s_uz"
+value = "10.4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 376
+item = "QWH17CA block s_p1x"
+value = "24.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 377
+item = "QWH17CA block s_p1z"
+value = "6.75"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 378
+item = "QWH17CA block s_p2x"
+value = "24.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 379
+item = "QWH17CA block s_p2z"
+value = "3.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 380
+item = "QWH17CA block s_p3x"
+value = "23.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 381
+item = "QWH21CA block s_zc"
+value = "20.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 382
+item = "QWH21CA block s_a"
+value = "3.28"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 383
+item = "QWH21CA block s_b"
+value = "3.53"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 384
+item = "QWH21CA block s_zr"
+value = "20.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 385
+item = "QWH21CA block s_c"
+value = "9.58"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 386
+item = "QWH21CA block s_d"
+value = "10.53"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 387
+item = "QWH21CA block s_e1z"
+value = "13"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 388
+item = "QWH21CA block s_e2x"
+value = "26.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 389
+item = "QWH21CA block s_e2z"
+value = "12.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 390
+item = "QWH21CA block s_ux"
+value = "26.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 391
+item = "QWH21CA block s_uz"
+value = "12.4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 392
+item = "QWH21CA block s_p1x"
+value = "26.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 393
+item = "QWH21CA block s_p1z"
+value = "8"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 394
+item = "QWH21CA block s_p2x"
+value = "26.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 395
+item = "QWH21CA block s_p2z"
+value = "4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 396
+item = "QWH21CA block s_p3x"
+value = "25.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 397
+item = "QWH27CA block s_zc"
+value = "27"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 398
+item = "QWH27CA block s_a"
+value = "6.23"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 399
+item = "QWH27CA block s_b"
+value = "7.18"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 400
+item = "QWH27CA block s_zr"
+value = "26.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 401
+item = "QWH27CA block s_c"
+value = "16.08"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 402
+item = "QWH27CA block s_d"
+value = "17.03"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 403
+item = "QWH27CA block s_e1z"
+value = "17"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 404
+item = "QWH27CA block s_e2x"
+value = "30.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 405
+item = "QWH27CA block s_e2z"
+value = "16.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 406
+item = "QWH27CA block s_ux"
+value = "30.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 407
+item = "QWH27CA block s_uz"
+value = "16.4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 408
+item = "QWH27CA block s_p1x"
+value = "30.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 409
+item = "QWH27CA block s_p1z"
+value = "10.5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 410
+item = "QWH27CA block s_p2x"
+value = "30.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 411
+item = "QWH27CA block s_p2z"
+value = "5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 412
+item = "QWH27CA block s_p3x"
+value = "29.7"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 413
+item = "QWH35CA block s_zc"
+value = "35"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 414
+item = "QWH35CA block s_a"
+value = "10.23"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 415
+item = "QWH35CA block s_b"
+value = "11.8"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 416
+item = "QWH35CA block s_zr"
+value = "34.33"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 417
+item = "QWH35CA block s_c"
+value = "26.42"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 418
+item = "QWH35CA block s_d"
+value = "27.98"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 419
+item = "QWH35CA block s_e1z"
+value = "21.67"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 420
+item = "QWH35CA block s_e2x"
+value = "49.55"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 421
+item = "QWH35CA block s_e2z"
+value = "21.27"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 422
+item = "QWH35CA block s_ux"
+value = "49.55"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 423
+item = "QWH35CA block s_uz"
+value = "20.87"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 424
+item = "QWH35CA block s_p1x"
+value = "49.55"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 425
+item = "QWH35CA block s_p1z"
+value = "12.86"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 426
+item = "QWH35CA block s_p2x"
+value = "49.55"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 427
+item = "QWH35CA block s_p2z"
+value = "5.36"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 428
+item = "QWH35CA block s_p3x"
+value = "48.05"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 429
+item = "QWW17CC block s_zc"
+value = "17"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 430
+item = "QWW17CC block s_a"
+value = "6.48"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 431
+item = "QWW17CC block s_b"
+value = "7.43"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 432
+item = "QWW17CC block s_zr"
+value = "16.5"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 433
+item = "QWW17CC block s_c"
+value = "17.08"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 434
+item = "QWW17CC block s_d"
+value = "18.03"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 435
+item = "QWW17CC block s_e1z"
+value = "11.9"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 436
+item = "QWW17CC block s_e2x"
+value = "29.38"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 437
+item = "QWW17CC block s_ux"
+value = "27.75"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 438
+item = "QWW17CC block s_p1x"
+value = "25.82"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 439
+item = "QWW17CC block s_p1z"
+value = "9.34"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 440
+item = "QWW17CC block s_p2x"
+value = "24.76"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 441
+item = "QWW17CC block s_p2z"
+value = "3.38"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 442
+item = "QWW17CC block s_p3x"
+value = "23.71"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 443
+item = "QWW17CC block s_e2z"
+value = "11"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 444
+item = "QWW17CC block s_uz"
+value = "11"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 445
+item = "QWW21CC block s_zc"
+value = "21"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 446
+item = "QWW21CC block s_a"
+value = "6.58"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 447
+item = "QWW21CC block s_b"
+value = "7.09"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 448
+item = "QWW21CC block s_zr"
+value = "20.71"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 449
+item = "QWW21CC block s_c"
+value = "16.51"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 450
+item = "QWW21CC block s_d"
+value = "17.01"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 451
+item = "QWW21CC block s_e1z"
+value = "14.6"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 452
+item = "QWW21CC block s_e2x"
+value = "32.6"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 453
+item = "QWW21CC block s_ux"
+value = "32.42"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 454
+item = "QWW21CC block s_p1x"
+value = "30.06"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 455
+item = "QWW21CC block s_p1z"
+value = "10.48"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 456
+item = "QWW21CC block s_p2x"
+value = "28.62"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 457
+item = "QWW21CC block s_p2z"
+value = "4.35"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 458
+item = "QWW21CC block s_p3x"
+value = "27.11"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 459
+item = "QWW21CC block s_e2z"
+value = "13"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 460
+item = "QWW21CC block s_uz"
+value = "13"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 461
+item = "QWW27CC block s_zc"
+value = "27"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 462
+item = "QWW27CC block s_a"
+value = "7.47"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 463
+item = "QWW27CC block s_b"
+value = "8.05"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 464
+item = "QWW27CC block s_zr"
+value = "26.64"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 465
+item = "QWW27CC block s_c"
+value = "18.74"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 466
+item = "QWW27CC block s_d"
+value = "19.31"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 467
+item = "QWW27CC block s_e1z"
+value = "19"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 468
+item = "QWW27CC block s_e2x"
+value = "38.25"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 469
+item = "QWW27CC block s_ux"
+value = "38.02"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 470
+item = "QWW27CC block s_p1x"
+value = "35.07"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 471
+item = "QWW27CC block s_p1z"
+value = "14.28"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 472
+item = "QWW27CC block s_p2x"
+value = "33.32"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 473
+item = "QWW27CC block s_p2z"
+value = "5.86"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 474
+item = "QWW27CC block s_p3x"
+value = "31.48"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 475
+item = "QWW27CC block s_e2z"
+value = "17"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 476
+item = "QWW27CC block s_uz"
+value = "17"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 477
+item = "QWW35CC block s_zc"
+value = "35"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 478
+item = "QWW35CC block s_a"
+value = "12.28"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 479
+item = "QWW35CC block s_b"
+value = "13.23"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 480
+item = "QWW35CC block s_zr"
+value = "34.5"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 481
+item = "QWW35CC block s_c"
+value = "30.78"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 482
+item = "QWW35CC block s_d"
+value = "31.73"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 483
+item = "QWW35CC block s_e1z"
+value = "23.8"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 484
+item = "QWW35CC block s_e2x"
+value = "57.72"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 485
+item = "QWW35CC block s_ux"
+value = "57.43"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 486
+item = "QWW35CC block s_p1x"
+value = "53.59"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 487
+item = "QWW35CC block s_p1z"
+value = "18.02"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 488
+item = "QWW35CC block s_p2x"
+value = "51.22"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 489
+item = "QWW35CC block s_p2z"
+value = "6.54"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 490
+item = "QWW35CC block s_p3x"
+value = "48.72"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 491
+item = "QWW35CC block s_e2z"
+value = "21"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 492
+item = "QWW35CC block s_uz"
+value = "21"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 493
+item = "QWH17CA block drill_d"
+value = "3.3"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 494
+item = "QWH17CA block nipple_d"
+value = "4"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 495
+item = "QWH17CA block side_d"
+value = "3"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 496
+item = "QWH21CA block drill_d"
+value = "4.2"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 497
+item = "QWH21CA block nipple_d"
+value = "8"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 498
+item = "QWH21CA block side_d"
+value = "3"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 499
+item = "QWH27CA block drill_d"
+value = "5"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 500
+item = "QWH27CA block nipple_d"
+value = "8"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 501
+item = "QWH27CA block side_d"
+value = "3"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 502
+item = "QWH35CA block drill_d"
+value = "6.8"
+status = "derived"
+source = ["S129"]
+page = "129: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 503
+item = "QWH35CA block nipple_d"
+value = "8"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 504
+item = "QWH35CA block side_d"
+value = "3"
+status = "measured"
+source = ["S129"]
+page = "129: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 505
+item = "QWW17CC block drill_d"
+value = "3.3"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 506
+item = "QWW17CC block nipple_d"
+value = "4"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 507
+item = "QWW17CC block side_d"
+value = "3"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 508
+item = "QWW21CC block drill_d"
+value = "4.2"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 509
+item = "QWW21CC block nipple_d"
+value = "8"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 510
+item = "QWW21CC block side_d"
+value = "3"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 511
+item = "QWW27CC block drill_d"
+value = "5"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 512
+item = "QWW27CC block nipple_d"
+value = "8"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 513
+item = "QWW27CC block side_d"
+value = "3"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 514
+item = "QWW35CC block drill_d"
+value = "6.8"
+status = "derived"
+source = ["S130"]
+page = "130: scaled from the shared end view between printed dimensions"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 515
+item = "QWW35CC block nipple_d"
+value = "8"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
+
+[[dimension]]
+id = 516
+item = "QWW35CC block side_d"
+value = "3"
+status = "measured"
+source = ["S130"]
+page = "130: vector coordinates of the end view, scaled by the printed width and height"
+note = "Appearance geometry; no dimension check."
