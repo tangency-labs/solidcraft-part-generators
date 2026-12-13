@@ -37,8 +37,8 @@ def evaluate(model, measured):
 def check(part, design, out):
     """Inspect named rails without selecting bodies by their expected sizes.
 
-    Missing or ambiguous bodies retain failed requirements. Block extraction
-    remains unavailable and its complete dimension ledger therefore fails.
+    Missing or ambiguous bodies retain failed requirements. Named blocks are
+    inspected for nominal mounting-hole patterns; unextracted labels still fail.
     """
     from .assembly import evaluate as evaluate_assembly, evaluate_geometry
     if design is None:
@@ -46,6 +46,11 @@ def check(part, design, out):
     measurement = run_measure(design, [
         {'command': 'inspect.measure', 'params': {}}
     ], out, 'ag-bodies')[0]
+    # The host returns a list of body records for geometry queries.
+    def geometry(response, key):
+        if isinstance(response, dict):
+            return response.get(key, [])
+        return response[0].get(key, []) if len(response) == 1 else []
     probes = {}
     for axis in ('x', 'y'):
         if getattr(part, axis + '_mounting') != 'R':
@@ -59,12 +64,34 @@ def check(part, design, out):
             {'command': 'model.faces', 'params': {'body': name}},
             {'command': 'model.edges', 'params': {'body': name}},
         ], out, 'ag-' + axis + '-rail')
-        # The host returns a list of body records for geometry queries.
-        def geometry(response, key):
-            if isinstance(response, dict):
-                return response.get(key, [])
-            return response[0].get(key, []) if len(response) == 1 else []
         probes[axis] = dict(body=bodies[0],
                             faces=geometry(result[0], 'faces'),
                             edges=geometry(result[1], 'edges'))
-    return evaluate_geometry(part, probes)
+    # Block identity is a recipe contract, never inferred from expected sizes.
+    # Keep slots for missing blocks so a later block cannot impersonate one.
+    block_geometry = []
+    for axis in ('x', 'y'):
+        for index in range(1, part.blocks + 1):
+            name = axis.upper() + 'Block' + str(index)
+            bodies = [body for body in measurement.get('bodies', [])
+                      if body.get('name') == name]
+            probe = None
+            if len(bodies) == 1:
+                result = run_measure(design, [
+                    {'command': 'model.faces', 'params': {'body': name}},
+                    {'command': 'model.edges', 'params': {'body': name}},
+                ], out, 'ag-' + axis + '-block-' + str(index))
+                probe = dict(body=bodies[0],
+                             faces=geometry(result[0], 'faces'),
+                             edges=geometry(result[1], 'edges'))
+            block_geometry.append((axis, probe))
+    probes['block_geometry'] = block_geometry
+    rows = evaluate_geometry(part, probes)
+    expected_names = {axis.upper() + 'Block' + str(index)
+                      for axis in ('x', 'y') for index in range(1, part.blocks + 1)}
+    expected_names.update(axis.upper() + 'Rail' for axis in ('x', 'y')
+                          if getattr(part, axis + '_mounting') == 'R')
+    rows.eq('assembly unexpected bodies', 0,
+            sum(body.get('name') not in expected_names
+                for body in measurement.get('bodies', [])), 'S203 p.203')
+    return rows

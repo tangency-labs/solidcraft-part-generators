@@ -108,3 +108,65 @@ class LiveRailInspectionTests(unittest.TestCase):
             self.assertEqual(calls, 2)
             self.assertTrue(all(r[0] is False for r in rows if r[1].startswith('x rail ')))
             self.assertTrue(all(r[0] is True for r in rows if r[1].startswith('y rail ')))
+
+class LiveBlockInspectionTests(unittest.TestCase):
+    def inspect_blocks(self, model, missing=(), duplicate=(), damaged=False, extra=False):
+        from unittest.mock import patch
+        from vendors.hiwin.ag.guideway.src import check
+        from test_hiwin_ag_block_measure import fixture, BlockDepthTests
+        part = parse_catalogue(f'{model}2R1000/R1000Z0PII')
+        bodies = []
+        probes = {}
+        for axis in ('x', 'y'):
+            direction = 0 if axis == 'x' else 1
+            for index in (1, 2):
+                name = axis.upper() + 'Block' + str(index)
+                faces = fixture(model, direction)
+                edges = BlockDepthTests().edges(model, direction, False)
+                if damaged and name == 'XBlock1':
+                    faces[0]['cylinder']['radius'] += 1
+                probes[name] = (faces, edges)
+                if name not in missing:
+                    bodies.extend([dict(name=name, closed=True)] *
+                                  (2 if name in duplicate else 1))
+        if extra:
+            bodies.append(dict(name='XBlock3', closed=True))
+        def inspect(design, commands, out, name):
+            if commands[0]['command'] == 'inspect.measure':
+                return [{'bodies': bodies}]
+            body = commands[0]['params']['body']
+            faces, edges = probes[body]
+            return [{'faces': faces}, {'edges': edges}]
+        with patch.object(check, 'run_measure', side_effect=inspect) as runner:
+            rows = check.check(part, 'fixture.sc', 'fixture-output').rows
+        return rows, runner.call_count
+
+    def test_mounting_patterns_for_every_size_without_rail_bodies(self):
+        for model in SIZES:
+            rows, calls = self.inspect_blocks(model)
+            self.assertEqual(calls, 5)
+            mounting = [r for r in rows if ' mounting ' in r[1]]
+            self.assertIs(next(r[0] for r in rows if r[1] == 'assembly block count'), True)
+            self.assertTrue(mounting)
+            self.assertTrue(all(r[0] is True for r in mounting), mounting)
+            # The hole adapter does not certify the rest of the block.
+            self.assertIs(next(r[0] for r in rows if r[1] == 'block 1 H'), False)
+
+    def test_missing_duplicate_and_wrong_holes_fail(self):
+        for kwargs in ({'missing': ('XBlock1',)},
+                       {'duplicate': ('XBlock1',)}, {'damaged': True}):
+            rows, _ = self.inspect_blocks('AG25H', **kwargs)
+            selected = [r for r in rows if r[1].startswith('block 1 ')]
+            label = ('block 1 Y mounting 1 M' if kwargs.get('damaged')
+                     else 'block 1 unique named body')
+            self.assertIs(next(r[0] for r in selected if r[1] == label), False)
+            if not kwargs.get('damaged'):
+                self.assertIs(next(r[0] for r in rows
+                                   if r[1] == 'assembly block count'), False)
+            self.assertTrue(all(r[0] is True for r in rows
+                                if r[1].startswith('block 2 ') and ' mounting ' in r[1]))
+
+    def test_unexpected_body_is_not_silently_ignored(self):
+        rows, _ = self.inspect_blocks('AG25H', extra=True)
+        self.assertIs(next(r[0] for r in rows
+                           if r[1] == 'assembly unexpected bodies'), False)

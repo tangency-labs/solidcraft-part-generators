@@ -70,4 +70,22 @@ def evaluate_geometry(part, measured):
         rows.rows.extend(rail_measure.evaluate(
             part, axis, probe.get('body', {}), probe.get('faces', []),
             probe.get('edges')).rows)
+    if 'block_geometry' in measured:
+        rows.rows = [row for row in rows.rows if row[1] != 'assembly block count']
+        rows.eq('assembly block count', 2 * part.blocks,
+                sum(probe is not None for _, probe in measured['block_geometry']),
+                'S203 p.203')
+    from . import block_measure
+    for index, (axis, probe) in enumerate(measured.get('block_geometry', []), 1):
+        prefix = 'block ' + str(index) + ' '
+        rows.true(prefix + 'unique named body', probe is not None, 'S203 p.203')
+        if probe is None:
+            continue
+        rows.true(prefix + 'closed body', probe.get('body', {}).get('closed', False),
+                  'S210 p.210')
+        mounting = block_measure.evaluate(part.model, probe.get('faces', []),
+                                         0 if axis == 'x' else 1,
+                                         probe.get('edges'))
+        rows.rows.extend((status, prefix + label.removeprefix('block '), *rest)
+                         for status, label, *rest in mounting.rows)
     return rows
