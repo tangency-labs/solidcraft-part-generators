@@ -166,6 +166,24 @@ class LiveBlockInspectionTests(unittest.TestCase):
             self.assertTrue(all(r[0] is True for r in rows
                                 if r[1].startswith('block 2 ') and ' mounting ' in r[1]))
 
+    def test_geometric_rows_replace_only_measured_summary_labels(self):
+        for model in SIZES:
+            rows, _ = self.inspect_blocks(model)
+            names = {row[1] for row in rows}
+            for index in range(1, 5):
+                prefix = f'block {index} '
+                for label in ('M', 'B', 'l', 'C'):
+                    self.assertNotIn(prefix + label, names)
+                for label in ('H', 'L', 'L1', 'K1', 'C3'):
+                    self.assertIs(next(row[0] for row in rows
+                                       if row[1] == prefix + label), False)
+
+    def test_missing_blocks_keep_unmeasured_summary_requirements(self):
+        rows, _ = self.inspect_blocks('AG25H', missing=('XBlock1',))
+        for label in ('M', 'B', 'l', 'C'):
+            self.assertIs(next(row[0] for row in rows
+                               if row[1] == 'block 1 ' + label), False)
+
     def test_unexpected_body_is_not_silently_ignored(self):
         rows, _ = self.inspect_blocks('AG25H', extra=True)
         self.assertIs(next(r[0] for r in rows
