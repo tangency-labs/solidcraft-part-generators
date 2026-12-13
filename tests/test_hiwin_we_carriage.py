@@ -287,6 +287,21 @@ class Recipe(unittest.TestCase):
                     failed = failures(rows(code, extra_floor))
                     self.assertTrue(any('internal floor count' in r[1] for r in failed))
 
+    def test_unintended_cross_drilled_steel_holes_fail(self):
+        def cross_hole(bodies, faces):
+            hole = copy.deepcopy(check.cylinders_along(faces['Block'], 2)[0])
+            hole['axis'] = [1, 0, 0]
+            faces['Block'].append({'cylinder': hole})
+
+        for model in MODELS:
+            for suffix in ('ZAP', '1R1000ZAP', '2T1000ZAP'):
+                code = model + suffix
+                with self.subTest(code=code):
+                    result = rows(code, cross_hole)
+                    self.assertTrue(any(r[0] is False and
+                                        r[1].endswith('other steel body cylindrical walls')
+                                        for r in result))
+
     def test_body_names_are_not_assumed(self):
         def rename(bodies, faces):
             for index, body in enumerate(bodies):

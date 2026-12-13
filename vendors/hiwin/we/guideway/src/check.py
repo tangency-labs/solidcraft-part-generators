@@ -298,6 +298,10 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
 
     # Mounting holes, located by their own cylindrical walls.
     holes = cylinders_along(block_faces, 2)
+    from runtime.check import hole_cylinders
+    rows.eq(prefix + 'other steel body cylindrical walls', 0,
+            len(hole_cylinders(block_faces)) - len(holes), source,
+            'The simplified steel body has only the printed vertical mounting bores')
     six = flange or size >= 27
     columns = ['left', 'center', 'right'] if six else ['left', 'right']
     lines = []
