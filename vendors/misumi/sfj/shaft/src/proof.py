@@ -71,7 +71,7 @@ def notes(code, props, drw):
            ('The side view is not to scale: it is not overlaid.' if ratio is None else
             f'The side view is not to scale (x/y scale ratio {ratio:.2f} against this code; 1.00 would be true to scale): it is not overlaid.'),
            'No mass is printed on these pages; no density or mass check is made.',
-           'End chamfers not modelled; only a maximum is printed.',
+           'End chamfers not modeled; only a maximum is printed.',
            'General tolerances reference p.198, outside the supplied pages.']
     if part.flat_at == 0:
         out.append('SC = 0 cuts the wrench flats into the end face, which the plain end view does not show.')

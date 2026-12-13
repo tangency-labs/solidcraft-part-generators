@@ -809,10 +809,10 @@ Sources hash: `sha256:65c060459df6e10f89d585146037d29cf110c2069a289391c79adbbc9e
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- End chamfers C: upper bound only; geometry not modelled.
+- End chamfers C: upper bound only; geometry not modeled.
 - General length and geometric tolerances reference US p.198, outside the supplied pages; not guaranteed.
 - Material, hardness and finish are metadata; no physical guarantee.
-- Cross-drilled holes, precision V types, f8 types, two-location wrench flats and other alterations are not modelled in this draft.
+- Cross-drilled holes, precision V types, f8 types, two-location wrench flats and other alterations are not modeled in this draft.
 - Tapped shafts: threads are cosmetic on a tap drill bore (ISO 261 pitch); pilot bore depth and drill point are not printed; M2.6 has no thread feature; codes whose two pilot bores would meet are refused.
 - Stepped shafts: step relief R and chamfers are upper bounds only and not modeled; P g6 diameter tolerance, standard type concentricity (0.1 mm) and perpendicularity (0.2 mm) tolerances are not modeled (US pp.248, 252).
 - WFC relative orientation is random; coplanar depiction is appearance only.

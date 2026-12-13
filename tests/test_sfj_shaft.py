@@ -18,9 +18,26 @@ from sfj_test.shaft import TAP, STEP, STEP_TYPES
 
 
 class ShaftTests(unittest.TestCase):
+    def test_configuration_activations_reference_preceding_rows(self):
+        recipes = sorted((SRC.parent / 'parametric').glob('*/*.recipe.json'))
+        self.assertEqual(len(recipes), 6)
+        activations = 0
+        for recipe in recipes:
+            rows = set()
+            for index, step in enumerate(json.loads(recipe.read_text())['commands']):
+                params = step.get('params', {})
+                if step['command'] == 'config.row':
+                    rows.add(params['name'])
+                elif step['command'] == 'config.activate':
+                    activations += 1
+                    with self.subTest(design=recipe.parent.name, command=index + 1):
+                        self.assertIn(params['row'], rows,
+                                      'Activation must name a row already declared in this recipe')
+        self.assertEqual(activations, 2)
+
     def test_published_unmodelled_types(self):
         for typ, row in UNMODELLED.items():
-            with self.subTest(typ=typ), self.assertRaisesRegex(ValueError, 'valid type, not modelled'):
+            with self.subTest(typ=typ), self.assertRaisesRegex(ValueError, 'valid type, not modeled'):
                 parse(f'{typ}12-100-M4')
             self.assertIn(row['page'], {'202', '204', '206', '208', '210', '248', '252'})
         for reader in (SRC.parent / 'parametric').glob('*/generator.rhai'):
@@ -74,7 +91,7 @@ class ShaftTests(unittest.TestCase):
         for code in ('SFJ6-20.1', 'SFJ6-20.01-LKC', 'SFJ6-20-SC13', 'SFJ6-20-LKC-LKC'):
             with self.assertRaises(ValueError):
                 parse(code)
-        with self.assertRaisesRegex(ValueError, 'valid type, not modelled'):
+        with self.assertRaisesRegex(ValueError, 'valid type, not modeled'):
             parse('PSFGT12-60-M6')
 
     def test_checker_detects_wrong_envelope(self):
@@ -426,7 +443,7 @@ class TappedTests(unittest.TestCase):
                            ('SFUT12-100-M3', 'g6 diameter'), ('SFJC10-100-M5', 'require SC'),
                            ('SFJC10-107-M5-SC100', r'SC \+ l1'), ('SFJW30-60-M20-N20', 'M x 2'),
                            ('SFJW30-90-M20-N20', 'meet'), ('RSFJT35-100-M8', 'D <= 30'),
-                           ('SFJT10-100-M5-MSC8', 'not modelled'), ('SFJ10-100-M5', 'tapped types only'),
+                           ('SFJT10-100-M5-MSC8', 'not modeled'), ('SFJ10-100-M5', 'tapped types only'),
                            ('E-PSFJT6-30-M3', 'not sold')):
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, rule):
                 parse(code)

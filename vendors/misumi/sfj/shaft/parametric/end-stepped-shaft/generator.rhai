@@ -49,8 +49,8 @@ fn resolve(fields) {
     }
     let base = table("step-types", typ, "base");
     if base == () {
-        if table("unmodelled", typ, "source") != () { refuse("unmodelled", "valid type, not modelled"); }
-        refuse("invalid", "type not listed in the modelled US stepped tables");
+        if table("unmodelled", typ, "source") != () { refuse("unmodelled", "valid type, not modeled"); }
+        refuse("invalid", "type not listed in the modeled US stepped tables");
     }
     base = base.to_string();
     let family = table("step-types", typ, "family").to_string();
@@ -67,7 +67,7 @@ fn resolve(fields) {
                 if precision { refuse("invalid", "duplicate LKC"); }
                 precision = true;
             } else {
-                refuse("unmodelled", "alteration not modelled for stepped shafts; only LKC (US pp.249, 253)");
+                refuse("unmodelled", "alteration not modeled for stepped shafts; only LKC (US pp.249, 253)");
             }
         }
     }
@@ -105,7 +105,7 @@ fn resolve(fields) {
     let tap_n = 0.0;
     if both { tap_n = tap_m; }
     if 2.0 * tap_m + 2.0 * tap_n > total { refuse("invalid", "total length Y requires M x 2 per tapped end (US pp.248, 252)"); }
-    if both && 2.5 * tap_m + 2.5 * tap_n >= total { refuse("unmodelled", "tap pilot holes from both ends meet (US p.252); the through bore is not modelled"); }
+    if both && 2.5 * tap_m + 2.5 * tap_n >= total { refuse("unmodelled", "tap pilot holes from both ends meet (US p.252); the through bore is not modeled"); }
     let flat_length = table("flats", size, "flat_length").to_string();
     if sc + flat_length.to_float() > length { refuse("invalid", "SC + l1 must be <= L (US pp.248, 252)"); }
 
@@ -115,7 +115,7 @@ fn resolve(fields) {
     let both_ends = 0;
     let right_length = 1.0;
     if both { both_ends = 1; right_length = step_t; }
-    let desc = "MISUMI 2019 US pp.248, 252. Thread is cosmetic on a tap drill bore; chamfers and step relief not modelled. Not made, endorsed or checked by MISUMI.";
+    let desc = "MISUMI 2019 US pp.248, 252. Thread is cosmetic on a tap drill bore; chamfers and step relief not modeled. Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: typ, diameter: size, length: length_text, alts: alt, tap_m: tap_m, tap_n: tap_n,
         pilot_l: pilot_l, pilot_r: pilot_r, flats: 1, flat_at: sc_text, flat_width: table("flats", size, "width").to_string(),
         flat_length: flat_length, step_d: p_text, step_f: f_text, step_t: right_length, both_ends: both_ends };

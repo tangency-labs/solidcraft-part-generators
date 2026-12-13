@@ -51,9 +51,9 @@ fn resolve(fields) {
         }
     }
     if family == "NONE" || base == "ZSFJ" || table("types", base, "material") == () {
-        if table("unmodelled", typ, "source") != () { refuse("unmodelled", "valid type, not modelled"); }
+        if table("unmodelled", typ, "source") != () { refuse("unmodelled", "valid type, not modeled"); }
         if table("types", typ, "material") != () { refuse("invalid", "a thread applies to the tapped types only (T, C, W, Z; US pp.204-211)"); }
-        refuse("invalid", "type not listed in the modelled US tables");
+        refuse("invalid", "type not listed in the modeled US tables");
     }
     let row = family + size;
     if table("tap", row, "l_min") == () { refuse("invalid", "diameter not listed for this tapped type (US pp.204-211)"); }
@@ -76,9 +76,9 @@ fn resolve(fields) {
                 if sc != "NONE" { refuse("invalid", "duplicate SC"); }
                 sc = option.sub_string(2);
             } else if option.starts_with("WSC") {
-                refuse("unmodelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modelled pending source clarification");
+                refuse("unmodelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification");
             } else {
-                refuse("unmodelled", "alteration not modelled for tapped shafts; only LKC, and SC on wrench flat types (US pp.204-211)");
+                refuse("unmodelled", "alteration not modeled for tapped shafts; only LKC, and SC on wrench flat types (US pp.204-211)");
             }
         }
     }
@@ -100,7 +100,7 @@ fn resolve(fields) {
     if length < minimum || length > maximum { refuse("invalid", "L outside diameter-specific US tapped shaft range (pp.204-211)"); }
     if 2.0 * tap_m + 2.0 * tap_n > length { refuse("invalid", "L requires M x 2 + N x 2 <= L (US pp.204-211)"); }
     if both && 2.5 * tap_m + 2.5 * tap_n >= length {
-        refuse("unmodelled", "tap pilot holes from both ends meet (US pp.208, 210); the through bore is not modelled");
+        refuse("unmodelled", "tap pilot holes from both ends meet (US pp.208, 210); the through bore is not modeled");
     }
 
     let flats = 0;
@@ -118,7 +118,7 @@ fn resolve(fields) {
     if pilot_l > length { pilot_l = length; }
     let pilot_r = 2.5 * tap_n;
     if pilot_r > length { pilot_r = length; }
-    let desc = "MISUMI 2019 US pp.204-211. Thread is cosmetic on a tap drill bore; end chamfers not modelled. Not made, endorsed or checked by MISUMI.";
+    let desc = "MISUMI 2019 US pp.204-211. Thread is cosmetic on a tap drill bore; end chamfers not modeled. Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: typ, diameter: size, length: length_text, alts: alt, tap_m: tap_m, tap_n: tap_n,
         pilot_l: pilot_l, pilot_r: pilot_r, flats: flats, flat_at: flat_at, flat_width: flat_width, flat_length: flat_length };
     let finish = table("types", base, "finish").to_string();

@@ -22,76 +22,76 @@ pattern = '{part_type}{size}-{length}-F{step_f}-P{step_p}-M{thread_m}[-T{step_t}
 source = "S1248"
 page = "248"
 status = "needs_review"
-note = "Pilot depth and tap drill are derived; end chamfers not modelled; pending CI"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled; pending CI"
 
 [rows."10"]
 source = "S1248"
 page = "248"
 status = "needs_review"
-note = "Pilot depth and tap drill are derived; end chamfers not modelled; pending CI"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled; pending CI"
 
 [rows."12"]
 source = "S1248"
 page = "248"
 status = "needs_review"
-note = "Pilot depth and tap drill are derived; end chamfers not modelled; pending CI"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled; pending CI"
 
 [rows."13"]
 source = "S1248"
 page = "248"
 status = "needs_review"
-note = "Pilot depth and tap drill are derived; end chamfers not modelled; pending CI"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled; pending CI"
 
 [rows."15"]
 source = "S1248"
 page = "248"
 status = "needs_review"
-note = "Pilot depth and tap drill are derived; end chamfers not modelled; pending CI"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled; pending CI"
 
 [rows."16"]
 source = "S1248"
 page = "248"
 status = "needs_review"
-note = "Pilot depth and tap drill are derived; end chamfers not modelled; pending CI"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled; pending CI"
 
 [rows."18"]
 source = "S1248"
 page = "248"
 status = "needs_review"
-note = "Pilot depth and tap drill are derived; end chamfers not modelled; pending CI"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled; pending CI"
 
 [rows."20"]
 source = "S1248"
 page = "248"
 status = "needs_review"
-note = "Pilot depth and tap drill are derived; end chamfers not modelled; pending CI"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled; pending CI"
 
 [rows."25"]
 source = "S1248"
 page = "248"
 status = "needs_review"
-note = "Pilot depth and tap drill are derived; end chamfers not modelled; pending CI"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled; pending CI"
 
 [rows."30"]
 source = "S1248"
 page = "248"
 status = "needs_review"
-note = "Pilot depth and tap drill are derived; end chamfers not modelled; pending CI"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled; pending CI"
 
 [rows."35"]
 source = "S1248"
 page = "248"
 status = "needs_review"
-note = "Pilot depth and tap drill are derived; end chamfers not modelled; pending CI"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled; pending CI"
 
 [rows."40"]
 source = "S1248"
 page = "248"
 status = "needs_review"
-note = "Pilot depth and tap drill are derived; end chamfers not modelled; pending CI"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled; pending CI"
 
 [rows."50"]
 source = "S1248"
 page = "248"
 status = "needs_review"
-note = "Pilot depth and tap drill are derived; end chamfers not modelled; pending CI"
+note = "Pilot depth and tap drill are derived; end chamfers not modeled; pending CI"

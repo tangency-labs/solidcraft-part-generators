@@ -28,7 +28,7 @@ fn resolve(fields) {
     let material = table("types", typ, "material");
     if material == () {
         let known = table("unmodelled", typ, "source");
-        if known != () { refuse("unmodelled", "valid type, not modelled"); }
+        if known != () { refuse("unmodelled", "valid type, not modeled"); }
         if typ.ends_with("PG") || typ.ends_with("PU") || typ.ends_with("PH") || typ.ends_with("HU") {
             refuse("invalid", "stepped types are ordered L-F-P-M[-T]-SC[-LKC] (US pp.248, 252); F, P, T and SC in 1 mm increments");
         }
@@ -37,7 +37,7 @@ fn resolve(fields) {
                 refuse("invalid", "tapped types need a thread after L, for example -M4 (US pp.204-211)");
             }
         }
-        refuse("invalid", "type not listed in the modelled US tables");
+        refuse("invalid", "type not listed in the modeled US tables");
     }
     let minimum = table("sizes", size, "l_min");
     if minimum == () { refuse("invalid", "diameter not listed on US p.202"); }
@@ -48,15 +48,15 @@ fn resolve(fields) {
         }
     }
     if typ == "ZSFJ" && alt != "NONE" {
-        refuse("unmodelled", "ZSFJ stocked fixed dimensions only (US p.202); alterations not modelled");
+        refuse("unmodelled", "ZSFJ stocked fixed dimensions only (US p.202); alterations not modeled");
     }
     for option in alt.split("-") {
         if option.starts_with("WSC") {
-            refuse("unmodelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modelled pending source clarification");
+            refuse("unmodelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification");
         }
     }
     if alt != "NONE" && alt != "LKC" {
-        refuse("unmodelled", "alteration not modelled; only LKC is supported (US p.203)");
+        refuse("unmodelled", "alteration not modeled; only LKC is supported (US p.203)");
     }
     let scale = 1.0;
     if alt == "LKC" { scale = 10.0; }
@@ -82,7 +82,7 @@ fn resolve(fields) {
     if length < minimum || length > maximum {
         refuse("invalid", "L outside diameter-specific US p.202 range");
     }
-    let desc = "MISUMI 2019 US pp.202–203. End chamfers not modelled. Not made, endorsed or checked by MISUMI.";
+    let desc = "MISUMI 2019 US pp.202–203. End chamfers not modeled. Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: typ, diameter: fields.size, length: fields.length, alts: alt };
     let finish = table("types", typ, "finish").to_string();
     let props = #{ part_number: pn, finish: finish, material: material.to_string(), description: desc };

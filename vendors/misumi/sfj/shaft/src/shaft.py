@@ -66,7 +66,7 @@ def spec_for(typ, size):
     return spec
 
 def split_tapped(typ):
-    """('SFJ', 'T') for a modelled tapped type, else None."""
+    """('SFJ', 'T') for a modeled tapped type, else None."""
     if len(typ) > 1 and typ[-1] in 'TCWZ' and typ[:-1] in TYPES and typ[:-1] != 'ZSFJ':
         return typ[:-1], typ[-1]
     return None
@@ -103,9 +103,9 @@ def parse_tapped(code, typ, base, family, size, length, rest):
                 raise ValueError('duplicate SC')
             sc = int(option[2:])
         elif option.startswith('WSC'):
-            raise ValueError('CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modelled pending source clarification')
+            raise ValueError('CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification')
         else:
-            raise ValueError('alteration not modelled for tapped shafts; only LKC, and SC on wrench flat types (US pp.204-211)')
+            raise ValueError('alteration not modeled for tapped shafts; only LKC, and SC on wrench flat types (US pp.204-211)')
     if flat and sc is None:
         raise ValueError('wrench flat types require SC (US pp.206, 210)')
     value = Decimal(length)
@@ -123,7 +123,7 @@ def parse_tapped(code, typ, base, family, size, length, rest):
     if 2 * total > value:
         raise ValueError('L requires M x 2 + N x 2 <= L (US pp.204-211)')
     if both and Decimal('2.5') * total >= value:
-        raise ValueError('tap pilot holes from both ends meet (US pp.208, 210); the through bore is not modelled')
+        raise ValueError('tap pilot holes from both ends meet (US pp.208, 210); the through bore is not modeled')
     if flat and sc + int(FLATS[size]['flat_length']) > value:
         raise ValueError('SC + l1 must be <= L (US pp.206, 210)')
     return Shaft(code, typ, size, float(value), precision, flat_at=sc, family=family, threads=tuple(threads))
@@ -148,7 +148,7 @@ def parse_stepped(code, typ, size, rest):
     if options.count('LKC') > 1:
         raise ValueError('duplicate LKC')
     if any(v != 'LKC' for v in options):
-        raise ValueError('alteration not modelled for stepped shafts; only LKC (US pp.249, 253)')
+        raise ValueError('alteration not modeled for stepped shafts; only LKC (US pp.249, 253)')
     precision = bool(options)
     g6 = TYPES[base]['tolerance'] == 'g6'
     d, p, f, sc, t = int(size), int(p), int(f), int(sc), int(t or 0)
@@ -183,7 +183,7 @@ def parse_stepped(code, typ, size, rest):
     if 2 * ends > total:
         raise ValueError(f'total length Y requires M x 2 per tapped end ({src})')
     if both and Decimal('2.5') * ends >= total:
-        raise ValueError('tap pilot holes from both ends meet (US p.252); the through bore is not modelled')
+        raise ValueError('tap pilot holes from both ends meet (US p.252); the through bore is not modeled')
     if sc + int(FLATS[size]['flat_length']) > value:
         raise ValueError(f'SC + l1 must be <= L ({src})')
     return Shaft(code, typ, size, float(value), precision, flat_at=sc, family=family, threads=threads,
@@ -208,16 +208,16 @@ def parse(code, **opts):
         return parse_tapped(code, typ, *tapped, size, length, alt)
     if typ not in TYPES:
         if typ in UNMODELLED:
-            raise ValueError('valid type, not modelled')
-        raise ValueError('type not listed in the modelled US tables')
+            raise ValueError('valid type, not modeled')
+        raise ValueError('type not listed in the modeled US tables')
     spec = spec_for(typ, size)
     if alt is not None and re.match(r'M[0-9]', alt):
         raise ValueError('a thread applies to the tapped types only (T, C, W, Z; US pp.204-211)')
     if typ == 'ZSFJ' and alt is not None:
-        raise ValueError('ZSFJ stocked fixed dimensions only (US p.202); alterations not modelled')
+        raise ValueError('ZSFJ stocked fixed dimensions only (US p.202); alterations not modeled')
     options = [] if alt is None else alt.split('-')
     if any(v.startswith('WSC') for v in options):
-        raise ValueError('CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modelled pending source clarification')
+        raise ValueError('CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification')
     precision = 'LKC' in options
     sc = [v for v in options if re.fullmatch(r'SC[0-9]+', v)]
     fc = [v for v in options if re.fullmatch(r'FC[0-9]+', v)]
@@ -226,14 +226,14 @@ def parse(code, **opts):
     starts = [v for v in options if re.fullmatch(r'A[0-9]+', v)]
     if wfc or ends:
         if len(wfc) != 1 or len(ends) != 1 or len(starts) != 1 or fc or sc:
-            raise ValueError('WFC requires one length, A and E; FC/SC combination not modelled (US p.203)')
+            raise ValueError('WFC requires one length, A and E; FC/SC combination not modeled (US p.203)')
     if fc or (starts and not wfc):
         if len(fc) != 1 or len(starts) != 1 or sc:
-            raise ValueError('FC requires one FC length and one A position; SC combination not modelled (US p.203)')
+            raise ValueError('FC requires one FC length and one A position; SC combination not modeled (US p.203)')
     if len(options) != len(set(options)) or len(sc) > 1:
         raise ValueError('duplicate alteration')
     if any(v != 'LKC' and v not in sc + fc + starts + wfc + ends for v in options):
-        raise ValueError('alteration not modelled; only LKC, SC, FC-A and WFC-A-E are supported (US p.203)')
+        raise ValueError('alteration not modeled; only LKC, SC, FC-A and WFC-A-E are supported (US p.203)')
     try:
         value = Decimal(length)
     except InvalidOperation as exc:
