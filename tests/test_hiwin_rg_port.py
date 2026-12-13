@@ -590,7 +590,7 @@ class RGAuxiliaryAxes(unittest.TestCase):
                 return [r for r in RGIndependentRows.check.evaluate(part,dict(bodies=bodies),faces).rows
                         if any(' '+k+' ' in r[1] or r[1].endswith(' '+k) for k in ('K1','K2','G','H2','H3'))]
             with self.subTest(code=code):
-                self.assertEqual(len(auxiliary()),12)
+                self.assertEqual(len(auxiliary()),13)
                 self.assertTrue(all(r[0] is True for r in auxiliary()))
                 for group in faces.values():
                     for face in group:
@@ -598,7 +598,7 @@ class RGAuxiliaryAxes(unittest.TestCase):
                 self.assertEqual(sum(r[0] is False for r in auxiliary()),4)
                 grease['min'][0] -= .25
                 grease['max'][2] += .5
-                self.assertEqual(sum(r[0] is False for r in auxiliary()),6)
+                self.assertEqual(sum(r[0] is False for r in auxiliary()),7)
 
 
 class RGVectorScales(unittest.TestCase):
@@ -646,3 +646,36 @@ class RGDiagnosticMapping(unittest.TestCase):
         self.assertAlmostEqual(mapped['stroke_mm'], .3)
         self.assertEqual(mapped['scale_x_vs_y'], .5)
         self.assertEqual(mapped['all_paths_mm'][0][2], mapped['segments'])
+
+
+class RGFittingDatum(unittest.TestCase):
+    def test_translated_fitting_fails_printed_front_projection(self):
+        from runtime.table import read_csv
+        RGIndependentRows.setUpClass()
+        for detail in read_csv(DIRECTORY/'data/supplement.csv'):
+            code = detail['series']+detail['size']+detail['load']+('A' if detail['series'] == 'RGH' else 'C')
+            part = rg.parse(code)
+            b = part.block
+            for count in (1, 2):
+                part = rg.parse(code if count == 1 else code+'2R1000')
+                bodies = []
+                for i in range(count):
+                    center = 0 if count == 1 else 500+(i-.5)*(b['L']+10)
+                    bodies += [dict(name=f'Block {i+1}', bbox=dict(
+                        min=[center-b['L1']/2, -b['W']/2, b['H1']],
+                        max=[center+b['L1']/2, b['W']/2, b['H']])),
+                        dict(name=f'Block {i+1} grease fitting (appearance, approximate)', bbox=dict(
+                            min=[center-b['L']/2-float(detail['G']), -1, b['H']-float(detail['H2'])-1],
+                            max=[center-b['L']/2, 1, b['H']-float(detail['H2'])+1]))]
+                def projection_rows():
+                    return [r for r in RGIndependentRows.check.evaluate(part, dict(bodies=bodies), {}).rows
+                            if 'G front projection' in r[1]]
+                with self.subTest(code=part.code):
+                    self.assertEqual(len(projection_rows()), count)
+                    self.assertTrue(all(r[0] is True for r in projection_rows()))
+                    for body in bodies[1::2]:
+                        for bound in ('min', 'max'):
+                            body['bbox'][bound][0] += .25
+                    self.assertTrue(all(r[0] is False for r in projection_rows()))
+                    bodies[:] = bodies[::2]
+                    self.assertTrue(all(r[0] is False for r in projection_rows()))
