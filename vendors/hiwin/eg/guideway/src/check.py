@@ -179,16 +179,19 @@ def check(part, design, out):
                 rail_lo = rail_bounds.get('min', [None]*3)[1]
                 rail_hi = rail_bounds.get('max', [None]*3)[1]
             else:
-                # A standalone block has no inserted rail; report the nominal
-                # rail datum explicitly rather than claiming it was measured.
-                rail_lo, rail_hi = -part.rail['WR']/2, part.rail['WR']/2
+                rail_lo, rail_hi = None, None
             for side, actual in enumerate((
                     rail_lo-lo[1] if rail_lo is not None and lo[1] is not None else None,
                     hi[1]-rail_hi if rail_hi is not None and hi[1] is not None else None)):
                 suffix = '' if side == 0 else ' side 2'
-                datum_note = '' if part.kind != 'block' else ' (nominal rail datum)'
-                rows.num(label+'N'+suffix, part.block['N'], actual, .005,
-                         block_source+datum_note)
+                if part.kind == 'block':
+                    rows.rows.append((GAP, label+'N'+suffix,
+                                      f"{part.block['N']:.4g}", '-', '', block_source,
+                                      'DECLARED GAP: Standalone block has no measured rail datum; '
+                                      'nominal rail width cannot verify this assembly dimension'))
+                else:
+                    rows.num(label+'N'+suffix, part.block['N'], actual, .005,
+                             block_source)
             if part.block['C'] is not None:
                 rows.num(label+'C', part.block['C'], xs[-1]-xs[0] if len(xs) == 2 else None, .005, block_source)
             ends = [bodies.get(f'Block {i+1} End {side} (appearance, approximate)', {}).get('bbox', {})

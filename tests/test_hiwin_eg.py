@@ -202,8 +202,9 @@ class EgCatalogue(unittest.TestCase):
             with patch.object(checker, 'run_measure', return_value=[{'bodies': bodies}, {'faces': faces}]):
                 return {r[1]: r[0] for r in checker.check(part, None, None).rows}
         good = measured(0)
-        for label in ('B', 'B1 side 1', 'B1 side 2', 'N', 'C', 'L', 'mounting hole count'):
+        for label in ('B', 'B1 side 1', 'B1 side 2', 'C', 'L', 'mounting hole count'):
             self.assertIs(good['Block 1 '+label], True)
+        self.assertEqual(good['Block 1 N'], 'GAP')
         bad = measured(1)
         self.assertIs(bad['Block 1 B1 side 1'], False)
         self.assertIs(bad['Block 1 B1 side 2'], False)
@@ -629,3 +630,26 @@ class EgBlockOverlay(unittest.TestCase):
                             self.assertEqual(result['raster_transform'], [0, 1, -1, 0, 0, 0])
                             self.assertEqual(result['clip_mm'], [(-8, 4), (8, -4)])
                             self.assertEqual(result['scale_x_vs_y'], 1.2)
+
+
+class EgStandaloneDatum(unittest.TestCase):
+    def test_no_nominal_rail_datum_counts_as_a_measurement(self):
+        import importlib
+        from unittest.mock import patch
+        from runtime.check import GAP
+        name = 'eg_standalone_datum_tests'
+        package = type(sys)(name)
+        package.__path__ = [str(DIR / 'src')]
+        sys.modules[name] = package
+        checker = importlib.import_module(name + '.check')
+        for size in eg.SIZES:
+            for series, mount in (('EGH', 'A'), ('EGW', 'A'), ('EGW', 'B')):
+                for load in ('S', 'C'):
+                    code = f'{series}{size}{load}{mount}'
+                    with self.subTest(code=code), patch.object(
+                            checker, 'run_measure', return_value=[{'bodies': []}]):
+                        rows = checker.check(eg.parse(code), None, None).rows
+                    datum = [r for r in rows if r[1] in ('Block 1 N', 'Block 1 N side 2')]
+                    self.assertEqual(len(datum), 2)
+                    self.assertTrue(all(r[0] == GAP and r[3] == '-' for r in datum))
+                    self.assertTrue(all('no measured rail datum' in r[-1] for r in datum))
