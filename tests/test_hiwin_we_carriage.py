@@ -232,6 +232,20 @@ class Recipe(unittest.TestCase):
                          move('CapFront', 0, .1, 'cylinder'), widen, short_nipple, no_cap):
                 self.assertTrue(failures(rows(code, edit)), code)
 
+    def test_detached_or_overlapping_caps_fail_even_with_correct_overall_length(self):
+        for model in MODELS:
+            for cap_name, edge, label in (('CapFront', 'max', 'front'),
+                                          ('CapBack', 'min', 'back')):
+                for delta in (-.1, .1):
+                    def edit(bodies, faces):
+                        cap = next(b for b in bodies if b['name'] == cap_name)
+                        cap['bbox'][edge][1] += delta
+                    with self.subTest(model=model, cap=cap_name, delta=delta):
+                        result = rows(model + 'Z0C', edit)
+                        self.assertFalse(next(r for r in result if r[1] ==
+                                              label + ' cap seated on steel body')[0])
+                        self.assertTrue(next(r for r in result if r[1] == 'L')[0])
+
     def test_displaced_middle_mounting_column_fails_for_every_six_hole_model(self):
         # Keep the outer B/C spans and every bore diameter/depth unchanged.
         # Move the middle bores and their floors together to isolate position.

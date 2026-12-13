@@ -272,6 +272,15 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
     overall = None if any(e[0] is None for e in ends) else max(e[1] for e in ends) - min(e[0] for e in ends)
     num('L', spec['L'], overall, protection_source if spec.get('length_page') == '69' else source)
 
+    # L spans the two end caps, while L1 spans the steel body. An overall
+    # envelope alone also accepts detached caps or caps extending into steel.
+    # Check their shared interfaces independently from lubrication-port axes.
+    for cap, name, steel_edge, cap_edge in ((front, 'front', y0, 1),
+                                          (back, 'back', y1, 0)):
+        inner = extent(cap, 1)[cap_edge]
+        num(name + ' cap seated on steel body', 0, difference(inner, steel_edge),
+            note='Contiguous end cap and steel body in the printed L/L1 side view')
+
     # Rail channel: the innermost x-facing wall on each side, and its ceiling.
     walls = [f['centroid'][0] for f in block_faces
              if f.get('plane_normal') and abs(f['plane_normal'][0]) > .999999]
