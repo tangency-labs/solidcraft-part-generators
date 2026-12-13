@@ -51,6 +51,55 @@ class QWCatalogueTests(unittest.TestCase):
         self.assertEqual(len([m for m in models if m[0] == 'assembly']), 8)
         self.assertEqual(len([m for m in models if m[0] == 'rail']), 4)
 
+    def test_catalog_grammar_field_capture_matrix(self):
+        """Check field boundaries, not just whether a sample matches a template.
+
+        This is the offline template reference; Rhai resolve execution remains
+        a separate CI requirement. Invalid combinations may match a template
+        because resolve supplies their catalog-specific refusal.
+        """
+        import itertools
+        from runtime import fieldtemplate
+        base = ROOT / 'vendors/hiwin/qw/guideway/parametric'
+        templates = {kind: fieldtemplate.load(base / design) for kind, design in
+                     [('rail', 'qw-guideway'), ('block', 'qw-block'), ('assembly', 'qw-assembly')]}
+
+        def check(code):
+            part = qw.parse(code)
+            matches = {kind: template.match(code) for kind, template in templates.items()}
+            self.assertEqual([kind for kind, match in matches.items() if match is not None], [part.kind], code)
+            _, fields = matches[part.kind]
+            self.assertEqual(str(fields['size']), part.size, code)
+            self.assertEqual(fields['accuracy'], part.accuracy, code)
+            if part.kind != 'rail':
+                self.assertEqual(fields['preload'], part.preload, code)
+                self.assertEqual(fields['block_type'], part.model[2], code)
+                self.assertEqual(fields['flange'], part.model[-1], code)
+                protection = next((o for o in part.options if o != 'RC'), None)
+                self.assertEqual(fields.get('protection'), protection, code)
+            if part.kind != 'block':
+                self.assertEqual(fields['rail_length'], part.length, code)
+                self.assertEqual(fields['mounting'], part.mounting, code)
+            if part.kind == 'assembly':
+                self.assertEqual(fields['count'], part.count, code)
+                self.assertEqual(fields.get('axis', ''), part.axis_rails, code)
+            self.assertEqual(bool(fields.get('rc')), 'RC' in part.options, code)
+
+        for size, prefix, accuracy in itertools.product(qw.RAILS, ('QW', 'WE'), ('C', 'H', 'P')):
+            length = qw.RAILS[size]['max_standard']
+            for option in ('', '+RC'):
+                check(f'{prefix}R{size}R{length}{accuracy}{option}')
+        models = sorted({r['model'] for r in qw.DIMENSIONS})
+        for model, preload, accuracy, option in itertools.product(
+                models, ('Z0', 'ZA'), ('C', 'H', 'P'), ('', '+ZZ', '+DD', '+KK')):
+            check(model + preload + accuracy + option)
+        for model, preload, accuracy, axis in itertools.product(
+                models, ('Z0', 'ZA', 'ZB'), ('C', 'H', 'P', 'SP', 'UP'),
+                ('', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X')):
+            check(model + '2R4000' + preload + accuracy + axis)
+        for model, protection, cap in itertools.product(models, ('', '+ZZ', '+DD', '+KK'), ('', '+RC')):
+            check(model + '2R4000ZAPII' + protection + cap)
+
     def test_standard_rail_equation(self):
         for size, r in qw.RAILS.items():
             for length in r['standard_lengths'].split('|') + [r['max_standard']]:
