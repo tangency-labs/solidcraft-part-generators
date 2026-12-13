@@ -137,8 +137,9 @@ class RecipeTests(unittest.TestCase):
                     if c['command'] == 'config.row'}
             self.assertEqual(set(rows), set(MODELS))
             for model, values in rows.items():
-                self.assertEqual(values, {'suppress:Pocket': model.startswith('QWH'),
-                                          'suppress:Pockets': model.startswith('QWH')})
+                self.assertEqual({k: v for k, v in values.items() if k.startswith('suppress:')},
+                                 {'suppress:Pocket': model.startswith('QWH'),
+                                  'suppress:Pockets': model.startswith('QWH')})
 
     def test_every_reader_column_is_a_table_column_and_a_parameter(self):
         for design in DESIGNS:
@@ -152,7 +153,11 @@ class RecipeTests(unittest.TestCase):
                 assigned |= set(names)
             assigned |= set(re.findall(r'[{,]\s*([a-z_]+): (?:fields|layout)', script))
             with self.subTest(design=design):
-                self.assertEqual(declared - assigned, set())
+                configured = {k.removeprefix('param:') for c in commands(design)
+                              if c['command'] == 'config.row' for k in c['params']['values']
+                              if k.startswith('param:')}
+                self.assertEqual(declared - assigned - configured, set())
+                self.assertLessEqual(len(assigned), 64)
                 self.assertEqual(assigned - declared, set())
 
     def test_rows_and_size_values_match_the_tables(self):
@@ -175,6 +180,14 @@ class RecipeTests(unittest.TestCase):
                 self.assertEqual(len(matches), 1, matches)
                 design, (_, fields) = next(iter(matches.items()))
                 self.assertIn(kinds[design], fields)
+
+    def test_assembly_static_parameters_match_each_size(self):
+        rails = table('qw-assembly', 'rails')
+        for c in commands('qw-assembly'):
+            if c['command'] == 'config.row':
+                for key, value in c['params']['values'].items():
+                    if key.startswith('param:'):
+                        self.assertEqual(value, rails[c['params']['name'][3:5]][key[6:]])
 
     def test_script_size_and_no_fillets(self):
         for design in DESIGNS:

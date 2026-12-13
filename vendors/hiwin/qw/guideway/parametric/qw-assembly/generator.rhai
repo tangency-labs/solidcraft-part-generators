@@ -80,8 +80,8 @@ fn resolve(fields) {
     params.rail_length = fields.rail_length.to_string();
     params.end_distance = layout.end_value;
     params.hole_count = layout.count;
-    for column in ["rail_width", "rail_rows", "rail_height", "counterbore_d", "counterbore_depth", "rail_hole_d", "pitch",
-        "r_a", "r_b", "r_d", "r_c", "r_s", "r_t", "r_x0", "r_z0", "r_x1", "r_z1", "r_x2", "r_z2", "r_x3", "r_z3",
+    for column in ["rail_width", "rail_height", "counterbore_d", "counterbore_depth", "rail_hole_d", "pitch",
+        "r_s", "r_t", "r_x0", "r_z0", "r_x1", "r_z1", "r_x2", "r_z2", "r_x3", "r_z3",
         "r_x4", "r_z4", "r_x5", "r_z5", "r_x6", "r_z6"] {
         params[column] = table("rails", size, column).to_string();
     }

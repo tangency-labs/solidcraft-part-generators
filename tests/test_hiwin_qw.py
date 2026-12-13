@@ -205,6 +205,28 @@ class QWMeasurementTests(unittest.TestCase):
     def failures(self, rows):
         return [r[1] for r in rows.rows if r[0] is False]
 
+    def test_flange_ceiling_uses_measured_pocket_radius(self):
+        for code in all_block_codes():
+            if not code.startswith('QWW'):
+                continue
+            part = qw.parse(code)
+            measurement, faces, nipple = fake_block(part)
+            diameter = float(part.spec['M'].split('x')[0][1:])
+            ceilings = [f for f in faces if f.get('plane_normal', [0, 0, 0])[2] < -.999]
+            for face in ceilings:
+                # A clipped pocket ceiling has its centroid outside the thread bore.
+                face['centroid'][0] += .6 * diameter
+            with self.subTest(code=code):
+                rows = self.check.evaluate_block(part, measurement, faces, nipple)
+                self.assertFalse(self.failures(rows))
+                missing = [f for f in faces if f not in ceilings]
+                rows = self.check.evaluate_block(part, measurement, missing, nipple)
+                self.assertTrue(any(name.startswith('T1 ') for name in self.failures(rows)))
+                for face in ceilings:
+                    face['centroid'][2] -= .1
+                rows = self.check.evaluate_block(part, measurement, faces, nipple)
+                self.assertTrue(any(name.startswith('T1 ') for name in self.failures(rows)))
+
     def test_every_rail_length_passes_and_missing_holes_fail(self):
         for size, record in qw.RAILS.items():
             for length in record['standard_lengths'].split('|') + ['777', '4000']:

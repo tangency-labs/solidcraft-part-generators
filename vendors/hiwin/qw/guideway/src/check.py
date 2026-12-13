@@ -46,6 +46,25 @@ def floor_depths(faces, x, y, radius, top, bottom):
     return sorted(depths)
 
 
+def flange_depth(faces, point, diameter, top, bottom):
+    """Measure the underside of an outer mounting flange at its access pocket.
+
+    The access pocket is wider than the nominal mounting bore. Its ceiling
+    can be trimmed asymmetrically by the outside profile, moving its centroid
+    outside the nominal bore radius. Use the measured coaxial pocket radius
+    and the downward normal to distinguish it from the thread shoulder.
+    """
+    pockets = [c['radius'] for c in hole_cylinders(faces)
+               if abs(c['axis'][2]) > .999 and 2 * c['radius'] > diameter + .25
+               and abs(c['origin'][0] - point[0]) < TOL
+               and abs(c['origin'][1] - point[1]) < TOL]
+    if not pockets:
+        return None
+    downward = [f for f in faces if f.get('plane_normal', [0, 0, 0])[2] < -.999]
+    depths = floor_depths(downward, point[0], point[1], max(pockets), top, bottom)
+    return depths[0] if len(depths) == 1 else None
+
+
 def evaluate_rail(part, measurement, faces):
     require_supported(part)
     if part.kind != 'rail':
@@ -161,7 +180,7 @@ def evaluate_block(part, measurement, faces, nipple=None):
             rows.num(f'T thread depth {i+1}', float(spec['T']), depths[0] if depths else None, TOL, source)
             if i % per_row in (0, per_row - 1):
                 rows.num(f'T1 flange thickness {i+1}', float(spec['T1']),
-                         depths[1] if len(depths) > 1 else None, TOL, source)
+                         flange_depth(faces, point, diameter, top, lo[2]) if point else None, TOL, source)
         else:
             rows.num(f'l thread depth {i+1}', float(spec['M'].split('x')[1]),
                      depths[0] if depths else None, TOL, source)
