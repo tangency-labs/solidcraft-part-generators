@@ -43,4 +43,28 @@ class ParserLimits(unittest.TestCase):
         for method in ('trim', 'make_upper', 'pad', 'truncate'):
             self.assertTrue(reader_errors(f'value.{method}().to_string();'))
             self.assertEqual(reader_errors(f'value.{method}();'), [])
+            self.assertTrue(reader_errors(f'value.{method}(length(1 + f(2))).to_string();'))
+            self.assertEqual(reader_errors(f'value.{method}(length(f(2)));'), [])
         self.assertEqual(reader_errors('// let thread = 1;\nlet text = "value.trim().x";'), [])
+
+
+class CheckEntryContract(unittest.TestCase):
+    def test_direct_import(self):
+        from vendors.hiwin.qe.guideway.src.package_audit import check_entry_errors
+        for source in ('from runtime.check import run_measure',
+                       'from runtime.check import Rows, run_measure as run_measure'):
+            self.assertEqual(check_entry_errors(source), [])
+
+    def test_unavailable_or_conditional_import(self):
+        from vendors.hiwin.qe.guideway.src.package_audit import check_entry_errors
+        for source in ('from another.check import run_measure',
+                       'from .runtime.check import run_measure',
+                       'from runtime.check import run_measure as measure',
+                       'from runtime.check import *',
+                       'def check():\n    from runtime.check import run_measure',
+                       'if True:\n    from runtime.check import run_measure',
+                       '# from runtime.check import run_measure',
+                       '"from runtime.check import run_measure"',
+                       'def invalid('):
+            with self.subTest(source=source):
+                self.assertTrue(check_entry_errors(source))

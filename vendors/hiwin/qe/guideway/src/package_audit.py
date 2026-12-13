@@ -1,4 +1,5 @@
 """Offline QE package limits; does not establish SolidCraft build correctness."""
+import ast
 import csv
 import json
 import re
@@ -26,10 +27,39 @@ def reader_errors(source):
         if token in RESERVED:
             errors.append(f'reserved identifier {token}')
     # In-place methods produce no usable chained return value.
-    pattern = r'\.\s*(trim|make_upper|pad|truncate)\s*\([^()]*\)\s*\.'
-    for method in re.findall(pattern, code):
-        errors.append(f'in-place string method in chain: {method}')
+    pattern = r'\.\s*(trim|make_upper|pad|truncate)\s*\('
+    for match in re.finditer(pattern, code):
+        depth = 1
+        index = match.end()
+        while index < len(code) and depth:
+            if code[index] == '(':
+                depth += 1
+            elif code[index] == ')':
+                depth -= 1
+            index += 1
+        if depth == 0 and code[index:].lstrip().startswith('.'):
+            errors.append(f'in-place string method in chain: {match.group(1)}')
     return errors
+
+
+def check_entry_errors(source):
+    """The host discovers measurement support from a direct module import.
+
+    An import hidden in a function or conditional does not satisfy that
+    contract. Aliasing run_measure also leaves the expected name unavailable.
+    Parse without executing the checker or importing optional proof packages.
+    """
+    try:
+        module = ast.parse(source)
+    except SyntaxError:
+        return ['check entry: invalid Python syntax']
+    for node in module.body:
+        if isinstance(node, ast.ImportFrom) and node.level == 0:
+            if node.module == 'runtime.check' and any(
+                    item.name == 'run_measure' and item.asname in (None, 'run_measure')
+                    for item in node.names):
+                return []
+    return ['check entry: missing top-level run_measure import from runtime.check']
 
 
 def manifest_errors(manifest):
@@ -143,8 +173,11 @@ def audit(root=ROOT):
     manifest = tomllib.loads((root/'generator.toml').read_text())
     for entry, target in manifest['entry'].items():
         module = target.split(':', 1)[0]
-        if not (root/'src'/f'{module}.py').is_file():
+        module_path = root/'src'/f'{module}.py'
+        if not module_path.is_file():
             errors.append(f'entry {entry}: missing module {module}')
+        elif entry == 'check':
+            errors.extend(check_entry_errors(module_path.read_text()))
     return errors
 
 
