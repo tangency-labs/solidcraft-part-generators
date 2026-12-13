@@ -9,7 +9,7 @@ The model is a named T-profile extrusion with shaft bore, slit and mounting
 holes plus the clamp clearance hole, counterbore and nominal tapped-jaw
 thread envelope. It is not Checked.
 The thread helix, thread minor diameter and hardware are omitted.
-Wide side slit types and SHA remain unmodeled and are refused.
+SHA remains unmodeled and is refused.
 See the root lane notes for outstanding scope and proof work.
 
 The tapped jaw uses the printed M nominal diameter as a cylindrical thread
@@ -39,6 +39,8 @@ D8, 10, 12, 13, 16, 20, 25, 30, 35 and 40 are supported. D15 is not listed
 for standard SHWT. Configurable heights use 0.1 mm increments within each
 printed range; selectable types accept only printed heights.
 
-Wide side-slit SHWTBN/MN/SN/AN D8–25 now use the printed US p.308 table.
-All selectable heights are sampled. Wide D30–40 requires a separate two-clamp
-design and remains refused. SHA remains unfinished. No geometry proof is claimed.
+Wide side-slit SHWTBN/MN/SN/AN D8–40 use the printed US p.308 table.
+All selectable heights are sampled. D30–40 uses a separate recipe with two
+clamps and four mounting holes at quarter-depth stations, spaced T/2 apart.
+The checker measures both clamp stations and their blind depths independently.
+SHA remains unfinished. No geometry proof is claimed.

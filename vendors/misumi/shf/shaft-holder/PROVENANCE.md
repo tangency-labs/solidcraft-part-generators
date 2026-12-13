@@ -17,7 +17,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S308_SIDE | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0308.pdf | 308 |
 | S308_WIDE | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0308.pdf | 308 |
 
-921 cited rows (921 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+982 cited rows (982 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -942,6 +942,67 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 946 | SHWT wide D25 H 50 | 50 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
 | 947 | SHWT wide D25 H 60 | 60 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
 | 948 | SHWT wide D25 H 80 | 80 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 949 | SHWT wide D30 D | 30 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 950 | SHWT wide D30 L | 102 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 951 | SHWT wide D30 top_extra | 21 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 952 | SHWT wide D30 T | 35 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 953 | SHWT wide D30 S | 10 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 954 | SHWT wide D30 W | 62 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 955 | SHWT wide D30 L1 | 82 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 956 | SHWT wide D30 mount_d | 6.6 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 957 | SHWT wide D30 E | 22 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 958 | SHWT wide D30 screw_d | 8 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 959 | SHWT wide D30 d2 | 9 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 960 | SHWT wide D30 d1 | 14 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 961 | SHWT wide D30 counter_depth | 9 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 962 | SHWT wide D30 slit | 3 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 963 | SHWT wide D30 tap_depth | 16 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 964 | SHWT wide D30 H 25 | 25 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 965 | SHWT wide D30 H 30 | 30 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 966 | SHWT wide D30 H 40 | 40 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 967 | SHWT wide D30 H 50 | 50 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 968 | SHWT wide D30 H 60 | 60 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 969 | SHWT wide D30 H 80 | 80 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 970 | SHWT wide D35 D | 35 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 971 | SHWT wide D35 L | 106 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 972 | SHWT wide D35 top_extra | 24 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 973 | SHWT wide D35 T | 35 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 974 | SHWT wide D35 S | 10 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 975 | SHWT wide D35 W | 66 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 976 | SHWT wide D35 L1 | 86 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 977 | SHWT wide D35 mount_d | 6.6 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 978 | SHWT wide D35 E | 24 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 979 | SHWT wide D35 screw_d | 8 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 980 | SHWT wide D35 d2 | 9 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 981 | SHWT wide D35 d1 | 14 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 982 | SHWT wide D35 counter_depth | 9 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 983 | SHWT wide D35 slit | 3 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 984 | SHWT wide D35 tap_depth | 16 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 985 | SHWT wide D35 H 25 | 25 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 986 | SHWT wide D35 H 30 | 30 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 987 | SHWT wide D35 H 40 | 40 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 988 | SHWT wide D35 H 50 | 50 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 989 | SHWT wide D35 H 60 | 60 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 990 | SHWT wide D35 H 80 | 80 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 991 | SHWT wide D40 D | 40 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 992 | SHWT wide D40 L | 111 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 993 | SHWT wide D40 top_extra | 27 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 994 | SHWT wide D40 T | 40 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 995 | SHWT wide D40 S | 10 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 996 | SHWT wide D40 W | 71 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 997 | SHWT wide D40 L1 | 91 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 998 | SHWT wide D40 mount_d | 9 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 999 | SHWT wide D40 E | 27 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 1000 | SHWT wide D40 screw_d | 8 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 1001 | SHWT wide D40 d2 | 9 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 1002 | SHWT wide D40 d1 | 14 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 1003 | SHWT wide D40 counter_depth | 9 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 1004 | SHWT wide D40 slit | 3 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 1005 | SHWT wide D40 tap_depth | 16 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 1006 | SHWT wide D40 H 40 | 40 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 1007 | SHWT wide D40 H 50 | 50 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 1008 | SHWT wide D40 H 60 | 60 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 1009 | SHWT wide D40 H 80 | 80 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
 
 Data tables (every row cites a source id and page):
 
@@ -950,21 +1011,21 @@ Data tables (every row cites a source id and page):
 - `data/refused.csv`: 16 rows
 - `data/side_sizes.csv`: 10 rows
 - `data/side_types.csv`: 8 rows
-- `data/side_wide_sizes.csv`: 8 rows
+- `data/side_wide_sizes.csv`: 11 rows
 - `data/side_wide_types.csv`: 4 rows
 - `data/sizes.csv`: 17 rows
 - `data/types.csv`: 10 rows
 - `data/wide_sizes.csv`: 12 rows
 - `data/wide_types.csv`: 4 rows
 
-Sources hash: `sha256:1eb0ddcc22535e916e8c4cef7a11cea81eca6c146490ab88f8812d589e643615` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:e8bc08dd8d85a2ace74bd2851c4333d6f0b2d5ae137e47d64cd486d7534ec410` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 34.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 37.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -973,7 +1034,7 @@ Sources hash: `sha256:1eb0ddcc22535e916e8c4cef7a11cea81eca6c146490ab88f8812d589e
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Draft: standard, wide and dowel SHST; wide side slit D30-40 and SHA geometry remain unmodeled.
+- Draft: standard, wide and dowel SHST; SHA geometry remains unmodeled.
 - Clamp screw, thread helix, thread minor diameter, surface roughness and manufacturing tolerances are not modeled.
 - No mass or density is printed for this type.
 
@@ -984,7 +1045,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shf.shaft-holder",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:1eb0ddcc22535e916e8c4cef7a11cea81eca6c146490ab88f8812d589e643615"
+  "sources_hash": "sha256:e8bc08dd8d85a2ace74bd2851c4333d6f0b2d5ae137e47d64cd486d7534ec410"
 }
 ```
 

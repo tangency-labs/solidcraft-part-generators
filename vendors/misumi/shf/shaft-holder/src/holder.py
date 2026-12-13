@@ -40,7 +40,6 @@ def parse(code, **opts):
         raise ValueError('Use SHST type, D and H; alterations are not supported')
     typ, size, h = m.groups()
     sizes = SIDE_WIDE_SIZES if typ in SIDE_WIDE_TYPES else SIDE_SIZES if typ in SIDE_TYPES else WIDE_SIZES if typ in WIDE_TYPES else DOWEL_SIZES if typ in DOWEL_TYPES else SIZES
-    if typ in SIDE_WIDE_TYPES and int(size) >= 30: raise ValueError(code + ': valid type, not modeled; two-clamp wide geometry')
     if size not in sizes: raise ValueError('D must be a size in the 2019 US p.308 table' if typ in SIDE_TYPES or typ in SIDE_WIDE_TYPES else 'D must be a size in the 2019 US p.307 table')
     row = sizes[size]; height = float(h)
     heights = [float(v) for v in row['heights'].split('|')]

@@ -1,0 +1,25 @@
+format = "solidcraft-generator/2"
+id = "shwt-wide-double"
+name = "MISUMI SHWT wide side slit support"
+license = "CC0-1.0"
+model = "shwt-wide-double.sc"
+[parameters]
+code = { type = "text", min = 6, max = 60, escape = "[A-Za-z0-9.-]" }
+[[template]]
+pattern = '{code}'
+
+[rows."30"]
+source = "S308_WIDE"
+page = "2019 US p.308"
+status = "needs_review"
+
+[rows."35"]
+source = "S308_WIDE"
+page = "2019 US p.308"
+status = "needs_review"
+
+[rows."40"]
+source = "S308_WIDE"
+page = "2019 US p.308"
+status = "needs_review"
+
