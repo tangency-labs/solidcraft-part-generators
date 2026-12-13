@@ -2,7 +2,7 @@
 
 Version 0.1.0 transcribes the standard straight single and double envelope and retaining-groove dimensions from printed page 375 of the 2019 US catalog. LMU, LMUW, SLMU and SLMUW are registered with grease suffixes L/G/H. No Economy dimensions are used.
 
-The recipe makes the shaft bore and, for sizes 5 and larger, two retaining grooves from the printed B, W and D1 dimensions. Sizes 3 and 4 have no retaining grooves. This is an incomplete port, requires review and has no Checked claim. End rounds, internal components, black chrome treatment and all flange shapes remain pending. Runtime gaps expose the omitted dimensions. No mass result, proof overlay or rendered preview has been fabricated.
+The recipe makes the shaft bore and, for sizes 5 and larger, two retaining grooves from the printed B, W and D1 dimensions. Sizes 3 and 4 have no retaining grooves. This is an incomplete port, requires review and has no Checked claim. End rounds, internal components and all flange shapes remain pending. Runtime gaps expose the omitted dimensions. No mass result, proof overlay or rendered preview has been fabricated.
 
 The checker distinguishes the bore from the outside cylindrical wall and groups
 split faces before measuring. Groove-root diameter has an independent cylindrical-face check. Both groove widths and the spacing between inner groove walls use independent
@@ -21,7 +21,7 @@ The independent checker uses the printed unilateral tolerance bands for shaft di
 
 `data/materials.csv` records the cylinder and ball materials, minimum cylinder
 hardness, plastic or stainless steel retainer, nitrile seals and ambient/seal temperature limits for
-all fifteen modeled types (S1, page 375). Each property has an individual citation
+all seventeen modeled types (S1, page 375). Each property has an individual citation
 and an independent spec row. These rows are declared GAPs: the simplified solid
 cannot certify materials, hardness or operating performance. No density is
 inferred from these properties.
@@ -65,3 +65,8 @@ designation; F types use stainless steel retainers. Finish is returned by
 the recipe reader and declared as a certification GAP by the checker.
 The treated outside-diameter bands apply to the same nominal geometry;
 no plating thickness is invented or added to the printed diameter.
+
+LMUR (sizes 3–30) and LMUWR (sizes 5–30) add the page 375 black chrome ordering types,
+restricted by the applicability table on page 374,
+with the printed treated diameter band and optional L/G/H grease. Surface
+treatment certification remains a declared GAP. No coating thickness is inferred.

@@ -1,11 +1,11 @@
 [meta]
-clean_room = "2019 US catalogue tables only; no CAD or Economy dimensions."
+clean_room = "2019 US catalog tables only; no CAD or Economy dimensions."
 edition_note = "Draft standard straight envelope; not checked."
 [[source]]
 id = "S1"
 catalogue = "MISUMI FA 2019 US standard straight single and double dimension tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf"
-pages = "375"
+pages = "374–375"
 
 [[dimension]]
 id = 1
@@ -5784,3 +5784,191 @@ status = "labelled"
 source = ["S1"]
 page = "375"
 note = "Printed surface-treated outside-diameter band or nickel-plated type material table."
+[[dimension]]
+id = 1415
+item = "LMUR outer_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1416
+item = "LMUR hardness_min_hrc"
+value = "58"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1417
+item = "LMUR balls_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1418
+item = "LMUR retainer_material"
+value = "Plastic (Duracon M9 equivalent)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1419
+item = "LMUR ambient_min_c"
+value = "-20"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1420
+item = "LMUR ambient_max_c"
+value = "80"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1421
+item = "LMUR seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1422
+item = "LMUR seal_min_c"
+value = "-20"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1423
+item = "LMUR seal_max_c"
+value = "120"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1424
+item = "LMUR finish"
+value = "Low temperature black chrome plating"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1425
+item = "LMUWR outer_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1426
+item = "LMUWR hardness_min_hrc"
+value = "58"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1427
+item = "LMUWR balls_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1428
+item = "LMUWR retainer_material"
+value = "Plastic (Duracon M9 equivalent)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1429
+item = "LMUWR ambient_min_c"
+value = "-20"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1430
+item = "LMUWR ambient_max_c"
+value = "80"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1431
+item = "LMUWR seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1432
+item = "LMUWR seal_min_c"
+value = "-20"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1433
+item = "LMUWR seal_max_c"
+value = "120"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1434
+item = "LMUWR finish"
+value = "Low temperature black chrome plating"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed surface-treated outside-diameter band or surface-treated type material table."
+
+[[dimension]]
+id = 1435
+item = "LMUWR minimum shaft size"
+value = "5"
+status = "labelled"
+source = ["S1"]
+page = "374"
+note = "Black chrome applicability table: double shaft sizes 5–30 mm; single sizes 3–30 mm. This restriction wins over the shared dimension table."

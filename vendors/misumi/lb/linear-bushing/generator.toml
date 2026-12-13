@@ -15,13 +15,13 @@ vendor = "MISUMI"
 [[declares.matches]]
 id = "straight"
 generator = "bushing"
-pattern = '^(?:LMUF-N|LMUW-N|LMUWMF|SLMUWS|LMU-N|LMUMF|LMUWF|LMUWM|SLMUS|SLMUW|LMUF|LMUM|LMUW|SLMU|LMU)[0-9]+[LGH]?$'
+pattern = '^(?:LMUF-N|LMUW-N|LMUWR|LMUR|LMUWMF|SLMUWS|LMU-N|LMUMF|LMUWF|LMUWM|SLMUS|SLMUW|LMUF|LMUM|LMUW|SLMU|LMU)[0-9]+[LGH]?$'
 flags = "i"
 confidence = "exact"
 params = {}
 examples = ["LMU12", "LMUW12", "SLMU12", "SLMUW12"]
 negative_examples = ["E-LB12DUU", "LMU7", "SLMU50"]
 [inputs]
-type = { choices = ["LMU", "LMUW", "SLMU", "SLMUW", "LMU-N", "LMUF-N", "LMUF", "LMUW-N", "LMUWF", "SLMUS", "SLMUWS", "LMUM", "LMUMF", "LMUWM", "LMUWMF"] }
+type = { choices = ["LMU", "LMUW", "SLMU", "SLMUW", "LMU-N", "LMUF-N", "LMUF", "LMUW-N", "LMUWF", "SLMUS", "SLMUWS", "LMUM", "LMUMF", "LMUWM", "LMUWMF", "LMUR", "LMUWR"] }
 [guarantee]
-not_guaranteed = ["Retaining grooves awaiting CI validation; end rounds not modeled", "Balls, retainer, seals and lubrication not modeled", "Flanged, pilot, center flanged, compact, short and black chrome types pending", "Printed tolerance bands checked; load ratings are declared physical-testing GAPs", "Mass comparison GAP: no sourced density; outer-rim overlay only; axial overlays pending"]
+not_guaranteed = ["Retaining grooves awaiting CI validation; end rounds not modeled", "Balls, retainer, seals and lubrication not modeled", "Flanged, pilot, center flanged, compact, short types pending", "Printed tolerance bands checked; load ratings are declared physical-testing GAPs", "Mass comparison GAP: no sourced density; outer-rim overlay only; axial overlays pending"]

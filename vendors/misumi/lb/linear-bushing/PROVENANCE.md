@@ -12,9 +12,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 | Id | Document | URL | Pages used |
 |----|----------|-----|-----------|
-| S1 | MISUMI FA 2019 US standard straight single and double dimension tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf | 375 |
+| S1 | MISUMI FA 2019 US standard straight single and double dimension tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf | 374–375 |
 
-642 cited rows (642 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+663 cited rows (663 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -660,24 +660,45 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1412 | double35 outer_d_treated_minus | 0.03 | S1 | 375 | labelled |
 | 1413 | double40 outer_d_treated_minus | 0.03 | S1 | 375 | labelled |
 | 1414 | double50 outer_d_treated_minus | 0.03 | S1 | 375 | labelled |
+| 1415 | LMUR outer_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1416 | LMUR hardness_min_hrc | 58 | S1 | 375 | labelled |
+| 1417 | LMUR balls_material | 440C stainless steel equivalent | S1 | 375 | labelled |
+| 1418 | LMUR retainer_material | Plastic (Duracon M9 equivalent) | S1 | 375 | labelled |
+| 1419 | LMUR ambient_min_c | -20 | S1 | 375 | labelled |
+| 1420 | LMUR ambient_max_c | 80 | S1 | 375 | labelled |
+| 1421 | LMUR seal_material | Nitrile rubber | S1 | 375 | labelled |
+| 1422 | LMUR seal_min_c | -20 | S1 | 375 | labelled |
+| 1423 | LMUR seal_max_c | 120 | S1 | 375 | labelled |
+| 1424 | LMUR finish | Low temperature black chrome plating | S1 | 375 | labelled |
+| 1425 | LMUWR outer_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1426 | LMUWR hardness_min_hrc | 58 | S1 | 375 | labelled |
+| 1427 | LMUWR balls_material | 440C stainless steel equivalent | S1 | 375 | labelled |
+| 1428 | LMUWR retainer_material | Plastic (Duracon M9 equivalent) | S1 | 375 | labelled |
+| 1429 | LMUWR ambient_min_c | -20 | S1 | 375 | labelled |
+| 1430 | LMUWR ambient_max_c | 80 | S1 | 375 | labelled |
+| 1431 | LMUWR seal_material | Nitrile rubber | S1 | 375 | labelled |
+| 1432 | LMUWR seal_min_c | -20 | S1 | 375 | labelled |
+| 1433 | LMUWR seal_max_c | 120 | S1 | 375 | labelled |
+| 1434 | LMUWR finish | Low temperature black chrome plating | S1 | 375 | labelled |
+| 1435 | LMUWR minimum shaft size | 5 | S1 | 374 | labelled |
 
 Data tables (every row cites a source id and page):
 
 - `data/accuracy.csv`: 30 rows
-- `data/materials.csv`: 15 rows
+- `data/materials.csv`: 17 rows
 - `data/ratings.csv`: 30 rows
 - `data/sizes.csv`: 30 rows
 - `data/tolerances.csv`: 30 rows
-- `data/types.csv`: 15 rows
+- `data/types.csv`: 17 rows
 
-Sources hash: `sha256:10615fef6b26e70ffc8272d09f4e2353616c7aca0f425e7fa9ae348d67efac9b` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:bc94670f19f3e519575560212346c88db916523f80e76389bfba136411882cb8` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 251.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 254.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -688,7 +709,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Retaining grooves awaiting CI validation; end rounds not modeled
 - Balls, retainer, seals and lubrication not modeled
-- Flanged, pilot, center flanged, compact, short and black chrome types pending
+- Flanged, pilot, center flanged, compact, short types pending
 - Printed tolerance bands checked; load ratings are declared physical-testing GAPs
 - Mass comparison GAP: no sourced density; outer-rim overlay only; axial overlays pending
 
@@ -699,7 +720,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lb.linear-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:10615fef6b26e70ffc8272d09f4e2353616c7aca0f425e7fa9ae348d67efac9b"
+  "sources_hash": "sha256:bc94670f19f3e519575560212346c88db916523f80e76389bfba136411882cb8"
 }
 ```
 

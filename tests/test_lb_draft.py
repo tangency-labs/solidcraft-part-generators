@@ -51,7 +51,7 @@ class LinearBushingDraft(unittest.TestCase):
     def test_unmodelled_types_are_distinct_from_invalid_codes(self):
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         parse = gen.module('bushing').parse
-        for code in ('LMUT6', 'LMUR12', 'LHFRD12', 'LHICD12'):
+        for code in ('LMUT6', 'LHFRD12', 'LHICD12'):
             with self.assertRaisesRegex(ValueError, '^valid type, not modelled$'):
                 parse(code)
         for code in ('GARBAGE12', 'LMU', 'LHUNKNOWN12'):
@@ -100,7 +100,10 @@ class LinearBushingDraft(unittest.TestCase):
                 if not row['key'].startswith(record['shape']):
                     continue
                 code = typ + row['shaft_d']
-                if int(row['shaft_d']) <= int(record['max_size']):
+                if typ == 'LMUWR' and int(row['shaft_d']) < 5:
+                    with self.assertRaisesRegex(ValueError, 'page 374'):
+                        mod.parse(code)
+                elif int(row['shaft_d']) <= int(record['max_size']):
                     self.assertEqual(mod.parse(code).size, row['key'])
                 else:
                     with self.assertRaisesRegex(ValueError, 'size not in type table'):
@@ -356,19 +359,26 @@ class LinearBushingRetainerOptions(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, 'ordering rule'):
                     mod.parse(typ + bad)
 
-class LinearBushingNickelOptions(unittest.TestCase):
-    def test_nickel_materials_sizes_and_treated_tolerance(self):
+class LinearBushingSurfaceTreatmentOptions(unittest.TestCase):
+    def test_treated_materials_sizes_and_diameter_tolerance(self):
         from runtime.check import Rows
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         mod, checker = gen.module('bushing'), gen.module('check')
         for typ, shape, limit, metal in (
+                ('LMUR', 'single', 30, False), ('LMUWR', 'double', 30, False),
                 ('LMUM', 'single', 50, False), ('LMUMF', 'single', 30, True),
                 ('LMUWM', 'double', 50, False), ('LMUWMF', 'double', 30, True)):
             material = checker.MATERIALS[typ]
             self.assertEqual(material['balls_material'], '440C stainless steel equivalent')
             self.assertEqual('Stainless steel' in material['retainer_material'], metal)
-            self.assertEqual(mod.TYPES[typ]['finish'], 'Electroless nickel plating')
+            self.assertEqual(mod.TYPES[typ]['finish'],
+                             'Low temperature black chrome plating' if typ in ('LMUR', 'LMUWR')
+                             else 'Electroless nickel plating')
             for size in (3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50):
+                if typ == 'LMUWR' and size < 5:
+                    with self.assertRaisesRegex(ValueError, 'page 374'):
+                        mod.parse(typ + str(size))
+                    continue
                 if size > limit:
                     with self.assertRaisesRegex(ValueError, 'size not in type table'):
                         mod.parse(typ + str(size))
