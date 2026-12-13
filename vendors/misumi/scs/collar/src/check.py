@@ -117,3 +117,80 @@ def evaluate_mounting(code, family, observations):
     ):
         rows.rows.append((GAP, label, expected, '-', '', source, 'DECLARED GAP: ' + reason))
     return rows
+
+
+def remaining_requirements(code, family):
+    """Independent printed lengths for p.338, p.343 and p.347.
+
+    Both shoulder lengths remain source requirements; only the selected width
+    is an overall envelope measurement. No recipe table supplies these bounds.
+    """
+    from .catalog import through_selection, urethane_selection, shoulder_selection
+    selectors = {'through-holes': through_selection, 'urethane': urethane_selection,
+                 'shoulder': shoulder_selection}
+    if family not in selectors:
+        raise ValueError('requirements family must be through-holes, urethane or shoulder')
+    spec = selectors[family](code)
+    labels = ['D', 'B', 'D1', 'd', 'R', 'W', 'X', 'Y', 'Z']
+    if family == 'urethane':
+        common = {r['dimension']: float(r['value']) for r in _rows('urethane-common')
+                  if r['dimension'] in ('bore_lower', 'outer_diameter_tolerance')}
+        lower = common['bore_lower']
+        # Read the explicit exception and default from their independent rows.
+        upper = float(next(r['value'] for r in _rows('urethane-common')
+                           if r['dimension'] == 'bore_upper' and
+                           (r['applies'] == 'SCD') == (spec['type'] == 'SCD')))
+        labels += ['B1', 't']
+    else:
+        common = {r['key']: float(r['value']) for r in _rows(family + '-common')
+                  if r['key'] in ('bore_lower_deviation', 'bore_upper_deviation',
+                                  'outer_diameter_tolerance', 'width_tolerance',
+                                  'shoulder_lower_deviation', 'shoulder_upper_deviation')}
+        lower, upper = common['bore_lower_deviation'], common['bore_upper_deviation']
+        labels += ['S', 'P'] if family == 'through-holes' else ['Ds', 'b']
+        if family == 'shoulder':
+            # B and B1 describe alternative types, not two faces on one part.
+            spec = dict(spec, B=spec['width'])
+    bounds = {}
+    for label in labels:
+        values = [float(v) for v in spec[label].split(':')]
+        lo, hi = min(values), max(values)
+        if label == 'D':
+            lo, hi = lo + lower, hi + upper
+        elif label == 'Ds':
+            lo += common['shoulder_lower_deviation']
+            hi += common['shoulder_upper_deviation']
+        elif label == 'D1' or (family != 'urethane' and label in ('B', 'b')):
+            tolerance = common['outer_diameter_tolerance' if label == 'D1' else 'width_tolerance']
+            lo, hi = lo - tolerance, hi + tolerance
+        bounds[label] = (lo, hi)
+    bounds['counterbore diameter'] = (2 * float(spec['R']),) * 2
+    if family != 'urethane':
+        bounds['screw axial position'] = (float(spec['b' if family == 'shoulder' else 'B']) / 2,) * 2
+    return spec, bounds
+
+
+def evaluate_remaining(code, family, observations):
+    """Missing observations fail; unmeasurable manufacturing features are GAPs."""
+    spec, bounds = remaining_requirements(code, family)
+    source = spec['source'] + ' ' + spec['page']
+    rows = Rows()
+    for label, (lo, hi) in bounds.items():
+        rows.num(label, (lo + hi) / 2, observations.get(label),
+                 (hi - lo) / 2 + 1e-7, source,
+                 'Printed bounds ' + str(lo) + ' to ' + str(hi) + ' mm')
+    gaps = [('M clamp thread', spec['M']), ('edge chamfer', 'printed C labels')]
+    if family == 'through-holes':
+        if 'tapped' in spec['mounting']:
+            gaps.append(('M1 mounting thread', spec['M1']))
+        gaps.append(('perpendicularity to A', '0.02 mm'))
+    elif family == 'shoulder':
+        gaps += [('perpendicularity to A', '0.02 mm'),
+                 ('surface roughness', '6.3 um marked faces; 25 um general')]
+    else:
+        gaps += [('damper hardness', 'printed Shore A by size'),
+                 ('allowable temperature', '70 C')]
+    for label, expected in gaps:
+        rows.rows.append((GAP, label, expected, '-', '', source,
+                          'DECLARED GAP: No family recipe or measurement adapter exists.'))
+    return rows

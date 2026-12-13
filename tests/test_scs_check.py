@@ -97,3 +97,50 @@ class MountingRequirements(unittest.TestCase):
             mounting_requirements('SCSP3-8', 'unknown')
         with self.assertRaisesRegex(ValueError, 'split standard rule'):
             mounting_requirements('SCSG6-8', 'split-standard')
+
+
+class RemainingRequirements(unittest.TestCase):
+    def test_every_size_rejects_missing_and_incorrect_observations(self):
+        from vendors.misumi.scs.collar.src.catalog import through_samples, urethane_samples, shoulder_samples
+        from vendors.misumi.scs.collar.src.check import remaining_requirements, evaluate_remaining
+        for family, samples in [('through-holes', through_samples()),
+                                ('urethane', urethane_samples()),
+                                ('shoulder', shoulder_samples())]:
+            seen = set()
+            for code in samples:
+                spec, bounds = remaining_requirements(code, family)
+                key = tuple(sorted(bounds.items())) + (spec.get('mounting', ''),)
+                if key in seen:
+                    continue
+                seen.add(key)
+                good = {label: (lo + hi) / 2 for label, (lo, hi) in bounds.items()}
+                for label, (lo, hi) in bounds.items():
+                    for actual in (lo, hi, None, lo - .001, hi + .001):
+                        rows = evaluate_remaining(code, family, dict(good, **{label: actual})).rows
+                        self.assertEqual([r[1] for r in rows if r[0] is False],
+                                         [] if actual in (lo, hi) else [label], (code, label, actual))
+                        self.assertTrue(all(r[5] == spec['source'] + ' ' + spec['page'] for r in rows))
+                        gaps = [r for r in rows if r[0] == GAP]
+                        self.assertTrue(gaps)
+                        self.assertTrue(all(r[3] == '-' and r[6].startswith('DECLARED GAP:') for r in gaps))
+            self.assertGreater(len(seen), 20)
+
+    def test_type_specific_deviations_and_selected_shoulder_width(self):
+        from vendors.misumi.scs.collar.src.check import remaining_requirements
+        _, scd = remaining_requirements('SCD3', 'urethane')
+        _, pscd = remaining_requirements('PSCD3', 'urethane')
+        self.assertEqual(scd['D'], (3.01, 3.08))
+        self.assertEqual(pscd['D'], (3.01, 3.05))
+        _, short = remaining_requirements('SCSBN3-5', 'shoulder')
+        _, long = remaining_requirements('SCSLS3-5', 'shoulder')
+        self.assertEqual(short['B'], (8.9, 9.1))
+        self.assertEqual(long['B'], (11.9, 12.1))
+        self.assertEqual(short['Ds'], (4.8, 5))
+        self.assertEqual(short['screw axial position'], (4, 4))
+
+    def test_conflicts_propagate_without_fallback(self):
+        from vendors.misumi.scs.collar.src.check import remaining_requirements
+        for code, family in [('SCSM18-12', 'through-holes'), ('SCD12', 'urethane'),
+                             ('SCSNAW3-5', 'shoulder')]:
+            with self.assertRaisesRegex(ValueError, 'CONFLICT'):
+                remaining_requirements(code, family)
