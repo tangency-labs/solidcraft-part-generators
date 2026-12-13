@@ -246,6 +246,23 @@ class Recipe(unittest.TestCase):
                     self.assertTrue(any('center hole transverse position' in r[1] for r in failed))
                     self.assertFalse(any(r[1].endswith((' B', ' C')) for r in failed))
 
+    def test_extra_mounting_hole_floors_fail_for_every_model(self):
+        def extra_floor(bodies, faces):
+            # Preserve the existing nominal bores and their printed depths.
+            # Insert an extra coaxial floor below the highest real shoulder.
+            holes = check.cylinders_along(faces['Block'], 2)
+            x, y, _ = holes[0]['origin']
+            floors = check.on_axis_depths(faces['Block'], [(x, y)])[0]
+            faces['Block'].append(plane(2, [x, y, min(floors) - .1]))
+
+        for model in MODELS:
+            for suffix in ('ZAP', '1R1000ZAP', '2T1000ZAP'):
+                code = model + suffix
+                with self.subTest(code=code):
+                    self.assertEqual(failures(rows(code)), [])
+                    failed = failures(rows(code, extra_floor))
+                    self.assertTrue(any('internal floor count' in r[1] for r in failed))
+
     def test_body_names_are_not_assumed(self):
         def rename(bodies, faces):
             for index, body in enumerate(bodies):

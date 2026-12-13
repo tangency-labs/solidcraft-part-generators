@@ -324,8 +324,13 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
             # type) or wider than the tap drill below it (square type).
             radius = (radii[0] if flange else radii[-1]) if len(radii) == 2 else None
             num(name + thread_label, thread, None if radius is None else 2 * radius)
+            # The outer flange holes pass through; the middle holes and
+            # square-block holes are blind, leaving an additional floor.
+            # Extra coaxial floors must not disappear behind max(depths).
+            expected_floors = 1 if flange and column_name != 'center' else 2
+            rows.eq(prefix + name + 'internal floor count', expected_floors, len(depths), source)
             if flange:
-                num(name + 'T', spec['T'], z1 - max(depths) if depths else None)
+                num(name + 'T', spec['T'], z1 - max(depths) if len(depths) == expected_floors else None)
             else:
                 length = spec['Mxl'].split('x')[1]
                 num(name + 'Mxl length', length, z1 - max(depths) if len(depths) == 2 else None)
