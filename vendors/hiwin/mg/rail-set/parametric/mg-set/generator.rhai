@@ -18,7 +18,12 @@ fn known_suffix(suffix) {
 }
 fn tnum(tbl, row, col) {
     let value = table(tbl, row, col);
-    if value == () { refuse("invalid", "a table value the reader needs is missing: " + tbl + "/" + row + "/" + col + " has no value"); }
+    if value == () {
+        let cell = tbl;
+        cell += "/" + row;
+        cell += "/" + col + " has no value";
+        refuse("invalid", "a table value the reader needs is missing: " + cell);
+    }
     // Numeric table cells already carry a number; preserve its runtime type.
     if type_of(value) == "string" { return parse_float(value); }
     value.to_float()

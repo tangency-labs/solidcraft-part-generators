@@ -660,6 +660,72 @@ class HiwinMG(unittest.TestCase):
                 self.assertTrue(all(row[0] == (offset == 0) for row in centers))
 
 
+class PackageLimitTests(unittest.TestCase):
+    """Host limits on a generator package."""
+
+    def recipe(self):
+        import json
+        return json.loads((GEN/'parametric/mg-set/mg-set.recipe.json').read_text())['commands']
+
+    def test_reader_expression_depth(self):
+        spec = importlib.util.spec_from_file_location('hiwin_mg_depth', GEN/'src/reader_depth.py')
+        depth = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(depth)
+        source = (GEN/'parametric/mg-set/generator.rhai').read_text()
+        for name, used, limit in depth.budgets(source):
+            with self.subTest(function=name):
+                self.assertLessEqual(used, limit)
+
+    def test_package_file_sizes(self):
+        for path in GEN.rglob('*'):
+            if path.is_file() and '__pycache__' not in path.parts:
+                with self.subTest(path=path.name):
+                    self.assertLess(path.stat().st_size, 200*1024)
+
+    def test_parameters_are_declared_and_targets_exist(self):
+        import re
+        commands = self.recipe()
+        declared = [c['params']['name'] for c in commands if c['command'] == 'parameters.add']
+        self.assertLessEqual(len(declared), 64)
+        def strings(value):
+            if isinstance(value, dict):
+                for key, item in value.items():
+                    if key == 'expression' and isinstance(item, str):
+                        yield item
+                    yield from strings(item)
+            elif isinstance(value, list):
+                for item in value:
+                    yield from strings(item)
+        for command in commands:
+            for text in strings(command['params']):
+                for name in re.findall(r'(?<![\w.])[a-z]\w*(?!\w|\s*\()', text):
+                    if name not in ('mm', 'deg'):
+                        with self.subTest(expression=text, name=name):
+                            self.assertIn(name, declared)
+        named = {c['params']['name'] for c in commands if 'name' in c['params']}
+        configure = next(c['params'] for c in commands if c['command'] == 'config.configure')
+        self.assertLessEqual(set(configure['params']), set(declared))
+        self.assertLessEqual(set(configure['features']), named)
+        for command in commands:
+            if command['command'] == 'config.row':
+                for target in command['params']['values']:
+                    kind, _, name = target.partition(':')
+                    with self.subTest(row=command['params']['name'], target=target):
+                        if kind == 'param':
+                            self.assertIn(name, configure['params'])
+        reader = (GEN/'parametric/mg-set/generator.rhai').read_text()
+        passed = re.search(r'let params = #\{(.*?)\};', reader)[1]
+        for name in re.findall(r'(\w+):', passed):
+            self.assertIn(name, declared)
+
+    def test_entry_modules_exist(self):
+        import tomllib
+        entry = tomllib.loads((GEN/'generator.toml').read_text())['entry']
+        for value in entry.values():
+            with self.subTest(entry=value):
+                self.assertTrue((GEN/'src'/(value.split(':')[0]+'.py')).is_file())
+
+
 class DeclaredGapTests(unittest.TestCase):
     def test_missing_diagnostics_do_not_turn_omissions_into_failures(self):
         import importlib

@@ -33,6 +33,7 @@ drawn there have no printed dimension and are not modeled, so the overlay is dia
 
 Ball raceways, chamfers, the cap taper, screws, seal detail, recirculation and helical
 threads. Printed block and rail masses are declared gaps for that reason. Special
-blocks and rails, multiple rails, accessories and MGW are refused.
+blocks and rails, multiple rails, accessories and MGW are refused. MGN2 and MGN3,
+also listed in the p.88 table, are not part of this version.
 
 This draft is not Checked. CI must generate the versioned checks and preview.
