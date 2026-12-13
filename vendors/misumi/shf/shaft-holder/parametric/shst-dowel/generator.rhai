@@ -20,7 +20,9 @@ fn height_text(text) {
 }
 // US p.307: standard slit supports only.
 fn resolve(fields) {
-    let code = fields.code.trim().to_upper();
+    let code = fields.code;
+    code.trim();
+    code.make_upper();
     if code.starts_with("E-") || code.starts_with("C-") {
         let standard = table("refused", code, "standard");
         let why = "not sold on MISUMI US (2019 US catalogue)";
@@ -28,7 +30,7 @@ fn resolve(fields) {
         refuse("invalid", why);
     }
     for other in ["SHWT", "SHA", "SHF", "SHT", "SHPT", "SHSTBN", "SHSTMN", "SHSTSN", "SHSTAN"] {
-        if code.starts_with(other) { refuse("unsupported", "valid type, not modeled"); }
+        if code.starts_with(other) { refuse("unsupported", code + ": valid type, not modeled"); }
     }
     let chunks = code.split("-");
     if chunks.len() != 2 { refuse("invalid", "Use type+D-H; no alterations supported"); }
@@ -36,7 +38,7 @@ fn resolve(fields) {
     for candidate in ["SHSTBK","SHSTMK","SHSTSK"] {
         if chunks[0].starts_with(candidate) { typ = candidate; break; }
     }
-    if typ == "" { refuse("unsupported", "valid type, not modeled"); }
+    if typ == "" { refuse("unsupported", code + ": valid type, not modeled"); }
     let size = chunks[0].sub_string(typ.len());
     if !digits(size) || !height_text(chunks[1]) {
         refuse("invalid", "Use integer D and H with at most one decimal digit; no signs or exponents");
@@ -47,7 +49,14 @@ fn resolve(fields) {
     let hs = values.to_string().split("|");
     let mode = table("types", typ, "mode");
     if mode.to_string() == "H" {
-        if h < parse_float(hs[0]) || h > parse_float(hs[hs.len()-1]) || abs(h*10.0-round(h*10.0)) > 0.000001 {
+        let first_height = parse_float(hs[0]);
+        let last_index = hs.len()-1;
+        let last_height = parse_float(hs[last_index]);
+        let tenths = h*10.0;
+        let rounded = round(tenths);
+        let fraction = abs(tenths-rounded);
+        let outside = h < first_height || h > last_height;
+        if outside || fraction > 0.000001 {
             refuse("invalid", "H outside printed range or 0.1 mm increments");
         }
     } else {

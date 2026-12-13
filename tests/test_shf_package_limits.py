@@ -1,11 +1,11 @@
 """Offline checks for the shaft support package's insertion limits."""
+import importlib.util
 import json
 import re
 import tomllib
 import unittest
 from pathlib import Path
 
-from runtime.rhai_depth import depths
 
 GEN = Path(__file__).resolve().parents[1] / 'vendors/misumi/shf/shaft-holder'
 
@@ -24,12 +24,30 @@ class PackageLimits(unittest.TestCase):
             self.assertTrue((GEN / 'src' / (value.split(':')[0] + '.py')).is_file())
 
     def test_reader_depth(self):
-        # Use the existing conservative call/operator estimator with the
-        # stricter insertion limits required for this package.
+        spec = importlib.util.spec_from_file_location('shf_reader_depth', GEN/'src/reader_depth.py')
+        guard = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(guard)
         for path in GEN.glob('parametric/*/generator.rhai'):
-            for line, depth, inside_function in depths(path.read_text()):
-                with self.subTest(design=path.parent.name, line=line):
-                    self.assertLessEqual(depth, 14 if inside_function else 12)
+            for name, depth, limit in guard.budgets(path.read_text()):
+                with self.subTest(design=path.parent.name, scope=name):
+                    self.assertLessEqual(depth, limit)
+
+    def test_depth_guard_counts_blocks_maps_and_operator_chains(self):
+        spec = importlib.util.spec_from_file_location('shf_reader_depth_cases', GEN/'src/reader_depth.py')
+        guard = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(guard)
+        cases = (
+            'fn f() { ' + 'if true { '*7 + '1;' + '} '*7 + '}',
+            'fn f() { let x = ' + '#{a: '*7 + '1' + '} '*7 + '; }',
+            'fn f() { let x = ' + 'g('*7 + '1' + ')'*7 + '; }',
+            'fn f() { let x = ' + '['*7 + '1' + ']'*7 + '; }',
+            'fn f() { let x = ' + '+'.join(['a']*16) + '; }',
+        )
+        for source in cases:
+            with self.subTest(source=source):
+                self.assertTrue(any(depth > limit for _, depth, limit in guard.budgets(source)))
+        self.assertTrue(all(depth <= limit for _, depth, limit in
+                            guard.budgets('fn f() { let x = "(((((("; // {{{{{{\n x }')))
 
     def test_parameters_and_configuration_targets(self):
         for path in GEN.glob('parametric/*/*.recipe.json'):

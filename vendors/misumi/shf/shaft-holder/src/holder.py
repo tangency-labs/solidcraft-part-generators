@@ -32,7 +32,7 @@ def parse(code, **opts):
     m = re.fullmatch(r'(SHST[BMSAD]H?|SHST[BMSA]N|SHST[BMS]K)([0-9]+)-([0-9]+(?:\.[0-9])?)', code, flags=re.ASCII)
     if not m:
         if re.match(r'(SHWT|SHA|SHF|SHT|SHPT|SHST[BMS]K|SHST[BMSA]N)',code):
-            raise ValueError('valid type, not modeled')
+            raise ValueError(code + ': valid type, not modeled')
         raise ValueError('Use SHST type, D and H; alterations are not supported')
     typ, size, h = m.groups()
     sizes = WIDE_SIZES if typ in WIDE_TYPES else DOWEL_SIZES if typ in DOWEL_TYPES else SIZES

@@ -290,7 +290,9 @@ class ShaftSupportHeightMatrixTests(unittest.TestCase):
         part = holder.parse('  shstm8-25  ')
         self.assertEqual(part.code, 'SHSTM8-25')
         reader = (GEN/'parametric/shst-standard/generator.rhai').read_text()
-        self.assertIn('fields.code.trim().to_upper()', reader)
+        self.assertIn('let code = fields.code;', reader)
+        self.assertIn('code.trim();', reader)
+        self.assertIn('code.make_upper();', reader)
 
     def test_every_supported_option_has_a_sample(self):
         samples = set((GEN/'codes.txt').read_text().splitlines())
