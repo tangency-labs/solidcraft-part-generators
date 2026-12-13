@@ -1147,6 +1147,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Draft: standard, wide and dowel SHST; SHA geometry remains unmodeled.
 - Clamp screw, thread helix, thread minor diameter, surface roughness and manufacturing tolerances are not modeled.
 - No mass or density is printed for this type.
+- SHWT: nominal tap depths that reach below the stock have no blind floor; depth measurement is a declared GAP.
 
 ## Stamp stored on a placed part
 

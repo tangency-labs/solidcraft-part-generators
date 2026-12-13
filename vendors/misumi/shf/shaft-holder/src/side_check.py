@@ -54,7 +54,10 @@ def evaluate(part, measurement, faces, planar=None):
         rows.num('T/2 station pitch', num('T')/2, max(h['origin'][0] for h in mounts)-min(h['origin'][0] for h in mounts) if len(mounts)==4 else None, .005, source)
     for key in ('S', 'W', 'slit', 'counter_depth', 'tap_depth'):
         expected = num(key)
-        if planar is None:
+        if key == 'tap_depth' and part.height-num('slit')/2-expected <= 0:
+            rows.rows.append(('GAP', key, str(expected), '-', '', source,
+                              'DECLARED GAP: nominal tap depth reaches below stock; no blind floor exists'))
+        elif planar is None:
             rows.rows.append(('GAP', key, str(expected), '-', '', source, 'DECLARED GAP: planar probe unavailable'))
         else:
             rows.num(key, expected, planar.get(key), .005, source)
@@ -64,7 +67,7 @@ def evaluate(part, measurement, faces, planar=None):
 
 
 def check(part, design, out, *, measure=run_measure):
-    s = {k: float(v) for k,v in part.spec.items() if k in ('T','L1','mount_d','W','S','E','D','slit','top_extra','counter_depth','tap_depth','d1','d2')}
+    s = {k: float(v) for k,v in part.spec.items() if k in ('T','L1','mount_d','W','S','E','D','slit','top_extra','counter_depth','tap_depth','d1','d2','screw_d')}
     double = part.part_type.endswith('N') and int(part.size) >= 30
     clamp_x = s['T']/4 if double else s['T']/2
     x=s['T']/8 if double else s['T']/4
@@ -73,9 +76,13 @@ def check(part, design, out, *, measure=run_measure):
         ([x,-s['W']/2,part.height-s['D']/2], [x,s['W']/2,part.height-s['D']/2]),
         ([x,(s['D']/2+s['W']/2)/2,part.height-s['slit']/2], [x,(s['D']/2+s['W']/2)/2,part.height+s['slit']/2]),
         ([clamp_x,s['E']+(s['d1']/2+s['W']/2-s['E'])/2,part.height+s['top_extra']], [clamp_x,s['E']+(s['d1']+s['d2'])/4,part.height+s['top_extra']-s['counter_depth']]),
-        ([clamp_x,s['E'],part.height-s['slit']/2-s['tap_depth']], [clamp_x,s['E'],part.height-s['slit']/2]),
+        ([clamp_x,s['E'],part.height-s['slit']/2-s['tap_depth']], [clamp_x,(s['E']+s['screw_d']/2+s['W']/2)/2,part.height-s['slit']/2]),
     ]
     keys = ['S','W','slit','counter_depth','tap_depth']
+    if part.height-s['slit']/2-s['tap_depth'] <= 0:
+        # The cutter exits the stock: there is no blind floor to select.
+        pairs.pop()
+        keys.pop()
     if double:
         # Probe the second station independently; the first cannot prove its depth.
         for i, key in ((3, 'counter_depth'), (4, 'tap_depth')):

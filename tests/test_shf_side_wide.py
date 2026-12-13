@@ -1,6 +1,6 @@
 """US p.308 wide side-slit table and independent reader contracts."""
 import unittest
-from test_shf import holder
+from test_shf import GEN, holder
 
 class WideSideTests(unittest.TestCase):
     def test_all_single_clamp_sizes_and_materials(self):
@@ -77,3 +77,55 @@ class WideSideTests(unittest.TestCase):
                 holes[-1]['origin'][0] -= 1
                 planar['tap_depth second'] += 1
                 self.assertIn('tap_depth second station',failures())
+
+    def test_tap_probes_select_stock_outside_the_opening(self):
+        import importlib
+        from unittest.mock import patch
+        from test_shf_proof import load, PACKAGE
+        load()
+        checker = importlib.import_module(PACKAGE + '.side_check')
+        codes = [line for line in (GEN / 'codes.txt').read_text().splitlines()
+                 if line.startswith('SHWT')]
+        for code in codes:
+            part = holder.parse(code)
+            s = part.spec
+            depth = float(s['tap_depth'])
+            floor = part.height-float(s['slit'])/2-depth
+            calls = []
+            def measure(design, commands, out, name):
+                calls.extend(commands[2:])
+                return [{'bodies': []}, {'faces': []}] + [
+                    {'distance_mm': None} for _ in commands[2:]]
+            with self.subTest(code=code), patch.object(checker, 'evaluate'):
+                checker.check(part, 'unused', '.', measure=measure)
+                if floor <= 0:
+                    self.assertEqual(len(calls), 4)
+                    continue
+                points = calls[4]['params']['items']
+                bottom, mouth = [item['point'] for item in points]
+                self.assertEqual(bottom[2], floor)
+                self.assertEqual(mouth[2]-bottom[2], depth)
+                # Bottom is inside the blind bore; mouth is on the jaw,
+                # strictly beyond the tap radius and before the outer wall.
+                self.assertEqual(bottom[1], float(s['E']))
+                self.assertGreater(mouth[1], float(s['E'])+float(s['screw_d'])/2)
+                self.assertLess(mouth[1], float(s['W'])/2)
+
+    def test_short_stock_declares_missing_blind_floor_as_gap(self):
+        import importlib
+        from test_shf_proof import load, PACKAGE
+        load()
+        checker = importlib.import_module(PACKAGE + '.side_check')
+        for typ in holder.SIDE_WIDE_TYPES:
+            for size in ('8', '10', '12'):
+                part = holder.parse(f'{typ}{size}-10')
+                s = part.spec
+                measurement = {'bodies': [{'closed': True, 'bbox': {
+                    'min': [0, -float(s['L'])/2, 0],
+                    'max': [float(s['T']), float(s['L'])/2,
+                            part.height+float(s['top_extra'])]}}]}
+                rows = checker.evaluate(part, measurement, [], {}).rows
+                taps = [row for row in rows if row[1] == 'tap_depth']
+                self.assertEqual(len(taps), 1)
+                self.assertEqual(taps[0][0], 'GAP')
+                self.assertIn('no blind floor', taps[0][6])
