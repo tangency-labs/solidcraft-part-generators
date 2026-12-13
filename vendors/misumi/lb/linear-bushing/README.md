@@ -10,7 +10,7 @@ face-distance measurements; omitted end rounds
 and mass also remain GAP rows without a measured value; absent grooves are not treated as printed zero dimensions.
 
 Ordering codes use an unpadded shaft size and at most one grease suffix (L, G
-or H). Unknown types are invalid; 192 recognized pending types from catalog spreads 374–391 are refused as valid types not yet modeled.
+or H). Unknown types are invalid; 185 recognized pending types from catalog spreads 374–391 are refused as valid types not yet modeled.
 Length, tapping and finish alterations are refused. Grease suffixes remain
 part of the inserted part number. These rules do not establish geometry
 coverage for the pending types.
@@ -20,8 +20,8 @@ The independent checker uses the printed unilateral tolerance bands for shaft di
 `data/accuracy.csv` records the printed maximum eccentricity and ball-row count for every single and double size (S1, page 375). These are declared GAP rows: nominal sleeve geometry cannot establish physical bearing accuracy, and rolling elements are omitted. No synthetic measurement is substituted.
 
 `data/materials.csv` records the cylinder and ball materials, minimum cylinder
-hardness, plastic retainer, nitrile seals and ambient/seal temperature limits for
-all four modeled types (S1, page 375). Each property has an individual citation
+hardness, plastic or stainless steel retainer, nitrile seals and ambient/seal temperature limits for
+all eleven modeled types (S1, page 375). Each property has an individual citation
 and an independent spec row. These rows are declared GAPs: the simplified solid
 cannot certify materials, hardness or operating performance. No density is
 inferred from these properties.
@@ -45,3 +45,14 @@ or a mass comparison. The first end must lie at the recipe datum X=0 so that
 proof sections and groove probes select the intended faces. End rounds remain
 a declared GAP and are excluded from this simplified-volume formula; adding
 them requires updating the formula as well as their independent checks.
+
+
+Page 375 also supplies untreated no-seal types LMU-N, LMUF-N and LMUW-N,
+and stainless-retainer types LMUF, LMUWF, SLMUS and SLMUWS. Each has samples
+for shaft sizes 3–30 and default/L/G/H grease. These types share the existing
+single/double recipe rows; sizes 35–50 are available only for LMU and LMUW
+among the modeled types. The catalog states no seals for any type at sizes
+3 and 4. No-seal types omit seal temperature specifications. Stainless
+retainers raise the printed ambient upper limit to 110°C for LMUF/LMUWF
+and 120°C for SLMUS/SLMUWS. These are physical-property GAPs, not temperature
+performance established by geometry. Plated types remain pending.

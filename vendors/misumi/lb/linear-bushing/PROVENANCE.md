@@ -14,7 +14,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |----|----------|-----|-----------|
 | S1 | MISUMI FA 2019 US standard straight single and double dimension tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf | 375 |
 
-515 cited rows (515 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+572 cited rows (572 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -533,17 +533,74 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1285 | SLMUW seal_material | Nitrile rubber | S1 | 375 | labelled |
 | 1286 | SLMUW seal_min_c | -20 | S1 | 375 | labelled |
 | 1287 | SLMUW seal_max_c | 120 | S1 | 375 | labelled |
+| 1288 | LMU-N outer_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1289 | LMU-N hardness_min_hrc | 58 | S1 | 375 | labelled |
+| 1290 | LMU-N balls_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1291 | LMU-N retainer_material | Plastic (Duracon M90 equivalent) | S1 | 375 | labelled |
+| 1292 | LMU-N ambient_min_c | -20 | S1 | 375 | labelled |
+| 1293 | LMU-N ambient_max_c | 80 | S1 | 375 | labelled |
+| 1294 | LMU-N seal_material | NONE | S1 | 375 | labelled |
+| 1295 | LMUF-N outer_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1296 | LMUF-N hardness_min_hrc | 58 | S1 | 375 | labelled |
+| 1297 | LMUF-N balls_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1298 | LMUF-N retainer_material | Stainless steel (JIS SUS) | S1 | 375 | labelled |
+| 1299 | LMUF-N ambient_min_c | -20 | S1 | 375 | labelled |
+| 1300 | LMUF-N ambient_max_c | 110 | S1 | 375 | labelled |
+| 1301 | LMUF-N seal_material | NONE | S1 | 375 | labelled |
+| 1302 | LMUF outer_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1303 | LMUF hardness_min_hrc | 58 | S1 | 375 | labelled |
+| 1304 | LMUF balls_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1305 | LMUF retainer_material | Stainless steel (JIS SUS) | S1 | 375 | labelled |
+| 1306 | LMUF ambient_min_c | -20 | S1 | 375 | labelled |
+| 1307 | LMUF ambient_max_c | 110 | S1 | 375 | labelled |
+| 1308 | LMUF seal_material | Nitrile rubber | S1 | 375 | labelled |
+| 1309 | LMUF seal_min_c | -20 | S1 | 375 | labelled |
+| 1310 | LMUF seal_max_c | 120 | S1 | 375 | labelled |
+| 1311 | LMUW-N outer_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1312 | LMUW-N hardness_min_hrc | 58 | S1 | 375 | labelled |
+| 1313 | LMUW-N balls_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1314 | LMUW-N retainer_material | Plastic (Duracon M90 equivalent) | S1 | 375 | labelled |
+| 1315 | LMUW-N ambient_min_c | -20 | S1 | 375 | labelled |
+| 1316 | LMUW-N ambient_max_c | 80 | S1 | 375 | labelled |
+| 1317 | LMUW-N seal_material | NONE | S1 | 375 | labelled |
+| 1318 | LMUWF outer_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1319 | LMUWF hardness_min_hrc | 58 | S1 | 375 | labelled |
+| 1320 | LMUWF balls_material | 52100 bearing steel | S1 | 375 | labelled |
+| 1321 | LMUWF retainer_material | Stainless steel (JIS SUS) | S1 | 375 | labelled |
+| 1322 | LMUWF ambient_min_c | -20 | S1 | 375 | labelled |
+| 1323 | LMUWF ambient_max_c | 110 | S1 | 375 | labelled |
+| 1324 | LMUWF seal_material | Nitrile rubber | S1 | 375 | labelled |
+| 1325 | LMUWF seal_min_c | -20 | S1 | 375 | labelled |
+| 1326 | LMUWF seal_max_c | 120 | S1 | 375 | labelled |
+| 1327 | SLMUS outer_material | 440C stainless steel equivalent | S1 | 375 | labelled |
+| 1328 | SLMUS hardness_min_hrc | 56 | S1 | 375 | labelled |
+| 1329 | SLMUS balls_material | 440C stainless steel equivalent | S1 | 375 | labelled |
+| 1330 | SLMUS retainer_material | Stainless steel (JIS SUS) | S1 | 375 | labelled |
+| 1331 | SLMUS ambient_min_c | -20 | S1 | 375 | labelled |
+| 1332 | SLMUS ambient_max_c | 120 | S1 | 375 | labelled |
+| 1333 | SLMUS seal_material | Nitrile rubber | S1 | 375 | labelled |
+| 1334 | SLMUS seal_min_c | -20 | S1 | 375 | labelled |
+| 1335 | SLMUS seal_max_c | 120 | S1 | 375 | labelled |
+| 1336 | SLMUWS outer_material | 440C stainless steel equivalent | S1 | 375 | labelled |
+| 1337 | SLMUWS hardness_min_hrc | 56 | S1 | 375 | labelled |
+| 1338 | SLMUWS balls_material | 440C stainless steel equivalent | S1 | 375 | labelled |
+| 1339 | SLMUWS retainer_material | Stainless steel (JIS SUS) | S1 | 375 | labelled |
+| 1340 | SLMUWS ambient_min_c | -20 | S1 | 375 | labelled |
+| 1341 | SLMUWS ambient_max_c | 120 | S1 | 375 | labelled |
+| 1342 | SLMUWS seal_material | Nitrile rubber | S1 | 375 | labelled |
+| 1343 | SLMUWS seal_min_c | -20 | S1 | 375 | labelled |
+| 1344 | SLMUWS seal_max_c | 120 | S1 | 375 | labelled |
 
 Data tables (every row cites a source id and page):
 
 - `data/accuracy.csv`: 30 rows
-- `data/materials.csv`: 4 rows
+- `data/materials.csv`: 11 rows
 - `data/ratings.csv`: 30 rows
 - `data/sizes.csv`: 30 rows
 - `data/tolerances.csv`: 30 rows
-- `data/types.csv`: 4 rows
+- `data/types.csv`: 11 rows
 
-Sources hash: `sha256:78495b284c3f3320c467804d055851da37098ea98eb8a109a1aca939991e17ab` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:161135d6f68128994934c17c273229c360d1bcbd7df177699a401a7087fbd73f` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -572,7 +629,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lb.linear-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:78495b284c3f3320c467804d055851da37098ea98eb8a109a1aca939991e17ab"
+  "sources_hash": "sha256:161135d6f68128994934c17c273229c360d1bcbd7df177699a401a7087fbd73f"
 }
 ```
 

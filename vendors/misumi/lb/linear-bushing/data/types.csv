@@ -3,3 +3,10 @@ LMU,single,52100 bearing steel,NONE,50,S1,375,labelled
 LMUW,double,52100 bearing steel,NONE,50,S1,375,labelled
 SLMU,single,440C stainless steel equivalent,NONE,30,S1,375,labelled
 SLMUW,double,440C stainless steel equivalent,NONE,30,S1,375,labelled
+LMU-N,single,52100 bearing steel,NONE,30,S1,375,labelled
+LMUF-N,single,52100 bearing steel,NONE,30,S1,375,labelled
+LMUF,single,52100 bearing steel,NONE,30,S1,375,labelled
+LMUW-N,double,52100 bearing steel,NONE,30,S1,375,labelled
+LMUWF,double,52100 bearing steel,NONE,30,S1,375,labelled
+SLMUS,single,440C stainless steel equivalent,NONE,30,S1,375,labelled
+SLMUWS,double,440C stainless steel equivalent,NONE,30,S1,375,labelled

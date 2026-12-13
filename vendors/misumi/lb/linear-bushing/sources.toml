@@ -4641,3 +4641,516 @@ status = "labelled"
 source = ["S1"]
 page = "375"
 note = "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry."
+
+[[dimension]]
+id = 1288
+item = "LMU-N outer_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1289
+item = "LMU-N hardness_min_hrc"
+value = 58
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1290
+item = "LMU-N balls_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1291
+item = "LMU-N retainer_material"
+value = "Plastic (Duracon M90 equivalent)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1292
+item = "LMU-N ambient_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1293
+item = "LMU-N ambient_max_c"
+value = 80
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1294
+item = "LMU-N seal_material"
+value = "NONE"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1295
+item = "LMUF-N outer_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1296
+item = "LMUF-N hardness_min_hrc"
+value = 58
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1297
+item = "LMUF-N balls_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1298
+item = "LMUF-N retainer_material"
+value = "Stainless steel (JIS SUS)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1299
+item = "LMUF-N ambient_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1300
+item = "LMUF-N ambient_max_c"
+value = 110
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1301
+item = "LMUF-N seal_material"
+value = "NONE"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1302
+item = "LMUF outer_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1303
+item = "LMUF hardness_min_hrc"
+value = 58
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1304
+item = "LMUF balls_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1305
+item = "LMUF retainer_material"
+value = "Stainless steel (JIS SUS)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1306
+item = "LMUF ambient_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1307
+item = "LMUF ambient_max_c"
+value = 110
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1308
+item = "LMUF seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1309
+item = "LMUF seal_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1310
+item = "LMUF seal_max_c"
+value = 120
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1311
+item = "LMUW-N outer_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1312
+item = "LMUW-N hardness_min_hrc"
+value = 58
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1313
+item = "LMUW-N balls_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1314
+item = "LMUW-N retainer_material"
+value = "Plastic (Duracon M90 equivalent)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1315
+item = "LMUW-N ambient_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1316
+item = "LMUW-N ambient_max_c"
+value = 80
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1317
+item = "LMUW-N seal_material"
+value = "NONE"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1318
+item = "LMUWF outer_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1319
+item = "LMUWF hardness_min_hrc"
+value = 58
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1320
+item = "LMUWF balls_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1321
+item = "LMUWF retainer_material"
+value = "Stainless steel (JIS SUS)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1322
+item = "LMUWF ambient_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1323
+item = "LMUWF ambient_max_c"
+value = 110
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1324
+item = "LMUWF seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1325
+item = "LMUWF seal_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1326
+item = "LMUWF seal_max_c"
+value = 120
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1327
+item = "SLMUS outer_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1328
+item = "SLMUS hardness_min_hrc"
+value = 56
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1329
+item = "SLMUS balls_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1330
+item = "SLMUS retainer_material"
+value = "Stainless steel (JIS SUS)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1331
+item = "SLMUS ambient_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1332
+item = "SLMUS ambient_max_c"
+value = 120
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1333
+item = "SLMUS seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1334
+item = "SLMUS seal_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1335
+item = "SLMUS seal_max_c"
+value = 120
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1336
+item = "SLMUWS outer_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1337
+item = "SLMUWS hardness_min_hrc"
+value = 56
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1338
+item = "SLMUWS balls_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1339
+item = "SLMUWS retainer_material"
+value = "Stainless steel (JIS SUS)"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1340
+item = "SLMUWS ambient_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1341
+item = "SLMUWS ambient_max_c"
+value = 120
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1342
+item = "SLMUWS seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1343
+item = "SLMUWS seal_min_c"
+value = -20
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."
+
+[[dimension]]
+id = 1344
+item = "SLMUWS seal_max_c"
+value = 120
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs."

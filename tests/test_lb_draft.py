@@ -51,7 +51,7 @@ class LinearBushingDraft(unittest.TestCase):
     def test_unmodelled_types_are_distinct_from_invalid_codes(self):
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         parse = gen.module('bushing').parse
-        for code in ('LMUT6', 'LMUW-N12', 'SLMUS12', 'LHFRD12', 'LHICD12'):
+        for code in ('LMUT6', 'LMUR12', 'LHFRD12', 'LHICD12'):
             with self.assertRaisesRegex(ValueError, '^valid type, not modelled$'):
                 parse(code)
         for code in ('GARBAGE12', 'LMU', 'LHUNKNOWN12'):
@@ -300,7 +300,7 @@ class LinearBushingMaterials(unittest.TestCase):
             self.assertEqual(row['outer_material'], gen.module('bushing').TYPES[typ]['material'])
             self.assertEqual(row['hardness_min_hrc'], '56' if typ.startswith('S') else '58')
             for field, value in row.items():
-                if field in ('key', 'source', 'page', 'status'):
+                if field in ('key', 'source', 'page', 'status') or not value:
                     continue
                 citation = citations[typ + ' ' + field]
                 self.assertEqual(str(citation['value']), value)
@@ -323,3 +323,35 @@ class LinearBushingProof(unittest.TestCase):
             notes = ' '.join(proof.notes(code, {}, {}))
             self.assertIn('density', notes)
             self.assertIn('not a full', notes)
+
+class LinearBushingRetainerOptions(unittest.TestCase):
+    def test_catalog_material_matrix_and_size_limits(self):
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        mod = gen.module('bushing')
+        materials = {r['key']: r for r in mod.read('materials')}
+        expected = {
+            'LMU-N': ('single', False, False, '80'),
+            'LMUF-N': ('single', True, False, '110'),
+            'LMUF': ('single', True, True, '110'),
+            'LMUW-N': ('double', False, False, '80'),
+            'LMUWF': ('double', True, True, '110'),
+            'SLMUS': ('single', True, True, '120'),
+            'SLMUWS': ('double', True, True, '120'),
+        }
+        for typ, (shape, metal, seals, temperature) in expected.items():
+            for size in (3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30):
+                for grease in ('', 'L', 'G', 'H'):
+                    with self.subTest(typ=typ, size=size, grease=grease):
+                        part = mod.parse(typ + str(size) + grease)
+                        self.assertEqual(part.size, shape + str(size))
+                        self.assertEqual(part.grease, grease or 'NONE')
+            for size in (7, 35, 40, 50):
+                with self.assertRaisesRegex(ValueError, 'size not in type table'):
+                    mod.parse(typ + str(size))
+            mat = materials[typ]
+            self.assertEqual(mat['ambient_max_c'], temperature)
+            self.assertEqual('Stainless steel' in mat['retainer_material'], metal)
+            self.assertEqual(mat['seal_material'] != 'NONE', seals)
+            for bad in ('012', '12X', '12LG', '12-TAP', '12-30'):
+                with self.assertRaisesRegex(ValueError, 'ordering rule'):
+                    mod.parse(typ + bad)

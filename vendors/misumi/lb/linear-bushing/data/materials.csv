@@ -3,3 +3,10 @@ LMU,52100 bearing steel,58,52100 bearing steel,Plastic (Duracon M90 equivalent),
 LMUW,52100 bearing steel,58,52100 bearing steel,Plastic (Duracon M90 equivalent),-20,80,Nitrile rubber,-20,120,S1,375,labelled
 SLMU,440C stainless steel equivalent,56,440C stainless steel equivalent,Plastic (Duracon M90 equivalent),-20,80,Nitrile rubber,-20,120,S1,375,labelled
 SLMUW,440C stainless steel equivalent,56,440C stainless steel equivalent,Plastic (Duracon M90 equivalent),-20,80,Nitrile rubber,-20,120,S1,375,labelled
+LMU-N,52100 bearing steel,58,52100 bearing steel,Plastic (Duracon M90 equivalent),-20,80,NONE,,,S1,375,labelled
+LMUF-N,52100 bearing steel,58,52100 bearing steel,Stainless steel (JIS SUS),-20,110,NONE,,,S1,375,labelled
+LMUF,52100 bearing steel,58,52100 bearing steel,Stainless steel (JIS SUS),-20,110,Nitrile rubber,-20,120,S1,375,labelled
+LMUW-N,52100 bearing steel,58,52100 bearing steel,Plastic (Duracon M90 equivalent),-20,80,NONE,,,S1,375,labelled
+LMUWF,52100 bearing steel,58,52100 bearing steel,Stainless steel (JIS SUS),-20,110,Nitrile rubber,-20,120,S1,375,labelled
+SLMUS,440C stainless steel equivalent,56,440C stainless steel equivalent,Stainless steel (JIS SUS),-20,120,Nitrile rubber,-20,120,S1,375,labelled
+SLMUWS,440C stainless steel equivalent,56,440C stainless steel equivalent,Stainless steel (JIS SUS),-20,120,Nitrile rubber,-20,120,S1,375,labelled

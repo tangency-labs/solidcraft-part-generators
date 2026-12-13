@@ -25,12 +25,12 @@ def parse(code, **opts):
     code = code.strip().upper()
     if code.startswith(('E-', 'C-')):
         raise ValueError('not sold on MISUMI US (2019 US catalogue)')
-    match = re.fullmatch(r'(SLMUW|SLMU|LMUW|LMU)([1-9][0-9]*)([LGH]?)', code)
+    match = re.fullmatch(r'(LMUF-N|LMUW-N|SLMUWS|SLMUW|LMU-N|LMUWF|SLMUS|LMUW|SLMU|LMUF|LMU)([1-9][0-9]*)([LGH]?)', code)
     if not match:
         pending = re.fullmatch(r'([A-Z-]+)([1-9][0-9]*)([LGH]?)', code)
         if pending and pending[1] in UNMODELLED:
             raise ValueError('valid type, not modelled')
-        if re.match(r'(?:SLMUW|SLMU|LMUW|LMU)[0-9]', code):
+        if re.match(r'(?:LMUF-N|LMUW-N|SLMUWS|SLMUW|LMU-N|LMUWF|SLMUS|LMUW|SLMU|LMUF|LMU)[0-9]', code):
             raise ValueError('ordering rule: unpadded shaft size followed only by optional L, G or H grease; length, tapping and finish alterations are not supported')
         raise ValueError('invalid US linear-bushing type or ordering code')
     typ, size, grease = match.groups()

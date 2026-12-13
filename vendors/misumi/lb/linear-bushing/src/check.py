@@ -105,7 +105,9 @@ def check(part, design, out):
         rows.rows.append(('GAP', key, ACCURACY[part.size][key], '-', '',
                           'S1 p.375', 'DECLARED GAP: ' + reason))
     for key, value in MATERIALS[part.part_type].items():
-        if key not in ('key', 'source', 'page', 'status'):
+        if key.startswith('seal_') and float(part.spec['shaft_d']) <= 4:
+            continue  # Page 375: no seals for any type at shaft sizes 3 and 4.
+        if key not in ('key', 'source', 'page', 'status') and value:
             rows.rows.append(('GAP', key, value, '-', '', 'S1 p.375',
                               'DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.'))
     return rows
