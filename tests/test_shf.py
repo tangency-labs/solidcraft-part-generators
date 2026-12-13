@@ -29,6 +29,21 @@ class ShaftSupportTests(unittest.TestCase):
             with self.assertRaises(ValueError): holder.parse(code)
         self.assertEqual(holder.parse('SHSTBH8-25.6').height,25.6)
 
+    def test_external_options_cannot_silently_change_the_order(self):
+        for code in ('SHSTM8-25', 'SHSTMN20-30', 'SHSTBK8-20'):
+            for options in ({'tapping': True}, {'height': 99}, {'finish': 'custom'}):
+                with self.subTest(code=code, options=options):
+                    with self.assertRaisesRegex(ValueError, 'external alterations'):
+                        holder.parse(code, **options)
+
+    def test_height_grammar_matches_ascii_reader(self):
+        for code in ('SHSTBH8-٢٥', 'SHSTBH8-25.٦', 'SHSTBH8-２５',
+                     'SHSTBH8-+25', 'SHSTBH8-2.5e1', 'SHSTBH8-25.00'):
+            with self.subTest(code=code), self.assertRaises(ValueError):
+                holder.parse(code)
+        for code in ('SHSTBH8-25', 'SHSTBH8-25.0', 'SHSTBH8-25.6'):
+            self.assertEqual(holder.parse(code).height, float(code.split('-')[1]))
+
     def test_profile_and_rounds(self):
         recipe = json.loads((GEN/'parametric/shst-standard/shst-standard.recipe.json').read_text())
         # No rounds are claimed; introducing one requires an edge fit test.

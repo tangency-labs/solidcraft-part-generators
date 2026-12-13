@@ -23,11 +23,13 @@ class Holder:
     @property
     def spec(self): return (WIDE_SIZES if self.part_type in WIDE_TYPES else DOWEL_SIZES if self.part_type in DOWEL_TYPES else SIZES)[self.size]
 def parse(code, **opts):
+    if opts:
+        raise ValueError('Ordering options must be encoded in the catalog code; external alterations are not supported')
     code = code.strip().upper()
     if code.startswith(('E-', 'C-')):
         extra = '; US standard code: '+REFUSED[code] if code in REFUSED else ''
         raise ValueError('not sold on MISUMI US (2019 US catalogue)'+extra)
-    m = re.fullmatch(r'(SHST[BMSAD]H?|SHST[BMSA]N|SHST[BMS]K)([0-9]+)-([0-9]+(?:\.[0-9])?)', code)
+    m = re.fullmatch(r'(SHST[BMSAD]H?|SHST[BMSA]N|SHST[BMS]K)([0-9]+)-([0-9]+(?:\.[0-9])?)', code, flags=re.ASCII)
     if not m:
         if re.match(r'(SHWT|SHA|SHF|SHT|SHPT|SHST[BMS]K|SHST[BMSA]N)',code):
             raise ValueError('valid type, not modeled')

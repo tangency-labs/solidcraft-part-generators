@@ -1,6 +1,6 @@
 # MISUMI shaft holders
 
-Draft recipe for US SHST standard and wide T-shaped slit supports, 2019 US p.307.
+Draft recipe for US SHST standard, wide and dowel T-shaped slit supports, 2019 US p.307.
 Selectable and 0.1 mm configurable heights use the printed table. Steel,
 stainless steel and aluminum finishes share the same nominal geometry.
 Economy E-/C- codes are refused, with their known US replacement.
@@ -8,8 +8,8 @@ Economy E-/C- codes are refused, with their known US replacement.
 The model is a named T-profile extrusion with shaft bore, slit and mounting
 holes plus the clamp clearance hole, counterbore and nominal tapped-jaw
 thread envelope. It is not Checked.
-The thread helix, thread minor diameter and hardware are omitted;
-side slit types, dowel types and SHA remain unmodeled and are refused.
+The thread helix, thread minor diameter and hardware are omitted.
+Side slit types and SHA remain unmodeled and are refused.
 See the root lane notes for outstanding scope and proof work.
 
 The tapped jaw uses the printed M nominal diameter as a cylindrical thread
