@@ -147,3 +147,41 @@ class ThroughMounting(unittest.TestCase):
             parse('SCSM18-12')
         with self.assertRaisesRegex(ValueError, 'valid type, not modeled'):
             parse('SCSW10-10')
+
+
+class SplitClampProbes(unittest.TestCase):
+    def test_opposite_stations_fail_independently(self):
+        from vendors.misumi.scs.collar.src.check import (
+            cylinder_observations, evaluate_mounting, mounting_requirements)
+        _, bounds, _ = mounting_requirements('SCSP10-10', 'split-standard')
+        def midpoint(label):
+            lo, hi = bounds[label + ' negative']
+            return (lo + hi) / 2
+        faces = []
+        for sign in (-1, 1):
+            for radius in (midpoint('d') / 2, midpoint('R')):
+                faces.append(CylinderProbes.cylinder(
+                    radius, [99 * radius, sign * midpoint('X'),
+                             midpoint('screw axial position')], [1, 0, 0]))
+        good = cylinder_observations(faces, 'split-standard')
+        for label in ('d', 'R', 'X', 'screw axial position', 'counterbore diameter'):
+            for station in ('negative', 'positive'):
+                self.assertIn(label + ' ' + station, good)
+        faces[-1]['cylinder']['radius'] += 1
+        bad = cylinder_observations(faces, 'split-standard')
+        rows = evaluate_mounting('SCSP10-10', 'split-standard', bad).rows
+        self.assertTrue(next(r[0] for r in rows if r[1] == 'R negative'))
+        self.assertIs(next(r[0] for r in rows if r[1] == 'R positive'), False)
+
+    def test_missing_or_ambiguous_station_stays_gap(self):
+        from vendors.misumi.scs.collar.src.check import cylinder_observations
+        for faces in (
+            [CylinderProbes.cylinder(2, [0, 8, 5], [1, 0, 0])],
+            [CylinderProbes.cylinder(r, [0, y, 5], [1, 0, 0])
+             for r, y in ((2, 8), (4, 9))],
+            [CylinderProbes.cylinder(r, [0, 8, 5], [1, 0, 0])
+             for r in (2, 4, 6)],
+        ):
+            observed = cylinder_observations(faces, 'split-standard')
+            self.assertNotIn('d positive', observed)
+            self.assertNotIn('d negative', observed)

@@ -109,6 +109,11 @@ def mounting_requirements(code, family):
         for label in ('d1', 'd2'):
             bounds[label + ' top'] = bounds[label + ' left']
         bounds['third hole offset'] = (float(spec['P']) * common['third_hole_offset'],) * 2
+    if family == 'split-standard':
+        for label in ('d', 'R', 'X', 'screw axial position', 'counterbore diameter'):
+            interval = bounds.pop(label)
+            for station in ('negative', 'positive'):
+                bounds[label + ' ' + station] = interval
     return spec, bounds, common
 
 
@@ -269,6 +274,24 @@ def cylinder_observations(faces, family):
                                  'counterbore diameter': 2 * large['radius'],
                                  'X': abs(small['origin'][1]),
                                  'screw axial position': small['origin'][2]})
+    if family == 'split-standard':
+        # Each station must identify its own coaxial clearance and head seat.
+        # Never average opposite stations or select radii near the nominal.
+        for station, sign in (('negative', -1), ('positive', 1)):
+            group = [c for c in transverse if sign * c['origin'][1] > 1e-6]
+            if len(group) != 2:
+                continue
+            small, large = sorted(group, key=lambda c: c['radius'])
+            if (small['radius'] >= large['radius'] or
+                    any(abs(small['origin'][i] - large['origin'][i]) >= 1e-6
+                        for i in (1, 2))):
+                continue
+            values = {'d': 2 * small['radius'], 'R': large['radius'],
+                      'counterbore diameter': 2 * large['radius'],
+                      'X': abs(small['origin'][1]),
+                      'screw axial position': small['origin'][2]}
+            observations.update({label + ' ' + station: value
+                                 for label, value in values.items()})
     axial = [c for c in cylinders if aligned(c, 2)]
     centered = [c for c in axial if all(abs(c['origin'][i]) < 1e-6 for i in (0, 1))]
     # model.faces includes the convex outside cylinder as well as the bore.
