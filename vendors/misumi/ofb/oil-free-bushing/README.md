@@ -34,7 +34,7 @@ unlisted taps or alterations. Every E-/C- code is refused as
 lookup is preserved in `data/refusals.csv`; it supplies no dimensions.
 Refusals name a US standard counterpart only where the lookup found one.
 Known types without recipes receive an explicit valid-type refusal; their
-sizes and options are not validated. These include MPSZ,
+sizes and options are not generally validated. These include MPSZ,
 thrust washers and housing types. See the lane notes for the full inventory.
 
 This port is incomplete. Native insertion and measurement of the latest
@@ -47,3 +47,10 @@ recipes. The independent `data/thrust-flange-sizes.csv` records all 13 sizes
 and 50 listed lengths, F7/m6 fits, flange thickness limits and counterbores.
 End treatments and supplied screws are omitted; end dimensions remain GAPs.
 Native geometry validation and drawing overlays remain outstanding.
+
+MPSZ ordering data is independently inventoried in
+`data/countersunk-thrust-sizes.csv` (S446, printed 2019 US p.446):
+13 sizes and 50 size/length combinations, F7/m6 limits, H, t, P.C.D.,
+d1 (mouth), d2 (clearance), h and screw designation. This inventory does
+not enable insertion: countersunk recipes and independent geometry checks
+are still required. MPSZ remains explicitly refused as not modeled.
