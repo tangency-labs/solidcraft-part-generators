@@ -185,7 +185,8 @@ class HiwinMG(unittest.TestCase):
             for size in ('7','9','12','15'):
                 drawing = proof.drawing('MGN'+size+'C1R100')
                 self.assertEqual(drawing['plane'], 'x')
-                self.assertEqual(drawing['page'], 91)
+                # Catalog PDF page = printed + 3; the proof API indexes from zero.
+                self.assertEqual(drawing['page'], 88 + 3 - 1)
                 self.assertEqual(drawing['stroke_pt'], .46)
                 # tools/proof cuts the rail body only, so the plane is its
                 # end face and the drawing is placed on the rail section.
@@ -717,6 +718,28 @@ class PackageLimitTests(unittest.TestCase):
         passed = re.search(r'let params = #\{(.*?)\};', reader)[1]
         for name in re.findall(r'(\w+):', passed):
             self.assertIn(name, declared)
+
+    def test_package_table_names_and_parameter_types(self):
+        import re
+        import tomllib
+        design = GEN/'parametric/mg-set'
+        manifest = tomllib.loads((design/'generator.toml').read_text())
+        allowed = {'choice', 'map', 'int', 'decimal', 'text'}
+        for name, parameter in manifest['parameters'].items():
+            with self.subTest(parameter=name):
+                self.assertIn(parameter['type'], allowed)
+        for table in (design/'tables').glob('*.csv'):
+            with self.subTest(table=table.name):
+                self.assertRegex(table.stem, r'^[A-Za-z0-9_]+$')
+        # In-place string methods return unit, so they cannot feed a chain.
+        reader = (design/'generator.rhai').read_text()
+        self.assertIsNone(re.search(
+            r'\.(?:trim|make_upper|pad|truncate)\([^)]*\)\s*\.', reader))
+        rows = set(manifest['rows'])
+        for command in self.recipe():
+            params = command['params']
+            if command['command'] == 'config.activate':
+                self.assertIn(params['row'], rows)
 
     def test_entry_modules_exist(self):
         import tomllib

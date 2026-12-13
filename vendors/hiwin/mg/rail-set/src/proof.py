@@ -5,14 +5,14 @@ the drawing side is the rail's strokes inside the p.88 assembly end view.
 """
 from .catalogue import parse, RAILS
 URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
-# Original catalog PDF page index 91 = printed p.88. Local extracts use page 0.
+# Printed p.88 is PDF page 91 (zero-based index 90). Local extracts use page 0.
 # tools/proof strokes on both view clips identifies the outline stroke as 0.46 pt.
 # p.88 draws one end view for MGN7, MGN9 and MGN12 and another for MGN15.
 # clip: the whole end view (the picture); rail: the box of the rail's strokes in it (left, top, right, bottom, page points).
 _SMALL = dict(clip=[125,336,175,362], rail=[139.3,345.0,161.2,361.0])
 _LARGE = dict(clip=[113,433,190,473], rail=[134.1,448.4,169.5,472.2])
 DRAWINGS = {
-    size: dict(view, url=URL, page=91, stroke_pt=.46,
+    size: dict(view, url=URL, page=90, stroke_pt=.46,
                size_mm=(RAILS[size]['WR'], RAILS[size]['HR']), origin_mm=(0, RAILS[size]['HR']/2))
     for size, view in [('7',_SMALL), ('9',_SMALL), ('12',_SMALL), ('15',_LARGE)]
 }
