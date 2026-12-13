@@ -24,3 +24,23 @@ class PackageAudit(unittest.TestCase):
             {'command': 'config.row', 'params': {'name': 'row', 'values': {'param:absent': '1'}}},
         ]
         self.assertEqual(len(recipe_errors(commands)), 3)
+
+class ParserLimits(unittest.TestCase):
+    def test_parameter_names_and_types(self):
+        from vendors.hiwin.qe.guideway.src.package_audit import manifest_errors
+        for name in ('mm', 'thread', 'deg'):
+            errors = recipe_errors([{'command': 'parameters.add',
+                                     'params': {'name': name, 'expression': '1'}}])
+            self.assertIn(f'forbidden parameter name {name}', errors)
+        self.assertTrue(manifest_errors({'parameters': {'x': {'type': 'float'}}}))
+        for kind in ('choice', 'map', 'int', 'decimal', 'text'):
+            self.assertEqual(manifest_errors({'parameters': {'x': {'type': kind}}}), [])
+
+    def test_reader_identifiers_and_mutating_chains(self):
+        from vendors.hiwin.qe.guideway.src.package_audit import reader_errors
+        for source in ('let thread = 1;', '#{ thread: 1 }'):
+            self.assertIn('reserved identifier thread', reader_errors(source))
+        for method in ('trim', 'make_upper', 'pad', 'truncate'):
+            self.assertTrue(reader_errors(f'value.{method}().to_string();'))
+            self.assertEqual(reader_errors(f'value.{method}();'), [])
+        self.assertEqual(reader_errors('// let thread = 1;\nlet text = "value.trim().x";'), [])
