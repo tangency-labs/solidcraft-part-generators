@@ -1,5 +1,5 @@
 // AG matched assemblies, G99TE24-2410 pp.203,209–210.
-// Diagnostic rail envelopes only; full geometry remains unfinished.
+// Nominal rail mounting holes; full block geometry remains unfinished.
 fn roman_count(text) {
     let tokens = ["M", "CM", "D", "CD", "C", "XC", "L", "XL", "X", "IX", "V", "IV", "I"];
     let values = [1000, 900, 500, 400, 100, 90, 50, 40, 10, 9, 5, 4, 1];
@@ -60,6 +60,15 @@ fn resolve(fields) {
     let params = #{ model_code: model, block_count: block_count, x_length: x_length,
         y_length: y_length, x_mounting: fields.x_mounting, y_mounting: fields.y_mounting,
         preload: fields.preload, matched_set: fields.matched_set.to_upper(), matched_count: matched_count };
+    let pitch = parse_int(table("lengths", fields.size.to_string(), "pitch").to_string());
+    for i in 0..20 {
+        let offset = 20;
+        if 40 + i * pitch <= x_length { offset = 20 + i * pitch; }
+        params["x_hole_" + i.to_string()] = offset;
+        offset = 20;
+        if 40 + i * pitch <= y_length { offset = 20 + i * pitch; }
+        params["y_hole_" + i.to_string()] = offset;
+    }
     let props = #{ description: "HIWIN AG matched perpendicular guideway assembly. Recipe and independent model validation unfinished; no fit guarantee." };
     #{ configuration: model.to_string(), parameters: params, properties: props }
 }

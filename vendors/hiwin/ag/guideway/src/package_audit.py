@@ -40,7 +40,18 @@ def audit(base=BASE):
         relative = path.relative_to(base)
         if path.stat().st_size >= 200 * 1024:
             errors.append(f'{relative}: file must be under 200 KiB')
+        if path.name == 'generator.toml' and path.parent != base:
+            design = tomllib.loads(path.read_text())
+            for name, spec in design.get('parameters', {}).items():
+                if spec.get('type') not in {'choice', 'map', 'int', 'decimal', 'text'}:
+                    errors.append(f'{relative}: invalid parameter type for {name}')
         if path.suffix == '.rhai':
+            source = _strip(path.read_text())
+            for table in re.findall(r'table\("([^"\n]+)"', source):
+                if not re.fullmatch(r'[A-Za-z0-9_]+', table):
+                    errors.append(f'{relative}: invalid table name {table}')
+            if re.search(r'\.(trim|make_upper|pad|truncate)\([^)]*\)\s*\.', source):
+                errors.append(f'{relative}: in-place string method in chain')
             for line, depth, inside in reader_depths(path.read_text()):
                 limit = 14 if inside else 12
                 if depth > limit:
@@ -84,6 +95,9 @@ def audit(base=BASE):
                 for key in ('points', 'center', 'diameter', 'radius'):
                     if key in params:
                         expression(params[key])
+            if kind == 'solid.cylinder':
+                for key in ('diameter', 'height', 'base'):
+                    expression(params[key])
             if kind == 'solid.extrude':
                 expression(params['distance'])
             if kind == 'config.activate' and params['row'] not in rows:

@@ -2,8 +2,9 @@
 
 Version 0.1.0 is an incomplete generator for the AG20H, AG25C/H and AG30C/H
 matched perpendicular assemblies in HIWIN G99TE24-2410, printed pp.203–210.
-The registered recipe currently creates rectangular rail envelopes only.
-Blocks, rail mounting holes and mating interfaces remain unimplemented; this
+The registered recipe creates rectangular rail envelopes with nominal bores
+and counterbores, driven by the printed pitch and 20 mm end distances.
+Blocks and mating interfaces remain unimplemented; this
 package does not yet establish catalog conformity or a fit guarantee.
 
 The reader covers the matched-assembly grammar on p.203 and standard rail
