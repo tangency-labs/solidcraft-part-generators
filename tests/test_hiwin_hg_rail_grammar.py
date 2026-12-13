@@ -43,5 +43,5 @@ class RailGrammarTests(unittest.TestCase):
         recipe = json.loads((ROOT/'parametric/hg-guideway/hg-guideway.recipe.json').read_text())
         commands = {c['params'].get('name'): c for c in recipe['commands']}
         for prefix in ('c3_', 'c4_'):
-            self.assertEqual(commands[prefix+'RailHolePitch']['params']['count1'], prefix+'hole_count')
-        self.assertEqual(commands['c4_RailHole']['params']['diameter'], 'c4_dynamic_bore')
+            self.assertEqual(commands[prefix+'RailHolePitch']['params']['count1'], 'hole_count')
+        self.assertEqual(commands['c4_RailHole']['params']['diameter'], 'dynamic_bore')

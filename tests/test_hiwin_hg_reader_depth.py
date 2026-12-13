@@ -33,7 +33,7 @@ class ReaderDepthTests(unittest.TestCase):
         source = '''// if { ( [
         fn a() { /* else if { */ let x = "else if { \\\""; }
         fn b() { if ok { f(); } }'''
-        self.assertEqual(max(d for _, d in DEPTH.depths(source)), 5)
+        self.assertEqual(max(d for _, d in DEPTH.depths(source)), 8)
 
     def test_unbalanced_delimiters_are_rejected(self):
         for source in ('fn f() {', 'fn f() { ] }'):
@@ -42,4 +42,8 @@ class ReaderDepthTests(unittest.TestCase):
 
     def test_else_bodies_and_expression_delimiters_count(self):
         source = 'fn f() { if a {} else { while b { f([g(x)]); } } }'
-        self.assertEqual(max(d for _, d in DEPTH.depths(source)), 10)
+        self.assertEqual(max(d for _, d in DEPTH.depths(source)), 19)
+
+    def test_call_arguments_and_binary_chains_count(self):
+        self.assertGreater(max(d for _, d in DEPTH.depths('fn f() { a(b(c(d()))); }')), 14)
+        self.assertGreater(max(d for _, d in DEPTH.depths('fn f() { let x = '+ '+'.join(['a']*16) + '; }')), 14)

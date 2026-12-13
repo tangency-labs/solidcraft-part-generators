@@ -3,7 +3,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_K1",
+        "name": "block0_K1",
         "expression": "12.25",
         "unit": "mm"
       }
@@ -11,7 +11,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_K2",
+        "name": "block0_K2",
         "expression": "6",
         "unit": "mm"
       }
@@ -19,7 +19,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_G",
+        "name": "block0_G",
         "expression": "12",
         "unit": "mm"
       }
@@ -27,7 +27,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_H2",
+        "name": "block0_H2",
         "expression": "6",
         "unit": "mm"
       }
@@ -35,207 +35,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_H3",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_K1",
-        "expression": "12.25",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_K2",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_G",
-        "expression": "12",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_H2",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_H3",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_K1",
-        "expression": "12.25",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_K2",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_G",
-        "expression": "12",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_H2",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_H3",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_K1",
-        "expression": "12.25",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_K2",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_G",
-        "expression": "12",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_H2",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_H3",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_K1",
-        "expression": "12.25",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_K2",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_G",
-        "expression": "12",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_H2",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_H3",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_K1",
-        "expression": "12.25",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_K2",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_G",
-        "expression": "12",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_H2",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_H3",
+        "name": "block0_H3",
         "expression": "6",
         "unit": "mm"
       }
@@ -283,7 +83,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "c4_dynamic_bore",
+        "name": "dynamic_bore",
         "expression": "6",
         "unit": "mm"
       }
@@ -291,23 +91,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "c4_hole_count",
-        "expression": "11",
-        "unit": "none"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "c3_dynamic_bore",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "c3_hole_count",
+        "name": "hole_count",
         "expression": "17",
         "unit": "none"
       }
@@ -315,7 +99,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "c3_rail_length",
+        "name": "rail_length",
         "expression": "1000.0",
         "unit": "mm"
       }
@@ -323,7 +107,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "c3_rail_width",
+        "name": "rail_width",
         "expression": "20",
         "unit": "mm"
       }
@@ -331,7 +115,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "c3_rail_height",
+        "name": "rail_height",
         "expression": "17.5",
         "unit": "mm"
       }
@@ -339,7 +123,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "c3_pitch",
+        "name": "pitch",
         "expression": "60",
         "unit": "mm"
       }
@@ -347,7 +131,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "c3_end_distance",
+        "name": "end_distance",
         "expression": "20.0",
         "unit": "mm"
       }
@@ -355,7 +139,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "c3_rail_bore",
+        "name": "rail_bore",
         "expression": "6",
         "unit": "mm"
       }
@@ -363,7 +147,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "c3_counterbore",
+        "name": "counterbore",
         "expression": "9.5",
         "unit": "mm"
       }
@@ -371,7 +155,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "c3_counterbore_depth",
+        "name": "counterbore_depth",
         "expression": "8.5",
         "unit": "mm"
       }
@@ -379,47 +163,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "c4_rail_length",
-        "expression": "640.0",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "c4_rail_width",
-        "expression": "23",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "c4_rail_height",
-        "expression": "22",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "c4_pitch",
-        "expression": "60",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "c4_end_distance",
-        "expression": "20.0",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "c4_rail_tap_depth",
+        "name": "rail_tap_depth",
         "expression": "12",
         "unit": "mm"
       }
@@ -427,7 +171,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_side_step",
+        "name": "block0_side_step",
         "expression": "0.28",
         "unit": "mm"
       }
@@ -435,7 +179,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_side_depth",
+        "name": "block0_side_depth",
         "expression": "8",
         "unit": "mm"
       }
@@ -443,23 +187,15 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockF_block0_side_step",
-        "expression": "0.627",
+        "name": "block0_tap_depth",
+        "expression": "6",
         "unit": "mm"
       }
     },
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockF_block0_side_depth",
-        "expression": "8",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_tap_depth",
+        "name": "block0_flange_depth",
         "expression": "10",
         "unit": "mm"
       }
@@ -467,15 +203,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockF_block0_flange_depth",
-        "expression": "10",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_body_width",
+        "name": "block0_body_width",
         "expression": "48.51",
         "unit": "mm"
       }
@@ -483,7 +211,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockF_block0_end_width",
+        "name": "block0_end_width",
         "expression": "41.76",
         "unit": "mm"
       }
@@ -491,151 +219,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockF_block0_relief_d",
-        "expression": "8.25",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_side_step",
-        "expression": "0.28",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_side_depth",
-        "expression": "8",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_side_step",
-        "expression": "0.627",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_side_depth",
-        "expression": "8",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_tap_depth",
-        "expression": "10",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_flange_depth",
-        "expression": "10",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_body_width",
-        "expression": "48.51",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_end_width",
-        "expression": "41.76",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_relief_d",
-        "expression": "8.25",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_side_step",
-        "expression": "0.28",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_side_depth",
-        "expression": "8",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_side_step",
-        "expression": "0.627",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_side_depth",
-        "expression": "8",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_tap_depth",
-        "expression": "10",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_flange_depth",
-        "expression": "10",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_body_width",
-        "expression": "48.51",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_end_width",
-        "expression": "41.76",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_relief_d",
+        "name": "block0_relief_d",
         "expression": "8.25",
         "unit": "mm"
       }
@@ -644,12 +228,12 @@
       "command": "solid.box",
       "params": {
         "name": "c3_Rail",
-        "length": "c3_rail_length",
-        "width": "c3_rail_width",
-        "height": "c3_rail_height",
+        "length": "rail_length",
+        "width": "rail_width",
+        "height": "rail_height",
         "corner": [
           0,
-          "-c3_rail_width/2",
+          "-rail_width/2",
           0
         ],
         "operation": "new",
@@ -664,7 +248,7 @@
           "origin": [
             0,
             0,
-            "c3_rail_height"
+            "rail_height"
           ],
           "x_dir": [
             1,
@@ -683,7 +267,7 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "c3_end_distance",
+          "end_distance",
           0
         ]
       }
@@ -700,10 +284,10 @@
         "targets": [
           "c3_Rail"
         ],
-        "diameter": "c3_rail_bore",
+        "diameter": "rail_bore",
         "type": "counterbore",
-        "cb_diameter": "c3_counterbore",
-        "cb_depth": "c3_counterbore_depth"
+        "cb_diameter": "counterbore",
+        "cb_depth": "counterbore_depth"
       }
     },
     {
@@ -718,20 +302,20 @@
           0,
           0
         ],
-        "count1": "c3_hole_count",
-        "spacing1": "c3_pitch"
+        "count1": "hole_count",
+        "spacing1": "pitch"
       }
     },
     {
       "command": "solid.box",
       "params": {
         "name": "c4_Rail",
-        "length": "c4_rail_length",
-        "width": "c4_rail_width",
-        "height": "c4_rail_height",
+        "length": "rail_length",
+        "width": "rail_width",
+        "height": "rail_height",
         "corner": [
           0,
-          "-c4_rail_width/2",
+          "-rail_width/2",
           0
         ],
         "operation": "new",
@@ -765,7 +349,7 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "c4_end_distance",
+          "end_distance",
           0
         ]
       }
@@ -782,8 +366,8 @@
         "targets": [
           "c4_Rail"
         ],
-        "depth": "c4_rail_tap_depth",
-        "diameter": "c4_dynamic_bore"
+        "depth": "rail_tap_depth",
+        "diameter": "dynamic_bore"
       }
     },
     {
@@ -798,14 +382,14 @@
           0,
           0
         ],
-        "count1": "c4_hole_count",
-        "spacing1": "c4_pitch"
+        "count1": "hole_count",
+        "spacing1": "pitch"
       }
     },
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_centre",
+        "name": "block0_centre",
         "expression": "456.25",
         "unit": "mm"
       }
@@ -813,7 +397,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_steel_length",
+        "name": "block0_steel_length",
         "expression": "50.5",
         "unit": "mm"
       }
@@ -821,7 +405,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_width",
+        "name": "block0_width",
         "expression": "44",
         "unit": "mm"
       }
@@ -829,7 +413,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_top",
+        "name": "block0_top",
         "expression": "30",
         "unit": "mm"
       }
@@ -837,7 +421,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_bottom",
+        "name": "block0_bottom",
         "expression": "4.6",
         "unit": "mm"
       }
@@ -845,7 +429,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_channel_width",
+        "name": "block0_channel_width",
         "expression": "20",
         "unit": "mm"
       }
@@ -853,7 +437,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_channel_top",
+        "name": "block0_channel_top",
         "expression": "17.5",
         "unit": "mm"
       }
@@ -861,7 +445,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_overall_length",
+        "name": "block0_overall_length",
         "expression": "77.5",
         "unit": "mm"
       }
@@ -869,7 +453,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_spacing_b",
+        "name": "block0_spacing_b",
         "expression": "32",
         "unit": "mm"
       }
@@ -877,7 +461,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_spacing_c",
+        "name": "block0_spacing_c",
         "expression": "36",
         "unit": "mm"
       }
@@ -885,15 +469,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block0_tap_depth",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockS_block_bore",
+        "name": "block_bore",
         "expression": "5",
         "unit": "mm"
       }
@@ -901,7 +477,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block_count",
+        "name": "block_count",
         "expression": "1",
         "unit": "none"
       }
@@ -909,831 +485,7 @@
     {
       "command": "parameters.add",
       "params": {
-        "name": "gblockS_block_step",
-        "expression": "100",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_centre",
-        "expression": "358.90000000000003",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_steel_length",
-        "expression": "50.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_width",
-        "expression": "63",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_top",
-        "expression": "30",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_bottom",
-        "expression": "4.6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_channel_width",
-        "expression": "20",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_channel_top",
-        "expression": "17.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_overall_length",
-        "expression": "77.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_spacing_b",
-        "expression": "53",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block0_spacing_c",
-        "expression": "40",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block_bore",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block_count",
-        "expression": "1",
-        "unit": "none"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gblockF_block_step",
-        "expression": "100",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_dynamic_bore",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_hole_count",
-        "expression": "17",
-        "unit": "none"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_rail_length",
-        "expression": "1000.0",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_rail_width",
-        "expression": "20",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_rail_height",
-        "expression": "17.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_pitch",
-        "expression": "60",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_end_distance",
-        "expression": "20.0",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_rail_bore",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_counterbore",
-        "expression": "9.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_counterbore_depth",
-        "expression": "8.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_centre",
-        "expression": "456.25",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_steel_length",
-        "expression": "50.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_width",
-        "expression": "44",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_top",
-        "expression": "30",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_bottom",
-        "expression": "4.6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_channel_width",
-        "expression": "20",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_channel_top",
-        "expression": "17.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_overall_length",
-        "expression": "77.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_spacing_b",
-        "expression": "32",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_spacing_c",
-        "expression": "36",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block0_tap_depth",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block_bore",
-        "expression": "5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block_count",
-        "expression": "1",
-        "unit": "none"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRS_block_step",
-        "expression": "100",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_dynamic_bore",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_hole_count",
-        "expression": "17",
-        "unit": "none"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_rail_length",
-        "expression": "1000.0",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_rail_width",
-        "expression": "20",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_rail_height",
-        "expression": "17.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_pitch",
-        "expression": "60",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_end_distance",
-        "expression": "20.0",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_rail_bore",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_counterbore",
-        "expression": "9.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_counterbore_depth",
-        "expression": "8.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_centre",
-        "expression": "358.90000000000003",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_steel_length",
-        "expression": "50.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_width",
-        "expression": "63",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_top",
-        "expression": "30",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_bottom",
-        "expression": "4.6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_channel_width",
-        "expression": "20",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_channel_top",
-        "expression": "17.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_overall_length",
-        "expression": "77.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_spacing_b",
-        "expression": "53",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block0_spacing_c",
-        "expression": "40",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block_bore",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block_count",
-        "expression": "1",
-        "unit": "none"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetRF_block_step",
-        "expression": "100",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_dynamic_bore",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_hole_count",
-        "expression": "11",
-        "unit": "none"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_rail_length",
-        "expression": "640.0",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_rail_width",
-        "expression": "23",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_rail_height",
-        "expression": "22",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_pitch",
-        "expression": "60",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_end_distance",
-        "expression": "20.0",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_rail_tap_depth",
-        "expression": "12",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_centre",
-        "expression": "456.25",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_steel_length",
-        "expression": "50.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_width",
-        "expression": "44",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_top",
-        "expression": "30",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_bottom",
-        "expression": "4.6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_channel_width",
-        "expression": "20",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_channel_top",
-        "expression": "17.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_overall_length",
-        "expression": "77.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_spacing_b",
-        "expression": "32",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_spacing_c",
-        "expression": "36",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block0_tap_depth",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block_bore",
-        "expression": "5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block_count",
-        "expression": "1",
-        "unit": "none"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTS_block_step",
-        "expression": "100",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_dynamic_bore",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_hole_count",
-        "expression": "11",
-        "unit": "none"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_rail_length",
-        "expression": "640.0",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_rail_width",
-        "expression": "23",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_rail_height",
-        "expression": "22",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_pitch",
-        "expression": "60",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_end_distance",
-        "expression": "20.0",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_rail_tap_depth",
-        "expression": "12",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_centre",
-        "expression": "358.90000000000003",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_steel_length",
-        "expression": "50.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_width",
-        "expression": "63",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_top",
-        "expression": "30",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_bottom",
-        "expression": "4.6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_channel_width",
-        "expression": "20",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_channel_top",
-        "expression": "17.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_overall_length",
-        "expression": "77.5",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_spacing_b",
-        "expression": "53",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block0_spacing_c",
-        "expression": "40",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block_bore",
-        "expression": "6",
-        "unit": "mm"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block_count",
-        "expression": "1",
-        "unit": "none"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "gsetTF_block_step",
+        "name": "block_step",
         "expression": "100",
         "unit": "mm"
       }
@@ -1742,13 +494,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockS_Block1",
-        "length": "gblockS_block0_steel_length",
-        "width": "gblockS_block0_width",
-        "height": "gblockS_block0_top-gblockS_block0_bottom",
+        "length": "block0_steel_length",
+        "width": "block0_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gblockS_block0_centre-gblockS_block0_steel_length/2",
-          "-gblockS_block0_width/2",
-          "gblockS_block0_bottom"
+          "block0_centre-block0_steel_length/2",
+          "-block0_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gblockS_Block1"
@@ -1758,13 +510,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockS_block0_Channel",
-        "length": "gblockS_block0_steel_length+2",
-        "width": "gblockS_block0_channel_width",
-        "height": "gblockS_block0_channel_top-gblockS_block0_bottom",
+        "length": "block0_steel_length+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gblockS_block0_centre-gblockS_block0_steel_length/2-1",
-          "-gblockS_block0_channel_width/2",
-          "gblockS_block0_bottom"
+          "block0_centre-block0_steel_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -1776,13 +528,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockS_block0_SideStep",
-        "length": "gblockS_block0_steel_length+2",
-        "width": "gblockS_block0_side_step+1",
-        "height": "gblockS_block0_top-gblockS_block0_side_depth-gblockS_block0_bottom+1",
+        "length": "block0_steel_length+2",
+        "width": "block0_side_step+1",
+        "height": "block0_top-block0_side_depth-block0_bottom+1",
         "corner": [
-          "gblockS_block0_centre-gblockS_block0_steel_length/2-1",
-          "-gblockS_block0_width/2-1",
-          "gblockS_block0_bottom-1"
+          "block0_centre-block0_steel_length/2-1",
+          "-block0_width/2-1",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -1794,13 +546,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockS_block0_End-1 (appearance, approximate)",
-        "length": "(gblockS_block0_overall_length-gblockS_block0_steel_length)/2",
-        "width": "gblockS_block0_width",
-        "height": "gblockS_block0_top-gblockS_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2",
+        "width": "block0_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gblockS_block0_centre-gblockS_block0_overall_length/2",
-          "-gblockS_block0_width/2",
-          "gblockS_block0_bottom"
+          "block0_centre-block0_overall_length/2",
+          "-block0_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gblockS_block0_End-1 (appearance, approximate)"
@@ -1810,13 +562,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockS_block0_EndChannel-1",
-        "length": "(gblockS_block0_overall_length-gblockS_block0_steel_length)/2+2",
-        "width": "gblockS_block0_channel_width",
-        "height": "gblockS_block0_channel_top-gblockS_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gblockS_block0_centre-gblockS_block0_overall_length/2-1",
-          "-gblockS_block0_channel_width/2",
-          "gblockS_block0_bottom"
+          "block0_centre-block0_overall_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -1828,13 +580,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockS_block0_End1 (appearance, approximate)",
-        "length": "(gblockS_block0_overall_length-gblockS_block0_steel_length)/2",
-        "width": "gblockS_block0_width",
-        "height": "gblockS_block0_top-gblockS_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2",
+        "width": "block0_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gblockS_block0_centre+gblockS_block0_steel_length/2",
-          "-gblockS_block0_width/2",
-          "gblockS_block0_bottom"
+          "block0_centre+block0_steel_length/2",
+          "-block0_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gblockS_block0_End1 (appearance, approximate)"
@@ -1844,13 +596,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockS_block0_EndChannel1",
-        "length": "(gblockS_block0_overall_length-gblockS_block0_steel_length)/2+2",
-        "width": "gblockS_block0_channel_width",
-        "height": "gblockS_block0_channel_top-gblockS_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gblockS_block0_centre+gblockS_block0_steel_length/2-1",
-          "-gblockS_block0_channel_width/2",
-          "gblockS_block0_bottom"
+          "block0_centre+block0_steel_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -1866,7 +618,7 @@
           "origin": [
             0,
             0,
-            "gblockS_block0_top"
+            "block0_top"
           ],
           "x_dir": [
             1,
@@ -1885,8 +637,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gblockS_block0_centre-gblockS_block0_spacing_c/2",
-          "-gblockS_block0_spacing_b/2"
+          "block0_centre-block0_spacing_c/2",
+          "-block0_spacing_b/2"
         ]
       }
     },
@@ -1894,8 +646,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gblockS_block0_centre-gblockS_block0_spacing_c/2",
-          "gblockS_block0_spacing_b/2"
+          "block0_centre-block0_spacing_c/2",
+          "block0_spacing_b/2"
         ]
       }
     },
@@ -1903,8 +655,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gblockS_block0_centre+gblockS_block0_spacing_c/2",
-          "-gblockS_block0_spacing_b/2"
+          "block0_centre+block0_spacing_c/2",
+          "-block0_spacing_b/2"
         ]
       }
     },
@@ -1912,8 +664,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gblockS_block0_centre+gblockS_block0_spacing_c/2",
-          "gblockS_block0_spacing_b/2"
+          "block0_centre+block0_spacing_c/2",
+          "block0_spacing_b/2"
         ]
       }
     },
@@ -1929,8 +681,8 @@
         "targets": [
           "gblockS_Block1"
         ],
-        "depth": "gblockS_block0_tap_depth",
-        "diameter": "gblockS_block_bore"
+        "depth": "block0_tap_depth",
+        "diameter": "block_bore"
       }
     },
     {
@@ -1941,9 +693,9 @@
         "height": "2",
         "axis": "Z",
         "base": [
-          "gblockS_block0_centre-(gblockS_block0_spacing_c/2+gblockS_block0_K1)",
+          "block0_centre-(block0_spacing_c/2+block0_K1)",
           0,
-          "gblockS_block0_top-2"
+          "block0_top-2"
         ],
         "operation": "cut",
         "targets": [
@@ -1959,9 +711,9 @@
         "height": "2",
         "axis": "Y",
         "base": [
-          "gblockS_block0_centre-(gblockS_block0_steel_length/2+gblockS_block0_K2)",
-          "-gblockS_block0_width/2",
-          "gblockS_block0_top-gblockS_block0_H3"
+          "block0_centre-(block0_steel_length/2+block0_K2)",
+          "-block0_width/2",
+          "block0_top-block0_H3"
         ],
         "operation": "cut",
         "targets": [
@@ -1977,9 +729,9 @@
         "height": "2",
         "axis": "Z",
         "base": [
-          "gblockS_block0_centre+(gblockS_block0_spacing_c/2+gblockS_block0_K1)",
+          "block0_centre+(block0_spacing_c/2+block0_K1)",
           0,
-          "gblockS_block0_top-2"
+          "block0_top-2"
         ],
         "operation": "cut",
         "targets": [
@@ -1995,9 +747,9 @@
         "height": "2",
         "axis": "Y",
         "base": [
-          "gblockS_block0_centre+(gblockS_block0_steel_length/2+gblockS_block0_K2)",
-          "-gblockS_block0_width/2",
-          "gblockS_block0_top-gblockS_block0_H3"
+          "block0_centre+(block0_steel_length/2+block0_K2)",
+          "-block0_width/2",
+          "block0_top-block0_H3"
         ],
         "operation": "cut",
         "targets": [
@@ -2011,12 +763,12 @@
         "name": "gblockS_block0_Grease (appearance, approximate)",
         "body_name": "gblockS_block0_Grease (appearance, approximate)",
         "diameter": "2",
-        "height": "gblockS_block0_G",
+        "height": "block0_G",
         "axis": "X",
         "base": [
-          "gblockS_block0_centre-gblockS_block0_overall_length/2-gblockS_block0_G",
+          "block0_centre-block0_overall_length/2-block0_G",
           0,
-          "gblockS_block0_top-gblockS_block0_H2"
+          "block0_top-block0_H2"
         ],
         "operation": "new"
       }
@@ -2025,13 +777,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockF_Block1",
-        "length": "gblockF_block0_steel_length",
-        "width": "gblockF_block0_width",
-        "height": "gblockF_block0_top-gblockF_block0_bottom",
+        "length": "block0_steel_length",
+        "width": "block0_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gblockF_block0_centre-gblockF_block0_steel_length/2",
-          "-gblockF_block0_width/2",
-          "gblockF_block0_bottom"
+          "block0_centre-block0_steel_length/2",
+          "-block0_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gblockF_Block1"
@@ -2041,13 +793,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockF_block0_Channel",
-        "length": "gblockF_block0_steel_length+2",
-        "width": "gblockF_block0_channel_width",
-        "height": "gblockF_block0_channel_top-gblockF_block0_bottom",
+        "length": "block0_steel_length+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gblockF_block0_centre-gblockF_block0_steel_length/2-1",
-          "-gblockF_block0_channel_width/2",
-          "gblockF_block0_bottom"
+          "block0_centre-block0_steel_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -2059,13 +811,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockF_block0_SideStep",
-        "length": "gblockF_block0_steel_length+2",
-        "width": "gblockF_block0_side_step+1",
-        "height": "gblockF_block0_top-gblockF_block0_side_depth-gblockF_block0_bottom+1",
+        "length": "block0_steel_length+2",
+        "width": "block0_side_step+1",
+        "height": "block0_top-block0_side_depth-block0_bottom+1",
         "corner": [
-          "gblockF_block0_centre-gblockF_block0_steel_length/2-1",
-          "-gblockF_block0_width/2-1",
-          "gblockF_block0_bottom-1"
+          "block0_centre-block0_steel_length/2-1",
+          "-block0_width/2-1",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -2077,13 +829,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockF_block0_Flange-1",
-        "length": "gblockF_block0_steel_length+2",
-        "width": "(gblockF_block0_width-gblockF_block0_body_width)/2+1",
-        "height": "gblockF_block0_top-gblockF_block0_flange_depth-gblockF_block0_bottom+1",
+        "length": "block0_steel_length+2",
+        "width": "(block0_width-block0_body_width)/2+1",
+        "height": "block0_top-block0_flange_depth-block0_bottom+1",
         "corner": [
-          "gblockF_block0_centre-gblockF_block0_steel_length/2-1",
-          "-gblockF_block0_width/2-1",
-          "gblockF_block0_bottom-1"
+          "block0_centre-block0_steel_length/2-1",
+          "-block0_width/2-1",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -2095,13 +847,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockF_block0_Flange1",
-        "length": "gblockF_block0_steel_length+2",
-        "width": "(gblockF_block0_width-gblockF_block0_body_width)/2+1",
-        "height": "gblockF_block0_top-gblockF_block0_flange_depth-gblockF_block0_bottom+1",
+        "length": "block0_steel_length+2",
+        "width": "(block0_width-block0_body_width)/2+1",
+        "height": "block0_top-block0_flange_depth-block0_bottom+1",
         "corner": [
-          "gblockF_block0_centre-gblockF_block0_steel_length/2-1",
-          "gblockF_block0_body_width/2",
-          "gblockF_block0_bottom-1"
+          "block0_centre-block0_steel_length/2-1",
+          "block0_body_width/2",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -2113,13 +865,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockF_block0_End-1 (appearance, approximate)",
-        "length": "(gblockF_block0_overall_length-gblockF_block0_steel_length)/2",
-        "width": "gblockF_block0_end_width",
-        "height": "gblockF_block0_top-gblockF_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2",
+        "width": "block0_end_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gblockF_block0_centre-gblockF_block0_overall_length/2",
-          "-gblockF_block0_end_width/2",
-          "gblockF_block0_bottom"
+          "block0_centre-block0_overall_length/2",
+          "-block0_end_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gblockF_block0_End-1 (appearance, approximate)"
@@ -2129,13 +881,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockF_block0_EndChannel-1",
-        "length": "(gblockF_block0_overall_length-gblockF_block0_steel_length)/2+2",
-        "width": "gblockF_block0_channel_width",
-        "height": "gblockF_block0_channel_top-gblockF_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gblockF_block0_centre-gblockF_block0_overall_length/2-1",
-          "-gblockF_block0_channel_width/2",
-          "gblockF_block0_bottom"
+          "block0_centre-block0_overall_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -2147,13 +899,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockF_block0_End1 (appearance, approximate)",
-        "length": "(gblockF_block0_overall_length-gblockF_block0_steel_length)/2",
-        "width": "gblockF_block0_end_width",
-        "height": "gblockF_block0_top-gblockF_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2",
+        "width": "block0_end_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gblockF_block0_centre+gblockF_block0_steel_length/2",
-          "-gblockF_block0_end_width/2",
-          "gblockF_block0_bottom"
+          "block0_centre+block0_steel_length/2",
+          "-block0_end_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gblockF_block0_End1 (appearance, approximate)"
@@ -2163,13 +915,13 @@
       "command": "solid.box",
       "params": {
         "name": "gblockF_block0_EndChannel1",
-        "length": "(gblockF_block0_overall_length-gblockF_block0_steel_length)/2+2",
-        "width": "gblockF_block0_channel_width",
-        "height": "gblockF_block0_channel_top-gblockF_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gblockF_block0_centre+gblockF_block0_steel_length/2-1",
-          "-gblockF_block0_channel_width/2",
-          "gblockF_block0_bottom"
+          "block0_centre+block0_steel_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -2185,7 +937,7 @@
           "origin": [
             0,
             0,
-            "gblockF_block0_top"
+            "block0_top"
           ],
           "x_dir": [
             1,
@@ -2204,8 +956,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gblockF_block0_centre-gblockF_block0_spacing_c/2",
-          "-gblockF_block0_spacing_b/2"
+          "block0_centre-block0_spacing_c/2",
+          "-block0_spacing_b/2"
         ]
       }
     },
@@ -2213,8 +965,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gblockF_block0_centre-gblockF_block0_spacing_c/2",
-          "gblockF_block0_spacing_b/2"
+          "block0_centre-block0_spacing_c/2",
+          "block0_spacing_b/2"
         ]
       }
     },
@@ -2222,8 +974,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gblockF_block0_centre+gblockF_block0_spacing_c/2",
-          "-gblockF_block0_spacing_b/2"
+          "block0_centre+block0_spacing_c/2",
+          "-block0_spacing_b/2"
         ]
       }
     },
@@ -2231,8 +983,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gblockF_block0_centre+gblockF_block0_spacing_c/2",
-          "gblockF_block0_spacing_b/2"
+          "block0_centre+block0_spacing_c/2",
+          "block0_spacing_b/2"
         ]
       }
     },
@@ -2248,20 +1000,20 @@
         "targets": [
           "gblockF_Block1"
         ],
-        "diameter": "gblockF_block_bore"
+        "diameter": "block_bore"
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
         "name": "gblockF_block0_Relief1",
-        "diameter": "gblockF_block0_relief_d",
-        "height": "gblockF_block0_top-gblockF_block0_tap_depth-gblockF_block0_bottom+1",
+        "diameter": "block0_relief_d",
+        "height": "block0_top-block0_tap_depth-block0_bottom+1",
         "axis": "Z",
         "base": [
-          "gblockF_block0_centre-gblockF_block0_spacing_c/2",
-          "-gblockF_block0_spacing_b/2",
-          "gblockF_block0_bottom-1"
+          "block0_centre-block0_spacing_c/2",
+          "-block0_spacing_b/2",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -2273,13 +1025,13 @@
       "command": "solid.cylinder",
       "params": {
         "name": "gblockF_block0_Relief2",
-        "diameter": "gblockF_block0_relief_d",
-        "height": "gblockF_block0_top-gblockF_block0_tap_depth-gblockF_block0_bottom+1",
+        "diameter": "block0_relief_d",
+        "height": "block0_top-block0_tap_depth-block0_bottom+1",
         "axis": "Z",
         "base": [
-          "gblockF_block0_centre-gblockF_block0_spacing_c/2",
-          "gblockF_block0_spacing_b/2",
-          "gblockF_block0_bottom-1"
+          "block0_centre-block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -2291,13 +1043,13 @@
       "command": "solid.cylinder",
       "params": {
         "name": "gblockF_block0_Relief3",
-        "diameter": "gblockF_block0_relief_d",
-        "height": "gblockF_block0_top-gblockF_block0_tap_depth-gblockF_block0_bottom+1",
+        "diameter": "block0_relief_d",
+        "height": "block0_top-block0_tap_depth-block0_bottom+1",
         "axis": "Z",
         "base": [
-          "gblockF_block0_centre+gblockF_block0_spacing_c/2",
-          "-gblockF_block0_spacing_b/2",
-          "gblockF_block0_bottom-1"
+          "block0_centre+block0_spacing_c/2",
+          "-block0_spacing_b/2",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -2309,13 +1061,13 @@
       "command": "solid.cylinder",
       "params": {
         "name": "gblockF_block0_Relief4",
-        "diameter": "gblockF_block0_relief_d",
-        "height": "gblockF_block0_top-gblockF_block0_tap_depth-gblockF_block0_bottom+1",
+        "diameter": "block0_relief_d",
+        "height": "block0_top-block0_tap_depth-block0_bottom+1",
         "axis": "Z",
         "base": [
-          "gblockF_block0_centre+gblockF_block0_spacing_c/2",
-          "gblockF_block0_spacing_b/2",
-          "gblockF_block0_bottom-1"
+          "block0_centre+block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -2331,9 +1083,9 @@
         "height": "2",
         "axis": "Z",
         "base": [
-          "gblockF_block0_centre-(gblockF_block0_spacing_c/2+gblockF_block0_K1)",
+          "block0_centre-(block0_spacing_c/2+block0_K1)",
           0,
-          "gblockF_block0_top-2"
+          "block0_top-2"
         ],
         "operation": "cut",
         "targets": [
@@ -2349,9 +1101,9 @@
         "height": "2",
         "axis": "Y",
         "base": [
-          "gblockF_block0_centre-(gblockF_block0_steel_length/2+gblockF_block0_K2)",
-          "-gblockF_block0_end_width/2",
-          "gblockF_block0_top-gblockF_block0_H3"
+          "block0_centre-(block0_steel_length/2+block0_K2)",
+          "-block0_end_width/2",
+          "block0_top-block0_H3"
         ],
         "operation": "cut",
         "targets": [
@@ -2367,9 +1119,9 @@
         "height": "2",
         "axis": "Z",
         "base": [
-          "gblockF_block0_centre+(gblockF_block0_spacing_c/2+gblockF_block0_K1)",
+          "block0_centre+(block0_spacing_c/2+block0_K1)",
           0,
-          "gblockF_block0_top-2"
+          "block0_top-2"
         ],
         "operation": "cut",
         "targets": [
@@ -2385,9 +1137,9 @@
         "height": "2",
         "axis": "Y",
         "base": [
-          "gblockF_block0_centre+(gblockF_block0_steel_length/2+gblockF_block0_K2)",
-          "-gblockF_block0_end_width/2",
-          "gblockF_block0_top-gblockF_block0_H3"
+          "block0_centre+(block0_steel_length/2+block0_K2)",
+          "-block0_end_width/2",
+          "block0_top-block0_H3"
         ],
         "operation": "cut",
         "targets": [
@@ -2401,12 +1153,12 @@
         "name": "gblockF_block0_Grease (appearance, approximate)",
         "body_name": "gblockF_block0_Grease (appearance, approximate)",
         "diameter": "2",
-        "height": "gblockF_block0_G",
+        "height": "block0_G",
         "axis": "X",
         "base": [
-          "gblockF_block0_centre-gblockF_block0_overall_length/2-gblockF_block0_G",
+          "block0_centre-block0_overall_length/2-block0_G",
           0,
-          "gblockF_block0_top-gblockF_block0_H2"
+          "block0_top-block0_H2"
         ],
         "operation": "new"
       }
@@ -2415,12 +1167,12 @@
       "command": "solid.box",
       "params": {
         "name": "gsetRS_Rail",
-        "length": "gsetRS_rail_length",
-        "width": "gsetRS_rail_width",
-        "height": "gsetRS_rail_height",
+        "length": "rail_length",
+        "width": "rail_width",
+        "height": "rail_height",
         "corner": [
           0,
-          "-gsetRS_rail_width/2",
+          "-rail_width/2",
           0
         ],
         "operation": "new",
@@ -2435,7 +1187,7 @@
           "origin": [
             0,
             0,
-            "gsetRS_rail_height"
+            "rail_height"
           ],
           "x_dir": [
             1,
@@ -2454,7 +1206,7 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetRS_end_distance",
+          "end_distance",
           0
         ]
       }
@@ -2471,10 +1223,10 @@
         "targets": [
           "gsetRS_Rail"
         ],
-        "diameter": "gsetRS_rail_bore",
+        "diameter": "rail_bore",
         "type": "counterbore",
-        "cb_diameter": "gsetRS_counterbore",
-        "cb_depth": "gsetRS_counterbore_depth"
+        "cb_diameter": "counterbore",
+        "cb_depth": "counterbore_depth"
       }
     },
     {
@@ -2489,21 +1241,21 @@
           0,
           0
         ],
-        "count1": "gsetRS_hole_count",
-        "spacing1": "gsetRS_pitch"
+        "count1": "hole_count",
+        "spacing1": "pitch"
       }
     },
     {
       "command": "solid.box",
       "params": {
         "name": "gsetRS_Block1",
-        "length": "gsetRS_block0_steel_length",
-        "width": "gsetRS_block0_width",
-        "height": "gsetRS_block0_top-gsetRS_block0_bottom",
+        "length": "block0_steel_length",
+        "width": "block0_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gsetRS_block0_centre-gsetRS_block0_steel_length/2",
-          "-gsetRS_block0_width/2",
-          "gsetRS_block0_bottom"
+          "block0_centre-block0_steel_length/2",
+          "-block0_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gsetRS_Block1"
@@ -2513,13 +1265,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetRS_block0_Channel",
-        "length": "gsetRS_block0_steel_length+2",
-        "width": "gsetRS_block0_channel_width",
-        "height": "gsetRS_block0_channel_top-gsetRS_block0_bottom",
+        "length": "block0_steel_length+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gsetRS_block0_centre-gsetRS_block0_steel_length/2-1",
-          "-gsetRS_block0_channel_width/2",
-          "gsetRS_block0_bottom"
+          "block0_centre-block0_steel_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -2531,13 +1283,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetRS_block0_SideStep",
-        "length": "gsetRS_block0_steel_length+2",
-        "width": "gsetRS_block0_side_step+1",
-        "height": "gsetRS_block0_top-gsetRS_block0_side_depth-gsetRS_block0_bottom+1",
+        "length": "block0_steel_length+2",
+        "width": "block0_side_step+1",
+        "height": "block0_top-block0_side_depth-block0_bottom+1",
         "corner": [
-          "gsetRS_block0_centre-gsetRS_block0_steel_length/2-1",
-          "-gsetRS_block0_width/2-1",
-          "gsetRS_block0_bottom-1"
+          "block0_centre-block0_steel_length/2-1",
+          "-block0_width/2-1",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -2549,13 +1301,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetRS_block0_End-1 (appearance, approximate)",
-        "length": "(gsetRS_block0_overall_length-gsetRS_block0_steel_length)/2",
-        "width": "gsetRS_block0_width",
-        "height": "gsetRS_block0_top-gsetRS_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2",
+        "width": "block0_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gsetRS_block0_centre-gsetRS_block0_overall_length/2",
-          "-gsetRS_block0_width/2",
-          "gsetRS_block0_bottom"
+          "block0_centre-block0_overall_length/2",
+          "-block0_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gsetRS_block0_End-1 (appearance, approximate)"
@@ -2565,13 +1317,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetRS_block0_EndChannel-1",
-        "length": "(gsetRS_block0_overall_length-gsetRS_block0_steel_length)/2+2",
-        "width": "gsetRS_block0_channel_width",
-        "height": "gsetRS_block0_channel_top-gsetRS_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gsetRS_block0_centre-gsetRS_block0_overall_length/2-1",
-          "-gsetRS_block0_channel_width/2",
-          "gsetRS_block0_bottom"
+          "block0_centre-block0_overall_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -2583,13 +1335,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetRS_block0_End1 (appearance, approximate)",
-        "length": "(gsetRS_block0_overall_length-gsetRS_block0_steel_length)/2",
-        "width": "gsetRS_block0_width",
-        "height": "gsetRS_block0_top-gsetRS_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2",
+        "width": "block0_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gsetRS_block0_centre+gsetRS_block0_steel_length/2",
-          "-gsetRS_block0_width/2",
-          "gsetRS_block0_bottom"
+          "block0_centre+block0_steel_length/2",
+          "-block0_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gsetRS_block0_End1 (appearance, approximate)"
@@ -2599,13 +1351,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetRS_block0_EndChannel1",
-        "length": "(gsetRS_block0_overall_length-gsetRS_block0_steel_length)/2+2",
-        "width": "gsetRS_block0_channel_width",
-        "height": "gsetRS_block0_channel_top-gsetRS_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gsetRS_block0_centre+gsetRS_block0_steel_length/2-1",
-          "-gsetRS_block0_channel_width/2",
-          "gsetRS_block0_bottom"
+          "block0_centre+block0_steel_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -2621,7 +1373,7 @@
           "origin": [
             0,
             0,
-            "gsetRS_block0_top"
+            "block0_top"
           ],
           "x_dir": [
             1,
@@ -2640,8 +1392,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetRS_block0_centre-gsetRS_block0_spacing_c/2",
-          "-gsetRS_block0_spacing_b/2"
+          "block0_centre-block0_spacing_c/2",
+          "-block0_spacing_b/2"
         ]
       }
     },
@@ -2649,8 +1401,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetRS_block0_centre-gsetRS_block0_spacing_c/2",
-          "gsetRS_block0_spacing_b/2"
+          "block0_centre-block0_spacing_c/2",
+          "block0_spacing_b/2"
         ]
       }
     },
@@ -2658,8 +1410,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetRS_block0_centre+gsetRS_block0_spacing_c/2",
-          "-gsetRS_block0_spacing_b/2"
+          "block0_centre+block0_spacing_c/2",
+          "-block0_spacing_b/2"
         ]
       }
     },
@@ -2667,8 +1419,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetRS_block0_centre+gsetRS_block0_spacing_c/2",
-          "gsetRS_block0_spacing_b/2"
+          "block0_centre+block0_spacing_c/2",
+          "block0_spacing_b/2"
         ]
       }
     },
@@ -2684,8 +1436,8 @@
         "targets": [
           "gsetRS_Block1"
         ],
-        "depth": "gsetRS_block0_tap_depth",
-        "diameter": "gsetRS_block_bore"
+        "depth": "block0_tap_depth",
+        "diameter": "block_bore"
       }
     },
     {
@@ -2696,9 +1448,9 @@
         "height": "2",
         "axis": "Z",
         "base": [
-          "gsetRS_block0_centre-(gsetRS_block0_spacing_c/2+gsetRS_block0_K1)",
+          "block0_centre-(block0_spacing_c/2+block0_K1)",
           0,
-          "gsetRS_block0_top-2"
+          "block0_top-2"
         ],
         "operation": "cut",
         "targets": [
@@ -2714,9 +1466,9 @@
         "height": "2",
         "axis": "Y",
         "base": [
-          "gsetRS_block0_centre-(gsetRS_block0_steel_length/2+gsetRS_block0_K2)",
-          "-gsetRS_block0_width/2",
-          "gsetRS_block0_top-gsetRS_block0_H3"
+          "block0_centre-(block0_steel_length/2+block0_K2)",
+          "-block0_width/2",
+          "block0_top-block0_H3"
         ],
         "operation": "cut",
         "targets": [
@@ -2732,9 +1484,9 @@
         "height": "2",
         "axis": "Z",
         "base": [
-          "gsetRS_block0_centre+(gsetRS_block0_spacing_c/2+gsetRS_block0_K1)",
+          "block0_centre+(block0_spacing_c/2+block0_K1)",
           0,
-          "gsetRS_block0_top-2"
+          "block0_top-2"
         ],
         "operation": "cut",
         "targets": [
@@ -2750,9 +1502,9 @@
         "height": "2",
         "axis": "Y",
         "base": [
-          "gsetRS_block0_centre+(gsetRS_block0_steel_length/2+gsetRS_block0_K2)",
-          "-gsetRS_block0_width/2",
-          "gsetRS_block0_top-gsetRS_block0_H3"
+          "block0_centre+(block0_steel_length/2+block0_K2)",
+          "-block0_width/2",
+          "block0_top-block0_H3"
         ],
         "operation": "cut",
         "targets": [
@@ -2766,12 +1518,12 @@
         "name": "gsetRS_block0_Grease (appearance, approximate)",
         "body_name": "gsetRS_block0_Grease (appearance, approximate)",
         "diameter": "2",
-        "height": "gsetRS_block0_G",
+        "height": "block0_G",
         "axis": "X",
         "base": [
-          "gsetRS_block0_centre-gsetRS_block0_overall_length/2-gsetRS_block0_G",
+          "block0_centre-block0_overall_length/2-block0_G",
           0,
-          "gsetRS_block0_top-gsetRS_block0_H2"
+          "block0_top-block0_H2"
         ],
         "operation": "new"
       }
@@ -2800,20 +1552,20 @@
           0,
           0
         ],
-        "count1": "gsetRS_block_count",
-        "spacing1": "gsetRS_block_step"
+        "count1": "block_count",
+        "spacing1": "block_step"
       }
     },
     {
       "command": "solid.box",
       "params": {
         "name": "gsetRF_Rail",
-        "length": "gsetRF_rail_length",
-        "width": "gsetRF_rail_width",
-        "height": "gsetRF_rail_height",
+        "length": "rail_length",
+        "width": "rail_width",
+        "height": "rail_height",
         "corner": [
           0,
-          "-gsetRF_rail_width/2",
+          "-rail_width/2",
           0
         ],
         "operation": "new",
@@ -2828,7 +1580,7 @@
           "origin": [
             0,
             0,
-            "gsetRF_rail_height"
+            "rail_height"
           ],
           "x_dir": [
             1,
@@ -2847,7 +1599,7 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetRF_end_distance",
+          "end_distance",
           0
         ]
       }
@@ -2864,10 +1616,10 @@
         "targets": [
           "gsetRF_Rail"
         ],
-        "diameter": "gsetRF_rail_bore",
+        "diameter": "rail_bore",
         "type": "counterbore",
-        "cb_diameter": "gsetRF_counterbore",
-        "cb_depth": "gsetRF_counterbore_depth"
+        "cb_diameter": "counterbore",
+        "cb_depth": "counterbore_depth"
       }
     },
     {
@@ -2882,21 +1634,21 @@
           0,
           0
         ],
-        "count1": "gsetRF_hole_count",
-        "spacing1": "gsetRF_pitch"
+        "count1": "hole_count",
+        "spacing1": "pitch"
       }
     },
     {
       "command": "solid.box",
       "params": {
         "name": "gsetRF_Block1",
-        "length": "gsetRF_block0_steel_length",
-        "width": "gsetRF_block0_width",
-        "height": "gsetRF_block0_top-gsetRF_block0_bottom",
+        "length": "block0_steel_length",
+        "width": "block0_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gsetRF_block0_centre-gsetRF_block0_steel_length/2",
-          "-gsetRF_block0_width/2",
-          "gsetRF_block0_bottom"
+          "block0_centre-block0_steel_length/2",
+          "-block0_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gsetRF_Block1"
@@ -2906,13 +1658,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetRF_block0_Channel",
-        "length": "gsetRF_block0_steel_length+2",
-        "width": "gsetRF_block0_channel_width",
-        "height": "gsetRF_block0_channel_top-gsetRF_block0_bottom",
+        "length": "block0_steel_length+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gsetRF_block0_centre-gsetRF_block0_steel_length/2-1",
-          "-gsetRF_block0_channel_width/2",
-          "gsetRF_block0_bottom"
+          "block0_centre-block0_steel_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -2924,13 +1676,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetRF_block0_SideStep",
-        "length": "gsetRF_block0_steel_length+2",
-        "width": "gsetRF_block0_side_step+1",
-        "height": "gsetRF_block0_top-gsetRF_block0_side_depth-gsetRF_block0_bottom+1",
+        "length": "block0_steel_length+2",
+        "width": "block0_side_step+1",
+        "height": "block0_top-block0_side_depth-block0_bottom+1",
         "corner": [
-          "gsetRF_block0_centre-gsetRF_block0_steel_length/2-1",
-          "-gsetRF_block0_width/2-1",
-          "gsetRF_block0_bottom-1"
+          "block0_centre-block0_steel_length/2-1",
+          "-block0_width/2-1",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -2942,13 +1694,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetRF_block0_Flange-1",
-        "length": "gsetRF_block0_steel_length+2",
-        "width": "(gsetRF_block0_width-gsetRF_block0_body_width)/2+1",
-        "height": "gsetRF_block0_top-gsetRF_block0_flange_depth-gsetRF_block0_bottom+1",
+        "length": "block0_steel_length+2",
+        "width": "(block0_width-block0_body_width)/2+1",
+        "height": "block0_top-block0_flange_depth-block0_bottom+1",
         "corner": [
-          "gsetRF_block0_centre-gsetRF_block0_steel_length/2-1",
-          "-gsetRF_block0_width/2-1",
-          "gsetRF_block0_bottom-1"
+          "block0_centre-block0_steel_length/2-1",
+          "-block0_width/2-1",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -2960,13 +1712,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetRF_block0_Flange1",
-        "length": "gsetRF_block0_steel_length+2",
-        "width": "(gsetRF_block0_width-gsetRF_block0_body_width)/2+1",
-        "height": "gsetRF_block0_top-gsetRF_block0_flange_depth-gsetRF_block0_bottom+1",
+        "length": "block0_steel_length+2",
+        "width": "(block0_width-block0_body_width)/2+1",
+        "height": "block0_top-block0_flange_depth-block0_bottom+1",
         "corner": [
-          "gsetRF_block0_centre-gsetRF_block0_steel_length/2-1",
-          "gsetRF_block0_body_width/2",
-          "gsetRF_block0_bottom-1"
+          "block0_centre-block0_steel_length/2-1",
+          "block0_body_width/2",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -2978,13 +1730,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetRF_block0_End-1 (appearance, approximate)",
-        "length": "(gsetRF_block0_overall_length-gsetRF_block0_steel_length)/2",
-        "width": "gsetRF_block0_end_width",
-        "height": "gsetRF_block0_top-gsetRF_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2",
+        "width": "block0_end_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gsetRF_block0_centre-gsetRF_block0_overall_length/2",
-          "-gsetRF_block0_end_width/2",
-          "gsetRF_block0_bottom"
+          "block0_centre-block0_overall_length/2",
+          "-block0_end_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gsetRF_block0_End-1 (appearance, approximate)"
@@ -2994,13 +1746,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetRF_block0_EndChannel-1",
-        "length": "(gsetRF_block0_overall_length-gsetRF_block0_steel_length)/2+2",
-        "width": "gsetRF_block0_channel_width",
-        "height": "gsetRF_block0_channel_top-gsetRF_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gsetRF_block0_centre-gsetRF_block0_overall_length/2-1",
-          "-gsetRF_block0_channel_width/2",
-          "gsetRF_block0_bottom"
+          "block0_centre-block0_overall_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -3012,13 +1764,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetRF_block0_End1 (appearance, approximate)",
-        "length": "(gsetRF_block0_overall_length-gsetRF_block0_steel_length)/2",
-        "width": "gsetRF_block0_end_width",
-        "height": "gsetRF_block0_top-gsetRF_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2",
+        "width": "block0_end_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gsetRF_block0_centre+gsetRF_block0_steel_length/2",
-          "-gsetRF_block0_end_width/2",
-          "gsetRF_block0_bottom"
+          "block0_centre+block0_steel_length/2",
+          "-block0_end_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gsetRF_block0_End1 (appearance, approximate)"
@@ -3028,13 +1780,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetRF_block0_EndChannel1",
-        "length": "(gsetRF_block0_overall_length-gsetRF_block0_steel_length)/2+2",
-        "width": "gsetRF_block0_channel_width",
-        "height": "gsetRF_block0_channel_top-gsetRF_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gsetRF_block0_centre+gsetRF_block0_steel_length/2-1",
-          "-gsetRF_block0_channel_width/2",
-          "gsetRF_block0_bottom"
+          "block0_centre+block0_steel_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -3050,7 +1802,7 @@
           "origin": [
             0,
             0,
-            "gsetRF_block0_top"
+            "block0_top"
           ],
           "x_dir": [
             1,
@@ -3069,8 +1821,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetRF_block0_centre-gsetRF_block0_spacing_c/2",
-          "-gsetRF_block0_spacing_b/2"
+          "block0_centre-block0_spacing_c/2",
+          "-block0_spacing_b/2"
         ]
       }
     },
@@ -3078,8 +1830,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetRF_block0_centre-gsetRF_block0_spacing_c/2",
-          "gsetRF_block0_spacing_b/2"
+          "block0_centre-block0_spacing_c/2",
+          "block0_spacing_b/2"
         ]
       }
     },
@@ -3087,8 +1839,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetRF_block0_centre+gsetRF_block0_spacing_c/2",
-          "-gsetRF_block0_spacing_b/2"
+          "block0_centre+block0_spacing_c/2",
+          "-block0_spacing_b/2"
         ]
       }
     },
@@ -3096,8 +1848,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetRF_block0_centre+gsetRF_block0_spacing_c/2",
-          "gsetRF_block0_spacing_b/2"
+          "block0_centre+block0_spacing_c/2",
+          "block0_spacing_b/2"
         ]
       }
     },
@@ -3113,20 +1865,20 @@
         "targets": [
           "gsetRF_Block1"
         ],
-        "diameter": "gsetRF_block_bore"
+        "diameter": "block_bore"
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
         "name": "gsetRF_block0_Relief1",
-        "diameter": "gsetRF_block0_relief_d",
-        "height": "gsetRF_block0_top-gsetRF_block0_tap_depth-gsetRF_block0_bottom+1",
+        "diameter": "block0_relief_d",
+        "height": "block0_top-block0_tap_depth-block0_bottom+1",
         "axis": "Z",
         "base": [
-          "gsetRF_block0_centre-gsetRF_block0_spacing_c/2",
-          "-gsetRF_block0_spacing_b/2",
-          "gsetRF_block0_bottom-1"
+          "block0_centre-block0_spacing_c/2",
+          "-block0_spacing_b/2",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -3138,13 +1890,13 @@
       "command": "solid.cylinder",
       "params": {
         "name": "gsetRF_block0_Relief2",
-        "diameter": "gsetRF_block0_relief_d",
-        "height": "gsetRF_block0_top-gsetRF_block0_tap_depth-gsetRF_block0_bottom+1",
+        "diameter": "block0_relief_d",
+        "height": "block0_top-block0_tap_depth-block0_bottom+1",
         "axis": "Z",
         "base": [
-          "gsetRF_block0_centre-gsetRF_block0_spacing_c/2",
-          "gsetRF_block0_spacing_b/2",
-          "gsetRF_block0_bottom-1"
+          "block0_centre-block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -3156,13 +1908,13 @@
       "command": "solid.cylinder",
       "params": {
         "name": "gsetRF_block0_Relief3",
-        "diameter": "gsetRF_block0_relief_d",
-        "height": "gsetRF_block0_top-gsetRF_block0_tap_depth-gsetRF_block0_bottom+1",
+        "diameter": "block0_relief_d",
+        "height": "block0_top-block0_tap_depth-block0_bottom+1",
         "axis": "Z",
         "base": [
-          "gsetRF_block0_centre+gsetRF_block0_spacing_c/2",
-          "-gsetRF_block0_spacing_b/2",
-          "gsetRF_block0_bottom-1"
+          "block0_centre+block0_spacing_c/2",
+          "-block0_spacing_b/2",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -3174,13 +1926,13 @@
       "command": "solid.cylinder",
       "params": {
         "name": "gsetRF_block0_Relief4",
-        "diameter": "gsetRF_block0_relief_d",
-        "height": "gsetRF_block0_top-gsetRF_block0_tap_depth-gsetRF_block0_bottom+1",
+        "diameter": "block0_relief_d",
+        "height": "block0_top-block0_tap_depth-block0_bottom+1",
         "axis": "Z",
         "base": [
-          "gsetRF_block0_centre+gsetRF_block0_spacing_c/2",
-          "gsetRF_block0_spacing_b/2",
-          "gsetRF_block0_bottom-1"
+          "block0_centre+block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -3196,9 +1948,9 @@
         "height": "2",
         "axis": "Z",
         "base": [
-          "gsetRF_block0_centre-(gsetRF_block0_spacing_c/2+gsetRF_block0_K1)",
+          "block0_centre-(block0_spacing_c/2+block0_K1)",
           0,
-          "gsetRF_block0_top-2"
+          "block0_top-2"
         ],
         "operation": "cut",
         "targets": [
@@ -3214,9 +1966,9 @@
         "height": "2",
         "axis": "Y",
         "base": [
-          "gsetRF_block0_centre-(gsetRF_block0_steel_length/2+gsetRF_block0_K2)",
-          "-gsetRF_block0_end_width/2",
-          "gsetRF_block0_top-gsetRF_block0_H3"
+          "block0_centre-(block0_steel_length/2+block0_K2)",
+          "-block0_end_width/2",
+          "block0_top-block0_H3"
         ],
         "operation": "cut",
         "targets": [
@@ -3232,9 +1984,9 @@
         "height": "2",
         "axis": "Z",
         "base": [
-          "gsetRF_block0_centre+(gsetRF_block0_spacing_c/2+gsetRF_block0_K1)",
+          "block0_centre+(block0_spacing_c/2+block0_K1)",
           0,
-          "gsetRF_block0_top-2"
+          "block0_top-2"
         ],
         "operation": "cut",
         "targets": [
@@ -3250,9 +2002,9 @@
         "height": "2",
         "axis": "Y",
         "base": [
-          "gsetRF_block0_centre+(gsetRF_block0_steel_length/2+gsetRF_block0_K2)",
-          "-gsetRF_block0_end_width/2",
-          "gsetRF_block0_top-gsetRF_block0_H3"
+          "block0_centre+(block0_steel_length/2+block0_K2)",
+          "-block0_end_width/2",
+          "block0_top-block0_H3"
         ],
         "operation": "cut",
         "targets": [
@@ -3266,12 +2018,12 @@
         "name": "gsetRF_block0_Grease (appearance, approximate)",
         "body_name": "gsetRF_block0_Grease (appearance, approximate)",
         "diameter": "2",
-        "height": "gsetRF_block0_G",
+        "height": "block0_G",
         "axis": "X",
         "base": [
-          "gsetRF_block0_centre-gsetRF_block0_overall_length/2-gsetRF_block0_G",
+          "block0_centre-block0_overall_length/2-block0_G",
           0,
-          "gsetRF_block0_top-gsetRF_block0_H2"
+          "block0_top-block0_H2"
         ],
         "operation": "new"
       }
@@ -3306,20 +2058,20 @@
           0,
           0
         ],
-        "count1": "gsetRF_block_count",
-        "spacing1": "gsetRF_block_step"
+        "count1": "block_count",
+        "spacing1": "block_step"
       }
     },
     {
       "command": "solid.box",
       "params": {
         "name": "gsetTS_Rail",
-        "length": "gsetTS_rail_length",
-        "width": "gsetTS_rail_width",
-        "height": "gsetTS_rail_height",
+        "length": "rail_length",
+        "width": "rail_width",
+        "height": "rail_height",
         "corner": [
           0,
-          "-gsetTS_rail_width/2",
+          "-rail_width/2",
           0
         ],
         "operation": "new",
@@ -3353,7 +2105,7 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetTS_end_distance",
+          "end_distance",
           0
         ]
       }
@@ -3370,8 +2122,8 @@
         "targets": [
           "gsetTS_Rail"
         ],
-        "depth": "gsetTS_rail_tap_depth",
-        "diameter": "gsetTS_dynamic_bore"
+        "depth": "rail_tap_depth",
+        "diameter": "dynamic_bore"
       }
     },
     {
@@ -3386,21 +2138,21 @@
           0,
           0
         ],
-        "count1": "gsetTS_hole_count",
-        "spacing1": "gsetTS_pitch"
+        "count1": "hole_count",
+        "spacing1": "pitch"
       }
     },
     {
       "command": "solid.box",
       "params": {
         "name": "gsetTS_Block1",
-        "length": "gsetTS_block0_steel_length",
-        "width": "gsetTS_block0_width",
-        "height": "gsetTS_block0_top-gsetTS_block0_bottom",
+        "length": "block0_steel_length",
+        "width": "block0_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gsetTS_block0_centre-gsetTS_block0_steel_length/2",
-          "-gsetTS_block0_width/2",
-          "gsetTS_block0_bottom"
+          "block0_centre-block0_steel_length/2",
+          "-block0_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gsetTS_Block1"
@@ -3410,13 +2162,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetTS_block0_Channel",
-        "length": "gsetTS_block0_steel_length+2",
-        "width": "gsetTS_block0_channel_width",
-        "height": "gsetTS_block0_channel_top-gsetTS_block0_bottom",
+        "length": "block0_steel_length+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gsetTS_block0_centre-gsetTS_block0_steel_length/2-1",
-          "-gsetTS_block0_channel_width/2",
-          "gsetTS_block0_bottom"
+          "block0_centre-block0_steel_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -3428,13 +2180,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetTS_block0_SideStep",
-        "length": "gsetTS_block0_steel_length+2",
-        "width": "gsetTS_block0_side_step+1",
-        "height": "gsetTS_block0_top-gsetTS_block0_side_depth-gsetTS_block0_bottom+1",
+        "length": "block0_steel_length+2",
+        "width": "block0_side_step+1",
+        "height": "block0_top-block0_side_depth-block0_bottom+1",
         "corner": [
-          "gsetTS_block0_centre-gsetTS_block0_steel_length/2-1",
-          "-gsetTS_block0_width/2-1",
-          "gsetTS_block0_bottom-1"
+          "block0_centre-block0_steel_length/2-1",
+          "-block0_width/2-1",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -3446,13 +2198,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetTS_block0_End-1 (appearance, approximate)",
-        "length": "(gsetTS_block0_overall_length-gsetTS_block0_steel_length)/2",
-        "width": "gsetTS_block0_width",
-        "height": "gsetTS_block0_top-gsetTS_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2",
+        "width": "block0_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gsetTS_block0_centre-gsetTS_block0_overall_length/2",
-          "-gsetTS_block0_width/2",
-          "gsetTS_block0_bottom"
+          "block0_centre-block0_overall_length/2",
+          "-block0_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gsetTS_block0_End-1 (appearance, approximate)"
@@ -3462,13 +2214,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetTS_block0_EndChannel-1",
-        "length": "(gsetTS_block0_overall_length-gsetTS_block0_steel_length)/2+2",
-        "width": "gsetTS_block0_channel_width",
-        "height": "gsetTS_block0_channel_top-gsetTS_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gsetTS_block0_centre-gsetTS_block0_overall_length/2-1",
-          "-gsetTS_block0_channel_width/2",
-          "gsetTS_block0_bottom"
+          "block0_centre-block0_overall_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -3480,13 +2232,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetTS_block0_End1 (appearance, approximate)",
-        "length": "(gsetTS_block0_overall_length-gsetTS_block0_steel_length)/2",
-        "width": "gsetTS_block0_width",
-        "height": "gsetTS_block0_top-gsetTS_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2",
+        "width": "block0_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gsetTS_block0_centre+gsetTS_block0_steel_length/2",
-          "-gsetTS_block0_width/2",
-          "gsetTS_block0_bottom"
+          "block0_centre+block0_steel_length/2",
+          "-block0_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gsetTS_block0_End1 (appearance, approximate)"
@@ -3496,13 +2248,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetTS_block0_EndChannel1",
-        "length": "(gsetTS_block0_overall_length-gsetTS_block0_steel_length)/2+2",
-        "width": "gsetTS_block0_channel_width",
-        "height": "gsetTS_block0_channel_top-gsetTS_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gsetTS_block0_centre+gsetTS_block0_steel_length/2-1",
-          "-gsetTS_block0_channel_width/2",
-          "gsetTS_block0_bottom"
+          "block0_centre+block0_steel_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -3518,7 +2270,7 @@
           "origin": [
             0,
             0,
-            "gsetTS_block0_top"
+            "block0_top"
           ],
           "x_dir": [
             1,
@@ -3537,8 +2289,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetTS_block0_centre-gsetTS_block0_spacing_c/2",
-          "-gsetTS_block0_spacing_b/2"
+          "block0_centre-block0_spacing_c/2",
+          "-block0_spacing_b/2"
         ]
       }
     },
@@ -3546,8 +2298,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetTS_block0_centre-gsetTS_block0_spacing_c/2",
-          "gsetTS_block0_spacing_b/2"
+          "block0_centre-block0_spacing_c/2",
+          "block0_spacing_b/2"
         ]
       }
     },
@@ -3555,8 +2307,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetTS_block0_centre+gsetTS_block0_spacing_c/2",
-          "-gsetTS_block0_spacing_b/2"
+          "block0_centre+block0_spacing_c/2",
+          "-block0_spacing_b/2"
         ]
       }
     },
@@ -3564,8 +2316,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetTS_block0_centre+gsetTS_block0_spacing_c/2",
-          "gsetTS_block0_spacing_b/2"
+          "block0_centre+block0_spacing_c/2",
+          "block0_spacing_b/2"
         ]
       }
     },
@@ -3581,8 +2333,8 @@
         "targets": [
           "gsetTS_Block1"
         ],
-        "depth": "gsetTS_block0_tap_depth",
-        "diameter": "gsetTS_block_bore"
+        "depth": "block0_tap_depth",
+        "diameter": "block_bore"
       }
     },
     {
@@ -3593,9 +2345,9 @@
         "height": "2",
         "axis": "Z",
         "base": [
-          "gsetTS_block0_centre-(gsetTS_block0_spacing_c/2+gsetTS_block0_K1)",
+          "block0_centre-(block0_spacing_c/2+block0_K1)",
           0,
-          "gsetTS_block0_top-2"
+          "block0_top-2"
         ],
         "operation": "cut",
         "targets": [
@@ -3611,9 +2363,9 @@
         "height": "2",
         "axis": "Y",
         "base": [
-          "gsetTS_block0_centre-(gsetTS_block0_steel_length/2+gsetTS_block0_K2)",
-          "-gsetTS_block0_width/2",
-          "gsetTS_block0_top-gsetTS_block0_H3"
+          "block0_centre-(block0_steel_length/2+block0_K2)",
+          "-block0_width/2",
+          "block0_top-block0_H3"
         ],
         "operation": "cut",
         "targets": [
@@ -3629,9 +2381,9 @@
         "height": "2",
         "axis": "Z",
         "base": [
-          "gsetTS_block0_centre+(gsetTS_block0_spacing_c/2+gsetTS_block0_K1)",
+          "block0_centre+(block0_spacing_c/2+block0_K1)",
           0,
-          "gsetTS_block0_top-2"
+          "block0_top-2"
         ],
         "operation": "cut",
         "targets": [
@@ -3647,9 +2399,9 @@
         "height": "2",
         "axis": "Y",
         "base": [
-          "gsetTS_block0_centre+(gsetTS_block0_steel_length/2+gsetTS_block0_K2)",
-          "-gsetTS_block0_width/2",
-          "gsetTS_block0_top-gsetTS_block0_H3"
+          "block0_centre+(block0_steel_length/2+block0_K2)",
+          "-block0_width/2",
+          "block0_top-block0_H3"
         ],
         "operation": "cut",
         "targets": [
@@ -3663,12 +2415,12 @@
         "name": "gsetTS_block0_Grease (appearance, approximate)",
         "body_name": "gsetTS_block0_Grease (appearance, approximate)",
         "diameter": "2",
-        "height": "gsetTS_block0_G",
+        "height": "block0_G",
         "axis": "X",
         "base": [
-          "gsetTS_block0_centre-gsetTS_block0_overall_length/2-gsetTS_block0_G",
+          "block0_centre-block0_overall_length/2-block0_G",
           0,
-          "gsetTS_block0_top-gsetTS_block0_H2"
+          "block0_top-block0_H2"
         ],
         "operation": "new"
       }
@@ -3697,20 +2449,20 @@
           0,
           0
         ],
-        "count1": "gsetTS_block_count",
-        "spacing1": "gsetTS_block_step"
+        "count1": "block_count",
+        "spacing1": "block_step"
       }
     },
     {
       "command": "solid.box",
       "params": {
         "name": "gsetTF_Rail",
-        "length": "gsetTF_rail_length",
-        "width": "gsetTF_rail_width",
-        "height": "gsetTF_rail_height",
+        "length": "rail_length",
+        "width": "rail_width",
+        "height": "rail_height",
         "corner": [
           0,
-          "-gsetTF_rail_width/2",
+          "-rail_width/2",
           0
         ],
         "operation": "new",
@@ -3744,7 +2496,7 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetTF_end_distance",
+          "end_distance",
           0
         ]
       }
@@ -3761,8 +2513,8 @@
         "targets": [
           "gsetTF_Rail"
         ],
-        "depth": "gsetTF_rail_tap_depth",
-        "diameter": "gsetTF_dynamic_bore"
+        "depth": "rail_tap_depth",
+        "diameter": "dynamic_bore"
       }
     },
     {
@@ -3777,21 +2529,21 @@
           0,
           0
         ],
-        "count1": "gsetTF_hole_count",
-        "spacing1": "gsetTF_pitch"
+        "count1": "hole_count",
+        "spacing1": "pitch"
       }
     },
     {
       "command": "solid.box",
       "params": {
         "name": "gsetTF_Block1",
-        "length": "gsetTF_block0_steel_length",
-        "width": "gsetTF_block0_width",
-        "height": "gsetTF_block0_top-gsetTF_block0_bottom",
+        "length": "block0_steel_length",
+        "width": "block0_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gsetTF_block0_centre-gsetTF_block0_steel_length/2",
-          "-gsetTF_block0_width/2",
-          "gsetTF_block0_bottom"
+          "block0_centre-block0_steel_length/2",
+          "-block0_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gsetTF_Block1"
@@ -3801,13 +2553,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetTF_block0_Channel",
-        "length": "gsetTF_block0_steel_length+2",
-        "width": "gsetTF_block0_channel_width",
-        "height": "gsetTF_block0_channel_top-gsetTF_block0_bottom",
+        "length": "block0_steel_length+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gsetTF_block0_centre-gsetTF_block0_steel_length/2-1",
-          "-gsetTF_block0_channel_width/2",
-          "gsetTF_block0_bottom"
+          "block0_centre-block0_steel_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -3819,13 +2571,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetTF_block0_SideStep",
-        "length": "gsetTF_block0_steel_length+2",
-        "width": "gsetTF_block0_side_step+1",
-        "height": "gsetTF_block0_top-gsetTF_block0_side_depth-gsetTF_block0_bottom+1",
+        "length": "block0_steel_length+2",
+        "width": "block0_side_step+1",
+        "height": "block0_top-block0_side_depth-block0_bottom+1",
         "corner": [
-          "gsetTF_block0_centre-gsetTF_block0_steel_length/2-1",
-          "-gsetTF_block0_width/2-1",
-          "gsetTF_block0_bottom-1"
+          "block0_centre-block0_steel_length/2-1",
+          "-block0_width/2-1",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -3837,13 +2589,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetTF_block0_Flange-1",
-        "length": "gsetTF_block0_steel_length+2",
-        "width": "(gsetTF_block0_width-gsetTF_block0_body_width)/2+1",
-        "height": "gsetTF_block0_top-gsetTF_block0_flange_depth-gsetTF_block0_bottom+1",
+        "length": "block0_steel_length+2",
+        "width": "(block0_width-block0_body_width)/2+1",
+        "height": "block0_top-block0_flange_depth-block0_bottom+1",
         "corner": [
-          "gsetTF_block0_centre-gsetTF_block0_steel_length/2-1",
-          "-gsetTF_block0_width/2-1",
-          "gsetTF_block0_bottom-1"
+          "block0_centre-block0_steel_length/2-1",
+          "-block0_width/2-1",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -3855,13 +2607,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetTF_block0_Flange1",
-        "length": "gsetTF_block0_steel_length+2",
-        "width": "(gsetTF_block0_width-gsetTF_block0_body_width)/2+1",
-        "height": "gsetTF_block0_top-gsetTF_block0_flange_depth-gsetTF_block0_bottom+1",
+        "length": "block0_steel_length+2",
+        "width": "(block0_width-block0_body_width)/2+1",
+        "height": "block0_top-block0_flange_depth-block0_bottom+1",
         "corner": [
-          "gsetTF_block0_centre-gsetTF_block0_steel_length/2-1",
-          "gsetTF_block0_body_width/2",
-          "gsetTF_block0_bottom-1"
+          "block0_centre-block0_steel_length/2-1",
+          "block0_body_width/2",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -3873,13 +2625,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetTF_block0_End-1 (appearance, approximate)",
-        "length": "(gsetTF_block0_overall_length-gsetTF_block0_steel_length)/2",
-        "width": "gsetTF_block0_end_width",
-        "height": "gsetTF_block0_top-gsetTF_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2",
+        "width": "block0_end_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gsetTF_block0_centre-gsetTF_block0_overall_length/2",
-          "-gsetTF_block0_end_width/2",
-          "gsetTF_block0_bottom"
+          "block0_centre-block0_overall_length/2",
+          "-block0_end_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gsetTF_block0_End-1 (appearance, approximate)"
@@ -3889,13 +2641,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetTF_block0_EndChannel-1",
-        "length": "(gsetTF_block0_overall_length-gsetTF_block0_steel_length)/2+2",
-        "width": "gsetTF_block0_channel_width",
-        "height": "gsetTF_block0_channel_top-gsetTF_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gsetTF_block0_centre-gsetTF_block0_overall_length/2-1",
-          "-gsetTF_block0_channel_width/2",
-          "gsetTF_block0_bottom"
+          "block0_centre-block0_overall_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -3907,13 +2659,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetTF_block0_End1 (appearance, approximate)",
-        "length": "(gsetTF_block0_overall_length-gsetTF_block0_steel_length)/2",
-        "width": "gsetTF_block0_end_width",
-        "height": "gsetTF_block0_top-gsetTF_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2",
+        "width": "block0_end_width",
+        "height": "block0_top-block0_bottom",
         "corner": [
-          "gsetTF_block0_centre+gsetTF_block0_steel_length/2",
-          "-gsetTF_block0_end_width/2",
-          "gsetTF_block0_bottom"
+          "block0_centre+block0_steel_length/2",
+          "-block0_end_width/2",
+          "block0_bottom"
         ],
         "operation": "new",
         "body_name": "gsetTF_block0_End1 (appearance, approximate)"
@@ -3923,13 +2675,13 @@
       "command": "solid.box",
       "params": {
         "name": "gsetTF_block0_EndChannel1",
-        "length": "(gsetTF_block0_overall_length-gsetTF_block0_steel_length)/2+2",
-        "width": "gsetTF_block0_channel_width",
-        "height": "gsetTF_block0_channel_top-gsetTF_block0_bottom",
+        "length": "(block0_overall_length-block0_steel_length)/2+2",
+        "width": "block0_channel_width",
+        "height": "block0_channel_top-block0_bottom",
         "corner": [
-          "gsetTF_block0_centre+gsetTF_block0_steel_length/2-1",
-          "-gsetTF_block0_channel_width/2",
-          "gsetTF_block0_bottom"
+          "block0_centre+block0_steel_length/2-1",
+          "-block0_channel_width/2",
+          "block0_bottom"
         ],
         "operation": "cut",
         "targets": [
@@ -3945,7 +2697,7 @@
           "origin": [
             0,
             0,
-            "gsetTF_block0_top"
+            "block0_top"
           ],
           "x_dir": [
             1,
@@ -3964,8 +2716,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetTF_block0_centre-gsetTF_block0_spacing_c/2",
-          "-gsetTF_block0_spacing_b/2"
+          "block0_centre-block0_spacing_c/2",
+          "-block0_spacing_b/2"
         ]
       }
     },
@@ -3973,8 +2725,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetTF_block0_centre-gsetTF_block0_spacing_c/2",
-          "gsetTF_block0_spacing_b/2"
+          "block0_centre-block0_spacing_c/2",
+          "block0_spacing_b/2"
         ]
       }
     },
@@ -3982,8 +2734,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetTF_block0_centre+gsetTF_block0_spacing_c/2",
-          "-gsetTF_block0_spacing_b/2"
+          "block0_centre+block0_spacing_c/2",
+          "-block0_spacing_b/2"
         ]
       }
     },
@@ -3991,8 +2743,8 @@
       "command": "sketch.point",
       "params": {
         "point": [
-          "gsetTF_block0_centre+gsetTF_block0_spacing_c/2",
-          "gsetTF_block0_spacing_b/2"
+          "block0_centre+block0_spacing_c/2",
+          "block0_spacing_b/2"
         ]
       }
     },
@@ -4008,20 +2760,20 @@
         "targets": [
           "gsetTF_Block1"
         ],
-        "diameter": "gsetTF_block_bore"
+        "diameter": "block_bore"
       }
     },
     {
       "command": "solid.cylinder",
       "params": {
         "name": "gsetTF_block0_Relief1",
-        "diameter": "gsetTF_block0_relief_d",
-        "height": "gsetTF_block0_top-gsetTF_block0_tap_depth-gsetTF_block0_bottom+1",
+        "diameter": "block0_relief_d",
+        "height": "block0_top-block0_tap_depth-block0_bottom+1",
         "axis": "Z",
         "base": [
-          "gsetTF_block0_centre-gsetTF_block0_spacing_c/2",
-          "-gsetTF_block0_spacing_b/2",
-          "gsetTF_block0_bottom-1"
+          "block0_centre-block0_spacing_c/2",
+          "-block0_spacing_b/2",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -4033,13 +2785,13 @@
       "command": "solid.cylinder",
       "params": {
         "name": "gsetTF_block0_Relief2",
-        "diameter": "gsetTF_block0_relief_d",
-        "height": "gsetTF_block0_top-gsetTF_block0_tap_depth-gsetTF_block0_bottom+1",
+        "diameter": "block0_relief_d",
+        "height": "block0_top-block0_tap_depth-block0_bottom+1",
         "axis": "Z",
         "base": [
-          "gsetTF_block0_centre-gsetTF_block0_spacing_c/2",
-          "gsetTF_block0_spacing_b/2",
-          "gsetTF_block0_bottom-1"
+          "block0_centre-block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -4051,13 +2803,13 @@
       "command": "solid.cylinder",
       "params": {
         "name": "gsetTF_block0_Relief3",
-        "diameter": "gsetTF_block0_relief_d",
-        "height": "gsetTF_block0_top-gsetTF_block0_tap_depth-gsetTF_block0_bottom+1",
+        "diameter": "block0_relief_d",
+        "height": "block0_top-block0_tap_depth-block0_bottom+1",
         "axis": "Z",
         "base": [
-          "gsetTF_block0_centre+gsetTF_block0_spacing_c/2",
-          "-gsetTF_block0_spacing_b/2",
-          "gsetTF_block0_bottom-1"
+          "block0_centre+block0_spacing_c/2",
+          "-block0_spacing_b/2",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -4069,13 +2821,13 @@
       "command": "solid.cylinder",
       "params": {
         "name": "gsetTF_block0_Relief4",
-        "diameter": "gsetTF_block0_relief_d",
-        "height": "gsetTF_block0_top-gsetTF_block0_tap_depth-gsetTF_block0_bottom+1",
+        "diameter": "block0_relief_d",
+        "height": "block0_top-block0_tap_depth-block0_bottom+1",
         "axis": "Z",
         "base": [
-          "gsetTF_block0_centre+gsetTF_block0_spacing_c/2",
-          "gsetTF_block0_spacing_b/2",
-          "gsetTF_block0_bottom-1"
+          "block0_centre+block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_bottom-1"
         ],
         "operation": "cut",
         "targets": [
@@ -4091,9 +2843,9 @@
         "height": "2",
         "axis": "Z",
         "base": [
-          "gsetTF_block0_centre-(gsetTF_block0_spacing_c/2+gsetTF_block0_K1)",
+          "block0_centre-(block0_spacing_c/2+block0_K1)",
           0,
-          "gsetTF_block0_top-2"
+          "block0_top-2"
         ],
         "operation": "cut",
         "targets": [
@@ -4109,9 +2861,9 @@
         "height": "2",
         "axis": "Y",
         "base": [
-          "gsetTF_block0_centre-(gsetTF_block0_steel_length/2+gsetTF_block0_K2)",
-          "-gsetTF_block0_end_width/2",
-          "gsetTF_block0_top-gsetTF_block0_H3"
+          "block0_centre-(block0_steel_length/2+block0_K2)",
+          "-block0_end_width/2",
+          "block0_top-block0_H3"
         ],
         "operation": "cut",
         "targets": [
@@ -4127,9 +2879,9 @@
         "height": "2",
         "axis": "Z",
         "base": [
-          "gsetTF_block0_centre+(gsetTF_block0_spacing_c/2+gsetTF_block0_K1)",
+          "block0_centre+(block0_spacing_c/2+block0_K1)",
           0,
-          "gsetTF_block0_top-2"
+          "block0_top-2"
         ],
         "operation": "cut",
         "targets": [
@@ -4145,9 +2897,9 @@
         "height": "2",
         "axis": "Y",
         "base": [
-          "gsetTF_block0_centre+(gsetTF_block0_steel_length/2+gsetTF_block0_K2)",
-          "-gsetTF_block0_end_width/2",
-          "gsetTF_block0_top-gsetTF_block0_H3"
+          "block0_centre+(block0_steel_length/2+block0_K2)",
+          "-block0_end_width/2",
+          "block0_top-block0_H3"
         ],
         "operation": "cut",
         "targets": [
@@ -4161,12 +2913,12 @@
         "name": "gsetTF_block0_Grease (appearance, approximate)",
         "body_name": "gsetTF_block0_Grease (appearance, approximate)",
         "diameter": "2",
-        "height": "gsetTF_block0_G",
+        "height": "block0_G",
         "axis": "X",
         "base": [
-          "gsetTF_block0_centre-gsetTF_block0_overall_length/2-gsetTF_block0_G",
+          "block0_centre-block0_overall_length/2-block0_G",
           0,
-          "gsetTF_block0_top-gsetTF_block0_H2"
+          "block0_top-block0_H2"
         ],
         "operation": "new"
       }
@@ -4201,8 +2953,8 @@
           0,
           0
         ],
-        "count1": "gsetTF_block_count",
-        "spacing1": "gsetTF_block_step"
+        "count1": "block_count",
+        "spacing1": "block_step"
       }
     },
     {

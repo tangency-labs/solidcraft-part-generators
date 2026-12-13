@@ -53,23 +53,22 @@ fn rail(code) {
     let count = floor((length-2.0*es)/pitch).to_int()+1;
     let end_dist = (length-(count-1)*pitch)/2.0;
     if end_dist > pitch/2.0+0.000000001 { refuse("invalid", "rail end distance: exceeds P/2, S7 p.37"); }
-    let prefix = "c3_";
     let config = "HGR20R1000";
-    if mounting == "T" { prefix = "c4_"; config = "HGR25T640"; }
+    if mounting == "T" { config = "HGR25T640"; }
     let params = #{ ordering_code: code };
-    params[prefix+"rail_length"] = length.to_string();
-    params[prefix+"rail_width"] = table("rails", size, "WR").to_string();
-    params[prefix+"rail_height"] = table("rails", size, "HR").to_string();
-    params[prefix+"pitch"] = pitch.to_string();
-    params[prefix+"end_distance"] = end_dist.to_string();
-    params[prefix+"hole_count"] = count.to_string();
+    params["rail_length"] = length.to_string();
+    params["rail_width"] = table("rails", size, "WR").to_string();
+    params["rail_height"] = table("rails", size, "HR").to_string();
+    params["pitch"] = pitch.to_string();
+    params["end_distance"] = end_dist.to_string();
+    params["hole_count"] = count.to_string();
     if mounting == "R" {
-        params[prefix+"rail_bore"] = table("rails", size, "d").to_string();
-        params[prefix+"counterbore"] = table("rails", size, "D").to_string();
-        params[prefix+"counterbore_depth"] = table("rails", size, "h").to_string();
+        params["rail_bore"] = table("rails", size, "d").to_string();
+        params["counterbore"] = table("rails", size, "D").to_string();
+        params["counterbore_depth"] = table("rails", size, "h").to_string();
     } else {
-        params[prefix+"dynamic_bore"] = table("rails", size, "tap").to_string();
-        params[prefix+"rail_tap_depth"] = table("rails", size, "hT").to_string();
+        params["dynamic_bore"] = table("rails", size, "tap").to_string();
+        params["rail_tap_depth"] = table("rails", size, "hT").to_string();
     }
     #{ configuration: config, parameters: params, properties: #{ part_number: code, description: "HIWIN HG standard rail envelope, S7 pp.23,37-43. Raceways not modeled." } }
 }
@@ -176,32 +175,36 @@ fn block_or_set(code) {
     if assembly { topology = "set"+mounting; }
     // S: square block (HGH, HGL). F: flange block (HGW); its mounting type only changes the hole values.
     if kind == "W" { topology += "F"; } else { topology += "S"; }
-    let prefix = "g"+topology+"_";
     let params = #{ ordering_code: code };
     if assembly {
-        let rp = "c3_";
-        if mounting == "T" { rp = "c4_"; }
-        params = copy_rail_parameters(params, prefix, rp, rail_result.parameters);
+        params = copy_rail_parameters(params, rail_result.parameters);
     }
-    for label in ["K1","K2","G","H2","H3"] { params[prefix+"block0_"+label] = table("auxiliary",stem,label).to_string(); }
+    for label in ["K1","K2","G","H2","H3"] { params["block0_"+label] = table("auxiliary",stem,label).to_string(); }
     let overall = num(table("blocks",stem,"L"));
     if assembly && count*overall+(count-1)*10.0 > length { refuse("invalid", "block count fit: envelopes plus 10 mm display gaps exceed rail, S7 pp.23,38-42"); }
     let center = 0.0;
-    if assembly { center = (length-(count-1)*(overall+10.0))/2.0; }
-    params[prefix+"block0_centre"] = center.to_string();
-    params[prefix+"block_count"] = count.to_string();
-    params[prefix+"block_step"] = (overall+10.0).to_string();
+    if assembly {
+        let occupied = (count-1)*(overall+10.0);
+        center = (length-occupied)/2.0;
+    }
+    params["block0_centre"] = center.to_string();
+    params["block_count"] = count.to_string();
+    params["block_step"] = (overall+10.0).to_string();
     let mapping = #{ steel_length: "L1", width: "W", top: "H", bottom: "H1", overall_length: "L", spacing_b: "B", spacing_c: "C", tap_depth: "depth" };
-    for key in mapping.keys() { params[prefix+"block0_"+key] = table("blocks",stem,mapping[key]).to_string(); }
-    params[prefix+"block_bore"] = table("blocks",stem,"bore").to_string();
-    params[prefix+"block0_side_step"] = table("blocks",stem,"step").to_string();
-    params[prefix+"block0_side_depth"] = table("auxiliary",stem,"T").to_string();
+    for key in mapping.keys() { params["block0_"+key] = table("blocks",stem,mapping[key]).to_string(); }
+    params["block_bore"] = table("blocks",stem,"bore").to_string();
+    params["block0_side_step"] = table("blocks",stem,"step").to_string();
+    params["block0_side_depth"] = table("auxiliary",stem,"T").to_string();
     if kind == "W" {
         let flange = #{ flange_depth: "flange", body_width: "body", end_width: "endw", relief_d: "relief" };
-        for key in flange.keys() { params[prefix+"block0_"+key] = table("blocks",stem,flange[key]).to_string(); }
+        for key in flange.keys() {
+            let column = flange[key];
+            let value = table("blocks",stem,column).to_string();
+            params["block0_"+key] = value;
+        }
     }
-    params[prefix+"block0_channel_width"] = table("rails",size,"WR").to_string();
-    params[prefix+"block0_channel_top"] = table("rails",size,"HR").to_string();
+    params["block0_channel_width"] = table("rails",size,"WR").to_string();
+    params["block0_channel_top"] = table("rails",size,"HR").to_string();
     if preload == "" { preload = "NONE"; }
     if accuracy == "" { accuracy = "NONE"; }
     params["preload_code"] = preload; params["accuracy_code"] = accuracy;
@@ -209,10 +212,10 @@ fn block_or_set(code) {
     #{ configuration: topology, parameters: params, properties: #{ part_number: code, description: "HIWIN HG catalog envelopes, S7 pp.23,38-43. Seal and accessory geometry not modeled. End envelopes appearance, approximate. Not made, endorsed or checked by HIWIN." } }
 }
 
-fn copy_rail_parameters(params, prefix, rail_prefix, rail_params) {
+fn copy_rail_parameters(params, rail_params) {
     for key in rail_params.keys() {
         if key != "ordering_code" {
-            params[prefix+key.sub_string(rail_prefix.len())] = rail_params[key];
+            params[key] = rail_params[key];
         }
     }
     params

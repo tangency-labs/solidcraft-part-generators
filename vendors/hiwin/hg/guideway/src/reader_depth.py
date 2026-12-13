@@ -2,12 +2,12 @@
 
 This is a guardrail, not a replacement for the SolidCraft parser. Charge three
 levels per control-flow body (control expression, statement block, expression),
-one per other delimiter, and reject else-if chains: Rhai nests their implicit
+four per call/group or array, one per map, and reject else-if chains: Rhai nests their implicit
 else bodies even when the source looks flat. Strings and comments are opaque.
 """
 import re
 
-TOKENS = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\b\w+\b|[^\s]')
+TOKENS = re.compile(r'&&|\|\||==|!=|<=|>=|\+=|-=|//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\b\w+\b|[^\s]')
 
 
 def depths(source):
@@ -16,6 +16,7 @@ def depths(source):
     result = []
     control = False
     previous = ''
+    chain = 0
     pairs = {')': '(', ']': '[', '}': '{'}
     for match in TOKENS.finditer(source):
         token = match.group()
@@ -27,11 +28,15 @@ def depths(source):
         if token in ('if', 'else', 'for', 'while', 'loop', 'switch'):
             control = True
         if token in ('(', '[', '{'):
-            weight = 3 if token == '{' and control else 1
+            weight = 3 if token == '{' and control else (4 if token in ('(', '[') else 1)
             stack.append((token, weight))
             if token == '{':
                 control = False
-        result.append((line, sum(weight for _, weight in stack)))
+        if token in (';', ',', '=', '{', '}'):
+            chain = 0
+        if token in ('+', '-', '*', '/', '%', '&&', '||', '==', '!=', '<', '>', '<=', '>='):
+            chain += 1
+        result.append((line, sum(weight for _, weight in stack) + chain))
         if token in pairs:
             if not stack or stack[-1][0] != pairs[token]:
                 raise ValueError(f'line {line}: unbalanced delimiter {token}')
