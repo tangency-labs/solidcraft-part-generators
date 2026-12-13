@@ -70,3 +70,11 @@ mounting, preload, accuracy or protection. Rail lengths outside 100–4000 mm
 cite p.174. Diagnostics never repair a code or supply missing fields. Regression
 tests cover all 43 block variants with each protection option and all matched
 preload/accuracy combinations; these test decoding, not geometry insertion.
+
+The independent `src/rail_check.py` requirements probe covers bare-rail L,
+WR, HR, d, D, P, E and h from measured bounds, cylindrical walls and
+shoulder-to-top distances. It rejects missing measurements and displaced
+or tilted holes. HC and rail mass remain declared GAPs. This probe is tested
+with synthetic measurements only; it is not connected to insertion and does
+not establish that a rail has been built or checked. Rail insertion remains
+refused until a recipe and actual measurement commands are available.

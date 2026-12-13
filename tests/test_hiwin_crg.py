@@ -485,3 +485,56 @@ class CRGOptionalProtectionCoverageTests(unittest.TestCase):
                     self.assertIn(published['source'], row[5])
                     self.assertIn('printed p.' + published['page'], row[5])
                     self.assertIn('2-10-17', row[5])
+
+class CRGRailMeasurementTests(unittest.TestCase):
+    def test_every_size_and_measurement_mutations(self):
+        import types
+        from copy import deepcopy
+        from importlib import import_module
+        package = types.ModuleType('crg_rail_measurement')
+        package.__path__ = [str(ROOT / 'src')]
+        sys.modules[package.__name__] = package
+        check = import_module(package.__name__ + '.rail_check')
+        lengths = dict(zip(reader.RAILS, (100, 100, 100, 120, 120, 150, 120, 145)))
+        for size, length in lengths.items():
+            request = reader.ordering(f'CRGR{size}R{length}P')
+            spec = reader.RAILS[size]
+            width, height = float(spec['WR']), float(spec['HR'])
+            layout = reader.standard_rail_layout(request)
+            measurement = {'bodies': [{'closed': True, 'bbox': {
+                'min': [0, -width/2, 0], 'max': [length, width/2, height]}}]}
+            faces = [{'cylinder': {'radius': float(spec[label])/2,
+                      'axis': [0, 0, 1], 'origin': [x, 0, height]}}
+                     for label in ('d', 'D') for x in layout.centers]
+            depths = [float(spec['h'])]*len(layout.centers)
+            def fails(m=measurement, f=faces, d=depths):
+                return any(row[0] is False for row in check.evaluate(request, m, f, d).rows)
+            self.assertFalse(fails(), size)
+            self.assertTrue(fails({}))
+            self.assertTrue(fails(f=faces[:-1]))
+            self.assertTrue(fails(d=[]))
+            bad = depths.copy()
+            bad[0] += 1
+            self.assertTrue(fails(d=bad))
+            for key, delta in (('radius', 1), ('origin', [1, 0, height]),
+                               ('axis', [.01, 0, 1])):
+                changed = deepcopy(faces)
+                if key == 'radius':
+                    changed[0]['cylinder'][key] += delta
+                else:
+                    changed[0]['cylinder'][key] = delta
+                self.assertTrue(fails(f=changed), (size, key))
+            split = deepcopy(faces)
+            for face in split:
+                face['cylinder']['axis'] = [0, 0, -1]
+                face['cylinder']['origin'][2] += 10
+            self.assertFalse(fails(f=faces+split))
+            for axis in range(3):
+                changed = deepcopy(measurement)
+                for bound in ('min', 'max'):
+                    changed['bodies'][0]['bbox'][bound][axis] += 1
+                self.assertTrue(fails(m=changed), (size, axis))
+            gaps = [row for row in check.evaluate(request, measurement, faces, depths).rows
+                    if row[0] == 'GAP']
+            self.assertEqual({row[1] for row in gaps}, {'HC', 'rail mass kg/m'})
+            self.assertTrue(all(row[3] == '-' and 'S183' in row[5] for row in gaps))
