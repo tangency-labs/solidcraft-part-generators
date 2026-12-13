@@ -45,8 +45,30 @@ def outline(code, pdf, spec):
     from runtime.proof import drawing as dr
     result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
                         spec['size_mm'], spec['origin_mm'])
-    # The top views on pp.57-59 already have L horizontal and W vertical,
-    # matching model XY. Keep both vectors and raster in that drawing frame.
+    # The shared runtime uses the mean scale. Recover the two printed-axis
+    # scales without changing its measured ratio or the source artwork.
+    ratio = result['scale_x_vs_y']
+    scale_x = (1 + 1/ratio)/2
+    scale_y = (1 + ratio)/2
+    ox, oy = spec['origin_mm']
+    def point(q):
+        return [(q[0]-ox)*scale_x+ox, (q[1]-oy)*scale_y+oy]
+    def segments(items):
+        return [[kind, [point(q) for q in points]] for kind, points in items]
+    result['segments'] = segments(result['segments'])
+    # A stroke has different physical widths in the two axes. Use the larger
+    # half-width as the conservative uncertainty, and retain both for audit.
+    stroke = result['stroke_mm']
+    result['stroke_axes_mm'] = [stroke*scale_x, stroke*scale_y]
+    result['stroke_mm'] = max(result['stroke_axes_mm'])
+    result['all_paths_mm'] = [
+        [op, width*max(scale_x, scale_y), segments(items)]
+        for op, width, items in result['all_paths_mm']]
+    result['raster_clip_mm'] = result['clip_mm']
+    # SVG raster coordinates point down; vector coordinates point up.
+    result['raster_transform'] = [scale_x, 0, 0, scale_y,
+                                  ox*(1-scale_x), oy*(scale_y-1)]
+    result['clip_mm'] = [point(q) for q in result['clip_mm']]
     return result
 
 
@@ -72,18 +94,19 @@ def notes(code, props, drw):
     if parse(code).kind == 'block':
         return [
             'Diagnostic top-view artwork for the ordered load and mounting variant. Printed '
-            'L across and W down set two independent scales; their isotropic mean places '
+            'L across and W down set two independent scales; each axis independently places '
             'the outline in model XY with the page raster. Schematic artwork is not a '
             'dimensioned profile; outline differences remain expected.',
             f"Drawing x/y scale ratio: {drw['scale_x_vs_y']:.5f}; "
-            f"half-stroke uncertainty: {drw['stroke_mm']/2:.4f} mm. No back-solving.",
+            f"conservative half-stroke uncertainty: {drw['stroke_mm']/2:.4f} mm. "
+            'The schematic is not to scale when this ratio differs from 1. No back-solving.',
             'Section at the existing top face Z=H. End hardware, flange contours and raceways '
             'are omitted; this overlay does not establish a catalog match.',
             'Mass is a declared GAP; no density or passing mass comparison is claimed.',
         ]
     return [
         'Diagnostic rail end section only; this does not prove block or assembly dimensions.',
-        'Printed WR and HR set independent axes; the outline keeps the isotropic mean scale. '
+        'Printed WR and HR set independent axes; the outline uses the two scales independently. '
         f"Drawing x/y scale ratio: {drw['scale_x_vs_y']:.5f} (1 means one scale).",
         'The rail raceways are not modeled. Outline mismatch is expected; no drawing match claimed.',
         f"Half-stroke uncertainty at this size: {drw['stroke_mm']/2:.4f} mm. "

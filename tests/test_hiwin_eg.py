@@ -675,7 +675,7 @@ class EgBlockOverlay(unittest.TestCase):
         proof = self.module('proof')
         path = [['l', [(2, 3), (5, 7)]]]
         original = dict(segments=path, all_paths_mm=[['stroke', .2, path]],
-                        clip_mm=[(-4, -8), (4, 8)], scale_x_vs_y=1.2)
+                        clip_mm=[(-4, -8), (4, 8)], scale_x_vs_y=1.2, stroke_mm=.2)
         drawing = types.ModuleType('runtime.proof.drawing')
         calls = []
         def outline(*args):
@@ -692,9 +692,34 @@ class EgBlockOverlay(unittest.TestCase):
                             part = eg.parse(code)
                             result = proof.outline(code, None, proof.drawing(code))
                             self.assertEqual(calls[-1][4], (part.block['L'], part.block['W']))
-                            self.assertEqual(result, original)
-                            self.assertNotIn('raster_transform', result)
+                            sx, sy = 11/12, 1.1
+                            self.assertEqual(result['raster_clip_mm'], original['clip_mm'])
+                            for actual, expected in zip(result['raster_transform'], [sx, 0, 0, sy, 0, 0]):
+                                self.assertAlmostEqual(actual, expected)
+                            for actual, expected in zip(result['segments'][0][1], path[0][1]):
+                                self.assertAlmostEqual(actual[0], expected[0]*sx)
+                                self.assertAlmostEqual(actual[1], expected[1]*sy)
+                            self.assertAlmostEqual(result['stroke_mm'], .22)
+                            self.assertAlmostEqual(result['all_paths_mm'][0][1], .22)
                             self.assertEqual(result['scale_x_vs_y'], 1.2)
+
+    def test_rail_axis_scaling_preserves_nonzero_origin(self):
+        from unittest.mock import patch
+        import types
+        proof = self.module('proof')
+        drawing = types.ModuleType('runtime.proof.drawing')
+        drawing.outline = lambda *args: dict(
+            segments=[['l', [[-6, 0], [6, 10]]]],
+            all_paths_mm=[], clip_mm=[[-6, 0], [6, 10]],
+            scale_x_vs_y=2, stroke_mm=.2)
+        with patch.dict(sys.modules, {'runtime.proof.drawing': drawing}):
+            with patch('runtime.proof.drawing', drawing, create=True):
+                result = proof.outline('EGR15R160', None,
+                                       dict(page=0, clip=[], stroke_pt=.5,
+                                            size_mm=(15, 12.5), origin_mm=(0, 5)))
+        self.assertEqual(result['segments'][0][1], [[-4.5, -2.5], [4.5, 12.5]])
+        self.assertEqual(result['raster_transform'], [.75, 0, 0, 1.5, 0, 2.5])
+        self.assertAlmostEqual(result['stroke_mm'], .3)
 
 
 class EgStandaloneDatum(unittest.TestCase):
