@@ -55,3 +55,13 @@ values produce 16 explicitly named GAP rows per block check. Neither jig
 is modeled, so none of these rows is a measured pass. Repeated block labels
 remain separate from jig labels. No jig code suffix is inferred from this
 dimension table.
+
+## Installation limits (printed p.182)
+
+`data/installation.csv` records r1/r2 maximum mating-surface fillet radii,
+rail-side shoulder E1, block-side shoulder E2 and clearance H1 for all eight
+sizes (S182, table 2-10-21). These are 40 printed values. H1 is checked
+independently against the measured bottom plane relative to the mounting
+datum. The four mating-surface limits are explicit GAPs: no installation
+surface exists in the block insertion. The maximum radii must not be used
+as prescribed rounds on the block. No new geometry is inferred from them.

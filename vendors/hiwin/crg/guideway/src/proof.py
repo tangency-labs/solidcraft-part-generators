@@ -9,6 +9,6 @@ def drawing(code):
 
 def notes(code, section, drawing):
     part = parse(code)
-    return [f"Catalogue block dimensions: printed p.{part.spec['page']}; envelope only.",
+    return [f"Catalog block dimensions: printed p.{part.spec['page']}; envelope only.",
             'GAP: no drawing scale ratio measured; no drawn-only values or back-solving used.',
-            'GAP: block mass has no stated, cited density; rolling internals are not modelled.']
+            'GAP: block mass has no stated, cited density; rolling internals are not modeled.']

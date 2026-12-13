@@ -1,6 +1,6 @@
 """Independent model measurements; omitted labels remain GAPs."""
 from runtime.check import GAP, Rows, run_measure, hole_cylinders
-from .guideway import BLOCKS, RAILS, END_JIGS
+from .guideway import BLOCKS, RAILS, END_JIGS, INSTALLATION
 
 def declared_gap(rows, name, expected, source, reason):
     # An unimplemented probe has no measurement. Keep it visible without
@@ -91,6 +91,18 @@ def evaluate(part, measurement, faces=None, depths=()):
             rows.num(key, float(spec[key]), measured.get(key), .005, source)
         else:
             declared_gap(rows, key, float(spec[key]), source, 'Not independently measured; incomplete envelope design')
+    installation = INSTALLATION[part.size]
+    installation_source = ("S182, G99TE24-2410 (2024), printed p.182, "
+                           "table 2-10-21")
+    # H1 is measured from the bottom plane to the rail mounting datum Z=0.
+    # The other four values constrain mating equipment, not block geometry.
+    rows.num('installation clearance H1', float(installation['H1']),
+             low[2] if low else None, .005, installation_source)
+    for label in ('r1_max', 'r2_max', 'E1', 'E2'):
+        declared_gap(rows, 'installation ' + label,
+                     float(installation[label]), installation_source,
+                     'Mating mounting surface is not modeled; installation '
+                     'limit is not a block fillet or shoulder measurement')
     declared_gap(rows, 'block mass kg', float(spec['block_kg']), source, 'No catalog density established; internal rolling system omitted')
     # These are companion-rail specifications, not measurements of the block.
     # A block-only insertion cannot establish the rail interface or kg/m.

@@ -247,3 +247,44 @@ class EndJigCoverageTests(unittest.TestCase):
             self.assertEqual({r[1] for r in jig_rows}, {
                 f'{material} end jig {label}' for material in ('plastic', 'metal')
                 for label in ('H3', 'HC', 'H2', 'N', 'N1', 'N2', 'B', 'B1')})
+
+class CRGInstallationTests(unittest.TestCase):
+    def test_printed_installation_limits(self):
+        expected = {
+            '15': (.5, .5, 3, 4, 4), '20': (.5, .5, 3.5, 5, 5),
+            '25': (1, 1, 5, 5, 5.5), '30': (1, 1, 5, 5, 6),
+            '35': (1, 1, 6, 6, 6.5), '45': (1, 1, 7, 8, 8),
+            '55': (1.5, 1.5, 9, 10, 10), '65': (1.5, 1.5, 10, 10, 12)}
+        self.assertEqual(set(reader.INSTALLATION), set(expected))
+        for size, values in expected.items():
+            row = reader.INSTALLATION[size]
+            self.assertEqual(tuple(float(row[k]) for k in
+                                   ('r1_max', 'r2_max', 'E1', 'E2', 'H1')), values)
+            self.assertEqual((row['source'], row['page'], row['status']),
+                             ('S182', '182', 'labelled'))
+
+    def test_installation_checks_do_not_claim_mating_geometry(self):
+        import types
+        from importlib import import_module
+        package = types.ModuleType('crg_installation_test')
+        package.__path__ = [str(ROOT / 'src')]
+        sys.modules[package.__name__] = package
+        check = import_module(package.__name__ + '.check')
+        from runtime.check import GAP
+        for model, spec in reader.BLOCKS.items():
+            part = reader.parse(model + 'ZAP+CS')
+            low = [0, -float(spec['W'])/2, float(spec['H1'])]
+            high = [float(spec['L']), float(spec['W'])/2, float(spec['H'])]
+            measurement = {'bodies': [{'closed': True, 'bbox': {'min': low, 'max': high}}]}
+            rows = check.evaluate(part, measurement).rows
+            installation = [r for r in rows if r[1].startswith('installation ')]
+            self.assertEqual(len(installation), 5)
+            self.assertEqual(sum(r[0] == GAP for r in installation), 4)
+            clearance = next(r for r in installation if r[1] == 'installation clearance H1')
+            self.assertIs(clearance[0], True)
+            self.assertIn('S182', clearance[5])
+            low[2] += 1
+            changed = check.evaluate(part, measurement).rows
+            self.assertIs(next(r for r in changed if r[1] == clearance[1])[0], False)
+            missing = check.evaluate(part, {}).rows
+            self.assertIs(next(r for r in missing if r[1] == clearance[1])[0], False)
