@@ -66,3 +66,45 @@ class AssemblyGeometryTests(unittest.TestCase):
                                   'pitch 1'):
                         self.assertIn(axis + ' rail ' + label,
                                       [row[1] for row in actual])
+
+class LiveRailInspectionTests(unittest.TestCase):
+    fixture = AssemblyGeometryTests.fixture
+    def run_check(self, model, missing=(), duplicate=()):
+        from unittest.mock import patch
+        from vendors.hiwin.ag.guideway.src import check
+        part, probes = self.fixture(model)
+        bodies = []
+        for axis, probe in probes.items():
+            if axis in missing:
+                continue
+            body = dict(probe['body'], name=axis.upper() + 'Rail')
+            bodies.extend([body] * (2 if axis in duplicate else 1))
+
+        def inspect(design, commands, out, name):
+            if commands[0]['command'] == 'inspect.measure':
+                return [{'bodies': bodies}]
+            axis = commands[0]['params']['body'][0].lower()
+            self.assertEqual([c['command'] for c in commands],
+                             ['model.faces', 'model.edges'])
+            return [[{'faces': probes[axis]['faces']}],
+                    [{'edges': probes[axis]['edges']}]]
+
+        with patch.object(check, 'run_measure', side_effect=inspect) as runner:
+            rows = check.check(part, 'fixture.sc', 'fixture-output').rows
+        return rows, runner.call_count
+
+    def test_live_entrypoint_measures_both_rails_for_every_size(self):
+        for model in SIZES:
+            rows, calls = self.run_check(model)
+            self.assertEqual(calls, 3)
+            rail_rows = [r for r in rows if r[1].startswith(('x rail ', 'y rail '))]
+            self.assertTrue(rail_rows)
+            self.assertTrue(all(r[0] is True for r in rail_rows))
+            self.assertIs(next(r[0] for r in rows if r[1] == 'block 1 H'), False)
+
+    def test_missing_or_ambiguous_body_cannot_be_selected_by_dimensions(self):
+        for kwargs in ({'missing': ('x',)}, {'duplicate': ('x',)}):
+            rows, calls = self.run_check('AG25H', **kwargs)
+            self.assertEqual(calls, 2)
+            self.assertTrue(all(r[0] is False for r in rows if r[1].startswith('x rail ')))
+            self.assertTrue(all(r[0] is True for r in rows if r[1].startswith('y rail ')))

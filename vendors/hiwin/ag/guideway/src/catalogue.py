@@ -1,4 +1,4 @@
-"""Catalogue grammar and independent nominal requirements, not a geometry builder."""
+"""Catalog grammar and independent nominal requirements, not a geometry builder."""
 import csv
 import re
 from pathlib import Path
@@ -32,20 +32,20 @@ def parse_catalogue(code):
     if model not in SIZES:
         raise ValueError('p.210: AG20C is not in the dimension table')
     if special or xe or ye:
-        raise ValueError('p.203: special block/rail E requires manufacturer dimensions; not modelled')
+        raise ValueError('p.203: special block/rail E requires manufacturer dimensions; not modeled')
     if not re.fullmatch(r'M*(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})', rails):
         raise ValueError('p.203: matched-set count requires a canonical Roman numeral')
     roman_values = {'I': 1, 'V': 5, 'X': 10, 'L': 50, 'C': 100, 'D': 500, 'M': 1000}
     matched_rails = sum(-roman_values[v] if i+1 < len(rails) and roman_values[v] < roman_values[rails[i+1]]
                         else roman_values[v] for i, v in enumerate(rails))
     if opts:
-        raise ValueError('p.203/207: accessory combination requires separate dimensional validation; not modelled')
+        raise ValueError('p.203/207: accessory combination requires separate dimensional validation; not modeled')
     for length in (int(xl), int(yl)):
         row = LENGTHS[size]
         if length > int(row['maximum']) or length < 100:
             raise ValueError('p.203/209: rail length must be 100 to 1200 mm; AG30 1640/2040 entries conflict with maximum')
         if (length - 2*int(row['end'])) % int(row['pitch']):
-            raise ValueError('p.209: standard end distance 20 mm requires L=(n-1)P+40; special end distances not modelled')
+            raise ValueError('p.209: standard end distance 20 mm requires L=(n-1)P+40; special end distances not modeled')
     return CatalogueCode(code, model, int(count), int(xl), int(yl), preload, opts or '', xm, ym, matched_rails)
 
 def parse(code, **opts):

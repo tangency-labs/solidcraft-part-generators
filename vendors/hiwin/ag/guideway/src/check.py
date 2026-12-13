@@ -1,4 +1,5 @@
 """Independent specification ledger for the catalog dimensions and assembly."""
+from runtime.check import run_measure
 from .catalogue import SIZES
 
 
@@ -34,9 +35,36 @@ def evaluate(model, measured):
     return rows
 
 def check(part, design, out):
-    # Keep the complete assembly ledger visible to CI, including each rail's
-    # length, pitch and end distances, and every requested block. The recipe
-    # has no complete inspection adapter yet: absent probes must fail, rather
-    # than silently reducing an assembly to one row per catalog label.
-    from .assembly import evaluate as evaluate_assembly
-    return evaluate_assembly(part, {})
+    """Inspect named rails without selecting bodies by their expected sizes.
+
+    Missing or ambiguous bodies retain failed requirements. Block extraction
+    remains unavailable and its complete dimension ledger therefore fails.
+    """
+    from .assembly import evaluate as evaluate_assembly, evaluate_geometry
+    if design is None:
+        return evaluate_assembly(part, {})
+    measurement = run_measure(design, [
+        {'command': 'inspect.measure', 'params': {}}
+    ], out, 'ag-bodies')[0]
+    probes = {}
+    for axis in ('x', 'y'):
+        if getattr(part, axis + '_mounting') != 'R':
+            continue
+        name = axis.upper() + 'Rail'
+        bodies = [body for body in measurement.get('bodies', [])
+                  if body.get('name') == name]
+        if len(bodies) != 1:
+            continue
+        result = run_measure(design, [
+            {'command': 'model.faces', 'params': {'body': name}},
+            {'command': 'model.edges', 'params': {'body': name}},
+        ], out, 'ag-' + axis + '-rail')
+        # The host returns a list of body records for geometry queries.
+        def geometry(response, key):
+            if isinstance(response, dict):
+                return response.get(key, [])
+            return response[0].get(key, []) if len(response) == 1 else []
+        probes[axis] = dict(body=bodies[0],
+                            faces=geometry(result[0], 'faces'),
+                            edges=geometry(result[1], 'edges'))
+    return evaluate_geometry(part, probes)
