@@ -501,3 +501,37 @@ class EndViewReferences(unittest.TestCase):
         for code in ('QEH15CAZAC', 'EGR35R1000C', 'QEW25CB2R1000ZAP'):
             with self.assertRaisesRegex(ValueError, 'GAP:.*matching model'):
                 proof.drawing(code)
+
+
+class PackageTableKeys(unittest.TestCase):
+    def test_every_package_table_has_unique_nonempty_first_column(self):
+        import csv
+        from vendors.hiwin.qe.guideway.src.tables import tables
+        generated = tables('qe-guideway')
+        packages = ROOT/'vendors/hiwin/qe/guideway/parametric'
+        for path in packages.glob('*/tables/*.csv'):
+            with self.subTest(table=path.name), path.open(newline='') as stream:
+                rows = list(csv.reader(stream))
+                self.assertEqual(rows, generated[path.name])
+                self.assertEqual(rows[0][0], 'key')
+                keys = [row[0] for row in rows[1:]]
+                self.assertTrue(all(keys))
+                self.assertEqual(len(keys), len(set(keys)))
+                if path.name == 'blocks.csv':
+                    self.assertEqual(set(keys), set(qe.BLOCKS))
+                    for row in rows[1:]:
+                        self.assertEqual(dict(zip(rows[0], row)), qe.BLOCKS[row[0]])
+
+    def test_table_generation_rejects_repeated_missing_or_wrong_keys(self):
+        from unittest.mock import mock_open, patch
+        from vendors.hiwin.qe.guideway.src.tables import tables
+        cases = (
+            ('key,size\nQEH15SA,15\nQEH15SA,20\n', 'repeated key'),
+            ('key,size\n,15\n', 'empty or repeated key'),
+            ('size,key\n15,QEH15SA\n', 'first column must be key'),
+        )
+        for contents, reason in cases:
+            with self.subTest(contents=contents):
+                with patch.object(pathlib.Path, 'open', mock_open(read_data=contents)):
+                    with self.assertRaisesRegex(ValueError, reason):
+                        tables('qe-guideway')

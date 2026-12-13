@@ -876,7 +876,7 @@ Data tables (every row cites a source id and page):
 - `data/endviews.csv`: 30 rows
 - `data/protection.csv`: 40 rows
 
-Sources hash: `sha256:a013656af9e887b741778265737c2e0581370b76d6e75513506feb715f00f1ac` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:9b1a85ac99a535bef5cbd10182800ab63863b91967874f136e94a2fe85b0ed00` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -906,7 +906,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.qe.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:a013656af9e887b741778265737c2e0581370b76d6e75513506feb715f00f1ac"
+  "sources_hash": "sha256:9b1a85ac99a535bef5cbd10182800ab63863b91967874f136e94a2fe85b0ed00"
 }
 ```
 
