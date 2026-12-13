@@ -46,7 +46,7 @@ Data tables (every row cites a source id and page):
 - `data/rgw.csv`: 8 rows
 - `data/supplement.csv`: 30 rows
 
-Sources hash: `sha256:58b0909847bf5439ff5ed594df12b352b0e6222313959dbe39feecf32790b83b` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:5e73ed1184d29ab071cce4507bc84f48f839e75a0a92a22b6c1dcb905cf33398` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -78,7 +78,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.rg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:58b0909847bf5439ff5ed594df12b352b0e6222313959dbe39feecf32790b83b"
+  "sources_hash": "sha256:5e73ed1184d29ab071cce4507bc84f48f839e75a0a92a22b6c1dcb905cf33398"
 }
 ```
 

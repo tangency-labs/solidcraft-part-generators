@@ -599,3 +599,25 @@ class RGAuxiliaryAxes(unittest.TestCase):
                 grease['min'][0] -= .25
                 grease['max'][2] += .5
                 self.assertEqual(sum(r[0] is False for r in auxiliary()),6)
+
+
+class RGVectorScales(unittest.TestCase):
+    def test_two_axis_scale_ignores_other_strokes(self):
+        import importlib
+        from types import ModuleType
+        package = ModuleType('rg_vector_test')
+        package.__path__ = [str(DIRECTORY/'src')]
+        sys.modules[package.__name__] = package
+        measure = importlib.import_module('rg_vector_test.vector_measurements')
+        paths = [dict(op='stroke', width=.5, items=[('l', (0, 0), (60, 20))]),
+                 dict(op='stroke', width=.25, items=[('l', (0, 0), (90, 90))]),
+                 dict(op='stroke', width=.5, items=[('l', (0, 0), (200, 200))])]
+        spec = dict(clip=[0, 0, 100, 100], stroke_pt=.5)
+        result = measure.scales(paths, spec, 30, 20)
+        self.assertEqual(result['scale_x'], 2)
+        self.assertEqual(result['scale_y'], 1)
+        self.assertEqual(result['scale_x_vs_y'], 2)
+        self.assertEqual(result['uncertainty_x'], .125)
+        self.assertEqual(result['uncertainty_y'], .25)
+        with self.assertRaises(ValueError):
+            measure.scales([], spec, 30, 20)

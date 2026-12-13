@@ -2,7 +2,7 @@
 from .catalogue import parse, SIZES
 
 URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
-# The catalogue reuses one schematic end view for every size in each table.
+# The catalog reuses one schematic end view for every size in each table.
 # Clips and outline widths checked against the supplied single-page vector PDFs
 # using tools/proof strokes; public PDF index = printed page + 2 (zero based).
 DRAWINGS = {
@@ -27,6 +27,17 @@ def drawing(code):
                 source_html='HIWIN 2024 printed p.'+('166' if p.series == 'RGH' else '168'))
 
 
+def outline(code, pdf, spec):
+    from runtime.proof import drawing as dr
+    from runtime.proof.pdfvec import page_paths
+    from .vector_measurements import scales
+    paths = page_paths(str(pdf), spec['page'])
+    result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
+                        spec['size_mm'], spec['origin_mm'], paths=paths)
+    result.update(scales(paths, spec, *spec['size_mm']))
+    return result
+
+
 def dimensions(code, props, drw):
     p = parse(code)
     u0, u1, v0, v1 = props['bbox']
@@ -41,11 +52,13 @@ def independent(code, props, build):
 def notes(code, props, drw):
     ratio = drw.get('scale_x_vs_y')
     scale_note = ('GAP: schematic x/y scale ratio has not been measured.' if ratio is None else
-                  f'Schematic x/y scale ratio: {ratio:.6f}. Printed W and H set the diagnostic scale; no tuning or back-solve.')
+                  f'Schematic x/y scale ratio: {ratio:.6f} (1 is undistorted). Printed W and H set the diagnostic scale; no tuning or back-solve.')
     return [
         'Diagnostic comparison only: front end elevation contains caps, nipples and hidden lines absent from the section. It is not a proved outline match.',
         scale_note,
-        'GAP: flange steps, roller tracks and T/T1 end-face detail remain incomplete. Drawn-only values and half-stroke uncertainty have not been established.',
+        (f"Half-stroke reading uncertainty: X ±{drw['uncertainty_x']:.6f} mm; Y ±{drw['uncertainty_y']:.6f} mm. Separate printed W/H scales; diagnostic envelope only."
+         if 'uncertainty_x' in drw else 'GAP: half-stroke reading uncertainty unavailable.'),
+        'GAP: flange steps, roller tracks and T/T1 end-face detail remain incomplete. Individual drawn-only profile values have not been established; envelope reading uncertainties do not prove those features.',
         'Printed block kg and rail kg/m are in data/supplement.csv. GAP: roller tracks and internal reliefs are omitted, and approximate end envelopes have no material split; mass is not counted as a pass.',
         'Standalone block section has no rail. End-view overlay is diagnostic until a like-for-like exterior face and path selection are proved.',
     ]
