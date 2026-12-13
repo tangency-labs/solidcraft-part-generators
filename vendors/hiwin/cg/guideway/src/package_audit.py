@@ -1,0 +1,75 @@
+"""Offline package-limit audit; does not build or certify geometry.
+
+Run from the repository root with python3 followed by this file's path.
+"""
+import json
+from pathlib import Path
+import re
+import sys
+import tomllib
+
+ROOT = Path(__file__).resolve().parents[5]
+GEN = Path(__file__).resolve().parents[1]
+
+
+def audit(generator=GEN):
+    from runtime.rhai_depth import depths
+
+    failures = []
+    manifest = tomllib.loads((generator / 'generator.toml').read_text())
+    for entry, target in manifest['entry'].items():
+        module = target.split(':')[0]
+        if not (generator / 'src' / (module + '.py')).is_file():
+            failures.append(f'entry {entry}: missing module {module}')
+    for package in sorted((generator / 'parametric').iterdir()):
+        if not package.is_dir():
+            continue
+        for path in sorted(package.rglob('*')):
+            if path.is_file() and '__pycache__' not in path.parts and path.stat().st_size >= 200*1024:
+                failures.append(f'{path.relative_to(generator)}: {path.stat().st_size} bytes exceeds file limit')
+        for line, depth, inside in depths((package / 'generator.rhai').read_text()):
+            limit = 14 if inside else 12
+            if depth > limit:
+                failures.append(f'{package.name} reader line {line}: depth {depth} exceeds {limit}')
+        commands = json.loads((package / (package.name + '.recipe.json')).read_text())['commands']
+        parameters = {c['params']['name'] for c in commands if c['command'] == 'parameters.add'}
+        rows = {c['params']['name'] for c in commands if c['command'] == 'config.row'}
+        features = {c['params']['name'] for c in commands if 'name' in c['params']}
+        if len(parameters) > 64:
+            failures.append(f'{package.name}: {len(parameters)} parameters exceeds 64')
+        for command in commands:
+            kind, values = command['command'], command['params']
+            if kind == 'config.activate' and values.get('name', values.get('row')) not in rows:
+                failures.append(f'{package.name}: activation names no row')
+            if kind == 'config.column':
+                target = values.get('target', values.get('name', ''))
+                prefix, _, name = target.partition(':')
+                if name not in (parameters if prefix == 'param' else features):
+                    failures.append(f'{package.name}: unknown column target {target}')
+            if kind == 'config.row':
+                for key in values['values']:
+                    prefix, target = key.split(':', 1)
+                    if target not in (parameters if prefix == 'param' else features):
+                        failures.append(f'{package.name}: unknown configuration target {key}')
+            expressions = []
+            if kind == 'parameters.add' and values.get('unit') != 'text':
+                expressions.append(values['expression'])
+            if kind.startswith('solid.'):
+                for key in ('length', 'width', 'height', 'diameter', 'radius', 'corner', 'base'):
+                    value = values.get(key, [])
+                    expressions.extend(value if isinstance(value, list) else [value])
+            for expression in expressions:
+                names = set(re.findall(r'\b[A-Za-z_]\w*\b', str(expression)))
+                unknown = names - parameters - {'mm', 'deg', 'pi', 'sin', 'cos', 'tan', 'sqrt', 'abs', 'min', 'max'}
+                if unknown:
+                    failures.append(f'{package.name}: undeclared expression names {sorted(unknown)}')
+    return failures
+
+
+if __name__ == '__main__':
+    sys.path.insert(0, str(ROOT))
+    errors = audit()
+    for error in errors:
+        print(error)
+    print(f'Package audit: {len(errors)} failures')
+    raise SystemExit(bool(errors))
