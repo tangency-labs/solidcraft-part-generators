@@ -178,6 +178,10 @@ def remaining_requirements(code, family):
             tolerance = common['outer_diameter_tolerance' if label == 'D1' else 'width_tolerance']
             lo, hi = lo - tolerance, hi + tolerance
         bounds[label] = (lo, hi)
+    if family == 'through-holes' and 'through' in spec['mounting']:
+        interval = bounds.pop('S')
+        bounds['S left'] = interval
+        bounds['S right'] = interval
     bounds['counterbore diameter'] = (2 * float(spec['R']),) * 2
     if family != 'urethane':
         bounds['screw axial position'] = (float(spec['b' if family == 'shoulder' else 'B']) / 2,) * 2
@@ -204,7 +208,7 @@ def evaluate_remaining(code, family, observations):
                  ('allowable temperature', '70 C')]
     for label, expected in gaps:
         rows.rows.append((GAP, label, expected, '-', '', source,
-                          'DECLARED GAP: No family recipe or measurement adapter exists.'))
+                          'DECLARED GAP: Feature or measurement adapter is not implemented.'))
     return rows
 
 
@@ -233,11 +237,15 @@ def cylinder_observations(faces, family):
     # Exactly two centered radii identify the inner and outer walls.
     if len(centered) == 2:
         observations['D'] = 2 * min(c['radius'] for c in centered)
-    if family == 'counterbored':
+    if family in ('counterbored', 'through-holes'):
         mounts = [c for c in axial if abs(c['origin'][0]) > 1e-6
                   and abs(c['origin'][1]) < 1e-6]
         left = sorted((c for c in mounts if c['origin'][0] < 0), key=lambda c: c['radius'])
         right = sorted((c for c in mounts if c['origin'][0] > 0), key=lambda c: c['radius'])
+        if family == 'through-holes' and len(left) == len(right) == 1:
+            observations['S left'] = 2 * left[0]['radius']
+            observations['S right'] = 2 * right[0]['radius']
+            observations['P'] = right[0]['origin'][0] - left[0]['origin'][0]
         if len(left) == len(right) == 2:
             # Keep each side as an independent observation: never average a mismatch away.
             for side, group in (('left', left), ('right', right)):
@@ -268,7 +276,8 @@ def check(part, design, out):
     reply = result[1]
     faces = reply.get('faces', []) if isinstance(reply, dict) else reply[0]['faces']
     observations.update(cylinder_observations(faces, part.family))
-    rows = (evaluate(part.code, observations) if part.family == 'slit' else
+    rows = (evaluate_remaining(part.code, part.family, observations)
+            if part.family == 'through-holes' else evaluate(part.code, observations) if part.family == 'slit' else
             evaluate_mounting(part.code, part.family, observations))
     rows.at_least('inserted closed bodies', 1,
                   len(bodies) if all(b.get('closed') for b in bodies) else 0,

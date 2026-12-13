@@ -62,7 +62,7 @@ Sources hash: `sha256:0aaadecd2ec601b354452e53aa50e694ed87fae68455d7a25360b89fb9
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 33.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 32.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -73,7 +73,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Draft needs review; CI geometry validation pending.
 - Clamp threads and printed edge chamfers are absent. Datum perpendicularity, material properties and finish are not verified.
-- Only slit, split standard and two-hole counterbored designs are registered; other topology families are not modeled.
+- Only slit, split standard, two-hole counterbored and two-hole through mounting designs are registered; other topology families are not modeled.
 - Per-size drawing overlays and drawing uncertainty analysis remain outstanding. No drawing-match claim.
 - Unimplemented measurement probes are declared GAPs, never passes. Accessories are not modeled.
 

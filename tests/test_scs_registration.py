@@ -71,3 +71,31 @@ class CylinderProbes(unittest.TestCase):
                  self.cylinder(20, [0, 0, -1], [0, 0, -1])]
         self.assertEqual(cylinder_observations(faces, 'slit')['D'], 40)
         self.assertNotIn('D', cylinder_observations(faces[:1], 'slit'))
+
+
+class ThroughMounting(unittest.TestCase):
+    def test_both_mounting_diameters_fail_independently(self):
+        from vendors.misumi.scs.collar.src.check import cylinder_observations, evaluate_remaining
+        faces = [CylinderProbes.cylinder(2, [-10, 0, 0], [0, 0, 1]),
+                 CylinderProbes.cylinder(99, [10, 0, 0], [0, 0, -1])]
+        observed = cylinder_observations(faces, 'through-holes')
+        rows = evaluate_remaining('SCSM10-8', 'through-holes', observed).rows
+        self.assertEqual(observed['P'], 20)
+        self.assertIs(next(r[0] for r in rows if r[1] == 'S right'), False)
+        self.assertNotIn('D', observed)
+
+    def test_every_registered_size_has_one_recipe_row(self):
+        import json
+        from vendors.misumi.scs.collar.src.catalog import through_samples
+        recipe = json.loads((ROOT / 'parametric/scs-through/scs-through.recipe.json').read_text())
+        rows = {c['params']['name'] for c in recipe['commands'] if c['command'] == 'config.row'}
+        for code in through_samples():
+            if not code.startswith(('SCSM', 'PSCSM', 'SSCSM')):
+                continue
+            part = parse(code)
+            self.assertEqual(part.family, 'through-holes')
+            self.assertIn(part.spec['D'] + '-' + part.spec['B'], rows)
+        with self.assertRaisesRegex(ValueError, 'CONFLICT'):
+            parse('SCSM18-12')
+        with self.assertRaisesRegex(ValueError, 'valid type, not modeled'):
+            parse('SCSW10-10')

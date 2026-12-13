@@ -1,7 +1,7 @@
 # MISUMI US shaft collar migration audit
 
-Version 0.1.0 registers three draft recipe designs: slit standard (p.332),
-split standard (p.334), and two-hole counterbored mounting collars (p.337).
+Version 0.1.0 registers four draft recipe designs: slit standard (p.332),
+split standard (p.334), and two-hole counterbored mounting collars (p.337), and two-hole through mounting collars (p.338).
 CI geometry validation is pending; no Checked status is claimed.
 The checker measures the envelope, bore and identifiable cylinder patterns independently; pending probes and
 omitted manufacturing features appear as explicit GAP rows.
@@ -65,7 +65,7 @@ type note permits only starred Ds while the footnote excludes starred Ds.
 The original dots and stars remain in the data; no rule has been chosen to
 resolve that contradiction. These tables do not establish model support.
 
-The unregistered `parametric/scs-slit/` draft now contains a named-feature
+The registered `parametric/scs-slit/` draft now contains a named-feature
 SolidCraft recipe and Rhai reader for 39 unambiguous p.332 size rows (168
 available ordering combinations). It cuts the shaft bore, clamping slit,
 clearance hole and screw-head seat from a cylindrical blank. Z uses the lower
@@ -75,12 +75,12 @@ rows with parenthesized alternatives are refused pending interpretation.
 source rows independently of the design. Recipe and source parity have offline
 tests, but no geometry has been built or measured.
 
-This remains an incomplete draft: clamp threads, chamfers, independent runtime
-spec rows, drawing overlays and material/finish properties are outstanding.
-There is no root registration until those requirements are met. In particular,
+This remains an incomplete draft: clamp threads, chamfers, remaining runtime
+measurement probes, drawing overlays and material/finish properties are outstanding.
+Root registration enables CI discovery but does not establish Checked status. In particular,
 the draft reader now routes E-/C- codes to the mandatory Economy Series
 refusal before parsing US sizes, using a reproducible migration table. This
-remains unregistered and needs CI execution in SolidCraft.
+needs CI execution in SolidCraft.
 
 `src/check.py` now provides independent p.332 bounds and an observation
 evaluator for the slit draft. It preserves printed tolerances and the Z
@@ -104,16 +104,26 @@ is a declared GAP; measured values outside printed bounds still fail. Clamp thre
 GAPs pending recipes and measurement adapters. These helpers cannot establish
 Checked status or geometry support.
 
-The unregistered `parametric/scs-split` draft covers the 44 p.334 standard
+The registered `parametric/scs-split` draft covers the 44 p.334 standard
 split sizes (161 available type/size combinations). It uses named blank,
 bore, paired clearance/head-seat features and a full separating cut. The
 bore uses the midpoint of the printed positive deviations. Threads and
 chamfers are absent; material properties, drawing overlays and inserted
 geometry validation remain outstanding. Configuration status is needs_review.
 
-The unregistered `parametric/scs-counterbored` draft covers the 27 p.337
+The registered `parametric/scs-counterbored` draft covers the 27 p.337
 size rows for the two-hole SCSG/PSCSG/SSCSG family. Named axial through holes
 and counterbores use P, d1, d2 and t; the slit/clamp dimensions use the same
 page's independent table. Three-hole GT types are explicitly refused by this
 reader. Clamp threads and chamfers are still absent; no inserted geometry,
 material property or drawing-overlay pass is claimed.
+
+
+The registered `parametric/scs-through` draft covers 46 unambiguous p.338
+size rows and 138 SCSM/PSCSM/SSCSM ordering combinations. Named through cuts
+use the printed S and P; the bore, clamp and slit use the same page's table.
+D18 remains a source-conflict refusal. Tapped SCSW variants remain valid types
+not modeled; no plain cylinder is substituted for a thread. The checker
+measures mounting S separately on each side and P between their axes. Missing
+features and measurements remain GAPs. Printed threads, chamfers, manufacturing
+properties, overlays and CI geometry validation remain outstanding.
