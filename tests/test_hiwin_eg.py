@@ -332,6 +332,32 @@ class EgIndependentPositions(unittest.TestCase):
         sys.modules[name] = package
         cls.checker = importlib.import_module(name + '.check')
 
+    def test_assembly_heights_use_measured_rail_base(self):
+        from unittest.mock import patch
+        from copy import deepcopy
+        for size in eg.SIZES:
+            for series in ('EGH', 'EGW'):
+                part = eg.parse(f'{series}{size}CA2R1000')
+                for rail_shift, block_shift in ((0, 0), (2, 0), (2, 2), (None, 0)):
+                    bodies = []
+                    if rail_shift is not None:
+                        bodies.append({'name': 'Rail', 'bbox': {
+                            'min': [0, -part.rail['WR']/2, rail_shift],
+                            'max': [1000, part.rail['WR']/2, part.rail['HR']+rail_shift]}})
+                    for index in (1, 2):
+                        bodies.append({'name': f'Block {index}', 'bbox': {
+                            'min': [0, -part.block['W']/2, part.block['H1']+block_shift],
+                            'max': [part.block['L1'], part.block['W']/2,
+                                    part.block['H']+block_shift]}})
+                    with self.subTest(size=size, series=series, rail=rail_shift,
+                                      block=block_shift), patch.object(
+                            self.checker, 'run_measure', return_value=[{'bodies': deepcopy(bodies)}]):
+                        rows = self.checker.check(part, None, None).rows
+                        heights = [r for r in rows if r[1] in {
+                            f'Block {index} {label}' for index in (1, 2) for label in ('H', 'H1')}]
+                        self.assertEqual(len(heights), 4)
+                        self.assertTrue(all(r[0] is (rail_shift == block_shift) for r in heights))
+
     def test_missing_and_wrong_bores_retain_every_diameter_row(self):
         from unittest.mock import patch
         for size in eg.SIZES:

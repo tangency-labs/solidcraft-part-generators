@@ -66,7 +66,14 @@ def check(part, design, out):
         for i in range(part.n_blocks):
             bounds = bodies.get(f'Block {i+1}', {}).get('bbox', {})
             lo, hi = bounds.get('min', [None]*3), bounds.get('max', [None]*3)
-            for label, expected, actual in [('H', part.block['H'], hi[2]), ('H1', part.block['H1'], lo[2]), ('W', part.block['W'], None if lo[1] is None else hi[1]-lo[1]), ('L1', part.block['L1'], None if lo[0] is None else hi[0]-lo[0])]:
+            # H and H1 are measured from the rail base in the assembly
+            # drawing, not from the world's origin. A missing rail datum must
+            # fail rather than silently substituting its nominal location.
+            base = (0 if part.kind == 'block' else
+                    bodies.get('Rail', {}).get('bbox', {}).get('min', [None]*3)[2])
+            height = None if hi[2] is None or base is None else hi[2]-base
+            clearance = None if lo[2] is None or base is None else lo[2]-base
+            for label, expected, actual in [('H', part.block['H'], height), ('H1', part.block['H1'], clearance), ('W', part.block['W'], None if lo[1] is None else hi[1]-lo[1]), ('L1', part.block['L1'], None if lo[0] is None else hi[0]-lo[0])]:
                 rows.num(f'Block {i+1} {label}', expected, actual, .005, block_source)
     # Keep unmodeled printed features visible as declared gaps. Measurements
     # of implemented geometry must still fail when the kernel returns no value.
