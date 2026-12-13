@@ -1,11 +1,17 @@
 format = "solidcraft-generator/2"
 id = "hg-guideway"
-name = "HIWIN HG guideway draft envelopes"
+name = "HIWIN HG guideway"
 license = "CC0-1.0"
 model = "hg-guideway.sc"
 
 [parameters]
-ordering_code = { type = "text", min = 1, max = 128 }
+ordering_code = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9+/. ]" }
+
+block0_K1 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_K2 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_G = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_H2 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block0_H3 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 
 rail_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 rail_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }

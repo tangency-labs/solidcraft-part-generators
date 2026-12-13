@@ -611,78 +611,75 @@
       }
     },
     {
-      "command": "sketch.create",
+      "command": "solid.cylinder",
       "params": {
-        "name": "gblockS_block0_HoleSketch",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            "block0_top"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        }
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
+        "name": "gblockS_block0_MountingHoles1",
+        "diameter": "block_bore",
+        "height": "block0_tap_depth",
+        "axis": "Z",
+        "base": [
           "block0_centre-block0_spacing_c/2",
-          "-block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre-block0_spacing_c/2",
-          "block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre+block0_spacing_c/2",
-          "-block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre+block0_spacing_c/2",
-          "block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "name": "gblockS_block0_MountingHoles",
-        "sketch": "gblockS_block0_HoleSketch",
+          "-block0_spacing_b/2",
+          "block0_top-(block0_tap_depth)"
+        ],
+        "operation": "cut",
         "targets": [
           "gblockS_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockS_block0_MountingHoles2",
+        "diameter": "block_bore",
+        "height": "block0_tap_depth",
+        "axis": "Z",
+        "base": [
+          "block0_centre-block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_top-(block0_tap_depth)"
         ],
-        "depth": "block0_tap_depth",
-        "diameter": "block_bore"
+        "operation": "cut",
+        "targets": [
+          "gblockS_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockS_block0_MountingHoles3",
+        "diameter": "block_bore",
+        "height": "block0_tap_depth",
+        "axis": "Z",
+        "base": [
+          "block0_centre+block0_spacing_c/2",
+          "-block0_spacing_b/2",
+          "block0_top-(block0_tap_depth)"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gblockS_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockS_block0_MountingHoles4",
+        "diameter": "block_bore",
+        "height": "block0_tap_depth",
+        "axis": "Z",
+        "base": [
+          "block0_centre+block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_top-(block0_tap_depth)"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gblockS_Block1"
+        ]
       }
     },
     {
@@ -930,77 +927,75 @@
       }
     },
     {
-      "command": "sketch.create",
+      "command": "solid.cylinder",
       "params": {
-        "name": "gblockF_block0_HoleSketch",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            "block0_top"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        }
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
+        "name": "gblockF_block0_MountingHoles1",
+        "diameter": "block_bore",
+        "height": "block0_top-block0_bottom",
+        "axis": "Z",
+        "base": [
           "block0_centre-block0_spacing_c/2",
-          "-block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre-block0_spacing_c/2",
-          "block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre+block0_spacing_c/2",
-          "-block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre+block0_spacing_c/2",
-          "block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "name": "gblockF_block0_MountingHoles",
-        "sketch": "gblockF_block0_HoleSketch",
+          "-block0_spacing_b/2",
+          "block0_top-(block0_top-block0_bottom)"
+        ],
+        "operation": "cut",
         "targets": [
           "gblockF_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockF_block0_MountingHoles2",
+        "diameter": "block_bore",
+        "height": "block0_top-block0_bottom",
+        "axis": "Z",
+        "base": [
+          "block0_centre-block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_top-(block0_top-block0_bottom)"
         ],
-        "diameter": "block_bore"
+        "operation": "cut",
+        "targets": [
+          "gblockF_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockF_block0_MountingHoles3",
+        "diameter": "block_bore",
+        "height": "block0_top-block0_bottom",
+        "axis": "Z",
+        "base": [
+          "block0_centre+block0_spacing_c/2",
+          "-block0_spacing_b/2",
+          "block0_top-(block0_top-block0_bottom)"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gblockF_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockF_block0_MountingHoles4",
+        "diameter": "block_bore",
+        "height": "block0_top-block0_bottom",
+        "axis": "Z",
+        "base": [
+          "block0_centre+block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_top-(block0_top-block0_bottom)"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gblockF_Block1"
+        ]
       }
     },
     {
@@ -1366,78 +1361,75 @@
       }
     },
     {
-      "command": "sketch.create",
+      "command": "solid.cylinder",
       "params": {
-        "name": "gsetRS_block0_HoleSketch",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            "block0_top"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        }
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
+        "name": "gsetRS_block0_MountingHoles1",
+        "diameter": "block_bore",
+        "height": "block0_tap_depth",
+        "axis": "Z",
+        "base": [
           "block0_centre-block0_spacing_c/2",
-          "-block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre-block0_spacing_c/2",
-          "block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre+block0_spacing_c/2",
-          "-block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre+block0_spacing_c/2",
-          "block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "name": "gsetRS_block0_MountingHoles",
-        "sketch": "gsetRS_block0_HoleSketch",
+          "-block0_spacing_b/2",
+          "block0_top-(block0_tap_depth)"
+        ],
+        "operation": "cut",
         "targets": [
           "gsetRS_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRS_block0_MountingHoles2",
+        "diameter": "block_bore",
+        "height": "block0_tap_depth",
+        "axis": "Z",
+        "base": [
+          "block0_centre-block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_top-(block0_tap_depth)"
         ],
-        "depth": "block0_tap_depth",
-        "diameter": "block_bore"
+        "operation": "cut",
+        "targets": [
+          "gsetRS_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRS_block0_MountingHoles3",
+        "diameter": "block_bore",
+        "height": "block0_tap_depth",
+        "axis": "Z",
+        "base": [
+          "block0_centre+block0_spacing_c/2",
+          "-block0_spacing_b/2",
+          "block0_top-(block0_tap_depth)"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetRS_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRS_block0_MountingHoles4",
+        "diameter": "block_bore",
+        "height": "block0_tap_depth",
+        "axis": "Z",
+        "base": [
+          "block0_centre+block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_top-(block0_tap_depth)"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetRS_Block1"
+        ]
       }
     },
     {
@@ -1795,77 +1787,75 @@
       }
     },
     {
-      "command": "sketch.create",
+      "command": "solid.cylinder",
       "params": {
-        "name": "gsetRF_block0_HoleSketch",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            "block0_top"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        }
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
+        "name": "gsetRF_block0_MountingHoles1",
+        "diameter": "block_bore",
+        "height": "block0_top-block0_bottom",
+        "axis": "Z",
+        "base": [
           "block0_centre-block0_spacing_c/2",
-          "-block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre-block0_spacing_c/2",
-          "block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre+block0_spacing_c/2",
-          "-block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre+block0_spacing_c/2",
-          "block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "name": "gsetRF_block0_MountingHoles",
-        "sketch": "gsetRF_block0_HoleSketch",
+          "-block0_spacing_b/2",
+          "block0_top-(block0_top-block0_bottom)"
+        ],
+        "operation": "cut",
         "targets": [
           "gsetRF_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRF_block0_MountingHoles2",
+        "diameter": "block_bore",
+        "height": "block0_top-block0_bottom",
+        "axis": "Z",
+        "base": [
+          "block0_centre-block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_top-(block0_top-block0_bottom)"
         ],
-        "diameter": "block_bore"
+        "operation": "cut",
+        "targets": [
+          "gsetRF_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRF_block0_MountingHoles3",
+        "diameter": "block_bore",
+        "height": "block0_top-block0_bottom",
+        "axis": "Z",
+        "base": [
+          "block0_centre+block0_spacing_c/2",
+          "-block0_spacing_b/2",
+          "block0_top-(block0_top-block0_bottom)"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetRF_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRF_block0_MountingHoles4",
+        "diameter": "block_bore",
+        "height": "block0_top-block0_bottom",
+        "axis": "Z",
+        "base": [
+          "block0_centre+block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_top-(block0_top-block0_bottom)"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetRF_Block1"
+        ]
       }
     },
     {
@@ -2263,78 +2253,75 @@
       }
     },
     {
-      "command": "sketch.create",
+      "command": "solid.cylinder",
       "params": {
-        "name": "gsetTS_block0_HoleSketch",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            "block0_top"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        }
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
+        "name": "gsetTS_block0_MountingHoles1",
+        "diameter": "block_bore",
+        "height": "block0_tap_depth",
+        "axis": "Z",
+        "base": [
           "block0_centre-block0_spacing_c/2",
-          "-block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre-block0_spacing_c/2",
-          "block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre+block0_spacing_c/2",
-          "-block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre+block0_spacing_c/2",
-          "block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "name": "gsetTS_block0_MountingHoles",
-        "sketch": "gsetTS_block0_HoleSketch",
+          "-block0_spacing_b/2",
+          "block0_top-(block0_tap_depth)"
+        ],
+        "operation": "cut",
         "targets": [
           "gsetTS_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTS_block0_MountingHoles2",
+        "diameter": "block_bore",
+        "height": "block0_tap_depth",
+        "axis": "Z",
+        "base": [
+          "block0_centre-block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_top-(block0_tap_depth)"
         ],
-        "depth": "block0_tap_depth",
-        "diameter": "block_bore"
+        "operation": "cut",
+        "targets": [
+          "gsetTS_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTS_block0_MountingHoles3",
+        "diameter": "block_bore",
+        "height": "block0_tap_depth",
+        "axis": "Z",
+        "base": [
+          "block0_centre+block0_spacing_c/2",
+          "-block0_spacing_b/2",
+          "block0_top-(block0_tap_depth)"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetTS_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTS_block0_MountingHoles4",
+        "diameter": "block_bore",
+        "height": "block0_tap_depth",
+        "axis": "Z",
+        "base": [
+          "block0_centre+block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_top-(block0_tap_depth)"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetTS_Block1"
+        ]
       }
     },
     {
@@ -2690,77 +2677,75 @@
       }
     },
     {
-      "command": "sketch.create",
+      "command": "solid.cylinder",
       "params": {
-        "name": "gsetTF_block0_HoleSketch",
-        "plane": {
-          "origin": [
-            0,
-            0,
-            "block0_top"
-          ],
-          "x_dir": [
-            1,
-            0,
-            0
-          ],
-          "y_dir": [
-            0,
-            1,
-            0
-          ]
-        }
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
+        "name": "gsetTF_block0_MountingHoles1",
+        "diameter": "block_bore",
+        "height": "block0_top-block0_bottom",
+        "axis": "Z",
+        "base": [
           "block0_centre-block0_spacing_c/2",
-          "-block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre-block0_spacing_c/2",
-          "block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre+block0_spacing_c/2",
-          "-block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.point",
-      "params": {
-        "point": [
-          "block0_centre+block0_spacing_c/2",
-          "block0_spacing_b/2"
-        ]
-      }
-    },
-    {
-      "command": "sketch.finish",
-      "params": {}
-    },
-    {
-      "command": "solid.hole",
-      "params": {
-        "name": "gsetTF_block0_MountingHoles",
-        "sketch": "gsetTF_block0_HoleSketch",
+          "-block0_spacing_b/2",
+          "block0_top-(block0_top-block0_bottom)"
+        ],
+        "operation": "cut",
         "targets": [
           "gsetTF_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTF_block0_MountingHoles2",
+        "diameter": "block_bore",
+        "height": "block0_top-block0_bottom",
+        "axis": "Z",
+        "base": [
+          "block0_centre-block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_top-(block0_top-block0_bottom)"
         ],
-        "diameter": "block_bore"
+        "operation": "cut",
+        "targets": [
+          "gsetTF_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTF_block0_MountingHoles3",
+        "diameter": "block_bore",
+        "height": "block0_top-block0_bottom",
+        "axis": "Z",
+        "base": [
+          "block0_centre+block0_spacing_c/2",
+          "-block0_spacing_b/2",
+          "block0_top-(block0_top-block0_bottom)"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetTF_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTF_block0_MountingHoles4",
+        "diameter": "block_bore",
+        "height": "block0_top-block0_bottom",
+        "axis": "Z",
+        "base": [
+          "block0_centre+block0_spacing_c/2",
+          "block0_spacing_b/2",
+          "block0_top-(block0_top-block0_bottom)"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetTF_Block1"
+        ]
       }
     },
     {
@@ -2976,16 +2961,20 @@
           "gblockS_block0_EndChannel-1",
           "gblockS_block0_End1 (appearance, approximate)",
           "gblockS_block0_EndChannel1",
-          "gblockS_block0_HoleSketch",
-          "gblockS_block0_MountingHoles",
+          "gblockS_block0_MountingHoles1",
+          "gblockS_block0_MountingHoles2",
+          "gblockS_block0_MountingHoles3",
+          "gblockS_block0_MountingHoles4",
           "gblockF_Block1",
           "gblockF_block0_Channel",
           "gblockF_block0_End-1 (appearance, approximate)",
           "gblockF_block0_EndChannel-1",
           "gblockF_block0_End1 (appearance, approximate)",
           "gblockF_block0_EndChannel1",
-          "gblockF_block0_HoleSketch",
-          "gblockF_block0_MountingHoles",
+          "gblockF_block0_MountingHoles1",
+          "gblockF_block0_MountingHoles2",
+          "gblockF_block0_MountingHoles3",
+          "gblockF_block0_MountingHoles4",
           "gsetRS_Rail",
           "gsetRS_RailHoleSketch",
           "gsetRS_RailHole",
@@ -2996,8 +2985,10 @@
           "gsetRS_block0_EndChannel-1",
           "gsetRS_block0_End1 (appearance, approximate)",
           "gsetRS_block0_EndChannel1",
-          "gsetRS_block0_HoleSketch",
-          "gsetRS_block0_MountingHoles",
+          "gsetRS_block0_MountingHoles1",
+          "gsetRS_block0_MountingHoles2",
+          "gsetRS_block0_MountingHoles3",
+          "gsetRS_block0_MountingHoles4",
           "gsetRS_Blocks",
           "gsetRF_Rail",
           "gsetRF_RailHoleSketch",
@@ -3009,8 +3000,10 @@
           "gsetRF_block0_EndChannel-1",
           "gsetRF_block0_End1 (appearance, approximate)",
           "gsetRF_block0_EndChannel1",
-          "gsetRF_block0_HoleSketch",
-          "gsetRF_block0_MountingHoles",
+          "gsetRF_block0_MountingHoles1",
+          "gsetRF_block0_MountingHoles2",
+          "gsetRF_block0_MountingHoles3",
+          "gsetRF_block0_MountingHoles4",
           "gsetRF_Blocks",
           "gsetTS_Rail",
           "gsetTS_RailHoleSketch",
@@ -3022,8 +3015,10 @@
           "gsetTS_block0_EndChannel-1",
           "gsetTS_block0_End1 (appearance, approximate)",
           "gsetTS_block0_EndChannel1",
-          "gsetTS_block0_HoleSketch",
-          "gsetTS_block0_MountingHoles",
+          "gsetTS_block0_MountingHoles1",
+          "gsetTS_block0_MountingHoles2",
+          "gsetTS_block0_MountingHoles3",
+          "gsetTS_block0_MountingHoles4",
           "gsetTS_Blocks",
           "gsetTF_Rail",
           "gsetTF_RailHoleSketch",
@@ -3035,8 +3030,10 @@
           "gsetTF_block0_EndChannel-1",
           "gsetTF_block0_End1 (appearance, approximate)",
           "gsetTF_block0_EndChannel1",
-          "gsetTF_block0_HoleSketch",
-          "gsetTF_block0_MountingHoles",
+          "gsetTF_block0_MountingHoles1",
+          "gsetTF_block0_MountingHoles2",
+          "gsetTF_block0_MountingHoles3",
+          "gsetTF_block0_MountingHoles4",
           "gsetTF_Blocks",
           "gblockS_block0_TopPort-1 (appearance, approximate)",
           "gblockS_block0_SidePort-1 (appearance, approximate)",
@@ -3114,16 +3111,20 @@
           "suppress:gblockS_block0_EndChannel-1": true,
           "suppress:gblockS_block0_End1 (appearance, approximate)": true,
           "suppress:gblockS_block0_EndChannel1": true,
-          "suppress:gblockS_block0_HoleSketch": true,
-          "suppress:gblockS_block0_MountingHoles": true,
+          "suppress:gblockS_block0_MountingHoles1": true,
+          "suppress:gblockS_block0_MountingHoles2": true,
+          "suppress:gblockS_block0_MountingHoles3": true,
+          "suppress:gblockS_block0_MountingHoles4": true,
           "suppress:gblockF_Block1": true,
           "suppress:gblockF_block0_Channel": true,
           "suppress:gblockF_block0_End-1 (appearance, approximate)": true,
           "suppress:gblockF_block0_EndChannel-1": true,
           "suppress:gblockF_block0_End1 (appearance, approximate)": true,
           "suppress:gblockF_block0_EndChannel1": true,
-          "suppress:gblockF_block0_HoleSketch": true,
-          "suppress:gblockF_block0_MountingHoles": true,
+          "suppress:gblockF_block0_MountingHoles1": true,
+          "suppress:gblockF_block0_MountingHoles2": true,
+          "suppress:gblockF_block0_MountingHoles3": true,
+          "suppress:gblockF_block0_MountingHoles4": true,
           "suppress:gsetRS_Rail": true,
           "suppress:gsetRS_RailHoleSketch": true,
           "suppress:gsetRS_RailHole": true,
@@ -3134,8 +3135,10 @@
           "suppress:gsetRS_block0_EndChannel-1": true,
           "suppress:gsetRS_block0_End1 (appearance, approximate)": true,
           "suppress:gsetRS_block0_EndChannel1": true,
-          "suppress:gsetRS_block0_HoleSketch": true,
-          "suppress:gsetRS_block0_MountingHoles": true,
+          "suppress:gsetRS_block0_MountingHoles1": true,
+          "suppress:gsetRS_block0_MountingHoles2": true,
+          "suppress:gsetRS_block0_MountingHoles3": true,
+          "suppress:gsetRS_block0_MountingHoles4": true,
           "suppress:gsetRS_Blocks": true,
           "suppress:gsetRF_Rail": true,
           "suppress:gsetRF_RailHoleSketch": true,
@@ -3147,8 +3150,10 @@
           "suppress:gsetRF_block0_EndChannel-1": true,
           "suppress:gsetRF_block0_End1 (appearance, approximate)": true,
           "suppress:gsetRF_block0_EndChannel1": true,
-          "suppress:gsetRF_block0_HoleSketch": true,
-          "suppress:gsetRF_block0_MountingHoles": true,
+          "suppress:gsetRF_block0_MountingHoles1": true,
+          "suppress:gsetRF_block0_MountingHoles2": true,
+          "suppress:gsetRF_block0_MountingHoles3": true,
+          "suppress:gsetRF_block0_MountingHoles4": true,
           "suppress:gsetRF_Blocks": true,
           "suppress:gsetTS_Rail": true,
           "suppress:gsetTS_RailHoleSketch": true,
@@ -3160,8 +3165,10 @@
           "suppress:gsetTS_block0_EndChannel-1": true,
           "suppress:gsetTS_block0_End1 (appearance, approximate)": true,
           "suppress:gsetTS_block0_EndChannel1": true,
-          "suppress:gsetTS_block0_HoleSketch": true,
-          "suppress:gsetTS_block0_MountingHoles": true,
+          "suppress:gsetTS_block0_MountingHoles1": true,
+          "suppress:gsetTS_block0_MountingHoles2": true,
+          "suppress:gsetTS_block0_MountingHoles3": true,
+          "suppress:gsetTS_block0_MountingHoles4": true,
           "suppress:gsetTS_Blocks": true,
           "suppress:gsetTF_Rail": true,
           "suppress:gsetTF_RailHoleSketch": true,
@@ -3173,8 +3180,10 @@
           "suppress:gsetTF_block0_EndChannel-1": true,
           "suppress:gsetTF_block0_End1 (appearance, approximate)": true,
           "suppress:gsetTF_block0_EndChannel1": true,
-          "suppress:gsetTF_block0_HoleSketch": true,
-          "suppress:gsetTF_block0_MountingHoles": true,
+          "suppress:gsetTF_block0_MountingHoles1": true,
+          "suppress:gsetTF_block0_MountingHoles2": true,
+          "suppress:gsetTF_block0_MountingHoles3": true,
+          "suppress:gsetTF_block0_MountingHoles4": true,
           "suppress:gsetTF_Blocks": true,
           "suppress:gblockS_block0_TopPort-1 (appearance, approximate)": true,
           "suppress:gblockS_block0_SidePort-1 (appearance, approximate)": true,
@@ -3252,16 +3261,20 @@
           "suppress:gblockS_block0_EndChannel-1": true,
           "suppress:gblockS_block0_End1 (appearance, approximate)": true,
           "suppress:gblockS_block0_EndChannel1": true,
-          "suppress:gblockS_block0_HoleSketch": true,
-          "suppress:gblockS_block0_MountingHoles": true,
+          "suppress:gblockS_block0_MountingHoles1": true,
+          "suppress:gblockS_block0_MountingHoles2": true,
+          "suppress:gblockS_block0_MountingHoles3": true,
+          "suppress:gblockS_block0_MountingHoles4": true,
           "suppress:gblockF_Block1": true,
           "suppress:gblockF_block0_Channel": true,
           "suppress:gblockF_block0_End-1 (appearance, approximate)": true,
           "suppress:gblockF_block0_EndChannel-1": true,
           "suppress:gblockF_block0_End1 (appearance, approximate)": true,
           "suppress:gblockF_block0_EndChannel1": true,
-          "suppress:gblockF_block0_HoleSketch": true,
-          "suppress:gblockF_block0_MountingHoles": true,
+          "suppress:gblockF_block0_MountingHoles1": true,
+          "suppress:gblockF_block0_MountingHoles2": true,
+          "suppress:gblockF_block0_MountingHoles3": true,
+          "suppress:gblockF_block0_MountingHoles4": true,
           "suppress:gsetRS_Rail": true,
           "suppress:gsetRS_RailHoleSketch": true,
           "suppress:gsetRS_RailHole": true,
@@ -3272,8 +3285,10 @@
           "suppress:gsetRS_block0_EndChannel-1": true,
           "suppress:gsetRS_block0_End1 (appearance, approximate)": true,
           "suppress:gsetRS_block0_EndChannel1": true,
-          "suppress:gsetRS_block0_HoleSketch": true,
-          "suppress:gsetRS_block0_MountingHoles": true,
+          "suppress:gsetRS_block0_MountingHoles1": true,
+          "suppress:gsetRS_block0_MountingHoles2": true,
+          "suppress:gsetRS_block0_MountingHoles3": true,
+          "suppress:gsetRS_block0_MountingHoles4": true,
           "suppress:gsetRS_Blocks": true,
           "suppress:gsetRF_Rail": true,
           "suppress:gsetRF_RailHoleSketch": true,
@@ -3285,8 +3300,10 @@
           "suppress:gsetRF_block0_EndChannel-1": true,
           "suppress:gsetRF_block0_End1 (appearance, approximate)": true,
           "suppress:gsetRF_block0_EndChannel1": true,
-          "suppress:gsetRF_block0_HoleSketch": true,
-          "suppress:gsetRF_block0_MountingHoles": true,
+          "suppress:gsetRF_block0_MountingHoles1": true,
+          "suppress:gsetRF_block0_MountingHoles2": true,
+          "suppress:gsetRF_block0_MountingHoles3": true,
+          "suppress:gsetRF_block0_MountingHoles4": true,
           "suppress:gsetRF_Blocks": true,
           "suppress:gsetTS_Rail": true,
           "suppress:gsetTS_RailHoleSketch": true,
@@ -3298,8 +3315,10 @@
           "suppress:gsetTS_block0_EndChannel-1": true,
           "suppress:gsetTS_block0_End1 (appearance, approximate)": true,
           "suppress:gsetTS_block0_EndChannel1": true,
-          "suppress:gsetTS_block0_HoleSketch": true,
-          "suppress:gsetTS_block0_MountingHoles": true,
+          "suppress:gsetTS_block0_MountingHoles1": true,
+          "suppress:gsetTS_block0_MountingHoles2": true,
+          "suppress:gsetTS_block0_MountingHoles3": true,
+          "suppress:gsetTS_block0_MountingHoles4": true,
           "suppress:gsetTS_Blocks": true,
           "suppress:gsetTF_Rail": true,
           "suppress:gsetTF_RailHoleSketch": true,
@@ -3311,8 +3330,10 @@
           "suppress:gsetTF_block0_EndChannel-1": true,
           "suppress:gsetTF_block0_End1 (appearance, approximate)": true,
           "suppress:gsetTF_block0_EndChannel1": true,
-          "suppress:gsetTF_block0_HoleSketch": true,
-          "suppress:gsetTF_block0_MountingHoles": true,
+          "suppress:gsetTF_block0_MountingHoles1": true,
+          "suppress:gsetTF_block0_MountingHoles2": true,
+          "suppress:gsetTF_block0_MountingHoles3": true,
+          "suppress:gsetTF_block0_MountingHoles4": true,
           "suppress:gsetTF_Blocks": true,
           "suppress:gblockS_block0_TopPort-1 (appearance, approximate)": true,
           "suppress:gblockS_block0_SidePort-1 (appearance, approximate)": true,
@@ -3390,16 +3411,20 @@
           "suppress:gblockS_block0_EndChannel-1": false,
           "suppress:gblockS_block0_End1 (appearance, approximate)": false,
           "suppress:gblockS_block0_EndChannel1": false,
-          "suppress:gblockS_block0_HoleSketch": false,
-          "suppress:gblockS_block0_MountingHoles": false,
+          "suppress:gblockS_block0_MountingHoles1": false,
+          "suppress:gblockS_block0_MountingHoles2": false,
+          "suppress:gblockS_block0_MountingHoles3": false,
+          "suppress:gblockS_block0_MountingHoles4": false,
           "suppress:gblockF_Block1": true,
           "suppress:gblockF_block0_Channel": true,
           "suppress:gblockF_block0_End-1 (appearance, approximate)": true,
           "suppress:gblockF_block0_EndChannel-1": true,
           "suppress:gblockF_block0_End1 (appearance, approximate)": true,
           "suppress:gblockF_block0_EndChannel1": true,
-          "suppress:gblockF_block0_HoleSketch": true,
-          "suppress:gblockF_block0_MountingHoles": true,
+          "suppress:gblockF_block0_MountingHoles1": true,
+          "suppress:gblockF_block0_MountingHoles2": true,
+          "suppress:gblockF_block0_MountingHoles3": true,
+          "suppress:gblockF_block0_MountingHoles4": true,
           "suppress:gsetRS_Rail": true,
           "suppress:gsetRS_RailHoleSketch": true,
           "suppress:gsetRS_RailHole": true,
@@ -3410,8 +3435,10 @@
           "suppress:gsetRS_block0_EndChannel-1": true,
           "suppress:gsetRS_block0_End1 (appearance, approximate)": true,
           "suppress:gsetRS_block0_EndChannel1": true,
-          "suppress:gsetRS_block0_HoleSketch": true,
-          "suppress:gsetRS_block0_MountingHoles": true,
+          "suppress:gsetRS_block0_MountingHoles1": true,
+          "suppress:gsetRS_block0_MountingHoles2": true,
+          "suppress:gsetRS_block0_MountingHoles3": true,
+          "suppress:gsetRS_block0_MountingHoles4": true,
           "suppress:gsetRS_Blocks": true,
           "suppress:gsetRF_Rail": true,
           "suppress:gsetRF_RailHoleSketch": true,
@@ -3423,8 +3450,10 @@
           "suppress:gsetRF_block0_EndChannel-1": true,
           "suppress:gsetRF_block0_End1 (appearance, approximate)": true,
           "suppress:gsetRF_block0_EndChannel1": true,
-          "suppress:gsetRF_block0_HoleSketch": true,
-          "suppress:gsetRF_block0_MountingHoles": true,
+          "suppress:gsetRF_block0_MountingHoles1": true,
+          "suppress:gsetRF_block0_MountingHoles2": true,
+          "suppress:gsetRF_block0_MountingHoles3": true,
+          "suppress:gsetRF_block0_MountingHoles4": true,
           "suppress:gsetRF_Blocks": true,
           "suppress:gsetTS_Rail": true,
           "suppress:gsetTS_RailHoleSketch": true,
@@ -3436,8 +3465,10 @@
           "suppress:gsetTS_block0_EndChannel-1": true,
           "suppress:gsetTS_block0_End1 (appearance, approximate)": true,
           "suppress:gsetTS_block0_EndChannel1": true,
-          "suppress:gsetTS_block0_HoleSketch": true,
-          "suppress:gsetTS_block0_MountingHoles": true,
+          "suppress:gsetTS_block0_MountingHoles1": true,
+          "suppress:gsetTS_block0_MountingHoles2": true,
+          "suppress:gsetTS_block0_MountingHoles3": true,
+          "suppress:gsetTS_block0_MountingHoles4": true,
           "suppress:gsetTS_Blocks": true,
           "suppress:gsetTF_Rail": true,
           "suppress:gsetTF_RailHoleSketch": true,
@@ -3449,8 +3480,10 @@
           "suppress:gsetTF_block0_EndChannel-1": true,
           "suppress:gsetTF_block0_End1 (appearance, approximate)": true,
           "suppress:gsetTF_block0_EndChannel1": true,
-          "suppress:gsetTF_block0_HoleSketch": true,
-          "suppress:gsetTF_block0_MountingHoles": true,
+          "suppress:gsetTF_block0_MountingHoles1": true,
+          "suppress:gsetTF_block0_MountingHoles2": true,
+          "suppress:gsetTF_block0_MountingHoles3": true,
+          "suppress:gsetTF_block0_MountingHoles4": true,
           "suppress:gsetTF_Blocks": true,
           "suppress:gblockS_block0_TopPort-1 (appearance, approximate)": false,
           "suppress:gblockS_block0_SidePort-1 (appearance, approximate)": false,
@@ -3528,16 +3561,20 @@
           "suppress:gblockS_block0_EndChannel-1": true,
           "suppress:gblockS_block0_End1 (appearance, approximate)": true,
           "suppress:gblockS_block0_EndChannel1": true,
-          "suppress:gblockS_block0_HoleSketch": true,
-          "suppress:gblockS_block0_MountingHoles": true,
+          "suppress:gblockS_block0_MountingHoles1": true,
+          "suppress:gblockS_block0_MountingHoles2": true,
+          "suppress:gblockS_block0_MountingHoles3": true,
+          "suppress:gblockS_block0_MountingHoles4": true,
           "suppress:gblockF_Block1": false,
           "suppress:gblockF_block0_Channel": false,
           "suppress:gblockF_block0_End-1 (appearance, approximate)": false,
           "suppress:gblockF_block0_EndChannel-1": false,
           "suppress:gblockF_block0_End1 (appearance, approximate)": false,
           "suppress:gblockF_block0_EndChannel1": false,
-          "suppress:gblockF_block0_HoleSketch": false,
-          "suppress:gblockF_block0_MountingHoles": false,
+          "suppress:gblockF_block0_MountingHoles1": false,
+          "suppress:gblockF_block0_MountingHoles2": false,
+          "suppress:gblockF_block0_MountingHoles3": false,
+          "suppress:gblockF_block0_MountingHoles4": false,
           "suppress:gsetRS_Rail": true,
           "suppress:gsetRS_RailHoleSketch": true,
           "suppress:gsetRS_RailHole": true,
@@ -3548,8 +3585,10 @@
           "suppress:gsetRS_block0_EndChannel-1": true,
           "suppress:gsetRS_block0_End1 (appearance, approximate)": true,
           "suppress:gsetRS_block0_EndChannel1": true,
-          "suppress:gsetRS_block0_HoleSketch": true,
-          "suppress:gsetRS_block0_MountingHoles": true,
+          "suppress:gsetRS_block0_MountingHoles1": true,
+          "suppress:gsetRS_block0_MountingHoles2": true,
+          "suppress:gsetRS_block0_MountingHoles3": true,
+          "suppress:gsetRS_block0_MountingHoles4": true,
           "suppress:gsetRS_Blocks": true,
           "suppress:gsetRF_Rail": true,
           "suppress:gsetRF_RailHoleSketch": true,
@@ -3561,8 +3600,10 @@
           "suppress:gsetRF_block0_EndChannel-1": true,
           "suppress:gsetRF_block0_End1 (appearance, approximate)": true,
           "suppress:gsetRF_block0_EndChannel1": true,
-          "suppress:gsetRF_block0_HoleSketch": true,
-          "suppress:gsetRF_block0_MountingHoles": true,
+          "suppress:gsetRF_block0_MountingHoles1": true,
+          "suppress:gsetRF_block0_MountingHoles2": true,
+          "suppress:gsetRF_block0_MountingHoles3": true,
+          "suppress:gsetRF_block0_MountingHoles4": true,
           "suppress:gsetRF_Blocks": true,
           "suppress:gsetTS_Rail": true,
           "suppress:gsetTS_RailHoleSketch": true,
@@ -3574,8 +3615,10 @@
           "suppress:gsetTS_block0_EndChannel-1": true,
           "suppress:gsetTS_block0_End1 (appearance, approximate)": true,
           "suppress:gsetTS_block0_EndChannel1": true,
-          "suppress:gsetTS_block0_HoleSketch": true,
-          "suppress:gsetTS_block0_MountingHoles": true,
+          "suppress:gsetTS_block0_MountingHoles1": true,
+          "suppress:gsetTS_block0_MountingHoles2": true,
+          "suppress:gsetTS_block0_MountingHoles3": true,
+          "suppress:gsetTS_block0_MountingHoles4": true,
           "suppress:gsetTS_Blocks": true,
           "suppress:gsetTF_Rail": true,
           "suppress:gsetTF_RailHoleSketch": true,
@@ -3587,8 +3630,10 @@
           "suppress:gsetTF_block0_EndChannel-1": true,
           "suppress:gsetTF_block0_End1 (appearance, approximate)": true,
           "suppress:gsetTF_block0_EndChannel1": true,
-          "suppress:gsetTF_block0_HoleSketch": true,
-          "suppress:gsetTF_block0_MountingHoles": true,
+          "suppress:gsetTF_block0_MountingHoles1": true,
+          "suppress:gsetTF_block0_MountingHoles2": true,
+          "suppress:gsetTF_block0_MountingHoles3": true,
+          "suppress:gsetTF_block0_MountingHoles4": true,
           "suppress:gsetTF_Blocks": true,
           "suppress:gblockS_block0_TopPort-1 (appearance, approximate)": true,
           "suppress:gblockS_block0_SidePort-1 (appearance, approximate)": true,
@@ -3666,16 +3711,20 @@
           "suppress:gblockS_block0_EndChannel-1": true,
           "suppress:gblockS_block0_End1 (appearance, approximate)": true,
           "suppress:gblockS_block0_EndChannel1": true,
-          "suppress:gblockS_block0_HoleSketch": true,
-          "suppress:gblockS_block0_MountingHoles": true,
+          "suppress:gblockS_block0_MountingHoles1": true,
+          "suppress:gblockS_block0_MountingHoles2": true,
+          "suppress:gblockS_block0_MountingHoles3": true,
+          "suppress:gblockS_block0_MountingHoles4": true,
           "suppress:gblockF_Block1": true,
           "suppress:gblockF_block0_Channel": true,
           "suppress:gblockF_block0_End-1 (appearance, approximate)": true,
           "suppress:gblockF_block0_EndChannel-1": true,
           "suppress:gblockF_block0_End1 (appearance, approximate)": true,
           "suppress:gblockF_block0_EndChannel1": true,
-          "suppress:gblockF_block0_HoleSketch": true,
-          "suppress:gblockF_block0_MountingHoles": true,
+          "suppress:gblockF_block0_MountingHoles1": true,
+          "suppress:gblockF_block0_MountingHoles2": true,
+          "suppress:gblockF_block0_MountingHoles3": true,
+          "suppress:gblockF_block0_MountingHoles4": true,
           "suppress:gsetRS_Rail": false,
           "suppress:gsetRS_RailHoleSketch": false,
           "suppress:gsetRS_RailHole": false,
@@ -3686,8 +3735,10 @@
           "suppress:gsetRS_block0_EndChannel-1": false,
           "suppress:gsetRS_block0_End1 (appearance, approximate)": false,
           "suppress:gsetRS_block0_EndChannel1": false,
-          "suppress:gsetRS_block0_HoleSketch": false,
-          "suppress:gsetRS_block0_MountingHoles": false,
+          "suppress:gsetRS_block0_MountingHoles1": false,
+          "suppress:gsetRS_block0_MountingHoles2": false,
+          "suppress:gsetRS_block0_MountingHoles3": false,
+          "suppress:gsetRS_block0_MountingHoles4": false,
           "suppress:gsetRS_Blocks": false,
           "suppress:gsetRF_Rail": true,
           "suppress:gsetRF_RailHoleSketch": true,
@@ -3699,8 +3750,10 @@
           "suppress:gsetRF_block0_EndChannel-1": true,
           "suppress:gsetRF_block0_End1 (appearance, approximate)": true,
           "suppress:gsetRF_block0_EndChannel1": true,
-          "suppress:gsetRF_block0_HoleSketch": true,
-          "suppress:gsetRF_block0_MountingHoles": true,
+          "suppress:gsetRF_block0_MountingHoles1": true,
+          "suppress:gsetRF_block0_MountingHoles2": true,
+          "suppress:gsetRF_block0_MountingHoles3": true,
+          "suppress:gsetRF_block0_MountingHoles4": true,
           "suppress:gsetRF_Blocks": true,
           "suppress:gsetTS_Rail": true,
           "suppress:gsetTS_RailHoleSketch": true,
@@ -3712,8 +3765,10 @@
           "suppress:gsetTS_block0_EndChannel-1": true,
           "suppress:gsetTS_block0_End1 (appearance, approximate)": true,
           "suppress:gsetTS_block0_EndChannel1": true,
-          "suppress:gsetTS_block0_HoleSketch": true,
-          "suppress:gsetTS_block0_MountingHoles": true,
+          "suppress:gsetTS_block0_MountingHoles1": true,
+          "suppress:gsetTS_block0_MountingHoles2": true,
+          "suppress:gsetTS_block0_MountingHoles3": true,
+          "suppress:gsetTS_block0_MountingHoles4": true,
           "suppress:gsetTS_Blocks": true,
           "suppress:gsetTF_Rail": true,
           "suppress:gsetTF_RailHoleSketch": true,
@@ -3725,8 +3780,10 @@
           "suppress:gsetTF_block0_EndChannel-1": true,
           "suppress:gsetTF_block0_End1 (appearance, approximate)": true,
           "suppress:gsetTF_block0_EndChannel1": true,
-          "suppress:gsetTF_block0_HoleSketch": true,
-          "suppress:gsetTF_block0_MountingHoles": true,
+          "suppress:gsetTF_block0_MountingHoles1": true,
+          "suppress:gsetTF_block0_MountingHoles2": true,
+          "suppress:gsetTF_block0_MountingHoles3": true,
+          "suppress:gsetTF_block0_MountingHoles4": true,
           "suppress:gsetTF_Blocks": true,
           "suppress:gblockS_block0_TopPort-1 (appearance, approximate)": true,
           "suppress:gblockS_block0_SidePort-1 (appearance, approximate)": true,
@@ -3804,16 +3861,20 @@
           "suppress:gblockS_block0_EndChannel-1": true,
           "suppress:gblockS_block0_End1 (appearance, approximate)": true,
           "suppress:gblockS_block0_EndChannel1": true,
-          "suppress:gblockS_block0_HoleSketch": true,
-          "suppress:gblockS_block0_MountingHoles": true,
+          "suppress:gblockS_block0_MountingHoles1": true,
+          "suppress:gblockS_block0_MountingHoles2": true,
+          "suppress:gblockS_block0_MountingHoles3": true,
+          "suppress:gblockS_block0_MountingHoles4": true,
           "suppress:gblockF_Block1": true,
           "suppress:gblockF_block0_Channel": true,
           "suppress:gblockF_block0_End-1 (appearance, approximate)": true,
           "suppress:gblockF_block0_EndChannel-1": true,
           "suppress:gblockF_block0_End1 (appearance, approximate)": true,
           "suppress:gblockF_block0_EndChannel1": true,
-          "suppress:gblockF_block0_HoleSketch": true,
-          "suppress:gblockF_block0_MountingHoles": true,
+          "suppress:gblockF_block0_MountingHoles1": true,
+          "suppress:gblockF_block0_MountingHoles2": true,
+          "suppress:gblockF_block0_MountingHoles3": true,
+          "suppress:gblockF_block0_MountingHoles4": true,
           "suppress:gsetRS_Rail": true,
           "suppress:gsetRS_RailHoleSketch": true,
           "suppress:gsetRS_RailHole": true,
@@ -3824,8 +3885,10 @@
           "suppress:gsetRS_block0_EndChannel-1": true,
           "suppress:gsetRS_block0_End1 (appearance, approximate)": true,
           "suppress:gsetRS_block0_EndChannel1": true,
-          "suppress:gsetRS_block0_HoleSketch": true,
-          "suppress:gsetRS_block0_MountingHoles": true,
+          "suppress:gsetRS_block0_MountingHoles1": true,
+          "suppress:gsetRS_block0_MountingHoles2": true,
+          "suppress:gsetRS_block0_MountingHoles3": true,
+          "suppress:gsetRS_block0_MountingHoles4": true,
           "suppress:gsetRS_Blocks": true,
           "suppress:gsetRF_Rail": false,
           "suppress:gsetRF_RailHoleSketch": false,
@@ -3837,8 +3900,10 @@
           "suppress:gsetRF_block0_EndChannel-1": false,
           "suppress:gsetRF_block0_End1 (appearance, approximate)": false,
           "suppress:gsetRF_block0_EndChannel1": false,
-          "suppress:gsetRF_block0_HoleSketch": false,
-          "suppress:gsetRF_block0_MountingHoles": false,
+          "suppress:gsetRF_block0_MountingHoles1": false,
+          "suppress:gsetRF_block0_MountingHoles2": false,
+          "suppress:gsetRF_block0_MountingHoles3": false,
+          "suppress:gsetRF_block0_MountingHoles4": false,
           "suppress:gsetRF_Blocks": false,
           "suppress:gsetTS_Rail": true,
           "suppress:gsetTS_RailHoleSketch": true,
@@ -3850,8 +3915,10 @@
           "suppress:gsetTS_block0_EndChannel-1": true,
           "suppress:gsetTS_block0_End1 (appearance, approximate)": true,
           "suppress:gsetTS_block0_EndChannel1": true,
-          "suppress:gsetTS_block0_HoleSketch": true,
-          "suppress:gsetTS_block0_MountingHoles": true,
+          "suppress:gsetTS_block0_MountingHoles1": true,
+          "suppress:gsetTS_block0_MountingHoles2": true,
+          "suppress:gsetTS_block0_MountingHoles3": true,
+          "suppress:gsetTS_block0_MountingHoles4": true,
           "suppress:gsetTS_Blocks": true,
           "suppress:gsetTF_Rail": true,
           "suppress:gsetTF_RailHoleSketch": true,
@@ -3863,8 +3930,10 @@
           "suppress:gsetTF_block0_EndChannel-1": true,
           "suppress:gsetTF_block0_End1 (appearance, approximate)": true,
           "suppress:gsetTF_block0_EndChannel1": true,
-          "suppress:gsetTF_block0_HoleSketch": true,
-          "suppress:gsetTF_block0_MountingHoles": true,
+          "suppress:gsetTF_block0_MountingHoles1": true,
+          "suppress:gsetTF_block0_MountingHoles2": true,
+          "suppress:gsetTF_block0_MountingHoles3": true,
+          "suppress:gsetTF_block0_MountingHoles4": true,
           "suppress:gsetTF_Blocks": true,
           "suppress:gblockS_block0_TopPort-1 (appearance, approximate)": true,
           "suppress:gblockS_block0_SidePort-1 (appearance, approximate)": true,
@@ -3942,16 +4011,20 @@
           "suppress:gblockS_block0_EndChannel-1": true,
           "suppress:gblockS_block0_End1 (appearance, approximate)": true,
           "suppress:gblockS_block0_EndChannel1": true,
-          "suppress:gblockS_block0_HoleSketch": true,
-          "suppress:gblockS_block0_MountingHoles": true,
+          "suppress:gblockS_block0_MountingHoles1": true,
+          "suppress:gblockS_block0_MountingHoles2": true,
+          "suppress:gblockS_block0_MountingHoles3": true,
+          "suppress:gblockS_block0_MountingHoles4": true,
           "suppress:gblockF_Block1": true,
           "suppress:gblockF_block0_Channel": true,
           "suppress:gblockF_block0_End-1 (appearance, approximate)": true,
           "suppress:gblockF_block0_EndChannel-1": true,
           "suppress:gblockF_block0_End1 (appearance, approximate)": true,
           "suppress:gblockF_block0_EndChannel1": true,
-          "suppress:gblockF_block0_HoleSketch": true,
-          "suppress:gblockF_block0_MountingHoles": true,
+          "suppress:gblockF_block0_MountingHoles1": true,
+          "suppress:gblockF_block0_MountingHoles2": true,
+          "suppress:gblockF_block0_MountingHoles3": true,
+          "suppress:gblockF_block0_MountingHoles4": true,
           "suppress:gsetRS_Rail": true,
           "suppress:gsetRS_RailHoleSketch": true,
           "suppress:gsetRS_RailHole": true,
@@ -3962,8 +4035,10 @@
           "suppress:gsetRS_block0_EndChannel-1": true,
           "suppress:gsetRS_block0_End1 (appearance, approximate)": true,
           "suppress:gsetRS_block0_EndChannel1": true,
-          "suppress:gsetRS_block0_HoleSketch": true,
-          "suppress:gsetRS_block0_MountingHoles": true,
+          "suppress:gsetRS_block0_MountingHoles1": true,
+          "suppress:gsetRS_block0_MountingHoles2": true,
+          "suppress:gsetRS_block0_MountingHoles3": true,
+          "suppress:gsetRS_block0_MountingHoles4": true,
           "suppress:gsetRS_Blocks": true,
           "suppress:gsetRF_Rail": true,
           "suppress:gsetRF_RailHoleSketch": true,
@@ -3975,8 +4050,10 @@
           "suppress:gsetRF_block0_EndChannel-1": true,
           "suppress:gsetRF_block0_End1 (appearance, approximate)": true,
           "suppress:gsetRF_block0_EndChannel1": true,
-          "suppress:gsetRF_block0_HoleSketch": true,
-          "suppress:gsetRF_block0_MountingHoles": true,
+          "suppress:gsetRF_block0_MountingHoles1": true,
+          "suppress:gsetRF_block0_MountingHoles2": true,
+          "suppress:gsetRF_block0_MountingHoles3": true,
+          "suppress:gsetRF_block0_MountingHoles4": true,
           "suppress:gsetRF_Blocks": true,
           "suppress:gsetTS_Rail": false,
           "suppress:gsetTS_RailHoleSketch": false,
@@ -3988,8 +4065,10 @@
           "suppress:gsetTS_block0_EndChannel-1": false,
           "suppress:gsetTS_block0_End1 (appearance, approximate)": false,
           "suppress:gsetTS_block0_EndChannel1": false,
-          "suppress:gsetTS_block0_HoleSketch": false,
-          "suppress:gsetTS_block0_MountingHoles": false,
+          "suppress:gsetTS_block0_MountingHoles1": false,
+          "suppress:gsetTS_block0_MountingHoles2": false,
+          "suppress:gsetTS_block0_MountingHoles3": false,
+          "suppress:gsetTS_block0_MountingHoles4": false,
           "suppress:gsetTS_Blocks": false,
           "suppress:gsetTF_Rail": true,
           "suppress:gsetTF_RailHoleSketch": true,
@@ -4001,8 +4080,10 @@
           "suppress:gsetTF_block0_EndChannel-1": true,
           "suppress:gsetTF_block0_End1 (appearance, approximate)": true,
           "suppress:gsetTF_block0_EndChannel1": true,
-          "suppress:gsetTF_block0_HoleSketch": true,
-          "suppress:gsetTF_block0_MountingHoles": true,
+          "suppress:gsetTF_block0_MountingHoles1": true,
+          "suppress:gsetTF_block0_MountingHoles2": true,
+          "suppress:gsetTF_block0_MountingHoles3": true,
+          "suppress:gsetTF_block0_MountingHoles4": true,
           "suppress:gsetTF_Blocks": true,
           "suppress:gblockS_block0_TopPort-1 (appearance, approximate)": true,
           "suppress:gblockS_block0_SidePort-1 (appearance, approximate)": true,
@@ -4080,16 +4161,20 @@
           "suppress:gblockS_block0_EndChannel-1": true,
           "suppress:gblockS_block0_End1 (appearance, approximate)": true,
           "suppress:gblockS_block0_EndChannel1": true,
-          "suppress:gblockS_block0_HoleSketch": true,
-          "suppress:gblockS_block0_MountingHoles": true,
+          "suppress:gblockS_block0_MountingHoles1": true,
+          "suppress:gblockS_block0_MountingHoles2": true,
+          "suppress:gblockS_block0_MountingHoles3": true,
+          "suppress:gblockS_block0_MountingHoles4": true,
           "suppress:gblockF_Block1": true,
           "suppress:gblockF_block0_Channel": true,
           "suppress:gblockF_block0_End-1 (appearance, approximate)": true,
           "suppress:gblockF_block0_EndChannel-1": true,
           "suppress:gblockF_block0_End1 (appearance, approximate)": true,
           "suppress:gblockF_block0_EndChannel1": true,
-          "suppress:gblockF_block0_HoleSketch": true,
-          "suppress:gblockF_block0_MountingHoles": true,
+          "suppress:gblockF_block0_MountingHoles1": true,
+          "suppress:gblockF_block0_MountingHoles2": true,
+          "suppress:gblockF_block0_MountingHoles3": true,
+          "suppress:gblockF_block0_MountingHoles4": true,
           "suppress:gsetRS_Rail": true,
           "suppress:gsetRS_RailHoleSketch": true,
           "suppress:gsetRS_RailHole": true,
@@ -4100,8 +4185,10 @@
           "suppress:gsetRS_block0_EndChannel-1": true,
           "suppress:gsetRS_block0_End1 (appearance, approximate)": true,
           "suppress:gsetRS_block0_EndChannel1": true,
-          "suppress:gsetRS_block0_HoleSketch": true,
-          "suppress:gsetRS_block0_MountingHoles": true,
+          "suppress:gsetRS_block0_MountingHoles1": true,
+          "suppress:gsetRS_block0_MountingHoles2": true,
+          "suppress:gsetRS_block0_MountingHoles3": true,
+          "suppress:gsetRS_block0_MountingHoles4": true,
           "suppress:gsetRS_Blocks": true,
           "suppress:gsetRF_Rail": true,
           "suppress:gsetRF_RailHoleSketch": true,
@@ -4113,8 +4200,10 @@
           "suppress:gsetRF_block0_EndChannel-1": true,
           "suppress:gsetRF_block0_End1 (appearance, approximate)": true,
           "suppress:gsetRF_block0_EndChannel1": true,
-          "suppress:gsetRF_block0_HoleSketch": true,
-          "suppress:gsetRF_block0_MountingHoles": true,
+          "suppress:gsetRF_block0_MountingHoles1": true,
+          "suppress:gsetRF_block0_MountingHoles2": true,
+          "suppress:gsetRF_block0_MountingHoles3": true,
+          "suppress:gsetRF_block0_MountingHoles4": true,
           "suppress:gsetRF_Blocks": true,
           "suppress:gsetTS_Rail": true,
           "suppress:gsetTS_RailHoleSketch": true,
@@ -4126,8 +4215,10 @@
           "suppress:gsetTS_block0_EndChannel-1": true,
           "suppress:gsetTS_block0_End1 (appearance, approximate)": true,
           "suppress:gsetTS_block0_EndChannel1": true,
-          "suppress:gsetTS_block0_HoleSketch": true,
-          "suppress:gsetTS_block0_MountingHoles": true,
+          "suppress:gsetTS_block0_MountingHoles1": true,
+          "suppress:gsetTS_block0_MountingHoles2": true,
+          "suppress:gsetTS_block0_MountingHoles3": true,
+          "suppress:gsetTS_block0_MountingHoles4": true,
           "suppress:gsetTS_Blocks": true,
           "suppress:gsetTF_Rail": false,
           "suppress:gsetTF_RailHoleSketch": false,
@@ -4139,8 +4230,10 @@
           "suppress:gsetTF_block0_EndChannel-1": false,
           "suppress:gsetTF_block0_End1 (appearance, approximate)": false,
           "suppress:gsetTF_block0_EndChannel1": false,
-          "suppress:gsetTF_block0_HoleSketch": false,
-          "suppress:gsetTF_block0_MountingHoles": false,
+          "suppress:gsetTF_block0_MountingHoles1": false,
+          "suppress:gsetTF_block0_MountingHoles2": false,
+          "suppress:gsetTF_block0_MountingHoles3": false,
+          "suppress:gsetTF_block0_MountingHoles4": false,
           "suppress:gsetTF_Blocks": false,
           "suppress:gblockS_block0_TopPort-1 (appearance, approximate)": true,
           "suppress:gblockS_block0_SidePort-1 (appearance, approximate)": true,
