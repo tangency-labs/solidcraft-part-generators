@@ -52,8 +52,10 @@ the T step near 13.5 mm on a size where the table prints 8).
 ## Checks
 
 `src/check.py` reads `data/` only and measures the built bodies: one row per
-printed value of every block row and rail size. It has not yet run against
-SolidCraft; CI does that. Printed masses (block kg, rail kg/m) are declared
+printed value of every block row and rail size. The supplied CI feedback reports all 119 QH codes passing with
+SolidCraft 0.57. The resulting check records are not present in this checkout;
+the generator remains unpublished until those records are retained and
+provenance is regenerated from them. Printed masses (block kg, rail kg/m) are declared
 GAPs, because the chapter states no density. N on a block inserted alone is a
 GAP too and is checked on the assembly codes.
 
