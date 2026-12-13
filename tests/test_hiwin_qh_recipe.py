@@ -541,6 +541,14 @@ class CheckerTests(unittest.TestCase):
                     self.assertTrue(row[5])  # A source even for an unmeasured mass.
                     self.assertIn('DECLARED GAP', row[6])
 
+    def test_package_discloses_each_kind_of_measurement_gap(self):
+        manifest = tomllib.loads((GEN/"generator.toml").read_text())
+        limitations = manifest["guarantee"]["not_guaranteed"]
+        self.assertTrue(any("Masses" in text and "GAP" in text and "density" in text
+                            for text in limitations))
+        self.assertTrue(any("N (" in text and "GAP" in text and "standalone blocks" in text
+                            and "assemblies" in text for text in limitations))
+
     def test_specifications_cite_registered_printed_pages(self):
         sources = {s['id']: s for s in tomllib.loads(
             (GEN/'sources.toml').read_text())['source']}

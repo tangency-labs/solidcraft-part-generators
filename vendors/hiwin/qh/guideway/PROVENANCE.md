@@ -1119,6 +1119,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Rails of length 2E + nP only, top mounting only. Special E parts, bottom mounted rails, multi-rail axis sets, E2 units, RC caps and more than 4 blocks per rail are refused.
 - Several blocks are spaced evenly with an illustrative gap.
 - Masses are declared GAPs: the catalog chapter states no density.
+- N (block overhang beyond the rail side) is a declared GAP for standalone blocks, which have no rail; it is measured on assemblies.
 
 ## Stamp stored on a placed part
 
