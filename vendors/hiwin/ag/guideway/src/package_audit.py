@@ -8,6 +8,7 @@ from pathlib import Path
 from runtime.rhai_depth import _strip, depths
 
 BASE = Path(__file__).resolve().parents[1]
+RESERVED = set('thread fn let const import export private static shared go spawn sync async await yield package super module default void null case public protected new use with is var match goto exit print debug eval'.split())
 UNITS = {'m', 'mm', 'cm', 'in', 'ft', 'deg', 'rad', 'kg', 'g', 's'}
 
 
@@ -47,6 +48,16 @@ def audit(base=BASE):
                     errors.append(f'{relative}: invalid parameter type for {name}')
         if path.suffix == '.rhai':
             source = _strip(path.read_text())
+            # Declarations and literal map keys must be legal Rhai names.
+            names = re.findall(r'\b(?:let|const|fn)\s+([A-Za-z_][A-Za-z_0-9]*)', source)
+            names += re.findall(r'(?:#\{|,)\s*([A-Za-z_][A-Za-z_0-9]*)\s*:', source)
+            for name in names:
+                if name in RESERVED:
+                    errors.append(f'{relative}: reserved Rhai identifier {name}')
+            for number, line in enumerate(source.splitlines(), 1):
+                if re.search(r'\b(?:for|while|loop)\b', line) and not re.match(
+                        r'\s*(?:for|while|loop)\b', line):
+                    errors.append(f'{relative}:{number}: loop must start a line')
             for table in re.findall(r'table\("([^"\n]+)"', source):
                 if not re.fullmatch(r'[A-Za-z0-9_]+', table):
                     errors.append(f'{relative}: invalid table name {table}')
@@ -74,6 +85,8 @@ def audit(base=BASE):
         if len(parameters) > 64:
             errors.append(f'{recipe.name}: {len(parameters)} parameters exceeds 64')
         for name in parameters:
+            if name in RESERVED:
+                errors.append(f'{recipe.name}: parameter {name} is a reserved word')
             if name in UNITS:
                 errors.append(f'{recipe.name}: parameter {name} is a unit name')
         # The AG recipe uses arithmetic expressions, with text confined to

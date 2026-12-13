@@ -38,5 +38,6 @@ No drawn-only values have been inferred, tuned or back-solved.
 
 Run `python3 -m vendors.hiwin.ag.guideway.src.package_audit` for the offline
 package gate: reader depth, file sizes, parameter count, arithmetic references,
-configuration targets, table-cell sizes and entry modules. This gate does not
+configuration targets, table-cell sizes, entry modules, reserved Rhai names
+and loops starting on their own lines. This gate does not
 validate geometry or replace native reader execution. CI supplies preview.png.

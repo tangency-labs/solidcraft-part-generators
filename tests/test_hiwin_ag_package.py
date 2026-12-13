@@ -34,3 +34,21 @@ class PackageLimitsTests(unittest.TestCase):
             for expected in ('missing_length', 'missing_row', 'missing_column',
                              '200 KiB', 'depth', 'missing module absent'):
                 self.assertIn(expected, issues)
+
+
+    def test_reserved_reader_names_and_inline_loops_are_rejected(self):
+        scratch = Path(__file__).resolve().parents[1] / '.lane'
+        with tempfile.TemporaryDirectory(dir=scratch) as directory:
+            base = Path(directory) / 'guideway'
+            shutil.copytree(BASE, base, ignore=shutil.ignore_patterns('__pycache__'))
+            reader = base / 'invalid.rhai'
+            reader.write_text('let thread = 1;\nlet row = #{default: 2};\n'
+                              'if true { for i in 0..2 { } }\n')
+            issues = '\n'.join(audit(base))
+            for expected in ('reserved Rhai identifier thread',
+                             'reserved Rhai identifier default',
+                             'loop must start a line'):
+                self.assertIn(expected, issues)
+            reader.write_text('let thread_d = 1;\nlet row = #{flange: 2};\n'
+                              'for i in 0..2 { }\n')
+            self.assertEqual(audit(base), [])
