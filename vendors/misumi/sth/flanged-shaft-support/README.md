@@ -54,3 +54,8 @@ The circular rim is trimmed by four named diagonal flats using printed K.
 The independent checker measures K between opposite flat faces. Availability
 follows the square columns, including no SSTHS in sizes 3–5. These recipes
 and diagnostic overlays await CI; this is not a Checked generator.
+
+Thick square supports STHSBN, STHSN, SSTHSN and their long sleeve L types
+use the 2019 US p.296 common dimensions and K column. SSTHSNL12 is not
+available. Supplied MB screws for D40/50 are M8 x 6 (p.297); the earlier
+M6 metadata was a transcription error. Geometry and overlays await CI.

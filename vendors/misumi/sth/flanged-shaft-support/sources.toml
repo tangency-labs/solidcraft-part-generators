@@ -3301,7 +3301,7 @@ value = 3
 status = "labelled"
 source = ["S297"]
 page = "297: Alterations accessory table"
-note = "Sizes 40/50 print M6 x 6 accessories despite M8 support taps on p.296; retained as printed, fit not guaranteed."
+note = "Sizes 40/50 print M8 x 6 accessories, matching nominal M8 support taps on p.296; supplied screw geometry is not modeled."
 
 [[dimension]]
 id = 2401
@@ -3310,7 +3310,7 @@ value = 3
 status = "labelled"
 source = ["S297"]
 page = "297: Alterations accessory table"
-note = "Sizes 40/50 print M6 x 6 accessories despite M8 support taps on p.296; retained as printed, fit not guaranteed."
+note = "Sizes 40/50 print M8 x 6 accessories, matching nominal M8 support taps on p.296; supplied screw geometry is not modeled."
 
 [[dimension]]
 id = 2402
@@ -3319,7 +3319,7 @@ value = 4
 status = "labelled"
 source = ["S297"]
 page = "297: Alterations accessory table"
-note = "Sizes 40/50 print M6 x 6 accessories despite M8 support taps on p.296; retained as printed, fit not guaranteed."
+note = "Sizes 40/50 print M8 x 6 accessories, matching nominal M8 support taps on p.296; supplied screw geometry is not modeled."
 
 [[dimension]]
 id = 2403
@@ -3328,16 +3328,16 @@ value = 5
 status = "labelled"
 source = ["S297"]
 page = "297: Alterations accessory table"
-note = "Sizes 40/50 print M6 x 6 accessories despite M8 support taps on p.296; retained as printed, fit not guaranteed."
+note = "Sizes 40/50 print M8 x 6 accessories, matching nominal M8 support taps on p.296; supplied screw geometry is not modeled."
 
 [[dimension]]
 id = 2404
-item = "Thick sleeve MB M6 x 6"
+item = "Thick sleeve MB M8 x 6"
 value = 6
 status = "labelled"
 source = ["S297"]
 page = "297: Alterations accessory table"
-note = "Sizes 40/50 print M6 x 6 accessories despite M8 support taps on p.296; retained as printed, fit not guaranteed."
+note = "Sizes 40/50 print M8 x 6 accessories, matching nominal M8 support taps on p.296; supplied screw geometry is not modeled."
 
 [[dimension]]
 id = 2405
@@ -3632,3 +3632,99 @@ value = 90
 status = "labelled"
 source = ["S294"]
 page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2519
+item = "Thick square flange 8 width K"
+value = 25
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2520
+item = "Thick square flange 10 width K"
+value = 30
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2521
+item = "Thick square flange 12 width K"
+value = 32
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2522
+item = "Thick square flange 13 width K"
+value = 34
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2523
+item = "Thick square flange 15 width K"
+value = 38
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2524
+item = "Thick square flange 16 width K"
+value = 39
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2525
+item = "Thick square flange 20 width K"
+value = 48
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2526
+item = "Thick square flange 25 width K"
+value = 53
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2527
+item = "Thick square flange 30 width K"
+value = 58
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2528
+item = "Thick square flange 35 width K"
+value = 70
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2529
+item = "Thick square flange 40 width K"
+value = 80
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2530
+item = "Thick square flange 50 width K"
+value = 90
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve dimensions table, K column"

@@ -20,7 +20,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S295 | MISUMI FA 2019 US: Hex Socket Set Screw included alteration table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf | 295; PDF page index 0 |
 | S297 | MISUMI FA 2019 US: thick-sleeve MB accessory table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0296.pdf | 297; PDF page index 0 |
 
-416 cited rows (2 derived, 414 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+428 cited rows (2 derived, 426 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -404,7 +404,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 2401 | Thick sleeve MB M4 x 3 | 3 | S297 | 297: Alterations accessory table | labelled |
 | 2402 | Thick sleeve MB M5 x 4 | 4 | S297 | 297: Alterations accessory table | labelled |
 | 2403 | Thick sleeve MB M6 x 5 | 5 | S297 | 297: Alterations accessory table | labelled |
-| 2404 | Thick sleeve MB M6 x 6 | 6 | S297 | 297: Alterations accessory table | labelled |
+| 2404 | Thick sleeve MB M8 x 6 | 6 | S297 | 297: Alterations accessory table | labelled |
 | 2405 | bore surface roughness | 1.6 | S294 | 294: standard and long sleeve drawings | labelled |
 | 2406 | mounting face surface roughness | 1.6 | S294 | 294: standard and long sleeve drawings | labelled |
 | 2407 | general surface roughness | 6.3 | S294 | 294: standard and long sleeve drawings | labelled |
@@ -440,6 +440,18 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 2516 | Square flange 35 width K | 65 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
 | 2517 | Square flange 40 width K | 75 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
 | 2518 | Square flange 50 width K | 90 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2519 | Thick square flange 8 width K | 25 | S296 | 296: standard and long sleeve dimensions table, K column | labelled |
+| 2520 | Thick square flange 10 width K | 30 | S296 | 296: standard and long sleeve dimensions table, K column | labelled |
+| 2521 | Thick square flange 12 width K | 32 | S296 | 296: standard and long sleeve dimensions table, K column | labelled |
+| 2522 | Thick square flange 13 width K | 34 | S296 | 296: standard and long sleeve dimensions table, K column | labelled |
+| 2523 | Thick square flange 15 width K | 38 | S296 | 296: standard and long sleeve dimensions table, K column | labelled |
+| 2524 | Thick square flange 16 width K | 39 | S296 | 296: standard and long sleeve dimensions table, K column | labelled |
+| 2525 | Thick square flange 20 width K | 48 | S296 | 296: standard and long sleeve dimensions table, K column | labelled |
+| 2526 | Thick square flange 25 width K | 53 | S296 | 296: standard and long sleeve dimensions table, K column | labelled |
+| 2527 | Thick square flange 30 width K | 58 | S296 | 296: standard and long sleeve dimensions table, K column | labelled |
+| 2528 | Thick square flange 35 width K | 70 | S296 | 296: standard and long sleeve dimensions table, K column | labelled |
+| 2529 | Thick square flange 40 width K | 80 | S296 | 296: standard and long sleeve dimensions table, K column | labelled |
+| 2530 | Thick square flange 50 width K | 90 | S296 | 296: standard and long sleeve dimensions table, K column | labelled |
 
 Data tables (every row cites a source id and page):
 
@@ -454,17 +466,20 @@ Data tables (every row cites a source id and page):
 - `data/square-types.csv`: 7 rows
 - `data/thick-availability.csv`: 8 rows
 - `data/thick-sizes.csv`: 12 rows
+- `data/thick-square-availability.csv`: 6 rows
+- `data/thick-square-sizes.csv`: 12 rows
+- `data/thick-square-types.csv`: 6 rows
 - `data/thick-types.csv`: 8 rows
 - `data/types.csv`: 11 rows
 
-Sources hash: `sha256:3a4a7fe08be092af9be278861963a7522625a7a1ea839d31aedde56cdb1b93c3` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:fde6784b2fc4d66a5b67425b197ba4d3d3d3007cb245cc47836a9d1f2d89d68b` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 102.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 104.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -473,7 +488,7 @@ Sources hash: `sha256:3a4a7fe08be092af9be278861963a7522625a7a1ea839d31aedde56cdb
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Incomplete port: thick square, compact, end mounting and slit/clamp geometries remain unimplemented.
+- Incomplete port: compact, end mounting and slit/clamp geometries remain unimplemented.
 - Supplied MB screws are metadata only, not modeled. Set-screw taps and their angular placement are not modeled; printed thread, axial positions and 90 degree angular separation are runtime GAP rows.
 - Tapped mounting M1 is modeled as nominal cylinders; thread helices are a runtime GAP.
 - No chamfers, surface finish thickness or supplied screws modeled. Geometry, diagnostic front overlays and preview await CI; side overlays are absent.
@@ -486,7 +501,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sth.flanged-shaft-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:3a4a7fe08be092af9be278861963a7522625a7a1ea839d31aedde56cdb1b93c3"
+  "sources_hash": "sha256:fde6784b2fc4d66a5b67425b197ba4d3d3d3007cb245cc47836a9d1f2d89d68b"
 }
 ```
 

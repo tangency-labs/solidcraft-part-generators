@@ -18,6 +18,9 @@ THICK_AVAILABILITY = {r['key']: set(r['sizes'].split('|')) for r in read('thick-
 SQUARE_SIZES = {r['key']: r for r in read('square-sizes')}
 SQUARE_TYPES = {r['key']: r for r in read('square-types')}
 SQUARE_AVAILABILITY = {r['key']: set(r['sizes'].split('|')) for r in read('square-availability')}
+THICK_SQUARE_SIZES = {r["key"]: r for r in read("thick-square-sizes")}
+THICK_SQUARE_TYPES = {r["key"]: r for r in read("thick-square-types")}
+THICK_SQUARE_AVAILABILITY = {r["key"]: set(r["sizes"].split("|")) for r in read("thick-square-availability")}
 KNOWN_TYPES = {r['key'] for r in read('known-types')}
 REFUSED = {r['key']: r['standard'] for r in read('refused')}
 @dataclass(frozen=True)
@@ -28,11 +31,11 @@ class Support:
     accessory: str = "NONE"
 
     @property
-    def type_spec(self): return (SQUARE_TYPES if self.square else THICK_TYPES if self.part_type in THICK_TYPES else TYPES)[self.part_type]
+    def type_spec(self): return (THICK_SQUARE_TYPES if self.part_type in THICK_SQUARE_TYPES else SQUARE_TYPES if self.square else THICK_TYPES if self.part_type in THICK_TYPES else TYPES)[self.part_type]
     @property
-    def square(self): return self.part_type in SQUARE_TYPES
+    def square(self): return self.part_type in SQUARE_TYPES or self.part_type in THICK_SQUARE_TYPES
     @property
-    def thick(self): return self.part_type in THICK_TYPES
+    def thick(self): return self.part_type in THICK_TYPES or self.part_type in THICK_SQUARE_TYPES
     @property
     def screws(self):
         if self.accessory == "NONE":
@@ -40,7 +43,7 @@ class Support:
         row = ACCESSORIES[self.size]
         if self.thick:
             length = 6 if self.size in ('40','50') else 5 if self.size in ('30','35') else 4 if self.size in ('20','25') else 3
-            row = dict(thread_d=6 if self.size in ('40','50') else self.spec['thread_d'], length=length)
+            row = dict(thread_d=self.spec['thread_d'], length=length)
         black = self.type_spec["surface"] in ("Black oxide", "Black anodize")
         return dict(thread_d=int(row["thread_d"]), length=int(row["length"]),
                     count=4 if self.type_spec["long_sleeve"] == "true" else 2,
@@ -50,7 +53,7 @@ class Support:
     def mounting_d(self):
         return float(MOUNTING_TAPS[self.size]['thread_d'] if self.part_type.endswith('T') else self.spec['hole_d'])
     @property
-    def spec(self): return (SQUARE_SIZES if self.square else THICK_SIZES if self.thick else SIZES)[self.size]
+    def spec(self): return (THICK_SQUARE_SIZES if self.part_type in THICK_SQUARE_TYPES else SQUARE_SIZES if self.square else THICK_SIZES if self.thick else SIZES)[self.size]
 def parse(code, **opts):
     code = code.strip().upper()
     if code.startswith(('E-', 'C-')):
@@ -64,6 +67,12 @@ def parse(code, **opts):
     match = re.fullmatch(r'([A-Z]+)([0-9]+M?)', base)
     if not match: raise ValueError('ordering rule: type followed by catalog size; alterations not modeled')
     typ, size = match.groups()
+    if typ in THICK_SQUARE_TYPES:
+        if size not in THICK_SQUARE_SIZES:
+            raise ValueError('size not listed in 2019 US p.296')
+        if size not in THICK_SQUARE_AVAILABILITY[typ]:
+            raise ValueError('type/size not available in 2019 US p.296 Available Types table')
+        return Support(code, typ, size, 'MB' if separator else 'NONE')
     if typ in SQUARE_TYPES:
         if size not in SQUARE_SIZES:
             raise ValueError('size not listed in 2019 US p.294')

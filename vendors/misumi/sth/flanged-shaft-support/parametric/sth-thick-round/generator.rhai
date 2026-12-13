@@ -45,7 +45,6 @@ fn resolve(fields) {
     if typ.ends_with("T") { desc += " Mounting threads are nominal cylinders; helices not modeled (M1, US p.296)."; }
     if ordering.len() == 2 {
         let screw_d = table("thick-sizes", size, "thread_d").to_string();
-        if size == "40" || size == "50" { screw_d = "6"; }
         let screw_length = "3";
         if size == "20" || size == "25" { screw_length = "4"; }
         if size == "30" || size == "35" { screw_length = "5"; }
