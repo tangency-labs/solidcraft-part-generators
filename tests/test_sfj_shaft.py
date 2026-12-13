@@ -318,14 +318,38 @@ class TappedTests(unittest.TestCase):
                     rows = evaluate_tapped(part, {'bodies': [self.body(part)]}, **self.measured(part)).rows
                     self.assertEqual([r[1] for r in rows if r[0] is False], [])
 
-    def test_wrong_thread_and_depth_fail(self):
+    def test_wrong_thread_and_diameter_fail(self):
         part = parse('SFJW12-100-M5-N8')
         good = self.measured(part)
         body = {'bodies': [self.body(part)]}
-        for key, value in (('threads', good['threads'][:1]), ('walls', [w*1.1 for w in good['walls']]), ('faces', [])):
+        for key, value in (('threads', good['threads'][:1]), ('faces', [])):
             with self.subTest(key=key):
                 rows = evaluate_tapped(part, body, **dict(good, **{key: value})).rows
                 self.assertTrue(any(r[0] is False for r in rows))
+
+    def test_missing_or_different_pilot_depth_is_a_gap(self):
+        part = parse('SFJW12-100-M5-N8')
+        measured = self.measured(part)
+        body = {'bodies': [self.body(part)]}
+        for walls in ([], [None, None], [w*1.1 for w in measured['walls']]):
+            with self.subTest(walls=walls):
+                rows = evaluate_tapped(part, body, **dict(measured, walls=walls)).rows
+                gaps = [r for r in rows if 'pilot bore depth and point' in r[1]]
+                self.assertEqual(len(gaps), 2)
+                self.assertTrue(all(r[0] == 'GAP' for r in gaps))
+                self.assertFalse(any(r[0] is False for r in rows))
+                self.assertFalse(any('pilot bore wall area' in r[1] for r in rows))
+
+    def test_missing_geometry_still_fails_with_declared_gaps(self):
+        for code in ('SFJ12-100', 'SFJC12-100-M5-SC0',
+                     'SFPG20-500-F25-P16-M10-SC10'):
+            part = parse(code)
+            rows = (evaluate_tapped if part.family else evaluate)(part, {}).rows
+            with self.subTest(code=code):
+                self.assertTrue(any(r[0] is False for r in rows))
+                self.assertTrue(any(r[0] == 'GAP' for r in rows))
+                self.assertTrue(all(r[0] == 'GAP' for r in rows
+                                    if r[-1].startswith('DECLARED GAP:')))
 
     def test_every_length_boundary(self):
         for key, row in TAP.items():
@@ -449,6 +473,10 @@ class SteppedTests(unittest.TestCase):
                     continue
                 part = parse(stepped_code('SF' + key[:2], key) + lkc)
                 rows = evaluate_tapped(part, {}).rows
+                p_limit, = [r for r in rows if r[1] == 'P g6 tolerance']
+                self.assertEqual(p_limit[0], 'GAP')
+                self.assertEqual(float(p_limit[2]), part.step_p)
+                self.assertIn('p.' + STEP[key]['page'], p_limit[5])
                 limits = [r for r in rows if r[1] in
                           ('step concentricity tolerance', 'step perpendicularity tolerance')]
                 with self.subTest(code=part.code):

@@ -814,7 +814,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Material, hardness and finish are metadata; no physical guarantee.
 - Cross-drilled holes, precision V types, f8 types, two-location wrench flats and other alterations are not modelled in this draft.
 - Tapped shafts: threads are cosmetic on a tap drill bore (ISO 261 pitch); pilot bore depth and drill point are not printed; M2.6 has no thread feature; codes whose two pilot bores would meet are refused.
-- Stepped shafts: step relief R and chamfers are upper bounds only and not modeled; standard type concentricity (0.1 mm) and perpendicularity (0.2 mm) tolerances are not modeled (US pp.248, 252).
+- Stepped shafts: step relief R and chamfers are upper bounds only and not modeled; P g6 diameter tolerance, standard type concentricity (0.1 mm) and perpendicularity (0.2 mm) tolerances are not modeled (US pp.248, 252).
 - WFC relative orientation is random; coplanar depiction is appearance only.
 - Drawing overlays and SolidCraft checks pending; this draft is not Checked.
 

@@ -6,6 +6,16 @@ from .shaft import TYPES, FLATS, DEPTHS, STEP, read
 STEP_TOLERANCES = {r["key"]: r for r in read("step-tolerances.csv")}
 
 
+def declared_gap(rows, name, spec, got, src, why):
+    """An unsupported catalog check stays a GAP even without a measurement.
+
+    Required geometry is checked separately by num/eq rows. The shared Rows.gap
+    treats missing measurements as failures, which is unsuitable for omissions.
+    """
+    rows.rows.append(('GAP', name, f'{spec:.4g}', '-' if got is None else f'{got:.4f}',
+                      '', src, 'DECLARED GAP: ' + why))
+
+
 def segment_area(radius, chord):
     """Area of the circular segment beyond a chord at `chord` from the axis."""
     return radius**2 * acos(chord/radius) - chord*sqrt(radius**2-chord**2)
@@ -42,9 +52,12 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
         if part.step_t:
             rows.num('T step length', part.step_t, steps.get('T'), .002, src)
         hits = [2*f['cylinder']['radius'] for f in faces if f.get('cylinder')]
-        rows.num('P step diameter', part.step_p, min(hits, key=lambda v: abs(v-part.step_p), default=None), .002, src)
-        rows.gap('R step relief maximum', float(STEP[part.family + part.size]['r_max']), 0 if bodies else None, src,
-                 'Only an upper bound is printed; the step corner is modelled sharp.')
+        step_diameter = min(hits, key=lambda v: abs(v-part.step_p), default=None)
+        rows.num('P step diameter', part.step_p, step_diameter, .002, src)
+        declared_gap(rows, 'P g6 tolerance', part.step_p, step_diameter, src,
+                     'The drawing specifies P g6; nominal geometry does not verify a manufacturing tolerance.')
+        declared_gap(rows, 'R step relief maximum', float(STEP[part.family + part.size]['r_max']), 0 if bodies else None, src,
+                 'Only an upper bound is printed; the step corner is modeled sharp.')
         limits = STEP_TOLERANCES[part.family]
         for label in ('concentricity', 'perpendicularity'):
             rows.rows.append(('GAP', 'step ' + label + ' tolerance', limits[label], '-', '',
@@ -59,14 +72,14 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
         rows.num('L (LKC)', part.length, length, band, src)
     else:
         rows.num('L nominal geometry', part.length, length, .002, src)
-        rows.gap('general L tolerance', part.length, length, src + ' referring to p.198',
+        declared_gap(rows, 'general L tolerance', part.length, length, src + ' referring to p.198',
                  'General tolerance page is outside the supplied source set.')
     for label in ('lower', 'upper'):
         deviation = float(spec[tolerance + '_' + label])
-        rows.gap(f'D {tolerance} {label} limit', diameter + deviation, spans[1], src,
-                 'Nominal diameter only; manufactured diameter tolerance is not modelled.')
-    rows.gap('end chamfer C maximum', float(spec['c_max']), 0 if bodies else None, src,
-             'Chamfer geometry is not modelled; only an upper bound is printed.')
+        declared_gap(rows, f'D {tolerance} {label} limit', diameter + deviation, spans[1], src,
+                 'Nominal diameter only; manufactured diameter tolerance is not modeled.')
+    declared_gap(rows, 'end chamfer C maximum', float(spec['c_max']), 0 if bodies else None, src,
+             'Chamfer geometry is not modeled; only an upper bound is printed.')
     volume = pi * diameter**2 * part.length / 4 + volume_steps
     ends = ('left M', 'right N')
     cylinders = [2*f['cylinder']['radius'] for f in faces if f.get('cylinder')]
@@ -78,15 +91,13 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
         rows.num(f'{end}{thread} pilot bore diameter (tap drill)', hole, nearest, .002, 'S261 ISO 261 coarse pitch',
                  'Derived: nominal diameter minus pitch.')
         area = walls[index] if index < len(walls) else None
-        rows.num(f'{end}{thread} pilot bore wall area', pi*hole*depth, area, pi*hole*depth*1e-4, src,
-                 'Derived depth min(2.5 x M, L); the page prints only when the pilot hole goes through.')
-        rows.gap(f'{end}{thread} pilot bore depth and point', depth, None if area is None else area/(pi*hole), src,
-                 'Depth is not dimensioned; drill point is modelled flat. Appearance only.')
+        declared_gap(rows, f'{end}{thread} pilot bore depth and point', depth, None if area is None else area/(pi*hole), src,
+                 'Depth is not dimensioned; drill point is modeled flat. Appearance only.')
         found = [t for t in threads if t.get('designation') == f'M{thread}'
                  and (t['start'] < origin + .01 if index == 0 else t['end'] > part.length + part.step_t - .01)]
         if thread == '2.6':
-            rows.gap(f'{end}{thread} thread', 2.6, len(found), src,
-                     'M2.6 is not an ISO 261 preferred size; the pilot bore is modelled without a thread feature.')
+            declared_gap(rows, f'{end}{thread} thread', 2.6, len(found), src,
+                     'M2.6 is not an ISO 261 preferred size; the pilot bore is modeled without a thread feature.')
             continue
         rows.eq(f'{end}{thread} thread present', 1, len(found), src)
         got = found[0]['end'] - found[0]['start'] if found else None
@@ -107,7 +118,7 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
         if part.flat_at:
             rows.num('SC axial position', part.flat_at, sc_distance, .002, src)
         else:
-            rows.gap('SC axial position', 0, sc_distance if sc_distance is not None else 0, src,
+            declared_gap(rows, 'SC axial position', 0, sc_distance if sc_distance is not None else 0, src,
                      'SC=0 leaves no shoulder to measure from; the volume and face area rows still apply.')
     rows.num('nominal tapped shaft volume', volume, body.get('volume_mm3'), volume*1e-6, 'Derived from the printed D, L, W, l1',
              'Numerical integration allowance 1 ppm; chamfers omitted, thread cosmetic.')
@@ -184,7 +195,7 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
     lower, upper = [float(spec[tolerance+'_'+s]) for s in ('lower','upper')]
     diameter = float(part.size)
     for label, actual in zip(('Y diameter', 'Z diameter'), spans[1:]):
-        # Nominal geometry is a modelling convention; the manufactured tolerance
+        # Nominal geometry is a modeling convention; the manufactured tolerance
         # is retained independently rather than shifting the model to its midpoint.
         expected = diameter
         if label == 'Z diameter' and part.flat_length == part.length and part.flat_start == 0:
@@ -243,19 +254,19 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
     # A nominal model does not demonstrate a manufactured tolerance interval.
     # Preserve both printed limits as omissions rather than reporting a pass.
     for label, deviation in (('lower', lower), ('upper', upper)):
-        rows.gap('D ' + tolerance + ' ' + label + ' limit', diameter + deviation,
+        declared_gap(rows, 'D ' + tolerance + ' ' + label + ' limit', diameter + deviation,
                  spans[1], 'S202 p.202',
-                 'Nominal diameter only; manufactured diameter tolerance is not modelled.')
+                 'Nominal diameter only; manufactured diameter tolerance is not modeled.')
     if part.precision:
         band = .03 if part.length < 200 else .05 if part.length < 500 else .1
         rows.num('L (LKC)', part.length, spans[0], band, 'S203 p.203')
     else:
         rows.num('L nominal geometry', part.length, spans[0], .002, 'S202 p.202')
-        rows.gap('general L tolerance', part.length, spans[0], 'S202 p.202 referring to p.198',
+        declared_gap(rows, 'general L tolerance', part.length, spans[0], 'S202 p.202 referring to p.198',
                  'General tolerance page is outside the supplied source set.')
     # C is a maximum, not a unique dimension. The omission is explicit.
-    rows.gap('end chamfer C maximum', float(spec['c_max']), 0 if bodies else None, 'S202 p.202',
-             'Chamfer geometry is not modelled; only an upper bound is printed.')
+    declared_gap(rows, 'end chamfer C maximum', float(spec['c_max']), 0 if bodies else None, 'S202 p.202',
+             'Chamfer geometry is not modeled; only an upper bound is printed.')
     return rows
 
 
@@ -263,7 +274,7 @@ def position(rows, name, spec, got):
     if spec:
         rows.num(name, spec, got, .002, 'S203 p.203')
     else:
-        rows.gap(name, 0, 0 if got is None else got, 'S203 p.203',
+        declared_gap(rows, name, 0, 0 if got is None else got, 'S203 p.203',
                  'A cut starting at the end leaves no shoulder to measure from.')
 
 
