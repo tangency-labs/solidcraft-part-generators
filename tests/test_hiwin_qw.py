@@ -227,6 +227,25 @@ class QWMeasurementTests(unittest.TestCase):
                 rows = self.check.evaluate_block(part, measurement, faces, nipple)
                 self.assertTrue(any(name.startswith('T1 ') for name in self.failures(rows)))
 
+    def test_flange_ceiling_ignores_null_normals_on_cylindrical_faces(self):
+        for code in all_block_codes():
+            if not code.startswith('QWW'):
+                continue
+            part = qw.parse(code)
+            measurement, faces, nipple = fake_block(part)
+            for face in faces:
+                if 'cylinder' in face:
+                    face['plane_normal'] = None
+                    face['centroid'] = None
+            with self.subTest(code=code):
+                rows = self.check.evaluate_block(part, measurement, faces, nipple)
+                self.assertFalse(self.failures(rows))
+                ceilings = [f for f in faces
+                            if (f.get('plane_normal') or [0, 0, 0])[2] < -.999]
+                missing = [f for f in faces if f not in ceilings]
+                rows = self.check.evaluate_block(part, measurement, missing, nipple)
+                self.assertTrue(any(name.startswith('T1 ') for name in self.failures(rows)))
+
     def test_every_rail_length_passes_and_missing_holes_fail(self):
         for size, record in qw.RAILS.items():
             for length in record['standard_lengths'].split('|') + ['777', '4000']:

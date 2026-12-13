@@ -91,6 +91,19 @@ class RecipeTests(unittest.TestCase):
         for entry in manifest['entry'].values():
             self.assertTrue((package / 'src' / (entry.split(':')[0] + '.py')).is_file(), entry)
 
+    def test_reader_schema_and_string_method_limits(self):
+        for design in DESIGNS:
+            folder = ROOT / design
+            manifest = tomllib.loads((folder / 'generator.toml').read_text())
+            for spec in manifest['parameters'].values():
+                self.assertIn(spec['type'], {'choice', 'map', 'int', 'decimal', 'text'})
+            for path in (folder / 'tables').glob('*.csv'):
+                self.assertRegex(path.stem, r'^[A-Za-z0-9_]+$')
+            script = (folder / 'generator.rhai').read_text()
+            self.assertNotRegex(script, r'\.(?:trim|make_upper|pad|truncate)\s*\(')
+            # These recipes use config.row values rather than column bindings.
+            self.assertFalse([c for c in commands(design) if c['command'] == 'config.column'])
+
     def test_reader_depth_with_lane_limits(self):
         # Use the repository's conservative parser estimate, with the stricter
         # package limits rather than its older global thresholds.

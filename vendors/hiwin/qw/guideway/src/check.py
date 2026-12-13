@@ -60,7 +60,7 @@ def flange_depth(faces, point, diameter, top, bottom):
                and abs(c['origin'][1] - point[1]) < TOL]
     if not pockets:
         return None
-    downward = [f for f in faces if f.get('plane_normal', [0, 0, 0])[2] < -.999]
+    downward = [f for f in faces if (f.get('plane_normal') or [0, 0, 0])[2] < -.999]
     depths = floor_depths(downward, point[0], point[1], max(pockets), top, bottom)
     return depths[0] if len(depths) == 1 else None
 
