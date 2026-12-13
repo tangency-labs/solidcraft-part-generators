@@ -104,3 +104,7 @@ CRGL55CA1R240ZAPI+CS
 !CRGW35CC2R440ZAPIIII+CS   # not a Roman numeral (p.173)
 !CRGW35CC5R1000ZAPII+CS    # more than 4 blocks is not modeled
 !CRGW35CC4R440ZAPII+CS     # four blocks do not fit on 440 mm
+
+!CRGW35CC5R1640ZAPII+CS # Only 1 to 4 blocks per inserted assembly
+
+!CRGW35CC9R1640ZAPII+CS # Only 1 to 4 blocks per inserted assembly

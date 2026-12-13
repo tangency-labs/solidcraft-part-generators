@@ -83,6 +83,7 @@ fn read_count(out, tail) {
     if count.starts_with("0") { bad("p.173: number of blocks per rail must be positive"); }
     if count.len() > 1 { absent("p.173: assemblies are modeled with 1 to 4 blocks per rail"); }
     out.count = parse_int(count);
+    if out.count > 4 { absent("p.173: assemblies are modeled with 1 to 4 blocks per rail"); }
     let rest = after(tail, 1);
     let number = number_after_r(rest, "p.173: assembly requires positive block count followed by R and rail length");
     out.length = read_length(number);

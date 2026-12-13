@@ -192,6 +192,16 @@ class Grammar(unittest.TestCase):
             with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, 'matched rail count'):
                 reader.parse(f'CRGW35CC2R440ZAP{bad}+CS')
 
+    def test_unsupported_block_counts_are_refused_before_configuration(self):
+        for count in range(5, 11):
+            with self.subTest(count=count), self.assertRaisesRegex(ValueError, '1 to 4'):
+                reader.parse(f'CRGW35CC{count}R1640ZAPII+CS')
+        for design in DESIGNS.values():
+            source = (GEN / 'parametric' / design / 'generator.rhai').read_text()
+            body = source.split('fn read_count(', 1)[1].split('fn read_grade(', 1)[0]
+            self.assertIn('if out.count > 4 { absent(', body)
+            self.assertLess(body.index('if out.count > 4'), body.index('number_after_r(rest,'))
+
     def test_standard_rail_layout(self):
         layout_ = reader.standard_rail_layout(reader.ordering('CRGR45R150H'))
         self.assertEqual(layout_.centers, (22.5, 75.0, 127.5))
@@ -299,6 +309,23 @@ class Package(unittest.TestCase):
         for entry in metadata['entry'].values():
             module = entry.split(':', 1)[0]
             self.assertTrue((GEN / 'src' / (module + '.py')).is_file(), module)
+
+    def test_host_parameter_and_table_limits(self):
+        allowed = {'choice', 'map', 'int', 'decimal', 'text'}
+        for design in DESIGNS.values():
+            folder = GEN / 'parametric' / design
+            manifest = tomllib.loads((folder / 'generator.toml').read_text())
+            for parameter in manifest['parameters'].values():
+                self.assertIn(parameter['type'], allowed)
+            for path in (folder / 'tables').glob('*.csv'):
+                self.assertRegex(path.stem, r'^[A-Za-z][A-Za-z0-9_]*$')
+                with path.open(newline='') as stream:
+                    self.assertTrue(all(len(cell) <= 512 for row in csv.reader(stream) for cell in row))
+            for command in recipe(design):
+                if command['command'] == 'parameters.add':
+                    self.assertNotIn(command['params']['name'], {'m', 'mm', 'in', 'deg'})
+            source = (folder / 'generator.rhai').read_text()
+            self.assertNotRegex(source, r'\.(?:trim|make_upper|pad|truncate)\s*\(')
 
     def test_configuration_targets_exist(self):
         for design in DESIGNS.values():
