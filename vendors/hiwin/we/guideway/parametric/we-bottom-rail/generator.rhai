@@ -66,7 +66,8 @@ fn resolve(fields) {
         end_distance = standard_end * 1.0;
     } else {
         count = (rail_length - 1) / pitch_value + 1;
-        end_distance = (rail_length - (count - 1) * pitch_value) / 2.0;
+        let hole_span = (count - 1) * pitch_value;
+        end_distance = (rail_length - hole_span) / 2.0;
     }
     if end_distance * 2.0 <= table("bottom_rail_codes", configuration, "fit_d") * 1.0 {
         refuse("end_distance", "pp.72-75: selected equal-end layout intersects a nominal mounting hole; custom end distances require HIWIN agreement");

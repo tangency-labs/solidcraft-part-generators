@@ -27,8 +27,11 @@ fn read_options(pieces) {
         if !["ZZ", "KK", "DD", "RC"].contains(option) || seen.contains(option) {
             refuse("options", "p.62: options are ZZ, KK, DD and RC, without repetition");
         }
+        let duplicate_protection = option != "RC" && protection != "SS";
+        if duplicate_protection {
+            refuse("options", "p.62: choose one dust-protection option");
+        }
         if option != "RC" {
-            if protection != "SS" { refuse("options", "p.62: choose one dust-protection option"); }
             protection = option;
         }
         seen.push(option);
@@ -109,7 +112,8 @@ fn rail_layout(key, rail_length) {
         end_gap = end_value * 1.0;
     } else {
         count = (rail_length - 1) / pitch_value + 1;
-        end_gap = (rail_length - (count - 1) * pitch_value) / 2.0;
+        let hole_span = (count - 1) * pitch_value;
+        end_gap = (rail_length - hole_span) / 2.0;
     }
     if end_gap * 2.0 <= table("rails", key, "fit_d") * 1.0 {
         refuse("end_distance", "pp.72-75: selected equal-end layout intersects a nominal mounting hole; custom end distances require HIWIN agreement");
@@ -141,7 +145,8 @@ fn rail_parameters(part, total_l, total_max, params) {
     if count * total_l * 1.0 > rail_length * 1.0 {
         refuse("fit", "p.73/74: block envelopes cannot fit on this rail length");
     }
-    if count * total_max * 1.0 > rail_length * 1.0 {
+    let protected_span = count * total_max * 1.0;
+    if protected_span > rail_length * 1.0 {
         refuse("fit", "p.69: maximum protected block envelopes cannot fit on this rail length");
     }
     for column in ["rail_row", "hole_d", "hole_h", "cb_d", "cb_h", "hole_pitch"] {
@@ -151,8 +156,10 @@ fn rail_parameters(part, total_l, total_max, params) {
     params.end_distance = layout.end_gap.to_string();
     params.hole_count = layout.count.to_string();
     params.block_count = count.to_string();
-    params.block_pitch = (rail_length * 1.0 / count).to_string();
-    params.block_y = (rail_length * 0.5 / count).to_string();
+    let block_pitch = rail_length * 1.0 / count;
+    let block_y = rail_length * 0.5 / count;
+    params.block_pitch = block_pitch.to_string();
+    params.block_y = block_y.to_string();
     let blocks = if count == 1 { "1" } else { "n" };
     #{ params: params, variant: part.mounting + blocks }
 }

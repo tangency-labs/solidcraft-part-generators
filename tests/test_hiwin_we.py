@@ -111,12 +111,51 @@ class RailRecipe(unittest.TestCase):
                 self.assertNotEqual(command['command'], 'config.column')
                 if command['command'].startswith('solid.'):
                     features.add(params['name'])
+                if command['command'] == 'timeline.suppress':
+                    self.assertIn(params['feature'], features, path.name)
                 if command['command'] == 'config.configure':
                     self.assertLessEqual(set(params['features']), features)
                     declared |= {'suppress:' + name for name in params['features']}
                 if command['command'] == 'config.row':
                     used = {key for key in params['values'] if key.startswith('suppress:')}
                     self.assertLessEqual(used, declared, path.name)
+
+    def test_reader_expression_budgets(self):
+        from hiwin_we_test.reader_depth import budgets
+        for path in (ROOT / 'vendors/hiwin/we/guideway/parametric').glob('*/generator.rhai'):
+            for name, depth, limit in budgets(path.read_text()):
+                self.assertLessEqual(depth, limit, (path.parent.name, name))
+
+    def test_package_parameters_configuration_and_entries(self):
+        import json
+        import re
+        import tomllib
+        package = ROOT / 'vendors/hiwin/we/guideway'
+        metadata = tomllib.loads((package / 'generator.toml').read_text())
+        for entry in metadata['entry'].values():
+            self.assertTrue((package / 'src' / (entry.split(':')[0] + '.py')).is_file())
+        for path in (package / 'parametric').glob('*/*.recipe.json'):
+            commands = json.loads(path.read_text())['commands']
+            parameters = {c['params']['name'] for c in commands if c['command'] == 'parameters.add'}
+            rows = {c['params']['name'] for c in commands if c['command'] == 'config.row'}
+            features = {c['params']['name'] for c in commands if c['command'].startswith('solid.')}
+            self.assertLessEqual(len(parameters), 64, path.name)
+            for command in commands:
+                kind, params = command['command'], command['params']
+                if kind == 'config.activate':
+                    self.assertIn(params['name'], rows, path.name)
+                if kind == 'config.configure':
+                    self.assertLessEqual(set(params['params']), parameters, path.name)
+                    self.assertLessEqual(set(params['features']), features, path.name)
+                if kind == 'config.row':
+                    self.assertLessEqual({k[6:] for k in params['values'] if k.startswith('param:')},
+                                         parameters, path.name)
+                if kind.startswith('solid.'):
+                    for key in ('length', 'width', 'height', 'diameter', 'corner', 'base', 'count1', 'spacing1'):
+                        value = params.get(key, [])
+                        for expression in value if isinstance(value, list) else [value]:
+                            names = set(re.findall(r'[A-Za-z_][A-Za-z_0-9]*', str(expression)))
+                            self.assertLessEqual(names, parameters, (path.name, key, expression))
 
     def test_size_configurations_and_parametric_hole_stations(self):
         import json
