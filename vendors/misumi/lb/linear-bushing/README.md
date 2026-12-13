@@ -93,3 +93,10 @@ eccentricity, ball rows, load ratings, mass and the three unilateral tolerance
 bands. R and (r) are distinct printed labels. This inventory does not enable
 short-type insertion: those types retain the explicit valid-type refusal until
 their R/f features and short topology, checker and overlays are implemented.
+
+`data/out_of_scope_types.csv` records later chapter type tables on printed
+pages 392–403, with a source and printed page per type. Long-pilot long types
+and housed bushings remain outside the implemented geometry. Both readers
+recognize these names and refuse them as "valid type, not modelled". This
+recognition does not validate a shaft size or ordering option. Sources cite the
+original US PDF filenames, including the `_001` suffix where supplied.

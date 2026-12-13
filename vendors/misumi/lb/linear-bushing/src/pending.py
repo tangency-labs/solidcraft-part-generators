@@ -186,3 +186,11 @@ UNMODELED_SPREADS = {
     'SLHMSWS': 388,
     'SLMUT': 374,
 }
+
+# Later chapter types are recognized without claiming size/option support.
+from pathlib import Path
+import csv
+
+with (Path(__file__).resolve().parent.parent / "data" / "out_of_scope_types.csv").open() as stream:
+    for row in csv.DictReader(stream):
+        UNMODELED_SPREADS[row["key"]] = int(row["page"]) // 2 * 2

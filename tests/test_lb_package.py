@@ -1,4 +1,5 @@
 """Offline package contracts that Python-only code parsing cannot exercise."""
+import ast
 import json
 import re
 import tomllib
@@ -102,6 +103,42 @@ class LinearBushingPackage(unittest.TestCase):
         for entry in manifest['entry'].values():
             module = entry.split(':')[0]
             self.assertTrue((self.gen.dir / 'src' / (module + '.py')).is_file(), module)
+
+    def test_check_entry_imports_native_measurement_at_top_level(self):
+        manifest = tomllib.loads((self.gen.dir / 'generator.toml').read_text())
+        module = manifest['entry']['check'].split(':')[0]
+        tree = ast.parse((self.gen.dir / 'src' / (module + '.py')).read_text())
+        imports = [node for node in tree.body if isinstance(node, ast.ImportFrom)
+                   and node.module == 'runtime.check']
+        self.assertTrue(any(alias.name == 'run_measure'
+                            for node in imports for alias in node.names))
+
+    def test_table_names_and_mutating_string_chains(self):
+        for path in self.gen.dir.glob('parametric/*/tables/*.csv'):
+            self.assertRegex(path.stem, r'^[A-Za-z0-9_]+$')
+        for path in self.gen.dir.glob('parametric/*/generator.rhai'):
+            clean = rhai_depth._strip(path.read_text())
+            self.assertIsNone(re.search(
+                r'\.(?:trim|make_upper|pad|truncate)\s*\([^)]*\)\s*\.', clean))
+
+    def test_later_chapter_types_have_cited_refusals(self):
+        module = self.gen.module('bushing')
+        sources = {row['id']: row for row in tomllib.loads(
+            (self.gen.dir / 'sources.toml').read_text())['source']}
+        samples = (self.gen.dir / 'codes.txt').read_text().splitlines()
+        inventory = module.read('out_of_scope_types')
+        self.assertEqual(len(inventory), len({row['key'] for row in inventory}))
+        for row in inventory:
+            with self.subTest(part_type=row['key']):
+                source = sources[row['source']]
+                self.assertIn('2019_US_', source['url'])
+                first, last = map(int, source['pages'].split('–'))
+                self.assertLessEqual(first, int(row['page']))
+                self.assertLessEqual(int(row['page']), last)
+                self.assertEqual(row['status'], 'not_modelled')
+                self.assertIn('!' + row['key'] + '12', samples)
+                with self.assertRaisesRegex(ValueError, '^valid type, not modelled$'):
+                    module.parse(row['key'] + '12')
 
     def test_recipe_parameter_and_configuration_targets(self):
         for path in self.gen.dir.glob('parametric/*/*.recipe.json'):

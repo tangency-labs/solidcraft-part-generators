@@ -8586,3 +8586,39 @@ status = "labelled"
 source = ["S3"]
 page = "376"
 note = "See meta.dimension_notes entry 7."
+
+[[source]]
+id = "S4"
+catalogue = "MISUMI FA 2019 US linear bushing type tables; recognition only"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0392.pdf"
+pages = "392–393"
+
+[[source]]
+id = "S5"
+catalogue = "MISUMI FA 2019 US linear bushing type tables; recognition only"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0394.pdf"
+pages = "394–395"
+
+[[source]]
+id = "S6"
+catalogue = "MISUMI FA 2019 US linear bushing type tables; recognition only"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0396.pdf"
+pages = "396–397"
+
+[[source]]
+id = "S7"
+catalogue = "MISUMI FA 2019 US linear bushing type tables; recognition only"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0398_001.pdf"
+pages = "398–399"
+
+[[source]]
+id = "S8"
+catalogue = "MISUMI FA 2019 US linear bushing type tables; recognition only"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0400_001.pdf"
+pages = "400–401"
+
+[[source]]
+id = "S9"
+catalogue = "MISUMI FA 2019 US linear bushing type tables; recognition only"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0402.pdf"
+pages = "402–403"

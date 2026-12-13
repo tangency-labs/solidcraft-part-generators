@@ -15,6 +15,12 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S1 | MISUMI FA 2019 US standard straight single and double dimension tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf | 374–375 |
 | S2 | MISUMI FA 2019 US straight short-type dimension table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf | 374 |
 | S3 | MISUMI FA 2019 US compact straight single and double dimension tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0376.pdf | 376 |
+| S4 | MISUMI FA 2019 US linear bushing type tables; recognition only | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0392.pdf | 392–393 |
+| S5 | MISUMI FA 2019 US linear bushing type tables; recognition only | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0394.pdf | 394–395 |
+| S6 | MISUMI FA 2019 US linear bushing type tables; recognition only | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0396.pdf | 396–397 |
+| S7 | MISUMI FA 2019 US linear bushing type tables; recognition only | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0398_001.pdf | 398–399 |
+| S8 | MISUMI FA 2019 US linear bushing type tables; recognition only | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0400_001.pdf | 400–401 |
+| S9 | MISUMI FA 2019 US linear bushing type tables; recognition only | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0402.pdf | 402–403 |
 
 952 cited rows (26 derived, 926 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
@@ -978,20 +984,21 @@ Data tables (every row cites a source id and page):
 - `data/accuracy.csv`: 30 rows
 - `data/compact_sizes.csv`: 10 rows
 - `data/materials.csv`: 17 rows
+- `data/out_of_scope_types.csv`: 60 rows
 - `data/ratings.csv`: 30 rows
 - `data/short_sizes.csv`: 7 rows
 - `data/sizes.csv`: 30 rows
 - `data/tolerances.csv`: 30 rows
 - `data/types.csv`: 17 rows
 
-Sources hash: `sha256:398135260eed8b38e81aab5b1fd93161a53037fb6db4dc22b417f25011d45500` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:0a439729e4eb263dc124cc3b82dc6566a2ce1818803f8c005948249ba08adfe5` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 254.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 314.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -1013,7 +1020,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lb.linear-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:398135260eed8b38e81aab5b1fd93161a53037fb6db4dc22b417f25011d45500"
+  "sources_hash": "sha256:0a439729e4eb263dc124cc3b82dc6566a2ce1818803f8c005948249ba08adfe5"
 }
 ```
 
