@@ -1,4 +1,5 @@
 """Offline package limits; run with python3 -m vendors.hiwin.rg.guideway.src.package_audit."""
+import ast
 import csv
 import json
 from pathlib import Path
@@ -93,6 +94,30 @@ def configuration_errors(commands, prefix):
     return errors
 
 
+def entry_errors(root):
+    """Require real entry modules and an unconditional measurement import."""
+    entry = tomllib.loads((root/'generator.toml').read_text())['entry']
+    errors = []
+    for key, value in entry.items():
+        if not isinstance(value, str):
+            continue
+        module = value.split(':')[0]
+        path = root/'src'/(module.replace('.', '/')+'.py')
+        if not path.is_file():
+            errors.append('Missing entry '+value)
+            continue
+        if key == 'check':
+            tree = ast.parse(path.read_text())
+            imported = any(
+                isinstance(node, ast.ImportFrom) and node.module == 'runtime.check'
+                and any(alias.name == 'run_measure' and alias.asname in (None, 'run_measure')
+                        for alias in node.names)
+                for node in tree.body)
+            if not imported:
+                errors.append('Check entry must import run_measure from runtime.check at top level')
+    return errors
+
+
 def audit(root=ROOT):
     """Return failures without running SolidCraft or importing PDF packages."""
     errors = package_metadata_errors(root)
@@ -125,12 +150,7 @@ def audit(root=ROOT):
         for name, actual, limit in budgets(reader.read_text()):
             if actual > limit:
                 errors.append(f'{reader.relative_to(root)}: {name} depth {actual} exceeds {limit}')
-    entry = tomllib.loads((root/'generator.toml').read_text())['entry']
-    for value in entry.values():
-        if isinstance(value, str):
-            module = value.split(':')[0]
-            if not (root/'src'/(module.replace('.', '/')+'.py')).exists():
-                errors.append('Missing entry '+value)
+    errors.extend(entry_errors(root))
     return errors
 
 

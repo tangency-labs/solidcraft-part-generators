@@ -805,3 +805,27 @@ class RGConfigurationAudit(unittest.TestCase):
                 # Removing declarations must reject references, including row values.
                 self.assertTrue(configuration_errors(
                     [dict(command=command, params=params)], 'recipe'))
+
+
+class RGEntryAudit(unittest.TestCase):
+    def test_check_import_must_be_at_module_level(self):
+        from tempfile import TemporaryDirectory
+        from vendors.hiwin.rg.guideway.src.package_audit import entry_errors
+        examples = [
+            ('from runtime.check import run_measure\n', True),
+            ('from runtime.check import Rows, run_measure\n', True),
+            ('def check():\n    from runtime.check import run_measure\n', False),
+            ('if False:\n    from runtime.check import run_measure\n', False),
+            ('from runtime.check import run_measure as other\n', False),
+            ('# from runtime.check import run_measure\n', False),
+        ]
+        with TemporaryDirectory() as directory:
+            root = pathlib.Path(directory)
+            (root/'src').mkdir()
+            (root/'generator.toml').write_text('[entry]\ncheck = "verify:check"\n')
+            for source, valid in examples:
+                with self.subTest(source=source):
+                    (root/'src/verify.py').write_text(source)
+                    self.assertEqual(entry_errors(root) == [], valid)
+            (root/'src/verify.py').unlink()
+            self.assertEqual(entry_errors(root), ['Missing entry verify:check'])
