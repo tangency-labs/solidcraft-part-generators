@@ -59,9 +59,6 @@ def mounting(rows, faces, part, block=None, box=None, rail_box=None):
                     actual = (rail_box['min'][1]-box['min'][1] if side == 'left'
                               else box['max'][1]-rail_box['max'][1])
                 rows.num('assembly N '+side, block['N'], actual, .005, source)
-        else:
-            omission(rows, 'block N', block['N'], source,
-                     'Standalone channel side faces are not yet measured; no rail body is present.')
     else:
         r = part.rail
         diameters = [('d', r['d']), ('D', r['D'])] if part.rail_mount == 'R' else [('S nominal diameter', float(r['S'][1:]))]
@@ -76,6 +73,48 @@ def mounting(rows, faces, part, block=None, box=None, rail_box=None):
             rows.num('rail '+label+' E right', part.end_distance, part.rail_length-xs[-1] if xs else None, .005, 'S7 p.37')
             for i in range(1,len(xs)):
                 rows.num(f'rail {label} P {i}', r['P'], xs[i]-xs[i-1], .005, 'S7 p.37')
+
+
+def channel(rows, edges, part, box):
+    """Measure the rectangular channel from its longitudinal boundary edges.
+
+    Interior Y coordinates distinguish the channel from the outer envelope.
+    Require both lips and both roof edges, so a missing or tilted cut fails.
+    No recipe parameters or expected rail width select these edges.
+    """
+    detail = next(r for r in read_csv(DATA/'block-details.csv')
+                  if r['key'] == part.series+part.size+part.load+part.mount)
+    source = detail['source']+' '+detail['page']+'; N and rail HR'
+    corners = []
+    if box:
+        for edge in edges:
+            a, b, mid = (edge[k] for k in ('start', 'end', 'mid'))
+            if (abs(a[0]-b[0]) > .005
+                    and abs(a[1]-b[1]) < 1e-6
+                    and abs(a[2]-b[2]) < 1e-6
+                    and dist(mid, [(x+y)/2 for x, y in zip(a, b)]) < 1e-6
+                    and abs(edge['length']-dist(a, b)) < 1e-6
+                    and abs(min(a[0], b[0])-box['min'][0]) < .005
+                    and abs(max(a[0], b[0])-box['max'][0]) < .005
+                    and box['min'][1]+.005 < a[1] < box['max'][1]-.005
+                    and a[2] < box['max'][2]-.005):
+                corners.append((a[1], a[2]))
+    ys = uniq([y for y, z in corners])
+    zs = uniq([z for y, z in corners])
+    rows.eq('block channel boundary count', 4, len(corners), source)
+    for y in ys:
+        for z in zs:
+            rows.eq('block channel corner '+str(y)+','+str(z), 1,
+                    sum(abs(y-yy)<.005 and abs(z-zz)<.005 for yy, zz in corners), source)
+    valid = len(corners) == 4 and len(ys) == 2 and len(zs) == 2
+    for label, actual in (
+            ('left', ys[0]-box['min'][1] if valid else None),
+            ('right', box['max'][1]-ys[1] if valid else None)):
+        rows.num('block channel N '+label, part.block['N'], actual, .005, source)
+    rows.num('block channel HR', part.rail['HR'], zs[1] if valid else None,
+             .005, source)
+    rows.num('block channel H1', part.block['H1'], zs[0] if valid else None,
+             .005, source)
 
 
 def hole_depths(rows, edges, faces, part, block=None, *, rail_bore=False):
@@ -174,6 +213,7 @@ def check(part, design, out):
                       if box and len(ends) == 2 else None)
             rows.num('block '+str(i+1)+' L', part.block['L'], length, .005,
                      'S7 p.38-42', 'Overall end envelopes; end shape is appearance, approximate')
+            channel(rows, edges.get(block['name'], []) if block else [], part, box)
             auxiliary(rows, part, box, bodies, faces)
             mounting(rows, faces.get(block['name'],[]) if block else [], part, part.block, box,
                      rail['bbox'] if rail else None)

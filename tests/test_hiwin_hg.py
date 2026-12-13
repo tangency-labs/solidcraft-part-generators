@@ -295,7 +295,8 @@ class BlockPatternDatumTests(unittest.TestCase):
                         with self.subTest(code=code):
                             rows = self.measure(code)
                             self.assertTrue(all(r[0] is True or r[0] == GAP for r in rows))
-                            self.assertEqual([r[1] for r in rows if r[0] == GAP], ['block N'])
+                            # Channel N is measured separately from boundary edges.
+                            self.assertEqual([r[1] for r in rows if r[0] == GAP], [])
                             for change, label in ((dict(dx=1), 'C end margin'),
                                                   (dict(dy=1), 'B1'),
                                                   (dict(diagonal=True), 'grid')):
