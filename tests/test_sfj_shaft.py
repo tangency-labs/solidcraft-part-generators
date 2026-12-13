@@ -36,6 +36,7 @@ class ShaftTests(unittest.TestCase):
         self.assertEqual(activations, 2)
 
     def test_package_limits_and_entry_modules(self):
+        import ast
         import tomllib
         from runtime.rhai_depth import depths
         root = SRC.parent
@@ -46,6 +47,11 @@ class ShaftTests(unittest.TestCase):
         manifest = tomllib.loads((root / 'generator.toml').read_text())
         for entry in manifest['entry'].values():
             self.assertTrue((SRC / (entry.split(':')[0] + '.py')).is_file())
+        check_module = manifest['entry']['check'].split(':')[0]
+        imports = [node for node in ast.parse((SRC / (check_module + '.py')).read_text()).body
+                   if isinstance(node, ast.ImportFrom) and node.module == 'runtime.check']
+        self.assertTrue(any(alias.name == 'run_measure' for node in imports for alias in node.names),
+                        'The check entry must import run_measure at module scope')
         for reader in (root / 'parametric').glob('*/generator.rhai'):
             for line, depth, in_function in depths(reader.read_text()):
                 with self.subTest(reader=reader.parent.name, line=line):
@@ -310,8 +316,31 @@ class ShaftTests(unittest.TestCase):
                 self.assertEqual((drawing['size_mm'], drawing['plane'], drawing['at']), ((size, size), 'x', 0))
                 notes = ' '.join(proof.notes(code, {}, {}))
                 self.assertIn('not to scale', notes)
-                row, = proof.dimensions(code, {'bbox': (-size/2, size/2, -size/2, size/2)}, {})
-                self.assertEqual(row['ours'], size)
+                rows = proof.dimensions(code, {'bbox': (-size/2, size/2, -size/2, size/2)}, {})
+                self.assertEqual([row['ours'] for row in rows], [size, size])
+
+    def test_end_view_diameter_checks_both_axes_for_every_size(self):
+        from sfj_test import proof
+        codes = [line.strip() for line in (SRC.parent / 'codes.txt').read_text().splitlines()
+                 if line.strip() and not line.startswith(('!', '#'))]
+        covered = set()
+        for code in codes:
+            part = parse(code)
+            key = (part.family or 'straight', part.size)
+            if key in covered:
+                continue
+            covered.add(key)
+            diameter = float(part.size)
+            for axis in (0, 1):
+                bounds = [-diameter/2, diameter/2, -diameter/2, diameter/2]
+                bounds[2*axis+1] += 1
+                rows = proof.dimensions(code, {'bbox': bounds}, {})
+                with self.subTest(code=code, axis=axis):
+                    self.assertEqual(len(rows), 2)
+                    self.assertEqual(len({row['item'] for row in rows}), 2)
+                    self.assertEqual([abs(row['ours'] - row['printed']) > row['tol']
+                                      for row in rows], [axis == 0, axis == 1])
+        self.assertEqual(covered, {tuple(key.split(':')) for key in proof.DRAWINGS})
 
     def test_overlay_registry_covers_each_catalog_size(self):
         from sfj_test import proof

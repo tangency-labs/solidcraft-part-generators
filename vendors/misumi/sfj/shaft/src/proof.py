@@ -55,9 +55,12 @@ def outline(code, pdf, spec):
 
 def dimensions(code, props, drw):
     part = parse(code)
-    u0, u1, _, _ = props['bbox']
-    return [dict(item='D', tier=1, printed=float(part.size), drawing=None, ours=u1-u0, tol=.005,
-                 note='Printed table value; the end view is scaled to it, so it gives no independent size.')]
+    u0, u1, v0, v1 = props['bbox']
+    return [dict(item='D (' + axis + ')', tier=1, printed=float(part.size),
+                 drawing=None, ours=span, tol=.005,
+                 note='Printed diameter checked on both section axes; the end view is scaled to D, '
+                      'so the drawing gives no independent size.')
+            for axis, span in (('horizontal', u1-u0), ('vertical', v1-v0))]
 
 
 def independent(code, props, build):
