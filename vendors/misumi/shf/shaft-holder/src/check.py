@@ -15,6 +15,7 @@ def evaluate(part, measurement, faces, planar=None):
     # silently treating the nominal diameter rows as tolerance verification.
     callouts = [
         ('shaft fit', 'H7; may become H8 after slit machining'),
+        ('shaft center height tolerance', '+/-0.02 mm'),
         ('shaft parallelism to A', '0.02 mm'),
         ('end face perpendicularity to A', '0.05/100 mm'),
         ('surface roughness', '1.6 / 6.3 / 25'),

@@ -19,6 +19,7 @@ class ManufacturingCalloutTests(unittest.TestCase):
                     by_name = {row[1]: row for row in rows}
                     expected = {
                         'shaft fit': 'H7; may become H8 after slit machining',
+                        'shaft center height tolerance': '+/-0.02 mm',
                         'shaft parallelism to A': '0.02 mm',
                         'end face perpendicularity to A': '0.05/100 mm',
                         'surface roughness': '1.6 / 6.3 / 25',

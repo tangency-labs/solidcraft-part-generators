@@ -4801,3 +4801,12 @@ status = "labelled"
 source = ["S307"]
 page = "2019 US p.307 front and side drawings"
 note = "Printed drawing surface callout; not modeled."
+
+[[dimension]]
+id = 569
+item = "SHST shaft center height tolerance"
+value = 0.02
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 front drawings"
+note = "Printed H +/-0.02 mm; nominal geometry cannot verify manufacturing tolerance; declared runtime GAP."
