@@ -1,4 +1,4 @@
-"""Offline QW catalogue transcription and grammar checks (standard library only)."""
+"""Offline QW catalog transcription and grammar checks (standard library only)."""
 import copy
 import dataclasses
 import importlib.util
@@ -271,6 +271,27 @@ class QWMeasurementTests(unittest.TestCase):
                 missing = [f for f in faces if f not in ceilings]
                 rows = self.check.evaluate_block(part, measurement, missing, nipple)
                 self.assertTrue(any(name.startswith('T1 ') for name in self.failures(rows)))
+                unresolved = [r for r in rows.rows if r[1].startswith('T1 ')]
+                self.assertTrue(all(r[0] is False and r[3] == '-' for r in unresolved))
+                self.assertTrue(all('nearby horizontal faces' in r[6] for r in unresolved))
+                for face in ceilings:
+                    face['centroid'][2] -= .1
+                rows = self.check.evaluate_block(part, measurement, faces, nipple)
+                self.assertTrue(any(name.startswith('T1 ') for name in self.failures(rows)))
+
+    def test_flange_ceiling_does_not_depend_on_surface_normal_sign(self):
+        for code in all_block_codes():
+            if not code.startswith('QWW'):
+                continue
+            part = qw.parse(code)
+            measurement, faces, nipple = fake_block(part)
+            ceilings = [f for f in faces
+                        if (f.get('plane_normal') or [0, 0, 0])[2] < -.999]
+            for face in ceilings:
+                face['plane_normal'] = [0, 0, 1]
+            with self.subTest(code=code):
+                rows = self.check.evaluate_block(part, measurement, faces, nipple)
+                self.assertFalse(self.failures(rows))
                 for face in ceilings:
                     face['centroid'][2] -= .1
                 rows = self.check.evaluate_block(part, measurement, faces, nipple)

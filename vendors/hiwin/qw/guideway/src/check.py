@@ -52,7 +52,10 @@ def flange_depth(faces, point, diameter, top, bottom):
     The access pocket is wider than the nominal mounting bore. Its ceiling
     can be trimmed asymmetrically by the outside profile, moving its centroid
     outside the nominal bore radius. Use the measured coaxial pocket radius
-    and the downward normal to distinguish it from the thread shoulder.
+    to locate the access ceiling. Plane normals describe the supporting
+    surface and need not follow the orientation of a trimmed face. The
+    ceiling is the deepest horizontal face at this pocket; the shallower
+    thread shoulder must not be mistaken for it.
     """
     pockets = [c['radius'] for c in hole_cylinders(faces)
                if abs(c['axis'][2]) > .999 and 2 * c['radius'] > diameter + .25
@@ -60,9 +63,10 @@ def flange_depth(faces, point, diameter, top, bottom):
                and abs(c['origin'][1] - point[1]) < TOL]
     if not pockets:
         return None
-    downward = [f for f in faces if (f.get('plane_normal') or [0, 0, 0])[2] < -.999]
-    depths = floor_depths(downward, point[0], point[1], max(pockets), top, bottom)
-    return depths[0] if len(depths) == 1 else None
+    depths = floor_depths(faces, point[0], point[1], max(pockets), top, bottom)
+    # A shoulder alone cannot establish the flange thickness. Both the
+    # thread shoulder and the separate access ceiling must be observed.
+    return depths[-1] if len(depths) == 2 else None
 
 
 def evaluate_rail(part, measurement, faces):
@@ -180,8 +184,17 @@ def evaluate_block(part, measurement, faces, nipple=None):
         if flange:
             rows.num(f'T thread depth {i+1}', float(spec['T']), depths[0] if depths else None, TOL, source)
             if i % per_row in (0, per_row - 1):
+                thickness = flange_depth(faces, point, diameter, top, lo[2]) if point else None
+                diagnostic = ''
+                if thickness is None and point:
+                    nearby = [(f.get('centroid'), f.get('plane_normal')) for f in faces
+                              if f.get('centroid') and f.get('plane_normal')
+                              and abs(f['plane_normal'][2]) > .999
+                              and abs(f['centroid'][0] - point[0]) < diameter
+                              and abs(f['centroid'][1] - point[1]) < diameter]
+                    diagnostic = f'Unresolved access ceiling at {point}: nearby horizontal faces {nearby}'
                 rows.num(f'T1 flange thickness {i+1}', float(spec['T1']),
-                         flange_depth(faces, point, diameter, top, lo[2]) if point else None, TOL, source)
+                         thickness, TOL, source, diagnostic)
         else:
             rows.num(f'l thread depth {i+1}', float(spec['M'].split('x')[1]),
                      depths[0] if depths else None, TOL, source)
