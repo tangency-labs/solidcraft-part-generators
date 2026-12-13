@@ -1651,3 +1651,12 @@ value = "random; coplanar depiction is appearance only, not a guaranteed angle"
 source = ["S203"]
 page = "203, two-location set screw flat table"
 status = "published"
+
+[[dimension]]
+id = 205
+item = "WSC ordering inequality conflicts with the axial dimension chain"
+value = "Printed WSC+W+l1+2<L; drawing uses WSC, l1, l1, X along L"
+source = ["S203"]
+page = "203, wrench flats at two locations"
+status = "published"
+note = "CONFLICT: W is transverse width, X is the right axial offset. The printed inequality does not constrain X or include both axial cut lengths. No replacement rule or angle is inferred. WSC is refused pending source clarification."

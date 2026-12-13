@@ -30,3 +30,7 @@ are depicted coplanar for appearance only, with no guaranteed angle. Both
 depths and total removed volume are checked; A, E and relative orientation
 are declared runtime GAPs. Total volume establishes the combined cut length,
 not either individual cut length or position.
+
+WSC is refused with a source conflict: p.203 prints WSC+W+l1+2<L,
+while its drawing locates two l1 cuts using WSC and X. W denotes the
+transverse wrench width. No replacement ordering rule is inferred.

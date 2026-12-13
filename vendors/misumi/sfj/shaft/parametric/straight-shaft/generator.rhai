@@ -42,6 +42,11 @@ fn resolve(fields) {
     if typ == "ZSFJ" && alt != "NONE" {
         refuse("unmodelled", "ZSFJ stocked fixed dimensions only (US p.202); alterations not modelled");
     }
+    for option in alt.split("-") {
+        if option.starts_with("WSC") {
+            refuse("unmodelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modelled pending source clarification");
+        }
+    }
     if alt != "NONE" && alt != "LKC" {
         refuse("unmodelled", "alteration not modelled; only LKC is supported (US p.203)");
     }

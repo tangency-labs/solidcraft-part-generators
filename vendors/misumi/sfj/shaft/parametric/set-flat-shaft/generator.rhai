@@ -43,6 +43,11 @@ fn resolve(fields) {
         refuse("unmodelled", "ZSFJ stocked fixed dimensions only (US p.202); alterations not modelled");
     }
     let options = alt.split("-");
+    for option in options {
+        if option.starts_with("WSC") {
+            refuse("unmodelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modelled pending source clarification");
+        }
+    }
     let precision = false;
     let fc = "NONE";
     let apos = "NONE";

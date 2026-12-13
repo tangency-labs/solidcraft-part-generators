@@ -16,7 +16,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S203 | MISUMI FA 2019 US straight shaft alterations | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf | 203 |
 | S204 | MISUMI US ordering-code resolution supplied with the task; availability only, not dimensions | https://us.misumi-ec.com/ | Ordering-code lookup checked 2026-12-11 |
 
-204 cited rows (204 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+205 cited rows (205 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -224,6 +224,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 202 | D50 FC/WFC depth h | 3 | S203 | 203, set screw flat table | published |
 | 203 | WFC ordering constraints | WFC,A,E integer mm; 0<WFC<=3D; if WFC>1.5D then 2WFC<=L/2; A,E=0 or >=2; machined areas separated by >2 mm | S203 | 203, two-location set screw flat table and multiple alteration note | published |
 | 204 | WFC relative orientation | random; coplanar depiction is appearance only, not a guaranteed angle | S203 | 203, two-location set screw flat table | published |
+| 205 | WSC ordering inequality conflicts with the axial dimension chain | Printed WSC+W+l1+2<L; drawing uses WSC, l1, l1, X along L | S203 | 203, wrench flats at two locations | published |
 
 Data tables (every row cites a source id and page):
 
@@ -234,7 +235,7 @@ Data tables (every row cites a source id and page):
 - `data/stock.csv`: 17 rows
 - `data/types.csv`: 10 rows
 
-Sources hash: `sha256:1e6bc12102dcca6472274223c58b049e53602103625fd60ad41910fc011df709` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:cb64b5969e02b7419e84ca96131c3cd4228e8fe7e9cd005dda0d2faee42c34fa` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -265,7 +266,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sfj.shaft",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:1e6bc12102dcca6472274223c58b049e53602103625fd60ad41910fc011df709"
+  "sources_hash": "sha256:cb64b5969e02b7419e84ca96131c3cd4228e8fe7e9cd005dda0d2faee42c34fa"
 }
 ```
 

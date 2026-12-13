@@ -60,6 +60,8 @@ def parse(code, **opts):
     if typ == 'ZSFJ' and alt is not None:
         raise ValueError('ZSFJ stocked fixed dimensions only (US p.202); alterations not modelled')
     options = [] if alt is None else alt.split('-')
+    if any(v.startswith('WSC') for v in options):
+        raise ValueError('CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modelled pending source clarification')
     precision = 'LKC' in options
     sc = [v for v in options if re.fullmatch(r'SC[0-9]+', v)]
     fc = [v for v in options if re.fullmatch(r'FC[0-9]+', v)]

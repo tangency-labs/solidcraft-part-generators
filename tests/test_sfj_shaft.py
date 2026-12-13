@@ -121,6 +121,14 @@ class WrenchFlatTests(unittest.TestCase):
                 parse(f'SFJ{size}-100-SC{101-ell}')
             self.assertTrue(parse(f'SFJ{size}-100.1-SC0-LKC').precision)
 
+    def test_wsc_source_conflict_is_explicit(self):
+        for code in ('SFJ6-100-WSC12-X8', 'PSFJ20-300-LKC-WSC12-X8',
+                     'RSFJ30-100-X8-WSC12'):
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'CONFLICT: US p.203'):
+                parse(code)
+        for reader in (SRC.parent / 'parametric').glob('*/generator.rhai'):
+            self.assertIn('CONFLICT: US p.203', reader.read_text())
+
     def test_invalid_sc_grammar(self):
         for code in ('SFJ3-100-SC0', 'SFJ6-20-SC-1', 'SFJ6-20-SC1.5',
                      'SFJ6-20-SC0-SC1', 'SFJ6-20-SC0-LKC-LKC',
