@@ -471,6 +471,22 @@ class CheckerTests(unittest.TestCase):
                 self.assertTrue(by_name['rail D'][0])
                 self.assertTrue(by_name['rail P'][0])
 
+    def test_rail_depth_accepts_ring_centroids(self):
+        part = guideway.parse('QHH25CA2R640ZAC')
+        p = params(part)
+        inner, outer = p['bore_d']/2, p['cb_d']/2
+        half = 4*(outer**3-inner**3)/(3*math.pi*(outer**2-inner**2))
+        for offsets in ((0,), (half, -half)):
+            measurement, faces = ideal(part)
+            floors = [f for f in faces['Rail'] if 'point' in f and f['point'][2] < p['rail_h']]
+            for floor in floors:
+                faces['Rail'].remove(floor)
+                axis = floor['point'][0]-p['cb_d']/2+.5
+                faces['Rail'] += [dict(floor, point=[axis, dy, floor['point'][2]]) for dy in offsets]
+            by_name = {r[1]: r for r in check.evaluate(part, measurement, faces).rows}
+            with self.subTest(offsets=offsets):
+                self.assertTrue(by_name['rail h'][0])
+
     def test_blind_depth_requires_a_floor_at_every_mounting_hole(self):
         codes = [code for code in VALID if guideway.parse(code).family == 'H']
         for code in codes:
