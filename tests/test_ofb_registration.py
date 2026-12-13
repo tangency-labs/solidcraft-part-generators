@@ -27,7 +27,7 @@ class Registration(unittest.TestCase):
 
     def test_unsupported_geometries_are_explicit(self):
         generator = registry.find('MPTSZ10-20')
-        for code in ('MPTSZ10-20', 'MDZB10-20'):
+        for code in ('MDZB10-20',):
             with self.subTest(code=code):
                 with self.assertRaisesRegex(ValueError, 'valid type, not modeled'):
                     generator.parse(code)
@@ -64,7 +64,7 @@ class InsertedBodyMeasurements(unittest.TestCase):
                                             '.lane', 'InsertedBushing', code)
                     self.assertIs(module.run_measure, hook)
                 self.assertTrue(rows.rows)
-                self.assertEqual(hook.call_count, 1)
+                self.assertEqual(hook.call_count, 2 if code.startswith('MPTSZ') else 1)
                 self.assertTrue(requests)
                 bodies = []
 

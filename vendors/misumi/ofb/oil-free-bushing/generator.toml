@@ -26,7 +26,7 @@ examples = ["SHBZ10-12", "SHFZ30-50", "MPBZ6-10", "MPTZ10-20"]
 negative_examples = ["HBLFS6", "HNTT8-6"]
 
 [inputs]
-type = { choices = ["MPBZ", "MPBZU", "SHBZ", "SHBR", "SHFZ", "MPTZ", "MPTNZ", "SHTZ", "SHTNZ", "MPGZ"] }
+type = { choices = ["MPBZ", "MPBZU", "SHBZ", "SHBR", "SHFZ", "MPTZ", "MPTSZ", "MPTNZ", "SHTZ", "SHTNZ", "MPGZ"] }
 
 [guarantee]
-not_guaranteed = ["Draft: SolidCraft insertion and face measurement hooks await CI validation.", "Printed end treatments and guides are not modeled; independent checks declare GAP rows.", "Graphite distribution and surface texture are not modeled.", "Page 447 square flange types and other US types are valid types, not modeled.", "Drawing overlays and independent mass validation remain outstanding; no density is assumed."]
+not_guaranteed = ["Draft: SolidCraft insertion and face measurement hooks await CI validation.", "Printed end treatments and guides are not modeled; independent checks declare GAP rows.", "Graphite distribution and surface texture are not modeled.", "Other US types are valid types, not modeled.", "Drawing overlays and independent mass validation remain outstanding; no density is assumed."]

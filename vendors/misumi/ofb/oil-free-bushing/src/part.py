@@ -16,8 +16,6 @@ def parse(code, **opts):
     if opts:
         raise ValueError('no ordering alterations are listed for these US types')
     spec = ordering.catalogue(code)
-    if spec['type'] == 'MPTSZ':
-        raise ValueError(spec['type'] + ': valid type, not modeled (2019 US p.447)')
     return Part(code.strip().upper(), spec)
 
 
@@ -26,6 +24,9 @@ def check(part, design, out):
     kind = part.spec['type']
     if kind in ('SHBZ', 'SHBR', 'SHFZ', 'MPGZ'):
         return bronze_check.check(part, design, out, measure=run_measure)
+    if kind == 'MPTSZ':
+        from .square_check import check
+        return check(part, design, out, measure=run_measure)
     if kind in ('MPTZ', 'MPTNZ', 'SHTZ', 'SHTNZ'):
         return round_check.check(part, design, out, measure=run_measure)
     return straight_check.check(part, design, out, measure=run_measure)

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1] / 'vendors/misumi/ofb/oil-free-bushin
 UNITS = {'m', 'mm', 'cm', 'in', 'ft', 'deg', 'rad', 'kg', 'g', 's'}
 # Numeric arguments used by the current cylinder recipes. Text labels, body
 # names and enum values are deliberately excluded from expression scanning.
-NUMERIC = {'diameter', 'height', 'base', 'radius', 'distance', 'angle', 'length', 'width', 'corner'}
+NUMERIC = {'diameter', 'height', 'base', 'radius', 'distance', 'angle', 'length', 'width', 'corner', 'points'}
 BUILTINS = UNITS | {'pi', 'sqrt', 'sin', 'cos', 'tan', 'abs', 'min', 'max'}
 
 
@@ -37,7 +37,7 @@ def recipe_problems(commands, manifest):
         expressions = []
         if kind == 'parameters.add' and p.get('unit') != 'text':
             expressions.append(p['expression'])
-        if kind.startswith('solid.'):
+        if kind.startswith(('solid.', 'sketch.')):
             for key in NUMERIC & p.keys():
                 expressions.extend(strings(p[key]))
         if kind == 'config.row':
@@ -83,6 +83,7 @@ class InsertionLimits(unittest.TestCase):
                 # needs its numeric fields covered before this test may pass.
                 self.assertEqual({c['command'] for c in commands if c['command'].startswith('solid.')},
                                  ({'solid.cylinder', 'solid.box'} if folder.name.startswith('ofb-compact')
+                                  else {'solid.cylinder', 'solid.extrude'} if folder.name == 'ofb-square'
                                   else {'solid.cylinder'}))
 
     def test_reader_outputs_and_table_cells(self):
