@@ -17,6 +17,7 @@ REPO = Path(__file__).resolve().parents[1]
 ROOT = REPO / 'vendors/hiwin/qw/guideway/parametric'
 sys.path.insert(0, str(REPO))
 from runtime import fieldtemplate  # noqa: E402
+from runtime import rhai_depth  # noqa: E402
 DESIGNS = ('qw-guideway', 'qw-block', 'qw-assembly')
 MODELS = [f'QWH{s}CA' for s in ('17', '21', '27', '35')] + [f'QWW{s}CC' for s in ('17', '21', '27', '35')]
 
@@ -80,6 +81,61 @@ def cross(o, a, b):
 
 
 class RecipeTests(unittest.TestCase):
+    def test_package_and_entry_limits(self):
+        package = ROOT.parent
+        for path in package.rglob('*'):
+            if path.is_file() and '__pycache__' not in path.parts:
+                with self.subTest(file=path.relative_to(package)):
+                    self.assertLess(path.stat().st_size, 200 * 1024)
+        manifest = tomllib.loads((package / 'generator.toml').read_text())
+        for entry in manifest['entry'].values():
+            self.assertTrue((package / 'src' / (entry.split(':')[0] + '.py')).is_file(), entry)
+
+    def test_reader_depth_with_lane_limits(self):
+        # Use the repository's conservative parser estimate, with the stricter
+        # package limits rather than its older global thresholds.
+        for design in DESIGNS:
+            script = (ROOT / design / 'generator.rhai').read_text()
+            for line, depth, in_function in rhai_depth.depths(script):
+                with self.subTest(design=design, line=line):
+                    self.assertLessEqual(depth, 14 if in_function else 12)
+
+    def test_recipe_expression_names_and_configuration_targets(self):
+        expression_keys = {
+            'expression', 'offset', 'points', 'distance', 'position',
+            'diameter', 'depth', 'cb_diameter', 'cb_depth', 'height',
+            'base', 'length', 'width', 'corner', 'count1', 'count2',
+            'spacing1', 'spacing2',
+        }
+
+        def names(value):
+            if isinstance(value, list):
+                return set().union(*(names(item) for item in value))
+            tree = ast.parse(str(value), mode='eval')
+            return {node.id for node in ast.walk(tree) if isinstance(node, ast.Name)}
+
+        for design in DESIGNS:
+            cmds = commands(design)
+            declared = set(parameters(design))
+            features = {c['params']['name'] for c in cmds
+                        if c['command'].startswith('solid.') and 'name' in c['params']}
+            rows = {c['params']['name'] for c in cmds if c['command'] == 'config.row'}
+            for command in cmds:
+                kind, params = command['command'], command['params']
+                with self.subTest(design=design, command=kind, name=params.get('name')):
+                    for key in expression_keys & params.keys():
+                        self.assertFalse(names(params[key]) - declared, (key, params[key]))
+                    if kind == 'config.configure':
+                        self.assertFalse(set(params['params']) - declared)
+                        self.assertFalse(set(params['features']) - features)
+                    elif kind == 'config.row':
+                        for key in params['values']:
+                            prefix, target = key.split(':', 1)
+                            self.assertIn(prefix, ('param', 'suppress'))
+                            self.assertIn(target, declared if prefix == 'param' else features)
+                    elif kind == 'config.activate':
+                        self.assertIn(params['name'], rows)
+
     def test_every_section_is_a_simple_polygon_for_every_size(self):
         sketches = {'qw-guideway': ['RailSection'], 'qw-block': ['BlockSection', 'RailClearance'],
                     'qw-assembly': ['RailSection', 'BlockSection', 'RailClearance']}
