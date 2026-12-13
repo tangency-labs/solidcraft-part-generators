@@ -343,6 +343,32 @@ class CGRailDepths(unittest.TestCase):
                 self.assertIs(next(r for r in rows if r[1] ==
                                    'rail bore 3 opens from bottom to counterbore')[0], False)
 
+    def test_opening_requires_a_unique_coaxial_counterbore(self):
+        import copy
+        for size in cg.SIZES:
+            part, body, faces, edges = self.fixture(size, 'R')
+            lo, hi = (body['bodies'][0]['bbox'][k] for k in ('min', 'max'))
+            small = min(f['cylinder']['radius'] for f in faces)
+            depth = float(cg.BLOCKS[f'CGH{size}CA']['h'])
+            for face in faces:
+                cylinder = face['cylinder']
+                if cylinder['radius'] == small:
+                    x, y, _ = cylinder['origin']
+                    edges.extend(self.circle(x, y, z, small)
+                                 for z in (lo[2], hi[2]-depth))
+            for fault in ('displaced', 'missing'):
+                bad = copy.deepcopy(faces)
+                index = next(i for i, f in enumerate(bad)
+                             if f['cylinder']['radius'] > small)
+                if fault == 'displaced':
+                    bad[index]['cylinder']['origin'][0] += .1
+                else:
+                    del bad[index]
+                with self.subTest(size=size, fault=fault):
+                    rows = self.checker.evaluate_rail(part, body, bad, edges).rows
+                    self.assertIs(next(r for r in rows if r[1] ==
+                                       'rail bore 1 opens from bottom to counterbore')[0], False)
+
     def test_malformed_boundary_is_unmeasurable(self):
         import copy
         corruptions = [None, [], {}, {'start': 3}, {'length': '1'}]

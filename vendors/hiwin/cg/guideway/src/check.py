@@ -273,6 +273,9 @@ def evaluate_rail(part, measurement, faces, edges=()):
                  if abs(c['axis'][2]) > 1-1e-9
                  and abs(2*c['radius']-float(spec['d'])) < 1e-6]
         small.sort(key=lambda c: c['origin'][1])
+        large = [c for c in hole_cylinders(faces, tol=1e-7)
+                 if abs(c['axis'][2]) > 1-1e-9
+                 and abs(2*c['radius']-float(spec['D'])) < 1e-6]
         for i in range(count):
             opens = None
             if bounds and i < len(small) and i < len(depths):
@@ -283,7 +286,12 @@ def evaluate_rail(part, measurement, faces, edges=()):
                                  and abs(r-cylinder['radius']) < 1e-7})
                 depth = depths[i][1]
                 if depth is not None:
-                    opens = (len(levels) == 2
+                    # Matching heights do not establish a connection when
+                    # the counterbore axis is displaced laterally.
+                    coaxial = [c for c in large
+                               if abs(c['origin'][0]-x) < 1e-7
+                               and abs(c['origin'][1]-y) < 1e-7]
+                    opens = (len(coaxial) == 1 and len(levels) == 2
                              and abs(levels[0]-bounds[0][2]) < 1e-7
                              and abs(levels[1]-(bounds[1][2]-depth)) < 1e-7)
             rows.eq(f'rail bore {i+1} opens from bottom to counterbore', True, opens,
