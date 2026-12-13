@@ -134,6 +134,8 @@ fn resolve(fields) {
  }
  let rejected = !assembly && (accuracy == "SP" || accuracy == "UP");
  require_valid(!rejected, "block accuracy is H or P (p.152)");
+ let rejected = accuracy == "NONE" && tail.starts_with("C");
+ require_valid(!rejected, "accuracy class C does not exist for RG; use H, P, SP or UP (p.152)");
  let matched = "NONE";
  if assembly && tail != "" && is_roman_head(tail) {
  matched = "";

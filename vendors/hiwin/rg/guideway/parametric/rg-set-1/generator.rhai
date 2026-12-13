@@ -134,6 +134,8 @@ fn resolve(fields) {
  }
  let rejected = !assembly && (accuracy == "SP" || accuracy == "UP");
  require_valid(!rejected, "block accuracy is H or P (p.152)");
+ let rejected = accuracy == "NONE" && tail.starts_with("C");
+ require_valid(!rejected, "accuracy class C does not exist for RG; use H, P, SP or UP (p.152)");
  let matched = "NONE";
  if assembly && tail != "" && is_roman_head(tail) {
  matched = "";
@@ -225,7 +227,7 @@ fn resolve(fields) {
  let metadata = #{ part_number: code, preload: preload, accuracy: accuracy,
  dust: dust, accessories: accessory, special_block: special_block, special_rail: special_rail,
  matched_rails: matched, block_count: count.to_string(), block_type: kind, load_class: load };
- let rejected = !assembly || count == 2;
+ let rejected = !assembly || [2,3,7,100].contains(count);
  require_modeled(!rejected, "code belongs to another design (p.152)");
  values["block_count"] = count.to_string();
  #{ configuration: "RGH15CA1R340ZAP", parameters: values, properties: metadata }

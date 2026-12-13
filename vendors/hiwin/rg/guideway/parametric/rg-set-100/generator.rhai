@@ -1,0 +1,234 @@
+fn is_roman_head(tail) {
+ let head = tail.sub_string(0,1);
+ head != "" && "IVXLCDM".contains(head)
+}
+fn tnum(tbl, row, column) {
+ let cell = table(tbl, row, column);
+ num(cell)
+}
+fn roman_limit(token, count_limit) {
+ if token == "M" { return count_limit; }
+ let repeatable = ["C", "X", "I"];
+ if repeatable.contains(token) { return 3; }
+ 1
+}
+fn roman_consume(rest, token, maximum) {
+ let remaining = rest;
+ let repeats = 0;
+ let consumed = token.len();
+ while repeats < maximum {
+ let present = remaining.starts_with(token);
+ if !present { break; }
+ remaining = remaining.sub_string(consumed);
+ repeats += 1;
+ }
+ remaining
+}
+fn roman_group(rest, group, count_limit) {
+ let remaining = rest;
+ for token in group {
+ let maximum = roman_limit(token, count_limit);
+ let previous = remaining;
+ remaining = roman_consume(remaining, token, maximum);
+ let changed = remaining != previous;
+ let paired = token.len() == 2;
+ if changed && paired { break; }
+ }
+ remaining
+}
+fn canonical_matched(matched) {
+ let maximum = matched.len();
+ let rest = roman_group(matched, ["M"], maximum);
+ rest = roman_group(rest, ["CM","CD","D","C"], maximum);
+ rest = roman_group(rest, ["XC","XL","L","X"], maximum);
+ rest = roman_group(rest, ["IX","IV","V","I"], maximum);
+ let rejected = rest != "";
+ require_valid(!rejected, "matched rails require canonical Roman numerals (p.152)");
+}
+fn require_valid(valid, message) {
+ if !valid { refuse("invalid", message); }
+}
+fn require_modeled(valid, message) {
+ if !valid { refuse("not_modelled", message); }
+}
+fn num(value) {
+ let value_type = type_of(value);
+ let rejected = value_type == "()";
+ require_valid(!rejected, "a table value the reader needs is missing (pp.166,168)");
+ let rejected = value.to_string() == "";
+ require_valid(!rejected, "dimension has no value (pp.166,168)");
+ let text = value.to_string();
+ parse_float(text)
+}
+fn resolve(fields) {
+ let code = fields.code.to_upper();
+ let rejected = code.len() < 7 || !code.starts_with("RG");
+ require_valid(!rejected, "series must be RG (p.152)");
+ let kind = code.sub_string(2,1);
+ let rejected = !["H","W","L","S","F"].contains(kind);
+ require_valid(!rejected, "block type must be H,W,L,S,F (p.152)");
+ let size = code.sub_string(3,2);
+ let pitch_cell = table("rails",size,"P");
+ let pitch_type = type_of(pitch_cell);
+ let rejected = pitch_type == "()";
+ require_valid(!rejected, "size must be 15,20,25,30,35,45,55,65 (p.152)");
+ let load = code.sub_string(5,1);
+ let rejected = load != "C" && load != "H";
+ require_valid(!rejected, "load must be C or H (p.152)");
+ let mount = code.sub_string(6,1);
+ let expected = "A";
+ if kind == "W" || kind == "F" { expected = "C"; }
+ let rejected = mount != expected;
+ require_valid(!rejected, "mounting must be A for square or C for flange (pp.153,166-170)");
+ let tail = code.sub_string(7);
+ let special_block = "NONE";
+ if tail.starts_with("E") { special_block = "E"; tail = tail.sub_string(1); }
+ let digits = "";
+ for ch in tail.chars() {
+ let digit = ch.to_string();
+ if !"0123456789".contains(digit) { break; }
+ digits += ch.to_string();
+ }
+ let assembly = digits != "";
+ let count = 1;
+ let length = 100.0;
+ let special_rail = "NONE";
+ if assembly {
+ count = parse_int(digits);
+ let rejected = count < 1;
+ require_valid(!rejected, "block count must be positive (p.152)");
+ let consumed = digits.len();
+ tail = tail.sub_string(consumed);
+ let rejected = tail.starts_with("T");
+ require_modeled(!rejected, "bottom rail mounting lacks tapped dimensions (pp.166-170)");
+ let rejected = !tail.starts_with("R");
+ require_valid(!rejected, "rail mounting must be R or T (p.152)");
+ tail = tail.sub_string(1);
+ let number = "";
+ let dots = 0;
+ for ch in tail.chars() {
+ let token = ch.to_string();
+ let decimal_dot = token == "." && dots == 0;
+ if "0123456789".contains(token) { number += token; }
+ else if decimal_dot { number += token; dots += 1; }
+ else { break; }
+ }
+ let rejected = number == "" || number == "." || number.ends_with(".");
+ require_valid(!rejected, "rail length must be decimal mm (p.152)");
+ length = parse_float(number);
+ let rejected = length < 100.0 || length > 4000.0;
+ require_valid(!rejected, "rail length must be 100 through 4000 mm (pp.153,165)");
+ let consumed = number.len();
+ tail = tail.sub_string(consumed);
+ if tail.starts_with("E") { special_rail = "E"; tail = tail.sub_string(1); }
+ }
+ let preload = "NONE";
+ for candidate in ["Z0","ZA","ZB"] {
+ if tail.starts_with(candidate) { preload = candidate; tail = tail.sub_string(2); break; }
+ }
+ let rejected = !assembly && preload == "ZB";
+ require_valid(!rejected, "block preload is Z0 or ZA (p.152)");
+ let accuracy = "NONE";
+ for candidate in ["SP","UP","H","P"] {
+ if tail.starts_with(candidate) { accuracy = candidate; let consumed = candidate.len(); tail = tail.sub_string(consumed); break; }
+ }
+ let rejected = !assembly && (accuracy == "SP" || accuracy == "UP");
+ require_valid(!rejected, "block accuracy is H or P (p.152)");
+ let rejected = accuracy == "NONE" && tail.starts_with("C");
+ require_valid(!rejected, "accuracy class C does not exist for RG; use H, P, SP or UP (p.152)");
+ let matched = "NONE";
+ if assembly && tail != "" && is_roman_head(tail) {
+ matched = "";
+ let roman = is_roman_head(tail);
+ while roman {
+ let head = tail.sub_string(0,1);
+ matched += head;
+ tail = tail.sub_string(1);
+ roman = is_roman_head(tail);
+ }
+ canonical_matched(matched);
+ }
+ let dust = "NONE";
+ let accessory = "NONE";
+ let seen = [];
+ if tail.starts_with("+") {
+ tail = tail.sub_string(1);
+ tail.replace("/", "+");
+ for token in tail.split("+") {
+ let allowed = ["ZZ","DD","KK","E2","RC"];
+ let accepted = allowed.contains(token);
+ let rejected = !accepted;
+ require_valid(!rejected, "accessory must be ZZ,DD,KK,E2,RC (p.152)");
+ let rejected = seen.contains(token);
+ require_valid(!rejected, "accessory cannot repeat (p.152)");
+ seen.push(token);
+ let is_dust = ["ZZ","DD","KK"].contains(token);
+ let rejected = is_dust && dust != "NONE";
+ require_valid(!rejected, "choose one dust seal (p.152)");
+ if is_dust { dust = token; }
+ let rejected = token == "RC" && !assembly;
+ require_valid(!rejected, "RC requires a rail (pp.152-153)");
+ let unsupported_e2 = kind == "S" || kind == "F";
+ let rejected = token == "E2" && unsupported_e2;
+ require_valid(!rejected, "E2 does not apply to RGS/RGF (p.152 note 4)");
+ }
+ accessory = tail;
+ tail = "";
+ }
+ let rejected = tail != "";
+ require_valid(!rejected, "preload, accuracy or suffix violates model number field order (p.152)");
+ let rejected = ["L","S","F"].contains(kind);
+ require_modeled(!rejected, "block type dimensions are not modeled (pp.167,169-170)");
+ let key = code.sub_string(2,5);
+ if dust != "NONE" { key += "+" + dust; }
+ let values = #{};
+ for name in ["block_width","block_height","block_bottom","block_length","body_length","hole_b","hole_c","hole_axis","thread_d","thread_depth"] {
+ let value = table("dimensions",key,name);
+ let value_type = type_of(value);
+ let rejected = value_type == "()";
+ require_valid(!rejected, "load/size has no dimension row (pp.166,168)");
+ values[name] = value.to_string();
+ }
+ let pitch = tnum("rails",size,"P");
+ let es = tnum("rails", size, "Es");
+ let ends = 2.0 * es;
+ let usable = length - ends;
+ let standard = usable / pitch;
+ let rounded = standard.round();
+ let hole_count = rounded.to_int() + 1;
+ let ending = es;
+ let difference = standard - rounded;
+ let error = difference.abs();
+ if standard < 1.0 || error > 0.000000001 {
+ let intervals = (length - 0.000000001) / pitch;
+ let whole = intervals.floor();
+ hole_count = whole.to_int() + 1;
+ let spans = hole_count - 1;
+ let occupied = spans * pitch;
+ let unused = length - occupied;
+ ending = unused / 2.0;
+ }
+ let rail_values = #{};
+ rail_values["rail_length"] = length.to_string();
+ let cell = table("rails", size, "WR");
+ rail_values["rail_width"] = cell.to_string();
+ let cell = table("rails", size, "HR");
+ rail_values["rail_height"] = cell.to_string();
+ rail_values["rail_pitch"] = pitch.to_string();
+ rail_values["rail_end"] = ending.to_string();
+ rail_values["rail_holes"] = hole_count.to_string();
+ let cell = table("rails", size, "d");
+ rail_values["rail_d"] = cell.to_string();
+ let cell = table("rails", size, "D");
+ rail_values["rail_cb"] = cell.to_string();
+ let cell = table("rails", size, "h");
+ rail_values["rail_cb_depth"] = cell.to_string();
+ for name in rail_values.keys() { values[name] = rail_values[name]; }
+ let metadata = #{ part_number: code, preload: preload, accuracy: accuracy,
+ dust: dust, accessories: accessory, special_block: special_block, special_rail: special_rail,
+ matched_rails: matched, block_count: count.to_string(), block_type: kind, load_class: load };
+ let rejected = !assembly || count != 100;
+ require_modeled(!rejected, "code belongs to another design (p.152)");
+ #{ configuration: "RGH25CAE100R1049.5EZBPII+KK/E2+RC", parameters: values, properties: metadata }
+}
+fn fields(configuration, parameters) { #{ code: configuration.to_string() } }

@@ -530,3 +530,25 @@ class RGScopedReaderBudget(unittest.TestCase):
             for name, depth, limit in module.budgets(path.read_text()):
                 with self.subTest(design=path.parent.name, function=name):
                     self.assertLessEqual(depth, limit)
+
+class RGAssemblyBodyNames(unittest.TestCase):
+    def test_registered_counts_have_explicit_named_bodies(self):
+        import json
+        counts = {rg.parse(line.split()[0]).n_blocks
+                  for line in (DIRECTORY/'codes.txt').read_text().splitlines()
+                  if line.strip() and not line.startswith(('#', '!'))
+                  and rg.parse(line.split()[0]).kind == 'set'}
+        for count in counts:
+            recipe = DIRECTORY/'parametric'/f'rg-set-{count}'/f'rg-set-{count}.recipe.json'
+            commands = json.loads(recipe.read_text())['commands']
+            names = {c['params'].get('body_name') for c in commands
+                     if c['command'] == 'solid.box'}
+            self.assertTrue({f'Block {i+1}' for i in range(count)} <= names)
+
+    def test_accuracy_c_is_rejected_before_roman_suffix(self):
+        for path in (DIRECTORY/'parametric').glob('rg-set-*/generator.rhai'):
+            reader = path.read_text()
+            self.assertLess(reader.index('accuracy class C does not exist'),
+                            reader.index('let matched = "NONE"'))
+        with self.assertRaises(ValueError):
+            rg.parse('RGH25CA1R640ZAC')

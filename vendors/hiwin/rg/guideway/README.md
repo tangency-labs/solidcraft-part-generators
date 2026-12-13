@@ -51,3 +51,10 @@ they do not establish a like-for-like outline match.
 Auxiliary dimension and block mass GAP rows now identify each block separately.
 Each row uses that block’s measured volume as evidence of its presence; volume
 is not treated as a dimension or mass. Rail mass has one GAP row per rail.
+
+Assembly examples with 3, 7 or 100 blocks use explicit recipe bodies named
+`Block 1` through `Block n`, including separately named approximate end
+envelopes. These designs avoid relying on body names assigned by a rectangular
+pattern. The reader routes each of these counts to one design. Accuracy class
+`C` is refused under the model-number rules on printed page 152 before the
+matched-rail Roman suffix is read.
