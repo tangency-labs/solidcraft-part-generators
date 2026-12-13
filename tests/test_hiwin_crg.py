@@ -459,3 +459,29 @@ class CRGFieldDiagnosticTests(unittest.TestCase):
                                           assembly.matched_rails, assembly.protection,
                                           assembly.preload, assembly.accuracy),
                                          (model, 2, 'II', protection, preload, accuracy))
+
+
+class CRGOptionalProtectionCoverageTests(unittest.TestCase):
+    def test_every_optional_printed_length_has_an_unmeasured_gap(self):
+        import types
+        from importlib import import_module
+        package = types.ModuleType('crg_optional_coverage')
+        package.__path__ = [str(ROOT / 'src')]
+        sys.modules[package.__name__] = package
+        check = import_module(package.__name__ + '.check')
+        from runtime.check import GAP
+        for model, spec in reader.BLOCKS.items():
+            rows = check.evaluate(reader.parse(model + 'ZAP+CS'), {}).rows
+            for option in ('ZZ', 'DD', 'KK'):
+                published = reader.PROTECTION_LENGTHS[
+                    'CRG' + spec['size'] + model[-2], option]
+                for label in ('L', 'maximum_L'):
+                    matching = [r for r in rows if r[1] == option + ' protection ' + label]
+                    self.assertEqual(len(matching), 1, (model, option, label))
+                    row = matching[0]
+                    self.assertEqual(row[0], GAP)
+                    self.assertEqual(row[2], f"{float(published[label]):.4g}")
+                    self.assertEqual(row[3], '-')
+                    self.assertIn(published['source'], row[5])
+                    self.assertIn('printed p.' + published['page'], row[5])
+                    self.assertIn('2-10-17', row[5])

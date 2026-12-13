@@ -79,3 +79,9 @@ those protruding parts. The optional configurations remain refused.
 (scraper, table 2-10-16) for all eight sizes, cited to S179/p.179. Both remain
 GAPs because those components are absent. No nominal length is substituted
 for a printed maximum, and no absent seal thickness is counted as a pass.
+
+The checker also emits six separate GAP rows for the ZZ, DD and KK nominal
+and maximum lengths from table 2-10-17 (S179, printed p.179), for every
+applicable block model. The standard block envelope cannot establish an
+optional protection configuration's length. Each row retains its published
+value and citation and has no measured value.

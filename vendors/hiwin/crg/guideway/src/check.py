@@ -102,6 +102,18 @@ def evaluate(part, measurement, faces=None, depths=()):
     declared_gap(rows, 'standard protection maximum L',
                  float(protection['maximum_L']), protection_source,
                  'Screw heads and seal lips are not modeled')
+    # The optional lengths are printed specifications too. A standard
+    # insertion cannot measure another protection configuration; report
+    # each missing measurement rather than silently dropping those labels.
+    for option in ('ZZ', 'DD', 'KK'):
+        optional = PROTECTION_LENGTHS['CRG' + part.size + load, option]
+        optional_source = (f"{optional['source']}, G99TE24-2410 (2024), "
+                           f"printed p.{optional['page']}, table 2-10-17")
+        for label in ('L', 'maximum_L'):
+            declared_gap(rows, option + ' protection ' + label,
+                         float(optional[label]), optional_source,
+                         'Optional protection configuration is not modeled; '
+                         'standard block length is not its measurement')
     for label in ('t1', 't2'):
         declared_gap(rows, 'dust protection ' + label,
                      float(PROTECTION_THICKNESS[part.size][label]),
