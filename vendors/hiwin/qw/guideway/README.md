@@ -95,3 +95,16 @@ Missing bounds fail; remaining feature and mass GAPs retain no pass credit.
 This evaluator is not wired to `check`: recipe body identities and insertion
 are still missing, and assembly measurement through that entry point remains
 refused. Synthetic component fixtures do not establish built-model fit.
+
+`src/tables.py` now compiles the design tables under
+`parametric/qw-guideway/tables/` directly from cited data. The block table
+contains all eight models; the rail table reconciles both dimension tables
+and the independent length rules before sharing a rail row across block types.
+Accessory tables preserve their individual citations. Missing or duplicate
+labels, missing citations and conflicting rail dimensions stop compilation.
+`NONE` means a field is absent from that model's printed table; the printed
+K1 dash remains a dash. In particular, flange M specifies diameter without a
+thread depth; square Mxl supplies both. No absent depth is invented.
+These tables are preparatory: no recipe or reader consumes them yet, and all
+rows remain `needs_review`. Global `tools/tables --check` discovers registered
+generators only; the offline QW tests check these unregistered tables directly.

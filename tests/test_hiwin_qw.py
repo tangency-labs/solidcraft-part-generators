@@ -528,3 +528,66 @@ class QWAssemblyMeasurementTests(unittest.TestCase):
             evaluate_assembly(qw.parse('QWR17R110C'), {}, [])
         with self.assertRaisesRegex(ValueError, 'special request'):
             evaluate_assembly(qw.parse('QWH17CAE2R110ZAC'), {}, [])
+
+
+class QWDesignTableTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location(
+            'qw_design_tables', ROOT / 'vendors/hiwin/qw/guideway/src/tables.py')
+        cls.compiler = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.compiler)
+
+    def test_committed_tables_are_exact_compiler_output(self):
+        import csv
+        base = ROOT / 'vendors/hiwin/qw/guideway/parametric/qw-guideway/tables'
+        expected = self.compiler.tables('qw-guideway')
+        self.assertEqual({p.name for p in base.glob('*.csv')}, set(expected))
+        for name, rows in expected.items():
+            with self.subTest(table=name), (base / name).open(newline='') as stream:
+                self.assertEqual(list(csv.reader(stream)), rows)
+            keys = [r[0] for r in rows[1:]]
+            self.assertEqual(len(keys), len(set(keys)))
+            self.assertTrue(all(len(str(cell)) <= 512 for row in rows for cell in row))
+
+    def test_all_printed_values_and_citations_survive_pivot(self):
+        result = self.compiler.tables('qw-guideway')
+        blocks = {r[0]: dict(zip(result['blocks.csv'][0], r)) for r in result['blocks.csv'][1:]}
+        rails = {r[0]: dict(zip(result['rails.csv'][0], r)) for r in result['rails.csv'][1:]}
+        self.assertEqual(len(blocks), 8)
+        self.assertEqual(len(rails), 4)
+        for row in qw.DIMENSIONS:
+            if row['label'] in self.compiler.BLOCK_LABELS:
+                actual = blocks[row['model']]
+                column = self.compiler.BLOCK_LABELS[row['label']]
+                self.assertEqual((actual[column], actual['source'], actual['page']),
+                                 (row['value'], row['source'], row['page']))
+            else:
+                actual = rails[row['model'][3:5]]
+                self.assertEqual(actual[self.compiler.RAIL_LABELS[row['label']]], row['value'])
+                self.assertIn((row['source'], row['page']),
+                              [(actual['source'], actual['page']),
+                               (actual['alternate_source'], actual['alternate_page'])])
+        self.assertEqual(blocks['QWH17CA']['end_offset_k1'], '-')
+        self.assertEqual(blocks['QWH17CA']['flange_step_t1'], 'NONE')
+        self.assertEqual(blocks['QWH17CA']['mount_depth'], '5')
+        self.assertEqual(blocks['QWW17CC']['mount_depth'], 'NONE')
+        self.assertTrue(all(r['status'] == 'needs_review' for r in blocks.values()))
+
+    def test_invalid_inputs_fail_instead_of_silently_picking_a_value(self):
+        from copy import deepcopy
+        original = self.compiler.read('dimensions.csv')
+        cases = [original + [original[0]], original[1:]]
+        for field, value in [('source', ''), ('page', ''), ('label', 'invented')]:
+            rows = deepcopy(original)
+            rows[0][field] = value
+            cases.append(rows)
+        rows = deepcopy(original)
+        next(r for r in rows if r['model'] == 'QWW17CC' and r['label'] == 'WR')['value'] = '999'
+        cases.append(rows)
+        for rows in cases:
+            with self.assertRaises(ValueError):
+                self.compiler.compile_tables(rows, self.compiler.read('rails.csv'),
+                                             self.compiler.read('block-patterns.csv'))
+        with self.assertRaises(ValueError):
+            self.compiler.tables('unknown')
