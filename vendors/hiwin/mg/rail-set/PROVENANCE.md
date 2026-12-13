@@ -12,9 +12,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 | Id | Document | URL | Pages used |
 |----|----------|-----|-----------|
-| S4 | HIWIN "Linear Guideways" catalogue, form G99TE24-2410 (c) 2024, MG Series chapter 2-4 (hiwin.com, HIWIN-Linear-Guideway-Catalog-1.pdf, 245 PDF pages) | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | printed page numbers (PDF page = printed + 3): p.76 (2-4-2 construction), p.78 (2-4-10 model number), p.85 (2-4-17, Table 2-4-15), p.82 (Table 2-4-9 bolt caps), p.88 2-4-19 dimension tables MGN-C / MGN-H (incl. L Max, G, Gn, H2) |
+| S4 | HIWIN "Linear Guideways" catalog, form G99TE24-2410 (c) 2024, MG Series chapter 2-4 (hiwin.com, HIWIN-Linear-Guideway-Catalog-1.pdf, 245 PDF pages) | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | printed page numbers (PDF page = printed + 3): p.76 (2-4-2 construction), p.78 (2-4-10 model number), p.85 (2-4-17, Table 2-4-15), p.82 (Table 2-4-9 bolt caps), p.88 2-4-19 dimension tables MGN-C / MGN-H (incl. L Max, G, Gn, H2) |
 
-10 cited rows (1 approximate, 1 derived, 4 labelled, 4 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+12 cited rows (2 approximate, 2 derived, 4 labelled, 4 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -22,12 +22,14 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 32 | Rail standard and maximum length, pitch P, end distance Es, L = (n-1)P + 2E |  | S4 | section 2-4-17, Table 2-4-15, p.85 | published |
 | 33 | Block dimensions H, H1, N, W, B, C, L1, L, mounting thread M x depth, for MGN7/9/12/15 C and H |  | S4 | section 2-4-19 table (1) MGN-C / MGN-H | published |
 | 34 | Rail WR, HR, D, h, d, bolt |  | S4 | section 2-4-19 table | published |
-| 35 | L Max (block with end-seal lips and screws), G (grease nipple projection, MGN15 4.5), Gn (lube hole diameter, MGN7 1.2, MGN9 1.4, MGN12 2), H2 (lube hole / nipple centre below block top: 1.5, 1.8, 2.5, 3) |  | S4 | table 2-4-19 (1), p.88, columns L Max, G, Gn, H2 (values in `data/blocks.csv` columns Lmax, G, Gn, H2) | labelled |
+| 35 | L Max (block with end-seal lips and screws), G (grease nipple projection, MGN15 4.5), Gn (lube hole diameter, MGN7 1.2, MGN9 1.4, MGN12 2), H2 (lube hole / nipple center below block top: 1.5, 1.8, 2.5, 3) |  | S4 | table 2-4-19 (1), p.88, columns L Max, G, Gn, H2 (values in `data/blocks.csv` columns Lmax, G, Gn, H2) | labelled |
 | 36 | Construction: block, end cap, end seal, retainer, bottom seal, cap; "grease nipple is available for MGN15; MGN7, 9, 12 are lubricated by the hole at the side of the end cap"; two ball grooves per rail side not drawn separately |  | S4 | section 2-4-2, p.76 | labelled |
-| 41 | Rail screws: ISO 4762 of the catalogue bolt size (M3x8, M3x10, M2x6), from SolidCraft's `parts.insert` family `socket_head_cap_screw`, seated on the counterbore hole |  | S4 | table 2-4-19; the screw model is SolidCraft's | labelled |
-| 42 | Bolt caps for the rail mounting holes, MGN12 and MGN15: O6.15, thickness 1.2, "included with the rail package"; no model-number symbol |  | S4 | p.82, Table 2-4-9 and its text. Not modelled in the recipe; printed diameter 6.15 and thickness 1.2 remain requirements, without substituting counterbore diameter | labelled |
+| 41 | Rail screws of the printed bolt size (M2x6, M3x8, M3x10): listed for reference, not modeled |  | S4 | table 2-4-19; the screw model is SolidCraft's | labelled |
+| 42 | Bolt caps for the rail mounting holes, MGN12 and MGN15: O6.15, thickness 1.2, "included with the rail package"; no model-number symbol |  | S4 | p.82, Table 2-4-9 | labelled |
 | 43 | Lubrication interface bore depth | 1 mm | S4 | 88 | approximate |
 | 44 | Separate central and end-region bodies | central length L1; each end length (L-L1)/2 | S4 | 88 | derived |
+| 45 | Seal lip length on each block end | (L Max - L)/2 | S4 | 88 | derived |
+| 46 | MGN15 grease nipple diameter | 4.17 mm | S4 | 88 | approximate |
 
 Data tables (every row cites a source id and page):
 
@@ -35,7 +37,7 @@ Data tables (every row cites a source id and page):
 - `data/caps.csv`: 2 rows
 - `data/rails.csv`: 4 rows
 
-Sources hash: `sha256:2a7d11f8da1c74188a9396cd39e5ef0a13bc0c826c7dd6b1aa5c1f80f0290829` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:6645ceac3ad438d21087cd45c72d68c6dfb4081fa224c3a6f1a11185c42f5c47` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -52,10 +54,14 @@ Sources hash: `sha256:2a7d11f8da1c74188a9396cd39e5ef0a13bc0c826c7dd6b1aa5c1f80f0
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
 - Awaiting CI geometry and proof validation; not Checked.
-- Ball raceways, chamfers, seals, grease nipples, screws and recirculation are not modeled. Lubrication interfaces have printed nominal diameter and H2; bore depth is appearance, approximate (1 mm), not a catalog claim. Separate central and end-region bodies expose printed L1; end-region cross sections are appearance, approximate. L Max remains a declared gap.
-- Thread holes are nominal cylinders without helices. Rail channel is an envelope clearance (appearance, approximate).
+- Ball raceways, chamfers, screws, seal detail and recirculation are not modeled.
+- Seal lip cross sections and the end region cross sections are appearance, approximate; the symmetric split of L Max over both ends is derived.
+- The MGN15 grease nipple diameter (4.17 mm) and shape are appearance, approximate; only its projection G is printed and checked.
+- Lubrication bore depth (1 mm) is appearance, approximate.
+- Bolt caps are plain cylinders of the printed diameter and thickness; the drawn taper is not modeled.
+- Thread holes are nominal cylinders without helices. The rail channel is an envelope clearance, appearance, approximate.
 - Printed masses are declared gaps because plastic end caps, seals and raceways are omitted; no density is fitted.
-- Special E blocks and rails, multiple rails, accessories and MGW are outside this design. Bolt caps option awaits geometry implementation.
+- Special E blocks and rails, multiple rails, accessories and MGW are outside this design.
 
 ## Stamp stored on a placed part
 
@@ -64,7 +70,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.mg.rail-set",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:2a7d11f8da1c74188a9396cd39e5ef0a13bc0c826c7dd6b1aa5c1f80f0290829"
+  "sources_hash": "sha256:6645ceac3ad438d21087cd45c72d68c6dfb4081fa224c3a6f1a11185c42f5c47"
 }
 ```
 

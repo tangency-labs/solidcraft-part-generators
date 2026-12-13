@@ -1,6 +1,16 @@
 """Independent catalog checks of inserted recipe geometry."""
 from runtime.check import GAP, Rows, run_measure, cyl_groups, uniq, hole_cylinders
-from runtime.sc import slug
+from runtime.sc import slug, run_script
+from pathlib import Path
+
+DESIGN = Path(__file__).resolve().parents[1]/'parametric/mg-set'
+
+def insert_with_caps(part, out):
+    """Insert the code again with the caps order option: tools/check's own
+    insert passes the ordering code only."""
+    command = {'command': 'generator.insert', 'params': {
+        'generator': str(DESIGN), 'code': part.code, 'options': {'caps': True}}}
+    return run_script([command], str(out), slug(part.code)+'-caps')[0]
 
 def declared_gap(rows, name, spec, diagnostic, source, reason):
     """Keep omissions as GAP even when their optional diagnostic is absent.
@@ -29,6 +39,9 @@ def floor_depth(faces, top, centres):
                              if abs(c[0]-x) < .005 and abs(c[1]-y) < .005]]]
 
 def check(part, design, out):
+    from .catalogue import LOOK, CAP_SIZES
+    if part.caps:
+        design = insert_with_caps(part, out)
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':'Rail'}}]
     commands += [{'command':'model.faces','params':{'body':name}}
@@ -38,7 +51,10 @@ def check(part, design, out):
     bodies = {b['name']:b for b in result[0]['bodies']}
     rows = Rows()
     src = 'S4 p.88 table 2-4-19 (1)'
-    rows.eq('body count', 3*part.n_blocks+1, len(bodies), src)
+    look = LOOK[(part.size,part.block_type)]
+    per_block = 5 + (look['G'] is not None)
+    rows.eq('body count', per_block*part.n_blocks+1+(part.holes if part.caps else 0),
+            len(bodies), src)
     # Central and end-region solids retain separate measurable L1 faces.
     envelopes = dict(bodies)
     for i in range(part.n_blocks):
@@ -169,19 +185,19 @@ def check(part, design, out):
         lube = [h for r in result[3*i+3:3*i+5]
                 for h in hole_cylinders(r['faces']) if abs(h['axis'][0]) > .999]
         rows.eq(name+' lubrication axis count',2,len(lube),src)
-        from .catalogue import LOOK
-        look = LOOK[(part.size,part.block_type)]
         for j,hole in enumerate(lube):
             rows.num(name+' Gn nominal '+str(j),3.0 if part.size=='15' else look['Gn'],
                      2*hole['radius'],.005,src)
             rows.num(name+' H2 '+str(j),look['H2'],hi[2]-hole['origin'][2] if box else None,.005,src)
-        # Separate each missing printed requirement: these are never passes.
-        for label, expected in [('L Max',look['Lmax']),
-                                ('G',look['G'])]:
-            if expected is not None:
-                declared_gap(rows,name+' '+label+' (volume mm3 shown)',expected,
-                         bodies.get(name,{}).get('volume_mm3'),src,
-                         'Printed feature omitted; measured body volume is diagnostic only, not a length measurement.')
+        # L Max: measured over the two seal lip bodies (p.88 note 3).
+        lips = [bodies.get(f'Seal lip {i+1} {side}', {}).get('bbox') for side in ('start','end')]
+        rows.num(name+' L Max', look['Lmax'],
+                 lips[1]['max'][0]-lips[0]['min'][0] if all(lips) else None, .005, src+', note 3')
+        whole = envelopes.get(name, {}).get('bbox')
+        if look['G'] is not None:
+            nipple = bodies.get(f'Grease nipple {i+1}', {}).get('bbox')
+            rows.num(name+' G', look['G'],
+                     whole['min'][0]-nipple['min'][0] if whole and nipple else None, .005, src)
         masses = {'7C':.010,'7H':.015,'9C':.016,'9H':.026,'12C':.034,'12H':.054,'15C':.059,'15H':.092}
         declared_gap(rows,name+' mass kg (volume mm3 shown)',masses[part.size+part.block_type],
                  bodies.get(name,{}).get('volume_mm3'),src,
@@ -190,7 +206,18 @@ def check(part, design, out):
              bodies.get('Rail',{}).get('volume_mm3'),src,
              'Raceways are omitted from the envelope rail. Measured volume is diagnostic only, not kg/m; no mass comparison or fitted density.')
     if part.caps:
-        declared_gap(rows,'bolt caps D 6.15 and H 1.2 mm (rail volume mm3 shown)',6.15,
-                 bodies.get('Rail',{}).get('volume_mm3'),'S4 p.82 table 2-4-9',
-                 'Caps requested by the sample option but not inserted: the recipe reader accepts ordering codes only. Cap geometry remains outstanding.')
+        cap = CAP_SIZES[part.size]
+        src_cap = 'S4 p.82 table 2-4-9'
+        found = sorted((b['bbox'] for n, b in bodies.items() if n.startswith('Rail cap')),
+                       key=lambda box: box['min'][0])
+        rows.eq('bolt cap count', part.holes, len(found), src_cap)
+        for j, box in enumerate(found):
+            size = [box['max'][a]-box['min'][a] for a in range(3)]
+            rows.num('bolt cap D '+str(j), cap['D'], size[0], .005, src_cap)
+            rows.num('bolt cap D across '+str(j), cap['D'], size[1], .005, src_cap)
+            rows.num('bolt cap H '+str(j), cap['H'], size[2], .005, src_cap)
+            rows.num('bolt cap position '+str(j), part.end_distance+j*part.rail['P'],
+                     (box['min'][0]+box['max'][0])/2, .005, 'S4 p.85 Eq.2.4')
+            rows.num('bolt cap seat '+str(j), part.rail['HR'], box['max'][2], .005,
+                     src_cap+'; flush with the rail top')
     return rows

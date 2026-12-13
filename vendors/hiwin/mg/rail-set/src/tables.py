@@ -1,4 +1,4 @@
-"""Reproduce reader tables from independently cited catalogue rows."""
+"""Reproduce reader tables from independently cited catalog rows."""
 import csv
 from .catalogue import DATA
 

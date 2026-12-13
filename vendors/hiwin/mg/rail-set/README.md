@@ -1,20 +1,30 @@
 # HIWIN MG miniature rail sets
 
-Version 0.1.0 draft recipe port of MGN7/9/12/15 C/H, with one to four blocks.
-Source: HIWIN Linear Guideway G99TE24-2410 (2024), printed pp.78, 82, 85, 88.
-Catalogue rows are retained unchanged in data/. No manufacturer CAD or images are included.
+Version 0.1.0 draft: MGN7/9/12/15 rails with one to four C or H blocks.
+Source: HIWIN Linear Guideway G99TE24-2410 (2024), printed pp.78, 82, 85 and 88.
+Every data row in `data/` cites its page. No manufacturer CAD or images are included.
 
-SolidCraft builds the design from parametric/mg-set/mg-set.recipe.json; Python only
-reads catalog requirements and checks inserted geometry. Derived reader tables are
-reproduced with tools/tables. Preview and public check evidence await CI.
+SolidCraft builds the design from `parametric/mg-set/mg-set.recipe.json`. Python only
+reads the catalog requirements and checks the inserted geometry.
 
-This draft is incomplete and is not Checked. The block is an envelope with a rail
-clearance and nominal cylindrical mounting holes. Raceway profiles, end regions,
-nipple bodies, bolt caps and full printed dimension checks remain gaps. Nominal
-lubrication bores now use printed Gn and H2; their 1 mm blind depth is
-appearance, approximate. Mounting-hole depth and rail counterbore depth are
-measured independently from planar floors.
-The caps sample lines are retained and accepted by the checker; cap insertion is
-not yet implemented and is reported as a diagnostic GAP.
-Special blocks/rails, MGW and other sizes are outside the implemented design.
-See LANE-NOTES.md for the outstanding source and modelling audit.
+## What is modeled
+
+- Rail: width, height, counterbored mounting holes, pitch and end distance. Length up
+  to the p.85 single-rail maximum.
+- Block: central body (L1), two end regions (L), mounting threads as nominal cylinders
+  at B x C, lubrication bores (Gn, H2).
+- Seal lips: a thin body on each end giving the printed L Max. The split is symmetric
+  (derived) and the cross section is appearance, approximate.
+- MGN15 grease nipple: printed projection G; its diameter is drawn-only (4.17 mm,
+  measured from the p.88 side view) and appearance, approximate.
+- Bolt caps (MGN12 and MGN15): printed diameter 6.15 and thickness 1.2, flush with the
+  rail top. They have no model-number symbol, so they are an insert option
+  (`caps`), not part of the ordering code.
+
+## Not modeled
+
+Ball raceways, chamfers, the cap taper, screws, seal detail, recirculation and helical
+threads. Printed block and rail masses are declared gaps for that reason. Special
+blocks and rails, multiple rails, accessories and MGW are refused.
+
+This draft is not Checked. CI must generate the versioned checks and preview.

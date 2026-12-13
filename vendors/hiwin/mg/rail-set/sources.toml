@@ -4,11 +4,11 @@
 # source = [] is allowed only for approximate / none rows.
 
 [meta]
-clean_room = "Clean-room: only public catalogue pages and PDFs from the manufacturers' own sites. No vendor CAD was used; ported catalogue data from the supplied workbench reference. Where a value is not printed as a number, the table says how it was obtained. current web catalogue may differ; see \"Open questions\" in README.md."
+clean_room = "Clean-room: only public catalog pages and PDFs from the manufacturers' own sites. No vendor CAD was used; ported catalog data from the supplied workbench reference. Where a value is not printed as a number, the table says how it was obtained. current web catalog may differ; see \"Open questions\" in README.md."
 
 [[source]]
 id = "S4"
-catalogue = "HIWIN \"Linear Guideways\" catalogue, form G99TE24-2410 (c) 2024, MG Series chapter 2-4 (hiwin.com, HIWIN-Linear-Guideway-Catalog-1.pdf, 245 PDF pages)"
+catalogue = "HIWIN \"Linear Guideways\" catalog, form G99TE24-2410 (c) 2024, MG Series chapter 2-4 (hiwin.com, HIWIN-Linear-Guideway-Catalog-1.pdf, 245 PDF pages)"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 pages = "printed page numbers (PDF page = printed + 3): p.76 (2-4-2 construction), p.78 (2-4-10 model number), p.85 (2-4-17, Table 2-4-15), p.82 (Table 2-4-9 bolt caps), p.88 2-4-19 dimension tables MGN-C / MGN-H (incl. L Max, G, Gn, H2)"
 
@@ -54,7 +54,7 @@ note = ""
 
 [[dimension]]
 id = 35
-item = "L Max (block with end-seal lips and screws), G (grease nipple projection, MGN15 4.5), Gn (lube hole diameter, MGN7 1.2, MGN9 1.4, MGN12 2), H2 (lube hole / nipple centre below block top: 1.5, 1.8, 2.5, 3)"
+item = "L Max (block with end-seal lips and screws), G (grease nipple projection, MGN15 4.5), Gn (lube hole diameter, MGN7 1.2, MGN9 1.4, MGN12 2), H2 (lube hole / nipple center below block top: 1.5, 1.8, 2.5, 3)"
 value = ""
 source = ["S4"]
 source_text = "S4 table 2-4-19 (1), p.88, columns L Max, G, Gn, H2 (values in `data/blocks.csv` columns Lmax, G, Gn, H2)"
@@ -74,21 +74,21 @@ note = "labelled (text and drawing)"
 
 [[dimension]]
 id = 41
-item = "Rail screws: ISO 4762 of the catalogue bolt size (M3x8, M3x10, M2x6), from SolidCraft's `parts.insert` family `socket_head_cap_screw`, seated on the counterbore hole"
+item = "Rail screws of the printed bolt size (M2x6, M3x8, M3x10): listed for reference, not modeled"
 value = ""
 source = ["S4"]
-source_text = "S4 table 2-4-19; the screw model is SolidCraft's"
+source_text = "S4 table 2-4-19"
 page = "table 2-4-19; the screw model is SolidCraft's"
 status = "labelled"
-note = "labelled bolt size (row 34)"
+note = "labeled bolt size (row 34)"
 
 [[dimension]]
 id = 42
 item = "Bolt caps for the rail mounting holes, MGN12 and MGN15: O6.15, thickness 1.2, \"included with the rail package\"; no model-number symbol"
 value = ""
 source = ["S4"]
-source_text = "S4 p.82, Table 2-4-9 and its text. Not modelled in the recipe; printed diameter 6.15 and thickness 1.2 remain requirements, without substituting counterbore diameter"
-page = "p.82, Table 2-4-9 and its text. Not modelled in the recipe; printed diameter 6.15 and thickness 1.2 remain requirements, without substituting counterbore diameter"
+source_text = "S4 p.82, Table 2-4-9 and its text. Modeled as separate cylinders when the caps insert option is set"
+page = "p.82, Table 2-4-9"
 status = "labelled"
 note = "labelled"
 
@@ -101,7 +101,7 @@ source = ["S4"]
 source_text = "S4 p.88 prints Gn and H2 only; depth is not published"
 page = "88"
 status = "approximate"
-note = "Appearance, approximate: blind nominal cylinder, not an internal lubrication passage or a modelled nipple. No depth check. Gn and H2 alone are checked."
+note = "Appearance, approximate: blind nominal cylinder, not an internal lubrication passage or a modeled nipple. No depth check. Gn and H2 alone are checked."
 
 [[dimension]]
 id = 44
@@ -111,4 +111,24 @@ source = ["S4"]
 source_text = "S4 p.88 table 2-4-19 (1), L1 and L"
 page = "88"
 status = "derived"
-note = "Central length and total length are printed. End regions are centred; their unchanged envelope cross section is appearance, approximate. Seals, internal passages and end-region steps are not modelled."
+note = "Central length and total length are printed. End regions are centerd; their unchanged envelope cross section is appearance, approximate. Seals, internal passages and end-region steps are not modeled."
+
+[[dimension]]
+id = 45
+item = "Seal lip length on each block end"
+value = "(L Max - L)/2"
+source = ["S4"]
+source_text = "S4 p.88 table 2-4-19 (1), L and L Max (note 3: with screws, lips of end seals)"
+page = "88"
+status = "derived"
+note = "L Max is printed; the equal split over both ends is derived. Cross section is appearance, approximate. Screws are not modeled."
+
+[[dimension]]
+id = 46
+item = "MGN15 grease nipple diameter"
+value = "4.17 mm"
+source = ["S4"]
+source_text = "S4 p.88 MGN15 side view vector drawing"
+page = "88"
+status = "approximate"
+note = "Drawn-only: 9.55 pt across the nipple body at 2.2875 pt/mm (from H - H1 = 12); horizontal scale 2.270 pt/mm (from L1 = 26.7), x/y ratio 0.992; uncertainty half a stroke, 0.05 mm. Appearance only, not checked. The projection G = 4.5 is printed and checked."

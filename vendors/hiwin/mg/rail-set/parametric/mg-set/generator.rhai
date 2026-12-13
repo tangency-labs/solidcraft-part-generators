@@ -42,7 +42,12 @@ fn resolve(fields) {
     if !standard_suffix { refuse("unsupported", "p.78 special rail, block, accessories or multiple rails are not modeled"); }
     let bl = tnum("blocks", key, "L");
     if count*bl+(count-1)*10 > length { refuse("invalid", "blocks do not fit on rail"); }
-    let params = #{rail_length: length, block_count: count, hole_count: holes, end_distance: end_dist};
-    let props = #{part_number: "MGN"+key+fields.blocks.to_string()+"R"+fields.rail_mm.to_string(), description: "HIWIN MGN, G99TE24-2410 pp.78,85,88. Simplified envelope; raceways, seals and nipples not modeled. Not made, endorsed or checked by HIWIN."};
+    // Bolt caps come with the rail and have no model-number symbol: an insert option.
+    let caps_fitted = 0;
+    let order = fields.options;
+    if type_of(order) == "map" { if order.caps == true { caps_fitted = 1; } }
+    if caps_fitted == 1 && size != "12" && size != "15" { refuse("invalid", "p.82 table 2-4-9 lists bolt caps for MGN12 and MGN15 only"); }
+    let params = #{rail_length: length, block_count: count, hole_count: holes, end_distance: end_dist, caps_fitted: caps_fitted};
+    let props = #{part_number: "MGN"+key+fields.blocks.to_string()+"R"+fields.rail_mm.to_string(), description: "HIWIN MGN, G99TE24-2410 pp.78,85,88. Simplified envelope; seal lips and nipple are appearance, approximate; raceways not modeled. Not made, endorsed or checked by HIWIN."};
     #{configuration: key.to_string(), parameters: params, properties: props}
 }

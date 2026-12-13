@@ -31,6 +31,6 @@ def independent(code, props, build):
     return []
 
 def notes(code, props, drw):
-    return [f"End-view x/y scale ratio: {drw.get('scale_x_vs_y',1):.6f}; shared schematic for MGN7/9/12, not an independent size drawing.",
-            'GAP: overlay is diagnostic. Raceway, end-region steps, screws and seal lips remain unmodeled; no drawing-match claim.',
+    return [f"End-view x/y scale ratio: {drw.get('scale_x_vs_y',1):.6f}. p.88 draws one end view for MGN7, MGN9 and MGN12: it is to scale for MGN9 (0.999) and not for MGN7 (0.940) or MGN12 (0.962); MGN15 has its own (0.994).",
+            'GAP: overlay is diagnostic. Raceway, end-region steps and screws are not modeled; no drawing-match claim.',
             'GAP: printed block kg and rail kg/m are listed in the checker; plastic end caps, seals and steel raceways are omitted; volume is diagnostic only.']

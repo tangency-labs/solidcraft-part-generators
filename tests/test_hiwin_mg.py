@@ -65,7 +65,8 @@ class HiwinMG(unittest.TestCase):
             part = mg.parse('MGN12H1R300', caps=True)
             bodies = [dict(name=name, volume_mm3=100) for name in ('Rail', 'Block 1')]
             result = [dict(bodies=bodies)]+[dict(faces=[]) for _ in range(4)]
-            with patch.object(checker, 'run_measure', return_value=result):
+            with patch.object(checker, 'run_measure', return_value=result), \
+                 patch.object(checker, 'insert_with_caps'):
                 rows = checker.check(part, None, None).rows
             declared = [r for r in rows if r[-1].startswith('DECLARED GAP:')]
             self.assertTrue(declared)
@@ -383,6 +384,87 @@ class HiwinMG(unittest.TestCase):
                     self.assertEqual(len(dimensions),2 if missing else 4)
                     self.assertTrue(all(r[0] is True for r in dimensions))
 
+    def check_with(self, code, bodies, **opts):
+        import importlib
+        import types
+        from unittest.mock import patch
+        package = types.ModuleType('hiwin_body_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_body_test': package}):
+            checker = importlib.import_module('hiwin_body_test.check')
+            part = mg.parse(code, **opts)
+            result = [dict(bodies=bodies)]+[dict(faces=[]) for _ in range(4)]
+            with patch.object(checker, 'run_measure', return_value=result), \
+                 patch.object(checker, 'insert_with_caps') as insert:
+                rows = checker.check(part, None, None).rows
+            self.assertEqual(insert.called, part.caps)
+        return part, {row[1]: row for row in rows}
+
+    def test_l_max_and_g_are_measured_for_every_block(self):
+        def body(name, x0, x1):
+            return dict(name=name, bbox=dict(min=[x0, -1, 0], max=[x1, 1, 1]))
+        for size, block_type in mg.BLOCKS:
+            code = 'MGN'+size+block_type+'1R200'
+            L, L1 = mg.BLOCKS[(size, block_type)]['L'], mg.BLOCKS[(size, block_type)]['L1']
+            look = mg.LOOK[(size, block_type)]
+            for error in (0, .2):
+                lip = (look['Lmax']-L)/2 + error
+                bodies = [body('Block 1', -L1/2, L1/2),
+                          body('End region 1 start', -L/2, -L1/2),
+                          body('End region 1 end', L1/2, L/2),
+                          body('Seal lip 1 start', -L/2-lip, -L/2),
+                          body('Seal lip 1 end', L/2, L/2+(look['Lmax']-L)/2)]
+                if look['G'] is not None:
+                    bodies.append(body('Grease nipple 1', -L/2-look['G']-error, -L/2))
+                _, rows = self.check_with(code, bodies)
+                with self.subTest(code=code, error=error):
+                    self.assertEqual(rows['Block 1 L Max'][0], error == 0)
+                    self.assertEqual('Block 1 G' in rows, size == '15')
+                    if size == '15':
+                        self.assertEqual(rows['Block 1 G'][0], error == 0)
+
+    def test_bolt_caps_are_measured(self):
+        for size in ('12', '15'):
+            code = 'MGN'+size+'C1R100'
+            part = mg.parse(code)
+            for error in (0, .2):
+                bodies = []
+                for j in range(part.holes):
+                    x = part.end_distance+j*part.rail['P']
+                    r = (6.15+error)/2
+                    bodies.append(dict(name='Rail cap' if not j else f'Rail cap ({j})', bbox=dict(
+                        min=[x-r, -r, part.rail['HR']-1.2],
+                        max=[x+r, r, part.rail['HR']])))
+                _, rows = self.check_with(code, bodies, caps=True)
+                self.assertTrue(rows['bolt cap count'][0])
+                self.assertEqual(rows['bolt cap D 0'][0], error == 0)
+                self.assertTrue(rows['bolt cap H 0'][0])
+                self.assertTrue(rows['bolt cap position 0'][0])
+
+    def test_recipe_caps_lips_and_nipples(self):
+        import json
+        commands = json.loads((GEN/'parametric/mg-set/mg-set.recipe.json').read_text())['commands']
+        named = {c['params']['name']: c for c in commands if 'name' in c['params']}
+        rules = next(c['params']['rules'] for c in commands if c['command'] == 'config.rule')
+        ruled = {r['effect']['feature'] for r in rules}
+        for name in ['Cap', 'Caps']+[f'{stem}{n}' for n in range(1, 5)
+                     for stem in ('Nipple', 'NippleSeat')]+[f'Lip{n}{s}' for n in range(1, 5)
+                     for s in ('Start', 'End')]:
+            self.assertIn(name, named)
+            self.assertIn(name, ruled)
+        for c in commands:
+            if c['command'] == 'config.row':
+                key = c['params']['name']
+                look = mg.LOOK[(key[:-1], key[-1])]
+                values = c['params']['values']
+                self.assertEqual(float(values['param:max_length']), look['Lmax'])
+                self.assertEqual(values['param:nipple_fitted'], '1' if look['G'] else '0')
+        cap = mg.CAP_SIZES
+        self.assertEqual({(v['D'], v['H']) for v in cap.values()}, {(6.15, 1.2)})
+        reader = (GEN/'parametric/mg-set/generator.rhai').read_text()
+        self.assertIn('fields.options', reader)
+        self.assertIn('caps_fitted: caps_fitted', reader)
+
 
 class DeclaredGapTests(unittest.TestCase):
     def test_missing_diagnostics_do_not_turn_omissions_into_failures(self):
@@ -397,7 +479,8 @@ class DeclaredGapTests(unittest.TestCase):
             for size in mg.RAILS:
                 part = mg.parse('MGN'+size+'C1R100', caps=size in ('12','15'))
                 result = [dict(bodies=[])] + [dict(faces=[]) for _ in range(4)]
-                with patch.object(checker, 'run_measure', return_value=result):
+                with patch.object(checker, 'run_measure', return_value=result), \
+                     patch.object(checker, 'insert_with_caps'):
                     rows = checker.check(part, None, None).rows
                 gaps = [row for row in rows if row[-1].startswith('DECLARED GAP:')]
                 self.assertTrue(gaps)
