@@ -523,12 +523,39 @@ class CheckerTests(unittest.TestCase):
                     self.assertTrue(by_name['block 1 B'][0])
                     self.assertTrue(by_name['block 1 C'][0])
 
-    def test_mass_is_never_a_pass(self):
-        part = guideway.parse('QHH25CA2R640ZAC')
-        result = check.evaluate(part, *ideal(part))
-        mass = [r for r in result.rows if r[1].endswith(('_kg', '_kg_m'))]
-        self.assertTrue(mass)
-        self.assertTrue(all(r[0] == 'GAP' for r in mass))
+    def test_declared_gaps_are_exact_for_every_code(self):
+        for code in VALID:
+            part = guideway.parse(code)
+            rows = check.evaluate(part, *ideal(part)).rows
+            expected = {'rail rail_kg_m'} if part.kind != 'block' else set()
+            for i in range(1, part.count+1):
+                expected.add(f'block {i} block_kg')
+                if part.kind == 'block':
+                    expected.add(f'block {i} N')
+            with self.subTest(code=code):
+                gaps = [r for r in rows if r[0] == 'GAP']
+                self.assertEqual({r[1] for r in gaps}, expected)
+                self.assertEqual(len(gaps), len(expected))
+                for row in gaps:
+                    self.assertEqual(row[3], '-')
+                    self.assertTrue(row[5])  # A source even for an unmeasured mass.
+                    self.assertIn('DECLARED GAP', row[6])
+
+    def test_specifications_cite_registered_printed_pages(self):
+        sources = {s['id']: s for s in tomllib.loads(
+            (GEN/'sources.toml').read_text())['source']}
+        for code in VALID:
+            part = guideway.parse(code)
+            specs = check.specifications(part)
+            with self.subTest(code=code):
+                names = [(s.component, s.label) for s in specs]
+                self.assertEqual(len(names), len(set(names)))
+                for spec in specs:
+                    source_id, page = spec.source.split(' p.', 1)
+                    printed = page.split()[0]
+                    self.assertIn(source_id, sources)
+                    self.assertTrue(sources[source_id]['pages'].startswith(printed+' '))
+                    self.assertIn(spec.unit, ('mm', 'kg', 'kg/m'))
 
     def test_missing_geometry_fails(self):
         part = guideway.parse('QHH25CA2R640ZAC')
