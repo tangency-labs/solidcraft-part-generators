@@ -185,6 +185,17 @@ def check(part, design, out):
             start = ends[0].get('min', [None]*3)[0]
             end = ends[1].get('max', [None]*3)[0]
             rows.num(label+'L', part.block['L'], end-start if start is not None and end is not None else None, .005, block_source)
+            # A correct span alone permits both faces to shift together.
+            # Anchor each printed length to the independently measured mounting
+            # pattern, retaining a failure when either face or axis is absent.
+            mounting_center = (xs[0]+xs[-1])/2 if len(xs) == len(expected_xs) else None
+            for dimension, faces in (('L1', (lo[0], hi[0])), ('L', (start, end))):
+                for side, face in enumerate(faces):
+                    actual = None
+                    if mounting_center is not None and face is not None:
+                        actual = 2*(mounting_center-face if side == 0 else face-mounting_center)
+                    rows.num(label+dimension+f' centered span side {side+1}',
+                             part.block[dimension], actual, .005, block_source)
         raw = (_EGH if part.series == 'EGH' else _EGW)[part.size]
         for block_index in range(part.n_blocks):
             gap_prefix = 'Block ' if block_index == 0 else f'Block {block_index+1} '

@@ -363,6 +363,33 @@ class EgIndependentPositions(unittest.TestCase):
             self.assertEqual(len(offsets), 4)
             self.assertTrue(all(r[0] is (shift == 0) for r in offsets))
 
+    def test_longitudinal_faces_cannot_shift_with_correct_lengths(self):
+        from unittest.mock import patch
+        part = eg.parse('EGH20CA')
+        faces = [{'cylinder': {'axis': [0, 0, 1],
+                   'origin': [x, y, 28], 'radius': 2.5}}
+                 for x in (-16, 16) for y in (-16, 16)]
+        for steel_shift, end_shift in ((0, 0), (1, 0), (0, 1)):
+            bodies = [{'name': 'Block 1', 'bbox': {
+                'min': [-24.05+steel_shift, -21, 6],
+                'max': [24.05+steel_shift, 21, 28]}}]
+            for side, low, high in ((-1, -34.55, -24.05), (1, 24.05, 34.55)):
+                bodies.append({'name': f'Block 1 End {side} (appearance, approximate)',
+                    'bbox': {'min': [low+end_shift, -21, 6],
+                             'max': [high+end_shift, 21, 28]}})
+            with patch.object(self.checker, 'run_measure', return_value=[
+                    {'bodies': bodies}, {'faces': faces}]):
+                rows = {r[1]: r[0] for r in self.checker.check(part, None, None).rows}
+            for dimension, shift in (('L1', steel_shift), ('L', end_shift)):
+                self.assertIs(rows['Block 1 '+dimension], True)
+                for side in (1, 2):
+                    self.assertIs(rows[f'Block 1 {dimension} centered span side {side}'], shift == 0)
+        with patch.object(self.checker, 'run_measure', return_value=[{'bodies': bodies}]):
+            rows = self.checker.check(part, None, None).rows
+        centered = [r for r in rows if 'centered span' in r[1]]
+        self.assertEqual(len(centered), 4)
+        self.assertTrue(all(r[0] is False for r in centered))
+
     def test_kernel_rounding_does_not_reverse_mounting_pair(self):
         from unittest.mock import patch
         for code in ('EGW35SA', 'EGH20CA', 'EGW15CBZAP'):
