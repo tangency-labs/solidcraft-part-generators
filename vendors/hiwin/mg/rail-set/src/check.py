@@ -238,15 +238,15 @@ def check(part, design, out):
         found = sorted((b['bbox'] for n, b in bodies.items() if n.startswith('Rail cap')),
                        key=lambda box: box['min'][0])
         rows.eq('bolt cap count', part.holes, len(found), src_cap)
-        for j, box in enumerate(found):
-            size = [box['max'][a]-box['min'][a] for a in range(3)]
+        for j, box in enumerate(found + [None]*max(0, part.holes-len(found))):
+            size = [box['max'][a]-box['min'][a] for a in range(3)] if box else [None]*3
             rows.num('bolt cap D '+str(j), cap['D'], size[0], .005, src_cap)
             rows.num('bolt cap D across '+str(j), cap['D'], size[1], .005, src_cap)
             rows.num('bolt cap H '+str(j), cap['H'], size[2], .005, src_cap)
             rows.num('bolt cap position '+str(j), part.end_distance+j*part.rail['P'],
-                     (box['min'][0]+box['max'][0])/2, .005, 'S4 p.85 Eq.2.4')
+                     (box['min'][0]+box['max'][0])/2 if box else None, .005, 'S4 p.85 Eq.2.4')
             rows.num('bolt cap transverse center '+str(j), 0,
-                     (box['min'][1]+box['max'][1])/2, .005, src_cap+'; seated on rail mounting axis')
-            rows.num('bolt cap seat '+str(j), part.rail['HR'], box['max'][2], .005,
+                     (box['min'][1]+box['max'][1])/2 if box else None, .005, src_cap+'; seated on rail mounting axis')
+            rows.num('bolt cap seat '+str(j), part.rail['HR'], box['max'][2] if box else None, .005,
                      src_cap+'; flush with the rail top')
     return rows

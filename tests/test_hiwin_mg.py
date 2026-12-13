@@ -643,6 +643,20 @@ class HiwinMG(unittest.TestCase):
                 self.assertTrue(rows['bolt cap H 0'][0])
                 self.assertTrue(rows['bolt cap position 0'][0])
 
+    def test_missing_caps_retain_printed_dimensions(self):
+        for size in ('12', '15'):
+            part, rows = self.check_with('MGN'+size+'C1R200', [], caps=True)
+            for index in range(part.holes):
+                for label, expected in [('D', mg.CAP_SIZES[size]['D']),
+                                        ('D across', mg.CAP_SIZES[size]['D']),
+                                        ('H', mg.CAP_SIZES[size]['H'])]:
+                    with self.subTest(size=size, index=index, label=label):
+                        row = rows['bolt cap '+label+' '+str(index)]
+                        self.assertIs(row[0], False)
+                        self.assertEqual(float(row[2]), expected)
+                        self.assertEqual(row[3], "-")
+                        self.assertIn('p.82', row[5])
+
     def test_recipe_caps_lips_and_nipples(self):
         import json
         commands = json.loads((GEN/'parametric/mg-set/mg-set.recipe.json').read_text())['commands']
