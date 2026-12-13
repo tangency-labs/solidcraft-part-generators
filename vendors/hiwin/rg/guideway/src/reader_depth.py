@@ -36,3 +36,43 @@ def report(directory):
         depth = measure(path.read_text())
         results.append((path.parent.name, depth))
     return results
+
+
+def budgets(source):
+    """Measure function bodies separately from expressions at script scope.
+
+    Scan balanced braces after stripping comments and strings, so map literals
+    and braces in error messages cannot prematurely end a function.
+    """
+    clean = _strip(source)
+    top = list(clean)
+    functions = []
+    for match in re.finditer(r'\bfn\s+(\w+)\s*\([^)]*\)\s*\{', clean):
+        start = match.end()-1
+        depth = 1
+        end = start+1
+        while end < len(clean) and depth:
+            if clean[end] == '{': depth += 1
+            elif clean[end] == '}': depth -= 1
+            end += 1
+        if depth:
+            raise ValueError('Unbalanced function body: '+match[1])
+        functions.append((match[1], measure(clean[start:end])))
+        top[match.start():end] = ' '*(end-match.start())
+    return [('top level', measure(''.join(top)), 12)] + [
+        (name, depth, 14) for name, depth in functions]
+
+
+if __name__ == '__main__':
+    from pathlib import Path
+    import sys
+    directory = Path(__file__).resolve().parents[1]
+    failed = False
+    for path in sorted(directory.glob('parametric/*/generator.rhai')):
+        results = budgets(path.read_text())
+        print(path.parent.name, 'max', max(depth for _, depth, _ in results))
+        for name, depth, limit in results:
+            if depth > limit:
+                print(f'  {name}: {depth} exceeds {limit}')
+                failed = True
+    sys.exit(int(failed))

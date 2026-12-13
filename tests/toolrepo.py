@@ -12,6 +12,9 @@ GIT_ENV = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@users.noreply.github.c
 def env(**extra):
     e = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     e.update(GIT_ENV)
+    # Temporary repositories may live below an ignored directory in a checkout.
+    # Prevent git from treating that enclosing checkout as the fixture repository.
+    e["GIT_CEILING_DIRECTORIES"] = str(Path(os.environ.get("TMPDIR", "/tmp")).resolve())
     e["SC_PARTS_PRIVATE_WORDS"] = os.devnull       # never read a maintainer's own words
     e.update(extra)
     return e

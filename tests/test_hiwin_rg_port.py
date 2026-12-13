@@ -513,3 +513,20 @@ class RGPackageExpressionBudget(unittest.TestCase):
         for expression in ('a+'*20+'a;', '['*8+'0'+']'*8,
                            '#{x: '*8+'0'+'}'*8):
             self.assertGreater(module.measure(expression), 14)
+
+class RGScopedReaderBudget(unittest.TestCase):
+    def test_script_and_function_limits_are_distinct(self):
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('rg_budget', DIRECTORY/'src/reader_depth.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        top, function = module.budgets('let x = [[[[[0]]]]]; fn resolve(f) { [[[[[0]]]]]; }')
+        self.assertEqual(top[2], 12)
+        self.assertEqual(function[2], 14)
+        self.assertLessEqual(top[1], top[2])
+        self.assertLessEqual(function[1], function[2])
+        self.assertGreater(module.budgets('let x = [[[[[[0]]]]]];')[0][1], 12)
+        for path in DIRECTORY.glob('parametric/*/generator.rhai'):
+            for name, depth, limit in module.budgets(path.read_text()):
+                with self.subTest(design=path.parent.name, function=name):
+                    self.assertLessEqual(depth, limit)

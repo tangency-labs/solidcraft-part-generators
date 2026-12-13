@@ -6,19 +6,33 @@ fn tnum(tbl, row, column) {
  let cell = table(tbl, row, column);
  num(cell)
 }
-fn roman_group(rest, group, count_limit) {
+fn roman_limit(token, count_limit) {
+ if token == "M" { return count_limit; }
+ let repeatable = ["C", "X", "I"];
+ if repeatable.contains(token) { return 3; }
+ 1
+}
+fn roman_consume(rest, token, maximum) {
  let remaining = rest;
- for token in group {
- let maximum = 1;
- if token == "M" { maximum = count_limit; }
- if token == "C" || token == "X" || token == "I" { maximum = 3; }
  let repeats = 0;
- while repeats < maximum && remaining.starts_with(token) {
  let consumed = token.len();
+ while repeats < maximum {
+ let present = remaining.starts_with(token);
+ if !present { break; }
  remaining = remaining.sub_string(consumed);
  repeats += 1;
  }
- if repeats > 0 && token.len() == 2 { break; }
+ remaining
+}
+fn roman_group(rest, group, count_limit) {
+ let remaining = rest;
+ for token in group {
+ let maximum = roman_limit(token, count_limit);
+ let previous = remaining;
+ remaining = roman_consume(remaining, token, maximum);
+ let changed = remaining != previous;
+ let paired = token.len() == 2;
+ if changed && paired { break; }
  }
  remaining
 }
@@ -54,7 +68,9 @@ fn resolve(fields) {
  let rejected = !["H","W","L","S","F"].contains(kind);
  require_valid(!rejected, "block type must be H,W,L,S,F (p.152)");
  let size = code.sub_string(3,2);
- let rejected = table("rails",size,"P") == ();
+ let pitch_cell = table("rails",size,"P");
+ let pitch_type = type_of(pitch_cell);
+ let rejected = pitch_type == "()";
  require_valid(!rejected, "size must be 15,20,25,30,35,45,55,65 (p.152)");
  let load = code.sub_string(5,1);
  let rejected = load != "C" && load != "H";
