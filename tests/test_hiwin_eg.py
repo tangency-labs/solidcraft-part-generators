@@ -84,6 +84,33 @@ class EgCatalogue(unittest.TestCase):
         with self.assertRaisesRegex(eg.CodeError, 'maximum 2000'):
             eg.parse('EGR15R2001M')
 
+    def test_rail_values_fit_package_parameter_bounds(self):
+        """Valid Eq.2.2 ends must survive package parameter validation."""
+        import tomllib
+        design = DIR / 'parametric/eg-guideway'
+        bounds = tomllib.loads((design / 'generator.toml').read_text())['parameters']
+        for size in eg.SIZES:
+            for length in range(100, 4001):
+                try:
+                    part = eg.parse(f'EGR{size}R{length}')
+                except eg.NotModelled:
+                    continue
+                values = {'rail_length': part.rail_length,
+                          'rail_end': part.end_distance, 'rail_count': part.holes}
+                for key, value in values.items():
+                    self.assertLessEqual(bounds[key]['min'], value,
+                                         f'{part.code}: {key} below package minimum')
+                    self.assertGreaterEqual(bounds[key]['max'], value,
+                                            f'{part.code}: {key} above package maximum')
+        # Decimal lengths may approach the counterbore radius from above.
+        # The geometry rule, rather than a rounded parameter minimum, limits E.
+        for size in eg.SIZES:
+            rail = eg.RAILS[size]
+            length = 2*rail['P']+rail['D']+.002
+            part = eg.parse(f'EGR{size}R{length:.3f}')
+            self.assertGreater(part.end_distance, rail['D']/2)
+            self.assertLessEqual(bounds['rail_end']['min'], part.end_distance)
+
     def test_special_parts_and_accessories_are_never_standard_envelopes(self):
         for code in ('EGR15R160E', 'EGH20CAE', 'EGH20CAE1R640',
                      'EGH20CA1R640E', 'EGR15R160+RC', 'EGH20CA+E2',
