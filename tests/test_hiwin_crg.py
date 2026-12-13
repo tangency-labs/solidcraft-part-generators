@@ -288,3 +288,61 @@ class CRGInstallationTests(unittest.TestCase):
             self.assertIs(next(r for r in changed if r[1] == clearance[1])[0], False)
             missing = check.evaluate(part, {}).rows
             self.assertIs(next(r for r in missing if r[1] == clearance[1])[0], False)
+
+class CRGProtectionTests(unittest.TestCase):
+    def test_printed_protection_lengths(self):
+        expected = {
+            '15C': '68 70 70 74.4 72.4 74.4 74.4 78.8',
+            '20C': '86 88 88 92.4 90.4 92.4 92.4 96.8',
+            '20H': '106 108 108 112.4 110.4 112.4 112.4 116.8',
+            '25C': '97.9 101.5 99.9 105.9 102.3 105.9 104.3 110.3',
+            '25H': '114.4 118 116.4 122.4 118.8 122.4 120.8 126.8',
+            '30C': '109.8 113.4 112.8 118.8 114.6 118.2 117.6 123.6',
+            '30H': '131.8 135.4 134.8 140.8 136.6 140.2 139.6 145.6',
+            '35C': '124 129.4 127 135 129 134.4 132 140',
+            '35H': '151.5 156.9 154.5 162.5 156.5 161.9 159.5 167.5',
+            '45C': '153.2 156.4 156.2 164.2 160.4 163.6 163.4 171.4',
+            '45H': '187 190.2 190 198 194.2 197.4 197.2 205.2',
+            '55C': '183.7 186.9 186.7 194.7 190.9 194.1 193.9 201.9',
+            '55H': '232 235.2 235 243 239.2 242.4 242.2 250.2',
+            '65C': '232 236 235 245 240.8 244.8 243.8 253.8',
+            '65H': '295 299 298 308 303.8 307.8 306.8 316.8'}
+        self.assertEqual(len(reader.PROTECTION_LENGTHS), 60)
+        for model, values in expected.items():
+            actual = []
+            for option in ('SS', 'ZZ', 'DD', 'KK'):
+                row = reader.PROTECTION_LENGTHS['CRG'+model, option]
+                self.assertEqual((row['source'], row['page']), ('S179', '179'))
+                actual.extend(float(row[k]) for k in ('L', 'maximum_L'))
+            self.assertEqual(actual, list(map(float, values.split())))
+
+    def test_thickness_and_independent_rows(self):
+        import types
+        from importlib import import_module
+        package = types.ModuleType('crg_protection_test')
+        package.__path__ = [str(ROOT / 'src')]
+        sys.modules[package.__name__] = package
+        check = import_module(package.__name__ + '.check')
+        expected = [(2.2, 1), (2.2, 1), (2.2, 1), (2.4, 1.5),
+                    (2.5, 1.5), (3.6, 1.5), (3.6, 1.5), (4.4, 1.5)]
+        for size, pair in zip(reader.RAILS, expected):
+            row = reader.PROTECTION_THICKNESS[size]
+            self.assertEqual(tuple(float(row[k]) for k in ('t1', 't2')), pair)
+            self.assertEqual((row['source'], row['page']), ('S179', '179'))
+        for model, spec in reader.BLOCKS.items():
+            part = reader.parse(model+'ZAP+CS')
+            measurement = {'bodies': [{'closed': True, 'bbox': {
+                'min': [0, -float(spec['W'])/2, float(spec['H1'])],
+                'max': [float(spec['L']), float(spec['W'])/2, float(spec['H'])]}}]}
+            rows = check.evaluate(part, measurement).rows
+            nominal = next(r for r in rows if r[1] == 'standard protection nominal L')
+            self.assertIs(nominal[0], True, model)
+            for name in ('standard protection maximum L', 'dust protection t1', 'dust protection t2'):
+                row = next(r for r in rows if r[1] == name)
+                self.assertEqual((row[0], row[3]), ('GAP', '-'))
+                self.assertIn('S179', row[5])
+            measurement['bodies'][0]['bbox']['max'][0] += 1
+            rows = check.evaluate(part, measurement).rows
+            self.assertIs(next(r for r in rows if r[1] == nominal[1])[0], False)
+            rows = check.evaluate(part, {}).rows
+            self.assertIs(next(r for r in rows if r[1] == nominal[1])[0], False)

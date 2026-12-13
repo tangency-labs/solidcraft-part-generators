@@ -65,3 +65,17 @@ independently against the measured bottom plane relative to the mounting
 datum. The four mating-surface limits are explicit GAPs: no installation
 surface exists in the block insertion. The maximum radii must not be used
 as prescribed rounds on the block. No new geometry is inferred from them.
+
+## Dust protection, printed p.179
+
+`data/protection-lengths.csv` transcribes all 60 combinations in table 2-10-17:
+15 size/load models times SS (standard), ZZ, DD and KK. Each has nominal L
+and maximum L including screw heads and seal lips, cited to S179/p.179.
+Standard nominal L is checked independently against the measured envelope
+for all 43 block models. Maximum L remains a GAP because the recipe omits
+those protruding parts. The optional configurations remain refused.
+
+`data/protection-thickness.csv` records t1 (end seal, table 2-10-15) and t2
+(scraper, table 2-10-16) for all eight sizes, cited to S179/p.179. Both remain
+GAPs because those components are absent. No nominal length is substituted
+for a printed maximum, and no absent seal thickness is counted as a pass.

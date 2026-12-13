@@ -18,6 +18,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S173 | HIWIN Linear Guideway G99TE24-2410 (2024), section 2-10-3 model numbers | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 173; PDF page index 175 |
 | S186 | HIWIN Linear Guideway G99TE24-2410 (2024), section 2-10-11 (4), plastic and metal end jigs | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 186; PDF page index 188; HC footnote 1 includes the cover strip |
 | S182 | HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-21, installation shoulders and fillets | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 182; PDF page index 184; r1 and r2 are maximum mating-surface fillet radii, not block rounds |
+| S179 | HIWIN Linear Guideway G99TE24-2410 (2024), tables 2-10-15 through 2-10-17, dust protection | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 179; PDF page index 181; parenthesized lengths include screws and seal lips |
 
 0 cited rows (). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
@@ -29,9 +30,11 @@ Data tables (every row cites a source id and page):
 - `data/blocks.csv`: 43 rows
 - `data/end-jigs.csv`: 16 rows
 - `data/installation.csv`: 8 rows
+- `data/protection-lengths.csv`: 60 rows
+- `data/protection-thickness.csv`: 8 rows
 - `data/rails.csv`: 8 rows
 
-Sources hash: `sha256:340bf2dadd82e85504101257f41d7b8d91d23b8f81126bac6c3cfdb3f54e2f97` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:440c255ee4eba23c4ff38e9371cf9929217cf88768738ec124cf03460dae3640` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -59,7 +62,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.crg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:340bf2dadd82e85504101257f41d7b8d91d23b8f81126bac6c3cfdb3f54e2f97"
+  "sources_hash": "sha256:440c255ee4eba23c4ff38e9371cf9929217cf88768738ec124cf03460dae3640"
 }
 ```
 

@@ -12,6 +12,10 @@ with (DATA / 'end-jigs.csv').open() as stream:
     END_JIGS = {(row['size'], row['material']): row for row in csv.DictReader(stream)}
 with (DATA / 'installation.csv').open() as stream:
     INSTALLATION = {row['size']: row for row in csv.DictReader(stream)}
+with (DATA / 'protection-lengths.csv').open() as stream:
+    PROTECTION_LENGTHS = {(row['model'], row['protection']): row for row in csv.DictReader(stream)}
+with (DATA / 'protection-thickness.csv').open() as stream:
+    PROTECTION_THICKNESS = {row['size']: row for row in csv.DictReader(stream)}
 @dataclass(frozen=True)
 class Block:
     code: str

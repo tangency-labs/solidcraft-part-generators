@@ -1,6 +1,6 @@
 """Independent model measurements; omitted labels remain GAPs."""
 from runtime.check import GAP, Rows, run_measure, hole_cylinders
-from .guideway import BLOCKS, RAILS, END_JIGS, INSTALLATION
+from .guideway import BLOCKS, RAILS, END_JIGS, INSTALLATION, PROTECTION_LENGTHS, PROTECTION_THICKNESS
 
 def declared_gap(rows, name, expected, source, reason):
     # An unimplemented probe has no measurement. Keep it visible without
@@ -91,6 +91,22 @@ def evaluate(part, measurement, faces=None, depths=()):
             rows.num(key, float(spec[key]), measured.get(key), .005, source)
         else:
             declared_gap(rows, key, float(spec[key]), source, 'Not independently measured; incomplete envelope design')
+    # Table 2-10-17 distinguishes the nominal length from the maximum
+    # including screw heads and seal lips. An envelope without those parts
+    # cannot establish that maximum, even when its nominal L agrees.
+    protection_source = 'S179, G99TE24-2410 (2024), printed p.179'
+    load = part.model[-2]
+    protection = PROTECTION_LENGTHS['CRG' + part.size + load, 'SS']
+    rows.num('standard protection nominal L', float(protection['L']),
+             measured.get('L'), .005, protection_source)
+    declared_gap(rows, 'standard protection maximum L',
+                 float(protection['maximum_L']), protection_source,
+                 'Screw heads and seal lips are not modeled')
+    for label in ('t1', 't2'):
+        declared_gap(rows, 'dust protection ' + label,
+                     float(PROTECTION_THICKNESS[part.size][label]),
+                     protection_source,
+                     'End seals and scrapers are not modeled')
     installation = INSTALLATION[part.size]
     installation_source = ("S182, G99TE24-2410 (2024), printed p.182, "
                            "table 2-10-21")

@@ -33,3 +33,9 @@ id = "S182"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-21, installation shoulders and fillets"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 pages = "182; PDF page index 184; r1 and r2 are maximum mating-surface fillet radii, not block rounds"
+
+[[source]]
+id = "S179"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), tables 2-10-15 through 2-10-17, dust protection"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "179; PDF page index 181; parenthesized lengths include screws and seal lips"
