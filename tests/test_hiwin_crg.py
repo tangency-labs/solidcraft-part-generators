@@ -451,6 +451,29 @@ class Checker(unittest.TestCase):
                 self.assertTrue(all(r[0] is True for r in rows.rows
                                     if r[1] in ('B', 'C', 'C1', 'B1', 'six mounting holes')))
 
+    def test_every_model_protection_length_is_measured(self):
+        accepted = set(codes()[0])
+        for model in reader.BLOCKS:
+            for protection in ('SS', 'ZZ', 'DD', 'KK'):
+                suffix = '+CS' if protection == 'SS' else '+' + protection + '+CS'
+                code = model + 'ZAP' + suffix
+                with self.subTest(code=code):
+                    self.assertIn(code, accepted)
+                    part = reader.parse(code)
+                    measurement, faces, _ = interpret(part)
+                    rows = check.evaluate(part, measurement, faces).rows
+                    length = next(r for r in rows if r[1] == 'L')
+                    self.assertIs(length[0], True)
+                    expected = reader.PROTECTION_LENGTHS[
+                        'CRG' + part.size + model[-2], protection]['L']
+                    self.assertAlmostEqual(float(length[2]), float(expected))
+                    self.assertFalse(failures(check.evaluate(part, measurement, faces)))
+
+    def test_ci_examples_cover_each_rail_size_with_and_without_strip(self):
+        rails = [reader.parse(code) for code in codes()[0] if code.startswith('CRGR')]
+        self.assertEqual({(part.size, part.cover) for part in rails},
+                         {(size, cover) for size in reader.RAILS for cover in (False, True)})
+
     def test_every_measured_label_and_gap(self):
         part = reader.parse('CRGW35CC2R440ZAPII+CS')
         measurement, faces, _ = interpret(part)
