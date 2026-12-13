@@ -398,6 +398,29 @@ class IndependentCheckTests(unittest.TestCase):
         faces[0]['cylinder']['origin'][0] += 1
         self.assertNotIn('B', self.check.block_measurements(model, faces))
 
+    def test_intersecting_blocks_cannot_certify_assembly_dimensions(self):
+        def body(lo, hi):
+            return dict(closed=True, bbox=dict(min=lo, max=hi))
+        rail = body([0, -11.5, 0], [400, 11.5, 22])
+        first = body([20, -35, 6], [120, 35, 40])
+        part = qh.catalogue('QHW25CA2R400ZAP')
+        for start in (20, 21, 100, 119.999):
+            second = body([start, -35, 6], [start+100, 35, 40])
+            for bodies in ([rail, first, second], [second, rail, first]):
+                with self.subTest(start=start, order=bodies):
+                    model = dict(bodies=bodies)
+                    self.assertIsNone(self.check.assembly_measurements(model, 2))
+                    rows = self.check.evaluate(part, model, []).rows
+                    dimensions = [r for r in rows if r[1] in
+                                  ('block 1 H', 'block 2 H', 'rail ordered length')]
+                    self.assertEqual(len(dimensions), 3)
+                    self.assertTrue(all(r[0] is False for r in dimensions))
+        # Touching end faces and separated blocks do not intersect.
+        for start in (120, 120.001, 200):
+            second = body([start, -35, 6], [start+100, 35, 40])
+            self.assertIsNotNone(self.check.assembly_measurements(
+                dict(bodies=[second, rail, first]), 2))
+
     def test_assembly_datums_and_each_block_are_independent(self):
         def body(lo, hi):
             return dict(closed=True, bbox=dict(min=lo, max=hi))

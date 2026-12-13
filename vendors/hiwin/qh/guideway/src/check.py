@@ -284,6 +284,7 @@ def assembly_measurements(measurement, count):
     rail_body = bodies[index]
     lo, hi = bounds[index]['min'], bounds[index]['max']
     observations = []
+    intervals = []
     for i, body in enumerate(bodies):
         if i == index:
             continue
@@ -297,6 +298,13 @@ def assembly_measurements(measurement, count):
         if abs(offsets[0]-offsets[1]) <= .005:
             observed['N'] = sum(offsets)/2
         observations.append((a[0], observed))
+        intervals.append((a[0], b[0]))
+    # All blocks straddle the same rail, so intersecting longitudinal
+    # intervals imply intersecting solids. Such an assembly cannot establish
+    # installed dimensions, even when each bounding box looks plausible.
+    intervals.sort()
+    if any(left[1] > right[0] for left, right in zip(intervals, intervals[1:])):
+        return None
     observations.sort(key=lambda item: item[0])
     return (rail_measurements({'bodies': [rail_body]}, []),
             [item[1] for item in observations])

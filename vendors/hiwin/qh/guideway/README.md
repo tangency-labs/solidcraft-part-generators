@@ -65,7 +65,9 @@ circular rims at the top and at equal blind bottoms. Through holes, missing
 or duplicate rims and incomplete arcs cannot certify thread_depth. This measures
 the nominal hole depth, not helical thread detail; cylinder origins supply
 no depth datum. Assembly bounds independently establish each block L/W/H/H1/N and rail
-WR/HR/length when the rail datum is unambiguous. Remaining block dimensions
+WR/HR/length when the rail datum is unambiguous. Blocks with intersecting
+longitudinal intervals cannot supply assembly observations; touching end faces
+are allowed. This checks component placement, not raceway clearance. Remaining block dimensions
 and assembly holes remain unimplemented: their rows fail rather than
 borrowing expected dimensions.
 Mass rows are explicit GAPs with no numeric observation: the supplied QH
