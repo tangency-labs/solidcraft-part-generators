@@ -95,6 +95,34 @@ class HiwinMG(unittest.TestCase):
                     self.assertEqual(len(measured), 2)
                     self.assertTrue(all(r[0] == (error == 0) for r in measured))
 
+    def test_end_region_dimensions_fail_independently(self):
+        import importlib
+        import types
+        from unittest.mock import patch
+        package = types.ModuleType('hiwin_end_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_end_test': package}):
+            checker = importlib.import_module('hiwin_end_test.check')
+            for size in mg.RAILS:
+                for kind in ('C', 'H'):
+                    part = mg.parse('MGN'+size+kind+'1R100')
+                    b = part.block
+                    for error in (0, .2):
+                        bodies = []
+                        for name, low, high, width in [
+                            ('Block 1', -b['L1']/2, b['L1']/2, b['W']),
+                            ('End region 1 start', -b['L']/2, -b['L1']/2, b['W']-error),
+                            ('End region 1 end', b['L1']/2, b['L']/2, b['W'])]:
+                            bodies.append(dict(name=name, bbox=dict(
+                                min=[50+low, -width/2, b['H1']],
+                                max=[50+high, width/2, b['H']])))
+                        result = [dict(bodies=bodies)]+[dict(faces=[]) for _ in range(4)]
+                        with patch.object(checker, 'run_measure', return_value=result):
+                            rows = checker.check(part, None, None).rows
+                        measured = [r for r in rows if r[1] == 'Block 1 end start W']
+                        self.assertEqual(len(measured), 1)
+                        self.assertEqual(measured[0][0], error == 0)
+
     def test_original_refusals(self):
         for code in ('MGN12H2R3000', 'MGN7C1R700'):
             with self.assertRaisesRegex(ValueError, 'max single length'):
@@ -342,7 +370,10 @@ class HiwinMG(unittest.TestCase):
                 face = dict(cylinder=dict(radius=diameter/2, axis=[1,0,0],
                             origin=[0,0,part.block['H']-look['H2']]))
                 for missing in (False, True):
-                    result = [dict(bodies=[]),dict(faces=[]),dict(faces=[]),
+                    body = dict(name='Block 1', bbox=dict(
+                        min=[0, -part.block['W']/2, part.block['H1']],
+                        max=[part.block['L1'], part.block['W']/2, part.block['H']]))
+                    result = [dict(bodies=[body]),dict(faces=[]),dict(faces=[]),
                               dict(faces=[face,face]),dict(faces=[] if missing else [face])]
                     with patch.object(checker,'run_measure',return_value=result):
                         rows = checker.check(part,None,None).rows

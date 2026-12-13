@@ -55,6 +55,11 @@ def check(part, design, out):
         for axis, value in enumerate(expected):
             got = box['max'][axis]-box['min'][axis] if box else None
             rows.num(name+' envelope '+str(axis), value, got, .005, src)
+    rail_box = bodies.get('Rail', {}).get('bbox')
+    for axis, label, expected in [(0, 'start', 0), (1, 'left', -part.rail['WR']/2),
+                                  (2, 'base', 0)]:
+        rows.num('rail '+label, expected,
+                 rail_box['min'][axis] if rail_box else None, .005, src)
     rail_faces = result[1]['faces']
     groups = cyl_groups(rail_faces)
     # Classify the two rail bore diameters by measured size, independently
@@ -105,6 +110,21 @@ def check(part, design, out):
             rows.num(name+' '+label,expected,got,.005,src)
         rows.num(name+' L1', part.block['L1'],
                  hi[0]-lo[0] if box else None, .005, src)
+        # Each end region must independently retain the printed assembly
+        # width and height; their union can hide an undersized end region.
+        for side in ('start', 'end'):
+            end_box = bodies.get(f'End region {i+1} {side}', {}).get('bbox')
+            for label, expected, actual in [
+                ('W', part.block['W'], end_box['max'][1]-end_box['min'][1] if end_box else None),
+                ('H', part.block['H'], end_box['max'][2] if end_box else None),
+                ('H1', part.block['H1'], end_box['min'][2] if end_box else None),
+                ('length', (part.block['L']-part.block['L1'])/2,
+                 end_box['max'][0]-end_box['min'][0] if end_box else None)]:
+                rows.num(name+' end '+side+' '+label, expected, actual, .005, src)
+            boundary = end_box['max'][0] if end_box and side == 'start' else end_box['min'][0] if end_box else None
+            join = lo[0] if side == 'start' else hi[0]
+            rows.num(name+' end '+side+' join', 0,
+                     boundary-join if boundary is not None and join is not None else None, .005, src)
         holes = [h for h in hole_cylinders(result[3*i+2]['faces']) if abs(h['axis'][2]) > .999]
         rows.eq(name+' mounting hole count',4,len(holes),src)
         xs = uniq([h['origin'][0] for h in holes])
@@ -154,7 +174,7 @@ def check(part, design, out):
         for j,hole in enumerate(lube):
             rows.num(name+' Gn nominal '+str(j),3.0 if part.size=='15' else look['Gn'],
                      2*hole['radius'],.005,src)
-            rows.num(name+' H2 '+str(j),look['H2'],part.block['H']-hole['origin'][2],.005,src)
+            rows.num(name+' H2 '+str(j),look['H2'],hi[2]-hole['origin'][2] if box else None,.005,src)
         # Separate each missing printed requirement: these are never passes.
         for label, expected in [('L Max',look['Lmax']),
                                 ('G',look['G'])]:
