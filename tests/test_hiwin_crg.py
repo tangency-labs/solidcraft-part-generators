@@ -553,3 +553,28 @@ class CRGRefusedFamilySamplesTests(unittest.TestCase):
                     reader.ordering(code)
                     with self.assertRaises(ValueError):
                         reader.parse(code)
+
+class CRGMatchedRailCountTests(unittest.TestCase):
+    def test_matched_count_is_required_for_every_tabulated_model(self):
+        for model in reader.BLOCKS:
+            for preload in ('Z0', 'ZA', 'ZB'):
+                for accuracy in ('H', 'P', 'SP', 'UP'):
+                    prefix = f'{model}2R1000{preload}{accuracy}'
+                    with self.subTest(prefix=prefix):
+                        with self.assertRaisesRegex(ValueError, 'p.173: matched rail count is required'):
+                            reader.ordering(prefix + '+CS')
+                        for count in ('I', 'II', 'IV', 'IX', 'XL', 'XC', 'CD', 'CM'):
+                            request = reader.ordering(prefix + count + '+CS')
+                            self.assertEqual(request.matched_rails, count)
+                            self.assertEqual(request.kind, 'assembly')
+
+    def test_noncanonical_counts_are_not_silently_normalized(self):
+        for count in ('IIII', 'VV', 'IIV', 'VX', 'IC', 'XM', 'IL', 'DD', 'MCMC'):
+            with self.subTest(count=count):
+                with self.assertRaisesRegex(ValueError, 'canonical positive Roman numerals'):
+                    reader.ordering('CRGH20CA2R1000ZAP' + count + '+CS')
+
+    def test_interchangeable_blocks_do_not_have_a_matched_count(self):
+        for count in ('I', 'II', 'IV'):
+            with self.assertRaises(ValueError):
+                reader.ordering('CRGH20CAZAP' + count + '+CS')

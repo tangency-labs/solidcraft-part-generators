@@ -117,7 +117,7 @@ def ordering(code):
                         special_rail=bool(special), cover_strip=bool(cover))
     block = re.fullmatch(r'(CRG[HLW]' + sizes + r'(?:CA|HA|CC|HC))(E?)'
                          r'(?:(Z0|ZA|ZB)(H|P|SP|UP)|'
-                         r'([1-9][0-9]*)R([1-9][0-9]*)(E?)(Z0|ZA|ZB)(H|P|SP|UP)([IVXLCDM]+)?)'
+                         r'([1-9][0-9]*)R([1-9][0-9]*)(E?)(Z0|ZA|ZB)(H|P|SP|UP)([IVXLCDM]*))'
                          r'(?:\+(ZZ|KK|DD))?\+CS', code)
     if not block:
         raise ValueError(ordering_error(code))
@@ -125,8 +125,8 @@ def ordering(code):
      special_rail, matched_preload, matched_accuracy, rails, protection) = block.groups()
     if model not in BLOCKS:
         raise ValueError('pp.183–185: block type, size and load/mounting combination is not tabulated')
-    if rails and not re.fullmatch(r'M*(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})', rails):
-        raise ValueError('p.173: matched rail count must use Roman numerals')
+    if count and (not rails or not re.fullmatch(r'M*(?:CM|CD|D?C{0,3})(?:XC|XL|L?X{0,3})(?:IX|IV|V?I{0,3})', rails)):
+        raise ValueError('p.173: matched rail count is required and must use canonical positive Roman numerals')
     if count:
         length = int(length)
         if not 100 <= length <= 4000:
