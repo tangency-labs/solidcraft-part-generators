@@ -857,11 +857,35 @@ class PackageLimitTests(unittest.TestCase):
                 self.assertIn(params['row'], rows)
 
     def test_entry_modules_exist(self):
+        import ast
         import tomllib
         entry = tomllib.loads((GEN/'generator.toml').read_text())['entry']
         for value in entry.values():
             with self.subTest(entry=value):
                 self.assertTrue((GEN/'src'/(value.split(':')[0]+'.py')).is_file())
+        checker = GEN/'src'/(entry['check'].split(':')[0]+'.py')
+        tree = ast.parse(checker.read_text())
+        self.assertTrue(any(
+            isinstance(node, ast.ImportFrom) and node.module == 'runtime.check'
+            and any(alias.name == 'run_measure' for alias in node.names)
+            for node in tree.body), 'Check entry must import run_measure at top level')
+
+    def test_configuration_column_targets_exist(self):
+        commands = self.recipe()
+        declared = {c['params']['name'] for c in commands
+                    if c['command'] == 'parameters.add'}
+        features = {c['params']['name'] for c in commands
+                    if c['command'].startswith(('solid.', 'sketch.'))
+                    and 'name' in c['params']}
+        for command in commands:
+            if command['command'] != 'config.column':
+                continue
+            target = command['params']['target']
+            kind, separator, name = target.partition(':')
+            with self.subTest(target=target):
+                self.assertEqual(separator, ':')
+                self.assertIn(kind, ('param', 'feature'))
+                self.assertIn(name, declared if kind == 'param' else features)
 
 
 class DeclaredGapTests(unittest.TestCase):
