@@ -40,6 +40,46 @@ class CGRules(unittest.TestCase):
             with self.subTest(code=code), self.assertRaisesRegex(ValueError,'p\\.|pp\\.'):
                 cg.parse(code)
 
+    def test_ordering_matrix_for_every_published_block(self):
+        for model in cg.BLOCKS:
+            for preload in ('Z0', 'ZA'):
+                for accuracy in ('C', 'H', 'P'):
+                    for option in ('', '+DD'):
+                        code = model + preload + accuracy + option
+                        with self.subTest(code=code):
+                            part = cg.parse(code)
+                            self.assertEqual((part.kind, part.model, part.preload, part.accuracy),
+                                             ('block', model, preload, accuracy))
+            length = 570 if '45' in model else 280
+            for mounting in ('R', 'T'):
+                for preload in ('Z0', 'ZA', 'ZB'):
+                    for accuracy in ('C', 'H', 'P', 'SP', 'UP'):
+                        for matched in ('', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX'):
+                            code = f'{model}1{mounting}{length}{preload}{accuracy}{matched}'
+                            with self.subTest(code=code):
+                                part = cg.parse(code)
+                                self.assertEqual(part.kind, 'assembly')
+                                self.assertEqual(part.matched_set, matched or None)
+                                self.assertEqual(part.mounting, mounting)
+
+    def test_decimal_fields_use_ascii_digits_like_the_design_reader(self):
+        for code in ('CGR25R٢٨٠C', 'CGR25R２８０C',
+                     'CGH25CA١R280Z0C', 'CGH25CA1R٢٨٠Z0C'):
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'ASCII decimal digits'):
+                cg.parse(code)
+
+    def test_all_standard_lengths_and_neighbors(self):
+        for size, row in cg.LENGTHS.items():
+            pitch, end, maximum = (float(row[k]) for k in ('P', 'E', 'max_length'))
+            for length in range(int(2*end), int(maximum)+1, int(pitch)):
+                for mounting in ('R', 'T'):
+                    code = f'CGR{size}{mounting}{length}C'
+                    with self.subTest(code=code):
+                        self.assertEqual(cg.parse(code).length, length)
+                        for delta in (-1, 1):
+                            with self.assertRaisesRegex(ValueError, 'p.144'):
+                                cg.parse(f'CGR{size}{mounting}{length+delta}C')
+
 
 class CGChecks(unittest.TestCase):
     @classmethod

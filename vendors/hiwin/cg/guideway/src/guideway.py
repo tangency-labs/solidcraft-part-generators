@@ -1,4 +1,4 @@
-"""Catalogue ordering rules, independently of any design tables.
+"""Catalog ordering rules, independently of any design tables.
 
 Pages 133 and 144, HIWIN G99TE24-2410. Special parts require a separate
 manufacturer drawing and are refused rather than assigned standard geometry.
@@ -45,15 +45,17 @@ class Part:
 
 def parse(code):
     text = code.upper().strip()
+    if any(ch.isdecimal() and ch not in '0123456789' for ch in text):
+        raise ValueError('p.133: counts and lengths must use ASCII decimal digits 0–9')
     bits = text.split('+')
     base, options = bits[0], tuple(bits[1:])
     if any(o not in ('DD', 'CS', 'RC') for o in options) or len(set(options)) != len(options):
         raise ValueError('p.133: dust options are DD, CS and RC, without duplicates')
     if 'CS' in options and 'RC' in options:
         raise ValueError('p.133: select cover strip CS or reinforced cap RC')
-    if re.search(r'(?:[AC]E|\dE(?:Z0|ZA|ZB|SP|UP|C|H|P))', base):
+    if re.search(r'(?:[AC]E|[0-9]E(?:Z0|ZA|ZB|SP|UP|C|H|P))', base):
         raise ValueError('p.133: special E block or rail requires its own manufacturer drawing')
-    rail = re.fullmatch(r'CGR(15|20|25|30|35|45)(R|T)(\d+)(C|H|P)', base)
+    rail = re.fullmatch(r'CGR(15|20|25|30|35|45)(R|T)([0-9]+)(C|H|P)', base)
     if rail:
         size, mounting, length, accuracy = rail.groups()
         size, length = int(size), int(length)
@@ -73,7 +75,7 @@ def parse(code):
             raise ValueError('p.133: CS and RC apply to rails or assemblies')
         preload, accuracy = single.groups()
         return Part(text, 'block', int(size), model, None, 1, None, preload, accuracy, options)
-    assembly = re.fullmatch(r'(\d+)(R|T)(\d+)(Z0|ZA|ZB)(SP|UP|C|H|P)(VIII|VII|VI|IV|III|II|IX|V|I)?', tail)
+    assembly = re.fullmatch(r'([0-9]+)(R|T)([0-9]+)(Z0|ZA|ZB)(SP|UP|C|H|P)(VIII|VII|VI|IV|III|II|IX|V|I)?', tail)
     if not assembly:
         raise ValueError('p.133: interchangeable block needs Z0/ZA and C/H/P; assembly needs count, R/T, length, preload and accuracy; special E requires its own drawing')
     count, mounting, length, preload, accuracy, matched = assembly.groups()
