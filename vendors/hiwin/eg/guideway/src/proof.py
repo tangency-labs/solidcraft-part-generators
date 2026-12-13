@@ -34,7 +34,7 @@ def drawing(code):
     if part.kind == 'block':
         return dict(BLOCK_DRAWINGS[part.series, part.size, part.load, part.mount], plane='z',
                     at=part.block['H'], pad=.1,
-                    size_mm=(part.block['W'], part.block['L']), origin_mm=(0, 0),
+                    size_mm=(part.block['L'], part.block['W']), origin_mm=(0, 0),
                     source_html=f'S15 printed p.{BLOCK_VIEWS[part.series, part.load, part.mount][0]-2}, '
                     f'{part.series}-{part.load}{part.mount} top view; schematic diagnostic')
     return dict(DRAWINGS[part.size], plane='x', at=0, pad=.1,
@@ -45,22 +45,8 @@ def outline(code, pdf, spec):
     from runtime.proof import drawing as dr
     result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
                         spec['size_mm'], spec['origin_mm'])
-    if parse(code).kind != 'block':
-        return result
-    # Catalog top view: W across, L down. Model XY: L across, W up.
-    # Rotate the vector paths and raster together, retaining isotropic scale
-    # and the measured x/y ratio so schematic distortion stays visible.
-    def rotate(point):
-        return (point[1], -point[0])
-    def segments(items):
-        return [[kind, [rotate(point) for point in points]]
-                for kind, points in items]
-    result['segments'] = segments(result['segments'])
-    result['all_paths_mm'] = [[op, width, segments(items)]
-                              for op, width, items in result['all_paths_mm']]
-    result['raster_clip_mm'] = result['clip_mm']
-    result['raster_transform'] = [0, 1, -1, 0, 0, 0]
-    result['clip_mm'] = [rotate(point) for point in result['clip_mm']]
+    # The top views on pp.57-59 already have L horizontal and W vertical,
+    # matching model XY. Keep both vectors and raster in that drawing frame.
     return result
 
 
@@ -86,8 +72,8 @@ def notes(code, props, drw):
     if parse(code).kind == 'block':
         return [
             'Diagnostic top-view artwork for the ordered load and mounting variant. Printed '
-            'W across and L down set two independent scales; their isotropic mean places '
-            'the outline, rotated into model XY with the page raster. Schematic artwork is not a '
+            'L across and W down set two independent scales; their isotropic mean places '
+            'the outline in model XY with the page raster. Schematic artwork is not a '
             'dimensioned profile; outline differences remain expected.',
             f"Drawing x/y scale ratio: {drw['scale_x_vs_y']:.5f}; "
             f"half-stroke uncertainty: {drw['stroke_mm']/2:.4f} mm. No back-solving.",

@@ -270,7 +270,7 @@ class EgCatalogue(unittest.TestCase):
                         other_load = 'C' if load == 'S' else 'S'
                         self.assertNotEqual(spec['clip'], proof.drawing(
                             f'{series}{size}{other_load}{mount}')['clip'])
-                        self.assertEqual(spec['size_mm'], (part.block['W'], part.block['L']))
+                        self.assertEqual(spec['size_mm'], (part.block['L'], part.block['W']))
                         self.assertEqual(spec['origin_mm'], (0, 0))
                         dims = proof.dimensions(code, {'bbox': [-part.block['L']/2,
                             part.block['L']/2, -part.block['W']/2, part.block['W']/2]}, {})
@@ -612,7 +612,7 @@ class EgEvidence(unittest.TestCase):
 
 class EgBlockOverlay(unittest.TestCase):
     module = staticmethod(EgEvidence.module)
-    def test_vectors_and_raster_share_the_section_rotation(self):
+    def test_top_view_keeps_length_horizontal_without_rotation(self):
         from unittest.mock import patch
         import types
         import copy
@@ -635,13 +635,9 @@ class EgBlockOverlay(unittest.TestCase):
                             code = f'{series}{size}{load}{mount}'
                             part = eg.parse(code)
                             result = proof.outline(code, None, proof.drawing(code))
-                            self.assertEqual(calls[-1][4], (part.block['W'], part.block['L']))
-                            expected = [['l', [(3, -2), (7, -5)]]]
-                            self.assertEqual(result['segments'], expected)
-                            self.assertEqual(result['all_paths_mm'][0][2], expected)
-                            self.assertEqual(result['raster_clip_mm'], original['clip_mm'])
-                            self.assertEqual(result['raster_transform'], [0, 1, -1, 0, 0, 0])
-                            self.assertEqual(result['clip_mm'], [(-8, 4), (8, -4)])
+                            self.assertEqual(calls[-1][4], (part.block['L'], part.block['W']))
+                            self.assertEqual(result, original)
+                            self.assertNotIn('raster_transform', result)
                             self.assertEqual(result['scale_x_vs_y'], 1.2)
 
 
