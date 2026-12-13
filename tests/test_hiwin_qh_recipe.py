@@ -699,6 +699,17 @@ class PackageLimitTests(unittest.TestCase):
         for value in entry.values():
             self.assertTrue((GEN/'src'/(value.split(':')[0]+'.py')).is_file(), value)
 
+    def test_check_entry_imports_run_measure_at_top_level(self):
+        # The packaged runner discovers this name before invoking the checker.
+        entry = tomllib.loads((GEN/'generator.toml').read_text())['entry']['check']
+        module = GEN/'src'/(entry.split(':')[0]+'.py')
+        tree = ast.parse(module.read_text())
+        imports = [node for node in tree.body if isinstance(node, ast.ImportFrom)
+                   and node.level == 0 and node.module == 'runtime.check']
+        self.assertTrue(any(alias.name == 'run_measure' and alias.asname in (None, 'run_measure')
+                            for node in imports for alias in node.names),
+                        'The check entry must expose runtime.check.run_measure at module scope')
+
 
 class ProofDefinitionTests(unittest.TestCase):
     def test_a_drawing_for_every_size_and_family(self):
