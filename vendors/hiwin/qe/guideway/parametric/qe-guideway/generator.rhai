@@ -1,4 +1,4 @@
-// G99TE24-2410 printed p.108. Validation is separate from geometry readiness.
+// G99TE24-2410 printed p.108; block rows cite pp.114,116–118.
 fn take_prefix(text, choices, rule) {
     for choice in choices {
         let matches = text.starts_with(choice);
@@ -139,7 +139,16 @@ fn catalog(code) {
 
 fn resolve(fields) {
     let parsed = catalog(fields.code);
-    refuse("not_modelled", "QE geometry and vector proof are incomplete; no insertion available");
+    if parsed.kind != "block" {
+        refuse("not_modelled", "Rail and assembly recipes are incomplete; block geometry only");
+    }
+    let configuration = parsed.block_key;
+    configuration += ":";
+    configuration += parsed.protection;
+    let params = #{ code: fields.code };
+    let description = "HIWIN QE block, G99TE24-2410 pp.114,116–118. Envelope and rail clearance are appearance, approximate; flange and raceway geometry incomplete. Not made, endorsed or checked by HIWIN.";
+    let props = #{ part_number: fields.code, material: parsed.material, description: description };
+    #{ configuration: configuration, parameters: params, properties: props }
 }
 
 fn fields(configuration, parameters) {

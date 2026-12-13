@@ -1,0 +1,6665 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "code",
+        "expression": "EGR15R4000C",
+        "comment": "Rail dimensions: G99TE24-2410 pp.116\u2013118; symmetric cut placement is provisional",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_length",
+        "expression": "4000",
+        "comment": "Rail dimensions: G99TE24-2410 pp.116\u2013118; symmetric cut placement is provisional",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_width",
+        "expression": "15",
+        "comment": "Rail dimensions: G99TE24-2410 pp.116\u2013118; symmetric cut placement is provisional",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_height",
+        "expression": "12.5",
+        "comment": "Rail dimensions: G99TE24-2410 pp.116\u2013118; symmetric cut placement is provisional",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_d",
+        "expression": "3.5",
+        "comment": "Rail dimensions: G99TE24-2410 pp.116\u2013118; symmetric cut placement is provisional",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counterbore_d",
+        "expression": "6",
+        "comment": "Rail dimensions: G99TE24-2410 pp.116\u2013118; symmetric cut placement is provisional",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "counterbore_depth",
+        "expression": "4.5",
+        "comment": "Rail dimensions: G99TE24-2410 pp.116\u2013118; symmetric cut placement is provisional",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "pitch",
+        "expression": "60",
+        "comment": "Rail dimensions: G99TE24-2410 pp.116\u2013118; symmetric cut placement is provisional",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "nominal_end",
+        "expression": "20",
+        "comment": "Rail dimensions: G99TE24-2410 pp.116\u2013118; symmetric cut placement is provisional",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "intervals",
+        "expression": "66",
+        "comment": "Rail dimensions: G99TE24-2410 pp.116\u2013118; symmetric cut placement is provisional",
+        "unit": ""
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "end_distance",
+        "expression": "(rail_length-intervals*pitch)/2",
+        "comment": "Rail dimensions: G99TE24-2410 pp.116\u2013118; symmetric cut placement is provisional",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "QE rail"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rail_width",
+        "width": "rail_length",
+        "height": "rail_height",
+        "corner": [
+          "-rail_width/2",
+          "-rail_length/2",
+          0
+        ],
+        "name": "Rail envelope (appearance, approximate)",
+        "body_name": "Rail"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+0*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore0"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+0*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore0"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+1*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+1*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+2*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+2*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+3*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore3"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+3*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore3"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+4*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore4"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+4*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore4"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+5*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore5"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+5*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore5"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+6*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore6"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+6*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore6"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+7*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore7"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+7*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore7"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+8*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore8"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+8*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore8"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+9*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore9"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+9*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore9"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+10*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore10"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+10*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore10"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+11*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore11"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+11*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore11"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+12*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore12"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+12*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore12"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+13*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore13"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+13*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore13"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+14*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore14"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+14*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore14"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+15*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore15"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+15*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore15"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+16*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore16"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+16*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore16"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+17*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore17"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+17*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore17"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+18*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore18"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+18*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore18"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+19*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore19"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+19*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore19"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+20*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore20"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+20*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore20"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+21*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore21"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+21*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore21"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+22*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore22"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+22*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore22"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+23*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore23"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+23*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore23"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+24*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore24"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+24*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore24"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+25*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore25"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+25*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore25"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+26*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore26"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+26*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore26"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+27*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore27"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+27*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore27"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+28*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore28"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+28*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore28"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+29*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore29"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+29*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore29"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+30*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore30"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+30*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore30"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+31*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore31"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+31*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore31"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+32*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore32"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+32*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore32"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+33*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore33"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+33*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore33"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+34*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore34"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+34*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore34"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+35*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore35"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+35*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore35"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+36*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore36"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+36*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore36"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+37*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore37"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+37*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore37"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+38*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore38"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+38*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore38"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+39*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore39"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+39*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore39"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+40*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore40"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+40*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore40"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+41*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore41"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+41*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore41"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+42*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore42"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+42*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore42"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+43*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore43"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+43*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore43"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+44*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore44"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+44*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore44"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+45*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore45"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+45*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore45"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+46*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore46"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+46*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore46"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+47*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore47"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+47*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore47"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+48*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore48"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+48*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore48"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+49*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore49"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+49*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore49"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+50*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore50"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+50*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore50"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+51*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore51"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+51*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore51"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+52*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore52"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+52*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore52"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+53*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore53"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+53*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore53"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+54*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore54"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+54*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore54"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+55*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore55"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+55*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore55"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+56*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore56"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+56*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore56"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+57*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore57"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+57*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore57"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+58*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore58"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+58*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore58"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+59*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore59"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+59*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore59"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+60*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore60"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+60*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore60"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+61*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore61"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+61*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore61"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+62*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore62"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+62*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore62"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+63*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore63"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+63*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore63"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+64*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore64"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+64*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore64"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+65*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore65"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+65*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore65"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "rail_height",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+66*pitch",
+          "0"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Bore66"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "counterbore_d",
+        "height": "counterbore_depth",
+        "base": [
+          0,
+          "-rail_length/2+end_distance+66*pitch",
+          "rail_height-counterbore_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "Counterbore66"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "rail_length",
+          "rail_width",
+          "rail_height",
+          "bore_d",
+          "counterbore_d",
+          "counterbore_depth",
+          "pitch",
+          "nominal_end",
+          "intervals"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "15",
+        "values": {
+          "param:rail_width": "15",
+          "param:rail_height": "12.5",
+          "param:bore_d": "3.5",
+          "param:counterbore_d": "6",
+          "param:counterbore_depth": "4.5",
+          "param:pitch": "60",
+          "param:nominal_end": "20",
+          "param:rail_length": "4000",
+          "param:intervals": "66"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "20",
+        "values": {
+          "param:rail_width": "20",
+          "param:rail_height": "15.5",
+          "param:bore_d": "6",
+          "param:counterbore_d": "9.5",
+          "param:counterbore_depth": "8.5",
+          "param:pitch": "60",
+          "param:nominal_end": "20",
+          "param:rail_length": "4000",
+          "param:intervals": "66"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "25",
+        "values": {
+          "param:rail_width": "23",
+          "param:rail_height": "18",
+          "param:bore_d": "7",
+          "param:counterbore_d": "11",
+          "param:counterbore_depth": "9",
+          "param:pitch": "60",
+          "param:nominal_end": "20",
+          "param:rail_length": "4000",
+          "param:intervals": "66"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "30",
+        "values": {
+          "param:rail_width": "28",
+          "param:rail_height": "23",
+          "param:bore_d": "7",
+          "param:counterbore_d": "11",
+          "param:counterbore_depth": "9",
+          "param:pitch": "80",
+          "param:nominal_end": "20",
+          "param:rail_length": "4000",
+          "param:intervals": "49"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "35",
+        "values": {
+          "param:rail_width": "34",
+          "param:rail_height": "27.5",
+          "param:bore_d": "9",
+          "param:counterbore_d": "14",
+          "param:counterbore_depth": "12",
+          "param:pitch": "80",
+          "param:nominal_end": "20",
+          "param:rail_length": "4000",
+          "param:intervals": "49"
+        }
+      }
+    },
+    {
+      "command": "config.rule",
+      "params": {
+        "rules": [
+          {
+            "id": "off-Bore0",
+            "name": "Suppress unused rail station 0",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "0"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore0",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore0",
+            "name": "Suppress unused rail station 0",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "0"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore0",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore1",
+            "name": "Suppress unused rail station 1",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "1"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore1",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore1",
+            "name": "Suppress unused rail station 1",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "1"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore1",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore2",
+            "name": "Suppress unused rail station 2",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "2"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore2",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore2",
+            "name": "Suppress unused rail station 2",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "2"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore2",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore3",
+            "name": "Suppress unused rail station 3",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "3"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore3",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore3",
+            "name": "Suppress unused rail station 3",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "3"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore3",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore4",
+            "name": "Suppress unused rail station 4",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "4"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore4",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore4",
+            "name": "Suppress unused rail station 4",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "4"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore4",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore5",
+            "name": "Suppress unused rail station 5",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "5"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore5",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore5",
+            "name": "Suppress unused rail station 5",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "5"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore5",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore6",
+            "name": "Suppress unused rail station 6",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "6"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore6",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore6",
+            "name": "Suppress unused rail station 6",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "6"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore6",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore7",
+            "name": "Suppress unused rail station 7",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "7"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore7",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore7",
+            "name": "Suppress unused rail station 7",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "7"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore7",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore8",
+            "name": "Suppress unused rail station 8",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "8"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore8",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore8",
+            "name": "Suppress unused rail station 8",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "8"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore8",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore9",
+            "name": "Suppress unused rail station 9",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "9"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore9",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore9",
+            "name": "Suppress unused rail station 9",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "9"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore9",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore10",
+            "name": "Suppress unused rail station 10",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "10"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore10",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore10",
+            "name": "Suppress unused rail station 10",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "10"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore10",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore11",
+            "name": "Suppress unused rail station 11",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "11"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore11",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore11",
+            "name": "Suppress unused rail station 11",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "11"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore11",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore12",
+            "name": "Suppress unused rail station 12",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "12"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore12",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore12",
+            "name": "Suppress unused rail station 12",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "12"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore12",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore13",
+            "name": "Suppress unused rail station 13",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "13"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore13",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore13",
+            "name": "Suppress unused rail station 13",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "13"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore13",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore14",
+            "name": "Suppress unused rail station 14",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "14"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore14",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore14",
+            "name": "Suppress unused rail station 14",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "14"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore14",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore15",
+            "name": "Suppress unused rail station 15",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "15"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore15",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore15",
+            "name": "Suppress unused rail station 15",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "15"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore15",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore16",
+            "name": "Suppress unused rail station 16",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "16"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore16",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore16",
+            "name": "Suppress unused rail station 16",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "16"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore16",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore17",
+            "name": "Suppress unused rail station 17",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "17"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore17",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore17",
+            "name": "Suppress unused rail station 17",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "17"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore17",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore18",
+            "name": "Suppress unused rail station 18",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "18"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore18",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore18",
+            "name": "Suppress unused rail station 18",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "18"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore18",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore19",
+            "name": "Suppress unused rail station 19",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "19"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore19",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore19",
+            "name": "Suppress unused rail station 19",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "19"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore19",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore20",
+            "name": "Suppress unused rail station 20",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "20"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore20",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore20",
+            "name": "Suppress unused rail station 20",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "20"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore20",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore21",
+            "name": "Suppress unused rail station 21",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "21"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore21",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore21",
+            "name": "Suppress unused rail station 21",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "21"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore21",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore22",
+            "name": "Suppress unused rail station 22",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "22"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore22",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore22",
+            "name": "Suppress unused rail station 22",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "22"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore22",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore23",
+            "name": "Suppress unused rail station 23",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "23"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore23",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore23",
+            "name": "Suppress unused rail station 23",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "23"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore23",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore24",
+            "name": "Suppress unused rail station 24",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "24"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore24",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore24",
+            "name": "Suppress unused rail station 24",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "24"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore24",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore25",
+            "name": "Suppress unused rail station 25",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "25"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore25",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore25",
+            "name": "Suppress unused rail station 25",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "25"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore25",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore26",
+            "name": "Suppress unused rail station 26",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "26"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore26",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore26",
+            "name": "Suppress unused rail station 26",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "26"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore26",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore27",
+            "name": "Suppress unused rail station 27",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "27"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore27",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore27",
+            "name": "Suppress unused rail station 27",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "27"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore27",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore28",
+            "name": "Suppress unused rail station 28",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "28"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore28",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore28",
+            "name": "Suppress unused rail station 28",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "28"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore28",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore29",
+            "name": "Suppress unused rail station 29",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "29"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore29",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore29",
+            "name": "Suppress unused rail station 29",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "29"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore29",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore30",
+            "name": "Suppress unused rail station 30",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "30"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore30",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore30",
+            "name": "Suppress unused rail station 30",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "30"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore30",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore31",
+            "name": "Suppress unused rail station 31",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "31"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore31",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore31",
+            "name": "Suppress unused rail station 31",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "31"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore31",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore32",
+            "name": "Suppress unused rail station 32",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "32"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore32",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore32",
+            "name": "Suppress unused rail station 32",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "32"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore32",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore33",
+            "name": "Suppress unused rail station 33",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "33"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore33",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore33",
+            "name": "Suppress unused rail station 33",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "33"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore33",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore34",
+            "name": "Suppress unused rail station 34",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "34"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore34",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore34",
+            "name": "Suppress unused rail station 34",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "34"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore34",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore35",
+            "name": "Suppress unused rail station 35",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "35"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore35",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore35",
+            "name": "Suppress unused rail station 35",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "35"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore35",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore36",
+            "name": "Suppress unused rail station 36",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "36"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore36",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore36",
+            "name": "Suppress unused rail station 36",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "36"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore36",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore37",
+            "name": "Suppress unused rail station 37",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "37"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore37",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore37",
+            "name": "Suppress unused rail station 37",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "37"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore37",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore38",
+            "name": "Suppress unused rail station 38",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "38"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore38",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore38",
+            "name": "Suppress unused rail station 38",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "38"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore38",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore39",
+            "name": "Suppress unused rail station 39",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "39"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore39",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore39",
+            "name": "Suppress unused rail station 39",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "39"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore39",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore40",
+            "name": "Suppress unused rail station 40",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "40"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore40",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore40",
+            "name": "Suppress unused rail station 40",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "40"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore40",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore41",
+            "name": "Suppress unused rail station 41",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "41"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore41",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore41",
+            "name": "Suppress unused rail station 41",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "41"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore41",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore42",
+            "name": "Suppress unused rail station 42",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "42"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore42",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore42",
+            "name": "Suppress unused rail station 42",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "42"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore42",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore43",
+            "name": "Suppress unused rail station 43",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "43"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore43",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore43",
+            "name": "Suppress unused rail station 43",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "43"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore43",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore44",
+            "name": "Suppress unused rail station 44",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "44"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore44",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore44",
+            "name": "Suppress unused rail station 44",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "44"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore44",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore45",
+            "name": "Suppress unused rail station 45",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "45"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore45",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore45",
+            "name": "Suppress unused rail station 45",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "45"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore45",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore46",
+            "name": "Suppress unused rail station 46",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "46"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore46",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore46",
+            "name": "Suppress unused rail station 46",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "46"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore46",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore47",
+            "name": "Suppress unused rail station 47",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "47"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore47",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore47",
+            "name": "Suppress unused rail station 47",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "47"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore47",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore48",
+            "name": "Suppress unused rail station 48",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "48"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore48",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore48",
+            "name": "Suppress unused rail station 48",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "48"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore48",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore49",
+            "name": "Suppress unused rail station 49",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "49"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore49",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore49",
+            "name": "Suppress unused rail station 49",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "49"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore49",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore50",
+            "name": "Suppress unused rail station 50",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "50"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore50",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore50",
+            "name": "Suppress unused rail station 50",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "50"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore50",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore51",
+            "name": "Suppress unused rail station 51",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "51"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore51",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore51",
+            "name": "Suppress unused rail station 51",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "51"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore51",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore52",
+            "name": "Suppress unused rail station 52",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "52"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore52",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore52",
+            "name": "Suppress unused rail station 52",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "52"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore52",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore53",
+            "name": "Suppress unused rail station 53",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "53"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore53",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore53",
+            "name": "Suppress unused rail station 53",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "53"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore53",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore54",
+            "name": "Suppress unused rail station 54",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "54"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore54",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore54",
+            "name": "Suppress unused rail station 54",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "54"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore54",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore55",
+            "name": "Suppress unused rail station 55",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "55"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore55",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore55",
+            "name": "Suppress unused rail station 55",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "55"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore55",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore56",
+            "name": "Suppress unused rail station 56",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "56"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore56",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore56",
+            "name": "Suppress unused rail station 56",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "56"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore56",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore57",
+            "name": "Suppress unused rail station 57",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "57"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore57",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore57",
+            "name": "Suppress unused rail station 57",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "57"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore57",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore58",
+            "name": "Suppress unused rail station 58",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "58"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore58",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore58",
+            "name": "Suppress unused rail station 58",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "58"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore58",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore59",
+            "name": "Suppress unused rail station 59",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "59"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore59",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore59",
+            "name": "Suppress unused rail station 59",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "59"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore59",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore60",
+            "name": "Suppress unused rail station 60",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "60"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore60",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore60",
+            "name": "Suppress unused rail station 60",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "60"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore60",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore61",
+            "name": "Suppress unused rail station 61",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "61"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore61",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore61",
+            "name": "Suppress unused rail station 61",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "61"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore61",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore62",
+            "name": "Suppress unused rail station 62",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "62"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore62",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore62",
+            "name": "Suppress unused rail station 62",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "62"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore62",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore63",
+            "name": "Suppress unused rail station 63",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "63"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore63",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore63",
+            "name": "Suppress unused rail station 63",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "63"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore63",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore64",
+            "name": "Suppress unused rail station 64",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "64"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore64",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore64",
+            "name": "Suppress unused rail station 64",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "64"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore64",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore65",
+            "name": "Suppress unused rail station 65",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "65"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore65",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore65",
+            "name": "Suppress unused rail station 65",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "65"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore65",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Bore66",
+            "name": "Suppress unused rail station 66",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "66"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore66",
+              "value": true
+            }
+          },
+          {
+            "id": "off-Counterbore66",
+            "name": "Suppress unused rail station 66",
+            "condition": {
+              "type": "not",
+              "condition": {
+                "type": "parameter",
+                "parameter": "intervals",
+                "operator": "ge",
+                "expression": "66"
+              }
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore66",
+              "value": true
+            }
+          },
+          {
+            "id": "on-Bore0",
+            "name": "Suppress unused rail station 0",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "0"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore0",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore0",
+            "name": "Suppress unused rail station 0",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "0"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore0",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore1",
+            "name": "Suppress unused rail station 1",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "1"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore1",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore1",
+            "name": "Suppress unused rail station 1",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "1"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore1",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore2",
+            "name": "Suppress unused rail station 2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "2"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore2",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore2",
+            "name": "Suppress unused rail station 2",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "2"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore2",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore3",
+            "name": "Suppress unused rail station 3",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "3"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore3",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore3",
+            "name": "Suppress unused rail station 3",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "3"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore3",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore4",
+            "name": "Suppress unused rail station 4",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "4"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore4",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore4",
+            "name": "Suppress unused rail station 4",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "4"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore4",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore5",
+            "name": "Suppress unused rail station 5",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "5"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore5",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore5",
+            "name": "Suppress unused rail station 5",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "5"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore5",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore6",
+            "name": "Suppress unused rail station 6",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "6"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore6",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore6",
+            "name": "Suppress unused rail station 6",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "6"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore6",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore7",
+            "name": "Suppress unused rail station 7",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "7"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore7",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore7",
+            "name": "Suppress unused rail station 7",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "7"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore7",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore8",
+            "name": "Suppress unused rail station 8",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "8"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore8",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore8",
+            "name": "Suppress unused rail station 8",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "8"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore8",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore9",
+            "name": "Suppress unused rail station 9",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "9"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore9",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore9",
+            "name": "Suppress unused rail station 9",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "9"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore9",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore10",
+            "name": "Suppress unused rail station 10",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "10"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore10",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore10",
+            "name": "Suppress unused rail station 10",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "10"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore10",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore11",
+            "name": "Suppress unused rail station 11",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "11"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore11",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore11",
+            "name": "Suppress unused rail station 11",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "11"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore11",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore12",
+            "name": "Suppress unused rail station 12",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "12"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore12",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore12",
+            "name": "Suppress unused rail station 12",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "12"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore12",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore13",
+            "name": "Suppress unused rail station 13",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "13"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore13",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore13",
+            "name": "Suppress unused rail station 13",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "13"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore13",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore14",
+            "name": "Suppress unused rail station 14",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "14"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore14",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore14",
+            "name": "Suppress unused rail station 14",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "14"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore14",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore15",
+            "name": "Suppress unused rail station 15",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "15"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore15",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore15",
+            "name": "Suppress unused rail station 15",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "15"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore15",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore16",
+            "name": "Suppress unused rail station 16",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "16"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore16",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore16",
+            "name": "Suppress unused rail station 16",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "16"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore16",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore17",
+            "name": "Suppress unused rail station 17",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "17"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore17",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore17",
+            "name": "Suppress unused rail station 17",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "17"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore17",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore18",
+            "name": "Suppress unused rail station 18",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "18"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore18",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore18",
+            "name": "Suppress unused rail station 18",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "18"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore18",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore19",
+            "name": "Suppress unused rail station 19",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "19"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore19",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore19",
+            "name": "Suppress unused rail station 19",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "19"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore19",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore20",
+            "name": "Suppress unused rail station 20",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "20"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore20",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore20",
+            "name": "Suppress unused rail station 20",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "20"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore20",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore21",
+            "name": "Suppress unused rail station 21",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "21"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore21",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore21",
+            "name": "Suppress unused rail station 21",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "21"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore21",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore22",
+            "name": "Suppress unused rail station 22",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "22"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore22",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore22",
+            "name": "Suppress unused rail station 22",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "22"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore22",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore23",
+            "name": "Suppress unused rail station 23",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "23"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore23",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore23",
+            "name": "Suppress unused rail station 23",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "23"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore23",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore24",
+            "name": "Suppress unused rail station 24",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "24"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore24",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore24",
+            "name": "Suppress unused rail station 24",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "24"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore24",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore25",
+            "name": "Suppress unused rail station 25",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "25"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore25",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore25",
+            "name": "Suppress unused rail station 25",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "25"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore25",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore26",
+            "name": "Suppress unused rail station 26",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "26"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore26",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore26",
+            "name": "Suppress unused rail station 26",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "26"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore26",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore27",
+            "name": "Suppress unused rail station 27",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "27"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore27",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore27",
+            "name": "Suppress unused rail station 27",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "27"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore27",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore28",
+            "name": "Suppress unused rail station 28",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "28"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore28",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore28",
+            "name": "Suppress unused rail station 28",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "28"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore28",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore29",
+            "name": "Suppress unused rail station 29",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "29"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore29",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore29",
+            "name": "Suppress unused rail station 29",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "29"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore29",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore30",
+            "name": "Suppress unused rail station 30",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "30"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore30",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore30",
+            "name": "Suppress unused rail station 30",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "30"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore30",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore31",
+            "name": "Suppress unused rail station 31",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "31"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore31",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore31",
+            "name": "Suppress unused rail station 31",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "31"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore31",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore32",
+            "name": "Suppress unused rail station 32",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "32"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore32",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore32",
+            "name": "Suppress unused rail station 32",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "32"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore32",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore33",
+            "name": "Suppress unused rail station 33",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "33"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore33",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore33",
+            "name": "Suppress unused rail station 33",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "33"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore33",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore34",
+            "name": "Suppress unused rail station 34",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "34"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore34",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore34",
+            "name": "Suppress unused rail station 34",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "34"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore34",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore35",
+            "name": "Suppress unused rail station 35",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "35"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore35",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore35",
+            "name": "Suppress unused rail station 35",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "35"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore35",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore36",
+            "name": "Suppress unused rail station 36",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "36"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore36",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore36",
+            "name": "Suppress unused rail station 36",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "36"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore36",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore37",
+            "name": "Suppress unused rail station 37",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "37"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore37",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore37",
+            "name": "Suppress unused rail station 37",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "37"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore37",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore38",
+            "name": "Suppress unused rail station 38",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "38"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore38",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore38",
+            "name": "Suppress unused rail station 38",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "38"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore38",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore39",
+            "name": "Suppress unused rail station 39",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "39"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore39",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore39",
+            "name": "Suppress unused rail station 39",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "39"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore39",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore40",
+            "name": "Suppress unused rail station 40",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "40"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore40",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore40",
+            "name": "Suppress unused rail station 40",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "40"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore40",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore41",
+            "name": "Suppress unused rail station 41",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "41"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore41",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore41",
+            "name": "Suppress unused rail station 41",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "41"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore41",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore42",
+            "name": "Suppress unused rail station 42",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "42"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore42",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore42",
+            "name": "Suppress unused rail station 42",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "42"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore42",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore43",
+            "name": "Suppress unused rail station 43",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "43"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore43",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore43",
+            "name": "Suppress unused rail station 43",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "43"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore43",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore44",
+            "name": "Suppress unused rail station 44",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "44"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore44",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore44",
+            "name": "Suppress unused rail station 44",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "44"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore44",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore45",
+            "name": "Suppress unused rail station 45",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "45"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore45",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore45",
+            "name": "Suppress unused rail station 45",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "45"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore45",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore46",
+            "name": "Suppress unused rail station 46",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "46"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore46",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore46",
+            "name": "Suppress unused rail station 46",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "46"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore46",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore47",
+            "name": "Suppress unused rail station 47",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "47"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore47",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore47",
+            "name": "Suppress unused rail station 47",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "47"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore47",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore48",
+            "name": "Suppress unused rail station 48",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "48"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore48",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore48",
+            "name": "Suppress unused rail station 48",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "48"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore48",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore49",
+            "name": "Suppress unused rail station 49",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "49"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore49",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore49",
+            "name": "Suppress unused rail station 49",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "49"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore49",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore50",
+            "name": "Suppress unused rail station 50",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "50"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore50",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore50",
+            "name": "Suppress unused rail station 50",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "50"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore50",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore51",
+            "name": "Suppress unused rail station 51",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "51"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore51",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore51",
+            "name": "Suppress unused rail station 51",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "51"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore51",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore52",
+            "name": "Suppress unused rail station 52",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "52"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore52",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore52",
+            "name": "Suppress unused rail station 52",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "52"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore52",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore53",
+            "name": "Suppress unused rail station 53",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "53"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore53",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore53",
+            "name": "Suppress unused rail station 53",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "53"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore53",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore54",
+            "name": "Suppress unused rail station 54",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "54"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore54",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore54",
+            "name": "Suppress unused rail station 54",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "54"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore54",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore55",
+            "name": "Suppress unused rail station 55",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "55"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore55",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore55",
+            "name": "Suppress unused rail station 55",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "55"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore55",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore56",
+            "name": "Suppress unused rail station 56",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "56"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore56",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore56",
+            "name": "Suppress unused rail station 56",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "56"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore56",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore57",
+            "name": "Suppress unused rail station 57",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "57"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore57",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore57",
+            "name": "Suppress unused rail station 57",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "57"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore57",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore58",
+            "name": "Suppress unused rail station 58",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "58"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore58",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore58",
+            "name": "Suppress unused rail station 58",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "58"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore58",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore59",
+            "name": "Suppress unused rail station 59",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "59"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore59",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore59",
+            "name": "Suppress unused rail station 59",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "59"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore59",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore60",
+            "name": "Suppress unused rail station 60",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "60"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore60",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore60",
+            "name": "Suppress unused rail station 60",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "60"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore60",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore61",
+            "name": "Suppress unused rail station 61",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "61"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore61",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore61",
+            "name": "Suppress unused rail station 61",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "61"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore61",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore62",
+            "name": "Suppress unused rail station 62",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "62"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore62",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore62",
+            "name": "Suppress unused rail station 62",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "62"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore62",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore63",
+            "name": "Suppress unused rail station 63",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "63"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore63",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore63",
+            "name": "Suppress unused rail station 63",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "63"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore63",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore64",
+            "name": "Suppress unused rail station 64",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "64"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore64",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore64",
+            "name": "Suppress unused rail station 64",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "64"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore64",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore65",
+            "name": "Suppress unused rail station 65",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "65"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore65",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore65",
+            "name": "Suppress unused rail station 65",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "65"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore65",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Bore66",
+            "name": "Suppress unused rail station 66",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "66"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Bore66",
+              "value": false
+            }
+          },
+          {
+            "id": "on-Counterbore66",
+            "name": "Suppress unused rail station 66",
+            "condition": {
+              "type": "parameter",
+              "parameter": "intervals",
+              "operator": "ge",
+              "expression": "66"
+            },
+            "effect": {
+              "type": "drive_suppression",
+              "feature": "Counterbore66",
+              "value": false
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

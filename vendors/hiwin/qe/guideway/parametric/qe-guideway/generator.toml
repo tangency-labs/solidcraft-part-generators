@@ -1,6 +1,6 @@
 format = "solidcraft-generator/2"
 id = "qe-guideway"
-name = "HIWIN QE guideway (not modelled)"
+name = "HIWIN QE guideway (block geometry incomplete)"
 license = "CC0-1.0"
 model = "qe-guideway.sc"
 
@@ -10,8 +10,723 @@ code = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9+]" }
 [[template]]
 pattern = '{code}'
 
-[rows."unavailable"]
+
+[rows."QEH15SA:SS"]
 source = "S116"
-page = "116–118"
-status = "not_modelled"
-note = "Geometry and vector proof incomplete; insertion refuses."
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH15SA:ZZ"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH15SA:DD"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH15SA:KK"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH15CA:SS"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH15CA:ZZ"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH15CA:DD"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH15CA:KK"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15SA:SS"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15SA:ZZ"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15SA:DD"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15SA:KK"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15CA:SS"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15CA:ZZ"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15CA:DD"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15CA:KK"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15SB:SS"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15SB:ZZ"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15SB:DD"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15SB:KK"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15CB:SS"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15CB:ZZ"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15CB:DD"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW15CB:KK"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH20SA:SS"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH20SA:ZZ"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH20SA:DD"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH20SA:KK"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH20CA:SS"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH20CA:ZZ"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH20CA:DD"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH20CA:KK"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20SA:SS"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20SA:ZZ"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20SA:DD"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20SA:KK"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20CA:SS"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20CA:ZZ"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20CA:DD"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20CA:KK"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20SB:SS"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20SB:ZZ"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20SB:DD"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20SB:KK"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20CB:SS"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20CB:ZZ"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20CB:DD"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW20CB:KK"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH25SA:SS"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH25SA:ZZ"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH25SA:DD"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH25SA:KK"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH25CA:SS"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH25CA:ZZ"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH25CA:DD"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH25CA:KK"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25SA:SS"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25SA:ZZ"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25SA:DD"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25SA:KK"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25CA:SS"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25CA:ZZ"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25CA:DD"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25CA:KK"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25SB:SS"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25SB:ZZ"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25SB:DD"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25SB:KK"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25CB:SS"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25CB:ZZ"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25CB:DD"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW25CB:KK"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH30SA:SS"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH30SA:ZZ"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH30SA:DD"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH30SA:KK"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH30CA:SS"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH30CA:ZZ"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH30CA:DD"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH30CA:KK"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30SA:SS"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30SA:ZZ"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30SA:DD"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30SA:KK"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30CA:SS"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30CA:ZZ"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30CA:DD"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30CA:KK"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30SB:SS"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30SB:ZZ"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30SB:DD"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30SB:KK"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30CB:SS"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30CB:ZZ"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30CB:DD"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW30CB:KK"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH35SA:SS"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH35SA:ZZ"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH35SA:DD"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH35SA:KK"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH35CA:SS"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH35CA:ZZ"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH35CA:DD"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEH35CA:KK"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35SA:SS"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35SA:ZZ"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35SA:DD"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35SA:KK"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35CA:SS"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35CA:ZZ"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35CA:DD"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35CA:KK"]
+source = "S117"
+page = "117"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35SB:SS"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35SB:ZZ"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35SB:DD"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35SB:KK"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35CB:SS"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35CB:ZZ"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35CB:DD"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."
+
+[rows."QEW35CB:KK"]
+source = "S118"
+page = "118"
+status = "needs_review"
+note = "Approximate envelope and nominal mounting bores; full geometry and proof incomplete."

@@ -1,0 +1,41 @@
+format = "solidcraft-generator/2"
+id = "qe-rail"
+name = "HIWIN QE rail (profile incomplete)"
+license = "CC0-1.0"
+model = "qe-rail.sc"
+
+[parameters]
+code = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9+]" }
+
+[[template]]
+pattern = '{code}'
+
+[rows."15"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Nominal mounting holes; rail section and cut-end rules incomplete."
+
+[rows."20"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Nominal mounting holes; rail section and cut-end rules incomplete."
+
+[rows."25"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Nominal mounting holes; rail section and cut-end rules incomplete."
+
+[rows."30"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Nominal mounting holes; rail section and cut-end rules incomplete."
+
+[rows."35"]
+source = "S116"
+page = "116"
+status = "needs_review"
+note = "Nominal mounting holes; rail section and cut-end rules incomplete."

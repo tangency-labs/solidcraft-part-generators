@@ -2,7 +2,7 @@
 
 Version 0.1.0 contains a catalog transcription and an incomplete block recipe.
 It is not a usable generator.
-Insertion refuses every code. No Checked or Reviewed claim is made.
+Block codes now select their configuration rows; standalone rail codes select the new rail design. Assemblies still refuse insertion. No Checked or Reviewed claim is made.
 
 The source is HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6.
 Printed pages 116–118 give 30 block variants across sizes 15, 20, 25, 30 and 35.
@@ -22,9 +22,7 @@ L by protection option and checks the parenthesized maximum separately as
 L_max; the latter includes screws and seal lips, rather than the same envelope
 as L. These are catalog expectations awaiting independent model measurements.
 
-Rhai validation now names the violated ordering rule before the geometry-readiness
-refusal. Successful catalog validation still refuses insertion; Rhai execution
-and parity require CI, and no working geometry is claimed.
+Rhai validation names the violated ordering rule. Block and rail dispatch now return configurations and metadata; Rhai execution and parity require CI. No built geometry is verified.
 
 The block checker now probes nominal mounting cylinders independently for all
 30 block variants: hole diameter, transverse spacing B, edge offset B1, and
@@ -54,3 +52,12 @@ leave hole dimensions unmeasured and failing; they cannot produce a matching
 subset of holes. Cylinder axis magnitude does not change the measurements.
 Synthetic regression tests cover both rail counterbores and block mounting
 holes, including suppression of depth probes after an invalid inspection.
+
+The separate `qe-rail` recipe has five size rows and 67 suppressible mounting
+stations, each with a nominal through bore and counterbore. Its section is a
+rectangular envelope (appearance, approximate); raceways are absent. The
+station count uses the printed pitch and nominal E, with the remaining length
+split equally between ends. This cut convention is provisional, not a catalog
+guarantee; the independent E row stays failing when the measured end distance
+differs from the printed E. A complete cut-length ruling remains outstanding.
+No fillets are authored in either recipe.
