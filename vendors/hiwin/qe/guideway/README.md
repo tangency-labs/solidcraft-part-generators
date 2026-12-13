@@ -12,7 +12,10 @@ The Python reader and Rhai catalog validator implement the page 108 grammar and 
 bottom-mount rails without dimensions and invalid mounting combinations.
 
 No geometry, public proof or preview has been built. The independent checker
-fails missing dimension measurements; only mass is a declared GAP. The supplied pages give no density;
+fails missing measurements for modeled features. Unmodeled G, H2, H3, K1,
+K2, L, L1, T and T1 have explicit GAP rows retaining the printed values and
+citations; they never count as passes, even if supplied numeric values.
+The supplied pages give no density;
 mass remains a GAP. Rail cut lengths and end distances need further evidence.
 No vendor CAD, photographs, logos or page images are included.
 

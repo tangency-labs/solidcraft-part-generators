@@ -1,4 +1,4 @@
-"""Catalogue ledger and Python grammar; no optional PDF dependencies."""
+"""Catalog ledger and Python grammar; no optional PDF dependencies."""
 import importlib.util
 import pathlib
 import sys
@@ -66,7 +66,31 @@ class QE(unittest.TestCase):
                     self.assertEqual(row[3], '-')
             missing = check.evaluate(part, {}).rows
             self.assertTrue(all(r[0] is False for r in missing
-                                if r[1] not in check.MASS_DIMENSIONS))
+                                if r[1] not in check.MASS_DIMENSIONS
+                                and not (part.kind == 'block' and
+                                         r[1] in check.UNMODELED_BLOCK_DIMENSIONS)))
+
+    def test_explicit_feature_gaps_all_blocks_and_protection_options(self):
+        from vendors.hiwin.qe.guideway.src import check
+        for key in qe.BLOCKS:
+            for suffix in ('', '+ZZ', '+DD', '+KK'):
+                part = qe.parse(key+'ZAC'+suffix)
+                selected = {r['dimension']: r for r in check.spec_rows(part)}
+                injected = {k: float(r['value']) for k, r in selected.items()}
+                for actual in ({}, injected):
+                    rows = {r[1]: r for r in check.evaluate(part, actual).rows}
+                    for label, reason in check.UNMODELED_BLOCK_DIMENSIONS.items():
+                        if label not in selected:
+                            continue
+                        row = rows[label]
+                        self.assertEqual(row[0], 'GAP')
+                        self.assertEqual(row[2:4], (selected[label]['value'], '-'))
+                        self.assertEqual(row[5], selected[label]['source']+
+                                         ' p.'+selected[label]['page'])
+                        self.assertIn(reason, row[6])
+                    # A broken modeled feature must still fail, never become GAP.
+                    for label in ('W', 'H', 'H1', 'L_max', 'N', 'hole_d'):
+                        self.assertIs(rows[label][0], bool(actual))
 
     def test_protection_lengths_all_variants(self):
         import importlib

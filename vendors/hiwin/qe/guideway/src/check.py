@@ -1,4 +1,4 @@
-"""Independent catalog checks; only uncited material density is a mass GAP."""
+"""Independent catalog checks with explicit declarations for missing features."""
 import csv
 import math
 from runtime.check import Rows, run_measure, hole_cylinders
@@ -9,6 +9,21 @@ with (DATA/'dimensions.csv').open(newline='') as f:
 
 RAIL_DIMENSIONS = frozenset(('WR', 'HR', 'D', 'h', 'd', 'P', 'E', 'rail_kg_m'))
 MASS_DIMENSIONS = frozenset(('block_kg', 'rail_kg_m'))
+
+
+# Explicit feature inventory, not a fallback for failed inspection. Remove an
+# entry only when both the recipe feature and its independent probe exist.
+UNMODELED_BLOCK_DIMENSIONS = {
+    'G': 'Grease-port geometry is not modeled.',
+    'H2': 'The dimensioned block shoulder profile is not modeled.',
+    'H3': 'The dimensioned end profile is not modeled.',
+    'K1': 'The dimensioned end-cap mounting offset is not modeled.',
+    'K2': 'The dimensioned end-cap mounting offset is not modeled.',
+    'L': 'The shorter protection envelope is not modeled separately from L_max.',
+    'L1': 'The separate steel-body length is not modeled.',
+    'T': 'The dimensioned flange thickness is not modeled.',
+    'T1': 'The dimensioned flange shoulder is not modeled.',
+}
 
 
 def spec_rows(part):
@@ -48,6 +63,9 @@ def evaluate(part, measurements):
             # a numeric pass or a failed measurement disguised as a GAP.
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
                               'DECLARED GAP: no cited material density.'))
+        elif part.kind == 'block' and name in UNMODELED_BLOCK_DIMENSIONS:
+            rows.rows.append(('GAP', name, row['value'], '-', '', source,
+                              'DECLARED GAP: '+UNMODELED_BLOCK_DIMENSIONS[name]))
         elif name in measurements:
             rows.num(name,float(row['value']),measurements[name],.005,source)
         else:
