@@ -12,6 +12,8 @@ class BronzeFlange(unittest.TestCase):
                     '25': '30|35|40|50|60', '30': '35|40|50|60|70'}
         self.assertEqual({k: v['lengths_mm'] for k, v in module.SIZES.items()}, expected)
         for code in module.samples():
+            if code.startswith('SHTNZ'):
+                continue
             with self.subTest(code=code):
                 part = gen.parse(code)
                 self.assertEqual(part.spec['source'], 'S450')
@@ -31,3 +33,91 @@ class BronzeFlange(unittest.TestCase):
                 gen.parse(code)
         with self.assertRaisesRegex(ValueError, 'not sold on MISUMI US'):
             gen.parse('E-SHTZ16-25')
+
+    def test_compact_every_size_and_missing_measurements(self):
+        gen = registry.find('SHTNZ16-25')
+        module = gen.module('bronze_flange')
+        self.assertEqual(set(module.COMPACT), {'6', '8', '10', '12', '16', '20', '25', '30'})
+        for code in module.samples():
+            if not code.startswith('SHTNZ'):
+                continue
+            with self.subTest(code=code):
+                spec = gen.parse(code).spec
+                checker = gen.module('round_check')
+                points = checker.positions(spec)
+                self.assertEqual(len(points), int(spec['hole_count']))
+                self.assertEqual(max(z for y, z in points)*2, float(spec['compact_height_mm']))
+                if spec['flat_spacing_mm']:
+                    self.assertEqual(max(y for y, z in points)*2, float(spec['flat_spacing_mm']))
+                rows = checker.evaluate(code, {}, []).rows
+                self.assertTrue(any(row[0] is False and row[1] == 'D+6 compact flange width' for row in rows))
+                self.assertEqual(sum(row[0] == 'GAP' for row in rows), 3)
+        for code in ('SHTNZ6-20', 'SHTNZ13-25', 'SHTNZ16-25-T'):
+            with self.assertRaisesRegex(ValueError, '2019 US p.450'):
+                gen.parse(code)
+
+    def test_compact_measurements_reject_wrong_mounting_pattern(self):
+        gen = registry.find('SHTNZ16-25')
+        checker = gen.module('round_check')
+        for code in gen.module('bronze_flange').samples():
+            if not code.startswith('SHTNZ'):
+                continue
+            spec = gen.parse(code).spec
+            def midpoint(field, prefix):
+                return float(spec[field]) + (float(spec[prefix+'_lower_mm']) +
+                                             float(spec[prefix+'_upper_mm']))/2
+            radii = [midpoint('size', 'bore')/2, midpoint('outer_mm', 'outer')/2,
+                     float(spec['flange_d_mm'])/2]
+            faces = [{'cylinder': {'axis': [1, 0, 0], 'origin': [0, 0, 0], 'radius': r}}
+                     for r in radii]
+            for y, z in checker.positions(spec):
+                for field in ('hole_d_mm', 'counterbore_d_mm'):
+                    faces.append({'cylinder': {'axis': [1, 0, 0], 'origin': [0, y, z],
+                                               'radius': float(spec[field])/2}})
+            half_width = (float(spec['outer_mm'])+6)/2
+            half_height = float(spec['flange_d_mm'])/2
+            measurement = {'bodies': [{'closed': True, 'bbox': {
+                'min': [0, -half_width, -half_height],
+                'max': [midpoint('length_mm', 'length'), half_width, half_height]}}]}
+            depths = [float(spec['counterbore_depth_mm'])]*int(spec['hole_count'])
+            with self.subTest(code=code):
+                rows = checker.evaluate(code, measurement, faces,
+                                        midpoint('flange_t_mm', 'flange_t'), depths).rows
+                self.assertFalse(any(row[0] is False for row in rows))
+                faces[-1]['cylinder']['origin'][1] += 1
+                rows = checker.evaluate(code, measurement, faces,
+                                        midpoint('flange_t_mm', 'flange_t'), depths).rows
+                self.assertTrue(any(row[0] is False for row in rows))
+
+    def test_compact_recipes_cover_catalog_and_clear_mounts(self):
+        import json
+        import math
+        gen = registry.find('SHTNZ16-25')
+        specs = gen.module('bronze_flange').COMPACT
+        owners = set()
+        for count in (2, 4):
+            folder = gen.dir / 'parametric' / ('ofb-compact-'+str(count))
+            commands = json.loads((folder / (folder.name+'.recipe.json')).read_text())['commands']
+            configs = {c['params']['name']: c['params']['values'] for c in commands
+                       if c['command'] == 'config.row'}
+            expected = {'SHTNZ'+s for s, r in specs.items() if int(r['hole_count']) == count}
+            self.assertEqual(set(configs), expected)
+            self.assertFalse(owners.intersection(configs))
+            owners.update(configs)
+            self.assertFalse(any('fillet' in c['command'] for c in commands))
+            for key, values in configs.items():
+                row = specs[key[5:]]
+                self.assertEqual(float(values['param:flat_width']), float(row['outer_mm'])+6)
+                self.assertEqual(float(values['param:mount_a']), float(row['compact_height_mm']))
+                self.assertEqual(float(values['param:mount_f']), float(row['flat_spacing_mm'] or 0))
+                points = gen.module('round_check').positions(row)
+                radius = float(row['counterbore_d_mm'])/2
+                for y, z in points:
+                    self.assertLess(abs(y)+radius, float(values['param:flat_width'])/2)
+                    self.assertLess(math.hypot(y, z)+radius, float(row['flange_d_mm'])/2)
+                    self.assertGreater(math.hypot(y, z)-radius,
+                                       (float(row['size'])+float(row['bore_upper_mm']))/2)
+                for i, a in enumerate(points):
+                    for b in points[i+1:]:
+                        self.assertGreater(math.dist(a, b), 2*radius)
+        self.assertEqual(len(owners), 8)

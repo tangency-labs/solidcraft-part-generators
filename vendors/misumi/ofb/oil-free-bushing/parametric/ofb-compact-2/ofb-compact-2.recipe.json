@@ -1,0 +1,366 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "SHTNZ",
+        "unit": "text",
+        "comment": "2019 US p.447; printed fit midpoints; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "size_code",
+        "expression": "6",
+        "unit": "text",
+        "comment": "2019 US p.447; printed fit midpoints; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_d",
+        "expression": "6.0160",
+        "unit": "mm",
+        "comment": "2019 US p.447; printed fit midpoints; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_d",
+        "expression": "9.9925",
+        "unit": "mm",
+        "comment": "2019 US p.447; printed fit midpoints; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "15",
+        "unit": "mm",
+        "comment": "2019 US p.447; printed fit midpoints; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_d",
+        "expression": "25",
+        "unit": "mm",
+        "comment": "2019 US p.447; printed fit midpoints; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_t",
+        "expression": "3.9500",
+        "unit": "mm",
+        "comment": "2019 US p.447; printed fit midpoints; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_d",
+        "expression": "3.5",
+        "unit": "mm",
+        "comment": "2019 US p.447 mounting table"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "recess_d",
+        "expression": "6",
+        "unit": "mm",
+        "comment": "2019 US p.447 mounting table"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "recess_depth",
+        "expression": "2.2",
+        "unit": "mm",
+        "comment": "2019 US p.447 mounting table"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_pcd",
+        "expression": "17",
+        "unit": "mm",
+        "comment": "2019 US p.447 mounting table"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flat_width",
+        "expression": "16",
+        "unit": "mm",
+        "comment": "Printed 2019 US p.450 compact flange"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_f",
+        "expression": "0",
+        "unit": "mm",
+        "comment": "Printed 2019 US p.450 compact flange"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_a",
+        "expression": "17",
+        "unit": "mm",
+        "comment": "Printed 2019 US p.450 compact flange"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Compact flange oil-free bushing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "outer_d",
+        "height": "length-0.2",
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "axis": "X",
+        "name": "Barrel",
+        "body_name": "Bushing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "flange_d",
+        "height": "flange_t",
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "add",
+        "name": "Shoulder"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "flange_t+2",
+        "width": "flange_d",
+        "height": "flange_d+2",
+        "corner": [
+          -1,
+          "flat_width/2",
+          "-flange_d/2-1"
+        ],
+        "operation": "cut",
+        "name": "RightFlat"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "flange_t+2",
+        "width": "flange_d",
+        "height": "flange_d+2",
+        "corner": [
+          -1,
+          "-flat_width/2-flange_d",
+          "-flange_d/2-1"
+        ],
+        "operation": "cut",
+        "name": "LeftFlat"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "length+2",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "ThroughBore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "mount_d",
+        "height": "flange_t+2",
+        "base": [
+          -1,
+          0,
+          "mount_a/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "Clearance1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "recess_d",
+        "height": "recess_depth",
+        "base": [
+          0,
+          0,
+          "mount_a/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "Counterbore1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "mount_d",
+        "height": "flange_t+2",
+        "base": [
+          -1,
+          0,
+          "-mount_a/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "Clearance2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "recess_d",
+        "height": "recess_depth",
+        "base": [
+          0,
+          0,
+          "-mount_a/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "Counterbore2"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "bore_d",
+          "outer_d",
+          "flange_d",
+          "flange_t",
+          "mount_d",
+          "recess_d",
+          "recess_depth",
+          "mount_pcd",
+          "flat_width",
+          "mount_f",
+          "mount_a"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHTNZ6",
+        "values": {
+          "param:bore_d": "6.0160",
+          "param:outer_d": "9.9925",
+          "param:flange_d": "25",
+          "param:flange_t": "3.9500",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "17",
+          "param:flat_width": "16",
+          "param:mount_f": "0",
+          "param:mount_a": "17"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHTNZ8",
+        "values": {
+          "param:bore_d": "8.0205",
+          "param:outer_d": "11.9910",
+          "param:flange_d": "27",
+          "param:flange_t": "3.9500",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "19",
+          "param:flat_width": "18",
+          "param:mount_f": "0",
+          "param:mount_a": "19"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHTNZ10",
+        "values": {
+          "param:bore_d": "10.0205",
+          "param:outer_d": "13.9910",
+          "param:flange_d": "29",
+          "param:flange_t": "3.9500",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "21",
+          "param:flat_width": "20",
+          "param:mount_f": "0",
+          "param:mount_a": "21"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHTNZ12",
+        "values": {
+          "param:bore_d": "12.0250",
+          "param:outer_d": "17.9910",
+          "param:flange_d": "36",
+          "param:flange_t": "4.9500",
+          "param:mount_d": "4.5",
+          "param:recess_d": "7.5",
+          "param:recess_depth": "3",
+          "param:mount_pcd": "26",
+          "param:flat_width": "24",
+          "param:mount_f": "0",
+          "param:mount_a": "26"
+        }
+      }
+    }
+  ]
+}

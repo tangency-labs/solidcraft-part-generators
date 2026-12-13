@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1] / 'vendors/misumi/ofb/oil-free-bushin
 UNITS = {'m', 'mm', 'cm', 'in', 'ft', 'deg', 'rad', 'kg', 'g', 's'}
 # Numeric arguments used by the current cylinder recipes. Text labels, body
 # names and enum values are deliberately excluded from expression scanning.
-NUMERIC = {'diameter', 'height', 'base', 'radius', 'distance', 'angle'}
+NUMERIC = {'diameter', 'height', 'base', 'radius', 'distance', 'angle', 'length', 'width', 'corner'}
 BUILTINS = UNITS | {'pi', 'sqrt', 'sin', 'cos', 'tan', 'abs', 'min', 'max'}
 
 
@@ -82,7 +82,8 @@ class InsertionLimits(unittest.TestCase):
                 # These guards scan the current cylinder geometry. A new command
                 # needs its numeric fields covered before this test may pass.
                 self.assertEqual({c['command'] for c in commands if c['command'].startswith('solid.')},
-                                 {'solid.cylinder'})
+                                 ({'solid.cylinder', 'solid.box'} if folder.name.startswith('ofb-compact')
+                                  else {'solid.cylinder'}))
 
     def test_reader_outputs_and_table_cells(self):
         reserved = set('thread fn let const import export private static shared go spawn sync async await yield package super module default void null case public protected new use with is var match goto exit print debug eval'.split())

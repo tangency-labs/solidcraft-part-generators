@@ -26,6 +26,6 @@ def check(part, design, out):
     kind = part.spec['type']
     if kind in ('SHBZ', 'SHBR', 'SHFZ', 'MPGZ'):
         return bronze_check.check(part, design, out, measure=run_measure)
-    if kind in ('MPTZ', 'SHTZ'):
+    if kind in ('MPTZ', 'SHTZ', 'SHTNZ'):
         return round_check.check(part, design, out, measure=run_measure)
     return straight_check.check(part, design, out, measure=run_measure)

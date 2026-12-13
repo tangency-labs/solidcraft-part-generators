@@ -15,7 +15,7 @@ def catalogue(code):
     """Return an independently cited ordering row; reject unlisted alterations."""
     from .refusals import refuse_economy
     normal = code.strip().upper()
-    if normal.startswith('SHTZ'):
+    if normal.startswith(('SHTZ', 'SHTNZ')):
         from .bronze_flange import catalogue as bronze_catalogue
         return bronze_catalogue(normal)
     refuse_economy(normal)

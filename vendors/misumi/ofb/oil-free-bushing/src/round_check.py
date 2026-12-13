@@ -11,14 +11,31 @@ from .end_details import details
 from .flange_check import evaluate as envelope
 
 
+def positions(spec):
+    """Printed mounting coordinates; compact holes use F/A, not round P.C.D."""
+    if spec['type'] == 'SHTNZ':
+        a = float(spec['compact_height_mm'])/2
+        if spec['hole_count'] == '2':
+            return [(0, a), (0, -a)]
+        f = float(spec['flat_spacing_mm'])/2
+        return [(f, a), (-f, a), (f, -a), (-f, -a)]
+    pitch = float(spec['pcd_mm'])/2
+    result = [(0, pitch), (0, -pitch)]
+    if spec['hole_count'] == '4':
+        result += [(pitch, 0), (-pitch, 0)]
+    return result
+
+
 def evaluate(code, measurement, faces, flange_thickness=None, recess_depths=()):
     spec = catalogue(code)
-    if spec['type'] not in ('MPTZ', 'SHTZ'):
+    if spec['type'] not in ('MPTZ', 'SHTZ', 'SHTNZ'):
         raise ValueError('round flange checker requires MPTZ or SHTZ')
     rows = envelope(code, measurement, faces)
     measured = {'H flange diameter', 'T flange thickness', 't counterbore depth',
                 'd1 mounting clearance diameter', 'd2 counterbore diameter',
                 'P.C.D. mounting circle', 'mounting hole count'}
+    if spec['type'] == 'SHTNZ':
+        measured.update(('F compact flat spacing', 'A compact flange height'))
     rows.rows = [r for r in rows.rows if r[1] not in measured]
     source = spec['source'] + ' 2019 US p.' + spec['page']
     cylinders = [c for c in hole_cylinders(faces) if abs(c['axis'][0]) > .999]
@@ -33,13 +50,17 @@ def evaluate(code, measurement, faces, flange_thickness=None, recess_depths=()):
     rows.num('T flange thickness', (lo+hi)/2, flange_thickness, (hi-lo)/2, source)
     count = int(spec['hole_count'])
     pitch = float(spec['pcd_mm'])
-    positions = [(0, pitch/2), (0, -pitch/2)]
-    if count == 4:
-        positions += [(pitch/2, 0), (-pitch/2, 0)]
+    locations = positions(spec)
+    if spec['type'] == 'SHTNZ':
+        bodies = measurement.get('bodies', [])
+        bbox = bodies[0].get('bbox', {}) if len(bodies) == 1 else {}
+        low, high = bbox.get('min'), bbox.get('max')
+        width = high[1]-low[1] if low and high else None
+        rows.num('D+6 compact flange width', float(spec['outer_mm'])+6, width, 0, source)
     off_axis = [c for c in cylinders if math.hypot(c['origin'][1], c['origin'][2]) > .005]
     centers = {(round(c['origin'][1], 5), round(c['origin'][2], 5)) for c in off_axis}
     rows.eq('mounting hole count', count, len(centers), source)
-    for index, (y, z) in enumerate(positions):
+    for index, (y, z) in enumerate(locations):
         local = sorted({c['radius'] for c in off_axis
                         if math.hypot(c['origin'][1]-y, c['origin'][2]-z) <= .005})
         for label, field, radius in [('d1 mounting clearance diameter', 'hole_d_mm', 0),
@@ -49,8 +70,14 @@ def evaluate(code, measurement, faces, flange_thickness=None, recess_depths=()):
         # A separate center check prevents a diameter match at the wrong pitch.
         candidates = [c for c in off_axis
                       if math.hypot(c['origin'][1]-y, c['origin'][2]-z) <= .005]
-        actual = 2*math.hypot(candidates[0]['origin'][1], candidates[0]['origin'][2]) if candidates else None
-        rows.num('P.C.D. mounting circle ' + str(index+1), pitch, actual, 0, source)
+        if spec['type'] == 'SHTNZ':
+            for axis, coordinate, label in [(1, y, 'F mounting coordinate'),
+                                             (2, z, 'A mounting coordinate')]:
+                rows.num(label + ' ' + str(index+1), coordinate,
+                         candidates[0]['origin'][axis] if candidates else None, 0, source)
+        else:
+            actual = 2*math.hypot(candidates[0]['origin'][1], candidates[0]['origin'][2]) if candidates else None
+            rows.num('P.C.D. mounting circle ' + str(index+1), pitch, actual, 0, source)
         rows.num('t counterbore depth ' + str(index+1), float(spec['counterbore_depth_mm']),
                  recess_depths[index] if index < len(recess_depths) else None, 0, source)
     for detail in details(spec['type']):
@@ -80,14 +107,12 @@ def check(part, design, out, *, measure=None):
 
     commands.append(distance([thickness, diagonal, diagonal]))
     pitch = float(spec['pcd_mm'])
-    positions = [(0, pitch/2), (0, -pitch/2)]
-    if spec['hole_count'] == '4':
-        positions += [(pitch/2, 0), (-pitch/2, 0)]
+    locations = positions(spec)
     # Sample the counterbore's planar annulus, between d1 and d2, toward
     # the flange center where the printed mounting circle leaves clearance.
     annulus = (float(spec['hole_d_mm'])+float(spec['counterbore_d_mm']))/4
-    for y, z in positions:
-        scale = 1-annulus/(pitch/2)
+    for y, z in locations:
+        scale = 1-annulus/math.hypot(y, z)
         commands.append(distance([float(spec['counterbore_depth_mm']), y*scale, z*scale]))
     result = (measure or run_measure)(design, commands, out, 'ofb-round')
     faces = result[1]

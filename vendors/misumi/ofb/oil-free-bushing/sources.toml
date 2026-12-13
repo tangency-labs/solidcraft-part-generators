@@ -70,9 +70,9 @@ notes = "Type inventory only. No dimensions transcribed or geometry claimed; val
 id = "S450"
 catalogue = "MISUMI FA 2019 US: bronze flanged oil-free bushings"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0450.pdf"
-pages = "450: SHTZ dimensions and ordering table; SHTNZ and MPNT/MPNTW type labels"
+pages = "450: SHTZ/SHTNZ dimensions and ordering table; MPNT/MPNTW type labels"
 status = "published"
-notes = "SHTZ: printed d F7, D h7, L, H, T, t, d1, d2, P.C.D., mounting count and fit deviations; inlet and shoulder round labels. SHTNZ and MPNT/MPNTW remain type inventory only. No mass or density stated."
+notes = "SHTZ: printed d F7, D h7, L, H, T, t, d1, d2, P.C.D., mounting count and fit deviations; inlet and shoulder round labels. SHTNZ: printed D+6 flats and F/A mounting coordinates, shared fits and lengths. MPNT/MPNTW remain type inventory only. No mass or density stated."
 
 [[source]]
 id = "S451"

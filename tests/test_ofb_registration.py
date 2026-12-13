@@ -110,7 +110,7 @@ class AdditionalUSRefusals(unittest.TestCase):
             '444': ('MPBR', 'MPBRU', 'MPBP', 'MPBPU'),
             '445': ('MPFZ', 'MPFZU'),
             '448': ('MPIZ', 'MPITZ', 'MPCZ', 'MPCTZ', 'MPWZ', 'MPWTZ'),
-            '450': ('SHTNZ', 'MPNT', 'MPNTW'),
+            '450': ('MPNT', 'MPNTW'),
         }
         for page, types in groups.items():
             for kind in types:

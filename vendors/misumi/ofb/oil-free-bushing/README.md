@@ -89,7 +89,7 @@ these checks do not establish full catalog compliance.
 through their independent ordering validators. Known types on pp.446–447 and
 460–461 without prepared geometry receive an explicit valid-type refusal;
 this does not validate their sizes or options. Economy refusal takes priority.
-The registered Python reader uses this router and refuses square and compact geometries until their recipes exist.
+The registered Python reader uses this router and refuses page 447 square and compact geometries until their recipes exist.
 The straight checker now requires concentric bore and outside cylinders as
 well as the bounding envelope. Missing or off-axis cylinders cannot supply
 wall thickness or pass a diameter check.
@@ -110,19 +110,18 @@ holes respectively. Named SolidCraft barrel, shoulder, through-bore, clearance
 and counterbore features use printed table dimensions and fit midpoints.
 `src/round_check.py` independently checks those diameters, mounting centers,
 hole count, flange thickness and counterbore depths. Missing measurements fail.
-The face-distance hooks still require CI validation. Square and compact flange
+The face-distance hooks still require CI validation. Page 447 square and compact flange
 recipes, end details, graphite distribution, accessory screws and overlays
 remain outstanding; these designs do not establish catalog compliance.
 
 Registration at version 0.1.0 connects the five prepared designs to independent
 checks and CI camera views. `codes.txt` enumerates every prepared size and
 length, plus Economy, unfinished type and invalid-length refusals. No Checked
-status is claimed. Square and compact flange ordering tables remain available
-for future recipes, but the registered reader refuses these types explicitly.
+status is claimed. Page 447 square and compact flange types remain explicitly refused.
 
 US types on pp.444–445 (MPBR/MPBRU, MPBP/MPBPU, MPFZ/MPFZU),
 p.448 (MPIZ/MPITZ, MPCZ/MPCTZ, MPWZ/MPWTZ), and p.450
-(SHTNZ, MPNT/MPNTW) are explicitly refused as valid types, not modeled.
+(MPNT/MPNTW) are explicitly refused as valid types, not modeled.
 This is a type inventory only; it validates no size or option. In particular,
 SHTZ/SHTNZ are flanged bronze bushings, not thrust washers.
 
@@ -146,3 +145,11 @@ recipe with independent E7 bore and r6 barrel fit intervals. All 14 sizes
 and their printed discrete lengths are registered. End rounds, inlet guides
 and detail A remain declared GAPs. This is incomplete geometry coverage;
 native insertion, overlays and public proofs still require validation.
+
+SHTNZ compact bronze flanges (US p.450) use two dedicated recipes for the
+printed two-hole and four-hole patterns. All eight sizes and 25 discrete
+length combinations are registered. Parallel flats are D+6 wide; mounting
+centers use the printed F and A coordinates. Independent checks measure the
+width, mounting coordinates, bore, barrel, flange thickness and counterbores.
+The inlet guide and root rounds remain explicit GAPs. Native validation and
+per-size overlays remain outstanding.

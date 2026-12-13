@@ -20,3 +20,6 @@ MPTNZ,detail A opposite-side extent,mm,2,4,2 to 4 mm,detail A,S447,447,published
 SHTZ,inlet guide axial length,mm,1,2.5,1 to 2.5 mm,section view,S450,450,published
 SHTZ,inlet guide angle,deg,15,15,15 deg,section view,S450,450,published
 SHTZ,shoulder root rounds,mm,0.5,2,2-R0.5 to R2 mm,section view,S450,450,published
+SHTNZ,inlet guide axial length,mm,1,2.5,1 to 2.5 mm,section view,S450,450,published
+SHTNZ,inlet guide angle,deg,15,15,15 deg,section view,S450,450,published
+SHTNZ,shoulder root rounds,mm,0.5,2,2-R0.5 to R2 mm,section view,S450,450,published
