@@ -1,80 +1,52 @@
-# HIWIN CRG guideway
+# HIWIN CRG roller guideway
 
-Version 0.1.0 remains incomplete: block envelopes with nominal mounting bores, not usable guideway geometry.
-Sources: HIWIN Linear Guideway G99TE24-2410 (2024), printed pp.173, 183–185.
-The data includes eight rail sizes and 43 block variants: 15 CRGH square blocks,
-13 CRGL low square blocks and 15 CRGW flange blocks. CRGL65 and super-heavy
-size 15 blocks are not tabulated. Square blocks use CA/HA; flange blocks use
-CC/HC. Each data row cites its own printed dimension table.
+Version 0.1.0. Rail, block, or rail with blocks, inserted from the model number.
+Source: HIWIN Linear Guideway catalog G99TE24-2410 (2024), printed pp.173-186.
+Not made or endorsed by HIWIN.
 
-The recipe contains rectangular envelopes for every tabulated block. L, W,
-H (top above the rail datum) and H1 (bottom clearance) are measured. Square blocks have six nominal bores (the printed 6-M × l pattern) at printed B/C pitches and tap depth.
-Diameter, centers and B1 edge offsets are independently checked from cylinder
-faces and body bounds. Each mounting axis must have no more than 0.005 mm
-lateral drift over its nominal bore depth, using the same model-measurement
-tolerance as the bore positions. Extra cylindrical features fail the six-bore
-count; split walls and reversed cylinder directions count as one bore. Both envelope end positions and side positions are
-checked against the mounting-center datum; a displaced envelope fails even
-when its overall length and width are unchanged. Each tap depth is checked by a floor-to-top face-distance
-probe; missing or incorrect measurements fail. CI must validate the face picks. Flange blocks have six nominal through bores: four outer holes use C and
-two center-row holes use C1 (p.185). C1 is independently measured. T1 and
-the flange profile remain GAPs. Missing or incorrect envelope measurements fail. No fit, mounting,
-mass or drawing proof is claimed. Density is not established, so published block
-masses remain GAPs; no density has been selected to match an envelope. The
-checker also reports each companion rail label (WR, HR, HC, D, h, d, P, E)
-and rail kg/m as explicit GAPs: no rail is present in a block insertion.
-[DIMENSIONS.md](DIMENSIONS.md) lists the dimension/source coverage and codes.
+## Codes
 
-Interchangeable blocks accept Z0/ZA preload and H/P accuracy with +CS. ZB and
-SP/UP require matched assemblies. Special blocks, seal extensions, rails and
-assemblies are refused explicitly because their geometry is not implemented.
-No fillets or drawn-only values are used; no back-solving or source conflict
-is claimed. Printed labels take precedence over drawing proportions.
+| Kind | Example | Design |
+| --- | --- | --- |
+| Block | `CRGW35CCZAH+ZZ+CS` | `crg-block` |
+| Rail | `CRGR25R640P+CS` (`+CS` omitted: no cover strip) | `crg-rail` |
+| Rail with 1 to 4 blocks | `CRGW35CC2R440ZAPII+CS` | `crg-set` |
 
-Pending: rail and assembly recipes and grammar, flange
-and seating profiles, cover-strip fixtures, independent probes for the remaining
-labels, vector crops, stroke widths and two-axis scales. CI must build and
-inspect the recipe. DRAWINGS is empty and no overlay agreement is claimed.
+43 block models (15 CRGH, 13 CRGL, 15 CRGW) in rail sizes 15 to 65. Options:
+preload Z0, ZA (ZB in matched assemblies); accuracy H, P (SP, UP in matched
+assemblies); dust protection standard, ZZ, DD, KK (sets the overall length L,
+table 2-10-17). Preload and accuracy do not change the geometry.
 
-Interchangeable block configurations preserve both preload (Z0/ZA) and
-accuracy (H/P) when reconstructing the ordering code (S173, printed p.173).
-The four combinations share geometry; this preserves ordering identity and
-does not establish the mechanical preload or accuracy of a simplified model.
+Refused, with the rule named: untabulated models, E special blocks and rails,
+rail lengths outside 100-4000 mm (p.174) or not equal to 2E + (n - 1)P (p.183),
+more than 4 blocks per rail, and blocks that do not fit on the rail.
 
-The standard plastic and optional metal end jigs are not modeled. All their
-printed dimensions (S186, p.186) are recorded separately in `data/end-jigs.csv`
-and appear as explicit GAP rows, including the cover-strip height HC.
+## What is modeled
 
-The independent checker reader also exposes `ordering(code)` to decode the
-printed p.173 ordering fields before checking model availability. It separates
-interchangeable blocks, interchangeable rails (including the p.174 variant
-without a cover strip), and matched assemblies. Special block/rail markers,
-block count, matched rail count in Roman numerals, preload, accuracy, and dust
-protection remain distinct fields. The p.174 rail length range is 100–4000 mm;
-this range alone does not establish an end distance or mounting hole count.
-`parse(code)` continues to refuse rails, assemblies, special blocks, and optional
-protection because their recipes are unfinished. Decoding a request does not
-claim that its geometry has been built or checked.
+- Rail: section profile, length, counterbored holes (D, h, d) at pitch P with
+  end distance E, cover strip to height HC.
+- Block: body L1 x W from H1 to H, end caps to length L, rail channel, six
+  mounting holes, side step T, flange thickness T1 at the bolt reliefs, lube
+  ports (K1, K2, H3) and grease fitting (G, H2).
 
-The independent reader exposes `standard_rail_layout(ordering(code))` as a
-specification helper. It retains the tabulated P pitch and E distance at both
-ends (printed p.183), requiring `L = 2E + (n - 1)P`. For example, size 45 at
-150 mm has centers at 22.5, 75 and 127.5 mm. This helper rejects special rails
-and lengths needing nonstandard ends; it does not change the catalog ordering
-decoder's 100–4000 mm range (printed p.174). It does not establish a custom-cut
-end policy, generate geometry or enable rail insertion.
+See [DIMENSIONS.md](DIMENSIONS.md) for every label, its source and how it is read.
 
-Malformed ordering codes report the first identifiable broken field from printed
-p.173: model prefix, size, load/mounting combination, assembly count, rail
-mounting, preload, accuracy or protection. Rail lengths outside 100–4000 mm
-cite p.174. Diagnostics never repair a code or supply missing fields. Regression
-tests cover all 43 block variants with each protection option and all matched
-preload/accuracy combinations; these test decoding, not geometry insertion.
+## Approximate, not guaranteed
 
-The independent `src/rail_check.py` requirements probe covers bare-rail L,
-WR, HR, d, D, P, E and h from measured bounds, cylindrical walls and
-shoulder-to-top distances. It rejects missing measurements and displaced
-or tilted holes. HC and rail mass remain declared GAPs. This probe is tested
-with synthetic measurements only; it is not connected to insertion and does
-not establish that a rail has been built or checked. Rail insertion remains
-refused until a recipe and actual measurement commands are available.
+The rail raceway profile and block channel are drawn-only values from the p.183
+end view (`data/profile.csv`), read with a separate scale per axis. That view is
+schematic: its x/y scale ratio is about 1.05 for the square table, 1.03 for the
+low table, 1.07 for the flange table, and 1.15 for the rail alone. Half a stroke
+is 0.1 to 0.2 mm. Nothing is back-solved.
+
+End caps, grease fitting shape and diameter, port diameters and depth, bolt
+relief diameter, side chamfers, cover strip width, the flange center-row hole
+depth and the G + 5 mm running gap between blocks are appearance only. Rollers,
+seals as separate bodies and thread helices are not modeled.
+
+## Declared gaps
+
+Block mass and rail kg/m (no stated density), maximum lengths with screw heads
+and seal lips, and seal thicknesses t1 and t2. A gap is never counted as a pass.
+The end jigs (p.186) and mating-surface limits r1, r2, E1, E2 (p.182) are not
+part of the guideway; they are recorded in `data/` only.

@@ -17,16 +17,6 @@ with (DATA / 'protection-lengths.csv').open() as stream:
 with (DATA / 'protection-thickness.csv').open() as stream:
     PROTECTION_THICKNESS = {row['size']: row for row in csv.DictReader(stream)}
 @dataclass(frozen=True)
-class Block:
-    code: str
-    model: str
-    size: str
-    preload: str
-    accuracy: str
-    @property
-    def spec(self):
-        return BLOCKS[self.model]
-@dataclass(frozen=True)
 class Ordering:
     """Printed p.173 fields, before model availability is considered."""
     code: str
@@ -142,17 +132,46 @@ def ordering(code):
                     protection or 'SS', special_block=bool(special_block))
 
 
+@dataclass(frozen=True)
+class Part:
+    """An accepted, modeled code and the catalog rows it selects."""
+    code: str
+    kind: str
+    size: str
+    model: str = ''
+    preload: str = ''
+    accuracy: str = ''
+    protection: str = 'SS'
+    length: int = 0
+    count: int = 1
+    cover: bool = True
+    special_rail: bool = False
+
+    @property
+    def spec(self):
+        return BLOCKS[self.model] if self.model else RAILS[self.size]
+
+
 def parse(code, **opts):
     request = ordering(code)
-    if request.kind == 'rail':
-        raise ValueError('p.173: interchangeable rail requires a rail recipe; rails are not modeled')
     if request.special_block:
         raise ValueError('p.173: E special block has no standard dimension table; not modeled')
+    if request.special_rail:
+        raise ValueError('p.173: E special rail has no standard dimension table; not modeled')
+    if request.kind != 'block':
+        standard_rail_layout(request)
+    count = request.blocks or 1
+    if count > 4:
+        raise ValueError('p.173: assemblies are modeled with 1 to 4 blocks per rail')
     if request.kind == 'assembly':
-        raise ValueError('p.173: matched rail with blocks requires an assembly recipe; assemblies are not modeled')
-    if request.protection != 'SS':
-        raise ValueError('pp.178–179: optional seal extension is not modeled')
-    return Block(request.code, request.model, request.size, request.preload, request.accuracy)
+        key = 'CRG' + request.size + request.model[-2], request.protection
+        length = float(PROTECTION_LENGTHS[key]['L'])
+        gap = float(BLOCKS[request.model]['G']) + 5
+        if count*length + (count - 1)*gap > request.length:
+            raise ValueError('p.173: the blocks do not fit on the rail length (overall block '
+                             'length plus a G + 5 mm running gap per block)')
+    return Part(request.code, request.kind, request.size, request.model, request.preload,
+                request.accuracy, request.protection, request.length, count, request.cover_strip)
 
 
 @dataclass(frozen=True)

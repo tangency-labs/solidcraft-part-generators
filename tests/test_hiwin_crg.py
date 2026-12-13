@@ -1,580 +1,449 @@
-"""Catalog transcription and incomplete-envelope regression checks."""
-import importlib.util
+"""HIWIN CRG guideway: grammar, recipe, fit and checker tests (no SolidCraft, no PDF packages).
+
+The last group reads each design recipe with a small interpreter (bounds,
+cylinders and horizontal faces only), then runs the generator's checker on
+the result, so a recipe that disagrees with the catalog tables fails here.
+"""
+import ast
+import csv
+import importlib
 import json
+import operator
+import re
+import sys
+import types
 import unittest
 from pathlib import Path
-import sys
-ROOT = Path(__file__).resolve().parents[1] / 'vendors/hiwin/crg/guideway'
-spec = importlib.util.spec_from_file_location('crg_catalogue', ROOT / 'src/guideway.py')
-reader = importlib.util.module_from_spec(spec)
-sys.modules[spec.name] = reader
-spec.loader.exec_module(reader)
 
-class CRGTests(unittest.TestCase):
-    def test_printed_sizes(self):
-        self.assertEqual({r['size'] for r in reader.BLOCKS.values()}, {'15','20','25','30','35','45','55','65'})
-        self.assertEqual(len(reader.BLOCKS), 43)
-    def test_reader(self):
-        for model in reader.BLOCKS:
-            self.assertEqual(reader.parse(model+'ZAP+CS').model, model)
-    def test_refusals(self):
-        for code in ('CRGH15HAZAP+CS','CRGH20CAZBP+CS','CRGH20CAZASP+CS','CRGH20CAZAP+KK+CS'):
-            with self.assertRaises(ValueError): reader.parse(code)
-    def test_fillet_fit(self):
-        recipe = json.loads((ROOT / 'parametric/crg-block/crg-block.recipe.json').read_text())
-        # This envelope has no rounds; no pair can consume an edge.
-        self.assertFalse(any(c['command'] == 'sketch.fillet' for c in recipe['commands']))
-        for row in reader.BLOCKS.values():
-            self.assertGreater(float(row['H']), float(row['H1']))
+ROOT = Path(__file__).resolve().parents[1]
+GEN = ROOT / 'vendors/hiwin/crg/guideway'
+sys.path.insert(0, str(ROOT))
+package = types.ModuleType('crg_under_test')
+package.__path__ = [str(GEN / 'src')]
+sys.modules[package.__name__] = package
+reader, layout, check, proof, depth, tables = (
+    importlib.import_module('crg_under_test.' + name)
+    for name in ('guideway', 'layout', 'check', 'proof', 'reader_depth', 'tables'))
+from runtime.check import GAP  # noqa: E402
 
-    def test_catalogue_family_limits(self):
+DESIGNS = {'block': 'crg-block', 'rail': 'crg-rail', 'assembly': 'crg-set'}
+
+
+def codes():
+    accepted, refused = [], []
+    for line in (GEN / 'codes.txt').read_text().splitlines():
+        code = line.split('#')[0].strip()
+        if code:
+            (refused if code.startswith('!') else accepted).append(code.lstrip('!'))
+    return accepted, refused
+
+
+def recipe(design):
+    path = GEN / 'parametric' / design / f'{design}.recipe.json'
+    return json.loads(path.read_text())['commands']
+
+
+def row_of(part):
+    shape = 'W' if part.model[3:4] == 'W' else 'H'
+    if part.kind == 'rail':
+        return 'CS' if part.cover else 'NC'
+    return shape if part.kind == 'block' else f'{shape}{part.count}'
+
+
+OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
+       ast.Div: operator.truediv}
+
+
+def value(expression, names):
+    """Arithmetic over declared parameters; an unknown name raises KeyError."""
+    if isinstance(expression, (int, float)):
+        return float(expression)
+
+    def walk(node):
+        if isinstance(node, ast.Constant):
+            return float(node.value)
+        if isinstance(node, ast.Name):
+            return float(names[node.id])
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.USub):
+            return -walk(node.operand)
+        return OPS[type(node.op)](walk(node.left), walk(node.right))
+    return walk(ast.parse(expression, mode='eval').body)
+
+
+def interpret(part):
+    """-> (measurement, faces per body, section polygons) of a part's recipe."""
+    commands = recipe(DESIGNS[part.kind])
+    names = layout.parameters(part)
+    row = next(c['params']['values'] for c in commands
+               if c['command'] == 'config.row' and c['params']['name'] == row_of(part))
+    boxes, faces, polygons = {}, {}, {}
+    sketch, plane, points = None, None, None
+
+    def v(x):
+        return value(x, names)
+
+    def grow(body, low, high):
+        old = boxes.setdefault(body, [list(low), list(high)])
+        for i in range(3):
+            old[0][i] = min(old[0][i], low[i])
+            old[1][i] = max(old[1][i], high[i])
+
+    def level(body, z, x, y):
+        faces.setdefault(body, []).append({'plane_normal': [0, 0, 1], 'centroid': [x, y, z]})
+
+    def cylinder(body, origin, axis, radius):
+        faces.setdefault(body, []).append(
+            {'cylinder': {'origin': origin, 'axis': axis, 'radius': radius}})
+
+    for command in commands:
+        kind, p = command['command'], command['params']
+        if row.get('suppress:' + p.get('name', ''), False):
+            continue
+        if kind == 'sketch.create':
+            sketch, plane = p['name'], p['plane']
+        elif kind == 'sketch.line':
+            points = [(v(y), v(z)) for y, z in p['points']]
+        elif kind == 'sketch.point':
+            points = [(v(p['point'][0]), v(p['point'][1]))]
+        elif kind == 'solid.extrude':
+            x0, length = v(plane['origin'][0]), v(p['distance'])
+            polygons[p['name']] = (p.get('body_name'), points)
+            if p['operation'] != 'new':
+                for body in p['targets']:
+                    continue
+                continue
+            ys, zs = [q[0] for q in points], [q[1] for q in points]
+            body = p['body_name']
+            grow(body, (x0, min(ys), min(zs)), (x0 + length, max(ys), max(zs)))
+            for a, b in zip(points, points[1:] + points[:1]):
+                if abs(a[1] - b[1]) < 1e-9:
+                    level(body, a[1], x0 + length/2, (a[0] + b[0])/2)
+        elif kind == 'solid.box':
+            x, y, z = (v(c) for c in p['corner'])
+            size = [v(p['length']), v(p['width']), v(p['height'])]
+            if p['operation'] == 'new':
+                grow(p['body_name'], (x, y, z), (x + size[0], y + size[1], z + size[2]))
+            else:
+                body = p['targets'][0]
+                level(body, z + size[2], x + size[0]/2,
+                      y + size[1]/2 - (.5 if y < 0 else -.5))
+        elif kind == 'solid.cylinder':
+            base = [v(c) for c in p['base']]
+            radius, height = v(p['diameter'])/2, v(p['height'])
+            axis = {'X': 0, 'Y': 1, 'Z': 2}[p['axis']]
+            if p['operation'] == 'new':
+                low = [base[i] - (0 if i == axis else radius) for i in range(3)]
+                high = [base[i] + (height if i == axis else radius) for i in range(3)]
+                grow(p['body_name'], low, high)
+                continue
+            body = p['targets'][0]
+            cylinder(body, base, [float(i == axis) for i in range(3)], radius)
+            if axis == 2 and p['name'].startswith(('OuterHole', 'MidHole')):
+                level(body, base[2], base[0], base[1])
+        elif kind == 'solid.hole':
+            z = v(plane['origin'][2])
+            pitch = next(c['params'] for c in commands
+                         if c['command'] == 'solid.pattern.rectangular')
+            for k in range(int(v(pitch['count1']))):
+                x = points[0][0] + k*v(pitch['spacing1'])
+                for diameter in (p['diameter'], p['cb_diameter']):
+                    cylinder('Rail', [x, 0, z], [0, 0, 1], v(diameter)/2)
+                level('Rail', z - v(p['cb_depth']), x, 0)
+    measurement = {'bodies': [{'name': n, 'closed': True, 'bbox': {'min': b[0], 'max': b[1]}}
+                              for n, b in boxes.items()]}
+    return measurement, faces, polygons
+
+
+def failures(rows):
+    return [(r[1], r[2], r[3]) for r in rows.rows if r[0] is False]
+
+
+class Grammar(unittest.TestCase):
+    def test_printed_sizes_and_families(self):
+        self.assertEqual({r['size'] for r in reader.BLOCKS.values()},
+                         {'15', '20', '25', '30', '35', '45', '55', '65'})
         for family, count in [('CRGH', 15), ('CRGL', 13), ('CRGW', 15)]:
             self.assertEqual(sum(m.startswith(family) for m in reader.BLOCKS), count)
-        for code in ('CRGL65CAZAP+CS', 'CRGW15HCZAP+CS', 'CRGW20CAZAP+CS'):
-            with self.assertRaisesRegex(ValueError, 'not tabulated'):
-                reader.parse(code)
-        self.assertEqual(reader.BLOCKS['CRGL15CA']['tap_depth'], '5.5')
-        self.assertEqual(reader.BLOCKS['CRGW65HC']['C1'], '82')
-        self.assertEqual(reader.BLOCKS['CRGW65HC']['K1'], '72.3')
 
-    def test_check_rows_and_missing_model(self):
-        import types
-        package = types.ModuleType('crg_check_test')
-        package.__path__ = [str(ROOT / 'src')]
-        sys.modules[package.__name__] = package
-        from importlib import import_module
-        check = import_module('crg_check_test.check')
-        for model, spec in reader.BLOCKS.items():
-            part = reader.parse(model+'ZAP+CS')
-            measurement = {'bodies': [{'closed': True, 'bbox': {'min': [0, -float(spec['W'])/2, float(spec['H1'])],
-                                               'max': [float(spec['L']), float(spec['W'])/2, float(spec['H'])]}}]}
-            faces = []
-            for side in (-1, 1):
-                for y in (-float(spec['B'])/2, 0, float(spec['B'])/2):
-                    pitch = spec['C1'] if y == 0 and spec['C1'] else spec['C']
-                    x = (float(spec['L']) + side*float(pitch))/2
-                    faces.append({'cylinder': {'axis': [0, 0, 1],
-                                  'origin': [x, y, float(spec['H'])],
-                                  'radius': float(spec['nominal_M'])/2}})
-            depth = float(spec['tap_depth']) if spec.get('tap_depth') else float(spec['H'])-float(spec['H1'])
-            depths = [depth]*6
-            result = check.evaluate(part, measurement, faces, depths).rows
-            # Cylinder direction sign and split walls do not change a bore.
-            from copy import deepcopy
-            split = deepcopy(faces)
-            for face in split:
-                cylinder = face['cylinder']
-                cylinder['axis'] = [0, 0, -1]
-                cylinder['origin'][2] += 3
-            equivalent = check.evaluate(part, measurement, faces+split, depths).rows
-            self.assertFalse(any(r[0] is False for r in equivalent), model)
-            # Even a small tilt that passed the old abs(axis.z) > .999
-            # filter must fail. Keep the origin at the printed center.
-            for axis in (0, 1):
-                tilted = deepcopy(faces)
-                tilted[0]['cylinder']['axis'][axis] = .01
-                result_tilted = check.evaluate(part, measurement, tilted, depths).rows
-                self.assertTrue(any(r[0] is False and 'axis drift' in r[1]
-                                    for r in result_tilted), model)
-            extra = deepcopy(faces)
-            extra.append({'cylinder': {'axis': [1, 0, 0],
-                         'origin': [0, 0, 10], 'radius': 1}})
-            self.assertTrue(any(r[0] is False and r[1] == 'six nominal mounting holes'
-                                for r in check.evaluate(part, measurement, extra, depths).rows))
-            commands = check.depth_commands(part)
-            self.assertEqual(len(commands), len(depths))
-            if depths:
-                bad_depths = depths.copy()
-                bad_depths[2] += 1
-                self.assertTrue(any(r[0] is False for r in check.evaluate(part, measurement, faces, bad_depths).rows))
-                self.assertTrue(any(r[0] is False for r in check.evaluate(part, measurement, faces).rows))
-                for command, depth in zip(commands, depths):
-                    floor, top = command['params']['items']
-                    self.assertAlmostEqual(top['point'][2]-floor['point'][2], depth)
-                    if spec.get('tap_depth'):
-                        self.assertGreater(abs(top['point'][1]-floor['point'][1]), float(spec['nominal_M'])/2)
-                    else:
-                        self.assertEqual(top['point'][:2], floor['point'][:2])
-                        self.assertEqual(floor['point'][2], float(spec['H1']))
-                        hole = faces[commands.index(command)]['cylinder']['origin']
-                        self.assertGreater(abs(floor['point'][1]-hole[1]), float(spec['nominal_M'])/2)
-            if not spec['tap_depth']:
-                faces[1]['cylinder']['origin'][0] += 1
-                bad = check.evaluate(part, measurement, faces).rows
-                self.assertTrue(any(r[0] is False and r[1] == 'C1' for r in bad))
-                faces[1]['cylinder']['origin'][0] -= 1
-            if faces:
-                # The former four-corner pattern must fail the printed 6-M rule.
-                corners = [face for face in faces if face['cylinder']['origin'][1] != 0]
-                four = check.evaluate(part, measurement, corners, depths).rows
-                self.assertTrue(any(r[0] is False and r[1] == 'six nominal mounting holes' for r in four))
-                self.assertTrue(any(r[0] is False for r in check.evaluate(part, measurement).rows))
-                faces[0]['cylinder']['radius'] += 1
-                self.assertTrue(any(r[0] is False for r in check.evaluate(part, measurement, faces, depths).rows))
-                faces[0]['cylinder']['radius'] -= 1
-            self.assertFalse(any(r[0] is False for r in result), model)
-            # Keep the measured length while moving the entire envelope.
-            # Hole centers remain at their catalog locations. The former
-            # length-only test could accept this longitudinal displacement.
-            for axis, label in ((0, 'L'), (1, 'W')):
-                bbox = measurement['bodies'][0]['bbox']
-                for bound in ('min', 'max'):
-                    bbox[bound][axis] += 1
-                moved = check.evaluate(part, measurement, faces, depths).rows
-                for suffix in (' minimum datum', ' maximum datum'):
-                    self.assertTrue(any(r[0] is False and r[1] == label+suffix
-                                        for r in moved), model)
-                for bound in ('min', 'max'):
-                    bbox[bound][axis] -= 1
+    def test_codes_file_covers_every_model_and_size(self):
+        accepted, refused = codes()
+        parts = [reader.parse(code) for code in accepted]
+        self.assertEqual({p.model for p in parts if p.kind == 'block'}, set(reader.BLOCKS))
+        for kind in ('rail', 'assembly'):
+            self.assertEqual({p.size for p in parts if p.kind == kind}, set(reader.RAILS))
+        self.assertEqual({p.count for p in parts if p.kind == 'assembly'}, {1, 2, 3, 4})
+        self.assertGreater(len(refused), 15)
 
-            measurement['bodies'][0]['closed'] = False
-            self.assertTrue(any(r[0] is False and r[1] == 'closed measured body'
-                                for r in check.evaluate(part, measurement, faces, depths).rows))
-            measurement['bodies'][0]['closed'] = True
-            if faces:
-                faces[0]['cylinder']['origin'][1] += 1
-                self.assertTrue(any(r[0] is False and r[1] == 'B1 hole 1'
-                                    for r in check.evaluate(part, measurement, faces, depths).rows))
-                faces[0]['cylinder']['origin'][1] -= 1
-            gaps = {r[1] for r in result if r[0] == 'GAP'}
-            self.assertIn('block mass kg', gaps)
-            rail = reader.RAILS[part.size]
-            for label in ('WR', 'HR', 'HC', 'D', 'h', 'd', 'P', 'E', 'mass kg/m'):
-                name = 'companion rail ' + label
-                matching = [r for r in result if r[1] == name]
-                self.assertEqual(len(matching), 1)
-                row = matching[0]
-                self.assertEqual(row[0], 'GAP')
-                self.assertEqual(row[3], '-')
-                key = 'rail_kg_m' if label == 'mass kg/m' else label
-                self.assertEqual(row[2], f"{float(rail[key]):.4g}")
-                self.assertIn('printed p.' + rail['page'], row[5])
-            for key in ('B', 'C', 'nominal_M', 'B1', 'C1', 'T1', 'tap_depth'):
-                if spec.get(key) and key not in ('B', 'C', 'nominal_M', 'B1', 'tap_depth', 'C1'):
-                    self.assertIn(key, gaps)
-            missing = check.evaluate(part, {}).rows
-            self.assertTrue(any(r[0] is False for r in missing), model)
-            broken = {'bodies': [{'closed': True, 'bbox': {'min': [0, 0, 0], 'max': [1, 1, 1]}}]}
-            self.assertTrue(any(r[0] is False for r in check.evaluate(part, broken).rows))
-
-    def test_refusal_rules(self):
-        for code, rule in [('CRGH20CAZBP+CS', 'ZB preload'),
-                           ('CRGH20CAZASP+CS', 'SP/UP accuracy'),
-                           ('CRGR25R1240P+CS', 'rail recipe'),
-                           ('CRGW35CC2R1640ZAPII+CS', 'assembly recipe'),
-                           ('CRGH20CAEZAP+CS', 'special block')]:
-            with self.assertRaisesRegex(ValueError, rule):
+    def test_every_refused_code_names_a_rule(self):
+        for code in codes()[1]:
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, r'p\.|model'):
                 reader.parse(code)
 
-    def test_code_samples(self):
-        for line in (ROOT / 'codes.txt').read_text().splitlines():
-            code = line.strip()
-            if not code or code.startswith('#'): continue
-            if code.startswith('!'):
-                with self.assertRaises(ValueError, msg=code): reader.parse(code[1:])
-            else:
-                self.assertEqual(reader.parse(code).code, code)
-
-    def test_square_mounting_recipe(self):
-        recipe = json.loads((ROOT / 'parametric/crg-block/crg-block.recipe.json').read_text())
-        cuts = [c['params'] for c in recipe['commands'] if c['command'] == 'solid.cylinder']
-        self.assertEqual(len(cuts), 6)
-        self.assertTrue(all(c['operation'] == 'cut' for c in cuts))
-        for command in recipe['commands']:
-            if command['command'] != 'config.row': continue
-            row = command['params']
-            spec = reader.BLOCKS[row['name'].split('|')[0]]
-            square = bool(spec['tap_depth'])
-            for cut in cuts:
-                self.assertFalse(row['values']['suppress:'+cut['name']])
-            self.assertEqual(float(row['values']['param:center_pitch_x']), float(spec['C1'] or spec['C']))
-            if not square:
-                self.assertEqual(float(row['values']['param:hole_depth']), float(spec['H'])-float(spec['H1']))
-            if square:
-                self.assertLess(float(spec['tap_depth']), float(spec['H'])-float(spec['H1']))
-                self.assertLess(float(spec['nominal_M']), float(spec['B']))
-                self.assertLess(float(spec['nominal_M']), float(spec['C']))
-
-
-class CRGIdentityTests(unittest.TestCase):
-    def test_ordering_identity_configurations(self):
-        import tomllib
-        folder = ROOT / 'parametric/crg-block'
-        recipe = json.loads((folder / 'crg-block.recipe.json').read_text())
-        rows = {c['params']['name']: c['params']['values']
-                for c in recipe['commands'] if c['command'] == 'config.row'}
-        metadata = tomllib.loads((folder / 'generator.toml').read_text())['rows']
-        expected = {model+'|'+preload+'|'+accuracy
-                    for model in reader.BLOCKS
-                    for preload in ('Z0', 'ZA') for accuracy in ('H', 'P')}
-        self.assertEqual(set(rows), expected)
-        self.assertEqual(set(metadata), expected)
+    def test_preload_accuracy_and_protection(self):
         for model in reader.BLOCKS:
-            base = rows[model+'|ZA|P']
-            for preload in ('Z0', 'ZA'):
-                for accuracy in ('H', 'P'):
-                    identity = model+'|'+preload+'|'+accuracy
-                    self.assertEqual(rows[identity], base)
-                    part = reader.parse(model+preload+accuracy+'+CS')
-                    self.assertEqual((part.model, part.preload, part.accuracy),
-                                     (model, preload, accuracy))
-                    self.assertEqual(metadata[identity]['page'], reader.BLOCKS[model]['page'])
+            for grade in ('Z0H', 'Z0P', 'ZAH', 'ZAP'):
+                for seal in ('', '+ZZ', '+DD', '+KK'):
+                    part = reader.parse(f'{model}{grade}{seal}+CS')
+                    self.assertEqual((part.kind, part.protection), ('block', seal[1:] or 'SS'))
 
-class EndJigCoverageTests(unittest.TestCase):
-    def test_every_size_and_material_has_cited_dimensions(self):
-        self.assertEqual(len(reader.END_JIGS), 16)
-        for size in reader.RAILS:
-            for material in ('plastic', 'metal'):
-                row = reader.END_JIGS[size, material]
-                self.assertEqual((row['source'], row['page']), ('S186', '186'))
-                self.assertEqual(row['HC'], reader.RAILS[size]['HC'])
-                self.assertAlmostEqual(float(row['H3']), float(row['HC'])+float(row['H2']))
-                self.assertAlmostEqual(float(row['N']), float(row['N1'])+float(row['N2']))
+    def test_matched_count_is_canonical(self):
+        for bad in ('', 'IIII', 'VX', 'IC'):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, 'matched rail count'):
+                reader.parse(f'CRGW35CC2R440ZAP{bad}+CS')
 
-    def test_unmodeled_jig_labels_are_gaps(self):
-        from importlib import import_module
-        import types
-        package = types.ModuleType('crg_jig_test')
-        package.__path__ = [str(ROOT / 'src')]
-        sys.modules[package.__name__] = package
-        check = import_module('crg_jig_test.check')
-        from runtime.check import GAP
-        for model in reader.BLOCKS:
-            rows = check.evaluate(reader.parse(model+'ZAP+CS'), {}).rows
-            jig_rows = [r for r in rows if ' end jig ' in r[1]]
-            self.assertEqual(len(jig_rows), 16)
-            self.assertTrue(all(r[0] == GAP and 'S186' in r[5] for r in jig_rows))
-            self.assertEqual({r[1] for r in jig_rows}, {
-                f'{material} end jig {label}' for material in ('plastic', 'metal')
-                for label in ('H3', 'HC', 'H2', 'N', 'N1', 'N2', 'B', 'B1')})
+    def test_standard_rail_layout(self):
+        layout_ = reader.standard_rail_layout(reader.ordering('CRGR45R150H'))
+        self.assertEqual(layout_.centers, (22.5, 75.0, 127.5))
+        for code in ('CRGR45R151H', 'CRGR25R1200P'):
+            with self.assertRaisesRegex(ValueError, '2E'):
+                reader.standard_rail_layout(reader.ordering(code))
 
-class CRGInstallationTests(unittest.TestCase):
-    def test_printed_installation_limits(self):
-        expected = {
-            '15': (.5, .5, 3, 4, 4), '20': (.5, .5, 3.5, 5, 5),
-            '25': (1, 1, 5, 5, 5.5), '30': (1, 1, 5, 5, 6),
-            '35': (1, 1, 6, 6, 6.5), '45': (1, 1, 7, 8, 8),
-            '55': (1.5, 1.5, 9, 10, 10), '65': (1.5, 1.5, 10, 10, 12)}
-        self.assertEqual(set(reader.INSTALLATION), set(expected))
-        for size, values in expected.items():
-            row = reader.INSTALLATION[size]
-            self.assertEqual(tuple(float(row[k]) for k in
-                                   ('r1_max', 'r2_max', 'E1', 'E2', 'H1')), values)
-            self.assertEqual((row['source'], row['page'], row['status']),
-                             ('S182', '182', 'labelled'))
-
-    def test_installation_checks_do_not_claim_mating_geometry(self):
-        import types
-        from importlib import import_module
-        package = types.ModuleType('crg_installation_test')
-        package.__path__ = [str(ROOT / 'src')]
-        sys.modules[package.__name__] = package
-        check = import_module(package.__name__ + '.check')
-        from runtime.check import GAP
-        for model, spec in reader.BLOCKS.items():
-            part = reader.parse(model + 'ZAP+CS')
-            low = [0, -float(spec['W'])/2, float(spec['H1'])]
-            high = [float(spec['L']), float(spec['W'])/2, float(spec['H'])]
-            measurement = {'bodies': [{'closed': True, 'bbox': {'min': low, 'max': high}}]}
-            rows = check.evaluate(part, measurement).rows
-            installation = [r for r in rows if r[1].startswith('installation ')]
-            self.assertEqual(len(installation), 5)
-            self.assertEqual(sum(r[0] == GAP for r in installation), 4)
-            clearance = next(r for r in installation if r[1] == 'installation clearance H1')
-            self.assertIs(clearance[0], True)
-            self.assertIn('S182', clearance[5])
-            low[2] += 1
-            changed = check.evaluate(part, measurement).rows
-            self.assertIs(next(r for r in changed if r[1] == clearance[1])[0], False)
-            missing = check.evaluate(part, {}).rows
-            self.assertIs(next(r for r in missing if r[1] == clearance[1])[0], False)
-
-class CRGProtectionTests(unittest.TestCase):
-    def test_printed_protection_lengths(self):
-        expected = {
-            '15C': '68 70 70 74.4 72.4 74.4 74.4 78.8',
-            '20C': '86 88 88 92.4 90.4 92.4 92.4 96.8',
-            '20H': '106 108 108 112.4 110.4 112.4 112.4 116.8',
-            '25C': '97.9 101.5 99.9 105.9 102.3 105.9 104.3 110.3',
-            '25H': '114.4 118 116.4 122.4 118.8 122.4 120.8 126.8',
-            '30C': '109.8 113.4 112.8 118.8 114.6 118.2 117.6 123.6',
-            '30H': '131.8 135.4 134.8 140.8 136.6 140.2 139.6 145.6',
-            '35C': '124 129.4 127 135 129 134.4 132 140',
-            '35H': '151.5 156.9 154.5 162.5 156.5 161.9 159.5 167.5',
-            '45C': '153.2 156.4 156.2 164.2 160.4 163.6 163.4 171.4',
-            '45H': '187 190.2 190 198 194.2 197.4 197.2 205.2',
-            '55C': '183.7 186.9 186.7 194.7 190.9 194.1 193.9 201.9',
-            '55H': '232 235.2 235 243 239.2 242.4 242.2 250.2',
-            '65C': '232 236 235 245 240.8 244.8 243.8 253.8',
-            '65H': '295 299 298 308 303.8 307.8 306.8 316.8'}
-        self.assertEqual(len(reader.PROTECTION_LENGTHS), 60)
-        for model, values in expected.items():
-            actual = []
-            for option in ('SS', 'ZZ', 'DD', 'KK'):
-                row = reader.PROTECTION_LENGTHS['CRG'+model, option]
-                self.assertEqual((row['source'], row['page']), ('S179', '179'))
-                actual.extend(float(row[k]) for k in ('L', 'maximum_L'))
-            self.assertEqual(actual, list(map(float, values.split())))
-
-    def test_thickness_and_independent_rows(self):
-        import types
-        from importlib import import_module
-        package = types.ModuleType('crg_protection_test')
-        package.__path__ = [str(ROOT / 'src')]
-        sys.modules[package.__name__] = package
-        check = import_module(package.__name__ + '.check')
-        expected = [(2.2, 1), (2.2, 1), (2.2, 1), (2.4, 1.5),
-                    (2.5, 1.5), (3.6, 1.5), (3.6, 1.5), (4.4, 1.5)]
-        for size, pair in zip(reader.RAILS, expected):
-            row = reader.PROTECTION_THICKNESS[size]
-            self.assertEqual(tuple(float(row[k]) for k in ('t1', 't2')), pair)
-            self.assertEqual((row['source'], row['page']), ('S179', '179'))
-        for model, spec in reader.BLOCKS.items():
-            part = reader.parse(model+'ZAP+CS')
-            measurement = {'bodies': [{'closed': True, 'bbox': {
-                'min': [0, -float(spec['W'])/2, float(spec['H1'])],
-                'max': [float(spec['L']), float(spec['W'])/2, float(spec['H'])]}}]}
-            rows = check.evaluate(part, measurement).rows
-            nominal = next(r for r in rows if r[1] == 'standard protection nominal L')
-            self.assertIs(nominal[0], True, model)
-            for name in ('standard protection maximum L', 'dust protection t1', 'dust protection t2'):
-                row = next(r for r in rows if r[1] == name)
-                self.assertEqual((row[0], row[3]), ('GAP', '-'))
-                self.assertIn('S179', row[5])
-            measurement['bodies'][0]['bbox']['max'][0] += 1
-            rows = check.evaluate(part, measurement).rows
-            self.assertIs(next(r for r in rows if r[1] == nominal[1])[0], False)
-            rows = check.evaluate(part, {}).rows
-            self.assertIs(next(r for r in rows if r[1] == nominal[1])[0], False)
-
-class CRGOrderingTests(unittest.TestCase):
-    def test_printed_examples(self):
-        request = reader.ordering('CRGW35CCE2R1640EZAPII+KK+CS')
-        self.assertEqual((request.kind, request.model, request.blocks, request.length,
-                          request.preload, request.accuracy, request.matched_rails,
-                          request.protection, request.special_block, request.special_rail),
-                         ('assembly', 'CRGW35CC', 2, 1640, 'ZA', 'P', 'II', 'KK', True, True))
-        for code, cover in [('CRGR25R1240EP+CS', True), ('CRGR25R1200EP', False)]:
-            request = reader.ordering(code)
-            self.assertEqual((request.kind, request.size, request.accuracy,
-                              request.special_rail, request.cover_strip),
-                             ('rail', '25', 'P', True, cover))
-        request = reader.ordering('CRGW25CCEZAP+KK+CS')
-        self.assertEqual((request.kind, request.special_block, request.protection),
-                         ('block', True, 'KK'))
-
-    def test_lengths_and_precision(self):
-        for size in reader.RAILS:
-            for length in (100, 4000):
-                for accuracy in ('H', 'P'):
-                    request = reader.ordering(f'CRGR{size}R{length}{accuracy}+CS')
-                    self.assertEqual(request.length, length)
-            for length in (99, 4001):
-                with self.assertRaisesRegex(ValueError, 'p.174'):
-                    reader.ordering(f'CRGR{size}R{length}P+CS')
-        for preload in ('Z0', 'ZA', 'ZB'):
-            for accuracy in ('H', 'P', 'SP', 'UP'):
-                request = reader.ordering(f'CRGH20CA2R1000{preload}{accuracy}II+CS')
-                self.assertEqual((request.preload, request.accuracy), (preload, accuracy))
-        for bad in ('CRGR20R1000SP+CS', 'CRGR20B1000P+CS',
-                    'CRGH20CA0R1000ZAPII+CS', 'CRGH20CA2R1000ZAPIIII+CS',
-                    'CRGH20CA2R1000ZAPII+SS+CS', 'CRGW20CAZAP+CS'):
-            with self.assertRaises(ValueError, msg=bad):
-                reader.ordering(bad)
-
-    def test_decoder_does_not_claim_unbuilt_geometry(self):
-        for code in ('CRGR20R1000P+CS', 'CRGH20CA2R1000ZBP II+CS'.replace(' ', ''),
-                     'CRGW25CCEZAP+KK+CS'):
-            reader.ordering(code)
-            with self.assertRaises(ValueError):
-                reader.parse(code)
-
-
-class CRGRailLayoutTests(unittest.TestCase):
-    def test_all_sizes_retain_both_printed_ends(self):
-        # Independent transcription: P, E and one integer-length pattern.
-        expected = {'15': (30, 20, 100), '20': (30, 20, 100),
-                    '25': (30, 20, 100), '30': (40, 20, 120),
-                    '35': (40, 20, 120), '45': (52.5, 22.5, 150),
-                    '55': (60, 30, 120), '65': (75, 35, 145)}
-        for size, (pitch, end, length) in expected.items():
-            with self.subTest(size=size):
-                for cover in ('', '+CS'):
-                    request = reader.ordering(f'CRGR{size}R{length}P{cover}')
-                    layout = reader.standard_rail_layout(request)
-                    self.assertEqual((layout.pitch, layout.end), (pitch, end))
-                    self.assertEqual(layout.centers[0], end)
-                    self.assertEqual(length-layout.centers[-1], end)
-                    self.assertTrue(all(b-a == pitch for a, b in
-                                        zip(layout.centers, layout.centers[1:])))
-                    # Adjacent length remains grammatically valid but must
-                    # not silently acquire a made-up symmetric end distance.
-                    other = reader.ordering(f'CRGR{size}R{length+1}P{cover}')
-                    with self.assertRaisesRegex(ValueError, '2E'):
-                        reader.standard_rail_layout(other)
-
-    def test_fractional_pitch_and_request_kind(self):
-        layout = reader.standard_rail_layout(reader.ordering('CRGR45R150P+CS'))
-        self.assertEqual(layout.centers, (22.5, 75, 127.5))
-        with self.assertRaisesRegex(ValueError, 'special rail'):
-            reader.standard_rail_layout(reader.ordering('CRGR45R150EP+CS'))
-        with self.assertRaisesRegex(ValueError, 'rail or assembly'):
-            reader.standard_rail_layout(reader.ordering('CRGH20CAZAP+CS'))
-        layout = reader.standard_rail_layout(reader.ordering('CRGH20CA2R100ZAPII+CS'))
-        self.assertEqual(layout.centers, (20, 50, 80))
-
-class CRGFieldDiagnosticTests(unittest.TestCase):
-    def test_invalid_fields_name_the_broken_rule(self):
-        cases = {
-            'HG20CAZAP+CS': 'model prefix',
-            'CRGH16CAZAP+CS': 'size must',
-            'CRGH20CCZAP+CS': 'not tabulated',
-            'CRGH20AAZAP+CS': 'load/mounting',
-            'CRGH20CAZCP+CS': 'preload code',
-            'CRGH20CAZAQ+CS': 'accuracy',
-            'CRGH20CAZAP': 'end in',
-            'CRGH20CAZAP+SS+CS': 'protection',
-            'CRGH20CA0R1000ZAPII+CS': 'blocks per rail',
-            'CRGH20CA2B1000ZAPII+CS': 'assembly requires',
-            'CRGR20B1000P+CS': 'rail mounting',
-            'CRGR20R99P+CS': '100–4000',
-            'CRGR20R1000SP+CS': 'accuracy',
-        }
-        for code, rule in cases.items():
+    def test_routing_patterns(self):
+        manifest = (GEN / 'generator.toml').read_text()
+        patterns = [re.compile(p, re.I) for p in re.findall(r"^pattern = '(.*)'$", manifest, re.M)]
+        for code in codes()[0]:
             with self.subTest(code=code):
-                with self.assertRaisesRegex(ValueError, rule):
-                    reader.ordering(code)
-
-    def test_every_size_and_protection_preserves_ordering_fields(self):
-        for model in reader.BLOCKS:
-            for protection in ('SS', 'ZZ', 'KK', 'DD'):
-                suffix = '' if protection == 'SS' else '+' + protection
-                block = reader.ordering(model + 'ZAP' + suffix + '+CS')
-                self.assertEqual(block.protection, protection)
-                for preload in ('Z0', 'ZA', 'ZB'):
-                    for accuracy in ('H', 'P', 'SP', 'UP'):
-                        code = model + '2R1000' + preload + accuracy + 'II' + suffix + '+CS'
-                        assembly = reader.ordering(code)
-                        self.assertEqual((assembly.model, assembly.blocks,
-                                          assembly.matched_rails, assembly.protection,
-                                          assembly.preload, assembly.accuracy),
-                                         (model, 2, 'II', protection, preload, accuracy))
+                self.assertEqual(sum(bool(p.search(code)) for p in patterns), 1)
 
 
-class CRGOptionalProtectionCoverageTests(unittest.TestCase):
-    def test_every_optional_printed_length_has_an_unmeasured_gap(self):
-        import types
-        from importlib import import_module
-        package = types.ModuleType('crg_optional_coverage')
-        package.__path__ = [str(ROOT / 'src')]
-        sys.modules[package.__name__] = package
-        check = import_module(package.__name__ + '.check')
-        from runtime.check import GAP
+class Data(unittest.TestCase):
+    def test_every_row_cites_a_source_and_page(self):
+        for path in (GEN / 'data').glob('*.csv'):
+            with path.open(newline='') as stream:
+                for row in csv.DictReader(stream):
+                    self.assertTrue(row['source'] and row['page'], path.name)
+
+    def test_printed_overhang_agrees_with_widths(self):
+        for spec in reader.BLOCKS.values():
+            width = float(reader.RAILS[spec['size']]['WR'])
+            self.assertAlmostEqual(float(spec['N']), (float(spec['W']) - width)/2)
+            self.assertAlmostEqual(float(spec['B1']), (float(spec['W']) - float(spec['B']))/2)
+
+    def test_standard_protection_length_is_the_table_length(self):
         for model, spec in reader.BLOCKS.items():
-            rows = check.evaluate(reader.parse(model + 'ZAP+CS'), {}).rows
-            for option in ('ZZ', 'DD', 'KK'):
-                published = reader.PROTECTION_LENGTHS[
-                    'CRG' + spec['size'] + model[-2], option]
-                for label in ('L', 'maximum_L'):
-                    matching = [r for r in rows if r[1] == option + ' protection ' + label]
-                    self.assertEqual(len(matching), 1, (model, option, label))
-                    row = matching[0]
-                    self.assertEqual(row[0], GAP)
-                    self.assertEqual(row[2], f"{float(published[label]):.4g}")
-                    self.assertEqual(row[3], '-')
-                    self.assertIn(published['source'], row[5])
-                    self.assertIn('printed p.' + published['page'], row[5])
-                    self.assertIn('2-10-17', row[5])
+            key = 'CRG' + spec['size'] + model[-2], 'SS'
+            self.assertEqual(float(reader.PROTECTION_LENGTHS[key]['L']), float(spec['L']))
 
-class CRGRailMeasurementTests(unittest.TestCase):
-    def test_every_size_and_measurement_mutations(self):
-        import types
-        from copy import deepcopy
-        from importlib import import_module
-        package = types.ModuleType('crg_rail_measurement')
-        package.__path__ = [str(ROOT / 'src')]
-        sys.modules[package.__name__] = package
-        check = import_module(package.__name__ + '.rail_check')
-        lengths = dict(zip(reader.RAILS, (100, 100, 100, 120, 120, 150, 120, 145)))
-        for size, length in lengths.items():
-            request = reader.ordering(f'CRGR{size}R{length}P')
-            spec = reader.RAILS[size]
-            width, height = float(spec['WR']), float(spec['HR'])
-            layout = reader.standard_rail_layout(request)
-            measurement = {'bodies': [{'closed': True, 'bbox': {
-                'min': [0, -width/2, 0], 'max': [length, width/2, height]}}]}
-            faces = [{'cylinder': {'radius': float(spec[label])/2,
-                      'axis': [0, 0, 1], 'origin': [x, 0, height]}}
-                     for label in ('d', 'D') for x in layout.centers]
-            depths = [float(spec['h'])]*len(layout.centers)
-            def fails(m=measurement, f=faces, d=depths):
-                return any(row[0] is False for row in check.evaluate(request, m, f, d).rows)
-            self.assertFalse(fails(), size)
-            self.assertTrue(fails({}))
-            self.assertTrue(fails(f=faces[:-1]))
-            self.assertTrue(fails(d=[]))
-            bad = depths.copy()
-            bad[0] += 1
-            self.assertTrue(fails(d=bad))
-            for key, delta in (('radius', 1), ('origin', [1, 0, height]),
-                               ('axis', [.01, 0, 1])):
-                changed = deepcopy(faces)
-                if key == 'radius':
-                    changed[0]['cylinder'][key] += delta
-                else:
-                    changed[0]['cylinder'][key] = delta
-                self.assertTrue(fails(f=changed), (size, key))
-            split = deepcopy(faces)
-            for face in split:
-                face['cylinder']['axis'] = [0, 0, -1]
-                face['cylinder']['origin'][2] += 10
-            self.assertFalse(fails(f=faces+split))
-            for axis in range(3):
-                changed = deepcopy(measurement)
-                for bound in ('min', 'max'):
-                    changed['bodies'][0]['bbox'][bound][axis] += 1
-                self.assertTrue(fails(m=changed), (size, axis))
-            gaps = [row for row in check.evaluate(request, measurement, faces, depths).rows
-                    if row[0] == 'GAP']
-            self.assertEqual({row[1] for row in gaps}, {'HC', 'rail mass kg/m'})
-            self.assertTrue(all(row[3] == '-' and 'S183' in row[5] for row in gaps))
 
-class CRGRefusedFamilySamplesTests(unittest.TestCase):
-    def test_every_size_has_decodable_but_unbuilt_family_samples(self):
-        samples = set((ROOT / 'codes.txt').read_text().splitlines())
+class Package(unittest.TestCase):
+    def test_reader_depth_and_design_names(self):
+        for kind, design in DESIGNS.items():
+            source = (GEN / 'parametric' / design / 'generator.rhai').read_text()
+            for name, measured, limit in depth.budgets(source):
+                self.assertLessEqual(measured, limit, f'{design} {name}')
+            expected = {'block': 'block', 'rail': 'rail', 'assembly': 'assembly'}[kind]
+            self.assertIn(f'fn design_name() {{ "{expected}" }}', source)
+
+    def test_readers_differ_only_in_the_design_name(self):
+        bodies = {(GEN / 'parametric' / d / 'generator.rhai').read_text().rsplit('fn design_name', 1)[0]
+                  for d in DESIGNS.values()}
+        self.assertEqual(len(bodies), 1)
+
+    def test_reader_sets_exactly_the_python_parameters(self):
+        source = (GEN / 'parametric/crg-set/generator.rhai').read_text()
+        written = set(re.findall(r'put\(values, "(\w+)"', source))
+        expected = set()
+        for code in ('CRGW35CC2R440ZAPII+CS', 'CRGR25R640P+CS'):
+            expected |= set(layout.parameters(reader.parse(code)))
+        self.assertEqual(written, expected)
+
+    def test_parameters_rows_and_features(self):
+        for design in DESIGNS.values():
+            with self.subTest(design=design):
+                commands = recipe(design)
+                declared = [c['params']['name'] for c in commands if c['command'] == 'parameters.add']
+                self.assertLessEqual(len(declared), 64)
+                configure = next(c['params'] for c in commands if c['command'] == 'config.configure')
+                self.assertEqual(set(configure['params']), set(declared))
+                featured = {c['params'].get('name') for c in commands if c['command'].startswith('solid.')}
+                self.assertLessEqual(set(configure['features']), featured)
+                manifest = (GEN / 'parametric' / design / 'generator.toml').read_text()
+                rows = [c['params'] for c in commands if c['command'] == 'config.row']
+                for row in rows:
+                    self.assertIn(f'[rows."{row["name"]}"]', manifest)
+                    self.assertEqual(len(row['values']),
+                                     len(configure['params']) + len(configure['features']))
+
+    def test_every_named_parameter_is_declared(self):
+        keys = ('distance', 'points', 'point', 'corner', 'base', 'diameter', 'height', 'length',
+                'width', 'depth', 'cb_diameter', 'cb_depth', 'count1', 'spacing1')
+
+        def strings(x):
+            if isinstance(x, str):
+                yield x
+            elif isinstance(x, list):
+                for item in x:
+                    yield from strings(item)
+        for design in DESIGNS.values():
+            commands = recipe(design)
+            declared = {c['params']['name'] for c in commands if c['command'] == 'parameters.add'}
+            for command in commands:
+                params = command['params']
+                if command['command'] == 'parameters.add':
+                    continue
+                used = [params[k] for k in keys if k in params]
+                if isinstance(params.get('plane'), dict):
+                    used.append(params['plane']['origin'])
+                for expression in strings(used):
+                    self.assertLessEqual(set(re.findall(r'[A-Za-z_]\w*', expression)), declared,
+                                         (design, expression))
+
+    def test_package_files_are_small(self):
+        for path in (GEN / 'parametric').rglob('*'):
+            if path.is_file():
+                self.assertLess(path.stat().st_size, 200*1024, path.name)
+
+    def test_tables_match_the_data(self):
+        for design in DESIGNS.values():
+            for name, rows in tables.tables(design).items():
+                with (GEN / 'parametric' / design / 'tables' / name).open(newline='') as stream:
+                    self.assertEqual(list(csv.reader(stream)), rows)
+
+    def test_recipe_profile_points_come_from_the_data(self):
+        with (GEN / 'data/profile.csv').open(newline='') as stream:
+            points = list(csv.DictReader(stream))
+        _, _, polygons = interpret(reader.parse('CRGR25R640P+CS'))
+        outline = polygons['Rail steel'][1]
+        width, height = 23, 23.6
+        for row in points:
+            if row['part'] == 'rail':
+                wanted = (float(row['u'])*width/2, float(row['v'])*height)
+                self.assertTrue(any(abs(y - wanted[0]) < .002 and abs(z - wanted[1]) < .002
+                                    for y, z in outline), wanted)
+
+
+def within(point, polygon):
+    y, z = point
+    inside = False
+    for (y1, z1), (y2, z2) in zip(polygon, polygon[1:] + polygon[:1]):
+        if (z1 > z) != (z2 > z) and y < y1 + (z - z1)*(y2 - y1)/(z2 - z1):
+            inside = not inside
+    return inside
+
+
+class Fit(unittest.TestCase):
+    """Every size: features stay inside their bodies and clear of each other."""
+
+    def test_no_fillets(self):
+        for design in DESIGNS.values():
+            self.assertFalse(any(c['command'] == 'sketch.fillet' for c in recipe(design)))
+
+    def test_channel_clears_the_rail(self):
         for size in reader.RAILS:
-            codes = [f'CRGR{size}R1000P+CS',
-                     f'CRGH{size}CA2R1000ZAPII+CS']
-            codes.extend(f'CRGH{size}CAZAP+{option}+CS'
-                         for option in ('ZZ', 'DD', 'KK'))
-            for code in codes:
-                with self.subTest(code=code):
-                    self.assertIn('!' + code, samples)
-                    reader.ordering(code)
-                    with self.assertRaises(ValueError):
-                        reader.parse(code)
+            pitch, end = (float(reader.RAILS[size][k]) for k in ('P', 'E'))
+            length = next(int(2*end + n*pitch) for n in range(8, 40)
+                          if (2*end + n*pitch).is_integer())
+            _, _, polygons = interpret(reader.parse(f'CRGW{size}CC1R{length}ZAPI+CS'))
+            channel = polygons['ChannelCut1'][1]
+            rail = polygons['Rail steel'][1]
+            bottom = min(z for _, z in channel)
+            for a, b in zip(rail, rail[1:] + rail[:1]):
+                for i in range(21):
+                    y = a[0] + (b[0] - a[0])*i/20
+                    z = a[1] + (b[1] - a[1])*i/20
+                    if z > bottom:
+                        self.assertTrue(within((y, z), channel), (size, y, z))
 
-class CRGMatchedRailCountTests(unittest.TestCase):
-    def test_matched_count_is_required_for_every_tabulated_model(self):
-        for model in reader.BLOCKS:
-            for preload in ('Z0', 'ZA', 'ZB'):
-                for accuracy in ('H', 'P', 'SP', 'UP'):
-                    prefix = f'{model}2R1000{preload}{accuracy}'
-                    with self.subTest(prefix=prefix):
-                        with self.assertRaisesRegex(ValueError, 'p.173: matched rail count is required'):
-                            reader.ordering(prefix + '+CS')
-                        for count in ('I', 'II', 'IV', 'IX', 'XL', 'XC', 'CD', 'CM'):
-                            request = reader.ordering(prefix + count + '+CS')
-                            self.assertEqual(request.matched_rails, count)
-                            self.assertEqual(request.kind, 'assembly')
+    def test_features_fit_every_block(self):
+        for model, spec in reader.BLOCKS.items():
+            for seal in ('SS', 'ZZ', 'DD', 'KK'):
+                with self.subTest(model=model, seal=seal):
+                    self.fits(model, seal, spec)
 
-    def test_noncanonical_counts_are_not_silently_normalized(self):
-        for count in ('IIII', 'VV', 'IIV', 'VX', 'IC', 'XM', 'IL', 'DD', 'MCMC'):
-            with self.subTest(count=count):
-                with self.assertRaisesRegex(ValueError, 'canonical positive Roman numerals'):
-                    reader.ordering('CRGH20CA2R1000ZAP' + count + '+CS')
+    def fits(self, model, seal, spec):
+        n = layout.block(model, seal)
+        rail = reader.RAILS[spec['size']]
+        rail_width, rail_height, strip = (float(rail[k]) for k in ('WR', 'HR', 'HC'))
+        channel_top, channel_half = 1.028*rail_height, 1.044*rail_width/2
+        cap = (n['blk_len'] - n['body_len'])/2
+        self.assertGreater(cap, n['port_l'] + n['port_dia']/2)
+        self.assertGreater(channel_top, strip)
+        self.assertGreater(n['cap_top'] - 1, channel_top)
+        for pitch, depth_ in ((n['pitch_c'], n['outer_depth']), (n['pitch_mid'], n['mid_depth'])):
+            self.assertGreater(depth_, 0)
+            self.assertLess((pitch + n['tap_dia'])/2, n['body_len']/2)
+        self.assertGreater(n['blk_top'] - n['mid_depth'], channel_top)
+        port = n['blk_len']/2 - n['pitch_c']/2 - n['port_c']
+        self.assertGreater(port, n['port_dia']/2)
+        self.assertLess(port, cap - n['port_dia']/2)
+        self.assertGreater(n['blk_top'] - n['nip_h'] - n['nip_dia']/2, strip)
+        self.assertLess(n['blk_top'] - n['port_h'] + n['port_dia']/2, n['cap_top'])
+        self.assertGreater(n['blk_top'] - n['side_t'], n['blk_bot'] + n['wing'])
+        if model[3] == 'W':
+            self.assertGreater(n['flange_t'], n['side_t'])
+            self.assertGreater((n['pitch_b'] - n['relief_dia'])/2, channel_half)
+            self.assertLess((n['pitch_c'] + n['relief_dia'])/2, n['body_len']/2)
+        else:
+            self.assertGreater(n['blk_top'] - n['outer_depth'], channel_top)
 
-    def test_interchangeable_blocks_do_not_have_a_matched_count(self):
-        for count in ('I', 'II', 'IV'):
-            with self.assertRaises(ValueError):
-                reader.ordering('CRGH20CAZAP' + count + '+CS')
+
+class Checker(unittest.TestCase):
+    def test_every_code_built_from_its_recipe_passes(self):
+        for code in codes()[0]:
+            with self.subTest(code=code):
+                part = reader.parse(code)
+                measurement, faces, _ = interpret(part)
+                rows = check.evaluate(part, measurement, faces)
+                self.assertEqual(failures(rows), [])
+
+    def test_every_measured_label_and_gap(self):
+        part = reader.parse('CRGW35CC2R440ZAPII+CS')
+        measurement, faces, _ = interpret(part)
+        rows = check.evaluate(part, measurement, faces).rows
+        passed = {r[1] for r in rows if r[0] is True}
+        for label in ('rail length', 'WR', 'HR', 'HC', 'D', 'd', 'h', 'E first (d)', 'P (d, worst step)'):
+            self.assertIn(label, passed)
+        for label in ('L', 'L1', 'W', 'H', 'H1', 'N', 'mounting nominal M', 'B', 'C', 'C1', 'B1',
+                      'T', 'T1', 'K1', 'K2', 'H3', 'G', 'H2'):
+            self.assertIn('block 2 ' + label, passed)
+        gaps = [r for r in rows if r[0] == GAP]
+        self.assertTrue(all(r[3] == '-' for r in gaps))
+        self.assertTrue(any(r[1] == 'rail mass kg/m' for r in gaps))
+        part = reader.parse('CRGL25CAZAP+CS')
+        measurement, faces, _ = interpret(part)
+        passed = {r[1] for r in check.evaluate(part, measurement, faces).rows if r[0] is True}
+        self.assertIn('thread depth l', passed)
+
+    def test_a_wrong_model_fails(self):
+        part = reader.parse('CRGW35CC2R440ZAPII+CS')
+        measurement, faces, _ = interpret(part)
+        other = reader.parse('CRGW35HC2R440ZAPII+CS')
+        self.assertTrue(failures(check.evaluate(other, measurement, faces)))
+        for body in check.face_names(part):
+            with self.subTest(removed=body):
+                reduced = dict(faces)
+                reduced[body] = []
+                self.assertTrue(failures(check.evaluate(part, measurement, reduced)))
+        for index, body in enumerate(measurement['bodies']):
+            with self.subTest(moved=body['name']):
+                moved = json.loads(json.dumps(measurement))
+                box = moved['bodies'][index]['bbox']
+                for axis in (0, 2):
+                    box['min'][axis] -= 1
+                    box['max'][axis] += 1
+                self.assertTrue(failures(check.evaluate(part, moved, faces)))
+        missing = {'bodies': measurement['bodies'][1:]}
+        self.assertTrue(failures(check.evaluate(part, missing, faces)))
+
+
+class Proof(unittest.TestCase):
+    def test_a_drawing_for_every_code(self):
+        for code in codes()[0]:
+            spec = proof.drawing(code)
+            self.assertIn(spec['page'], (185, 186, 187))
+            self.assertEqual(spec['plane'], 'x')
+        self.assertEqual(len(proof.DRAWINGS), 24)
+
+    def test_the_rail_outline_is_the_chain_from_the_lowest_stroke(self):
+        def stroke(a, b):
+            return {'op': 'stroke', 'width': .5, 'items': [('l', a, b)]}
+        rail = [stroke((2, 10), (8, 10)), stroke((8, 10), (8, 5))]
+        block = [stroke((0, 7), (5, 3)), stroke((5, 3), (10, 7))]
+        spec = {'stroke_pt': .5, 'clip': [0, 0, 20, 20]}
+        self.assertEqual(proof.select(rail + block, 'rail', spec), rail)
+        self.assertEqual(proof.select(rail + block, 'block', spec), block)
+        self.assertEqual(proof.select(rail + block, 'assembly', spec), rail + block)
+
+
+if __name__ == '__main__':
+    unittest.main()

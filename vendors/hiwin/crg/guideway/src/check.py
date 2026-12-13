@@ -1,189 +1,247 @@
-"""Independent model measurements; omitted labels remain GAPs."""
+"""Measure an inserted rail, block or assembly against the catalog tables.
+
+Every value is read from the model's body bounds and faces. The catalog
+tables give only the expected side of each row. A missing body or face fails
+its rows; a label the model does not represent is a declared GAP.
+"""
 from runtime.check import GAP, Rows, run_measure, hole_cylinders
-from .guideway import BLOCKS, RAILS, END_JIGS, INSTALLATION, PROTECTION_LENGTHS, PROTECTION_THICKNESS
+from .guideway import BLOCKS, RAILS, INSTALLATION, PROTECTION_LENGTHS, PROTECTION_THICKNESS
+
+TOL = .005
+
 
 def declared_gap(rows, name, expected, source, reason):
-    # An unimplemented probe has no measurement. Keep it visible without
-    # passing a fabricated measurement to Rows.gap (which rejects None).
-    rows.rows.append((GAP, name, f'{expected:.4g}', '-', '', source,
+    """A label with no measurement stays visible and is never a pass."""
+    rows.rows.append((GAP, name, f'{float(expected):.4g}', '-', '', source,
                       'DECLARED GAP: ' + reason))
 
 
-def evaluate(part, measurement, faces=None, depths=()):
-    rows = Rows()
+def cite(row):
+    return f"{row['source']}, G99TE24-2410 (2024), printed p.{row['page']}"
+
+
+def body_names(part):
+    """Bodies the inserted part must have, and nothing else."""
+    names = []
+    if part.kind != 'block':
+        names.append('Rail')
+        if part.cover:
+            names.append('Cover strip')
+    if part.kind != 'rail':
+        for i in range(1, part.count + 1):
+            names += [f'Block {i}', f'Block {i} front cap', f'Block {i} rear cap', f'Block {i} nipple']
+    return names
+
+
+def face_names(part):
+    """Bodies whose faces carry printed dimensions."""
+    names = ['Rail'] if part.kind != 'block' else []
+    if part.kind != 'rail':
+        for i in range(1, part.count + 1):
+            names += [f'Block {i}', f'Block {i} front cap']
+    return names
+
+
+def span(box, axis):
+    return box['max'][axis] - box['min'][axis] if box else None
+
+
+def along(faces, axis):
+    """Cylinders (one per axis line and radius) parallel to a global axis."""
+    return [c for c in hole_cylinders(faces) if abs(c['axis'][axis]) > .999999]
+
+
+def levels(faces):
+    """(z, x, y) of every horizontal planar face."""
+    found = []
+    for face in faces:
+        normal, center = face.get('plane_normal'), face.get('centroid')
+        if normal and center and abs(normal[2]) > .999999:
+            found.append((center[2], center[0], center[1]))
+    return found
+
+
+def sub(a, b):
+    return None if a is None or b is None else a - b
+
+
+def rail_rows(rows, part, boxes, faces):
+    spec = RAILS[part.size]
+    source = cite(spec)
+    box = boxes.get('Rail')
+    rows.num('rail length', part.length, span(box, 0), TOL, 'S173/S174, printed pp.173-174')
+    rows.num('WR', float(spec['WR']), span(box, 1), TOL, source)
+    rows.num('HR', float(spec['HR']), span(box, 2), TOL, source)
+    rows.num('rail base datum', 0, box['min'][2] if box else None, TOL, source)
+    if part.cover:
+        strip = boxes.get('Cover strip')
+        rows.num('HC', float(spec['HC']),
+                 sub(strip['max'][2] if strip else None, box['min'][2] if box else None), TOL,
+                 source + '; with cover strip')
+    pitch, end = float(spec['P']), float(spec['E'])
+    count = round((part.length - 2*end)/pitch) + 1
+    cylinders = along(faces.get('Rail', []), 2)
+    for label, key, pick in (('D', 'D', max), ('d', 'd', min)):
+        radius = pick((c['radius'] for c in cylinders), default=None)
+        holes = sorted((c['origin'] for c in cylinders if abs(c['radius'] - radius) < TOL),
+                       key=lambda o: o[0]) if radius is not None else []
+        rows.eq(f'rail {label} hole count', count, len(holes), source)
+        rows.num(label, float(spec[key]), None if radius is None else 2*radius, TOL, source)
+        first = sub(holes[0][0], box['min'][0]) if holes and box else None
+        last = sub(box['max'][0], holes[-1][0]) if holes and box else None
+        rows.num(f'E first ({label})', end, first, TOL, source)
+        rows.num(f'E last ({label})', end, last, TOL, source)
+        steps = [b[0] - a[0] for a, b in zip(holes, holes[1:])]
+        worst = max(steps, key=lambda s: abs(s - pitch)) if steps else None
+        rows.num(f'P ({label}, worst step)', pitch, worst, TOL, source)
+        offset = max((abs(o[1]) for o in holes), default=None)
+        rows.num(f'rail holes on the center line ({label})', 0, offset, TOL, source)
+    top = box['max'][2] if box else None
+    floors = [z for z, x, y in levels(faces.get('Rail', []))
+              if top is not None and box['min'][2] + TOL < z < top - TOL]
+    worst = max(floors, key=lambda z: abs(top - z - float(spec['h']))) if floors else None
+    rows.eq('counterbore floors', count, len(floors), source)
+    rows.num('h', float(spec['h']), sub(top, worst), TOL, source)
+    declared_gap(rows, 'rail mass kg/m', spec['rail_kg_m'], source,
+                 'the catalog states no density; the section profile is drawn-only')
+
+
+def block_rows(rows, part, index, boxes, faces):
     spec = BLOCKS[part.model]
-    source = f"{spec['source']}, G99TE24-2410 (2024), printed p.{spec['page']}"
-    bodies = measurement.get('bodies', [])
-    bbox = bodies[0].get('bbox', {}) if len(bodies) == 1 else {}
-    low, high = bbox.get('min'), bbox.get('max')
-    rows.true("single measured body", len(bodies) == 1 and bool(low) and bool(high), source)
-    rows.true('closed measured body', len(bodies) == 1 and bodies[0].get('closed') is True, source)
-    measured = {}
-    if low and high:
-        measured = dict(zip(('L', 'W', 'body_height'), [b-a for a,b in zip(low, high)]))
-        measured.update(H=high[2], H1=low[2])
-    # The hole centers use X=0 at the left end and Y=0 at the rail
-    # centerline. Length alone cannot establish either end's relationship
-    # to that interface: a displaced envelope can retain the right length.
-    for label, axis, expected_low, expected_high in (
-            ('L', 0, 0., float(spec['L'])),
-            ('W', 1, -float(spec['W'])/2, float(spec['W'])/2)):
-        rows.num(label + ' minimum datum', expected_low,
-                 low[axis] if low else None, .005, source)
-        rows.num(label + ' maximum datum', expected_high,
-                 high[axis] if high else None, .005, source)
-    square = bool(spec.get('tap_depth'))
-    # All blocks carry six nominal mounting bores (pp.183–185).
-    holes = hole_cylinders(faces or [])
-    rows.eq('six nominal mounting holes', 6, len(holes), source)
-    # Pair by spatial order; the expected centers come from the catalog,
-    # never from the recipe's configuration table.
-    holes.sort(key=lambda h: (h['origin'][0] >= float(spec['L'])/2, h['origin'][1]))
-    expected_centers = [(x, y)
-                        for side in (-1, 1)
-                        for y in (-float(spec['B'])/2, 0, float(spec['B'])/2)
-                        for x in [(float(spec['L']) + side * float(spec['C1'] if y == 0 and not square else spec['C']))/2]]
-    for index, (x, y) in enumerate(expected_centers):
-        hole = holes[index] if index < len(holes) else None
-        rows.num(f'nominal_M hole {index+1}', float(spec['nominal_M']),
-                 2*hole['radius'] if hole else None, .005, source)
-        # A nominal mounting bore is normal to the mounting plane. Measure
-        # lateral drift over its specified depth rather than accepting a
-        # direction merely because its Z component is close to one.
-        bore_depth = (float(spec['tap_depth']) if square else
-                      float(spec['H']) - float(spec['H1']))
-        direction = hole['axis'] if hole else None
-        for axis in (0, 1):
-            drift = (bore_depth * direction[axis] / abs(direction[2])
-                     if direction and abs(direction[2]) > 1e-12 else None)
-            rows.num(f'hole {index+1} axis drift {axis}', 0., drift, .005, source)
-        for axis, expected in enumerate((x, y)):
-            rows.num(f'hole {index+1} center {axis}', expected,
-                     hole['origin'][axis] if hole else None, .005, source)
-    for label, axis, a, b in [('B', 1, 0, 2), ('C', 0, 0, 3)]:
-        actual = abs(holes[b]['origin'][axis]-holes[a]['origin'][axis]) if len(holes) == 6 else None
-        rows.num(label, float(spec[label]), actual, .005, source)
-    if not square:
-        actual = abs(holes[4]['origin'][0]-holes[1]['origin'][0]) if len(holes) == 6 else None
-        rows.num('C1', float(spec['C1']), actual, .005, source)
-    for index in range(6):
-        # Flange depth is an envelope consistency check, not the printed T
-        # dimension: the flange profile has not yet been modeled.
-        expected_depth = (float(spec['tap_depth']) if square else
-                          float(spec['H']) - float(spec['H1']))
-        label = 'tap_depth' if square else 'envelope mounting plane separation'
-        rows.num(f'{label} hole {index+1}', expected_depth,
-                 depths[index] if index < len(depths) else None, .005, source)
-    for index, hole in enumerate(holes):
-        # The edge offset B1 is a labeled dimension, independently read
-        # from the outer side plane and the adjacent bore axis.
-        y = hole['origin'][1]
-        if index % 3 == 1:
-            continue  # Center-row holes do not carry the B1 edge dimension.
-        actual = min(abs(y-low[1]), abs(high[1]-y)) if low and high else None
-        rows.num(f'B1 hole {index+1}', float(spec['B1']), actual, .005, source)
-    for key in ('H' ,'H1','N','W','B','B1','K2','G','nominal_M','tap_depth','T','H2','H3','C','L1','L','K1','C1','T1'):
-        if not spec.get(key):
-            continue
-        if key in ('B', 'C', 'nominal_M', 'B1', 'tap_depth') or (not square and key == 'C1'):
-            continue
-        if key in ('L', 'W', 'H', 'H1'):
-            rows.num(key, float(spec[key]), measured.get(key), .005, source)
-        else:
-            declared_gap(rows, key, float(spec[key]), source, 'Not independently measured; incomplete envelope design')
-    # Table 2-10-17 distinguishes the nominal length from the maximum
-    # including screw heads and seal lips. An envelope without those parts
-    # cannot establish that maximum, even when its nominal L agrees.
-    protection_source = 'S179, G99TE24-2410 (2024), printed p.179'
-    load = part.model[-2]
-    protection = PROTECTION_LENGTHS['CRG' + part.size + load, 'SS']
-    rows.num('standard protection nominal L', float(protection['L']),
-             measured.get('L'), .005, protection_source)
-    declared_gap(rows, 'standard protection maximum L',
-                 float(protection['maximum_L']), protection_source,
-                 'Screw heads and seal lips are not modeled')
-    # The optional lengths are printed specifications too. A standard
-    # insertion cannot measure another protection configuration; report
-    # each missing measurement rather than silently dropping those labels.
-    for option in ('ZZ', 'DD', 'KK'):
-        optional = PROTECTION_LENGTHS['CRG' + part.size + load, option]
-        optional_source = (f"{optional['source']}, G99TE24-2410 (2024), "
-                           f"printed p.{optional['page']}, table 2-10-17")
-        for label in ('L', 'maximum_L'):
-            declared_gap(rows, option + ' protection ' + label,
-                         float(optional[label]), optional_source,
-                         'Optional protection configuration is not modeled; '
-                         'standard block length is not its measurement')
+    source = cite(spec)
+    flange = part.model[3] == 'W'
+    tag = f'block {index} ' if part.kind == 'assembly' else ''
+    body = boxes.get(f'Block {index}')
+    front = boxes.get(f'Block {index} front cap')
+    rear = boxes.get(f'Block {index} rear cap')
+    nipple = boxes.get(f'Block {index} nipple')
+    length = PROTECTION_LENGTHS['CRG' + part.size + part.model[-2], part.protection]
+    overall = sub(rear['max'][0] if rear else None, front['min'][0] if front else None)
+    rows.num(tag + 'L', float(length['L']), overall, TOL,
+             f"{cite(length)}, table 2-10-17 ({part.protection})")
+    rows.num(tag + 'L1', float(spec['L1']), span(body, 0), TOL, source)
+    rows.num(tag + 'W', float(spec['W']), span(body, 1), TOL, source)
+    low = body['min'] if body else None
+    high = body['max'] if body else None
+    rows.num(tag + 'H', float(spec['H']), high[2] if high else None, TOL, source)
+    rows.num(tag + 'H1', float(spec['H1']), low[2] if low else None, TOL, source)
+    rows.num(tag + 'block on the rail center plane', 0,
+             (low[1] + high[1])/2 if body else None, TOL, source)
+    rows.num(tag + 'installation clearance H1', float(INSTALLATION[part.size]['H1']),
+             low[2] if low else None, TOL, 'S182, G99TE24-2410 (2024), printed p.182')
+    if part.kind == 'assembly':
+        rail = boxes.get('Rail')
+        rows.num(tag + 'N', float(spec['N']),
+                 sub(rail['min'][1] if rail else None, low[1] if low else None), TOL, source)
+
+    cylinders = along(faces.get(f'Block {index}', []), 2)
+    radius = min((c['radius'] for c in cylinders), default=None)
+    holes = [c['origin'] for c in cylinders if abs(c['radius'] - radius) < TOL] if cylinders else []
+    holes.sort(key=lambda o: (round(o[0], 3), o[1]))
+    outer = [o for o in holes if abs(o[1]) > TOL]
+    mid = [o for o in holes if abs(o[1]) <= TOL]
+    rows.eq(tag + 'six mounting holes', 6, len(holes), source)
+    rows.num(tag + 'mounting nominal M', float(spec['nominal_M']),
+             None if radius is None else 2*radius, TOL, source)
+
+    def extent(points, axis):
+        return max(p[axis] for p in points) - min(p[axis] for p in points) if points else None
+
+    rows.num(tag + 'B', float(spec['B']), extent(outer, 1), TOL, source)
+    rows.num(tag + 'C', float(spec['C']), extent(outer, 0), TOL, source)
+    if flange:
+        rows.num(tag + 'C1', float(spec['C1']), extent(mid, 0), TOL, source)
+    else:
+        rows.num(tag + 'center row pitch C', float(spec['C']), extent(mid, 0), TOL, source)
+    middle = sub(front['min'][0] if front else None, -float(length['L'])/2)
+    for label, points in (('outer', outer), ('center row', mid)):
+        offset = (min(p[0] for p in points) + max(p[0] for p in points))/2 if points else None
+        rows.num(tag + label + ' holes centered in L', 0, sub(offset, middle), TOL, source)
+    edge = None
+    if outer and body:
+        edge = max((min(o[1] - low[1], high[1] - o[1]) for o in outer),
+                   key=lambda v: abs(v - float(spec['B1'])))
+    rows.num(tag + 'B1', float(spec['B1']), edge, TOL, source)
+
+    flat = levels(faces.get(f'Block {index}', []))
+
+    def on_hole(x, y):
+        return any(abs(x - o[0]) < TOL and abs(y - o[1]) < TOL for o in holes)
+
+    ledges = []
+    if body:
+        for z, x, y in flat:
+            if (low[2] + TOL < z < high[2] - TOL and abs(y) > .6*float(RAILS[part.size]['WR'])
+                    and not on_hole(x, y) and all(abs(z - seen) > TOL for seen in ledges)):
+                ledges.append(z)
+    ledges.sort(reverse=True)
+    top = high[2] if high else None
+    rows.num(tag + 'T', float(spec['T']), sub(top, ledges[0] if ledges else None), TOL, source)
+    if flange:
+        rows.num(tag + 'T1', float(spec['T1']),
+                 sub(top, ledges[1] if len(ledges) > 1 else None), TOL, source)
+    else:
+        floors = [z for z, x, y in flat if on_hole(x, y) and body and z < top - TOL]
+        depth = float(spec['tap_depth'])
+        worst = max(floors, key=lambda z: abs(top - z - depth)) if floors else None
+        rows.eq(tag + 'blind hole floors', 6, len(floors), source)
+        rows.num(tag + 'thread depth l', depth, sub(top, worst), TOL, source)
+
+    cap = faces.get(f'Block {index} front cap', [])
+    ports = along(cap, 2)
+    top_port = ports[0]['origin'] if len(ports) == 1 else None
+    rows.num(tag + 'K1', float(spec['K1']),
+             sub(min((o[0] for o in outer), default=None), top_port[0] if top_port else None),
+             TOL, source)
+    sides = along(cap, 1)
+    side = sides[0]['origin'] if len(sides) == 1 else None
+    rows.num(tag + 'K2', float(spec['K2']),
+             sub(low[0] if low else None, side[0] if side else None), TOL, source)
+    rows.num(tag + 'H3', float(spec['H3']), sub(top, side[2] if side else None), TOL, source)
+    rows.num(tag + 'G', float(spec['G']),
+             sub(front['min'][0] if front else None, nipple['min'][0] if nipple else None),
+             TOL, source)
+    axis = (nipple['min'][2] + nipple['max'][2])/2 if nipple else None
+    rows.num(tag + 'H2', float(spec['H2']), sub(top, axis), TOL, source)
+
+    seals = 'S179, G99TE24-2410 (2024), printed p.179'
+    declared_gap(rows, tag + 'maximum L with screw heads and seal lips', length['maximum_L'],
+                 seals, 'screw heads and seal lips are not modeled')
     for label in ('t1', 't2'):
-        declared_gap(rows, 'dust protection ' + label,
-                     float(PROTECTION_THICKNESS[part.size][label]),
-                     protection_source,
-                     'End seals and scrapers are not modeled')
-    installation = INSTALLATION[part.size]
-    installation_source = ("S182, G99TE24-2410 (2024), printed p.182, "
-                           "table 2-10-21")
-    # H1 is measured from the bottom plane to the rail mounting datum Z=0.
-    # The other four values constrain mating equipment, not block geometry.
-    rows.num('installation clearance H1', float(installation['H1']),
-             low[2] if low else None, .005, installation_source)
-    for label in ('r1_max', 'r2_max', 'E1', 'E2'):
-        declared_gap(rows, 'installation ' + label,
-                     float(installation[label]), installation_source,
-                     'Mating mounting surface is not modeled; installation '
-                     'limit is not a block fillet or shoulder measurement')
-    declared_gap(rows, 'block mass kg', float(spec['block_kg']), source, 'No catalog density established; internal rolling system omitted')
-    # These are companion-rail specifications, not measurements of the block.
-    # A block-only insertion cannot establish the rail interface or kg/m.
-    rail = RAILS[part.size]
-    rail_source = f"{rail['source']}, G99TE24-2410 (2024), printed p.{rail['page']}"
-    for label in ('WR', 'HR', 'HC', 'D', 'h', 'd', 'P', 'E'):
-        declared_gap(rows, 'companion rail ' + label, float(rail[label]), rail_source,
-                     'Companion rail is not modeled; no independent rail measurement')
-    declared_gap(rows, 'companion rail mass kg/m', float(rail['rail_kg_m']), rail_source,
-                 'Companion rail is not modeled; no stated, cited density')
-    # End jigs have their own printed dimensions, including labels that
-    # overlap block labels. Keep their identity and source separate.
-    for material in ('plastic', 'metal'):
-        jig = END_JIGS[part.size, material]
-        jig_source = f"{jig['source']}, G99TE24-2410 (2024), printed p.{jig['page']}"
-        for label in ('H3', 'HC', 'H2', 'N', 'N1', 'N2', 'B', 'B1'):
-            declared_gap(rows, material + ' end jig ' + label,
-                         float(jig[label]), jig_source,
-                         'End jig is not modeled; no independent measurement')
+        declared_gap(rows, tag + 'dust protection ' + label, PROTECTION_THICKNESS[part.size][label],
+                     seals, 'end seals and scrapers have no separate bodies')
+    declared_gap(rows, tag + 'block mass kg', spec['block_kg'], source,
+                 'the catalog states no density; rollers and internal passages are omitted')
+
+
+def evaluate(part, measurement, faces):
+    """measurement: the inspect.measure reply; faces: {body name: face list}."""
+    rows = Rows()
+    source = cite(part.spec)
+    bodies = measurement.get('bodies', [])
+    boxes = {b.get('name'): b.get('bbox') for b in bodies}
+    wanted = body_names(part)
+    rows.eq('body count', len(wanted), len(bodies), source)
+    rows.true('every expected body is present', all(boxes.get(n) for n in wanted), source)
+    rows.true('every body is closed', bool(bodies) and all(b.get('closed') is True for b in bodies),
+              source)
+    if part.kind != 'block':
+        rail_rows(rows, part, boxes, faces)
+    if part.kind != 'rail':
+        for index in range(1, part.count + 1):
+            block_rows(rows, part, index, boxes, faces)
     return rows
-
-def depth_commands(part):
-    """Pick the lower and upper mounting planes beside each bore.
-
-    Catalog values locate the probes; only the returned face distance is a
-    measurement. Blind bores use their floor; through bores use adjacent
-    bottom material because no face exists in the opening.
-    """
-    spec = BLOCKS[part.model]
-    square = bool(spec.get('tap_depth'))
-    length, pitch, width_pitch, top, depth, diameter = (
-        float(spec[k]) for k in ('L', 'C', 'B', 'H', 'H1', 'nominal_M'))
-    depth = float(spec['tap_depth']) if square else top-depth
-    commands = []
-    for side in (-1, 1):
-        for y in (-width_pitch/2, 0, width_pitch/2):
-            bore_pitch = float(spec['C1']) if y == 0 and not square else pitch
-            x = (length + side*bore_pitch)/2
-            # Move towards the center, outside the circular opening while
-            # staying on the top plane even for the narrowest edge offset.
-            adjacent_y = y + (diameter if y < 0 else -diameter)
-            commands.append({'command': 'inspect.measure', 'params': {'items': [
-                {'type': 'face', 'body': 'Block', 'point': [x, y if square else adjacent_y, top-depth]},
-                {'type': 'face', 'body': 'Block', 'point': [x, adjacent_y, top]}]}})
-    return commands
 
 
 def check(part, design, out):
-    commands = [
-        {'command': 'inspect.measure', 'params': {}},
-        {'command': 'model.faces', 'params': {'body': 'Block'}}]
-    commands.extend(depth_commands(part))
-    result = run_measure(design, commands, out, 'crg-block')
-    faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
-    return evaluate(part, result[0], faces,
-                    [row.get('distance_mm') for row in result[2:]])
+    name = 'crg-' + {'assembly': 'set'}.get(part.kind, part.kind)
+    measurement = run_measure(design, [{'command': 'inspect.measure', 'params': {}}], out, name)[0]
+    present = {b.get('name') for b in measurement.get('bodies', [])}
+    queried = [n for n in face_names(part) if n in present]
+    faces = {}
+    if queried:
+        replies = run_measure(design, [{'command': 'model.faces', 'params': {'body': n}}
+                                       for n in queried], out, name)
+        for body, reply in zip(queried, replies):
+            faces[body] = (reply if isinstance(reply, dict) else reply[0])['faces']
+    return evaluate(part, measurement, faces)

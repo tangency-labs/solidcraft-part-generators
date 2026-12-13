@@ -31,18 +31,19 @@ Data tables (every row cites a source id and page):
 - `data/blocks.csv`: 43 rows
 - `data/end-jigs.csv`: 16 rows
 - `data/installation.csv`: 8 rows
+- `data/profile.csv`: 22 rows
 - `data/protection-lengths.csv`: 60 rows
 - `data/protection-thickness.csv`: 8 rows
 - `data/rails.csv`: 8 rows
 
-Sources hash: `sha256:c0451e903c95706267d2b1b6c75750d7d117437075220548c98b94c6c7863f19` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:4d711d114ca813c275b679d9f28cfcf65b4bff30cf779baa6b8bf508f69208da` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 67.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 20.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -51,10 +52,12 @@ Sources hash: `sha256:c0451e903c95706267d2b1b6c75750d7d117437075220548c98b94c6c7
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- INCOMPLETE: envelope only; not suitable for fit or function
-- Rail, assemblies and options are not modeled; block profiles are incomplete
-- Flange profile, rail seating, rollers, seals, end caps, grease nipples, cover strip, standard plastic end jigs and optional metal end jigs are not modeled
-- Beyond block envelopes, nominal mounting diameters, centers, B/C pitches, B1 edge offsets, flange C1 pitch and square-block mounting depths are checked; remaining labels are GAPs; mass and vector proof remain GAPs
+- The rail raceway profile and the block channel are drawn-only values read from the p.183 end view; rollers are not modeled
+- End caps, seal extensions, grease fitting shape and diameter, lube ports, bolt relief diameter, side chamfers and cover strip width are appearance, approximate
+- The flange center-row hole depth is taken as T; thread helices are not modeled
+- The running gap between blocks (G + 5 mm) and the block position on the rail are not catalog dimensions
+- Rail lengths other than 2E + (n - 1)P, special E blocks and rails, and more than 4 blocks per rail are refused
+- Preload and accuracy are recorded in the code only; maximum lengths with screw heads, seal thicknesses t1 and t2, and masses are declared gaps
 
 ## Stamp stored on a placed part
 
@@ -63,7 +66,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.crg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:c0451e903c95706267d2b1b6c75750d7d117437075220548c98b94c6c7863f19"
+  "sources_hash": "sha256:4d711d114ca813c275b679d9f28cfcf65b4bff30cf779baa6b8bf508f69208da"
 }
 ```
 

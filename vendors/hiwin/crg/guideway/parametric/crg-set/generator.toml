@@ -1,0 +1,59 @@
+format = "solidcraft-generator/2"
+id = "crg-set"
+name = "HIWIN CRG rail with blocks"
+license = "CC0-1.0"
+model = "crg-set.sc"
+
+[parameters]
+code = { type = "text", min = 8, max = 48, escape = "[A-Za-z0-9+]" }
+
+[[template]]
+pattern = "{code}"
+
+[rows."H1"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."H2"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."H3"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."H4"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W1"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W2"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W3"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W4"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
