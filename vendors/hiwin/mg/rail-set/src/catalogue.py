@@ -72,11 +72,11 @@ def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
 def parse(code: str, caps: bool = False) -> MgnSet:
     m = CODE.match(code.strip())
     if not m:
-        raise ValueError(f"not an MGN set code: {code!r}")
+        raise ValueError(f"p.78 MGN set model-number grammar: invalid code {code!r}")
     size, block = m["size"], m["block"].upper()
     if (size, block) not in BLOCKS:
         raise ValueError(f"MGN{size}{block}: size not in this table (have 7, 9, 12, 15)")
-    if m["eblock"] or m["erail"] or m["options"] or len(m["rails"] or "I") > 1:
+    if m["eblock"] or m["erail"] or m["options"] is not None or len(m["rails"] or "I") > 1:
         raise ValueError("p.78 special geometry, accessories and multiple rails are not modeled")
     if not 1 <= int(m["n_blocks"]) <= 4:
         raise ValueError("supported block count is one to four")

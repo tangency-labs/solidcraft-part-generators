@@ -134,6 +134,21 @@ class HiwinMG(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'p.78'):
                 mg.parse(code)
 
+    def test_accessory_separator_requires_a_supported_option(self):
+        # An empty options capture must not silently discard the separator.
+        # The recipe reader already rejects every accessory suffix (p.78).
+        for suffix in ('+', '+ ', '+SS', '+U', '+EL', '+RC', '+-O'):
+            with self.subTest(suffix=suffix):
+                with self.assertRaisesRegex(ValueError, 'p.78'):
+                    mg.parse('MGN12H2R300Z0C'+suffix)
+        self.assertIsNone(mg.parse('MGN12H2R300Z0C').options)
+
+    def test_invalid_suffix_names_the_model_number_rule(self):
+        for suffix in ('Z2', 'Q', 'MM', 'V'):
+            with self.subTest(suffix=suffix):
+                with self.assertRaisesRegex(ValueError, 'p.78.*model-number grammar'):
+                    mg.parse('MGN12H2R300'+suffix)
+
     def test_recipe_rounds_fit(self):
         # No rounds are presently modeled: verify that this stays explicit.
         import json
