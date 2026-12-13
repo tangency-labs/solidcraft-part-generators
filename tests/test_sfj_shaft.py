@@ -198,7 +198,8 @@ class ShaftTests(unittest.TestCase):
         from unittest.mock import patch
         with patch.dict(sys.modules, {'pypdf': None}):
             from sfj_test import proof
-            self.assertEqual(set(proof.DRAWINGS), {'straight', 'T', 'C', 'W', 'Z', 'PG', 'PH'})
+            self.assertEqual({key.split(':')[0] for key in proof.DRAWINGS},
+                             {'straight', 'T', 'C', 'W', 'Z', 'PG', 'PH'})
             for code in ('SFJ6-20', 'SFJT12-100-M5', 'SFJC12-100-M5-SC10', 'SFJW12-100-M5-N5',
                          'SFJZ12-100-M5-N5-SC10', 'SFPG20-100-F10-P16-M6-SC0', 'SFPH20-100-F10-P16-M6-T10-SC5'):
                 drawing = proof.drawing(code)
@@ -208,6 +209,25 @@ class ShaftTests(unittest.TestCase):
                 self.assertIn('not to scale', notes)
                 row, = proof.dimensions(code, {'bbox': (-size/2, size/2, -size/2, size/2)}, {})
                 self.assertEqual(row['ours'], size)
+
+    def test_overlay_registry_covers_each_catalog_size(self):
+        from sfj_test import proof
+        expected = {'straight:' + size for size in SIZES}
+        for family in ('T', 'C', 'W', 'Z', 'PG', 'PH'):
+            table = STEP if family in ('PG', 'PH') else TAP
+            expected.update(family + ':' + key[len(family):]
+                            for key in table if key.startswith(family))
+        self.assertEqual(set(proof.DRAWINGS), expected)
+        for key, drawing in proof.DRAWINGS.items():
+            family, size = key.split(':')
+            with self.subTest(overlay=key):
+                self.assertEqual(drawing['size_mm'], (float(size), float(size)))
+                self.assertGreater(drawing['stroke_pt'], 0)
+                self.assertEqual(drawing['page'], 0)
+                page = proof.VIEWS[family][0]
+                self.assertTrue(drawing['url'].endswith(f'{int(page):04d}_001.pdf'))
+                self.assertLess(drawing['clip'][0], drawing['clip'][2])
+                self.assertLess(drawing['clip'][1], drawing['clip'][3])
 
 
 class WrenchFlatTests(unittest.TestCase):

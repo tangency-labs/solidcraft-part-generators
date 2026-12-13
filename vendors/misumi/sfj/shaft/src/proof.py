@@ -3,7 +3,7 @@
 Each family prints one schematic drawing for all sizes. Its side view is not to scale
 (the drawn L/D is fixed), so the overlay uses the end view, a circle that carries D.
 """
-from .shaft import parse
+from .shaft import parse, SIZES, TAP, STEP
 
 BASE = 'https://us.misumi-ec.com/pdf/fa/2019/'
 # end: (x0, y0, x1, y1) of the outer end view circle, page points. side: drawn (body length, D).
@@ -16,18 +16,26 @@ VIEWS = {
     'PG': ('248', (325.38, 261.65, 349.32, 285.59), .567, (104.14, 25.14)),
     'PH': ('252', (337.60, 269.21, 362.53, 294.15), .567, (93.51, 26.18)),
 }
-DRAWINGS = {
-    family: dict(url=f'{BASE}2019_US_{int(page):04d}_001.pdf', page=0,
-                 clip=[box[0]-1, box[1]-1, box[2]+1, box[3]+1], stroke_pt=stroke)
-    for family, (page, box, stroke, side) in VIEWS.items()
-}
+# Register each published size explicitly. The catalog reuses schematic artwork,
+# but each overlay must carry that size's scale, not a family-wide default.
+DRAWINGS = {}
+for family, (page, box, stroke, side) in VIEWS.items():
+    sizes = SIZES if family == 'straight' else {
+        key[len(family):]: row for key, row in (STEP if family in ('PG', 'PH') else TAP).items()
+        if key.startswith(family)
+    }
+    for size in sizes:
+        DRAWINGS[family + ':' + size] = dict(
+            url=f'{BASE}2019_US_{int(page):04d}_001.pdf', page=0,
+            clip=[box[0]-1, box[1]-1, box[2]+1, box[3]+1], stroke_pt=stroke,
+            size_mm=(float(size), float(size)))
+
 
 
 def drawing(code):
     part = parse(code)
     family = part.family or 'straight'
-    diameter = float(part.size)
-    return dict(DRAWINGS[family], size_mm=(diameter, diameter), plane='x', at=0, pad=.6,
+    return dict(DRAWINGS[family + ':' + part.size], plane='x', at=0, pad=.6,
                 source_html='MISUMI 2019 US p.' + VIEWS[family][0])
 
 
