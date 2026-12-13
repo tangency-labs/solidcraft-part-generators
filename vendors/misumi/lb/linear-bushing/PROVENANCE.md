@@ -563,7 +563,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Balls, retainer, seals and lubrication not modeled
 - Flanged, pilot, center flanged, compact, short and treated types pending
 - Printed tolerance bands checked; load ratings are declared physical-testing GAPs
-- Mass comparison GAP: no sourced density; no drawing overlay yet
+- Mass comparison GAP: no sourced density; outer-rim overlay only; axial overlays pending
 
 ## Stamp stored on a placed part
 

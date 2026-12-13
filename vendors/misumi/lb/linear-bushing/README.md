@@ -25,3 +25,12 @@ all four modeled types (S1, page 375). Each property has an individual citation
 and an independent spec row. These rows are declared GAPs: the simplified solid
 cannot certify materials, hardness or operating performance. No density is
 inferred from these properties.
+
+`src/proof.py` defines a page 375 outer-rim end-view overlay for each of the
+30 straight configurations. The shared schematic is scaled to each size's D;
+only its complete outer circle is selected. The section is the end face at
+X=0. This comparison establishes neither the bore nor the axial dimensions,
+and is not a full drawing-match claim. Seals, retainer and rolling elements
+are excluded. Mass remains a declared checker GAP without a cited density.
+Axial overlays, end-round geometry and generated public proof artifacts remain
+outstanding; CI must validate the hook against the built section.
