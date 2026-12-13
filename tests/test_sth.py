@@ -331,6 +331,9 @@ class STH(unittest.TestCase):
                 upper = nominal + float(part.spec['bore_tol'])
                 for diameter, passes in ((nominal, True), (upper, True),
                                          ((nominal+upper)/2, True),
+                                         (nominal-1e-7, True), (nominal+1e-7, True),
+                                         (upper-1e-7, True), (upper+1e-7, True),
+                                         (nominal-2e-6, False), (upper+2e-6, False),
                                          (nominal-.001, False), (upper+.001, False)):
                     faces = [dict(cylinder=dict(radius=r, axis=[1,0,0], origin=[0,0,0]))
                              for r in (diameter/2, float(part.spec['sleeve_d'])/2,
@@ -339,6 +342,23 @@ class STH(unittest.TestCase):
                         row = next(row for row in c.evaluate(part, {}, faces).rows
                                    if row[1] == 'H7 bore nominal')
                         self.assertIs(row[0], passes)
+
+    def test_three_mm_h7_boundary_and_nonfinite_measurements(self):
+        part = s.parse('STHRB3')
+        for diameter, passes in ((2.9999999, True), (3.0000001, True),
+                                 (3.0100001, True), (2.999998, False),
+                                 (3.010002, False), (float('nan'), False),
+                                 (float('inf'), False), (-float('inf'), False)):
+            with self.subTest(diameter=diameter):
+                # Inject an invalid measurement after cylinder collection too:
+                # nonfinite values must never become an H7 pass.
+                from unittest.mock import patch
+                cylinders = [dict(radius=r, axis=[1,0,0], origin=[0,0,0])
+                             for r in (diameter/2, 100, 200)]
+                with patch.object(c, 'hole_cylinders', return_value=cylinders):
+                    row = next(row for row in c.evaluate(part, {}, []).rows
+                               if row[1] == 'H7 bore nominal')
+                self.assertIs(row[0], passes)
 
     def test_long_sleeve_second_station_is_a_declared_gap(self):
         for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY | s.SQUARE_AVAILABILITY | s.THICK_SQUARE_AVAILABILITY).items():

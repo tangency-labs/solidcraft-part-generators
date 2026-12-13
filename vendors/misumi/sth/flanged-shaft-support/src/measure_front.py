@@ -40,14 +40,14 @@ def main():
     from runtime.proof.pdfvec import page_paths
     from .proof import DRAWINGS, THICK_DRAWINGS, SQUARE_DRAWINGS, THICK_SQUARE_DRAWINGS
     writer = csv.writer(sys.stdout, lineterminator='\n')
-    writer.writerow(['key', 'width_pt', 'height_pt', 'pitch_y_pt', 'source', 'page'])
+    writer.writerow(['key', 'width_pt', 'height_pt', 'pitch_y_pt', 'source', 'page', 'status'])
     for family, drawings, page in (
             ('round', DRAWINGS, '294'), ('thick_round', THICK_DRAWINGS, '296'),
             ('square', SQUARE_DRAWINGS, '294'), ('thick_square', THICK_SQUARE_DRAWINGS, '296')):
         spec = next(iter(drawings.values()))
         values = spans(page_paths(str(Path(sys.argv[1])/('0'+page+'.pdf')), 0),
                        spec['clip'], spec['stroke_pt'])
-        writer.writerow([family, *[f'{value:.4f}' for value in values], 'S'+page, page])
+        writer.writerow([family, *[f'{value:.4f}' for value in values], 'S'+page, page, 'measured'])
 
 
 if __name__ == '__main__':

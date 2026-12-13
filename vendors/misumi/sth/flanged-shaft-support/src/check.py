@@ -2,6 +2,9 @@
 from runtime.check import Rows, run_measure, hole_cylinders
 from math import isfinite
 
+# Absolute measurement allowance in mm; does not change printed H7 limits.
+BORE_MEASUREMENT_EPSILON = 1e-6
+
 def evaluate(part, measurement, faces, flange_thickness=None, square_width=None):
     r = Rows()
     s = part.spec
@@ -39,10 +42,10 @@ def evaluate(part, measurement, faces, flange_thickness=None, square_width=None)
     nominal = float(part.size.rstrip('M'))
     upper = nominal + float(s['bore_tol'])
     actual = 2*bore['radius'] if bore else None
-    r.rows.append((actual is not None and isfinite(actual) and nominal <= actual <= upper,
+    r.rows.append((actual is not None and isfinite(actual) and nominal - BORE_MEASUREMENT_EPSILON <= actual <= upper + BORE_MEASUREMENT_EPSILON,
                    'H7 bore nominal', f'{nominal:g}', '-' if actual is None else f'{actual:.4f}',
                    '+%s/0' % s['bore_tol'], source,
-                   f'Printed H7 limits: {nominal:g} to {upper:g} mm, inclusive.'))
+                   f'Printed H7 limits: {nominal:g} to {upper:g} mm, inclusive; measurement allowance {BORE_MEASUREMENT_EPSILON:g} mm.'))
     mounting = [h for h in holes if h not in central]
     r.eq('mounting hole count', 4, len(mounting), source)
     for i, (y,z) in enumerate([(1,0),(-1,0),(0,1),(0,-1)]):

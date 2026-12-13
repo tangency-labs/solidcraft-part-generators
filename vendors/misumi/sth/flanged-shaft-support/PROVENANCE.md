@@ -477,7 +477,7 @@ Data tables (every row cites a source id and page):
 - `data/thick-types.csv`: 8 rows
 - `data/types.csv`: 11 rows
 
-Sources hash: `sha256:9a4c78db46a60ffd9c774ac61c0e58f2fab2576165465279c5fc72f9a4af654a` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:26756c6543e0a6494e8dc8452633854ddb220902c8c8d7b3f5368182492ea05d` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -506,7 +506,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sth.flanged-shaft-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:9a4c78db46a60ffd9c774ac61c0e58f2fab2576165465279c5fc72f9a4af654a"
+  "sources_hash": "sha256:26756c6543e0a6494e8dc8452633854ddb220902c8c8d7b3f5368182492ea05d"
 }
 ```
 

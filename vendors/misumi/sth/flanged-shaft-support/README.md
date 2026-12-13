@@ -12,7 +12,8 @@ Set-screw taps are omitted. Their printed thread diameter and active axial
 positions produce runtime GAP rows. Long sleeves D16 and larger retain both
 printed l1 intervals: the second station is 2*l1 from the mounting face.
 The independent bore check uses the printed H7 interval, from nominal to
-nominal plus the tabulated upper deviation, inclusive. Flange thickness uses an independent
+nominal plus the tabulated upper deviation, inclusive, with a 0.000001 mm
+measurement allowance at either limit to accommodate floating-point error. Flange thickness uses an independent
 face-distance probe on the annulus, away from the sleeve and mounting holes;
 its geometry validation is pending CI. No geometry verification, overlay, public
 proof or preview has been produced locally. This generator is not Checked.
