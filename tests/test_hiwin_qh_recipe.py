@@ -495,6 +495,34 @@ class CheckerTests(unittest.TestCase):
                     self.assertTrue(by_name['block 1 B'][0])
                     self.assertTrue(by_name['block 1 C'][0])
 
+    def test_relief_depth_requires_a_roof_at_every_mounting_hole(self):
+        codes = [code for code in VALID
+                 if guideway.parse(code).family == 'WP']
+        self.assertTrue(codes)
+        for code in codes:
+            part = guideway.parse(code)
+            p = params(part)
+            for mode in ('missing', 'displaced', 'duplicate', 'wrong_depth'):
+                measurement, faces = ideal(part)
+                roofs = [f for f in faces['Block 1']
+                         if f.get('plane_normal') == [0, 0, -1]
+                         and abs(f['point'][2]-(p['block_h']-p['pocket_h'])) < 1e-6]
+                self.assertEqual(len(roofs), 4)
+                roof = roofs[0]
+                if mode in ('missing', 'duplicate'):
+                    faces['Block 1'].remove(roof)
+                    if mode == 'duplicate':
+                        faces['Block 1'].append(dict(roofs[1]))
+                elif mode == 'displaced':
+                    roof['point'][0] += 100
+                else:
+                    roof['point'][2] += .5
+                by_name = {r[1]: r for r in check.evaluate(part, measurement, faces).rows}
+                with self.subTest(code=code, mode=mode):
+                    self.assertFalse(by_name['block 1 T2'][0])
+                    self.assertTrue(by_name['block 1 B'][0])
+                    self.assertTrue(by_name['block 1 C'][0])
+
     def test_mass_is_never_a_pass(self):
         part = guideway.parse('QHH25CA2R640ZAC')
         result = check.evaluate(part, *ideal(part))

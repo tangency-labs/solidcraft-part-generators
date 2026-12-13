@@ -206,9 +206,15 @@ def steel_measurements(bounds, faces, datum):
         if relief > pattern['diameter']/2+TOL:
             roofs = [(point, z) for point, z in down if near_hole(pattern, point, relief-.01)]
             down = [face for face in down if face not in roofs]
-            depth = same(hi[2]-z for _, z in roofs)
-            if depth is not None:
-                result['T2'] = depth
+            # Each mounting hole needs its own relief roof. A surviving roof
+            # elsewhere cannot establish the printed T2 at a missing relief.
+            depths = [same(hi[2]-z for point, z in roofs
+                           if math.hypot(point[0]-x, point[1]-y) <= relief+1e-3)
+                      for x, y in pattern['points']]
+            if all(depth is not None for depth in depths):
+                depth = same(depths)
+                if depth is not None:
+                    result['T2'] = depth
     if down:
         step = max(z for _, z in down)
         result['T'] = hi[2]-step
