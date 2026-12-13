@@ -20,7 +20,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S295 | MISUMI FA 2019 US: Hex Socket Set Screw included alteration table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf | 295; PDF page index 0 |
 | S297 | MISUMI FA 2019 US: thick-sleeve MB accessory table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0296.pdf | 297; PDF page index 0 |
 
-428 cited rows (2 derived, 426 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+432 cited rows (2 derived, 426 labelled, 4 measured). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -452,11 +452,16 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 2528 | Thick square flange 35 width K | 70 | S296 | 296: standard and long sleeve dimensions table, K column | labelled |
 | 2529 | Thick square flange 40 width K | 80 | S296 | 296: standard and long sleeve dimensions table, K column | labelled |
 | 2530 | Thick square flange 50 width K | 90 | S296 | 296: standard and long sleeve dimensions table, K column | labelled |
+| 4000 | round front schematic calibration spans |  | S294 | 294: front view | measured |
+| 4001 | thick_round front schematic calibration spans |  | S296 | 296: front view | measured |
+| 4002 | square front schematic calibration spans |  | S294 | 294: front view | measured |
+| 4003 | thick_square front schematic calibration spans |  | S296 | 296: front view | measured |
 
 Data tables (every row cites a source id and page):
 
 - `data/accessories.csv`: 19 rows
 - `data/availability.csv`: 11 rows
+- `data/front-calibration.csv`: 4 rows
 - `data/known-types.csv`: 125 rows
 - `data/mounting-taps.csv`: 8 rows
 - `data/refused.csv`: 50 rows
@@ -472,7 +477,7 @@ Data tables (every row cites a source id and page):
 - `data/thick-types.csv`: 8 rows
 - `data/types.csv`: 11 rows
 
-Sources hash: `sha256:fde6784b2fc4d66a5b67425b197ba4d3d3d3007cb245cc47836a9d1f2d89d68b` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:9a4c78db46a60ffd9c774ac61c0e58f2fab2576165465279c5fc72f9a4af654a` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -501,7 +506,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sth.flanged-shaft-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:fde6784b2fc4d66a5b67425b197ba4d3d3d3007cb245cc47836a9d1f2d89d68b"
+  "sources_hash": "sha256:9a4c78db46a60ffd9c774ac61c0e58f2fab2576165465279c5fc72f9a4af654a"
 }
 ```
 

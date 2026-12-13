@@ -1,8 +1,9 @@
 """Front-face diagnostic overlays of the catalog's shared round schematic."""
-from .support import parse, SIZES, THICK_SIZES, SQUARE_SIZES, THICK_SQUARE_SIZES
+from .support import parse, SIZES, THICK_SIZES, SQUARE_SIZES, THICK_SQUARE_SIZES, read
 
-# The catalog reuses one schematic for all standard sizes. H is printed in
-# both axes; scaling it does not assert that the other circles are to scale.
+# Shared artwork is calibrated against two different printed dimensions:
+# horizontal flange H and vertical mounting pitch P. Never force equal scales.
+CALIBRATION = {row["key"]: row for row in read("front-calibration")}
 DRAWINGS = {
     size: dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf',
                page=0, clip=[171, 207, 214, 250], stroke_pt=.570,
@@ -36,14 +37,32 @@ THICK_SQUARE_DRAWINGS = {
 
 def drawing(code):
     part = parse(code)
+    family = ('thick_square' if part.thick else 'square') if part.square else ('thick_round' if part.thick else 'round')
     return dict((THICK_SQUARE_DRAWINGS if part.square and part.thick else SQUARE_DRAWINGS if part.square else THICK_DRAWINGS if part.thick else DRAWINGS)[part.size], plane='x', at=0, pad=.1,
+                calibration=calibration(part, family),
                 source_html='MISUMI 2019 US p.'+part.spec['page']+', flange front schematic')
+
+
+def calibration(part, family):
+    """Independent axis scales from vector H span and opposing hole centers P.
+
+    One half stroke at each endpoint gives one stroke of uncertainty in a
+    span. The source schematics are shared, so their scale ratio varies by size.
+    These measurements calibrate proof artwork only, never design dimensions.
+    """
+    row = CALIBRATION[family]
+    sx = float(row['width_pt']) / float(part.spec['flange_d'])
+    sy = float(row['pitch_y_pt']) / float(part.spec['pitch'])
+    return dict(scale_x=sx, scale_y=sy, ratio=sx/sy,
+                height_mm=float(row['height_pt'])/sy)
 
 
 def outline(code, pdf, spec):
     from runtime.proof import drawing as dr
-    return dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
-                      spec['size_mm'])
+    # drawing.outline uses the mean of the axis scales, preserving distortion.
+    # The second size is a calibration span, not a claimed flange dimension.
+    size = (spec['size_mm'][0], spec['calibration']['height_mm'])
+    return dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'], size)
 
 
 def dimensions(code, props, drw):
@@ -61,12 +80,17 @@ def independent(code, props, build):
 
 
 def notes(code, props, drw):
-    parse(code)
-    scale = drw.get('scale_x_vs_y')
+    spec = drawing(code)
+    cal = spec['calibration']
+    scale = cal['ratio']
+    half_stroke = spec['stroke_pt']/(cal['scale_x']+cal['scale_y'])
     return [
-        'Shared front schematic scaled independently in both axes to printed H. '
-        f'Observed x/y scale ratio: {scale}. No drawn-only value is back-solved.',
-        'Half-stroke uncertainty is half stroke_mm from vector extraction at this size.',
+        'Shared front schematic: horizontal scale from printed H; vertical scale from '
+        'printed P and opposing mounting-hole centers. '
+        f'X/Y scale ratio: {scale:.6f}; scales {cal["scale_x"]:.6f}, '
+        f'{cal["scale_y"]:.6f} pt/mm. No back-solving or anisotropic correction.',
+        f'Half-stroke uncertainty at the mean scale: {half_stroke:.6f} mm. '
+        'Unequal scales report schematic distortion; the model follows printed dimensions.',
         'DECLARED GAP: outline comparison is diagnostic. Shared schematic circle '
         'ratios do not describe every size; no drawing-match claim is made.',
         'Front face at X=0 excludes the sleeve silhouette. The schematic includes '

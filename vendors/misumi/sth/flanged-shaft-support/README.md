@@ -32,8 +32,11 @@ helices remain a declared GAP; no thread-form verification is claimed.
 
 Front-face diagnostic overlays are registered for every round size in `src/proof.py`.
 They use the shared p.294 front schematic, a 0.570 pt outline, and the printed
-H envelope in both axes. The half-stroke uncertainty and x/y scale ratio are
-reported by vector extraction. Sleeve circles behind X=0 are not section edges;
+H horizontally and mounting pitch P vertically. Vector bounds and opposing
+mounting-circle centers are recorded in data/front-calibration.csv, cited to
+the printed pages in sources.toml. The proof reports independent x/y scales,
+their ratio and half-stroke uncertainty at their mean scale. Unequal scales
+remain visible; no anisotropic correction or model tuning is applied. Sleeve circles behind X=0 are not section edges;
 the comparison is a declared diagnostic GAP, pending CI and side overlays.
 
 Round thick-sleeve types STHRBN, STHRN, SSTHRN, STHRNA, STHRND,
@@ -41,12 +44,14 @@ STHRBNL, STHRNL and SSTHRNL use a separate recipe and the US p.296
 catalog tables. Standard steel/stainless sizes: 8, 10, 12, 13, 15, 16,
 20, 25, 30, 35, 40, 50. Long sleeves: 12, 16, 20, 25, 30, 35, 40, 50.
 5056 aluminum finishes: 8, 10, 12, 16, 20, 25, 30 only.
-The p.297 MB table prints M6 x 6 screws for sizes 40/50, while p.296
-prints M8 support taps. Both printed values are retained; accessory fit
-is not guaranteed. Supplied screws remain metadata only.
+The p.297 MB table prints M8 x 6 screws for sizes 40/50, consistent
+with the p.296 M8 support taps. Supplied screws remain metadata only.
 Thick-sleeve front overlays use the p.296 shared schematic, 0.608 pt
-outline. They remain diagnostic GAPs; side overlays and independent
-second scale references remain outstanding.
+outline. They remain diagnostic GAPs; side overlays remain outstanding. Both round
+and square families now use independent H/P references. Reproduce calibration
+with `python3 -m vendors.misumi.sth.flanged-shaft-support.src.measure_front PDF_DIR`,
+where PDF_DIR contains the supplied 0294.pdf and 0296.pdf. This prints CSV
+and changes no files; the optional PDF dependency is needed only for extraction.
 
 Square standard and long-sleeve supports (2019 US p.294) now have a separate
 `sth-square` recipe: STHSB, STHS, SSTHS, ATHS, STHSBL, STHSL and SSTHSL.

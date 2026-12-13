@@ -1,5 +1,5 @@
 [meta]
-clean_room = "US catalogue only for dimensions. Workbench consulted for variant structure only; no CAD, images or vendor text copied."
+clean_room = "US catalog only for dimensions. Workbench consulted for variant structure only; no CAD, images or vendor text copied."
 edition_note = "2019 US replaces ASEAN Economy tables. Incomplete port; see LANE-NOTES.md."
 [[source]]
 id = "S294"
@@ -3728,3 +3728,35 @@ value = 90
 status = "labelled"
 source = ["S296"]
 page = "296: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 4000
+item = "round front schematic calibration spans"
+status = "measured"
+source = ["S294"]
+page = "294: front view"
+note = "Vector spans: H horizontal 41.635 pt, outer height 41.637 pt, vertical opposing mounting-hole center pitch 28.9639 pt. Cubic path bounds; centers are midpoint of each mounting circle bounds. Half-stroke endpoint uncertainty; shared diagram, no geometry derived or back-solved."
+
+[[dimension]]
+id = 4001
+item = "thick_round front schematic calibration spans"
+status = "measured"
+source = ["S296"]
+page = "296: front view"
+note = "Vector spans: H horizontal 44.079 pt, outer height 44.078 pt, vertical opposing mounting-hole center pitch 30.6631 pt. Cubic path bounds; centers are midpoint of each mounting circle bounds. Half-stroke endpoint uncertainty; shared diagram, no geometry derived or back-solved."
+
+[[dimension]]
+id = 4002
+item = "square front schematic calibration spans"
+status = "measured"
+source = ["S294"]
+page = "294: front view"
+note = "Vector spans: H horizontal 41.563 pt, outer height 41.581 pt, vertical opposing mounting-hole center pitch 28.8019 pt. Cubic path bounds; centers are midpoint of each mounting circle bounds. Half-stroke endpoint uncertainty; shared diagram, no geometry derived or back-solved."
+
+[[dimension]]
+id = 4003
+item = "thick_square front schematic calibration spans"
+status = "measured"
+source = ["S296"]
+page = "296: front view"
+note = "Vector spans: H horizontal 41.131 pt, outer height 41.153 pt, vertical opposing mounting-hole center pitch 28.5044 pt. Cubic path bounds; centers are midpoint of each mounting circle bounds. Half-stroke endpoint uncertainty; shared diagram, no geometry derived or back-solved."
