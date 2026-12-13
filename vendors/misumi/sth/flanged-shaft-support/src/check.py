@@ -26,6 +26,11 @@ def evaluate(part, measurement, faces, flange_thickness=None):
     central.sort(key=lambda h: h['radius'])
     bore = central[0] if len(central) == 3 else None
     sleeve = central[1] if len(central) == 3 else None
+    flange = central[2] if len(central) == 3 else None
+    # An envelope alone does not establish a circular flange. Check the
+    # coaxial outer wall independently of the two bounding-box spans.
+    r.num('flange cylindrical diameter H', float(s['flange_d']),
+          2*flange['radius'] if flange else None, .005, source)
     sleeve_d = 2* sleeve['radius'] if sleeve else None
     wall = sleeve['radius']-bore['radius'] if sleeve and bore else None
     r.num('sleeve diameter D1', float(s['sleeve_d']), sleeve_d, .005, source)
@@ -70,6 +75,8 @@ def evaluate(part, measurement, faces, flange_thickness=None):
         ('bore perpendicularity diameter', '0.02', 'Manufacturing tolerance zone is not measured by the nominal model.'),
         ('set-screw tap count', str(4 if long and int(part.size.rstrip('M')) >= 16 else 2),
          'Set-screw taps are omitted; count is printed in the active side view.'),
+        ('set-screw angular separation', '90 degrees',
+         'Set-screw taps are omitted; angular separation is printed in the front view.'),
     ):
         r.rows.append(('GAP', label, expected, '-', '', source,
                        'DECLARED GAP: '+reason))

@@ -35,7 +35,7 @@ class STH(unittest.TestCase):
     def test_missing_geometry_fails_and_gaps_remain_gaps(self):
         rows = c.evaluate(s.parse('STHRB12'), {}, []).rows
         self.assertTrue(any(row[0] is False for row in rows))
-        self.assertEqual(sum(row[0] == 'GAP' for row in rows), 7)
+        self.assertEqual(sum(row[0] == 'GAP' for row in rows), 8)
 
     def test_round_flange_holes_fit_all_sizes(self):
         # No fillets are used. Hole edges must fit inside the round flange.
@@ -297,7 +297,7 @@ class STH(unittest.TestCase):
                 faces[1]['cylinder']['radius'] += 1
                 self.assertTrue(any(row[0] is False for row in c.evaluate(part, measurement, faces, float(spec['flange_t'])).rows))
                 gaps = [row for row in c.evaluate(part, {}, []).rows if row[0]=='GAP']
-                self.assertEqual(len(gaps), 9 if long and int(size) >= 16 else 7)
+                self.assertEqual(len(gaps), 10 if long and int(size) >= 16 else 8)
                 self.assertTrue(all(row[5]=='S296 p.296' for row in gaps))
                 screws = s.parse(part.code+'-MB').screws
                 self.assertEqual(screws['thread_d'], 6 if size in ('40','50') else int(spec['thread_d']))
@@ -382,3 +382,26 @@ class STH(unittest.TestCase):
         rows = c.evaluate(part, {}, faces).rows
         self.assertTrue(next(row[0] for row in rows if row[1] == 'mounting hole count'))
         self.assertTrue(all(row[0] for row in rows if row[1].startswith('mounting hole ')))
+
+    def test_flange_wall_diameter_is_independent_of_envelope(self):
+        for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY).items():
+            for size in sizes:
+                part = s.parse(typ+size)
+                spec = part.spec
+                flange_r = float(spec['flange_d'])/2
+                for offset in (0, -0.1, 0.1):
+                    faces = [dict(cylinder=dict(radius=radius, axis=[1,0,0],
+                                                origin=[0,0,0]))
+                             for radius in (float(size.rstrip('M'))/2,
+                                            float(spec['sleeve_d'])/2,
+                                            flange_r+offset)]
+                    rows = c.evaluate(part, {}, faces).rows
+                    row = next(r for r in rows if r[1] == 'flange cylindrical diameter H')
+                    with self.subTest(code=part.code, offset=offset):
+                        self.assertIs(row[0], offset == 0)
+                rows = c.evaluate(part, {}, []).rows
+                row = next(r for r in rows if r[1] == 'flange cylindrical diameter H')
+                self.assertIs(row[0], False)
+                angle = next(r for r in rows if r[1] == 'set-screw angular separation')
+                self.assertEqual(angle[0], 'GAP')
+                self.assertEqual(angle[2], '90 degrees')

@@ -3462,3 +3462,21 @@ status = "derived"
 source = ["S296"]
 page = "296: long sleeve D16 and larger side view"
 note = "Two consecutive printed l1 intervals locate the second station at 2*l1 from the mounting face. Each size uses its cited long_screw_at value, without a drawn-only measurement or adjustment. Runtime GAP because taps are omitted."
+
+[[dimension]]
+id = 2419
+item = "round flange set-screw angular separation"
+value = 90
+status = "labelled"
+source = ["S294"]
+page = "294: round flange front view"
+note = "Degrees between the two radial set-screw directions. Runtime GAP because taps are omitted; absolute angular placement is not inferred from this label."
+
+[[dimension]]
+id = 2420
+item = "round flange set-screw angular separation"
+value = 90
+status = "labelled"
+source = ["S296"]
+page = "296: round flange front view"
+note = "Degrees between the two radial set-screw directions. Runtime GAP because taps are omitted; absolute angular placement is not inferred from this label."

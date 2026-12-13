@@ -20,7 +20,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S295 | MISUMI FA 2019 US: Hex Socket Set Screw included alteration table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf | 295; PDF page index 0 |
 | S297 | MISUMI FA 2019 US: thick-sleeve MB accessory table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0296.pdf | 297; PDF page index 0 |
 
-395 cited rows (2 derived, 393 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+397 cited rows (2 derived, 395 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -419,6 +419,8 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 2416 | long sleeve D16 and larger set-screw tap count | 4 | S296 | 296: standard and long sleeve drawings | labelled |
 | 2417 | long sleeve second axial tap station |  | S294 | 294: long sleeve D16 and larger side view | derived |
 | 2418 | long sleeve second axial tap station |  | S296 | 296: long sleeve D16 and larger side view | derived |
+| 2419 | round flange set-screw angular separation | 90 | S294 | 294: round flange front view | labelled |
+| 2420 | round flange set-screw angular separation | 90 | S296 | 296: round flange front view | labelled |
 
 Data tables (every row cites a source id and page):
 
@@ -433,7 +435,7 @@ Data tables (every row cites a source id and page):
 - `data/thick-types.csv`: 8 rows
 - `data/types.csv`: 11 rows
 
-Sources hash: `sha256:40be5b38dae8736fef1b82683ea9a8f1c086b772501cf63481da8b8a59807f73` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:a56eeb32942bae33edf8997fe018a7c136cc929743b717fb1d25737a830d5f26` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -450,7 +452,7 @@ Sources hash: `sha256:40be5b38dae8736fef1b82683ea9a8f1c086b772501cf63481da8b8a59
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Incomplete port: square, compact, end mounting and slit/clamp geometries remain unimplemented.
-- Supplied MB screws are metadata only, not modeled. Set-screw taps and their angular placement are not modeled; printed thread and axial positions are runtime GAP rows.
+- Supplied MB screws are metadata only, not modeled. Set-screw taps and their angular placement are not modeled; printed thread, axial positions and 90 degree angular separation are runtime GAP rows.
 - Tapped mounting M1 is modeled as nominal cylinders; thread helices are a runtime GAP.
 - No chamfers, surface finish thickness or supplied screws modeled. Geometry, diagnostic front overlays and preview await CI; side overlays are absent.
 - No mass or density published on p.294; no mass check claimed.
@@ -462,7 +464,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sth.flanged-shaft-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:40be5b38dae8736fef1b82683ea9a8f1c086b772501cf63481da8b8a59807f73"
+  "sources_hash": "sha256:a56eeb32942bae33edf8997fe018a7c136cc929743b717fb1d25737a830d5f26"
 }
 ```
 
