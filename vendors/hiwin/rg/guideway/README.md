@@ -19,7 +19,7 @@ Printed dimensions come from form G99TE24-2410, chapter 2-9: model numbers
 pp.152-153, length rules p.165, RGH p.166, RGW p.168, dust lengths p.161.
 Design rows remain needs_review. These are envelope models, not Checked parts.
 
-GAPs: drawn-only profiles and flange outlines; auxiliary labeled dimensions;
+GAPs: drawn-only profiles and flange outlines; T/T1 end-face and flange details;
 block mass and rail mass per meter with an independently cited density (printed masses are now transcribed);
 like-for-like drawing overlays and public proofs. Diagnostic end-view hooks cover both series and all sizes, with explicit limitations. End-component transverse envelopes are appearance, approximate; their longitudinal
 extents give the printed L independently of steel length L1. Seals, nipples, tracks
@@ -58,3 +58,7 @@ envelopes. These designs avoid relying on body names assigned by a rectangular
 pattern. The reader routes each of these counts to one design. Accuracy class
 `C` is refused under the model-number rules on printed page 152 before the
 matched-rail Roman suffix is read.
+
+K1/K2 end-port locations, G projection, and H2/H3 axis heights follow the printed
+dimension lines on pp.166/168, with independent checks for every block. Port
+diameters/depths and grease fitting shape are appearance, approximate.

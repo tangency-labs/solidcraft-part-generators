@@ -1,4 +1,4 @@
-"""Independent catalogue checks; unresolved requirements remain explicit GAPs."""
+"""Independent catalog checks; unresolved requirements remain explicit GAPs."""
 from runtime.check import GAP, Rows, run_measure, hole_cylinders
 from runtime.table import read_csv, num
 from .catalogue import DATA
@@ -51,7 +51,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                           'DECLARED GAP: '+reason+
                           ' Shown value is body volume, not this dimension.'))
 
-    # No catalogue field silently disappears from the proof requirements.
+    # No catalog field silently disappears from the proof requirements.
     names = ([] if part.kind == 'block' else ['rails']) + ([part.series.lower()] if part.block else [])
     for name in names:
         for row in read_csv(DATA/(name+'.csv')):
@@ -68,7 +68,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                     if key == 'l' and part.series == 'RGH': continue
                     if key in ('B', 'B1', 'C1', 'T', 'T1') or key == 'C' or key == 'C_'+active or key == 'L1_'+active or key == 'L_'+active: continue
                 if expected is not None:
-                    omission(name+' '+key, expected, 'Rail' if name == 'rails' and part.kind != 'block' else 'Block 1', row['source']+' '+row['page'], 'Feature not modelled independently; envelope checks do not prove this field.')
+                    omission(name+' '+key, expected, 'Rail' if name == 'rails' and part.kind != 'block' else 'Block 1', row['source']+' '+row['page'], 'Feature not modeled independently; envelope checks do not prove this field.')
     source = 'S17 p.165-168'
     if part.kind != 'block':
         holes = [h for h in hole_cylinders(faces.get('Rail', [])) if abs(h['axis'][2]) > .999]
@@ -79,10 +79,10 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
             for i in range(part.holes):
                 hole = candidates[i] if i < len(candidates) else None
                 rows.num(f'rail {key} {i+1} diameter', diameter, 2*hole['radius'] if hole else None, .005, source)
-                rows.num(f'rail {key} {i+1} centre X', part.end_distance+i*part.rail['P'], hole['origin'][0] if hole else None, .005, source)
-                rows.num(f'rail {key} {i+1} centre Y', 0, hole['origin'][1] if hole else None, .005, source)
+                rows.num(f'rail {key} {i+1} center X', part.end_distance+i*part.rail['P'], hole['origin'][0] if hole else None, .005, source)
+                rows.num(f'rail {key} {i+1} center Y', 0, hole['origin'][1] if hole else None, .005, source)
         # Measure P and both end distances directly, rather than claiming that
-        # checking centres against parameters also proves the length rule.
+        # checking centers against parameters also proves the length rule.
         through = sorted([h for h in holes if abs(2*h['radius']-part.rail['d']) < .005],
                          key=lambda h: h['origin'][0])
         complete = len(through) == part.holes and part.holes >= 2
@@ -104,10 +104,10 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
         holes = [h for h in hole_cylinders(faces.get(name, [])) if abs(h['axis'][2]) > .999]
         rows.eq(name+' mounting hole count', 6, len(holes), source)
         box = bodies.get(name, {}).get('bbox', {})
-        centre = (box['min'][0]+box['max'][0])/2 if box else 0
+        center = (box['min'][0]+box['max'][0])/2 if box else 0
         b = part.block
-        expected = [(centre+sign*b['C']/2, y*b['B']/2) for sign in (-1, 1) for y in (-1, 1)]
-        expected += [(centre+sign*(b['C1'] or b['C'])/2, 0) for sign in (-1, 1)]
+        expected = [(center+sign*b['C']/2, y*b['B']/2) for sign in (-1, 1) for y in (-1, 1)]
+        expected += [(center+sign*(b['C1'] or b['C'])/2, 0) for sign in (-1, 1)]
         # Pair positions independently of the expected pattern: do not echo parameters.
         outer = [h for h in holes if abs(h['origin'][1]) > .005]
         inner = [h for h in holes if abs(h['origin'][1]) <= .005]
@@ -119,7 +119,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                 ('B', b['B'], pitch_b),
                 ('B1', b['B1'], (width-pitch_b)/2 if width is not None and pitch_b is not None else None),
                 ('C', b['C'], span(outer, 0, 4)),
-                ('C1' if b['C1'] else 'C centre row', b['C1'] or b['C'], span(inner, 0, 2))]:
+                ('C1' if b['C1'] else 'C center row', b['C1'] or b['C'], span(inner, 0, 2))]:
             rows.num(name+' '+label, spec, actual, .005, source)
         # B1 labels both edge margins. An averaged margin cannot detect a
         # translated hole pattern with the correct B pitch.
@@ -140,7 +140,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
         for j, (x, y) in enumerate(expected):
             hole = min(remaining, key=lambda h: (h['origin'][0]-x)**2+(h['origin'][1]-y)**2) if remaining else None
             if hole: remaining.remove(hole)
-            for label, value, actual in [('M nominal diameter', float(b['M'][1:]), 2*hole['radius'] if hole else None), ('centre X', x, hole['origin'][0] if hole else None), ('centre Y', y, hole['origin'][1] if hole else None)]:
+            for label, value, actual in [('M nominal diameter', float(b['M'][1:]), 2*hole['radius'] if hole else None), ('center X', x, hole['origin'][0] if hole else None), ('center Y', y, hole['origin'][1] if hole else None)]:
                 rows.num(f'{name} hole {j+1} {label}', value, actual, .005, source)
     if part.block and part.series == 'RGW':
         flange = next(r for r in read_csv(DATA/'rgw.csv') if r['size'] == part.size)
@@ -161,18 +161,44 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                          and r['series'] == part.series and r['load'] == part.load)
         for i in range(part.n_blocks):
             body = f'Block {i+1}'
-            for key in ('K1', 'K2', 'G', 'T', 'H2', 'H3', 'block_kg'):
+            for key in ('T', 'block_kg'):
                 omission(body+' '+key, num(block_row[key]), body,
                          block_row['source']+' '+block_row['page'],
                          'Mass not represented: roller tracks and internal reliefs are omitted; '
                          'block end components are approximate envelopes with no material split. '
                          'No cited density or mass match is claimed.' if key == 'block_kg'
                          else 'Auxiliary feature not modeled.')
+    if part.block:
+        detail = next(r for r in supplement if r['size'] == part.size
+                      and r['series'] == part.series and r['load'] == part.load)
+        source = detail['source']+' '+detail['page']
+        for i in range(part.n_blocks):
+            name = f'Block {i+1}'
+            box = bodies.get(name, {}).get('bbox')
+            center = (box['min'][0]+box['max'][0])/2 if box else None
+            for side, end in ((-1, 'front'), (1, 'rear')):
+                cylinders = hole_cylinders(faces.get(name+f' {end} end envelope (appearance, approximate)', []))
+                for axis, label, datum in ((2, 'K1', part.block['C']/2),
+                                           (1, 'K2', part.block['L1']/2)):
+                    group = [h for h in cylinders if abs(h['axis'][axis]) > .999]
+                    rows.eq(f'{name} {label} {end} axis count', 1, len(group), source)
+                    origin = group[0]['origin'] if len(group) == 1 else None
+                    actual = side*(origin[0]-center)-datum if origin and center is not None else None
+                    rows.num(f'{name} {label} {end}', num(detail[label]), actual, .005, source)
+                    if axis == 1:
+                        rows.num(f'{name} H3 {end}', num(detail['H3']),
+                                 box['max'][2]-origin[2] if origin and box else None, .005, source)
+            grease = bodies.get(name+' grease fitting (appearance, approximate)', {}).get('bbox')
+            rows.num(name+' G', num(detail['G']),
+                     grease['max'][0]-grease['min'][0] if grease else None, .005, source)
+            rows.num(name+' H2', num(detail['H2']),
+                     box['max'][2]-(grease['max'][2]+grease['min'][2])/2 if box and grease else None,
+                     .005, source)
     return rows
 
 
 def check(part, design, out):
-    names = (['Rail'] if part.kind != 'block' else []) + [f'Block {i+1}'+suffix for i in range(part.n_blocks) for suffix in ('', ' front end envelope (appearance, approximate)', ' rear end envelope (appearance, approximate)')]
+    names = (['Rail'] if part.kind != 'block' else []) + [f'Block {i+1}'+suffix for i in range(part.n_blocks) for suffix in ('', ' front end envelope (appearance, approximate)', ' rear end envelope (appearance, approximate)', ' grease fitting (appearance, approximate)')]
     commands = [{'command': 'inspect.measure', 'params': {}}]
     commands += [{'command': 'model.faces', 'params': {'body': name}} for name in names]
     if part.kind != 'block':
@@ -186,9 +212,9 @@ def check(part, design, out):
     # of the cylinder's unbounded surface origin.
     for i in range(part.n_blocks):
         b = part.block
-        centre = 0 if part.kind == 'block' else (part.rail_length/2 + (i-(part.n_blocks-1)/2)*(b['L']+10))
-        positions = [(centre+x*b['C']/2, y*b['B']/2) for x in (-1, 1) for y in (-1, 1)]
-        positions += [(centre+x*(b['C1'] or b['C'])/2, 0) for x in (-1, 1)]
+        center = 0 if part.kind == 'block' else (part.rail_length/2 + (i-(part.n_blocks-1)/2)*(b['L']+10))
+        positions = [(center+x*b['C']/2, y*b['B']/2) for x in (-1, 1) for y in (-1, 1)]
+        positions += [(center+x*(b['C1'] or b['C'])/2, 0) for x in (-1, 1)]
         for x, y in positions:
             commands.append({'command': 'inspect.measure', 'params': {'items': [
                 {'type': 'face', 'body': f'Block {i+1}', 'point': point} for point in (
@@ -196,7 +222,7 @@ def check(part, design, out):
                     [x, y+float(b['M'][1:])/2+1, b['H']])]}})
     if part.kind == 'block':
         b = part.block
-        # At the longitudinal centre neither the end holes nor end envelopes
+        # At the longitudinal center neither the end holes nor end envelopes
         # interrupt the channel side wall. Both points lie on existing faces.
         height = (b['H1']+part.rail['HR'])/2
         for side in (-1, 1):

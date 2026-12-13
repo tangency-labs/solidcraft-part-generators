@@ -3,6 +3,51 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "aux_h3",
+        "expression": "10.1",
+        "unit": "mm",
+        "comment": "S17 p.166/168 printed port location; size from independent supplement row"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "aux_h2",
+        "expression": "7.6",
+        "unit": "mm",
+        "comment": "S17 p.166/168 printed port location; size from independent supplement row"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "aux_g",
+        "expression": "5.3",
+        "unit": "mm",
+        "comment": "S17 p.166/168 printed port location; size from independent supplement row"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "aux_k2",
+        "expression": "4.7",
+        "unit": "mm",
+        "comment": "S17 p.166/168 printed port location; size from independent supplement row"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "aux_k1",
+        "expression": "13.4",
+        "unit": "mm",
+        "comment": "S17 p.166/168 printed port location; size from independent supplement row"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "rail_length",
         "expression": "1000.0",
         "unit": "mm",
@@ -650,6 +695,182 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Block 1 front top port (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "(rail_length/2+(0-(2-1)/2)*(block_length+10))+-1*(hole_c/2+aux_k1)",
+          0,
+          "block_height-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1 front end envelope (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Block 1 front side port (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "(rail_length/2+(0-(2-1)/2)*(block_length+10))+-1*(body_length/2+aux_k2)",
+          "-block_width/2",
+          "block_height-aux_h3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1 front end envelope (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Block 1 rear top port (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "(rail_length/2+(0-(2-1)/2)*(block_length+10))+1*(hole_c/2+aux_k1)",
+          0,
+          "block_height-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1 rear end envelope (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Block 1 rear side port (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "(rail_length/2+(0-(2-1)/2)*(block_length+10))+1*(body_length/2+aux_k2)",
+          "-block_width/2",
+          "block_height-aux_h3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 1 rear end envelope (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Block 1 grease fitting (appearance, approximate)",
+        "body_name": "Block 1 grease fitting (appearance, approximate)",
+        "diameter": "2",
+        "height": "aux_g",
+        "axis": "X",
+        "base": [
+          "(rail_length/2+(0-(2-1)/2)*(block_length+10))-block_length/2-aux_g",
+          0,
+          "block_height-aux_h2"
+        ],
+        "operation": "new"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Block 2 front top port (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "(rail_length/2+(1-(2-1)/2)*(block_length+10))+-1*(hole_c/2+aux_k1)",
+          0,
+          "block_height-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 2 front end envelope (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Block 2 front side port (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "(rail_length/2+(1-(2-1)/2)*(block_length+10))+-1*(body_length/2+aux_k2)",
+          "-block_width/2",
+          "block_height-aux_h3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 2 front end envelope (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Block 2 rear top port (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "(rail_length/2+(1-(2-1)/2)*(block_length+10))+1*(hole_c/2+aux_k1)",
+          0,
+          "block_height-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 2 rear end envelope (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Block 2 rear side port (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "(rail_length/2+(1-(2-1)/2)*(block_length+10))+1*(body_length/2+aux_k2)",
+          "-block_width/2",
+          "block_height-aux_h3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "Block 2 rear end envelope (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "Block 2 grease fitting (appearance, approximate)",
+        "body_name": "Block 2 grease fitting (appearance, approximate)",
+        "diameter": "2",
+        "height": "aux_g",
+        "axis": "X",
+        "base": [
+          "(rail_length/2+(1-(2-1)/2)*(block_length+10))-block_length/2-aux_g",
+          0,
+          "block_height-aux_h2"
+        ],
+        "operation": "new"
+      }
+    },
+    {
       "command": "config.configure",
       "params": {
         "params": [
@@ -671,7 +892,12 @@
           "hole_c",
           "hole_axis",
           "thread_d",
-          "thread_depth"
+          "thread_depth",
+          "aux_k1",
+          "aux_k2",
+          "aux_g",
+          "aux_h2",
+          "aux_h3"
         ],
         "features": []
       }
@@ -699,7 +925,12 @@
           "param:hole_c": "50",
           "param:hole_axis": "50",
           "param:thread_d": "5.0",
-          "param:thread_depth": "8"
+          "param:thread_depth": "8",
+          "param:aux_k1": "18.8",
+          "param:aux_k2": "6",
+          "param:aux_g": "5.3",
+          "param:aux_h2": "8.3",
+          "param:aux_h3": "8.3"
         }
       }
     },
@@ -726,7 +957,12 @@
           "param:hole_c": "50",
           "param:hole_axis": "50",
           "param:thread_d": "8.0",
-          "param:thread_depth": "12"
+          "param:thread_depth": "12",
+          "param:aux_k1": "22.5",
+          "param:aux_k2": "10",
+          "param:aux_g": "12",
+          "param:aux_h2": "16",
+          "param:aux_h3": "19.6"
         }
       }
     },
@@ -753,7 +989,12 @@
           "param:hole_c": "40",
           "param:hole_axis": "35",
           "param:thread_d": "6.0",
-          "param:thread_depth": "8"
+          "param:thread_depth": "8",
+          "param:aux_k1": "23.8",
+          "param:aux_k2": "6",
+          "param:aux_g": "5.3",
+          "param:aux_h2": "4.3",
+          "param:aux_h3": "4.3"
         }
       }
     },
@@ -780,7 +1021,12 @@
           "param:hole_c": "45",
           "param:hole_axis": "40",
           "param:thread_d": "8.0",
-          "param:thread_depth": "9.5"
+          "param:thread_depth": "9.5",
+          "param:aux_k1": "15.75",
+          "param:aux_k2": "7.25",
+          "param:aux_g": "12",
+          "param:aux_h2": "6.2",
+          "param:aux_h3": "6"
         }
       }
     }

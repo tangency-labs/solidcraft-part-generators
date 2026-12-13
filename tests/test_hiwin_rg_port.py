@@ -158,7 +158,7 @@ class RGMountingDepth(unittest.TestCase):
             captured = []
             def measure(design, commands, out, prefix):
                 captured.extend(commands)
-                names = (int(part.kind != 'block') + 3*part.n_blocks)
+                names = (int(part.kind != 'block') + 4*part.n_blocks)
                 replies = [dict(bodies=[])] + [dict(faces=[])]*names
                 if part.kind != 'block':
                     replies.append(dict(distance_mm=part.rail['h']))
@@ -173,7 +173,7 @@ class RGMountingDepth(unittest.TestCase):
             self.assertTrue(all(r[0] is True for r in depths))
             if part.kind != 'block':
                 self.assertIs(next(r[0] for r in rows if r[1] == 'rail h counterbore depth'), True)
-            floor_start = 1+int(part.kind != 'block')+3*part.n_blocks+int(part.kind != 'block')
+            floor_start = 1+int(part.kind != 'block')+4*part.n_blocks+int(part.kind != 'block')
             floor_commands = captured[floor_start:floor_start+6*part.n_blocks]
             self.assertEqual(len(floor_commands), 6*part.n_blocks)
             for command in floor_commands:
@@ -316,19 +316,18 @@ class RGAuxiliaryInstances(unittest.TestCase):
         part = rg.parse('RGH20CA2R1000ZAH')
         def omissions(bodies):
             return {r[1]: r for r in RGIndependentRows.check.evaluate(
-                part, dict(bodies=bodies), {}).rows
-                if 'body volume mm3 shown' in r[1]}
+                part, dict(bodies=bodies), {}).rows}
         bodies = [dict(name=f'Block {i}', volume_mm3=100+i) for i in (1, 2)]
         rows = omissions(bodies)
         for i in (1, 2):
-            for key in ('K1', 'K2', 'G', 'T', 'H2', 'H3', 'block_kg'):
+            for key in ('T', 'block_kg'):
                 row = rows[f'Block {i} {key} (body volume mm3 shown)']
                 self.assertEqual(row[0], GAP)
                 self.assertEqual(float(row[3]), 100+i)
         bodies.pop()
         rows = omissions(bodies)
-        self.assertEqual(rows['Block 1 K1 (body volume mm3 shown)'][0], GAP)
-        self.assertEqual(rows['Block 2 K1 (body volume mm3 shown)'][0], GAP)
+        self.assertEqual(rows['Block 1 K1 front'][0], False)
+        self.assertEqual(rows['Block 2 K1 front'][0], False)
         self.assertEqual(sum('rail_kg_m' in name for name in rows), 1)
 
     def test_standalone_block_reports_no_rail_mass(self):
@@ -569,3 +568,34 @@ class RGFlangeDeclarations(unittest.TestCase):
                     r for r in read_csv(
                         DIRECTORY/'data/rgw.csv') if r['size'] == size)['T1']))
             self.assertFalse(any(r[1].startswith(('rgw T ', 'rgw T1 ')) for r in rows))
+
+class RGAuxiliaryAxes(unittest.TestCase):
+    def test_each_printed_size_and_load_uses_distinct_datums(self):
+        from runtime.table import read_csv
+        RGIndependentRows.setUpClass()
+        for detail in read_csv(DIRECTORY/'data/supplement.csv'):
+            code = detail['series']+detail['size']+detail['load']+('A' if detail['series']=='RGH' else 'C')
+            part = rg.parse(code)
+            b = part.block
+            box = dict(min=[-b['L1']/2,-b['W']/2,b['H1']], max=[b['L1']/2,b['W']/2,b['H']])
+            grease = dict(min=[-b['L']/2-float(detail['G']),-1,b['H']-float(detail['H2'])-1],
+                          max=[-b['L']/2,1,b['H']-float(detail['H2'])+1])
+            bodies = [dict(name='Block 1', bbox=box),dict(name='Block 1 grease fitting (appearance, approximate)',bbox=grease)]
+            faces = {}
+            for sign,end in ((-1,'front'),(1,'rear')):
+                faces[f'Block 1 {end} end envelope (appearance, approximate)'] = [
+                    dict(cylinder=dict(axis=[0,0,1],radius=1,origin=[sign*(b['C']/2+float(detail['K1'])),0,b['H']-2])),
+                    dict(cylinder=dict(axis=[0,1,0],radius=1,origin=[sign*(b['L1']/2+float(detail['K2'])),-b['W']/2,b['H']-float(detail['H3'])]))]
+            def auxiliary():
+                return [r for r in RGIndependentRows.check.evaluate(part,dict(bodies=bodies),faces).rows
+                        if any(' '+k+' ' in r[1] or r[1].endswith(' '+k) for k in ('K1','K2','G','H2','H3'))]
+            with self.subTest(code=code):
+                self.assertEqual(len(auxiliary()),12)
+                self.assertTrue(all(r[0] is True for r in auxiliary()))
+                for group in faces.values():
+                    for face in group:
+                        face['cylinder']['origin'][0] += .25
+                self.assertEqual(sum(r[0] is False for r in auxiliary()),4)
+                grease['min'][0] -= .25
+                grease['max'][2] += .5
+                self.assertEqual(sum(r[0] is False for r in auxiliary()),6)

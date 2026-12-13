@@ -182,7 +182,7 @@ fn resolve(fields) {
  let key = code.sub_string(2,5);
  if dust != "NONE" { key += "+" + dust; }
  let values = #{};
- for name in ["block_width","block_height","block_bottom","block_length","body_length","hole_b","hole_c","hole_axis","thread_d","thread_depth"] {
+ for name in ["block_width","block_height","block_bottom","block_length","body_length","hole_b","hole_c","hole_axis","thread_d","thread_depth","aux_k1","aux_k2","aux_g","aux_h2","aux_h3"] {
  let value = table("dimensions",key,name);
  let value_type = type_of(value);
  let rejected = value_type == "()";

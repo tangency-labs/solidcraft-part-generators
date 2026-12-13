@@ -1,4 +1,4 @@
-"""Diagnostic end-view comparisons, with unmodelled detail declared explicitly."""
+"""Diagnostic end-view comparisons, with unmodeled detail declared explicitly."""
 from .catalogue import parse, SIZES
 
 URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
@@ -45,7 +45,7 @@ def notes(code, props, drw):
     return [
         'Diagnostic comparison only: front end elevation contains caps, nipples and hidden lines absent from the section. It is not a proved outline match.',
         scale_note,
-        'GAP: flange steps, roller tracks and auxiliary labelled geometry remain incomplete. Drawn-only values and half-stroke uncertainty have not been established.',
+        'GAP: flange steps, roller tracks and T/T1 end-face detail remain incomplete. Drawn-only values and half-stroke uncertainty have not been established.',
         'Printed block kg and rail kg/m are in data/supplement.csv. GAP: roller tracks and internal reliefs are omitted, and approximate end envelopes have no material split; mass is not counted as a pass.',
         'Standalone block section has no rail. End-view overlay is diagnostic until a like-for-like exterior face and path selection are proved.',
     ]
