@@ -136,10 +136,11 @@ def circular_boundaries(edges):
 
     Three points and the measured arc length must agree. Straight edges,
     non-circular curves and tilted circles cannot establish a hole depth.
-    Split arcs at the same height are merged later at their cylinder axis.
+    Split arcs must cover the entire circumference at the same height.
+    Duplicate or overlapping arcs cannot fill a missing angular interval.
     """
     from runtime.proof.section import Edge
-    circles = []
+    groups = []
     for edge in edges:
         if not isinstance(edge, dict):
             continue
@@ -162,7 +163,30 @@ def circular_boundaries(edges):
             continue
         if abs(arc.length()-edge['length']) > 1e-7*max(1, edge['length']):
             continue
-        circles.append((arc.c[0], arc.c[1], arc.r, a[2]))
+        key = (arc.c[0], arc.c[1], arc.r, a[2])
+        group = next((g for g in groups if all(abs(x-y) < 1e-7
+                                              for x, y in zip(g[0], key))), None)
+        if group is None:
+            group = (key, [])
+            groups.append(group)
+        turn = 2*math.pi
+        start = (arc.t0 + min(0, arc.sw)) % turn
+        end = start + abs(arc.sw)
+        group[1].append((start, min(end, turn)))
+        if end > turn:
+            group[1].append((0, end-turn))
+    circles = []
+    for key, intervals in groups:
+        covered = 0.0
+        complete = True
+        # Compare arc-length gaps in mm, independently of the circle radius.
+        for start, end in sorted(intervals):
+            if (start-covered)*key[2] > 1e-7:
+                complete = False
+                break
+            covered = max(covered, end)
+        if complete and (2*math.pi-covered)*key[2] <= 1e-7:
+            circles.append(key)
     return circles
 
 

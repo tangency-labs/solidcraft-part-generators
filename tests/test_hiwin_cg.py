@@ -741,3 +741,41 @@ class CGAssemblyInterfaces(unittest.TestCase):
         rows = self.checker.evaluate_assembly(part, measurement).rows
         for name in ('component rail rail.d', 'component block 1 block.M', 'component block 2 block.M'):
             self.assertIs(next(r for r in rows if r[1] == name)[0], False)
+
+
+class CGCircularCoverage(unittest.TestCase):
+    setUpClass = classmethod(CGChecks.setUpClass.__func__)
+
+    @staticmethod
+    def arc(start, sweep, radius=3):
+        import math
+        def point(angle):
+            return [10+radius*math.cos(angle), 20+radius*math.sin(angle), 7]
+        return dict(start=point(start), mid=point(start+sweep/2),
+                    end=point(start+sweep), length=radius*abs(sweep))
+
+    def test_complete_split_circles_in_both_directions(self):
+        import math
+        for radius in (2.25, 3, 7, 10):
+            for direction in (-1, 1):
+                arcs = [self.arc(.3+direction*i*math.pi/2,
+                                 direction*math.pi/2, radius) for i in range(4)]
+                circles = self.checker.circular_boundaries(arcs)
+                self.assertEqual(len(circles), 1)
+                for got, expected in zip(circles[0], (10, 20, radius, 7)):
+                    self.assertAlmostEqual(got, expected)
+                self.assertEqual(self.checker.circular_boundaries(arcs[:-1]), [])
+
+    def test_duplicate_arcs_do_not_complete_a_circle(self):
+        import math
+        half = self.arc(0, math.pi)
+        self.assertEqual(self.checker.circular_boundaries([half]*4), [])
+        self.assertEqual(self.checker.circular_boundaries(
+            [half, self.arc(math.pi/2, math.pi)]), [])
+
+    def test_split_arcs_on_different_levels_cannot_join(self):
+        import math
+        a, b = self.arc(0, math.pi), self.arc(math.pi, math.pi)
+        for point in ('start', 'mid', 'end'):
+            b[point][2] += .1
+        self.assertEqual(self.checker.circular_boundaries([a, b]), [])
