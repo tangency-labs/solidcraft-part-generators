@@ -108,7 +108,10 @@ def parse(code, **opts):
         spec = BLOCKS[model]
     else:
         spec = BOTTOM[size] if fields['rail_mount'] == 'T' else BLOCKS['WEH' + str(size) + 'CA']
-    length = int(fields.get('length', 0))
+    length_text = fields.get('length', '')
+    if length_text and (len(length_text) > 4 or length_text.startswith('0')):
+        raise ValueError('pp.63,72: rail length must be 100 to 4000 mm, without leading zeros')
+    length = int(length_text or 0)
     stations, end = rail_layout(size, length) if length else (0, 0)
     if kind == 'assembly' and int(fields['count']) * float(spec['L']) > length:
         raise ValueError('p.73/74: block envelopes cannot fit on this rail length')

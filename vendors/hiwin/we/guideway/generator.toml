@@ -18,7 +18,7 @@ vendor = "HIWIN"
 [[declares.matches]]
 id = "we-rail"
 generator = "we-rail"
-pattern = '^WER(?:17|21|27|35|50)R[0-9]+[CHP]$'
+pattern = '^WER(?:17|21|27|35|50)R[0-9]+[CHP](?:\+RC)?$'
 flags = "i"
 confidence = "possible"
 examples = ["WER17R110C", "WER50R3000P"]
@@ -27,7 +27,7 @@ negative_examples = ["WER17T110C", "WEH17CAZAC"]
 [[declares.matches]]
 id = "we-bottom-rail"
 generator = "we-bottom-rail"
-pattern = '^WER(?:17|21|27|35|50)T[0-9]+[CHP]$'
+pattern = '^WER(?:17|21|27|35|50)T[0-9]+[CHP](?:\+RC)?$'
 flags = "i"
 confidence = "possible"
 examples = ["WER17T110C", "WER50T3000P"]

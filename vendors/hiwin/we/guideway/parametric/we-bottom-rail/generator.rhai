@@ -18,7 +18,7 @@ fn validate_rail(code, mounting) {
         refuse("design", "p.62: use the rail design matching the R or T mounting field");
     }
     if code.contains("+") {
-        refuse("options", "p.62: rail options allow RC only; RC caps are not yet modeled by this design");
+        refuse("options", "p.62: rail options allow RC only; RC caps are omitted; no other rail option is permitted");
     }
     if code.contains("E") && code.sub_string(6).contains("E") {
         refuse("special", "p.62: special E rails require a customer drawing");
@@ -48,7 +48,11 @@ fn validate_rail(code, mounting) {
 
 // Equal-end rail lengths, S1 p.72 Eq.2.3.
 fn resolve(fields) {
-    let code = fields.ordering_code.to_upper();
+    let ordering_code = fields.ordering_code.to_upper();
+    let code = ordering_code;
+    if code.ends_with("+RC") {
+        code = code.sub_string(0, code.len() - 3);
+    }
     validate_rail(code, "T");
     let configuration = table("bottom_rail_codes", code, "configuration");
     let rail_length = parse_int(code.sub_string(6, code.len() - 7));
@@ -56,8 +60,8 @@ fn resolve(fields) {
     if configuration == () || end_distance == () {
         refuse("end_distance", "p.72 Eq.2.3: no equal-end station layout is available");
     }
-    let params = #{ ordering_code: code, rail_length: rail_length.to_string(), end_distance: end_distance.to_string() };
-    let props = #{ part_number: code, description: "HIWIN WE rail development envelope. S1 pp.72,75. Raceway geometry, rounds and chamfers not modeled. Nominal blind thread envelopes; thread helices not modeled. Not made or checked by HIWIN." };
+    let params = #{ ordering_code: ordering_code, rail_length: rail_length.to_string(), end_distance: end_distance.to_string() };
+    let props = #{ part_number: ordering_code, description: "HIWIN WE rail development envelope. S1 pp.72,75. Raceway geometry, rounds and chamfers not modeled. Nominal blind thread envelopes; thread helices not modeled. RC caps are omitted (appearance, approximate). Not made or checked by HIWIN." };
     #{ configuration: configuration.to_string(), parameters: params, properties: props }
 }
 

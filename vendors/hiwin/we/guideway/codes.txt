@@ -46,3 +46,7 @@ WER21T100H
 WER27R101C
 WER35T101P
 WER50R4000H
+
+# Canonical length fields, pp.63,72
+!WER17R0110P # Length field must not have leading zeros
+!WEW27CC2R01000ZAP # Assembly length field must not have leading zeros

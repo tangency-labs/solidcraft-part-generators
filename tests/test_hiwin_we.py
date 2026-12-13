@@ -432,3 +432,28 @@ class AllRailLengths(unittest.TestCase):
                 self.assertEqual(active, part.stations * (4 if design == 'we-rail' else 2), row[0])
                 self.assertEqual(float(row[-1]), part.end, row[0])
                 self.assertEqual((part.stations - 1) * float(part.spec['P']) + 2 * float(row[-1]), part.length)
+
+class RailOptionParity(unittest.TestCase):
+    def test_rc_reader_keeps_ordering_code_and_uses_base_lookup(self):
+        for design in ('we-rail', 'we-bottom-rail'):
+            reader = (ROOT / 'vendors/hiwin/we/guideway/parametric' / design / 'generator.rhai').read_text()
+            self.assertIn('if code.ends_with("+RC")', reader)
+            self.assertIn('code = code.sub_string(0, code.len() - 3)', reader)
+            self.assertIn('ordering_code: ordering_code', reader)
+            self.assertIn('part_number: ordering_code', reader)
+            self.assertIn('validate_rail(code,', reader)
+
+    def test_noncanonical_length_is_refused_before_integer_conversion(self):
+        for code in ('WER17R0110P', 'WER21T000100C',
+                     'WEW27CC2R01000ZAP', 'WER50R' + '9' * 5000 + 'P'):
+            with self.subTest(code=code[:40]), self.assertRaisesRegex(ValueError, 'without leading zeros'):
+                parse(code)
+
+    def test_registration_accepts_rc_for_all_rail_sizes(self):
+        import re
+        import tomllib
+        manifest = tomllib.loads((ROOT / 'vendors/hiwin/we/guideway/generator.toml').read_text())
+        for entry in manifest['declares']['matches']:
+            mounting = 'R' if entry['id'] == 'we-rail' else 'T'
+            for size in BOTTOM:
+                self.assertIsNotNone(re.fullmatch(entry['pattern'], f'WER{size}{mounting}1000P+RC'))
