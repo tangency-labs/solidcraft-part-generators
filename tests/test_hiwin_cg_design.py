@@ -177,6 +177,25 @@ class CGRegistration(unittest.TestCase):
 
 
 class CGPackageLimits(unittest.TestCase):
+    def test_measurement_import_must_be_available_at_module_scope(self):
+        spec = importlib.util.spec_from_file_location('cg_import_audit', GEN / 'src/package_audit.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for source in ('from runtime.check import Rows, run_measure',
+                       'from runtime.check import (Rows, run_measure as run_measure)'):
+            self.assertEqual(module.check_import_errors(source), [])
+        for source in ('# from runtime.check import run_measure',
+                       '"from runtime.check import run_measure"',
+                       'def check():\n    from runtime.check import run_measure',
+                       'if False:\n    from runtime.check import run_measure',
+                       'from runtime.check import run_measure as hidden',
+                       'from runtime.check import *',
+                       'from other.check import run_measure',
+                       'from .runtime.check import run_measure',
+                       'def broken('):
+            with self.subTest(source=source):
+                self.assertTrue(module.check_import_errors(source))
+
     def test_package_limits(self):
         spec = importlib.util.spec_from_file_location('cg_package_audit', GEN / 'src/package_audit.py')
         module = importlib.util.module_from_spec(spec)

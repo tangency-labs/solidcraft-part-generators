@@ -2,6 +2,7 @@
 
 Run from the repository root with python3 followed by this file's path.
 """
+import ast
 import csv
 import json
 from pathlib import Path
@@ -39,6 +40,21 @@ def reader_errors(source):
     return errors
 
 
+def check_import_errors(source):
+    """Require the measurement helper at module scope, as CI loads it there."""
+    try:
+        module = ast.parse(source)
+    except SyntaxError as error:
+        return [f'check module syntax error on line {error.lineno}']
+    for node in module.body:
+        if (isinstance(node, ast.ImportFrom) and node.level == 0
+                and node.module == 'runtime.check'
+                and any(alias.name == 'run_measure' and alias.asname in (None, 'run_measure')
+                        for alias in node.names)):
+            return []
+    return ['check module must import run_measure from runtime.check at top level']
+
+
 def audit(generator=GEN):
     from runtime.rhai_depth import depths
 
@@ -48,6 +64,9 @@ def audit(generator=GEN):
         module = target.split(':')[0]
         if not (generator / 'src' / (module + '.py')).is_file():
             failures.append(f'entry {entry}: missing module {module}')
+        elif entry == 'check':
+            failures.extend(check_import_errors(
+                (generator / 'src' / (module + '.py')).read_text()))
     for package in sorted((generator / 'parametric').iterdir()):
         if not package.is_dir():
             continue
