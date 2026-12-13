@@ -42,6 +42,24 @@ def specification_rows():
     return rows
 
 
+
+def rail_datums(rows, spec, lo, hi, source):
+    """Tie the measured envelope to the hole-pattern coordinate frame.
+
+    Extents alone cannot establish that the rail surrounds its mounting holes.
+    The section datum is the width center at the underside, shared by both
+    independent bore probes. These coordinates derive from WR and HR rather
+    than introducing new catalog dimensions.
+    """
+    for axis, name, low, high in [
+            (0, 'transverse', -float(spec['WR']) / 2, float(spec['WR']) / 2),
+            (2, 'vertical', 0, float(spec['HR']))]:
+        rows.num(name + ' minimum datum', low, lo[axis] if lo else None,
+                 .005, source, 'Section datum: width center at rail underside')
+        rows.num(name + ' maximum datum', high, hi[axis] if hi else None,
+                 .005, source, 'Section datum: width center at rail underside')
+
+
 def evaluate_rail(part, measurement, faces, depths):
     """Check top-mounted rail geometry; no recipe parameters are consulted.
 
@@ -62,6 +80,7 @@ def evaluate_rail(part, measurement, faces, depths):
             len(bodies) if all(b.get('closed') for b in bodies) else 0, source)
     bounds = bodies[0].get('bbox', {}) if len(bodies) == 1 else {}
     lo, hi = bounds.get('min'), bounds.get('max')
+    rail_datums(rows, spec, lo, hi, source)
     for axis, label, expected in [(0, 'WR', float(spec['WR'])),
                                   (1, 'rail length', part.length),
                                   (2, 'HR', float(spec['HR']))]:
@@ -166,6 +185,7 @@ def evaluate_bottom_rail(part, measurement, faces, depths):
             len(bodies) if all(b.get('closed') for b in bodies) else 0, source)
     bounds = bodies[0].get('bbox', {}) if len(bodies) == 1 else {}
     lo, hi = bounds.get('min'), bounds.get('max')
+    rail_datums(rows, spec, lo, hi, source)
     for axis, label, expected in [(0, 'WR', float(spec['WR'])),
                                   (1, 'rail length', part.length),
                                   (2, 'HR', float(spec['HR']))]:

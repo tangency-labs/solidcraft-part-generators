@@ -480,3 +480,33 @@ class RailEndFit(unittest.TestCase):
         self.assertTrue(rail_holes_fit(17, 3, 'T'))
         self.assertFalse(rail_holes_fit(17, 3.75, 'R'))
         self.assertFalse(rail_holes_fit(17, 2, 'T'))
+
+
+class RailDatumMeasurements(unittest.TestCase):
+    def test_translated_envelope_cannot_pass_extent_checks(self):
+        from copy import deepcopy
+        from hiwin_we_test.check import evaluate_bottom_rail, evaluate_rail
+        fixture = RailMeasurements().fixture()
+        for axis in (0, 2):
+            moved = deepcopy(fixture)
+            for bound in ('min', 'max'):
+                moved[1]['bodies'][0]['bbox'][bound][axis] += 1
+            rows = evaluate_rail(*moved).rows
+            self.assertTrue(any(r[0] is False and 'datum' in r[1] for r in rows))
+        # The bottom design must use the same section datum as the top design.
+        part = parse('WER17T110P')
+        body = fixture[1]
+        for axis in (0, 2):
+            moved = deepcopy(body)
+            for bound in ('min', 'max'):
+                moved['bodies'][0]['bbox'][bound][axis] += 1
+            rows = evaluate_bottom_rail(part, moved, [], []).rows
+            self.assertTrue(any(r[0] is False and 'datum' in r[1] for r in rows))
+
+    def test_missing_bounds_are_failures_not_exceptions(self):
+        from hiwin_we_test.check import rail_datums
+        from runtime.check import Rows
+        for lo, hi in ((None, None), ([-16.5, 0, 0], None)):
+            rows = Rows()
+            rail_datums(rows, BLOCKS['WEH17CA'], lo, hi, 'S1 printed p.73')
+            self.assertTrue(any(r[0] is False for r in rows.rows))
