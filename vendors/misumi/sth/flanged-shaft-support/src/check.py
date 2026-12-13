@@ -43,6 +43,17 @@ def evaluate(part, measurement, faces, flange_thickness=None):
     screw_key = 'long_screw_at' if long else 'screw_at'
     for key in (screw_key, 'thread_d'):
         r.rows.append(('GAP', key, s[key], '-', '', source, 'DECLARED GAP: independent probes not implemented; taps omitted. No measured pass claimed.'))
+    # These manufacturing requirements cannot be inferred from ideal CAD faces.
+    for label, expected, reason in (
+        ('bore surface roughness', '1.6', 'Surface texture is not represented by the solid.'),
+        ('mounting face surface roughness', '1.6', 'Surface texture is not represented by the solid.'),
+        ('general surface roughness', '6.3', 'Surface texture is not represented by the solid.'),
+        ('bore perpendicularity diameter', '0.02', 'Manufacturing tolerance zone is not measured by the nominal model.'),
+        ('set-screw tap count', str(4 if long and int(part.size.rstrip('M')) >= 16 else 2),
+         'Set-screw taps are omitted; count is printed in the active side view.'),
+    ):
+        r.rows.append(('GAP', label, expected, '-', '', source,
+                       'DECLARED GAP: '+reason))
     if part.screws is not None:
         for key in ('thread_d', 'length', 'count'):
             r.rows.append(('GAP', 'MB supplied screw '+key, str(part.screws[key]), '-', '',

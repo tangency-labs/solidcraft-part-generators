@@ -20,7 +20,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S295 | MISUMI FA 2019 US: Hex Socket Set Screw included alteration table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf | 295; PDF page index 0 |
 | S297 | MISUMI FA 2019 US: thick-sleeve MB accessory table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0296.pdf | 297; PDF page index 0 |
 
-381 cited rows (381 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+393 cited rows (393 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -405,6 +405,18 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 2402 | Thick sleeve MB M5 x 4 | 4 | S297 | 297: Alterations accessory table | labelled |
 | 2403 | Thick sleeve MB M6 x 5 | 5 | S297 | 297: Alterations accessory table | labelled |
 | 2404 | Thick sleeve MB M6 x 6 | 6 | S297 | 297: Alterations accessory table | labelled |
+| 2405 | bore surface roughness | 1.6 | S294 | 294: standard and long sleeve drawings | labelled |
+| 2406 | mounting face surface roughness | 1.6 | S294 | 294: standard and long sleeve drawings | labelled |
+| 2407 | general surface roughness | 6.3 | S294 | 294: standard and long sleeve drawings | labelled |
+| 2408 | bore perpendicularity diameter | 0.02 | S294 | 294: standard and long sleeve drawings | labelled |
+| 2409 | standard set-screw tap count | 2 | S294 | 294: standard and long sleeve drawings | labelled |
+| 2410 | long sleeve D16 and larger set-screw tap count | 4 | S294 | 294: standard and long sleeve drawings | labelled |
+| 2411 | bore surface roughness | 1.6 | S296 | 296: standard and long sleeve drawings | labelled |
+| 2412 | mounting face surface roughness | 1.6 | S296 | 296: standard and long sleeve drawings | labelled |
+| 2413 | general surface roughness | 6.3 | S296 | 296: standard and long sleeve drawings | labelled |
+| 2414 | bore perpendicularity diameter | 0.02 | S296 | 296: standard and long sleeve drawings | labelled |
+| 2415 | standard set-screw tap count | 2 | S296 | 296: standard and long sleeve drawings | labelled |
+| 2416 | long sleeve D16 and larger set-screw tap count | 4 | S296 | 296: standard and long sleeve drawings | labelled |
 
 Data tables (every row cites a source id and page):
 
@@ -419,7 +431,7 @@ Data tables (every row cites a source id and page):
 - `data/thick-types.csv`: 8 rows
 - `data/types.csv`: 11 rows
 
-Sources hash: `sha256:592d3d6a28591277420fed5ad873295cf0daf01d0a8ba2b6122a6615564eb117` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:2652397c0e29bd4dd6044dc73a570b2cb729e90d747d5252f25adb4cb075a0bd` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -448,7 +460,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sth.flanged-shaft-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:592d3d6a28591277420fed5ad873295cf0daf01d0a8ba2b6122a6615564eb117"
+  "sources_hash": "sha256:2652397c0e29bd4dd6044dc73a570b2cb729e90d747d5252f25adb4cb075a0bd"
 }
 ```
 

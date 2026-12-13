@@ -3338,3 +3338,111 @@ status = "labelled"
 source = ["S297"]
 page = "297: Alterations accessory table"
 note = "Sizes 40/50 print M6 x 6 accessories despite M8 support taps on p.296; retained as printed, fit not guaranteed."
+
+[[dimension]]
+id = 2405
+item = "bore surface roughness"
+value = 1.6
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve drawings"
+note = "Bore surface texture symbol. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+
+[[dimension]]
+id = 2406
+item = "mounting face surface roughness"
+value = 1.6
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve drawings"
+note = "Mounting face surface texture symbol. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+
+[[dimension]]
+id = 2407
+item = "general surface roughness"
+value = 6.3
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve drawings"
+note = "General surface texture symbol with local exceptions. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+
+[[dimension]]
+id = 2408
+item = "bore perpendicularity diameter"
+value = 0.02
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve drawings"
+note = "Diameter tolerance zone relative to mounting face. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+
+[[dimension]]
+id = 2409
+item = "standard set-screw tap count"
+value = 2
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve drawings"
+note = "Standard side view and long sleeve D12 side view. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+
+[[dimension]]
+id = 2410
+item = "long sleeve D16 and larger set-screw tap count"
+value = 4
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve drawings"
+note = "Long sleeve D16 and larger side view. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+
+[[dimension]]
+id = 2411
+item = "bore surface roughness"
+value = 1.6
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve drawings"
+note = "Bore surface texture symbol. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+
+[[dimension]]
+id = 2412
+item = "mounting face surface roughness"
+value = 1.6
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve drawings"
+note = "Mounting face surface texture symbol. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+
+[[dimension]]
+id = 2413
+item = "general surface roughness"
+value = 6.3
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve drawings"
+note = "General surface texture symbol with local exceptions. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+
+[[dimension]]
+id = 2414
+item = "bore perpendicularity diameter"
+value = 0.02
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve drawings"
+note = "Diameter tolerance zone relative to mounting face. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+
+[[dimension]]
+id = 2415
+item = "standard set-screw tap count"
+value = 2
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve drawings"
+note = "Standard side view and long sleeve D12 side view. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+
+[[dimension]]
+id = 2416
+item = "long sleeve D16 and larger set-screw tap count"
+value = 4
+status = "labelled"
+source = ["S296"]
+page = "296: standard and long sleeve drawings"
+note = "Long sleeve D16 and larger side view. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."

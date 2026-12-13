@@ -35,7 +35,7 @@ class STH(unittest.TestCase):
     def test_missing_geometry_fails_and_gaps_remain_gaps(self):
         rows = c.evaluate(s.parse('STHRB12'), {}, []).rows
         self.assertTrue(any(row[0] is False for row in rows))
-        self.assertEqual(sum(row[0] == 'GAP' for row in rows), 2)
+        self.assertEqual(sum(row[0] == 'GAP' for row in rows), 7)
 
     def test_round_flange_holes_fit_all_sizes(self):
         # No fillets are used. Hole edges must fit inside the round flange.
@@ -297,7 +297,7 @@ class STH(unittest.TestCase):
                 faces[1]['cylinder']['radius'] += 1
                 self.assertTrue(any(row[0] is False for row in c.evaluate(part, measurement, faces, float(spec['flange_t'])).rows))
                 gaps = [row for row in c.evaluate(part, {}, []).rows if row[0]=='GAP']
-                self.assertEqual(len(gaps), 2)
+                self.assertEqual(len(gaps), 7)
                 self.assertTrue(all(row[5]=='S296 p.296' for row in gaps))
                 screws = s.parse(part.code+'-MB').screws
                 self.assertEqual(screws['thread_d'], 6 if size in ('40','50') else int(spec['thread_d']))
@@ -306,3 +306,19 @@ class STH(unittest.TestCase):
             with self.assertRaises(ValueError): s.parse(code)
         self.assertEqual(s.parse('STHRBN30').spec['long_length'], '57')
         self.assertEqual(s.parse('STHRBN40-MB').screws['thread_d'], 6)
+
+    def test_manufacturing_requirements_stay_gaps_for_all_round_sizes(self):
+        for line in (__import__('pathlib').Path(s.__file__).resolve().parents[1] / 'codes.txt').read_text().splitlines():
+            code = line.strip()
+            if not code or code.startswith(('!', '#')):
+                continue
+            part = s.parse(code)
+            rows = {r[1]: r for r in c.evaluate(part, {}, []).rows}
+            for label, expected in [('bore surface roughness', '1.6'),
+                                    ('mounting face surface roughness', '1.6'),
+                                    ('general surface roughness', '6.3'),
+                                    ('bore perpendicularity diameter', '0.02')]:
+                self.assertEqual(rows[label][0], 'GAP')
+                self.assertEqual(rows[label][2], expected)
+            count = 4 if part.type_spec['long_sleeve'] == 'true' and int(part.size.rstrip('M')) >= 16 else 2
+            self.assertEqual(rows['set-screw tap count'][2], str(count))
