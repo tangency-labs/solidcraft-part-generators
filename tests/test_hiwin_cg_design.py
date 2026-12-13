@@ -196,6 +196,21 @@ class CGPackageLimits(unittest.TestCase):
             with self.subTest(source=source):
                 self.assertTrue(module.check_import_errors(source))
 
+    def test_nested_rule_expressions_require_declared_parameters(self):
+        spec = importlib.util.spec_from_file_location('cg_rule_audit', GEN / 'src/package_audit.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        command = {'command': 'config.rule', 'params': {'rules': [{
+            'condition': {'type': 'not', 'condition': {'type': 'all', 'conditions': [
+                {'type': 'parameter', 'parameter': 'station_count',
+                 'expression': 'missing_pitch + rail_pitch'}]}},
+            'effect': {'type': 'drive_suppression', 'feature': 'Hole', 'value': True}}]}}
+        expressions = list(module.configuration_expressions(command))
+        self.assertEqual(expressions, ['missing_pitch + rail_pitch'])
+        self.assertTrue(module.expression_errors(expressions[0], {'rail_pitch'}))
+        self.assertEqual(module.expression_errors('rail_pitch * 2', {'rail_pitch'}), [])
+        self.assertEqual(module.expression_errors('rail_pitch + 1e-6', {'rail_pitch'}), [])
+
     def test_package_limits(self):
         spec = importlib.util.spec_from_file_location('cg_package_audit', GEN / 'src/package_audit.py')
         module = importlib.util.module_from_spec(spec)

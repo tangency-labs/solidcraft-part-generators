@@ -55,6 +55,34 @@ def check_import_errors(source):
     return ['check module must import run_measure from runtime.check at top level']
 
 
+def configuration_expressions(command):
+    """Collect numeric expressions in nested configuration rules.
+
+    Text parameters and suppression flags are not numeric expressions.
+    """
+    kind, values = command['command'], command['params']
+    if kind == 'config.rule':
+        def walk(node):
+            if isinstance(node, dict):
+                if 'expression' in node:
+                    yield node['expression']
+                for key, value in node.items():
+                    if key != 'expression':
+                        yield from walk(value)
+            elif isinstance(node, list):
+                for value in node:
+                    yield from walk(value)
+        yield from walk(values['rules'])
+
+
+def expression_errors(expression, parameters):
+    """Report undeclared names, including those nested in rule conditions."""
+    code = re.sub(r'(?<![A-Za-z_])(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?', ' ', str(expression))
+    names = set(re.findall(r'\b[A-Za-z_]\w*\b', code))
+    unknown = names - parameters - {'mm', 'deg', 'pi', 'sin', 'cos', 'tan', 'sqrt', 'abs', 'min', 'max'}
+    return [f'undeclared expression names {sorted(unknown)}'] if unknown else []
+
+
 def audit(generator=GEN):
     from runtime.rhai_depth import depths
 
@@ -127,7 +155,7 @@ def audit(generator=GEN):
                     effect = rule['effect']
                     if effect['type'] == 'drive_suppression' and effect['feature'] not in features:
                         failures.append(f'{package.name}: rule names missing feature {effect["feature"]}')
-            expressions = []
+            expressions = list(configuration_expressions(command))
             if kind == 'parameters.add' and values.get('unit') != 'text':
                 expressions.append(values['expression'])
             if kind.startswith('solid.'):
@@ -135,10 +163,8 @@ def audit(generator=GEN):
                     value = values.get(key, [])
                     expressions.extend(value if isinstance(value, list) else [value])
             for expression in expressions:
-                names = set(re.findall(r'\b[A-Za-z_]\w*\b', str(expression)))
-                unknown = names - parameters - {'mm', 'deg', 'pi', 'sin', 'cos', 'tan', 'sqrt', 'abs', 'min', 'max'}
-                if unknown:
-                    failures.append(f'{package.name}: undeclared expression names {sorted(unknown)}')
+                failures.extend(f'{package.name}: {error}'
+                                for error in expression_errors(expression, parameters))
     return failures
 
 
