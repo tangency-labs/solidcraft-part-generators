@@ -24,8 +24,8 @@ def parse(code, **opts):
 def check(part, design, out):
     from . import check as straight_check, bronze_check, round_check
     kind = part.spec['type']
-    if kind.startswith('SH'):
+    if kind in ('SHBZ', 'SHBR', 'SHFZ'):
         return bronze_check.check(part, design, out, measure=run_measure)
-    if kind == 'MPTZ':
+    if kind in ('MPTZ', 'SHTZ'):
         return round_check.check(part, design, out, measure=run_measure)
     return straight_check.check(part, design, out, measure=run_measure)

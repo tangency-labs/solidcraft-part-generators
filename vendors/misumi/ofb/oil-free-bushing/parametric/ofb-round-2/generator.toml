@@ -41,3 +41,27 @@ source = "S447"
 page = "2019 US p.447"
 status = "needs_review"
 note = "End treatments, graphite distribution and accessories omitted"
+
+[rows."SHTZ6"]
+source = "S450"
+page = "2019 US p.450"
+status = "needs_review"
+note = "Bronze; lubrication required; end treatments omitted"
+
+[rows."SHTZ8"]
+source = "S450"
+page = "2019 US p.450"
+status = "needs_review"
+note = "Bronze; lubrication required; end treatments omitted"
+
+[rows."SHTZ10"]
+source = "S450"
+page = "2019 US p.450"
+status = "needs_review"
+note = "Bronze; lubrication required; end treatments omitted"
+
+[rows."SHTZ12"]
+source = "S450"
+page = "2019 US p.450"
+status = "needs_review"
+note = "Bronze; lubrication required; end treatments omitted"

@@ -1,7 +1,7 @@
 """Single ordering-table router; membership does not establish model coverage."""
 import re
 
-from . import bronze, flange, straight
+from . import bronze, bronze_flange, flange, straight
 from .refusals import refuse_economy
 
 # Printed type names, not an assertion that every suffix is an orderable code.
@@ -111,7 +111,6 @@ NOT_MODELLED = {
     'MPCTZ': '448',
     'MPWZ': '448',
     'MPWTZ': '448',
-    'SHTZ': '450',
     'SHTNZ': '450',
     'MPNT': '450',
     'MPNTW': '450',
@@ -122,6 +121,7 @@ NOT_MODELLED = {
     'BFLB': '461', 'MDRA': '461', 'MDRAW': '461',
 }
 READERS = {
+    'SHTZ': flange.catalogue,
     **dict.fromkeys(('MPBZ', 'MPBZU'), straight.catalogue),
     **dict.fromkeys(('SHBZ', 'SHBR', 'SHFZ'), bronze.catalogue),
     **dict.fromkeys(('MPTZ', 'MPTSZ', 'MPTNZ'), flange.catalogue),
@@ -143,4 +143,4 @@ def catalogue(code):
 
 def samples():
     """Every transcribed combination, with no duplicate reader ownership."""
-    return straight.samples() + bronze.samples() + flange.samples()
+    return straight.samples() + bronze.samples() + flange.samples() + bronze_flange.samples()

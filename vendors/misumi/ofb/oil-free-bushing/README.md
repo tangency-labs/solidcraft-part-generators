@@ -122,7 +122,7 @@ for future recipes, but the registered reader refuses these types explicitly.
 
 US types on pp.444–445 (MPBR/MPBRU, MPBP/MPBPU, MPFZ/MPFZU),
 p.448 (MPIZ/MPITZ, MPCZ/MPCTZ, MPWZ/MPWTZ), and p.450
-(SHTZ/SHTNZ, MPNT/MPNTW) are explicitly refused as valid types, not modeled.
+(SHTNZ, MPNT/MPNTW) are explicitly refused as valid types, not modeled.
 This is a type inventory only; it validates no size or option. In particular,
 SHTZ/SHTNZ are flanged bronze bushings, not thrust washers.
 
@@ -131,3 +131,12 @@ refused as valid types, not modeled. This includes the listed non-contact seal
 variants and the four dust-seal variants on page 452. These refusals identify
 the printed type only; they do not validate a requested size or option. The
 source inventory is in sources.toml (S451–S459).
+
+SHTZ round flanged bronze bushings on printed US page 450 now use the
+round-flange recipes: eight sizes (6, 8, 10, 12, 16, 20, 25, 30) and all
+25 listed length combinations. Independent `data/bronze-flange-sizes.csv` records the
+page-450 dimensions and fit intervals, without assuming page-447 lengths.
+The reader names Special Bronze Castings and the lubrication requirement.
+The checker measures the envelope, bore, barrel, flange and mounting geometry;
+printed inlet extent, inlet angle and shoulder rounds remain explicit GAPs.
+End treatments, overlays and native validation are still outstanding.

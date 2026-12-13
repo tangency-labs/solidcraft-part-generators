@@ -7,7 +7,7 @@ def details(kind):
     """Return applicable printed labels; missing geometry remains a declared GAP."""
     families = {'MPBZ': 'straight', 'MPBZU': 'straight',
                 'SHBZ': 'bronze', 'SHBR': 'bronze', 'SHFZ': 'bronze',
-                'MPTZ': 'flange', 'MPTSZ': 'flange', 'MPTNZ': 'flange'}
+                'SHTZ': 'flange', 'MPTZ': 'flange', 'MPTSZ': 'flange', 'MPTNZ': 'flange'}
     path = (Path(__file__).resolve().parent.parent / 'data' /
             (families[kind] + '-end-details.csv'))
     with path.open(newline='') as stream:

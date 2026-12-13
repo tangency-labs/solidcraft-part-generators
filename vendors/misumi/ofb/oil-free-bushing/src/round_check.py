@@ -13,8 +13,8 @@ from .flange_check import evaluate as envelope
 
 def evaluate(code, measurement, faces, flange_thickness=None, recess_depths=()):
     spec = catalogue(code)
-    if spec['type'] != 'MPTZ':
-        raise ValueError('round flange checker requires MPTZ')
+    if spec['type'] not in ('MPTZ', 'SHTZ'):
+        raise ValueError('round flange checker requires MPTZ or SHTZ')
     rows = envelope(code, measurement, faces)
     measured = {'H flange diameter', 'T flange thickness', 't counterbore depth',
                 'd1 mounting clearance diameter', 'd2 counterbore diameter',

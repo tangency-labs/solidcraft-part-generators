@@ -15,6 +15,9 @@ def catalogue(code):
     """Return an independently cited ordering row; reject unlisted alterations."""
     from .refusals import refuse_economy
     normal = code.strip().upper()
+    if normal.startswith('SHTZ'):
+        from .bronze_flange import catalogue as bronze_catalogue
+        return bronze_catalogue(normal)
     refuse_economy(normal)
     match = re.fullmatch(r'(MPTZ|MPTSZ|MPTNZ)([1-9][0-9]*)-([1-9][0-9]*)', normal)
     if not match:

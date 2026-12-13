@@ -202,7 +202,10 @@ class BronzeDesign(unittest.TestCase):
 
 class RoundFlangeDesign(unittest.TestCase):
     def test_all_round_sizes_have_one_reader_and_cited_parameters(self):
-        from ofb_design_src.flange import SIZES as flange_sizes
+        from ofb_design_src.flange import SIZES as original_sizes
+        from ofb_design_src.bronze_flange import SIZES as bronze_sizes
+        flange_sizes = dict(original_sizes)
+        flange_sizes.update({("SHTZ", size): row for size, row in bronze_sizes.items()})
         owners = set()
         for count in (2, 4):
             name = f'ofb-round-{count}'
@@ -211,7 +214,7 @@ class RoundFlangeDesign(unittest.TestCase):
             configs = {c['params']['name']: c['params']['values'] for c in commands
                        if c['command'] == 'config.row'}
             expected = {kind+size: r for (kind, size), r in flange_sizes.items()
-                        if kind == 'MPTZ' and int(r['hole_count']) == count}
+                        if kind in ('MPTZ', 'SHTZ') and int(r['hole_count']) == count}
             self.assertEqual(configs.keys(), expected.keys())
             self.assertFalse(owners.intersection(configs))
             owners.update(configs)
@@ -253,4 +256,4 @@ class RoundFlangeDesign(unittest.TestCase):
                 csv.writer(stream, lineterminator='\n').writerows(rows)
                 self.assertEqual((folder / 'tables' / filename).read_text(), stream.getvalue())
                 self.assertTrue(all(len(str(cell)) <= 512 for row in rows for cell in row))
-        self.assertEqual(len(owners), 12)
+        self.assertEqual(len(owners), 20)

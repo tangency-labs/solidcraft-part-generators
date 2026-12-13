@@ -17,3 +17,6 @@ MPTNZ,detail A radius,mm,1,3,R1 to R3 mm,detail A,S447,447,published
 MPTNZ,detail A angle,deg,10,10,10 deg,detail A,S447,447,published
 MPTNZ,detail A extent,mm,3,7,3 to 7 mm,detail A,S447,447,published
 MPTNZ,detail A opposite-side extent,mm,2,4,2 to 4 mm,detail A,S447,447,published
+SHTZ,inlet guide axial length,mm,1,2.5,1 to 2.5 mm,section view,S450,450,published
+SHTZ,inlet guide angle,deg,15,15,15 deg,section view,S450,450,published
+SHTZ,shoulder root rounds,mm,0.5,2,2-R0.5 to R2 mm,section view,S450,450,published
