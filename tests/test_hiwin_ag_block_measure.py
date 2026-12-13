@@ -66,6 +66,25 @@ class BlockMeasurementTests(unittest.TestCase):
                         self.assertTrue(any(r[0] is False for r in
                                             evaluate(model, faces, longitudinal).rows))
 
+    def test_perpendicular_patterns_share_longitudinal_datum(self):
+        for model in SIZES:
+            for longitudinal in (0, 1):
+                for mounting in (1-longitudinal, 2):
+                    faces = fixture(model, longitudinal)
+                    for face in faces:
+                        cylinder = face['cylinder']
+                        if cylinder['axis'][mounting]:
+                            cylinder['origin'][longitudinal] += 1
+                    with self.subTest(model=model, longitudinal=longitudinal,
+                                      mounting=mounting):
+                        rows = evaluate(model, faces, longitudinal).rows
+                        alignment = [r for r in rows if r[1] ==
+                                     'block mounting longitudinal alignment']
+                        self.assertEqual(len(alignment), 1)
+                        self.assertIs(alignment[0][0], False)
+                        self.assertTrue(all(r[0] is True for r in rows
+                                            if r not in alignment))
+
     def test_invalid_orientation_refused(self):
         with self.assertRaisesRegex(ValueError, 'axis'):
             evaluate('AG20H', [], 2)

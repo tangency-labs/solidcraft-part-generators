@@ -44,6 +44,7 @@ def evaluate(model, faces, longitudinal=0, edges=None):
             other += 1
     rows.eq('block unexpected cylinder directions', 0, other, source)
     count = 5 if model.endswith('H') else 2
+    centers = []
     for axis, holes in groups.items():
         prefix = 'block ' + 'XYZ'[axis] + ' mounting '
         rows.eq(prefix + 'hole count', count, len(holes), source)
@@ -90,6 +91,7 @@ def evaluate(model, faces, longitudinal=0, edges=None):
         rows.eq(prefix + 'row populations', [2, 3] if model.endswith('H') else [2],
                 sizes, source)
         center = (min(positions)+max(positions))/2 if positions else 0
+        centers.append(center if positions else None)
         for index, (_, values) in enumerate(bands):
             ordered = sorted(values)
             offsets = [-float(spec['B'])/2, float(spec['B'])/2]
@@ -99,6 +101,11 @@ def evaluate(model, faces, longitudinal=0, edges=None):
                 actual = ordered[n]-center if n < len(ordered) else None
                 rows.num(prefix + f'row {index+1} hole {n+1} offset',
                          expected, actual, .005, source)
+    # Both perpendicular mounting patterns use the same longitudinal datum
+    # in the p.210 views. Checking each pattern about its own midpoint alone
+    # would accept a whole face's holes shifted along the block.
+    offset = centers[1]-centers[0] if all(c is not None for c in centers) else None
+    rows.num('block mounting longitudinal alignment', 0, offset, .005, source)
     return rows
 
 
