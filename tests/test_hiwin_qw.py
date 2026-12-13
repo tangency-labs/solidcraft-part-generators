@@ -249,10 +249,10 @@ class QWBlockMeasurementTests(unittest.TestCase):
                     'max': [width/2, length/2, float(spec['H'])]}}]}
                 faces = [{'cylinder': {'radius': float(spec['M'].split('x')[0][1:])/2,
                                       'axis': [0, 0, 1], 'origin': [x, y, 0]}}
-                         for x in (-float(spec['B'])/2, float(spec['B'])/2)
-                         for y in ((-float(spec['C'])/2, float(spec['C'])/2)
+                         for x in ((-float(spec['B'])/2, float(spec['B'])/2)
                                    if int(qw.BLOCK_PATTERNS[part.model]['hole_count']) == 4 else
-                                   (-float(spec['C'])/2, 0, float(spec['C'])/2))]
+                                   (-float(spec['B'])/2, 0, float(spec['B'])/2))
+                         for y in (-float(spec['C'])/2, float(spec['C'])/2)]
                 with self.subTest(model=part.model):
                     result = self.evaluate(part, measurement, faces).rows
                     self.assertTrue(all(r[0] is True for r in result if r[0] != 'GAP'))
@@ -265,7 +265,7 @@ class QWBlockMeasurementTests(unittest.TestCase):
                             changed = copy.deepcopy(faces)
                             changed[index]['cylinder']['origin'][axis] += .1
                             failed = self.evaluate(part, measurement, changed).rows
-                            if axis == 0 or faces[index]['cylinder']['origin'][1] != 0:
+                            if axis == 1 or faces[index]['cylinder']['origin'][0] != 0:
                                 self.assertTrue(any(r[0] is False and r[1].startswith(label+' ')
                                                     for r in failed))
                         changed = copy.deepcopy(faces)
@@ -300,14 +300,14 @@ class QWBlockMeasurementTests(unittest.TestCase):
             measurement = {'bodies': [{'closed': True, 'bbox': {
                 'min': [-width/2, -length/2, float(spec['H1'])],
                 'max': [width/2, length/2, float(spec['H'])]}}]}
-            ordinates = [-float(spec['C'])/2, float(spec['C'])/2]
+            ordinates = [-float(spec['B'])/2, float(spec['B'])/2]
             if int(pattern['hole_count']) == 6:
                 ordinates.insert(1, 0)  # Synthetic fixture, not a catalog ordinate.
             faces = [{'cylinder': {
                 'radius': float(spec['M'].split('x')[0][1:])/2,
                 'axis': [0, 0, 1], 'origin': [x, y, 0]}}
-                for x in (-float(spec['B'])/2, float(spec['B'])/2)
-                for y in ordinates]
+                for x in ordinates
+                for y in (-float(spec['C'])/2, float(spec['C'])/2)]
             with self.subTest(model=model):
                 good = self.evaluate(part, measurement, faces).rows
                 self.assertTrue(all(r[0] is True for r in good
@@ -320,7 +320,7 @@ class QWBlockMeasurementTests(unittest.TestCase):
                     if face['cylinder']['origin'][0] > 0:
                         face['cylinder']['origin'][1] += .1
                 bad = self.evaluate(part, measurement, changed).rows
-                self.assertTrue(all(r[0] is False for r in bad
+                self.assertTrue(any(r[0] is False for r in bad
                                     if r[1].startswith('mounting row alignment')))
                 self.assertTrue(all(r[0] is True for r in bad
                                     if r[1].startswith(('B row', 'B1 ', 'C column'))))
@@ -328,9 +328,33 @@ class QWBlockMeasurementTests(unittest.TestCase):
                 self.assertTrue(all(r[0] is False for r in missing
                                     if r[1].startswith('mounting row alignment')))
 
+    def test_six_hole_transposed_layout_is_rejected(self):
+        # A 2 x 3 layout has the right count and outside B/C spans, but
+        # contradicts the plan views on pp.129–130 (three columns, two rows).
+        for model, pattern in qw.BLOCK_PATTERNS.items():
+            if int(pattern['hole_count']) != 6:
+                continue
+            part = qw.parse(model+'ZAC')
+            spec = part.spec
+            width, length = float(spec['W']), float(spec['L'])
+            measurement = {'bodies': [{'closed': True, 'bbox': {
+                'min': [-width/2, -length/2, float(spec['H1'])],
+                'max': [width/2, length/2, float(spec['H'])]}}]}
+            faces = [{'cylinder': {
+                'radius': float(spec['M'].split('x')[0][1:])/2,
+                'axis': [0, 0, 1], 'origin': [x, y, 0]}}
+                for x in (-float(spec['B'])/2, float(spec['B'])/2)
+                for y in (-float(spec['C'])/2, 0, float(spec['C'])/2)]
+            with self.subTest(model=model):
+                result = self.evaluate(part, measurement, faces).rows
+                self.assertIs(next(r[0] for r in result
+                                   if r[1] == 'nominal mounting hole count'), True)
+                self.assertTrue(any(r[0] is False for r in result
+                                    if r[1].startswith(('C column', 'mounting row alignment'))))
+
     def test_printed_hole_counts_and_four_hole_regression(self):
         # The shared drawings label QWH27/35 and QWW21/27/35 as 6-M.
-        # C spans the outside rows; it is not the adjacent-row interval.
+        # B spans the outside columns; C spans the two longitudinal rows.
         expected = {'QWH17CA': 4, 'QWH21CA': 4, 'QWH27CA': 6,
                     'QWH35CA': 6, 'QWW17CC': 4, 'QWW21CC': 6,
                     'QWW27CC': 6, 'QWW35CC': 6}
@@ -356,7 +380,7 @@ class QWBlockMeasurementTests(unittest.TestCase):
             self.assertEqual(pattern['page'], '129' if model.startswith('QWH') else '130')
             if count == 6:
                 self.assertTrue(any(r[0] == 'GAP' and r[1] ==
-                                    'middle mounting row longitudinal position' for r in result))
+                                    'middle mounting column transverse position' for r in result))
 
     def test_rail_depth_probe_stays_on_annulus_and_top(self):
         from unittest.mock import patch

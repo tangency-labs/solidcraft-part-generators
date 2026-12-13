@@ -55,10 +55,10 @@ centerline pattern, missing bores and displaced counterbores for all four sizes.
 
 Mounting hole counts are transcribed separately in `data/block-patterns.csv`:
 QWH17/21CA and QWW17CC have four; QWH27/35CA and QWW21/27/35CC have six
-(pp.129–130). C measures between the outside rows on six-hole blocks, while B
-and B1 are checked on all three transverse rows. The middle row's longitudinal
-ordinate is drawn-only and remains a declared GAP pending vector measurement;
-it is not inferred as half C. Nominal diameter is checked on every hole.
+(pp.129–130). All blocks have two longitudinal rows. Six-hole blocks have three transverse
+columns: C spans the two rows, and B and B1 are checked on both rows. The middle
+column's transverse ordinate is drawn-only and remains a declared GAP pending
+vector measurement; it is not inferred as half B. Nominal diameter is checked on every hole.
 
 For ZZ/DD/KK blocks the envelope check uses the selected nominal protection
 length from p.126, rather than the standard SS length L from pp.129–130.
@@ -75,7 +75,7 @@ no measured value or pass credit. Size 17 has no p.124 lubrication row;
 no value is extrapolated from another size. Installation support dimensions
 on p.127 remain reference data, not measurements of the inserted part.
 
-Corresponding mounting holes are also checked for transverse row alignment.
+Corresponding mounting holes are checked for both row and column alignment.
 Shifting one whole column preserves B, B1 and C but fails this topology check.
 The mounting pattern's longitudinal location relative to the block ends remains
 an explicit drawn-only GAP: printed C establishes spacing, not the end offset.
