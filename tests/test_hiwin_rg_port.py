@@ -563,7 +563,18 @@ class RGAssemblyBodyNames(unittest.TestCase):
             commands = json.loads(recipe.read_text())['commands']
             names = {c['params'].get('body_name') for c in commands
                      if c['command'] == 'solid.box'}
-            self.assertTrue({f'Block {i+1}' for i in range(count)} <= names)
+            if count == 100:
+                patterns = [c['params'] for c in commands
+                            if c['command'] == 'solid.pattern.rectangular'
+                            and 'bodies' in c['params']]
+                self.assertEqual(len(patterns), 4)
+                self.assertTrue(all(p['count1'] == '100' for p in patterns))
+                self.assertTrue(all(p['spacing1'] == 'block_length+10' for p in patterns))
+                self.assertTrue(all(p['bodies'][0] in {
+                    c['params'].get('body_name') for c in commands} for p in patterns))
+                self.assertLess(recipe.stat().st_size, 200*1024)
+            else:
+                self.assertTrue({f'Block {i+1}' for i in range(count)} <= names)
 
     def test_accuracy_c_is_rejected_before_roman_suffix(self):
         for path in (DIRECTORY/'parametric').glob('rg-set-*/generator.rhai'):
@@ -829,3 +840,30 @@ class RGEntryAudit(unittest.TestCase):
                     self.assertEqual(entry_errors(root) == [], valid)
             (root/'src/verify.py').unlink()
             self.assertEqual(entry_errors(root), ['Missing entry verify:check'])
+
+
+class RGPatternInstanceNames(unittest.TestCase):
+    def test_opaque_names_are_sorted_by_measured_position(self):
+        RGIndependentRows.setUpClass()
+        check = RGIndependentRows.check
+        suffixes = ('', ' front end envelope (appearance, approximate)',
+                    ' rear end envelope (appearance, approximate)',
+                    ' grease fitting (appearance, approximate)')
+        bodies = [dict(name='Rail')]
+        for suffix in suffixes:
+            for i in (2, 0, 1):
+                bodies.append(dict(name=f'Block 1{suffix} copy {i}',
+                                   bbox=dict(min=[i*100, 0, 0], max=[i*100+20, 1, 1])))
+        aliases = check.patterned_names(dict(bodies=bodies), 3)
+        for suffix in suffixes:
+            for i in range(3):
+                self.assertEqual(aliases[f'Block {i+1}'+suffix],
+                                 f'Block 1{suffix} copy {i}')
+        with self.assertRaises(ValueError):
+            check.patterned_names(dict(bodies=bodies[:-1]), 3)
+
+
+class RGPackageLimits(unittest.TestCase):
+    def test_all_offline_limits(self):
+        from vendors.hiwin.rg.guideway.src.package_audit import audit
+        self.assertEqual(audit(), [])

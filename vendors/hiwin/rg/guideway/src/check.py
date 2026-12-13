@@ -202,8 +202,42 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
     return rows
 
 
+def patterned_names(measurement, count):
+    """Identify pattern instances by seed family and measured longitudinal order.
+
+    Pattern-generated body names are opaque. The checker uses the names returned
+    by SolidCraft, never an assumed instance suffix or recipe coordinates.
+    Geometry checks still measure every instance independently.
+    """
+    suffixes = ('', ' front end envelope (appearance, approximate)',
+                ' rear end envelope (appearance, approximate)',
+                ' grease fitting (appearance, approximate)')
+    groups = {suffix: [] for suffix in suffixes}
+    for body in measurement['bodies']:
+        name = body['name']
+        if name == 'Rail':
+            continue
+        family = next((s for s in suffixes[1:] if s.strip() in name), '')
+        groups[family].append(body)
+    aliases = {'Rail': 'Rail'}
+    for suffix, bodies in groups.items():
+        if len(bodies) != count:
+            raise ValueError(f'Expected {count} patterned bodies for Block{suffix}; got {len(bodies)}')
+        bodies.sort(key=lambda b: (b['bbox']['min'][0]+b['bbox']['max'][0])/2)
+        for i, body in enumerate(bodies):
+            aliases[f'Block {i+1}'+suffix] = body['name']
+    if len(set(aliases.values())) != len(aliases):
+        raise ValueError('Patterned body names are not unique')
+    return aliases
+
+
 def check(part, design, out):
     names = (['Rail'] if part.kind != 'block' else []) + [f'Block {i+1}'+suffix for i in range(part.n_blocks) for suffix in ('', ' front end envelope (appearance, approximate)', ' rear end envelope (appearance, approximate)', ' grease fitting (appearance, approximate)')]
+    aliases = {}
+    if part.n_blocks == 100:
+        discovery = run_measure(design, [{'command': 'inspect.measure', 'params': {}}],
+                                out, 'rg-instances')
+        aliases = patterned_names(discovery[0], part.n_blocks)
     commands = [{'command': 'inspect.measure', 'params': {}}]
     commands += [{'command': 'model.faces', 'params': {'body': name}} for name in names]
     if part.kind != 'block':
@@ -234,7 +268,16 @@ def check(part, design, out):
             commands.append({'command': 'inspect.measure', 'params': {'items': [
                 {'type': 'face', 'body': 'Block 1', 'point': [0, side*width/2, height]}
                 for width in (part.rail['WR'], b['W'])]}})
+    for command in commands:
+        params = command['params']
+        if 'body' in params:
+            params['body'] = aliases.get(params['body'], params['body'])
+        for item in params.get('items', []):
+            item['body'] = aliases.get(item['body'], item['body'])
     result = run_measure(design, commands, out, 'rg')
+    reverse = {actual: canonical for canonical, actual in aliases.items()}
+    result[0]['bodies'] = [dict(body, name=reverse.get(body['name'], body['name']))
+                           for body in result[0]['bodies']]
     faces = {}
     for name, reply in zip(names, result[1:]):
         faces[name] = reply['faces'] if isinstance(reply, dict) else reply[0]['faces']
