@@ -20,7 +20,7 @@ fn height_text(text) {
 }
 // US p.307: standard slit supports only.
 fn resolve(fields) {
-    let code = fields.code.to_upper();
+    let code = fields.code.trim().to_upper();
     if code.starts_with("E-") || code.starts_with("C-") {
         let standard = table("refused", code, "standard");
         let why = "not sold on MISUMI US (2019 US catalogue)";

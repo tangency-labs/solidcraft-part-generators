@@ -251,3 +251,35 @@ class NominalTappedJawTests(unittest.TestCase):
                     rows = checker.evaluate(part, measurement, [], {'tapped jaw depth': actual}).rows
                     row = next(r for r in rows if r[1] == 'tapped jaw depth')
                     self.assertIs(row[0], actual == expected)
+
+
+class ShaftSupportHeightMatrixTests(unittest.TestCase):
+    def test_all_printed_height_choices_and_configurable_increments(self):
+        for typ, metadata in holder.TYPES.items():
+            for size, row in holder.SIZES.items():
+                printed = {int(float(h)*10) for h in row['heights'].split('|')}
+                lower, upper = min(printed), max(printed)
+                # Integer tenths avoid accumulating floating-point step errors.
+                for tenth in range(lower-1, upper+2):
+                    code = f'{typ}{size}-{tenth//10}.{tenth%10}'
+                    allowed = (lower <= tenth <= upper if metadata['mode'] == 'H'
+                               else tenth in printed)
+                    with self.subTest(code=code):
+                        if allowed:
+                            self.assertEqual(holder.parse(code).height, tenth/10)
+                        else:
+                            with self.assertRaises(ValueError):
+                                holder.parse(code)
+
+    def test_whitespace_and_case_normalization(self):
+        part = holder.parse('  shstm8-25  ')
+        self.assertEqual(part.code, 'SHSTM8-25')
+        reader = (GEN/'parametric/shst-standard/generator.rhai').read_text()
+        self.assertIn('fields.code.trim().to_upper()', reader)
+
+    def test_every_supported_option_has_a_sample(self):
+        samples = set((GEN/'codes.txt').read_text().splitlines())
+        for typ in holder.TYPES:
+            for size, row in holder.SIZES.items():
+                for height in row['heights'].split('|'):
+                    self.assertIn(f'{typ}{size}-{height}', samples)
