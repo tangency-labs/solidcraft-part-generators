@@ -155,6 +155,14 @@ def interpret(part):
     return measurement, faces, polygons
 
 
+def rail_code(size):
+    """A standard rail code of this size, long enough for one block."""
+    pitch, end = (float(reader.RAILS[size][k]) for k in ('P', 'E'))
+    length = next(int(2*end + n*pitch) for n in range(8, 40)
+                  if (2*end + n*pitch).is_integer())
+    return f'CRGR{size}R{length}P+CS'
+
+
 def failures(rows):
     return [(r[1], r[2], r[3]) for r in rows.rows if r[0] is False]
 
@@ -427,6 +435,86 @@ class Fit(unittest.TestCase):
             self.assertLess((n['pitch_c'] + n['relief_dia'])/2, n['body_len']/2)
         else:
             self.assertGreater(n['blk_top'] - n['outer_depth'], channel_top)
+
+
+class Commands(unittest.TestCase):
+    def test_every_sketch_is_finished_before_it_is_used(self):
+        for design in DESIGNS.values():
+            open_sketch = None
+            for command in recipe(design):
+                kind, name = command['command'], command['params'].get('name')
+                if kind == 'sketch.create':
+                    self.assertIsNone(open_sketch, (design, name))
+                    open_sketch = name
+                elif kind == 'sketch.finish':
+                    open_sketch = None
+                elif kind.startswith('solid.'):
+                    self.assertIsNone(open_sketch, (design, name))
+
+    def test_no_row_cuts_a_suppressed_body(self):
+        for design in DESIGNS.values():
+            commands = recipe(design)
+            for row in (c['params'] for c in commands if c['command'] == 'config.row'):
+                bodies = set()
+                for command in commands:
+                    params = command['params']
+                    if not command['command'].startswith('solid.') or \
+                            row['values'].get('suppress:' + params.get('name', ''), False):
+                        continue
+                    if params.get('operation') == 'new':
+                        bodies.add(params['body_name'])
+                    self.assertLessEqual(set(params.get('targets', [])), bodies,
+                                         (design, row['name'], params.get('name')))
+
+    def test_optional_layers_are_drawn_clear_of_the_rail(self):
+        for model in reader.BLOCKS:
+            with self.subTest(model=model):
+                part = reader.parse(model + 'ZAP+KK+CS')
+                names = layout.parameters(part)
+                _, _, polygons = interpret(part)
+                layers = [p for body, p in polygons.values()
+                          if body and (' second seal ' in body or ' scraper ' in body)]
+                self.assertEqual(len(layers), 4)
+                rail = reader.RAILS[part.size]
+                half, height = float(rail['WR'])/2, float(rail['HR'])
+                # The notch starts on the underside, within the channel's vertical side.
+                self.assertLess(names['blk_bot'], .282*height)
+                self.assertGreater(names['cap_w']/2 - 2*names['inset'], 1.028*half)
+                _, _, rail_polygons = interpret(reader.parse(rail_code(part.size)))
+                outline = rail_polygons['Rail steel'][1]
+                for polygon in layers:
+                    for a, b in zip(outline, outline[1:] + outline[:1]):
+                        for i in range(21):
+                            y = a[0] + (b[0] - a[0])*i/20
+                            z = a[1] + (b[1] - a[1])*i/20
+                            if z > names['blk_bot'] + .01:
+                                self.assertFalse(within((y, z), polygon), (y, z))
+                    self.assertTrue(within((0, 1.028*height + .5), polygon))
+
+
+class Citations(unittest.TestCase):
+    def test_every_printed_column_is_cited(self):
+        document = tomllib.loads((GEN / 'sources.toml').read_text())
+        rows = {d['item']: d for d in document['dimension']}
+        self.assertEqual([d['id'] for d in document['dimension']],
+                         list(range(1, len(rows) + 1)))
+
+        def listed(text):
+            found = {}
+            for group in text.split('; '):
+                keys, value_ = group.split(' = ')
+                found.update({key: value_ for key in keys.split(', ')})
+            return found
+        for model, spec in reader.BLOCKS.items():
+            for column in ('H', 'H1', 'N', 'W', 'B', 'B1', 'C', 'L1', 'L', 'K1', 'K2',
+                           'G', 'T', 'H2', 'H3'):
+                item = rows[f'{model[:4]} {column}']
+                self.assertEqual(listed(item['value'])[model], spec[column], (model, column))
+        for size, spec in reader.RAILS.items():
+            for column in ('WR', 'HR', 'HC', 'D', 'h', 'd', 'P', 'E'):
+                self.assertEqual(listed(rows[f'rail {column}']['value'])[size], spec[column])
+        for (model, option), spec in reader.PROTECTION_LENGTHS.items():
+            self.assertEqual(listed(rows[f'{option} overall length L']['value'])[model], spec['L'])
 
 
 class Checker(unittest.TestCase):
