@@ -469,10 +469,22 @@ class BottomRailProof(unittest.TestCase):
                 rows = proof.dimensions(code, {'bbox': [0, h, -w / 2, w / 2]}, {})
                 self.assertTrue(all('printed p.' + page + ';' in r['note'] for r in rows))
 
-    def test_top_rail_has_no_end_view(self):
+    def test_top_rail_uses_visible_portions_with_honest_calibration(self):
         from hiwin_we_test import proof
-        with self.assertRaisesRegex(ValueError, 'p.75'):
-            proof.drawing('WER17R110C')
+        for size in BOTTOM:
+            with self.subTest(size=size):
+                code = f'WER{size}R1000C'
+                view = proof.drawing(code)
+                drawn_size = size if size in (17, 21, 27) else 27
+                row = BLOCKS[f'WEH{drawn_size}CA']
+                self.assertEqual(view['size_mm'], (float(row['WR']), float(row['HR'])))
+                self.assertEqual((view['page'], view['plane'], view['at']), (75, 'y', 0))
+                self.assertIn('occluded', view['source_html'])
+                notes = ' '.join(proof.notes(code, {}, {
+                    'scale_x_vs_y': 1.01, 'stroke_mm': .3, 'pt_per_mm': 1.4}))
+                for text in ('not a complete rail section', 'Do not derive geometry',
+                             'X/Y scale ratio 1.010000', 'Half-stroke uncertainty'):
+                    self.assertIn(text, notes)
 
     def test_outline_swaps_both_vectors_and_raster_axes(self):
         from unittest.mock import patch

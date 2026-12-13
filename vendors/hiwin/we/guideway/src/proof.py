@@ -1,4 +1,4 @@
-"""End-view overlays for WE blocks (pp.73-74) and bottom-mounted rails (p.75).
+"""End-view overlays for WE blocks (pp.73-74) and rails (pp.73,75).
 
 The catalog reuses schematic end views across sizes. The comparison keeps one
 isotropic scale (the mean of the two printed-dimension scales): stretching the
@@ -47,6 +47,24 @@ DRAWINGS.update({
 })
 
 
+# Visible R-rail portions inside the square-block end elevations. The block
+# occludes the bearing interface; these clips are diagnostic, not full sections.
+# Stroke widths and clips checked against the single-page p.73 vector extract.
+R_RAIL_VIEWS = {
+    17: [221, 164.9, 268.5, 178.6],
+    21: [224, 353.3, 270.6, 367.4],
+    27: [208.3, 568.7, 269.5, 590.3],
+}
+
+
+def top_rail_drawing(size):
+    drawn_size = size if size in R_RAIL_VIEWS else 27
+    row = BLOCKS[f'WEH{drawn_size}CA']
+    return dict(url=URL, page=75, clip=R_RAIL_VIEWS[drawn_size], stroke_pt=.415,
+                size_mm=(float(row['WR']), float(row['HR'])),
+                origin_mm=(0, float(row['HR']) / 2))
+
+
 def model_of(part):
     return f"WE{part.fields['shape']}{part.size}C{part.fields['mount']}"
 
@@ -54,8 +72,10 @@ def model_of(part):
 def drawing(code):
     part = parse(code)
     if part.kind == 'rail':
-        if part.fields['rail_mount'] != 'T':
-            raise ValueError('The p.75 end view shows bottom-mounted T rails; no R rail end view is printed alone')
+        if part.fields['rail_mount'] == 'R':
+            return dict(top_rail_drawing(part.size), plane='y', at=0, pad=.1,
+                        source_html='HIWIN G99TE24-2410 (2024), printed p.73; '
+                        'visible rail portions in block end view; bearing interface occluded')
         # The end face precedes the first mounting station and has no hole voids.
         return dict(DRAWINGS[part.size], plane='y', at=0, pad=.1,
                     source_html='HIWIN G99TE24-2410 (2024), printed p.75; generic schematic end view, size not designated')
@@ -120,7 +140,8 @@ def independent(code, props, build):
 def notes(code, props, drw):
     part = parse(code)
     rail = part.kind == 'rail'
-    spec = DRAWINGS[part.size if rail else model_of(part)]
+    top_rail = rail and part.fields['rail_mount'] == 'R'
+    spec = top_rail_drawing(part.size) if top_rail else DRAWINGS[part.size if rail else model_of(part)]
     result = []
     if 'scale_x_vs_y' in drw:
         half = drw['stroke_mm'] / 2
@@ -130,8 +151,15 @@ def notes(code, props, drw):
     else:
         result.append('Schematic end view: the X/Y ratio and half-stroke uncertainty are reported once the drawing is read.')
     result.append('No drawn-only dimension was back-solved. Printed labels win; scale distortion alone is not a source conflict.')
+    if top_rail:
+        drawn_size = part.size if part.size in R_RAIL_VIEWS else 27
+        result.append(f'DECLARED GAP: p.73 size {drawn_size} visible rail portions retain their own '
+                      'printed WR and HR calibration. The block occludes the bearing interface; '
+                      'block edges inside the clip are retained. This is not a complete rail section '
+                      'or evidence for sizes without their own view. Do not derive geometry from it.')
     if rail:
-        result.append('DECLARED GAP: p.75 supplies one generic rail end view without a designated size. '
+        if not top_rail:
+            result.append('DECLARED GAP: p.75 supplies one generic rail end view without a designated size. '
                       'The requested row supplies WR and HR for a diagnostic calibration only; '
                       'this is not an independently established drawing scale or evidence for this size. '
                       'Do not derive geometry from this calibration. A near-unity X/Y ratio does not '

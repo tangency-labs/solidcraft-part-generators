@@ -54,6 +54,10 @@ reinforced caps and bolts are not modeled.
 been back-solved and no conflict between printed values is declared.
 
 `src/proof.py` overlays the p.75 end view on `T` rails and the p.73/p.74 end views on blocks.
+For `R` rails, diagnostic clips use the visible rail portions in the p.73 block end views.
+The block occludes the bearing interface and block edges remain inside the clips; these are not complete
+rail-section comparisons. Sizes 35 and 50 retain size 27 artwork and its own WR/HR calibration.
+No geometry is derived from these clips.
 The p.75 view is generic: no size is designated. Calibration with the requested row is diagnostic only;
 it cannot establish the drawing scale independently or supply drawn-only geometry for that size.
 Block comparisons use the steel body front face at center minus L1/2: the proof runner reads existing face
