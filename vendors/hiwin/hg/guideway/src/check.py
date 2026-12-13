@@ -223,13 +223,27 @@ def rail_datums(rows, part, box):
                  'Derived datum: E from the rail end, WR centered on holes, HR from the rail base')
 
 
+def measured_faces(name, result):
+    """Reject missing topology evidence before diagnosing missing features."""
+    payload = result
+    if isinstance(payload, list) and len(payload) == 1:
+        payload = payload[0]
+    faces = payload.get('faces') if isinstance(payload, dict) else None
+    if not isinstance(faces, list) or not faces:
+        raise ValueError(f'No measured faces for existing HG body {name}; '
+                         'cannot determine whether its features are missing')
+    return faces
+
+
 def check(part, design, out):
     result = run_measure(design, [{'command': 'inspect.measure', 'params': {}}], out, 'hg-envelope')
     bodies = {b['name']: b for b in result[0]['bodies']}
     rows = Rows()
     selected = [(n,b) for n,b in bodies.items() if n.endswith('_Rail') or '(appearance, approximate)' in n or any(n.endswith('_Block'+str(i+1)) for i in range(part.n_blocks))]
     face_results = run_measure(design, [{'command':'model.faces','params':{'body':n}} for n,b in selected], out, 'hg-mounting') if selected else []
-    faces = {n: (v['faces'] if isinstance(v,dict) else v[0]['faces']) for (n,b),v in zip(selected,face_results)}
+    if len(face_results) != len(selected):
+        raise ValueError('Incomplete HG face measurement responses')
+    faces = {n: measured_faces(n, v) for (n,b),v in zip(selected,face_results)}
     edge_results = run_measure(design, [{'command':'model.edges','params':{'body':n}} for n,b in selected], out, 'hg-depths') if selected else []
     edges = {n: v['edges'] for (n,b),v in zip(selected,edge_results)}
     rail = next((b for n, b in bodies.items() if n.endswith('_Rail')), None)
