@@ -68,11 +68,59 @@ def outline(code, pdf, spec):
 def dimensions(code, props, drw):
     part = parse(code)
     u0, u1, v0, v1 = props['bbox']
-    return [dict(item='Flange H '+axis, tier=1,
+    rows = [dict(item='Flange H '+axis, tier=1,
                  printed=float(part.spec['flange_d']), drawing=None,
                  ours=value, tol=.005,
                  note='Printed envelope; shared schematic is diagnostic only')
             for axis, value in [('Y', u1-u0), ('Z', v1-v0)]]
+    # Only closed circular inner loops are holes. The outer rim and sleeve
+    # silhouette must never be mistaken for mounting bores.
+    from math import hypot, pi, sqrt
+    circles = []
+    for loop in props.get('loops', [])[1:]:
+        if not loop or not all(edge.arc for edge in loop):
+            continue
+        first = loop[0]
+        if not all(hypot(edge.c[0]-first.c[0], edge.c[1]-first.c[1]) < 1e-6
+                   and abs(edge.r-first.r) < 1e-6 for edge in loop):
+            continue
+        if abs(sum(abs(edge.sw) for edge in loop)-2*pi) > 1e-6:
+            continue
+        if hypot(*first.c) > .005:
+            circles.append(first)
+    source = 'MISUMI 2019 US p.'+part.spec['page']
+    for index, (y, z) in enumerate(((1, 0), (-1, 0), (0, 1), (0, -1)), 1):
+        pitch = float(part.spec['pitch'])
+        found = [edge for edge in circles
+                 if hypot(edge.c[0]-y*pitch/2, edge.c[1]-z*pitch/2) < .005]
+        rows.append(dict(item=f'Mounting hole {index} diameter', tier=1,
+                         printed=part.mounting_d, drawing=None,
+                         ours=2*found[0].r if len(found) == 1 else None,
+                         tol=.005, note=source+'; section edge measurement'))
+    for axis, label in ((0, 'Y'), (1, 'Z')):
+        centers = [edge.c[axis] for edge in circles]
+        rows.append(dict(item='Mounting pitch P '+label, tier=1,
+                         printed=float(part.spec['pitch']), drawing=None,
+                         ours=max(centers)-min(centers) if len(centers) == 4 else None,
+                         tol=.005, note=source+'; opposing hole centers'))
+    if part.square:
+        # Opposite straight edges carry K; measure normal distance, not
+        # a sampled polygon's diagonal bounding box.
+        outer = props.get('loops', [[]])[0]
+        for sign, label in ((1, 'Y+Z'), (-1, 'Y-Z')):
+            offsets = []
+            for edge in outer:
+                if edge.arc:
+                    continue
+                a = (edge.a[0]+sign*edge.a[1])/sqrt(2)
+                b = (edge.b[0]+sign*edge.b[1])/sqrt(2)
+                if abs(a-b) < 1e-6:
+                    offsets.append((a+b)/2)
+            rows.append(dict(item='Square flange K '+label, tier=1,
+                             printed=float(part.spec['square_width']), drawing=None,
+                             ours=max(offsets)-min(offsets) if len(offsets) == 2 else None,
+                             tol=.005, note=source+'; opposite straight section edges'))
+    return rows
 
 
 def independent(code, props, build):

@@ -71,3 +71,9 @@ for every accepted support and MB accessory. The checker reads the cited
 ordering tables directly; reader metadata and nominal geometry cannot prove
 these manufacturing requirements. `NONE` means the catalog lists no surface
 treatment, rather than a verified untreated surface.
+
+Front proof dimension rows now measure each mounting-hole diameter, both P
+pitches and both square-flange K widths from section edges. Missing or open
+hole loops and absent flats produce missing measurements. These section
+measurements do not resolve the shared catalog schematic distortion or
+replace the independent runtime specification checks.
