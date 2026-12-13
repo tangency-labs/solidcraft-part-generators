@@ -4716,1201 +4716,1201 @@
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left100Hole"
+        "feature": "Left100Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left10Hole"
+        "feature": "Left10Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left11Hole"
+        "feature": "Left11Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left12Hole"
+        "feature": "Left12Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left13Hole"
+        "feature": "Left13Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left14Hole"
+        "feature": "Left14Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left15Hole"
+        "feature": "Left15Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left16Hole"
+        "feature": "Left16Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left17Hole"
+        "feature": "Left17Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left18Hole"
+        "feature": "Left18Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left19Hole"
+        "feature": "Left19Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left1Hole"
+        "feature": "Left1Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left20Hole"
+        "feature": "Left20Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left21Hole"
+        "feature": "Left21Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left22Hole"
+        "feature": "Left22Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left23Hole"
+        "feature": "Left23Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left24Hole"
+        "feature": "Left24Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left25Hole"
+        "feature": "Left25Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left26Hole"
+        "feature": "Left26Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left27Hole"
+        "feature": "Left27Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left28Hole"
+        "feature": "Left28Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left29Hole"
+        "feature": "Left29Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left2Hole"
+        "feature": "Left2Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left30Hole"
+        "feature": "Left30Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left31Hole"
+        "feature": "Left31Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left32Hole"
+        "feature": "Left32Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left33Hole"
+        "feature": "Left33Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left34Hole"
+        "feature": "Left34Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left35Hole"
+        "feature": "Left35Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left36Hole"
+        "feature": "Left36Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left37Hole"
+        "feature": "Left37Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left38Hole"
+        "feature": "Left38Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left39Hole"
+        "feature": "Left39Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left3Hole"
+        "feature": "Left3Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left40Hole"
+        "feature": "Left40Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left41Hole"
+        "feature": "Left41Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left42Hole"
+        "feature": "Left42Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left43Hole"
+        "feature": "Left43Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left44Hole"
+        "feature": "Left44Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left45Hole"
+        "feature": "Left45Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left46Hole"
+        "feature": "Left46Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left47Hole"
+        "feature": "Left47Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left48Hole"
+        "feature": "Left48Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left49Hole"
+        "feature": "Left49Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left4Hole"
+        "feature": "Left4Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left50Hole"
+        "feature": "Left50Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left51Hole"
+        "feature": "Left51Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left52Hole"
+        "feature": "Left52Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left53Hole"
+        "feature": "Left53Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left54Hole"
+        "feature": "Left54Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left55Hole"
+        "feature": "Left55Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left56Hole"
+        "feature": "Left56Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left57Hole"
+        "feature": "Left57Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left58Hole"
+        "feature": "Left58Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left59Hole"
+        "feature": "Left59Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left5Hole"
+        "feature": "Left5Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left60Hole"
+        "feature": "Left60Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left61Hole"
+        "feature": "Left61Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left62Hole"
+        "feature": "Left62Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left63Hole"
+        "feature": "Left63Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left64Hole"
+        "feature": "Left64Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left65Hole"
+        "feature": "Left65Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left66Hole"
+        "feature": "Left66Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left67Hole"
+        "feature": "Left67Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left68Hole"
+        "feature": "Left68Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left69Hole"
+        "feature": "Left69Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left6Hole"
+        "feature": "Left6Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left70Hole"
+        "feature": "Left70Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left71Hole"
+        "feature": "Left71Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left72Hole"
+        "feature": "Left72Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left73Hole"
+        "feature": "Left73Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left74Hole"
+        "feature": "Left74Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left75Hole"
+        "feature": "Left75Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left76Hole"
+        "feature": "Left76Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left77Hole"
+        "feature": "Left77Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left78Hole"
+        "feature": "Left78Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left79Hole"
+        "feature": "Left79Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left7Hole"
+        "feature": "Left7Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left80Hole"
+        "feature": "Left80Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left81Hole"
+        "feature": "Left81Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left82Hole"
+        "feature": "Left82Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left83Hole"
+        "feature": "Left83Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left84Hole"
+        "feature": "Left84Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left85Hole"
+        "feature": "Left85Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left86Hole"
+        "feature": "Left86Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left87Hole"
+        "feature": "Left87Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left88Hole"
+        "feature": "Left88Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left89Hole"
+        "feature": "Left89Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left8Hole"
+        "feature": "Left8Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left90Hole"
+        "feature": "Left90Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left91Hole"
+        "feature": "Left91Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left92Hole"
+        "feature": "Left92Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left93Hole"
+        "feature": "Left93Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left94Hole"
+        "feature": "Left94Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left95Hole"
+        "feature": "Left95Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left96Hole"
+        "feature": "Left96Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left97Hole"
+        "feature": "Left97Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left98Hole"
+        "feature": "Left98Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left99Hole"
+        "feature": "Left99Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Left9Hole"
+        "feature": "Left9Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right100Hole"
+        "feature": "Right100Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right10Hole"
+        "feature": "Right10Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right11Hole"
+        "feature": "Right11Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right12Hole"
+        "feature": "Right12Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right13Hole"
+        "feature": "Right13Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right14Hole"
+        "feature": "Right14Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right15Hole"
+        "feature": "Right15Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right16Hole"
+        "feature": "Right16Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right17Hole"
+        "feature": "Right17Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right18Hole"
+        "feature": "Right18Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right19Hole"
+        "feature": "Right19Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right1Hole"
+        "feature": "Right1Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right20Hole"
+        "feature": "Right20Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right21Hole"
+        "feature": "Right21Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right22Hole"
+        "feature": "Right22Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right23Hole"
+        "feature": "Right23Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right24Hole"
+        "feature": "Right24Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right25Hole"
+        "feature": "Right25Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right26Hole"
+        "feature": "Right26Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right27Hole"
+        "feature": "Right27Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right28Hole"
+        "feature": "Right28Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right29Hole"
+        "feature": "Right29Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right2Hole"
+        "feature": "Right2Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right30Hole"
+        "feature": "Right30Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right31Hole"
+        "feature": "Right31Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right32Hole"
+        "feature": "Right32Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right33Hole"
+        "feature": "Right33Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right34Hole"
+        "feature": "Right34Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right35Hole"
+        "feature": "Right35Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right36Hole"
+        "feature": "Right36Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right37Hole"
+        "feature": "Right37Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right38Hole"
+        "feature": "Right38Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right39Hole"
+        "feature": "Right39Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right3Hole"
+        "feature": "Right3Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right40Hole"
+        "feature": "Right40Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right41Hole"
+        "feature": "Right41Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right42Hole"
+        "feature": "Right42Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right43Hole"
+        "feature": "Right43Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right44Hole"
+        "feature": "Right44Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right45Hole"
+        "feature": "Right45Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right46Hole"
+        "feature": "Right46Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right47Hole"
+        "feature": "Right47Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right48Hole"
+        "feature": "Right48Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right49Hole"
+        "feature": "Right49Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right4Hole"
+        "feature": "Right4Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right50Hole"
+        "feature": "Right50Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right51Hole"
+        "feature": "Right51Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right52Hole"
+        "feature": "Right52Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right53Hole"
+        "feature": "Right53Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right54Hole"
+        "feature": "Right54Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right55Hole"
+        "feature": "Right55Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right56Hole"
+        "feature": "Right56Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right57Hole"
+        "feature": "Right57Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right58Hole"
+        "feature": "Right58Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right59Hole"
+        "feature": "Right59Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right5Hole"
+        "feature": "Right5Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right60Hole"
+        "feature": "Right60Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right61Hole"
+        "feature": "Right61Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right62Hole"
+        "feature": "Right62Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right63Hole"
+        "feature": "Right63Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right64Hole"
+        "feature": "Right64Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right65Hole"
+        "feature": "Right65Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right66Hole"
+        "feature": "Right66Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right67Hole"
+        "feature": "Right67Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right68Hole"
+        "feature": "Right68Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right69Hole"
+        "feature": "Right69Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right6Hole"
+        "feature": "Right6Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right70Hole"
+        "feature": "Right70Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right71Hole"
+        "feature": "Right71Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right72Hole"
+        "feature": "Right72Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right73Hole"
+        "feature": "Right73Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right74Hole"
+        "feature": "Right74Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right75Hole"
+        "feature": "Right75Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right76Hole"
+        "feature": "Right76Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right77Hole"
+        "feature": "Right77Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right78Hole"
+        "feature": "Right78Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right79Hole"
+        "feature": "Right79Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right7Hole"
+        "feature": "Right7Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right80Hole"
+        "feature": "Right80Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right81Hole"
+        "feature": "Right81Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right82Hole"
+        "feature": "Right82Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right83Hole"
+        "feature": "Right83Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right84Hole"
+        "feature": "Right84Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right85Hole"
+        "feature": "Right85Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right86Hole"
+        "feature": "Right86Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right87Hole"
+        "feature": "Right87Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right88Hole"
+        "feature": "Right88Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right89Hole"
+        "feature": "Right89Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right8Hole"
+        "feature": "Right8Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right90Hole"
+        "feature": "Right90Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right91Hole"
+        "feature": "Right91Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right92Hole"
+        "feature": "Right92Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right93Hole"
+        "feature": "Right93Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right94Hole"
+        "feature": "Right94Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right95Hole"
+        "feature": "Right95Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right96Hole"
+        "feature": "Right96Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right97Hole"
+        "feature": "Right97Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right98Hole"
+        "feature": "Right98Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right99Hole"
+        "feature": "Right99Hole"
       }
     },
     {
       "command": "config.column",
       "params": {
-        "name": "suppress:Right9Hole"
+        "feature": "Right9Hole"
       }
     },
     {

@@ -134,7 +134,9 @@ class RailRecipe(unittest.TestCase):
                 if command['command'].startswith('solid.') and 'name' in params:
                     features.add(params['name'])
                 if command['command'] == 'config.column':
-                    columns.add(params['name'])
+                    self.assertEqual(set(params), {'feature'})
+                    self.assertIn(params['feature'], features)
+                    columns.add('suppress:' + params['feature'])
                 if command['command'] == 'config.row':
                     for key in params['values']:
                         if key.startswith('suppress:'):
