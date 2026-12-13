@@ -98,3 +98,7 @@ The standalone dimension ledger uses the same rule: an absent inspection
 applicable label. Empty dictionaries and missing labels fail. The checker entry
 point currently declares the absent inspection explicitly; built-model
 measurement commands remain outstanding.
+
+Absent raw rail inspections retain the full per-dimension requirement ledger
+for each axis, rather than collapsing all missing measurements into one GAP.
+These rows remain declarations and are never counted as passes.

@@ -69,9 +69,9 @@ def evaluate_geometry(part, measured):
             continue  # evaluate already records the HG-dimensions GAP.
         probe = measured.get(axis)
         if probe is None:
-            check.declared_gap(rows, axis + ' rail inspection', None,
-                               'S209 p.209; S210 p.210',
-                               'Built-model rail inspection unavailable')
+            # Keep each printed requirement visible even before extraction exists.
+            # A single inspection GAP would hide the missing dimension ledger.
+            rows.rows.extend(rail.evaluate(part, axis, None).rows)
             continue
         rows.rows.extend(rail_measure.evaluate(
             part, axis, probe.get('body', {}), probe.get('faces', []),

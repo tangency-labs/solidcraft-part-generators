@@ -49,3 +49,20 @@ class AssemblyGeometryTests(unittest.TestCase):
         rows = evaluate_geometry(part, probes).rows
         self.assertTrue(any(r[0] == 'GAP' and r[1] == 'x bottom-mount rail' for r in rows))
         self.assertFalse(any(r[1].startswith('x rail ') for r in rows))
+
+    def test_absent_raw_rails_retain_every_requirement_for_every_size(self):
+        from ag_rail_tests.rail import evaluate as rail_ledger
+        for model in SIZES:
+            part, _ = self.fixture(model)
+            rows = evaluate_geometry(part, {}).rows
+            for axis in ('x', 'y'):
+                with self.subTest(model=model, axis=axis):
+                    actual = [row for row in rows
+                              if row[1].startswith(axis + ' rail ')]
+                    self.assertEqual(actual, rail_ledger(part, axis, None).rows)
+                    self.assertTrue(all(row[0] == 'GAP' for row in actual))
+                    for label in ('width', 'height', 'bore', 'counterbore',
+                                  'counterbore_depth', 'first end', 'last end',
+                                  'pitch 1'):
+                        self.assertIn(axis + ' rail ' + label,
+                                      [row[1] for row in actual])
