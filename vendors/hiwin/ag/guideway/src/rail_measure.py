@@ -71,8 +71,20 @@ def evaluate(part, axis, body, faces, edges=None):
     prefix = axis + ' rail '
     longitudinal = 0 if axis == 'x' else 1
     transverse = 1 - longitudinal
-    bounds = body.get('bbox', {})
+    bounds = body.get('bbox')
+    bounds = bounds if isinstance(bounds, dict) else {}
     lo, hi = bounds.get('min'), bounds.get('max')
+    valid_bounds = (isinstance(lo, (list, tuple))
+                    and isinstance(hi, (list, tuple)) and len(lo) == len(hi) == 3)
+    if valid_bounds:
+        valid_bounds = all(isinstance(v, (int, float)) and not isinstance(v, bool)
+                           and math.isfinite(v) for v in (*lo, *hi))
+    if valid_bounds:
+        valid_bounds = all(a < b for a, b in zip(lo, hi))
+    if not valid_bounds:
+        # No coordinate from a malformed box is a usable datum. Preserve all
+        # dimension rows and the independent hole checks instead of raising.
+        lo = hi = None
     rows.true(prefix + 'closed body', body.get('closed', False), source)
     for name, coordinate in (('length', longitudinal), ('width', transverse), ('height', 2)):
         value = hi[coordinate] - lo[coordinate] if lo and hi else None
@@ -132,9 +144,11 @@ def evaluate(part, axis, body, faces, edges=None):
                 if name == 'counterbore':
                     depth = trims[1]-trims[0] if trims[0] is not None else None
                     rows.num(label + 'counterbore depth', spec['counterbore_depth'], depth, .005, source)
-                    rows.num(label + 'counterbore top', hi[2] if hi else 0, trims[1], .005, source)
+                    rows.num(label + 'counterbore top', hi[2] if hi else 0,
+                             trims[1] if hi else None, .005, source)
                 else:
-                    rows.num(label + 'bore bottom', lo[2] if lo else 0, trims[0], .005, source)
+                    rows.num(label + 'bore bottom', lo[2] if lo else 0,
+                             trims[0] if lo else None, .005, source)
             joint = None
             if len(levels) == 2 and all(len(z) == 2 for z in levels):
                 joint = levels[0][1]-levels[1][0]
@@ -142,9 +156,9 @@ def evaluate(part, axis, body, faces, edges=None):
         point = group[0]['origin'] if group else None
         actual = point[longitudinal]-lo[longitudinal] if point and lo else None
         if index < len(spec['centres']):
-            rows.num(label + 'axial centre', spec['centres'][index], actual, .005, 'S209 p.209')
+            rows.num(label + 'axial center', spec['centres'][index], actual, .005, 'S209 p.209')
         actual = point[transverse]-(lo[transverse]+hi[transverse])/2 if point and lo and hi else None
-        rows.num(label + 'transverse centre', 0, actual, .005, source + '; centred in drawing')
+        rows.num(label + 'transverse center', 0, actual, .005, source + '; centered in drawing')
     # Report the printed pitch and both end distances explicitly. Absolute
     # centers alone can hide which source requirement a misplaced hole breaks.
     positions = [g[0]['origin'][longitudinal] for g in groups]

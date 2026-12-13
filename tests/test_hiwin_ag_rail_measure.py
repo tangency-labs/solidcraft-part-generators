@@ -112,6 +112,33 @@ class TrimmedRailMeasurementTests(RailMeasurementTests):
                         rows = evaluate(part, axis, body, faces, edges+reverse).rows
                         self.assertTrue(all(r[0] is True for r in rows), rows)
 
+    def test_malformed_bounds_preserve_dimension_failures(self):
+        invalid = [None, [], {}, {'min': [], 'max': []},
+                   {'min': [0, 0], 'max': [1000, 23, 22]},
+                   {'min': [0, 0, 0], 'max': [1000, 23, 0]},
+                   {'min': [0, 0, 0], 'max': [-1000, 23, 22]},
+                   {'min': [0, 0, 0], 'max': [1000, True, 22]},
+                   {'min': [0, 0, 0], 'max': [1000, "23", 22]},
+                   {'min': [0, 0, 0], 'max': [1000, float('nan'), 22]},
+                   {'min': [0, 0, 0], 'max': [1000, 23, float('inf')]}]
+        for model in SIZES:
+            for axis in ('x', 'y'):
+                part, body, faces = self.fixture(model, axis)
+                edges = self.edges(model, body, faces)
+                for bounds in invalid:
+                    with self.subTest(model=model, axis=axis, bounds=bounds):
+                        broken = dict(body, bbox=bounds)
+                        rows = evaluate(part, axis, broken, faces, edges).rows
+                        datum_labels = (' length', ' width', ' height',
+                                        'axial center', 'transverse center',
+                                        'first end', 'last end',
+                                        'counterbore top', 'bore bottom')
+                        dependent = [r for r in rows if r[1].endswith(datum_labels)]
+                        self.assertGreater(len(dependent), 7)
+                        self.assertTrue(all(r[0] is False for r in dependent))
+                        independent = [r for r in rows if r not in dependent]
+                        self.assertTrue(all(r[0] is True for r in independent), independent)
+
     def test_wrong_depth_missing_rims_and_disconnected_step_fail(self):
         part, body, faces = self.fixture('AG25H', 'x')
         good = self.edges('AG25H', body, faces)
