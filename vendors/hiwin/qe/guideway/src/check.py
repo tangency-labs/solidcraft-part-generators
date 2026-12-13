@@ -63,6 +63,15 @@ def evaluate(part, measurements):
             # a numeric pass or a failed measurement disguised as a GAP.
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
                               'DECLARED GAP: no cited material density.'))
+        elif (part.kind == 'rail' and name == 'E'
+              and (part.length-2*float(row['value'])) % float(part.spec['P']) != 0):
+            # Equal printed end distances require L = 2E + nP. The chapter
+            # gives no cut-end rule for other lengths. Keep the printed value
+            # visible, but do not judge the provisional symmetric placement
+            # against a dimension it cannot satisfy at both ends.
+            rows.rows.append(('GAP', name, row['value'], '-', '', source,
+                              'DECLARED GAP: ordered length cannot have printed E '
+                              'at both ends at printed pitch; cut-end rule is not established.'))
         elif part.kind == 'block' and name in UNMODELED_BLOCK_DIMENSIONS:
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
                               'DECLARED GAP: '+UNMODELED_BLOCK_DIMENSIONS[name]))

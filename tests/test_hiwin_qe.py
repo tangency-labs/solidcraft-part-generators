@@ -216,8 +216,10 @@ class RailMeasurements(unittest.TestCase):
             check, part, measurement, faces = self.fixture(size)
             actual = check.rail_measurements(part, measurement, faces)
             rows = {r[1]: r[0] for r in check.evaluate(part, actual).rows}
-            for label in ('WR', 'HR', 'rail_length', 'd', 'D', 'E', 'P'):
+            for label in ('WR', 'HR', 'rail_length', 'd', 'D', 'P'):
                 self.assertIs(rows[label], True, (size, label))
+            compatible = (1000-2*float(part.spec['E'])) % float(part.spec['P']) == 0
+            self.assertEqual(rows['E'], True if compatible else 'GAP')
             self.assertIs(rows['h'], False)
             self.assertEqual(rows['rail_kg_m'], 'GAP')
 
@@ -234,7 +236,7 @@ class RailMeasurements(unittest.TestCase):
         self.assertEqual(rows['P'][0], 'GAP')
         self.assertEqual(rows['P'][2], '80')
         self.assertIn('S116 p.116', rows['P'][5])
-        self.assertIs(rows['E'][0], False)
+        self.assertEqual(rows['E'][0], 'GAP')
         self.assertEqual(len(check.depth_commands(part, measurement, faces)), 1)
         for defective_faces in ([], faces[:1]):
             bad = check.rail_measurements(part, measurement, defective_faces)
@@ -243,6 +245,26 @@ class RailMeasurements(unittest.TestCase):
         long_part = qe.parse('EGR30R1000C')
         row = next(r for r in check.evaluate(long_part, actual).rows if r[1] == 'P')
         self.assertIs(row[0], False)
+
+    def test_end_gap_is_a_catalog_declaration_not_measurement_fallback(self):
+        from vendors.hiwin.qe.guideway.src import check
+        for size in ('15', '20', '25', '30', '35'):
+            spec = qe.BLOCKS['QEH'+size+'CA']
+            end, pitch = int(spec['E']), int(spec['P'])
+            length = 2*end+2*pitch
+            for delta in (0, 1):
+                part = qe.parse(f'EGR{size}R{length+delta}C')
+                for actual in ({}, {'E': end}, {'E': end+1}):
+                    row = next(r for r in check.evaluate(part, actual).rows
+                               if r[1] == 'E')
+                    with self.subTest(size=size, delta=delta, actual=actual):
+                        self.assertEqual(row[2], str(end))
+                        self.assertEqual(row[5], 'S116 p.116')
+                        if delta:
+                            self.assertEqual(row[0], 'GAP')
+                            self.assertIn('cut-end rule', row[6])
+                        else:
+                            self.assertIs(row[0], actual.get('E') == end)
 
     def test_split_walls_and_reversed_axes(self):
         import copy

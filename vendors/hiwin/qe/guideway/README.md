@@ -61,8 +61,10 @@ stations, each with a nominal through bore and counterbore. Its section is a
 rectangular envelope (appearance, approximate); raceways are absent. The
 station count uses the printed pitch and nominal E, with the remaining length
 split equally between ends. This cut convention is provisional, not a catalog
-guarantee; the independent E row stays failing when the measured end distance
-differs from the printed E. A complete cut-length ruling remains outstanding.
+guarantee. For lengths that cannot satisfy L = 2E + nP, the printed E row
+is a declared GAP, since the chapter supplies no cut-end rule. For compatible
+lengths, both measured end distances must match the printed E; missing or
+incorrect measurements still fail. A complete cut-length ruling remains outstanding.
 No fillets are authored in either recipe.
 
 The independent N probe selects both block side faces and both rail-clearance
