@@ -238,6 +238,12 @@ class CGRailDepths(unittest.TestCase):
                     body['bodies'][0]['bbox']['max'][1] = 100+length
                     faces = faces[:1 if mounting == 'T' else 2]
                     edges = edges[:2]
+                    if mounting == 'R':
+                        cylinder = faces[0]['cylinder']
+                        x, y, _ = cylinder['origin']
+                        bottom = body['bodies'][0]['bbox']['min'][2]
+                        edges.extend(self.circle(x, y, z, cylinder['radius'])
+                                     for z in (bottom, edges[0]['start'][2]))
                     rows = self.checker.evaluate_rail(part, body, faces, edges).rows
                     pitch = next(r for r in rows if r[1] == 'rail.P')
                     self.assertEqual(pitch[0], GAP)
@@ -307,6 +313,59 @@ class CGRailDepths(unittest.TestCase):
                             edges[2][key][axis] += .1
                     rows = self.checker.evaluate_rail(part, body, faces, edges).rows
                     self.assertTrue(any(r[0] is False for r in rows if r[1] == 'rail depth 2'))
+
+    def test_top_rail_bores_must_open_into_counterbores(self):
+        import copy
+        for size in cg.SIZES:
+            part, body, faces, edges = self.fixture(size, 'R')
+            bottom = body['bodies'][0]['bbox']['min'][2]
+            top = body['bodies'][0]['bbox']['max'][2]
+            depth = float(cg.BLOCKS[f'CGH{size}CA']['h'])
+            small = min(f['cylinder']['radius'] for f in faces)
+            for face in faces:
+                cylinder = face['cylinder']
+                if cylinder['radius'] == small:
+                    x, y, _ = cylinder['origin']
+                    edges.extend(self.circle(x, y, z, small) for z in (bottom, top-depth))
+            rows = self.checker.evaluate_rail(part, body, faces, edges).rows
+            bores = [r for r in rows if r[1].startswith('rail bore ')]
+            self.assertEqual(len(bores), 3)
+            self.assertTrue(all(r[0] is True for r in bores), bores)
+            for fault in ('missing', 'blind', 'disconnected'):
+                bad = copy.deepcopy(edges)
+                if fault == 'missing':
+                    bad.pop()
+                else:
+                    index = -2 if fault == 'blind' else -1
+                    for key in ('start', 'mid', 'end'):
+                        bad[index][key][2] += .1
+                rows = self.checker.evaluate_rail(part, body, faces, bad).rows
+                self.assertIs(next(r for r in rows if r[1] ==
+                                   'rail bore 3 opens from bottom to counterbore')[0], False)
+
+    def test_malformed_boundary_is_unmeasurable(self):
+        import copy
+        corruptions = [None, [], {}, {'start': 3}, {'length': '1'}]
+        _, _, _, edges = self.fixture(25, 'R')
+        for field in ('start', 'mid', 'end'):
+            for value in (None, 3, [], [1, 2], [1, 2, 3, 4],
+                          [True, 0, 0], [float('nan'), 0, 0],
+                          [0, float('inf'), 0], ['0', 0, 0]):
+                bad = copy.deepcopy(edges[0])
+                bad[field] = value
+                corruptions.append(bad)
+        for value in (None, True, '1', 0, -1, float('nan'), float('inf')):
+            bad = copy.deepcopy(edges[0])
+            bad['length'] = value
+            corruptions.append(bad)
+        for bad in corruptions:
+            with self.subTest(edge=bad):
+                self.assertEqual(self.checker.circular_boundaries([bad]), [])
+                for mounting in ('R', 'T'):
+                    part, body, faces, boundaries = self.fixture(25, mounting)
+                    boundaries[2] = bad
+                    rows = self.checker.evaluate_rail(part, body, faces, boundaries).rows
+                    self.assertIs(next(r for r in rows if r[1] == 'rail depth 2')[0], False)
 
     def test_straight_edges_do_not_measure_depth(self):
         part, body, faces, edges = self.fixture(25, 'R')

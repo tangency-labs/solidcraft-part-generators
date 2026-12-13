@@ -141,8 +141,15 @@ def circular_boundaries(edges):
     from runtime.proof.section import Edge
     circles = []
     for edge in edges:
+        if not isinstance(edge, dict):
+            continue
         points = [edge.get(k) for k in ('start', 'mid', 'end')]
-        if any(p is None or len(p) != 3 for p in points):
+        if any(not isinstance(p, (list, tuple)) or len(p) != 3
+               or not all(type(v) in (int, float) and math.isfinite(v) for v in p)
+               for p in points):
+            continue
+        length = edge.get('length')
+        if type(length) not in (int, float) or not math.isfinite(length) or length <= 0:
             continue
         a, m, b = points
         if max(p[2] for p in points)-min(p[2] for p in points) > 1e-7:
@@ -234,6 +241,29 @@ def evaluate_rail(part, measurement, faces, edges=()):
     last = measured['rail.L']-stations[-1][0] if stations else None
     rows.num('rail last end distance', end, last, 1e-6, source)
     if part.mounting == 'R':
+        # A nominal cylindrical diameter alone does not prove a through bore.
+        # Require its measured boundaries at the bottom and counterbore floor.
+        bounds = single_body_bounds(measurement)
+        circles = circular_boundaries(edges)
+        small = [c for c in hole_cylinders(faces, tol=1e-7)
+                 if abs(c['axis'][2]) > 1-1e-9
+                 and abs(2*c['radius']-float(spec['d'])) < 1e-6]
+        small.sort(key=lambda c: c['origin'][1])
+        for i in range(count):
+            opens = None
+            if bounds and i < len(small) and i < len(depths):
+                cylinder = small[i]
+                x, y, _ = cylinder['origin']
+                levels = sorted({round(z, 7) for cx, cy, r, z in circles
+                                 if abs(cx-x) < 1e-7 and abs(cy-y) < 1e-7
+                                 and abs(r-cylinder['radius']) < 1e-7})
+                depth = depths[i][1]
+                if depth is not None:
+                    opens = (len(levels) == 2
+                             and abs(levels[0]-bounds[0][2]) < 1e-7
+                             and abs(levels[1]-(bounds[1][2]-depth)) < 1e-7)
+            rows.eq(f'rail bore {i+1} opens from bottom to counterbore', True, opens,
+                    depth_source)
         counterbores = [c for c in hole_cylinders(faces, tol=1e-7)
                         if abs(c['axis'][2]) > 1-1e-9
                         and abs(2*c['radius']-float(spec['D'])) < 1e-6]
