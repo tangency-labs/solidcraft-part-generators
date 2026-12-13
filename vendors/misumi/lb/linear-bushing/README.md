@@ -57,7 +57,7 @@ among the untreated modeled types. The catalog states no seals for any type at s
 3 and 4. No-seal types omit seal temperature specifications. Stainless
 retainers raise the printed ambient upper limit to 110°C for LMUF/LMUWF
 and 120°C for SLMUS/SLMUWS. These are physical-property GAPs, not temperature
-performance established by geometry. Black chrome types remain pending.
+performance established by geometry. Black chrome types are covered below.
 
 Nickel-plated LMUM/LMUWM cover sizes 3–50; LMUMF/LMUWMF cover sizes
 3–30, each with default/L/G/H grease samples (S1, page 375). The outer
@@ -72,3 +72,11 @@ LMUR (sizes 3–30) and LMUWR (sizes 5–30) add the page 375 black chrome order
 restricted by the applicability table on page 374,
 with the printed treated diameter band and optional L/G/H grease. Surface
 treatment certification remains a declared GAP. No coating thickness is inferred.
+
+
+Offline package tests validate native manifest parameter types against the actual
+code templates, configuration targets, declared parameters in cylinder diameter,
+height and base expressions, reader identifier restrictions, table cell lengths,
+package sizes and reader depth estimates. A mutation test confirms that an
+undeclared parameter in a base coordinate is rejected. These checks do not
+replace native insertion and dimension checks in CI.

@@ -8,6 +8,32 @@ from runtime import registry, rhai_depth
 from runtime.fieldtemplate import Template
 
 
+# Expression-bearing fields used by this package's native cylinder recipe.
+# Keep the schema explicit: treating every string as an expression would mistake
+# feature names and operation labels for undeclared parameters.
+EXPRESSION_FIELDS = {'solid.cylinder': {'diameter', 'height', 'base'}}
+
+
+def expression_names(value):
+    if isinstance(value, str):
+        return set(re.findall(r'[A-Za-z_]\w*', value))
+    if isinstance(value, list):
+        return set().union(*(expression_names(item) for item in value))
+    return set()
+
+
+def undeclared_expressions(commands):
+    names = {c['params']['name'] for c in commands
+             if c['command'] == 'parameters.add'}
+    errors = []
+    for command in commands:
+        for field in EXPRESSION_FIELDS.get(command['command'], ()):
+            unknown = expression_names(command['params'].get(field)) - names
+            if unknown:
+                errors.append((command['params'].get('name'), field, sorted(unknown)))
+    return errors
+
+
 class LinearBushingPackage(unittest.TestCase):
     def setUp(self):
         self.gen = next(g for g in registry.generators()
@@ -62,14 +88,40 @@ class LinearBushingPackage(unittest.TestCase):
             self.assertIsNotNone(returned)
             for name in re.findall(r'(\w+)\s*:', returned[1]):
                 self.assertIn(name, names)
-            # Bare identifiers in numeric feature expressions must be declared.
-            for command in commands:
-                if not command['command'].startswith('solid.'):
-                    continue
-                for key in ('diameter', 'height'):
-                    expression = command['params'].get(key)
-                    if isinstance(expression, str):
-                        self.assertLessEqual(set(re.findall(r'[A-Za-z_]\w*', expression)), set(names))
+            self.assertEqual(undeclared_expressions(commands), [])
+            configured = next(c['params'] for c in commands
+                              if c['command'] == 'config.configure')
+            self.assertLessEqual(set(configured['params']), set(names))
+            features = {c['params']['name'] for c in commands
+                        if c['command'].startswith('solid.')}
+            self.assertLessEqual(set(configured['features']), features)
+
+    def test_coordinate_expression_audit_detects_unknown_parameters(self):
+        commands = [
+            {'command': 'parameters.add', 'params': {'name': 'length'}},
+            {'command': 'solid.cylinder', 'params': {
+                'name': 'LastEndLand', 'height': 'length/2',
+                'diameter': 12, 'base': ['length-missing_land', 0, 0]}},
+        ]
+        self.assertEqual(undeclared_expressions(commands),
+                         [('LastEndLand', 'base', ['missing_land'])])
+        commands[1]['params']['base'][0] = 'length/2'
+        self.assertEqual(undeclared_expressions(commands), [])
+
+    def test_reader_identifiers_and_table_cell_limits(self):
+        import csv
+        reserved = set('thread fn let const import export private static shared go spawn '
+                       'sync async await yield package super module default void null case '
+                       'public protected new use with is var match goto exit print debug eval'.split())
+        for path in self.gen.dir.glob('parametric/*/generator.rhai'):
+            clean = rhai_depth._strip(path.read_text())
+            variables = set(re.findall(r'\b(?:let|const|fn|for)\s+(\w+)', clean))
+            keys = set(re.findall(r'\b(\w+)\s*:(?!=)', clean))
+            self.assertFalse((variables | keys) & reserved)
+        for path in self.gen.dir.glob('parametric/*/tables/*.csv'):
+            with path.open(newline='') as stream:
+                for row in csv.reader(stream):
+                    self.assertTrue(all(len(cell) <= 512 for cell in row), path.name)
 
     def test_reader_stays_below_conservative_depth_budget(self):
         for path in self.gen.dir.glob('parametric/*/generator.rhai'):
