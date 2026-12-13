@@ -282,7 +282,7 @@ def check(part, design, out):
     if part.kind == 'block':
         result = run_measure(design, [
             {'command': 'inspect.measure', 'params': {}},
-            {'command': 'model.faces', 'params': {'body': 'Rail' if part.kind == 'rail' else part.code}},
+            {'command': 'model.faces', 'params': {'body': 'Rail' if part.kind == 'rail' else 'Block'}},
         ], out, 'qw-block')
         face_result = result[1]
         faces = face_result['faces'] if isinstance(face_result, dict) else face_result[0]['faces']
@@ -291,7 +291,7 @@ def check(part, design, out):
             if r['model'] == 'QWH'+part.size+'CA'}
     commands = [
         {'command': 'inspect.measure', 'params': {}},
-        {'command': 'model.faces', 'params': {'body': 'Rail' if part.kind == 'rail' else part.code}},
+        {'command': 'model.faces', 'params': {'body': 'Rail' if part.kind == 'rail' else 'Block'}},
     ]
     # The probe radius is strictly inside the annular floor (d/2, D/2).
     # The top-face point lies beyond the counterbore, still within the rail.

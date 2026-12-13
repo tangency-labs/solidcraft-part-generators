@@ -1,0 +1,150 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_width",
+        "expression": "50",
+        "unit": "mm",
+        "comment": "Printed envelope dimension; S129 p.129 / S130 p.130"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_length",
+        "expression": "51",
+        "unit": "mm",
+        "comment": "Printed envelope dimension; S129 p.129 / S130 p.130"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "assembly_height",
+        "expression": "17",
+        "unit": "mm",
+        "comment": "Printed envelope dimension; S129 p.129 / S130 p.130"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_base",
+        "expression": "2.5",
+        "unit": "mm",
+        "comment": "Printed envelope dimension; S129 p.129 / S130 p.130"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_width",
+        "expression": "33",
+        "unit": "mm",
+        "comment": "Printed envelope dimension; S129 p.129 / S130 p.130"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_height",
+        "expression": "9.3",
+        "unit": "mm",
+        "comment": "Printed envelope dimension; S129 p.129 / S130 p.130"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Block"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "block_width",
+        "width": "block_length",
+        "height": "assembly_height-block_base",
+        "corner": [
+          "-block_width/2",
+          0,
+          "block_base"
+        ],
+        "name": "BlockEnvelope",
+        "body_name": "Block"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rail_width",
+        "width": "block_length",
+        "height": "rail_height-block_base",
+        "corner": [
+          "-rail_width/2",
+          0,
+          "block_base"
+        ],
+        "operation": "cut",
+        "name": "RailClearanceApproximate"
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "QWH17CA",
+        "values": {}
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "QWH21CA",
+        "values": {}
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "QWH27CA",
+        "values": {}
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "QWH35CA",
+        "values": {}
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "QWW17CC",
+        "values": {}
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "QWW21CC",
+        "values": {}
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "QWW27CC",
+        "values": {}
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "QWW35CC",
+        "values": {}
+      }
+    }
+  ]
+}

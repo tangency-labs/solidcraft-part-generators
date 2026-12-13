@@ -336,7 +336,8 @@ Sources hash: `sha256:bb1f110b1c59b9eccb6600ae30c8ac8799786d4c8c2ed49d5838986221
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- Work in progress: only top-mounted rails have a recipe. Blocks, assemblies, T mounting, E special requests, axis sets and RC caps are not modeled.
+- Work in progress: top-mounted rails and block envelopes have recipes. Assemblies, T mounting, E special requests, axis sets and RC caps are not modeled.
+- Block mounting holes, flange steps and body/end-cap detail are unfinished. Rectangular block rail clearance is appearance, approximate.
 - Rail raceways and section relief are not modeled. Rectangular envelope and printed counterbored mounting pattern await CI validation.
 - No cited material density: rail and block masses are declared GAPs. No Checked or drawing-match claim.
 - Seals, grease nipples and end caps are not modeled. Diagnostic assembly overlays are not validated.

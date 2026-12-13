@@ -1,0 +1,5 @@
+key,rail_width,rail_rows,rail_height,counterbore_d,counterbore_depth,rail_hole_d,pitch,standard_end,rail_kg_m,max_length,max_standard,standard_lengths,source,page,alternate_source,alternate_page,length_source,length_page,status
+17,33,18,9.3,7.5,5.3,4.5,40,15,2.2,4000,3990,110|190|310|390|470|550,S129,129,S130,130,S128,128,needs_review
+21,37,22,11,7.5,5.3,4.5,50,15,3,4000,3980,130|230|380|480|580|780,S129,129,S130,130,S128,128,needs_review
+27,42,24,15,7.5,5.3,4.5,60,20,4.7,4000,4000,220|280|340|460|640|820|1000|1240|1600,S129,129,S130,130,S128,128,needs_review
+35,69,40,19,11,9,7,80,20,9.7,4000,3960,280|440|600|760|1000|1640|2040|2520|3000,S129,129,S130,130,S128,128,needs_review

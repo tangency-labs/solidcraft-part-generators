@@ -103,7 +103,7 @@ def compile_tables(dimensions, rails, patterns):
 
 
 def tables(design):
-    if design != DESIGN:
+    if design not in (DESIGN, "qw-block"):
         raise ValueError('unknown QW design '+design)
     result = compile_tables(read('dimensions.csv'), read('rails.csv'), read('block-patterns.csv'))
     for name in ('lubrication', 'mounting', 'seals', 'protection'):

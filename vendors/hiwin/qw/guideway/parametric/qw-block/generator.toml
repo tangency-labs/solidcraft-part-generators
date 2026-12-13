@@ -1,0 +1,61 @@
+format = "solidcraft-generator/2"
+id = "qw-block"
+name = "HIWIN QW block envelopes"
+license = "CC0-1.0"
+model = "qw-block.sc"
+[parameters]
+block_type = { type = "choice", values = ["H", "W"] }
+size = { type = "choice", values = ["17", "21", "27", "35"] }
+flange = { type = "choice", values = ["A", "C"] }
+preload = { type = "choice", values = ["Z0", "ZA"] }
+accuracy = { type = "choice", values = ["C", "H", "P"] }
+[[template]]
+pattern = 'QW{block_type}{size}C{flange}{preload}{accuracy}'
+
+[rows."QWH17CA"]
+source = "S129"
+page = "129"
+status = "needs_review"
+note = "Printed envelope only; mounting features remain unfinished"
+
+[rows."QWH21CA"]
+source = "S129"
+page = "129"
+status = "needs_review"
+note = "Printed envelope only; mounting features remain unfinished"
+
+[rows."QWH27CA"]
+source = "S129"
+page = "129"
+status = "needs_review"
+note = "Printed envelope only; mounting features remain unfinished"
+
+[rows."QWH35CA"]
+source = "S129"
+page = "129"
+status = "needs_review"
+note = "Printed envelope only; mounting features remain unfinished"
+
+[rows."QWW17CC"]
+source = "S130"
+page = "130"
+status = "needs_review"
+note = "Printed envelope only; mounting features remain unfinished"
+
+[rows."QWW21CC"]
+source = "S130"
+page = "130"
+status = "needs_review"
+note = "Printed envelope only; mounting features remain unfinished"
+
+[rows."QWW27CC"]
+source = "S130"
+page = "130"
+status = "needs_review"
+note = "Printed envelope only; mounting features remain unfinished"
+
+[rows."QWW35CC"]
+source = "S130"
+page = "130"
+status = "needs_review"
+note = "Printed envelope only; mounting features remain unfinished"

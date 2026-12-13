@@ -1,0 +1,9 @@
+key,assembly_height,block_base,overhang,block_width,mount_span_x,mount_edge_x,mount_span_y,body_length,block_length,end_offset_k1,end_offset_k2,grease_g,mount_spec,flange_thickness,height_h2,height_h3,flange_step_t1,block_kg,mount_d,mount_depth,hole_count,source,page,status
+QWH17CA,17,2.5,8.5,50,29,10.5,15,38,51,-,2.45,4.9,M4x5,6,4,3,NONE,.12,4,5,4,S129,129,needs_review
+QWH21CA,21,3,8.5,54,31,11.5,19,41.7,59,14.68,3.65,12,M5x6,8,4.5,4.2,NONE,.2,5,6,4,S129,129,needs_review
+QWH27CA,27,4,10,62,46,8,32,56.6,73.2,15.45,3.15,12,M6x6,10,6,5,NONE,.35,6,6,6,S129,129,needs_review
+QWH35CA,35,4,15.5,100,76,12,50,83,107,21.5,5.5,12,M8x8,13,8,6.5,NONE,1.1,8,8,6,S129,129,needs_review
+QWW17CC,17,2.5,13.5,60,53,3.5,26,38,51,-,2.45,4.9,M4,5.1,4,3,6,.13,4,NONE,4,S130,130,needs_review
+QWW21CC,21,3,15.5,68,60,4,29,41.7,59,9.68,3.65,12,M5,7.3,4.5,4.2,8,.23,5,NONE,6,S130,130,needs_review
+QWW27CC,27,4,19,80,70,5,40,56.6,73.2,11.45,3.15,12,M6,8,6,5,10,.43,6,NONE,6,S130,130,needs_review
+QWW35CC,35,4,25.5,120,107,6.5,60,83,107,16.50,5.5,12,M8,11.2,8,6.5,14,1.26,8,NONE,6,S130,130,needs_review

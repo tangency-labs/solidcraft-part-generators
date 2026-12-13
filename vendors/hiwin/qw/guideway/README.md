@@ -110,3 +110,12 @@ thread depth; square Mxl supplies both. No absent depth is invented.
 These tables are preparatory: no recipe or reader consumes them yet, and all
 rows remain `needs_review`. Global `tools/tables --check` discovers registered
 generators only; the offline QW tests check these unregistered tables directly.
+
+A second design, `qw-block`, now consumes the cited block and rail tables for
+all eight standard interchangeable block envelopes. H/H1 retain the assembly
+rail-base datum, W and L set the envelope, and a rectangular rail clearance is
+explicitly appearance, approximate. It contains no mounting holes or flange
+steps yet; these remain unfinished printed features, not guaranteed geometry.
+The checker queries the named Block body. The earlier statement that no recipe
+consumes the tables is superseded by the rail and block recipes. Assemblies and
+public drawing comparisons still await implementation and CI validation.

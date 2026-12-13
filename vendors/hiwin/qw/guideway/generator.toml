@@ -21,7 +21,16 @@ confidence = "exact"
 params = {}
 examples = ["QWR17R110C", "WER21R130P", "QWR27R220H", "WER35R280P"]
 negative_examples = ["QWR15R110C", "QWR17T110C"]
+[[declares.matches]]
+id = "qw-block"
+generator = "catalogue"
+pattern = '^QW(?:H(?:17|21|27|35)CA|W(?:17|21|27|35)CC)(?:Z0|ZA)[CHP]$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["QWH17CAZ0C", "QWW35CCZAH"]
+negative_examples = ["QWH17CCZ0C", "QWW17CAZ0C"]
 [inputs]
 size = { choices = ["17", "21", "27", "35"] }
 [guarantee]
-not_guaranteed = ["Work in progress: only top-mounted rails have a recipe. Blocks, assemblies, T mounting, E special requests, axis sets and RC caps are not modeled.", "Rail raceways and section relief are not modeled. Rectangular envelope and printed counterbored mounting pattern await CI validation.", "No cited material density: rail and block masses are declared GAPs. No Checked or drawing-match claim.", "Seals, grease nipples and end caps are not modeled. Diagnostic assembly overlays are not validated."]
+not_guaranteed = ["Work in progress: top-mounted rails and block envelopes have recipes. Assemblies, T mounting, E special requests, axis sets and RC caps are not modeled.", "Block mounting holes, flange steps and body/end-cap detail are unfinished. Rectangular block rail clearance is appearance, approximate.", "Rail raceways and section relief are not modeled. Rectangular envelope and printed counterbored mounting pattern await CI validation.", "No cited material density: rail and block masses are declared GAPs. No Checked or drawing-match claim.", "Seals, grease nipples and end caps are not modeled. Diagnostic assembly overlays are not validated."]
