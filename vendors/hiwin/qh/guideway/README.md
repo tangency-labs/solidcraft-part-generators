@@ -51,6 +51,9 @@ the T step near 13.5 mm on a size where the table prints 8).
 
 ## Checks
 
+[Dimension coverage](DIMENSIONS.md) lists every populated block and rail table
+value, its source page, the GAP policy and sample codes by dimension page.
+
 `src/check.py` reads `data/` only and measures the built bodies: one row per
 printed value of every block row and rail size. The supplied CI feedback reports all 119 QH codes passing with
 SolidCraft 0.57. The resulting check records are not present in this checkout;
@@ -60,7 +63,10 @@ GAPs, because the chapter states no density. N on a block inserted alone is a
 GAP too and is checked on the assembly codes.
 
 `src/proof.py` compares model end sections with the catalog end views. No
-public proof or preview picture has been produced yet.
+public proof or preview picture has been produced yet. The 30 overlay definitions
+reuse size-25 artwork at each size's printed width and height; they are not
+30 independently drawn sections. Rescaled overlays cannot establish the
+undimensioned profile of another size.
 
 ## Not guaranteed
 

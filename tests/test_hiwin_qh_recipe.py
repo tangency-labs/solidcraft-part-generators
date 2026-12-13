@@ -527,6 +527,16 @@ class ProofDefinitionTests(unittest.TestCase):
                 self.assertGreater(min(spec['size_mm']), 0)
         self.assertEqual(len(proof.DRAWINGS), 30)
 
+    def test_notes_disclose_rescaled_reference_for_every_size(self):
+        for code in VALID:
+            with self.subTest(code=code):
+                part = guideway.parse(code)
+                notes = proof.notes(code, {}, {'scale_x_vs_y': 1.0, 'stroke_mm': .36})
+                self.assertIn(f'rescaled to size {part.size}', notes[0])
+                self.assertIn('does not independently establish', notes[0])
+                self.assertTrue(any('scale ratio' in note for note in notes))
+                self.assertTrue(any('Mass GAP' in note for note in notes))
+
     def test_rail_selection_follows_the_drawn_outline(self):
         polyline = proof.rail_polyline()
         self.assertTrue(proof.near_rail(polyline[0], polyline))

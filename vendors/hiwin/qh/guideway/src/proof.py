@@ -138,6 +138,9 @@ def independent(code, props, build):
 def notes(code, props, drw):
     part = parse(code)
     text = [
+        f'Overlay reference: size 25 catalog end view, rescaled to size {part.size}. '
+        'Other sizes have no separate end-view artwork on these pages; this comparison '
+        'does not independently establish their undimensioned profile.',
         f'Drawing x/y scale ratio: {drw["scale_x_vs_y"]:.5f} (1 means one scale); '
         f'half-stroke uncertainty {drw["stroke_mm"]/2:.3f} mm. Printed labels win; nothing is back-solved or tuned.',
         'Rail and channel profiles, end cap drop and width, side step and flange body are drawn-only values '
