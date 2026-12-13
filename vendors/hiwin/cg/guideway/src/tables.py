@@ -15,6 +15,6 @@ def tables(design):
         with (DATA / (filename + '.csv')).open(newline='') as stream:
             reader = csv.DictReader(stream)
             columns = [key] + [c for c in reader.fieldnames if c != key]
-            result[filename + '.csv'] = [columns] + [
+            result[filename.replace('-', '_') + '.csv'] = [columns] + [
                 [row[c] for c in columns] for row in reader]
     return result

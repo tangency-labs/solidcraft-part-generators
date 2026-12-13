@@ -2,6 +2,7 @@
 
 Run from the repository root with python3 followed by this file's path.
 """
+import csv
 import json
 from pathlib import Path
 import re
@@ -10,6 +11,32 @@ import tomllib
 
 ROOT = Path(__file__).resolve().parents[5]
 GEN = Path(__file__).resolve().parents[1]
+
+
+# SolidCraft expression units and Rhai keywords cannot be user identifiers.
+UNIT_NAMES = {'m', 'mm', 'cm', 'km', 'in', 'ft', 'deg', 'rad', 'kg', 'g', 's'}
+RESERVED = set("thread fn let const import export private static shared go spawn sync async await yield package super module default void null case public protected new use with is var match goto exit print debug eval".split())
+
+
+def reader_errors(source):
+    """Check mutating string calls and declaration/map-key identifiers."""
+    # Ignore comments and strings so refusal prose cannot look like code.
+    code = re.sub(r'//[^\n]*|"(?:\\.|[^"\\])*"', lambda m: ' ' * len(m[0]), source)
+    errors = []
+    for match in re.finditer(r'\b(?:let|const|fn)\s+(\w+)|\b(\w+)\s*:(?!=)', code):
+        name = match[1] or match[2]
+        if name in RESERVED:
+            errors.append(f'reserved identifier {name}')
+    for match in re.finditer(r'\.(trim|make_upper|make_lower|pad|truncate)\s*\(', code):
+        # A mutator must be a standalone statement on a variable. Its return
+        # value is unit, so using it in a chain or assignment loses the text.
+        start = max(code.rfind(';', 0, match.start()), code.rfind('\n', 0, match.start()))+1
+        prefix = code[start:match.start()].strip()
+        end = code.find(')', match.end())
+        suffix = code[end+1:].lstrip() if end >= 0 else ''
+        if not re.fullmatch(r'[A-Za-z_]\w*', prefix) or not suffix.startswith(';'):
+            errors.append(f'{match[1]} must be a standalone variable mutation')
+    return errors
 
 
 def audit(generator=GEN):
@@ -27,7 +54,22 @@ def audit(generator=GEN):
         for path in sorted(package.rglob('*')):
             if path.is_file() and '__pycache__' not in path.parts and path.stat().st_size >= 200*1024:
                 failures.append(f'{path.relative_to(generator)}: {path.stat().st_size} bytes exceeds file limit')
-        for line, depth, inside in depths((package / 'generator.rhai').read_text()):
+        reader = (package / 'generator.rhai').read_text()
+        failures.extend(f'{package.name}: {error}' for error in reader_errors(reader))
+        metadata = tomllib.loads((package / 'generator.toml').read_text())
+        for name, row in metadata.get('rows', {}).items():
+            if row.get('status') not in {'verified', 'needs_review', 'not_modelled'}:
+                failures.append(f'{package.name}: invalid design row status for {name}')
+        for name, param in metadata.get('parameters', {}).items():
+            if param.get('type') not in {'choice', 'map', 'int', 'decimal', 'text'}:
+                failures.append(f'{package.name}: unsupported parameter type for {name}')
+        for table in (package / 'tables').glob('*.csv'):
+            if not re.fullmatch(r'[A-Za-z0-9_]+', table.stem):
+                failures.append(f'{package.name}: invalid table name {table.stem}')
+            with table.open(newline='') as stream:
+                if any(len(cell) > 512 for row in csv.reader(stream) for cell in row):
+                    failures.append(f'{package.name}: oversized table cell in {table.name}')
+        for line, depth, inside in depths(reader):
             limit = 14 if inside else 12
             if depth > limit:
                 failures.append(f'{package.name} reader line {line}: depth {depth} exceeds {limit}')
@@ -35,6 +77,8 @@ def audit(generator=GEN):
         parameters = {c['params']['name'] for c in commands if c['command'] == 'parameters.add'}
         rows = {c['params']['name'] for c in commands if c['command'] == 'config.row'}
         features = {c['params']['name'] for c in commands if 'name' in c['params']}
+        for name in sorted(parameters & UNIT_NAMES):
+            failures.append(f'{package.name}: parameter name is a unit: {name}')
         if len(parameters) > 64:
             failures.append(f'{package.name}: {len(parameters)} parameters exceeds 64')
         for command in commands:

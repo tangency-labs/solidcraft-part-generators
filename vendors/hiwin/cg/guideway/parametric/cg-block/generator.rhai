@@ -18,7 +18,8 @@ fn tnum(tbl, key, col) {
 }
 
 fn resolve(fields) {
-    let code = fields.code.to_upper().trim();
+    let code = fields.code.to_upper();
+    code.trim();
     let bits = code.split("+");
     let base = bits[0];
     let opts = [];

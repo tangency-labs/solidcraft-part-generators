@@ -182,3 +182,24 @@ class CGPackageLimits(unittest.TestCase):
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
         self.assertEqual(module.audit(), [])
+
+
+class CGReaderParserTraps(unittest.TestCase):
+    def test_mutators_require_standalone_statements(self):
+        spec = importlib.util.spec_from_file_location('cg_parser_audit', GEN / 'src/package_audit.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for source in ('let code = input.to_upper().trim();',
+                       'let code = input.trim();', 'code.trim().to_upper();'):
+            with self.subTest(source=source):
+                self.assertTrue(module.reader_errors(source))
+        self.assertEqual(module.reader_errors('let code = input.to_upper();\ncode.trim();'), [])
+        self.assertEqual(module.reader_errors('// input.trim().x();\nlet s = "input.trim()";'), [])
+
+    def test_reserved_declarations_and_map_keys(self):
+        spec = importlib.util.spec_from_file_location('cg_keyword_audit', GEN / 'src/package_audit.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for source in ('let thread = 1;', '#{ default: 1 }', 'fn eval() {}'):
+            self.assertTrue(module.reader_errors(source))
+        self.assertEqual(module.reader_errors('#{ thread_d: 1 }'), [])
