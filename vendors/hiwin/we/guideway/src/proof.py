@@ -28,13 +28,21 @@ def end_view(model):
     return END_VIEWS[own]
 
 
+def drawn_block_spec(model):
+    """Calibrate reused artwork from its own printed row, never the target row."""
+    size = end_view(model)[2]
+    suffix = 'CA' if model[2] == 'H' else 'CC'
+    return BLOCKS[f'WE{model[2]}{size}{suffix}']
+
+
 DRAWINGS = {
     size: dict(RAIL_DRAWING, size_mm=(float(spec['WR']), float(spec['HR'])), origin_mm=(0, float(spec['HR']) / 2))
     for size, spec in BOTTOM.items()
 }
 DRAWINGS.update({
     model: dict(url=URL, page=end_view(model)[0], clip=end_view(model)[1], stroke_pt=.415,
-                size_mm=(float(spec['W']), float(spec['H'])), origin_mm=(0, float(spec['H']) / 2))
+                size_mm=tuple(float(drawn_block_spec(model)[key]) for key in ('W', 'H')),
+                origin_mm=(0, float(drawn_block_spec(model)['H']) / 2))
     for model, spec in BLOCKS.items()
 })
 
@@ -72,7 +80,7 @@ def outline(code, pdf, spec):
     part = parse(code)
     result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
                         spec['size_mm'], spec['origin_mm'])
-    floor = None if part.kind == 'rail' else float(part.spec['H1']) - result.get('stroke_mm', 0)
+    floor = None if part.kind == 'rail' else float(drawn_block_spec(model_of(part))['H1']) - result.get('stroke_mm', 0)
 
     def swap(point):
         return (point[1], point[0])
@@ -132,8 +140,9 @@ def notes(code, props, drw):
     else:
         drawn = end_view(model_of(part))[2]
         if drawn != part.size:
-            result.append(f'The catalog prints no end view of this size; the size {drawn} artwork is shown, scaled '
-                          'to the printed W and H. Differences are expected.')
+            result.append(f'DECLARED GAP: the catalog prints no end view of this size; the size {drawn} artwork '
+                          'retains its own printed W and H calibration. It is not evidence for the requested size; '
+                          'differences are expected.')
         result += ['Rail lines below the block underside are removed: the compared section is the block alone.',
                    'DECLARED GAP: the sculpted outline, raceway profile and rounds are not modeled. '
                    'This overlay is diagnostic and establishes no drawing-match claim.',

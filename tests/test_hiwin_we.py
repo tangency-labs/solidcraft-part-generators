@@ -356,6 +356,20 @@ class BottomRailProof(unittest.TestCase):
                 self.assertIn(text, notes)
         self.assertEqual(proof.drawing('WEH17CA2R1000ZAP')['at'], 250 - 35 / 2)
 
+    def test_shared_artwork_keeps_its_own_printed_dimensions(self):
+        from hiwin_we_test import proof
+        # The p.73 and p.74 size-27 drawings cannot establish a size-50
+        # outline by stretching them to size-50 dimensions.
+        for shape, suffix, width in [('H', 'CA', 62), ('W', 'CC', 80)]:
+            reference = proof.drawing(f'WE{shape}27{suffix}ZAP')
+            for size in (35, 50):
+                code = f'WE{shape}{size}{suffix}ZAP'
+                view = proof.drawing(code)
+                self.assertEqual(view['size_mm'], (width, 27))
+                self.assertEqual(view['origin_mm'], reference['origin_mm'])
+                self.assertIn('not evidence for the requested size', ' '.join(proof.notes(code, {}, {})))
+        self.assertEqual(proof.drawing('WEW21CCZAP')['size_mm'], (80, 27))
+
     def test_block_overlay_plane_contains_the_existing_steel_front_edges(self):
         from hiwin_we_test import proof
         from runtime.proof.section import face_edges
