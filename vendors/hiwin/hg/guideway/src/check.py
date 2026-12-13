@@ -304,6 +304,7 @@ def auxiliary(rows, part, box, bodies, faces):
                 if f'_End{side} (appearance, approximate)' in name and box
                 and abs((body['bbox']['min'][0]+body['bbox']['max'][0])/2-center)
                 < part.block['L']/2]
+        rows.eq(f'block end envelope count {side}', 1, len(ends), source)
         cylinders = [h for name, body in ends for h in hole_cylinders(faces.get(name, []))]
         for axis, label, reference in ((2, 'K1', part.block['C']/2),
                                        (1, 'K2', part.block['L1']/2)):

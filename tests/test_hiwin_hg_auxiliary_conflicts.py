@@ -41,6 +41,18 @@ class AuxiliaryDatumTests(unittest.TestCase):
                     checker.auxiliary(rows, part, box, bodies, faces)
                     self.assertTrue(any(r[0] is False and 'K1' in r[1] for r in rows.rows))
 
+    def test_missing_end_bodies_fail_explicitly(self):
+        from runtime.check import Rows
+        part = parse('HGH20CA')
+        b = part.block
+        box = dict(min=[-b['L1']/2, -b['W']/2, b['H1']],
+                   max=[b['L1']/2, b['W']/2, b['H']])
+        rows = Rows()
+        checker.auxiliary(rows, part, box, {}, {})
+        counts = [r for r in rows.rows if 'end envelope count' in r[1]]
+        self.assertEqual(len(counts), 2)
+        self.assertTrue(all(r[0] is False and r[3] == '0' for r in counts))
+
     def test_accessories_are_only_in_block_patterns(self):
         recipe = json.loads((ROOT/'parametric/hg-guideway/hg-guideway.recipe.json').read_text())
         for command in recipe['commands']:
