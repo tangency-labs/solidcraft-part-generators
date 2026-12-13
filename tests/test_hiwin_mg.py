@@ -255,6 +255,26 @@ class HiwinMG(unittest.TestCase):
             self.assertEqual(proof.rail_paths([inside, crossing],
                                               proof.DRAWINGS['7']['rail']), [inside])
 
+    def test_proof_mass_gaps_identify_each_published_value(self):
+        import types
+        from unittest.mock import patch
+        package = types.ModuleType('hiwin_mass_proof_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_mass_proof_test': package, 'pypdf': None}):
+            import importlib
+            proof = importlib.import_module('hiwin_mass_proof_test.proof')
+            for size, kind in mg.BLOCKS:
+                code = 'MGN'+size+kind+'1R200'
+                with self.subTest(code=code):
+                    notes = proof.notes(code, {}, {})
+                    mass = next(n for n in notes if 'kg/m' in n)
+                    self.assertTrue(mass.startswith('GAP:'))
+                    self.assertIn('p.88 table 2-4-19 (1)', mass)
+                    self.assertIn(f"{mg.LOOK[(size, kind)]['block_kg']:g} kg per MGN{size}{kind}", mass)
+                    self.assertIn(f"{mg.RAILS[size]['rail_kgm']:g} kg/m", mass)
+                    self.assertIn('no mass comparison is made', mass)
+                    self.assertEqual(proof.independent(code, {}, {}), [])
+
     def test_standard_rail_lengths_give_the_printed_hole_count(self):
         # p.85 Table 2-4-15, "Standard Length L (n)" columns.
         printed = {

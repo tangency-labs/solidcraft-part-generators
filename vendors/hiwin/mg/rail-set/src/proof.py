@@ -3,7 +3,7 @@
 tools/proof cuts the first body of the inserted part, which is the rail, so the section is the rail's own end face at x = 0 and
 the drawing side is the rail's strokes inside the p.88 assembly end view.
 """
-from .catalogue import parse, RAILS
+from .catalogue import parse, RAILS, LOOK
 URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
 # Printed p.88 is PDF page 91 (zero-based index 90). Local extracts use page 0.
 # tools/proof strokes on both view clips identifies the outline stroke as 0.46 pt.
@@ -50,7 +50,10 @@ def independent(code, props, build):
     return []
 
 def notes(code, props, drw):
+    part = parse(code)
+    block_mass = LOOK[(part.size, part.block_type)]['block_kg']
+    rail_mass = part.rail['rail_kgm']
     return [f"Rail strokes of the p.88 end view, x/y scale ratio {drw.get('scale_x_vs_y',1):.3f}. One end view serves MGN7, MGN9 and MGN12, so it cannot be to scale for all three; MGN15 has its own.",
             'GAP: the overlay is diagnostic. The rail ball grooves, chamfers and bottom notch are drawn and not modeled (no printed dimension); no drawing-match claim.',
             'The block is not in this section; its printed dimensions are spec rows.',
-            'GAP: printed block kg and rail kg/m are listed in the checker; plastic end caps, seals and steel raceways are omitted; volume is diagnostic only.']
+            f'GAP: HIWIN G99TE24-2410 printed p.88 table 2-4-19 (1) publishes {block_mass:g} kg per MGN{part.size}{part.block_type} block and {rail_mass:g} kg/m for the rail. Plastic end caps, seals and steel raceways are omitted; no assembly density is established and no mass comparison is made. Checker volume is diagnostic only.']
