@@ -607,6 +607,58 @@ class PackageLimitTests(unittest.TestCase):
                       if key not in ('name', 'body_name', 'sketch', 'features', 'targets', 'type', 'operation')})
         self.assertLessEqual(used, declared)
 
+    def test_parameter_types_and_unit_names(self):
+        manifest = tomllib.loads((DESIGN/'generator.toml').read_text())
+        units = {'m', 'mm', 'cm', 'km', 'in', 'ft', 'deg', 'rad'}
+        for name, field in manifest['parameters'].items():
+            with self.subTest(parameter=name):
+                self.assertNotIn(name, units)
+                self.assertIn(field['type'], {'choice', 'map', 'int', 'decimal', 'text'})
+
+    def test_table_names_and_cell_limits(self):
+        for path in (DESIGN/'tables').glob('*.csv'):
+            with self.subTest(table=path.name):
+                self.assertRegex(path.stem, r'^[A-Za-z][A-Za-z0-9_]*$')
+                with path.open(newline='') as stream:
+                    for line, row in enumerate(csv.reader(stream), 1):
+                        self.assertTrue(all(len(cell) <= 512 for cell in row),
+                                        f'{path.name}:{line}')
+
+    def test_configuration_targets_exist(self):
+        declared = set(tomllib.loads((DESIGN/'generator.toml').read_text())['parameters'])
+        made = {c['params']['name'] for c in COMMANDS
+                if c['command'].startswith('solid.') and 'name' in c['params']}
+        for command in COMMANDS:
+            args = command['params']
+            if command['command'] == 'config.configure':
+                self.assertLessEqual(set(args.get('features', [])), made)
+                self.assertLessEqual(set(args.get('parameters', [])), declared)
+            elif command['command'] == 'config.column':
+                target = args['target']
+                if target.startswith('suppress:'):
+                    self.assertIn(target.removeprefix('suppress:'), made)
+                else:
+                    self.assertIn(target, declared)
+
+    def test_reader_identifiers_are_not_reserved_words(self):
+        reserved = set('thread fn let const import export private static shared go spawn '
+                       'sync async await yield package super module default void null case '
+                       'public protected new use with is var match goto exit print debug eval'.split())
+        from runtime.rhai_depth import _strip
+        source = _strip((DESIGN/'generator.rhai').read_text())
+        variables = re.findall(r'\b(?:let|const|for)\s+(\w+)', source)
+        keys = re.findall(r'(?:#\{|,)\s*(\w+)\s*:', source)
+        self.assertFalse((set(variables) | set(keys)) & reserved)
+
+    def test_reader_has_no_chained_in_place_string_methods(self):
+        source = (DESIGN/'generator.rhai').read_text()
+        # Mutating calls must be separate statements: their result is not text.
+        methods = r'(?:trim|make_upper|make_lower|pad|truncate)'
+        for line in source.splitlines():
+            if re.search(r'\.'+methods+r'\s*\(', line):
+                self.assertRegex(line.strip(),
+                                 r'^\w+\.'+methods+r'\([^;]*\);(?:\s*//.*)?$')
+
     def test_entry_modules_exist(self):
         entry = tomllib.loads((GEN/'generator.toml').read_text())['entry']
         for value in entry.values():
