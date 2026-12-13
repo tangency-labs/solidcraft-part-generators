@@ -456,16 +456,30 @@ class RGReaderDepth(unittest.TestCase):
                 depth -= 1
         return maximum
 
+    def test_depth_guard_rejects_24_levels(self):
+        source = 'fn resolve(f) {' + 'if true {'*4 + 'table("x", "y", "z");' + '}'*5
+        self.assertGreaterEqual(self.maximum_depth(source)*4, 24)
+
+    def test_no_nested_method_arguments_in_readers(self):
+        # A receiver and an argument can both consume parser levels even when
+        # a simple count of open delimiters appears safe.
+        import re
+        for path in DIRECTORY.glob('parametric/*/generator.rhai'):
+            with self.subTest(design=path.parent.name):
+                source = path.read_text()
+                self.assertIsNone(re.search(r'\.\w+\([^);\n]*\.\w+\(', source))
+                self.assertNotIn(').', source)
+
     def test_depth_guard_detects_nested_control_expressions(self):
         source = 'fn resolve(f) {' + 'if true {'*7 + 'table("x", "y", "z");' + '}'*8
         self.assertGreaterEqual(self.maximum_depth(source)*4, 32)
 
-    def test_readers_keep_control_and_expression_depth_below_32(self):
+    def test_readers_keep_control_and_expression_depth_at_most_16(self):
         from runtime.rhai_depth import too_deep
         for path in DIRECTORY.glob('parametric/*/generator.rhai'):
             with self.subTest(design=path.parent.name):
                 source = path.read_text()
-                self.assertLess(self.maximum_depth(source)*4, 32)
+                self.assertLessEqual(self.maximum_depth(source)*4, 16)
                 self.assertEqual(too_deep(source), [])
 
 class RGSampleFieldCoverage(unittest.TestCase):

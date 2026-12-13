@@ -1,22 +1,33 @@
+fn is_roman_head(tail) {
+ let head = tail.sub_string(0,1);
+ head != "" && "IVXLCDM".contains(head)
+}
 fn tnum(tbl, row, column) {
  let cell = table(tbl, row, column);
  num(cell)
 }
-fn canonical_matched(matched) {
- let rest = matched;
- for group in [["M"], ["CM","CD","D","C"], ["XC","XL","L","X"], ["IX","IV","V","I"]] {
- let repeats = 0;
+fn roman_group(rest, group, count_limit) {
+ let remaining = rest;
  for token in group {
- if rest.starts_with(token) {
  let maximum = 1;
- if token == "M" { maximum = matched.len(); }
+ if token == "M" { maximum = count_limit; }
  if token == "C" || token == "X" || token == "I" { maximum = 3; }
- while repeats < maximum && rest.starts_with(token) { rest = rest.sub_string(token.len()); repeats += 1; }
- if token.len() == 2 { break; }
- repeats = 0;
+ let repeats = 0;
+ while repeats < maximum && remaining.starts_with(token) {
+ let consumed = token.len();
+ remaining = remaining.sub_string(consumed);
+ repeats += 1;
  }
+ if repeats > 0 && token.len() == 2 { break; }
  }
- }
+ remaining
+}
+fn canonical_matched(matched) {
+ let maximum = matched.len();
+ let rest = roman_group(matched, ["M"], maximum);
+ rest = roman_group(rest, ["CM","CD","D","C"], maximum);
+ rest = roman_group(rest, ["XC","XL","L","X"], maximum);
+ rest = roman_group(rest, ["IX","IV","V","I"], maximum);
  let rejected = rest != "";
  require_valid(!rejected, "matched rails require canonical Roman numerals (p.152)");
 }
@@ -31,7 +42,8 @@ fn num(value) {
  require_valid(!rejected, "a table value the reader needs is missing (pp.166,168)");
  let rejected = value.to_string() == "";
  require_valid(!rejected, "dimension has no value (pp.166,168)");
- parse_float(value.to_string())
+ let text = value.to_string();
+ parse_float(text)
 }
 fn resolve(fields) {
  let code = fields.code.to_upper();
@@ -56,7 +68,8 @@ fn resolve(fields) {
  if tail.starts_with("E") { special_block = "E"; tail = tail.sub_string(1); }
  let digits = "";
  for ch in tail.chars() {
- if !"0123456789".contains(ch.to_string()) { break; }
+ let digit = ch.to_string();
+ if !"0123456789".contains(digit) { break; }
  digits += ch.to_string();
  }
  let assembly = digits != "";
@@ -67,7 +80,8 @@ fn resolve(fields) {
  count = parse_int(digits);
  let rejected = count < 1;
  require_valid(!rejected, "block count must be positive (p.152)");
- tail = tail.sub_string(digits.len());
+ let consumed = digits.len();
+ tail = tail.sub_string(consumed);
  let rejected = tail.starts_with("T");
  require_modeled(!rejected, "bottom rail mounting lacks tapped dimensions (pp.166-170)");
  let rejected = !tail.starts_with("R");
@@ -86,7 +100,8 @@ fn resolve(fields) {
  length = parse_float(number);
  let rejected = length < 100.0 || length > 4000.0;
  require_valid(!rejected, "rail length must be 100 through 4000 mm (pp.153,165)");
- tail = tail.sub_string(number.len());
+ let consumed = number.len();
+ tail = tail.sub_string(consumed);
  if tail.starts_with("E") { special_rail = "E"; tail = tail.sub_string(1); }
  }
  let preload = "NONE";
@@ -97,14 +112,14 @@ fn resolve(fields) {
  require_valid(!rejected, "block preload is Z0 or ZA (p.152)");
  let accuracy = "NONE";
  for candidate in ["SP","UP","H","P"] {
- if tail.starts_with(candidate) { accuracy = candidate; tail = tail.sub_string(candidate.len()); break; }
+ if tail.starts_with(candidate) { accuracy = candidate; let consumed = candidate.len(); tail = tail.sub_string(consumed); break; }
  }
  let rejected = !assembly && (accuracy == "SP" || accuracy == "UP");
  require_valid(!rejected, "block accuracy is H or P (p.152)");
  let matched = "NONE";
- if assembly && tail != "" && "IVXLCDM".contains(tail.sub_string(0,1)) {
+ if assembly && tail != "" && is_roman_head(tail) {
  matched = "";
- while tail != "" && "IVXLCDM".contains(tail.sub_string(0,1)) { matched += tail.sub_string(0,1); tail = tail.sub_string(1); }
+ while tail != "" && is_roman_head(tail) { matched += tail.sub_string(0,1); tail = tail.sub_string(1); }
  canonical_matched(matched);
  }
  let dust = "NONE";
@@ -119,11 +134,10 @@ fn resolve(fields) {
  let rejected = seen.contains(token);
  require_valid(!rejected, "accessory cannot repeat (p.152)");
  seen.push(token);
- if ["ZZ","DD","KK"].contains(token) {
- let rejected = dust != "NONE";
+ let is_dust = ["ZZ","DD","KK"].contains(token);
+ let rejected = is_dust && dust != "NONE";
  require_valid(!rejected, "choose one dust seal (p.152)");
- dust = token;
- }
+ if is_dust { dust = token; }
  let rejected = token == "RC" && !assembly;
  require_valid(!rejected, "RC requires a rail (pp.152-153)");
  let rejected = token == "E2" && (kind == "S" || kind == "F");
@@ -148,22 +162,32 @@ fn resolve(fields) {
  let pitch = tnum("rails",size,"P");
  let es = tnum("rails", size, "Es");
  let standard = (length - 2.0 * es) / pitch;
- let hole_count = standard.round().to_int() + 1;
+ let rounded = standard.round();
+ let hole_count = rounded.to_int() + 1;
  let ending = es;
- if standard < 1.0 || (standard - standard.round()).abs() > 0.000000001 {
- hole_count = ((length - 0.000000001) / pitch).floor().to_int() + 1;
+ let difference = standard - rounded;
+ let error = difference.abs();
+ if standard < 1.0 || error > 0.000000001 {
+ let intervals = (length - 0.000000001) / pitch;
+ let whole = intervals.floor();
+ hole_count = whole.to_int() + 1;
  ending = (length - (hole_count - 1) * pitch) / 2.0;
  }
  let rail_values = #{};
  rail_values["rail_length"] = length.to_string();
- rail_values["rail_width"] = table("rails", size, "WR").to_string();
- rail_values["rail_height"] = table("rails", size, "HR").to_string();
+ let cell = table("rails", size, "WR");
+ rail_values["rail_width"] = cell.to_string();
+ let cell = table("rails", size, "HR");
+ rail_values["rail_height"] = cell.to_string();
  rail_values["rail_pitch"] = pitch.to_string();
  rail_values["rail_end"] = ending.to_string();
  rail_values["rail_holes"] = hole_count.to_string();
- rail_values["rail_d"] = table("rails", size, "d").to_string();
- rail_values["rail_cb"] = table("rails", size, "D").to_string();
- rail_values["rail_cb_depth"] = table("rails", size, "h").to_string();
+ let cell = table("rails", size, "d");
+ rail_values["rail_d"] = cell.to_string();
+ let cell = table("rails", size, "D");
+ rail_values["rail_cb"] = cell.to_string();
+ let cell = table("rails", size, "h");
+ rail_values["rail_cb_depth"] = cell.to_string();
  for name in rail_values.keys() { values[name] = rail_values[name]; }
  let metadata = #{ part_number: code, preload: preload, accuracy: accuracy,
  dust: dust, accessories: accessory, special_block: special_block, special_rail: special_rail,
