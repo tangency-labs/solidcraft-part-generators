@@ -38,7 +38,7 @@ item = "Block dimensions H, H1, N, W, B, B1, C, L1, L, mounting thread M x depth
 value = ""
 source = ["S4"]
 source_text = "S4 section 2-4-19 table (1) MGN-C / MGN-H"
-page = "section 2-4-19 table (1) MGN-C / MGN-H"
+page = "88, section 2-4-19 table (1) MGN-C / MGN-H"
 status = "published"
 note = ""
 
@@ -48,7 +48,7 @@ item = "Rail WR, HR, D, h, d, bolt"
 value = ""
 source = ["S4"]
 source_text = "S4 section 2-4-19 table"
-page = "section 2-4-19 table"
+page = "88, section 2-4-19 table"
 status = "published"
 note = ""
 
@@ -88,7 +88,7 @@ item = "Rail screws of the printed bolt size (M2x6, M3x8, M3x10): listed for ref
 value = ""
 source = ["S4"]
 source_text = "S4 table 2-4-19"
-page = "table 2-4-19; the screw model is SolidCraft's"
+page = "88, table 2-4-19"
 status = "labelled"
 note = "labeled bolt size (row 34)"
 

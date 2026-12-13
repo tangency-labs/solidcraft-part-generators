@@ -20,12 +20,12 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |---|------|-------|--------|-----------|--------|
 | 31 | Model number grammar "MGN 12 C E 2 R1600 E Z1 P M II + SS/U/EL+RC/-O" |  | S4 | section 2-4-10, p.78 | published |
 | 32 | Rail standard and maximum length, pitch P, end distance Es, L = (n-1)P + 2E |  | S4 | section 2-4-17, Table 2-4-15, p.85 | published |
-| 33 | Block dimensions H, H1, N, W, B, B1, C, L1, L, mounting thread M x depth, for MGN7/9/12/15 C and H |  | S4 | section 2-4-19 table (1) MGN-C / MGN-H | published |
-| 34 | Rail WR, HR, D, h, d, bolt |  | S4 | section 2-4-19 table | published |
+| 33 | Block dimensions H, H1, N, W, B, B1, C, L1, L, mounting thread M x depth, for MGN7/9/12/15 C and H |  | S4 | 88, section 2-4-19 table (1) MGN-C / MGN-H | published |
+| 34 | Rail WR, HR, D, h, d, bolt |  | S4 | 88, section 2-4-19 table | published |
 | 35 | L Max (block with end-seal lips and screws), G (grease nipple projection, MGN15 4.5), Gn (lube hole diameter, MGN7 1.2, MGN9 1.4, MGN12 2, MGN15 M3), H2 (lube hole / nipple center below block top: 1.5, 1.8, 2.5, 3) |  | S4 | table 2-4-19 (1), p.88, columns L Max, G, Gn, H2 (values in `data/blocks.csv` columns Lmax, G, Gn, H2) | labelled |
 | 47 | Printed mass: block kg for each of the eight blocks, rail kg/m for each rail size |  | S4 | 88 | published |
 | 36 | Construction: block, end cap, end seal, retainer, bottom seal, cap; "grease nipple is available for MGN15; MGN7, 9, 12 are lubricated by the hole at the side of the end cap"; two ball grooves per rail side not drawn separately |  | S4 | section 2-4-2, p.76 | labelled |
-| 41 | Rail screws of the printed bolt size (M2x6, M3x8, M3x10): listed for reference, not modeled |  | S4 | table 2-4-19; the screw model is SolidCraft's | labelled |
+| 41 | Rail screws of the printed bolt size (M2x6, M3x8, M3x10): listed for reference, not modeled |  | S4 | 88, table 2-4-19 | labelled |
 | 42 | Bolt caps for the rail mounting holes, MGN12 and MGN15: O6.15, thickness 1.2, "included with the rail package"; no model-number symbol |  | S4 | p.82, Table 2-4-9 | labelled |
 | 43 | Lubrication interface bore depth | 1 mm | S4 | 88 | approximate |
 | 44 | Separate central and end-region bodies | central length L1; each end length (L-L1)/2 | S4 | 88 | derived |
@@ -38,7 +38,7 @@ Data tables (every row cites a source id and page):
 - `data/caps.csv`: 2 rows
 - `data/rails.csv`: 4 rows
 
-Sources hash: `sha256:e0914184e6e4d94e75bd99faf906e7b0f1f8c9f1855cfda0863ee9906c541bb0` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:3c2ef5b98e450ff7151daf781abe67b1eec2e52f0c5babd8b1b2e3538ec1bc0f` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -72,7 +72,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.mg.rail-set",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:e0914184e6e4d94e75bd99faf906e7b0f1f8c9f1855cfda0863ee9906c541bb0"
+  "sources_hash": "sha256:3c2ef5b98e450ff7151daf781abe67b1eec2e52f0c5babd8b1b2e3538ec1bc0f"
 }
 ```
 

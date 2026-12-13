@@ -384,6 +384,27 @@ class HiwinMG(unittest.TestCase):
                     self.assertEqual(len(dimensions),2 if missing else 4)
                     self.assertTrue(all(r[0] is True for r in dimensions))
 
+    def test_lubrication_bores_must_follow_end_view_centerline(self):
+        import importlib
+        import types
+        from unittest.mock import patch
+        package = types.ModuleType('hiwin_lube_center_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_lube_center_test': package}):
+            checker = importlib.import_module('hiwin_lube_center_test.check')
+            for size in mg.RAILS:
+                part = mg.parse('MGN'+size+'C1R100')
+                for offset in (0, .2):
+                    face = dict(cylinder=dict(radius=mg.LOOK[(size, 'C')]['Gn']/2,
+                                axis=[1,0,0], origin=[0,offset,0]))
+                    result = [dict(bodies=[]), dict(faces=[]), dict(faces=[]),
+                              dict(faces=[face]), dict(faces=[face])]
+                    with patch.object(checker, 'run_measure', return_value=result):
+                        rows = checker.check(part, None, None).rows
+                    centers = [row for row in rows if ' lubrication transverse center ' in row[1]]
+                    self.assertEqual(len(centers), 2)
+                    self.assertTrue(all(row[0] == (offset == 0) for row in centers))
+
     def check_with(self, code, bodies, **opts):
         import importlib
         import types
@@ -492,6 +513,24 @@ class HiwinMG(unittest.TestCase):
     def test_block_count_refusal(self):
         with self.assertRaisesRegex(ValueError, 'one to four'):
             mg.parse('MGN12H5R600')
+
+    def test_caps_must_share_the_rail_mounting_axis(self):
+        for size in ('12', '15'):
+            code = 'MGN'+size+'C1R100'
+            part = mg.parse(code)
+            for offset in (0, .2):
+                bodies = []
+                for j in range(part.holes):
+                    x = part.end_distance+j*part.rail['P']
+                    r = mg.CAP_SIZES[size]['D']/2
+                    bodies.append(dict(name=f'Rail cap {j}', bbox=dict(
+                        min=[x-r, offset-r, part.rail['HR']-1.2],
+                        max=[x+r, offset+r, part.rail['HR']])))
+                _, rows = self.check_with(code, bodies, caps=True)
+                centers = [row for key, row in rows.items()
+                           if key.startswith('bolt cap transverse center ')]
+                self.assertEqual(len(centers), part.holes)
+                self.assertTrue(all(row[0] == (offset == 0) for row in centers))
 
 
 class DeclaredGapTests(unittest.TestCase):

@@ -193,6 +193,8 @@ def check(part, design, out):
             rows.num(name+' Gn nominal '+str(j),look['Gn'],
                      2*hole['radius'],.005,src)
             rows.num(name+' H2 '+str(j),look['H2'],hi[2]-hole['origin'][2] if box else None,.005,src)
+            rows.num(name+' lubrication transverse center '+str(j),0,
+                     hole['origin'][1],.005,src+'; end-view centerline')
         # L Max: measured over the two seal lip bodies (p.88 note 3).
         lips = [bodies.get(f'Seal lip {i+1} {side}', {}).get('bbox') for side in ('start','end')]
         rows.num(name+' L Max', look['Lmax'],
@@ -221,6 +223,8 @@ def check(part, design, out):
             rows.num('bolt cap H '+str(j), cap['H'], size[2], .005, src_cap)
             rows.num('bolt cap position '+str(j), part.end_distance+j*part.rail['P'],
                      (box['min'][0]+box['max'][0])/2, .005, 'S4 p.85 Eq.2.4')
+            rows.num('bolt cap transverse center '+str(j), 0,
+                     (box['min'][1]+box['max'][1])/2, .005, src_cap+'; seated on rail mounting axis')
             rows.num('bolt cap seat '+str(j), part.rail['HR'], box['max'][2], .005,
                      src_cap+'; flush with the rail top')
     return rows
