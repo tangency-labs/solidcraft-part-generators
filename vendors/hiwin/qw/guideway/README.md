@@ -86,3 +86,12 @@ not verify their geometry. Direct evaluator calls enforce the same restriction.
 Standard rails also require the assembly datum: X center at zero and base Z
 at zero. A translated rail can retain WR, HR and length while breaking the
 block's assembly datum, so extent checks alone are insufficient.
+
+`evaluate_assembly` accepts separately identified component measurements and
+runs the existing rail/block checks for each component. It checks the requested
+block count and printed N on both sides using actual rail and block bounds,
+so lateral displacement fails even when each component width is correct.
+Missing bounds fail; remaining feature and mass GAPs retain no pass credit.
+This evaluator is not wired to `check`: recipe body identities and insertion
+are still missing, and assembly measurement through that entry point remains
+refused. Synthetic component fixtures do not establish built-model fit.

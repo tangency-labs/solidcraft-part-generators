@@ -480,3 +480,51 @@ class QWProofTests(unittest.TestCase):
         self.assertIn('+/-0.100000 mm', notes)
         self.assertIn('DECLARED GAP', notes)
         self.assertEqual(self.proof.independent('QWH17CA1R1000ZAC', {}, {}), [])
+
+
+class QWAssemblyMeasurementTests(unittest.TestCase):
+    def test_component_counts_overhang_and_missing_measurements(self):
+        import copy
+        import types
+        package = types.ModuleType('qw_assembly_test')
+        package.__path__ = [str(ROOT / 'vendors/hiwin/qw/guideway/src')]
+        sys.modules[package.__name__] = package
+        from qw_assembly_test.check import evaluate_assembly
+        for size in qw.RAILS:
+            for family, flange in [('H', 'A'), ('W', 'C')]:
+                part = qw.parse(f'QW{family}{size}C{flange}2R1000ZAC')
+                spec = part.spec
+                width, height = float(spec['WR']), float(spec['HR'])
+                rail = {'measurement': {'bodies': [{'closed': True, 'bbox': {
+                    'min': [-width/2, 0, 0], 'max': [width/2, 1000, height]}}]}}
+                width, length = float(spec['W']), float(spec['L'])
+                block = {'measurement': {'bodies': [{'closed': True, 'bbox': {
+                    'min': [-width/2, 200, float(spec['H1'])],
+                    'max': [width/2, 200+length, float(spec['H'])]}}]}}
+                blocks = [block, copy.deepcopy(block)]
+                blocks[1]['measurement']['bodies'][0]['bbox']['min'][1] += 300
+                blocks[1]['measurement']['bodies'][0]['bbox']['max'][1] += 300
+                with self.subTest(model=part.model):
+                    result = evaluate_assembly(part, rail, blocks).rows
+                    overhang = [r for r in result if ': N ' in r[1]]
+                    self.assertEqual(len(overhang), 4)
+                    self.assertTrue(all(r[0] is True for r in overhang))
+                    self.assertTrue(all(r[5] == ('S129 p.129' if family == 'H' else 'S130 p.130')
+                                        for r in overhang))
+                    self.assertFalse(any(r[1].endswith(': N') for r in result))
+                    shifted = copy.deepcopy(blocks)
+                    for end in ('min', 'max'):
+                        shifted[1]['measurement']['bodies'][0]['bbox'][end][0] += 1
+                    result = evaluate_assembly(part, rail, shifted).rows
+                    self.assertTrue(all(r[0] is False for r in result
+                                        if r[1].startswith('block 2: N ')))
+                    for actual in ([], blocks[:1], blocks+[block]):
+                        result = evaluate_assembly(part, rail, actual).rows
+                        self.assertIs(result[0][0], False)
+                    result = evaluate_assembly(part, {}, [{} for _ in blocks]).rows
+                    self.assertTrue(all(r[0] is False for r in result if ': N ' in r[1]))
+                    self.assertTrue(any(r[0] == 'GAP' and 'mass' in r[1] for r in result))
+        with self.assertRaisesRegex(ValueError, 'assembly code'):
+            evaluate_assembly(qw.parse('QWR17R110C'), {}, [])
+        with self.assertRaisesRegex(ValueError, 'special request'):
+            evaluate_assembly(qw.parse('QWH17CAE2R110ZAC'), {}, [])

@@ -3,6 +3,8 @@
 Unmeasured block dimensions and masses remain explicit GAP rows.
 No model is built here; these hooks do not establish complete catalog fit.
 """
+from dataclasses import replace
+
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
 from .catalogue import BLOCK_PATTERNS, DIMENSIONS, read
 
@@ -199,6 +201,46 @@ def evaluate_block(part, measurement, faces=None):
             rows.rows.append((GAP, label, spec['value'], '-', '', source,
                               'DECLARED GAP: '+reason))
     rows.rows.extend(auxiliary_rows(part).rows)
+    return rows
+
+
+def evaluate_assembly(part, rail, blocks):
+    """Evaluate separately measured components without inferring body identity.
+
+    Each component supplies measurement, faces and (for the rail) depths.
+    The caller must identify the rail and blocks from the inserted design;
+    these measurements are never reconstructed from the assembly envelope.
+    """
+    require_supported(part)
+    if part.kind != 'assembly':
+        raise ValueError('QW assembly evaluation requires an assembly code')
+    rows = Rows()
+    source = 'S129 p.129' if part.model.startswith('QWH') else 'S130 p.130'
+    rows.eq('assembly block count', part.count, len(blocks), 'S120 p.120')
+    rail_part = replace(part, kind='rail', model='', count=0, options=())
+    rail_rows = evaluate_rail(rail_part, rail.get('measurement', {}),
+                              rail.get('faces', []), rail.get('depths'))
+    rows.rows.extend((r[0], 'rail: '+r[1], *r[2:]) for r in rail_rows.rows)
+    rail_bodies = rail.get('measurement', {}).get('bodies', [])
+    rail_box = rail_bodies[0].get('bbox', {}) if len(rail_bodies) == 1 else {}
+    rail_lo, rail_hi = rail_box.get('min'), rail_box.get('max')
+    block_part = replace(part, kind='block', length=0, count=0)
+    for index, component in enumerate(blocks):
+        measurement = component.get('measurement', {})
+        checked = evaluate_block(block_part, measurement, component.get('faces', []))
+        prefix = f'block {index+1}: '
+        rows.rows.extend((r[0], prefix+r[1], *r[2:]) for r in checked.rows
+                         if r[1] != 'N')
+        bodies = measurement.get('bodies', [])
+        box = bodies[0].get('bbox', {}) if len(bodies) == 1 else {}
+        lo, hi = box.get('min'), box.get('max')
+        valid = lo and hi and rail_lo and rail_hi
+        # N is the printed side overhang relative to the actual rail sides.
+        # Widths alone would miss a laterally displaced block.
+        for side, measured in (
+                ('left', rail_lo[0]-lo[0] if valid else None),
+                ('right', hi[0]-rail_hi[0] if valid else None)):
+            rows.num(prefix+'N '+side, float(part.spec['N']), measured, .005, source)
     return rows
 
 
