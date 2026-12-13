@@ -337,6 +337,8 @@ class TappedTests(unittest.TestCase):
             width, ell = [float(FLATS[part.size][k]) for k in ('width', 'flat_length')]
             kw = dict(flat_width=width, sc_distance=part.flat_at,
                       flat_area=2*sqrt((int(part.size)/2)**2-(width/2)**2)*ell)
+        if part.wrench:
+            kw['opposite_flat_area'] = kw['flat_area']
         return dict(faces=faces, threads=threads, walls=walls, **kw)
 
     def test_every_size_thread_and_family(self):
@@ -526,6 +528,7 @@ class SteppedTests(unittest.TestCase):
         result = [{}, {'faces': []}, {'threads': []},
                   {'items': [{}]}, {'items': [{}]},  # pilot walls
                   {'distance_mm': 17}, {'items': [{'area_mm2': 99}]},  # wrench flats
+                  {'items': [{'area_mm2': 88}]},  # opposite wrench flat
                   {'distance_mm': 25}, {'distance_mm': 20}, {'distance_mm': 100},
                   {'items': [{'area_mm2': pi*16*25}]},
                   {'items': [{'area_mm2': pi*15*20}]}]
@@ -535,6 +538,9 @@ class SteppedTests(unittest.TestCase):
         self.assertIs(next(r for r in rows if r[1] == 'P right step diameter')[0], False)
         flat = next(r for r in rows if r[1] == 'SC axial length l1 (flat face area)')
         self.assertEqual(float(flat[3]), 99)
+        from math import sqrt
+        opposite = next(r for r in rows if r[1] == 'SC negative Z individual axial length l1')
+        self.assertAlmostEqual(float(opposite[3]), 88/(2*sqrt(10**2-8.5**2)), places=3)
         commands = measure.call_args.args[1]
         probes = [c['params']['items'][0]['point'] for c in commands[-2:]]
         self.assertEqual(probes, [[-12.5, 8, 0], [110, 8, 0]])
@@ -570,6 +576,23 @@ class SteppedTests(unittest.TestCase):
                     self.assertEqual(len(limits), 2)
                     self.assertTrue(all(r[0] == 'GAP' for r in limits))
                     self.assertTrue(all('standard type drawing' in r[5] for r in limits))
+
+    def test_each_tapped_wrench_face_length_is_required(self):
+        codes = [f'SFJ{key[0]}{key[1:]}-200-M{row["m_options"].split("|")[0]}'
+                 + (f'-N{row["m_options"].split("|")[0]}' if key[0] == 'Z' else '') + '-SC5'
+                 for key, row in TAP.items() if key[0] in 'CZ']
+        codes += [stepped_code('SF' + key[:2], key) for key in STEP]
+        for code in codes:
+            part = parse(code)
+            good = TappedTests().measured(part)
+            area = good['flat_area']
+            for areas in ((area, area), (area*.8, area*1.2), (area, None), (None, area)):
+                rows = evaluate_tapped(part, {}, **dict(good, flat_area=areas[0],
+                                                       opposite_flat_area=areas[1])).rows
+                lengths = [r for r in rows if 'individual axial length l1' in r[1]]
+                with self.subTest(code=code, areas=areas):
+                    self.assertEqual(len(lengths), 2)
+                    self.assertEqual([r[0] for r in lengths], [a == area for a in areas])
 
     def test_sc_length_has_an_independent_millimeter_row(self):
         part = parse('SFJC12-100-M5-SC5')

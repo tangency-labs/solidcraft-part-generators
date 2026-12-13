@@ -22,7 +22,7 @@ def segment_area(radius, chord):
 
 
 def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_width=None, sc_distance=None, flat_area=None,
-                    steps=None):
+                    steps=None, opposite_flat_area=None):
     """Rows of a tapped shaft. `walls` are the measured wall areas of the pilot bores, left end first."""
     pages = {'T': '204', 'C': '206', 'W': '208', 'Z': '210', 'PG': '248', 'PH': '252'}
     src = f'S1{pages[part.family]} p.{pages[part.family]}'
@@ -123,6 +123,11 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
         chord_width = 2 * sqrt((diameter/2)**2 - (width/2)**2)
         rows.num('SC axial length l1', axial, None if flat_area is None else flat_area/chord_width,
                  .002, src + ' wrench flats table', 'Measured flat face area divided by chord width.')
+        for side, measured_area in (('positive Z', flat_area), ('negative Z', opposite_flat_area)):
+            rows.num('SC ' + side + ' individual axial length l1', axial,
+                     None if measured_area is None else measured_area/chord_width,
+                     .002, src + ' wrench flats table',
+                     'Each flat face area divided by chord width; W measured separately.')
         if part.flat_at:
             rows.num('SC axial position', part.flat_at, sc_distance, .002, src)
         else:
@@ -155,6 +160,8 @@ def check_tapped(part, design, out):
         commands.append({'command': 'inspect.measure', 'params': {'items': [face([x, 0, -width/2]), face([x, 0, width/2])]}})
         extra.append('area')
         commands.append({'command': 'inspect.measure', 'params': {'items': [face([x, 0, width/2])]}})
+        extra.append('opposite area')
+        commands.append({'command': 'inspect.measure', 'params': {'items': [face([x, 0, -width/2])]}})
         if part.flat_at:
             hole = part.pilot(part.threads[0])[0]
             extra.append('position')
@@ -188,6 +195,7 @@ def check_tapped(part, design, out):
     values = dict(zip(extra, result[3+count:]))
     width = values.get('width', {}).get('distance_mm')
     area = values['area']['items'][0].get('area_mm2') if 'area' in values else None
+    opposite_area = values['opposite area']['items'][0].get('area_mm2') if 'opposite area' in values else None
     distance = values.get('position', {}).get('distance_mm')
     steps = {k: values[k].get('distance_mm') for k in ('F', 'T', 'L') if k in values}
     for label, axial in (('P left', 'F'), ('P right', 'T')):
@@ -196,7 +204,7 @@ def check_tapped(part, design, out):
             wall_area = items[0].get('area_mm2') if items else None
             length = steps.get(axial)
             steps[label] = wall_area/(pi*length) if wall_area is not None and length else None
-    return evaluate_tapped(part, result[0], faces, result[2]['threads'], walls, width, distance, area, steps)
+    return evaluate_tapped(part, result[0], faces, result[2]['threads'], walls, width, distance, area, steps, opposite_area)
 
 
 def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=None, positions=None, flat_areas=()):
