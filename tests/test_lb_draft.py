@@ -227,8 +227,17 @@ class LinearBushingCheck(unittest.TestCase):
                 expected += math.pi*(root**2-bore**2)/4 * 2*width
             else:
                 expected = annulus*length
+            # Independent midpoint integration of the two rounded ends.
+            radius = float(spec['end_r'])
+            steps = 20000
+            dx = radius / steps
+            removed = 0
+            for i in range(steps):
+                x = (i + .5)*dx
+                wall = outside/2-radius + math.sqrt(radius**2-(x-radius)**2)
+                removed += 2*math.pi*((outside/2)**2-wall**2)*dx
             with self.subTest(size=key):
-                self.assertAlmostEqual(checker.sleeve_volume(spec), expected, places=8)
+                self.assertAlmostEqual(checker.sleeve_volume(spec), expected-removed, delta=.0002)
 
     def test_bore_ignores_outer_and_groups_split_surfaces(self):
         for split in (False, True):
@@ -302,7 +311,11 @@ class LinearBushingLands(unittest.TestCase):
                 width = float(values['param:groove_w'])
                 end_land = (length-span)/2-width
                 self.assertGreater(span, 0)
-                self.assertGreater(end_land, float(spec['end_r']))
+                radius = float(spec['end_r'])
+                self.assertEqual(float(values['param:end_r']), radius)
+                # A 90-degree round consumes r on each adjacent edge.
+                self.assertGreater(end_land, radius)
+                self.assertGreater((float(spec['outer_d'])-float(spec['shaft_d']))/2, radius)
                 self.assertGreater(float(values['param:groove_d']), float(spec['shaft_d']))
                 if width:
                     self.assertEqual(span, float(spec['groove_span']))
@@ -393,7 +406,7 @@ class LinearBushingMaterials(unittest.TestCase):
 
 
 class LinearBushingProof(unittest.TestCase):
-    def test_every_size_has_end_face_overlay(self):
+    def test_every_size_has_center_land_overlay(self):
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         proof = gen.module('proof')
         reader = gen.module('bushing')
@@ -401,7 +414,7 @@ class LinearBushingProof(unittest.TestCase):
         for key, row in reader.SIZES.items():
             code = ('LMUW' if key.startswith('double') else 'LMU') + row['shaft_d']
             drawing = proof.drawing(code)
-            self.assertEqual((drawing['plane'], drawing['at']), ('x', 0))
+            self.assertEqual((drawing['plane'], drawing['at']), ('x', float(row['length'])/2))
             self.assertEqual(drawing['size_mm'], (float(row['outer_d']),)*2)
             self.assertEqual(proof.independent(code, {}, {}), [])
             notes = ' '.join(proof.notes(code, {}, {}))

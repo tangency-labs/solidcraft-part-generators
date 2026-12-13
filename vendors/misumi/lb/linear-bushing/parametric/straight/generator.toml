@@ -21,178 +21,178 @@ pattern = 'C-{economy}'
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."single4"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."single5"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."single6"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."single8"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."single10"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."single12"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."single13"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."single16"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."single20"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."single25"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."single30"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."single35"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."single40"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."single50"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."double3"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."double4"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."double5"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."double6"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."double8"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."double10"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."double12"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."double13"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."double16"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."double20"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."double25"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."double30"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."double35"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."double40"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"
 
 [rows."double50"]
 source = "S1"
 page = "375"
 status = "needs_review"
-note = "Envelope draft; end rounds and internal components pending"
+note = "Envelope draft; Outer end rounds awaiting CI validation; internal components pending"

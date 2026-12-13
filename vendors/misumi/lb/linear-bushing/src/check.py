@@ -22,7 +22,7 @@ def dimension(rows, part, name, key, actual):
     else:
         rows.num(name, nominal, actual, .005, "S1 p.375")
 def sleeve_volume(spec):
-    """Exact volume of the declared simplified sleeve, excluding end rounds.
+    """Exact volume of the declared simplified sleeve, including outer end rounds.
 
     This is a geometry consistency check, not a mass or full-bearing check.
     All inputs come from the independently read catalog rows. Catalog dashes
@@ -35,6 +35,12 @@ def sleeve_volume(spec):
     if width:
         root = float(spec['groove_d'])
         volume -= math.pi / 4 * (outside**2 - root**2) * 2 * width
+    radius = float(spec["end_r"])
+    # Two revolved quarter-circle corners. Integrate 2*pi*(R-t) over
+    # the removed corner, rather than treating it as a cylindrical chamfer.
+    area = radius**2 * (1-math.pi/4)
+    moment = radius**3 * (5/6-math.pi/4)
+    volume -= 4*math.pi*(outside/2*area-moment)
     return volume
 
 
@@ -53,10 +59,13 @@ def check(part, design, out):
             commands.append({'command': 'inspect.measure', 'params': {'items': [
                 {'type': 'face', 'body': part.code, 'point': [a, radial, 0]},
                 {'type': 'face', 'body': part.code, 'point': [b, radial, 0]}]}})
+        # Select inside the rounded end rim, not the former sharp corner.
+        end_probe = (float(part.spec['shaft_d'])/2 +
+                     float(part.spec['outer_d'])/2-float(part.spec['end_r']))/2
         # An end-annulus point outside the bore selects the first end face.
         # Width and spacing alone do not locate the pair along the sleeve.
         commands.append({'command': 'inspect.measure', 'params': {'items': [
-            {'type': 'face', 'body': part.code, 'point': [0, radial, 0]},
+            {'type': 'face', 'body': part.code, 'point': [0, end_probe, 0]},
             {'type': 'face', 'body': part.code, 'point': [first-width, radial, 0]}]}})
     result = run_measure(design, commands, out, part.design_name)
     measurement, faces = result[:2]
@@ -80,7 +89,7 @@ def check(part, design, out):
                  'Nominal sleeve datum; physical eccentricity remains a declared GAP.')
     rows.num('simplified sleeve volume', sleeve_volume(part.spec),
              body.get('volume_mm3'), .002, 'S1 p.375',
-             'Exact annular sleeve less two retaining grooves; excludes end rounds, '
+             'Exact annular sleeve less two retaining grooves and outer end rounds; excludes '
              'seals and rolling elements. Geometry consistency only; not a mass check.')
     for axis, key in ((0,'length'),(1,'outer_d'),(2,'outer_d')):
         dimension(rows, part, key+str(axis), key, hi[axis]-lo[axis] if lo and hi else None)
@@ -124,7 +133,7 @@ def check(part, design, out):
                  'Nominal layout consistency: centered groove pair gives (L-B)/2-W; '
                  'derived from printed dimensions, not an additional catalog tolerance.')
     for key, reason in (
-            ('end_r', 'End rounds are not modeled.'),
+            ('end_r', 'Outer end rounds are modeled; independent radius measurement awaits CI support.'),
             ('mass_g', 'No cited material density; internal rolling elements and seals are omitted.')):
         # No independent measurement exists for these dimensions. Rows.gap treats
         # None as a failed measurement, so record an explicit declaration rather

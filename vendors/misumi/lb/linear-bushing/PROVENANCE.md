@@ -1007,7 +1007,7 @@ Sources hash: `sha256:0a439729e4eb263dc124cc3b82dc6566a2ce1818803f8c005948249ba0
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Retaining grooves awaiting CI validation; end rounds not modeled
+- Retaining grooves awaiting CI validation; outer end rounds awaiting CI validation
 - Balls, retainer, seals and lubrication not modeled
 - Flanged, pilot, center flanged, compact, short types pending
 - Printed tolerance bands checked; load ratings are declared physical-testing GAPs

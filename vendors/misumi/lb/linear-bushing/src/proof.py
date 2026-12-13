@@ -16,8 +16,8 @@ DRAWINGS = {
 
 def drawing(code):
     part = parse(code)
-    return dict(DRAWINGS[part.size], plane='x', at=0, pad=.1,
-                source_html='MISUMI 2019 US catalog, printed page 375; shared end view')
+    return dict(DRAWINGS[part.size], plane='x', at=float(part.spec['length'])/2, pad=.1,
+                source_html='MISUMI 2019 US catalog, printed page 375; shared end view compared at center land')
 
 
 def outline(code, pdf, spec):
@@ -64,6 +64,6 @@ def notes(code, props, drw):
         'Mass is a declared spec-check GAP: no cited density, and internal rolling elements and seals are omitted.',
         'Shared schematic end view scaled separately for each catalog size. Only the outer rim is compared; this is not a full bearing drawing match.',
         f"End-view x/y scale ratio: {drw.get('scale_x_vs_y', 1):.6f}. Half-stroke uncertainty: {drw.get('stroke_mm', 0)/2:.6f} mm. No drawn-only geometry or back-solve is inferred.",
-        'Section X=0 is the existing end face. End rounds remain unmodeled. Bore, grooves and axial length require the independent spec checks; this view cannot prove them.',
+        'Section at half the length intersects the center land at its full outside diameter. Rounded ends are outside this view. Bore, grooves and axial length require the independent spec checks; this view cannot prove them.',
         'Balls, seals and retainer paths are excluded because they are not modeled. Outer-rim scaling uses D on both axes and provides no independent dimension or mass validation.',
     ]

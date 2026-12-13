@@ -12,7 +12,8 @@ from runtime.fieldtemplate import Template
 # Expression-bearing fields used by this package's native cylinder recipe.
 # Keep the schema explicit: treating every string as an expression would mistake
 # feature names and operation labels for undeclared parameters.
-EXPRESSION_FIELDS = {'solid.cylinder': {'diameter', 'height', 'base'}}
+EXPRESSION_FIELDS = {'solid.cylinder': {'diameter', 'height', 'base'},
+                     'sketch.line': {'points'}, 'sketch.fillet': {'radius'}}
 
 
 def expression_names(value):
