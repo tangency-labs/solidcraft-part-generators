@@ -24,6 +24,12 @@ the inserted model from body bounds and faces and compares it with these tables.
 | G, H2 | pp.183-185 | grease fitting projection; top face to its axis |
 | H1 clearance | p.182 | block underside above the rail base |
 
+N needs a rail, so `codes.txt` has at least one assembly for each of the 43
+block models.
+
+The tables' mounting bolt for the rail, load ratings and static moments are
+not dimensions of the part and are not modeled.
+
 ## Readings of the drawings
 
 - The end view's T and T1 arrows are read as the side step and, on flange

@@ -688,5 +688,13 @@ class Proof(unittest.TestCase):
         self.assertEqual(proof.select(rail + block, 'assembly', spec), rail + block)
 
 
+class AssemblyCoverageTests(unittest.TestCase):
+    def test_every_model_has_an_assembly_case(self):
+        # N (rail side to block side) is only measurable with a rail present.
+        accepted, _ = codes()
+        parts = [reader.parse(code) for code in accepted]
+        covered = {part.model for part in parts if part.kind == 'assembly'}
+        self.assertEqual(covered, set(reader.BLOCKS))
+
 if __name__ == '__main__':
     unittest.main()
