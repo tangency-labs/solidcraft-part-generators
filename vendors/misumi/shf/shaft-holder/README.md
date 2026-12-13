@@ -9,7 +9,7 @@ The model is a named T-profile extrusion with shaft bore, slit and mounting
 holes plus the clamp clearance hole, counterbore and nominal tapped-jaw
 thread envelope. It is not Checked.
 The thread helix, thread minor diameter and hardware are omitted.
-Side slit types and SHA remain unmodeled and are refused.
+Wide side slit types and SHA remain unmodeled and are refused.
 See the root lane notes for outstanding scope and proof work.
 
 The tapped jaw uses the printed M nominal diameter as a cylindrical thread
@@ -31,3 +31,10 @@ Dowel supports SHSTBK, SHSTMK and SHSTSK use a separate recipe for D8–50
 The underside locating hole uses the printed Q and blind depth l1; its H7
 manufacturing tolerance is not modeled. The per-size front overlays remain
 diagnostic metadata pending CI rendering.
+
+Standard side slit SHWTB/M/S/A and their configurable H types use the
+2019 US p.308 table. A separate recipe cuts the side slit and vertical clamp
+holes, with independent dimension checks and per-size diagnostic overlays.
+D8, 10, 12, 13, 16, 20, 25, 30, 35 and 40 are supported. D15 is not listed
+for standard SHWT. Configurable heights use 0.1 mm increments within each
+printed range; selectable types accept only printed heights.

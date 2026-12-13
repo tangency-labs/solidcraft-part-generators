@@ -14,8 +14,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |----|----------|-----|-----------|
 | S307 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf | 307 |
 | S308 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/ | US product availability |
+| S308_SIDE | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0308.pdf | 308 |
 
-542 cited rows (542 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+744 cited rows (744 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -561,25 +562,229 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 567 | SHST surface roughness medium | 6.3 | S307 | 2019 US p.307 front and side drawings | labelled |
 | 568 | SHST surface roughness general | 25 | S307 | 2019 US p.307 front and side drawings | labelled |
 | 569 | SHST shaft center height tolerance | 0.02 | S307 | 2019 US p.307 front drawings | labelled |
+| 570 | SHWT D8 D | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 571 | SHWT D8 L | 44 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 572 | SHWT D8 top_extra | 7 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 573 | SHWT D8 T | 12 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 574 | SHWT D8 S | 6 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 575 | SHWT D8 W | 28 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 576 | SHWT D8 L1 | 36 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 577 | SHWT D8 mount_d | 4.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 578 | SHWT D8 E | 9 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 579 | SHWT D8 screw_d | 4 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 580 | SHWT D8 d2 | 4.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 581 | SHWT D8 d1 | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 582 | SHWT D8 counter_depth | 4.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 583 | SHWT D8 slit | 2 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 584 | SHWT D8 tap_depth | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 585 | SHWT D8 selectable H 10 | 10 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 586 | SHWT D8 selectable H 15 | 15 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 587 | SHWT D8 selectable H 20 | 20 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 588 | SHWT D8 selectable H 25 | 25 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 589 | SHWT D8 selectable H 30 | 30 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 590 | SHWT D8 selectable H 40 | 40 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 591 | SHWT D10 D | 10 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 592 | SHWT D10 L | 50 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 593 | SHWT D10 top_extra | 9 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 594 | SHWT D10 T | 12 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 595 | SHWT D10 S | 6 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 596 | SHWT D10 W | 32 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 597 | SHWT D10 L1 | 41 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 598 | SHWT D10 mount_d | 4.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 599 | SHWT D10 E | 11 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 600 | SHWT D10 screw_d | 4 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 601 | SHWT D10 d2 | 4.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 602 | SHWT D10 d1 | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 603 | SHWT D10 counter_depth | 4.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 604 | SHWT D10 slit | 2 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 605 | SHWT D10 tap_depth | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 606 | SHWT D10 selectable H 10 | 10 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 607 | SHWT D10 selectable H 15 | 15 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 608 | SHWT D10 selectable H 20 | 20 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 609 | SHWT D10 selectable H 25 | 25 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 610 | SHWT D10 selectable H 30 | 30 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 611 | SHWT D12 D | 12 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 612 | SHWT D12 L | 50 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 613 | SHWT D12 top_extra | 10 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 614 | SHWT D12 T | 12 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 615 | SHWT D12 S | 6 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 616 | SHWT D12 W | 32 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 617 | SHWT D12 L1 | 41 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 618 | SHWT D12 mount_d | 4.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 619 | SHWT D12 E | 11 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 620 | SHWT D12 screw_d | 4 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 621 | SHWT D12 d2 | 4.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 622 | SHWT D12 d1 | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 623 | SHWT D12 counter_depth | 4.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 624 | SHWT D12 slit | 2 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 625 | SHWT D12 tap_depth | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 626 | SHWT D12 selectable H 10 | 10 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 627 | SHWT D12 selectable H 15 | 15 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 628 | SHWT D12 selectable H 20 | 20 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 629 | SHWT D12 selectable H 25 | 25 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 630 | SHWT D12 selectable H 30 | 30 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 631 | SHWT D13 D | 13 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 632 | SHWT D13 L | 50 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 633 | SHWT D13 top_extra | 11 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 634 | SHWT D13 T | 12 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 635 | SHWT D13 S | 6 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 636 | SHWT D13 W | 32 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 637 | SHWT D13 L1 | 41 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 638 | SHWT D13 mount_d | 4.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 639 | SHWT D13 E | 11 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 640 | SHWT D13 screw_d | 4 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 641 | SHWT D13 d2 | 4.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 642 | SHWT D13 d1 | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 643 | SHWT D13 counter_depth | 4.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 644 | SHWT D13 slit | 2 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 645 | SHWT D13 tap_depth | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 646 | SHWT D13 selectable H 15 | 15 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 647 | SHWT D13 selectable H 20 | 20 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 648 | SHWT D13 selectable H 25 | 25 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 649 | SHWT D13 selectable H 30 | 30 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 650 | SHWT D16 D | 16 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 651 | SHWT D16 L | 50 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 652 | SHWT D16 top_extra | 12 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 653 | SHWT D16 T | 12 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 654 | SHWT D16 S | 6 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 655 | SHWT D16 W | 32 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 656 | SHWT D16 L1 | 41 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 657 | SHWT D16 mount_d | 4.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 658 | SHWT D16 E | 11 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 659 | SHWT D16 screw_d | 4 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 660 | SHWT D16 d2 | 4.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 661 | SHWT D16 d1 | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 662 | SHWT D16 counter_depth | 4.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 663 | SHWT D16 slit | 2 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 664 | SHWT D16 tap_depth | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 665 | SHWT D16 selectable H 15 | 15 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 666 | SHWT D16 selectable H 20 | 20 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 667 | SHWT D16 selectable H 25 | 25 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 668 | SHWT D16 selectable H 30 | 30 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 669 | SHWT D16 selectable H 40 | 40 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 670 | SHWT D20 D | 20 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 671 | SHWT D20 L | 75 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 672 | SHWT D20 top_extra | 15 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 673 | SHWT D20 T | 16 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 674 | SHWT D20 S | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 675 | SHWT D20 W | 49 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 676 | SHWT D20 L1 | 62 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 677 | SHWT D20 mount_d | 6.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 678 | SHWT D20 E | 17 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 679 | SHWT D20 screw_d | 6 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 680 | SHWT D20 d2 | 6.6 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 681 | SHWT D20 d1 | 11 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 682 | SHWT D20 counter_depth | 6.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 683 | SHWT D20 slit | 2 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 684 | SHWT D20 tap_depth | 12 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 685 | SHWT D20 selectable H 20 | 20 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 686 | SHWT D20 selectable H 25 | 25 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 687 | SHWT D20 selectable H 30 | 30 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 688 | SHWT D20 selectable H 40 | 40 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 689 | SHWT D20 selectable H 50 | 50 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 690 | SHWT D20 selectable H 60 | 60 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 691 | SHWT D25 D | 25 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 692 | SHWT D25 L | 75 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 693 | SHWT D25 top_extra | 18 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 694 | SHWT D25 T | 16 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 695 | SHWT D25 S | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 696 | SHWT D25 W | 49 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 697 | SHWT D25 L1 | 62 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 698 | SHWT D25 mount_d | 6.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 699 | SHWT D25 E | 18 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 700 | SHWT D25 screw_d | 6 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 701 | SHWT D25 d2 | 6.6 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 702 | SHWT D25 d1 | 11 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 703 | SHWT D25 counter_depth | 6.5 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 704 | SHWT D25 slit | 2 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 705 | SHWT D25 tap_depth | 12 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 706 | SHWT D25 selectable H 20 | 20 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 707 | SHWT D25 selectable H 25 | 25 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 708 | SHWT D25 selectable H 30 | 30 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 709 | SHWT D25 selectable H 40 | 40 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 710 | SHWT D25 selectable H 50 | 50 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 711 | SHWT D25 selectable H 60 | 60 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 712 | SHWT D30 D | 30 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 713 | SHWT D30 L | 94 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 714 | SHWT D30 top_extra | 21 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 715 | SHWT D30 T | 20 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 716 | SHWT D30 S | 10 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 717 | SHWT D30 W | 62 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 718 | SHWT D30 L1 | 78 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 719 | SHWT D30 mount_d | 9 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 720 | SHWT D30 E | 22 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 721 | SHWT D30 screw_d | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 722 | SHWT D30 d2 | 9 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 723 | SHWT D30 d1 | 14 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 724 | SHWT D30 counter_depth | 9 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 725 | SHWT D30 slit | 3 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 726 | SHWT D30 tap_depth | 16 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 727 | SHWT D30 selectable H 25 | 25 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 728 | SHWT D30 selectable H 30 | 30 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 729 | SHWT D30 selectable H 40 | 40 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 730 | SHWT D30 selectable H 50 | 50 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 731 | SHWT D30 selectable H 60 | 60 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 732 | SHWT D35 D | 35 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 733 | SHWT D35 L | 98 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 734 | SHWT D35 top_extra | 24 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 735 | SHWT D35 T | 20 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 736 | SHWT D35 S | 10 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 737 | SHWT D35 W | 66 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 738 | SHWT D35 L1 | 82 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 739 | SHWT D35 mount_d | 9 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 740 | SHWT D35 E | 24 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 741 | SHWT D35 screw_d | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 742 | SHWT D35 d2 | 9 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 743 | SHWT D35 d1 | 14 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 744 | SHWT D35 counter_depth | 9 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 745 | SHWT D35 slit | 3 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 746 | SHWT D35 tap_depth | 16 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 747 | SHWT D35 selectable H 25 | 25 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 748 | SHWT D35 selectable H 30 | 30 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 749 | SHWT D35 selectable H 40 | 40 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 750 | SHWT D35 selectable H 50 | 50 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 751 | SHWT D35 selectable H 60 | 60 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 752 | SHWT D40 D | 40 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 753 | SHWT D40 L | 103 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 754 | SHWT D40 top_extra | 27 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 755 | SHWT D40 T | 20 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 756 | SHWT D40 S | 10 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 757 | SHWT D40 W | 71 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 758 | SHWT D40 L1 | 87 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 759 | SHWT D40 mount_d | 9 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 760 | SHWT D40 E | 27 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 761 | SHWT D40 screw_d | 8 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 762 | SHWT D40 d2 | 9 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 763 | SHWT D40 d1 | 14 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 764 | SHWT D40 counter_depth | 9 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 765 | SHWT D40 slit | 3 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 766 | SHWT D40 tap_depth | 16 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 767 | SHWT D40 selectable H 30 | 30 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 768 | SHWT D40 selectable H 40 | 40 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 769 | SHWT D40 selectable H 50 | 50 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 770 | SHWT D40 selectable H 60 | 60 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
+| 771 | SHWT D40 selectable H 80 | 80 | S308_SIDE | 2019 US p.308 standard side slit table | labelled |
 
 Data tables (every row cites a source id and page):
 
 - `data/dowel_sizes.csv`: 13 rows
 - `data/dowel_types.csv`: 3 rows
 - `data/refused.csv`: 16 rows
+- `data/side_sizes.csv`: 10 rows
+- `data/side_types.csv`: 8 rows
 - `data/sizes.csv`: 17 rows
 - `data/types.csv`: 10 rows
 - `data/wide_sizes.csv`: 12 rows
 - `data/wide_types.csv`: 4 rows
 
-Sources hash: `sha256:771de0fe8b8f54516aff155fe6da2b144398963ba255ef80352f2265d8927d13` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:b85fab0970a769198e4fb795e324c2eb35bec1f205ad8c9b6b598737de90520e` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 30.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 32.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -588,7 +793,7 @@ Sources hash: `sha256:771de0fe8b8f54516aff155fe6da2b144398963ba255ef80352f2265d8
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Draft: standard, wide and dowel SHST; side slit and SHA geometry remain unmodeled.
+- Draft: standard, wide and dowel SHST; wide side slit and SHA geometry remain unmodeled.
 - Clamp screw, thread helix, thread minor diameter, surface roughness and manufacturing tolerances are not modeled.
 - No mass or density is printed for this type.
 
@@ -599,7 +804,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shf.shaft-holder",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:771de0fe8b8f54516aff155fe6da2b144398963ba255ef80352f2265d8927d13"
+  "sources_hash": "sha256:b85fab0970a769198e4fb795e324c2eb35bec1f205ad8c9b6b598737de90520e"
 }
 ```
 

@@ -1,5 +1,5 @@
 """Per-size diagnostic overlays of the shared US p.307 front views."""
-from .holder import parse, SIZES, WIDE_SIZES, DOWEL_SIZES
+from .holder import parse, SIZES, WIDE_SIZES, DOWEL_SIZES, SIDE_SIZES
 
 # The catalog prints one schematic for all sizes. Keep each size's
 # calibration explicit; configurable H is applied only when resolving a code.
@@ -16,13 +16,16 @@ WIDE_DRAWINGS = {size: dict(url="https://us.misumi-ec.com/pdf/fa/2019/2019_US_03
 DOWEL_DRAWINGS = {size: dict(url="https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf",
     page=0, clip=[971, 144, 1017, 180], stroke_pt=.539) for size in DOWEL_SIZES}
 
+SIDE_DRAWINGS = {size: dict(url="https://us.misumi-ec.com/pdf/fa/2019/2019_US_0308.pdf",
+    page=0, clip=[324, 115, 394, 180], stroke_pt=.539) for size in SIDE_SIZES}
+
 def drawing(code):
     part = parse(code)
     height = part.height + float(part.spec['top_extra'])
-    metadata = WIDE_DRAWINGS if part.part_type.endswith('N') else DOWEL_DRAWINGS if part.part_type.endswith('K') else DRAWINGS
+    metadata = SIDE_DRAWINGS if part.part_type.startswith('SHWT') else WIDE_DRAWINGS if part.part_type.endswith('N') else DOWEL_DRAWINGS if part.part_type.endswith('K') else DRAWINGS
     return dict(metadata[part.size], size_mm=(float(part.spec['L']), height),
                 origin_mm=(0, height/2), plane='x', at=0, pad=.1,
-                source_html='MISUMI 2019 US p.307, slit support front view')
+                source_html=('MISUMI 2019 US p.308 side slit front view' if part.part_type.startswith('SHWT') else 'MISUMI 2019 US p.307 slit support front view'))
 
 
 def outline(code, pdf, spec):
@@ -38,7 +41,7 @@ def dimensions(code, props, drw):
     u0, u1, v0, v1 = props['bbox']
     return [dict(item=name, tier=1, printed=expected, drawing=None,
                  ours=actual, tol=.005,
-                 note='S307 US p.307 printed label; shared schematic is diagnostic')
+                 note=('S308_SIDE US p.308' if part.part_type.startswith('SHWT') else 'S307 US p.307')+' printed label; shared schematic is diagnostic')
             for name, expected, actual in (
                 ('L', float(part.spec['L']), u1-u0),
                 ('H1', part.height+float(part.spec['top_extra']), v1-v0))]
@@ -50,7 +53,7 @@ def independent(code, props, build):
 
 def notes(code, props, drw):
     return [
-        'The catalog reuses one schematic front view for every SHST size. '
+        'The catalog reuses one schematic front view for multiple sizes. '
         'This overlay is diagnostic, not a drawing-match claim. Printed dimensions '
         'win; no geometry was tuned to this drawing.',
         f"Two-axis calibration from printed L and H1 gives x/y scale ratio "

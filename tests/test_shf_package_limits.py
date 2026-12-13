@@ -18,6 +18,17 @@ class PackageLimits(unittest.TestCase):
             with self.subTest(path=str(path.relative_to(GEN))):
                 self.assertLess(path.stat().st_size, 200 * 1024)
 
+    def test_table_and_parameter_contracts(self):
+        for path in GEN.glob('parametric/*/generator.toml'):
+            meta = tomllib.loads(path.read_text())
+            for name, spec in meta.get('parameters', {}).items():
+                self.assertIn(spec['type'], {'choice', 'map', 'int', 'decimal', 'text'})
+            for table in (path.parent/'tables').glob('*.csv'):
+                self.assertRegex(table.stem, r'^[A-Za-z0-9_]+$')
+                import csv
+                with table.open(newline='') as stream:
+                    self.assertTrue(all(len(cell) <= 512 for row in csv.reader(stream) for cell in row))
+
     def test_entry_modules_exist(self):
         entry = tomllib.loads((GEN / 'generator.toml').read_text())['entry']
         for value in entry.values():

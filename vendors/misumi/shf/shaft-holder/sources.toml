@@ -4810,3 +4810,1775 @@ status = "labelled"
 source = ["S307"]
 page = "2019 US p.307 front drawings"
 note = "Printed H +/-0.02 mm; nominal geometry cannot verify manufacturing tolerance; declared runtime GAP."
+
+[[source]]
+id = "S308_SIDE"
+catalogue = "MISUMI 2019 US Shaft Supports"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0308.pdf"
+pages = "308"
+
+[[dimension]]
+id = 570
+item = "SHWT D8 D"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 571
+item = "SHWT D8 L"
+value = 44
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 572
+item = "SHWT D8 top_extra"
+value = 7
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 573
+item = "SHWT D8 T"
+value = 12
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 574
+item = "SHWT D8 S"
+value = 6
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 575
+item = "SHWT D8 W"
+value = 28
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 576
+item = "SHWT D8 L1"
+value = 36
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 577
+item = "SHWT D8 mount_d"
+value = 4.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 578
+item = "SHWT D8 E"
+value = 9
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 579
+item = "SHWT D8 screw_d"
+value = 4
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 580
+item = "SHWT D8 d2"
+value = 4.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 581
+item = "SHWT D8 d1"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 582
+item = "SHWT D8 counter_depth"
+value = 4.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 583
+item = "SHWT D8 slit"
+value = 2
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 584
+item = "SHWT D8 tap_depth"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 585
+item = "SHWT D8 selectable H 10"
+value = 10
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 586
+item = "SHWT D8 selectable H 15"
+value = 15
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 587
+item = "SHWT D8 selectable H 20"
+value = 20
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 588
+item = "SHWT D8 selectable H 25"
+value = 25
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 589
+item = "SHWT D8 selectable H 30"
+value = 30
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 590
+item = "SHWT D8 selectable H 40"
+value = 40
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 591
+item = "SHWT D10 D"
+value = 10
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 592
+item = "SHWT D10 L"
+value = 50
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 593
+item = "SHWT D10 top_extra"
+value = 9
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 594
+item = "SHWT D10 T"
+value = 12
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 595
+item = "SHWT D10 S"
+value = 6
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 596
+item = "SHWT D10 W"
+value = 32
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 597
+item = "SHWT D10 L1"
+value = 41
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 598
+item = "SHWT D10 mount_d"
+value = 4.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 599
+item = "SHWT D10 E"
+value = 11
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 600
+item = "SHWT D10 screw_d"
+value = 4
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 601
+item = "SHWT D10 d2"
+value = 4.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 602
+item = "SHWT D10 d1"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 603
+item = "SHWT D10 counter_depth"
+value = 4.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 604
+item = "SHWT D10 slit"
+value = 2
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 605
+item = "SHWT D10 tap_depth"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 606
+item = "SHWT D10 selectable H 10"
+value = 10
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 607
+item = "SHWT D10 selectable H 15"
+value = 15
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 608
+item = "SHWT D10 selectable H 20"
+value = 20
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 609
+item = "SHWT D10 selectable H 25"
+value = 25
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 610
+item = "SHWT D10 selectable H 30"
+value = 30
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 611
+item = "SHWT D12 D"
+value = 12
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 612
+item = "SHWT D12 L"
+value = 50
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 613
+item = "SHWT D12 top_extra"
+value = 10
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 614
+item = "SHWT D12 T"
+value = 12
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 615
+item = "SHWT D12 S"
+value = 6
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 616
+item = "SHWT D12 W"
+value = 32
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 617
+item = "SHWT D12 L1"
+value = 41
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 618
+item = "SHWT D12 mount_d"
+value = 4.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 619
+item = "SHWT D12 E"
+value = 11
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 620
+item = "SHWT D12 screw_d"
+value = 4
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 621
+item = "SHWT D12 d2"
+value = 4.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 622
+item = "SHWT D12 d1"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 623
+item = "SHWT D12 counter_depth"
+value = 4.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 624
+item = "SHWT D12 slit"
+value = 2
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 625
+item = "SHWT D12 tap_depth"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 626
+item = "SHWT D12 selectable H 10"
+value = 10
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 627
+item = "SHWT D12 selectable H 15"
+value = 15
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 628
+item = "SHWT D12 selectable H 20"
+value = 20
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 629
+item = "SHWT D12 selectable H 25"
+value = 25
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 630
+item = "SHWT D12 selectable H 30"
+value = 30
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 631
+item = "SHWT D13 D"
+value = 13
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 632
+item = "SHWT D13 L"
+value = 50
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 633
+item = "SHWT D13 top_extra"
+value = 11
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 634
+item = "SHWT D13 T"
+value = 12
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 635
+item = "SHWT D13 S"
+value = 6
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 636
+item = "SHWT D13 W"
+value = 32
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 637
+item = "SHWT D13 L1"
+value = 41
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 638
+item = "SHWT D13 mount_d"
+value = 4.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 639
+item = "SHWT D13 E"
+value = 11
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 640
+item = "SHWT D13 screw_d"
+value = 4
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 641
+item = "SHWT D13 d2"
+value = 4.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 642
+item = "SHWT D13 d1"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 643
+item = "SHWT D13 counter_depth"
+value = 4.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 644
+item = "SHWT D13 slit"
+value = 2
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 645
+item = "SHWT D13 tap_depth"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 646
+item = "SHWT D13 selectable H 15"
+value = 15
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 647
+item = "SHWT D13 selectable H 20"
+value = 20
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 648
+item = "SHWT D13 selectable H 25"
+value = 25
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 649
+item = "SHWT D13 selectable H 30"
+value = 30
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 650
+item = "SHWT D16 D"
+value = 16
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 651
+item = "SHWT D16 L"
+value = 50
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 652
+item = "SHWT D16 top_extra"
+value = 12
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 653
+item = "SHWT D16 T"
+value = 12
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 654
+item = "SHWT D16 S"
+value = 6
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 655
+item = "SHWT D16 W"
+value = 32
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 656
+item = "SHWT D16 L1"
+value = 41
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 657
+item = "SHWT D16 mount_d"
+value = 4.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 658
+item = "SHWT D16 E"
+value = 11
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 659
+item = "SHWT D16 screw_d"
+value = 4
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 660
+item = "SHWT D16 d2"
+value = 4.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 661
+item = "SHWT D16 d1"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 662
+item = "SHWT D16 counter_depth"
+value = 4.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 663
+item = "SHWT D16 slit"
+value = 2
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 664
+item = "SHWT D16 tap_depth"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 665
+item = "SHWT D16 selectable H 15"
+value = 15
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 666
+item = "SHWT D16 selectable H 20"
+value = 20
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 667
+item = "SHWT D16 selectable H 25"
+value = 25
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 668
+item = "SHWT D16 selectable H 30"
+value = 30
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 669
+item = "SHWT D16 selectable H 40"
+value = 40
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 670
+item = "SHWT D20 D"
+value = 20
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 671
+item = "SHWT D20 L"
+value = 75
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 672
+item = "SHWT D20 top_extra"
+value = 15
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 673
+item = "SHWT D20 T"
+value = 16
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 674
+item = "SHWT D20 S"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 675
+item = "SHWT D20 W"
+value = 49
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 676
+item = "SHWT D20 L1"
+value = 62
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 677
+item = "SHWT D20 mount_d"
+value = 6.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 678
+item = "SHWT D20 E"
+value = 17
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 679
+item = "SHWT D20 screw_d"
+value = 6
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 680
+item = "SHWT D20 d2"
+value = 6.6
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 681
+item = "SHWT D20 d1"
+value = 11
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 682
+item = "SHWT D20 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 683
+item = "SHWT D20 slit"
+value = 2
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 684
+item = "SHWT D20 tap_depth"
+value = 12
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 685
+item = "SHWT D20 selectable H 20"
+value = 20
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 686
+item = "SHWT D20 selectable H 25"
+value = 25
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 687
+item = "SHWT D20 selectable H 30"
+value = 30
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 688
+item = "SHWT D20 selectable H 40"
+value = 40
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 689
+item = "SHWT D20 selectable H 50"
+value = 50
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 690
+item = "SHWT D20 selectable H 60"
+value = 60
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 691
+item = "SHWT D25 D"
+value = 25
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 692
+item = "SHWT D25 L"
+value = 75
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 693
+item = "SHWT D25 top_extra"
+value = 18
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 694
+item = "SHWT D25 T"
+value = 16
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 695
+item = "SHWT D25 S"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 696
+item = "SHWT D25 W"
+value = 49
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 697
+item = "SHWT D25 L1"
+value = 62
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 698
+item = "SHWT D25 mount_d"
+value = 6.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 699
+item = "SHWT D25 E"
+value = 18
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 700
+item = "SHWT D25 screw_d"
+value = 6
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 701
+item = "SHWT D25 d2"
+value = 6.6
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 702
+item = "SHWT D25 d1"
+value = 11
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 703
+item = "SHWT D25 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 704
+item = "SHWT D25 slit"
+value = 2
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 705
+item = "SHWT D25 tap_depth"
+value = 12
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 706
+item = "SHWT D25 selectable H 20"
+value = 20
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 707
+item = "SHWT D25 selectable H 25"
+value = 25
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 708
+item = "SHWT D25 selectable H 30"
+value = 30
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 709
+item = "SHWT D25 selectable H 40"
+value = 40
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 710
+item = "SHWT D25 selectable H 50"
+value = 50
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 711
+item = "SHWT D25 selectable H 60"
+value = 60
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 712
+item = "SHWT D30 D"
+value = 30
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 713
+item = "SHWT D30 L"
+value = 94
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 714
+item = "SHWT D30 top_extra"
+value = 21
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 715
+item = "SHWT D30 T"
+value = 20
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 716
+item = "SHWT D30 S"
+value = 10
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 717
+item = "SHWT D30 W"
+value = 62
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 718
+item = "SHWT D30 L1"
+value = 78
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 719
+item = "SHWT D30 mount_d"
+value = 9
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 720
+item = "SHWT D30 E"
+value = 22
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 721
+item = "SHWT D30 screw_d"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 722
+item = "SHWT D30 d2"
+value = 9
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 723
+item = "SHWT D30 d1"
+value = 14
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 724
+item = "SHWT D30 counter_depth"
+value = 9
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 725
+item = "SHWT D30 slit"
+value = 3
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 726
+item = "SHWT D30 tap_depth"
+value = 16
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 727
+item = "SHWT D30 selectable H 25"
+value = 25
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 728
+item = "SHWT D30 selectable H 30"
+value = 30
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 729
+item = "SHWT D30 selectable H 40"
+value = 40
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 730
+item = "SHWT D30 selectable H 50"
+value = 50
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 731
+item = "SHWT D30 selectable H 60"
+value = 60
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 732
+item = "SHWT D35 D"
+value = 35
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 733
+item = "SHWT D35 L"
+value = 98
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 734
+item = "SHWT D35 top_extra"
+value = 24
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 735
+item = "SHWT D35 T"
+value = 20
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 736
+item = "SHWT D35 S"
+value = 10
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 737
+item = "SHWT D35 W"
+value = 66
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 738
+item = "SHWT D35 L1"
+value = 82
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 739
+item = "SHWT D35 mount_d"
+value = 9
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 740
+item = "SHWT D35 E"
+value = 24
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 741
+item = "SHWT D35 screw_d"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 742
+item = "SHWT D35 d2"
+value = 9
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 743
+item = "SHWT D35 d1"
+value = 14
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 744
+item = "SHWT D35 counter_depth"
+value = 9
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 745
+item = "SHWT D35 slit"
+value = 3
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 746
+item = "SHWT D35 tap_depth"
+value = 16
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 747
+item = "SHWT D35 selectable H 25"
+value = 25
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 748
+item = "SHWT D35 selectable H 30"
+value = 30
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 749
+item = "SHWT D35 selectable H 40"
+value = 40
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 750
+item = "SHWT D35 selectable H 50"
+value = 50
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 751
+item = "SHWT D35 selectable H 60"
+value = 60
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 752
+item = "SHWT D40 D"
+value = 40
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 753
+item = "SHWT D40 L"
+value = 103
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 754
+item = "SHWT D40 top_extra"
+value = 27
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 755
+item = "SHWT D40 T"
+value = 20
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 756
+item = "SHWT D40 S"
+value = 10
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 757
+item = "SHWT D40 W"
+value = 71
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 758
+item = "SHWT D40 L1"
+value = 87
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 759
+item = "SHWT D40 mount_d"
+value = 9
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 760
+item = "SHWT D40 E"
+value = 27
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 761
+item = "SHWT D40 screw_d"
+value = 8
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 762
+item = "SHWT D40 d2"
+value = 9
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 763
+item = "SHWT D40 d1"
+value = 14
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 764
+item = "SHWT D40 counter_depth"
+value = 9
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 765
+item = "SHWT D40 slit"
+value = 3
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 766
+item = "SHWT D40 tap_depth"
+value = 16
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+note = "top_extra is H1-H; slit is C; screw_d and tap_depth are M and its printed depth."
+
+[[dimension]]
+id = 767
+item = "SHWT D40 selectable H 30"
+value = 30
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 768
+item = "SHWT D40 selectable H 40"
+value = 40
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 769
+item = "SHWT D40 selectable H 50"
+value = 50
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 770
+item = "SHWT D40 selectable H 60"
+value = 60
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"
+
+[[dimension]]
+id = 771
+item = "SHWT D40 selectable H 80"
+value = 80
+status = "labelled"
+source = ["S308_SIDE"]
+page = "2019 US p.308 standard side slit table"

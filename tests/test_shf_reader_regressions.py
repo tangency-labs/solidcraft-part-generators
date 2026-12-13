@@ -8,7 +8,7 @@ from test_shf import GEN, holder
 class ReaderRegressionTests(unittest.TestCase):
     def test_mutating_string_methods_are_statements_in_every_reader(self):
         readers = list(GEN.glob('parametric/*/generator.rhai'))
-        self.assertEqual(len(readers), 4)
+        self.assertEqual(len(readers), 5)
         methods = r'(?:trim|make_upper|make_lower|pad|truncate|clear)'
         for path in readers:
             source = path.read_text()
@@ -20,7 +20,7 @@ class ReaderRegressionTests(unittest.TestCase):
                 self.assertIsNone(re.search(r'(?:=|return)\s*[^;\n]*\.' + methods + r'\(', source))
 
     def test_unsupported_type_refusals_identify_the_requested_code(self):
-        for code in ('SHA10', 'SHWTB8-20', 'SHF10'):
+        for code in ('SHA10', 'SHWTBN8-20', 'SHF10'):
             with self.subTest(code=code):
                 with self.assertRaisesRegex(ValueError, code + ': valid type, not modeled'):
                     holder.parse(code)
