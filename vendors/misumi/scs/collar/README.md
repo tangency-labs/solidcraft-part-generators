@@ -104,3 +104,10 @@ bore, paired clearance/head-seat features and a full separating cut. The
 bore uses the midpoint of the printed positive deviations. Threads and
 chamfers are absent; material properties, drawing overlays and inserted
 geometry validation remain outstanding. Configuration status is needs_review.
+
+The unregistered `parametric/scs-counterbored` draft covers the 27 p.337
+size rows for the two-hole SCSG/PSCSG/SSCSG family. Named axial through holes
+and counterbores use P, d1, d2 and t; the slit/clamp dimensions use the same
+page's independent table. Three-hole GT types are explicitly refused by this
+reader. Clamp threads and chamfers are still absent; no inserted geometry,
+material property or drawing-overlay pass is claimed.

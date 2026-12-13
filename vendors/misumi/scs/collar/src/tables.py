@@ -3,6 +3,11 @@ from .catalog import _rows
 
 
 def tables(design):
+    if design == 'scs-counterbored':
+        return {'sizes.csv': [['key', 'types']] + [
+            [r['D'] + '-' + r['B'], '|'.join(
+                t for t in r['types'].split('|') if not t.endswith('GT'))]
+            for r in _rows('counterbored')]}
     if design == 'scs-split':
         return {'sizes.csv': [['key', 'types']] + [
             [r['D'] + '-' + r['B'], r['types']]
