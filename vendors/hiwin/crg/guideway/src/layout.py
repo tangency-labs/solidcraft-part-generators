@@ -35,6 +35,8 @@ def block(model, protection='SS'):
     return {
         'blk_len': float(PROTECTION_LENGTHS['CRG' + size + model[-2], protection]['L']),
         'seal_t': float(PROTECTION_THICKNESS[size]['t1']), 'max_len': float(PROTECTION_LENGTHS['CRG' + size + model[-2], protection]['maximum_L']),
+        'scraper_t': float(PROTECTION_THICKNESS[size]['t2']),
+        'stack_t': float(PROTECTION_THICKNESS[size]['t1'])*(2 if protection in ('DD', 'KK') else 1) + (float(PROTECTION_THICKNESS[size]['t2']) if protection in ('ZZ', 'KK') else 0),
         'body_len': n['L1'], 'blk_w': n['W'], 'cap_w': cap, 'blk_top': n['H'], 'blk_bot': n['H1'],
         'cap_top': float(BLOCKS[f'CRGW{size}CC']['H']), 'side_t': n['T'],
         'flange_t': depth if flange else n['T'], 'inset': INSET*n['W'],

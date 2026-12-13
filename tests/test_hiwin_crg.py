@@ -48,7 +48,7 @@ def row_of(part):
     shape = 'W' if part.model[3:4] == 'W' else 'H'
     if part.kind == 'rail':
         return 'CS' if part.cover else 'NC'
-    return shape if part.kind == 'block' else f'{shape}{part.count}'
+    return (shape if part.kind == 'block' else f'{shape}{part.count}') + part.protection
 
 
 OPS = {ast.Add: operator.add, ast.Sub: operator.sub, ast.Mult: operator.mul,
@@ -272,8 +272,11 @@ class Package(unittest.TestCase):
                 rows = [c['params'] for c in commands if c['command'] == 'config.row']
                 for row in rows:
                     self.assertIn(f'[rows."{row["name"]}"]', manifest)
-                    self.assertEqual(len(row['values']),
-                                     len(configure['params']) + len(configure['features']))
+                    self.assertLessEqual(set(row['values']),
+                                         {'param:' + n for n in declared} |
+                                         {'suppress:' + n for n in configure['features']})
+                    self.assertTrue(all('suppress:' + n in row['values']
+                                        for n in configure['features']))
 
     def test_every_named_parameter_is_declared(self):
         keys = ('distance', 'points', 'point', 'corner', 'base', 'diameter', 'height', 'length',
@@ -404,7 +407,7 @@ class Fit(unittest.TestCase):
         rail_width, rail_height, strip = (float(rail[k]) for k in ('WR', 'HR', 'HC'))
         channel_top, channel_half = 1.028*rail_height, 1.044*rail_width/2
         cap = (n['blk_len'] - n['body_len'])/2
-        self.assertGreater(cap - n['seal_t'], n['port_l'] + n['port_dia']/2)
+        self.assertGreater(cap - n['stack_t'], n['port_l'] + n['port_dia']/2)
         self.assertGreater(channel_top, strip)
         self.assertGreater(n['cap_top'] - 1, channel_top)
         for pitch, depth_ in ((n['pitch_c'], n['outer_depth']), (n['pitch_mid'], n['mid_depth'])):
@@ -414,7 +417,7 @@ class Fit(unittest.TestCase):
         port = n['blk_len']/2 - n['pitch_c']/2 - n['port_c']
         self.assertGreater(port, n['port_dia']/2)
         self.assertLess(port, cap - n['port_dia']/2)
-        self.assertGreater(port - n['port_dia']/2, n['seal_t'])
+        self.assertGreater(port - n['port_dia']/2, n['stack_t'])
         self.assertGreater(n['blk_top'] - n['nip_h'] - n['nip_dia']/2, strip)
         self.assertLess(n['blk_top'] - n['port_h'] + n['port_dia']/2, n['cap_top'])
         self.assertGreater(n['blk_top'] - n['side_t'], n['blk_bot'] + n['wing'])
@@ -468,6 +471,26 @@ class Checker(unittest.TestCase):
                     seal['bbox']['max'][0] += .1
                     rows = check.evaluate(part, changed, faces).rows
                     self.assertIs(next(r[0] for r in rows if r[1] == label), False)
+
+    def test_optional_layer_thicknesses_are_independent(self):
+        import copy
+        for model in reader.BLOCKS:
+            for option in ('ZZ', 'DD', 'KK'):
+                part = reader.parse(model + 'ZAP+' + option + '+CS')
+                measured, faces, _ = interpret(part)
+                self.assertEqual(failures(check.evaluate(part, measured, faces)), [])
+                for kind, label, options in (('scraper', 't2', ('ZZ', 'KK')),
+                                              ('second seal', 't1', ('DD', 'KK'))):
+                    if option not in options:
+                        continue
+                    for end in ('front', 'rear'):
+                        changed = copy.deepcopy(measured)
+                        body = next(b for b in changed['bodies']
+                                    if end + ' ' + kind in b['name'])
+                        body['bbox']['max'][0] += .1
+                        rows = check.evaluate(part, changed, faces).rows
+                        name = end + ' ' + kind + ' ' + label
+                        self.assertIs(next(r[0] for r in rows if r[1] == name), False)
 
     def test_every_model_protection_length_is_measured(self):
         accepted = set(codes()[0])

@@ -223,6 +223,12 @@ fn block_values(values, item) {
         mid_depth = outer_depth;
     }
     values = put(values, "seal_t", num(table("sizes", size, "seal_t")));
+    let scraper = num(table("sizes", size, "scraper_t"));
+    let stack = num(table("sizes", size, "seal_t"));
+    if item.protection == "DD" || item.protection == "KK" { stack *= 2.0; }
+    if item.protection == "ZZ" || item.protection == "KK" { stack += scraper; }
+    values = put(values, "scraper_t", scraper);
+    values = put(values, "stack_t", stack);
     values = put(values, "max_len", num(table("lengths", key, "maximum_L")));
     values = put(values, "blk_len", overall);
     values = put(values, "body_len", body);
@@ -289,6 +295,7 @@ fn resolve(fields) {
         row = "NC";
         if item.cover { row = "CS"; }
     }
+    if item.kind != "rail" { row += item.protection; }
     let description = "CRG " + item.kind + ", size " + item.size + ". Simplified from catalog G99TE24-2410; not made or endorsed by HIWIN.";
     #{ configuration: row, parameters: values, properties: #{ part_number: code, description: description, preload: item.preload, accuracy: item.accuracy, protection: item.protection } }
 }

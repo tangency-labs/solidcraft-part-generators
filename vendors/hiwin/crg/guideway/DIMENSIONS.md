@@ -43,14 +43,14 @@ first body: the block body for block codes, the steel rail for rail and assembly
 codes. Full assembly overlays remain outstanding; spec checks still measure
 all required bodies.
 
-## Gaps
+## Mass gaps and protection measurements
 
-| Label | Source | Reason |
+| Label | Source | Status and measurement |
 | --- | --- | --- |
-| Block kg, rail kg/m | pp.183-185 | the catalog states no density; rollers and passages are omitted |
+| Block kg, rail kg/m | pp.183-185 | GAP: the catalog states no density; rollers and passages are omitted |
 | Maximum L | p.179 table 2-10-17 | measured between appearance projection bodies; lateral placement and diameter approximate |
 | t1 | p.179 table 2-10-15 | measured axial span of each separate end seal; outline and placement approximate |
-| t2 | p.179 table 2-10-16 | declared GAP: scrapers have no separate bodies |
+| t2 | p.179 table 2-10-16 | separate front and rear scraper bodies for ZZ and KK |
 
 ## Codes by printed page
 

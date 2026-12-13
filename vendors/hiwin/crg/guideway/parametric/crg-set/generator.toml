@@ -10,49 +10,190 @@ code = { type = "text", min = 8, max = 48, escape = "[A-Za-z0-9+]" }
 [[template]]
 pattern = "{code}"
 
-[rows."H1"]
+[rows."H1SS"]
 source = "S183"
 page = "183-185"
 status = "needs_review"
 note = "catalog dimensions; drawn-only section profile and end details are approximate"
 
-[rows."H2"]
+[rows."H1ZZ"]
 source = "S183"
 page = "183-185"
 status = "needs_review"
 note = "catalog dimensions; drawn-only section profile and end details are approximate"
 
-[rows."H3"]
+[rows."H1DD"]
 source = "S183"
 page = "183-185"
 status = "needs_review"
 note = "catalog dimensions; drawn-only section profile and end details are approximate"
 
-[rows."H4"]
+[rows."H1KK"]
 source = "S183"
 page = "183-185"
 status = "needs_review"
 note = "catalog dimensions; drawn-only section profile and end details are approximate"
 
-[rows."W1"]
+[rows."H2SS"]
 source = "S183"
 page = "183-185"
 status = "needs_review"
 note = "catalog dimensions; drawn-only section profile and end details are approximate"
 
-[rows."W2"]
+[rows."H2ZZ"]
 source = "S183"
 page = "183-185"
 status = "needs_review"
 note = "catalog dimensions; drawn-only section profile and end details are approximate"
 
-[rows."W3"]
+[rows."H2DD"]
 source = "S183"
 page = "183-185"
 status = "needs_review"
 note = "catalog dimensions; drawn-only section profile and end details are approximate"
 
-[rows."W4"]
+[rows."H2KK"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."H3SS"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."H3ZZ"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."H3DD"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."H3KK"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."H4SS"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."H4ZZ"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."H4DD"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."H4KK"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W1SS"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W1ZZ"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W1DD"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W1KK"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W2SS"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W2ZZ"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W2DD"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W2KK"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W3SS"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W3ZZ"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W3DD"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W3KK"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+
+[rows."W4SS"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+[rows."W4ZZ"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+[rows."W4DD"]
+source = "S183"
+page = "183-185"
+status = "needs_review"
+note = "catalog dimensions; drawn-only section profile and end details are approximate"
+[rows."W4KK"]
 source = "S183"
 page = "183-185"
 status = "needs_review"
