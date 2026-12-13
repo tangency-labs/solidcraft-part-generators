@@ -1,0 +1,89 @@
+"""Proof routing and two-axis contracts without importing PDF dependencies."""
+import importlib.util
+from pathlib import Path
+import sys
+import types
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[1]
+SRC = ROOT / 'vendors/hiwin/cg/guideway/src'
+PACKAGE = 'cg_proof_test_package'
+
+
+def load_hooks():
+    package = types.ModuleType(PACKAGE)
+    package.__path__ = [str(SRC)]
+    sys.modules[PACKAGE] = package
+    name = PACKAGE + '.proof'
+    spec = importlib.util.spec_from_file_location(name, SRC / 'proof.py')
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+class CGProof(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        with patch.dict(sys.modules, {'pypdf': None}):
+            cls.hooks = load_hooks()
+
+    def test_every_bottom_rail_size_has_end_view(self):
+        self.assertEqual(set(self.hooks.DRAWINGS), {'15', '20', '25', '30', '35', '45'})
+        for size in self.hooks.DRAWINGS:
+            length = 570 if size == '45' else 280
+            spec = self.hooks.drawing(f'CGR{size}T{length}C')
+            self.assertEqual((spec['page'], spec['plane'], spec['at']), (151, 'y', 0))
+            self.assertEqual(spec['stroke_pt'], .5)
+            self.assertEqual(spec['origin_mm'], (0, spec['size_mm'][1]/2))
+
+    def test_unestablished_views_are_explicitly_refused(self):
+        for code in ('CGR25R280C', 'CGH25CAZ0C', 'CGH25CA1T280Z0C', 'CGR25T280C+CS'):
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'overlay currently covers'):
+                self.hooks.drawing(code)
+
+    def test_printed_dimensions_use_measured_section_bounds(self):
+        rows = self.hooks.dimensions('CGR25T280C', {'bbox': [0, 24, -11, 11]}, {})
+        self.assertEqual([(r['item'], r['printed'], r['ours']) for r in rows],
+                         [('WR', 23, 22), ('HR', 24.25, 24)])
+        self.assertTrue(all(r['drawing'] is None for r in rows))
+
+    def test_notes_report_scale_and_half_stroke_without_match_claim(self):
+        notes = ' '.join(self.hooks.notes('CGR25T280C', {},
+                                        {'scale_x_vs_y': 1.023, 'stroke_mm': .26}))
+        self.assertIn('1.023000', notes)
+        self.assertIn('0.130000 mm', notes)
+        self.assertIn('declared GAP', notes)
+        self.assertIn('no drawing match is claimed', notes)
+
+    def test_cited_scale_audit_matches_two_printed_axes(self):
+        import csv
+        with (SRC.parent / 'data/end-view-scales.csv').open() as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual({r['size'] for r in rows}, set(self.hooks.DRAWINGS))
+        for row in rows:
+            width, height = self.hooks.DRAWINGS[row['size']]['size_mm']
+            sx = float(row['width_pt'])/width
+            sy = float(row['height_pt'])/height
+            self.assertAlmostEqual(float(row['scale_x_pt_mm']), sx, places=8)
+            self.assertAlmostEqual(float(row['scale_y_pt_mm']), sy, places=8)
+            self.assertAlmostEqual(float(row['scale_ratio']), sx/sy, places=8)
+            self.assertAlmostEqual(float(row['half_stroke_mm']), .5*float(row['stroke_pt'])/((sx+sy)/2), places=8)
+            self.assertEqual((row['source'], row['page']), ('CG149', '149'))
+
+    def test_outline_swaps_pdf_xz_into_section_zx(self):
+        drawing = types.ModuleType('runtime.proof.drawing')
+        drawing.outline = lambda *args: dict(
+            segments=[['l', [(1, 2), (3, 4)]]],
+            all_paths_mm=[['stroke', .2, [['l', [(1, 2), (3, 4)]]]]],
+            clip_mm=[(-5, 0), (5, 10)])
+        with patch.dict(sys.modules, {'runtime.proof.drawing': drawing, 'pypdf': None}):
+            import runtime.proof
+            with patch.object(runtime.proof, 'drawing', drawing, create=True):
+                result = self.hooks.outline('CGR25T280C', None, self.hooks.drawing('CGR25T280C'))
+        self.assertEqual(result['segments'], [['l', [(2, 1), (4, 3)]]])
+        self.assertEqual(result['all_paths_mm'][0][2], result['segments'])
+        self.assertEqual(result['raster_clip_mm'], [(-5, 0), (5, 10)])
+        self.assertEqual(result['clip_mm'], [(0, -5), (10, 5)])
+        self.assertEqual(result['raster_transform'], [0, -1, -1, 0, 0, 0])

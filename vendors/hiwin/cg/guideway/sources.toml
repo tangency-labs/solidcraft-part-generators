@@ -63,3 +63,9 @@ name = "Cover strip and end jig dimensions"
 source = "CG149"
 status = "labelled"
 note = "Section (6): H3, HC, H2, N, N1, N2, B and B1 for all six sizes, separately for standard plastic and optional metal end jigs. HC is the rail height with cover strip. No metal jig ordering selector is printed on page 133."
+
+[[dimension]]
+name = "Bottom-rail end-view scale audit"
+source = "CG149"
+status = "measured"
+note = "Section (5), clip [201,108,250,157] page points, top-left origin. Outline stroke 0.5 pt; bounds 46.0041 by 47.2682 pt. data/end-view-scales.csv records WR/HR two-axis calibration for each size and half-stroke uncertainty at the mean isotropic scale. These are drawing measurements, not printed dimensions. No back-solve, shape reconstruction or drawing match claimed."
