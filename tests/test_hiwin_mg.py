@@ -384,6 +384,34 @@ class HiwinMG(unittest.TestCase):
                     self.assertEqual(len(dimensions),2 if missing else 4)
                     self.assertTrue(all(r[0] is True for r in dimensions))
 
+    def test_two_bores_on_one_end_cannot_replace_the_opposite_bore(self):
+        import importlib
+        import types
+        from unittest.mock import patch
+        package = types.ModuleType('hiwin_lube_ends_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_lube_ends_test': package}):
+            checker = importlib.import_module('hiwin_lube_ends_test.check')
+            for size, kind in mg.BLOCKS:
+                part = mg.parse('MGN'+size+kind+'1R200')
+                radius = mg.LOOK[(size, kind)]['Gn']/2
+                bores = [dict(radius=radius, axis=[1,0,0], origin=[0,y,0])
+                         for y in (0, .2)]
+                result = [dict(bodies=[])] + [dict(faces=[]) for _ in range(4)]
+                for distribution in ((bores[:1], bores[1:]), (bores, []), ([], bores)):
+                    with self.subTest(size=size, kind=kind, counts=list(map(len, distribution))):
+                        with patch.object(checker, 'run_measure', return_value=result), \
+                             patch.object(checker, 'hole_cylinders',
+                                          side_effect=[[], [], *distribution]):
+                            rows = checker.check(part, None, None).rows
+                        total = next(r for r in rows if r[1]=='Block 1 lubrication axis count')
+                        self.assertIs(total[0], True)
+                        ends = [r for r in rows if r[1] in (
+                            'Block 1 lubrication start axis count',
+                            'Block 1 lubrication end axis count')]
+                        self.assertEqual(len(ends), 2)
+                        self.assertTrue(all(r[0] == (len(distribution[0]) == 1) for r in ends))
+
     def test_lubrication_bores_must_follow_end_view_centerline(self):
         import importlib
         import types

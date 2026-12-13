@@ -186,8 +186,12 @@ def check(part, design, out):
             rows.num(name+' M depth '+str(j),part.block['M_depth'],depth,.005,src)
         # Deduplicate within each body: opposite end bores are coaxial but
         # belong to separate solids and must each be checked.
-        lube = [h for r in result[3*i+3:3*i+5]
-                for h in hole_cylinders(r['faces']) if abs(h['axis'][0]) > .999]
+        lube = []
+        for side, measured in zip(('start', 'end'), result[3*i+3:3*i+5]):
+            end_bores = [h for h in hole_cylinders(measured['faces'])
+                         if abs(h['axis'][0]) > .999]
+            rows.eq(name+' lubrication '+side+' axis count', 1, len(end_bores), src)
+            lube.extend(end_bores)
         rows.eq(name+' lubrication axis count',2,len(lube),src)
         for j,hole in enumerate(lube):
             rows.num(name+' Gn nominal '+str(j),look['Gn'],
