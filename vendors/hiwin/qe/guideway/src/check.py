@@ -66,6 +66,11 @@ def evaluate(part, measurements):
         elif part.kind == 'block' and name in UNMODELED_BLOCK_DIMENSIONS:
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
                               'DECLARED GAP: '+UNMODELED_BLOCK_DIMENSIONS[name]))
+        elif (part.kind == 'rail' and name == 'P'
+              and measurements.get('mounting_station_count') == 1
+              and part.length < 2*float(part.spec['E'])+float(row['value'])):
+            rows.rows.append(('GAP', name, row['value'], '-', '', source,
+                              'DECLARED GAP: a single mounting station has no measurable pitch.'))
         elif name in measurements:
             rows.num(name,float(row['value']),measurements[name],.005,source)
         else:
@@ -167,6 +172,7 @@ def rail_measurements(part, measurement, faces):
     def worst(label, values):
         return max(values, key=lambda v: abs(v-expected[label]))
 
+    result['mounting_station_count'] = len(stations)
     result['d'] = worst('d', [min(ds) for _, ds in stations])
     result['D'] = worst('D', [max(ds) for _, ds in stations])
     result['E'] = worst('E', [stations[0][0]-lo[1], hi[1]-stations[-1][0]])
@@ -185,7 +191,7 @@ def depth_commands(part, measurement, faces):
     Missing faces must remain failed measurements in SolidCraft.
     """
     actual = rail_measurements(part, measurement, faces)
-    if not all(k in actual for k in ('d', 'D', 'P', 'E')):
+    if not all(k in actual for k in ('d', 'D', 'E')):
         return []
     spec = {r['dimension']: float(r['value']) for r in spec_rows(part)
             if r['dimension'] in ('d', 'D', 'h')}

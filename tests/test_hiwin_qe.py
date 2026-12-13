@@ -221,6 +221,29 @@ class RailMeasurements(unittest.TestCase):
             self.assertIs(rows['h'], False)
             self.assertEqual(rows['rail_kg_m'], 'GAP')
 
+    def test_single_station_pitch_gap_requires_valid_short_rail(self):
+        check, _, measurement, faces = self.fixture('30')
+        part = qe.parse('EGR30R100C')
+        measurement['bodies'][0]['bbox']['max'][1] = 100
+        faces = faces[:2]
+        for face in faces:
+            face['cylinder']['origin'][1] = 50
+        actual = check.rail_measurements(part, measurement, faces)
+        self.assertEqual(actual['mounting_station_count'], 1)
+        rows = {r[1]: r for r in check.evaluate(part, actual).rows}
+        self.assertEqual(rows['P'][0], 'GAP')
+        self.assertEqual(rows['P'][2], '80')
+        self.assertIn('S116 p.116', rows['P'][5])
+        self.assertIs(rows['E'][0], False)
+        self.assertEqual(len(check.depth_commands(part, measurement, faces)), 1)
+        for defective_faces in ([], faces[:1]):
+            bad = check.rail_measurements(part, measurement, defective_faces)
+            row = next(r for r in check.evaluate(part, bad).rows if r[1] == 'P')
+            self.assertIs(row[0], False)
+        long_part = qe.parse('EGR30R1000C')
+        row = next(r for r in check.evaluate(long_part, actual).rows if r[1] == 'P')
+        self.assertIs(row[0], False)
+
     def test_split_walls_and_reversed_axes(self):
         import copy
         check, part, measurement, faces = self.fixture()
