@@ -27,8 +27,8 @@ fn resolve(fields) {
     }
     let material = table("types", typ, "material");
     if material == () {
-        let known = ["PSFG", "PSSFG", "SFJT", "SSFJT", "PSFJT", "PSSFJT", "SFJC", "SSFJC", "PSFJC", "PSSFJC", "SFJW", "SSFJW", "PSFJW", "PSSFJW", "SFJZ", "SSFJZ", "PSFJZ", "PSSFJZ", "SFPG", "SSFPG", "PSFPG", "PSSFPG", "SFPH", "SSFPH", "PSFPH", "PSSFPH", "PFPGH"];
-        if known.contains(typ) { refuse("unmodelled", "valid type, not modelled"); }
+        let known = table("unmodelled", typ, "source");
+        if known != () { refuse("unmodelled", "valid type, not modelled"); }
         refuse("invalid", "type not listed in the modelled US tables");
     }
     let minimum = table("sizes", size, "l_min");

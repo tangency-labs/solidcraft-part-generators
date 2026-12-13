@@ -13,6 +13,7 @@ FLATS = {r['key']: r for r in read('flats.csv')}
 STOCK = {r['key']: r for r in read('stock.csv')}
 TYPES = {r['key']: r for r in read('types.csv')}
 DEPTHS = {r['key']: r for r in read('set-flats.csv')}
+UNMODELLED = {r['key']: r for r in read('unmodelled.csv')}
 REFUSALS = {r['key']: r for r in read('refusals.csv')}
 @dataclass(frozen=True)
 class Shaft:
@@ -53,7 +54,7 @@ def parse(code, **opts):
         raise ValueError('expected TYPEdiameter-length[-LKC]')
     typ, size, length, alt = match.groups()
     if typ not in TYPES:
-        if typ in {'PSFG','PSSFG','SFJT','SSFJT','PSFJT','PSSFJT','SFJC','SSFJC','PSFJC','PSSFJC','SFJW','SSFJW','PSFJW','PSSFJW','SFJZ','SSFJZ','PSFJZ','PSSFJZ','SFPG','SSFPG','PSFPG','PSSFPG','SFPH','SSFPH','PSFPH','PSSFPH','PFPGH'}:
+        if typ in UNMODELLED:
             raise ValueError('valid type, not modelled')
         raise ValueError('type not listed in the modelled US tables')
     spec = spec_for(typ, size)

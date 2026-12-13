@@ -11,11 +11,21 @@ spec = importlib.util.spec_from_file_location('sfj_test', SRC / '__init__.py', s
 package = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = package
 spec.loader.exec_module(package)
-from sfj_test.shaft import parse, SIZES, TYPES, REFUSALS, STOCK, FLATS
+from sfj_test.shaft import parse, SIZES, TYPES, REFUSALS, STOCK, FLATS, UNMODELLED
 from sfj_test.check import evaluate
 
 
 class ShaftTests(unittest.TestCase):
+    def test_published_unmodelled_types(self):
+        for typ, row in UNMODELLED.items():
+            with self.subTest(typ=typ), self.assertRaisesRegex(ValueError, 'valid type, not modelled'):
+                parse(f'{typ}12-100-M4')
+            self.assertIn(row['page'], {'202', '204', '206', '208', '210', '248', '252'})
+        for reader in (SRC.parent / 'parametric').glob('*/generator.rhai'):
+            self.assertIn('table("unmodelled", typ, "source")', reader.read_text())
+        with self.assertRaisesRegex(ValueError, 'type not listed'):
+            parse('UNKNOWN12-100')
+
     def test_every_size_and_finish_boundaries(self):
         for typ in TYPES.keys() - {'RSFJ', 'ZSFJ'}:
             for size, row in SIZES.items():

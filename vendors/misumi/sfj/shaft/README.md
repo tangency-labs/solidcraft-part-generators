@@ -34,3 +34,10 @@ not either individual cut length or position.
 WSC is refused with a source conflict: p.203 prints WSC+W+l1+2<L,
 while its drawing locates two l1 cuts using WSC and X. W denotes the
 transverse wrench width. No replacement ordering rule is inferred.
+
+The cited type headers on US pages 202, 204, 206, 208, 210, 248 and 252
+also identify valid families whose geometry is not implemented.
+`data/unmodelled.csv` records these separately from unknown types. Both
+the independent reader and every recipe reader refuse them as
+"valid type, not modelled". This is an availability classification, not
+a claim that their sizes, options or geometry have been validated.

@@ -15,6 +15,13 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S202 | MISUMI FA 2019 US straight precision linear shafts | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf | 202 |
 | S203 | MISUMI FA 2019 US straight shaft alterations | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf | 203 |
 | S204 | MISUMI US ordering-code resolution supplied with the task; availability only, not dimensions | https://us.misumi-ec.com/ | Ordering-code lookup checked 2026-12-11 |
+| S1204 | MISUMI FA 2019 US shafts type table (availability only) | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0204_001.pdf | 204 |
+| S1206 | MISUMI FA 2019 US shafts type table (availability only) | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0206_001.pdf | 206 |
+| S1208 | MISUMI FA 2019 US shafts type table (availability only) | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0208_001.pdf | 208 |
+| S1210 | MISUMI FA 2019 US shafts type table (availability only) | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0210_001.pdf | 210 |
+| S1248 | MISUMI FA 2019 US shafts type table (availability only) | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0248_001.pdf | 248 |
+| S1252 | MISUMI FA 2019 US shafts type table (availability only) | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0252_001.pdf | 252 |
+| S1202 | MISUMI FA 2019 US shafts type table (availability only) | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf | 202 |
 
 205 cited rows (205 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
@@ -234,15 +241,16 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 17 rows
 - `data/stock.csv`: 17 rows
 - `data/types.csv`: 10 rows
+- `data/unmodelled.csv`: 112 rows
 
-Sources hash: `sha256:cb64b5969e02b7419e84ca96131c3cd4228e8fe7e9cd005dda0d2faee42c34fa` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:edc9928f2b661ddec0acb94866f9d47823b61c0f377c187184842affd6ec94f3` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 47.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 147.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -266,7 +274,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sfj.shaft",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:cb64b5969e02b7419e84ca96131c3cd4228e8fe7e9cd005dda0d2faee42c34fa"
+  "sources_hash": "sha256:edc9928f2b661ddec0acb94866f9d47823b61c0f377c187184842affd6ec94f3"
 }
 ```
 

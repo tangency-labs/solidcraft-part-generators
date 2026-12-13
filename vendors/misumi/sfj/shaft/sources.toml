@@ -1660,3 +1660,45 @@ source = ["S203"]
 page = "203, wrench flats at two locations"
 status = "published"
 note = "CONFLICT: W is transverse width, X is the right axial offset. The printed inequality does not constrain X or include both axial cut lengths. No replacement rule or angle is inferred. WSC is refused pending source clarification."
+
+[[source]]
+id = "S1204"
+catalogue = "MISUMI FA 2019 US shafts type table (availability only)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0204_001.pdf"
+pages = "204"
+
+[[source]]
+id = "S1206"
+catalogue = "MISUMI FA 2019 US shafts type table (availability only)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0206_001.pdf"
+pages = "206"
+
+[[source]]
+id = "S1208"
+catalogue = "MISUMI FA 2019 US shafts type table (availability only)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0208_001.pdf"
+pages = "208"
+
+[[source]]
+id = "S1210"
+catalogue = "MISUMI FA 2019 US shafts type table (availability only)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0210_001.pdf"
+pages = "210"
+
+[[source]]
+id = "S1248"
+catalogue = "MISUMI FA 2019 US shafts type table (availability only)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0248_001.pdf"
+pages = "248"
+
+[[source]]
+id = "S1252"
+catalogue = "MISUMI FA 2019 US shafts type table (availability only)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0252_001.pdf"
+pages = "252"
+
+[[source]]
+id = "S1202"
+catalogue = "MISUMI FA 2019 US shafts type table (availability only)"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0202_001.pdf"
+pages = "202"
