@@ -16,10 +16,10 @@ See the root `LANE-NOTES.md` for the unresolved source conflict and remaining wo
 The page 332 transcription now records all 45 printed size rows in
 `data/slit-standard.csv`, including unavailable D60, D80 and D100 rows (empty
 `types`). Availability is separate from dimensions. A slash retains a printed
-parenthesised alternative; it does not select a material. A colon retains the
+parenthesized alternative; it does not select a material. A colon retains the
 printed Z interval; `NONE` means the table prints a dash, not zero. Interpretation
-of the parenthesised alternatives remains unresolved, so these are audit data,
-not model configurations. `slit-standard-common.csv` records the labelled
+of the parenthesized alternatives remains unresolved, so these are audit data,
+not model configurations. `slit-standard-common.csv` records the labeled
 geometric tolerances, chamfers and dimensional relationships. Surface roughness
 is a manufacturing requirement, not a geometric measurement.
 
@@ -83,3 +83,11 @@ interval, and declares omitted threads, chamfers and perpendicularity as GAP.
 Missing observations for represented features fail. In particular, nominal D
 fails the printed positive bore deviations. This evaluator still needs a
 SolidCraft measurement adapter; no inserted geometry has been verified.
+
+The p.334 split and p.337 counterbored source requirements are available through
+`mounting_requirements()` and `evaluate_mounting()`. They retain printed bore
+and envelope tolerances, Z intervals, B/2 screw position, 2R counterbore diameter
+and P/2 third-hole offset for three-hole variants. Every absent observation
+fails its numeric requirement. Clamp threads and edge chamfers are declared
+GAPs pending recipes and measurement adapters. These helpers cannot establish
+Checked status or geometry support.

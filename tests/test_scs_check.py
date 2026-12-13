@@ -50,3 +50,50 @@ class SlitRequirements(unittest.TestCase):
     def test_ambiguous_source_is_refused(self):
         with self.assertRaisesRegex(ValueError, 'CONFLICT'):
             requirements('SCS8-10')
+
+
+class MountingRequirements(unittest.TestCase):
+    def test_all_sizes_detect_each_missing_and_out_of_band_measurement(self):
+        from vendors.misumi.scs.collar.src.catalog import split_samples, counterbored_samples
+        from vendors.misumi.scs.collar.src.check import mounting_requirements, evaluate_mounting
+        for family, samples in [('split-standard', split_samples()),
+                                ('counterbored', counterbored_samples())]:
+            seen = set()
+            for code in samples:
+                spec, bounds, _ = mounting_requirements(code, family)
+                key = (spec['D'], spec['B'], spec.get('holes'))
+                if key in seen:
+                    continue
+                seen.add(key)
+                good = {label: (lo + hi) / 2 for label, (lo, hi) in bounds.items()}
+                for label, (lo, hi) in bounds.items():
+                    for actual in (lo, hi, None, lo - .001, hi + .001):
+                        rows = evaluate_mounting(code, family, dict(good, **{label: actual})).rows
+                        failures = [r[1] for r in rows if r[0] is False]
+                        self.assertEqual(failures, [] if actual in (lo, hi) else [label],
+                                         (code, label, actual))
+                        self.assertTrue(all(r[5] == spec['source'] + ' ' + spec['page'] for r in rows))
+                        self.assertEqual({r[1] for r in rows if r[0] == GAP},
+                                         {'M clamp thread', 'edge chamfer'})
+            self.assertGreater(len(seen), 20)
+
+    def test_printed_limits_and_third_hole_are_explicit(self):
+        from vendors.misumi.scs.collar.src.check import mounting_requirements
+        _, bounds, _ = mounting_requirements('SCSG6-8', 'counterbored')
+        self.assertEqual(bounds['D'], (6.01, 6.05))
+        self.assertEqual(bounds['Z'], (6, 8))
+        self.assertEqual(bounds['d2'], (6.5, 6.5))
+        self.assertNotIn('third hole offset', bounds)
+        from vendors.misumi.scs.collar.src.catalog import counterbored_samples
+        code = next(c for c in counterbored_samples() if c.startswith('SCSGT'))
+        spec, bounds, _ = mounting_requirements(code, 'counterbored')
+        self.assertEqual(bounds['third hole offset'], (float(spec['P']) / 2,) * 2)
+
+    def test_conflicts_and_wrong_family_never_fall_back(self):
+        from vendors.misumi.scs.collar.src.check import mounting_requirements
+        with self.assertRaisesRegex(ValueError, 'CONFLICT'):
+            mounting_requirements('SSCSG12-15', 'counterbored')
+        with self.assertRaisesRegex(ValueError, 'family'):
+            mounting_requirements('SCSP3-8', 'unknown')
+        with self.assertRaisesRegex(ValueError, 'split standard rule'):
+            mounting_requirements('SCSG6-8', 'split-standard')
