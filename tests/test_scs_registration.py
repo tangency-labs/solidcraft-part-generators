@@ -30,3 +30,44 @@ class Registration(unittest.TestCase):
         self.assertIs(width[0], False)
         self.assertEqual(next(r for r in rows if r[1] == 'D')[0], GAP)
         self.assertTrue(next(r for r in rows if r[1] == 'inserted closed bodies')[0])
+
+
+class CylinderProbes(unittest.TestCase):
+    @staticmethod
+    def cylinder(radius, origin, axis):
+        return {'cylinder': dict(radius=radius, origin=origin, axis=axis)}
+
+    def test_clamp_does_not_filter_out_wrong_dimensions(self):
+        from vendors.misumi.scs.collar.src.check import cylinder_observations, evaluate
+        faces = [self.cylinder(99, [0, -8, 5], [1, 0, 0]),
+                 self.cylinder(100, [4, -8, 5], [-1, 0, 0])]
+        observed = cylinder_observations(faces, 'slit')
+        self.assertEqual(observed['d'], 198)
+        rows = evaluate('SCS10-10', observed).rows
+        self.assertIs(next(r[0] for r in rows if r[1] == 'd'), False)
+        self.assertNotIn('Y', observed)
+
+    def test_ambiguous_clamp_stays_gap(self):
+        from vendors.misumi.scs.collar.src.check import cylinder_observations
+        faces = [self.cylinder(2, [0, -8, 5], [1, 0, 0]),
+                 self.cylinder(4, [0, -9, 5], [1, 0, 0])]
+        self.assertNotIn('d', cylinder_observations(faces, 'slit'))
+
+    def test_mounting_sides_are_never_averaged(self):
+        from vendors.misumi.scs.collar.src.check import cylinder_observations, evaluate_mounting
+        faces = [self.cylinder(radius, [x, 0, 0], [0, 0, 1])
+                 for x, radii in [(-10, (2, 4)), (10, (3, 5))] for radius in radii]
+        observed = cylinder_observations(faces, 'counterbored')
+        self.assertEqual(observed['d1 left'], 4)
+        self.assertEqual(observed['d1 right'], 6)
+        self.assertEqual(observed['P'], 20)
+        rows = evaluate_mounting('SCSG10-10', 'counterbored', observed).rows
+        self.assertIs(next(r[0] for r in rows if r[1] == 'd1 right'), False)
+        self.assertNotIn('t', observed)
+
+    def test_bore_is_inner_wall_without_nominal_filtering(self):
+        from vendors.misumi.scs.collar.src.check import cylinder_observations
+        faces = [self.cylinder(30, [0, 0, 2], [0, 0, 1]),
+                 self.cylinder(20, [0, 0, -1], [0, 0, -1])]
+        self.assertEqual(cylinder_observations(faces, 'slit')['D'], 40)
+        self.assertNotIn('D', cylinder_observations(faces[:1], 'slit'))

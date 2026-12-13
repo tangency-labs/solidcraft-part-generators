@@ -89,7 +89,8 @@ class MountingRequirements(unittest.TestCase):
         _, bounds, _ = mounting_requirements('SCSG6-8', 'counterbored')
         self.assertEqual(bounds['D'], (6.01, 6.05))
         self.assertEqual(bounds['Z'], (6, 8))
-        self.assertEqual(bounds['d2'], (6.5, 6.5))
+        self.assertEqual(bounds['d2 left'], (6.5, 6.5))
+        self.assertEqual(bounds['d2 right'], (6.5, 6.5))
         self.assertNotIn('third hole offset', bounds)
         from vendors.misumi.scs.collar.src.catalog import counterbored_samples
         code = next(c for c in counterbored_samples() if c.startswith('SCSGT'))

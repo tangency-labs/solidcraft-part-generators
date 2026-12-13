@@ -2,7 +2,8 @@
 
 Observations are measured lengths in mm, keyed by printed label. This module
 never reads recipe parameters or design tables. SolidCraft measurement
-adapters cover only envelope and bore; remaining probes are explicit GAPs.
+adapters cover the envelope, bore and identifiable cylinder patterns;
+remaining probes are explicit GAPs.
 """
 from runtime.check import GAP, Rows, run_measure
 from .catalog import _rows, slit_selection
@@ -68,7 +69,7 @@ def evaluate(code, observations):
 
 
 def mounting_requirements(code, family):
-    """Independent p.334/p.337 limits for future measurement adapters.
+    """Independent p.334/p.337 limits for cylinder and envelope measurements.
 
     This selects source evidence independently of the family recipes.
     A caller must explicitly choose the family; selection never falls back
@@ -95,6 +96,11 @@ def mounting_requirements(code, family):
             low -= tolerance
             high += tolerance
         bounds[label] = (low, high)
+    if family == 'counterbored':
+        for label in ('d1', 'd2'):
+            interval = bounds.pop(label)
+            for side in ('left', 'right'):
+                bounds[label + ' ' + side] = interval
     bounds['screw axial position'] = (float(spec['B']) * common['screw_axial_position'],) * 2
     factor = common['counterbore_diameter' if family == 'split-standard'
                     else 'screw_counterbore_diameter']
@@ -120,8 +126,8 @@ def evaluate_mounting(code, family, observations):
                    'chamfer_medium' if family == 'split-standard' and bore <= 60
                    else 'chamfer_large')
     for label, expected, reason in (
-        ('M clamp thread', spec['M'], 'No thread measurement adapter or family recipe exists.'),
-        ('edge chamfer', str(common[chamfer_key]), 'No chamfer measurement adapter or family recipe exists.'),
+        ('M clamp thread', spec['M'], 'Clamp thread geometry and its measurement adapter are absent.'),
+        ('edge chamfer', str(common[chamfer_key]), 'Printed chamfers and their measurement adapter are absent.'),
     ):
         rows.rows.append((GAP, label, expected, '-', '', source, 'DECLARED GAP: ' + reason))
     return rows
@@ -202,9 +208,47 @@ def evaluate_remaining(code, family, observations):
     return rows
 
 
+def cylinder_observations(faces, family):
+    """Measure uniquely identifiable cylinder patterns, without nominal filtering.
+
+    Axis lines identify the clamp and mounting features in the recipe frame.
+    Surface origins along a cylinder axis are arbitrary, so they cannot supply
+    counterbore depth or Y. Ambiguous patterns remain unobserved GAPs.
+    """
+    from runtime.check import hole_cylinders
+    cylinders = hole_cylinders(faces)
+    observations = {}
+    transverse = [c for c in cylinders if abs(c['axis'][0]) > .999]
+    if len(transverse) == 2:
+        small, large = sorted(transverse, key=lambda c: c['radius'])
+        # Both surfaces must share an axis line; otherwise no clamp is identified.
+        if all(abs(small['origin'][i] - large['origin'][i]) < 1e-6 for i in (1, 2)):
+            observations.update({'d': 2 * small['radius'], 'R': large['radius'],
+                                 'counterbore diameter': 2 * large['radius'],
+                                 'X': abs(small['origin'][1]),
+                                 'screw axial position': small['origin'][2]})
+    axial = [c for c in cylinders if abs(c['axis'][2]) > .999]
+    centered = [c for c in axial if all(abs(c['origin'][i]) < 1e-6 for i in (0, 1))]
+    # model.faces includes the convex outside cylinder as well as the bore.
+    # Exactly two centered radii identify the inner and outer walls.
+    if len(centered) == 2:
+        observations['D'] = 2 * min(c['radius'] for c in centered)
+    if family == 'counterbored':
+        mounts = [c for c in axial if abs(c['origin'][0]) > 1e-6
+                  and abs(c['origin'][1]) < 1e-6]
+        left = sorted((c for c in mounts if c['origin'][0] < 0), key=lambda c: c['radius'])
+        right = sorted((c for c in mounts if c['origin'][0] > 0), key=lambda c: c['radius'])
+        if len(left) == len(right) == 2:
+            # Keep each side as an independent observation: never average a mismatch away.
+            for side, group in (('left', left), ('right', right)):
+                observations['d1 ' + side] = 2 * group[0]['radius']
+                observations['d2 ' + side] = 2 * group[1]['radius']
+            observations['P'] = right[0]['origin'][0] - left[0]['origin'][0]
+    return observations
+
+
 def check(part, design, out):
     """Measure the inserted envelope; retain explicit gaps for pending probes."""
-    from runtime.check import hole_cylinders
     result = run_measure(design, [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},
@@ -223,12 +267,7 @@ def check(part, design, out):
                 observations['D1'] = high[0] - low[0]
     reply = result[1]
     faces = reply.get('faces', []) if isinstance(reply, dict) else reply[0]['faces']
-    cylinders = hole_cylinders(faces)
-    axial = [c for c in cylinders if abs(c['axis'][2]) > .999]
-    nominal = float(part.spec['D'])
-    bores = [c for c in axial if nominal <= 2*c['radius'] <= nominal+.1]
-    if len(bores) == 1:
-        observations['D'] = 2*bores[0]['radius']
+    observations.update(cylinder_observations(faces, part.family))
     rows = (evaluate(part.code, observations) if part.family == 'slit' else
             evaluate_mounting(part.code, part.family, observations))
     rows.at_least('inserted closed bodies', 1,

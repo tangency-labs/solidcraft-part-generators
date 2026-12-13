@@ -3,7 +3,7 @@
 Version 0.1.0 registers three draft recipe designs: slit standard (p.332),
 split standard (p.334), and two-hole counterbored mounting collars (p.337).
 CI geometry validation is pending; no Checked status is claimed.
-The checker measures the envelope and bore independently; pending probes and
+The checker measures the envelope, bore and identifiable cylinder patterns independently; pending probes and
 omitted manufacturing features appear as explicit GAP rows.
 
 `data/migration.csv` records the supplied exact-code lookup results. Its product
@@ -90,8 +90,11 @@ fails the printed positive bore deviations. The draft bore cut now uses D plus
 the midpoint of the printed +0.01/+0.05 deviations (D+0.03 mm), preserving
 nominal D in the configuration and ordering code. The two deviations are named
 recipe parameters citing US332; no source dimension was adjusted.
-This evaluator still needs a
-SolidCraft measurement adapter; no inserted geometry has been verified.
+The runtime adapter also measures clamp d, R, X, axial position and head-seat
+diameter from coaxial cylinder surfaces. Counterbored mounting d1 and d2 are
+checked separately on each side, together with center spacing P. Cylinder-axis
+origins cannot measure Y or seat depth t; these remain GAPs. No inserted geometry
+has been verified.
 
 The p.334 split and p.337 counterbored source requirements are available through
 `mounting_requirements()` and `evaluate_mounting()`. They retain printed bore
