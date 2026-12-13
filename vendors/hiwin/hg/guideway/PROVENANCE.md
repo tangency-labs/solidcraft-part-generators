@@ -34,6 +34,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 Data tables (every row cites a source id and page):
 
+- `data/auxiliary-conflicts.csv`: 71 rows
 - `data/block-details.csv`: 71 rows
 - `data/hgh.csv`: 8 rows
 - `data/hgl.csv`: 6 rows
@@ -42,7 +43,7 @@ Data tables (every row cites a source id and page):
 - `data/rail-masses.csv`: 16 rows
 - `data/rails.csv`: 8 rows
 
-Sources hash: `sha256:fe60979a0d927abc4c91cb0407b17a029c22e8135735082951205c6c5e7b2da4` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:f633891f6f142215feb02a0856d0cf092a42a481b560b5fcb93a4becd18741d6` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -71,7 +72,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.hg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:fe60979a0d927abc4c91cb0407b17a029c22e8135735082951205c6c5e7b2da4"
+  "sources_hash": "sha256:f633891f6f142215feb02a0856d0cf092a42a481b560b5fcb93a4becd18741d6"
 }
 ```
 
