@@ -34,7 +34,7 @@ def evaluate(part, measured):
                 continue
             name = 'block ' + str(index + 1) + ' ' + key
             actual = probes.get(key)
-            if actual is None:
+            if actual is None and blocks is None:
                 check.declared_gap(rows, name, expected, source,
                                    'Built-model block probe unavailable')
             else:

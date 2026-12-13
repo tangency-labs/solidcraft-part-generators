@@ -60,3 +60,32 @@ class AssemblyLedger(unittest.TestCase):
         rows = evaluate(part, probes).rows
         self.assertTrue(any(r[0] == 'GAP' and r[1] == 'x bottom-mount rail' for r in rows))
         self.assertFalse(any(r[1].startswith('x rail') for r in rows))
+
+
+    def test_incomplete_supplied_blocks_fail_instead_of_declaring_gaps(self):
+        for model in SIZES:
+            part, probes = self.fixture(model)
+            for key in tuple(probes['blocks'][0]):
+                if key in {'WR', 'HR', 'D', 'h', 'd', 'P'}:
+                    continue
+                with self.subTest(model=model, key=key):
+                    value = probes['blocks'][0].pop(key)
+                    rows = evaluate(part, probes).rows
+                    row = next(r for r in rows if r[1] == 'block 1 ' + key)
+                    self.assertIs(row[0], False)
+                    probes['blocks'][0][key] = value
+            for blocks in ([], [{} for _ in range(4)]):
+                probes['blocks'] = blocks
+                rows = evaluate(part, probes).rows
+                self.assertTrue(any(r[0] is False for r in rows))
+                self.assertFalse(any(r[0] == 'GAP' and r[1].startswith('block ')
+                                     and r[1] != 'block mass' for r in rows))
+
+    def test_missing_block_remains_failed_in_geometry_aggregation(self):
+        from ag_assembly_tests.assembly import evaluate_geometry
+        for model in SIZES:
+            part, probes = self.fixture(model)
+            probes['blocks'].pop()
+            rows = evaluate_geometry(part, {'blocks': probes['blocks']}).rows
+            for label in ('assembly block count', 'block 4 H', 'block 4 M'):
+                self.assertIs(next(r[0] for r in rows if r[1] == label), False)

@@ -87,3 +87,7 @@ retain their HG-dimensions GAP. Rail measurements now report printed pitch and
 both end distances explicitly in addition to absolute hole centers. This adapter
 still requires a recipe and inspection-command integration before insertion can
 be checked.
+
+A supplied block inspection is a measurement claim: missing labels or missing
+blocks fail their rows. Only an absent block inspection declares measurement
+GAPs. This distinction also survives raw rail inspection aggregation.
