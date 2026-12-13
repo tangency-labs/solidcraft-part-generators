@@ -350,14 +350,14 @@ def block_depth_commands(part, measurement, faces):
 
 
 def assembly_measurements(part, measurement):
-    """Check all three separate bodies; never infer their sizes from the recipe.
+    """Check the ordered number of bodies independently of the recipe.
 
-    The rail is identified by the lowest Z bound. Both blocks must be closed
+    The rail is identified by the lowest Z bound. All blocks must be closed
     and disjoint in Y. Retain the worst residual so one correct block cannot
     hide an incorrect sibling. Finite hole and shoulder probes run separately.
     """
     bodies = measurement.get('bodies', [])
-    if len(bodies) != 3:
+    if part.count < 1 or len(bodies) != part.count + 1:
         return {}
     bounds = [closed_bounds({'bodies': [body]}) for body in bodies]
     if any(bound is None for bound in bounds):
@@ -367,7 +367,7 @@ def assembly_measurements(part, measurement):
     blocks = sorted(ordered[1:], key=lambda item: item[0][0][1])
     if rail_hi[2] >= min(bound[1][2] for bound, _ in blocks):
         return {}
-    if blocks[0][0][1][1] >= blocks[1][0][0][1]:
+    if any(a[0][1][1] >= b[0][0][1] for a, b in zip(blocks, blocks[1:])):
         return {}
     actual = dict(WR=rail_hi[0]-rail_lo[0], HR=rail_hi[2]-rail_lo[2],
                   rail_length=rail_hi[1]-rail_lo[1])
@@ -394,7 +394,7 @@ def assembly_check(part, design, out):
         return evaluate(part, {})
     bodies = sorted(measurement['bodies'], key=lambda b: b['bbox']['min'][2])
     names = [body.get('name') for body in bodies]
-    if any(not isinstance(name, str) or not name for name in names) or len(set(names)) != 3:
+    if any(not isinstance(name, str) or not name for name in names) or len(set(names)) != part.count + 1:
         return evaluate(part, actual)
     expected = {r['dimension']: float(r['value']) for r in spec_rows(part)}
     components = []
