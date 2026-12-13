@@ -1,0 +1,42 @@
+"""Conservative nesting budget for the HG reader, without a Rhai dependency.
+
+This is a guardrail, not a replacement for the SolidCraft parser. Charge three
+levels per control-flow body (control expression, statement block, expression),
+one per other delimiter, and reject else-if chains: Rhai nests their implicit
+else bodies even when the source looks flat. Strings and comments are opaque.
+"""
+import re
+
+TOKENS = re.compile(r'//[^\n]*|/\*[\s\S]*?\*/|"(?:\\.|[^"\\])*"|\b\w+\b|[^\s]')
+
+
+def depths(source):
+    """Return (line, conservative depth) per token; functions start fresh."""
+    stack = []
+    result = []
+    control = False
+    previous = ''
+    pairs = {')': '(', ']': '[', '}': '{'}
+    for match in TOKENS.finditer(source):
+        token = match.group()
+        if token.startswith(('//', '/*')):
+            continue
+        line = source.count('\n', 0, match.start()) + 1
+        if previous == 'else' and token == 'if':
+            raise ValueError(f'line {line}: flatten else-if chains into early returns or helpers')
+        if token in ('if', 'else', 'for', 'while', 'loop', 'switch'):
+            control = True
+        if token in ('(', '[', '{'):
+            weight = 3 if token == '{' and control else 1
+            stack.append((token, weight))
+            if token == '{':
+                control = False
+        result.append((line, sum(weight for _, weight in stack)))
+        if token in pairs:
+            if not stack or stack[-1][0] != pairs[token]:
+                raise ValueError(f'line {line}: unbalanced delimiter {token}')
+            stack.pop()
+        previous = token
+    if stack:
+        raise ValueError('unclosed delimiters')
+    return result

@@ -26,7 +26,7 @@ fn rail(code) {
     while pos < code.len() {
         let ch = code.sub_string(pos, 1);
         if ch == "." { dots += 1; }
-        else if !"0123456789".contains(ch) { break; }
+        if ch != "." && !"0123456789".contains(ch) { break; }
         digits += ch;
         pos += 1;
     }
@@ -81,6 +81,31 @@ fn take_field(tail, values) {
     }
     ""
 }
+// Keep accessory validation outside the assembly parser's control flow.
+fn accessories(tail) {
+    if !tail.starts_with("+") { return "NONE"; }
+    let options = tail.sub_string(1);
+    let normalized = options;
+    normalized.replace("/", "+");
+    let seen = [];
+    let dust = false;
+    for token in normalized.split("+") {
+        if !["ZZ","KK","DD","E2","SE","RC"].contains(token) || seen.contains(token) {
+            refuse("invalid", "suffix: unique ZZ,KK,DD,E2,SE,RC symbols, S7 p.23");
+        }
+        let is_dust = ["ZZ","KK","DD"].contains(token);
+        if is_dust && dust {
+            refuse("invalid", "dust seal: choose one ZZ,KK,DD, S7 p.23 note 2");
+        }
+        if is_dust { dust = true; }
+        if token == "RC" {
+            refuse("not_modelled", "RC reinforced cap: accessory not modeled, S7 p.23");
+        }
+        seen.push(token);
+    }
+    options
+}
+
 fn block_or_set(code) {
     if code.len() < 7 { refuse("invalid", "block fields: HG<type><size><load><mount>, S7 p.23"); }
     let kind = code.sub_string(2,1);
@@ -144,22 +169,8 @@ fn block_or_set(code) {
         if !assembly { refuse("invalid", "matched rails: assembly only, S7 p.23"); }
         refuse("not_modelled", "matched rails: multi-rail axes not modeled, S7 p.23 note 1");
     }
-    let options = "NONE";
-    if tail.starts_with("+") {
-        options = tail.sub_string(1);
-        let normalized = options; normalized.replace("/","+");
-        let seen = []; let dust = false;
-        for token in normalized.split("+") {
-            if !["ZZ","KK","DD","E2","SE","RC"].contains(token) || seen.contains(token) { refuse("invalid", "suffix: unique ZZ,KK,DD,E2,SE,RC symbols, S7 p.23"); }
-            if ["ZZ","KK","DD"].contains(token) {
-                if dust { refuse("invalid", "dust seal: choose one ZZ,KK,DD, S7 p.23 note 2"); }
-                dust = true;
-            }
-            if token == "RC" { refuse("not_modelled", "RC reinforced cap: accessory not modeled, S7 p.23"); }
-            seen.push(token);
-        }
-        tail = "";
-    }
+    let options = accessories(tail);
+    if tail.starts_with("+") { tail = ""; }
     if tail != "" { refuse("invalid", "accuracy/suffix order: preload, accuracy, material, matched rails, accessories, S7 p.23"); }
     let topology = "block";
     if assembly { topology = "set"+mounting; }
@@ -170,9 +181,7 @@ fn block_or_set(code) {
     if assembly {
         let rp = "c3_";
         if mounting == "T" { rp = "c4_"; }
-        for key in rail_result.parameters.keys() {
-            if key != "ordering_code" { params[prefix+key.sub_string(rp.len())] = rail_result.parameters[key]; }
-        }
+        params = copy_rail_parameters(params, prefix, rp, rail_result.parameters);
     }
     for label in ["K1","K2","G","H2","H3"] { params[prefix+"block0_"+label] = table("auxiliary",stem,label).to_string(); }
     let overall = num(table("blocks",stem,"L"));
@@ -198,4 +207,13 @@ fn block_or_set(code) {
     params["preload_code"] = preload; params["accuracy_code"] = accuracy;
     params["material_code"] = material; params["accessory_code"] = options;
     #{ configuration: topology, parameters: params, properties: #{ part_number: code, description: "HIWIN HG catalog envelopes, S7 pp.23,38-43. Seal and accessory geometry not modeled. End envelopes appearance, approximate. Not made, endorsed or checked by HIWIN." } }
+}
+
+fn copy_rail_parameters(params, prefix, rail_prefix, rail_params) {
+    for key in rail_params.keys() {
+        if key != "ordering_code" {
+            params[prefix+key.sub_string(rail_prefix.len())] = rail_params[key];
+        }
+    }
+    params
 }
