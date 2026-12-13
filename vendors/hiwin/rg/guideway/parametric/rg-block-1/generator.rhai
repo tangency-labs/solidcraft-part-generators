@@ -38,7 +38,8 @@ fn require_modeled(valid, message) {
  if !valid { refuse("not_modelled", message); }
 }
 fn num(value) {
- let rejected = value == ();
+ let value_type = type_of(value);
+ let rejected = value_type == "()";
  require_valid(!rejected, "a table value the reader needs is missing (pp.166,168)");
  let rejected = value.to_string() == "";
  require_valid(!rejected, "dimension has no value (pp.166,168)");
@@ -91,8 +92,9 @@ fn resolve(fields) {
  let dots = 0;
  for ch in tail.chars() {
  let token = ch.to_string();
+ let decimal_dot = token == "." && dots == 0;
  if "0123456789".contains(token) { number += token; }
- else if token == "." && dots == 0 { number += token; dots += 1; }
+ else if decimal_dot { number += token; dots += 1; }
  else { break; }
  }
  let rejected = number == "" || number == "." || number.ends_with(".");
@@ -119,7 +121,13 @@ fn resolve(fields) {
  let matched = "NONE";
  if assembly && tail != "" && is_roman_head(tail) {
  matched = "";
- while tail != "" && is_roman_head(tail) { matched += tail.sub_string(0,1); tail = tail.sub_string(1); }
+ let roman = is_roman_head(tail);
+ while roman {
+ let head = tail.sub_string(0,1);
+ matched += head;
+ tail = tail.sub_string(1);
+ roman = is_roman_head(tail);
+ }
  canonical_matched(matched);
  }
  let dust = "NONE";
@@ -129,7 +137,9 @@ fn resolve(fields) {
  tail = tail.sub_string(1);
  tail.replace("/", "+");
  for token in tail.split("+") {
- let rejected = !["ZZ","DD","KK","E2","RC"].contains(token);
+ let allowed = ["ZZ","DD","KK","E2","RC"];
+ let accepted = allowed.contains(token);
+ let rejected = !accepted;
  require_valid(!rejected, "accessory must be ZZ,DD,KK,E2,RC (p.152)");
  let rejected = seen.contains(token);
  require_valid(!rejected, "accessory cannot repeat (p.152)");
@@ -140,7 +150,8 @@ fn resolve(fields) {
  if is_dust { dust = token; }
  let rejected = token == "RC" && !assembly;
  require_valid(!rejected, "RC requires a rail (pp.152-153)");
- let rejected = token == "E2" && (kind == "S" || kind == "F");
+ let unsupported_e2 = kind == "S" || kind == "F";
+ let rejected = token == "E2" && unsupported_e2;
  require_valid(!rejected, "E2 does not apply to RGS/RGF (p.152 note 4)");
  }
  accessory = tail;
@@ -155,13 +166,16 @@ fn resolve(fields) {
  let values = #{};
  for name in ["block_width","block_height","block_bottom","block_length","body_length","hole_b","hole_c","hole_axis","thread_d","thread_depth"] {
  let value = table("dimensions",key,name);
- let rejected = value == ();
+ let value_type = type_of(value);
+ let rejected = value_type == "()";
  require_valid(!rejected, "load/size has no dimension row (pp.166,168)");
  values[name] = value.to_string();
  }
  let pitch = tnum("rails",size,"P");
  let es = tnum("rails", size, "Es");
- let standard = (length - 2.0 * es) / pitch;
+ let ends = 2.0 * es;
+ let usable = length - ends;
+ let standard = usable / pitch;
  let rounded = standard.round();
  let hole_count = rounded.to_int() + 1;
  let ending = es;
@@ -171,7 +185,10 @@ fn resolve(fields) {
  let intervals = (length - 0.000000001) / pitch;
  let whole = intervals.floor();
  hole_count = whole.to_int() + 1;
- ending = (length - (hole_count - 1) * pitch) / 2.0;
+ let spans = hole_count - 1;
+ let occupied = spans * pitch;
+ let unused = length - occupied;
+ ending = unused / 2.0;
  }
  let rail_values = #{};
  rail_values["rail_length"] = length.to_string();

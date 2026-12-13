@@ -9,7 +9,8 @@ fn require_modeled(valid, message) {
  if !valid { refuse("not_modelled", message); }
 }
 fn num(value) {
- let rejected = value == ();
+ let value_type = type_of(value);
+ let rejected = value_type == "()";
  require_valid(!rejected, "a table value the reader needs is missing (p.165)");
  let rejected = value.to_string() == "";
  require_valid(!rejected, "rail dimension has no value (p.165)");
@@ -54,7 +55,9 @@ fn resolve(fields) {
  let rejected = suffix != "" && suffix != "+RC";
  require_valid(!rejected, "Rail accuracy is H or P; accessory is RC only (p.153)");
  let es = tnum("rails", size, "Es");
- let standard = (length - 2.0 * es) / pitch;
+ let ends = 2.0 * es;
+ let usable = length - ends;
+ let standard = usable / pitch;
  let rounded = standard.round();
  let count = rounded.to_int() + 1;
  let ending = es;
@@ -64,7 +67,10 @@ fn resolve(fields) {
  let intervals = (length - 0.000000001) / pitch;
  let whole = intervals.floor();
  count = whole.to_int() + 1;
- ending = (length - (count - 1) * pitch) / 2.0;
+ let spans = count - 1;
+ let occupied = spans * pitch;
+ let unused = length - occupied;
+ ending = unused / 2.0;
  }
  let values = #{};
  values["rail_length"] = length.to_string();
@@ -92,5 +98,9 @@ fn fields(configuration, parameters) {
  let selected = parameters.rail_width.to_string();
  if width == selected { size = candidate; }
  }
- #{ code: "RGR" + size + "R" + parameters.rail_length.to_string() }
+ let prefix = "RGR" + size;
+ let length_text = parameters.rail_length.to_string();
+ let rail_code = prefix + "R";
+ rail_code += length_text;
+ #{ code: rail_code }
 }

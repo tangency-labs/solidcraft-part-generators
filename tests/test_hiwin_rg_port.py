@@ -499,3 +499,17 @@ class RGSampleFieldCoverage(unittest.TestCase):
             self.assertTrue(any(any(marker in note for note in p.notes) for p in parts))
         options = {t for p in parts for t in (p.options or '').replace('/', '+').split('+')}
         self.assertTrue({'ZZ', 'DD', 'KK', 'E2', 'RC'} <= options)
+
+class RGPackageExpressionBudget(unittest.TestCase):
+    def test_packaged_reader_budget(self):
+        import importlib.util
+        path = DIRECTORY/'src/reader_depth.py'
+        spec = importlib.util.spec_from_file_location('rg_reader_depth', path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for design, depth in module.report(DIRECTORY):
+            with self.subTest(design=design):
+                self.assertLessEqual(depth, 14)
+        for expression in ('a+'*20+'a;', '['*8+'0'+']'*8,
+                           '#{x: '*8+'0'+'}'*8):
+            self.assertGreater(module.measure(expression), 14)
