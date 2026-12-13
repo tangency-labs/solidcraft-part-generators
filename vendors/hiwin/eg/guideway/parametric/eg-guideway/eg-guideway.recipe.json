@@ -1770,6 +1770,53 @@
           "suppress:block2LongMountingBores": true
         }
       }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "EGW20SA1R500",
+        "values": {
+          "param:rail_length": "500.0",
+          "param:rail_w": "20",
+          "param:rail_h": "15.5",
+          "param:rail_d": "6",
+          "param:rail_cb": "9.5",
+          "param:rail_depth": "8.5",
+          "param:rail_pitch": "60",
+          "param:rail_end": "10.0",
+          "param:rail_count": "9",
+          "param:block_w": "59",
+          "param:block_h": "28",
+          "param:block_bottom": "6",
+          "param:block_length": "50",
+          "param:steel_length": "29",
+          "param:hole_b": "49",
+          "param:hole_c": "0",
+          "param:hole_d": "6.0",
+          "param:hole_depth": "7",
+          "param:centre1": "250.0",
+          "param:centre2": "250.0",
+          "suppress:RailEnvelope": false,
+          "suppress:RailFirstHole": false,
+          "suppress:RailMountingPattern": false,
+          "suppress:block1SteelEnvelope": false,
+          "suppress:block1RailChannel": false,
+          "suppress:block1End-1": false,
+          "suppress:block1EndChannel-1": false,
+          "suppress:block1End1": false,
+          "suppress:block1EndChannel1": false,
+          "suppress:block1ShortMountingBores": false,
+          "suppress:block1LongMountingBores": true,
+          "suppress:block2SteelEnvelope": true,
+          "suppress:block2RailChannel": true,
+          "suppress:block2End-1": true,
+          "suppress:block2EndChannel-1": true,
+          "suppress:block2End1": true,
+          "suppress:block2EndChannel1": true,
+          "suppress:block2ShortMountingBores": true,
+          "suppress:block2LongMountingBores": true
+        }
+      }
     }
   ]
 }

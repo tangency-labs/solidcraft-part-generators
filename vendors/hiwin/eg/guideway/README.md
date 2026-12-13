@@ -3,13 +3,14 @@
 Version 0.1.0, preparatory recipe port. **Not Checked; not ready for publication.**
 
 Catalog: HIWIN Linear Guideway G99TE24-2410 (2024), section 2-2,
-printed pages 44–59 (PDF page = printed + 3). Data and sample refusals
-are retained from the workbench. Python parses catalog data only;
+printed pages 44–59 (PDF page = printed + 3). Data is retained from the workbench; the 500 mm assembly refusal is corrected
+by the printed nonstandard rail rule. Python parses catalog data only;
 SolidCraft constructs geometry from the parameterized recipe.
 
 The rail reader accepts R/U top-mounted rails with catalog lengths, C/H/P
 precision and the EG15 stainless option. Hole count and symmetric end distance
-follow p.56 Eq.2.2; the minimum end distance remains the standard Es.
+follow p.56 Eq.2.2 with E <= P/2. Es applies to standard lengths only.
+End-breaking counterbores are not modeled and receive an explicit refusal.
 Special rails and accessories require separate geometry and are refused.
 
 The block and assembly reader accepts the p.45 ordering fields for all five

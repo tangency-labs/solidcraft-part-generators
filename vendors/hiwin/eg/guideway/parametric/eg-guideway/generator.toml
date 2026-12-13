@@ -153,3 +153,9 @@ source = "S15"
 page = "p.57-59"
 status = "needs_review"
 note = "CI and catalogue outline proof pending"
+
+[rows."EGW20SA1R500"]
+source = "S15"
+page = "p.56,58"
+status = "needs_review"
+note = "Nonstandard symmetric ends from Eq.2.2; CI and catalog outline proof pending"

@@ -61,11 +61,26 @@ class EgCatalogue(unittest.TestCase):
         for invalid in ('EGR15R160SP', 'EGR15R160UP'):
             with self.assertRaises(eg.CodeError):
                 eg.parse(invalid)
-        # Valid non-standard symmetric end distance; the next mm exceeds P/2.
+        # Nonstandard ends follow E <= P/2, not the standard Es minimum.
         self.assertEqual(eg.parse('EGR15R180').end_distance, 30)
-        with self.assertRaisesRegex(eg.CodeError, 'above P/2'):
+        with self.assertRaisesRegex(eg.NotModelled, 'counterbore'):
             eg.parse('EGR15R181')
         self.assertEqual(eg.parse('EGR15R1980M').rail_length, 1980)
+        self.assertEqual(eg.parse('EGR15R2000M').end_distance, 10)
+        self.assertEqual(eg.parse('EGW20SA1R500').end_distance, 10)
+        for size in eg.SIZES:
+            rail = eg.RAILS[size]
+            for length in range(100, 4001):
+                count = __import__('math').ceil(length/rail['P'])
+                end = (length-(count-1)*rail['P'])/2
+                if end <= rail['D']/2:
+                    with self.assertRaises(eg.NotModelled):
+                        eg.parse(f'EGR{size}R{length}')
+                else:
+                    part = eg.parse(f'EGR{size}R{length}')
+                    self.assertEqual(part.holes, count)
+                    self.assertEqual(part.end_distance, end)
+                    self.assertLessEqual(end, rail['P']/2)
         with self.assertRaisesRegex(eg.CodeError, 'maximum 2000'):
             eg.parse('EGR15R2001M')
 

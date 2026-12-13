@@ -58,11 +58,11 @@ fn rail(code) {
     let minimum = tnum("params", "min_len", "value");
     if length < minimum || length > maximum { refuse("invalid", "Rail length outside catalog minimum/maximum (pp.46,56; stainless note 4)"); }
     let step = tnum("rails", size, "P");
-    let es = tnum("rails", size, "Es");
-    let count = ((length-2.0*es)/step).floor().to_int()+1;
+    let count = (length/step).ceil().to_int();
     let end_distance = (length-(count-1).to_float()*step)/2.0;
-    if end_distance < es || end_distance > step/2.0 {
-        refuse("invalid", "Symmetric rail end distance must be between Es and P/2 (p.56 Eq.2.2)");
+    let counterbore = tnum("rails", size, "D");
+    if end_distance <= counterbore/2.0 {
+        refuse("not_modeled", "End distance cannot contain the printed counterbore (pp.56-59); an end-breaking mounting hole is not modeled");
     }
     let base = "EGR"+size+"R";
     if size == "15" { base += "160"; }

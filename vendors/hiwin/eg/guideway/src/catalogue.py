@@ -97,18 +97,19 @@ class EgSet:
     rail: dict | None
     notes: list
 
-def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
-    """L = (n-1)P + 2E (Eq. 2.2, p.56): the most holes with Es <= E <= P/2 (the catalogue says E no greater than P/2; Es is
-    used as the smallest end distance, as in the HG generator)."""
-    n = int((length - 2 * Es) // P) + 1
+def holes_for(length: float, P: float, Es: float, diameter: float) -> tuple[int, float]:
+    """Symmetric Eq.2.2 placement, p.56; Es describes standard lengths only.
+
+    Choose the unique positive E <= P/2. Refuse geometry with a counterbore
+    crossing the end face rather than inventing a minimum from standard Es.
+    """
+    from math import ceil
+    n = ceil(length / P)
     E = (length - (n - 1) * P) / 2
-    while E > P / 2 + 1e-9 and E - P / 2 >= Es:
-        n += 1
-        E = (length - (n - 1) * P) / 2
-    if E < Es - 1e-9:
-        raise CodeError(f"rail length {length:g} leaves end distance {E:.2f} mm, below the standard {Es:g} mm")
-    if E > P / 2 + 1e-9:
-        raise CodeError(f"rail length {length:g} leaves end distance {E:.2f} mm, above P/2 = {P / 2:g} mm (unstable rail end, p.56)")
+    if E <= diameter / 2:
+        raise NotModelled(f"rail end distance {E:g} mm cannot contain the printed "
+                          f"counterbore D={diameter:g} mm (pp.56-59); "
+                          "an end-breaking mounting hole is not modeled")
     return n, E
 
 def _size(size):
@@ -126,11 +127,8 @@ def _rail_checks(size, length, stainless):
     lim = MAX_LEN_STAINLESS if stainless else MAX_LEN
     if length > lim:
         raise CodeError(f"rail length {length:g} mm above the maximum {lim:g} mm" + (" for stainless EGR15 (Table 2-2-22 note 4)" if stainless else ""))
-    r = RAILS[size]
     if length < MIN_LEN:
         raise CodeError(f"rail length {length:g} mm below the catalogue minimum {MIN_LEN:g} mm (Table 2-2-1)")
-    if length < 2 * r["Es"]:
-        raise CodeError(f"rail length {length:g} mm below 2 x Es = {2 * r['Es']:g} mm")
 
 def _material(m, size, load):
     if not m:
@@ -170,7 +168,7 @@ def parse(code: str) -> EgSet:
         mat = _material(m["mat"], size, None)
         _rail_checks(size, length, mat == "stainless steel")
         r = RAILS[size]
-        n, E = holes_for(length, r["P"], r["Es"])
+        n, E = holes_for(length, r["P"], r["Es"], r["D"])
         notes = ["E: special rail (non-standard), modelled as standard"] if m["erail"] else []
         return EgSet(code=code, kind="rail", series="EGR", size=size, load=None, mount=None, rail_mount=rm, n_blocks=0,
                      rail_length=length, holes=n, end_distance=E, preload=None, precision=(m["prec"] or "").upper() or None,
@@ -184,7 +182,7 @@ def parse(code: str) -> EgSet:
         mat = _material(m["mat"], size, m["load"].upper())
         _rail_checks(size, length, mat == "stainless steel")
         r = RAILS[size]
-        n, E = holes_for(length, r["P"], r["Es"])
+        n, E = holes_for(length, r["P"], r["Es"], r["D"])
         nb = int(m["n"])
         if nb < 1:
             raise CodeError("a set has at least one block (the digit before R is the number of blocks per rail)")
