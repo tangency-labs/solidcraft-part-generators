@@ -102,6 +102,11 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
         rows.eq(f'{end}{thread} thread present', 1, len(found), src)
         got = found[0]['end'] - found[0]['start'] if found else None
         rows.num(f'{end}{thread} effective thread length M x 2', thread_depth, got, .01, src)
+        endpoint = 'start' if index == 0 else 'end'
+        expected = origin if index == 0 else part.length + part.step_t
+        rows.num(f'{end}{thread} thread at end face', expected,
+                 found[0][endpoint] if found else None, .01, src,
+                 'The effective thread starts at the tapped end face shown in the drawing.')
     expected_threads = sum(1 for t in part.threads if t != '2.6')
     rows.eq('thread feature count', expected_threads, len(threads), src)
     if part.wrench:

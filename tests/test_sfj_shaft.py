@@ -327,6 +327,26 @@ class TappedTests(unittest.TestCase):
                 rows = evaluate_tapped(part, body, **dict(good, **{key: value})).rows
                 self.assertTrue(any(r[0] is False for r in rows))
 
+    def test_displaced_thread_with_correct_length_fails(self):
+        for code in ('SFJW12-100-M5-N8', 'SFPH20-100-F25-P16-M10-T20-SC5'):
+            part = parse(code)
+            for index in range(2):
+                measured = self.measured(part)
+                for i, thread in enumerate(measured['threads']):
+                    depth = thread['end'] - thread['start']
+                    thread['start'] = -part.step_f if i == 0 else part.length + part.step_t - depth
+                    thread['end'] = thread['start'] + depth
+                # Move outward, preserving length and the old end-selection condition.
+                shift = -1 if index == 0 else 1
+                measured['threads'][index]['start'] += shift
+                measured['threads'][index]['end'] += shift
+                with self.subTest(code=code, end=index):
+                    rows = evaluate_tapped(part, {'bodies': [self.body(part)]}, **measured).rows
+                    failures = [r[1] for r in rows if r[0] is False]
+                    label = ('left M' if index == 0 else 'right N') + part.threads[index]
+                    self.assertIn(label + ' thread at end face', failures)
+                    self.assertNotIn(label + ' effective thread length M x 2', failures)
+
     def test_missing_or_different_pilot_depth_is_a_gap(self):
         part = parse('SFJW12-100-M5-N8')
         measured = self.measured(part)
