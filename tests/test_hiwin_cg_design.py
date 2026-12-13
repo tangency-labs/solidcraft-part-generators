@@ -59,3 +59,45 @@ class CGDesignTables(unittest.TestCase):
             self.assertIn(parameter + ':', reader)
         self.assertIn('"NONE"', reader)
         self.assertNotIn('"catalogue"', reader)
+
+
+class CGBlockRecipe(unittest.TestCase):
+    def test_every_block_row_uses_its_own_printed_dimensions(self):
+        import json
+        package = GEN / 'parametric/cg-block'
+        commands = json.loads((package / 'cg-block.recipe.json').read_text())['commands']
+        configs = {c['params']['name']: c['params']['values'] for c in commands
+                   if c['command'] == 'config.row'}
+        with (GEN / 'data/blocks.csv').open() as stream:
+            rows = list(csv.DictReader(stream))
+        self.assertEqual(set(configs), {r['model'] for r in rows})
+        for row in rows:
+            with self.subTest(model=row['model']):
+                actual = configs[row['model']]
+                for name, label in [('block_width', 'W'), ('block_length', 'L'),
+                                    ('assembly_height', 'H'), ('bottom_height', 'H1'),
+                                    ('hole_span_x', 'B'), ('hole_span_y', 'C'),
+                                    ('hole_d', 'M'), ('rail_width', 'WR'), ('rail_height', 'HR')]:
+                    self.assertEqual(actual['param:'+name], row[label])
+                self.assertEqual(actual['suppress:MountingHole5'], not bool(row['C1']))
+                self.assertEqual(actual['suppress:MountingHole6'], not bool(row['C1']))
+                depth = float(actual['param:hole_depth'])
+                self.assertGreater(depth, 0)
+                self.assertLessEqual(depth, float(row['H'])-float(row['H1']))
+                if row['l']:
+                    self.assertEqual(depth, float(row['l']))
+        # No rounds are specified: a fit test must not invent a fillet radius.
+        self.assertFalse(any('fillet' in c['command'] for c in commands))
+
+    def test_block_recipe_has_no_undeclared_reader_parameters(self):
+        import json
+        commands = json.loads((GEN / 'parametric/cg-block/cg-block.recipe.json').read_text())['commands']
+        declared = {c['params']['name'] for c in commands if c['command'] == 'parameters.add'}
+        self.assertTrue({'order_code', 'part_kind', 'rail_length', 'block_count',
+                         'rail_mounting', 'preload_code', 'accuracy_code', 'matched_set',
+                         'protection'} <= declared)
+        self.assertFalse({'m', 'mm', 'in', 'deg'} & declared)
+        reader = (GEN / 'parametric/cg-block/generator.rhai').read_text()
+        self.assertIn('if kind != "block"', reader)
+        self.assertIn('DD end geometry is not implemented', reader)
+        self.assertEqual(table_hook().tables('cg-block'), table_hook().tables('cg-guideway'))

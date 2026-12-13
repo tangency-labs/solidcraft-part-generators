@@ -133,6 +133,7 @@ fn resolve(fields) {
             refuse("invalid", "p.144: standard rail requires L=(n-1)P+2E, L<=4000; custom E requires a drawing");
         }
     }
+    if kind == "block" { refuse("invalid", "block-only codes use the cg-block design"); }
     let configuration = model;
     if kind == "rail" { configuration = "CGR" + size + mounting; }
     let protection = "NONE";

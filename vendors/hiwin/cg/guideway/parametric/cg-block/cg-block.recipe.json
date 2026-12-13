@@ -1,0 +1,1219 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_width",
+        "expression": "34",
+        "unit": "mm",
+        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_length",
+        "expression": "58.2",
+        "unit": "mm",
+        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "assembly_height",
+        "expression": "28",
+        "unit": "mm",
+        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bottom_height",
+        "expression": "4.1",
+        "unit": "mm",
+        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_width",
+        "expression": "15",
+        "unit": "mm",
+        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_height",
+        "expression": "16.2",
+        "unit": "mm",
+        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_span_x",
+        "expression": "26",
+        "unit": "mm",
+        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_span_y",
+        "expression": "26",
+        "unit": "mm",
+        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_d",
+        "expression": "4",
+        "unit": "mm",
+        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "hole_depth",
+        "expression": "6",
+        "unit": "mm",
+        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "center_span",
+        "expression": "1",
+        "unit": "mm",
+        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "order_code",
+        "expression": "NONE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_kind",
+        "expression": "NONE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_mounting",
+        "expression": "NONE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "preload_code",
+        "expression": "NONE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "accuracy_code",
+        "expression": "NONE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "matched_set",
+        "expression": "NONE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "protection",
+        "expression": "NONE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "rail_length",
+        "expression": "280",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "block_count",
+        "expression": "1",
+        "unit": ""
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Block"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "block_width",
+        "width": "block_length",
+        "height": "assembly_height-bottom_height",
+        "corner": [
+          "-block_width/2",
+          0,
+          "bottom_height"
+        ],
+        "name": "BlockEnvelope",
+        "body_name": "Block"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "rail_width",
+        "width": "block_length",
+        "height": "rail_height-bottom_height",
+        "corner": [
+          "-rail_width/2",
+          0,
+          "bottom_height"
+        ],
+        "operation": "cut",
+        "name": "RailClearanceAppearanceApproximate"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "hole_depth",
+        "base": [
+          "-hole_span_x/2",
+          "(block_length-hole_span_y)/2",
+          "assembly_height-hole_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "MountingHole1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "hole_depth",
+        "base": [
+          "-hole_span_x/2",
+          "(block_length+hole_span_y)/2",
+          "assembly_height-hole_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "MountingHole2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "hole_depth",
+        "base": [
+          "hole_span_x/2",
+          "(block_length-hole_span_y)/2",
+          "assembly_height-hole_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "MountingHole3"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "hole_depth",
+        "base": [
+          "hole_span_x/2",
+          "(block_length+hole_span_y)/2",
+          "assembly_height-hole_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "MountingHole4"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "hole_depth",
+        "base": [
+          0,
+          "(block_length-center_span)/2",
+          "assembly_height-hole_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "MountingHole5"
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "MountingHole5",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "hole_d",
+        "height": "hole_depth",
+        "base": [
+          0,
+          "(block_length+center_span)/2",
+          "assembly_height-hole_depth"
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "MountingHole6"
+      }
+    },
+    {
+      "command": "timeline.suppress",
+      "params": {
+        "feature": "MountingHole6",
+        "suppressed": true
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "block_width",
+          "block_length",
+          "assembly_height",
+          "bottom_height",
+          "rail_width",
+          "rail_height",
+          "hole_span_x",
+          "hole_span_y",
+          "hole_d",
+          "hole_depth",
+          "center_span"
+        ],
+        "features": [
+          "MountingHole5",
+          "MountingHole6"
+        ]
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGH15CA",
+        "values": {
+          "param:block_width": "34",
+          "param:block_length": "58.2",
+          "param:assembly_height": "28",
+          "param:bottom_height": "4.1",
+          "param:rail_width": "15",
+          "param:rail_height": "16.2",
+          "param:hole_span_x": "26",
+          "param:hole_span_y": "26",
+          "param:hole_d": "4",
+          "param:hole_depth": "6",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGH20CA",
+        "values": {
+          "param:block_width": "44",
+          "param:block_length": "74.9",
+          "param:assembly_height": "30",
+          "param:bottom_height": "4.65",
+          "param:rail_width": "20",
+          "param:rail_height": "20.55",
+          "param:hole_span_x": "32",
+          "param:hole_span_y": "36",
+          "param:hole_d": "5",
+          "param:hole_depth": "6",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGH20HA",
+        "values": {
+          "param:block_width": "44",
+          "param:block_length": "90.9",
+          "param:assembly_height": "30",
+          "param:bottom_height": "4.65",
+          "param:rail_width": "20",
+          "param:rail_height": "20.55",
+          "param:hole_span_x": "32",
+          "param:hole_span_y": "50",
+          "param:hole_d": "5",
+          "param:hole_depth": "6",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGH25CA",
+        "values": {
+          "param:block_width": "48",
+          "param:block_length": "84",
+          "param:assembly_height": "40",
+          "param:bottom_height": "6.1",
+          "param:rail_width": "23",
+          "param:rail_height": "24.25",
+          "param:hole_span_x": "35",
+          "param:hole_span_y": "35",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGH25HA",
+        "values": {
+          "param:block_width": "48",
+          "param:block_length": "101.4",
+          "param:assembly_height": "40",
+          "param:bottom_height": "6.1",
+          "param:rail_width": "23",
+          "param:rail_height": "24.25",
+          "param:hole_span_x": "35",
+          "param:hole_span_y": "50",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGH30CA",
+        "values": {
+          "param:block_width": "60",
+          "param:block_length": "97.4",
+          "param:assembly_height": "45",
+          "param:bottom_height": "7",
+          "param:rail_width": "28",
+          "param:rail_height": "28.35",
+          "param:hole_span_x": "40",
+          "param:hole_span_y": "40",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGH30HA",
+        "values": {
+          "param:block_width": "60",
+          "param:block_length": "119.9",
+          "param:assembly_height": "45",
+          "param:bottom_height": "7",
+          "param:rail_width": "28",
+          "param:rail_height": "28.35",
+          "param:hole_span_x": "40",
+          "param:hole_span_y": "60",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGH35CA",
+        "values": {
+          "param:block_width": "70",
+          "param:block_length": "111.4",
+          "param:assembly_height": "55",
+          "param:bottom_height": "7.6",
+          "param:rail_width": "34",
+          "param:rail_height": "31.85",
+          "param:hole_span_x": "50",
+          "param:hole_span_y": "50",
+          "param:hole_d": "8",
+          "param:hole_depth": "13",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGH35HA",
+        "values": {
+          "param:block_width": "70",
+          "param:block_length": "135.8",
+          "param:assembly_height": "55",
+          "param:bottom_height": "7.6",
+          "param:rail_width": "34",
+          "param:rail_height": "31.85",
+          "param:hole_span_x": "50",
+          "param:hole_span_y": "72",
+          "param:hole_d": "8",
+          "param:hole_depth": "13",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGH45CA",
+        "values": {
+          "param:block_width": "86",
+          "param:block_length": "137.6",
+          "param:assembly_height": "70",
+          "param:bottom_height": "9.7",
+          "param:rail_width": "45",
+          "param:rail_height": "39.85",
+          "param:hole_span_x": "60",
+          "param:hole_span_y": "60",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGH45HA",
+        "values": {
+          "param:block_width": "86",
+          "param:block_length": "174",
+          "param:assembly_height": "70",
+          "param:bottom_height": "9.7",
+          "param:rail_width": "45",
+          "param:rail_height": "39.85",
+          "param:hole_span_x": "60",
+          "param:hole_span_y": "80",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGL15CA",
+        "values": {
+          "param:block_width": "34",
+          "param:block_length": "58.2",
+          "param:assembly_height": "24",
+          "param:bottom_height": "4.1",
+          "param:rail_width": "15",
+          "param:rail_height": "16.2",
+          "param:hole_span_x": "26",
+          "param:hole_span_y": "26",
+          "param:hole_d": "4",
+          "param:hole_depth": "6",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGL25CA",
+        "values": {
+          "param:block_width": "48",
+          "param:block_length": "84",
+          "param:assembly_height": "36",
+          "param:bottom_height": "6.1",
+          "param:rail_width": "23",
+          "param:rail_height": "24.25",
+          "param:hole_span_x": "35",
+          "param:hole_span_y": "35",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGL25HA",
+        "values": {
+          "param:block_width": "48",
+          "param:block_length": "101.4",
+          "param:assembly_height": "36",
+          "param:bottom_height": "6.1",
+          "param:rail_width": "23",
+          "param:rail_height": "24.25",
+          "param:hole_span_x": "35",
+          "param:hole_span_y": "50",
+          "param:hole_d": "6",
+          "param:hole_depth": "8",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGL30CA",
+        "values": {
+          "param:block_width": "60",
+          "param:block_length": "97.4",
+          "param:assembly_height": "42",
+          "param:bottom_height": "7",
+          "param:rail_width": "28",
+          "param:rail_height": "28.35",
+          "param:hole_span_x": "40",
+          "param:hole_span_y": "40",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGL30HA",
+        "values": {
+          "param:block_width": "60",
+          "param:block_length": "119.9",
+          "param:assembly_height": "42",
+          "param:bottom_height": "7",
+          "param:rail_width": "28",
+          "param:rail_height": "28.35",
+          "param:hole_span_x": "40",
+          "param:hole_span_y": "60",
+          "param:hole_d": "8",
+          "param:hole_depth": "10",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGL35CA",
+        "values": {
+          "param:block_width": "70",
+          "param:block_length": "111.4",
+          "param:assembly_height": "48",
+          "param:bottom_height": "7.6",
+          "param:rail_width": "34",
+          "param:rail_height": "31.85",
+          "param:hole_span_x": "50",
+          "param:hole_span_y": "50",
+          "param:hole_d": "8",
+          "param:hole_depth": "13",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGL35HA",
+        "values": {
+          "param:block_width": "70",
+          "param:block_length": "135.8",
+          "param:assembly_height": "48",
+          "param:bottom_height": "7.6",
+          "param:rail_width": "34",
+          "param:rail_height": "31.85",
+          "param:hole_span_x": "50",
+          "param:hole_span_y": "72",
+          "param:hole_d": "8",
+          "param:hole_depth": "13",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGL45CA",
+        "values": {
+          "param:block_width": "86",
+          "param:block_length": "137.6",
+          "param:assembly_height": "60",
+          "param:bottom_height": "9.7",
+          "param:rail_width": "45",
+          "param:rail_height": "39.85",
+          "param:hole_span_x": "60",
+          "param:hole_span_y": "60",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGL45HA",
+        "values": {
+          "param:block_width": "86",
+          "param:block_length": "174",
+          "param:assembly_height": "60",
+          "param:bottom_height": "9.7",
+          "param:rail_width": "45",
+          "param:rail_height": "39.85",
+          "param:hole_span_x": "60",
+          "param:hole_span_y": "80",
+          "param:hole_d": "10",
+          "param:hole_depth": "17",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW15CA",
+        "values": {
+          "param:block_width": "47",
+          "param:block_length": "58.2",
+          "param:assembly_height": "24",
+          "param:bottom_height": "4.1",
+          "param:rail_width": "15",
+          "param:rail_height": "16.2",
+          "param:hole_span_x": "38",
+          "param:hole_span_y": "30",
+          "param:hole_d": "5",
+          "param:hole_depth": "19.9",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW20CA",
+        "values": {
+          "param:block_width": "63",
+          "param:block_length": "74.9",
+          "param:assembly_height": "30",
+          "param:bottom_height": "4.65",
+          "param:rail_width": "20",
+          "param:rail_height": "20.55",
+          "param:hole_span_x": "53",
+          "param:hole_span_y": "40",
+          "param:hole_d": "6",
+          "param:hole_depth": "25.35",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW20HA",
+        "values": {
+          "param:block_width": "63",
+          "param:block_length": "90.9",
+          "param:assembly_height": "30",
+          "param:bottom_height": "4.65",
+          "param:rail_width": "20",
+          "param:rail_height": "20.55",
+          "param:hole_span_x": "53",
+          "param:hole_span_y": "40",
+          "param:hole_d": "6",
+          "param:hole_depth": "25.35",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW25CA",
+        "values": {
+          "param:block_width": "70",
+          "param:block_length": "84",
+          "param:assembly_height": "36",
+          "param:bottom_height": "6.1",
+          "param:rail_width": "23",
+          "param:rail_height": "24.25",
+          "param:hole_span_x": "57",
+          "param:hole_span_y": "45",
+          "param:hole_d": "8",
+          "param:hole_depth": "29.9",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW25HA",
+        "values": {
+          "param:block_width": "70",
+          "param:block_length": "101.4",
+          "param:assembly_height": "36",
+          "param:bottom_height": "6.1",
+          "param:rail_width": "23",
+          "param:rail_height": "24.25",
+          "param:hole_span_x": "57",
+          "param:hole_span_y": "45",
+          "param:hole_d": "8",
+          "param:hole_depth": "29.9",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW30CA",
+        "values": {
+          "param:block_width": "90",
+          "param:block_length": "97.4",
+          "param:assembly_height": "42",
+          "param:bottom_height": "7",
+          "param:rail_width": "28",
+          "param:rail_height": "28.35",
+          "param:hole_span_x": "72",
+          "param:hole_span_y": "52",
+          "param:hole_d": "10",
+          "param:hole_depth": "35.0",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW30HA",
+        "values": {
+          "param:block_width": "90",
+          "param:block_length": "119.9",
+          "param:assembly_height": "42",
+          "param:bottom_height": "7",
+          "param:rail_width": "28",
+          "param:rail_height": "28.35",
+          "param:hole_span_x": "72",
+          "param:hole_span_y": "52",
+          "param:hole_d": "10",
+          "param:hole_depth": "35.0",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW35CA",
+        "values": {
+          "param:block_width": "100",
+          "param:block_length": "111.4",
+          "param:assembly_height": "48",
+          "param:bottom_height": "7.6",
+          "param:rail_width": "34",
+          "param:rail_height": "31.85",
+          "param:hole_span_x": "82",
+          "param:hole_span_y": "62",
+          "param:hole_d": "10",
+          "param:hole_depth": "40.4",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW35HA",
+        "values": {
+          "param:block_width": "100",
+          "param:block_length": "135.8",
+          "param:assembly_height": "48",
+          "param:bottom_height": "7.6",
+          "param:rail_width": "34",
+          "param:rail_height": "31.85",
+          "param:hole_span_x": "82",
+          "param:hole_span_y": "62",
+          "param:hole_d": "10",
+          "param:hole_depth": "40.4",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW45CA",
+        "values": {
+          "param:block_width": "120",
+          "param:block_length": "137.6",
+          "param:assembly_height": "60",
+          "param:bottom_height": "9.7",
+          "param:rail_width": "45",
+          "param:rail_height": "39.85",
+          "param:hole_span_x": "100",
+          "param:hole_span_y": "80",
+          "param:hole_d": "12",
+          "param:hole_depth": "50.3",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW45HA",
+        "values": {
+          "param:block_width": "120",
+          "param:block_length": "174",
+          "param:assembly_height": "60",
+          "param:bottom_height": "9.7",
+          "param:rail_width": "45",
+          "param:rail_height": "39.85",
+          "param:hole_span_x": "100",
+          "param:hole_span_y": "80",
+          "param:hole_d": "12",
+          "param:hole_depth": "50.3",
+          "param:center_span": "1",
+          "suppress:MountingHole5": true,
+          "suppress:MountingHole6": true
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW15CC",
+        "values": {
+          "param:block_width": "47",
+          "param:block_length": "58.2",
+          "param:assembly_height": "24",
+          "param:bottom_height": "4.1",
+          "param:rail_width": "15",
+          "param:rail_height": "16.2",
+          "param:hole_span_x": "38",
+          "param:hole_span_y": "30",
+          "param:hole_d": "5",
+          "param:hole_depth": "19.9",
+          "param:center_span": "26",
+          "suppress:MountingHole5": false,
+          "suppress:MountingHole6": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW20CC",
+        "values": {
+          "param:block_width": "63",
+          "param:block_length": "74.9",
+          "param:assembly_height": "30",
+          "param:bottom_height": "4.65",
+          "param:rail_width": "20",
+          "param:rail_height": "20.55",
+          "param:hole_span_x": "53",
+          "param:hole_span_y": "40",
+          "param:hole_d": "6",
+          "param:hole_depth": "25.35",
+          "param:center_span": "35",
+          "suppress:MountingHole5": false,
+          "suppress:MountingHole6": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW20HC",
+        "values": {
+          "param:block_width": "63",
+          "param:block_length": "90.9",
+          "param:assembly_height": "30",
+          "param:bottom_height": "4.65",
+          "param:rail_width": "20",
+          "param:rail_height": "20.55",
+          "param:hole_span_x": "53",
+          "param:hole_span_y": "40",
+          "param:hole_d": "6",
+          "param:hole_depth": "25.35",
+          "param:center_span": "35",
+          "suppress:MountingHole5": false,
+          "suppress:MountingHole6": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW25CC",
+        "values": {
+          "param:block_width": "70",
+          "param:block_length": "84",
+          "param:assembly_height": "36",
+          "param:bottom_height": "6.1",
+          "param:rail_width": "23",
+          "param:rail_height": "24.25",
+          "param:hole_span_x": "57",
+          "param:hole_span_y": "45",
+          "param:hole_d": "8",
+          "param:hole_depth": "29.9",
+          "param:center_span": "40",
+          "suppress:MountingHole5": false,
+          "suppress:MountingHole6": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW25HC",
+        "values": {
+          "param:block_width": "70",
+          "param:block_length": "101.4",
+          "param:assembly_height": "36",
+          "param:bottom_height": "6.1",
+          "param:rail_width": "23",
+          "param:rail_height": "24.25",
+          "param:hole_span_x": "57",
+          "param:hole_span_y": "45",
+          "param:hole_d": "8",
+          "param:hole_depth": "29.9",
+          "param:center_span": "40",
+          "suppress:MountingHole5": false,
+          "suppress:MountingHole6": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW30CC",
+        "values": {
+          "param:block_width": "90",
+          "param:block_length": "97.4",
+          "param:assembly_height": "42",
+          "param:bottom_height": "7",
+          "param:rail_width": "28",
+          "param:rail_height": "28.35",
+          "param:hole_span_x": "72",
+          "param:hole_span_y": "52",
+          "param:hole_d": "10",
+          "param:hole_depth": "35.0",
+          "param:center_span": "44",
+          "suppress:MountingHole5": false,
+          "suppress:MountingHole6": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW30HC",
+        "values": {
+          "param:block_width": "90",
+          "param:block_length": "119.9",
+          "param:assembly_height": "42",
+          "param:bottom_height": "7",
+          "param:rail_width": "28",
+          "param:rail_height": "28.35",
+          "param:hole_span_x": "72",
+          "param:hole_span_y": "52",
+          "param:hole_d": "10",
+          "param:hole_depth": "35.0",
+          "param:center_span": "44",
+          "suppress:MountingHole5": false,
+          "suppress:MountingHole6": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW35CC",
+        "values": {
+          "param:block_width": "100",
+          "param:block_length": "111.4",
+          "param:assembly_height": "48",
+          "param:bottom_height": "7.6",
+          "param:rail_width": "34",
+          "param:rail_height": "31.85",
+          "param:hole_span_x": "82",
+          "param:hole_span_y": "62",
+          "param:hole_d": "10",
+          "param:hole_depth": "40.4",
+          "param:center_span": "52",
+          "suppress:MountingHole5": false,
+          "suppress:MountingHole6": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW35HC",
+        "values": {
+          "param:block_width": "100",
+          "param:block_length": "135.8",
+          "param:assembly_height": "48",
+          "param:bottom_height": "7.6",
+          "param:rail_width": "34",
+          "param:rail_height": "31.85",
+          "param:hole_span_x": "82",
+          "param:hole_span_y": "62",
+          "param:hole_d": "10",
+          "param:hole_depth": "40.4",
+          "param:center_span": "52",
+          "suppress:MountingHole5": false,
+          "suppress:MountingHole6": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW45CC",
+        "values": {
+          "param:block_width": "120",
+          "param:block_length": "137.6",
+          "param:assembly_height": "60",
+          "param:bottom_height": "9.7",
+          "param:rail_width": "45",
+          "param:rail_height": "39.85",
+          "param:hole_span_x": "100",
+          "param:hole_span_y": "80",
+          "param:hole_d": "12",
+          "param:hole_depth": "50.3",
+          "param:center_span": "60",
+          "suppress:MountingHole5": false,
+          "suppress:MountingHole6": false
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "CGW45HC",
+        "values": {
+          "param:block_width": "120",
+          "param:block_length": "174",
+          "param:assembly_height": "60",
+          "param:bottom_height": "9.7",
+          "param:rail_width": "45",
+          "param:rail_height": "39.85",
+          "param:hole_span_x": "100",
+          "param:hole_span_y": "80",
+          "param:hole_d": "12",
+          "param:hole_depth": "50.3",
+          "param:center_span": "60",
+          "suppress:MountingHole5": false,
+          "suppress:MountingHole6": false
+        }
+      }
+    }
+  ]
+}

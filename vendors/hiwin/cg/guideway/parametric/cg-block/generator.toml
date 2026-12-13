@@ -1,0 +1,264 @@
+format = "solidcraft-generator/2"
+id = "cg-block"
+name = "HIWIN CG guideway"
+license = "Apache-2.0"
+model = "cg-block.sc"
+
+[parameters]
+code = { type = "text", min = 8, max = 100, escape = "[A-Za-z0-9+]" }
+
+[[template]]
+pattern = '{code}'
+
+[rows."CGH15CA"]
+source = "CG145"
+page = "145"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGH20CA"]
+source = "CG145"
+page = "145"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGH20HA"]
+source = "CG145"
+page = "145"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGH25CA"]
+source = "CG145"
+page = "145"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGH25HA"]
+source = "CG145"
+page = "145"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGH30CA"]
+source = "CG145"
+page = "145"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGH30HA"]
+source = "CG145"
+page = "145"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGH35CA"]
+source = "CG145"
+page = "145"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGH35HA"]
+source = "CG145"
+page = "145"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGH45CA"]
+source = "CG145"
+page = "145"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGH45HA"]
+source = "CG145"
+page = "145"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGL15CA"]
+source = "CG146"
+page = "146"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGL25CA"]
+source = "CG146"
+page = "146"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGL25HA"]
+source = "CG146"
+page = "146"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGL30CA"]
+source = "CG146"
+page = "146"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGL30HA"]
+source = "CG146"
+page = "146"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGL35CA"]
+source = "CG146"
+page = "146"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGL35HA"]
+source = "CG146"
+page = "146"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGL45CA"]
+source = "CG146"
+page = "146"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGL45HA"]
+source = "CG146"
+page = "146"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW15CA"]
+source = "CG147"
+page = "147"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW20CA"]
+source = "CG147"
+page = "147"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW20HA"]
+source = "CG147"
+page = "147"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW25CA"]
+source = "CG147"
+page = "147"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW25HA"]
+source = "CG147"
+page = "147"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW30CA"]
+source = "CG147"
+page = "147"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW30HA"]
+source = "CG147"
+page = "147"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW35CA"]
+source = "CG147"
+page = "147"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW35HA"]
+source = "CG147"
+page = "147"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW45CA"]
+source = "CG147"
+page = "147"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW45HA"]
+source = "CG147"
+page = "147"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW15CC"]
+source = "CG148"
+page = "148"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW20CC"]
+source = "CG148"
+page = "148"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW20HC"]
+source = "CG148"
+page = "148"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW25CC"]
+source = "CG148"
+page = "148"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW25HC"]
+source = "CG148"
+page = "148"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW30CC"]
+source = "CG148"
+page = "148"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW30HC"]
+source = "CG148"
+page = "148"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW35CC"]
+source = "CG148"
+page = "148"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW35HC"]
+source = "CG148"
+page = "148"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW45CC"]
+source = "CG148"
+page = "148"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
+[rows."CGW45HC"]
+source = "CG148"
+page = "148"
+status = "needs_review"
+note = "Envelope and nominal holes; internal profile approximate; CI pending"
+
