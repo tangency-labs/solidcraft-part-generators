@@ -353,3 +353,32 @@ class STH(unittest.TestCase):
                     self.assertEqual(float(rows[label][2]), 2*float(part.spec['long_screw_at']))
                     self.assertLess(float(rows[label][2]), float(part.spec['long_length']))
                     self.assertEqual(rows[label][5], 'S296 p.296' if part.thick else 'S294 p.294')
+
+    def test_tilted_mounting_holes_fail_for_every_supported_size(self):
+        from math import sin, cos, radians
+        for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY).items():
+            for size in sizes:
+                part = s.parse(typ+size)
+                pitch = float(part.spec['pitch'])/2
+                for degrees, passes in ((0, True), (1, False), (2, False)):
+                    angle = radians(degrees)
+                    faces = [dict(cylinder=dict(radius=part.mounting_d/2,
+                                axis=[cos(angle), sin(angle), 0], origin=[0,y,z]))
+                             for y,z in ((pitch,0),(-pitch,0),(0,pitch),(0,-pitch))]
+                    rows = c.evaluate(part, {}, faces).rows
+                    count = next(row for row in rows if row[1] == 'mounting hole count')
+                    with self.subTest(code=part.code, degrees=degrees):
+                        self.assertIs(count[0], passes)
+
+    def test_reversed_axes_and_split_walls_remain_valid(self):
+        # The same physical cylinders can be reported with either direction
+        # and with origins shifted along the axis, including split faces.
+        part = s.parse('STHRB12')
+        faces = []
+        for y,z in ((13,0),(-13,0),(0,13),(0,-13)):
+            for direction, x in ((1,0),(-1,6)):
+                faces.append(dict(cylinder=dict(radius=part.mounting_d/2,
+                    axis=[direction,0,0], origin=[x,y,z])))
+        rows = c.evaluate(part, {}, faces).rows
+        self.assertTrue(next(row[0] for row in rows if row[1] == 'mounting hole count'))
+        self.assertTrue(all(row[0] for row in rows if row[1].startswith('mounting hole ')))

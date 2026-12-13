@@ -17,7 +17,11 @@ def evaluate(part, measurement, faces, flange_thickness=None):
     r.num('flange thickness T', float(s['flange_t']), flange_thickness, .005, source)
     # Locate the mounting face as well as checking the envelope size.
     r.num('mounting face X', 0, lo[0], .005, source)
-    holes = [h for h in hole_cylinders(faces) if abs(h['axis'][0]) > .999]
+    # Cylinder axes are normalized by hole_cylinders. A dot-product cutoff
+    # of .999 admitted visibly tilted bores (about 2.56 degrees). Require
+    # the transverse components to vanish within numerical precision.
+    holes = [h for h in hole_cylinders(faces)
+             if abs(h['axis'][1]) <= 1e-6 and abs(h['axis'][2]) <= 1e-6]
     central = [h for h in holes if abs(h['origin'][1])+abs(h['origin'][2]) < .005]
     central.sort(key=lambda h: h['radius'])
     bore = central[0] if len(central) == 3 else None
