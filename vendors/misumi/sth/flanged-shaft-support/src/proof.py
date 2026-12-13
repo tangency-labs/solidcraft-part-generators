@@ -1,5 +1,5 @@
 """Front-face diagnostic overlays of the catalog's shared round schematic."""
-from .support import parse, SIZES
+from .support import parse, SIZES, THICK_SIZES
 
 # The catalog reuses one schematic for all standard sizes. H is printed in
 # both axes; scaling it does not assert that the other circles are to scale.
@@ -10,11 +10,18 @@ DRAWINGS = {
     for size, row in SIZES.items()
 }
 
+THICK_DRAWINGS = {
+    size: dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_0296.pdf',
+               page=0, clip=[186, 210, 233, 257], stroke_pt=.608,
+               size_mm=(float(row['flange_d']), float(row['flange_d'])))
+    for size, row in THICK_SIZES.items()
+}
+
 
 def drawing(code):
     part = parse(code)
-    return dict(DRAWINGS[part.size], plane='x', at=0, pad=.1,
-                source_html='MISUMI 2019 US p.294, round flange front schematic')
+    return dict((THICK_DRAWINGS if part.thick else DRAWINGS)[part.size], plane='x', at=0, pad=.1,
+                source_html='MISUMI 2019 US p.'+part.spec['page']+', round flange front schematic')
 
 
 def outline(code, pdf, spec):

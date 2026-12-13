@@ -18,8 +18,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S298 | MISUMI FA 2019 US: shaft support type and material tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0298.pdf | 298-299; PDF page index 0 |
 | S300 | MISUMI FA 2019 US: shaft support type and material tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0300.pdf | 300-301; PDF page index 0 |
 | S295 | MISUMI FA 2019 US: Hex Socket Set Screw included alteration table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf | 295; PDF page index 0 |
+| S297 | MISUMI FA 2019 US: thick-sleeve MB accessory table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0296.pdf | 297; PDF page index 0 |
 
-240 cited rows (240 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+381 cited rows (381 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -263,6 +264,147 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1105 | Round tapped mounting 20 M1 nominal diameter | 5 | S294 | 294: Standard with Tapped Mounting Holes | labelled |
 | 1106 | Round tapped mounting 25 M1 nominal diameter | 5 | S294 | 294: Standard with Tapped Mounting Holes | labelled |
 | 1107 | Round tapped mounting 30 M1 nominal diameter | 6 | S294 | 294: Standard with Tapped Mounting Holes | labelled |
+| 2000 | Round thick sleeve 8 wall | 3.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2001 | Round thick sleeve 8 length | 16 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2003 | Round thick sleeve 8 sleeve_d | 15 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2004 | Round thick sleeve 8 flange_d | 32 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2005 | Round thick sleeve 8 flange_t | 5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2006 | Round thick sleeve 8 screw_at | 10 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2008 | Round thick sleeve 8 thread_d | 3 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2009 | Round thick sleeve 8 pitch | 25 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2010 | Round thick sleeve 8 hole_d | 3.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2011 | Round thick sleeve 8 bore_tol | 0.015 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2020 | Round thick sleeve 10 wall | 5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2021 | Round thick sleeve 10 length | 20 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2023 | Round thick sleeve 10 sleeve_d | 20 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2024 | Round thick sleeve 10 flange_d | 38 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2025 | Round thick sleeve 10 flange_t | 5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2026 | Round thick sleeve 10 screw_at | 12 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2028 | Round thick sleeve 10 thread_d | 3 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2029 | Round thick sleeve 10 pitch | 30 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2030 | Round thick sleeve 10 hole_d | 3.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2031 | Round thick sleeve 10 bore_tol | 0.015 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2040 | Round thick sleeve 12 wall | 5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2041 | Round thick sleeve 12 length | 24 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2042 | Round thick sleeve 12 long_length | 30 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2043 | Round thick sleeve 12 sleeve_d | 22 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2044 | Round thick sleeve 12 flange_d | 40 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2045 | Round thick sleeve 12 flange_t | 6 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2046 | Round thick sleeve 12 screw_at | 15 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2047 | Round thick sleeve 12 long_screw_at | 15 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2048 | Round thick sleeve 12 thread_d | 4 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2049 | Round thick sleeve 12 pitch | 32 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2050 | Round thick sleeve 12 hole_d | 4.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2051 | Round thick sleeve 12 bore_tol | 0.018 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2060 | Round thick sleeve 13 wall | 5.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2061 | Round thick sleeve 13 length | 26 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2063 | Round thick sleeve 13 sleeve_d | 24 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2064 | Round thick sleeve 13 flange_d | 42 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2065 | Round thick sleeve 13 flange_t | 6 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2066 | Round thick sleeve 13 screw_at | 16 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2068 | Round thick sleeve 13 thread_d | 4 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2069 | Round thick sleeve 13 pitch | 34 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2070 | Round thick sleeve 13 hole_d | 4.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2071 | Round thick sleeve 13 bore_tol | 0.018 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2080 | Round thick sleeve 15 wall | 5.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2081 | Round thick sleeve 15 length | 30 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2083 | Round thick sleeve 15 sleeve_d | 26 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2084 | Round thick sleeve 15 flange_d | 48 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2085 | Round thick sleeve 15 flange_t | 6 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2086 | Round thick sleeve 15 screw_at | 18 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2088 | Round thick sleeve 15 thread_d | 4 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2089 | Round thick sleeve 15 pitch | 38 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2090 | Round thick sleeve 15 hole_d | 5.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2091 | Round thick sleeve 15 bore_tol | 0.018 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2100 | Round thick sleeve 16 wall | 6 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2101 | Round thick sleeve 16 length | 32 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2102 | Round thick sleeve 16 long_length | 48 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2103 | Round thick sleeve 16 sleeve_d | 28 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2104 | Round thick sleeve 16 flange_d | 50 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2105 | Round thick sleeve 16 flange_t | 6 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2106 | Round thick sleeve 16 screw_at | 19 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2107 | Round thick sleeve 16 long_screw_at | 16 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2108 | Round thick sleeve 16 thread_d | 4 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2109 | Round thick sleeve 16 pitch | 40 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2110 | Round thick sleeve 16 hole_d | 5.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2111 | Round thick sleeve 16 bore_tol | 0.018 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2120 | Round thick sleeve 20 wall | 7.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2121 | Round thick sleeve 20 length | 32 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2122 | Round thick sleeve 20 long_length | 48 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2123 | Round thick sleeve 20 sleeve_d | 35 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2124 | Round thick sleeve 20 flange_d | 63 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2125 | Round thick sleeve 20 flange_t | 8 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2126 | Round thick sleeve 20 screw_at | 20 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2127 | Round thick sleeve 20 long_screw_at | 16 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2128 | Round thick sleeve 20 thread_d | 5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2129 | Round thick sleeve 20 pitch | 50 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2130 | Round thick sleeve 20 hole_d | 6.6 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2131 | Round thick sleeve 20 bore_tol | 0.021 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2140 | Round thick sleeve 25 wall | 7.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2141 | Round thick sleeve 25 length | 38 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2142 | Round thick sleeve 25 long_length | 57 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2143 | Round thick sleeve 25 sleeve_d | 40 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2144 | Round thick sleeve 25 flange_d | 68 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2145 | Round thick sleeve 25 flange_t | 8 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2146 | Round thick sleeve 25 screw_at | 23 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2147 | Round thick sleeve 25 long_screw_at | 19 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2148 | Round thick sleeve 25 thread_d | 5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2149 | Round thick sleeve 25 pitch | 55 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2150 | Round thick sleeve 25 hole_d | 6.6 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2151 | Round thick sleeve 25 bore_tol | 0.021 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2160 | Round thick sleeve 30 wall | 7.5 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2161 | Round thick sleeve 30 length | 38 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2162 | Round thick sleeve 30 long_length | 57 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2163 | Round thick sleeve 30 sleeve_d | 45 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2164 | Round thick sleeve 30 flange_d | 73 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2165 | Round thick sleeve 30 flange_t | 10 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2166 | Round thick sleeve 30 screw_at | 24 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2167 | Round thick sleeve 30 long_screw_at | 19 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2168 | Round thick sleeve 30 thread_d | 6 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2169 | Round thick sleeve 30 pitch | 60 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2170 | Round thick sleeve 30 hole_d | 6.6 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2171 | Round thick sleeve 30 bore_tol | 0.021 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2180 | Round thick sleeve 35 wall | 10 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2181 | Round thick sleeve 35 length | 50 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2182 | Round thick sleeve 35 long_length | 75 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2183 | Round thick sleeve 35 sleeve_d | 55 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2184 | Round thick sleeve 35 flange_d | 89 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2185 | Round thick sleeve 35 flange_t | 10 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2186 | Round thick sleeve 35 screw_at | 30 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2187 | Round thick sleeve 35 long_screw_at | 25 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2188 | Round thick sleeve 35 thread_d | 6 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2189 | Round thick sleeve 35 pitch | 72 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2190 | Round thick sleeve 35 hole_d | 9 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2191 | Round thick sleeve 35 bore_tol | 0.025 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2200 | Round thick sleeve 40 wall | 15 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2201 | Round thick sleeve 40 length | 50 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2202 | Round thick sleeve 40 long_length | 75 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2203 | Round thick sleeve 40 sleeve_d | 70 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2204 | Round thick sleeve 40 flange_d | 104 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2205 | Round thick sleeve 40 flange_t | 12 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2206 | Round thick sleeve 40 screw_at | 30 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2207 | Round thick sleeve 40 long_screw_at | 25 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2208 | Round thick sleeve 40 thread_d | 8 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2209 | Round thick sleeve 40 pitch | 87 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2210 | Round thick sleeve 40 hole_d | 9 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2211 | Round thick sleeve 40 bore_tol | 0.025 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2220 | Round thick sleeve 50 wall | 15 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2221 | Round thick sleeve 50 length | 50 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2222 | Round thick sleeve 50 long_length | 75 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2223 | Round thick sleeve 50 sleeve_d | 80 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2224 | Round thick sleeve 50 flange_d | 114 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2225 | Round thick sleeve 50 flange_t | 12 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2226 | Round thick sleeve 50 screw_at | 30 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2227 | Round thick sleeve 50 long_screw_at | 25 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2228 | Round thick sleeve 50 thread_d | 8 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2229 | Round thick sleeve 50 pitch | 97 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2230 | Round thick sleeve 50 hole_d | 9 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2231 | Round thick sleeve 50 bore_tol | 0.025 | S296 | 296: Standard and Long Sleeve dimensions table | labelled |
+| 2400 | Thick sleeve MB M3 x 3 | 3 | S297 | 297: Alterations accessory table | labelled |
+| 2401 | Thick sleeve MB M4 x 3 | 3 | S297 | 297: Alterations accessory table | labelled |
+| 2402 | Thick sleeve MB M5 x 4 | 4 | S297 | 297: Alterations accessory table | labelled |
+| 2403 | Thick sleeve MB M6 x 5 | 5 | S297 | 297: Alterations accessory table | labelled |
+| 2404 | Thick sleeve MB M6 x 6 | 6 | S297 | 297: Alterations accessory table | labelled |
 
 Data tables (every row cites a source id and page):
 
@@ -272,16 +414,19 @@ Data tables (every row cites a source id and page):
 - `data/mounting-taps.csv`: 8 rows
 - `data/refused.csv`: 50 rows
 - `data/sizes.csv`: 19 rows
+- `data/thick-availability.csv`: 8 rows
+- `data/thick-sizes.csv`: 12 rows
+- `data/thick-types.csv`: 8 rows
 - `data/types.csv`: 11 rows
 
-Sources hash: `sha256:5c472baad7f4b6bd38ac77cd97ec74d3ec5cf4b345a4fb36ee5d7920a021fe0c` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:592d3d6a28591277420fed5ad873295cf0daf01d0a8ba2b6122a6615564eb117` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 101.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 103.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -290,7 +435,7 @@ Sources hash: `sha256:5c472baad7f4b6bd38ac77cd97ec74d3ec5cf4b345a4fb36ee5d7920a0
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Incomplete port: square, compact, thick sleeve, end mounting and slit/clamp geometries remain unimplemented.
+- Incomplete port: square, compact, end mounting and slit/clamp geometries remain unimplemented.
 - Supplied MB screws are metadata only, not modeled. Set-screw taps and their angular placement are not modeled; printed thread and axial positions are runtime GAP rows.
 - Tapped mounting M1 is modeled as nominal cylinders; thread helices are a runtime GAP.
 - No chamfers, surface finish thickness or supplied screws modeled. Geometry, diagnostic front overlays and preview await CI; side overlays are absent.
@@ -303,7 +448,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sth.flanged-shaft-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:5c472baad7f4b6bd38ac77cd97ec74d3ec5cf4b345a4fb36ee5d7920a021fe0c"
+  "sources_hash": "sha256:592d3d6a28591277420fed5ad873295cf0daf01d0a8ba2b6122a6615564eb117"
 }
 ```
 

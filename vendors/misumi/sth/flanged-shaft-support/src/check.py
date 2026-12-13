@@ -5,12 +5,12 @@ from .support import TYPES
 def evaluate(part, measurement, faces, flange_thickness=None):
     r = Rows()
     s = part.spec
-    source = 'S294 p.294'
+    source = 'S296 p.296' if part.thick else 'S294 p.294'
     bodies = measurement.get('bodies', [])
     r.eq('one closed body', 1, len(bodies) if all(b.get('closed') for b in bodies) else 0, source)
     box = bodies[0].get('bbox', {}) if bodies else {}
     lo, hi = box.get('min', [None]*3), box.get('max', [None]*3)
-    long = TYPES[part.part_type]['long_sleeve'] == 'true'
+    long = part.type_spec['long_sleeve'] == 'true'
     for axis, name, expected in [(0,'length',float(s['long_length' if long else 'length'])), (1,'flange diameter Y',float(s['flange_d'])), (2,'flange diameter Z',float(s['flange_d']))]:
         actual = None if lo[axis] is None else hi[axis]-lo[axis]
         r.num(name, expected, actual, .005, source)
@@ -46,7 +46,7 @@ def evaluate(part, measurement, faces, flange_thickness=None):
     if part.screws is not None:
         for key in ('thread_d', 'length', 'count'):
             r.rows.append(('GAP', 'MB supplied screw '+key, str(part.screws[key]), '-', '',
-                           'S295 p.295', 'DECLARED GAP: supplied accessory is metadata only; screws not modeled.'))
+                           'S297 p.297' if part.thick else 'S295 p.295', 'DECLARED GAP: supplied accessory is metadata only; screws not modeled.'))
     return r
 
 def thickness_probe(part):

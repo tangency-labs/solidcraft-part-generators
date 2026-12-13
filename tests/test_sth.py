@@ -56,7 +56,7 @@ class STH(unittest.TestCase):
         self.assertTrue(any(row[0] is False for row in rows))
 
     def test_known_types_are_explicit_catalog_entries(self):
-        for typ in s.KNOWN_TYPES - s.TYPES.keys():
+        for typ in s.KNOWN_TYPES - s.TYPES.keys() - s.THICK_TYPES.keys():
             with self.assertRaisesRegex(ValueError, 'valid type, not modelled'):
                 s.parse(typ+'12')
         for typ in ('STHINVENTED', 'SSTHRBL', 'BTHS', 'NONSENSE'):
@@ -166,8 +166,8 @@ class STH(unittest.TestCase):
                     s.parse(code[1:])
             else:
                 accepted.add(s.parse(code).code)
-        self.assertEqual(accepted, {typ+size for typ, sizes in s.AVAILABILITY.items()
-                                    for size in sizes} | {typ+size+"-MB" for typ, sizes in s.AVAILABILITY.items()
+        self.assertEqual(accepted, {typ+size for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY).items()
+                                    for size in sizes} | {typ+size+"-MB" for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY).items()
                                     for size in sizes})
 
     def test_mb_accessory_catalog_rules(self):
@@ -267,3 +267,42 @@ class STH(unittest.TestCase):
                     self.assertTrue(all(row['ours'] == row['printed'] for row in rows))
                     self.assertTrue(any('DECLARED GAP' in note for note in proof.notes(code, {}, {})))
                     self.assertEqual(proof.independent(code, {}, {}), [])
+
+    def test_thick_sleeve_catalog_rows_and_routing(self):
+        import json
+        from pathlib import Path
+        root = Path(s.__file__).parent.parent
+        commands = json.loads((root/'parametric/sth-thick-round/sth-thick-round.recipe.json').read_text())['commands']
+        rows = {cmd['params']['name']:cmd['params']['values'] for cmd in commands if cmd['command']=='config.row'}
+        proof = importlib.import_module(BASE+'proof')
+        for typ, sizes in s.THICK_AVAILABILITY.items():
+            for size in sizes:
+                part = s.parse(typ+size)
+                spec = part.spec
+                long = part.type_spec['long_sleeve'] == 'true'
+                config = rows[size+('L' if long else '')]
+                self.assertEqual(float(config['param:length']), float(spec['long_length' if long else 'length']))
+                self.assertEqual(float(spec['sleeve_d'])-int(size), 2*float(spec['wall']))
+                self.assertLess(float(spec['pitch'])+float(spec['hole_d']),float(spec['flange_d']))
+                self.assertEqual(proof.drawing(part.code)['stroke_pt'], .608)
+                bore, sleeve, flange = [float(v)/2 for v in (size, spec['sleeve_d'], spec['flange_d'])]
+                pitch = float(spec['pitch'])/2
+                faces = [dict(cylinder=dict(radius=radius, axis=[1,0,0], origin=[0,0,0]))
+                         for radius in (bore, sleeve, flange)]
+                faces += [dict(cylinder=dict(radius=part.mounting_d/2, axis=[1,0,0], origin=[0,y,z]))
+                          for y,z in ((pitch,0),(-pitch,0),(0,pitch),(0,-pitch))]
+                length = float(spec['long_length' if long else 'length'])
+                measurement = dict(bodies=[dict(closed=True, bbox=dict(min=[0,-flange,-flange], max=[length,flange,flange]))])
+                self.assertFalse([row for row in c.evaluate(part, measurement, faces, float(spec['flange_t'])).rows if row[0] is False])
+                faces[1]['cylinder']['radius'] += 1
+                self.assertTrue(any(row[0] is False for row in c.evaluate(part, measurement, faces, float(spec['flange_t'])).rows))
+                gaps = [row for row in c.evaluate(part, {}, []).rows if row[0]=='GAP']
+                self.assertEqual(len(gaps), 2)
+                self.assertTrue(all(row[5]=='S296 p.296' for row in gaps))
+                screws = s.parse(part.code+'-MB').screws
+                self.assertEqual(screws['thread_d'], 6 if size in ('40','50') else int(spec['thread_d']))
+                self.assertEqual(screws['length'], 6 if size in ('40','50') else 5 if size in ('30','35') else 4 if size in ('20','25') else 3)
+        for code in ('STHRNA13','STHRND35','STHRBNL8','STHRBN8M','STHRBNT12'):
+            with self.assertRaises(ValueError): s.parse(code)
+        self.assertEqual(s.parse('STHRBN30').spec['long_length'], '57')
+        self.assertEqual(s.parse('STHRBN40-MB').screws['thread_d'], 6)

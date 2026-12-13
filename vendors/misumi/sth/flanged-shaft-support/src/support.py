@@ -12,6 +12,9 @@ TYPES = {r['key']: r for r in read('types')}
 AVAILABILITY = {r['key']: set(r['sizes'].split('|')) for r in read('availability')}
 ACCESSORIES = {r['key']: r for r in read('accessories')}
 MOUNTING_TAPS = {r['key']: r for r in read('mounting-taps')}
+THICK_SIZES = {r['key']: r for r in read('thick-sizes')}
+THICK_TYPES = {r['key']: r for r in read('thick-types')}
+THICK_AVAILABILITY = {r['key']: set(r['sizes'].split('|')) for r in read('thick-availability')}
 KNOWN_TYPES = {r['key'] for r in read('known-types')}
 REFUSED = {r['key']: r['standard'] for r in read('refused')}
 @dataclass(frozen=True)
@@ -22,20 +25,27 @@ class Support:
     accessory: str = "NONE"
 
     @property
+    def type_spec(self): return (THICK_TYPES if self.part_type in THICK_TYPES else TYPES)[self.part_type]
+    @property
+    def thick(self): return self.part_type in THICK_TYPES
+    @property
     def screws(self):
         if self.accessory == "NONE":
             return None
         row = ACCESSORIES[self.size]
-        black = TYPES[self.part_type]["surface"] in ("Black oxide", "Black anodize")
+        if self.thick:
+            length = 6 if self.size in ('40','50') else 5 if self.size in ('30','35') else 4 if self.size in ('20','25') else 3
+            row = dict(thread_d=6 if self.size in ('40','50') else self.spec['thread_d'], length=length)
+        black = self.type_spec["surface"] in ("Black oxide", "Black anodize")
         return dict(thread_d=int(row["thread_d"]), length=int(row["length"]),
-                    count=4 if TYPES[self.part_type]["long_sleeve"] == "true" else 2,
+                    count=4 if self.type_spec["long_sleeve"] == "true" else 2,
                     material="4137 Alloy Steel" if black else "Stainless Steel",
                     surface="Black Oxide" if black else "Unspecified")
     @property
     def mounting_d(self):
         return float(MOUNTING_TAPS[self.size]['thread_d'] if self.part_type.endswith('T') else self.spec['hole_d'])
     @property
-    def spec(self): return SIZES[self.size]
+    def spec(self): return (THICK_SIZES if self.thick else SIZES)[self.size]
 def parse(code, **opts):
     code = code.strip().upper()
     if code.startswith(('E-', 'C-')):
@@ -49,6 +59,12 @@ def parse(code, **opts):
     match = re.fullmatch(r'([A-Z]+)([0-9]+M?)', base)
     if not match: raise ValueError('ordering rule: type followed by catalog size; alterations not modelled')
     typ, size = match.groups()
+    if typ in THICK_TYPES:
+        if size not in THICK_SIZES:
+            raise ValueError('size not listed in 2019 US p.296')
+        if size not in THICK_AVAILABILITY[typ]:
+            raise ValueError('type/size not available in 2019 US p.296 Available Types table; aluminum only starred *2 sizes; long sleeve only *1 sizes')
+        return Support(code, typ, size, 'MB' if separator else 'NONE')
     if typ not in TYPES:
         if typ in KNOWN_TYPES:
             raise ValueError('valid type, not modelled')

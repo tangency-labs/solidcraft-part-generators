@@ -1,7 +1,7 @@
 # MISUMI US flanged shaft supports
 
-Version 0.1.0 is an incomplete port: only round standard and long sleeves on
-2019 US p.294 have recipes. Nine steel/stainless types and two aluminum finishes and all 19 standard
+Version 0.1.0 is an incomplete port: round standard, long and thick sleeves on
+2019 US pp.294 and 296 have recipes. Nine steel/stainless types and two aluminum finishes and all 19 standard
 size designations are registered; long sleeves accept only 12, 16, 20, 25, 30.
 Aluminum excludes 3–5, 8M and 10M; black anodize also excludes 13, 18, 30
 and 50 (p.294 Available Types table). Bores are H7, replacing the Economy reference's H8. No Economy dimensions or
@@ -32,3 +32,15 @@ They use the shared p.294 front schematic, a 0.570 pt outline, and the printed
 H envelope in both axes. The half-stroke uncertainty and x/y scale ratio are
 reported by vector extraction. Sleeve circles behind X=0 are not section edges;
 the comparison is a declared diagnostic GAP, pending CI and side overlays.
+
+Round thick-sleeve types STHRBN, STHRN, SSTHRN, STHRNA, STHRND,
+STHRBNL, STHRNL and SSTHRNL use a separate recipe and the US p.296
+catalog tables. Standard steel/stainless sizes: 8, 10, 12, 13, 15, 16,
+20, 25, 30, 35, 40, 50. Long sleeves: 12, 16, 20, 25, 30, 35, 40, 50.
+5056 aluminum finishes: 8, 10, 12, 16, 20, 25, 30 only.
+The p.297 MB table prints M6 x 6 screws for sizes 40/50, while p.296
+prints M8 support taps. Both printed values are retained; accessory fit
+is not guaranteed. Supplied screws remain metadata only.
+Thick-sleeve front overlays use the p.296 shared schematic, 0.608 pt
+outline. They remain diagnostic GAPs; side overlays and independent
+second scale references remain outstanding.

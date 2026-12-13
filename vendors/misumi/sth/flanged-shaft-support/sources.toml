@@ -2199,3 +2199,1142 @@ status = "labelled"
 source = ["S294"]
 page = "294: Standard with Tapped Mounting Holes"
 note = "Only starred sizes; STHRBT, STHRT, SSTHRT. Nominal cylinder; helices are a declared GAP."
+
+[[dimension]]
+id = 2000
+item = "Round thick sleeve 8 wall"
+value = 3.5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2001
+item = "Round thick sleeve 8 length"
+value = 16
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2003
+item = "Round thick sleeve 8 sleeve_d"
+value = 15
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2004
+item = "Round thick sleeve 8 flange_d"
+value = 32
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2005
+item = "Round thick sleeve 8 flange_t"
+value = 5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2006
+item = "Round thick sleeve 8 screw_at"
+value = 10
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2008
+item = "Round thick sleeve 8 thread_d"
+value = 3
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2009
+item = "Round thick sleeve 8 pitch"
+value = 25
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2010
+item = "Round thick sleeve 8 hole_d"
+value = 3.5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2011
+item = "Round thick sleeve 8 bore_tol"
+value = 0.015
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2020
+item = "Round thick sleeve 10 wall"
+value = 5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2021
+item = "Round thick sleeve 10 length"
+value = 20
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2023
+item = "Round thick sleeve 10 sleeve_d"
+value = 20
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2024
+item = "Round thick sleeve 10 flange_d"
+value = 38
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2025
+item = "Round thick sleeve 10 flange_t"
+value = 5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2026
+item = "Round thick sleeve 10 screw_at"
+value = 12
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2028
+item = "Round thick sleeve 10 thread_d"
+value = 3
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2029
+item = "Round thick sleeve 10 pitch"
+value = 30
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2030
+item = "Round thick sleeve 10 hole_d"
+value = 3.5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2031
+item = "Round thick sleeve 10 bore_tol"
+value = 0.015
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2040
+item = "Round thick sleeve 12 wall"
+value = 5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2041
+item = "Round thick sleeve 12 length"
+value = 24
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2042
+item = "Round thick sleeve 12 long_length"
+value = 30
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2043
+item = "Round thick sleeve 12 sleeve_d"
+value = 22
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2044
+item = "Round thick sleeve 12 flange_d"
+value = 40
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2045
+item = "Round thick sleeve 12 flange_t"
+value = 6
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2046
+item = "Round thick sleeve 12 screw_at"
+value = 15
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2047
+item = "Round thick sleeve 12 long_screw_at"
+value = 15
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2048
+item = "Round thick sleeve 12 thread_d"
+value = 4
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2049
+item = "Round thick sleeve 12 pitch"
+value = 32
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2050
+item = "Round thick sleeve 12 hole_d"
+value = 4.5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2051
+item = "Round thick sleeve 12 bore_tol"
+value = 0.018
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2060
+item = "Round thick sleeve 13 wall"
+value = 5.5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2061
+item = "Round thick sleeve 13 length"
+value = 26
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2063
+item = "Round thick sleeve 13 sleeve_d"
+value = 24
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2064
+item = "Round thick sleeve 13 flange_d"
+value = 42
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2065
+item = "Round thick sleeve 13 flange_t"
+value = 6
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2066
+item = "Round thick sleeve 13 screw_at"
+value = 16
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2068
+item = "Round thick sleeve 13 thread_d"
+value = 4
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2069
+item = "Round thick sleeve 13 pitch"
+value = 34
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2070
+item = "Round thick sleeve 13 hole_d"
+value = 4.5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2071
+item = "Round thick sleeve 13 bore_tol"
+value = 0.018
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2080
+item = "Round thick sleeve 15 wall"
+value = 5.5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2081
+item = "Round thick sleeve 15 length"
+value = 30
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2083
+item = "Round thick sleeve 15 sleeve_d"
+value = 26
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2084
+item = "Round thick sleeve 15 flange_d"
+value = 48
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2085
+item = "Round thick sleeve 15 flange_t"
+value = 6
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2086
+item = "Round thick sleeve 15 screw_at"
+value = 18
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2088
+item = "Round thick sleeve 15 thread_d"
+value = 4
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2089
+item = "Round thick sleeve 15 pitch"
+value = 38
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2090
+item = "Round thick sleeve 15 hole_d"
+value = 5.5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2091
+item = "Round thick sleeve 15 bore_tol"
+value = 0.018
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2100
+item = "Round thick sleeve 16 wall"
+value = 6
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2101
+item = "Round thick sleeve 16 length"
+value = 32
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2102
+item = "Round thick sleeve 16 long_length"
+value = 48
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2103
+item = "Round thick sleeve 16 sleeve_d"
+value = 28
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2104
+item = "Round thick sleeve 16 flange_d"
+value = 50
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2105
+item = "Round thick sleeve 16 flange_t"
+value = 6
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2106
+item = "Round thick sleeve 16 screw_at"
+value = 19
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2107
+item = "Round thick sleeve 16 long_screw_at"
+value = 16
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2108
+item = "Round thick sleeve 16 thread_d"
+value = 4
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2109
+item = "Round thick sleeve 16 pitch"
+value = 40
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2110
+item = "Round thick sleeve 16 hole_d"
+value = 5.5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2111
+item = "Round thick sleeve 16 bore_tol"
+value = 0.018
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2120
+item = "Round thick sleeve 20 wall"
+value = 7.5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2121
+item = "Round thick sleeve 20 length"
+value = 32
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2122
+item = "Round thick sleeve 20 long_length"
+value = 48
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2123
+item = "Round thick sleeve 20 sleeve_d"
+value = 35
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2124
+item = "Round thick sleeve 20 flange_d"
+value = 63
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2125
+item = "Round thick sleeve 20 flange_t"
+value = 8
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2126
+item = "Round thick sleeve 20 screw_at"
+value = 20
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2127
+item = "Round thick sleeve 20 long_screw_at"
+value = 16
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2128
+item = "Round thick sleeve 20 thread_d"
+value = 5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2129
+item = "Round thick sleeve 20 pitch"
+value = 50
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2130
+item = "Round thick sleeve 20 hole_d"
+value = 6.6
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2131
+item = "Round thick sleeve 20 bore_tol"
+value = 0.021
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2140
+item = "Round thick sleeve 25 wall"
+value = 7.5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2141
+item = "Round thick sleeve 25 length"
+value = 38
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2142
+item = "Round thick sleeve 25 long_length"
+value = 57
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2143
+item = "Round thick sleeve 25 sleeve_d"
+value = 40
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2144
+item = "Round thick sleeve 25 flange_d"
+value = 68
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2145
+item = "Round thick sleeve 25 flange_t"
+value = 8
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2146
+item = "Round thick sleeve 25 screw_at"
+value = 23
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2147
+item = "Round thick sleeve 25 long_screw_at"
+value = 19
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2148
+item = "Round thick sleeve 25 thread_d"
+value = 5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2149
+item = "Round thick sleeve 25 pitch"
+value = 55
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2150
+item = "Round thick sleeve 25 hole_d"
+value = 6.6
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2151
+item = "Round thick sleeve 25 bore_tol"
+value = 0.021
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2160
+item = "Round thick sleeve 30 wall"
+value = 7.5
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2161
+item = "Round thick sleeve 30 length"
+value = 38
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2162
+item = "Round thick sleeve 30 long_length"
+value = 57
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2163
+item = "Round thick sleeve 30 sleeve_d"
+value = 45
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2164
+item = "Round thick sleeve 30 flange_d"
+value = 73
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2165
+item = "Round thick sleeve 30 flange_t"
+value = 10
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2166
+item = "Round thick sleeve 30 screw_at"
+value = 24
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2167
+item = "Round thick sleeve 30 long_screw_at"
+value = 19
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2168
+item = "Round thick sleeve 30 thread_d"
+value = 6
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2169
+item = "Round thick sleeve 30 pitch"
+value = 60
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2170
+item = "Round thick sleeve 30 hole_d"
+value = 6.6
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2171
+item = "Round thick sleeve 30 bore_tol"
+value = 0.021
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2180
+item = "Round thick sleeve 35 wall"
+value = 10
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2181
+item = "Round thick sleeve 35 length"
+value = 50
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2182
+item = "Round thick sleeve 35 long_length"
+value = 75
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2183
+item = "Round thick sleeve 35 sleeve_d"
+value = 55
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2184
+item = "Round thick sleeve 35 flange_d"
+value = 89
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2185
+item = "Round thick sleeve 35 flange_t"
+value = 10
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2186
+item = "Round thick sleeve 35 screw_at"
+value = 30
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2187
+item = "Round thick sleeve 35 long_screw_at"
+value = 25
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2188
+item = "Round thick sleeve 35 thread_d"
+value = 6
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2189
+item = "Round thick sleeve 35 pitch"
+value = 72
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2190
+item = "Round thick sleeve 35 hole_d"
+value = 9
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2191
+item = "Round thick sleeve 35 bore_tol"
+value = 0.025
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2200
+item = "Round thick sleeve 40 wall"
+value = 15
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2201
+item = "Round thick sleeve 40 length"
+value = 50
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2202
+item = "Round thick sleeve 40 long_length"
+value = 75
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2203
+item = "Round thick sleeve 40 sleeve_d"
+value = 70
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2204
+item = "Round thick sleeve 40 flange_d"
+value = 104
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2205
+item = "Round thick sleeve 40 flange_t"
+value = 12
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2206
+item = "Round thick sleeve 40 screw_at"
+value = 30
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2207
+item = "Round thick sleeve 40 long_screw_at"
+value = 25
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2208
+item = "Round thick sleeve 40 thread_d"
+value = 8
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2209
+item = "Round thick sleeve 40 pitch"
+value = 87
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2210
+item = "Round thick sleeve 40 hole_d"
+value = 9
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2211
+item = "Round thick sleeve 40 bore_tol"
+value = 0.025
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2220
+item = "Round thick sleeve 50 wall"
+value = 15
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2221
+item = "Round thick sleeve 50 length"
+value = 50
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2222
+item = "Round thick sleeve 50 long_length"
+value = 75
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2223
+item = "Round thick sleeve 50 sleeve_d"
+value = 80
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2224
+item = "Round thick sleeve 50 flange_d"
+value = 114
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2225
+item = "Round thick sleeve 50 flange_t"
+value = 12
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2226
+item = "Round thick sleeve 50 screw_at"
+value = 30
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2227
+item = "Round thick sleeve 50 long_screw_at"
+value = 25
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2228
+item = "Round thick sleeve 50 thread_d"
+value = 8
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2229
+item = "Round thick sleeve 50 pitch"
+value = 97
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2230
+item = "Round thick sleeve 50 hole_d"
+value = 9
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[dimension]]
+id = 2231
+item = "Round thick sleeve 50 bore_tol"
+value = 0.025
+status = "labelled"
+source = ["S296"]
+page = "296: Standard and Long Sleeve dimensions table"
+
+[[source]]
+id = "S297"
+catalogue = "MISUMI FA 2019 US: thick-sleeve MB accessory table"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0296.pdf"
+pages = "297; PDF page index 0"
+
+[[dimension]]
+id = 2400
+item = "Thick sleeve MB M3 x 3"
+value = 3
+status = "labelled"
+source = ["S297"]
+page = "297: Alterations accessory table"
+note = "Sizes 40/50 print M6 x 6 accessories despite M8 support taps on p.296; retained as printed, fit not guaranteed."
+
+[[dimension]]
+id = 2401
+item = "Thick sleeve MB M4 x 3"
+value = 3
+status = "labelled"
+source = ["S297"]
+page = "297: Alterations accessory table"
+note = "Sizes 40/50 print M6 x 6 accessories despite M8 support taps on p.296; retained as printed, fit not guaranteed."
+
+[[dimension]]
+id = 2402
+item = "Thick sleeve MB M5 x 4"
+value = 4
+status = "labelled"
+source = ["S297"]
+page = "297: Alterations accessory table"
+note = "Sizes 40/50 print M6 x 6 accessories despite M8 support taps on p.296; retained as printed, fit not guaranteed."
+
+[[dimension]]
+id = 2403
+item = "Thick sleeve MB M6 x 5"
+value = 5
+status = "labelled"
+source = ["S297"]
+page = "297: Alterations accessory table"
+note = "Sizes 40/50 print M6 x 6 accessories despite M8 support taps on p.296; retained as printed, fit not guaranteed."
+
+[[dimension]]
+id = 2404
+item = "Thick sleeve MB M6 x 6"
+value = 6
+status = "labelled"
+source = ["S297"]
+page = "297: Alterations accessory table"
+note = "Sizes 40/50 print M6 x 6 accessories despite M8 support taps on p.296; retained as printed, fit not guaranteed."

@@ -21,8 +21,17 @@ confidence = "exact"
 params = {}
 examples = ["STHRB12", "STHR20", "SSTHRL16", "STHRB12-MB"]
 negative_examples = ["E-STHRB12", "STHRL50"]
+[[declares.matches]]
+id = "sth-thick-round"
+generator = "sth-thick-round"
+pattern = '^(STHRBN|STHRN|SSTHRN|STHRNA|STHRND|STHRBNL|STHRNL|SSTHRNL)[0-9]+(-MB)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["STHRBN12", "STHRNL50", "STHRNA8-MB"]
+negative_examples = ["STHRNA13", "STHRBN8M"]
 [inputs]
 accessory = { choices = ["NONE", "MB"] }
-type = { choices = ["STHRB", "STHR", "SSTHR", "STHRBL", "STHRL", "SSTHRL", "ATHR", "BTHR", "STHRBT", "STHRT", "SSTHRT"] }
+type = { choices = ["STHRB", "STHR", "SSTHR", "STHRBL", "STHRL", "SSTHRL", "ATHR", "BTHR", "STHRBT", "STHRT", "SSTHRT", "STHRBN", "STHRN", "SSTHRN", "STHRNA", "STHRND", "STHRBNL", "STHRNL", "SSTHRNL"] }
 [guarantee]
-not_guaranteed = ["Incomplete port: square, compact, thick sleeve, end mounting and slit/clamp geometries remain unimplemented.", "Supplied MB screws are metadata only, not modeled. Set-screw taps and their angular placement are not modeled; printed thread and axial positions are runtime GAP rows.", "Tapped mounting M1 is modeled as nominal cylinders; thread helices are a runtime GAP.", "No chamfers, surface finish thickness or supplied screws modeled. Geometry, diagnostic front overlays and preview await CI; side overlays are absent.", "No mass or density published on p.294; no mass check claimed."]
+not_guaranteed = ["Incomplete port: square, compact, end mounting and slit/clamp geometries remain unimplemented.", "Supplied MB screws are metadata only, not modeled. Set-screw taps and their angular placement are not modeled; printed thread and axial positions are runtime GAP rows.", "Tapped mounting M1 is modeled as nominal cylinders; thread helices are a runtime GAP.", "No chamfers, surface finish thickness or supplied screws modeled. Geometry, diagnostic front overlays and preview await CI; side overlays are absent.", "No mass or density published on p.294; no mass check claimed."]
