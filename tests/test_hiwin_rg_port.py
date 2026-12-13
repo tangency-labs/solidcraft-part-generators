@@ -728,3 +728,28 @@ class RGProofDatumRows(unittest.TestCase):
                     self.assertEqual(shifted['H']['ours']-shifted['H']['printed'], 1)
                     if not suffix:
                         self.assertEqual(shifted['H1']['ours']-shifted['H1']['printed'], 1)
+
+
+class RGPackageMetadata(unittest.TestCase):
+    def test_metadata_limits_and_mutations(self):
+        import tempfile
+        from vendors.hiwin.rg.guideway.src.package_audit import package_metadata_errors
+        self.assertEqual(package_metadata_errors(DIRECTORY), [])
+        scratch = ROOT/'.lane'
+        scratch.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=scratch) as temporary:
+            root = pathlib.Path(temporary)
+            design = root/'parametric'/'test'
+            (design/'tables').mkdir(parents=True)
+            manifest = design/'generator.toml'
+            reader = design/'generator.rhai'
+            manifest.write_text('[parameters]\ncode = {type="text"}\n[rows.test]\nstatus="needs_review"\n')
+            reader.write_text('fn resolve(f) { let x = "a.trim().foo()"; }')
+            self.assertEqual(package_metadata_errors(root), [])
+            manifest.write_text('[parameters]\ncode = {type="float"}\n[rows.test]\nstatus="unknown"\n')
+            reader.write_text('fn resolve(f) { f.code.trim().to_string(); }')
+            (design/'tables'/'bad-name.csv').write_text('value\n'+('x'*513)+'\n')
+            errors = package_metadata_errors(root)
+            for message in ('parameter type', 'row status', 'table name', '512 characters', 'in-place string'):
+                with self.subTest(message=message):
+                    self.assertTrue(any(message in error for error in errors), errors)

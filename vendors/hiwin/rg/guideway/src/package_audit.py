@@ -1,4 +1,5 @@
 """Offline package limits; run with python3 -m vendors.hiwin.rg.guideway.src.package_audit."""
+import csv
 import json
 from pathlib import Path
 import re
@@ -26,9 +27,37 @@ def expression_tokens(value):
         yield from re.findall(r'\b[A-Za-z_]\w*\b', value)
 
 
+def package_metadata_errors(root):
+    """Validate parser limits that do not require a geometry build."""
+    errors = []
+    for manifest in sorted(root.glob('parametric/*/generator.toml')):
+        data = tomllib.loads(manifest.read_text())
+        prefix = str(manifest.relative_to(root))
+        for name, spec in data.get('parameters', {}).items():
+            if spec.get('type') not in {'choice', 'map', 'int', 'decimal', 'text'}:
+                errors.append(f'{prefix}: unsupported parameter type for {name}')
+        for name, row in data.get('rows', {}).items():
+            if row.get('status') not in {'verified', 'needs_review', 'not_modelled'}:
+                errors.append(f'{prefix}: unsupported row status for {name}')
+        for table in sorted((manifest.parent/'tables').glob('*.csv')):
+            if not re.fullmatch(r'[A-Za-z0-9_]+', table.stem):
+                errors.append(f'{table.relative_to(root)}: table name is not plain')
+            with table.open(newline='', encoding='utf-8') as stream:
+                for line, row in enumerate(csv.reader(stream), 1):
+                    if any(len(cell) > 512 for cell in row):
+                        errors.append(f'{table.relative_to(root)}:{line}: cell exceeds 512 characters')
+        reader = manifest.parent/'generator.rhai'
+        # Ignore quoted strings and comments so examples in messages are safe.
+        code = re.sub(r'"(?:\\.|[^"\\])*"|//[^\n]*', '""', reader.read_text())
+        mutation = r'\.(?:trim|make_upper|pad|truncate)\s*\([^()]*\)\s*\.'
+        if re.search(mutation, code):
+            errors.append(f'{reader.relative_to(root)}: in-place string method used in a chain')
+    return errors
+
+
 def audit(root=ROOT):
     """Return failures without running SolidCraft or importing PDF packages."""
-    errors = []
+    errors = package_metadata_errors(root)
     for path in sorted(root.rglob('*')):
         if (path.is_file() and '__pycache__' not in path.parts
                 and path.stat().st_size >= 200*1024):
