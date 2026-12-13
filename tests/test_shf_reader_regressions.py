@@ -27,3 +27,40 @@ class ReaderRegressionTests(unittest.TestCase):
         for path in GEN.glob('parametric/*/generator.rhai'):
             with self.subTest(design=path.parent.name):
                 self.assertIn('refuse("unsupported", code + ": valid type, not modeled")', path.read_text())
+
+    def test_every_side_sample_uses_runtime_body_translation(self):
+        import importlib
+        from unittest.mock import patch
+        from runtime.model import spec_check, subst
+        from test_shf_proof import load, PACKAGE
+
+        load()
+        checker = importlib.import_module(PACKAGE + '.check')
+        side = importlib.import_module(PACKAGE + '.side_check')
+        sentinel = object()
+        class Generator:
+            manifest = {'entry': {'check': 'check:check'}}
+            def module(self, name):
+                return checker
+            def check(self, part, design, out):
+                return checker.check(part, design, out)
+
+        samples = [line for line in (GEN/'codes.txt').read_text().splitlines()
+                   if line.startswith('SHWT')]
+        self.assertTrue(samples)
+        for code in samples:
+            part = holder.parse(code)
+            calls = []
+            def measure(design, commands, out, name):
+                calls.append(commands)
+                # Every body reference, including planar probes, must have
+                # passed through the runtime adapter before execution.
+                self.assertEqual(commands, subst(commands, code, 'ShaftSupport'))
+                self.assertEqual(commands[1]['params']['body'], 'ShaftSupport')
+                return [{'bodies': []}, {'faces': []}] + [{'distance_mm': None}]*5
+            with self.subTest(code=code), patch.object(checker, 'run_measure', measure), \
+                    patch.object(side, 'evaluate', return_value=sentinel):
+                self.assertIs(spec_check(Generator(), part, 'model.sc', '.',
+                                         'ShaftSupport', code), sentinel)
+                self.assertEqual(len(calls), 1)
+                self.assertIs(checker.run_measure, measure)

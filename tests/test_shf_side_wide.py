@@ -27,3 +27,18 @@ class WideSideTests(unittest.TestCase):
             p = proof.drawing(f'SHWTMN{size}-30')
             self.assertEqual(p['clip'], [306,420,357,466])
             self.assertEqual((p['plane'],p['at']), ('x',0))
+
+    def test_spec_rows_cite_each_table_and_keep_declared_gaps(self):
+        import importlib
+        from test_shf_proof import load, PACKAGE
+        load()
+        checker = importlib.import_module(PACKAGE + '.side_check')
+        for code, source in (('SHWTM8-25', 'S308_SIDE'),
+                             ('SHWTMN8-25', 'S308_WIDE')):
+            with self.subTest(code=code):
+                rows = checker.evaluate(holder.parse(code), {'bodies': []}, []).rows
+                self.assertTrue(all(source in row[5] for row in rows))
+                gaps = [row for row in rows if row[0] == 'GAP']
+                self.assertEqual(len(gaps), 6)
+                self.assertTrue(all('DECLARED GAP' in row[6] for row in gaps))
+                self.assertIs(rows[0][0], False)

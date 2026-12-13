@@ -126,7 +126,7 @@ def evaluate(part, measurement, faces, planar=None):
 def check(part, design, out):
     if part.part_type.startswith("SHWT"):
         from .side_check import check as side_check
-        return side_check(part, design, out)
+        return side_check(part, design, out, measure=run_measure)
     s = {key: float(part.spec[key]) for key in ('D', 'L', 'W', 'S', 'T', 'top_extra', 'slit', 'L1', 'mount_d', 'E', 'd1', 'd2', 'counter_depth')}
     # Probe flat interiors, away from mounting holes, bore and profile corners.
     x = s['T']/4
