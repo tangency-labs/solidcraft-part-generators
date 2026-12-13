@@ -282,7 +282,7 @@ def check(part, design, out):
     if part.kind == 'block':
         result = run_measure(design, [
             {'command': 'inspect.measure', 'params': {}},
-            {'command': 'model.faces', 'params': {'body': part.code}},
+            {'command': 'model.faces', 'params': {'body': 'Rail' if part.kind == 'rail' else part.code}},
         ], out, 'qw-block')
         face_result = result[1]
         faces = face_result['faces'] if isinstance(face_result, dict) else face_result[0]['faces']
@@ -291,7 +291,7 @@ def check(part, design, out):
             if r['model'] == 'QWH'+part.size+'CA'}
     commands = [
         {'command': 'inspect.measure', 'params': {}},
-        {'command': 'model.faces', 'params': {'body': part.code}},
+        {'command': 'model.faces', 'params': {'body': 'Rail' if part.kind == 'rail' else part.code}},
     ]
     # The probe radius is strictly inside the annular floor (d/2, D/2).
     # The top-face point lies beyond the counterbore, still within the rail.
@@ -300,9 +300,9 @@ def check(part, design, out):
     for x in (-float(spec['WB'])/2, float(spec['WB'])/2):
         for y in part.rail_holes():
             commands.append({'command': 'inspect.measure', 'params': {'items': [
-                {'type': 'face', 'body': part.code,
+                {'type': 'face', 'body': 'Rail',
                  'point': [x-top_offset if x > 0 else x+top_offset, y, float(spec['HR'])]},
-                {'type': 'face', 'body': part.code,
+                {'type': 'face', 'body': 'Rail',
                  'point': [x-floor_offset if x > 0 else x+floor_offset, y, float(spec['HR'])-float(spec['h'])]},
             ]}})
     result = run_measure(design, commands, out, 'qw-rail')

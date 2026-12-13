@@ -1,7 +1,7 @@
 # HIWIN QW catalog foundation
 
-This is an **incomplete, unregistered catalog foundation**, not an insertable
-SolidCraft generator. No geometry or proof has been validated. It must not be
+This is an **incomplete, registered generator** with a top-mounted rail recipe.
+Blocks and assemblies have no recipe yet. No geometry or proof has been validated. It must not be
 published as Checked. The intended generator id is `hiwin.qw.guideway`, version
 0.1.0.
 
@@ -17,8 +17,10 @@ geometry for special requests. Equal-end-distance non-standard rails use Eq.2.3
 with positive E no greater than P/2; a particular custom E needs manufacturer
 confirmation. No rail is joined beyond the printed 4000 mm maximum.
 
-Outstanding work includes the recipe, Rhai reader, every measured check row,
-vector outline extraction and proof clips, registration, shots and CI builds.
+The rail recipe uses printed envelope dimensions and two counterbored hole rows.
+Configurations suppress unused holes for the selected length. Raceway relief
+is not modeled. Outstanding work includes block and assembly recipes/readers,
+remaining measured check rows, validated proof overlays and CI builds.
 Mass checks require a declared GAP until density and the material composition of
 the assembled block are supported by an authoritative source. No density is
 inferred from a bounding box. No drawn-only dimension has been invented or

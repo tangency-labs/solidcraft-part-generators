@@ -1,0 +1,606 @@
+format = "solidcraft-generator/2"
+id = "qw-guideway"
+name = "HIWIN QW top-mounted rails"
+license = "CC0-1.0"
+model = "qw-guideway.sc"
+[parameters]
+rail_type = { type = "choice", values = ["QWR", "WER"] }
+size = { type = "choice", values = ["17", "21", "27", "35"] }
+rail_length = { type = "text", min = 3, max = 4, escape = "[0-9]" }
+accuracy = { type = "choice", values = ["C", "H", "P"] }
+[[template]]
+pattern = '{rail_type}{size}R{rail_length}{accuracy}'
+
+[rows."2"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."3"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."4"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."5"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."6"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."7"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."8"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."9"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."10"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."11"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."12"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."13"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."14"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."15"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."16"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."17"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."18"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."19"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."20"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."21"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."22"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."23"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."24"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."25"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."26"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."27"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."28"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."29"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."30"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."31"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."32"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."33"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."34"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."35"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."36"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."37"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."38"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."39"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."40"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."41"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."42"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."43"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."44"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."45"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."46"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."47"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."48"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."49"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."50"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."51"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."52"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."53"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."54"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."55"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."56"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."57"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."58"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."59"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."60"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."61"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."62"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."63"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."64"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."65"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."66"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."67"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."68"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."69"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."70"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."71"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."72"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."73"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."74"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."75"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."76"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."77"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."78"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."79"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."80"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."81"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."82"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."83"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."84"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."85"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."86"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."87"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."88"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."89"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."90"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."91"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."92"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."93"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."94"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."95"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."96"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."97"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."98"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."99"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"
+
+[rows."100"]
+source = "S128"
+page = "128"
+status = "needs_review"
+note = "Rail hole count; section detail awaits validation"

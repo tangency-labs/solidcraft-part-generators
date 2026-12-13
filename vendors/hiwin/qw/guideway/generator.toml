@@ -1,0 +1,27 @@
+id = "hiwin.qw.guideway"
+name = "HIWIN QW quiet wide-rail guideway"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.57.0"
+preview_code = "QWR17R110C"
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+[declares]
+labels = ["QW", "Linear guideway"]
+keywords = ["rail", "SynchMotion", "wide rail"]
+vendor = "HIWIN"
+[[declares.matches]]
+id = "qw-guideway"
+generator = "catalogue"
+pattern = '^(?:QW|WE)R(?:17|21|27|35)R[0-9]+[CHP]$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["QWR17R110C", "WER21R130P", "QWR27R220H", "WER35R280P"]
+negative_examples = ["QWR15R110C", "QWR17T110C"]
+[inputs]
+size = { choices = ["17", "21", "27", "35"] }
+[guarantee]
+not_guaranteed = ["Work in progress: only top-mounted rails have a recipe. Blocks, assemblies, T mounting, E special requests, axis sets and RC caps are not modeled.", "Rail raceways and section relief are not modeled. Rectangular envelope and printed counterbored mounting pattern await CI validation.", "No cited material density: rail and block masses are declared GAPs. No Checked or drawing-match claim.", "Seals, grease nipples and end caps are not modeled. Diagnostic assembly overlays are not validated."]

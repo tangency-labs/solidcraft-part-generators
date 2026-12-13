@@ -12,6 +12,9 @@ GIT_ENV = {"GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@users.noreply.github.c
 def env(**extra):
     e = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
     e.update(GIT_ENV)
+    # Nested temporary repositories must not discover the enclosing worktree.
+    if "GIT_CEILING_DIRECTORIES" in os.environ:
+        e["GIT_CEILING_DIRECTORIES"] = os.environ["GIT_CEILING_DIRECTORIES"]
     e["SC_PARTS_PRIVATE_WORDS"] = os.devnull       # never read a maintainer's own words
     e.update(extra)
     return e
