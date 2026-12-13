@@ -30,7 +30,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S457 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0456.pdf | 457: MHCTS MHCTW MHCAS MHCAW type labels and listed seal variants |
 | S458 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0458.pdf | 458: MHUTS MHUTW MHUAS MHUAW type labels and listed seal variants |
 | S459 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0458.pdf | 459: SMZ SMZF SMZH MHSR type labels and listed seal variants |
-| S446 | MISUMI FA 2019 US: oil-free bushings, copper alloy | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0446_001.pdf | 446: MPGZ standard shoulder dimensions, E7/r6 fits and section detail A |
+| S446 | MISUMI FA 2019 US: oil-free bushings, copper alloy | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0446_001.pdf | 446: MPGZ E7/r6 shoulder; MPKZ F7/m6 thrust flange, mounting holes, dimensions, lengths and section detail A |
 
 0 cited rows (). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
@@ -43,22 +43,23 @@ Data tables (every row cites a source id and page):
 - `data/bronze-flange-sizes.csv`: 8 rows
 - `data/bronze-sizes.csv`: 33 rows
 - `data/compact-flange-sizes.csv`: 8 rows
-- `data/copper-shoulder-end-details.csv`: 7 rows
+- `data/copper-shoulder-end-details.csv`: 14 rows
 - `data/copper-shoulder-sizes.csv`: 14 rows
 - `data/flange-end-details.csv`: 24 rows
 - `data/flange-sizes.csv`: 36 rows
 - `data/refusals.csv`: 29 rows
 - `data/straight-end-details.csv`: 9 rows
 - `data/straight-sizes.csv`: 42 rows
+- `data/thrust-flange-sizes.csv`: 13 rows
 
-Sources hash: `sha256:9ace9d55d17c38fd2a3e180cf738b45060734157516a63e518a197166f8a524b` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:20d4cb8c1a7815730c062ba9a77cddae012c4bb4825fa4cafdc366a6f21252d2` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 153.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 157.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -80,7 +81,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.ofb.oil-free-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:9ace9d55d17c38fd2a3e180cf738b45060734157516a63e518a197166f8a524b"
+  "sources_hash": "sha256:20d4cb8c1a7815730c062ba9a77cddae012c4bb4825fa4cafdc366a6f21252d2"
 }
 ```
 

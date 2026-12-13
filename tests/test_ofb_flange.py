@@ -15,12 +15,12 @@ from ofb_flange_src.flange import SIZES, catalogue, samples
 
 class FlangeOrdering(unittest.TestCase):
     def test_ordering_matrix(self):
-        self.assertEqual(len(SIZES), 36)
-        self.assertEqual(len(samples()), 129)
+        self.assertEqual(len(SIZES), 49)
+        self.assertEqual(len(samples()), 179)
         for code in samples():
             with self.subTest(code=code):
                 row = catalogue(code)
-                self.assertEqual((row['source'], row['page']), ('S447', '447'))
+                self.assertEqual((row['source'], row['page']), (('S446', '446') if row['type'] == 'MPKZ' else ('S447', '447')))
                 self.assertLess(float(row['bore_lower_mm']), float(row['bore_upper_mm']))
                 self.assertLess(float(row['outer_lower_mm']), float(row['outer_upper_mm']))
                 self.assertGreater(float(row['flange_t_mm']), float(row['counterbore_depth_mm']))
@@ -61,7 +61,7 @@ class FlangeChecks(unittest.TestCase):
                 gaps = [r for r in rows if r[0] == 'GAP']
                 self.assertEqual({r[1] for r in gaps},
                                  {label for key, label in DIMENSIONS.items() if spec[key]})
-                self.assertTrue(all(r[5] == 'S447 2019 US p.447' for r in rows))
+                self.assertTrue(all(r[5] == spec['source'] + ' 2019 US p.' + spec['page'] for r in rows))
                 self.assertTrue(all(r[0] is False for r in rows if r[0] != 'GAP'))
 
     def test_fits_use_cylinders_and_length_uses_bounds(self):
@@ -75,7 +75,7 @@ class FlangeChecks(unittest.TestCase):
         faces[0]['cylinder']['origin'] = [0, 8.5, 0]
         failed = {r[1] for r in evaluate('MPTZ6-15', measurement, faces).rows if r[0] is False}
         self.assertIn('d F7 bore diameter', failed)
-        self.assertIn('D h7 barrel diameter', failed)
+        self.assertIn('D barrel diameter', failed)
 
     def test_nominal_bore_and_length_fail_printed_fits(self):
         from ofb_flange_src.flange_check import evaluate
@@ -92,7 +92,7 @@ class RoundMeasurements(unittest.TestCase):
         from ofb_flange_src.round_check import evaluate
         for code in samples():
             r = catalogue(code)
-            if r['type'] != 'MPTZ':
+            if r['type'] not in ('MPTZ', 'MPKZ'):
                 continue
             with self.subTest(code=code):
                 bore = float(r['size'])+(float(r['bore_lower_mm'])+float(r['bore_upper_mm']))/2
@@ -112,7 +112,7 @@ class RoundMeasurements(unittest.TestCase):
                     faces += [cylinder(float(r[field])/2, y, z)
                               for field in ('hole_d_mm', 'counterbore_d_mm')]
                 depths = [float(r['counterbore_depth_mm'])]*len(positions)
-                thickness = float(r['flange_t_mm'])-.05
+                thickness = float(r['flange_t_mm']) + (float(r['flange_t_lower_mm'])+float(r['flange_t_upper_mm']))/2
                 self.assertFalse(any(row[0] is False for row in
                                      evaluate(code, measurement, faces, thickness, depths).rows))
                 self.assertTrue(any(row[0] is False and row[1] == 'T flange thickness'
@@ -146,10 +146,10 @@ class EndDetailInventory(unittest.TestCase):
         for code in samples():
             row = catalogue(code)
             labels = details(row['type'])
-            self.assertEqual(len(labels), 6, code)
+            self.assertEqual(len(labels), 7 if row['type'] == 'MPKZ' else 6, code)
             for detail in labels:
                 self.assertEqual((detail['source'], detail['page'], detail['status']),
-                                 ('S447', '447', 'published'))
+                                 (row['source'], row['page'], 'published'))
                 self.assertLessEqual(float(detail['lower']), float(detail['upper']))
             if row['type'] == 'MPTZ':
                 gaps = {r[1]: r for r in evaluate(code, {}, []).rows if r[0] == 'GAP'}

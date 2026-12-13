@@ -8,7 +8,7 @@ manufacturer CAD or dimensional data from the workbench generator.
 | --- | --- | --- | --- |
 | 442 | S442 | MPBZ | 205 |
 | 443 | S443 | MPBZU | 83 |
-| 446 | S446 | MPGZ | 66 |
+| 446 | S446 | MPGZ, MPKZ | 66, 50 |
 | 447 | S447 | MPTZ, MPTSZ, MPTNZ | 43 each |
 | 449 | S449 | SHBZ, SHBR, SHFZ | 56, 56, 43 |
 | 450 | S450 | SHTZ, SHTNZ | 25 each |
@@ -34,10 +34,16 @@ unlisted taps or alterations. Every E-/C- code is refused as
 lookup is preserved in `data/refusals.csv`; it supplies no dimensions.
 Refusals name a US standard counterpart only where the lookup found one.
 Known types without recipes receive an explicit valid-type refusal; their
-sizes and options are not validated. These include MPSZ, MPKZ,
+sizes and options are not validated. These include MPSZ,
 thrust washers and housing types. See the lane notes for the full inventory.
 
 This port is incomplete. Native insertion and measurement of the latest
 configurations require CI. End details, remaining geometries and ordering
 options, per-size drawing overlays, public proofs and preview remain
 outstanding. No Checked or Reviewed status is claimed.
+
+MPKZ thrust bushings (2019 US p.446) use the two-hole and four-hole round
+recipes. The independent `data/thrust-flange-sizes.csv` records all 13 sizes
+and 50 listed lengths, F7/m6 fits, flange thickness limits and counterbores.
+End treatments and supplied screws are omitted; end dimensions remain GAPs.
+Native geometry validation and drawing overlays remain outstanding.

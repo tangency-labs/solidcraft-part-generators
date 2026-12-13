@@ -218,7 +218,7 @@ class RoundFlangeDesign(unittest.TestCase):
             configs = {c['params']['name']: c['params']['values'] for c in commands
                        if c['command'] == 'config.row'}
             expected = {kind+size: r for (kind, size), r in flange_sizes.items()
-                        if kind in ('MPTZ', 'SHTZ') and int(r['hole_count']) == count}
+                        if kind in ('MPTZ', 'SHTZ', 'MPKZ') and int(r['hole_count']) == count}
             self.assertEqual(configs.keys(), expected.keys())
             self.assertFalse(owners.intersection(configs))
             owners.update(configs)
@@ -260,4 +260,4 @@ class RoundFlangeDesign(unittest.TestCase):
                 csv.writer(stream, lineterminator='\n').writerows(rows)
                 self.assertEqual((folder / 'tables' / filename).read_text(), stream.getvalue())
                 self.assertTrue(all(len(str(cell)) <= 512 for row in rows for cell in row))
-        self.assertEqual(len(owners), 20)
+        self.assertEqual(len(owners), 33)

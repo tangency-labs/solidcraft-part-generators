@@ -77,3 +77,57 @@ source = "S450"
 page = "2019 US p.450"
 status = "needs_review"
 note = "Bronze; lubrication required; end treatments omitted"
+
+[rows."MPKZ15"]
+source = "S446"
+page = "2019 US p.446"
+status = "needs_review"
+note = "End treatments and accessories omitted"
+
+[rows."MPKZ16"]
+source = "S446"
+page = "2019 US p.446"
+status = "needs_review"
+note = "End treatments and accessories omitted"
+
+[rows."MPKZ18"]
+source = "S446"
+page = "2019 US p.446"
+status = "needs_review"
+note = "End treatments and accessories omitted"
+
+[rows."MPKZ20"]
+source = "S446"
+page = "2019 US p.446"
+status = "needs_review"
+note = "End treatments and accessories omitted"
+
+[rows."MPKZ25"]
+source = "S446"
+page = "2019 US p.446"
+status = "needs_review"
+note = "End treatments and accessories omitted"
+
+[rows."MPKZ30"]
+source = "S446"
+page = "2019 US p.446"
+status = "needs_review"
+note = "End treatments and accessories omitted"
+
+[rows."MPKZ35"]
+source = "S446"
+page = "2019 US p.446"
+status = "needs_review"
+note = "End treatments and accessories omitted"
+
+[rows."MPKZ40"]
+source = "S446"
+page = "2019 US p.446"
+status = "needs_review"
+note = "End treatments and accessories omitted"
+
+[rows."MPKZ50"]
+source = "S446"
+page = "2019 US p.446"
+status = "needs_review"
+note = "End treatments and accessories omitted"

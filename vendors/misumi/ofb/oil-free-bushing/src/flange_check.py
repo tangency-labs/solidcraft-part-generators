@@ -57,7 +57,7 @@ def evaluate(code, measurement, faces):
     bore = 2*radii[0] if len(radii) >= 2 else None
     outer = 2*radii[1] if len(radii) >= 2 else None
     fitted('d F7 bore diameter', float(spec['size']), 'bore', bore)
-    fitted('D h7 barrel diameter', float(spec['outer_mm']), 'outer', outer)
+    fitted('D barrel diameter', float(spec['outer_mm']), 'outer', outer)
     for field, label in DIMENSIONS.items():
         if not spec[field]:
             continue

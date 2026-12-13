@@ -28,7 +28,7 @@ def positions(spec):
 
 def evaluate(code, measurement, faces, flange_thickness=None, recess_depths=()):
     spec = catalogue(code)
-    if spec['type'] not in ('MPTZ', 'MPTSZ', 'MPTNZ', 'SHTZ', 'SHTNZ'):
+    if spec['type'] not in ('MPKZ', 'MPTZ', 'MPTSZ', 'MPTNZ', 'SHTZ', 'SHTNZ'):
         raise ValueError('round flange checker requires MPTZ or SHTZ')
     rows = envelope(code, measurement, faces)
     measured = {'H flange diameter', 'T flange thickness', 't counterbore depth',

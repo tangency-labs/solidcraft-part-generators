@@ -461,6 +461,150 @@
           "param:mount_pcd": "50"
         }
       }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPKZ15",
+        "values": {
+          "param:bore_d": "15.025",
+          "param:outer_d": "21.0145",
+          "param:flange_d": "39",
+          "param:flange_t": "4.985",
+          "param:mount_d": "4.5",
+          "param:recess_d": "7.5",
+          "param:recess_depth": "3",
+          "param:mount_pcd": "29"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPKZ16",
+        "values": {
+          "param:bore_d": "16.025",
+          "param:outer_d": "22.0145",
+          "param:flange_d": "40",
+          "param:flange_t": "4.985",
+          "param:mount_d": "4.5",
+          "param:recess_d": "7.5",
+          "param:recess_depth": "3",
+          "param:mount_pcd": "30"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPKZ18",
+        "values": {
+          "param:bore_d": "18.025",
+          "param:outer_d": "24.0145",
+          "param:flange_d": "42",
+          "param:flange_t": "4.985",
+          "param:mount_d": "4.5",
+          "param:recess_d": "7.5",
+          "param:recess_depth": "3",
+          "param:mount_pcd": "32"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPKZ20",
+        "values": {
+          "param:bore_d": "20.0305",
+          "param:outer_d": "28.0145",
+          "param:flange_d": "49",
+          "param:flange_t": "5.985",
+          "param:mount_d": "5.5",
+          "param:recess_d": "9",
+          "param:recess_depth": "3.7",
+          "param:mount_pcd": "38"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPKZ25",
+        "values": {
+          "param:bore_d": "25.0305",
+          "param:outer_d": "33.017",
+          "param:flange_d": "54",
+          "param:flange_t": "5.985",
+          "param:mount_d": "5.5",
+          "param:recess_d": "9",
+          "param:recess_depth": "3.7",
+          "param:mount_pcd": "43"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPKZ30",
+        "values": {
+          "param:bore_d": "30.0305",
+          "param:outer_d": "38.017",
+          "param:flange_d": "63",
+          "param:flange_t": "7.985",
+          "param:mount_d": "6.6",
+          "param:recess_d": "11",
+          "param:recess_depth": "4.2",
+          "param:mount_pcd": "50"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPKZ35",
+        "values": {
+          "param:bore_d": "35.0375",
+          "param:outer_d": "44.017",
+          "param:flange_d": "69",
+          "param:flange_t": "7.985",
+          "param:mount_d": "6.6",
+          "param:recess_d": "11",
+          "param:recess_depth": "4.2",
+          "param:mount_pcd": "56"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPKZ40",
+        "values": {
+          "param:bore_d": "40.0375",
+          "param:outer_d": "50.017",
+          "param:flange_d": "82",
+          "param:flange_t": "9.985",
+          "param:mount_d": "9",
+          "param:recess_d": "14",
+          "param:recess_depth": "5.2",
+          "param:mount_pcd": "66"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPKZ50",
+        "values": {
+          "param:bore_d": "50.0375",
+          "param:outer_d": "62.0205",
+          "param:flange_d": "94",
+          "param:flange_t": "9.985",
+          "param:mount_d": "9",
+          "param:recess_d": "14",
+          "param:recess_depth": "5.2",
+          "param:mount_pcd": "78"
+        }
+      }
     }
   ]
 }

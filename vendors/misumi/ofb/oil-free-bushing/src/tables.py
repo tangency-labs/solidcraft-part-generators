@@ -31,7 +31,9 @@ def tables(design):
             rows = list(csv.DictReader(stream))
         with (path.parent / 'bronze-flange-sizes.csv').open(newline='') as stream:
             rows += list(csv.DictReader(stream))
-        rows = [r for r in rows if r['type'] in ('MPTZ', 'SHTZ') and r['hole_count'] == design[-1]]
+        with (path.parent / 'thrust-flange-sizes.csv').open(newline='') as stream:
+            rows += list(csv.DictReader(stream))
+        rows = [r for r in rows if r['type'] in ('MPTZ', 'SHTZ', 'MPKZ') and r['hole_count'] == design[-1]]
         return {'sizes.csv': [['key', 'bore', 'outside', 'lengths', 'source', 'page']] + [
             [r['type'] + r['size'], r['size'], r['outer_mm'], r['lengths_mm'],
              r['source'], r['page']] for r in rows]}
