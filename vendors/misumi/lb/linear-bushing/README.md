@@ -10,8 +10,7 @@ face-distance measurements; omitted end rounds
 and mass also remain GAP rows without a measured value; absent grooves are not treated as printed zero dimensions.
 
 Ordering codes use an unpadded shaft size and at most one grease suffix (L, G
-or H). Unknown types are invalid; recognized types from pages 374–378 and
-the remaining page 375 options are refused as valid types not yet modeled.
+or H). Unknown types are invalid; 192 recognized pending types from catalog spreads 374–391 are refused as valid types not yet modeled.
 Length, tapping and finish alterations are refused. Grease suffixes remain
 part of the inserted part number. These rules do not establish geometry
 coverage for the pending types.

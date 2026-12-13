@@ -9,12 +9,8 @@ def read(name):
         return list(csv.DictReader(stream))
 SIZES = {r['key']: r for r in read('sizes')}
 TYPES = {r['key']: r for r in read('types')}
-# Printed type names on US 2019 pages 374–378; geometry is still pending.
-UNMODELLED = frozenset(('LMUT', 'SLMUT', 'LMK', 'LMKW', 'LMUD', 'LMUDM',
-                       'LHFRD', 'LHFSD', 'LHFCD', 'LHIRD', 'LHISD', 'LHICD',
-                       'LHMRD', 'LHMSD', 'LHMCD', 'LMU-N', 'LMUW-N',
-                       'LMUF-N', 'LMUF', 'LMUWF', 'LMUR', 'LMUWR',
-                       'LMUM', 'LMUWM', 'LMUMF', 'LMUWMF', 'SLMUS', 'SLMUWS'))
+from .pending import UNMODELED_SPREADS
+UNMODELLED = frozenset(UNMODELED_SPREADS)
 @dataclass(frozen=True)
 class Bushing:
     code: str

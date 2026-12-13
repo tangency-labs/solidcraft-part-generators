@@ -31,6 +31,29 @@ class LinearBushingDraft(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'invalid US'):
                 parse(code)
 
+    def test_pending_type_inventory_and_recipe_reader_agree(self):
+        import re
+        from runtime.fieldtemplate import Template
+        import tomllib
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        mod = gen.module('bushing')
+        design = gen.dir / 'parametric' / 'straight'
+        reader = (design / 'generator.rhai').read_text()
+        pending = re.search(r'let pending = \[(.*?)\];', reader).group(1)
+        self.assertEqual(set(re.findall(r'"([A-Z-]+)"', pending)), set(mod.UNMODELLED))
+        manifest = tomllib.loads((design / 'generator.toml').read_text())
+        # The SolidCraft schema calls this type integer; Python's template
+        # helper calls it int. Supply its equivalent explicit field spec.
+        templates = Template.parse('{part_type}{size: int 3..50}[{grease}]',
+                                   parameters=manifest['parameters'])
+        for typ in mod.UNMODELLED:
+            code = typ + '12'
+            with self.subTest(code=code):
+                with self.assertRaisesRegex(ValueError, '^valid type, not modelled$'):
+                    mod.parse(code)
+                self.assertIsNotNone(templates.match(code))
+        self.assertNotIn('LMST', mod.UNMODELLED)  # Shaft accessory reference.
+
     def test_ordering_options_and_unpadded_sizes(self):
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         parse = gen.module('bushing').parse
