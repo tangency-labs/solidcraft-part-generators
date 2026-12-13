@@ -1,11 +1,12 @@
 """Reproduce reader tables from cited catalog transcriptions."""
 from .holder import read
 def tables(design):
-    if design not in ('shst-standard', 'shst-wide', 'shst-wide-double'):
+    if design not in ('shst-standard', 'shst-wide', 'shst-wide-double', 'shst-dowel'):
         raise ValueError(design)
     out = {}
     for name in ('sizes', 'types', 'refused'):
-        source = 'wide_'+name if design != 'shst-standard' and name != 'refused' else name
+        prefix = 'dowel_' if design == 'shst-dowel' else 'wide_'
+        source = prefix+name if design != 'shst-standard' and name != 'refused' else name
         rows = read(source); cols = list(rows[0])
         out[name+'.csv'] = [cols]+[[r[c] for c in cols] for r in rows]
     return out

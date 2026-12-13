@@ -1,5 +1,5 @@
 """Per-size diagnostic overlays of the shared US p.307 front views."""
-from .holder import parse, SIZES, WIDE_SIZES
+from .holder import parse, SIZES, WIDE_SIZES, DOWEL_SIZES
 
 # The catalog prints one schematic for all sizes. Keep each size's
 # calibration explicit; configurable H is applied only when resolving a code.
@@ -13,10 +13,13 @@ DRAWINGS = {
 WIDE_DRAWINGS = {size: dict(url="https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf",
     page=0, clip=[859, 500, 916, 570], stroke_pt=.539) for size in WIDE_SIZES}
 
+DOWEL_DRAWINGS = {size: dict(url="https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf",
+    page=0, clip=[971, 144, 1017, 180], stroke_pt=.539) for size in DOWEL_SIZES}
+
 def drawing(code):
     part = parse(code)
     height = part.height + float(part.spec['top_extra'])
-    metadata = WIDE_DRAWINGS if part.part_type.endswith('N') else DRAWINGS
+    metadata = WIDE_DRAWINGS if part.part_type.endswith('N') else DOWEL_DRAWINGS if part.part_type.endswith('K') else DRAWINGS
     return dict(metadata[part.size], size_mm=(float(part.spec['L']), height),
                 origin_mm=(0, height/2), plane='x', at=0, pad=.1,
                 source_html='MISUMI 2019 US p.307, slit support front view')

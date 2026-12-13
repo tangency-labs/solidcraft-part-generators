@@ -67,3 +67,13 @@ class ProofTests(unittest.TestCase):
                     dims = proof.dimensions(code, {'bbox': [-length/2, length/2, 0, total]}, {})
                     self.assertEqual({r['item'] for r in dims}, {'L', 'H1'})
                     self.assertTrue(all(r['ours'] == r['printed'] for r in dims))
+
+    def test_every_dowel_size_and_height_uses_dowel_view(self):
+        proof = load()
+        self.assertEqual(set(proof.DOWEL_DRAWINGS), set(proof.DOWEL_SIZES))
+        for size, row in proof.DOWEL_SIZES.items():
+            for height in row['heights'].split('|'):
+                spec = proof.drawing(f'SHSTMK{size}-{height}')
+                self.assertEqual(spec['clip'], proof.DOWEL_DRAWINGS[size]['clip'])
+                self.assertEqual((spec['plane'], spec['at']), ('x', 0))
+                self.assertEqual(spec['size_mm'], (float(row['L']), float(height)+float(row['top_extra'])))

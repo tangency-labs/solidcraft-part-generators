@@ -25,3 +25,9 @@ height. These overlays are diagnostic and have not been executed in CI.
 Wide SHST uses the separate p.307 table, including 5052 aluminum for SHSTAN.
 D8–25 have two mounting holes and one clamp; D30–50 use a second recipe
 with four mounting holes and two clamps at quarter-depth stations.
+
+Dowel supports SHSTBK, SHSTMK and SHSTSK use a separate recipe for D8–50
+(2019 US p.307). Parenthesized heights are unavailable with the dowel hole.
+The underside locating hole uses the printed Q and blind depth l1; its H7
+manufacturing tolerance is not modeled. The per-size front overlays remain
+diagnostic metadata pending CI rendering.

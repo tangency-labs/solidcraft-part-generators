@@ -32,6 +32,19 @@ def evaluate(part, measurement, faces, planar=None):
         rows.num(label, 0, actual, .005, source)
     rows.num('shaft center L/2', 0, bore['origin'][1] if bore else None, .005, source)
     mounts = [h for h in holes if abs(h['axis'][2])>.999]
+    if part.part_type.endswith('K'):
+        dowels = [h for h in mounts if abs(h['origin'][1]) < .005]
+        dowel = dowels[0] if len(dowels) == 1 else None
+        rows.eq('dowel hole count', 1, len(dowels), source)
+        rows.num('Q', float(part.spec['dowel_d']), 2*dowel['radius'] if dowel else None, .005, source)
+        rows.num('dowel center T/2', s['T']/2, dowel['origin'][0] if dowel else None, .005, source)
+        rows.num('dowel center L/2', 0, dowel['origin'][1] if dowel else None, .005, source)
+        mounts = [h for h in mounts if h not in dowels]
+        if planar is None:
+            rows.rows.append(('GAP', 'dowel depth', part.spec['dowel_depth'], '-', '', source,
+                              'DECLARED GAP: planar probe results unavailable'))
+        else:
+            rows.num('dowel depth', float(part.spec['dowel_depth']), planar.get('dowel depth'), .005, source)
     rows.eq('mounting hole count', 2*len(stations), len(mounts), source)
     for station, x in enumerate(stations):
         prefix = '' if station == 0 else 'second station '
@@ -138,6 +151,11 @@ def check(part, design, out):
             a, b = pairs[index]
             pairs.append(([second_x, *a[1:]], [second_x, *b[1:]]))
             keys.append(key)
+    if part.part_type.endswith('K'):
+        # Probe underside away from the dowel and mounting holes, then the
+        # blind floor at the printed T/2 and L/2 center.
+        pairs.append(([s['T']/4, 0, 0], [s['T']/2, 0, float(part.spec['dowel_depth'])]))
+        keys.append('dowel depth')
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':part.code}}]
     for a, b in pairs:

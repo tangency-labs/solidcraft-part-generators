@@ -4522,3 +4522,237 @@ value = 80
 status = "labelled"
 source = ["S307"]
 page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 538
+item = "SHST dowel D8 dowel_d"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 539
+item = "SHST dowel D8 dowel_depth"
+value = 5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 540
+item = "SHST dowel D10 dowel_d"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 541
+item = "SHST dowel D10 dowel_depth"
+value = 5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 542
+item = "SHST dowel D12 dowel_d"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 543
+item = "SHST dowel D12 dowel_depth"
+value = 5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 544
+item = "SHST dowel D13 dowel_d"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 545
+item = "SHST dowel D13 dowel_depth"
+value = 5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 546
+item = "SHST dowel D15 dowel_d"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 547
+item = "SHST dowel D15 dowel_depth"
+value = 5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 548
+item = "SHST dowel D16 dowel_d"
+value = 4
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 549
+item = "SHST dowel D16 dowel_depth"
+value = 5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 550
+item = "SHST dowel D18 dowel_d"
+value = 5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 551
+item = "SHST dowel D18 dowel_depth"
+value = 7
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 552
+item = "SHST dowel D20 dowel_d"
+value = 5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 553
+item = "SHST dowel D20 dowel_depth"
+value = 7
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 554
+item = "SHST dowel D25 dowel_d"
+value = 5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 555
+item = "SHST dowel D25 dowel_depth"
+value = 7
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 556
+item = "SHST dowel D30 dowel_d"
+value = 5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 557
+item = "SHST dowel D30 dowel_depth"
+value = 7
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 558
+item = "SHST dowel D35 dowel_d"
+value = 5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 559
+item = "SHST dowel D35 dowel_depth"
+value = 7
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 560
+item = "SHST dowel D40 dowel_d"
+value = 5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 561
+item = "SHST dowel D40 dowel_depth"
+value = 7
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 562
+item = "SHST dowel D50 dowel_d"
+value = 5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."
+
+[[dimension]]
+id = 563
+item = "SHST dowel D50 dowel_depth"
+value = 7
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 upper table Q and l1"
+note = "D8-50, SHSTBK/MK/SK only; parenthesized heights excluded. Hole centered on L/2 and T/2. Nominal QH7; manufacturing tolerance not modeled."

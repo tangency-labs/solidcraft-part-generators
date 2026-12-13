@@ -15,7 +15,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S307 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf | 307 |
 | S308 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/ | US product availability |
 
-510 cited rows (510 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+536 cited rows (536 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -529,23 +529,51 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 535 | Wide SHST D50 selectable H | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
 | 536 | Wide SHST D50 selectable H | 60 | S307 | 2019 US p.307 wide slit support table | labelled |
 | 537 | Wide SHST D50 selectable H | 80 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 538 | SHST dowel D8 dowel_d | 4 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 539 | SHST dowel D8 dowel_depth | 5 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 540 | SHST dowel D10 dowel_d | 4 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 541 | SHST dowel D10 dowel_depth | 5 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 542 | SHST dowel D12 dowel_d | 4 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 543 | SHST dowel D12 dowel_depth | 5 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 544 | SHST dowel D13 dowel_d | 4 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 545 | SHST dowel D13 dowel_depth | 5 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 546 | SHST dowel D15 dowel_d | 4 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 547 | SHST dowel D15 dowel_depth | 5 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 548 | SHST dowel D16 dowel_d | 4 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 549 | SHST dowel D16 dowel_depth | 5 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 550 | SHST dowel D18 dowel_d | 5 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 551 | SHST dowel D18 dowel_depth | 7 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 552 | SHST dowel D20 dowel_d | 5 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 553 | SHST dowel D20 dowel_depth | 7 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 554 | SHST dowel D25 dowel_d | 5 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 555 | SHST dowel D25 dowel_depth | 7 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 556 | SHST dowel D30 dowel_d | 5 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 557 | SHST dowel D30 dowel_depth | 7 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 558 | SHST dowel D35 dowel_d | 5 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 559 | SHST dowel D35 dowel_depth | 7 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 560 | SHST dowel D40 dowel_d | 5 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 561 | SHST dowel D40 dowel_depth | 7 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 562 | SHST dowel D50 dowel_d | 5 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
+| 563 | SHST dowel D50 dowel_depth | 7 | S307 | 2019 US p.307 upper table Q and l1 | labelled |
 
 Data tables (every row cites a source id and page):
 
+- `data/dowel_sizes.csv`: 13 rows
+- `data/dowel_types.csv`: 3 rows
 - `data/refused.csv`: 16 rows
 - `data/sizes.csv`: 17 rows
 - `data/types.csv`: 10 rows
 - `data/wide_sizes.csv`: 12 rows
 - `data/wide_types.csv`: 4 rows
 
-Sources hash: `sha256:88914def69bffbe59acca8c00ed5b59a54a74590134d911ff4c0cc8ada5cf3b9` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:8fc521543399d8c773c9ef7ad214e6c692084a7d2e05ea2bb8ede4a167746200` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 24.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 30.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -565,7 +593,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shf.shaft-holder",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:88914def69bffbe59acca8c00ed5b59a54a74590134d911ff4c0cc8ada5cf3b9"
+  "sources_hash": "sha256:8fc521543399d8c773c9ef7ad214e6c692084a7d2e05ea2bb8ede4a167746200"
 }
 ```
 
