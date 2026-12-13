@@ -516,6 +516,33 @@ class EgIndependentPositions(unittest.TestCase):
                 rows = self.checker.check(part, None, None).rows
             self.assertTrue(all(r[0] is False for r in rows if 'mounting depth' in r[1]))
 
+    def test_nonstandard_length_rejects_old_hole_layout(self):
+        """CI regression: eight holes at E=40 must fail for a 500 mm rail."""
+        from unittest.mock import patch
+        for size in eg.SIZES:
+            part = eg.parse(f'EGR{size}R500')
+            for missing in (False, True):
+                count = part.holes - int(missing)
+                end = (500-(count-1)*part.rail['P'])/2
+                faces = [{'cylinder': {'axis': [0, 0, 1],
+                           'origin': [end+j*part.rail['P'], 0, 0],
+                           'radius': part.rail[key]/2}}
+                         for key in ('D', 'd') for j in range(count)]
+                replies = [{'bodies': [{'name': 'Rail', 'bbox': {
+                    'min': [0, -part.rail['WR']/2, 0],
+                    'max': [500, part.rail['WR']/2, part.rail['HR']]}}]},
+                    {'faces': faces}]
+                with self.subTest(size=size, missing=missing), patch.object(
+                        self.checker, 'run_measure', return_value=replies):
+                    rows = self.checker.check(part, None, None).rows
+                    counts = [r for r in rows if r[1] in ('Rail D count', 'Rail d count')]
+                    ends = [r for r in rows if r[1].startswith('Rail E end')]
+                    self.assertEqual(len(counts), 2)
+                    self.assertEqual(len(ends), 2)
+                    self.assertTrue(all(r[0] is (not missing) for r in counts+ends))
+        assembly = eg.parse('EGW20SA1R500')
+        self.assertEqual((assembly.holes, assembly.end_distance), (9, 10))
+
     def test_every_rail_counterbore_depth_is_measured(self):
         from unittest.mock import patch
         part = eg.parse('EGR15R160')
