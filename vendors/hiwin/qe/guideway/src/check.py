@@ -1,6 +1,7 @@
 """Independent catalog checks with explicit declarations for missing features."""
 import csv
 import math
+from dataclasses import replace
 from runtime.check import Rows, run_measure, hole_cylinders
 from .guideway import DATA
 
@@ -75,7 +76,7 @@ def evaluate(part, measurements):
         elif part.kind != 'rail' and name in UNMODELED_BLOCK_DIMENSIONS:
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
                               'DECLARED GAP: '+UNMODELED_BLOCK_DIMENSIONS[name]))
-        elif (part.kind == 'rail' and name == 'P'
+        elif (part.kind != 'block' and name == 'P'
               and measurements.get('mounting_station_count') == 1
               and part.length < 2*float(part.spec['E'])+float(row['value'])):
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
@@ -306,11 +307,14 @@ def block_clearance_commands(part, measurement):
     rail = {r['dimension']: float(r['value']) for r in SPEC
             if r['model'] == part.block and r['dimension'] in ('WR', 'HR')}
     height = (spec['H1'] + rail['HR'])/2
+    lo, hi = closed_bounds(measurement)
+    center_x = (lo[0]+hi[0])/2
+    center_y = (lo[1]+hi[1])/2
     return [{'command': 'inspect.measure', 'params': {'items': [
         {'type': 'face', 'body': part.code,
-         'point': [side*spec['W']/2, 0, height]},
+         'point': [center_x+side*spec['W']/2, center_y, height]},
         {'type': 'face', 'body': part.code,
-         'point': [side*rail['WR']/2, 0, height]}]}}
+         'point': [center_x+side*rail['WR']/2, center_y, height]}]}}
         for side in (-1, 1)]
 
 
@@ -350,7 +354,7 @@ def assembly_measurements(part, measurement):
 
     The rail is identified by the lowest Z bound. Both blocks must be closed
     and disjoint in Y. Retain the worst residual so one correct block cannot
-    hide an incorrect sibling. Hole and shoulder probes remain outstanding.
+    hide an incorrect sibling. Finite hole and shoulder probes run separately.
     """
     bodies = measurement.get('bodies', [])
     if len(bodies) != 3:
@@ -376,43 +380,82 @@ def assembly_measurements(part, measurement):
     return actual
 
 
-def check(part, design, out):
+def assembly_check(part, design, out):
+    """Inspect each observed body by its host name, including finite shoulders.
+
+    Body order and display placement do not establish dimensions. A missing
+    probe on either block remains unavailable; the other block cannot mask it.
+    """
+    measurement = run_measure(design, [
+        {'command': 'inspect.measure', 'params': {}},
+    ], out, 'qe-assembly')[0]
+    actual = assembly_measurements(part, measurement)
+    if not actual:
+        return evaluate(part, {})
+    bodies = sorted(measurement['bodies'], key=lambda b: b['bbox']['min'][2])
+    names = [body.get('name') for body in bodies]
+    if any(not isinstance(name, str) or not name for name in names) or len(set(names)) != 3:
+        return evaluate(part, actual)
+    expected = {r['dimension']: float(r['value']) for r in spec_rows(part)}
+    components = []
+    for index, body in enumerate(bodies):
+        component = replace(part, kind='rail' if index == 0 else 'block',
+                            code=body['name'])
+        # check() already uses independent catalog rows and finite face probes.
+        observed = {}
+        check(component, design, out, measurement={'bodies': [body]}, measured=observed)
+        components.append(observed)
+    actual.update(components[0])
+    block_labels = {r['dimension'] for r in spec_rows(replace(part, kind='block'))}
+    for label in block_labels:
+        if all(probe.get(label) is not None for probe in components[1:]):
+            actual[label] = max((probe[label] for probe in components[1:]),
+                                key=lambda value: abs(value-expected[label]))
+        else:
+            actual.pop(label, None)
+    return evaluate(part, actual)
+
+
+def check(part, design, out, measurement=None, measured=None):
     if part.kind == 'assembly':
-        result = run_measure(design, [
-            {'command': 'inspect.measure', 'params': {}},
-        ], out, 'qe-assembly')
-        return evaluate(part, assembly_measurements(part, result[0]))
+        return assembly_check(part, design, out)
     if part.kind == 'block':
         result = run_measure(design, [
             {'command': 'inspect.measure', 'params': {}},
             {'command': 'model.faces', 'params': {'body': part.code}},
         ], out, 'qe-block')
-        actual = block_measurements(result[0])
+        observed = measurement if measurement is not None else result[0]
+        actual = block_measurements(observed)
         faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
-        actual.update(block_hole_measurements(part, result[0], faces))
-        clearance = block_clearance_commands(part, result[0])
+        actual.update(block_hole_measurements(part, observed, faces))
+        clearance = block_clearance_commands(part, observed)
         if clearance:
             replies = run_measure(design, clearance, out, 'qe-block-clearance')
             expected = next(float(r['value']) for r in spec_rows(part)
                             if r['dimension'] == 'N')
             actual['N'] = measured_depth(replies, len(clearance), expected)
-        commands = block_depth_commands(part, result[0], faces)
+        commands = block_depth_commands(part, observed, faces)
         if commands:
             depths = run_measure(design, commands, out, 'qe-block-depth')
             expected = next(float(r['value']) for r in spec_rows(part)
                             if r['dimension'] == 'hole_depth')
             actual['hole_depth'] = measured_depth(depths, len(commands), expected)
+        if measured is not None:
+            measured.update(actual)
         return evaluate(part, actual)
     result = run_measure(design, [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},
     ], out, 'qe-rail')
     faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
-    actual = rail_measurements(part, result[0], faces)
-    commands = depth_commands(part, result[0], faces)
+    observed = measurement if measurement is not None else result[0]
+    actual = rail_measurements(part, observed, faces)
+    commands = depth_commands(part, observed, faces)
     if commands:
         depths = run_measure(design, commands, out, 'qe-rail-depth')
         expected = next(float(r['value']) for r in spec_rows(part)
                         if r['dimension'] == 'h')
         actual['h'] = measured_depth(depths, len(commands), expected)
+    if measured is not None:
+        measured.update(actual)
     return evaluate(part, actual)
