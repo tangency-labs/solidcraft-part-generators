@@ -196,7 +196,10 @@ def evaluate_block(part, measurement, faces, nipple=None):
     rows.eq('side screw axis count', 2, len(sides), source)
     for i in range(2):
         point = sides[i]['origin'] if len(sides) == 2 else None
-        offset = abs(point[1] - middle) if point and ok else None
+        # Sorted axes must occupy opposite ends. Absolute distances alone
+        # would accept two different-radius axes at the same end.
+        sign = -1 if i == 0 else 1
+        offset = sign * (point[1] - middle) if point and ok else None
         rows.num(f'H3 end {i+1}', float(spec['H3']), top - point[2] if point and ok else None, TOL, source)
         rows.num(f'K2 end {i+1}', float(spec['K2']),
                  offset - length1 / 2 if offset is not None and length1 is not None else None, TOL, source)

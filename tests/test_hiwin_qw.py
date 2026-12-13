@@ -260,6 +260,24 @@ class QWMeasurementTests(unittest.TestCase):
                 self.assertIn('H3 end 1', self.failures(evaluate(part, measurement, moved, nipple)))
                 self.assertTrue(self.failures(evaluate(part, {}, [], None)))
 
+    def test_side_screw_axes_must_be_at_opposite_ends(self):
+        for code in all_block_codes():
+            part = qw.parse(code)
+            measurement, faces, nipple = fake_block(part)
+            middle = part.block_length / 2
+            moved = copy.deepcopy(faces)
+            for face in moved:
+                cylinder = face.get('cylinder')
+                if cylinder and cylinder['axis'][0] and cylinder['origin'][1] < middle:
+                    cylinder['origin'][1] = 2 * middle - cylinder['origin'][1]
+                    # Distinct radii keep two axis representatives at one end;
+                    # their absolute distances would satisfy the old check.
+                    cylinder['radius'] += .1
+            with self.subTest(code=code):
+                failures = self.failures(self.check.evaluate_block(part, measurement, moved, nipple))
+                self.assertIn('K2 end 1', failures)
+                self.assertNotIn('side screw axis count', failures)
+
     def test_accessories_and_masses_are_cited_gaps_without_pass_credit(self):
         part = qw.parse('QWW27CCZAC')
         rows = self.check.evaluate_block(part, *fake_block(part))
