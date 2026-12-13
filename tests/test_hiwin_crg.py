@@ -434,6 +434,23 @@ class Checker(unittest.TestCase):
                 rows = check.evaluate(part, measurement, faces)
                 self.assertEqual(failures(rows), [])
 
+    def test_displaced_mounting_corner_fails_despite_correct_spans(self):
+        import copy
+        for model in reader.BLOCKS:
+            with self.subTest(model=model):
+                part = reader.parse(model + 'ZAP+CS')
+                measurement, faces, _ = interpret(part)
+                moved = copy.deepcopy(faces)
+                holes = [f['cylinder'] for f in moved['Block 1']
+                         if 'cylinder' in f and f['cylinder']['axis'] == [0., 0., 1.]]
+                corner = next(h for h in holes if h['origin'][1] != 0)
+                corner['origin'][0] += 1
+                rows = check.evaluate(part, measurement, moved)
+                failed = {r[1] for r in rows.rows if r[0] is False}
+                self.assertTrue(any('axis position' in label for label in failed))
+                self.assertTrue(all(r[0] is True for r in rows.rows
+                                    if r[1] in ('B', 'C', 'C1', 'B1', 'six mounting holes')))
+
     def test_every_measured_label_and_gap(self):
         part = reader.parse('CRGW35CC2R440ZAPII+CS')
         measurement, faces, _ = interpret(part)

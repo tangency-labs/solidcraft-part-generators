@@ -157,6 +157,29 @@ def block_rows(rows, part, index, boxes, faces):
     for label, points in (('outer', outer), ('center row', mid)):
         offset = (min(p[0] for p in points) + max(p[0] for p in points))/2 if points else None
         rows.num(tag + label + ' holes centered in L', 0, sub(offset, middle), TOL, source)
+    # Extents alone cannot establish a rectangular mounting pattern: one
+    # corner can move while the opposite corners retain both printed spans.
+    # Compare every measured axis with the positions implied by B, C and C1.
+    if body:
+        center_x = (low[0] + high[0])/2
+        center_y = (low[1] + high[1])/2
+        b, c = float(spec['B'])/2, float(spec['C'])/2
+        c_mid = float(spec['C1'] if flange else spec['C'])/2
+        expected = [(center_x + x, center_y + y)
+                    for x in (-c, c) for y in (-b, b)]
+        expected += [(center_x + x, center_y) for x in (-c_mid, c_mid)]
+        # Require a distinct measured axis for each position. Missing,
+        # duplicated and displaced holes all fail, even with six cylinders.
+        remaining = list(holes)
+        for number, (x, y) in enumerate(expected, 1):
+            nearest = min(remaining, key=lambda o: (o[0] - x)**2 + (o[1] - y)**2,
+                          default=None)
+            error = None
+            if nearest is not None:
+                remaining.remove(nearest)
+                error = max(abs(nearest[0] - x), abs(nearest[1] - y))
+            rows.num(tag + f'mounting hole {number} axis position', 0, error, TOL, source)
+
     edge = None
     if outer and body:
         edge = max((min(o[1] - low[1], high[1] - o[1]) for o in outer),
