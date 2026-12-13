@@ -78,3 +78,11 @@ Shifting one whole column preserves B, B1 and C but fails this topology check.
 The mounting pattern's longitudinal location relative to the block ends remains
 an explicit drawn-only GAP: printed C establishes spacing, not the end offset.
 No symmetry-derived offset is presented as a printed dimension.
+
+The checker now refuses special-request E parts, bottom-mounted T rails, RC
+reinforced caps and matched multi-rail axis sets before requesting measurements.
+The p.120 parser still recognizes these catalog codes; recognition alone does
+not verify their geometry. Direct evaluator calls enforce the same restriction.
+Standard rails also require the assembly datum: X center at zero and base Z
+at zero. A translated rail can retain WR, HR and length while breaking the
+block's assembly datum, so extent checks alone are insufficient.

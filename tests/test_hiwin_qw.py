@@ -387,6 +387,46 @@ class QWBlockMeasurementTests(unittest.TestCase):
                         self.assertLess(point[1], length)
                     self.assertAlmostEqual(top[2]-floor[2], float(spec['h']))
 
+    def test_unsupported_catalog_requests_refuse_before_measurement(self):
+        from unittest.mock import patch
+        from qw_block_test import check as checker
+        for size in qw.RAILS:
+            for code, rule in [
+                (f'QWR{size}T110C', 'T bottom-mounted'),
+                (f'QWR{size}R110EC', 'E is a special request'),
+                (f'QWH{size}CAEZAC', 'E is a special request'),
+                (f'QWR{size}R110C+RC', 'RC reinforced cap'),
+                (f'QWH{size}CAZAC+RC', 'RC reinforced cap'),
+                (f'QWH{size}CA1R110ZACII', 'multi-rail axis set'),
+            ]:
+                part = qw.parse(code)
+                with self.subTest(code=code), patch.object(checker, 'run_measure') as measure:
+                    with self.assertRaisesRegex(ValueError, rule):
+                        checker.check(part, None, None)
+                    measure.assert_not_called()
+                    evaluate = checker.evaluate_rail if part.kind == 'rail' else checker.evaluate_block
+                    with self.assertRaisesRegex(ValueError, rule):
+                        evaluate(part, {}, [])
+
+    def test_rail_datum_translation_cannot_pass_as_matching_assembly(self):
+        from qw_block_test.check import evaluate_rail
+        for size in qw.RAILS:
+            part = qw.parse(f'QWR{size}R110C')
+            spec = qw.parse(f'QWH{size}CAZAC').spec
+            width, height = float(spec['WR']), float(spec['HR'])
+            for axis, label in [(0, 'rail center X'), (2, 'rail base Z')]:
+                body = {'closed': True, 'bbox': {
+                    'min': [-width/2, 0, 0], 'max': [width/2, 110, height]}}
+                body['bbox']['min'][axis] += 1
+                body['bbox']['max'][axis] += 1
+                rows = evaluate_rail(part, {'bodies': [body]}, []).rows
+                with self.subTest(size=size, axis=axis):
+                    self.assertIs(next(r[0] for r in rows if r[1] == label), False)
+                    self.assertTrue(all(r[0] is True for r in rows
+                                        if r[1] in ('WR', 'HR', 'rail length')))
+                    missing = evaluate_rail(part, {}, []).rows
+                    self.assertIs(next(r[0] for r in missing if r[1] == label), False)
+
     def test_rejects_other_part_kinds(self):
         with self.assertRaisesRegex(ValueError, 'requires a block'):
             self.evaluate(qw.parse('QWR17R110C'), {})

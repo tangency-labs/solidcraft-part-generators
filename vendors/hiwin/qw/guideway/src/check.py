@@ -1,13 +1,26 @@
 """Independent partial QW measurements, in XYZ (length Y, rail base Z=0).
 
 Unmeasured block dimensions and masses remain explicit GAP rows.
-No model is built here; these hooks do not establish complete catalogue fit.
+No model is built here; these hooks do not establish complete catalog fit.
 """
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
 from .catalogue import BLOCK_PATTERNS, DIMENSIONS, read
 
 
+def require_supported(part):
+    """Recognition of a catalog request does not establish its geometry."""
+    if part.special_block or part.special_rail:
+        raise ValueError('p.120 E is a special request: manufacturer dimensions required')
+    if part.kind in ('rail', 'assembly') and part.mounting != 'R':
+        raise ValueError('p.120 T bottom-mounted rail: independent bore checks not implemented')
+    if 'RC' in part.options:
+        raise ValueError('p.120 RC reinforced cap: independent geometry checks not implemented')
+    if part.axis_rails:
+        raise ValueError('p.120 matched multi-rail axis set: independent checks not implemented')
+
+
 def evaluate_rail(part, measurement, faces, depths=None):
+    require_supported(part)
     if part.kind != 'rail':
         raise ValueError('QW block and assembly measurement is not implemented')
     spec_rows = [r for r in DIMENSIONS if r['model'] == 'QWH'+part.size+'CA']
@@ -22,6 +35,10 @@ def evaluate_rail(part, measurement, faces, depths=None):
                                   ('rail length', 1, part.length),
                                   ('HR', 2, float(spec['HR']))]:
         rows.num(label, expected, hi[axis]-lo[axis] if lo and hi else None, .005, source)
+    rows.num('rail center X', 0, (hi[0]+lo[0])/2 if lo and hi else None, .005,
+             source, 'Assembly datum: rail centered on X=0')
+    rows.num('rail base Z', 0, lo[2] if lo else None, .005,
+             source, 'Assembly datum: rail base Z=0')
     cylinders = [c for c in hole_cylinders(faces) if abs(c['axis'][2]) > .999]
     # The end view labels WB between TWO longitudinal mounting rows.
     # Page 128 explicitly calls the total number of bores 2 x n.
@@ -88,6 +105,7 @@ def evaluate_block(part, measurement, faces=None):
     block thicknesses. The reader must not translate a standalone block to
     Z=0: that would erase the independently measurable assembly clearance.
     """
+    require_supported(part)
     if part.kind != 'block':
         raise ValueError('QW block evaluation requires a block code')
     rows = Rows()
@@ -166,7 +184,7 @@ def evaluate_block(part, measurement, faces=None):
         label = spec['label']
         source = spec['source']+' p.'+spec['page']
         if spec['value'] == '-':
-            # The catalogue's dash is not a zero dimension or a pass.
+            # The catalog's dash is not a zero dimension or a pass.
             continue
         if label in measured:
             rows.num(label, float(spec['value']), measured[label], .005, source)
@@ -216,6 +234,7 @@ def auxiliary_rows(part):
 
 
 def check(part, design, out):
+    require_supported(part)
     if part.kind == 'assembly':
         raise ValueError('QW assembly measurement is not implemented')
     if part.kind == 'block':
