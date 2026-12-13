@@ -19,13 +19,16 @@ per rail. Interchangeable blocks permit Z0/ZA and C/H/P; matched assemblies
 also permit ZB and SP/UP. Stainless is limited to EG15C. Special drawings,
 accessories and multi-rail sets require separate geometry and are refused.
 The recipe supplies catalog envelopes, nominal mounting bores and approximate
-end extensions; reader execution and dimension overrides still require CI.
+end extensions. Supplied CI feedback reports passing insertion and spec checks
+for the 30 listed codes and their refused examples. Declared GAPs remain
+unverified geometry and do not establish a catalog match.
 No manufacturer CAD or photographs are included. See `not_guaranteed` and
 LANE-NOTES.md for unresolved dimensions, grammar coverage and proof gaps.
 No historical workbench check or review is presented as validation of this recipe.
 
 Diagnostic overlays cover each rail size and each EGH/EGW block size. Block
-overlays use the CA top-view schematic scaled to printed L and W, including
-for short blocks; expected outline differences remain visible. The section is
+overlays select separate SA/CA or SB/CB top views for the ordered mounting
+and load type, scaled to printed L and W. Expected outline differences remain
+visible. The section is
 at the existing top face Z=H. These overlays do not prove omitted end hardware
-or flange contours. Public proofs and geometry checks still require CI.
+or flange contours. Finished public proofs and validation of future geometry changes require CI.
