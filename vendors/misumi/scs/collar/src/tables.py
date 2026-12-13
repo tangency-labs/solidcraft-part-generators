@@ -3,6 +3,10 @@ from .catalog import _rows
 
 
 def tables(design):
+    if design == 'scs-split':
+        return {'sizes.csv': [['key', 'types']] + [
+            [r['D'] + '-' + r['B'], r['types']]
+            for r in _rows('split-standard')]}
     if design != 'scs-slit':
         raise ValueError(design)
     rows = [r for r in _rows('slit-standard') if r['types']

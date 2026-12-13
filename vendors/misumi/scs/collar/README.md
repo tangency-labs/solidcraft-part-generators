@@ -97,3 +97,10 @@ and P/2 third-hole offset for three-hole variants. Every absent observation
 is a declared GAP; measured values outside printed bounds still fail. Clamp threads and edge chamfers are declared
 GAPs pending recipes and measurement adapters. These helpers cannot establish
 Checked status or geometry support.
+
+The unregistered `parametric/scs-split` draft covers the 44 p.334 standard
+split sizes (161 available type/size combinations). It uses named blank,
+bore, paired clearance/head-seat features and a full separating cut. The
+bore uses the midpoint of the printed positive deviations. Threads and
+chamfers are absent; material properties, drawing overlays and inserted
+geometry validation remain outstanding. Configuration status is needs_review.
