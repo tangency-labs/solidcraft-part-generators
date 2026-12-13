@@ -1,0 +1,114 @@
+"""Offline package limits; does not build or validate an inserted model."""
+import csv
+import json
+import re
+import tomllib
+from pathlib import Path
+
+from runtime.rhai_depth import _strip, depths
+
+BASE = Path(__file__).resolve().parents[1]
+UNITS = {'m', 'mm', 'cm', 'in', 'ft', 'deg', 'rad', 'kg', 'g', 's'}
+
+
+def reader_depths(source):
+    """Conservative bracket/operator estimate including map and block nesting.
+
+    The shared estimator counts calls, method arguments, arrays and binary
+    chains. Add open braces (except the enclosing function body) so nested
+    maps and if/else blocks cannot evade the stricter AG gate. Native parsing
+    in CI remains authoritative.
+    """
+    braces = {}
+    nesting = 0
+    for number, line in enumerate(_strip(source).splitlines(), 1):
+        peak = nesting
+        for char in line:
+            nesting += (char == '{') - (char == '}')
+            peak = max(peak, nesting)
+        braces[number] = peak
+    return [(line, depth + max(0, braces[line] - int(inside)), inside)
+            for line, depth, inside in depths(source)]
+
+
+def audit(base=BASE):
+    """Return actionable errors for the AG package's static host constraints."""
+    errors = []
+    for path in sorted(base.rglob('*')):
+        if not path.is_file() or '__pycache__' in path.parts:
+            continue
+        relative = path.relative_to(base)
+        if path.stat().st_size >= 200 * 1024:
+            errors.append(f'{relative}: file must be under 200 KiB')
+        if path.suffix == '.rhai':
+            for line, depth, inside in reader_depths(path.read_text()):
+                limit = 14 if inside else 12
+                if depth > limit:
+                    errors.append(f'{relative}:{line}: depth {depth} exceeds {limit}')
+        if path.suffix == '.csv':
+            with path.open(newline='') as stream:
+                for line, cells in enumerate(csv.reader(stream), 1):
+                    if any(len(cell) > 512 for cell in cells):
+                        errors.append(f'{relative}:{line}: cell exceeds 512 characters')
+    manifest = tomllib.loads((base / 'generator.toml').read_text())
+    for name, entry in manifest['entry'].items():
+        module = entry.split(':')[0]
+        if not (base / 'src' / (module + '.py')).is_file():
+            errors.append(f'entry {name}: missing module {module}')
+    for recipe in sorted(base.glob('parametric/*/*.recipe.json')):
+        commands = json.loads(recipe.read_text())['commands']
+        parameters = {c['params']['name']: c['params'] for c in commands
+                      if c['command'] == 'parameters.add'}
+        rows = {c['params']['name'] for c in commands if c['command'] == 'config.row'}
+        if len(parameters) > 64:
+            errors.append(f'{recipe.name}: {len(parameters)} parameters exceeds 64')
+        for name in parameters:
+            if name in UNITS:
+                errors.append(f'{recipe.name}: parameter {name} is a unit name')
+        # The AG recipe uses arithmetic expressions, with text confined to
+        # explicitly declared text parameters. Inspect expression-bearing fields
+        # only: names and body references are not parameter expressions.
+        def expression(value):
+            if isinstance(value, (list, dict)):
+                for item in (value.values() if isinstance(value, dict) else value):
+                    expression(item)
+            elif isinstance(value, str):
+                for identifier in re.findall(r'[A-Za-z_][A-Za-z_0-9]*', value):
+                    if identifier not in parameters and identifier not in UNITS:
+                        errors.append(f'{recipe.name}: undeclared expression name {identifier}')
+        for command in commands:
+            kind, params = command['command'], command['params']
+            if kind == 'parameters.add' and params.get('unit') != 'text':
+                expression(params['expression'])
+            if kind.startswith('sketch.'):
+                for key in ('points', 'center', 'diameter', 'radius'):
+                    if key in params:
+                        expression(params[key])
+            if kind == 'solid.extrude':
+                expression(params['distance'])
+            if kind == 'config.activate' and params['row'] not in rows:
+                errors.append(f'{recipe.name}: unknown active row {params["row"]}')
+            if kind == 'config.configure':
+                for target in params.get('params', []):
+                    if target not in parameters:
+                        errors.append(f'{recipe.name}: unknown configured parameter {target}')
+            if kind == 'config.column':
+                target = params.get('parameter', params.get('target', params.get('name', '')))
+                target = target.removeprefix('param:')
+                if target not in parameters:
+                    errors.append(f'{recipe.name}: unknown column target {target}')
+            if kind == 'config.row':
+                for target, value in params['values'].items():
+                    if target.startswith('param:'):
+                        name = target.removeprefix('param:')
+                        if name not in parameters:
+                            errors.append(f'{recipe.name}: unknown row parameter {name}')
+                        elif parameters[name].get('unit') != 'text':
+                            expression(value)
+    return errors
+
+
+if __name__ == '__main__':
+    issues = audit()
+    print('\n'.join(issues) if issues else 'AG package limits: PASS')
+    raise SystemExit(bool(issues))

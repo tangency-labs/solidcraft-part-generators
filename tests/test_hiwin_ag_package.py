@@ -1,0 +1,36 @@
+"""Enforce the lane's package limits without native model execution."""
+import json
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+
+from vendors.hiwin.ag.guideway.src.package_audit import BASE, audit
+
+
+class PackageLimitsTests(unittest.TestCase):
+    def test_package_limits(self):
+        self.assertEqual(audit(), [])
+
+    def test_broken_references_and_limits_are_reported(self):
+        scratch = Path(__file__).resolve().parents[1] / '.lane'
+        scratch.mkdir(exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=scratch) as directory:
+            base = Path(directory) / 'guideway'
+            shutil.copytree(BASE, base, ignore=shutil.ignore_patterns('__pycache__'))
+            recipe = next(base.glob('parametric/*/*.recipe.json'))
+            content = json.loads(recipe.read_text())
+            content['commands'].extend([
+                {'command': 'solid.extrude', 'params': {'distance': 'missing_length'}},
+                {'command': 'config.activate', 'params': {'row': 'missing_row'}},
+                {'command': 'config.column', 'params': {'parameter': 'missing_column'}},
+            ])
+            recipe.write_text(json.dumps(content))
+            (base / 'oversized.txt').write_text('x' * (200 * 1024))
+            (base / 'deep.rhai').write_text('fn f() {\n let a = ' + '(' * 9 + '1' + ')' * 9 + ';\n}')
+            manifest = base / 'generator.toml'
+            manifest.write_text(manifest.read_text().replace('shots = "shots"', 'shots = "absent"'))
+            issues = '\n'.join(audit(base))
+            for expected in ('missing_length', 'missing_row', 'missing_column',
+                             '200 KiB', 'depth', 'missing module absent'):
+                self.assertIn(expected, issues)

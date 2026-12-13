@@ -97,9 +97,8 @@ This rule also survives raw rail inspection aggregation.
 
 The standalone dimension ledger uses the same rule: an absent inspection
 (`None`) declares measurement GAPs; a supplied dictionary must contain every
-applicable label. Empty dictionaries and missing labels fail. The checker entry
-point supplies an empty inspection so missing measurements fail; built-model
-measurement commands remain outstanding.
+applicable label. Empty dictionaries and missing labels fail. The checker entry point requests named rail and block inspections. Missing
+measurements fail; fixture tests do not establish inserted-model conformity.
 
 Absent raw rail inspections retain the full per-dimension requirement ledger
 for each axis, rather than collapsing all missing measurements into one GAP.
@@ -112,7 +111,7 @@ hole count are measured without selecting cylinders by expected diameter or
 position. Split walls and reversed axes are supported. Unexpected cylinder
 directions, missing holes, extra diameters and wrong spans fail. This adapter
 has fixture validation only; it does not measure thread engagement or the
-remaining block labels and is not connected to insertion.
+remaining block labels and is connected to the checker entry point. Native insertion validation remains outstanding.
 
 When block `model.edges` responses are supplied, the mounting-hole adapter
 also checks printed nominal depth `l` on every hole. It permutes each mounting
@@ -129,3 +128,9 @@ longitudinal midpoint. A displaced middle hole or wrong row separation fails
 even when hole count and overall span remain correct. Reversed rows and
 unordered inspection faces are supported. These are fixture-tested inspection
 rules, not claims about a built part or thread engagement.
+
+Run `python3 -m vendors.hiwin.ag.guideway.src.package_audit` for the offline
+package gate. It checks the stricter 12/14 reader depth estimate, including
+block and map nesting, package file sizes, the 64-parameter limit, arithmetic
+parameter references, configuration targets, table cell sizes and entry modules.
+These checks do not validate geometry or replace native reader execution.
