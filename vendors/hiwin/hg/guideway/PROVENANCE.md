@@ -12,7 +12,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 | Id | Document | URL | Pages used |
 |----|----------|-----|-----------|
-| S7 | HIWIN "Linear Guideway" catalog, form G99TE24-2410 (2024), HG Series, Heavy Load Ball Type (section 2-1); page numbers are the printed ones, PDF page = printed + 3 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | p.22-23 (2-1-3 model number), p.37 (2-1-12, Table 2-1-27 rail lengths, Eq. 2.1), p.38-43 (2-1-13 dimension tables (1), (3), (4), (5), (6); (2) HGL on p.39 is not used) |
+| S7 | HIWIN "Linear Guideway" catalog, form G99TE24-2410 (2024), HG Series, Heavy Load Ball Type (section 2-1); page numbers are the printed ones, PDF page = printed + 3 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | p.22-23 (2-1-3 model number), p.37 (2-1-12, Table 2-1-27 rail lengths, Eq. 2.1), p.38-43 (2-1-13 dimension tables (1)-(6), including (2) HGL on p.39) |
 
 15 cited rows (3 approximate, 12 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
@@ -44,7 +44,7 @@ Data tables (every row cites a source id and page):
 - `data/rail-masses.csv`: 16 rows
 - `data/rails.csv`: 8 rows
 
-Sources hash: `sha256:6e6bced0bd604fbaa3803c0c8171332e1ea39fe9db3033af5239b53d7425a51a` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:e836eaa2769262c948fc9c083b2d57887991e67ca623ccb53745ad4a999c9f9b` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -74,7 +74,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.hg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:6e6bced0bd604fbaa3803c0c8171332e1ea39fe9db3033af5239b53d7425a51a"
+  "sources_hash": "sha256:e836eaa2769262c948fc9c083b2d57887991e67ca623ccb53745ad4a999c9f9b"
 }
 ```
 
