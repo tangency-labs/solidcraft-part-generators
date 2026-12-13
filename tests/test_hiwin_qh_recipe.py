@@ -755,6 +755,27 @@ class ProofDefinitionTests(unittest.TestCase):
                 self.assertTrue(any('scale ratio' in note for note in notes))
                 self.assertTrue(any('Mass GAP' in note for note in notes))
 
+    def test_proof_discloses_published_masses_and_standalone_gap(self):
+        for code in VALID:
+            with self.subTest(code=code):
+                part = guideway.parse(code)
+                notes = proof.notes(code, {}, {'scale_x_vs_y': 1.0, 'stroke_mm': .36})
+                masses = [note for note in notes if note.startswith('Mass GAP:')]
+                self.assertEqual(len(masses), 2 if part.kind == 'assembly' else 1)
+                expected = []
+                if part.kind != 'block':
+                    row = catalogue.RAILS[part.size]
+                    expected.append((row, row['rail_kg_m'] + ' kg/m'))
+                if part.kind != 'rail':
+                    row = catalogue.BLOCKS[part.block]
+                    expected.append((row, row['block_kg'] + ' kg per block'))
+                for row, figure in expected:
+                    self.assertTrue(any(figure in note and f'p.{row["page"]}' in note
+                                        and f'({row["source"]})' in note
+                                        and 'no mass is compared' in note for note in masses))
+                self.assertEqual(any(note.startswith('N GAP:') for note in notes),
+                                 part.kind == 'block')
+
     def test_rail_selection_follows_the_drawn_outline(self):
         polyline = proof.rail_polyline()
         self.assertTrue(proof.near_rail(polyline[0], polyline))

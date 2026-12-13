@@ -152,5 +152,18 @@ def notes(code, props, drw):
             'which a section at mid length does not contain. They remain unmatched by design.',
             'The catalog draws the depth T step lower than the printed T; the model follows the printed value.',
         ]
-    text.append('Mass GAP: the chapter states no density; no mass is compared.')
+    # Show the published evidence even though no independent mass can be
+    # calculated without a sourced density. Never substitute a passing value.
+    if part.kind != 'block':
+        rail = RAILS[part.size]
+        text.append(f'Mass GAP: rail {rail["rail_kg_m"]} kg/m, printed p.{rail["page"]} '
+                    f'({rail["source"]}); the chapter states no density; no mass is compared.')
+    if part.kind != 'rail':
+        from .catalogue import BLOCKS
+        block = BLOCKS[part.block]
+        text.append(f'Mass GAP: block {block["block_kg"]} kg per block, printed p.{block["page"]} '
+                    f'({block["source"]}); the chapter states no density; no mass is compared.')
+    if part.kind == 'block':
+        text.append('N GAP: a standalone block has no rail side from which to measure N; '
+                    'the independent N measurement applies to assemblies only.')
     return text
