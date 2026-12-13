@@ -65,6 +65,28 @@ class CylinderProbes(unittest.TestCase):
         self.assertIs(next(r[0] for r in rows if r[1] == 'd1 right'), False)
         self.assertNotIn('t', observed)
 
+    def test_offset_counterbores_cannot_identify_mounting_pair(self):
+        from vendors.misumi.scs.collar.src.check import cylinder_observations
+        faces = [self.cylinder(radius, [x, 0, z], [0, 0, 1])
+                 for radius, x, z in [(2, -10, 0), (4, -11, 5),
+                                      (2, 10, 0), (4, 10, 5)]]
+        observed = cylinder_observations(faces, 'counterbored')
+        self.assertNotIn('P', observed)
+        self.assertNotIn('d2 left', observed)
+
+    def test_axis_origin_shift_does_not_hide_valid_counterbores(self):
+        from vendors.misumi.scs.collar.src.check import cylinder_observations
+        faces = [self.cylinder(radius, [x, 0, z], [0, 0, -1])
+                 for x in (-10, 10) for radius, z in ((2, -99), (4, 99))]
+        observed = cylinder_observations(faces, 'counterbored')
+        self.assertEqual(observed['P'], 20)
+        self.assertEqual(observed['d2 right'], 8)
+
+    def test_duplicate_radius_is_not_an_identified_bore(self):
+        from vendors.misumi.scs.collar.src.check import cylinder_observations
+        faces = [self.cylinder(5, [0, 0, z], [0, 0, 1]) for z in (0, 10)]
+        self.assertNotIn('D', cylinder_observations(faces, 'slit'))
+
     def test_bore_is_inner_wall_without_nominal_filtering(self):
         from vendors.misumi.scs.collar.src.check import cylinder_observations
         faces = [self.cylinder(30, [0, 0, 2], [0, 0, 1]),

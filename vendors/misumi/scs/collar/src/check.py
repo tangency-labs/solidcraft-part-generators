@@ -237,7 +237,7 @@ def cylinder_observations(faces, family):
     centered = [c for c in axial if all(abs(c['origin'][i]) < 1e-6 for i in (0, 1))]
     # model.faces includes the convex outside cylinder as well as the bore.
     # Exactly two centered radii identify the inner and outer walls.
-    if len(centered) == 2:
+    if len(centered) == 2 and centered[0]['radius'] != centered[1]['radius']:
         observations['D'] = 2 * min(c['radius'] for c in centered)
     if family == 'shoulder' and len(centered) == 3:
         radii = sorted(c['radius'] for c in centered)
@@ -253,7 +253,11 @@ def cylinder_observations(faces, family):
             observations['S left'] = 2 * left[0]['radius']
             observations['S right'] = 2 * right[0]['radius']
             observations['P'] = right[0]['origin'][0] - left[0]['origin'][0]
-        if len(left) == len(right) == 2:
+        paired = lambda group: (len(group) == 2 and
+                                  group[0]['radius'] < group[1]['radius'] and
+                                  all(abs(group[0]['origin'][i] - group[1]['origin'][i]) < 1e-6
+                                      for i in (0, 1)))
+        if paired(left) and paired(right):
             # Keep each side as an independent observation: never average a mismatch away.
             for side, group in (('left', left), ('right', right)):
                 observations['d1 ' + side] = 2 * group[0]['radius']
@@ -263,7 +267,9 @@ def cylinder_observations(faces, family):
         top = sorted((c for c in axial if abs(c['origin'][0]) < 1e-6
                       and c['origin'][1] > 1e-6), key=lambda c: c['radius'])
         if len(top) == 2:
-            if abs(top[0]['origin'][1] - top[1]['origin'][1]) < 1e-6:
+            if (top[0]['radius'] < top[1]['radius'] and
+                    all(abs(top[0]['origin'][i] - top[1]['origin'][i]) < 1e-6
+                        for i in (0, 1))):
                 observations['d1 top'] = 2 * top[0]['radius']
                 observations['d2 top'] = 2 * top[1]['radius']
                 observations['third hole offset'] = top[0]['origin'][1]
