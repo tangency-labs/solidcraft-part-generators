@@ -310,6 +310,16 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
                 radii = sorted(h['radius'] for h in holes
                                if math.hypot(h['origin'][0] - key[0], h['origin'][1] - key[1]) < .02)
                 depths = [z for z in levels[row_index * len(columns) + column] if z < z1 - TOL]
+            # The printed symmetric grid fixes every axis, including the
+            # middle column. Overall B and C alone miss a displaced column.
+            expected_x = {'left': -float(spec['B']) / 2, 'center': 0,
+                          'right': float(spec['B']) / 2}[column_name]
+            expected_y = (row_index * 2 - 1) * float(spec['C']) / 2
+            num(name + 'transverse position', expected_x,
+                grid[row_index][column][0] if complete else None)
+            rows.num(prefix + name + 'longitudinal position', expected_y,
+                     grid[row_index][column][1] - center if complete and center is not None else None, TOL, source,
+                     'Symmetric mounting grid about the measured steel body center')
             # The thread bore is narrower than the clearance below it (flange
             # type) or wider than the tap drill below it (square type).
             radius = (radii[0] if flange else radii[-1]) if len(radii) == 2 else None

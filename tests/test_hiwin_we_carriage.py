@@ -222,6 +222,30 @@ class Recipe(unittest.TestCase):
                          move('CapFront', 0, .1, 'cylinder'), widen, short_nipple, no_cap):
                 self.assertTrue(failures(rows(code, edit)), code)
 
+    def test_displaced_middle_mounting_column_fails_for_every_six_hole_model(self):
+        # Keep the outer B/C spans and every bore diameter/depth unchanged.
+        # Move the middle bores and their floors together to isolate position.
+        def shift_middle(bodies, faces):
+            for item in faces['Block']:
+                if 'cylinder' in item and abs(item['cylinder']['axis'][2]) == 1:
+                    point = item['cylinder']['origin']
+                elif item.get('plane_normal', [0, 0, 0])[2] == 1:
+                    point = item['centroid']
+                else:
+                    continue
+                if abs(point[0]) < 1e-6:
+                    point[0] += .2
+
+        for model in MODELS:
+            if model[2] == 'H' and int(model[3:5]) < 27:
+                continue
+            for suffix in ('ZAP', '1R1000ZAP', '2T1000ZAP'):
+                code = model + suffix
+                with self.subTest(code=code):
+                    failed = failures(rows(code, shift_middle))
+                    self.assertTrue(any('center hole transverse position' in r[1] for r in failed))
+                    self.assertFalse(any(r[1].endswith((' B', ' C')) for r in failed))
+
     def test_body_names_are_not_assumed(self):
         def rename(bodies, faces):
             for index, body in enumerate(bodies):
