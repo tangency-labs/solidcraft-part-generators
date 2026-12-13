@@ -40,3 +40,35 @@ class StraightOrdering(unittest.TestCase):
     def test_economy_refusal_has_priority(self):
         with self.assertRaisesRegex(ValueError, 'US standard code: SHBZ10-12'):
             catalogue('E-SHBZ10-12')
+
+
+class OrderingRouting(unittest.TestCase):
+    def test_every_transcribed_combination_has_exactly_one_owner(self):
+        from ofb_straight_src.ordering import READERS, catalogue, samples
+        self.assertEqual(len(samples()), len(set(samples())))
+        for code in samples():
+            accepted = []
+            for reader in set(READERS.values()):
+                try:
+                    accepted.append(reader(code))
+                except ValueError:
+                    pass
+            self.assertEqual(len(accepted), 1, code)
+            self.assertEqual(catalogue(code), accepted[0])
+
+    def test_out_of_scope_types_have_explicit_refusals(self):
+        from ofb_straight_src.ordering import NOT_MODELLED, catalogue
+        for kind, page in NOT_MODELLED.items():
+            with self.subTest(kind=kind), self.assertRaisesRegex(
+                    ValueError, 'valid type, not modelled.*p.' + page):
+                catalogue(kind + '10-20')
+        for code in ('E-SHBZ10-12', 'C-MPTZ12-30'):
+            with self.assertRaisesRegex(ValueError, 'not sold on MISUMI US'):
+                catalogue(code)
+
+    def test_family_rules_and_unknown_types_remain_refusals(self):
+        from ofb_straight_src.ordering import catalogue
+        for code in ('MPBZ10-15-T', 'MPBZ010-15', 'SHBZ10-13',
+                     'MPTZ12-31', 'UNKNOWN10-20', '10-20'):
+            with self.subTest(code=code), self.assertRaises(ValueError):
+                catalogue(code)

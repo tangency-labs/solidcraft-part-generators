@@ -79,6 +79,16 @@ preparatory checks do not complete or register the flange designs.
 `src/bronze_check.py` independently checks L, d, D and reference wall N
 against the existing p.449 fit limits for all 155 SHBZ/SHBR/SHFZ ordering
 combinations. It reads actual bounds and concentric axial cylindrical surfaces;
-missing measurements fail. SHFZ H and t remain individual runtime GAP rows.
+missing measurements fail. SHFZ H is checked at its printed nominal value;
+t remains an individual runtime GAP row.
 End treatments, bronze recipes and drawing overlays remain outstanding, so
 these checks do not establish full catalog compliance.
+
+`src/ordering.py` routes all transcribed straight, bronze and F7 flange codes
+through their independent ordering validators. Known types on pp.446–447 and
+460–461 without prepared geometry receive an explicit valid-type refusal;
+this does not validate their sizes or options. Economy refusal takes priority.
+This Python router is preparation for design routing, not a registered reader.
+The straight checker now requires concentric bore and outside cylinders as
+well as the bounding envelope. Missing or off-axis cylinders cannot supply
+wall thickness or pass a diameter check.

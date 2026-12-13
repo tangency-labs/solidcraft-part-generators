@@ -121,3 +121,25 @@ class StraightDesign(unittest.TestCase):
         for kind, printed in expected.items():
             self.assertEqual([(float(r['lower']), float(r['upper']), r['unit'])
                               for r in details(kind)], printed)
+
+    def test_off_axis_bore_cannot_substitute_for_missing_geometry(self):
+        measurement = {'bodies': [{'closed': True, 'bbox': {
+            'min': [0, -4.50525, -4.50525], 'max': [7.8, 4.50525, 4.50525]}}]}
+        for radii in ((2.508,), (2.508, 4.50525)):
+            faces = [{'cylinder': {'axis': [1, 0, 0],
+                      'origin': [0, 1 if r == 2.508 else 0, 0], 'radius': r}}
+                     for r in radii]
+            failed = {r[1] for r in evaluate('MPBZ5-8', measurement, faces).rows
+                      if r[0] is False}
+            self.assertTrue({'d bore diameter', 'D cylindrical outside diameter',
+                             'N radial wall'} <= failed)
+
+    def test_bounds_cannot_substitute_for_incorrect_outer_cylinder(self):
+        measurement = {'bodies': [{'closed': True, 'bbox': {
+            'min': [0, -4.50525, -4.50525], 'max': [7.8, 4.50525, 4.50525]}}]}
+        faces = [{'cylinder': {'axis': [-1, 0, 0], 'origin': [3, 0, 0], 'radius': r}}
+                 for r in (2.508, 4.4)]
+        failed = {r[1] for r in evaluate('MPBZ5-8', measurement, faces).rows
+                  if r[0] is False}
+        self.assertIn('D cylindrical outside diameter', failed)
+        self.assertIn('N radial wall', failed)

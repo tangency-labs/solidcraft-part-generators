@@ -3,6 +3,8 @@
 This is not yet a complete catalog checker: end treatments need
 independent transcription and corresponding geometry before registration.
 """
+import math
+
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
 from .straight import catalogue
 from .end_details import details
@@ -28,8 +30,11 @@ def evaluate(code, measurement, faces):
     fitted('L overall length', 'length_mm', 'length', spans[0])
     for axis in (1, 2):
         fitted('D outside diameter axis ' + str(axis), 'outer_mm', 'outer', spans[axis])
-    cylinders = [c for c in hole_cylinders(faces) if abs(c['axis'][0]) > .999]
-    rows.eq('two axial cylindrical surfaces', 2, len(cylinders), source)
+    cylinders = [c for c in hole_cylinders(faces)
+                 if abs(c['axis'][0]) > .999
+                 and math.hypot(c['origin'][1], c['origin'][2]) <= .005]
+    rows.at_least('two concentric axial cylindrical surfaces', 2,
+                  len({c['radius'] for c in cylinders}), source)
     for index, cylinder in enumerate(cylinders):
         for axis in (1, 2):
             rows.num('cylinder ' + str(index) + ' center axis ' + str(axis), 0,
@@ -40,7 +45,9 @@ def evaluate(code, measurement, faces):
     radii = sorted({c['radius'] for c in cylinders})
     actual_bore = 2*radii[0] if len(radii) >= 2 else None
     fitted('d bore diameter', 'bore_mm', 'bore', actual_bore)
-    wall = None if actual_bore is None or spans[1] is None else (spans[1]-actual_bore)/2
+    actual_outer = 2*radii[1] if len(radii) >= 2 else None
+    fitted('D cylindrical outside diameter', 'outer_mm', 'outer', actual_outer)
+    wall = None if actual_bore is None or actual_outer is None else (actual_outer-actual_bore)/2
     wall_low = (float(spec['outer_mm']) + float(spec['outer_lower_mm'])
                 - bore - float(spec['bore_upper_mm']))/2
     wall_high = (float(spec['outer_mm']) + float(spec['outer_upper_mm'])
