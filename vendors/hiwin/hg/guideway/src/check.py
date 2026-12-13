@@ -25,9 +25,11 @@ def mounting(rows, faces, part, block=None, box=None, rail_box=None):
     source = 'S7 p.38-43'
     if block is not None:
         d = block['hole_d'] if block['hole'] == 'through' else float(block['M'][1:])
+        # The screw clearance below each hole is a wider cylinder; it is appearance.
+        holes = [h for h in holes if abs(2*h['radius']-d) < .005]
         rows.eq('block mounting hole count', 4, len(holes), source)
         for i, hole in enumerate(holes):
-            rows.num(f'block mounting diameter {i+1}', d, 2*hole['radius'], .005, source, 'Nominal hole; thread helix not modelled')
+            rows.num(f'block mounting diameter {i+1}', d, 2*hole['radius'], .005, source, 'Nominal hole; thread helix not modeled')
         xs = uniq([h['origin'][0] for h in holes])
         ys = uniq([h['origin'][1] for h in holes])
         rows.num('block C', block['C'], xs[-1]-xs[0] if len(xs)==2 else None, .005, source)
@@ -96,7 +98,10 @@ def channel(rows, edges, part, box):
                     and abs(edge['length']-dist(a, b)) < 1e-6
                     and abs(min(a[0], b[0])-box['min'][0]) < .005
                     and abs(max(a[0], b[0])-box['max'][0]) < .005
-                    and box['min'][1]+.005 < a[1] < box['max'][1]-.005
+                    # The side step and flange faces also run the full length,
+                    # but lie in the outer part of each half; the channel does not.
+                    and abs(a[1]-(box['min'][1]+box['max'][1])/2)
+                        < .65*(box['max'][1]-box['min'][1])/2
                     and a[2] < box['max'][2]-.005):
                 corners.append((a[1], a[2]))
     ys = uniq([y for y, z in corners])
@@ -117,10 +122,37 @@ def channel(rows, edges, part, box):
              .005, source)
 
 
+def side_steps(rows, edges, part, box):
+    """Measure T (and T1 on flange blocks) from full-length longitudinal edges near the two sides."""
+    detail = next(r for r in read_csv(DATA/'block-details.csv')
+                  if r['key'] == part.series+part.size+part.load+part.mount)
+    source = detail['source']+' '+detail['page']
+    low, high = [], []
+    if box:
+        middle = (box['min'][1]+box['max'][1])/2
+        half = (box['max'][1]-box['min'][1])/2
+        for edge in edges:
+            a, b = edge['start'], edge['end']
+            if not (abs(a[1]-b[1]) < 1e-6 and abs(a[2]-b[2]) < 1e-6
+                    and abs(min(a[0], b[0])-box['min'][0]) < .005
+                    and abs(max(a[0], b[0])-box['max'][0]) < .005):
+                continue
+            offset = a[1]-middle
+            if -half+.005 < offset < -.9*half:
+                low.append(a[2])
+            elif abs(offset-half) < .005:
+                high.append(a[2])
+    # The recessed side face starts T below the top face.
+    rows.num('block T', float(detail['T']), box['max'][2]-max(low) if low else None, .005, source)
+    if part.series == 'HGW':
+        # The unrecessed flange edge ends at the flange underside.
+        rows.num('block T1', float(detail['T1']), box['max'][2]-min(high) if high else None, .005, source)
+
+
 def hole_depths(rows, edges, faces, part, block=None, *, rail_bore=False):
     """Measure depths between circular boundary edges of each cylindrical hole.
 
-    Full circles are recognised by closure and circumference, not edge names.
+    Full circles are recognized by closure and circumference, not edge names.
     Split arcs are deliberately not inferred: missing boundary data fails.
     """
     source = 'S7 p.38-43'
@@ -134,11 +166,10 @@ def hole_depths(rows, edges, faces, part, block=None, *, rail_bore=False):
         expected = top-bottom
         label = 'rail d bore depth'
     elif block is not None:
-        if block['hole'] == 'through':
-            return  # Flange thickness remains a declared T/T1/T2 GAP.
         diameter = block['hole_d'] if block['hole'] == 'through' else float(block['M'][1:])
-        expected = block['H']-block['H1'] if block['hole'] == 'through' else block['M_depth']
-        label = 'block mounting depth'
+        expected = block['M_depth']
+        # Square blocks: thread depth l. Flange blocks: A through the flange (T1), B and C through the boss (T2).
+        label = 'block mounting depth ' + ('l' if part.series != 'HGW' else 'T1' if part.mount == 'A' else 'T2')
         bottom, top = block['H']-expected, block['H']
     else:
         diameter = part.rail['D'] if part.rail_mount == 'R' else float(part.rail['S'][1:])
@@ -214,12 +245,13 @@ def check(part, design, out):
             rows.num('block '+str(i+1)+' L', part.block['L'], length, .005,
                      'S7 p.38-42', 'Overall end envelopes; end shape is appearance, approximate')
             channel(rows, edges.get(block['name'], []) if block else [], part, box)
+            side_steps(rows, edges.get(block['name'], []) if block else [], part, box)
             auxiliary(rows, part, box, bodies, faces)
             mounting(rows, faces.get(block['name'],[]) if block else [], part, part.block, box,
                      rail['bbox'] if rail else None)
             hole_depths(rows, edges.get(block['name'],[]) if block else [], faces.get(block['name'],[]) if block else [], part, part.block)
     catalogue_gaps(rows, part)
-    omission(rows, 'catalog outline', 0, 'S7 p.38-43', 'Vector measurement and per-size overlays pending; flange steps and raceways not modelled.')
+    omission(rows, 'catalog outline', 0, 'S7 p.38-43', 'Raceways, chamfers, the sloped flange underside and end-cap detail are not modeled.')
     return rows
 
 
@@ -232,18 +264,14 @@ def catalogue_gaps(rows, part):
         key = part.series + part.size + part.load + part.mount
         detail = next(r for r in read_csv(DATA/'block-details.csv') if r['key'] == key)
         source = detail['source'] + ' ' + detail['page']
-        for label in ('T', 'T1', 'T2'):
-            if detail[label]:
-                omission(rows, 'block '+label, float(detail[label]), source,
-                         'Printed datum; stepped body/accessory interface is not yet measured independently.')
         omission(rows, 'block mass kg', float(detail['mass_kg']), source,
-                 'Printed mass includes omitted balls, seals and end caps; the current block envelope and unmodelled flange/raceways cannot support a complete-component mass comparison.')
+                 'Printed mass includes balls, seals and end caps; with the raceways not modeled, a complete-component mass comparison is not possible.')
     if part.kind != 'block':
         key = 'HGR' + part.size + part.rail_mount
         detail = next(r for r in read_csv(DATA/'rail-masses.csv') if r['key'] == key)
         source = detail['source'] + ' ' + detail['page']
         omission(rows, 'rail mass kg/m', float(detail['mass_kg_m']), source,
-                 'Rail raceways are omitted: envelope volume is not the catalogue rail section. Mass comparison awaits the complete drawn profile and a cited material density; no density fitting.')
+                 'Rail raceways are omitted: envelope volume is not the catalog rail section. Mass comparison awaits the complete drawn profile and a cited material density; no density fitting.')
 
 
 def auxiliary(rows, part, box, bodies, faces):

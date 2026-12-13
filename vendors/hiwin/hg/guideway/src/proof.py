@@ -1,8 +1,8 @@
-"""Rail end-face diagnostic overlays from the catalog vector schematic.
+"""Rail end-face and block front-view diagnostic overlays from the catalog vectors.
 
 PDF imports stay inside outline(), so code and spec tests need no pypdf.
 """
-from .catalogue import parse, RAILS, _HGW
+from .catalogue import parse, RAILS, _HGH, _HGL, _HGW
 
 URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
 # Printed p.43; tools/proof strokes: outer edges 0.5 pt, hidden lines 0.2 pt.
@@ -14,24 +14,41 @@ DRAWINGS = {
 }
 
 
-# Printed p.40 table (3), HGW-CA/HA front view. Clip excludes the rail
-# below H1. Widths 0.25 pt are dimension lines; 0.5 pt is the visible outline.
-# Reused schematic: independent W and H-H1 scales remain diagnostic only.
-BLOCK_DRAWINGS = {
-    size: dict(url=URL, page=42, clip=[84, 284, 180, 326], stroke_pt=.5,
-               size_mm=(r[3], r[0]-r[1]), origin_mm=(0, (r[0]+r[1])/2))
-    for size, r in _HGW.items()
+# Front views of the block tables, printed pp.38-42. Widths 0.25 pt are
+# dimension and hidden lines; 0.5 pt is the visible outline. The clip ends at
+# the block's bottom face, so the rail below H1 is left out. Each view is drawn
+# to scale for size 25 (x/y ratio 1.000 there); other sizes reuse the schematic.
+VIEWS = {  # family and mount: PDF page index, clip, printed table
+    'HGHA': (40, [104, 282, 180, 334.2], 'printed p.38, table (1)'),
+    'HGLA': (41, [130, 288, 208, 333.9], 'printed p.39, table (2)'),
+    'HGWA': (42, [80, 281, 182, 326.2], 'printed p.40, table (3)'),
+    'HGWB': (43, [100, 281, 212, 326.7], 'printed p.41, table (4)'),
+    'HGWC': (44, [80, 291, 182, 337.1], 'printed p.42, table (5)'),
 }
+
+
+def _block_specs():
+    out = {}
+    for series, table in (('HGH', _HGH), ('HGL', _HGL), ('HGW', _HGW)):
+        for size, r in table.items():
+            for mount in ('ABC' if series == 'HGW' else 'A'):
+                page, clip, where = VIEWS[series+mount]
+                H, H1, W = r[0], r[1], r[3]
+                out[series+size+mount] = dict(
+                    url=URL, page=page, clip=clip, stroke_pt=.5,
+                    size_mm=(W, H-H1), origin_mm=(0, (H+H1)/2),
+                    source_html='HIWIN G99TE24-2410 '+where)
+    return out
+
+
+BLOCK_DRAWINGS = _block_specs()
 
 
 def drawing(code):
     part = parse(code)
     if part.kind == 'block':
-        if part.series != 'HGW' or part.mount != 'A':
-            raise ValueError('GAP: this block front-view vector path selection is not established')
-        return dict(BLOCK_DRAWINGS[part.size], plane='x',
-                    at=-part.block['L1']/2, pad=.1,
-                    source_html='HIWIN G99TE24-2410 printed p.40, table (3)')
+        return dict(BLOCK_DRAWINGS[part.series+part.size+part.mount], plane='x',
+                    at=-part.block['L1']/2, pad=.1)
     return dict(DRAWINGS[part.size], plane='x', at=0, pad=.1,
                 source_html='HIWIN G99TE24-2410 printed p.43, table (6)')
 
@@ -47,7 +64,7 @@ def dimensions(code, props, drw):
     y0, y1, z0, z1 = props['bbox']
     if part.kind == 'block':
         return [dict(item=label, tier=1, printed=expected, drawing=None,
-                     ours=value, tol=.005, note='Printed block envelope; flange and raceways omitted')
+                     ours=value, tol=.005, note='Printed block envelope; raceways omitted')
                 for label, expected, value in [('W', part.block['W'], y1-y0),
                                                ('H-H1', part.block['H']-part.block['H1'], z1-z0)]]
     return [dict(item=label, tier=1, printed=part.rail[label], drawing=None,
@@ -81,16 +98,20 @@ def notes(code, props, drw):
     part = parse(code)
     if part.kind == 'block':
         return [
-            'Diagnostic HGW-CA/HA front view, printed p.40 table (3), at the first steel block face. Flange steps and raceways are not modeled.',
+            'Diagnostic front view, '+BLOCK_DRAWINGS[part.series+part.size+part.mount]['source_html']
+            + ', at the first steel block face. Raceways, chamfers and the sloped flange underside are not modeled.',
             'Two-axis W/(H-H1) scale ratio x/y: '
-            f"{drw.get('scale_x_vs_y', 1):.6f}; half-stroke uncertainty: {drw.get('stroke_mm', 0)/2:.6f} mm. No back-solving or tuning.",
-            'GAP: diagnostic outline only; the simplified envelope cannot match the complete block outline or establish mass. Other block families and mounting types still need overlays.'
+            f"{drw.get('scale_x_vs_y', 1):.6f}; half-stroke uncertainty: {drw.get('stroke_mm', 0)/2:.6f} mm. "
+            'The view is drawn to scale for size 25 only. No back-solving or tuning.',
+            'Drawn-only values from the size 25 views, scaled for other sizes as appearance, approximate: '
+            'side step depth into the face, flange block body width, end-cap width and screw clearance diameter.',
+            'GAP: diagnostic outline only; the simplified block cannot match the complete outline or establish mass.'
         ]
     return [
         'Diagnostic rail end-face comparison at x=0, before the first mounting hole. The rail body is currently an envelope; the drawn raceways are not modeled.',
         'Printed p.43 reuses one schematic for all sizes. Two-axis scale ratio x/y: '
         f"{drw.get('scale_x_vs_y', 1):.6f}; half-stroke uncertainty: {drw.get('stroke_mm', 0)/2:.6f} mm. No back-solving or tuning.",
-        'Top-mounted rails use the same external profile schematic; hidden bottom-mount thread lines are excluded by stroke width. No hole comparison claimed by this section.',
-        'GAP: block overlays and complete flange/raceway geometry remain unverified.',
+        'Top-mounted rails use the same external profile schematic; hidden bottom-mount thread lines are excluded by stroke width. No hole comparison is claimed by this section.',
+        'GAP: complete raceway geometry remains unverified.',
         'GAP: block balls, seals and end caps and rail raceways are omitted; envelope volumes cannot establish catalog masses.'
     ]

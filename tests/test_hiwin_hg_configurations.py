@@ -6,7 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]/'vendors/hiwin/hg/guideway/parametric'
 PREFIXES = {'HGR20R1000': 'c3_', 'HGR25T640': 'c4_',
             **{name: 'g'+name+'_' for name in
-               ('blockA', 'blockB', 'setRA', 'setRB', 'setTA', 'setTB')}}
+               ('blockS', 'blockF', 'setRS', 'setRF', 'setTS', 'setTF')}}
 
 
 class ConfigurationTests(unittest.TestCase):
@@ -19,9 +19,10 @@ class ConfigurationTests(unittest.TestCase):
                               if c['command'] == 'config.configure']
             self.assertEqual(len(configurations), 1)
             config = configurations[0]
-            # Deliberately stay below 128, including both dimension and feature
-            # columns; the former 646-column table failed before insertion.
-            self.assertLessEqual(len(config['params'])+len(config['features']), 128)
+            # Stay within the largest configuration table that ships in this
+            # repository (341 columns, misumi.hfs.extrusion); the former
+            # 646-column table failed before insertion.
+            self.assertLessEqual(len(config['params'])+len(config['features']), 341)
             self.assertEqual(config['params'], [])
             features = set(config['features'])
             rows = [c['params'] for c in commands if c['command'] == 'config.row']

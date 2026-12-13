@@ -35,7 +35,7 @@ class CountUnitTests(unittest.TestCase):
                 for key, value in command['params'].items():
                     if key.startswith('count'):
                         check(value)
-        self.assertIn('gsetRA_block_count', checked)
+        self.assertIn('gsetRS_block_count', checked)
         self.assertIn('c3_hole_count', checked)
 
     def test_all_declared_integer_inputs_and_count_parameters_have_unit_none(self):

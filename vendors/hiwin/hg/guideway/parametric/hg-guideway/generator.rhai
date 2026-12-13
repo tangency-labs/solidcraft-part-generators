@@ -163,7 +163,8 @@ fn block_or_set(code) {
     if tail != "" { refuse("invalid", "accuracy/suffix order: preload, accuracy, material, matched rails, accessories, S7 p.23"); }
     let topology = "block";
     if assembly { topology = "set"+mounting; }
-    if mount == "B" { topology += "B"; } else { topology += "A"; }
+    // S: square block (HGH, HGL). F: flange block (HGW); its mounting type only changes the hole values.
+    if kind == "W" { topology += "F"; } else { topology += "S"; }
     let prefix = "g"+topology+"_";
     let params = #{ ordering_code: code };
     if assembly {
@@ -184,7 +185,12 @@ fn block_or_set(code) {
     let mapping = #{ steel_length: "L1", width: "W", top: "H", bottom: "H1", overall_length: "L", spacing_b: "B", spacing_c: "C", tap_depth: "depth" };
     for key in mapping.keys() { params[prefix+"block0_"+key] = table("blocks",stem,mapping[key]).to_string(); }
     params[prefix+"block_bore"] = table("blocks",stem,"bore").to_string();
-    if mount == "B" { params[prefix+"block0_hole_d"] = table("blocks",stem,"bore").to_string(); }
+    params[prefix+"block0_side_step"] = table("blocks",stem,"step").to_string();
+    params[prefix+"block0_side_depth"] = table("auxiliary",stem,"T").to_string();
+    if kind == "W" {
+        let flange = #{ flange_depth: "flange", body_width: "body", end_width: "endw", relief_d: "relief" };
+        for key in flange.keys() { params[prefix+"block0_"+key] = table("blocks",stem,flange[key]).to_string(); }
+    }
     params[prefix+"block0_channel_width"] = table("rails",size,"WR").to_string();
     params[prefix+"block0_channel_top"] = table("rails",size,"HR").to_string();
     if preload == "" { preload = "NONE"; }

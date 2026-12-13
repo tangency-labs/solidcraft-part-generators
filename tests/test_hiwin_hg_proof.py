@@ -7,14 +7,16 @@ parse = importlib.import_module('vendors.hiwin.hg.guideway.src.catalogue').parse
 
 
 class HGProofTests(unittest.TestCase):
-    def test_hgw_front_face_per_size(self):
-        for size in proof.BLOCK_DRAWINGS:
-            code = 'HGW'+size+'CA'
+    def test_every_family_size_and_mount_has_its_own_front_view(self):
+        pages = {'HGH': {'A': 40}, 'HGL': {'A': 41}, 'HGW': {'A': 42, 'B': 43, 'C': 44}}
+        self.assertEqual(len(proof.BLOCK_DRAWINGS), 8+6+8*3)
+        for key in proof.BLOCK_DRAWINGS:
+            code = key[:5]+'C'+key[5]
             with self.subTest(code=code):
                 p = parse(code)
                 d = proof.drawing(code)
                 self.assertAlmostEqual(d['at'], -p.block['L1']/2)
-                self.assertEqual(d['page'], 42)
+                self.assertEqual(d['page'], pages[p.series][p.mount])
                 self.assertEqual(d['size_mm'], (p.block['W'], p.block['H']-p.block['H1']))
         self.assertEqual(proof.drawing('HGW20CA2R1000')['at'], 0)
 

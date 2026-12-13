@@ -31,8 +31,7 @@ class GuidewayTests(unittest.TestCase):
         proof = importlib.import_module('vendors.hiwin.hg.guideway.src.proof')
         self.assertEqual(set(proof.DRAWINGS), set(HG.SIZES))
         self.assertEqual(proof.drawing('HGR20R1000')['at'], 0)
-        with self.assertRaisesRegex(ValueError, 'GAP'):
-            proof.drawing('HGH20CA')
+        self.assertIn('table (1)', proof.drawing('HGH20CA')['source_html'])
 
 
 class MountingMeasurementTests(unittest.TestCase):
@@ -79,8 +78,8 @@ class PrintedAuditTests(unittest.TestCase):
                 checker.catalogue_gaps(rows, part)
                 labels = [r[1] for r in rows.rows]
                 if part.kind != 'rail':
-                    self.assertIn('block T', labels)
-                    self.assertNotIn('block H3', labels)
+                    # T, T1 and T2 are measured from the model, so they are not omissions.
+                    self.assertFalse({'block T', 'block T1', 'block T2', 'block H3'} & set(labels))
                     self.assertIn('block mass kg', labels)
                 if part.kind != 'block':
                     self.assertIn('rail mass kg/m', labels)
@@ -204,7 +203,7 @@ class HoleDepthTests(unittest.TestCase):
         self.assertTrue(any(r[0] is False for r in self.measure('HGR20R1000', 8.5, shifted=True)))
 
     def test_depth_does_not_hide_displaced_boundaries(self):
-        for code, depth in [('HGR20R1000', 8.5), ('HGR25T640', 12), ('HGH20CA', 6), ('HGW30CA', 8.5)]:
+        for code, depth in [('HGR20R1000', 8.5), ('HGR25T640', 12), ('HGH20CA', 6), ('HGW30CA', 16)]:
             with self.subTest(code=code):
                 rows = self.measure(code, depth, z_shift=1)
                 self.assertTrue(any(r[0] is False and ' Z' in r[1] for r in rows))
@@ -257,7 +256,7 @@ class ReaderLookupTests(unittest.TestCase):
         recipe = json.loads((design/'hg-guideway.recipe.json').read_text())
         configs = {c['params']['name'] for c in recipe['commands'] if c['command']=='config.row'}
         manifest = tomllib.loads((design/'generator.toml').read_text())
-        for topology in ('blockA','blockB','setRA','setRB','setTA','setTB'):
+        for topology in ('blockS','blockF','setRS','setRF','setTS','setTF'):
             self.assertIn(topology, configs)
             self.assertIn(topology, manifest['rows'])
 

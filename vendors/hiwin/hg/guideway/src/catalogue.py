@@ -51,6 +51,26 @@ for _r in read_csv(DATA / "rails.csv"):
 _PARAMS = {_r["name"]: _r["value"] for _r in read_csv(DATA / "params.csv")}
 MAX_LEN = num(_PARAMS["max_len"])
 MAX_LEN_STAINLESS = num(_PARAMS["max_len_stainless"])      # Table 2-1-27 note 4: HGR15/20/25 stainless
+# Flange thickness T1 and the B/C mounting boss thickness T2, printed per block (pp.40-42).
+_FLANGE = {_r["key"]: (num(_r["T1"]), num(_r["T2"])) for _r in read_csv(DATA / "block-details.csv") if _r["key"].startswith("HGW")}
+
+# Profile features the tables do not dimension. They are measured on the size 25 front and side views (drawn to scale for
+# size 25: W, H, B, T, T1, T2 and M agree with the printed values) and scaled with W or M for other sizes: appearance,
+# approximate. Side step: the recess below T on one side face. Body width: the flange block below the flange, a single
+# step standing for the drawn sloped face. End width: the end cap below the flange. Relief: the screw clearance below each hole.
+SIDE_STEP = {"H": 0.305 / 48, "L": 0.305 / 48, "W": 0.697 / 70}
+BODY_WIDTH, END_WIDTH, RELIEF = 0.77, 46.4 / 70, 11.0 / 8
+
+
+def profile(kind: str, block: dict) -> dict:
+    """Appearance dimensions of one block, from the size 25 views."""
+    out = {"side_step": round(SIDE_STEP[kind] * block["W"], 3)}
+    if kind == "W":
+        out.update(body_width=round(BODY_WIDTH * block["W"], 3), end_width=round(END_WIDTH * block["W"], 3),
+                   relief_d=round(RELIEF * block["thread_size"], 3))
+    return out
+
+
 STAINLESS_OK = set(_PARAMS["stainless_sizes"].split("|"))   # model number note 5: HG15C, HG20C, HG25C
 
 def block_dims(kind: str, size: str, load: str, mount: str) -> dict:
@@ -72,10 +92,15 @@ def block_dims(kind: str, size: str, load: str, mount: str) -> dict:
         raise CodeError(f"HGW{size}{load}{mount} load class: not listed for this size, S7 pp.38-42 (HG15 has C only)")
     C, L1, L = cl
     d = dict(H=H, H1=H1, N=N, W=W, B=B, B1=B1, C=C, L1=L1, L=L)
+    T1, T2 = _FLANGE[f"HGW{size}{load}{mount}"]
+    d.update(T=T, T1=T1, thread_size=float(M[1:]))
+    # A: tapped through the flange (T1). B: clearance hole, C: tapped, both through the thinner boss (T2).
     if mount == "B":
-        d.update(M=f"O{dB:g}", M_depth=None, hole="through", hole_d=dB)
+        d.update(M=f"O{dB:g}", M_depth=T2, T2=T2, hole="through", hole_d=dB)
+    elif mount == "C":
+        d.update(M=M, M_depth=T2, T2=T2, hole="thread")
     else:
-        d.update(M=M, M_depth=T, hole="thread")
+        d.update(M=M, M_depth=T1, hole="thread")
     return d
 
 # Model number, section 2-1-3: HG W 25 C A E 2 R 1600 E ZA P M II + DD/E2+RC  (spaces optional).

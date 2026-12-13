@@ -20,7 +20,7 @@ class BlockGrammarTests(unittest.TestCase):
                 for key, value in case.items():
                     if not key.startswith('reader_'):
                         self.assertEqual(getattr(part, key), value)
-                topology = ('set'+part.rail_mount if part.kind=='set' else 'block') + ('B' if part.mount=='B' else 'A')
+                topology = ('set'+part.rail_mount if part.kind=='set' else 'block') + ('F' if part.series=='HGW' else 'S')
                 self.assertEqual(case['reader_configuration'], topology)
                 self.assertEqual(case['reader_fields'], dict(preload_code=part.preload or 'NONE', accuracy_code=part.precision or 'NONE', material_code=part.material, accessory_code=part.options or 'NONE'))
 

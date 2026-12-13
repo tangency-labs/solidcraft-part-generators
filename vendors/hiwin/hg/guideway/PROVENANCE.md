@@ -14,7 +14,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |----|----------|-----|-----------|
 | S7 | HIWIN "Linear Guideway" catalog, form G99TE24-2410 (2024), HG Series, Heavy Load Ball Type (section 2-1); page numbers are the printed ones, PDF page = printed + 3 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | p.22-23 (2-1-3 model number), p.37 (2-1-12, Table 2-1-27 rail lengths, Eq. 2.1), p.38-43 (2-1-13 dimension tables (1), (3), (4), (5), (6); (2) HGL on p.39 is not used) |
 
-13 cited rows (2 approximate, 11 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+15 cited rows (3 approximate, 12 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -22,7 +22,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 77 | Block H, H1, N, W, B, B1 (and C, L1, L per load class C/H) for HGH 15-65 (table (1), HGH-CA/HA; HG15 has CA only) |  | S7 | p.38 | published |
 | 78 | Block thread M x depth l for HGH (M4x5 ... M16x20) |  | S7 | p.38 "Mxl" | published |
 | 79 | Block H, H1, N, W, B, B1, C, L1, L for HGW 15-65 (tables (3)-(5), flange) |  | S7 | p.40-42 | published |
-| 80 | HGW-CA / HGW-CC mounting thread M and its length T (M5/6 ... M16/25) |  | S7 | p.40, p.42 "M", "T" | published |
+| 80 | HGW-CA / HGW-CC mounting thread M (M5 ... M16) |  | S7 | p.40, p.42 "M" | published |
 | 81 | HGW-CB mounting through-hole diameter (O4.5 ... O16, the "M" column of table (4)) |  | S7 | p.41 | published |
 | 82 | Rail WR, HR, D, h, d, P, E and the mounting bolt for HGR-R 15-65 |  | S7 | p.38-43 rail columns | published |
 | 83 | Rail HGR-T: tapped hole S (M5 ... M20) and depth h, same WR, HR, P, E |  | S7 | p.43 table (6) | published |
@@ -31,6 +31,8 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 86 | Stainless steel only for HG15C, HG20C, HG25C |  | S7 | p.23 note 5 | published |
 | 87 | Block envelope W x L x (H - H1) with the rail channel cut to the rail envelope WR x (HR - H1); rail drawn as a WR x HR box |  |  | - | approximate |
 | 88 | Gap of 10 mm between two blocks on one rail |  |  | - | approximate |
+| 89 | Block T (side face step below the top), T1 (flange thickness, HGW) and T2 (boss thickness at the mounting holes, HGW B and C) |  | S7 | p.38-42 | published |
+| 90 | Unprinted profile features: side step depth into the face (0.305 mm HGH/HGL, 0.697 mm HGW at size 25), flange body width (0.77 W), end-cap width below the flange (46.4/70 W), screw clearance below each flange hole (11/8 M) |  | S7 | p.38, p.42 | approximate |
 
 Data tables (every row cites a source id and page):
 
@@ -42,7 +44,7 @@ Data tables (every row cites a source id and page):
 - `data/rail-masses.csv`: 16 rows
 - `data/rails.csv`: 8 rows
 
-Sources hash: `sha256:2a0c3e2d621ebccbac940d07debf19eeb9b52b4c661e2fe7b7ae5da0aab33aa9` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:6e6bced0bd604fbaa3803c0c8171332e1ea39fe9db3033af5239b53d7425a51a` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -58,10 +60,11 @@ Sources hash: `sha256:2a0c3e2d621ebccbac940d07debf19eeb9b52b4c661e2fe7b7ae5da0aa
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- Draft envelope geometry only; flange steps and raceways await catalog vector measurement. No drawing-match claim.
+- Simplified blocks and rails: raceways, chamfers and the sloped flange underside are not modeled. No drawing-match claim.
+- Side step depth, flange block body width, end-cap width and screw clearance diameter are appearance, approximate (drawn only on the size 25 views and scaled for other sizes).
 - Standard block and assembly fields drive nominal envelope parameters; special E geometry, matched multi-rail axes and RC accessories remain unsupported.
 - Seals, chamfers, preload and accuracy effects are not modeled. End-cap envelopes, screw-port diameters/depths and grease-fitting shape/diameter are appearance, approximate; printed accessory positions and projection are parameterized.
-- Mass is a GAP: balls, seals, end caps, flange steps and rail raceways are omitted; envelope volumes do not represent complete catalog parts.
+- Mass is a GAP: balls, seals, end caps and raceways are omitted; envelope volumes do not represent complete catalog parts.
 - Block placement and 10 mm spacing are illustration choices.
 
 ## Stamp stored on a placed part
@@ -71,7 +74,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.hg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:2a0c3e2d621ebccbac940d07debf19eeb9b52b4c661e2fe7b7ae5da0aab33aa9"
+  "sources_hash": "sha256:6e6bced0bd604fbaa3803c0c8171332e1ea39fe9db3033af5239b53d7425a51a"
 }
 ```
 
