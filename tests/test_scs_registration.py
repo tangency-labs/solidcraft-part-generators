@@ -120,6 +120,36 @@ class CylinderProbes(unittest.TestCase):
         self.assertEqual(cylinder_observations(faces, 'slit')['D'], 40)
         self.assertNotIn('D', cylinder_observations(faces[:1], 'slit'))
 
+    def test_split_outer_diameter_uses_walls_and_detects_wrong_radius(self):
+        from vendors.misumi.scs.collar.src.check import cylinder_observations, evaluate_mounting
+        from vendors.misumi.scs.collar.src.catalog import split_samples
+        from vendors.misumi.scs.collar.src.check import mounting_requirements
+        seen = set()
+        for code in split_samples():
+            _, bounds, _ = mounting_requirements(code, 'split-standard')
+            key = (bounds['D'], bounds['D1'])
+            if key in seen:
+                continue
+            seen.add(key)
+            bore = sum(bounds['D']) / 4
+            outer = sum(bounds['D1']) / 4
+            for radius, valid in ((outer, True), (bounds['D1'][1] / 2 + .01, False)):
+                # Opposite halves have arbitrary axial origins and directions.
+                faces = [self.cylinder(r, [0, 0, z], [0, 0, direction])
+                         for r in (bore, radius)
+                         for z, direction in ((-17, 1), (39, -1))]
+                observed = cylinder_observations(faces, 'split-standard')
+                self.assertEqual(observed['D1'], 2 * radius)
+                rows = evaluate_mounting(code, 'split-standard', observed).rows
+                self.assertIs(next(r[0] for r in rows if r[1] == 'D1'), valid)
+
+    def test_ambiguous_outer_walls_remain_a_gap(self):
+        from vendors.misumi.scs.collar.src.check import cylinder_observations
+        for radii in ((5,), (5, 10, 11)):
+            faces = [self.cylinder(r, [0, 0, 0], [0, 0, 1]) for r in radii]
+            self.assertNotIn('D1', cylinder_observations(faces, 'split-standard'))
+
+
 
 class ThroughMounting(unittest.TestCase):
     def test_both_mounting_diameters_fail_independently(self):

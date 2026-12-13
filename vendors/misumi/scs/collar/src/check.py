@@ -298,6 +298,7 @@ def cylinder_observations(faces, family):
     # Exactly two centered radii identify the inner and outer walls.
     if len(centered) == 2 and centered[0]['radius'] != centered[1]['radius']:
         observations['D'] = 2 * min(c['radius'] for c in centered)
+        observations['D1'] = 2 * max(c['radius'] for c in centered)
     if family == 'shoulder' and len(centered) == 3:
         radii = sorted(c['radius'] for c in centered)
         if radii[0] < radii[1] < radii[2]:
