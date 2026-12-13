@@ -77,6 +77,7 @@ def dimensions(code, props, drw):
     # silhouette must never be mistaken for mounting bores.
     from math import hypot, pi, sqrt, isfinite
     circles = []
+    bores = []
     for loop in props.get('loops', [])[1:]:
         if not loop or not all(edge.arc for edge in loop):
             continue
@@ -96,9 +97,23 @@ def dimensions(code, props, drw):
             continue
         if abs(abs(sum(edge.sw for edge in loop))-2*pi) > 1e-6:
             continue
-        if hypot(*first.c) > .005:
+        if hypot(*first.c) <= 1e-6:
+            bores.append(first)
+        elif hypot(*first.c) > .005:
             circles.append(first)
     source = 'MISUMI 2019 US p.'+part.spec['page']
+    nominal = float(part.size.rstrip('M'))
+    deviation = float(part.spec['bore_tol'])
+    # The proof renderer supports symmetric bands only. Express the printed
+    # one-sided H7 interval by its midpoint and half-width, explicitly named.
+    # This changes neither printed limit; no value comes from design tables.
+    rows.append(dict(item='Bore D H7 (limit midpoint)', tier=1,
+                     printed=nominal+deviation/2, drawing=None,
+                     ours=2*bores[0].r if len(bores) == 1 else None,
+                     tol=deviation/2+1e-6,
+                     note=source+f'; printed limits {nominal:g} to {nominal+deviation:g} mm; '
+                     'reference is the derived limit midpoint, not a printed nominal; '
+                     '1e-6 mm measurement allowance. Closed central section loop only.'))
     for index, (y, z) in enumerate(((1, 0), (-1, 0), (0, 1), (0, -1)), 1):
         pitch = float(part.spec['pitch'])
         found = [edge for edge in circles

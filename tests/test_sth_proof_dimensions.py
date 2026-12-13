@@ -36,9 +36,10 @@ class FrontDimensions(unittest.TestCase):
                     part = support.parse(typ+size)
                     with self.subTest(code=part.code):
                         rows = proof.dimensions(part.code, section(part), {})
-                        self.assertEqual(len(rows), 10 if part.square else 8)
+                        self.assertEqual(len(rows), 11 if part.square else 9)
                         for row in rows:
-                            self.assertAlmostEqual(row['ours'], row['printed'])
+                            from runtime.proof.page import evaluate
+                            self.assertTrue(evaluate(row)[1])
 
     def test_missing_and_wrong_holes_do_not_echo_expected_values(self):
         part = support.parse('STHRB12')
@@ -103,3 +104,36 @@ class FrontDimensions(unittest.TestCase):
             props['loops'][2][0].sw = value
             rows = {row['item']: row for row in proof.dimensions(part.code, props, {})}
             self.assertIsNone(rows['Mounting hole 1 diameter']['ours'])
+
+
+    def test_bore_h7_limits_for_every_family_and_size(self):
+        from runtime.proof.page import evaluate
+        for typ, sizes in (('STHRB', support.SIZES), ('STHSB', support.SQUARE_SIZES),
+                           ('STHRBN', support.THICK_SIZES),
+                           ('STHSBN', support.THICK_SQUARE_SIZES)):
+            for size in sizes:
+                part = support.parse(typ+size)
+                nominal = float(size.rstrip('M'))
+                upper = nominal+float(part.spec['bore_tol'])
+                for diameter, expected in ((nominal, True), (upper, True),
+                                           (nominal-1e-7, True), (upper+1e-7, True),
+                                           (nominal-2e-6, False), (upper+2e-6, False)):
+                    with self.subTest(code=part.code, diameter=diameter):
+                        props = section(part)
+                        props['loops'][1] = circle(0, 0, diameter/2)
+                        row = next(r for r in proof.dimensions(part.code, props, {})
+                                   if r['item'].startswith('Bore D'))
+                        self.assertEqual(evaluate(row)[1], expected)
+                        self.assertAlmostEqual(row['ours'], diameter)
+                        self.assertIn('printed limits', row['note'])
+
+    def test_missing_ambiguous_and_open_bores_stay_missing(self):
+        part = support.parse('STHRB12')
+        for replacement in ([], [circle(0, 0, 6), circle(0, 0, 6)],
+                            [[Edge((6, 0), (-6, 0), (0, 6))]],
+                            [circle(.01, 0, 6)], [circle(float('nan'), 0, 6)]):
+            props = section(part)
+            props['loops'][1:2] = replacement
+            row = next(r for r in proof.dimensions(part.code, props, {})
+                       if r['item'].startswith('Bore D'))
+            self.assertIsNone(row['ours'])

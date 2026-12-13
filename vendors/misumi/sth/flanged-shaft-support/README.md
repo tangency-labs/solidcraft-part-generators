@@ -77,3 +77,10 @@ pitches and both square-flange K widths from section edges. Missing or open
 hole loops and absent flats produce missing measurements. These section
 measurements do not resolve the shared catalog schematic distortion or
 replace the independent runtime specification checks.
+
+The front proof also measures bore D from one closed central section loop.
+Its symmetric comparison uses the midpoint and half-width of the printed H7
+limits, plus a 1e-6 mm measurement allowance. The row names this derived
+reference explicitly; it is not a replacement nominal diameter. Missing, open,
+displaced or duplicate central loops yield no bore measurement. The source
+remains p.294 for standard sleeves and p.296 for thick sleeves.
