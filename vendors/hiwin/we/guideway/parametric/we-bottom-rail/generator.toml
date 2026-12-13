@@ -2049,3 +2049,9 @@ source = "S1"
 page = "72,75"
 status = "needs_review"
 note = "Standard end distance; nominal holes; raceways omitted; CI pending"
+
+[rows."21_100"]
+source = "S1"
+page = "72"
+status = "needs_review"
+note = "Equal ends from Eq.2.3; nominal holes; CI pending"

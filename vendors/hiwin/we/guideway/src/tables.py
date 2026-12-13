@@ -1,20 +1,23 @@
 """Design table projection; no SolidCraft or optional PDF dependencies."""
-from .catalogue import read
+from .catalogue import read, rail_layout
 
 
 def tables(design):
     if design in ('we-rail', 'we-bottom-rail'):
         mounting = 'R' if design == 'we-rail' else 'T'
         lengths = read('lengths')
-        rows = [['code', 'size', 'configuration', 'source', 'page']]
+        rows = [['code', 'size', 'configuration', 'source', 'page', 'end_distance']]
         for row in lengths:
             for value in range(100, int(row['max_length']) + 1):
-                if (value - 2 * int(row['E'])) % int(row['P']):
-                    continue
+                count, end = rail_layout(int(row['size']), value)
+                template_length = (count - 1) * int(row['P']) + 2 * int(row['E'])
+                if template_length < 100:
+                    template_length = 100
                 length = str(value)
                 for accuracy in ('C', 'H', 'P'):
                     rows.append(['WER' + row['size'] + mounting + length + accuracy,
-                                 row['size'], row['size'] + '_' + length, 'S1', '62,72' if mounting == 'R' else '62,72,75'])
+                                 row['size'], row['size'] + '_' + str(template_length), 'S1',
+                                 '62,72' if mounting == 'R' else '62,72,75', str(end)])
         return {('rail_codes.csv' if mounting == 'R' else 'bottom_rail_codes.csv'): rows}
     if design != 'we-guideway':
         raise ValueError(design)

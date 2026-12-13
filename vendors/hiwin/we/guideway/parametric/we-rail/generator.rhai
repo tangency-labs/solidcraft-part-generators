@@ -46,15 +46,17 @@ fn validate_rail(code, mounting) {
     }
 }
 
-// Development subset only: lengths with standard end distance per size, top mounting.
+// Equal-end rail lengths, S1 p.72 Eq.2.3.
 fn resolve(fields) {
     let code = fields.ordering_code.to_upper();
     validate_rail(code, "R");
     let configuration = table("rail_codes", code, "configuration");
-    if configuration == () {
-        refuse("end_distance", "p.72 Eq.2.3: this development design implements standard E only; a valid length requiring other end distances awaits modeling");
+    let rail_length = parse_int(code.sub_string(6, code.len() - 7));
+    let end_distance = table("rail_codes", code, "end_distance");
+    if configuration == () || end_distance == () {
+        refuse("end_distance", "p.72 Eq.2.3: no equal-end station layout is available");
     }
-    let params = #{ ordering_code: code };
+    let params = #{ ordering_code: code, rail_length: rail_length.to_string(), end_distance: end_distance.to_string() };
     let props = #{ part_number: code, description: "HIWIN WE rail development envelope. S1 pp.72-73. Raceway geometry, rounds and chamfers not modeled. Nominal mounting holes. Not made or checked by HIWIN." };
     #{ configuration: configuration.to_string(), parameters: params, properties: props }
 }

@@ -128,7 +128,7 @@ class RailRecipe(unittest.TestCase):
         commands = json.loads((design / 'we-rail.recipe.json').read_text())['commands']
         configs = [c['params'] for c in commands if c['command'] == 'config.row']
         self.assertEqual({c['name'] for c in configs},
-                         {str(size) + '_' + length for size, row in LENGTHS.items()
+                         {'21_100'} | {str(size) + '_' + length for size, row in LENGTHS.items()
                           for length in map(str, range(100, int(row['max_length']) + 1))
                           if (int(length) - 2 * int(row['E'])) % int(row['P']) == 0})
         for config in configs:
@@ -139,11 +139,11 @@ class RailRecipe(unittest.TestCase):
                                  ('hole_pitch', 'P'), ('end_distance', 'E'),
                                  ('row_spacing', 'WB'), ('hole_d', 'd'),
                                  ('counterbore_d', 'D'), ('counterbore_depth', 'h')]:
-                self.assertEqual(float(values['param:' + param]), float(spec[label]))
+                self.assertEqual(float(values['param:' + param]), (25 if config['name'] == '21_100' and label == 'E' else float(spec[label])))
             length = int(values['param:rail_length'])
             count, end = rail_layout(size, length)
             self.assertGreaterEqual(count, 2)
-            self.assertEqual(end, float(spec['E']))
+            self.assertEqual(end, 25 if config['name'] == '21_100' else float(spec['E']))
             self.assertEqual(sum(not v for k, v in values.items() if k.startswith('suppress:')), 4 * count)
             self.assertLess(float(spec['D']), float(spec['WB']))
             self.assertLess(float(spec['h']), float(spec['HR']))
@@ -276,7 +276,7 @@ class BottomRailRecipe(unittest.TestCase):
         commands = json.loads((path / 'we-bottom-rail.recipe.json').read_text())['commands']
         holes = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
         configs = [c['params'] for c in commands if c['command'] == 'config.row']
-        self.assertEqual(len(configs), sum(
+        self.assertEqual(len(configs), 1 + sum(
             (length - 2 * int(row['E'])) % int(row['P']) == 0
             for row in LENGTHS.values() for length in range(100, 4001)))
         for config in configs:
@@ -393,3 +393,22 @@ class RailReaderRules(unittest.TestCase):
                          'options', 'special', 'accuracy', 'length', 'end_distance'):
                 self.assertIn(f'refuse("{rule}",', reader)
             self.assertIn('configuration.to_string()', reader)
+
+
+class AllRailLengths(unittest.TestCase):
+    def test_all_lengths_select_matching_station_topology(self):
+        import json
+        for design in ('we-rail', 'we-bottom-rail'):
+            path = ROOT / 'vendors/hiwin/we/guideway/parametric' / design
+            commands = json.loads((path / (design + '.recipe.json')).read_text())['commands']
+            configs = {c['params']['name']: c['params']['values']
+                       for c in commands if c['command'] == 'config.row'}
+            rows = next(iter(tables(design).values()))
+            self.assertEqual(len(rows) - 1, 5 * 3901 * 3)
+            for row in rows[1:]:
+                part = parse(row[0])
+                values = configs[row[2]]
+                active = sum(not v for k, v in values.items() if k.startswith('suppress:'))
+                self.assertEqual(active, part.stations * (4 if design == 'we-rail' else 2), row[0])
+                self.assertEqual(float(row[-1]), part.end, row[0])
+                self.assertEqual((part.stations - 1) * float(part.spec['P']) + 2 * float(row[-1]), part.length)
