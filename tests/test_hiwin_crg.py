@@ -422,3 +422,40 @@ class CRGRailLayoutTests(unittest.TestCase):
             reader.standard_rail_layout(reader.ordering('CRGH20CAZAP+CS'))
         layout = reader.standard_rail_layout(reader.ordering('CRGH20CA2R100ZAPII+CS'))
         self.assertEqual(layout.centers, (20, 50, 80))
+
+class CRGFieldDiagnosticTests(unittest.TestCase):
+    def test_invalid_fields_name_the_broken_rule(self):
+        cases = {
+            'HG20CAZAP+CS': 'model prefix',
+            'CRGH16CAZAP+CS': 'size must',
+            'CRGH20CCZAP+CS': 'not tabulated',
+            'CRGH20AAZAP+CS': 'load/mounting',
+            'CRGH20CAZCP+CS': 'preload code',
+            'CRGH20CAZAQ+CS': 'accuracy',
+            'CRGH20CAZAP': 'end in',
+            'CRGH20CAZAP+SS+CS': 'protection',
+            'CRGH20CA0R1000ZAPII+CS': 'blocks per rail',
+            'CRGH20CA2B1000ZAPII+CS': 'assembly requires',
+            'CRGR20B1000P+CS': 'rail mounting',
+            'CRGR20R99P+CS': '100–4000',
+            'CRGR20R1000SP+CS': 'accuracy',
+        }
+        for code, rule in cases.items():
+            with self.subTest(code=code):
+                with self.assertRaisesRegex(ValueError, rule):
+                    reader.ordering(code)
+
+    def test_every_size_and_protection_preserves_ordering_fields(self):
+        for model in reader.BLOCKS:
+            for protection in ('SS', 'ZZ', 'KK', 'DD'):
+                suffix = '' if protection == 'SS' else '+' + protection
+                block = reader.ordering(model + 'ZAP' + suffix + '+CS')
+                self.assertEqual(block.protection, protection)
+                for preload in ('Z0', 'ZA', 'ZB'):
+                    for accuracy in ('H', 'P', 'SP', 'UP'):
+                        code = model + '2R1000' + preload + accuracy + 'II' + suffix + '+CS'
+                        assembly = reader.ordering(code)
+                        self.assertEqual((assembly.model, assembly.blocks,
+                                          assembly.matched_rails, assembly.protection,
+                                          assembly.preload, assembly.accuracy),
+                                         (model, 2, 'II', protection, preload, accuracy))

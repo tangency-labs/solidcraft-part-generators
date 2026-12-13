@@ -44,6 +44,61 @@ class Ordering:
     cover_strip: bool = True
 
 
+def ordering_error(code):
+    """Identify the first broken printed field, without accepting a request.
+
+    This diagnostic path never supplies defaults or repairs a code. The
+    complete grammar below remains the authority for acceptance.
+    """
+    prefix = re.match(r'CRG([HLWR])([0-9]+)', code)
+    if not prefix:
+        return 'p.173: model prefix must be CRGH, CRGL, CRGW or CRGR followed by a size'
+    family, size = prefix.groups()
+    if size not in RAILS:
+        return 'p.173: size must be 15, 20, 25, 30, 35, 45, 55 or 65'
+    tail = code[prefix.end():]
+    if family != 'R':
+        model = re.match(r'(CA|HA|CC|HC)(E?)', tail)
+        if not model:
+            return 'p.173: load/mounting code must be CA/HA for square blocks or CC/HC for flange blocks'
+        if 'CRG' + family + size + model[1] not in BLOCKS:
+            return 'pp.183–185: block type, size and load/mounting combination is not tabulated'
+        tail = tail[model.end():]
+        assembly = re.match(r'([0-9]+)R([0-9]+)(E?)', tail)
+        if assembly:
+            if int(assembly[1]) == 0:
+                return 'p.173: number of blocks per rail must be positive'
+            if not 100 <= int(assembly[2]) <= 4000:
+                return 'p.174: rail length must be 100–4000 mm'
+            tail = tail[assembly.end():]
+        elif re.match(r'[0-9]', tail):
+            return 'p.173: assembly requires positive block count followed by R and rail length'
+        preload = re.match(r'(Z0|ZA|ZB)', tail)
+        if not preload:
+            return 'p.173: preload code must be Z0, ZA or ZB (matched assemblies only)'
+        tail = tail[preload.end():]
+    else:
+        rail = re.match(r'R([0-9]+)(E?)', tail)
+        if not rail:
+            return 'p.173: rail mounting code must be R followed by length in millimeters'
+        if not 100 <= int(rail[1]) <= 4000:
+            return 'p.174: rail length must be 100–4000 mm'
+        tail = tail[rail.end():]
+    precision = re.match(r'(SP|UP|H|P)', tail)
+    if not precision or (family == 'R' and precision[1] not in ('H', 'P')):
+        return 'p.173: accuracy must be H/P; SP/UP is for matched assemblies only'
+    tail = tail[precision.end():]
+    if family != 'R':
+        matched = re.match(r'[IVXLCDM]+', tail)
+        if matched:
+            tail = tail[matched.end():]
+        if not tail.endswith('+CS'):
+            return 'p.173: block and assembly codes must end in +CS (cover strip)'
+        if tail not in ('+CS', '+ZZ+CS', '+KK+CS', '+DD+CS'):
+            return 'p.173: protection must be omitted (standard), +ZZ, +KK or +DD before +CS'
+    return 'p.173: unexpected or out-of-order fields; use the printed CRG model-number sequence'
+
+
 def ordering(code):
     """Decode standard and special requests without claiming geometry exists.
 
@@ -65,9 +120,7 @@ def ordering(code):
                          r'([1-9][0-9]*)R([1-9][0-9]*)(E?)(Z0|ZA|ZB)(H|P|SP|UP)([IVXLCDM]+)?)'
                          r'(?:\+(ZZ|KK|DD))?\+CS', code)
     if not block:
-        raise ValueError('p.173: CRG code requires a tabulated size and mounting type, '
-                         'preload and accuracy; blocks/assemblies end in +CS; '
-                         'rail mounting is R; protection is +ZZ, +KK or +DD')
+        raise ValueError(ordering_error(code))
     (model, size, special_block, preload, accuracy, count, length,
      special_rail, matched_preload, matched_accuracy, rails, protection) = block.groups()
     if model not in BLOCKS:

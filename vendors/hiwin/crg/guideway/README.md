@@ -63,3 +63,10 @@ ends (printed p.183), requiring `L = 2E + (n - 1)P`. For example, size 45 at
 and lengths needing nonstandard ends; it does not change the catalog ordering
 decoder's 100–4000 mm range (printed p.174). It does not establish a custom-cut
 end policy, generate geometry or enable rail insertion.
+
+Malformed ordering codes report the first identifiable broken field from printed
+p.173: model prefix, size, load/mounting combination, assembly count, rail
+mounting, preload, accuracy or protection. Rail lengths outside 100–4000 mm
+cite p.174. Diagnostics never repair a code or supply missing fields. Regression
+tests cover all 43 block variants with each protection option and all matched
+preload/accuracy combinations; these test decoding, not geometry insertion.
