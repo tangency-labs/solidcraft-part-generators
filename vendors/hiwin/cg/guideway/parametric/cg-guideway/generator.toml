@@ -3,67 +3,45 @@ id = "cg-guideway"
 name = "HIWIN CG rail"
 license = "Apache-2.0"
 model = "cg-guideway.sc"
+
 [parameters]
 code = { type = "text", min = 8, max = 100, escape = "[A-Za-z0-9+]" }
+
 [[template]]
 pattern = '{code}'
-[rows."CGR15R"]
+
+[rows."CGR15"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Nominal rail holes; raceways unfinished; CI pending"
-[rows."CGR15T"]
-source = "S149"
-page = "149"
-status = "needs_review"
-note = "Nominal rail holes; raceways unfinished; CI pending"
-[rows."CGR20R"]
+note = "Nominal rail holes; raceways not modeled; CI pending"
+
+[rows."CGR20"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Nominal rail holes; raceways unfinished; CI pending"
-[rows."CGR20T"]
-source = "S149"
-page = "149"
-status = "needs_review"
-note = "Nominal rail holes; raceways unfinished; CI pending"
-[rows."CGR25R"]
+note = "Nominal rail holes; raceways not modeled; CI pending"
+
+[rows."CGR25"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Nominal rail holes; raceways unfinished; CI pending"
-[rows."CGR25T"]
-source = "S149"
-page = "149"
-status = "needs_review"
-note = "Nominal rail holes; raceways unfinished; CI pending"
-[rows."CGR30R"]
+note = "Nominal rail holes; raceways not modeled; CI pending"
+
+[rows."CGR30"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Nominal rail holes; raceways unfinished; CI pending"
-[rows."CGR30T"]
-source = "S149"
-page = "149"
-status = "needs_review"
-note = "Nominal rail holes; raceways unfinished; CI pending"
-[rows."CGR35R"]
+note = "Nominal rail holes; raceways not modeled; CI pending"
+
+[rows."CGR35"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Nominal rail holes; raceways unfinished; CI pending"
-[rows."CGR35T"]
-source = "S149"
-page = "149"
-status = "needs_review"
-note = "Nominal rail holes; raceways unfinished; CI pending"
-[rows."CGR45R"]
+note = "Nominal rail holes; raceways not modeled; CI pending"
+
+[rows."CGR45"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Nominal rail holes; raceways unfinished; CI pending"
-[rows."CGR45T"]
-source = "S149"
-page = "149"
-status = "needs_review"
-note = "Nominal rail holes; raceways unfinished; CI pending"
+note = "Nominal rail holes; raceways not modeled; CI pending"

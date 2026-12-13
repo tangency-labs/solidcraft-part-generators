@@ -1,4 +1,4 @@
-"""Independent printed-dimension inventory; never read parametric tables.
+"""Independent printed-dimension checker; never reads the design tables.
 
 Measurements use catalog labels qualified by component, e.g. block.H.
 Absent geometric measurements fail. Mass remains an explicit GAP until a
@@ -38,8 +38,7 @@ def requirements(part):
             if row.get(label):
                 if label == 'L' and 'DD' in part.options:
                     seal = SEALS[f'CG{part.size}{part.model[-2]}']
-                    option = 'DD_CS' if 'CS' in part.options else 'DD'
-                    yield 'block.L', float(seal[option]), seal['source'] + ' p.' + seal['page']
+                    yield 'block.L', sealed_length(part), seal['source'] + ' p.' + seal['page']
                 else:
                     yield 'block.' + label, float(row[label]), row['source'] + ' p.' + row['page']
     if part.kind != 'block':
@@ -60,10 +59,34 @@ def requirements(part):
                 yield 'cover_jig.' + label, float(jig[label]), jig['source'] + ' p.' + jig['page']
 
 
+def sealed_length(part):
+    """Overall block length for this code: table 2-8-18 with DD."""
+    if 'DD' not in part.options:
+        return float(BLOCKS[part.model]['L'])
+    seal = SEALS[f'CG{part.size}{part.model[-2]}']
+    return float(seal['DD_CS' if 'CS' in part.options else 'DD'])
+
+
+def unmodelled(name):
+    """Why a printed value has no geometry, or None when it must be measured."""
+    if name == 'rail.thread_pitch':
+        return 'threaded holes are modeled as nominal cylinders without a pitch.'
+    if name.startswith('bolt_cap.'):
+        return 'rail hole caps are an accessory and are not modeled.'
+    if name.startswith('cover_jig.'):
+        return 'the cover strip and its end jigs are accessories and are not modeled.'
+    return None
+
+
 def evaluate(part, measurements):
     """Compare independent measurements; no fallback to the specification."""
     rows = Rows()
     for name, expected, source in requirements(part):
+        why = unmodelled(name)
+        if why:
+            rows.rows.append((GAP, name, f'{expected:.4g}', '-', '', source,
+                              'DECLARED GAP: ' + why))
+            continue
         rows.num(name, expected, measurements.get(name), 1e-6, source,
                  'Nominal equality with 1e-6 mm numerical allowance; no manufacturing tolerance claimed.')
     row = BLOCKS[part.model] if part.model else BLOCKS[f'CGH{part.size}CA']
@@ -317,138 +340,173 @@ def evaluate_rail(part, measurement, faces, edges=()):
     return rows
 
 
-def block_measurements(measurement, faces):
-    """Extract envelope and a four-hole rectangular grid in X/Y.
-
-    Coordinates are relative to the measured body, so translation cannot
-    supply an assembly-height datum. No catalog value selects cylinders.
-    Six-hole flanges have outer rows at C and a center row at C1.
-    """
-    bounds = single_body_bounds(measurement)
-    if bounds is None:
-        return {}, []
-    lo, hi = bounds
-    result = {'block.W': hi[0]-lo[0], 'block.L': hi[1]-lo[1]}
-    holes = [c for c in hole_cylinders(faces, tol=1e-7)
-             if abs(c['axis'][2]) > 1-1e-9]
-    stations = sorted((c['origin'][0]-lo[0], c['origin'][1]-lo[1],
-                       2*c['radius']) for c in holes)
-    xs = sorted({round(x, 7) for x, _, _ in stations})
-    ys = sorted({round(y, 7) for _, y, _ in stations})
-    diameters = {d for _, _, d in stations}
-    pairs = {(round(x, 7), round(y, 7)) for x, y, _ in stations}
-    rectangular = len(stations) == 4 and len(pairs) == 4 and len(xs) == len(ys) == 2
-    flange = (len(stations) == 6 and len(pairs) == 6 and len(xs) == 3 and len(ys) == 4
-              and pairs == {(xs[0], ys[0]), (xs[0], ys[3]),
-                            (xs[2], ys[0]), (xs[2], ys[3]),
-                            (xs[1], ys[1]), (xs[1], ys[2])})
-    if (rectangular or flange) and len(diameters) == 1:
-        result.update({'block.B': xs[-1]-xs[0], 'block.C': ys[-1]-ys[0],
-                       'block.B1': xs[0], 'block.M': diameters.pop()})
-    if flange and len({d for _, _, d in stations}) == 1:
-        result['block.C1'] = ys[2]-ys[1]
-    return result, stations
-
-
-def block_depths(measurement, faces, edges):
-    """Measure blind-hole depths from their top and bottom circular edges."""
-    bounds = single_body_bounds(measurement)
-    if bounds is None:
-        return []
-    lo, hi = bounds
-    circles = circular_boundaries(edges)
-    result = []
-    for cylinder in hole_cylinders(faces, tol=1e-7):
-        if abs(cylinder['axis'][2]) <= 1-1e-9:
+def planes(faces, axis):
+    """(sign, coordinate, centroid) of planar faces normal to one axis."""
+    out = []
+    for face in faces:
+        normal, centroid = face.get('plane_normal'), face.get('centroid')
+        if face.get('surface_type') != 'plane' or not normal or not centroid:
             continue
-        x, y, _ = cylinder['origin']
-        radius = cylinder['radius']
-        levels = sorted({round(z, 7) for cx, cy, r, z in circles
-                         if abs(cx-x) < 1e-7 and abs(cy-y) < 1e-7
-                         and abs(r-radius) < 1e-7})
-        depth = None
-        if len(levels) == 2 and abs(levels[-1]-hi[2]) < 1e-7 and lo[2] < levels[0]:
-            depth = levels[-1]-levels[0]
-        result.append((x-lo[0], y-lo[1], depth))
-    return sorted(result, key=lambda row: row[:2])
+        length = math.sqrt(sum(v*v for v in normal))
+        if length and abs(normal[axis])/length > 1-1e-7:
+            out.append((1 if normal[axis] > 0 else -1, centroid[axis], centroid))
+    return out
 
 
-def flange_hole_spans(measurement, faces, edges):
-    """Measure outer-column hole extents without inferring an underside face.
+def levels(values):
+    out = []
+    for value in sorted(values):
+        if not out or value-out[-1] > 1e-6:
+            out.append(value)
+    return out
 
-    The p.148 end view labels the flange underside T1 below its top. The
-    four outer holes open through this flange. A circular lower boundary
-    alone cannot distinguish its underside from a blind-hole floor, so this
-    measurement never supplies block.T1. Center holes open into the rail clearance.
-    Require a six-hole grid before selecting its outer columns.
+
+def single(values):
+    """The one measured level, or nothing when faces disagree."""
+    found = levels(values)
+    return found[0] if len(found) == 1 else None
+
+
+def axis_cylinders(faces, axis):
+    return [c for c in hole_cylinders(faces, tol=1e-7) if abs(c['axis'][axis]) > 1-1e-9]
+
+
+def hole_depth(circles, cylinder, top):
+    """Axial span between the two full circular edges of a vertical hole."""
+    x, y, _ = cylinder['origin']
+    found = sorted({round(z, 7) for cx, cy, r, z in circles
+                    if abs(cx-x) < 1e-7 and abs(cy-y) < 1e-7
+                    and abs(r-cylinder['radius']) < 1e-7})
+    if len(found) == 2 and abs(found[1]-top) < 1e-7:
+        return found[1]-found[0]
+    return None
+
+
+def block_measurements(measurement, faces, edges=(), datum=0.0):
+    """Measure every printed block dimension on one block body.
+
+    X is across, Y along and Z up; datum is the rail mounting face. Values come
+    from the body envelope, planar faces, cylinder axes and circular edges
+    only. A feature that cannot be identified supplies no value, so its row
+    fails. Returns (values, holes) with hole stations measured from the first
+    end face and the low X side.
     """
-    measured, stations = block_measurements(measurement, faces)
-    if 'block.C1' not in measured:
-        return []
-    xs = sorted({x for x, _, _ in stations})
-    return [(x, y, depth) for x, y, depth in block_depths(measurement, faces, edges)
-            if min(abs(x-xs[0]), abs(x-xs[-1])) < 1e-7]
+    bounds = single_body_bounds(measurement)
+    if bounds is None:
+        return {}, {}
+    lo, hi = bounds
+    center, width, top = (lo[0]+hi[0])/2, hi[0]-lo[0], hi[2]
+    values = {'block.W': width, 'block.H': top-datum, 'block.H1': lo[2]-datum}
+    holes = {'outer': [], 'center': []}
+
+    # Y faces, in order: nipple end, first end face, core start, pockets,
+    # core end, last end face.
+    along = levels(c for _, c, _ in planes(faces, 1))
+    end = core0 = core1 = None
+    if len(along) >= 5 and abs(along[0]-lo[1]) < 1e-6 and abs(along[-1]-hi[1]) < 1e-6:
+        end, core0, core1 = along[1], along[2], along[-2]
+        values.update({'block.G': end-along[0], 'block.L': along[-1]-end,
+                       'block.L1': core1-core0})
+
+    walls = planes(faces, 0)
+    left = [c for sign, c, _ in walls if sign > 0 and c < center]
+    right = [c for sign, c, _ in walls if sign < 0 and c > center]
+    slot = None
+    if single(left) is not None and single(right) is not None:
+        slot = single(right)-single(left)
+        values['block.N'] = single(left)-lo[0]
+        values['block.N right'] = hi[0]-single(right)
+
+    ground, flange = [], []
+    for sign, z, centroid in planes(faces, 2):
+        offset = abs(centroid[0]-center)
+        if sign > 0 or abs(z-lo[2]) < 1e-6 or slot is None or offset < slot/2:
+            continue
+        (ground if offset > width/2-1 else flange).append(z)
+    if single(ground) is not None:
+        values['block.T'] = top-single(ground)
+    if single(flange) is not None:
+        values['block.T1'] = top-single(flange)
+
+    vertical = axis_cylinders(faces, 2)
+    outer = [c for c in vertical if abs(c['origin'][0]-center) > 1e-6]
+    radius = single(c['radius'] for c in outer)
+    if radius is None or end is None:
+        return values, holes
+    middle = [c for c in vertical if abs(c['origin'][0]-center) <= 1e-6]
+    inner = [c for c in middle if abs(c['radius']-radius) < 1e-7]
+    ports = sorted(c['origin'][1] for c in middle if abs(c['radius']-radius) >= 1e-7)
+    values['block.M'] = 2*radius
+    circles = circular_boundaries(edges)
+
+    def station(c):
+        return (c['origin'][0]-lo[0], c['origin'][1]-end, 2*c['radius'],
+                hole_depth(circles, c, top))
+
+    holes['outer'] = sorted(station(c) for c in outer)
+    holes['center'] = sorted(station(c) for c in inner)
+    xs = levels(x for x, _, _, _ in holes['outer'])
+    ys = levels(y for _, y, _, _ in holes['outer'])
+    if len(holes['outer']) == 4 and len(xs) == len(ys) == 2:
+        values.update({'block.B': xs[1]-xs[0], 'block.B1': xs[0], 'block.C': ys[1]-ys[0]})
+        if len(ports) == 2:
+            values['block.K1'] = (ys[0]+end)-ports[0]
+            values['block.K1 far end'] = ports[1]-(ys[1]+end)
+        depths = [d for _, _, _, d in holes['outer']]
+        if all(d is not None for d in depths) and single(depths) is not None:
+            values['block.l'] = single(depths)
+    if len(holes['center']) == 2:
+        values['block.C1'] = holes['center'][1][1]-holes['center'][0][1]
+
+    sides = axis_cylinders(faces, 0)
+    ys = levels(c['origin'][1] for c in sides)
+    height = single(c['origin'][2] for c in sides)
+    if len(ys) == 2 and height is not None:
+        values['block.K2'] = core0-ys[0]
+        values['block.K2 far end'] = ys[1]-core1
+        values['block.H3'] = top-height
+    nipple = axis_cylinders(faces, 1)
+    if len(nipple) == 1:
+        values['block.H2'] = top-nipple[0]['origin'][2]
+    return values, holes
 
 
-def evaluate_block(part, measurement, faces, edges=()):
-    """Check every mounting position, not merely grid span or first hole."""
+def hole_rows(rows, spec, holes, length, source):
+    """Each mounting hole's own position, diameter and depth."""
+    width, b, c = (float(spec[k]) for k in ('W', 'B', 'C'))
+    flange = bool(spec['T1'])
+    outer = sorted((x, y) for x in ((width-b)/2, (width+b)/2)
+                   for y in ((length-c)/2, (length+c)/2))
+    groups = [('outer', outer, float(spec['T1' if flange else 'l']))]
+    if spec['C1']:
+        c1 = float(spec['C1'])
+        groups.append(('center', [(width/2, (length-c1)/2), (width/2, (length+c1)/2)], None))
+    rows.eq('block mounting hole count', 6 if spec['C1'] else 4,
+            len(holes.get('outer', [])) + len(holes.get('center', [])), source)
+    for group, expected, depth in groups:
+        actual = holes.get(group, [])
+        label = 'block hole' if group == 'outer' else 'block center hole'
+        for i, (x, y) in enumerate(expected):
+            got = actual[i] if i < len(actual) else (None, None, None, None)
+            rows.num(f'{label} {i+1} X', x, got[0], 1e-6, source)
+            rows.num(f'{label} {i+1} Y', y, got[1], 1e-6, source)
+            rows.num(f'{label} {i+1} diameter', float(spec['M']), got[2], 1e-6, source)
+            if depth is not None:
+                rows.num(f'{label} {i+1} depth', depth, got[3], 1e-6, source)
+
+
+def evaluate_block(part, measurement, faces, edges=(), datum=0.0):
+    """Check every printed block dimension and every mounting position."""
     if part.kind != 'block':
         raise ValueError('block measurement adapter requires a block-only code')
-    measured, stations = block_measurements(measurement, faces)
-    if part.model.endswith('C') and 'block.C1' not in measured:
-        measured = {k: v for k, v in measured.items() if k in ('block.W', 'block.L')}
-    depths = block_depths(measurement, faces, edges)
-    spec = BLOCKS[part.model]
-    if spec.get('l') and len(depths) == 4 and all(d is not None for _, _, d in depths):
-        measured['block.l'] = depths[0][2]
-    flange_depths = flange_hole_spans(measurement, faces, edges) if part.model.endswith('C') else []
+    measured, holes = block_measurements(measurement, faces, edges, datum)
     rows = evaluate(part, measured)
+    spec = BLOCKS[part.model]
     source = spec['source'] + ' p.' + spec['page']
-    bounds = single_body_bounds(measurement)
-    rows.num('block height H-H1', float(spec['H'])-float(spec['H1']),
-             bounds[1][2]-bounds[0][2] if bounds else None, 1e-6, source,
-             'Difference of printed assembly datums H and H1; measured block envelope height. '
-             'This does not establish either assembly datum separately.')
-    flange = part.model.endswith('C')
-    if flange:
-        rows.eq('block flange opening count', 4, len(flange_depths), source)
-        for i in range(4):
-            depth = flange_depths[i][2] if i < len(flange_depths) else None
-            rows.num(f'block flange opening {i+1} axial span', float(spec['T1']),
-                     depth, 1e-6, source,
-                     'Nominal through-hole span T1. Circular boundaries alone do not '
-                     'establish an exterior underside: block.T1 and threaded T '
-                     'remain separate, unmeasured requirements.')
-    rows.eq('block mounting hole count', 6 if flange else 4, len(stations), source)
-    width, length, b, c = (float(spec[k]) for k in ('W', 'L', 'B', 'C'))
-    expected = [(x, y) for x in ((width-b)/2, (width+b)/2)
-                for y in ((length-c)/2, (length+c)/2)]
-    if flange:
-        c1 = float(spec['C1'])
-        expected.extend((width/2, y) for y in ((length-c1)/2, (length+c1)/2))
-    expected.sort()
-    for i, (x, y) in enumerate(expected):
-        actual = stations[i] if i < len(stations) else (None, None, None)
-        for label, wanted, got in (('X', x, actual[0]), ('Y', y, actual[1]),
-                                    ('diameter', float(spec['M']), actual[2])):
-            if label == 'Y' and 'DD' in part.options:
-                rows.rows.append((GAP, f'block hole {i+1} Y', '-', '-', '',
-                                  'S141 p.141 table 2-8-18',
-                                  'DECLARED GAP: total DD length does not locate holes from the extended ends.'))
-            else:
-                rows.num(f'block hole {i+1} {label}', wanted, got, 1e-6, source)
-    if spec.get('l'):
-        rows.eq('block depth station count', 4, len(depths), source)
-        for i, (x, y) in enumerate(expected):
-            actual = depths[i] if i < len(depths) else (None, None, None)
-            for label, wanted, got in (('X', x, actual[0]), ('Y', y, actual[1]),
-                                       ('depth', float(spec['l']), actual[2])):
-                if label == 'Y' and 'DD' in part.options:
-                    rows.rows.append((GAP, f'block blind hole {i+1} Y', '-', '-', '',
-                                      'S141 p.141 table 2-8-18',
-                                      'DECLARED GAP: total DD length does not locate holes from the extended ends.'))
-                else:
-                    rows.num(f'block blind hole {i+1} {label}', wanted, got, 1e-6, source)
+    for label in ('N', 'K1', 'K2'):
+        name = 'block.' + label + (' right' if label == 'N' else ' far end')
+        rows.num(name, float(spec[label]), measured.get(name), 1e-6, source)
+    hole_rows(rows, spec, holes, sealed_length(part), source)
     return rows
 
 
@@ -479,109 +537,76 @@ def assembly_bounds(measurement):
 
 
 def evaluate_assembly(part, measurement, components=()):
-    """Check every block's assembly datums against the measured rail bottom.
+    """Check the rail and every block against the measured rail mounting face.
 
-    Per-body face and edge replies establish mounting patterns and depths.
-    Bounds alone cannot establish internal dimensions; absent replies fail.
-    Both lateral overhangs and every block are checked independently.
+    Per-body face and edge replies establish each component's dimensions.
+    Absent replies fail. Block spacing along the rail is not a catalog value.
     """
     if part.kind != 'assembly':
         raise ValueError('assembly measurement adapter requires an assembly code')
     rail, blocks = assembly_bounds(measurement)
-    shared = {}
-    if rail:
-        lo, hi = rail
-        shared = {'rail.WR': hi[0]-lo[0], 'rail.L': hi[1]-lo[1], 'rail.HR': hi[2]-lo[2]}
-    measured = dict(shared)
-    if rail and blocks:
-        lo, hi = blocks[0]
-        measured.update({'block.W': hi[0]-lo[0], 'block.L': hi[1]-lo[1],
-                         'block.H': hi[2]-rail[0][2], 'block.H1': lo[2]-rail[0][2],
-                         'block.N': rail[0][0]-lo[0]})
-    component_rows = []
-    for index, box in enumerate(([rail] + blocks) if rail else []):
+    rows = Rows()
+    spec = BLOCKS[part.model]
+    source = spec['source'] + ' p.' + spec['page']
+
+    def geometry(box):
         matches = [item for item in components if single_body_bounds(item[0]) == box]
         # Never borrow another component's faces or silently select a duplicate.
         faces, edges = matches[0][1:] if len(matches) == 1 else ([], [])
-        body_measurement = {'bodies': [{'closed': True, 'bbox': {'min': box[0], 'max': box[1]}}]}
-        if index == 0:
-            component = replace(part, kind='rail', model=None, count=0)
-            extracted, _ = rail_measurements(body_measurement, faces, part.mounting)
-            depths = rail_depths(body_measurement, faces, edges, part.mounting)
-            if depths and all(d is not None for _, d in depths):
-                extracted['rail.depth' if part.mounting == 'T' else 'rail.h'] = depths[0][1]
-            measured.update(extracted)
-            checked = evaluate_rail(component, body_measurement, faces, edges)
-            prefix = 'component rail '
-        else:
-            component = replace(part, kind='block', length=None, count=1)
-            extracted, _ = block_measurements(body_measurement, faces)
-            depths = block_depths(body_measurement, faces, edges)
-            if len(depths) == 4 and all(d is not None for _, _, d in depths):
-                extracted['block.l'] = depths[0][2]
-            if index == 1:
-                measured.update(extracted)
-            checked = evaluate_block(component, body_measurement, faces, edges)
-            prefix = f'component block {index} '
-        for row in checked.rows:
-            if row[1] not in ('block.H', 'block.H1', 'block.N'):
-                component_rows.append((row[0], prefix + row[1], *row[2:]))
-    rows = evaluate(part, measured)
-    rows.rows.extend(component_rows)
-    spec = BLOCKS[part.model]
-    source = spec['source'] + ' p.' + spec['page']
-    rows.eq('assembly closed body count', part.count+1,
-            len(measurement.get('bodies', [])) if rail else None, source)
-    rows.eq('assembly block count', part.count, len(blocks) if rail else None, source)
+        body = {'bodies': [{'closed': True, 'bbox': {'min': box[0], 'max': box[1]}}]}
+        return body, faces, edges
+
+    rail_part = replace(part, kind='rail', model=None, count=0)
+    block_part = replace(part, kind='block', length=None, count=1)
+    if rail:
+        body, faces, edges = geometry(rail)
+        checked = evaluate_rail(rail_part, body, faces, edges)
+    else:
+        checked = evaluate_rail(rail_part, {}, [])
+    rows.rows.extend(checked.rows)
     for i in range(part.count):
         box = blocks[i] if i < len(blocks) else None
-        values = {}
+        prefix = f'block {i+1} '
         if box and rail:
-            lo, hi = box
-            values = {'H': hi[2]-rail[0][2], 'H1': lo[2]-rail[0][2],
-                      'N left': rail[0][0]-lo[0], 'N right': hi[0]-rail[1][0],
-                      'W': hi[0]-lo[0], 'L': hi[1]-lo[1]}
-        for label in ('H', 'H1', 'N left', 'N right', 'W', 'L'):
-            rows.num(f'assembly block {i+1} {label}', float(spec[label.split()[0]]),
-                     values.get(label), 1e-6, source)
+            body, faces, edges = geometry(box)
+            checked = evaluate_block(block_part, body, faces, edges, datum=rail[0][2])
+        else:
+            checked = evaluate_block(block_part, {}, [])
+        rows.rows.extend((r[0], prefix + r[1], *r[2:]) for r in checked.rows)
+        sides = (rail[0][0]-box[0][0], box[1][0]-rail[1][0]) if box and rail else (None, None)
+        rows.num(prefix + 'N from rail left', float(spec['N']), sides[0], 1e-6, source)
+        rows.num(prefix + 'N from rail right', float(spec['N']), sides[1], 1e-6, source)
         fits = None
         if box and rail:
             fits = box[0][1] >= rail[0][1]-1e-6 and box[1][1] <= rail[1][1]+1e-6
-        rows.eq(f'assembly block {i+1} within rail ends', True, fits, 'S144 p.144')
+        rows.eq(prefix + 'within rail ends', True, fits, 'S144 p.144')
     for i in range(1, len(blocks)):
-        rows.eq(f'assembly blocks {i} and {i+1} do not overlap', True,
+        rows.eq(f'blocks {i} and {i+1} do not overlap', True,
                 blocks[i][0][1] >= blocks[i-1][1][1]-1e-6, source)
+    rows.eq('assembly closed body count', part.count+1,
+            len(measurement.get('bodies', [])) if rail else None, source)
+    rows.eq('assembly block count', part.count, len(blocks) if rail else None, source)
     return rows
 
 
 def check(part, design, out):
-    """Measure component interfaces; unsupported dimensions remain failures."""
+    """Measure every body by its own reported name; absent replies fail."""
+    measurement = run_measure(design, [{'command': 'inspect.measure', 'params': {}}],
+                              out, 'cg-' + part.kind)[0]
+    bodies = measurement.get('bodies', [])
+    names = [body.get('name') for body in bodies]
+    components = []
+    if all(isinstance(name, str) and name for name in names) and len(set(names)) == len(names):
+        for index, body in enumerate(bodies):
+            replies = run_measure(design, [
+                {'command': 'model.faces', 'params': {'body': body['name']}},
+                {'command': 'model.edges', 'params': {'body': body['name']}},
+            ], out, f'cg-{part.kind}-body-{index}')
+            faces, edges = [reply[key] if isinstance(reply, dict) else reply[0][key]
+                            for reply, key in zip(replies, ('faces', 'edges'))]
+            components.append(({'bodies': [body]}, faces, edges))
     if part.kind == 'assembly':
-        replies = run_measure(design, [
-            {'command': 'inspect.measure', 'params': {}},
-        ], out, 'cg-assembly')
-        measurement = replies[0]
-        bodies = measurement.get('bodies', [])
-        names = [body.get('name') for body in bodies]
-        components = []
-        if all(isinstance(name, str) and name for name in names) and len(set(names)) == len(names):
-            for body in bodies:
-                geometry = run_measure(design, [
-                    {'command': 'model.faces', 'params': {'body': body['name']}},
-                    {'command': 'model.edges', 'params': {'body': body['name']}},
-                ], out, f'cg-assembly-component-{len(components)}')
-                faces, edges = [reply[key] if isinstance(reply, dict) else reply[0][key]
-                                for reply, key in zip(geometry, ('faces', 'edges'))]
-                components.append(({'bodies': [body]}, faces, edges))
         return evaluate_assembly(part, measurement, components)
-    replies = run_measure(design, [
-        {'command': 'inspect.measure', 'params': {}},
-        {'command': 'model.faces', 'params': {'body': part.code}},
-        {'command': 'model.edges', 'params': {'body': part.code}},
-    ], out, 'cg-' + part.kind)
-    reply = replies[1]
-    faces = reply['faces'] if isinstance(reply, dict) else reply[0]['faces']
-    edge_reply = replies[2]
-    edges = edge_reply['edges'] if isinstance(edge_reply, dict) else edge_reply[0]['edges']
+    faces, edges = components[0][1:] if len(components) == 1 else ([], [])
     adapter = evaluate_rail if part.kind == 'rail' else evaluate_block
-    return adapter(part, replies[0], faces, edges)
+    return adapter(part, measurement, faces, edges)

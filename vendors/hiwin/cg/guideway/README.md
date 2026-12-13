@@ -1,42 +1,50 @@
 # HIWIN CG heavy-load ball linear guideway
 
-Catalog: HIWIN Linear Guideway, G99TE24-2410 (2024), chapter 2-8,
-printed pages 130–149. Dimensions come only from the supplied public catalog.
+Catalog: HIWIN Linear Guideway, G99TE24-2410 (2024), chapter 2-8, printed pages
+130-149. Dimensions come only from that public catalog.
 
-Version 0.1.0 is registered for CI validation. It is incomplete and has no
-Checked guarantee. No SolidCraft geometry or drawing match has passed locally.
+Version 0.1.0 is registered for CI validation. It has no Checked guarantee yet:
+no SolidCraft geometry or drawing comparison has been run locally.
 
-The `cg-block` recipe provides all 42 printed block configurations' envelopes,
-rectangular rail clearances (appearance, approximate), and nominal mounting
-holes. CC/HC outer mounting holes use the printed T1 axial span from
-page 148; center holes retain their separate depth into the clearance. The
-exterior flange underside is unfinished, so the hole span alone does not
-establish a passing flange-thickness measurement. Other printed block
-features remain unfinished. The `cg-guideway`
-recipe provides all six rail sizes, top counterbored and bottom blind nominal
-mounting holes, and every standard length permitted by printed page 144.
-Each standard length selects a configuration that suppresses unused stations;
-spacing and both end distances remain the printed values. Internal raceways
-remain unfinished. Neither recipe contains fillets or invented radii.
+## Designs
 
-Assembly geometry, DD seals, cover strips, reinforced caps, grease nipples and
-end caps remain unfinished or not modeled. The Python checker inventories
-printed dimensions independently from `data/`, never from design tables.
-Standard rail bolt-cap diameter and thickness are inventoried from page 141,
-table 2-8-17, for all six sizes. Plain top-mounted rails and assemblies require
-these measurements; bottom-mounted rails, CS and RC do not use these standard
-cap requirements. Cap geometry is not modeled and these requirements fail.
-Missing measurements fail; printed masses are GAPs without a cited density.
-Block-only checks compare measured envelope height with the printed difference
-H-H1. That difference does not establish either assembly datum separately.
-Nominal threaded holes do not establish thread pitch. Assembly codes remain in
-`codes.txt` so CI exposes their missing recipe support instead of hiding it.
+| Ordering code | Design | Model |
+|---|---|---|
+| `CGR25R280P` | `cg-guideway` | rail, top counterbored or bottom blind holes |
+| `CGH25CAZ0C` | `cg-block` | one block, optionally `+DD` |
+| `CGH25CA2R460ZAC` | `cg-assembly` | rail with any number of blocks |
 
-`src/proof.py` defines bottom-rail end-view overlays for all six sizes on
-printed page 149. Two-axis scale ratios and half-stroke uncertainty are in
-`data/end-view-scales.csv`. No drawn-only value was fitted or back-solved.
-Block, top-rail and assembly overlays still require implementation.
+`src/recipe.py` writes the three recipes, design manifests and code readers from
+`data/` and `src/reader/`. Run it after editing either; a test fails when a
+committed file is stale.
 
-See the repository's LANE-NOTES.md and LANE-TESTS.md for implementation status
-and the permitted offline validation results. Preview and real geometry
-checks require CI. Nothing here claims that this is a finished, correct part.
+## What each printed block dimension is in the model
+
+| Label | Feature |
+|---|---|
+| H, H1, N, W | top and bottom of the block over the rail base, side face to rail side |
+| B, B1, C, C1, M, l | mounting hole positions, nominal diameter and blind depth |
+| L, L1 | end faces, and the body between the end cap steps |
+| G, H2 | grease nipple length beyond the end face and its axis below the top |
+| K1 | top lubrication port from the nearest mounting hole |
+| K2, H3 | side lubrication port from the body end and below the top |
+| T | height of the full-width ground side face |
+| T1 | flange underside (CGW) above the bolt-head pockets |
+
+Rails carry WR, HR, D, h, d, P, E and L; bottom-mounted rails carry the thread
+diameter and depth of page 149. Standard lengths follow page 144,
+L = (n-1)P + 2E. Special E lengths need their own drawing and are refused.
+
+## Checks
+
+`src/check.py` reads `data/` itself and measures body bounds, planar faces,
+cylinder axes and circular edges. Masses, thread pitch, rail hole caps and cover
+strip jigs are declared gaps, never passes.
+
+`src/proof.py` overlays block end views (pages 145-148) on a mid-block section
+and bottom-mounted rail ends (page 149). Each page draws one schematic view for
+several sizes, so the overlays are diagnostic. Horizontal to vertical scale
+ratios run from 0.87 to 1.09 on the block views.
+
+Not modeled or approximate items are listed under `not_guaranteed` in
+`generator.toml` and in `sources.toml`.

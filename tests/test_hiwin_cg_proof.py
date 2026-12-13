@@ -39,9 +39,31 @@ class CGProof(unittest.TestCase):
             self.assertEqual(spec['origin_mm'], (0, spec['size_mm'][1]/2))
 
     def test_unestablished_views_are_explicitly_refused(self):
-        for code in ('CGR25R280C', 'CGH25CAZ0C', 'CGH25CA1T280Z0C', 'CGR25T280C+CS'):
+        for code in ('CGR25R280C', 'CGH25CA1T280Z0C', 'CGR25T280C+CS'):
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'overlay currently covers'):
                 self.hooks.drawing(code)
+
+    def test_every_block_model_has_an_end_view_on_its_own_page(self):
+        pages = {'145': 147, '146': 148, '147': 149, '148': 150}
+        self.assertEqual(len(self.hooks.BLOCK_DRAWINGS), 42)
+        for model in self.hooks.BLOCK_DRAWINGS:
+            row = self.hooks.BLOCKS[model]
+            with self.subTest(model=model):
+                spec = self.hooks.drawing(model + 'Z0C')
+                self.assertEqual(spec['page'], pages[row['page']])
+                self.assertEqual(spec['size_mm'], (float(row['W']), float(row['H'])))
+                self.assertEqual(spec['at'], float(row['L'])/2)
+                left, top, right, bottom = spec['clip']
+                # The drawn aspect stays near the printed one (schematic views).
+                self.assertAlmostEqual((right-left-2)/(bottom-top-2)/(spec['size_mm'][0]/spec['size_mm'][1]),
+                                       1, delta=.2)
+
+    def test_block_dimensions_and_notes_name_their_page(self):
+        rows = self.hooks.dimensions('CGH25CAZ0C', {'bbox': [6.1, 40, -24, 24]}, {})
+        self.assertEqual([r['item'] for r in rows], ['W', 'H-H1'])
+        text = ' '.join(self.hooks.notes('CGH25CAZ0C', {}, {'scale_x_vs_y': 1.05, 'stroke_mm': .2}))
+        self.assertIn('p.145', text)
+        self.assertIn('printed W and H', text)
 
     def test_printed_dimensions_use_measured_section_bounds(self):
         rows = self.hooks.dimensions('CGR25T280C', {'bbox': [0, 24, -11, 11]}, {})

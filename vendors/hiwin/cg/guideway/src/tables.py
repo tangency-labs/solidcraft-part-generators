@@ -6,7 +6,7 @@ DATA = Path(__file__).resolve().parents[1] / 'data'
 
 
 def tables(design):
-    if design not in ('cg-guideway', 'cg-block'):
+    if design not in ('cg-guideway', 'cg-block', 'cg-assembly'):
         raise ValueError(design)
     result = {}
     for filename, key in (('blocks', 'model'), ('lengths', 'size'),

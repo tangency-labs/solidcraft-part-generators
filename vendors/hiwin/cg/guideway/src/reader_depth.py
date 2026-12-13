@@ -1,5 +1,9 @@
 """Conservative offline package-reader guard; CI remains the parser authority."""
 import re
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[5]))
 from runtime.rhai_depth import _strip
 
 
@@ -64,8 +68,6 @@ def budgets(source):
 
 
 if __name__ == '__main__':
-    from pathlib import Path
-    import sys
     directory = Path(__file__).resolve().parents[1]
     failed = False
     for path in sorted(directory.glob('parametric/*/generator.rhai')):

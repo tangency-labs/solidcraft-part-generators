@@ -1,0 +1,131 @@
+"""Every CG configuration, evaluated from its committed recipe, satisfies the checker.
+
+The offline evaluator (tests/cg_model.py) is not SolidCraft: this proves the
+recipes, the rules, the reader's parameters and the checker agree with each
+other. Real geometry is measured by CI.
+"""
+import importlib.util
+import sys
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'tests'))
+import cg_model  # noqa: E402
+
+GEN = ROOT / 'vendors/hiwin/cg/guideway'
+
+
+def load(name, path):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
+    spec.loader.exec_module(module)
+    return module
+
+
+check = load('cg_model_check', GEN / 'src/check.py')
+recipe = load('cg_model_recipe', GEN / 'src/recipe.py')
+BLOCKS = cg_model.rules_module.BLOCKS
+
+
+def length_for(size):
+    """A standard rail long enough for two blocks of any length."""
+    pitch, end, _ = cg_model.rules_module.rail_pattern(size, 570 if size == 45 else 280)
+    stations = int((500 - 2 * end) // pitch) + 2
+    return int((stations - 1) * pitch + 2 * end)
+
+
+def rows_for(code, shift=(0, 0, 0)):
+    part, measurement, components = cg_model.model(code, shift)
+    if part.kind == 'assembly':
+        return check.evaluate_assembly(part, measurement, components).rows
+    adapter = check.evaluate_rail if part.kind == 'rail' else check.evaluate_block
+    return adapter(part, measurement, components[0][1], components[0][2]).rows
+
+
+class CGModels(unittest.TestCase):
+    def assert_no_failure(self, code, shift=(0, 0, 0)):
+        with self.subTest(code=code, shift=shift):
+            rows = rows_for(code, shift)
+            self.assertEqual([r[1:4] for r in rows if not r[0]], [])
+            self.assertTrue(rows)
+            return rows
+
+    def test_committed_recipes_are_current(self):
+        self.assertEqual(recipe.main(['--check']), 0)
+
+    def test_every_block_with_and_without_double_seals(self):
+        for model, row in BLOCKS.items():
+            for suffix in ('', '+DD'):
+                rows = self.assert_no_failure(model + 'Z0C' + suffix)
+                measured = {r[1] for r in rows if r[0] is True}
+                for label in check.BLOCK_LABELS:
+                    if row[label]:
+                        self.assertIn('block.' + label, measured, (model, label))
+
+    def test_every_block_on_both_rail_types(self):
+        for model in BLOCKS:
+            length = length_for(int(model[3:5]))
+            self.assert_no_failure(f'{model}1R{length}Z0C')
+            self.assert_no_failure(f'{model}2T{length}ZAP+DD+CS')
+
+    def test_every_rail_size_mounting_and_end_station_counts(self):
+        for size in cg_model.rules_module.SIZES:
+            row = cg_model.lengths()[size]
+            pitch, end = float(row['P']), float(row['E'])
+            longest = int((float(row['max_length']) - 2 * end) // pitch) + 1
+            for mounting in 'RT':
+                for stations in (1, 2, 5, longest):
+                    length = int((stations - 1) * pitch + 2 * end)
+                    self.assert_no_failure(f'CGR{size}{mounting}{length}C')
+
+    def test_translation_does_not_move_any_assembly_result(self):
+        for code in ('CGW25HC2R460ZAC', 'CGH15CA3T580Z0P'):
+            self.assert_no_failure(code, (123, -321, 87))
+
+    def test_a_wrong_recipe_value_fails_its_row(self):
+        part, measurement, components = cg_model.model('CGW25CCZ0C')
+        faces = components[0][1]
+        for face in faces:
+            cylinder = face.get('cylinder')
+            if cylinder and cylinder['axis'] == [1, 0, 0]:
+                cylinder['origin'][2] -= .1
+        rows = check.evaluate_block(part, measurement, faces, components[0][2]).rows
+        self.assertEqual([r[1] for r in rows if not r[0]], ['block.H3'])
+
+    def test_missing_block_geometry_fails(self):
+        part, measurement, _ = cg_model.model('CGH25CAZ0C')
+        rows = check.evaluate_block(part, measurement, [], []).rows
+        failed = {r[1] for r in rows if not r[0]}
+        for label in ('L1', 'G', 'K1', 'K2', 'T', 'H2', 'H3', 'M', 'l', 'N'):
+            self.assertIn('block.' + label, failed)
+
+
+class CGPortFit(unittest.TestCase):
+    def test_appearance_features_fit_every_block(self):
+        """Ports, nipple and pockets stay on the faces they are cut from."""
+        radius, drop = recipe.PORT_D / 2, recipe.CAP_DROP
+        for model, row in BLOCKS.items():
+            value = {k: float(row[k]) for k in
+                     ('H', 'H1', 'H2', 'H3', 'L', 'L1', 'C', 'K1', 'K2', 'HR', 'WR', 'B', 'M', 'T', 'W')}
+            values, _ = recipe.block_values(model, BLOCKS)
+            with self.subTest(model=model):
+                cap = (value['L'] - value['L1']) / 2
+                top = (value['L'] - value['C']) / 2 - value['K1']
+                self.assertTrue(radius < top < cap - radius)
+                self.assertTrue(radius < value['K2'] < cap - radius)
+                self.assertLessEqual(value['H'] - value['H3'] + radius, value['H'] - drop)
+                self.assertGreater(float(values['cap_width']) / 2 - recipe.PORT_DEPTH, value['WR'] / 2)
+                self.assertGreater(value['H'] - value['H2'] - recipe.NIPPLE_D / 2, value['HR'] - 2)
+                self.assertGreater(value['B'] / 2 - value['M'] / 2, value['WR'] / 2)
+                self.assertLess(value['T'], value['H'] - value['H1'])
+                if row['T1']:
+                    pocket = float(values['pocket_width'])
+                    self.assertGreater(pocket, value['M'])
+                    self.assertGreater(float(row['T1']), value['T'])
+                    self.assertGreater(value['B'] / 2 - pocket / 2, value['WR'] / 2)
+
+
+if __name__ == '__main__':
+    unittest.main()

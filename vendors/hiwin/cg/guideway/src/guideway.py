@@ -12,8 +12,18 @@ DATA = Path(__file__).resolve().parents[1] / 'data'
 with (DATA / 'blocks.csv').open() as stream:
     BLOCKS = {r['model']: r for r in csv.DictReader(stream)}
 SIZES = (15, 20, 25, 30, 35, 45)
+with (DATA / 'seal-lengths.csv').open() as stream:
+    SEALS = {r['family']: r for r in csv.DictReader(stream)}
 with (DATA / 'lengths.csv').open() as stream:
     LENGTHS = {int(r['size']): r for r in csv.DictReader(stream)}
+
+
+def sealed_length(model, options):
+    """Overall block length: p.141 table 2-8-18 for DD, else the dimension row."""
+    if 'DD' not in options:
+        return float(BLOCKS[model]['L'])
+    seal = SEALS[f'CG{model[3:5]}{model[5]}']
+    return float(seal['DD_CS' if 'CS' in options else 'DD'])
 
 
 def rail_pattern(size, length):
@@ -83,10 +93,7 @@ def parse(code):
     if count < 1:
         raise ValueError('p.133: an assembly needs at least one block')
     rail_pattern(int(size), length)
-    block_length = float(BLOCKS[model]['L'])
-    if 'DD' in options:
-        # Table 2-8-18 prints the overall sealed block length separately.
-        raise ValueError('p.141: DD assembly length needs accessory geometry, currently unavailable')
-    if count * block_length > length:
-        raise ValueError('pp.144–148: blocks cannot fit on the specified rail length')
+    needed = count * sealed_length(model, options) + (count + 1) * float(BLOCKS[model]['G'])
+    if needed > length:
+        raise ValueError('pp.144–148: blocks and grease nipples cannot fit on the specified rail length')
     return Part(text, 'assembly', int(size), model, length, count, mounting, preload, accuracy, options, matched)

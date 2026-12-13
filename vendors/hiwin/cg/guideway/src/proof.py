@@ -1,10 +1,15 @@
-"""Bottom-rail end sections, scaled by two printed dimensions on page 149.
+"""Catalog end views, each scaled by two printed dimensions.
+
+Bottom-mounted rail ends come from page 149. Block end views come from pages
+145-148, one per block family; each draws the block on its rail, so it is
+calibrated by W and H. Only the block is sectioned: the rail lines inside the
+same view have no counterpart. Bottom-rail scaling is audited on page 149.
 
 PDF dependencies are lazy: the checker and grammar remain standard-library only.
 The source draws one schematic end view for six sizes. Its per-size distortion
 is diagnostic; no drawing match or drawn-only dimension is claimed.
 """
-from .guideway import parse
+from .guideway import parse, BLOCKS, sealed_length
 from .check import BOTTOM
 
 URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
@@ -18,10 +23,28 @@ DRAWINGS = {
 }
 
 
+# Outline bounds of each page's end view (0.5 pt strokes) plus 1 pt, in page
+# points with a top-left origin. Printed page -> (catalog page index, clip).
+END_VIEWS = {'145': (147, [120, 346, 214, 421]), '146': (148, [86, 349, 181, 414]),
+             '147': (149, [114, 339, 245, 404]), '148': (150, [83, 343, 215, 408])}
+BLOCK_DRAWINGS = {
+    model: dict(url=URL, page=END_VIEWS[row['page']][0], clip=END_VIEWS[row['page']][1],
+                stroke_pt=.5, size_mm=(float(row['W']), float(row['H'])),
+                origin_mm=(0, float(row['H'])/2))
+    for model, row in BLOCKS.items()
+}
+
+
 def drawing(code):
     part = parse(code)
+    if part.kind == 'block':
+        printed = BLOCKS[part.model]['page']
+        middle = sealed_length(part.model, part.options)/2
+        return dict(BLOCK_DRAWINGS[part.model], plane='y', at=middle, pad=.1,
+                    source_html=f'HIWIN G99TE24-2410 (2024), printed p.{printed}, end view')
     if part.kind != 'rail' or part.mounting != 'T' or part.options:
-        raise ValueError('Drawing overlay currently covers plain bottom-mounted rail end sections only (p.149).')
+        raise ValueError('Drawing overlay currently covers block end views and plain bottom-mounted rail '
+                         'ends only; the proof sections one body, so a rail with blocks is not overlaid.')
     return dict(DRAWINGS[str(part.size)], plane='y', at=0, pad=.1,
                 source_html='HIWIN G99TE24-2410 (2024), printed p.149, section (5)')
 
@@ -47,12 +70,19 @@ def outline(code, pdf, spec):
 
 def dimensions(code, props, drw):
     part = parse(code)
-    spec = BOTTOM[str(part.size)]
     z0, z1, x0, x1 = props['bbox']
-    return [dict(item=label, tier=1, printed=float(spec[label]), drawing=None,
-                 ours=value, tol=1e-6,
-                 note='Printed label wins over schematic end-view proportions; S149 p.149.')
-            for label, value in [('WR', x1-x0), ('HR', z1-z0)]]
+    if part.kind == 'block':
+        row = BLOCKS[part.model]
+        labels = [('W', float(row['W']), x1-x0),
+                  ('H-H1', float(row['H'])-float(row['H1']), z1-z0)]
+        note = f"Printed label wins over schematic end-view proportions; p.{row['page']}."
+    else:
+        spec = BOTTOM[str(part.size)]
+        labels = [('WR', float(spec['WR']), x1-x0), ('HR', float(spec['HR']), z1-z0)]
+        note = 'Printed label wins over schematic end-view proportions; S149 p.149.'
+    return [dict(item=label, tier=1, printed=printed, drawing=None, ours=value, tol=1e-6,
+                 note=note)
+            for label, printed, value in labels]
 
 
 def independent(code, props, build):
@@ -61,12 +91,22 @@ def independent(code, props, build):
 
 
 def notes(code, props, drw):
+    part = parse(code)
     ratio = drw['scale_x_vs_y']
     uncertainty = drw['stroke_mm']/2
+    if part.kind == 'block':
+        row = BLOCKS[part.model]
+        first = (f"Block section at mid length compared with the p.{row['page']} end view. The view also "
+                 'draws the rail; rail lines have no counterpart in a block-only part.')
+        second = 'Two-axis calibration uses printed W and H.'
+    else:
+        first = ('End section X/Z at the first rail end compared with the p.149 end view. Hidden '
+                 'mounting-hole lines use a thinner stroke and are excluded.')
+        second = 'Two-axis calibration uses printed WR and HR.'
     return [
-        'End section X/Z at the first rail end compared with the p.149 end view. Hidden mounting-hole lines use a thinner stroke and are excluded.',
-        f'Two-axis calibration uses printed WR and HR. Horizontal/vertical scale ratio = {ratio:.6f}. The overlay preserves the mean isotropic scale; it does not stretch the outline to fit.',
+        first,
+        f'{second} Horizontal/vertical scale ratio = {ratio:.6f}. The overlay preserves the mean isotropic scale; it does not stretch the outline to fit.',
         f'Half-stroke uncertainty at that scale = {uncertainty:.6f} mm. No drawn-only value has been back-solved.',
-        'One schematic drawing serves six sizes with different proportions. Outline distance is diagnostic; no drawing match is claimed.',
-        'Printed rail mass remains a declared GAP: no stated, cited material density is available. No mass pass is claimed.',
+        'One schematic drawing serves several sizes with different proportions. Outline distance is diagnostic; no drawing match is claimed.',
+        'Printed mass remains a declared GAP: no stated, cited material density is available. No mass pass is claimed.',
     ]

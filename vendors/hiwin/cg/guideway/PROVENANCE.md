@@ -21,7 +21,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S149 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 149 (printed); PDF page 152 |
 | S141 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 141 (printed); PDF page 144 |
 
-5 cited rows (4 labelled, 1 measured). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+8 cited rows (2 approximate, 4 labelled, 2 measured). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -30,6 +30,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | cg-dimensions-3 | Cover strip and end jig dimensions |  | S149 |  | labelled |
 | cg-dimensions-4 | Bottom-rail end-view scale audit |  | S149 |  | measured |
 | cg-bolt-caps | Rail mounting-hole bolt-cap diameter D and thickness H, table 2-8-17 |  | S141 |  | labelled |
+| cg-appearance | Lubrication ports, grease nipple diameter, end cap step, side face recess, bolt pockets and flange end cap width |  | S145;S146;S147;S148 |  | approximate |
+| cg-double-seal-placement | Where the extra length of double seals sits on the block |  | S141 |  | approximate |
+| cg-block-end-views | Block end-view overlay regions on pages 145-148 |  | S145;S146;S147;S148 |  | measured |
 
 Data tables (every row cites a source id and page):
 
@@ -41,14 +44,14 @@ Data tables (every row cites a source id and page):
 - `data/lengths.csv`: 6 rows
 - `data/seal-lengths.csv`: 11 rows
 
-Sources hash: `sha256:033f4202cd7f12034b75f25705dc8163ba91e0ee665fbe6f38d2b7213d693af7` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:615c8676ba2e3461632c1066413c1a5b0c6bce0b0f21f33d0fd99f79acc90779` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 4.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -57,11 +60,13 @@ Sources hash: `sha256:033f4202cd7f12034b75f25705dc8163ba91e0ee665fbe6f38d2b7213d
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- Internal raceways and rectangular block clearance are appearance, approximate; no raceway fit claim.
-- Remaining printed block details and assembly geometry are unfinished and fail independent checks.
-- Seals, grease nipples, end caps and rail protection accessories are not modeled.
+- Internal raceways and the rectangular rail clearance in the block are appearance, approximate; no raceway fit is claimed.
+- Lubrication port and grease nipple sizes, the end cap step, the side face recess, bolt pocket widths and the flange end cap width are appearance, approximate.
+- Block spacing along a rail is chosen for display; the catalog does not give it.
+- With double seals the extra length is shared equally between both ends; the catalog prints only the total.
+- Seals, scrapers, end cap details, rail hole caps, cover strips and their end jigs are not modeled.
 - Threaded holes are nominal cylinders; thread pitch is not modeled.
-- Printed masses are declared GAPs: no stated, cited density is available.
+- Printed masses are declared gaps: no stated, cited density is available.
 - Drawing overlays and SolidCraft execution require CI; no drawing match is claimed.
 
 ## Stamp stored on a placed part
@@ -71,7 +76,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.cg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:033f4202cd7f12034b75f25705dc8163ba91e0ee665fbe6f38d2b7213d693af7"
+  "sources_hash": "sha256:615c8676ba2e3461632c1066413c1a5b0c6bce0b0f21f33d0fd99f79acc90779"
 }
 ```
 

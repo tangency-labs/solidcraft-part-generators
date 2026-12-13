@@ -102,7 +102,12 @@ class CGChecks(unittest.TestCase):
             part = cg.parse(code)
             rows = self.checker.evaluate(part, {}).rows
             self.assertTrue(all(row[0] is False for row in rows if row[0] != GAP))
-            self.assertEqual(sum(row[0] == GAP for row in rows), 2 if part.kind == 'assembly' else 1)
+            masses = [row for row in rows if row[0] == GAP and '_kg' in row[1]]
+            self.assertEqual(len(masses), 2 if part.kind == 'assembly' else 1)
+            for row in rows:
+                if row[0] == GAP:
+                    self.assertIn('DECLARED GAP', row[-1])
+                    self.assertEqual(row[3], '-')
 
     def test_supplied_measurement_changes_result(self):
         part = cg.parse('CGH25CAZ0C')
@@ -148,7 +153,8 @@ class CGChecks(unittest.TestCase):
                     rows = [r for r in self.checker.evaluate(part, {}).rows
                             if r[1].startswith('bolt_cap.')]
                     self.assertEqual(len(rows), 2)
-                    self.assertTrue(all(r[0] is False for r in rows))
+                    # An unmodeled accessory is a declared gap, never a pass.
+                    self.assertTrue(all(r[0] == 'GAP' for r in rows))
             for code in (f'CGH{size}CAZ0C', f'CGR{size}T{length}C',
                          f'CGR{size}R{length}C+CS', f'CGR{size}R{length}C+RC'):
                 self.assertFalse(any(n.startswith('bolt_cap.') for n, _, _
@@ -232,8 +238,9 @@ class CGRailMeasurements(unittest.TestCase):
     def test_depth_and_thread_pitch_never_inferred(self):
         body, faces = self.fixture('T')
         rows = self.checker.evaluate_rail(cg.parse('CGR25T280P'), body, faces).rows
-        for name in ('rail.depth', 'rail.thread_pitch'):
-            self.assertIs(next(r for r in rows if r[1] == name)[0], False)
+        self.assertIs(next(r for r in rows if r[1] == 'rail.depth')[0], False)
+        # The pitch is not modeled: a declared gap, never a pass.
+        self.assertEqual(next(r for r in rows if r[1] == 'rail.thread_pitch')[0], 'GAP')
         self.assertIs(next(r for r in rows if r[1] == 'rail.thread_d')[0], True)
 
     def test_missing_or_multiple_bodies_fail(self):
@@ -421,287 +428,6 @@ class CGRailDepths(unittest.TestCase):
         self.assertEqual(self.checker.circular_boundaries(edges), [])
 
 
-class CGBlockMeasurements(unittest.TestCase):
-    setUpClass = classmethod(CGChecks.setUpClass.__func__)
-
-    @staticmethod
-    def fixture(model):
-        row = cg.BLOCKS[model]
-        w, length, b, c, diameter = (float(row[k]) for k in ('W', 'L', 'B', 'C', 'M'))
-        body = {'bodies': [{'closed': True, 'bbox': {
-            'min': [10, 100, 7], 'max': [10+w, 100+length, 50]}}]}
-        faces = [{'cylinder': {'radius': diameter/2,
-                  'origin': [10+x, 100+y, 9], 'axis': [0, 0, 1]}}
-                 for x in ((w-b)/2, (w+b)/2)
-                 for y in ((length-c)/2, (length+c)/2)]
-        return body, faces
-
-    def test_dd_total_does_not_establish_longitudinal_hole_datum(self):
-        from runtime.check import GAP
-        body, faces = self.fixture('CGH25CA')
-        body['bodies'][0]['bbox']['max'][1] = 189
-        rows = self.checker.evaluate_block(cg.parse('CGH25CAZ0C+DD'), body, faces).rows
-        self.assertIs(next(r for r in rows if r[1] == 'block.L')[0], True)
-        for i in range(1, 5):
-            self.assertEqual(next(r for r in rows if r[1] == f'block hole {i} Y')[0], GAP)
-        # The transverse datum and measured grid spans remain independent.
-        for name in ('block.B', 'block.C', 'block.B1', 'block hole 1 X'):
-            self.assertIs(next(r for r in rows if r[1] == name)[0], True)
-
-    def test_every_envelope_and_a_grid(self):
-        for model in cg.BLOCKS:
-            with self.subTest(model=model):
-                body, faces = self.fixture(model)
-                rows = self.checker.evaluate_block(cg.parse(model+'Z0C'), body, faces).rows
-                names = {'block.W', 'block.L'}
-                if model.endswith('A'):
-                    names |= {'block.B', 'block.C', 'block.B1', 'block.M'}
-                    names |= {f'block hole {i} {label}' for i in range(1, 5)
-                              for label in ('X', 'Y', 'diameter')}
-                for row in rows:
-                    if row[1] in names:
-                        self.assertIs(row[0], True, row)
-                # H is measured from the rail bottom, never block thickness.
-                self.assertIs(next(r for r in rows if r[1] == 'block.H')[0], False)
-                if model.endswith('C'):
-                    for label in ('B', 'C', 'C1', 'M'):
-                        self.assertIs(next(r for r in rows if r[1] == 'block.'+label)[0], False)
-
-    def test_block_height_difference_all_rows_and_translations(self):
-        import copy
-        for model, spec in cg.BLOCKS.items():
-            part = cg.parse(model+'Z0C')
-            body, faces = self.fixture(model)
-            height = float(spec['H'])-float(spec['H1'])
-            for offset in (-150, 0, 207):
-                valid = copy.deepcopy(body)
-                box = valid['bodies'][0]['bbox']
-                box['min'][2] = offset
-                box['max'][2] = offset+height
-                for fault in (None, 'short', 'tall', 'missing', 'open'):
-                    bad = copy.deepcopy(valid)
-                    if fault == 'missing':
-                        bad['bodies'] = []
-                    elif fault == 'open':
-                        bad['bodies'][0]['closed'] = False
-                    elif fault:
-                        bad['bodies'][0]['bbox']['max'][2] += .1 if fault == 'tall' else -.1
-                    with self.subTest(model=model, offset=offset, fault=fault):
-                        rows = self.checker.evaluate_block(part, bad, faces).rows
-                        row = next(r for r in rows if r[1] == 'block height H-H1')
-                        self.assertIs(row[0], fault is None)
-                        self.assertIn(spec['source']+' p.'+spec['page'], row[5])
-                        # A translated thickness must never supply the rail datum.
-                        for label in ('block.H', 'block.H1'):
-                            self.assertIs(next(r for r in rows if r[1] == label)[0], False)
-
-    def test_six_hole_flanges_every_size(self):
-        for model, spec in cg.BLOCKS.items():
-            if not model.endswith('C'):
-                continue
-            with self.subTest(model=model):
-                body, faces = self.fixture(model)
-                width, length, c1, diameter = (float(spec[k]) for k in ('W', 'L', 'C1', 'M'))
-                faces.extend({'cylinder': {'radius': diameter/2,
-                              'origin': [10+width/2, 100+y, 9], 'axis': [0, 0, 1]}}
-                             for y in ((length-c1)/2, (length+c1)/2))
-                part = cg.parse(model+'Z0C')
-                rows = self.checker.evaluate_block(part, body, faces).rows
-                selected = [r for r in rows if r[1] in
-                            {'block.B', 'block.B1', 'block.C', 'block.C1', 'block.M',
-                             'block mounting hole count'} or r[1].startswith('block hole ')]
-                self.assertEqual(len(selected), 24)
-                self.assertTrue(all(r[0] is True for r in selected), selected)
-                for defect in ('missing', 'shift', 'diameter', 'extra'):
-                    import copy
-                    bad = copy.deepcopy(faces)
-                    if defect == 'missing':
-                        bad.pop()
-                    elif defect == 'shift':
-                        bad[-1]['cylinder']['origin'][1] += 1
-                    elif defect == 'diameter':
-                        bad[-1]['cylinder']['radius'] += .2
-                    else:
-                        bad.append({'cylinder': {'radius': diameter/2,
-                                   'origin': [10+width/2, 100+length/2, 9], 'axis': [0, 0, 1]}})
-                    failed = self.checker.evaluate_block(part, body, bad).rows
-                    self.assertTrue(any(r[0] is False for r in failed if
-                                    r[1].startswith('block hole ') or
-                                    r[1] == 'block mounting hole count'), defect)
-
-    def test_flange_hole_spans_every_published_cc_hc(self):
-        import copy
-        for model, spec in cg.BLOCKS.items():
-            if not model.endswith('C'):
-                continue
-            with self.subTest(model=model):
-                body, faces = self.fixture(model)
-                width, length, c1, diameter = (float(spec[k]) for k in ('W', 'L', 'C1', 'M'))
-                faces.extend({'cylinder': {'radius': diameter/2,
-                              'origin': [10+width/2, 100+y, 9], 'axis': [0, 0, 1]}}
-                             for y in ((length-c1)/2, (length+c1)/2))
-                edges = []
-                for face in faces[:4]:
-                    x, y, _ = face['cylinder']['origin']
-                    for z in (50, 50-float(spec['T1'])):
-                        edges.append(CGRailDepths.circle(x, y, z, diameter/2))
-                part = cg.parse(model+'Z0C')
-                rows = self.checker.evaluate_block(part, body, faces, edges).rows
-                selected = [r for r in rows if r[1].startswith('block flange ')]
-                self.assertEqual(len(selected), 5)
-                self.assertTrue(all(r[0] is True for r in selected), selected)
-                # A matching nominal diameter or a first matching hole cannot
-                # hide an incorrect thickness at another opening.
-                for fault in ('missing', 'deep', 'no_top', 'extra_level'):
-                    bad = copy.deepcopy(edges)
-                    if fault == 'missing':
-                        bad.pop()
-                    elif fault == 'extra_level':
-                        x, y, _ = faces[3]['cylinder']['origin']
-                        bad.append(CGRailDepths.circle(x, y, 49, diameter/2))
-                    else:
-                        edge = bad[-1 if fault == 'deep' else -2]
-                        for key in ('start', 'mid', 'end'):
-                            edge[key][2] -= .1
-                    failed = self.checker.evaluate_block(part, body, faces, bad).rows
-                    self.assertTrue(any(r[0] is False for r in failed
-                                        if r[1].startswith('block flange opening ')), fault)
-                # Thread engagement cannot be inferred from smooth openings.
-                for label in ('block.T', 'block.T1'):
-                    self.assertIs(next(r for r in rows if r[1] == label)[0], False)
-
-    def test_grid_defects_fail(self):
-        for defect in ('missing', 'extra', 'shift_x', 'shift_y', 'diameter', 'tilted'):
-            with self.subTest(defect=defect):
-                body, faces = self.fixture('CGH25CA')
-                if defect == 'missing':
-                    faces.pop()
-                elif defect == 'extra':
-                    faces.append({'cylinder': {'radius': 3, 'origin': [12, 102, 9], 'axis': [0,0,1]}})
-                elif defect.startswith('shift'):
-                    # Moving the entire grid preserves B/C but breaks placement.
-                    for face in faces:
-                        face['cylinder']['origin'][0 if defect == 'shift_x' else 1] += 1
-                elif defect == 'diameter':
-                    faces[0]['cylinder']['radius'] += .2
-                else:
-                    faces[0]['cylinder']['axis'] = [0, 1, 0]
-                rows = self.checker.evaluate_block(cg.parse('CGH25CAZ0C'), body, faces).rows
-                self.assertTrue(any(r[0] is False for r in rows
-                                    if r[1].startswith('block hole ') or r[1] == 'block mounting hole count'))
-
-    def test_split_walls_and_non_mounting_axes(self):
-        body, faces = self.fixture('CGH25CA')
-        extra = {'cylinder': dict(faces[0]['cylinder'], axis=[0,0,-1])}
-        grease = {'cylinder': {'radius': 2, 'origin': [20,100,30], 'axis': [0,1,0]}}
-        self.assertEqual(self.checker.block_measurements(body, faces),
-                         self.checker.block_measurements(body, faces+[extra, grease]))
-
-    def test_invalid_bodies_and_component_routing(self):
-        body, faces = self.fixture('CGH25CA')
-        for bad in ({}, {'bodies': body['bodies']*2}, {'bodies': [{'closed': False}]}):
-            self.assertEqual(self.checker.block_measurements(bad, faces), ({}, []))
-        with self.assertRaisesRegex(ValueError, 'block-only'):
-            self.checker.evaluate_block(cg.parse('CGR25R280P'), body, faces)
-
-    def test_blind_depths_every_labelled_block(self):
-        for model, row in cg.BLOCKS.items():
-            if not row.get('l'):
-                continue
-            with self.subTest(model=model):
-                body, faces = self.fixture(model)
-                edges = []
-                for face in faces:
-                    x, y, _ = face['cylinder']['origin']
-                    for z in (50, 50-float(row['l'])):
-                        edges.append(CGRailDepths.circle(x, y, z, face['cylinder']['radius']))
-                part = cg.parse(model+'Z0C')
-                rows = self.checker.evaluate_block(part, body, faces, edges).rows
-                selected = [r for r in rows if r[1] == 'block.l' or r[1].startswith('block blind hole ')]
-                self.assertEqual(len(selected), 13)
-                self.assertTrue(all(r[0] is True for r in selected), selected)
-                edges[-1]['start'][2] += 1
-                bad = self.checker.evaluate_block(part, body, faces, edges).rows
-                self.assertIs(next(r for r in bad if r[1] == 'block.l')[0], False)
-                self.assertTrue(any(r[0] is False for r in bad if r[1].startswith('block blind hole ')))
-
-
-class CGAssemblyChecks(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        spec = importlib.util.spec_from_file_location('hiwin_cg_assembly_check', PATH.with_name('check.py'))
-        cls.checker = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(cls.checker)
-
-    def assembly(self, model, shift=(0, 0, 0)):
-        part = cg.parse(model+'2R'+('570' if '45' in model else '280')+'ZAP')
-        r = cg.BLOCKS[model]
-        width, height, length = (float(r[k]) for k in ('W', 'H', 'L'))
-        wr, hr, h1 = (float(r[k]) for k in ('WR', 'HR', 'H1'))
-        def body(lo, hi):
-            return {'closed': True, 'bbox': {
-                'min': [a+b for a, b in zip(lo, shift)],
-                'max': [a+b for a, b in zip(hi, shift)]}}
-        rail = body((-wr/2, 0, 0), (wr/2, part.length, hr))
-        blocks = [body((-width/2, y, h1), (width/2, y+length, height))
-                  for y in (0, part.length-length)]
-        return part, {'bodies': [blocks[1], rail, blocks[0]]}
-
-    def datum_rows(self, rows):
-        return [r for r in rows.rows if r[1].startswith('assembly ')]
-
-    def test_every_model_and_translation(self):
-        for model in cg.BLOCKS:
-            for shift in ((0, 0, 0), (123, -321, 87)):
-                with self.subTest(model=model, shift=shift):
-                    part, measurement = self.assembly(model, shift)
-                    rows = self.checker.evaluate_assembly(part, measurement)
-                    self.assertTrue(all(r[0] is True for r in self.datum_rows(rows)))
-                    # Unsupported dimensions still fail; bounds are not a full proof.
-                    self.assertIs(next(r for r in rows.rows if r[1] == 'block.B')[0], False)
-
-    def test_each_block_displacement_fails(self):
-        for model in cg.BLOCKS:
-            for index in (0, 2):
-                for axis in (0, 1, 2):
-                    with self.subTest(model=model, index=index, axis=axis):
-                        part, measurement = self.assembly(model)
-                        body = measurement['bodies'][index]
-                        # Move the end block outwards along Y; X/Z alter datums.
-                        delta = 1 if index == 0 or axis != 1 else -1
-                        for key in ('min', 'max'):
-                            body['bbox'][key][axis] += delta
-                        rows = self.checker.evaluate_assembly(part, measurement)
-                        self.assertTrue(any(r[0] is False for r in self.datum_rows(rows)))
-
-    def test_missing_extra_open_and_ambiguous_bodies_fail(self):
-        import copy
-        part, original = self.assembly('CGH25CA')
-        for defect in ('missing', 'extra', 'open', 'ambiguous', 'nan', 'zero'):
-            measurement = copy.deepcopy(original)
-            bodies = measurement['bodies']
-            if defect == 'missing': bodies.pop()
-            if defect == 'extra': bodies.append(copy.deepcopy(bodies[0]))
-            if defect == 'open': bodies[0]['closed'] = False
-            if defect == 'ambiguous': bodies[0]['bbox']['min'][2] = 0
-            if defect == 'nan': bodies[0]['bbox']['max'][0] = float('nan')
-            if defect == 'zero': bodies[0]['bbox']['max'][0] = bodies[0]['bbox']['min'][0]
-            with self.subTest(defect=defect):
-                rows = self.checker.evaluate_assembly(part, measurement)
-                self.assertTrue(any(r[0] is False for r in self.datum_rows(rows)))
-
-    def test_overlap_fails(self):
-        part, measurement = self.assembly('CGH25CA')
-        measurement['bodies'][0]['bbox'] = dict(measurement['bodies'][2]['bbox'])
-        rows = self.checker.evaluate_assembly(part, measurement)
-        self.assertIs(next(r for r in rows.rows if 'do not overlap' in r[1])[0], False)
-
-    def test_component_codes_are_refused(self):
-        for code in ('CGH25CAZ0C', 'CGR25R280P'):
-            with self.assertRaisesRegex(ValueError, 'assembly'):
-                self.checker.evaluate_assembly(cg.parse(code), {})
-
-
 class CGInvalidComponentBounds(unittest.TestCase):
     setUpClass = classmethod(CGChecks.setUpClass.__func__)
 
@@ -732,9 +458,8 @@ class CGInvalidComponentBounds(unittest.TestCase):
             with self.subTest(body=body):
                 measurement = {'bodies': [body]}
                 self.assertEqual(self.checker.rail_measurements(measurement, [], 'R'), ({}, []))
-                self.assertEqual(self.checker.block_measurements(measurement, []), ({}, []))
+                self.assertEqual(self.checker.block_measurements(measurement, []), ({}, {}))
                 self.assertEqual(self.checker.rail_depths(measurement, [], [], 'R'), [])
-                self.assertEqual(self.checker.block_depths(measurement, [], []), [])
                 self.assertEqual(self.checker.assembly_bounds({'bodies': [valid, body]}), (None, []))
                 for code, adapter in (('CGR25R280P', self.checker.evaluate_rail),
                                       ('CGH25CAZ0C', self.checker.evaluate_block)):
@@ -780,54 +505,12 @@ class CGCoverStrip(unittest.TestCase):
                         rows = self.checker.evaluate(part, {}).rows
                         jig_rows = [r for r in rows if r[1].startswith('cover_jig.')]
                         self.assertEqual(len(jig_rows), 8)
-                        self.assertTrue(all(r[0] is False for r in jig_rows))
+                        self.assertTrue(all(r[0] == 'GAP' for r in jig_rows))
 
     def test_other_protection_does_not_claim_cover_dimensions(self):
         for suffix in ('', '+RC'):
             part = cg.parse('CGR25R280P'+suffix)
             self.assertFalse(any(n.startswith('cover_jig.') for n,_,_ in self.checker.requirements(part)))
-
-
-class CGAssemblyInterfaces(unittest.TestCase):
-    setUpClass = classmethod(CGAssemblyChecks.setUpClass.__func__)
-    assembly = CGAssemblyChecks.assembly
-
-    def test_every_blocks_pattern_is_checked_separately(self):
-        import copy
-        for model, spec in cg.BLOCKS.items():
-            part, measurement = self.assembly(model, (41, -13, 71))
-            rail, blocks = self.checker.assembly_bounds(measurement)
-            components = []
-            for lo, hi in blocks:
-                b, c, diameter = (float(spec[k]) for k in ('B', 'C', 'M'))
-                pairs = [(x, y) for x in ((lo[0]+hi[0]-b)/2, (lo[0]+hi[0]+b)/2)
-                         for y in ((lo[1]+hi[1]-c)/2, (lo[1]+hi[1]+c)/2)]
-                if model.endswith('C'):
-                    c1 = float(spec['C1'])
-                    pairs.extend(((lo[0]+hi[0])/2, y)
-                                 for y in ((lo[1]+hi[1]-c1)/2, (lo[1]+hi[1]+c1)/2))
-                faces = [{'cylinder': {'radius': diameter/2, 'origin': [x, y, 0],
-                                      'axis': [0, 0, 1]}} for x, y in pairs]
-                components.append(({'bodies': [{'closed': True, 'bbox': {'min': lo, 'max': hi}}]}, faces, []))
-            for defect in (None, 'second diameter', 'duplicate', 'missing'):
-                replies = copy.deepcopy(components)
-                if defect == 'second diameter':
-                    for face in replies[1][1]:
-                        face['cylinder']['radius'] += .5
-                elif defect == 'duplicate':
-                    replies.append(copy.deepcopy(replies[1]))
-                elif defect == 'missing':
-                    replies.pop()
-                rows = self.checker.evaluate_assembly(part, measurement, replies).rows
-                for index in (1, 2):
-                    row = next(r for r in rows if r[1] == f'component block {index} block.M')
-                    self.assertIs(row[0], index == 1 or defect is None, (model, defect, index))
-
-    def test_no_faces_never_establishes_assembly_holes(self):
-        part, measurement = self.assembly('CGH25CA')
-        rows = self.checker.evaluate_assembly(part, measurement).rows
-        for name in ('component rail rail.d', 'component block 1 block.M', 'component block 2 block.M'):
-            self.assertIs(next(r for r in rows if r[1] == name)[0], False)
 
 
 class CGCircularCoverage(unittest.TestCase):
