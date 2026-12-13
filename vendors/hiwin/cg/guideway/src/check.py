@@ -212,6 +212,12 @@ def evaluate_rail(part, measurement, faces, edges=()):
     spec = BOTTOM[str(part.size)] if part.mounting == 'T' else BLOCKS[f'CGH{part.size}CA']
     pitch, end = float(spec['P']), float(spec['E'])
     count = round((part.length-2*end)/pitch)+1
+    if count == 1 and len(stations) == 1:
+        # A single mounting axis has no measurable pitch. Keep the printed
+        # requirement visible without manufacturing a measurement from P.
+        rows.rows = [(GAP, *row[1:3], '-', '', row[5],
+                      'DECLARED GAP: one-station rail has no second axis from which to measure pitch.')
+                     if row[1] == 'rail.P' else row for row in rows.rows]
     rows.eq('rail mounting station count', count, len(stations), source)
     depth_source = spec['source'] + ' p.' + spec['page']
     rows.eq('rail depth station count', count, len(depths), depth_source)

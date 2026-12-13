@@ -225,6 +225,29 @@ class CGRailMeasurements(unittest.TestCase):
 class CGRailDepths(unittest.TestCase):
     setUpClass = classmethod(CGChecks.setUpClass.__func__)
 
+    def test_one_station_pitch_is_a_gap_and_missing_axes_still_fail(self):
+        from dataclasses import replace
+        from runtime.check import GAP
+        for size in cg.SIZES:
+            for mounting in ('R', 'T'):
+                with self.subTest(size=size, mounting=mounting):
+                    part, body, faces, edges = self.fixture(size, mounting)
+                    row = self.checker.BOTTOM[str(size)]
+                    length = 2*float(row['E'])
+                    part = replace(part, length=length)
+                    body['bodies'][0]['bbox']['max'][1] = 100+length
+                    faces = faces[:1 if mounting == 'T' else 2]
+                    edges = edges[:2]
+                    rows = self.checker.evaluate_rail(part, body, faces, edges).rows
+                    pitch = next(r for r in rows if r[1] == 'rail.P')
+                    self.assertEqual(pitch[0], GAP)
+                    self.assertEqual(pitch[3], '-')
+                    self.assertFalse(any(r[0] is False for r in rows
+                                         if r[1] != 'rail.thread_pitch'), rows)
+                    broken = self.checker.evaluate_rail(part, body, [], []).rows
+                    self.assertIs(next(r for r in broken if r[1] == 'rail.P')[0], False)
+                    self.assertIs(next(r for r in broken if r[1] == 'rail mounting station count')[0], False)
+
     @staticmethod
     def circle(x, y, z, radius):
         import math
