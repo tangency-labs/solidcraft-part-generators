@@ -1,10 +1,10 @@
-"""Independent checks of catalogue envelopes; unresolved features remain GAPs."""
+"""Independent checks of catalog envelopes; unresolved features remain GAPs."""
 from runtime.check import GAP, Rows, run_measure, hole_cylinders, uniq
 from .catalogue import _EGH, _EGW
 from runtime.table import num
 
 
-# Read catalogue data independently of the design configuration tables.
+# Read catalog data independently of the design configuration tables.
 from pathlib import Path
 from runtime.table import read_csv
 _MASSES = read_csv(Path(__file__).parent.parent / 'data/masses.csv')
@@ -110,7 +110,7 @@ def check(part, design, out):
                      .005, 'S15 p.57-59')
         rows.gap('Rail mass kg/m (model volume mm3 shown)', RAIL_MASS[part.size],
                  bodies.get('Rail', {}).get('volume_mm3'), 'S15 p.57-59 Weight',
-                 'Raceway material removal is not modelled; envelope volume cannot establish catalogue rail mass')
+                 'Raceway material removal is not modeled; envelope volume cannot establish catalog rail mass')
     if part.block:
         offset = 2 if part.kind != 'block' else 1
         for i in range(part.n_blocks):
@@ -165,21 +165,20 @@ def check(part, design, out):
             end = ends[1].get('max', [None]*3)[0]
             rows.num(label+'L', part.block['L'], end-start if start is not None and end is not None else None, .005, 'S15 p.57-59')
         raw = (_EGH if part.series == 'EGH' else _EGW)[part.size]
-        for label in ('K1', 'K2', 'G', 'T', 'T1', 'H2', 'H3'):
-            if label == 'T' and part.series == 'EGW' and part.mount == 'A':
-                continue  # Measured mounting depth below.
-            if label == 'T1' and part.series == 'EGH':
-                continue
-            if label == 'C' and part.load == 'S':
-                continue  # A dash is not a printed dimension.
-            key = {'C': 'C_ca', 'L': 'L_sa' if part.load == 'S' else 'L_ca',
-                   'K1': 'K1_sa' if part.load == 'S' else 'K1_ca'}.get(label, label)
-            # No geometric measurement exists for this omitted feature. Keep
-            # the printed value, but never count the declaration as a pass.
-            rows.rows.append((GAP, 'Block '+label, f'{num(raw[key]):.4g}',
-                              '-', '', 'S15 '+raw['page'],
-                              'DECLARED GAP: Feature not modeled in the recipe; '
-                              'no independent geometric measurement is available'))
+        for block_index in range(part.n_blocks):
+            gap_prefix = 'Block ' if block_index == 0 else f'Block {block_index+1} '
+            for label in ('K1', 'K2', 'G', 'T', 'T1', 'H2', 'H3'):
+                if label == 'T' and part.series == 'EGW' and part.mount == 'A':
+                    continue  # Measured mounting depth below.
+                if label == 'T1' and part.series == 'EGH':
+                    continue
+                key = ('K1_sa' if part.load == 'S' else 'K1_ca') if label == 'K1' else label
+                # No geometric measurement exists for this omitted feature. Keep
+                # the printed value, but never count the declaration as a pass.
+                rows.rows.append((GAP, gap_prefix+label, f'{num(raw[key]):.4g}',
+                                  '-', '', 'S15 '+raw['page'],
+                                  'DECLARED GAP: Feature not modeled in the recipe; '
+                                  'no independent geometric measurement is available'))
         if part.mount == 'A':
             for i, indices in enumerate(mounting_depth_indices):
                 depth_label = 'l' if part.series == 'EGH' else 'T'
@@ -190,7 +189,10 @@ def check(part, design, out):
                              part.block['M_depth'],
                              result[index].get('distance_mm') if len(result) > index else None,
                              .005, 'S15 '+raw['page'])
-        rows.gap('Block mass kg (model steel volume mm3 shown)', BLOCK_MASS[part.series][part.size][part.load == 'C'],
-                 bodies.get('Block 1', {}).get('volume_mm3'), 'S15 '+raw['page']+' Weight',
-                 'Plastic end caps and seals are excluded; raceway and recirculation voids are not modelled')
+        for block_index in range(part.n_blocks):
+            mass_label = ('Block mass kg (model steel volume mm3 shown)' if block_index == 0
+                          else f'Block {block_index+1} mass kg (model steel volume mm3 shown)')
+            rows.gap(mass_label, BLOCK_MASS[part.series][part.size][part.load == 'C'],
+                     bodies.get(f'Block {block_index+1}', {}).get('volume_mm3'), 'S15 '+raw['page']+' Weight',
+                     'Plastic end caps and seals are excluded; raceway and recirculation voids are not modeled')
     return rows

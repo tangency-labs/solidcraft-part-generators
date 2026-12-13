@@ -135,6 +135,27 @@ class EgCatalogue(unittest.TestCase):
                     self.assertTrue(all(r[0] is False for r in rows if r[0] != 'GAP'))
                     self.assertTrue(any('mass' in r[1] for r in rows))
 
+    def test_assembly_gaps_and_mass_cover_each_block(self):
+        import importlib
+        from unittest.mock import patch
+        name = 'eg_assembly_gap_tests'
+        package = type(sys)(name)
+        package.__path__ = [str(DIR / 'src')]
+        sys.modules[name] = package
+        checker = importlib.import_module(name + '.check')
+        bodies = [{'name': 'Block 1', 'volume_mm3': 111},
+                  {'name': 'Block 2', 'volume_mm3': 222}]
+        with patch.object(checker, 'run_measure', return_value=[{'bodies': bodies}]):
+            rows = checker.check(eg.parse('EGH20CA2R1000ZAH'), None, None).rows
+        gaps = {row[1]: row for row in rows if row[0] == 'GAP'}
+        for dimension in ('K1', 'K2', 'G', 'T', 'H2', 'H3'):
+            self.assertIn('Block '+dimension, gaps)
+            self.assertIn('Block 2 '+dimension, gaps)
+        masses = [row for row in gaps.values() if 'mass kg (' in row[1]]
+        self.assertEqual(len(masses), 2)
+        self.assertNotEqual(masses[0][3], masses[1][3])
+        self.assertEqual(masses[0][2], masses[1][2])
+
     def test_mounting_checks_detect_shifted_axis(self):
         import importlib
         from unittest.mock import patch
