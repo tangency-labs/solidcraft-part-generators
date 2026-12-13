@@ -54,12 +54,33 @@ def package_metadata_errors(root):
                     if any(len(cell) > 512 for cell in row):
                         errors.append(f'{table.relative_to(root)}:{line}: cell exceeds 512 characters')
         reader = manifest.parent/'generator.rhai'
-        # Ignore quoted strings and comments so examples in messages are safe.
-        code = re.sub(r'"(?:\\.|[^"\\])*"|//[^\n]*', '""', reader.read_text())
-        mutation = r'\.(?:trim|make_upper|pad|truncate)\s*\([^()]*\)\s*\.'
-        if re.search(mutation, code):
+        if chained_string_mutations(reader.read_text()):
             errors.append(f'{reader.relative_to(root)}: in-place string method used in a chain')
     return errors
+
+
+def chained_string_mutations(source):
+    """Find mutations with another method on either side, including nested args.
+
+    Match balanced parentheses rather than a flat argument regex: pad(width())
+    is still a mutation. Mask literals and both Rhai comment forms first.
+    """
+    code = re.sub(r'"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/',
+                  lambda m: ' ' * len(m.group()), source, flags=re.S)
+    mutations = []
+    for match in re.finditer(r'\.(trim|make_upper|pad|truncate)\s*\(', code):
+        depth = 1
+        end = match.end()
+        while end < len(code) and depth:
+            depth += (code[end] == '(') - (code[end] == ')')
+            end += 1
+        # A previous call's closing parenthesis is enough to establish a chain;
+        # property access on a map (f.code.trim()) is a valid standalone call.
+        before = code[:match.start()].rstrip()
+        after = code[end:].lstrip()
+        if before.endswith(')') or (not depth and after.startswith('.')):
+            mutations.append(match.group(1))
+    return mutations
 
 
 def parameter_name_errors(names, prefix):

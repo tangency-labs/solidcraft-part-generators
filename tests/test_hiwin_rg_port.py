@@ -742,6 +742,21 @@ class RGProofDatumRows(unittest.TestCase):
 
 
 class RGPackageMetadata(unittest.TestCase):
+    def test_mutation_chains_with_nested_arguments_and_comments(self):
+        from vendors.hiwin.rg.guideway.src.package_audit import chained_string_mutations
+        for code in ('code.pad(width()).to_string()',
+                     'code.to_string().trim()',
+                     'code.make_upper(/* comment */).len()',
+                     'code.truncate(size(2, nested())).len()'):
+            with self.subTest(code=code):
+                self.assertTrue(chained_string_mutations(code))
+        for code in ('code.trim();', 'fields.code.trim();',
+                     'code.pad(width());', '// code.trim().len()\ncode.trim();',
+                     '/* code.trim().len() */ code.trim();',
+                     'let message = "code.trim().len()";'):
+            with self.subTest(code=code):
+                self.assertEqual(chained_string_mutations(code), [])
+
     def test_metadata_limits_and_mutations(self):
         import tempfile
         from vendors.hiwin.rg.guideway.src.package_audit import package_metadata_errors
