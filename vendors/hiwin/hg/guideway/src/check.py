@@ -208,6 +208,21 @@ def hole_depths(rows, edges, faces, part, block=None, *, rail_bore=False):
                      .005, source, 'Boundary level relative to the rail base Z=0')
 
 
+def rail_datums(rows, part, box):
+    """Anchor the rail envelope to the datum used by E, HR and block H.
+
+    Correct extents alone allow a displaced body to pass while its mounting
+    cylinders remain at the expected coordinates. These are coordinate datum
+    checks derived from the printed dimensions, not additional catalog values.
+    """
+    for axis, label, expected in ((0, 'start X', 0),
+                                  (1, 'left Y', -part.rail['WR']/2),
+                                  (2, 'base Z', 0)):
+        rows.num('rail datum '+label, expected,
+                 box['min'][axis] if box else None, .005, 'S7 p.37-43',
+                 'Derived datum: E from the rail end, WR centered on holes, HR from the rail base')
+
+
 def check(part, design, out):
     result = run_measure(design, [{'command': 'inspect.measure', 'params': {}}], out, 'hg-envelope')
     bodies = {b['name']: b for b in result[0]['bodies']}
@@ -219,6 +234,7 @@ def check(part, design, out):
     edges = {n: v['edges'] for (n,b),v in zip(selected,edge_results)}
     rail = next((b for n, b in bodies.items() if n.endswith('_Rail')), None)
     if part.kind != 'block':
+        rail_datums(rows, part, rail['bbox'] if rail else None)
         for axis, key, expected in [(0, 'length', part.rail_length), (1, 'WR', part.rail['WR']), (2, 'HR', part.rail['HR'])]:
             box = rail['bbox'] if rail else None
             actual = box['max'][axis]-box['min'][axis] if box else None

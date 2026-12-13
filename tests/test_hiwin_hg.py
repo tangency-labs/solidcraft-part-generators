@@ -35,6 +35,32 @@ class GuidewayTests(unittest.TestCase):
 
 
 class MountingMeasurementTests(unittest.TestCase):
+    def test_rail_datums_reject_translation_for_every_size_and_mount(self):
+        from runtime.check import Rows
+        check = importlib.import_module('vendors.hiwin.hg.guideway.src.check')
+        for size in HG.SIZES:
+            for mount in ('R', 'T'):
+                rail = HG.RAILS[size]
+                length = 10*rail['P']+2*rail['Es']
+                part = HG.parse('HGR'+size+mount+f'{length:g}')
+                lo = [0, -part.rail['WR']/2, 0]
+                hi = [part.rail_length, part.rail['WR']/2, part.rail['HR']]
+                with self.subTest(size=size, mount=mount):
+                    rows = Rows()
+                    check.rail_datums(rows, part, dict(min=lo, max=hi))
+                    self.assertTrue(all(r[0] is True for r in rows.rows))
+                    for axis in range(3):
+                        # Preserve every extent while translating the body.
+                        shifted_lo, shifted_hi = lo.copy(), hi.copy()
+                        shifted_lo[axis] += 1
+                        shifted_hi[axis] += 1
+                        rows = Rows()
+                        check.rail_datums(rows, part, dict(min=shifted_lo, max=shifted_hi))
+                        self.assertIs(rows.rows[axis][0], False)
+                    rows = Rows()
+                    check.rail_datums(rows, part, None)
+                    self.assertTrue(all(r[0] is False for r in rows.rows))
+
     def test_missing_faces_fail(self):
         check = importlib.import_module('vendors.hiwin.hg.guideway.src.check')
         from runtime.check import Rows
