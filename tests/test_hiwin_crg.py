@@ -197,3 +197,31 @@ class CRGIdentityTests(unittest.TestCase):
                     self.assertEqual((part.model, part.preload, part.accuracy),
                                      (model, preload, accuracy))
                     self.assertEqual(metadata[identity]['page'], reader.BLOCKS[model]['page'])
+
+class EndJigCoverageTests(unittest.TestCase):
+    def test_every_size_and_material_has_cited_dimensions(self):
+        self.assertEqual(len(reader.END_JIGS), 16)
+        for size in reader.RAILS:
+            for material in ('plastic', 'metal'):
+                row = reader.END_JIGS[size, material]
+                self.assertEqual((row['source'], row['page']), ('S186', '186'))
+                self.assertEqual(row['HC'], reader.RAILS[size]['HC'])
+                self.assertAlmostEqual(float(row['H3']), float(row['HC'])+float(row['H2']))
+                self.assertAlmostEqual(float(row['N']), float(row['N1'])+float(row['N2']))
+
+    def test_unmodeled_jig_labels_are_gaps(self):
+        from importlib import import_module
+        import types
+        package = types.ModuleType('crg_jig_test')
+        package.__path__ = [str(ROOT / 'src')]
+        sys.modules[package.__name__] = package
+        check = import_module('crg_jig_test.check')
+        from runtime.check import GAP
+        for model in reader.BLOCKS:
+            rows = check.evaluate(reader.parse(model+'ZAP+CS'), {}).rows
+            jig_rows = [r for r in rows if ' end jig ' in r[1]]
+            self.assertEqual(len(jig_rows), 16)
+            self.assertTrue(all(r[0] == GAP and 'S186' in r[5] for r in jig_rows))
+            self.assertEqual({r[1] for r in jig_rows}, {
+                f'{material} end jig {label}' for material in ('plastic', 'metal')
+                for label in ('H3', 'HC', 'H2', 'N', 'N1', 'N2', 'B', 'B1')})

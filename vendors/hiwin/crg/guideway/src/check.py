@@ -1,6 +1,6 @@
 """Independent model measurements; omitted labels remain GAPs."""
 from runtime.check import GAP, Rows, run_measure, hole_cylinders
-from .guideway import BLOCKS, RAILS
+from .guideway import BLOCKS, RAILS, END_JIGS
 
 def declared_gap(rows, name, expected, source, reason):
     # An unimplemented probe has no measurement. Keep it visible without
@@ -91,6 +91,15 @@ def evaluate(part, measurement, faces=None, depths=()):
                      'Companion rail is not modeled; no independent rail measurement')
     declared_gap(rows, 'companion rail mass kg/m', float(rail['rail_kg_m']), rail_source,
                  'Companion rail is not modeled; no stated, cited density')
+    # End jigs have their own printed dimensions, including labels that
+    # overlap block labels. Keep their identity and source separate.
+    for material in ('plastic', 'metal'):
+        jig = END_JIGS[part.size, material]
+        jig_source = f"{jig['source']}, G99TE24-2410 (2024), printed p.{jig['page']}"
+        for label in ('H3', 'HC', 'H2', 'N', 'N1', 'N2', 'B', 'B1'):
+            declared_gap(rows, material + ' end jig ' + label,
+                         float(jig[label]), jig_source,
+                         'End jig is not modeled; no independent measurement')
     return rows
 
 def depth_commands(part):

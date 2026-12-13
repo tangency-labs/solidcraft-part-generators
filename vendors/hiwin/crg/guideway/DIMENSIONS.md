@@ -44,3 +44,14 @@ geometry and independent probes; accessories and cover-strip fixtures; per-size
 like-for-like DRAWINGS and overlays; two-axis scales and half-stroke uncertainty;
 public proofs, built checks and preview. These are unfinished requirements,
 not out-of-scope variants. No source conflict or back-solve is claimed.
+
+## End jigs (printed p.186)
+
+`data/end-jigs.csv` records all eight labels H3, HC, H2, N, N1, N2, B
+and B1 for each of the eight sizes, separately for the standard plastic and
+optional metal jig (S186). HC includes the cover strip, as footnote 1 states;
+the superscript 1 is a footnote, not part of the label. These 128 printed
+values produce 16 explicitly named GAP rows per block check. Neither jig
+is modeled, so none of these rows is a measured pass. Repeated block labels
+remain separate from jig labels. No jig code suffix is inferred from this
+dimension table.

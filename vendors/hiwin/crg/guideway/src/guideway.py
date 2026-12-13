@@ -8,6 +8,8 @@ with (DATA / 'blocks.csv').open() as stream:
     BLOCKS = {row['model']: row for row in csv.DictReader(stream)}
 with (DATA / 'rails.csv').open() as stream:
     RAILS = {row['size']: row for row in csv.DictReader(stream)}
+with (DATA / 'end-jigs.csv').open() as stream:
+    END_JIGS = {(row['size'], row['material']): row for row in csv.DictReader(stream)}
 @dataclass(frozen=True)
 class Block:
     code: str

@@ -37,3 +37,7 @@ Interchangeable block configurations preserve both preload (Z0/ZA) and
 accuracy (H/P) when reconstructing the ordering code (S173, printed p.173).
 The four combinations share geometry; this preserves ordering identity and
 does not establish the mechanical preload or accuracy of a simplified model.
+
+The standard plastic and optional metal end jigs are not modeled. All their
+printed dimensions (S186, p.186) are recorded separately in `data/end-jigs.csv`
+and appear as explicit GAP rows, including the cover-strip height HC.

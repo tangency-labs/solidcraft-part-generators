@@ -16,6 +16,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S184 | HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-11 (2) | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 184; PDF page index 186 |
 | S185 | HIWIN Linear Guideway G99TE24-2410 (2024), table 2-10-11 (3) | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 185; PDF page index 187 |
 | S173 | HIWIN Linear Guideway G99TE24-2410 (2024), section 2-10-3 model numbers | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 173; PDF page index 175 |
+| S186 | HIWIN Linear Guideway G99TE24-2410 (2024), section 2-10-11 (4), plastic and metal end jigs | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 186; PDF page index 188; HC footnote 1 includes the cover strip |
 
 0 cited rows (). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
@@ -25,9 +26,10 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 Data tables (every row cites a source id and page):
 
 - `data/blocks.csv`: 43 rows
+- `data/end-jigs.csv`: 16 rows
 - `data/rails.csv`: 8 rows
 
-Sources hash: `sha256:65fbbbfc9e0e65cef63d138131e8444fdb325acde5a65a7124e66aca48b5cd41` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:829a9a95d2df5ec1127408fb5f757a6dadca61ee3de39a42b0568b2548353bbb` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -45,7 +47,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - INCOMPLETE: envelope only; not suitable for fit or function
 - Rail, assemblies and options are not modeled; block profiles are incomplete
-- Flange profile, rail seating, rollers, seals, end caps, grease nipples and cover strip are not modeled
+- Flange profile, rail seating, rollers, seals, end caps, grease nipples, cover strip, standard plastic end jigs and optional metal end jigs are not modeled
 - Beyond block envelopes, nominal mounting diameters, centers, B/C pitches, B1 edge offsets, flange C1 pitch and square-block mounting depths are checked; remaining labels are GAPs; mass and vector proof remain GAPs
 
 ## Stamp stored on a placed part
@@ -55,7 +57,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.crg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:65fbbbfc9e0e65cef63d138131e8444fdb325acde5a65a7124e66aca48b5cd41"
+  "sources_hash": "sha256:829a9a95d2df5ec1127408fb5f757a6dadca61ee3de39a42b0568b2548353bbb"
 }
 ```
 
