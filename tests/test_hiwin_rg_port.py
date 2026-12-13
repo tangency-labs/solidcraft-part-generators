@@ -439,3 +439,49 @@ class RGBlockAssemblyProperties(unittest.TestCase):
             reader = (DIRECTORY/'parametric'/design/'generator.rhai').read_text()
             self.assertNotIn('table("codes"', reader)
             self.assertIn('table("dimensions"', reader)
+
+
+class RGReaderDepth(unittest.TestCase):
+    @staticmethod
+    def maximum_depth(source):
+        # Include control blocks and map literals: expressions inside an if or
+        # loop body also consume the engine's expression-depth allowance.
+        from runtime.rhai_depth import _strip
+        depth = maximum = 0
+        for char in _strip(source):
+            if char in "([{":
+                depth += 1
+                maximum = max(maximum, depth)
+            elif char in ")]}":
+                depth -= 1
+        return maximum
+
+    def test_depth_guard_detects_nested_control_expressions(self):
+        source = 'fn resolve(f) {' + 'if true {'*7 + 'table("x", "y", "z");' + '}'*8
+        self.assertGreaterEqual(self.maximum_depth(source)*4, 32)
+
+    def test_readers_keep_control_and_expression_depth_below_32(self):
+        from runtime.rhai_depth import too_deep
+        for path in DIRECTORY.glob('parametric/*/generator.rhai'):
+            with self.subTest(design=path.parent.name):
+                source = path.read_text()
+                self.assertLess(self.maximum_depth(source)*4, 32)
+                self.assertEqual(too_deep(source), [])
+
+class RGSampleFieldCoverage(unittest.TestCase):
+    def test_each_supported_field_value_has_a_ci_sample(self):
+        parts = [rg.parse(line.split()[0])
+                 for line in (DIRECTORY/'codes.txt').read_text().splitlines()
+                 if line.strip() and not line.startswith(('#', '!'))]
+        for field, expected in (
+            ('size', set(rg.SIZES)), ('kind', {'rail', 'block', 'set'}),
+            ('preload', {None, 'Z0', 'ZA', 'ZB'}),
+            ('precision', {None, 'H', 'P', 'SP', 'UP'}),
+            ('dust', {None, 'ZZ', 'DD', 'KK'}),
+            ('mount', {None, 'A', 'C'}), ('load', {None, 'C', 'H'})):
+            with self.subTest(field=field):
+                self.assertEqual({getattr(p, field) for p in parts}, expected)
+        for marker in ('special block', 'special rail'):
+            self.assertTrue(any(any(marker in note for note in p.notes) for p in parts))
+        options = {t for p in parts for t in (p.options or '').replace('/', '+').split('+')}
+        self.assertTrue({'ZZ', 'DD', 'KK', 'E2', 'RC'} <= options)

@@ -67,3 +67,12 @@ RGH25CAE100R1133.5EZBUPIV+KK/E2+RC
 !RGF25CC  # type F parsed; geometry not modeled (pp.169-170)
 !RGS25CA+E2  # E2 excluded by p.152 note 4
 !RGF25CC+E2  # E2 excluded by p.152 note 4
+
+# Additional rail fields and rule-specific refusal coverage (S17 pp.152-153)
+RGR20R640EH+RC
+!RGH25CA0R640  # block count must be positive (p.152)
+!RGW25CCUP  # interchangeable block accuracy is H or P (p.152)
+!RGH25CA1R640HIIII  # matched rails use canonical Roman numerals (p.152)
+!RGH25CA+ZZ/KK  # choose one dust protection code (p.152)
+!RGH25CA+E2/E2  # accessories cannot repeat (p.152)
+!RGH25CA1R640+UNKNOWN  # accessory must be listed in the model number (p.152)
