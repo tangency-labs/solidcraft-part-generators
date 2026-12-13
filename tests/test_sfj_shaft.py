@@ -35,6 +35,67 @@ class ShaftTests(unittest.TestCase):
                                       'Activation must name a row already declared in this recipe')
         self.assertEqual(activations, 2)
 
+    def test_package_limits_and_entry_modules(self):
+        import tomllib
+        from runtime.rhai_depth import depths
+        root = SRC.parent
+        for path in root.rglob('*'):
+            if path.is_file() and '__pycache__' not in path.parts:
+                with self.subTest(file=path.relative_to(root)):
+                    self.assertLess(path.stat().st_size, 200 * 1024)
+        manifest = tomllib.loads((root / 'generator.toml').read_text())
+        for entry in manifest['entry'].values():
+            self.assertTrue((SRC / (entry.split(':')[0] + '.py')).is_file())
+        for reader in (root / 'parametric').glob('*/generator.rhai'):
+            for line, depth, in_function in depths(reader.read_text()):
+                with self.subTest(reader=reader.parent.name, line=line):
+                    self.assertLessEqual(depth, 14 if in_function else 12)
+
+    def test_recipe_parameters_and_configuration_targets(self):
+        import re
+        # Numeric geometry fields may contain parameter expressions. Text fields
+        # such as feature names, thread designations and axes are not expressions.
+        scalar = {'diameter', 'distance', 'length', 'width', 'height', 'radius'}
+        vector = {'center', 'corner', 'base'}
+        units = {'mm', 'deg', 'in', 'm'}
+        for recipe in (SRC.parent / 'parametric').glob('*/*.recipe.json'):
+            commands = json.loads(recipe.read_text())['commands']
+            declared = set()
+            for step in commands:
+                params = step.get('params', {})
+                if step['command'] == 'parameters.add':
+                    name = params['name']
+                    self.assertNotIn(name, units)
+                    self.assertNotIn(name, declared)
+                    declared.add(name)
+                    if params.get('unit') != 'text':
+                        names = set(re.findall(r'[A-Za-z_][A-Za-z_0-9]*', params['expression']))
+                        self.assertFalse(names - declared - units)
+                elif step['command'].startswith(('solid.', 'sketch.')):
+                    for key, value in params.items():
+                        values = value if key in vector and isinstance(value, list) else [value] if key in scalar else []
+                        for expression in values:
+                            if isinstance(expression, str):
+                                names = set(re.findall(r'[A-Za-z_][A-Za-z_0-9]*', expression))
+                                with self.subTest(recipe=recipe.parent.name, expression=expression):
+                                    self.assertFalse(names - declared - units)
+                elif step['command'] == 'config.configure':
+                    self.assertFalse(set(params['params']) - declared)
+                elif step['command'] == 'config.column':
+                    self.assertIn(params['parameter'], declared)
+                elif step['command'] == 'config.rule':
+                    def conditions(value):
+                        if isinstance(value, dict):
+                            if value.get('type') == 'parameter':
+                                self.assertIn(value['parameter'], declared)
+                            for child in value.values():
+                                conditions(child)
+                        elif isinstance(value, list):
+                            for child in value:
+                                conditions(child)
+                    conditions(params['rules'])
+            self.assertLessEqual(len(declared), 64)
+
     def test_published_unmodelled_types(self):
         for typ, row in UNMODELLED.items():
             with self.subTest(typ=typ), self.assertRaisesRegex(ValueError, 'valid type, not modeled'):
