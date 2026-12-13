@@ -1,4 +1,4 @@
-"""Independent specification ledger: absent measurements are GAPs, never passes."""
+"""Independent specification ledger for the catalog dimensions and assembly."""
 from .catalogue import SIZES
 
 
@@ -34,6 +34,9 @@ def evaluate(model, measured):
     return rows
 
 def check(part, design, out):
-    # The diagnostic recipe has no complete assembly inspection yet. An
-    # inserted model must fail missing dimensions rather than declare a GAP.
-    return evaluate(part.model, {})
+    # Keep the complete assembly ledger visible to CI, including each rail's
+    # length, pitch and end distances, and every requested block. The recipe
+    # has no complete inspection adapter yet: absent probes must fail, rather
+    # than silently reducing an assembly to one row per catalog label.
+    from .assembly import evaluate as evaluate_assembly
+    return evaluate_assembly(part, {})

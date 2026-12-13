@@ -166,3 +166,32 @@ class AGRegistrationTests(unittest.TestCase):
         self.assertTrue(dimensions)
         self.assertTrue(all(r[0] is False for r in dimensions))
         self.assertEqual(sum(r[0] == GAP for r in rows), 2)
+
+    def test_entrypoint_checks_every_requested_block_and_both_rails(self):
+        from vendors.hiwin.ag.guideway.src.check import check, specifications
+        from vendors.hiwin.ag.guideway.src.rail import requirements
+        rail_labels = {'WR', 'HR', 'D', 'h', 'd', 'P'}
+        for model in ag.SIZES:
+            for count in (1, 3):
+                with self.subTest(model=model, count=count):
+                    part = ag.parse(f'{model}{count}R520/R1000Z0PII')
+                    rows = check(part, None, None).rows
+                    by_name = {row[1]: row for row in rows}
+                    self.assertEqual(len(by_name), len(rows))
+                    self.assertIs(by_name['assembly block count'][0], False)
+                    for index in range(2 * count):
+                        for label, value, source in specifications(model):
+                            if label not in rail_labels:
+                                row = by_name[f'block {index+1} {label}']
+                                self.assertIs(row[0], False)
+                                self.assertEqual(row[5], source)
+                    for axis in ('x', 'y'):
+                        spec = requirements(part, axis)
+                        for label in ('length', 'width', 'height', 'bore',
+                                      'counterbore', 'counterbore_depth',
+                                      'hole count', 'first end', 'last end'):
+                            self.assertIs(by_name[f'{axis} rail {label}'][0], False)
+                        for index in range(len(spec['centres'])):
+                            self.assertIs(by_name[f'{axis} rail hole centre {index+1}'][0], False)
+                        for index in range(len(spec['centres']) - 1):
+                            self.assertIs(by_name[f'{axis} rail pitch {index+1}'][0], False)
