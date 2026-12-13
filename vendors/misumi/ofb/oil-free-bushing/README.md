@@ -31,7 +31,8 @@ SHFZ30-50. SHBZ uses F7/m6; SHBR and SHFZ use E7/r6. SHFZ has different
 outside diameters from the straight types at sizes 20–30. Recommended housing
 and stopper screw dimensions are assembly advice, not bushing dimensions.
 End treatments, guide dimensions and material behavior remain outside these
-ordering checks. Neither ordering helper is connected to SolidCraft yet.
+ordering checks. The bronze and straight Rhai readers validate the transcribed discrete lengths;
+insertion remains untested in SolidCraft.
 
 `data/flange-sizes.csv` records all 12 F7 sizes each of MPTZ (round), MPTSZ
 (square) and MPTNZ (compact), printed page 447. The 129 ordering combinations
@@ -80,8 +81,8 @@ preparatory checks do not complete or register the flange designs.
 against the existing p.449 fit limits for all 155 SHBZ/SHBR/SHFZ ordering
 combinations. It reads actual bounds and concentric axial cylindrical surfaces;
 missing measurements fail. SHFZ H is checked at its printed nominal value;
-t remains an individual runtime GAP row.
-End treatments, bronze recipes and drawing overlays remain outstanding, so
+t uses an independent face-to-face measurement and missing measurements fail.
+End treatments and drawing overlays remain outstanding, so
 these checks do not establish full catalog compliance.
 
 `src/ordering.py` routes all transcribed straight, bronze and F7 flange codes
@@ -92,3 +93,13 @@ This Python router is preparation for design routing, not a registered reader.
 The straight checker now requires concentric bore and outside cylinders as
 well as the bounding envelope. Missing or off-axis cylinders cannot supply
 wall thickness or pass a diameter check.
+
+The unregistered `ofb-bronze-straight` recipe covers SHBZ/SHBR and
+`ofb-bronze-shoulder` covers SHFZ. Each size has exactly one configuration
+and reader table row. Bore, barrel diameter, length and shoulder thickness use
+printed fit midpoints; H uses its printed nominal. Named barrel, shoulder and
+through-bore features are SolidCraft commands. Page 449 specifies Special
+Bronze Castings and requires lubrication; these types have no graphite-pattern
+claim. End rounds, guides and chamfers are omitted and remain separate GAP
+rows. The shoulder checker selects opposing annular faces to measure t; absent
+or out-of-band measurements fail. No insertion or geometric proof is claimed.

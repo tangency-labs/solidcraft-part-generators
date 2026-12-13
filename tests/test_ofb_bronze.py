@@ -67,11 +67,13 @@ class BronzeChecks(unittest.TestCase):
         for code in samples():
             with self.subTest(code=code):
                 measurement, faces = self.geometry(code)
-                rows = evaluate(code, measurement, faces).rows
+                rows = evaluate(code, measurement, faces,
+                                float(catalogue(code)['flange_t_mm']) - .05
+                                if code.startswith('SHFZ') else None).rows
                 self.assertFalse(any(r[0] is False for r in rows))
                 gaps = {r[1] for r in rows if r[0] == 'GAP'}
                 expected = {'bore end rounds (2)', 'inlet guide angle', 'inlet guide axial length'}
-                expected |= ({'t flange thickness', 'flange outer chamfers (2)', 'shoulder root round'}
+                expected |= ({'flange outer chamfers (2)', 'shoulder root round'}
                              if code.startswith('SHFZ') else {'outside end chamfer'})
                 self.assertEqual(gaps, expected)
                 self.assertTrue(all(r[5] == 'US449 2019 US p.449' for r in rows))
@@ -133,3 +135,16 @@ class BronzeChecks(unittest.TestCase):
                 self.assertEqual(rows[label][0], 'GAP')
                 self.assertEqual(rows[label][2], printed)
                 self.assertEqual(rows[label][5], 'US449 2019 US p.449')
+
+    def test_shoulder_thickness_requires_independent_measurement(self):
+        from ofb_bronze_src.bronze_check import evaluate
+        for code in samples():
+            if not code.startswith('SHFZ'):
+                continue
+            measurement, faces = self.geometry(code)
+            nominal = float(catalogue(code)['flange_t_mm'])
+            for actual, expected in [(None, False), (nominal-.05, True),
+                                     (nominal+.1, False), (nominal-.2, False)]:
+                row = next(r for r in evaluate(code, measurement, faces, actual).rows
+                           if r[1] == 't flange thickness')
+                self.assertIs(row[0], expected)

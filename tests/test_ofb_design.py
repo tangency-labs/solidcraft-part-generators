@@ -143,3 +143,58 @@ class StraightDesign(unittest.TestCase):
                   if r[0] is False}
         self.assertIn('D cylindrical outside diameter', failed)
         self.assertIn('N radial wall', failed)
+
+
+class BronzeDesign(unittest.TestCase):
+    def test_bronze_rows_and_tables_cover_each_size_once(self):
+        import tomllib
+        from ofb_design_src.bronze import SIZES as bronze_sizes
+        owners = {}
+        for design, kinds in [('ofb-bronze-straight', ('SHBZ', 'SHBR')),
+                              ('ofb-bronze-shoulder', ('SHFZ',))]:
+            folder = ROOT / 'parametric' / design
+            manifest = tomllib.loads((folder / 'generator.toml').read_text())
+            commands = json.loads((folder / (design + '.recipe.json')).read_text())['commands']
+            configurations = {c['params']['name']: c['params']['values'] for c in commands
+                              if c['command'] == 'config.row'}
+            expected = {kind+size for kind, size in bronze_sizes if kind in kinds}
+            self.assertEqual(set(configurations), expected)
+            self.assertEqual(set(manifest['rows']), expected)
+            for name, rows in tables(design).items():
+                stream = io.StringIO()
+                csv.writer(stream, lineterminator='\n').writerows(rows)
+                self.assertEqual((folder / 'tables' / name).read_text(), stream.getvalue())
+                self.assertTrue(all(len(str(c)) <= 512 for row in rows for c in row))
+            for key in configurations:
+                owners.setdefault(key, []).append(design)
+            for (kind, size), spec in bronze_sizes.items():
+                if kind not in kinds:
+                    continue
+                config = configurations[kind+size]
+                for param, field in [('bore_d', 'bore'), ('outer_d', 'outer')]:
+                    value = float(config['param:'+param])
+                    lo = float(spec[field+'_mm']) + float(spec[field+'_lower_mm'])
+                    hi = float(spec[field+'_mm']) + float(spec[field+'_upper_mm'])
+                    self.assertAlmostEqual(value, (lo+hi)/2)
+                if kind == 'SHFZ':
+                    self.assertEqual(float(config['param:flange_d']), float(spec['flange_d_mm']))
+                    thickness = float(config['param:flange_t'])
+                    self.assertAlmostEqual(thickness, float(spec['flange_t_mm']) - .05)
+                    self.assertGreater(float(config['param:flange_d']), float(config['param:outer_d']))
+                    for length in spec['lengths_mm'].split('|'):
+                        self.assertLess(thickness, float(length)-.2)
+                for length in spec['lengths_mm'].split('|'):
+                    self.assertGreater(float(length)-.2, 0)
+            cylinders = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
+            self.assertEqual([c['name'] for c in cylinders],
+                             ['Barrel', 'Shoulder', 'ThroughBore'] if kinds == ('SHFZ',)
+                             else ['Barrel', 'ThroughBore'])
+            self.assertEqual(cylinders[-1]['operation'], 'cut')
+            self.assertEqual(cylinders[-1]['height'], 'length+2')
+            if kinds == ('SHFZ',):
+                self.assertEqual(cylinders[1]['operation'], 'add')
+                self.assertEqual(cylinders[1]['base'], [0, 0, 0])
+            # No edge rounds are authored: there are no adjacent fillets to collide.
+            self.assertFalse(any('fillet' in c['command'] for c in commands))
+        self.assertEqual(len(owners), len(bronze_sizes))
+        self.assertTrue(all(len(value) == 1 for value in owners.values()))

@@ -1,0 +1,262 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "SHFZ",
+        "unit": "text",
+        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "size_code",
+        "expression": "5",
+        "unit": "text",
+        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_d",
+        "expression": "5.0260",
+        "unit": "mm",
+        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_d",
+        "expression": "9.0235",
+        "unit": "mm",
+        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "8",
+        "unit": "mm",
+        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_d",
+        "expression": "14",
+        "unit": "mm",
+        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_t",
+        "expression": "1.9500",
+        "unit": "mm",
+        "comment": "2019 US p.449; mid-band fits; end treatments omitted"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Bronze oil-free bushing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "outer_d",
+        "height": "length-0.2",
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "axis": "X",
+        "name": "Barrel",
+        "body_name": "Bushing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "flange_d",
+        "height": "flange_t",
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "add",
+        "name": "Shoulder"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "length+2",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "ThroughBore"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "bore_d",
+          "outer_d",
+          "flange_d",
+          "flange_t"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHFZ5",
+        "values": {
+          "param:bore_d": "5.0260",
+          "param:outer_d": "9.0235",
+          "param:flange_d": "14",
+          "param:flange_t": "1.9500"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHFZ6",
+        "values": {
+          "param:bore_d": "6.0260",
+          "param:outer_d": "10.0235",
+          "param:flange_d": "16",
+          "param:flange_t": "1.9500"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHFZ8",
+        "values": {
+          "param:bore_d": "8.0325",
+          "param:outer_d": "12.0285",
+          "param:flange_d": "20",
+          "param:flange_t": "1.9500"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHFZ10",
+        "values": {
+          "param:bore_d": "10.0325",
+          "param:outer_d": "14.0285",
+          "param:flange_d": "22",
+          "param:flange_t": "1.9500"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHFZ12",
+        "values": {
+          "param:bore_d": "12.0410",
+          "param:outer_d": "18.0285",
+          "param:flange_d": "25",
+          "param:flange_t": "2.9500"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHFZ13",
+        "values": {
+          "param:bore_d": "13.0410",
+          "param:outer_d": "19.0345",
+          "param:flange_d": "26",
+          "param:flange_t": "2.9500"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHFZ15",
+        "values": {
+          "param:bore_d": "15.0410",
+          "param:outer_d": "21.0345",
+          "param:flange_d": "28",
+          "param:flange_t": "2.9500"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHFZ16",
+        "values": {
+          "param:bore_d": "16.0410",
+          "param:outer_d": "22.0345",
+          "param:flange_d": "29",
+          "param:flange_t": "2.9500"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHFZ20",
+        "values": {
+          "param:bore_d": "20.0505",
+          "param:outer_d": "30.0345",
+          "param:flange_d": "40",
+          "param:flange_t": "4.9500"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHFZ25",
+        "values": {
+          "param:bore_d": "25.0505",
+          "param:outer_d": "35.0420",
+          "param:flange_d": "45",
+          "param:flange_t": "4.9500"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "SHFZ30",
+        "values": {
+          "param:bore_d": "30.0505",
+          "param:outer_d": "40.0420",
+          "param:flange_d": "50",
+          "param:flange_t": "4.9500"
+        }
+      }
+    }
+  ]
+}

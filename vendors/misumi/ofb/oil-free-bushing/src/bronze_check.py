@@ -1,15 +1,15 @@
 """Independent bronze fit checks from US449, without design-table access.
 
-Shoulder thickness and end details remain declared gaps until implemented.
-End details are not yet transcribed; this is not a complete catalog check.
+Shoulder thickness uses a face-to-face measurement. End details remain
+declared gaps; this is not a complete catalog check.
 """
 import math
 
-from runtime.check import GAP, Rows, hole_cylinders
+from runtime.check import GAP, Rows, hole_cylinders, run_measure
 from .bronze import catalogue
 
 
-def evaluate(code, measurement, faces):
+def evaluate(code, measurement, faces, shoulder_distance=None):
     """Measure axial length and coaxial diameters, retaining printed fit bands."""
     spec = catalogue(code)
     source = spec['source'] + ' 2019 US p.' + spec['page']
@@ -50,9 +50,8 @@ def evaluate(code, measurement, faces):
         flange = 2*radii[-1] if len(radii) >= 3 else None
         rows.num('H flange diameter', float(spec['flange_d_mm']), flange, 0, source,
                  'Printed nominal H; no tolerance stated. Exact nominal check, not a fit guarantee.')
-        rows.rows.append((GAP, 't flange thickness',
-                          '%g to %g' % limits(float(spec['flange_t_mm']), 'flange_t'),
-                          '-', '', source, 'Printed dimension; shoulder measurement not implemented.'))
+        interval('t flange thickness', limits(float(spec['flange_t_mm']), 'flange_t'),
+                 shoulder_distance)
     # These labels appear in the section views, not in the size table. Keep
     # every omitted feature visible instead of silently passing an envelope.
     details = [
@@ -69,3 +68,29 @@ def evaluate(code, measurement, faces):
         rows.rows.append((GAP, label, printed, '-', '', source,
                           'Printed section-view dimension; end treatment not modeled.'))
     return rows
+
+
+def check(part, design, out):
+    code = part if isinstance(part, str) else part.code
+    spec = catalogue(code)
+    commands = [
+        {'command': 'inspect.measure', 'params': {}},
+        {'command': 'model.faces', 'params': {'body': code}},
+    ]
+    if spec['flange_d_mm']:
+        # Pick the exposed annulus between barrel and shoulder perimeters.
+        # The rear shoulder face exists at the mid-band t used by the design.
+        radius = (float(spec['outer_mm']) + float(spec['outer_upper_mm'])
+                  + float(spec['flange_d_mm']))/4
+        thickness = float(spec['flange_t_mm']) + (
+            float(spec['flange_t_lower_mm']) + float(spec['flange_t_upper_mm']))/2
+        commands.append({'command': 'inspect.measure', 'params': {'items': [
+            {'type': 'face', 'body': code, 'point': [0, radius, 0]},
+            {'type': 'face', 'body': code, 'point': [thickness, radius, 0]},
+        ]}})
+    result = run_measure(design, commands, out, 'ofb-bronze')
+    face_result = result[1]
+    if isinstance(face_result, list):
+        face_result = face_result[0]
+    shoulder_distance = result[2].get('distance_mm') if len(result) > 2 else None
+    return evaluate(code, result[0], face_result['faces'], shoulder_distance)
