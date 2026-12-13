@@ -568,6 +568,51 @@ class ReaderTests(unittest.TestCase):
                 self.assertLessEqual(part.centers[-1]+part.overall/2, part.length)
 
 
+class PackageLimitTests(unittest.TestCase):
+    """SolidCraft limits that CI enforces, checked offline."""
+
+    def test_reader_nesting_budget(self):
+        spec = importlib.util.spec_from_file_location('qh_reader_depth', GEN/'src'/'reader_depth.py')
+        guard = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(guard)
+        for name, depth, limit in guard.budgets((DESIGN/'generator.rhai').read_text()):
+            with self.subTest(function=name):
+                self.assertLessEqual(depth, limit)
+
+    def test_file_sizes_and_parameter_count(self):
+        for path in GEN.rglob('*'):
+            if path.is_file() and '__pycache__' not in path.parts:
+                with self.subTest(path=path.name):
+                    self.assertLess(path.stat().st_size, 200*1024)
+        manifest = tomllib.loads((DESIGN/'generator.toml').read_text())
+        self.assertLessEqual(len(manifest['parameters']), 64)
+
+    def test_expressions_name_declared_parameters(self):
+        declared = set(tomllib.loads((DESIGN/'generator.toml').read_text())['parameters'])
+        used = set()
+
+        def walk(value):
+            if isinstance(value, dict):
+                for item in value.values():
+                    walk(item)
+            elif isinstance(value, list):
+                for item in value:
+                    walk(item)
+            elif isinstance(value, str) and re.fullmatch(r'[\w\s.+*/()-]+', value):
+                used.update(re.findall(r'\b[a-z][a-z0-9]*_[a-z0-9_]+\b|\b(?:xc\d|h1|l1|k1|k2|pitch)\b', value))
+
+        for command in COMMANDS:
+            if command['command'].startswith(('sketch.', 'solid.')):
+                walk({key: item for key, item in command['params'].items()
+                      if key not in ('name', 'body_name', 'sketch', 'features', 'targets', 'type', 'operation')})
+        self.assertLessEqual(used, declared)
+
+    def test_entry_modules_exist(self):
+        entry = tomllib.loads((GEN/'generator.toml').read_text())['entry']
+        for value in entry.values():
+            self.assertTrue((GEN/'src'/(value.split(':')[0]+'.py')).is_file(), value)
+
+
 class ProofDefinitionTests(unittest.TestCase):
     def test_a_drawing_for_every_size_and_family(self):
         for code in VALID:

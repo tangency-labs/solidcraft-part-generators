@@ -1,9 +1,14 @@
 // HIWIN QH model number reader. Grammar: HIWIN p.94. Dimensions: pp.99-106.
+fn missing(tbl, key, column) {
+    let path = tbl + "/" + key + "/" + column;
+    invalid("a table value the reader needs is missing: " + path + " has no value");
+}
+
 fn tnum(tbl, key, column) {
     let cell = table(tbl, key, column);
-    if cell == () { refuse("invalid", "a table value the reader needs is missing: " + tbl + "/" + key + "/" + column + " has no value"); }
+    if cell == () { missing(tbl, key, column); };
     let text = cell.to_string();
-    if text == "NONE" { refuse("invalid", "a table value the reader needs is missing: " + tbl + "/" + key + "/" + column + " has no value"); }
+    if text == "NONE" { missing(tbl, key, column); };
     parse_float(text)
 }
 
@@ -37,21 +42,21 @@ fn fields(configuration, parameters) {
 
 // Accessory groups: +ZZ, +KK/E2, +KK/E2+RC.
 fn read_options(groups) {
-    if groups.len() > 3 { invalid("p.94: empty or excess accessory group"); }
+    if groups.len() > 3 { invalid("p.94: empty or excess accessory group"); };
     for group in groups {
         if group == "" { invalid("p.94: empty or excess accessory group"); }
-    }
+    };
     let text = "";
     let tokens = [];
     if groups.len() > 1 {
         text = groups[1];
         tokens = text.split("/");
         check_tokens(tokens);
-    }
+    };
     if groups.len() == 3 {
-        if groups[2] != "RC" || text == "RC" { invalid("p.94: final accessory group must be +RC once"); }
+        if groups[2] != "RC" || text == "RC" { invalid("p.94: final accessory group must be +RC once"); };
         tokens.push("RC");
-    }
+    };
     #{ text: text, tokens: tokens }
 }
 
@@ -60,11 +65,11 @@ fn check_tokens(tokens) {
     let dust = 0;
     for token in tokens {
         let known = ["ZZ", "KK", "DD", "E2", "RC"].contains(token);
-        if !known || seen.contains(token) { invalid("p.94: unknown or repeated dust/lubrication/cap option"); }
-        if ["ZZ", "KK", "DD"].contains(token) { dust += 1; }
+        if !known || seen.contains(token) { invalid("p.94: unknown or repeated dust/lubrication/cap option"); };
+        if ["ZZ", "KK", "DD"].contains(token) { dust += 1; };
         seen.push(token);
-    }
-    if dust > 1 { invalid("p.94: choose one dust-protection option"); }
+    };
+    if dust > 1 { invalid("p.94: choose one dust-protection option"); };
     if tokens.contains("RC") && tokens.len() > 1 { invalid("p.94: RC requires a separate +RC group"); }
 }
 
@@ -72,7 +77,7 @@ fn digits_at(text, pos) {
     let out = "";
     while pos < text.len() {
         let ch = text.sub_string(pos, 1);
-        if !"0123456789".contains(ch) { break; }
+        if !"0123456789".contains(ch) { break; };
         out += ch;
         pos += 1;
     }
@@ -82,7 +87,7 @@ fn digits_at(text, pos) {
 fn one_of(text, values) {
     for value in values {
         if text.starts_with(value) { return value; }
-    }
+    };
     ""
 }
 
@@ -96,7 +101,7 @@ fn is_size(size) {
 }
 
 fn read_base(base) {
-    if base.starts_with("HGR") || base.starts_with("QHR") { return read_rail(base); }
+    if base.starts_with("HGR") || base.starts_with("QHR") { return read_rail(base); };
     read_block(base)
 }
 
@@ -105,19 +110,19 @@ fn read_rail(base) {
     order.kind = "rail";
     let grammar = "p.94: expected QHH/QHW block or HGR/QHR rail with a listed size";
     order.size = base.sub_string(3, 2);
-    if !is_size(order.size) { invalid(grammar); }
+    if !is_size(order.size) { invalid(grammar); };
     order.mounting = base.sub_string(5, 1);
-    if order.mounting != "R" && order.mounting != "T" { invalid(grammar); }
+    if order.mounting != "R" && order.mounting != "T" { invalid(grammar); };
     let length = digits_at(base, 6);
-    if length == "" || length.starts_with("0") || length.len() > 6 { invalid(grammar); }
+    if length == "" || length.starts_with("0") || length.len() > 6 { invalid(grammar); };
     order.length = parse_int(length);
     let tail = base.sub_string(6 + length.len());
-    if tail.starts_with("E") { order.special = true; tail = tail.sub_string(1); }
+    if tail.starts_with("E") { order.special = true; tail = tail.sub_string(1); };
     order.accuracy = one_of(tail, ["C", "H", "P"]);
-    if order.accuracy == "" { invalid(grammar); }
+    if order.accuracy == "" { invalid(grammar); };
     tail = tail.sub_string(1);
-    if tail == "M" { order.material = "M"; tail = ""; }
-    if tail != "" { invalid(grammar); }
+    if tail == "M" { order.material = "M"; tail = ""; };
+    if tail != "" { invalid(grammar); };
     order
 }
 
@@ -129,15 +134,15 @@ fn read_block(base) {
     order.size = base.sub_string(3, 2);
     let load = base.sub_string(5, 1);
     let mount = base.sub_string(6, 1);
-    if series != "QHH" && series != "QHW" { invalid(grammar); }
-    if !is_size(order.size) { invalid(grammar); }
-    if load != "C" && load != "H" { invalid(grammar); }
-    if !["A", "B", "C"].contains(mount) { invalid(grammar); }
-    if table("blocks", order.block, "H") == () { invalid("pp.103-106: this block/load/mounting combination is not listed"); }
+    if series != "QHH" && series != "QHW" { invalid(grammar); };
+    if !is_size(order.size) { invalid(grammar); };
+    if load != "C" && load != "H" { invalid(grammar); };
+    if !["A", "B", "C"].contains(mount) { invalid(grammar); };
+    if table("blocks", order.block, "H") == () { invalid("pp.103-106: this block/load/mounting combination is not listed"); };
     let tail = base.sub_string(7);
-    if tail.starts_with("E") { order.special = true; tail = tail.sub_string(1); }
+    if tail.starts_with("E") { order.special = true; tail = tail.sub_string(1); };
     let count = digits_at(tail, 0);
-    if count == "" { return read_interchangeable(order, tail); }
+    if count == "" { return read_interchangeable(order, tail); };
     read_assembly(order, tail, count)
 }
 
@@ -145,58 +150,58 @@ fn read_interchangeable(order, tail) {
     let rule = "p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy";
     order.kind = "block";
     order.preload = one_of(tail, ["Z0", "ZA"]);
-    if order.preload == "" { invalid(rule); }
+    if order.preload == "" { invalid(rule); };
     tail = tail.sub_string(2);
     order.accuracy = one_of(tail, ["C", "H", "P"]);
-    if order.accuracy == "" { invalid(rule); }
+    if order.accuracy == "" { invalid(rule); };
     tail = tail.sub_string(1);
-    if tail == "M" { order.material = "M"; tail = ""; }
-    if tail != "" { invalid(rule); }
+    if tail == "M" { order.material = "M"; tail = ""; };
+    if tail != "" { invalid(rule); };
     order
 }
 
 fn read_assembly(order, tail, count) {
     let rule = "p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy";
     order.kind = "assembly";
-    if count.starts_with("0") || count.len() > 6 { invalid(rule); }
+    if count.starts_with("0") || count.len() > 6 { invalid(rule); };
     order.count = parse_int(count);
     tail = tail.sub_string(count.len());
     order.mounting = tail.sub_string(0, 1);
-    if order.mounting != "R" && order.mounting != "T" { invalid(rule); }
+    if order.mounting != "R" && order.mounting != "T" { invalid(rule); };
     let length = digits_at(tail, 1);
-    if length == "" || length.starts_with("0") || length.len() > 6 { invalid(rule); }
+    if length == "" || length.starts_with("0") || length.len() > 6 { invalid(rule); };
     order.length = parse_int(length);
     tail = tail.sub_string(1 + length.len());
-    if tail.starts_with("E") { order.special = true; tail = tail.sub_string(1); }
+    if tail.starts_with("E") { order.special = true; tail = tail.sub_string(1); };
     order.preload = one_of(tail, ["Z0", "ZA", "ZB"]);
-    if order.preload == "" { invalid(rule); }
+    if order.preload == "" { invalid(rule); };
     tail = tail.sub_string(2);
     order.accuracy = one_of(tail, ["SP", "UP", "C", "H", "P"]);
-    if order.accuracy == "" { invalid(rule); }
+    if order.accuracy == "" { invalid(rule); };
     tail = tail.sub_string(order.accuracy.len());
-    if tail.starts_with("M") { order.material = "M"; tail = tail.sub_string(1); }
-    if tail == "II" || tail == "III" || tail == "IV" { order.axes = tail; tail = ""; }
-    if tail != "" { invalid(rule); }
+    if tail.starts_with("M") { order.material = "M"; tail = tail.sub_string(1); };
+    if tail == "II" || tail == "III" || tail == "IV" { order.axes = tail; tail = ""; };
+    if tail != "" { invalid(rule); };
     order
 }
 
 // Same order of rules as the checker's reader: catalog rules first, then design limits.
 fn check_order(order) {
     if order.kind == "rail" {
-        if order.tokens.len() > 0 && order.options != "RC" { invalid("p.94: interchangeable rail option is RC only"); }
+        if order.tokens.len() > 0 && order.options != "RC" { invalid("p.94: interchangeable rail option is RC only"); };
         if order.tokens.len() > 1 { invalid("p.94: interchangeable rail option is RC only"); }
-    }
-    if order.kind == "block" && order.tokens.contains("RC") { invalid("p.94: RC is a rail option, not an interchangeable block option"); }
-    if order.kind == "assembly" && order.size == "15" && order.preload == "ZB" { invalid("p.101 tables 2-5-19/20: QH15 has no ZB entry"); }
+    };
+    if order.kind == "block" && order.tokens.contains("RC") { invalid("p.94: RC is a rail option, not an interchangeable block option"); };
+    if order.kind == "assembly" && order.size == "15" && order.preload == "ZB" { invalid("p.101 tables 2-5-19/20: QH15 has no ZB entry"); };
     if order.kind != "block" {
         if order.length < 100 || order.length > 4000 { invalid("p.95 table 2-5-3: rail length must be 100-4000 mm"); }
-    }
+    };
     let stainless = ["15", "20", "25"].contains(order.size);
-    if order.material == "M" && !stainless { invalid("p.94 note 4: stainless steel is available only for QH15/20/25"); }
-    if order.special { not_modeled("p.94: special block or rail E has no printed dimensions; not modeled"); }
-    if order.mounting == "T" { not_modeled("p.94: rail mounting T: chapter 2-5 prints no bottom-mounted hole dimensions; not modeled"); }
-    if order.axes != "" { not_modeled("p.94 note 1: matched multi-rail axis sets are not modeled"); }
-    if order.tokens.contains("E2") { not_modeled("p.94: E2 self-lubrication unit: chapter 2-5 prints no dimensions; not modeled"); }
+    if order.material == "M" && !stainless { invalid("p.94 note 4: stainless steel is available only for QH15/20/25"); };
+    if order.special { not_modeled("p.94: special block or rail E has no printed dimensions; not modeled"); };
+    if order.mounting == "T" { not_modeled("p.94: rail mounting T: chapter 2-5 prints no bottom-mounted hole dimensions; not modeled"); };
+    if order.axes != "" { not_modeled("p.94 note 1: matched multi-rail axis sets are not modeled"); };
+    if order.tokens.contains("E2") { not_modeled("p.94: E2 self-lubrication unit: chapter 2-5 prints no dimensions; not modeled"); };
     if order.tokens.contains("RC") { not_modeled("p.94: RC reinforced cap is not modeled"); }
 }
 
@@ -205,7 +210,7 @@ fn overall_length(order) {
     let column = "SS";
     for token in order.tokens {
         if ["ZZ", "KK", "DD"].contains(token) { column = token; }
-    }
+    };
     let key = order.size + order.block.sub_string(5, 1);
     tnum("lengths", key, column)
 }
@@ -222,10 +227,10 @@ fn rail_params(params, order) {
     params.cb_h = tnum("rails", size, "h").to_string();
     params.pitch = pitch.to_string();
     params.end_dist = end.to_string();
-    if order.kind == "block" { return params; }
+    if order.kind == "block" { return params; };
     let span = order.length.to_float() - 2.0 * end;
     let odd = span % pitch;
-    if span < 0.0 || odd > 0.000001 { not_modeled("p.103: rail length must be 2E + nP; other end cuts are not modeled"); }
+    if span < 0.0 || odd > 0.000001 { not_modeled("p.103: rail length must be 2E + nP; other end cuts are not modeled"); };
     let holes = (span / pitch).to_int() + 1;
     params.rail_length = order.length.to_string();
     params.hole_count = holes.to_string();
@@ -295,15 +300,15 @@ fn flange_params(params, key) {
     let cap = drawn("cap_ratio_w") * width / 2.0;
     let top = drawn("body_top_w") * width / 2.0;
     let limit = pitch / 2.0 - hole / 2.0 - 0.5;
-    if top > limit { top = limit; }
+    if top > limit { top = limit; };
     let bottom = drawn("body_bot_w") * width / 2.0;
-    if bottom > top - 0.1 { bottom = top - 0.1; }
+    if bottom > top - 0.1 { bottom = top - 0.1; };
     let relief = drawn("pocket_ratio") * hole;
     let room = 2.0 * (edge - inset - 0.5);
-    if relief > room { relief = room; }
+    if relief > room { relief = room; };
     let depth = flange;
     let face = key.sub_string(6, 1);
-    if face != "A" { depth = tnum("relief", key, "T2"); }
+    if face != "A" { depth = tnum("relief", key, "T2"); };
     params.notch_in = inset.to_string();
     params.cap_half = cap.to_string();
     params.cap_top = (height - drop).to_string();
@@ -319,17 +324,18 @@ fn flange_params(params, key) {
 }
 
 fn family_of(key) {
-    if key.starts_with("QHH") { return "h"; }
-    if key.sub_string(6, 1) == "A" { return "wa"; }
+    if key.starts_with("QHH") { return "h"; };
+    if key.sub_string(6, 1) == "A" { return "wa"; };
     "wp"
 }
 
 fn place_blocks(params, order, overall) {
+    if order.count > 4 { not_modeled("p.94: the design models at most 4 blocks per rail"); };
     let nipple = tnum("blocks", order.block, "G");
     let gap = nipple + drawn("block_gap");
     let count = order.count;
     let used = count * overall + (count - 1) * gap + 2.0 * nipple;
-    if used > order.length { invalid("p.94: the ordered blocks with their grease nipples do not fit on the rail"); }
+    if used > order.length { invalid("p.94: the ordered blocks with their grease nipples do not fit on the rail"); };
     let step = overall + gap;
     let middle = order.length.to_float() / 2.0;
     let half = (count - 1).to_float() / 2.0;
@@ -337,19 +343,24 @@ fn place_blocks(params, order, overall) {
         let shift = i.to_float() - half;
         let name = "xc" + (i + 1).to_string();
         params[name] = (middle + shift * step).to_string();
-    }
+    };
     params
+}
+
+fn set_name(family, count) {
+    let number = count.to_string();
+    "set-" + family + number
 }
 
 fn build(code, order) {
     let key = order.block;
-    if order.kind == "rail" { key = "QHH" + order.size + "CA"; }
+    if order.kind == "rail" { key = "QHH" + order.size + "CA"; };
     let family = family_of(key);
     let params = #{ ordering_code: code };
     params = rail_params(params, order);
     params = block_params(params, key);
-    if family == "h" { params = square_params(params, key); }
-    if family != "h" { params = flange_params(params, key); }
+    if family == "h" { params = square_params(params, key); };
+    if family != "h" { params = flange_params(params, key); };
     let config = "rail";
     if order.kind == "rail" {
         params.l_over = tnum("blocks", key, "L").to_string();
@@ -360,8 +371,7 @@ fn build(code, order) {
             config = "block-" + family;
             params.xc1 = "0";
         } else {
-            if order.count > 4 { not_modeled("p.94: the design models at most 4 blocks per rail"); }
-            config = "set-" + family + order.count.to_string();
+            config = set_name(family, order.count);
             params = place_blocks(params, order, overall);
         }
     }
