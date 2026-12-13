@@ -234,6 +234,41 @@ class ShaftTests(unittest.TestCase):
                        if r[1] == 'L (LKC)')
             self.assertEqual(row[4], f'+-{tolerance:g}')
 
+    def test_precision_length_limits_and_wrong_nominal_for_every_family(self):
+        # A displacement inside the manufacturing band must still fail the
+        # nominal geometry check. Cover both sides of each printed breakpoint.
+        from sfj_test.check import precision_length
+        from runtime.check import Rows
+        for source in ('S203 p.203', 'S1204 p.204', 'S1206 p.206',
+                       'S1208 p.208', 'S1210 p.210', 'S1248 p.248', 'S1252 p.252'):
+            for length, band in ((199.9, .03), (200, .05), (499.9, .05), (500, .1)):
+                for actual in (None, length, length + .01):
+                    with self.subTest(source=source, length=length, actual=actual):
+                        rows = Rows()
+                        precision_length(rows, length, actual, source)
+                        nominal = next(r for r in rows.rows if r[1] == 'L nominal geometry')
+                        self.assertIs(nominal[0], actual == length)
+                        limits = [r for r in rows.rows if r[1].endswith('limit')]
+                        self.assertEqual([r[2] for r in limits],
+                                         [f'{length-band:.4g}', f'{length+band:.4g}'])
+                        self.assertTrue(all(r[0] == 'GAP' and r[5] == source for r in limits))
+
+    def test_lkc_nominal_check_reaches_straight_tapped_and_stepped_rows(self):
+        for code in ('SFJ20-100-LKC', 'SFJT20-100-M6-LKC',
+                     'SFPG20-100-F10-P16-M6-SC0-LKC'):
+            part = parse(code)
+            body = {'closed': True, 'bbox': {'min': [0, -10, -10],
+                                             'max': [100.01, 10, 10]}}
+            if part.family:
+                rows = evaluate_tapped(part, {'bodies': [body]}, steps={'L': 100.01}).rows
+            else:
+                rows = evaluate(part, {'bodies': [body]}).rows
+            with self.subTest(code=code):
+                self.assertIs(next(r for r in rows if r[1] == 'L (LKC)')[0], True)
+                self.assertIs(next(r for r in rows if r[1] == 'L nominal geometry')[0], False)
+                self.assertEqual(len([r for r in rows if r[1].startswith('L LKC ')
+                                      and r[0] == 'GAP']), 2)
+
     def test_proof_import_without_pypdf(self):
         # Whole import is under the stub: no hidden dependency on proof packages.
         from unittest.mock import patch

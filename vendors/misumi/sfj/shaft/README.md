@@ -33,3 +33,7 @@ Tapped and stepped shafts accept LKC. Economy E-/C- codes are refused, naming th
 - Alterations not listed above (for example MSC, MD, SX, keyways, RC, WRC, LFC, and FC or WFC on tapped or stepped shafts).
 
 No SolidCraft check results are recorded yet, so the generator carries no verification level.
+
+LKC checks preserve the ordered nominal length separately from the printed manufacturing
+tolerance. The lower and upper manufacturing limits are declared GAP rows: a nominal
+SolidCraft model cannot verify the manufactured tolerance.

@@ -16,6 +16,19 @@ def declared_gap(rows, name, spec, got, src, why):
                       '', src, 'DECLARED GAP: ' + why))
 
 
+
+def precision_length(rows, expected, actual, src):
+    """Check nominal geometry separately from the printed manufacturing limits."""
+    band = .03 if expected < 200 else .05 if expected < 500 else .1
+    rows.num('L (LKC)', expected, actual, band, src)
+    rows.num('L nominal geometry', expected, actual, .002, src,
+             'LKC changes the manufacturing tolerance, not the ordered nominal length.')
+    for label, deviation in (('lower', -band), ('upper', band)):
+        declared_gap(rows, 'L LKC ' + label + ' limit', expected + deviation,
+                     actual, src,
+                     'Nominal geometry does not verify a manufactured length tolerance.')
+
+
 def segment_area(radius, chord):
     """Area of the circular segment beyond a chord at `chord` from the axis."""
     return radius**2 * acos(chord/radius) - chord*sqrt(radius**2-chord**2)
@@ -73,7 +86,7 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
     else:
         volume_steps = 0
     if part.precision:
-        rows.num('L (LKC)', part.length, length, band, src)
+        precision_length(rows, part.length, length, src)
     else:
         rows.num('L nominal geometry', part.length, length, .002, src)
         declared_gap(rows, 'general L tolerance', part.length, length, src + ' referring to p.198',
@@ -298,8 +311,7 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
                  spans[1], 'S202 p.202',
                  'Nominal diameter only; manufactured diameter tolerance is not modeled.')
     if part.precision:
-        band = .03 if part.length < 200 else .05 if part.length < 500 else .1
-        rows.num('L (LKC)', part.length, spans[0], band, 'S203 p.203')
+        precision_length(rows, part.length, spans[0], 'S203 p.203')
     else:
         rows.num('L nominal geometry', part.length, spans[0], .002, 'S202 p.202')
         declared_gap(rows, 'general L tolerance', part.length, spans[0], 'S202 p.202 referring to p.198',
