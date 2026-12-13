@@ -505,6 +505,30 @@ class HiwinMG(unittest.TestCase):
                     if size == '15':
                         self.assertEqual(rows['Block 1 G'][0], error == 0)
 
+    def test_seal_lips_cannot_translate_with_correct_total_span(self):
+        def body(name, x0, x1):
+            return dict(name=name, bbox=dict(min=[x0, -1, 0], max=[x1, 1, 1]))
+        for (size, kind), block in mg.BLOCKS.items():
+            length, central = block['L'], block['L1']
+            lip = (mg.LOOK[(size, kind)]['Lmax']-length)/2
+            for shift in (0, .1, -.1):
+                bodies = [body('Block 1', -central/2, central/2),
+                          body('End region 1 start', -length/2, -central/2),
+                          body('End region 1 end', central/2, length/2),
+                          body('Seal lip 1 start', -length/2-lip+shift, -length/2+shift),
+                          body('Seal lip 1 end', length/2+shift, length/2+lip+shift)]
+                _, rows = self.check_with('MGN'+size+kind+'1R200', bodies)
+                with self.subTest(size=size, kind=kind, shift=shift):
+                    self.assertTrue(rows['Block 1 L Max'][0])
+                    for side in ('start', 'end'):
+                        self.assertTrue(rows['Block 1 seal lip '+side+' length'][0])
+                        self.assertEqual(rows['Block 1 seal lip '+side+' join'][0], shift == 0)
+            # Missing lips must produce failed rows, even without diagnostics.
+            _, rows = self.check_with('MGN'+size+kind+'1R200', bodies[:3])
+            for side in ('start', 'end'):
+                for dimension in ('length', 'join'):
+                    self.assertIs(rows['Block 1 seal lip '+side+' '+dimension][0], False)
+
     def test_bolt_caps_are_measured(self):
         for size in ('12', '15'):
             code = 'MGN'+size+'C1R100'

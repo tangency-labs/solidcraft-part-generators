@@ -204,6 +204,18 @@ def check(part, design, out):
         rows.num(name+' L Max', look['Lmax'],
                  lips[1]['max'][0]-lips[0]['min'][0] if all(lips) else None, .005, src+', note 3')
         whole = envelopes.get(name, {}).get('bbox')
+        # The printed total alone cannot locate the two derived lip bodies:
+        # translating both preserves L Max. Check their joins and equal split
+        # against the measured envelope, without checking appearance sections.
+        for side, lip in zip(('start', 'end'), lips):
+            rows.num(name+' seal lip '+side+' length', (look['Lmax']-part.block['L'])/2,
+                     lip['max'][0]-lip['min'][0] if lip else None, .005,
+                     src+', note 3; derived equal split of L Max - L')
+            boundary = lip['max'][0] if lip and side == 'start' else lip['min'][0] if lip else None
+            join = whole['min'][0] if whole and side == 'start' else whole['max'][0] if whole else None
+            rows.num(name+' seal lip '+side+' join', 0,
+                     boundary-join if boundary is not None and join is not None else None, .005,
+                     src+', note 3; lip adjoining the L envelope')
         if look['G'] is not None:
             nipple = bodies.get(f'Grease nipple {i+1}', {}).get('bbox')
             rows.num(name+' G', look['G'],
