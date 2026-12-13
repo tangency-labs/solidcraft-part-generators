@@ -29,6 +29,13 @@ The proof section is the rail's end face at x = 0 (the proof tool cuts the rail 
 over the rail's strokes in the p.88 end view. The ball grooves, chamfers and bottom notch
 drawn there have no printed dimension and are not modeled, so the overlay is diagnostic.
 
+## Ordering codes and rail length
+
+The model number is p.78's non-interchangeable form. A single rail has no rails-per-axis
+symbol, so a trailing `I` is refused like `II`. Mounting holes follow p.85 Eq.2.4 with the
+most holes that keep E at or above the table's Es (used as E-min). On a non-standard length
+E can therefore exceed the recommended P/2.
+
 ## Not modeled
 
 Ball raceways, chamfers, the cap taper, screws, seal detail, recirculation and helical

@@ -57,14 +57,12 @@ class MgnSet:
     caps: bool = False
 
 def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
-    """L = (n-1)P + 2E (Eq. 2.4). Standard E when it fits exactly; otherwise the most holes with
-    E_min <= E <= P/2 per section 2-4-17 (E <= P/2 recommended; E >= E_min to avoid a broken hole;
-    we use Es as E_min here: conservative)."""
+    """L = (n-1)P + 2E (p.85 Eq. 2.4) with the most holes that keep E >= Es.
+
+    Es stands in for E-min, which Table 2-4-15 does not list. E then lies in [Es, Es + P/2), so it
+    can exceed the recommended P/2 on a non-standard length."""
     n = int((length - 2 * Es) // P) + 1
     E = (length - (n - 1) * P) / 2
-    while E > P / 2 + 1e-9 and E - P / 2 >= Es:
-        n += 1
-        E = (length - (n - 1) * P) / 2
     if E < Es - 1e-9:
         raise ValueError(f"rail length {length} leaves end distance {E:.2f} < {Es} mm")
     return n, E
@@ -76,8 +74,8 @@ def parse(code: str, caps: bool = False) -> MgnSet:
     size, block = m["size"], m["block"].upper()
     if (size, block) not in BLOCKS:
         raise ValueError(f"MGN{size}{block}: size not in this table (have 7, 9, 12, 15)")
-    if m["eblock"] or m["erail"] or m["options"] is not None or len(m["rails"] or "I") > 1:
-        raise ValueError("p.78 special geometry, accessories and multiple rails are not modeled")
+    if m["eblock"] or m["erail"] or m["options"] is not None or m["rails"]:
+        raise ValueError("p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol")
     if not 1 <= int(m["n_blocks"]) <= 4:
         raise ValueError("supported block count is one to four")
     if caps and size not in CAP_SIZES:
@@ -101,7 +99,7 @@ def parse(code: str, caps: bool = False) -> MgnSet:
                   holes=n, end_distance=E, preload=(m["preload"] or "").upper() or None,
                   precision=(m["precision"] or "").upper() or None,
                   material={"M": "stainless", "HC": "carbon steel + hard chrome", "NC": "carbon steel + coating"}.get((m["material"] or "").upper(), "carbon steel"),
-                  rails_per_axis=len(m["rails"] or "I"), options=m["options"],
+                  rails_per_axis=1, options=m["options"],
                   block=BLOCKS[(size, block)], rail=rail, notes=notes, caps=caps)
 
 if __name__ == "__main__":

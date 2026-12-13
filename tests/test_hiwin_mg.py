@@ -215,9 +215,17 @@ class HiwinMG(unittest.TestCase):
         for preload in ('', 'ZF', 'Z0', 'Z1'):
             for precision in ('', 'C', 'H', 'P'):
                 for material in ('', 'M', 'HC', 'NC'):
-                    for rails in ('', 'I'):
-                        part = mg.parse('MGN12H2R300'+preload+precision+material+rails)
-                        self.assertEqual(part.rails_per_axis, 1)
+                    part = mg.parse('MGN12H2R300'+preload+precision+material)
+                    self.assertEqual(part.rails_per_axis, 1)
+
+    def test_rail_count_symbols_are_refused(self):
+        # p.78 note 1: a single rail has no symbol, so even a lone I is not a code.
+        for symbol in ('I', 'II', 'III', 'IIII'):
+            with self.subTest(symbol=symbol):
+                with self.assertRaisesRegex(ValueError, 'p.78.*single rail has no symbol'):
+                    mg.parse('MGN12H2R300Z0C'+symbol)
+        reader = (GEN/'parametric/mg-set/generator.rhai').read_text()
+        self.assertNotIn('candidate + "I"', reader)
 
     def test_blocks_must_fit(self):
         with self.assertRaisesRegex(ValueError, 'fit'):

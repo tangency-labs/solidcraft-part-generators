@@ -2,7 +2,7 @@
 fn material_suffixes(prefix, suffix) {
     for material in ["", "M", "HC", "NC"] {
         let candidate = prefix + material;
-        if suffix == candidate || suffix == candidate + "I" { return true; }
+        if suffix == candidate { return true; }
     }
     false
 }
@@ -43,7 +43,7 @@ fn resolve(fields) {
     let end_dist = (length-(holes-1)*pitch)/2;
     let suffix = fields.suffix;
     let standard_suffix = known_suffix(suffix);
-    if !standard_suffix { refuse("unsupported", "p.78 special rail, block, accessories or multiple rails are not modeled"); }
+    if !standard_suffix { refuse("unsupported", "p.78 special rail, block, accessories or multiple rails are not modeled; a single rail has no symbol"); }
     let bl = tnum("blocks", key, "L");
     if count*bl+(count-1)*10 > length { refuse("invalid", "blocks do not fit on rail"); }
     // Bolt caps come with the rail and have no model-number symbol: an insert option.
