@@ -55,6 +55,29 @@ def evaluate(part, measurements):
                      'Independent model measurement unavailable.')
     return rows
 
+def closed_bounds(measurement):
+    """Accept only one closed body with finite, positive XYZ extents.
+
+    Invalid inspection replies must leave dimensions unmeasured, including
+    when booleans or NaNs could otherwise enter arithmetic as numeric values.
+    """
+    bodies = measurement.get('bodies', [])
+    if len(bodies) != 1 or not bodies[0].get('closed'):
+        return None
+    bounds = bodies[0].get('bbox', {})
+    lo, hi = bounds.get('min'), bounds.get('max')
+    if not isinstance(lo, (list, tuple)) or not isinstance(hi, (list, tuple)):
+        return None
+    if len(lo) != 3 or len(hi) != 3:
+        return None
+    if any(isinstance(v, bool) or not isinstance(v, (int, float))
+           or not math.isfinite(v) for v in (*lo, *hi)):
+        return None
+    if any(a >= b for a, b in zip(lo, hi)):
+        return None
+    return lo, hi
+
+
 def rail_measurements(part, measurement, faces):
     """Probe a rail in XYZ = width, length, height; never use design tables.
 
@@ -62,13 +85,10 @@ def rail_measurements(part, measurement, faces):
     misplaced hole. Cylinder origins are projected by hole_cylinders so split
     walls and reversed surface axes do not create extra holes.
     """
-    bodies = measurement.get('bodies', [])
-    if len(bodies) != 1 or not bodies[0].get('closed'):
+    bounds = closed_bounds(measurement)
+    if bounds is None:
         return {}
-    bounds = bodies[0].get('bbox', {})
-    lo, hi = bounds.get('min'), bounds.get('max')
-    if lo is None or hi is None:
-        return {}
+    lo, hi = bounds
     result = dict(WR=hi[0]-lo[0], rail_length=hi[1]-lo[1], HR=hi[2]-lo[2])
     cylinders = hole_cylinders(faces)
     # A rail has only vertical mounting bores. Unexpected cylinders must not
@@ -144,20 +164,10 @@ def block_measurements(measurement):
     H and H1 refer to the rail base datum Z=0, not the block's own height.
     Refuse incomplete or nonfinite bounds rather than producing false passes.
     """
-    bodies = measurement.get('bodies', [])
-    if len(bodies) != 1 or not bodies[0].get('closed'):
+    bounds = closed_bounds(measurement)
+    if bounds is None:
         return {}
-    bounds = bodies[0].get('bbox', {})
-    lo, hi = bounds.get('min'), bounds.get('max')
-    if not isinstance(lo, (list, tuple)) or not isinstance(hi, (list, tuple)):
-        return {}
-    if len(lo) != 3 or len(hi) != 3:
-        return {}
-    if any(isinstance(v, bool) or not isinstance(v, (int, float))
-           or not math.isfinite(v) for v in (*lo, *hi)):
-        return {}
-    if any(a >= b for a, b in zip(lo, hi)):
-        return {}
+    lo, hi = bounds
     return dict(W=hi[0]-lo[0], L_max=hi[1]-lo[1], H=hi[2], H1=lo[2])
 
 

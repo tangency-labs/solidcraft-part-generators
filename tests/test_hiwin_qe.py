@@ -242,6 +242,25 @@ class RailMeasurements(unittest.TestCase):
                        [dict(measurement['bodies'][0], closed=False)]):
             self.assertEqual(check.rail_measurements(part, {'bodies': bodies}, faces), {})
 
+    def test_invalid_bounds_leave_all_dimensions_unmeasured(self):
+        import copy
+        check, part, measurement, faces = self.fixture()
+        for field in ('min', 'max'):
+            for invalid in (None, [], [0, 1], [0, 1, 2, 3],
+                            [False, 0, 1], ['0', 0, 1],
+                            [float('nan'), 0, 1], [0, float('inf'), 1]):
+                reply = copy.deepcopy(measurement)
+                reply['bodies'][0]['bbox'][field] = invalid
+                with self.subTest(field=field, invalid=invalid):
+                    self.assertEqual(check.rail_measurements(part, reply, faces), {})
+                    self.assertEqual(check.block_measurements(reply), {})
+                    self.assertEqual(check.depth_commands(part, reply, faces), [])
+        for hi in ([0, 0, 0], [-100, -100, -100]):
+            reply = copy.deepcopy(measurement)
+            reply['bodies'][0]['bbox']['max'] = hi
+            self.assertEqual(check.rail_measurements(part, reply, faces), {})
+            self.assertEqual(check.block_measurements(reply), {})
+
     def test_depth_commands_cover_each_observed_shoulder(self):
         for size in ('15', '20', '25', '30', '35'):
             check, part, measurement, faces = self.fixture(size)
