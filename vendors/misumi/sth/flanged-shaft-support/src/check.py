@@ -86,8 +86,15 @@ def evaluate(part, measurement, faces, flange_thickness=None, square_width=None)
     ):
         r.rows.append(('GAP', label, expected, '-', '', source,
                        'DECLARED GAP: '+reason))
+    # Catalog material and finish are ordering requirements, not properties
+    # that can be established from nominal B-rep faces or reader metadata.
+    for key in ('material', 'surface'):
+        r.rows.append(('GAP', 'support '+key, part.type_spec[key], '-', '',
+                       part.type_spec['source']+' p.'+part.type_spec['page'],
+                       'DECLARED GAP: catalog ordering requirement; nominal geometry '
+                       'does not verify material composition or surface treatment.'))
     if part.screws is not None:
-        for key in ('thread_d', 'length', 'count'):
+        for key in ('thread_d', 'length', 'count', 'material', 'surface'):
             r.rows.append(('GAP', 'MB supplied screw '+key, str(part.screws[key]), '-', '',
                            'S297 p.297' if part.thick else 'S295 p.295', 'DECLARED GAP: supplied accessory is metadata only; screws not modeled.'))
     return r

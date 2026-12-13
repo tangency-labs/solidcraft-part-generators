@@ -35,7 +35,7 @@ class STH(unittest.TestCase):
     def test_missing_geometry_fails_and_gaps_remain_gaps(self):
         rows = c.evaluate(s.parse('STHRB12'), {}, []).rows
         self.assertTrue(any(row[0] is False for row in rows))
-        self.assertEqual(sum(row[0] == 'GAP' for row in rows), 8)
+        self.assertEqual(sum(row[0] == 'GAP' for row in rows), 10)
 
     def test_round_flange_holes_fit_all_sizes(self):
         # No fillets are used. Hole edges must fit inside the round flange.
@@ -179,7 +179,7 @@ class STH(unittest.TestCase):
                 self.assertEqual(replace(part, code=base.code, accessory='NONE'), base)
                 self.assertIsNone(base.screws)
                 gaps = [r for r in c.evaluate(part, {}, []).rows if r[0] == 'GAP' and r[1].startswith('MB ')]
-                self.assertEqual(len(gaps), 3)
+                self.assertEqual(len(gaps), 5)
                 self.assertTrue(all(r[5] == 'S295 p.295' for r in gaps))
                 expected = (3,3) if size in ('3','4','5','6','8','10') else (4,3) if size in ('8M','10M','12','13','15','16') else (5,4) if size in ('18','20','25') else (6,5)
                 self.assertEqual((part.screws['thread_d'], part.screws['length']), expected)
@@ -297,7 +297,7 @@ class STH(unittest.TestCase):
                 faces[1]['cylinder']['radius'] += 1
                 self.assertTrue(any(row[0] is False for row in c.evaluate(part, measurement, faces, float(spec['flange_t'])).rows))
                 gaps = [row for row in c.evaluate(part, {}, []).rows if row[0]=='GAP']
-                self.assertEqual(len(gaps), 10 if long and int(size) >= 16 else 8)
+                self.assertEqual(len(gaps), 12 if long and int(size) >= 16 else 10)
                 self.assertTrue(all(row[5]=='S296 p.296' for row in gaps))
                 screws = s.parse(part.code+'-MB').screws
                 self.assertEqual(screws['thread_d'], int(spec['thread_d']))

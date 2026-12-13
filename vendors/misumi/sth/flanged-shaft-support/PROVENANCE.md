@@ -493,6 +493,7 @@ Sources hash: `sha256:26756c6543e0a6494e8dc8452633854ddb220902c8c8d7b3f536818249
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
+- Material composition and surface treatment are catalog ordering metadata only; support and MB accessory requirements remain runtime GAP rows.
 - Incomplete port: compact, end mounting and slit/clamp geometries remain unimplemented.
 - Supplied MB screws are metadata only, not modeled. Set-screw taps and their angular placement are not modeled; printed thread, axial positions and 90 degree angular separation are runtime GAP rows.
 - Tapped mounting M1 is modeled as nominal cylinders; thread helices are a runtime GAP.

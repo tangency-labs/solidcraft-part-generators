@@ -65,3 +65,9 @@ Thick square supports STHSBN, STHSN, SSTHSN and their long sleeve L types
 use the 2019 US p.296 common dimensions and K column. SSTHSNL12 is not
 available. Supplied MB screws for D40/50 are M8 x 6 (p.297); the earlier
 M6 metadata was a transcription error. Geometry and overlays await CI.
+
+Material composition and surface treatment are independent runtime GAP rows
+for every accepted support and MB accessory. The checker reads the cited
+ordering tables directly; reader metadata and nominal geometry cannot prove
+these manufacturing requirements. `NONE` means the catalog lists no surface
+treatment, rather than a verified untreated surface.
