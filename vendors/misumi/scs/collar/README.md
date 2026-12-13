@@ -76,3 +76,10 @@ This remains an incomplete draft: clamp threads, chamfers, independent runtime
 spec rows, drawing overlays and material/finish properties are outstanding.
 There is no root registration until those requirements are met. In particular,
 the draft reader is not the public Economy Series refusal handler.
+
+`src/check.py` now provides independent p.332 bounds and an observation
+evaluator for the slit draft. It preserves printed tolerances and the Z
+interval, and declares omitted threads, chamfers and perpendicularity as GAP.
+Missing observations for represented features fail. In particular, nominal D
+fails the printed positive bore deviations. This evaluator still needs a
+SolidCraft measurement adapter; no inserted geometry has been verified.
