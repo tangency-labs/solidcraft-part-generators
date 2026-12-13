@@ -137,6 +137,28 @@ class LinearBushingCheck(unittest.TestCase):
         with patch.object(checker, 'run_measure', return_value=result):
             return checker.check(part, None, None).rows
 
+    def test_displaced_outer_envelope_fails_transverse_datum(self):
+        from unittest.mock import patch
+        gen = next(g for g in registry.generators()
+                   if g.id == 'misumi.lb.linear-bushing')
+        checker = gen.module('check')
+        part = gen.module('bushing').parse('LMU3')
+        for axis in (1, 2):
+            for shift in (-.1, .1):
+                lo, hi = [0, -3.5, -3.5], [10, 3.5, 3.5]
+                lo[axis] += shift
+                hi[axis] += shift
+                result = [dict(bodies=[dict(closed=True,
+                    volume_mm3=checker.sleeve_volume(part.spec),
+                    bbox=dict(min=lo, max=hi))]), dict(faces=[])]
+                with self.subTest(axis=axis, shift=shift):
+                    with patch.object(checker, 'run_measure', return_value=result):
+                        rows = checker.check(part, None, None).rows
+                    label = 'outside center ' + ('Y' if axis == 1 else 'Z')
+                    self.assertIs(next(r[0] for r in rows if r[1] == label), False)
+                    self.assertTrue(all(r[0] for r in rows
+                        if r[1] in ('outer_d1', 'outer_d2', 'simplified sleeve volume')))
+
     def test_hidden_cavities_and_extra_material_fail_volume(self):
         for delta in (-1, 1):
             rows = self.measure(volume_delta=delta)

@@ -71,6 +71,13 @@ def check(part, design, out):
     # The proof section and face probes require the first end at X=0.
     rows.num('first end axial datum', 0, lo[0] if lo else None,
              .005, 'S1 p.375', 'Recipe datum for the catalog length and groove probes')
+    # An envelope can have the right diameter while its center is displaced
+    # from the shaft datum. Check both transverse centers independently of
+    # the cylindrical-face selection used to measure the bore.
+    for axis, label in ((1, 'Y'), (2, 'Z')):
+        center = (lo[axis] + hi[axis])/2 if lo and hi else None
+        rows.num('outside center ' + label, 0, center, .005, 'S1 p.375',
+                 'Nominal sleeve datum; physical eccentricity remains a declared GAP.')
     rows.num('simplified sleeve volume', sleeve_volume(part.spec),
              body.get('volume_mm3'), .002, 'S1 p.375',
              'Exact annular sleeve less two retaining grooves; excludes end rounds, '
