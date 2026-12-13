@@ -360,6 +360,23 @@ def block_depths(measurement, faces, edges):
     return sorted(result, key=lambda row: row[:2])
 
 
+def flange_hole_spans(measurement, faces, edges):
+    """Measure outer-column hole extents without inferring an underside face.
+
+    The p.148 end view labels the flange underside T1 below its top. The
+    four outer holes open through this flange. A circular lower boundary
+    alone cannot distinguish its underside from a blind-hole floor, so this
+    measurement never supplies block.T1. Center holes open into the rail clearance.
+    Require a six-hole grid before selecting its outer columns.
+    """
+    measured, stations = block_measurements(measurement, faces)
+    if 'block.C1' not in measured:
+        return []
+    xs = sorted({x for x, _, _ in stations})
+    return [(x, y, depth) for x, y, depth in block_depths(measurement, faces, edges)
+            if min(abs(x-xs[0]), abs(x-xs[-1])) < 1e-7]
+
+
 def evaluate_block(part, measurement, faces, edges=()):
     """Check every mounting position, not merely grid span or first hole."""
     if part.kind != 'block':
@@ -371,6 +388,7 @@ def evaluate_block(part, measurement, faces, edges=()):
     spec = BLOCKS[part.model]
     if spec.get('l') and len(depths) == 4 and all(d is not None for _, _, d in depths):
         measured['block.l'] = depths[0][2]
+    flange_depths = flange_hole_spans(measurement, faces, edges) if part.model.endswith('C') else []
     rows = evaluate(part, measured)
     source = spec['source'] + ' p.' + spec['page']
     bounds = single_body_bounds(measurement)
@@ -379,6 +397,15 @@ def evaluate_block(part, measurement, faces, edges=()):
              'Difference of printed assembly datums H and H1; measured block envelope height. '
              'This does not establish either assembly datum separately.')
     flange = part.model.endswith('C')
+    if flange:
+        rows.eq('block flange opening count', 4, len(flange_depths), source)
+        for i in range(4):
+            depth = flange_depths[i][2] if i < len(flange_depths) else None
+            rows.num(f'block flange opening {i+1} axial span', float(spec['T1']),
+                     depth, 1e-6, source,
+                     'Nominal through-hole span T1. Circular boundaries alone do not '
+                     'establish an exterior underside: block.T1 and threaded T '
+                     'remain separate, unmeasured requirements.')
     rows.eq('block mounting hole count', 6 if flange else 4, len(stations), source)
     width, length, b, c = (float(spec[k]) for k in ('W', 'L', 'B', 'C'))
     expected = [(x, y) for x in ((width-b)/2, (width+b)/2)

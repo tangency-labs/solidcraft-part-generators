@@ -483,6 +483,47 @@ class CGBlockMeasurements(unittest.TestCase):
                                     r[1].startswith('block hole ') or
                                     r[1] == 'block mounting hole count'), defect)
 
+    def test_flange_hole_spans_every_published_cc_hc(self):
+        import copy
+        for model, spec in cg.BLOCKS.items():
+            if not model.endswith('C'):
+                continue
+            with self.subTest(model=model):
+                body, faces = self.fixture(model)
+                width, length, c1, diameter = (float(spec[k]) for k in ('W', 'L', 'C1', 'M'))
+                faces.extend({'cylinder': {'radius': diameter/2,
+                              'origin': [10+width/2, 100+y, 9], 'axis': [0, 0, 1]}}
+                             for y in ((length-c1)/2, (length+c1)/2))
+                edges = []
+                for face in faces[:4]:
+                    x, y, _ = face['cylinder']['origin']
+                    for z in (50, 50-float(spec['T1'])):
+                        edges.append(CGRailDepths.circle(x, y, z, diameter/2))
+                part = cg.parse(model+'Z0C')
+                rows = self.checker.evaluate_block(part, body, faces, edges).rows
+                selected = [r for r in rows if r[1].startswith('block flange ')]
+                self.assertEqual(len(selected), 5)
+                self.assertTrue(all(r[0] is True for r in selected), selected)
+                # A matching nominal diameter or a first matching hole cannot
+                # hide an incorrect thickness at another opening.
+                for fault in ('missing', 'deep', 'no_top', 'extra_level'):
+                    bad = copy.deepcopy(edges)
+                    if fault == 'missing':
+                        bad.pop()
+                    elif fault == 'extra_level':
+                        x, y, _ = faces[3]['cylinder']['origin']
+                        bad.append(CGRailDepths.circle(x, y, 49, diameter/2))
+                    else:
+                        edge = bad[-1 if fault == 'deep' else -2]
+                        for key in ('start', 'mid', 'end'):
+                            edge[key][2] -= .1
+                    failed = self.checker.evaluate_block(part, body, faces, bad).rows
+                    self.assertTrue(any(r[0] is False for r in failed
+                                        if r[1].startswith('block flange opening ')), fault)
+                # Thread engagement cannot be inferred from smooth openings.
+                for label in ('block.T', 'block.T1'):
+                    self.assertIs(next(r for r in rows if r[1] == label)[0], False)
+
     def test_grid_defects_fail(self):
         for defect in ('missing', 'extra', 'shift_x', 'shift_y', 'diameter', 'tilted'):
             with self.subTest(defect=defect):
