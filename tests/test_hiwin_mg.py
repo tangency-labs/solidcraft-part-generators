@@ -275,6 +275,26 @@ class HiwinMG(unittest.TestCase):
                     self.assertIn('no mass comparison is made', mass)
                     self.assertEqual(proof.independent(code, {}, {}), [])
 
+    def test_proof_scale_notes_require_measured_drawing(self):
+        import types
+        from unittest.mock import patch
+        package = types.ModuleType('hiwin_scale_proof_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_scale_proof_test': package, 'pypdf': None}):
+            import importlib
+            proof = importlib.import_module('hiwin_scale_proof_test.proof')
+            for size, rail in mg.RAILS.items():
+                code = 'MGN'+size+'C1R200'
+                for incomplete in ({}, {'scale_x_vs_y': .946}, {'stroke_mm': .2}):
+                    note = proof.notes(code, {}, incomplete)[0]
+                    self.assertTrue(note.startswith('GAP:'))
+                    self.assertNotIn('1.000', note)
+                note = proof.notes(code, {}, {'scale_x_vs_y': .946, 'stroke_mm': .2})[0]
+                self.assertIn(f"WR = {rail['WR']:g} mm", note)
+                self.assertIn(f"HR = {rail['HR']:g} mm", note)
+                self.assertIn('x/y scale ratio 0.946', note)
+                self.assertIn('half-stroke uncertainty 0.1000 mm', note)
+
     def test_standard_rail_lengths_give_the_printed_hole_count(self):
         # p.85 Table 2-4-15, "Standard Length L (n)" columns.
         printed = {

@@ -53,7 +53,15 @@ def notes(code, props, drw):
     part = parse(code)
     block_mass = LOOK[(part.size, part.block_type)]['block_kg']
     rail_mass = part.rail['rail_kgm']
-    return [f"Rail strokes of the p.88 end view, x/y scale ratio {drw.get('scale_x_vs_y',1):.3f}. One end view serves MGN7, MGN9 and MGN12, so it cannot be to scale for all three; MGN15 has its own.",
+    ratio = drw.get('scale_x_vs_y')
+    stroke = drw.get('stroke_mm')
+    scale_note = 'GAP: drawing scale and half-stroke uncertainty have not been measured.'
+    if ratio is not None and stroke is not None:
+        scale_note = (f"Rail strokes of the p.88 end view: horizontal scale from printed WR = {part.rail['WR']:g} mm, "
+                      f"vertical scale from printed HR = {part.rail['HR']:g} mm; x/y scale ratio {ratio:.3f}; "
+                      f"half-stroke uncertainty {stroke/2:.4f} mm. The overlay retains the average scale, so distortion remains visible.")
+    return [scale_note,
+            'One end view serves MGN7, MGN9 and MGN12, so it cannot be to scale for all three; MGN15 has its own.',
             'GAP: the overlay is diagnostic. The rail ball grooves, chamfers and bottom notch are drawn and not modeled (no printed dimension); no drawing-match claim.',
             'The block is not in this section; its printed dimensions are spec rows.',
             f'GAP: HIWIN G99TE24-2410 printed p.88 table 2-4-19 (1) publishes {block_mass:g} kg per MGN{part.size}{part.block_type} block and {rail_mass:g} kg/m for the rail. Plastic end caps, seals and steel raceways are omitted; no assembly density is established and no mass comparison is made. Checker volume is diagnostic only.']
