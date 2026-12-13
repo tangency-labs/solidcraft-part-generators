@@ -120,17 +120,17 @@ class LiveBlockInspectionTests(unittest.TestCase):
         for axis in ('x', 'y'):
             direction = 0 if axis == 'x' else 1
             for index in (1, 2):
-                name = axis.upper() + 'Block' + str(index)
+                name = 'Block ' + str(index + (0 if axis == 'x' else part.blocks))
                 faces = fixture(model, direction)
                 edges = BlockDepthTests().edges(model, direction, False)
-                if damaged and name == 'XBlock1':
+                if damaged and name == 'Block 1':
                     faces[0]['cylinder']['radius'] += 1
                 probes[name] = (faces, edges)
                 if name not in missing:
                     bodies.extend([dict(name=name, closed=True)] *
                                   (2 if name in duplicate else 1))
         if extra:
-            bodies.append(dict(name='XBlock3', closed=True))
+            bodies.append(dict(name='Block 5', closed=True))
         def inspect(design, commands, out, name):
             if commands[0]['command'] == 'inspect.measure':
                 return [{'bodies': bodies}]
@@ -153,8 +153,8 @@ class LiveBlockInspectionTests(unittest.TestCase):
             self.assertIs(next(r[0] for r in rows if r[1] == 'block 1 H'), False)
 
     def test_missing_duplicate_and_wrong_holes_fail(self):
-        for kwargs in ({'missing': ('XBlock1',)},
-                       {'duplicate': ('XBlock1',)}, {'damaged': True}):
+        for kwargs in ({'missing': ('Block 1',)},
+                       {'duplicate': ('Block 1',)}, {'damaged': True}):
             rows, _ = self.inspect_blocks('AG25H', **kwargs)
             selected = [r for r in rows if r[1].startswith('block 1 ')]
             label = ('block 1 Y mounting 1 M' if kwargs.get('damaged')
@@ -179,7 +179,7 @@ class LiveBlockInspectionTests(unittest.TestCase):
                                        if row[1] == prefix + label), False)
 
     def test_missing_blocks_keep_unmeasured_summary_requirements(self):
-        rows, _ = self.inspect_blocks('AG25H', missing=('XBlock1',))
+        rows, _ = self.inspect_blocks('AG25H', missing=('Block 1',))
         for label in ('M', 'B', 'l', 'C'):
             self.assertIs(next(row[0] for row in rows
                                if row[1] == 'block 1 ' + label), False)
@@ -188,3 +188,32 @@ class LiveBlockInspectionTests(unittest.TestCase):
         rows, _ = self.inspect_blocks('AG25H', extra=True)
         self.assertIs(next(r[0] for r in rows
                            if r[1] == 'assembly unexpected bodies'), False)
+
+
+class BlockIdentityTests(unittest.TestCase):
+    def test_global_names_do_not_restart_on_second_rail(self):
+        from vendors.hiwin.ag.guideway.src.check import block_slots
+        for count in (1, 2, 3, 10):
+            slots = block_slots(count)
+            self.assertEqual([name for _, _, name in slots],
+                             [f'Block {i}' for i in range(1, 2 * count + 1)])
+            self.assertEqual([axis for axis, _, _ in slots],
+                             ['x'] * count + ['y'] * count)
+
+    def test_fourth_slot_cannot_reuse_third_body(self):
+        fixture = LiveBlockInspectionTests()
+        for model in SIZES:
+            rows, calls = fixture.inspect_blocks(model)
+            self.assertEqual(calls, 5)
+            for index in range(1, 5):
+                label = f'block {index} unique named body'
+                self.assertIs(next(row[0] for row in rows if row[1] == label), True)
+            for kwargs in ({'missing': ('Block 4',)},
+                           {'missing': ('Block 4',), 'duplicate': ('Block 3',)}):
+                rows, calls = fixture.inspect_blocks(model, **kwargs)
+                self.assertIs(next(row[0] for row in rows
+                                   if row[1] == 'block 4 unique named body'), False)
+                self.assertIs(next(row[0] for row in rows
+                                   if row[1] == 'block 4 L'), False)
+                self.assertIs(next(row[0] for row in rows
+                                   if row[1] == 'assembly block count'), False)
