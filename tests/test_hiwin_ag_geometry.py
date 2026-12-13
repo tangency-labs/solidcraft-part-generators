@@ -20,18 +20,18 @@ class AssemblyGeometryTests(unittest.TestCase):
         for model in SIZES:
             part, probes = self.fixture(model)
             rows = evaluate_geometry(part, probes).rows
-            self.assertFalse(any(r[0] is False for r in rows), rows)
+            self.assertTrue(any(r[0] is False and r[1] == 'assembly block count' for r in rows))
             for axis in ('x', 'y'):
                 for label in ('first end', 'last end', 'pitch 1', 'hole 1 counterbore depth'):
                     self.assertTrue(any(r[0] is True and r[1] == axis+' rail '+label
                                         for r in rows))
-            self.assertTrue(any(r[0] == 'GAP' and r[1] == 'block 1 H' for r in rows))
+            self.assertTrue(any(r[0] is False and r[1] == 'block 1 H' for r in rows))
             for name in ('block mass', 'rail mass per metre'):
                 self.assertTrue(any(r[0] == 'GAP' and r[1] == name for r in rows))
 
-    def test_missing_inspection_is_gap_but_empty_inspection_fails(self):
+    def test_missing_and_empty_inspections_fail(self):
         part, probes = self.fixture('AG25H')
-        for supplied, status in (({}, 'GAP'), ({'x': {}}, False)):
+        for supplied, status in (({}, False), ({'x': {}}, False)):
             rows = evaluate_geometry(part, supplied).rows
             self.assertTrue(any(r[0] == status and r[1].startswith('x rail ') for r in rows))
 
@@ -59,8 +59,8 @@ class AssemblyGeometryTests(unittest.TestCase):
                 with self.subTest(model=model, axis=axis):
                     actual = [row for row in rows
                               if row[1].startswith(axis + ' rail ')]
-                    self.assertEqual(actual, rail_ledger(part, axis, None).rows)
-                    self.assertTrue(all(row[0] == 'GAP' for row in actual))
+                    self.assertEqual(actual, rail_ledger(part, axis, {}).rows)
+                    self.assertTrue(all(row[0] is False for row in actual))
                     for label in ('width', 'height', 'bore', 'counterbore',
                                   'counterbore_depth', 'first end', 'last end',
                                   'pitch 1'):

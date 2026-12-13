@@ -38,7 +38,9 @@ class AssemblyLedger(unittest.TestCase):
                 for i in range(1, 5):
                     self.assertIn(f'block {i} {key}', labels)
             self.assertEqual('block 1 C' in labels, model.endswith('H'))
-            self.assertTrue(all(r[0] == 'GAP' for r in evaluate(part, {}).rows))
+            missing = evaluate(part, {}).rows
+            self.assertEqual(sum(r[0] == 'GAP' for r in missing), 2)
+            self.assertTrue(all(r[0] is False for r in missing if 'mass' not in r[1]))
 
     def test_wrong_available_block_probe_fails_for_every_label(self):
         for model in SIZES:

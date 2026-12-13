@@ -84,26 +84,26 @@ Rhai execution and parameter round trips still require CI after a recipe exists.
 
 `assembly.evaluate_geometry` combines raw rail inspection responses with the
 block-label ledger. The caller must identify each rail explicitly; no rail is
-selected by matching expected dimensions. Missing inspections remain GAPs;
-provided inspections with missing or wrong geometry fail. Bottom-mounted rails
+selected by matching expected dimensions. Missing inspections and provided
+inspections with missing or wrong geometry fail. Bottom-mounted rails
 retain their HG-dimensions GAP. Rail measurements now report printed pitch and
 both end distances explicitly in addition to absolute hole centers. This adapter
 still requires a recipe and inspection-command integration before insertion can
 be checked.
 
 A supplied block inspection is a measurement claim: missing labels or missing
-blocks fail their rows. Only an absent block inspection declares measurement
-GAPs. This distinction also survives raw rail inspection aggregation.
+blocks fail their rows, including when the entire block inspection is absent.
+This rule also survives raw rail inspection aggregation.
 
 The standalone dimension ledger uses the same rule: an absent inspection
 (`None`) declares measurement GAPs; a supplied dictionary must contain every
 applicable label. Empty dictionaries and missing labels fail. The checker entry
-point currently declares the absent inspection explicitly; built-model
+point supplies an empty inspection so missing measurements fail; built-model
 measurement commands remain outstanding.
 
 Absent raw rail inspections retain the full per-dimension requirement ledger
 for each axis, rather than collapsing all missing measurements into one GAP.
-These rows remain declarations and are never counted as passes.
+These rows fail until actual geometric measurements are supplied.
 
 `src/block_measure.py` checks nominal mounting-hole cylinders on both
 perpendicular block faces. The caller supplies the selected block's faces and

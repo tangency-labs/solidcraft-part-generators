@@ -19,13 +19,11 @@ def evaluate(part, measured):
     """
     from runtime.check import Rows
     rows = Rows()
-    blocks = measured.get('blocks')
-    count = 2 * part.blocks
+    blocks = measured.get('blocks', [])
     if blocks is None:
-        check.declared_gap(rows, 'assembly block count', count, 'S203 p.203',
-                           'Built-model block probes unavailable')
-    else:
-        rows.eq('assembly block count', count, len(blocks), 'S203 p.203')
+        blocks = []
+    count = 2 * part.blocks
+    rows.eq('assembly block count', count, len(blocks), 'S203 p.203')
     rail_labels = {'WR', 'HR', 'D', 'h', 'd', 'P'}
     for index in range(count):
         probes = blocks[index] if blocks is not None and index < len(blocks) else {}
@@ -34,14 +32,10 @@ def evaluate(part, measured):
                 continue
             name = 'block ' + str(index + 1) + ' ' + key
             actual = probes.get(key)
-            if actual is None and blocks is None:
-                check.declared_gap(rows, name, expected, source,
-                                   'Built-model block probe unavailable')
-            else:
-                rows.num(name, expected, actual, .005, source)
+            rows.num(name, expected, actual, .005, source)
     for axis in ('x', 'y'):
         if getattr(part, axis + '_mounting') == 'R':
-            rows.rows.extend(rail.evaluate(part, axis, measured.get(axis)).rows)
+            rows.rows.extend(rail.evaluate(part, axis, measured.get(axis) or {}).rows)
         else:
             check.declared_gap(rows, axis + ' bottom-mount rail', None,
                                'S204 p.204', 'HG rail dimensions not supplied')
@@ -56,12 +50,12 @@ def evaluate_geometry(part, measured):
 
     Each axis maps to body, faces and optional edges for exactly one selected
     rail. No body is selected using its expected dimensions. Block probes still
-    require independent extraction; absent block probes remain declared GAPs.
+    require independent extraction; absent block probes fail their printed requirements.
     This pure adapter does not run a model or claim insertion validation.
     """
     from . import rail_measure
     # Preserve block and mass rows while replacing the summary rail probes.
-    rows = evaluate(part, {'blocks': measured.get('blocks')})
+    rows = evaluate(part, {'blocks': measured.get('blocks', [])})
     rows.rows = [row for row in rows.rows
                  if not row[1].startswith(('x rail ', 'y rail '))]
     for axis in ('x', 'y'):
@@ -69,9 +63,9 @@ def evaluate_geometry(part, measured):
             continue  # evaluate already records the HG-dimensions GAP.
         probe = measured.get(axis)
         if probe is None:
-            # Keep each printed requirement visible even before extraction exists.
-            # A single inspection GAP would hide the missing dimension ledger.
-            rows.rows.extend(rail.evaluate(part, axis, None).rows)
+            # Keep each printed requirement visible even when extraction is absent.
+            # A single inspection failure would hide the missing dimension ledger.
+            rows.rows.extend(rail.evaluate(part, axis, {}).rows)
             continue
         rows.rows.extend(rail_measure.evaluate(
             part, axis, probe.get('body', {}), probe.get('faces', []),
