@@ -185,3 +185,39 @@ class STH(unittest.TestCase):
         for code in ('STHRB12-MB-MB', 'STHRB12-', 'STHRB12-X', 'ATHR3-MB'):
             with self.assertRaises(ValueError):
                 s.parse(code)
+
+    def test_reader_lookup_tables_are_packaged(self):
+        # Python accessory metadata alone does not exercise the Rhai lookup.
+        import csv
+        import io
+        import re
+        from pathlib import Path
+        tables = importlib.import_module(BASE+'tables').tables('sth-round')
+        package = Path(s.__file__).parent.parent/'parametric/sth-round'
+        referenced = set(re.findall(r'table\("([^"\n]+)"',
+                                    (package/'generator.rhai').read_text()))
+        self.assertEqual(referenced, {name.removesuffix('.csv') for name in tables})
+        rows = {row['key']: row for row in csv.DictReader(
+            io.StringIO((package/'tables/accessories.csv').read_text()))}
+        self.assertEqual(rows, s.ACCESSORIES)
+        for typ, sizes in s.AVAILABILITY.items():
+            for size in sizes:
+                accessory = s.parse(typ+size+'-MB').screws
+                self.assertEqual(int(rows[size]['thread_d']), accessory['thread_d'])
+                self.assertEqual(int(rows[size]['length']), accessory['length'])
+
+    def test_registered_pattern_routes_all_accepted_samples(self):
+        import re
+        import tomllib
+        from pathlib import Path
+        root = Path(s.__file__).parent.parent
+        manifest = tomllib.loads((root/'generator.toml').read_text())
+        patterns = [re.compile(row['pattern'], re.I)
+                    for row in manifest['declares']['matches']]
+        for line in (root/'codes.txt').read_text().splitlines():
+            if not line or line.startswith(('#', '!')):
+                continue
+            with self.subTest(code=line):
+                self.assertEqual(sum(bool(p.fullmatch(line)) for p in patterns), 1)
+        for invented in ('SSTHRB12', 'SSTHRBL12'):
+            self.assertFalse(any(p.fullmatch(invented) for p in patterns))

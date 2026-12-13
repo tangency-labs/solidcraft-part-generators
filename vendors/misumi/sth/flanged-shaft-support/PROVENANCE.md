@@ -282,8 +282,8 @@ Sources hash: `sha256:b96876e2aac74705ca1edf4cd3cb9ff79ab7a107f8e19bfd825658af3f
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Incomplete port: square, compact, thick sleeve, end mounting and slit/clamp geometries remain unimplemented.
-- Supplied MB screws are metadata only, not modeled. Set-screw taps and their angular placement are not modelled; printed thread and axial positions are runtime GAP rows.
-- No chamfers, surface finish thickness or supplied screws modelled. Geometry, proof overlays and preview await CI.
+- Supplied MB screws are metadata only, not modeled. Set-screw taps and their angular placement are not modeled; printed thread and axial positions are runtime GAP rows.
+- No chamfers, surface finish thickness or supplied screws modeled. Geometry, proof overlays and preview await CI.
 - No mass or density published on p.294; no mass check claimed.
 
 ## Stamp stored on a placed part
