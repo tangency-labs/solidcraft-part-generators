@@ -423,6 +423,20 @@ class CheckerTests(unittest.TestCase):
             faces[check.block_names(1)['nipple']].clear()
         self.assertIn('block 1 H2', failed(no_nipple_axis))
 
+    def test_translated_mounting_pattern_fails_even_with_correct_pitch(self):
+        for code in ('QHH25CAZAC', 'QHW25CAZAC', 'QHW25CCZAC'):
+            part = guideway.parse(code)
+            measurement, faces = ideal(part)
+            for face in faces['Block 1']:
+                cylinder = face.get('cylinder')
+                if cylinder:
+                    cylinder['origin'][0] += .5
+            result = check.evaluate(part, measurement, faces)
+            by_name = {r[1]: r for r in result.rows}
+            with self.subTest(code=code):
+                self.assertTrue(by_name['block 1 C'][0])
+                self.assertFalse(by_name['block 1 mounting pattern centered along L1'][0])
+
     def test_mass_is_never_a_pass(self):
         part = guideway.parse('QHH25CA2R640ZAC')
         result = check.evaluate(part, *ideal(part))

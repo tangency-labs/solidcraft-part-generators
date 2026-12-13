@@ -167,7 +167,8 @@ def steel_measurements(bounds, faces, datum):
     pattern = mounting_pattern(faces)
     if pattern:
         result.update(nominal_hole=pattern['diameter'], C=pattern['x1']-pattern['x0'],
-                      B=pattern['y1']-pattern['y0'])
+                      B=pattern['y1']-pattern['y0'],
+                      mounting_center_x=(pattern['x0']+pattern['x1']-lo[0]-hi[0])/2)
         edge = same([pattern['y0']-lo[1], hi[1]-pattern['y1']])
         if edge is not None:
             result['B1'] = edge
@@ -290,6 +291,11 @@ def evaluate(part, measurement, faces):
                 actual = observed.get(spec.label)
                 rows.num(name, spec.expected, actual, TOL, spec.source,
                          'Geometric measurement unavailable' if actual is None else '')
+    for i, observed in blocks.items():
+        rows.num(f'block {i} mounting pattern centered along L1', 0,
+                 observed.get('mounting_center_x'), TOL,
+                 BLOCKS[part.block]['source']+' p.'+BLOCKS[part.block]['page'],
+                 'Symmetric mounting pattern in the catalog top view; not an additional printed dimension.')
     if part.kind != 'block':
         rows.num('rail ordered length', part.length, rail.get('length'), TOL,
                  'S94 p.94 ordering length; S95 p.95 table 2-5-3 range')
