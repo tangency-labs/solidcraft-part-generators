@@ -81,7 +81,7 @@ class RGIndependentRows(unittest.TestCase):
         self.assertTrue(any('block_kg' in r[1] and r[0] is not True for r in rows))
         self.assertTrue(any('H3' in r[1] and r[0] is not True for r in rows))
 
-    def test_omissions_are_gaps_only_with_observed_body(self):
+    def test_omissions_stay_gaps_without_observed_body(self):
         from runtime.check import GAP
         p = rg.parse('RGW45CC')
         measurement = {'bodies': [dict(name='Block 1', volume_mm3=100000,
@@ -92,7 +92,7 @@ class RGIndependentRows(unittest.TestCase):
         self.assertTrue(all(r[0] == GAP for r in omissions))
         self.assertTrue(all('body volume' in r[-1] for r in omissions))
         missing = self.check.evaluate(p, {'bodies': []}, {}).rows
-        self.assertTrue(all(r[0] is False for r in missing if 'body volume mm3 shown' in r[1]))
+        self.assertTrue(all(r[0] == GAP for r in missing if 'body volume mm3 shown' in r[1]))
 
     def test_hole_pattern_dimensions_respond_to_mutation(self):
         p = rg.parse('RGW45CC')
@@ -328,7 +328,7 @@ class RGAuxiliaryInstances(unittest.TestCase):
         bodies.pop()
         rows = omissions(bodies)
         self.assertEqual(rows['Block 1 K1 (body volume mm3 shown)'][0], GAP)
-        self.assertIs(rows['Block 2 K1 (body volume mm3 shown)'][0], False)
+        self.assertEqual(rows['Block 2 K1 (body volume mm3 shown)'][0], GAP)
         self.assertEqual(sum('rail_kg_m' in name for name in rows), 1)
 
     def test_standalone_block_reports_no_rail_mass(self):
@@ -552,3 +552,20 @@ class RGAssemblyBodyNames(unittest.TestCase):
                             reader.index('let matched = "NONE"'))
         with self.assertRaises(ValueError):
             rg.parse('RGH25CA1R640ZAC')
+
+class RGFlangeDeclarations(unittest.TestCase):
+    def test_each_flange_step_is_declared_once_per_block(self):
+        from runtime.check import GAP
+        from runtime.table import read_csv
+        RGIndependentRows.setUpClass()
+        for size in rg.SIZES:
+            part = rg.parse(f'RGW{size}CC2R1000')
+            rows = RGIndependentRows.check.evaluate(part, dict(bodies=[]), {}).rows
+            for i in (1, 2):
+                step = [r for r in rows if r[1].startswith(f'Block {i} T1 ')]
+                self.assertEqual(len(step), 1)
+                self.assertEqual(step[0][0], GAP)
+                self.assertEqual(float(step[0][2]), float(next(
+                    r for r in read_csv(
+                        DIRECTORY/'data/rgw.csv') if r['size'] == size)['T1']))
+            self.assertFalse(any(r[1].startswith(('rgw T ', 'rgw T1 ')) for r in rows))

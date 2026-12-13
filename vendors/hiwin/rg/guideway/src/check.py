@@ -1,5 +1,5 @@
 """Independent catalogue checks; unresolved requirements remain explicit GAPs."""
-from runtime.check import Rows, run_measure, hole_cylinders
+from runtime.check import GAP, Rows, run_measure, hole_cylinders
 from runtime.table import read_csv, num
 from .catalogue import DATA
 
@@ -43,9 +43,13 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                          actual, .005, 'S17 p.166/168')
     def omission(label, expected, body, source, reason):
         # Like HNT: volume is evidence of a built body, not a dimension proxy.
-        rows.gap(label+' (body volume mm3 shown)', expected,
-                 bodies.get(body, {}).get('volume_mm3'), source,
-                 reason+' Shown value is body volume, not this dimension.')
+        volume = bodies.get(body, {}).get('volume_mm3')
+        # An unmodeled dimension remains a declaration even when no body was
+        # measured. Required bounds and holes above/below still fail separately.
+        rows.rows.append((GAP, label+' (body volume mm3 shown)', f'{expected:.4g}',
+                          '-' if volume is None else f'{volume:.4f}', '', source,
+                          'DECLARED GAP: '+reason+
+                          ' Shown value is body volume, not this dimension.'))
 
     # No catalogue field silently disappears from the proof requirements.
     names = ([] if part.kind == 'block' else ['rails']) + ([part.series.lower()] if part.block else [])
@@ -62,7 +66,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                     active = ('ca' if part.series == 'RGH' else 'cc') if part.load == 'C' else ('ha' if part.series == 'RGH' else 'hc')
                     if '_' in key and not key.endswith('_'+active): continue
                     if key == 'l' and part.series == 'RGH': continue
-                    if key in ('B', 'B1', 'C1') or key == 'C' or key == 'C_'+active or key == 'L1_'+active or key == 'L_'+active: continue
+                    if key in ('B', 'B1', 'C1', 'T', 'T1') or key == 'C' or key == 'C_'+active or key == 'L1_'+active or key == 'L_'+active: continue
                 if expected is not None:
                     omission(name+' '+key, expected, 'Rail' if name == 'rails' and part.kind != 'block' else 'Block 1', row['source']+' '+row['page'], 'Feature not modelled independently; envelope checks do not prove this field.')
     source = 'S17 p.165-168'
@@ -138,6 +142,12 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
             if hole: remaining.remove(hole)
             for label, value, actual in [('M nominal diameter', float(b['M'][1:]), 2*hole['radius'] if hole else None), ('centre X', x, hole['origin'][0] if hole else None), ('centre Y', y, hole['origin'][1] if hole else None)]:
                 rows.num(f'{name} hole {j+1} {label}', value, actual, .005, source)
+    if part.block and part.series == 'RGW':
+        flange = next(r for r in read_csv(DATA/'rgw.csv') if r['size'] == part.size)
+        for i in range(part.n_blocks):
+            omission(f'Block {i+1} T1', num(flange['T1']), f'Block {i+1}',
+                     flange['source']+' '+flange['page'],
+                     'Flange step not modeled; T1 is not the nominal mounting bore depth.')
     supplement = read_csv(DATA/'supplement.csv')
     if part.kind != 'block':
         # Rail mass is shared across both block series and load classes.
