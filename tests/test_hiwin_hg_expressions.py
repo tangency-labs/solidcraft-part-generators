@@ -84,3 +84,19 @@ class ExpressionTests(unittest.TestCase):
                 name = 'g'+topology+'_block0_tap_depth'
                 self.assertIn(name, declared)
                 self.assertIn(name, manifest['parameters'])
+
+    def test_every_reader_input_has_a_compatible_recipe_declaration(self):
+        # A declaration can fix the default build while leaving code insertion
+        # broken if the reader's input is absent or has a different unit.
+        for path in ROOT.rglob('*.recipe.json'):
+            commands = json.loads(path.read_text())['commands']
+            declarations = [c['params'] for c in commands
+                            if c['command'] == 'parameters.add']
+            declared = {p['name']: p for p in declarations}
+            self.assertEqual(len(declared), len(declarations), 'duplicate parameter')
+            inputs = tomllib.loads(path.with_name('generator.toml').read_text())['parameters']
+            for name, spec in inputs.items():
+                with self.subTest(recipe=path.name, parameter=name):
+                    self.assertIn(name, declared)
+                    unit = {'text': 'text', 'int': 'none'}.get(spec['type'], spec.get('unit'))
+                    self.assertEqual(declared[name].get('unit'), unit)
