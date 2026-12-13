@@ -60,11 +60,14 @@ class AssemblyProbes(unittest.TestCase):
 
     def test_rail_selector_uses_recipe_name_even_with_ordering_code_display(self):
         codes = [f'QEW{size}CA2R1000ZAP' for size in ('15', '20', '25', '30', '35')]
+        codes.extend(f'QEH{size}CA1R1000ZAP' for size in ('15', '20', '25', '30', '35'))
         codes.append('QEW15CA2U1000ZBUPMIV+KK+RC')
         for code in codes:
             with self.subTest(code=code):
                 _, measurement = self.fixture()
                 part = parse(code)
+                if part.count == 1:
+                    measurement['bodies'].pop(2)
                 measurement['bodies'][1]['name'] = part.code
                 selectors = []
                 def probe(component, *args, **kwargs):
@@ -78,3 +81,47 @@ class AssemblyProbes(unittest.TestCase):
                 self.assertEqual(selectors, ['Rail'])
                 for label in ('d', 'D', 'h', 'E', 'P'):
                     self.assertTrue(next(row[0] for row in rows if row[1] == label))
+
+    def test_rail_selector_matches_both_recipe_body_names(self):
+        import json
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1] / 'vendors/hiwin/qe/guideway/parametric'
+        for name in ('qe-assembly', 'qe-single-assembly'):
+            recipe = json.loads((root / name / (name + '.recipe.json')).read_text())
+            names = [c['params']['body_name'] for c in recipe['commands']
+                     if c['command'] == 'solid.box' and 'body_name' in c['params']]
+            self.assertEqual(names[0], 'Rail')
+            self.assertEqual(len(set(names)), len(names))
+
+    def test_blocks_must_engage_rail(self):
+        from copy import deepcopy
+        part, original = self.fixture()
+        # Keep each block's dimensions and closure intact: these failures
+        # concern its relationship to the rail, not its standalone envelope.
+        for axis, shift in ((0, .1), (1, 300), (1, -800), (2, 10)):
+            with self.subTest(axis=axis, shift=shift):
+                measurement = deepcopy(original)
+                block = measurement['bodies'][0]
+                for end in ('min', 'max'):
+                    block['bbox'][end][axis] += shift
+                self.assertEqual(check.assembly_measurements(part, measurement), {})
+
+    def test_engagement_accepts_all_size_envelopes(self):
+        for size in ('15', '20', '25', '30', '35'):
+            for count in (1, 2):
+                part = parse(f'QEH{size}CA{count}R1000ZAP')
+                spec = part.spec
+                width, height, bottom = (float(spec[k]) for k in ('W', 'H', 'H1'))
+                rail_width, rail_height = (float(spec[k]) for k in ('WR', 'HR'))
+                length = float(part.protection_spec['L_max'])
+                def body(name, lo, hi):
+                    return dict(name=name, closed=True, bbox=dict(min=lo, max=hi))
+                bodies = [body('Rail', [-rail_width/2, -500, 0],
+                               [rail_width/2, 500, rail_height])]
+                for index in range(count):
+                    center = 0 if count == 1 else (-250, 250)[index]
+                    bodies.append(body(f'Block{index+1}',
+                                       [-width/2, center-length/2, bottom],
+                                       [width/2, center+length/2, height]))
+                with self.subTest(size=size, count=count):
+                    self.assertIn('rail_length', check.assembly_measurements(part, dict(bodies=bodies)))

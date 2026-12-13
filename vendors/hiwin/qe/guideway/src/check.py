@@ -375,6 +375,18 @@ def assembly_measurements(part, measurement):
         return {}
     if any(a[0][1][1] >= b[0][0][1] for a, b in zip(blocks, blocks[1:])):
         return {}
+    # The display arrangement is not a catalog dimension, but every block
+    # must engage this rail. Compare observed bounds rather than reader tables.
+    rail_center_x = (rail_lo[0] + rail_hi[0]) / 2
+    for (lo, hi), _ in blocks:
+        if lo[1] < rail_lo[1] or hi[1] > rail_hi[1]:
+            return {}
+        if abs((lo[0] + hi[0]) / 2 - rail_center_x) > .005:
+            return {}
+        if lo[0] > rail_lo[0] or hi[0] < rail_hi[0]:
+            return {}
+        if lo[2] >= rail_hi[2]:
+            return {}
     actual = dict(WR=rail_hi[0]-rail_lo[0], HR=rail_hi[2]-rail_lo[2],
                   rail_length=rail_hi[1]-rail_lo[1])
     expected = {r['dimension']: float(r['value']) for r in spec_rows(part)

@@ -64,7 +64,7 @@ class RecipeDispatch(unittest.TestCase):
             return {'closed': True, 'bbox': {'min': lo, 'max': hi}}
         rail = body([-7.5, -500, 0], [7.5, 500, 12.5])
         first = body([-17, -279.8, 4], [17, -220.2, 24])
-        second = body([-17, 220.2, 4], [18, 279.8, 24])
+        second = body([-17.5, 220.2, 4], [17.5, 279.8, 24])
         measurement = {'bodies': [second, rail, first]}
         actual = assembly_measurements(part, measurement)
         self.assertEqual(actual['WR'], 15)
