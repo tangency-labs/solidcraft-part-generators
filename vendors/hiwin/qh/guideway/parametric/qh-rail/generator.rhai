@@ -19,7 +19,7 @@ fn resolve(fields) {
         refuse("unsupported", "p.103: staged rail requires L = 2E + nP; other end cuts are not implemented");
     }
     let params = #{ rail_length: length.to_string(), accuracy_name: fields.accuracy.to_string() };
-    let desc = "HIWIN QH rail dimensional blank, S103 p.103. Raceways not modelled; not a functional guideway. No accuracy or preload performance guaranteed. Not made, endorsed or checked by HIWIN.";
+    let desc = "HIWIN QH rail dimensional blank, S103 p.103. Raceways not modeled; not a functional guideway. No accuracy or preload performance guaranteed. Not made, endorsed or checked by HIWIN.";
     let pn = "HGR" + size + "R" + length.to_string() + fields.accuracy.to_string();
     let props = #{ part_number: pn, description: desc };
     #{ configuration: size, parameters: params, properties: props }

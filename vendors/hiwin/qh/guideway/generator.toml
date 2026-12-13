@@ -1,0 +1,39 @@
+id = "hiwin.qh.guideway"
+name = "HIWIN QH quiet heavy-load linear guideway"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.57.0"
+preview_code = "HGR25R100C"
+
+[entry]
+parse = "catalogue:catalogue"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Linear guideway", "QH", "SynchMotion"]
+keywords = ["linear guide", "rail", "block", "quiet", "heavy load"]
+vendor = "HIWIN"
+
+[[declares.matches]]
+id = "qh-guideway"
+generator = "qh-rail"
+pattern = '^(?:QH[HWR]|HGR)(?:15|20|25|30|35|45)[A-Z0-9+/]*$'
+confidence = "possible"
+params = {}
+examples = ["HGR25R100C", "QHH25CAZAH"]
+negative_examples = ["MGN15C", "HGR55R100C", "QHH10CAZAH"]
+
+[inputs]
+size = { choices = ["15", "20", "25", "30", "35", "45"] }
+component = { choices = ["rail", "block", "assembly"] }
+
+[guarantee]
+not_guaranteed = [
+  "Incomplete, needs review: only the rail dimensional blank has a recipe; blocks and assemblies cannot yet be inserted.",
+  "The Python catalog decoder covers more codes than the design reader. Codes without a design must fail insertion, never count as checked.",
+  "Rail raceways are absent. The blank is not a functional guideway and has no fit guarantee.",
+  "Only standard HGR top mounting with symmetric printed end distances is implemented in the rail recipe. Other end cuts, options and accessories are not modeled.",
+  "Seals, grease nipples and end caps are not modeled. No drawn-only dimensions, vector scales or drawing overlays have been established.",
+  "Printed masses are GAPs: the supplied chapter gives no density. Accuracy and preload performance are not guaranteed.",
+]

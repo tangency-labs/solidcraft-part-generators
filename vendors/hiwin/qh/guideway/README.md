@@ -1,7 +1,8 @@
 # HIWIN QH catalog evidence
 
 This directory is incomplete preparation for `hiwin.qh.guideway` version 0.1.0.
-It is not registered, insertable, Checked or ready for publication.
+Its root manifest registers the checker and catalog evidence for CI discovery.
+It is not Checked or ready for publication; block and assembly insertion is absent.
 
 The only source is HIWIN Linear Guideway G99TE24-2410 (2024), printed
 pages 94–95, 99–100, 102 and 103–106. Printed page numbers are used throughout; the full
@@ -80,8 +81,7 @@ SolidCraft geometry has been built or checked.
 `parametric/qh-rail` now contains a SolidCraft recipe and Rhai reader for a
 rail dimensional blank in every listed size. The blank includes the printed
 WR/HR envelope and nominal d/D/h bores at pitch P and symmetric end distance E.
-It has **no raceways** and is not a functional guideway. It is deliberately
-unregistered. `src/rail.py` supplies the independent, narrower acceptance
+It has **no raceways** and is not a functional guideway. It is registered for CI discovery with explicit limitations in the root manifest. `src/rail.py` supplies the independent, narrower acceptance
 boundary; `src/catalogue.py` remains the full catalog grammar decoder.
 
 Only standard HGR top-mounted rails, accuracy C/H/P metadata, and lengths

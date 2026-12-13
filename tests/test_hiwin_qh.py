@@ -68,17 +68,17 @@ class GrammarRegressionTests(unittest.TestCase):
     def test_additional_table_coverage(self):
         import tomllib
         source = tomllib.loads((PATH.parent.parent/'sources.toml').read_text())
-        dimensions = {r['id']: r for r in source['dimension']}
+        dimensions = {r['key']: r for r in source['dimension']}
         for name, count in [('lubrication', 6), ('installation', 6), ('seals', 6), ('accessory-lengths', 11)]:
             rows = qh.read(name+'.csv')
             self.assertEqual(len(rows), count)
             for key, row in rows.items():
                 for field, value in row.items():
-                    if field in ('key', 'source', 'page'):
+                    if field in ('key', 'source', 'page', 'status'):
                         continue
                     self.assertGreater(float(value), 0)
                     citation = dimensions[f'{name}-{key}-{field}']
-                    self.assertEqual((citation['source'], citation['page']), (row['source'], row['page']))
+                    self.assertEqual((citation['source'], citation['page']), ([row['source']], row['page']))
             if name == 'accessory-lengths':
                 for row in rows.values():
                     for option in ('SS', 'ZZ', 'DD', 'KK'):
@@ -112,7 +112,7 @@ class IndependentCheckTests(unittest.TestCase):
             part = qh.catalogue(key+'ZAH')
             specs = self.check.specifications(part)
             expected = {k for k, v in qh.BLOCKS[key].items()
-                        if k not in ('key', 'size', 'source', 'page') and v != 'NONE'}
+                        if k not in ('key', 'size', 'source', 'page', 'status') and v != 'NONE'}
             self.assertEqual({s.label for s in specs}, expected)
         for size in qh.RAILS:
             specs = self.check.specifications(qh.catalogue('HGR'+size+'R1600H'))

@@ -71,3 +71,32 @@ class RailRecipeTests(unittest.TestCase):
         # No rounded edges are claimed; installation fillet limits are mating
         # surface requirements, not radii to put on the rail blank.
         self.assertFalse(any(c['command'].endswith('fillet') for c in self.commands))
+
+
+class RegistrationTests(unittest.TestCase):
+    def test_manifest_entry_points_and_preview(self):
+        from runtime.registry import Generator
+        generator = Generator(GEN)
+        self.assertEqual(generator.id, 'hiwin.qh.guideway')
+        part = generator.parse(generator.manifest['preview_code'])
+        self.assertEqual(part.kind, 'rail')
+        self.assertTrue(callable(generator.entry('check')))
+        self.assertTrue(generator.module(generator.manifest['entry']['shots']).views(part))
+        self.assertTrue(generator.matches(part.code))
+        self.assertTrue(generator.manifest['guarantee']['not_guaranteed'])
+
+    def test_registered_citation_metadata(self):
+        import tomllib
+        sources = tomllib.loads((GEN/'sources.toml').read_text())
+        ids = {row['id'] for row in sources['source']}
+        for dimension in sources['dimension']:
+            self.assertEqual(dimension['status'], 'published')
+            self.assertTrue(dimension['item'])
+            self.assertIsInstance(dimension['source'], list)
+            self.assertTrue(set(dimension['source']) <= ids)
+        for path in (GEN/'data').glob('*.csv'):
+            with path.open(newline='') as stream:
+                for row in csv.DictReader(stream):
+                    self.assertEqual(row['status'], 'published')
+                    self.assertIn(row['source'], ids)
+                    self.assertTrue(row['page'])

@@ -32,7 +32,7 @@ def specifications(part):
         if record is None:
             continue
         for label, value in record.items():
-            if label in ('key', 'size', 'source', 'page') or value == 'NONE':
+            if label in ('key', 'size', 'source', 'page', 'status') or value == 'NONE':
                 continue
             unit = {'block_kg': 'kg', 'rail_kg_m': 'kg/m'}.get(label, 'mm')
             result.append(Dimension(component, label, float(value),
