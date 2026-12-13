@@ -144,10 +144,17 @@ class HiwinMG(unittest.TestCase):
         self.assertIsNone(mg.parse('MGN12H2R300Z0C').options)
 
     def test_invalid_suffix_names_the_model_number_rule(self):
-        for suffix in ('Z2', 'Q', 'MM', 'V'):
+        for suffix in ('Z2', 'Q', 'MM', 'V', 'NONE'):
             with self.subTest(suffix=suffix):
                 with self.assertRaisesRegex(ValueError, 'p.78.*model-number grammar'):
                     mg.parse('MGN12H2R300'+suffix)
+
+    def test_reader_absent_suffix_is_not_a_literal_ordering_symbol(self):
+        reader = (GEN/'parametric/mg-set/generator.rhai').read_text()
+        # Missing optional fields are unit values. A textual sentinel would
+        # also admit that sentinel as an undocumented p.78 ordering suffix.
+        self.assertIn('if suffix == () { return true; }', reader)
+        self.assertNotIn('"NONE"', reader)
 
     def test_recipe_rounds_fit(self):
         # No rounds are presently modeled: verify that this stays explicit.

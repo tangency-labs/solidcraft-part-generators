@@ -19,3 +19,4 @@ MGN15C1R200Z0C
 !MGN12H2R300Z0C+EL  # p.78 accessories not modeled
 !MGN12H4R100  # block arrangement does not fit on rail
 !MGN12H5R600  # the design models one to four blocks per rail
+!MGN12H2R300NONE  # p.78 has no NONE ordering suffix

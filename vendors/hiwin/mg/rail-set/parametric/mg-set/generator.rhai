@@ -7,7 +7,7 @@ fn material_suffixes(prefix, suffix) {
     false
 }
 fn known_suffix(suffix) {
-    if suffix == "NONE" { return true; }
+    if suffix == () { return true; }
     for preload in ["", "ZF", "Z0", "Z1"] {
         for precision in ["", "C", "H", "P"] {
             let prefix = preload + precision;
@@ -37,7 +37,6 @@ fn resolve(fields) {
     if holes < 1 { refuse("invalid", "p.85 rail must accommodate mounting holes"); }
     let end_dist = (length-(holes-1)*pitch)/2;
     let suffix = fields.suffix;
-    if suffix == () { suffix = "NONE"; }
     let standard_suffix = known_suffix(suffix);
     if !standard_suffix { refuse("unsupported", "p.78 special rail, block, accessories or multiple rails are not modeled"); }
     let bl = tnum("blocks", key, "L");
