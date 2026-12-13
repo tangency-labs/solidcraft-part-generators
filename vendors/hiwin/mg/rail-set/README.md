@@ -23,6 +23,12 @@ reads the catalog requirements and checks the inserted geometry.
   the printed counterbore (6), so each cap body overlaps the rail by 0.075 mm on the
   radius; both are modeled as printed.
 
+## Drawing overlay
+
+The proof section is the rail's end face at x = 0 (the proof tool cuts the rail body), laid
+over the rail's strokes in the p.88 end view. The ball grooves, chamfers and bottom notch
+drawn there have no printed dimension and are not modeled, so the overlay is diagnostic.
+
 ## Not modeled
 
 Ball raceways, chamfers, the cap taper, screws, seal detail, recirculation and helical

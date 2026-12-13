@@ -1,36 +1,56 @@
-"""End-view diagnostic overlays; printed labels take precedence over artwork."""
-from .catalogue import parse
+"""Rail end-section overlays, one per size; printed labels take precedence over artwork.
+
+tools/proof cuts the first body of the inserted part, which is the rail, so the section is the rail's own end face at x = 0 and
+the drawing side is the rail's strokes inside the p.88 assembly end view.
+"""
+from .catalogue import parse, RAILS
 URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
 # Original catalog PDF page index 91 = printed p.88. Local extracts use page 0.
-# tools/proof strokes on both clips identifies the outline stroke as 0.46 pt.
+# tools/proof strokes on both view clips identifies the outline stroke as 0.46 pt.
+# p.88 draws one end view for MGN7, MGN9 and MGN12 and another for MGN15.
+# clip: the whole end view (the picture); rail: the box of the rail's strokes in it (left, top, right, bottom, page points).
+_SMALL = dict(clip=[125,336,175,362], rail=[139.3,345.0,161.2,361.0])
+_LARGE = dict(clip=[113,433,190,473], rail=[134.1,448.4,169.5,472.2])
 DRAWINGS = {
-    size: dict(url=URL, page=91, clip=clip, stroke_pt=.46,
-               size_mm=(width,height), origin_mm=(-width/2,0))
-    for size,width,height,clip in [
-        ('7',17,8,[125,336,175,362]),
-        ('9',20,10,[125,336,175,362]),
-        ('12',27,13,[125,336,175,362]),
-        ('15',32,16,[113,433,190,473])]
+    size: dict(view, url=URL, page=91, stroke_pt=.46,
+               size_mm=(RAILS[size]['WR'], RAILS[size]['HR']), origin_mm=(0, RAILS[size]['HR']/2))
+    for size, view in [('7',_SMALL), ('9',_SMALL), ('12',_SMALL), ('15',_LARGE)]
 }
 
 def drawing(code):
     p = parse(code)
-    # First block's end face: the rail runs through it. x=0 contains only rail.
-    at = p.rail_length/2-(p.n_blocks-1)*(p.block['L']+10)/2-p.block['L']/2
-    return dict(DRAWINGS[p.size],plane='x',at=at,pad=.1,
-                source_html='HIWIN G99TE24-2410 printed p.88 table (1)')
+    return dict(DRAWINGS[p.size], plane='x', at=0, pad=.3,
+                source_html='HIWIN G99TE24-2410 printed p.88 table (1), end view')
+
+def rail_paths(paths, box):
+    """The page paths lying wholly inside the rail box."""
+    x0, y0, x1, y1 = box
+    return [p for p in paths
+            if all(x0 <= q[0] <= x1 and y0 <= q[1] <= y1 for item in p['items'] for q in item[1:])]
+
+def outline(code, pdf, spec):
+    from runtime.proof import drawing as dr
+    paths = rail_paths(dr.page_paths(str(pdf), spec['page']), spec['rail'])
+    result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
+                        spec['size_mm'], spec['origin_mm'], paths=paths)
+    # The picture keeps the whole end view; only the rail strokes are compared.
+    s, (cx, cy), (u, v) = result['pt_per_mm'], result['centre_pt'], spec['origin_mm']
+    left, top, right, bottom = spec['clip']
+    result['clip_mm'] = [((left-cx)/s+u, -(bottom-cy)/s+v), ((right-cx)/s+u, -(top-cy)/s+v)]
+    return result
 
 def dimensions(code, props, drw):
     p = parse(code)
     x0,x1,y0,y1 = props['bbox']
     return [dict(item=label,tier=1,printed=expected,drawing=None,ours=actual,tol=.005,
-                 note='End section: block and rail assembly')
-            for label,expected,actual in [('W',p.block['W'],x1-x0),('H',p.block['H'],y1-y0)]]
+                 note='Rail end face at x = 0')
+            for label,expected,actual in [('WR',p.rail['WR'],x1-x0),('HR',p.rail['HR'],y1-y0)]]
 
 def independent(code, props, build):
     return []
 
 def notes(code, props, drw):
-    return [f"End-view x/y scale ratio: {drw.get('scale_x_vs_y',1):.6f}. p.88 draws one end view for MGN7, MGN9 and MGN12: it is to scale for MGN9 (0.999) and not for MGN7 (0.940) or MGN12 (0.962); MGN15 has its own (0.994).",
-            'GAP: overlay is diagnostic. Raceway, end-region steps and screws are not modeled; no drawing-match claim.',
+    return [f"Rail strokes of the p.88 end view, x/y scale ratio {drw.get('scale_x_vs_y',1):.3f}. One end view serves MGN7, MGN9 and MGN12, so it cannot be to scale for all three; MGN15 has its own.",
+            'GAP: the overlay is diagnostic. The rail ball grooves, chamfers and bottom notch are drawn and not modeled (no printed dimension); no drawing-match claim.',
+            'The block is not in this section; its printed dimensions are spec rows.',
             'GAP: printed block kg and rail kg/m are listed in the checker; plastic end caps, seals and steel raceways are omitted; volume is diagnostic only.']

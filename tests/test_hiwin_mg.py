@@ -165,7 +165,40 @@ class HiwinMG(unittest.TestCase):
                 self.assertEqual(drawing['plane'], 'x')
                 self.assertEqual(drawing['page'], 91)
                 self.assertEqual(drawing['stroke_pt'], .46)
-                self.assertGreater(drawing['at'], 0)
+                # tools/proof cuts the rail body only, so the plane is its
+                # end face and the drawing is placed on the rail section.
+                self.assertEqual(drawing['at'], 0)
+                rail = mg.RAILS[size]
+                self.assertEqual(drawing['size_mm'], (rail['WR'], rail['HR']))
+                self.assertEqual(drawing['origin_mm'], (0, rail['HR']/2))
+                props = dict(bbox=[-rail['WR']/2, rail['WR']/2, 0, rail['HR']])
+                rows = proof.dimensions('MGN'+size+'C1R100', props, {})
+                self.assertEqual([(r['item'], r['printed'], r['ours']) for r in rows],
+                                 [(k, rail[k], rail[k]) for k in ('WR', 'HR')])
+                left, top, right, bottom = drawing['clip']
+                x0, y0, x1, y1 = drawing['rail']
+                self.assertTrue(left < x0 < x1 < right and top < y0 < y1 < bottom)
+            inside = dict(items=[('l', (141, 346), (160, 360))])
+            crossing = dict(items=[('l', (127, 356), (141, 356))])
+            self.assertEqual(proof.rail_paths([inside, crossing],
+                                              proof.DRAWINGS['7']['rail']), [inside])
+
+    def test_standard_rail_lengths_give_the_printed_hole_count(self):
+        # p.85 Table 2-4-15, "Standard Length L (n)" columns.
+        printed = {
+            '7': '40:3 55:4 70:5 85:6 100:7 130:9 595:40',
+            '9': '55:3 75:4 95:5 115:6 135:7 155:8 175:9 195:10 275:14 375:19 1195:60',
+            '12': '70:3 95:4 120:5 145:6 170:7 195:8 220:9 245:10 270:11 320:13 '
+                  '370:15 470:19 570:23 695:28 1995:80',
+            '15': '70:2 110:3 150:4 190:5 230:6 270:7 310:8 350:9 390:10 430:11 '
+                  '470:12 550:14 670:17 870:22 1990:50'}
+        for size, column in printed.items():
+            rail = mg.RAILS[size]
+            for item in column.split():
+                length, holes = map(int, item.split(':'))
+                with self.subTest(size=size, length=length):
+                    self.assertEqual(mg.holes_for(length, rail['P'], rail['Es']),
+                                     (holes, rail['Es']))
 
     def test_missing_measurements_cannot_pass(self):
         import types
