@@ -224,16 +224,25 @@ def cylinder_observations(faces, family):
     from runtime.check import hole_cylinders
     cylinders = hole_cylinders(faces)
     observations = {}
-    transverse = [c for c in cylinders if abs(c['axis'][0]) > .999]
+    def aligned(cylinder, index):
+        # A tilted axis has no invariant frame coordinates along its length.
+        # Require numerical axis alignment before using origin coordinates.
+        axis = cylinder['axis']
+        return (abs(abs(axis[index]) - 1) < 1e-9 and
+                all(abs(axis[i]) < 1e-9 for i in range(3) if i != index))
+
+    transverse = [c for c in cylinders if aligned(c, 0)]
     if len(transverse) == 2:
         small, large = sorted(transverse, key=lambda c: c['radius'])
         # Both surfaces must share an axis line; otherwise no clamp is identified.
-        if all(abs(small['origin'][i] - large['origin'][i]) < 1e-6 for i in (1, 2)):
+        if (small['radius'] < large['radius'] and
+                all(abs(small['origin'][i] - large['origin'][i]) < 1e-6
+                    for i in (1, 2))):
             observations.update({'d': 2 * small['radius'], 'R': large['radius'],
                                  'counterbore diameter': 2 * large['radius'],
                                  'X': abs(small['origin'][1]),
                                  'screw axial position': small['origin'][2]})
-    axial = [c for c in cylinders if abs(c['axis'][2]) > .999]
+    axial = [c for c in cylinders if aligned(c, 2)]
     centered = [c for c in axial if all(abs(c['origin'][i]) < 1e-6 for i in (0, 1))]
     # model.faces includes the convex outside cylinder as well as the bore.
     # Exactly two centered radii identify the inner and outer walls.

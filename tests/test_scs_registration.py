@@ -47,6 +47,32 @@ class CylinderProbes(unittest.TestCase):
         self.assertIs(next(r[0] for r in rows if r[1] == 'd'), False)
         self.assertNotIn('Y', observed)
 
+    def test_duplicate_clamp_surfaces_remain_gaps(self):
+        from vendors.misumi.scs.collar.src.check import cylinder_observations, evaluate
+        faces = [self.cylinder(2, [x, -8, 5], [1, 0, 0]) for x in (0, 99)]
+        observed = cylinder_observations(faces, 'slit')
+        for label in ('d', 'R', 'counterbore diameter', 'X', 'screw axial position'):
+            self.assertNotIn(label, observed)
+        rows = evaluate('SCS10-10', observed).rows
+        self.assertEqual(next(r[0] for r in rows if r[1] == 'd'), GAP)
+
+    def test_tilted_axes_cannot_supply_frame_measurements(self):
+        from math import sqrt
+        from vendors.misumi.scs.collar.src.check import cylinder_observations
+        tilt = .001
+        along = sqrt(1 - tilt * tilt)
+        for family in ('slit', 'split-standard', 'shoulder', 'counterbored', 'through-holes'):
+            with self.subTest(family=family):
+                faces = [self.cylinder(r, [0, -8, 5], [along, tilt, 0])
+                         for r in (2, 4)]
+                faces += [self.cylinder(r, [0, 0, 0], [tilt, 0, along])
+                          for r in (5, 8, 15)]
+                faces += [self.cylinder(r, [x, 0, 0], [0, tilt, -along])
+                          for x in (-10, 10) for r in (2, 4)]
+                faces += [self.cylinder(r, [0, 10, 0], [tilt, 0, along])
+                          for r in (2, 4)]
+                self.assertEqual(cylinder_observations(faces, family), {})
+
     def test_ambiguous_clamp_stays_gap(self):
         from vendors.misumi.scs.collar.src.check import cylinder_observations
         faces = [self.cylinder(2, [0, -8, 5], [1, 0, 0]),
