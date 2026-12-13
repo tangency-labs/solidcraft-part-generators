@@ -113,3 +113,25 @@ class PackageLimits(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class ParserContracts(unittest.TestCase):
+    def test_reader_identifiers_and_string_chains(self):
+        reserved = set(('thread fn let const import export private static shared go spawn '
+                        'sync async await yield package super module default void null '
+                        'case public protected new use with is var match goto exit print debug eval').split())
+        for path in GEN.glob('parametric/*/generator.rhai'):
+            source = path.read_text()
+            variables = set(re.findall(r'\b(?:let|const)\s+(\w+)', source))
+            keys = set(re.findall(r'(?:#\{|,)\s*(\w+)\s*:', source))
+            with self.subTest(design=path.parent.name):
+                self.assertFalse((variables | keys) & reserved)
+                self.assertNotRegex(source, r'\.(?:trim|make_upper|pad|truncate)\([^\n;]*\)\s*\.')
+                self.assertNotRegex(source, r'\{[^{}]*:\s*if\b')
+
+    def test_check_imports_adapter_at_top_level(self):
+        import ast
+        tree = ast.parse((GEN/'src/check.py').read_text())
+        self.assertTrue(any(isinstance(node, ast.ImportFrom) and
+                            node.module == 'runtime.check' and
+                            any(alias.name == 'run_measure' for alias in node.names)
+                            for node in tree.body))

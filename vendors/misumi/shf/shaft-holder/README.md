@@ -51,3 +51,11 @@ transcriptions, not accepted ordering codes or geometry checks. `NONE` means
 T1 is absent for D10–16. Mass columns are grams per piece, with separate
 printed values for steel and aluminum. No density has been established for
 these pending types. SHATN, SHAMN, SHASSN and SHAN remain explicitly refused.
+
+The standard precision-cast inventory in `data/cast_standard_sizes.csv`
+records all 25 ordering numbers on 2019 US p.303, including the eight alternate
+center-height numbers. `key` preserves the printed No.; it must not be parsed
+as a bore diameter. `types` records printed availability, including the No.6
+steel dots and SHA-only No.18. B1, B2 and B3 locate the cast character area;
+no lettering geometry is claimed. All rows remain `not_modelled`, and these
+codes remain refused until their recipes and independent checks exist.
