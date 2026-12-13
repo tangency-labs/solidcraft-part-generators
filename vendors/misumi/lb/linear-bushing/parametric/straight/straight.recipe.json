@@ -11,6 +11,22 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "size",
+        "expression": "12",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "grease",
+        "expression": "NONE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "shaft_d",
         "expression": "12",
         "unit": "mm"

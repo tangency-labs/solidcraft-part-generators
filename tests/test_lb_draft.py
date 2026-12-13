@@ -69,9 +69,7 @@ class LinearBushingDraft(unittest.TestCase):
         pending = re.search(r'let pending = \[(.*?)\];', reader).group(1)
         self.assertEqual(set(re.findall(r'"([A-Z-]+)"', pending)), set(mod.UNMODELLED))
         manifest = tomllib.loads((design / 'generator.toml').read_text())
-        # The SolidCraft schema calls this type integer; Python's template
-        # helper calls it int. Supply its equivalent explicit field spec.
-        templates = Template.parse('{part_type}{size: int 3..50}[{grease}]',
+        templates = Template.parse(manifest['template'][0]['pattern'],
                                    parameters=manifest['parameters'])
         for typ in mod.UNMODELLED:
             code = typ + '12'
