@@ -232,6 +232,12 @@ def evaluate_block(part, measurement, faces, nipple=None):
 
     low, high = bounds(nipple)
     fitted = bool(low and high and ok)
+    rows.true('closed grease fitting', bool(nipple and nipple.get('closed')),
+              'Model integrity; grease fitting appearance is approximate')
+    rows.num('grease fitting center X', 0, (low[0] + high[0]) / 2 if fitted else None,
+             TOL, source, 'Model integrity; end fitting centered on the block')
+    rows.num('grease fitting end contact', 0, high[1] - lo[1] if fitted else None,
+             TOL, source, 'Model integrity; end fitting meets the block end face')
     rows.num('G', float(spec['G']), lo[1] - low[1] if fitted else None, TOL, source)
     rows.num('H2', float(spec['H2']), top - (low[2] + high[2]) / 2 if fitted else None, TOL, source)
 

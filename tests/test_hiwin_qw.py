@@ -300,6 +300,32 @@ class QWMeasurementTests(unittest.TestCase):
                 self.assertIn('K2 end 1', failures)
                 self.assertNotIn('side screw axis count', failures)
 
+    def test_grease_fitting_integrity_for_every_block_and_protection(self):
+        for code in all_block_codes():
+            part = qw.parse(code)
+            measurement, faces, nipple = fake_block(part)
+            for defect, row in [('open', 'closed grease fitting'),
+                                ('sideways', 'grease fitting center X'),
+                                ('detached', 'grease fitting end contact')]:
+                with self.subTest(code=code, defect=defect):
+                    changed = copy.deepcopy(nipple)
+                    if defect == 'open':
+                        changed['closed'] = False
+                    elif defect == 'sideways':
+                        for end in ('min', 'max'):
+                            changed['bbox'][end][0] += 1
+                    else:
+                        # Preserve G (the forward extent) and H2 while pulling
+                        # the rear face away from its block attachment.
+                        changed['bbox']['max'][1] -= 1
+                    rows = self.check.evaluate_block(part, measurement, faces, changed)
+                    self.assertIn(row, self.failures(rows))
+                    self.assertNotIn('G', self.failures(rows))
+                    self.assertNotIn('H2', self.failures(rows))
+            with self.subTest(code=code, defect='missing'):
+                rows = self.check.evaluate_block(part, measurement, faces, None)
+                self.assertIn('closed grease fitting', self.failures(rows))
+
     def test_accessories_and_masses_are_cited_gaps_without_pass_credit(self):
         part = qw.parse('QWW27CCZAC')
         rows = self.check.evaluate_block(part, *fake_block(part))
