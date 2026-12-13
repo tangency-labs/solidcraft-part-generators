@@ -21,7 +21,7 @@ fn resolve(fields) {
     let long_sleeve = table("thick-types", typ, "long_sleeve");
     if long_sleeve == () {
         let known = table("known-types", typ, "source");
-        if known != () { refuse("unmodelled", "valid type, not modeled"); }
+        if known != () { refuse("unmodelled", "valid type, not modelled"); }
         refuse("invalid", "unknown shaft-support type");
     }
     let length = table("thick-sizes", size, "length");

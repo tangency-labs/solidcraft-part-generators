@@ -46,7 +46,7 @@ fn resolve(fields) {
     }
     let material = table("types", typ, "material");
     let surface = table("types", typ, "surface");
-    let desc = "MISUMI 2019 US p.294; H7 bore. Set-screw taps not modelled. Not made, endorsed or checked by MISUMI.";
+    let desc = "MISUMI 2019 US p.294; H7 bore. Set-screw taps not modeled. Not made, endorsed or checked by MISUMI.";
     if typ.ends_with("T") { desc += " Mounting threads are nominal cylinders; helices not modeled (M1, US p.294)."; }
     if ordering.len() == 2 {
         let screw_d = table("accessories", size, "thread_d").to_string();

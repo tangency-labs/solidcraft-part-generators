@@ -297,7 +297,7 @@ class STH(unittest.TestCase):
                 faces[1]['cylinder']['radius'] += 1
                 self.assertTrue(any(row[0] is False for row in c.evaluate(part, measurement, faces, float(spec['flange_t'])).rows))
                 gaps = [row for row in c.evaluate(part, {}, []).rows if row[0]=='GAP']
-                self.assertEqual(len(gaps), 7)
+                self.assertEqual(len(gaps), 9 if long and int(size) >= 16 else 7)
                 self.assertTrue(all(row[5]=='S296 p.296' for row in gaps))
                 screws = s.parse(part.code+'-MB').screws
                 self.assertEqual(screws['thread_d'], 6 if size in ('40','50') else int(spec['thread_d']))
@@ -322,3 +322,34 @@ class STH(unittest.TestCase):
                 self.assertEqual(rows[label][2], expected)
             count = 4 if part.type_spec['long_sleeve'] == 'true' and int(part.size.rstrip('M')) >= 16 else 2
             self.assertEqual(rows['set-screw tap count'][2], str(count))
+
+    def test_h7_limits_are_asymmetric_for_every_catalog_size(self):
+        for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY).items():
+            for size in sizes:
+                part = s.parse(typ+size)
+                nominal = float(size.rstrip('M'))
+                upper = nominal + float(part.spec['bore_tol'])
+                for diameter, passes in ((nominal, True), (upper, True),
+                                         ((nominal+upper)/2, True),
+                                         (nominal-.001, False), (upper+.001, False)):
+                    faces = [dict(cylinder=dict(radius=r, axis=[1,0,0], origin=[0,0,0]))
+                             for r in (diameter/2, float(part.spec['sleeve_d'])/2,
+                                       float(part.spec['flange_d'])/2)]
+                    with self.subTest(code=part.code, diameter=diameter):
+                        row = next(row for row in c.evaluate(part, {}, faces).rows
+                                   if row[1] == 'H7 bore nominal')
+                        self.assertIs(row[0], passes)
+
+    def test_long_sleeve_second_station_is_a_declared_gap(self):
+        for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY).items():
+            for size in sizes:
+                part = s.parse(typ+size)
+                rows = {row[1]:row for row in c.evaluate(part, {}, []).rows}
+                label = 'second set-screw axial station'
+                active = part.type_spec['long_sleeve'] == 'true' and int(size.rstrip('M')) >= 16
+                self.assertEqual(label in rows, active)
+                if active:
+                    self.assertEqual(rows[label][0], 'GAP')
+                    self.assertEqual(float(rows[label][2]), 2*float(part.spec['long_screw_at']))
+                    self.assertLess(float(rows[label][2]), float(part.spec['long_length']))
+                    self.assertEqual(rows[label][5], 'S296 p.296' if part.thick else 'S294 p.294')

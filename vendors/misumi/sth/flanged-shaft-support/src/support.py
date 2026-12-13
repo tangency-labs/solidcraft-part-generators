@@ -57,7 +57,7 @@ def parse(code, **opts):
     if separator and alteration != 'MB':
         raise ValueError('ordering rule: only one MB accessory alteration is available (US p.295)')
     match = re.fullmatch(r'([A-Z]+)([0-9]+M?)', base)
-    if not match: raise ValueError('ordering rule: type followed by catalog size; alterations not modelled')
+    if not match: raise ValueError('ordering rule: type followed by catalog size; alterations not modeled')
     typ, size = match.groups()
     if typ in THICK_TYPES:
         if size not in THICK_SIZES:

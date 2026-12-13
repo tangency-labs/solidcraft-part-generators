@@ -3446,3 +3446,19 @@ status = "labelled"
 source = ["S296"]
 page = "296: standard and long sleeve drawings"
 note = "Long sleeve D16 and larger side view. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+
+[[dimension]]
+id = 2417
+item = "long sleeve second axial tap station"
+status = "derived"
+source = ["S294"]
+page = "294: long sleeve D16 and larger side view"
+note = "Two consecutive printed l1 intervals locate the second station at 2*l1 from the mounting face. Each size uses its cited long_screw_at value, without a drawn-only measurement or adjustment. Runtime GAP because taps are omitted."
+
+[[dimension]]
+id = 2418
+item = "long sleeve second axial tap station"
+status = "derived"
+source = ["S296"]
+page = "296: long sleeve D16 and larger side view"
+note = "Two consecutive printed l1 intervals locate the second station at 2*l1 from the mounting face. Each size uses its cited long_screw_at value, without a drawn-only measurement or adjustment. Runtime GAP because taps are omitted."

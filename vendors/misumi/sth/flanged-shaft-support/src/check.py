@@ -1,6 +1,6 @@
 """Independent catalog specifications and measured SolidCraft cylinders."""
 from runtime.check import Rows, run_measure, hole_cylinders
-from .support import TYPES
+from math import isfinite
 
 def evaluate(part, measurement, faces, flange_thickness=None):
     r = Rows()
@@ -26,7 +26,13 @@ def evaluate(part, measurement, faces, flange_thickness=None):
     wall = sleeve['radius']-bore['radius'] if sleeve and bore else None
     r.num('sleeve diameter D1', float(s['sleeve_d']), sleeve_d, .005, source)
     r.num('sleeve wall N', float(s['wall']), wall, .005, source)
-    r.num('H7 bore nominal', float(part.size.rstrip('M')), 2*bore['radius'] if bore else None, .005, source, 'H7 tolerance +'+s['bore_tol']+'/0 mm')
+    nominal = float(part.size.rstrip('M'))
+    upper = nominal + float(s['bore_tol'])
+    actual = 2*bore['radius'] if bore else None
+    r.rows.append((actual is not None and isfinite(actual) and nominal <= actual <= upper,
+                   'H7 bore nominal', f'{nominal:g}', '-' if actual is None else f'{actual:.4f}',
+                   '+%s/0' % s['bore_tol'], source,
+                   f'Printed H7 limits: {nominal:g} to {upper:g} mm, inclusive.'))
     mounting = [h for h in holes if h not in central]
     r.eq('mounting hole count', 4, len(mounting), source)
     for i, (y,z) in enumerate([(1,0),(-1,0),(0,1),(0,-1)]):
@@ -43,6 +49,15 @@ def evaluate(part, measurement, faces, flange_thickness=None):
     screw_key = 'long_screw_at' if long else 'screw_at'
     for key in (screw_key, 'thread_d'):
         r.rows.append(('GAP', key, s[key], '-', '', source, 'DECLARED GAP: independent probes not implemented; taps omitted. No measured pass claimed.'))
+    if long and int(part.size.rstrip('M')) >= 16:
+        # The long-sleeve side view repeats l1 between the two tap stations.
+        # Keep the spacing and second station visible even while taps are omitted.
+        spacing = float(s['long_screw_at'])
+        for label, expected in (('set-screw axial station spacing l1', spacing),
+                                ('second set-screw axial station', 2*spacing)):
+            r.rows.append(('GAP', label, f'{expected:g}', '-', '', source,
+                           'DECLARED GAP: taps omitted. Second station is 2*l1 from the mounting face; '
+                           'both l1 intervals are printed in the long-sleeve side view.'))
     # These manufacturing requirements cannot be inferred from ideal CAD faces.
     for label, expected, reason in (
         ('bore surface roughness', '1.6', 'Surface texture is not represented by the solid.'),
