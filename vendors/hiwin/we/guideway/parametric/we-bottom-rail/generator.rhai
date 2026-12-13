@@ -55,13 +55,23 @@ fn resolve(fields) {
         code = code.sub_string(0, code.len() - 3);
     }
     validate_rail(code, "T");
-    let configuration = table("bottom_rail_codes", code, "configuration");
+    let configuration = code.sub_string(3, 2);
     let rail_length = parse_int(code.sub_string(6, code.len() - 7));
-    let end_distance = table("bottom_rail_codes", code, "end_distance");
-    if configuration == () || end_distance == () {
+    let pitch_value = table("bottom_rail_codes", configuration, "pitch");
+    let standard_end = table("bottom_rail_codes", configuration, "standard_end");
+    let count = 0;
+    let end_distance = 0.0;
+    if (rail_length - 2 * standard_end) % pitch_value == 0 {
+        count = (rail_length - 2 * standard_end) / pitch_value + 1;
+        end_distance = standard_end * 1.0;
+    } else {
+        count = (rail_length - 1) / pitch_value + 1;
+        end_distance = (rail_length - (count - 1) * pitch_value) / 2.0;
+    }
+    if end_distance * 2.0 <= table("bottom_rail_codes", configuration, "fit_d") * 1.0 {
         refuse("end_distance", "pp.72-75: selected equal-end layout intersects a nominal mounting hole; custom end distances require HIWIN agreement");
     }
-    let params = #{ ordering_code: ordering_code, code_tail: tail, rail_length: rail_length.to_string(), end_distance: end_distance.to_string() };
+    let params = #{ ordering_code: ordering_code, code_tail: tail, rail_length: rail_length.to_string(), end_distance: end_distance.to_string(), hole_count: count.to_string() };
     let props = #{ part_number: ordering_code, description: "HIWIN WE rail development envelope. S1 pp.72,75. Raceway geometry, rounds and chamfers not modeled. Nominal blind thread envelopes; thread helices not modeled. RC caps are omitted (appearance, approximate). Not made or checked by HIWIN." };
     #{ configuration: configuration.to_string(), parameters: params, properties: props }
 }

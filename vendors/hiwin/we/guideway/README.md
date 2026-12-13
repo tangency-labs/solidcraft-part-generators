@@ -31,6 +31,10 @@ guarantee level. CI builds the designs and runs the checks.
 | `parametric/we-bottom-rail` | bottom-bolted rails |
 | `parametric/we-carriage` | blocks, and rails with blocks |
 
+Standalone rail designs use one configuration per size. The reader sets length, equal end distance and hole
+count from the p.72 length rule; a feature pattern repeats the nominal mounting holes at the printed pitch.
+Lengths are parameters rather than enumerated configuration rows.
+
 ## What is modeled
 
 - Rails: a rectangular section WR x HR with nominal holes (counterbored for `R`, blind for `T`).

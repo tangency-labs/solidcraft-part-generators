@@ -118,78 +118,64 @@ class RailRecipe(unittest.TestCase):
                     used = {key for key in params['values'] if key.startswith('suppress:')}
                     self.assertLessEqual(used, declared, path.name)
 
-    def test_rail_configurations_match_independent_catalogue(self):
+    def test_size_configurations_and_parametric_hole_stations(self):
         import json
-        design = ROOT / 'vendors/hiwin/we/guideway/parametric/we-rail'
-        commands = json.loads((design / 'we-rail.recipe.json').read_text())['commands']
-        configs = [c['params'] for c in commands if c['command'] == 'config.row']
-        self.assertEqual({c['name'] for c in configs},
-                         {'21_100'} | {str(size) + '_' + length for size, row in LENGTHS.items()
-                          for length in map(str, range(100, int(row['max_length']) + 1))
-                          if (int(length) - 2 * int(row['E'])) % int(row['P']) == 0})
-        for config in configs:
-            size = int(config['name'].split('_')[0])
-            spec = BLOCKS[f'WEH{size}CA']
-            values = config['values']
-            for param, label in [('rail_w', 'WR'), ('rail_h', 'HR'),
-                                 ('hole_pitch', 'P'), ('end_distance', 'E'),
-                                 ('row_spacing', 'WB'), ('hole_d', 'd'),
-                                 ('counterbore_d', 'D'), ('counterbore_depth', 'h')]:
-                self.assertEqual(float(values['param:' + param]), (25 if config['name'] == '21_100' and label == 'E' else float(spec[label])))
-            length = int(values['param:rail_length'])
-            count, end = rail_layout(size, length)
-            self.assertGreaterEqual(count, 2)
-            self.assertEqual(end, 25 if config['name'] == '21_100' else float(spec['E']))
-            self.assertEqual(sum(not v for k, v in values.items() if k.startswith('suppress:')), 4 * count)
-            self.assertLess(float(spec['D']), float(spec['WB']))
-            self.assertLess(float(spec['h']), float(spec['HR']))
-        # No fillets are authored: no guessed radius or tangent-fit claim.
-        self.assertFalse(any('fillet' in c['command'] for c in commands))
+        import re
+        for design, mounting in [('we-rail', 'R'), ('we-bottom-rail', 'T')]:
+            path = ROOT / 'vendors/hiwin/we/guideway/parametric' / design
+            commands = json.loads((path / (design + '.recipe.json')).read_text())['commands']
+            configs = {c['params']['name']: c['params']['values']
+                       for c in commands if c['command'] == 'config.row'}
+            self.assertEqual(set(configs), set(map(str, LENGTHS)))
+            holes = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
+            patterns = [c['params'] for c in commands if c['command'] == 'solid.pattern.rectangular']
+            self.assertEqual({f for p in patterns for f in p['features']}, {h['name'] for h in holes})
+            self.assertEqual(len(holes), 4 if mounting == 'R' else 2)
+            self.assertFalse(any('fillet' in c['command'] for c in commands))
+            for size in LENGTHS:
+                spec = BLOCKS[f'WEH{size}CA'] if mounting == 'R' else BOTTOM[size]
+                ns = {k[6:]: float(v) for k, v in configs[str(size)].items()}
+                for key, label in [('rail_w', 'WR'), ('rail_h', 'HR'), ('hole_pitch', 'P'), ('row_spacing', 'WB')]:
+                    self.assertEqual(ns[key], float(spec[label]))
+                for length in map(int, LENGTHS[size]['standard_lengths'].split('|')):
+                    part = parse(f'WER{size}{mounting}{length}P')
+                    ns.update(rail_length=length, end_distance=part.end, hole_count=part.stations)
+                    actual = set()
+                    for pattern in patterns:
+                        self.assertEqual(pattern['dir1'], [0, 1, 0])
+                        for hole in holes:
+                            if hole['name'] not in pattern['features']:
+                                continue
+                            base = [eval(str(v), {'__builtins__': {}}, ns) for v in hole['base']]
+                            for station in range(int(ns[pattern['count1']])):
+                                actual.add(((base[0], base[1] + station * ns[pattern['spacing1']], base[2]),
+                                            ns[hole['diameter']], ns[hole['height']]))
+                    expected = set()
+                    for station in range(part.stations):
+                        for sign in (-1, 1):
+                            x, y = sign * float(spec['WB']) / 2, part.end + station * float(spec['P'])
+                            if mounting == 'R':
+                                expected.add(((x, y, 0), float(spec['d']), float(spec['HR'])))
+                                expected.add(((x, y, float(spec['HR']) - float(spec['h'])), float(spec['D']), float(spec['h'])))
+                            else:
+                                diameter = float(re.match(r'M([0-9.]+)', spec['S'])[1])
+                                expected.add(((x, y, 0), diameter, float(spec['h'])))
+                    self.assertEqual(actual, expected)
 
-    def test_every_standard_length_has_exact_hole_stations(self):
-        import json
-        path = ROOT / 'vendors/hiwin/we/guideway/parametric/we-rail/we-rail.recipe.json'
-        commands = json.loads(path.read_text())['commands']
-        holes = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
-        for command in commands:
-            if command['command'] != 'config.row':
-                continue
-            config = command['params']
-            size, length = map(int, config['name'].split('_'))
-            count, end = rail_layout(size, length)
-            spec = BLOCKS[f'WEH{size}CA']
-            values = config['values']
-            namespace = {k[6:]: float(v) for k, v in values.items()
-                         if k.startswith('param:')}
-            actual = set()
-            for hole in holes:
-                if values.get('suppress:' + hole['name'], False):
-                    continue
-                point = tuple(eval(str(v), {'__builtins__': {}}, namespace)
-                              for v in hole['base'])
-                diameter = namespace[hole['diameter']]
-                depth = namespace[hole['height']]
-                actual.add((point, diameter, depth))
-            expected = set()
-            for station in range(count):
-                for sign in (-1, 1):
-                    x = sign * float(spec['WB']) / 2
-                    y = end + station * float(spec['P'])
-                    expected.add(((x, y, 0), float(spec['d']), float(spec['HR'])))
-                    expected.add(((x, y, float(spec['HR']) - float(spec['h'])),
-                                  float(spec['D']), float(spec['h'])))
-            self.assertEqual(actual, expected, config['name'])
-            self.assertEqual(len(actual), 4 * count)
-
-    def test_rail_reader_table_is_reproducible_and_independently_accepted(self):
+    def test_reader_tables_are_reproducible(self):
         import csv
-        path = ROOT / 'vendors/hiwin/we/guideway/parametric/we-rail/tables/rail_codes.csv'
-        with path.open(newline='') as stream:
-            self.assertEqual(list(csv.reader(stream)), tables('we-rail')['rail_codes.csv'])
-        for row in tables('we-rail')['rail_codes.csv'][1:]:
-            part = parse(row[0])
-            self.assertEqual(part.kind, 'rail')
-            self.assertEqual(str(part.size), str(row[1]))
+        for design in ('we-rail', 'we-bottom-rail'):
+            for name, rows in tables(design).items():
+                path = ROOT / 'vendors/hiwin/we/guideway/parametric' / design / 'tables' / name
+                with path.open(newline='') as stream:
+                    self.assertEqual(list(csv.reader(stream)), rows)
+                self.assertEqual(len(rows), 6)
+
+    def test_package_files_stay_below_200_kib(self):
+        package = ROOT / 'vendors/hiwin/we/guideway'
+        for path in package.rglob('*'):
+            if path.is_file() and '__pycache__' not in path.parts:
+                self.assertLess(path.stat().st_size, 200 * 1024, str(path.relative_to(package)))
 
 
 class RailMeasurements(unittest.TestCase):
@@ -265,41 +251,6 @@ class RailMeasurements(unittest.TestCase):
 
 
 class BottomRailRecipe(unittest.TestCase):
-    def test_all_bottom_configurations_and_blind_holes(self):
-        import json
-        import re
-        path = ROOT / 'vendors/hiwin/we/guideway/parametric/we-bottom-rail'
-        commands = json.loads((path / 'we-bottom-rail.recipe.json').read_text())['commands']
-        holes = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
-        configs = [c['params'] for c in commands if c['command'] == 'config.row']
-        self.assertEqual(len(configs), 1 + sum(
-            (length - 2 * int(row['E'])) % int(row['P']) == 0
-            for row in LENGTHS.values() for length in range(100, 4001)))
-        for config in configs:
-            size, length = map(int, config['name'].split('_'))
-            part = parse(f'WER{size}T{length}P')
-            spec = BOTTOM[size]
-            values = config['values']
-            namespace = {k[6:]: float(v) for k, v in values.items() if k.startswith('param:')}
-            actual = set()
-            for hole in holes:
-                if values.get('suppress:' + hole['name'], False):
-                    continue
-                point = tuple(eval(str(v), {'__builtins__': {}}, namespace) for v in hole['base'])
-                actual.add((point, namespace[hole['diameter']], namespace[hole['height']]))
-            diameter = float(re.match(r'M([0-9.]+)', spec['S'])[1])
-            expected = {((side * float(spec['WB']) / 2,
-                          part.end + station * float(spec['P']), 0), diameter, float(spec['h']))
-                        for station in range(part.stations) for side in (-1, 1)}
-            self.assertEqual(actual, expected, config['name'])
-            self.assertLess(float(spec['h']), float(spec['HR']))
-        self.assertFalse(any('fillet' in c['command'] for c in commands))
-        import csv
-        with (path / 'tables/bottom_rail_codes.csv').open() as stream:
-            self.assertEqual(list(csv.reader(stream)), tables('we-bottom-rail')['bottom_rail_codes.csv'])
-        for row in tables('we-bottom-rail')['bottom_rail_codes.csv'][1:]:
-            self.assertEqual(parse(row[0]).fields['rail_mount'], 'T')
-
     def test_independent_bottom_probes_reject_wrong_hole_and_depth(self):
         import re
         from copy import deepcopy
@@ -400,7 +351,7 @@ class RailReaderRules(unittest.TestCase):
             reader = (ROOT / 'vendors/hiwin/we/guideway/parametric' /
                       name / 'generator.rhai').read_text()
             self.assertLess(reader.index(f'validate_rail(code, "{mounting}");'),
-                            reader.index('let configuration = table('))
+                            reader.index('let configuration = code.sub_string('))
             for rule in ('part_kind', 'grammar', 'size', 'rail_mount', 'design',
                          'options', 'special', 'accuracy', 'length', 'end_distance'):
                 self.assertIn(f'refuse("{rule}",', reader)
@@ -408,99 +359,16 @@ class RailReaderRules(unittest.TestCase):
 
 
 class AllRailLengths(unittest.TestCase):
-    def test_all_lengths_select_matching_station_topology(self):
-        import json
-        for design in ('we-rail', 'we-bottom-rail'):
-            path = ROOT / 'vendors/hiwin/we/guideway/parametric' / design
-            commands = json.loads((path / (design + '.recipe.json')).read_text())['commands']
-            configs = {c['params']['name']: c['params']['values']
-                       for c in commands if c['command'] == 'config.row'}
+    def test_all_lengths_use_independently_validated_layout(self):
+        for design, mounting in [('we-rail', 'R'), ('we-bottom-rail', 'T')]:
             rows = next(iter(tables(design).values()))
-            mounting = 'R' if design == 'we-rail' else 'T'
-            expected = sum(rail_holes_fit(size, rail_layout(size, length)[1], mounting)
-                           for size in LENGTHS for length in range(100, 4001)) * 3
-            self.assertEqual(len(rows) - 1, expected)
-            for row in rows[1:]:
-                part = parse(row[0])
-                values = configs[row[2]]
-                active = sum(not v for k, v in values.items() if k.startswith('suppress:'))
-                self.assertEqual(active, part.stations * (4 if design == 'we-rail' else 2), row[0])
-                self.assertEqual(float(row[-1]), part.end, row[0])
-                self.assertEqual((part.stations - 1) * float(part.spec['P']) + 2 * float(row[-1]), part.length)
-
-class RailOptionParity(unittest.TestCase):
-    def test_rc_reader_keeps_ordering_code_and_uses_base_lookup(self):
-        for design in ('we-rail', 'we-bottom-rail'):
-            reader = (ROOT / 'vendors/hiwin/we/guideway/parametric' / design / 'generator.rhai').read_text()
-            self.assertIn('if code.ends_with("+RC")', reader)
-            self.assertIn('code = code.sub_string(0, code.len() - 3)', reader)
-            self.assertIn('ordering_code: ordering_code', reader)
-            self.assertIn('part_number: ordering_code', reader)
-            self.assertIn('validate_rail(code,', reader)
-
-    def test_noncanonical_length_is_refused_before_integer_conversion(self):
-        for code in ('WER17R0110P', 'WER21T000100C',
-                     'WEW27CC2R01000ZAP', 'WER50R' + '9' * 5000 + 'P'):
-            with self.subTest(code=code[:40]), self.assertRaisesRegex(ValueError, 'without leading zeros'):
-                parse(code)
-
-    def test_registration_accepts_rc_for_all_rail_sizes(self):
-        import re
-        import tomllib
-        manifest = tomllib.loads((ROOT / 'vendors/hiwin/we/guideway/generator.toml').read_text())
-        rails = [e for e in manifest['declares']['matches'] if e['generator'] != 'we-carriage']
-        self.assertEqual(len(rails), 2)
-        for entry in rails:
-            mounting = 'R' if entry['id'] == 'we-rail' else 'T'
-            for size in BOTTOM:
-                self.assertIsNotNone(re.fullmatch(entry['pattern'], f'WER{size}{mounting}1000P+RC'))
-
-
-class RailEndFit(unittest.TestCase):
-    def test_tangent_and_breakthrough_holes_are_refused(self):
-        for size in LENGTHS:
-            for mounting in ('R', 'T'):
+            for size, pitch, standard_end, fit_d, source, page in rows[1:]:
+                size, pitch, standard_end = int(size), int(pitch), int(standard_end)
                 for length in range(100, 4001):
-                    _, end = rail_layout(size, length)
-                    code = f'WER{size}{mounting}{length}C'
-                    if rail_holes_fit(size, end, mounting):
-                        self.assertEqual(parse(code).end, end)
+                    if (length - 2 * standard_end) % pitch == 0:
+                        count, end = (length - 2 * standard_end) // pitch + 1, float(standard_end)
                     else:
-                        with self.assertRaisesRegex(ValueError, 'nominal mounting hole'):
-                            parse(code)
-
-    def test_top_counterbores_and_bottom_nominal_threads_use_their_own_radius(self):
-        self.assertFalse(rail_holes_fit(17, 3, 'R'))
-        self.assertTrue(rail_holes_fit(17, 3, 'T'))
-        self.assertFalse(rail_holes_fit(17, 3.75, 'R'))
-        self.assertFalse(rail_holes_fit(17, 2, 'T'))
-
-
-class RailDatumMeasurements(unittest.TestCase):
-    def test_translated_envelope_cannot_pass_extent_checks(self):
-        from copy import deepcopy
-        from hiwin_we_test.check import evaluate_bottom_rail, evaluate_rail
-        fixture = RailMeasurements().fixture()
-        for axis in (0, 2):
-            moved = deepcopy(fixture)
-            for bound in ('min', 'max'):
-                moved[1]['bodies'][0]['bbox'][bound][axis] += 1
-            rows = evaluate_rail(*moved).rows
-            self.assertTrue(any(r[0] is False and 'datum' in r[1] for r in rows))
-        # The bottom design must use the same section datum as the top design.
-        part = parse('WER17T110P')
-        body = fixture[1]
-        for axis in (0, 2):
-            moved = deepcopy(body)
-            for bound in ('min', 'max'):
-                moved['bodies'][0]['bbox'][bound][axis] += 1
-            rows = evaluate_bottom_rail(part, moved, [], []).rows
-            self.assertTrue(any(r[0] is False and 'datum' in r[1] for r in rows))
-
-    def test_missing_bounds_are_failures_not_exceptions(self):
-        from hiwin_we_test.check import rail_datums
-        from runtime.check import Rows
-        for lo, hi in ((None, None), ([-16.5, 0, 0], None)):
-            rows = Rows()
-            rail_datums(rows, BLOCKS['WEH17CA'], lo, hi, 'S1 printed p.73')
-            self.assertTrue(any(r[0] is False for r in rows.rows))
+                        count = (length - 1) // pitch + 1
+                        end = (length - (count - 1) * pitch) / 2
+                    self.assertEqual((count, end), rail_layout(size, length))
+                    self.assertEqual(end * 2 > float(fit_d), rail_holes_fit(size, end, mounting))

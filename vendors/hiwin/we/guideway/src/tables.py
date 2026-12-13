@@ -7,7 +7,7 @@ in the generator manifest.
 """
 import re
 
-from .catalogue import BLOCKS, BOTTOM, read, rail_layout, rail_holes_fit
+from .catalogue import BLOCKS, BOTTOM, read
 
 NIPPLE_D = 5        # approximate: grease nipple diameter, not printed
 SIDE_D = 3          # approximate: end cap side screw recess, not printed
@@ -94,15 +94,10 @@ def tables(design):
     if design not in ('we-rail', 'we-bottom-rail'):
         raise ValueError(design)
     mounting = 'R' if design == 'we-rail' else 'T'
-    rows = [['code', 'size', 'configuration', 'source', 'page', 'end_distance']]
+    rows = [['size', 'pitch', 'standard_end', 'fit_d', 'source', 'page']]
     for row in read('lengths'):
-        for value in range(100, int(row['max_length']) + 1):
-            count, end = rail_layout(int(row['size']), value)
-            if not rail_holes_fit(int(row['size']), end, mounting):
-                continue
-            template_length = max((count - 1) * int(row['P']) + 2 * int(row['E']), 100)
-            for accuracy in ('C', 'H', 'P'):
-                rows.append([f"WER{row['size']}{mounting}{value}{accuracy}", row['size'],
-                             f"{row['size']}_{template_length}", 'S1',
-                             '62,72' if mounting == 'R' else '62,72,75', str(end)])
+        size = int(row['size'])
+        fit = BLOCKS[f'WEH{size}CA']['D'] if mounting == 'R' else BOTTOM[size]['S'].split('x')[0][1:]
+        rows.append([row['size'], row['P'], row['E'], fit, 'S1',
+                     '72-73' if mounting == 'R' else '72,75'])
     return {('rail_codes.csv' if mounting == 'R' else 'bottom_rail_codes.csv'): rows}
