@@ -58,6 +58,24 @@ class RGIndependentRows(unittest.TestCase):
         faces[0]['cylinder']['radius'] += .5
         self.assertTrue(any(r[0] is False for r in rows(faces) if r[1].startswith('rail d')))
 
+    def test_printed_pitch_uses_neighboring_measured_axes(self):
+        for size in rg.SIZES:
+            part = rg.parse(f'RGR{size}R1000')
+            faces = [{'cylinder': dict(origin=[part.end_distance+i*part.rail['P'], 0, 0],
+                      axis=[0, 0, 1], radius=part.rail['d']/2)}
+                     for i in range(part.holes)]
+            def pitch_rows():
+                return [r for r in self.check.evaluate(
+                    part, {'bodies': []}, {'Rail': faces}).rows
+                    if r[1].startswith('rail P ')]
+            with self.subTest(size=size):
+                self.assertEqual(len(pitch_rows()), part.holes-1)
+                self.assertTrue(all(r[0] is True for r in pitch_rows()))
+                faces[1]['cylinder']['origin'][0] += 1
+                self.assertTrue(any(r[0] is False for r in pitch_rows()))
+                faces.pop()
+                self.assertTrue(all(r[0] is False for r in pitch_rows()))
+
     def test_overall_length_requires_both_end_envelopes(self):
         p = rg.parse('RGW45CC')
         def box(lo, hi):
@@ -412,7 +430,10 @@ class RGRailGrammarProperties(unittest.TestCase):
 class RGBlockAssemblyProperties(unittest.TestCase):
     def test_fixture_contract(self):
         import json
-        cases = json.loads((DIRECTORY/'grammar-cases.json').read_text())
+        cases = {'valid': [], 'invalid': []}
+        for path in sorted((DIRECTORY/'grammar-cases').glob('*.json')):
+            for kind, rows in json.loads(path.read_text()).items():
+                cases[kind].extend(rows)
         self.assertGreaterEqual(len(cases['valid']), 2000)
         self.assertGreaterEqual(len(cases['invalid']), 500)
         for case in cases['valid']:
