@@ -21,7 +21,10 @@ class SlitRequirements(unittest.TestCase):
                 for actual in (low, high):
                     result = evaluate(code, dict(good, **{label: actual}))
                     self.assertTrue(all(row[0] for row in result.rows), (code, label))
-                for actual in (None, low - .001, high + .001):
+                missing = evaluate(code, dict(good, **{label: None})).rows
+                self.assertEqual(next(r[0] for r in missing if r[1] == label), GAP)
+                self.assertFalse(any(r[0] is False for r in missing))
+                for actual in (low - .001, high + .001):
                     result = evaluate(code, dict(good, **{label: actual}))
                     failures = [row[1] for row in result.rows if row[0] is False]
                     self.assertEqual(failures, [label], (code, actual))
@@ -33,13 +36,14 @@ class SlitRequirements(unittest.TestCase):
         rows = evaluate('SCS3-8', {'D': 3}).rows
         self.assertIs(next(r[0] for r in rows if r[1] == 'D'), False)
 
-    def test_absent_features_are_gaps_and_missing_measurements_fail(self):
+    def test_absent_features_and_measurements_are_declared_gaps(self):
         rows = evaluate('SCS3-8', {}).rows
         gaps = [r for r in rows if r[0] == GAP]
         self.assertEqual({r[1] for r in gaps},
-                         {'M clamp thread', 'edge chamfer', 'perpendicularity'})
+                         {'M clamp thread', 'edge chamfer', 'perpendicularity'}
+                         | set(requirements('SCS3-8')[1]))
         self.assertTrue(all(r[3] == '-' and r[6].startswith('DECLARED GAP:') for r in gaps))
-        self.assertEqual(sum(r[0] is False for r in rows), 11)
+        self.assertEqual(sum(r[0] is False for r in rows), 0)
 
     def test_source_and_interval_are_retained(self):
         _, bounds, _ = requirements('SCS4-8')
@@ -69,12 +73,15 @@ class MountingRequirements(unittest.TestCase):
                 for label, (lo, hi) in bounds.items():
                     for actual in (lo, hi, None, lo - .001, hi + .001):
                         rows = evaluate_mounting(code, family, dict(good, **{label: actual})).rows
+                        if actual is None:
+                            self.assertEqual(next(r[0] for r in rows if r[1] == label), GAP)
                         failures = [r[1] for r in rows if r[0] is False]
-                        self.assertEqual(failures, [] if actual in (lo, hi) else [label],
+                        self.assertEqual(failures, [] if actual is None or actual in (lo, hi) else [label],
                                          (code, label, actual))
                         self.assertTrue(all(r[5] == spec['source'] + ' ' + spec['page'] for r in rows))
                         self.assertEqual({r[1] for r in rows if r[0] == GAP},
-                                         {'M clamp thread', 'edge chamfer'})
+                                         {'M clamp thread', 'edge chamfer'}
+                                         | ({label} if actual is None else set()))
             self.assertGreater(len(seen), 20)
 
     def test_printed_limits_and_third_hole_are_explicit(self):
@@ -117,8 +124,10 @@ class RemainingRequirements(unittest.TestCase):
                 for label, (lo, hi) in bounds.items():
                     for actual in (lo, hi, None, lo - .001, hi + .001):
                         rows = evaluate_remaining(code, family, dict(good, **{label: actual})).rows
+                        if actual is None:
+                            self.assertEqual(next(r[0] for r in rows if r[1] == label), GAP)
                         self.assertEqual([r[1] for r in rows if r[0] is False],
-                                         [] if actual in (lo, hi) else [label], (code, label, actual))
+                                         [] if actual is None or actual in (lo, hi) else [label], (code, label, actual))
                         self.assertTrue(all(r[5] == spec['source'] + ' ' + spec['page'] for r in rows))
                         gaps = [r for r in rows if r[0] == GAP]
                         self.assertTrue(gaps)

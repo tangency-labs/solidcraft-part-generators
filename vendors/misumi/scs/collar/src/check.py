@@ -8,6 +8,18 @@ from runtime.check import GAP, Rows
 from .catalog import _rows, slit_selection
 
 
+def _length_row(rows, label, low, high, observations, source):
+    """An unavailable probe is a GAP; a measured mismatch remains a failure."""
+    note = 'Printed bounds ' + str(low) + ' to ' + str(high) + ' mm'
+    actual = observations.get(label)
+    if actual is None:
+        rows.rows.append((GAP, label, str(low) + ' to ' + str(high), '-', '',
+                          source, 'DECLARED GAP: No measurement available. ' + note))
+    else:
+        rows.num(label, (low + high) / 2, actual,
+                 (high - low) / 2 + 1e-7, source, note)
+
+
 def requirements(code):
     """Return printed bounds, not an assumed nominal manufacturing tolerance."""
     spec = slit_selection(code)
@@ -30,7 +42,7 @@ def requirements(code):
 
 
 def evaluate(code, observations):
-    """Check independent observations; absent measurements cannot pass.
+    """Check independent observations; absent measurements are declared GAPs.
 
     Exact printed labels use a numerical comparison allowance of 1e-7 mm,
     not an invented catalog tolerance. Intervals and printed deviations retain
@@ -41,9 +53,7 @@ def evaluate(code, observations):
     source = spec['source'] + ' ' + spec['page']
     rows = Rows()
     for label, (low, high) in bounds.items():
-        rows.num(label, (low + high) / 2, observations.get(label),
-                 (high - low) / 2 + 1e-7, source,
-                 'Printed bounds ' + str(low) + ' to ' + str(high) + ' mm')
+        _length_row(rows, label, low, high, observations, source)
     bore = float(spec['D'])
     chamfer = common['chamfer_small' if bore <= 25 else
                      'chamfer_medium' if bore <= 60 else 'chamfer_large']
@@ -104,9 +114,7 @@ def evaluate_mounting(code, family, observations):
     source = spec['source'] + ' ' + spec['page']
     rows = Rows()
     for label, (low, high) in bounds.items():
-        rows.num(label, (low + high) / 2, observations.get(label),
-                 (high - low) / 2 + 1e-7, source,
-                 'Printed bounds ' + str(low) + ' to ' + str(high) + ' mm')
+        _length_row(rows, label, low, high, observations, source)
     bore = float(spec['D'])
     chamfer_key = ('chamfer_small' if bore <= 25 else
                    'chamfer_medium' if family == 'split-standard' and bore <= 60
@@ -171,14 +179,12 @@ def remaining_requirements(code, family):
 
 
 def evaluate_remaining(code, family, observations):
-    """Missing observations fail; unmeasurable manufacturing features are GAPs."""
+    """Missing observations are GAPs; unmeasurable manufacturing features are GAPs."""
     spec, bounds = remaining_requirements(code, family)
     source = spec['source'] + ' ' + spec['page']
     rows = Rows()
     for label, (lo, hi) in bounds.items():
-        rows.num(label, (lo + hi) / 2, observations.get(label),
-                 (hi - lo) / 2 + 1e-7, source,
-                 'Printed bounds ' + str(lo) + ' to ' + str(hi) + ' mm')
+        _length_row(rows, label, lo, hi, observations, source)
     gaps = [('M clamp thread', spec['M']), ('edge chamfer', 'printed C labels')]
     if family == 'through-holes':
         if 'tapped' in spec['mounting']:
