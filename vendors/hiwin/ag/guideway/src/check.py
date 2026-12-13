@@ -18,11 +18,14 @@ def specifications(model):
             if key not in ('model', 'source', 'page') and value != '-']
 
 def evaluate(model, measured):
+    """Only an absent inspection declares measurement GAPs; incomplete ones fail."""
+    absent = measured is None
+    measured = {} if absent else measured
     from runtime.check import Rows
     rows = Rows()
     for key, expected, source in specifications(model):
         actual = measured.get(key)
-        if actual is None:
+        if actual is None and absent:
             declared_gap(rows, key, expected, source, 'Built-model probe unavailable')
         else:
             rows.num(key, expected, actual, .005, source)
@@ -31,4 +34,4 @@ def evaluate(model, measured):
     return rows
 
 def check(part, design, out):
-    return evaluate(part.model, {})
+    return evaluate(part.model, None)

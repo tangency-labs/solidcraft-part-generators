@@ -30,7 +30,7 @@ The catalog reader retains X/Y mounting types and the Roman matched-rail
 count; p.203 does not state a ten-rail limit. These metadata do not imply
 that either mounting type has an implemented insertion model.
 
-Missing model measurements and unpublished masses are explicitly GAP rows,
+Absent model inspections and unpublished masses are explicitly GAP rows,
 excluded from passes. An available measurement outside its band remains a
 FAIL. No zero mass or assumed material density is used as a reference value.
 
@@ -39,7 +39,8 @@ nominal through bore, counterbore diameter/depth, hole count, every axial
 center, both end distances and each pitch. These are requirements for future
 SolidCraft probes, not generated geometry. Bottom-mounted rails refuse these
 requirements because p.204 refers their dimensions to HG. Missing probes are
-GAPs; incorrect supplied probes fail. Rail count uses exact equality.
+GAPs only when the inspection is absent (`None`); incomplete supplied
+inspections fail each missing required probe. Rail count uses exact equality.
 `src/tables.py` derives the two insertion lookup tables from the cited data;
 a dedicated regression test checks their committed contents even while this
 foundation remains unregistered.
@@ -91,3 +92,9 @@ be checked.
 A supplied block inspection is a measurement claim: missing labels or missing
 blocks fail their rows. Only an absent block inspection declares measurement
 GAPs. This distinction also survives raw rail inspection aggregation.
+
+The standalone dimension ledger uses the same rule: an absent inspection
+(`None`) declares measurement GAPs; a supplied dictionary must contain every
+applicable label. Empty dictionaries and missing labels fail. The checker entry
+point currently declares the absent inspection explicitly; built-model
+measurement commands remain outstanding.

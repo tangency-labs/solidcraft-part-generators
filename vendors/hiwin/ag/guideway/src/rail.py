@@ -31,16 +31,19 @@ def evaluate(part, axis, measured):
 
     Probe contract: lengths in mm, centres ordered along the rail from its
     first end, and hole_count counting complete counterbored mounting holes.
-    Missing probes remain declared GAPs; wrong available probes fail.
+    An absent inspection (None) declares GAPs. Missing required probes in a
+    supplied inspection fail, including an empty inspection.
     """
     from runtime.check import Rows
     from .check import declared_gap
     spec = requirements(part, axis)
+    absent = measured is None
+    measured = {} if absent else measured
     rows = Rows()
 
     def number(name, expected, actual, source):
         label = axis + ' rail ' + name
-        if actual is None:
+        if actual is None and absent:
             declared_gap(rows, label, expected, source, 'Built-model rail probe unavailable')
         else:
             rows.num(label, expected, actual, .005, source)
@@ -49,12 +52,12 @@ def evaluate(part, axis, measured):
         source = 'S209 p.209' if key == 'length' else 'S210 p.210'
         number(key, spec[key], measured.get(key), source)
     count_source = 'S209 p.209: L=(n-1)P+2E'
-    if measured.get('hole_count') is None:
+    if measured.get('hole_count') is None and absent:
         declared_gap(rows, axis + ' rail hole count', len(spec['centres']),
                      count_source, 'Built-model rail probe unavailable')
     else:
         rows.eq(axis + ' rail hole count', len(spec['centres']),
-                measured['hole_count'], count_source)
+                measured.get('hole_count'), count_source)
     centres = measured.get('centres')
     for i, expected in enumerate(spec['centres']):
         actual = centres[i] if centres is not None and i < len(centres) else None

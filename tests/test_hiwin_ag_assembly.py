@@ -89,3 +89,27 @@ class AssemblyLedger(unittest.TestCase):
             rows = evaluate_geometry(part, {'blocks': probes['blocks']}).rows
             for label in ('assembly block count', 'block 4 H', 'block 4 M'):
                 self.assertIs(next(r[0] for r in rows if r[1] == label), False)
+
+    def test_incomplete_rails_remain_failed_in_assembly(self):
+        for model in SIZES:
+            part, probes = self.fixture(model)
+            for axis in ('x', 'y'):
+                complete = probes[axis]
+                probes[axis] = {}
+                rows = evaluate(part, probes).rows
+                rail_rows = [row for row in rows if row[1].startswith(axis + ' rail ')]
+                self.assertTrue(rail_rows)
+                self.assertTrue(all(row[0] is False for row in rail_rows))
+                probes[axis] = complete
+
+    def test_incomplete_dimension_ledger_fails_instead_of_gaps(self):
+        from ag_assembly_tests.check import evaluate as dimensions, specifications
+        for model in SIZES:
+            full = {key: value for key, value, _ in specifications(model)}
+            for key in full:
+                with self.subTest(model=model, key=key):
+                    incomplete = dict(full)
+                    del incomplete[key]
+                    rows = dimensions(model, incomplete).rows
+                    self.assertIs(next(row[0] for row in rows if row[1] == key), False)
+                    self.assertEqual(sum(row[0] == 'GAP' for row in rows), 2)

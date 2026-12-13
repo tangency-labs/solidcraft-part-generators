@@ -131,7 +131,7 @@ class AGCatalogueTests(unittest.TestCase):
             check = __import__('ag_spec_tests.check', fromlist=['evaluate'])
             for model in ag.SIZES:
                 expected = check.specifications(model)
-                rows = check.evaluate(model, {}).rows
+                rows = check.evaluate(model, None).rows
                 self.assertEqual(len(rows), len(expected) + 2)
                 self.assertTrue(all(row[0] == 'GAP' for row in rows))
                 self.assertTrue(all(row[3] == '-' for row in rows))

@@ -41,7 +41,7 @@ def evaluate(part, measured):
                 rows.num(name, expected, actual, .005, source)
     for axis in ('x', 'y'):
         if getattr(part, axis + '_mounting') == 'R':
-            rows.rows.extend(rail.evaluate(part, axis, measured.get(axis, {})).rows)
+            rows.rows.extend(rail.evaluate(part, axis, measured.get(axis)).rows)
         else:
             check.declared_gap(rows, axis + ' bottom-mount rail', None,
                                'S204 p.204', 'HG rail dimensions not supplied')

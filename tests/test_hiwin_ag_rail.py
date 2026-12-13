@@ -33,7 +33,7 @@ class RailRequirements(unittest.TestCase):
                         self.assertLess(r['counterbore_depth'], r['height'])
                         probes = dict(r, hole_count=len(r['centres']))
                         self.assertTrue(all(row[0] is True for row in evaluate(part, axis, probes).rows))
-                        self.assertTrue(all(row[0] == 'GAP' for row in evaluate(part, axis, {}).rows))
+                        self.assertTrue(all(row[0] == 'GAP' for row in evaluate(part, axis, None).rows))
 
     def test_wrong_hole_probes_fail(self):
         part = parse_catalogue('AG25H2R1000/R1000Z0PII')
@@ -61,3 +61,20 @@ class RailRequirements(unittest.TestCase):
             self.assertEqual((ROOT / 'parametric/ag-guideway/tables' / name).read_text(), out.getvalue())
         with self.assertRaises(ValueError):
             tables('other')
+
+    def test_incomplete_supplied_inspection_fails_every_required_probe(self):
+        for model in SIZES:
+            part = parse_catalogue(f'{model}2R1000/R1000Z0PII')
+            for axis in ('x', 'y'):
+                spec = requirements(part, axis)
+                full = dict(spec, hole_count=len(spec['centres']))
+                for key in ('length', 'width', 'height', 'bore', 'counterbore',
+                            'counterbore_depth', 'hole_count', 'centres'):
+                    with self.subTest(model=model, axis=axis, missing=key):
+                        incomplete = dict(full)
+                        del incomplete[key]
+                        rows = evaluate(part, axis, incomplete).rows
+                        self.assertTrue(any(row[0] is False for row in rows))
+                        self.assertFalse(any(row[0] == 'GAP' for row in rows))
+                rows = evaluate(part, axis, {}).rows
+                self.assertTrue(all(row[0] is False for row in rows))
