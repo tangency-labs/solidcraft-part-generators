@@ -129,6 +129,47 @@ class HiwinMG(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'max single length'):
                 mg.parse(code)
 
+    def test_printed_spec_coverage_for_every_block_variant(self):
+        # Missing geometry must retain independent, cited requirements rather
+        # than silently dropping dimensions from the report. Mass omissions
+        # remain GAPs, even when no diagnostic volume is available.
+        from runtime.check import GAP
+        for size, kind in mg.BLOCKS:
+            part, rows = self.check_with('MGN'+size+kind+'1R200', [])
+            block, rail = part.block, part.rail
+            look = mg.LOOK[(size, kind)]
+            expected = {
+                'Rail length': 200, 'Rail WR': rail['WR'], 'Rail HR': rail['HR'],
+                'rail d diameter': rail['d'], 'rail D diameter': rail['D'],
+                'rail d E start': part.end_distance,
+                'rail d E end': part.end_distance,
+                'rail d P 0': rail['P'],
+                'Block 1 L': block['L'], 'Block 1 L1': block['L1'],
+                'Block 1 W': block['W'], 'Block 1 H': block['H'],
+                'Block 1 H1': block['H1'], 'Block 1 N': block['N'],
+                'Block 1 B': block['B'], 'Block 1 C': block['C'],
+                'Block 1 B1 left': block['B1'],
+                'Block 1 B1 right': block['B1'],
+                'Block 1 L Max': look['Lmax'],
+            }
+            if look['G'] is not None:
+                expected['Block 1 G'] = look['G']
+            for name, value in expected.items():
+                with self.subTest(size=size, kind=kind, dimension=name):
+                    row = rows[name]
+                    self.assertIs(row[0], False)
+                    self.assertAlmostEqual(float(row[2]), value, places=3)
+                    self.assertRegex(row[5], r'S4 p\.(85|88)')
+            for name, value in [
+                ('Block 1 mass kg (volume mm3 shown)', look['block_kg']),
+                ('rail mass kg/m (volume mm3 shown)', rail['rail_kgm'])
+            ]:
+                with self.subTest(size=size, kind=kind, mass=name):
+                    row = rows[name]
+                    self.assertEqual(row[0], GAP)
+                    self.assertAlmostEqual(float(row[2]), value)
+                    self.assertIn('S4 p.88', row[5])
+
     def test_no_unjustified_special_geometry(self):
         for code in ('MGN12HE2R300Z0C', 'MGN12H2R300EZ0C', 'MGN12H2R300Z0C+EL'):
             with self.assertRaisesRegex(ValueError, 'p.78'):
