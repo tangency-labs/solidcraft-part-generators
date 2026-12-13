@@ -1,5 +1,5 @@
 # Where every number of this generator comes from. One [[source]] per vendor document, one [[dimension]] per cited item.
-# status: labelled / published = printed in the catalogue; measured = read from the vertex coordinates of the published vector
+# status: labelled / published = printed in the catalog; measured = read from the vertex coordinates of the published vector
 # drawing; derived = computed from labelled numbers; approximate = an estimate (appearance or an illustration choice); none.
 # source = [] is allowed only for approximate / none rows.
 
@@ -34,7 +34,7 @@ note = ""
 
 [[dimension]]
 id = 33
-item = "Block dimensions H, H1, N, W, B, C, L1, L, mounting thread M x depth, for MGN7/9/12/15 C and H"
+item = "Block dimensions H, H1, N, W, B, B1, C, L1, L, mounting thread M x depth, for MGN7/9/12/15 C and H"
 value = ""
 source = ["S4"]
 source_text = "S4 section 2-4-19 table (1) MGN-C / MGN-H"
@@ -54,13 +54,23 @@ note = ""
 
 [[dimension]]
 id = 35
-item = "L Max (block with end-seal lips and screws), G (grease nipple projection, MGN15 4.5), Gn (lube hole diameter, MGN7 1.2, MGN9 1.4, MGN12 2), H2 (lube hole / nipple center below block top: 1.5, 1.8, 2.5, 3)"
+item = "L Max (block with end-seal lips and screws), G (grease nipple projection, MGN15 4.5), Gn (lube hole diameter, MGN7 1.2, MGN9 1.4, MGN12 2, MGN15 M3), H2 (lube hole / nipple center below block top: 1.5, 1.8, 2.5, 3)"
 value = ""
 source = ["S4"]
 source_text = "S4 table 2-4-19 (1), p.88, columns L Max, G, Gn, H2 (values in `data/blocks.csv` columns Lmax, G, Gn, H2)"
 page = "table 2-4-19 (1), p.88, columns L Max, G, Gn, H2 (values in `data/blocks.csv` columns Lmax, G, Gn, H2)"
 status = "labelled"
 note = "labelled"
+
+[[dimension]]
+id = 47
+item = "Printed mass: block kg for each of the eight blocks, rail kg/m for each rail size"
+value = ""
+source = ["S4"]
+source_text = "S4 p.88 table 2-4-19 (1), Weight columns (values in `data/blocks.csv` column block_kg and `data/rails.csv` column rail_kgm)"
+page = "88"
+status = "published"
+note = "Declared gap: end caps, seals and raceways are not modeled, so no mass is compared."
 
 [[dimension]]
 id = 36
@@ -111,7 +121,7 @@ source = ["S4"]
 source_text = "S4 p.88 table 2-4-19 (1), L1 and L"
 page = "88"
 status = "derived"
-note = "Central length and total length are printed. End regions are centerd; their unchanged envelope cross section is appearance, approximate. Seals, internal passages and end-region steps are not modeled."
+note = "Central length and total length are printed. End regions are centered; their unchanged envelope cross section is appearance, approximate. Seals, internal passages and end-region steps are not modeled."
 
 [[dimension]]
 id = 45

@@ -19,7 +19,9 @@ reads the catalog requirements and checks the inserted geometry.
   measured from the p.88 side view) and appearance, approximate.
 - Bolt caps (MGN12 and MGN15): printed diameter 6.15 and thickness 1.2, flush with the
   rail top. They have no model-number symbol, so they are an insert option
-  (`caps`), not part of the ordering code.
+  (`caps`), not part of the ordering code. The printed cap diameter (6.15) is larger than
+  the printed counterbore (6), so each cap body overlaps the rail by 0.075 mm on the
+  radius; both are modeled as printed.
 
 ## Not modeled
 

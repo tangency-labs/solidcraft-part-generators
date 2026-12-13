@@ -20,12 +20,14 @@ from runtime.table import read_csv, num
 DATA = Path(__file__).resolve().parent.parent / "data"
 BLOCKS, LOOK, RAILS, CAP_SIZES = {}, {}, {}, {}
 for _r in read_csv(DATA / "blocks.csv"):
-    BLOCKS[(_r["size"], _r["block"])] = dict(H=num(_r["H"]), H1=num(_r["H1"]), N=num(_r["N"]), W=num(_r["W"]), B=num(_r["B"]),
+    BLOCKS[(_r["size"], _r["block"])] = dict(H=num(_r["H"]), H1=num(_r["H1"]), N=num(_r["N"]), W=num(_r["W"]), B=num(_r["B"]), B1=num(_r["B1"]),
                                              C=num(_r["C"]), L1=num(_r["L1"]), L=num(_r["L"]), M=_r["M"], M_depth=num(_r["M_depth"]))
-    LOOK[(_r["size"], _r["block"])] = dict(Lmax=num(_r["Lmax"]), H2=num(_r["H2"]), Gn=num(_r["Gn"]), G=num(_r["G"]))
+    LOOK[(_r["size"], _r["block"])] = dict(Lmax=num(_r["Lmax"]), H2=num(_r["H2"]), Gn=num(_r["Gn"]), G=num(_r["G"]),
+                                           block_kg=num(_r["block_kg"]))
 for _r in read_csv(DATA / "rails.csv"):
     RAILS[_r["size"]] = dict(WR=num(_r["WR"]), HR=num(_r["HR"]), D=num(_r["D"]), h=num(_r["h"]), d=num(_r["d"]), P=num(_r["P"]),
-                             Es=num(_r["Es"]), max_std=num(_r["max_std"]), max_len=num(_r["max_len"]), bolt=_r["bolt"])
+                             Es=num(_r["Es"]), max_std=num(_r["max_std"]), max_len=num(_r["max_len"]), bolt=_r["bolt"],
+                             rail_kgm=num(_r["rail_kgm"]))
 for _r in read_csv(DATA / "caps.csv"):
     CAP_SIZES[_r["size"]] = dict(D=num(_r["D"]), H=num(_r["H"]))
 

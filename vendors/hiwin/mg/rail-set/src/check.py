@@ -66,11 +66,16 @@ def check(part, design, out):
                 'max':[max(b['max'][a] for b in boxes) for a in range(3)]})
         else:
             envelopes[names[0]] = {}
-    for name, expected in [('Rail', [part.rail_length,part.rail['WR'],part.rail['HR']])]+[(f'Block {i+1}',[part.block['L'],part.block['W'],part.block['H']-part.block['H1']]) for i in range(part.n_blocks)]:
+    extents = [('Rail', ('length', 'WR', 'HR'),
+                (part.rail_length, part.rail['WR'], part.rail['HR']))]
+    extents += [(f'Block {i+1}', ('L', 'W', 'H-H1'),
+                 (part.block['L'], part.block['W'], part.block['H']-part.block['H1']))
+                for i in range(part.n_blocks)]
+    for name, labels, expected in extents:
         box = envelopes.get(name,{}).get('bbox')
-        for axis, value in enumerate(expected):
+        for axis, (label, value) in enumerate(zip(labels, expected)):
             got = box['max'][axis]-box['min'][axis] if box else None
-            rows.num(name+' envelope '+str(axis), value, got, .005, src)
+            rows.num(name+' '+label, value, got, .005, src)
     rail_box = bodies.get('Rail', {}).get('bbox')
     for axis, label, expected in [(0, 'start', 0), (1, 'left', -part.rail['WR']/2),
                                   (2, 'base', 0)]:
@@ -170,8 +175,7 @@ def check(part, design, out):
         for side, actual in [
             ('left', ys[0]-lo[1] if ys and box else None),
             ('right', hi[1]-ys[-1] if ys and box else None)]:
-            rows.num(name+' B1 '+side,(part.block['W']-part.block['B'])/2,
-                     actual,.005,src)
+            rows.num(name+' B1 '+side,part.block['B1'],actual,.005,src)
         rows.num(name+' N',part.block['N'],
                  (-part.rail['WR']/2-lo[1]) if lo[1] is not None else None,.005,src)
         for j,hole in enumerate(holes):
@@ -186,7 +190,7 @@ def check(part, design, out):
                 for h in hole_cylinders(r['faces']) if abs(h['axis'][0]) > .999]
         rows.eq(name+' lubrication axis count',2,len(lube),src)
         for j,hole in enumerate(lube):
-            rows.num(name+' Gn nominal '+str(j),3.0 if part.size=='15' else look['Gn'],
+            rows.num(name+' Gn nominal '+str(j),look['Gn'],
                      2*hole['radius'],.005,src)
             rows.num(name+' H2 '+str(j),look['H2'],hi[2]-hole['origin'][2] if box else None,.005,src)
         # L Max: measured over the two seal lip bodies (p.88 note 3).
@@ -198,11 +202,10 @@ def check(part, design, out):
             nipple = bodies.get(f'Grease nipple {i+1}', {}).get('bbox')
             rows.num(name+' G', look['G'],
                      whole['min'][0]-nipple['min'][0] if whole and nipple else None, .005, src)
-        masses = {'7C':.010,'7H':.015,'9C':.016,'9H':.026,'12C':.034,'12H':.054,'15C':.059,'15H':.092}
-        declared_gap(rows,name+' mass kg (volume mm3 shown)',masses[part.size+part.block_type],
+        declared_gap(rows,name+' mass kg (volume mm3 shown)',look['block_kg'],
                  bodies.get(name,{}).get('volume_mm3'),src,
                  'Plastic end caps, seals and steel raceways are omitted. A single steel density cannot represent this assembly; measured volume is diagnostic only, not kg.')
-    declared_gap(rows,'rail mass kg/m (volume mm3 shown)',{'7':.22,'9':.38,'12':.65,'15':1.06}[part.size],
+    declared_gap(rows,'rail mass kg/m (volume mm3 shown)',part.rail['rail_kgm'],
              bodies.get('Rail',{}).get('volume_mm3'),src,
              'Raceways are omitted from the envelope rail. Measured volume is diagnostic only, not kg/m; no mass comparison or fitted density.')
     if part.caps:

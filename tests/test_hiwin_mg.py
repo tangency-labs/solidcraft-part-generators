@@ -465,6 +465,34 @@ class HiwinMG(unittest.TestCase):
         self.assertIn('fields.options', reader)
         self.assertIn('caps_fitted: caps_fitted', reader)
 
+    def test_recipe_rows_carry_every_printed_dimension(self):
+        import json
+        commands = json.loads((GEN/'parametric/mg-set/mg-set.recipe.json').read_text())['commands']
+        rows = {c['params']['name']: c['params']['values'] for c in commands if c['command'] == 'config.row'}
+        self.assertEqual(set(rows), {s+b for s, b in mg.BLOCKS})
+        for (size, kind), block in mg.BLOCKS.items():
+            rail, look = mg.RAILS[size], mg.LOOK[(size, kind)]
+            want = dict(rail_width=rail['WR'], rail_height=rail['HR'], hole_d=rail['d'],
+                        cb_d=rail['D'], cb_depth=rail['h'], pitch=rail['P'],
+                        block_length=block['L'], block_width=block['W'], top_height=block['H'],
+                        bottom_height=block['H1'], spacing_b=block['B'], spacing_c=block['C'],
+                        thread_d=float(block['M'][1:]), thread_depth=block['M_depth'],
+                        lube_d=look['Gn'], lube_drop=look['H2'], central_length=block['L1'],
+                        max_length=look['Lmax'])
+            for name, value in want.items():
+                with self.subTest(row=size+kind, parameter=name):
+                    self.assertEqual(float(rows[size+kind]['param:'+name]), value)
+
+    def test_printed_margins_agree_with_printed_widths(self):
+        for (size, kind), block in mg.BLOCKS.items():
+            with self.subTest(size=size, block=kind):
+                self.assertAlmostEqual(block['B1'], (block['W']-block['B'])/2)
+                self.assertAlmostEqual(block['N'], (block['W']-mg.RAILS[size]['WR'])/2)
+
+    def test_block_count_refusal(self):
+        with self.assertRaisesRegex(ValueError, 'one to four'):
+            mg.parse('MGN12H5R600')
+
 
 class DeclaredGapTests(unittest.TestCase):
     def test_missing_diagnostics_do_not_turn_omissions_into_failures(self):
