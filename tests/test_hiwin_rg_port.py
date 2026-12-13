@@ -621,3 +621,28 @@ class RGVectorScales(unittest.TestCase):
         self.assertEqual(result['uncertainty_y'], .25)
         with self.assertRaises(ValueError):
             measure.scales([], spec, 30, 20)
+
+
+class RGDiagnosticMapping(unittest.TestCase):
+    def test_vector_and_raster_mapping_share_nonzero_origin(self):
+        import importlib
+        from types import ModuleType
+        package = ModuleType('rg_mapping_test')
+        package.__path__ = [str(DIRECTORY/'src')]
+        sys.modules[package.__name__] = package
+        module = importlib.import_module('rg_mapping_test.vector_measurements')
+        result = dict(pt_per_mm=3, origin_mm=[4, 10], stroke_mm=.2,
+                      clip_mm=[[-6, 0], [14, 20]],
+                      segments=[['l', [[-6, 0], [14, 20]]]],
+                      all_paths_mm=[['stroke', .2, [['l', [[-6, 0], [14, 20]]]]]])
+        mapped = module.map_diagnostic(result, dict(scale_x=2, scale_y=4,
+                                                    scale_x_vs_y=.5))
+        self.assertEqual(mapped['segments'][0][1], [(-11, 2.5), (19, 17.5)])
+        self.assertEqual(mapped['clip_mm'], mapped['segments'][0][1])
+        a, b, c, d, e, f = mapped['raster_transform']
+        for source, target in zip(mapped['raster_clip_mm'], mapped['clip_mm']):
+            x, y = source
+            self.assertEqual((a*x-c*y+e, b*x-d*y+f), (target[0], -target[1]))
+        self.assertAlmostEqual(mapped['stroke_mm'], .3)
+        self.assertEqual(mapped['scale_x_vs_y'], .5)
+        self.assertEqual(mapped['all_paths_mm'][0][2], mapped['segments'])

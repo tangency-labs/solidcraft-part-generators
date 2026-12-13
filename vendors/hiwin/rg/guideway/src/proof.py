@@ -30,12 +30,11 @@ def drawing(code):
 def outline(code, pdf, spec):
     from runtime.proof import drawing as dr
     from runtime.proof.pdfvec import page_paths
-    from .vector_measurements import scales
+    from .vector_measurements import scales, map_diagnostic
     paths = page_paths(str(pdf), spec['page'])
     result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
                         spec['size_mm'], spec['origin_mm'], paths=paths)
-    result.update(scales(paths, spec, *spec['size_mm']))
-    return result
+    return map_diagnostic(result, scales(paths, spec, *spec['size_mm']))
 
 
 def dimensions(code, props, drw):
@@ -52,7 +51,7 @@ def independent(code, props, build):
 def notes(code, props, drw):
     ratio = drw.get('scale_x_vs_y')
     scale_note = ('GAP: schematic x/y scale ratio has not been measured.' if ratio is None else
-                  f'Schematic x/y scale ratio: {ratio:.6f} (1 is undistorted). Printed W and H set the diagnostic scale; no tuning or back-solve.')
+                  f'Schematic x/y scale ratio: {ratio:.6f} (1 is undistorted). Separate printed W and H scales normalize vectors and raster for diagnosis; no tuning or back-solve.')
     return [
         'Diagnostic comparison only: front end elevation contains caps, nipples and hidden lines absent from the section. It is not a proved outline match.',
         scale_note,

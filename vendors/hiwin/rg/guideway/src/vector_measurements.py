@@ -45,3 +45,28 @@ def measure(pdf, code, page=None):
     spec = DRAWINGS[part.series, part.size]
     return scales(page_paths(str(pdf), spec['page'] if page is None else page),
                   spec, part.block['W'], part.block['H'])
+
+
+def map_diagnostic(result, measured):
+    """Map both overlay layers to separate printed W/H scales.
+
+    This is a diagnostic normalization, never a drawn-only measurement.
+    Preserve the original raster frame and report the original scale ratio.
+    """
+    mean = result['pt_per_mm']
+    ax, ay = mean/measured['scale_x'], mean/measured['scale_y']
+    ox, oy = result['origin_mm']
+    def point(q):
+        return (ox+(q[0]-ox)*ax, oy+(q[1]-oy)*ay)
+    def segments(items):
+        return [[kind, [point(q) for q in points]] for kind, points in items]
+    result['raster_clip_mm'] = result['clip_mm']
+    # Raster coordinates are SVG (x, -y), unlike vector section coordinates.
+    result['raster_transform'] = [ax, 0, 0, ay, ox*(1-ax), -oy*(1-ay)]
+    result['segments'] = segments(result['segments'])
+    result['all_paths_mm'] = [[op, width*max(ax, ay), segments(items)]
+                              for op, width, items in result['all_paths_mm']]
+    result['clip_mm'] = [point(q) for q in result['clip_mm']]
+    result['stroke_mm'] *= max(ax, ay)
+    result.update(measured)
+    return result
