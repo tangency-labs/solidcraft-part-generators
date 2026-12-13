@@ -909,3 +909,25 @@ class RGMassDisclosures(unittest.TestCase):
         notes = proof.mass_notes('RGR15R160')
         self.assertEqual(len(notes), 1)
         self.assertIn('0.288 kg.', notes[0])
+
+
+class RGReaderSyntaxLimits(unittest.TestCase):
+    def test_reserved_declarations_and_map_keys(self):
+        from vendors.hiwin.rg.guideway.src.package_audit import reader_syntax_errors
+        for source in ('let thread = 1;', 'const async = 2;',
+                       'fn private() {}', 'fn valid(thread) {}', 'for match in values {}',
+                       'let row = #{thread: 1};', 'let row = #{ok: 1, new: 2};'):
+            with self.subTest(source=source):
+                self.assertTrue(any('reserved Rhai name' in e
+                                    for e in reader_syntax_errors(source)))
+        self.assertEqual(reader_syntax_errors(
+            'let thread_d = "let thread = 1;"; // const async = 2;\n'
+            '/* #{new: 1} */ let row = #{thread_d: 1};'), [])
+
+    def test_loops_require_their_own_line(self):
+        from vendors.hiwin.rg.guideway.src.package_audit import reader_syntax_errors
+        for loop in ('for item in values {}', 'while true {}', 'loop {}'):
+            with self.subTest(loop=loop):
+                self.assertEqual(reader_syntax_errors('  '+loop), [])
+                self.assertTrue(reader_syntax_errors('let x = 1; '+loop))
+                self.assertEqual(reader_syntax_errors('// '+loop+'\n"'+loop+'";'), [])

@@ -54,8 +54,33 @@ def package_metadata_errors(root):
                     if any(len(cell) > 512 for cell in row):
                         errors.append(f'{table.relative_to(root)}:{line}: cell exceeds 512 characters')
         reader = manifest.parent/'generator.rhai'
+        errors.extend(f'{reader.relative_to(root)}: {error}'
+                      for error in reader_syntax_errors(reader.read_text()))
         if chained_string_mutations(reader.read_text()):
             errors.append(f'{reader.relative_to(root)}: in-place string method used in a chain')
+    return errors
+
+
+def reader_syntax_errors(source):
+    """Check names and loop layout after masking strings and comments.
+
+    Preserve line breaks so a comment cannot conceal a loop on the same line.
+    Map keys are checked separately from declarations; member access is legal.
+    """
+    code = re.sub(r'"(?:\\.|[^"\\])*"|//[^\n]*|/\*.*?\*/',
+                  lambda m: re.sub(r'[^\n]', ' ', m.group()), source, flags=re.S)
+    errors = []
+    declarations = re.findall(r'\b(?:let|const|fn|for)\s+([A-Za-z_]\w*)', code)
+    keys = re.findall(r'(?:#\{|,)\s*([A-Za-z_]\w*)\s*:', code)
+    arguments = []
+    for match in re.finditer(r'\bfn\s+[A-Za-z_]\w*\s*\(([^)]*)\)', code):
+        arguments.extend(re.findall(r'[A-Za-z_]\w*', match.group(1)))
+    for name in sorted(set(declarations + keys + arguments) & RESERVED_NAMES):
+        errors.append('reserved Rhai name '+name)
+    for line, text in enumerate(code.splitlines(), 1):
+        for loop in re.finditer(r'\b(?:for|while|loop)\b', text):
+            if text[:loop.start()].strip():
+                errors.append(f'line {line}: loop must start on its own line')
     return errors
 
 
