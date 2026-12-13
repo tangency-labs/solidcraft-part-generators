@@ -54,7 +54,11 @@ def drawing(code):
     model = model_of(part)
     center = 0 if part.kind == 'block' else part.length / (2 * int(part.fields['count']))
     page = BLOCKS[model]['page']
-    return dict(DRAWINGS[model], plane='y', at=center, pad=.1,
+    # The proof runner reads edges of the first body (Block); it does not
+    # intersect a solid at an arbitrary plane. Use its existing front face,
+    # whose position follows the printed steel body length L1.
+    front = center - float(BLOCKS[model]['L1']) / 2
+    return dict(DRAWINGS[model], plane='y', at=front, pad=.1,
                 source_html=f'HIWIN G99TE24-2410 (2024), printed p.{page}; schematic end view')
 
 

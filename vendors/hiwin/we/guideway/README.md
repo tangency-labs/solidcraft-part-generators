@@ -53,5 +53,7 @@ reinforced caps and bolts are not modeled.
 `data/`. Masses (block kg, rail kg/m) are declared gaps: the catalog states no material density. No printed value has
 been back-solved and no conflict between printed values is declared.
 
-`src/proof.py` overlays the p.75 end view on `T` rails and the p.73/p.74 end views on blocks. The catalog prints end
+`src/proof.py` overlays the p.75 end view on `T` rails and the p.73/p.74 end views on blocks.
+Block comparisons use the steel body front face at center minus L1/2: the proof runner reads existing face
+edges rather than cutting an interior section. The catalog prints end
 views for some sizes only; other sizes are compared with the shared artwork, and the proof notes state the scale ratio.

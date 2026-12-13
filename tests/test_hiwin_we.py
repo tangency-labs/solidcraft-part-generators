@@ -345,7 +345,7 @@ class BottomRailProof(unittest.TestCase):
             code = model + 'ZAP'
             view = proof.drawing(code)
             self.assertEqual((view['page'], view['plane'], view['at']),
-                             (75 if spec['page'] == '73' else 76, 'y', 0))
+                             (75 if spec['page'] == '73' else 76, 'y', -float(spec['L1']) / 2))
             w, h, h1 = (float(spec[k]) for k in ('W', 'H', 'H1'))
             rows = proof.dimensions(code, {'bbox': [h1, h, -w / 2, w / 2]}, {})
             self.assertEqual([r['item'] for r in rows], ['W', 'H', 'H1'])
@@ -354,7 +354,30 @@ class BottomRailProof(unittest.TestCase):
             notes = ' '.join(proof.notes(code, {}, drawn))
             for text in ('X/Y scale ratio', 'Half-stroke uncertainty', 'DECLARED GAP', 'no mass calculation'):
                 self.assertIn(text, notes)
-        self.assertEqual(proof.drawing('WEH17CA2R1000ZAP')['at'], 250)
+        self.assertEqual(proof.drawing('WEH17CA2R1000ZAP')['at'], 250 - 35 / 2)
+
+    def test_block_overlay_plane_contains_the_existing_steel_front_edges(self):
+        from hiwin_we_test import proof
+        from runtime.proof.section import face_edges
+        # Independent ideal face-edge fixture from printed dimensions. A
+        # center-plane request must fail: the runner does not slice solids.
+        for model, spec in BLOCKS.items():
+            for suffix, center in [('ZAP', 0), ('2R1000ZAP', 250)]:
+                code = model + suffix
+                y = center - float(spec['L1']) / 2
+                w, h, low = (float(spec[k]) for k in ('W', 'H', 'H1'))
+                corners = [(-w/2, y, low), (w/2, y, low),
+                           (w/2, y, h), (-w/2, y, h)]
+                edges = []
+                for index, start in enumerate(corners):
+                    end = corners[(index + 1) % 4]
+                    mid = tuple((a + b) / 2 for a, b in zip(start, end))
+                    length = sum((a - b)**2 for a, b in zip(start, end))**.5
+                    edges.append(dict(index=index, start=start, end=end, mid=mid, length=length))
+                view = proof.drawing(code)
+                self.assertEqual(len(face_edges({'edges': edges}, view['plane'], view['at'])), 4)
+                with self.assertRaisesRegex(ValueError, 'no edges'):
+                    face_edges({'edges': edges}, 'y', center)
 
     def test_rail_dimension_citations_follow_the_mounting_table(self):
         from hiwin_we_test import proof
