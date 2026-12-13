@@ -45,8 +45,7 @@ class CGDesignTables(unittest.TestCase):
         expected = set()
         for row in lengths:
             count = int((float(row['max_length'])-2*float(row['E']))//float(row['P']))+1
-            expected.update(f"CGR{row['size']}{mount}_{n}"
-                            for mount in ('R', 'T') for n in range(1, count+1))
+            expected.update(f"CGR{row['size']}{mount}" for mount in ('R', 'T'))
         self.assertEqual(set(manifest['rows']), expected)
         for row in manifest['rows'].values():
             self.assertEqual(row['status'], 'needs_review')
@@ -114,10 +113,20 @@ class CGRailRecipe(unittest.TestCase):
             bottom = {r['size']: r for r in csv.DictReader(stream)}
         with (GEN / 'data/blocks.csv').open() as stream:
             top = {r['model'][3:5]: r for r in csv.DictReader(stream) if r['model'].startswith('CGH') and r['model'].endswith('CA')}
+        rules = [r for c in commands if c['command'] == 'config.rule' for r in c['params']['rules']]
+        def applies(condition, env):
+            kind = condition['type']
+            if kind == 'all':
+                return all(applies(c, env) for c in condition['conditions'])
+            if kind == 'not':
+                return not applies(condition['condition'], env)
+            value = env[condition['parameter']]
+            target = float(condition['expression'])
+            return value >= target if condition['operator'] == 'ge' else value == target
         for config in configurations:
             name, values = config['name'], config['values']
             size, mount = name[3:5], name[5]
-            count = int(name.split('_')[1])
+            count = 1
             row = bottom[size] if mount == 'T' else top[size]
             with self.subTest(configuration=name):
                 for param, label in [('rail_width', 'WR'), ('rail_height', 'HR'), ('rail_pitch', 'P'), ('rail_end', 'E')]:
@@ -125,9 +134,26 @@ class CGRailRecipe(unittest.TestCase):
                 self.assertEqual(float(values['param:rail_length']), (count-1)*float(row['P'])+2*float(row['E']))
                 self.assertEqual(values['param:hole_d'], row['thread_d' if mount == 'T' else 'd'])
                 self.assertEqual(values['param:hole_depth'], row['depth' if mount == 'T' else 'HR'])
-                for i in range(67):
-                    self.assertEqual(values[f'suppress:MountingHole{i+1}'], i >= count)
-                    self.assertEqual(values[f'suppress:Counterbore{i+1}'], mount == 'T' or i >= count)
+                with (GEN / 'data/lengths.csv').open() as stream:
+                    length_row = next(r for r in csv.DictReader(stream) if r['size'] == size)
+                maximum = int((float(length_row['max_length'])-2*float(row['E']))//float(row['P']))+1
+                for stations in range(1, maximum+1):
+                    length = (stations-1)*float(row['P'])+2*float(row['E'])
+                    expression = next(c['params']['expression'] for c in commands
+                                      if c['command'] == 'parameters.add' and c['params']['name'] == 'station_count')
+                    env = {'rail_length': length, 'rail_end': float(row['E']),
+                           'rail_pitch': float(row['P'])}
+                    station_count = eval(expression, {'__builtins__': {}}, env)
+                    env = {'station_count': station_count, 'counter_enabled': int(values['param:counter_enabled'])}
+                    active = {}
+                    for rule in rules:
+                        if applies(rule['condition'], env):
+                            feature = rule['effect']['feature']
+                            self.assertNotIn(feature, active, 'conflicting suppression rules')
+                            active[feature] = rule['effect']['value']
+                    for i in range(67):
+                        self.assertEqual(active[f'MountingHole{i+1}'], i >= stations)
+                        self.assertEqual(active[f'Counterbore{i+1}'], mount == 'T' or i >= stations)
                 if mount == 'R':
                     self.assertEqual(values['param:counter_d'], row['D'])
                     self.assertEqual(values['param:counter_depth'], row['h'])
@@ -148,3 +174,11 @@ class CGRegistration(unittest.TestCase):
             parameters = [c['params']['name'] for c in commands if c['command'] == 'parameters.add']
             self.assertEqual(len(parameters), len(set(parameters)))
             self.assertFalse({'m', 'mm', 'in', 'deg'} & set(parameters))
+
+
+class CGPackageLimits(unittest.TestCase):
+    def test_package_limits(self):
+        spec = importlib.util.spec_from_file_location('cg_package_audit', GEN / 'src/package_audit.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertEqual(module.audit(), [])

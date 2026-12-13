@@ -51,6 +51,19 @@ def audit(generator=GEN):
                     prefix, target = key.split(':', 1)
                     if target not in (parameters if prefix == 'param' else features):
                         failures.append(f'{package.name}: unknown configuration target {key}')
+            if kind == 'config.rule':
+                def condition_errors(condition):
+                    if condition['type'] == 'parameter' and condition['parameter'] not in parameters:
+                        failures.append(f'{package.name}: rule names undeclared parameter {condition["parameter"]}')
+                    for child in condition.get('conditions', []):
+                        condition_errors(child)
+                    if 'condition' in condition:
+                        condition_errors(condition['condition'])
+                for rule in values['rules']:
+                    condition_errors(rule['condition'])
+                    effect = rule['effect']
+                    if effect['type'] == 'drive_suppression' and effect['feature'] not in features:
+                        failures.append(f'{package.name}: rule names missing feature {effect["feature"]}')
             expressions = []
             if kind == 'parameters.add' and values.get('unit') != 'text':
                 expressions.append(values['expression'])
