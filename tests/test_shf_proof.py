@@ -50,3 +50,20 @@ class ProofTests(unittest.TestCase):
             self.assertEqual(proof.outline('SHSTM8-25', 'local.pdf', spec),
                              {'segments': []})
         self.assertEqual(calls[0][1:], (0, spec['clip'], .539, (42., 41.), (0, 20.5)))
+
+    def test_every_wide_size_and_height_uses_wide_drawing(self):
+        proof = load()
+        self.assertEqual(set(proof.WIDE_DRAWINGS), set(proof.WIDE_SIZES))
+        for size, row in proof.WIDE_SIZES.items():
+            for height in row['heights'].split('|'):
+                code = f'SHSTMN{size}-{height}'
+                with self.subTest(code=code):
+                    spec = proof.drawing(code)
+                    self.assertEqual(spec['clip'], proof.WIDE_DRAWINGS[size]['clip'])
+                    self.assertEqual((spec['plane'], spec['at']), ('x', 0))
+                    length = float(row['L'])
+                    total = float(height)+float(row['top_extra'])
+                    self.assertEqual(spec['size_mm'], (length, total))
+                    dims = proof.dimensions(code, {'bbox': [-length/2, length/2, 0, total]}, {})
+                    self.assertEqual({r['item'] for r in dims}, {'L', 'H1'})
+                    self.assertTrue(all(r['ours'] == r['printed'] for r in dims))

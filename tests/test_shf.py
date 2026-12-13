@@ -355,3 +355,56 @@ class WideSupportTests(unittest.TestCase):
                 if len(stations)==2:
                     rows = checker.evaluate(part, measurement, faces[:-5]).rows
                     self.assertIs(next(r[0] for r in rows if r[1]=='second station d1'),False)
+
+
+class WideSecondStationDepthTests(unittest.TestCase):
+    @staticmethod
+    def checker():
+        spec = importlib.util.spec_from_file_location('shf_second_depth', GEN/'src/check.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_missing_or_wrong_second_depth_fails(self):
+        checker = self.checker()
+        for size in ('30', '35', '40', '50'):
+            part = holder.parse(f'SHSTBN{size}-40')
+            row = part.spec
+            measurement = {'bodies': [{'closed': True, 'bbox': {
+                'min': [0, -float(row['L'])/2, 0],
+                'max': [float(row['T']), float(row['L'])/2,
+                        part.height+float(row['top_extra'])]}}]}
+            expected = {'second station counter_depth': float(row['counter_depth'])}
+            if row['tap_mode'] == 'blind':
+                expected['second station tapped jaw depth'] = float(row['tap_depth'])
+            for key, value in expected.items():
+                for actual in (value, value+1, None):
+                    with self.subTest(size=size, key=key, actual=actual):
+                        rows = checker.evaluate(part, measurement, [], {key: actual}).rows
+                        self.assertIs(next(r[0] for r in rows if r[1] == key), actual == value)
+                        self.assertFalse(any(r[0] == 'GAP' and r[1] == key for r in rows))
+
+    def test_second_probes_translate_first_station_points(self):
+        from unittest.mock import patch
+        checker = self.checker()
+        for size in holder.WIDE_SIZES:
+            row = holder.WIDE_SIZES[size]
+            for height in row['heights'].split('|'):
+                part = holder.parse(f'SHSTBN{size}-{height}')
+                def run(design, commands, out, name):
+                    pairs = commands[2:]
+                    blind = row['tap_mode'] == 'blind'
+                    double = int(size) >= 30
+                    self.assertEqual(len(pairs), 4+int(blind)+int(double)*(1+int(blind)))
+                    if double:
+                        indexes = [(3, 4+int(blind))]
+                        if blind:
+                            indexes.append((4, 6))
+                        for first, second in indexes:
+                            for a, b in zip(pairs[first]['params']['items'], pairs[second]['params']['items']):
+                                self.assertEqual(a['point'][1:], b['point'][1:])
+                                self.assertEqual(a['point'][0], float(row['T'])/4)
+                                self.assertEqual(b['point'][0], 3*float(row['T'])/4)
+                    return [{'bodies': []}, {'faces': []}]+[{'distance_mm': None} for _ in pairs]
+                with self.subTest(size=size, height=height), patch.object(checker, 'run_measure', side_effect=run):
+                    checker.check(part, None, None)

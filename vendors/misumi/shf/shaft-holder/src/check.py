@@ -73,9 +73,16 @@ def evaluate(part, measurement, faces, planar=None):
                               'DECLARED GAP: planar probe results unavailable'))
         else:
             rows.num(key, s[key], planar.get(key), .005, source)
-    if double and part.spec['tap_mode'] == 'blind':
-        rows.rows.append(('GAP', 'second station tapped jaw depth', part.spec['tap_depth'], '-', '', source,
-                          'DECLARED GAP: second blind end face probe not implemented'))
+    if double:
+        second = [('second station counter_depth', s['counter_depth'])]
+        if part.spec['tap_mode'] == 'blind':
+            second.append(('second station tapped jaw depth', float(part.spec['tap_depth'])))
+        for key, expected in second:
+            if planar is None:
+                rows.rows.append(('GAP', key, str(expected), '-', '', source,
+                                  'DECLARED GAP: planar probe results unavailable'))
+            else:
+                rows.num(key, expected, planar.get(key), .005, source)
     if part.size in ('3','4'):
         if planar is None:
             rows.rows.append(('GAP','slit extension','4','-','',source,
@@ -120,6 +127,17 @@ def check(part, design, out):
                       [clamp_x, -s['slit']/2-float(part.spec['tap_depth']),
                        part.height+s['E']]))
         keys.append('tapped jaw depth')
+    if part.part_type.endswith('N') and int(part.size) >= 30:
+        # The second shoulder and blind end are distinct faces. Reuse the
+        # first station's interior points, translated by the printed T/2.
+        second_x = 3*s['T']/4
+        second_pairs = [(3, 'second station counter_depth')]
+        if part.spec['tap_mode'] == 'blind':
+            second_pairs.append((keys.index('tapped jaw depth'), 'second station tapped jaw depth'))
+        for index, key in second_pairs:
+            a, b = pairs[index]
+            pairs.append(([second_x, *a[1:]], [second_x, *b[1:]]))
+            keys.append(key)
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':part.code}}]
     for a, b in pairs:
