@@ -2,6 +2,17 @@
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
     let size = fields.size_code.to_upper();
+    // Availability applies to the exact ordering code, before size validation.
+    if typ.starts_with("E-") || typ.starts_with("C-") {
+        let rejected = typ + size + "-" + fields.length.to_string();
+        let message = "not sold on MISUMI US (2019 US catalogue)";
+        if rejected == "E-SHBZ10-12" { message += "; US standard code: SHBZ10-12"; }
+        if rejected == "E-SHFZ30-50" { message += "; US standard code: SHFZ30-50"; }
+        refuse("invalid", message);
+    }
+    let unmodeled = ["MPGZ", "MPSZ", "MPKZ", "MPTP", "MPTNP", "MPTSZ", "MPTNZ",
+                     "MDZB", "MDZF", "MDZW", "BFLB", "MDRA", "MDRAW"];
+    if unmodeled.contains(typ) { refuse("invalid", typ + ": valid type, not modelled"); }
     let key = typ + size;
     let lengths = table("sizes", key, "lengths");
     if lengths == () { refuse("invalid", "size not listed on 2019 US p.449"); }

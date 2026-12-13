@@ -5,12 +5,12 @@ license = "CC0-1.0"
 model = "ofb-round-2.sc"
 
 [parameters]
-part_type = { type = "text", min = 4, max = 4, escape = "[A-Za-z]" }
-size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+part_type = { type = "choice", values = ["MPBZ", "MPBZU", "SHBZ", "SHBR", "SHFZ", "MPTZ", "MPTSZ", "MPTNZ", "MPGZ", "MPSZ", "MPKZ", "MPTP", "MPTNP", "MDZB", "MDZF", "MDZW", "BFLB", "MDRA", "MDRAW", "C-MUBZ", "C-MUBZU", "C-MUFZ", "C-MUFZU", "C-MUTNZ", "C-MUTSZ", "C-MUTZ", "E-MUGZ", "E-SHBZ", "E-SHFZ", "E-SHTNZ", "E-SHTZ"] }
+size_code = { type = "text", min = 1, max = 4, escape = "[A-Za-z0-9]" }
 length = { type = "int", min = 1, max = 200 }
 
 [[template]]
-pattern = '{part_type}{size_code}-{length}'
+pattern = '{part_type}{size_code}\-{length}'
 
 [rows."MPTZ6"]
 source = "S447"
