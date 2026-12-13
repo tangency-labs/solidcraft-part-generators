@@ -190,6 +190,14 @@ def remaining_requirements(code, family):
     return spec, bounds
 
 
+def _applies_to_bore(applies, bore):
+    """Select printed inclusive D ranges without substituting another size."""
+    if applies.startswith('D') and ':' in applies:
+        low, high = applies.split(':')
+        return float(low[1:]) <= bore <= float(high[1:])
+    return True
+
+
 def evaluate_remaining(code, family, observations):
     """Missing observations are GAPs; unmeasurable manufacturing features are GAPs."""
     spec, bounds = remaining_requirements(code, family)
@@ -197,19 +205,38 @@ def evaluate_remaining(code, family, observations):
     rows = Rows()
     for label, (lo, hi) in bounds.items():
         _length_row(rows, label, lo, hi, observations, source)
-    gaps = [('M clamp thread', spec['M']), ('edge chamfer', 'printed C labels')]
-    if family == 'through-holes':
-        if 'tapped' in spec['mounting']:
-            gaps.append(('M1 mounting thread', spec['M1']))
-        gaps.append(('perpendicularity to A', '0.02 mm'))
-    elif family == 'shoulder':
-        gaps += [('perpendicularity to A', '0.02 mm'),
-                 ('surface roughness', '6.3 um marked faces; 25 um general')]
+    gaps = [('M clamp thread', spec['M'], source)]
+    if family == 'urethane':
+        common_rows = _rows('urethane-common')
+        for label, key in [('edge chamfer', 'chamfer'),
+                           ('damper hardness', 'damper_hardness'),
+                           ('allowable temperature', 'allowable_temperature')]:
+            evidence = next(r for r in common_rows
+                            if r['dimension'] == key
+                            and r['family'] in ('both', spec['family'])
+                            and _applies_to_bore(r['applies'], float(spec['D'])))
+            gaps.append((label, evidence['value'] + ' ' + evidence['unit'],
+                         evidence['source'] + ' ' + evidence['page']))
     else:
-        gaps += [('damper hardness', 'printed Shore A by size'),
-                 ('allowable temperature', '70 C')]
-    for label, expected in gaps:
-        rows.rows.append((GAP, label, expected, '-', '', source,
+        common_rows = _rows(family + '-common')
+        labels = {'chamfer': 'edge chamfer',
+                  'perpendicularity_to_A': 'perpendicularity to A',
+                  'surface_roughness': 'surface roughness, marked faces',
+                  'general_surface_roughness': 'surface roughness, unmarked faces',
+                  'included_screws': 'included screws',
+                  'mounting_holes': 'mounting hole count'}
+        for evidence in common_rows:
+            if evidence['key'] not in labels:
+                continue
+            if not _applies_to_bore(evidence['applies'], float(spec['D'])):
+                continue
+            gaps.append((labels[evidence['key']],
+                         evidence['value'] + ' ' + evidence['unit'],
+                         evidence['source'] + ' ' + evidence['page']))
+        if family == 'through-holes' and 'tapped' in spec['mounting']:
+            gaps.append(('M1 mounting thread', spec['M1'], source))
+    for label, expected, citation in gaps:
+        rows.rows.append((GAP, label, expected, '-', '', citation,
                           'DECLARED GAP: Feature or measurement adapter is not implemented.'))
     return rows
 
