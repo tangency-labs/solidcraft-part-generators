@@ -59,3 +59,10 @@ as a bore diameter. `types` records printed availability, including the No.6
 steel dots and SHA-only No.18. B1, B2 and B3 locate the cast character area;
 no lettering geometry is claimed. All rows remain `not_modelled`, and these
 codes remain refused until their recipes and independent checks exist.
+
+`data/cast_types.csv` records the nine standard/wide material and finish
+combinations from the p.303 type tables. `cast_ordering_conflicts.csv` keeps
+the unstarred No.6 steel availability contradiction and SHAD/SHAKD header
+mismatch explicit. Neither has been resolved into accepted geometry or an
+ordering alias. Every inventoried size/type combination has a refused sample
+in `codes.txt`; CI must continue to reject them until models are implemented.

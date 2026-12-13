@@ -1,0 +1,3 @@
+key,types,ordering_number,table_statement,note_statement,resolution,source,page,status
+steel_no6,SHAT|SHAM|SHASS,6,Availability dots permit all three steel types,Steel types are available only for starred ordering numbers; No.6 has no star,Unresolved; do not accept steel No.6,S303,2019 US p.303,not_modelled
+black_anodize_name,SHAKD,ALL,Available Types header says SHAD,Main type list says SHAKD,Inventory uses main type list; do not infer SHAD as an alias,S303,2019 US p.303,not_modelled

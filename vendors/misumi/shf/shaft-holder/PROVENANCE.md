@@ -1565,7 +1565,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 Data tables (every row cites a source id and page):
 
+- `data/cast_ordering_conflicts.csv`: 2 rows
 - `data/cast_standard_sizes.csv`: 25 rows
+- `data/cast_types.csv`: 9 rows
 - `data/cast_wide_sizes.csv`: 6 rows
 - `data/dowel_sizes.csv`: 13 rows
 - `data/dowel_types.csv`: 3 rows
@@ -1579,14 +1581,14 @@ Data tables (every row cites a source id and page):
 - `data/wide_sizes.csv`: 12 rows
 - `data/wide_types.csv`: 4 rows
 
-Sources hash: `sha256:e5eb99e130a5874b56484ce503ff03979af070e9bfea76230d23763e83e7f977` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:01f44334e0d9d78c0f1dc14ab857910adca3dcf7bf5d339497d52399b6bf3b1b` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 37.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 160.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -1607,7 +1609,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shf.shaft-holder",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:e5eb99e130a5874b56484ce503ff03979af070e9bfea76230d23763e83e7f977"
+  "sources_hash": "sha256:01f44334e0d9d78c0f1dc14ab857910adca3dcf7bf5d339497d52399b6bf3b1b"
 }
 ```
 

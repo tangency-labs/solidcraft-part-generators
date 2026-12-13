@@ -1,0 +1,10 @@
+key,family,material,finish,source,page,status
+SHAT,standard,1045 carbon steel or equivalent,Black oxide,S303,2019 US p.303,not_modelled
+SHAM,standard,1045 carbon steel or equivalent,Electroless nickel plating,S303,2019 US p.303,not_modelled
+SHASS,standard,304 stainless steel or equivalent,NONE,S303,2019 US p.303,not_modelled
+SHA,standard,Aluminum casting alloy 514.0,Clear anodize,S303,2019 US p.303,not_modelled
+SHAKD,standard,Aluminum casting alloy 514.0,Black anodize,S303,2019 US p.303,not_modelled
+SHATN,wide,1045 carbon steel or equivalent,Black oxide,S303,2019 US p.303,not_modelled
+SHAMN,wide,1045 carbon steel or equivalent,Electroless nickel plating,S303,2019 US p.303,not_modelled
+SHASSN,wide,304 stainless steel or equivalent,NONE,S303,2019 US p.303,not_modelled
+SHAN,wide,Aluminum casting alloy 514.0,Clear anodize,S303,2019 US p.303,not_modelled
