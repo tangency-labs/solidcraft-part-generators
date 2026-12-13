@@ -85,3 +85,55 @@ class FlangeChecks(unittest.TestCase):
                  for r in (3, 5, 12.5)]
         failed = {r[1] for r in evaluate('MPTZ6-15', measurement, faces).rows if r[0] is False}
         self.assertTrue({'d F7 bore diameter', 'L overall length'} <= failed)
+
+
+class RoundMeasurements(unittest.TestCase):
+    def test_every_round_code_and_missing_measurements(self):
+        from ofb_flange_src.round_check import evaluate
+        for code in samples():
+            r = catalogue(code)
+            if r['type'] != 'MPTZ':
+                continue
+            with self.subTest(code=code):
+                bore = float(r['size'])+(float(r['bore_lower_mm'])+float(r['bore_upper_mm']))/2
+                outer = float(r['outer_mm'])+(float(r['outer_lower_mm'])+float(r['outer_upper_mm']))/2
+                flange = float(r['flange_d_mm'])
+                measurement = {'bodies': [{'closed': True, 'bbox': {
+                    'min': [0, -flange/2, -flange/2],
+                    'max': [float(r['length_mm'])-.2, flange/2, flange/2]}}]}
+                def cylinder(radius, y=0, z=0):
+                    return {'cylinder': {'axis': [1, 0, 0], 'origin': [0, y, z], 'radius': radius}}
+                faces = [cylinder(d/2) for d in (bore, outer, flange)]
+                pitch = float(r['pcd_mm'])
+                positions = [(0, pitch/2), (0, -pitch/2)]
+                if r['hole_count'] == '4':
+                    positions += [(pitch/2, 0), (-pitch/2, 0)]
+                for y, z in positions:
+                    faces += [cylinder(float(r[field])/2, y, z)
+                              for field in ('hole_d_mm', 'counterbore_d_mm')]
+                depths = [float(r['counterbore_depth_mm'])]*len(positions)
+                thickness = float(r['flange_t_mm'])-.05
+                self.assertFalse(any(row[0] is False for row in
+                                     evaluate(code, measurement, faces, thickness, depths).rows))
+                self.assertTrue(any(row[0] is False and row[1] == 'T flange thickness'
+                                    for row in evaluate(code, measurement, faces).rows))
+                faces.pop()
+                self.assertTrue(any(row[0] is False and row[1].startswith('d2 ')
+                                    for row in evaluate(code, measurement, faces, thickness, depths).rows))
+
+    def test_runtime_hook_requests_face_distances(self):
+        from unittest.mock import patch
+        from ofb_flange_src.round_check import check
+        for code, count in [('MPTZ6-15', 2), ('MPTZ50-100', 4)]:
+            payload = [{}, {'faces': []}, {'distance_mm': 1}] + [{} for _ in range(count)]
+            with patch('runtime.check.run_measure', return_value=payload) as measure:
+                rows = check(code, object(), object()).rows
+            commands = measure.call_args.args[1]
+            self.assertEqual(len(commands), count+3)
+            for command in commands[2:]:
+                items = command['params']['items']
+                self.assertEqual(len(items), 2)
+                self.assertTrue(all(item['type'] == 'face' and item['body'] == code for item in items))
+                self.assertEqual(items[0]['point'][0], 0)
+                self.assertGreater(items[1]['point'][0], 0)
+            self.assertTrue(any(row[0] is False and row[1].startswith('t counterbore') for row in rows))

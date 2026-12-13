@@ -103,3 +103,13 @@ Bronze Castings and requires lubrication; these types have no graphite-pattern
 claim. End rounds, guides and chamfers are omitted and remain separate GAP
 rows. The shoulder checker selects opposing annular faces to measure t; absent
 or out-of-band measurements fail. No insertion or geometric proof is claimed.
+
+Two unregistered round-flange designs, `ofb-round-2` and `ofb-round-4`, cover
+all 12 MPTZ sizes on page 447. Separate topologies carry two and four mounting
+holes respectively. Named SolidCraft barrel, shoulder, through-bore, clearance
+and counterbore features use printed table dimensions and fit midpoints.
+`src/round_check.py` independently checks those diameters, mounting centers,
+hole count, flange thickness and counterbore depths. Missing measurements fail.
+The face-distance hooks still require CI validation. Square and compact flange
+recipes, end details, graphite distribution, accessory screws and overlays
+remain outstanding; these designs do not establish catalog compliance.

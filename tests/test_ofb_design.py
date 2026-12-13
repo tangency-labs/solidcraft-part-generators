@@ -198,3 +198,59 @@ class BronzeDesign(unittest.TestCase):
             self.assertFalse(any('fillet' in c['command'] for c in commands))
         self.assertEqual(len(owners), len(bronze_sizes))
         self.assertTrue(all(len(value) == 1 for value in owners.values()))
+
+
+class RoundFlangeDesign(unittest.TestCase):
+    def test_all_round_sizes_have_one_reader_and_cited_parameters(self):
+        from ofb_design_src.flange import SIZES as flange_sizes
+        owners = set()
+        for count in (2, 4):
+            name = f'ofb-round-{count}'
+            folder = ROOT / 'parametric' / name
+            commands = json.loads((folder / (name+'.recipe.json')).read_text())['commands']
+            configs = {c['params']['name']: c['params']['values'] for c in commands
+                       if c['command'] == 'config.row'}
+            expected = {kind+size: r for (kind, size), r in flange_sizes.items()
+                        if kind == 'MPTZ' and int(r['hole_count']) == count}
+            self.assertEqual(configs.keys(), expected.keys())
+            self.assertFalse(owners.intersection(configs))
+            owners.update(configs)
+            for key, row in expected.items():
+                values = configs[key]
+                for param, field in [('flange_d', 'flange_d_mm'), ('mount_d', 'hole_d_mm'),
+                                     ('recess_d', 'counterbore_d_mm'),
+                                     ('recess_depth', 'counterbore_depth_mm'), ('mount_pcd', 'pcd_mm')]:
+                    self.assertEqual(float(values['param:'+param]), float(row[field]))
+                for param, nominal, prefix in [('bore_d', row['size'], 'bore'),
+                                               ('outer_d', row['outer_mm'], 'outer'),
+                                               ('flange_t', row['flange_t_mm'], 'flange_t')]:
+                    self.assertAlmostEqual(float(values['param:'+param]), float(nominal) +
+                                           (float(row[prefix+'_lower_mm'])+float(row[prefix+'_upper_mm']))/2)
+                # Independent fit/spacing checks over every length: counterbores
+                # clear the central bore, each other and the flange perimeter.
+                pitch = float(row['pcd_mm'])
+                recess = float(row['counterbore_d_mm'])
+                bore_max = float(row['size'])+float(row['bore_upper_mm'])
+                self.assertGreater(pitch-recess, bore_max)
+                self.assertLess(pitch+recess, float(row['flange_d_mm']))
+                self.assertLess(recess, pitch/(2**.5) if count == 4 else pitch)
+                self.assertLess(float(row['counterbore_depth_mm']), float(values['param:flange_t']))
+                for length in row['lengths_mm'].split('|'):
+                    self.assertLess(float(values['param:flange_t']), float(length)-.2)
+            cylinders = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
+            holes = [c for c in cylinders if c['name'].startswith('Clearance')]
+            recesses = [c for c in cylinders if c['name'].startswith('Counterbore')]
+            self.assertEqual(len(holes), count)
+            self.assertEqual(len(recesses), count)
+            self.assertTrue(all(c['operation'] == 'cut' and c['axis'] == 'X' for c in holes+recesses))
+            self.assertEqual([c['base'][1:] for c in holes],
+                             [[0, 'mount_pcd/2'], [0, '-mount_pcd/2']] +
+                             ([['mount_pcd/2', 0], ['-mount_pcd/2', 0]] if count == 4 else []))
+            # No fillets exist, so there are no adjacent rounds that can collide.
+            self.assertFalse(any('fillet' in c['command'] for c in commands))
+            for filename, rows in tables(name).items():
+                stream = io.StringIO()
+                csv.writer(stream, lineterminator='\n').writerows(rows)
+                self.assertEqual((folder / 'tables' / filename).read_text(), stream.getvalue())
+                self.assertTrue(all(len(str(cell)) <= 512 for row in rows for cell in row))
+        self.assertEqual(len(owners), 12)

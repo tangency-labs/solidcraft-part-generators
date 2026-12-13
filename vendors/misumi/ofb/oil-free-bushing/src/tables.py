@@ -9,6 +9,14 @@ def tables(design):
         'ofb-bronze-straight': ('bronze-sizes.csv', ('SHBZ', 'SHBR')),
         'ofb-bronze-shoulder': ('bronze-sizes.csv', ('SHFZ',)),
     }
+    if design in ('ofb-round-2', 'ofb-round-4'):
+        path = Path(__file__).resolve().parent.parent / 'data/flange-sizes.csv'
+        with path.open(newline='') as stream:
+            rows = [r for r in csv.DictReader(stream)
+                    if r['type'] == 'MPTZ' and r['hole_count'] == design[-1]]
+        return {'sizes.csv': [['key', 'bore', 'outside', 'lengths', 'source', 'page']] + [
+            ['MPTZ' + r['size'], r['size'], r['outer_mm'], r['lengths_mm'],
+             r['source'], r['page']] for r in rows]}
     if design not in families:
         raise ValueError(design)
     filename, types = families[design]

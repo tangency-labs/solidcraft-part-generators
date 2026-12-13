@@ -1,0 +1,310 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "MPTZ",
+        "unit": "text",
+        "comment": "2019 US p.447; printed fit midpoints; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "size_code",
+        "expression": "6",
+        "unit": "text",
+        "comment": "2019 US p.447; printed fit midpoints; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_d",
+        "expression": "6.0160",
+        "unit": "mm",
+        "comment": "2019 US p.447; printed fit midpoints; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_d",
+        "expression": "9.9925",
+        "unit": "mm",
+        "comment": "2019 US p.447; printed fit midpoints; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "15",
+        "unit": "mm",
+        "comment": "2019 US p.447; printed fit midpoints; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_d",
+        "expression": "25",
+        "unit": "mm",
+        "comment": "2019 US p.447; printed fit midpoints; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "flange_t",
+        "expression": "3.9500",
+        "unit": "mm",
+        "comment": "2019 US p.447; printed fit midpoints; end treatments omitted"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_d",
+        "expression": "3.5",
+        "unit": "mm",
+        "comment": "2019 US p.447 mounting table"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "recess_d",
+        "expression": "6",
+        "unit": "mm",
+        "comment": "2019 US p.447 mounting table"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "recess_depth",
+        "expression": "2.2",
+        "unit": "mm",
+        "comment": "2019 US p.447 mounting table"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "mount_pcd",
+        "expression": "17",
+        "unit": "mm",
+        "comment": "2019 US p.447 mounting table"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Round flange oil-free bushing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "outer_d",
+        "height": "length-0.2",
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "axis": "X",
+        "name": "Barrel",
+        "body_name": "Bushing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "flange_d",
+        "height": "flange_t",
+        "base": [
+          0,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "add",
+        "name": "Shoulder"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bore_d",
+        "height": "length+2",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "ThroughBore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "mount_d",
+        "height": "flange_t+2",
+        "base": [
+          -1,
+          0,
+          "mount_pcd/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "Clearance1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "recess_d",
+        "height": "recess_depth",
+        "base": [
+          0,
+          0,
+          "mount_pcd/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "Counterbore1"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "mount_d",
+        "height": "flange_t+2",
+        "base": [
+          -1,
+          0,
+          "-mount_pcd/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "Clearance2"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "recess_d",
+        "height": "recess_depth",
+        "base": [
+          0,
+          0,
+          "-mount_pcd/2"
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "Counterbore2"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "bore_d",
+          "outer_d",
+          "flange_d",
+          "flange_t",
+          "mount_d",
+          "recess_d",
+          "recess_depth",
+          "mount_pcd"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTZ6",
+        "values": {
+          "param:bore_d": "6.0160",
+          "param:outer_d": "9.9925",
+          "param:flange_d": "25",
+          "param:flange_t": "3.9500",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "17"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTZ8",
+        "values": {
+          "param:bore_d": "8.0205",
+          "param:outer_d": "11.9910",
+          "param:flange_d": "27",
+          "param:flange_t": "3.9500",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "19"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTZ10",
+        "values": {
+          "param:bore_d": "10.0205",
+          "param:outer_d": "13.9910",
+          "param:flange_d": "29",
+          "param:flange_t": "3.9500",
+          "param:mount_d": "3.5",
+          "param:recess_d": "6",
+          "param:recess_depth": "2.2",
+          "param:mount_pcd": "21"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTZ12",
+        "values": {
+          "param:bore_d": "12.0250",
+          "param:outer_d": "17.9910",
+          "param:flange_d": "36",
+          "param:flange_t": "4.9500",
+          "param:mount_d": "4.5",
+          "param:recess_d": "7.5",
+          "param:recess_depth": "3",
+          "param:mount_pcd": "26"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTZ13",
+        "values": {
+          "param:bore_d": "13.0250",
+          "param:outer_d": "18.9895",
+          "param:flange_d": "37",
+          "param:flange_t": "4.9500",
+          "param:mount_d": "4.5",
+          "param:recess_d": "7.5",
+          "param:recess_depth": "3",
+          "param:mount_pcd": "27"
+        }
+      }
+    }
+  ]
+}

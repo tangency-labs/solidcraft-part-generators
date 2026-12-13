@@ -1,0 +1,43 @@
+format = "solidcraft-generator/2"
+id = "ofb-round-2"
+name = "MISUMI US round flange oil-free bushings"
+license = "CC0-1.0"
+model = "ofb-round-2.sc"
+
+[parameters]
+part_type = { type = "text", min = 4, max = 4, escape = "[A-Za-z]" }
+size_code = { type = "text", min = 1, max = 2, escape = "[0-9]" }
+length = { type = "int", min = 1, max = 200 }
+
+[[template]]
+pattern = '{part_type}{size_code}-{length}'
+
+[rows."MPTZ6"]
+source = "US447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "End treatments, graphite distribution and accessories omitted"
+
+[rows."MPTZ8"]
+source = "US447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "End treatments, graphite distribution and accessories omitted"
+
+[rows."MPTZ10"]
+source = "US447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "End treatments, graphite distribution and accessories omitted"
+
+[rows."MPTZ12"]
+source = "US447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "End treatments, graphite distribution and accessories omitted"
+
+[rows."MPTZ13"]
+source = "US447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "End treatments, graphite distribution and accessories omitted"
