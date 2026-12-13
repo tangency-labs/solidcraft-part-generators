@@ -3480,3 +3480,155 @@ status = "labelled"
 source = ["S296"]
 page = "296: round flange front view"
 note = "Degrees between the two radial set-screw directions. Runtime GAP because taps are omitted; absolute angular placement is not inferred from this label."
+
+[[dimension]]
+id = 2500
+item = "Square flange 3 width K"
+value = 16
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2501
+item = "Square flange 4 width K"
+value = 19
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2502
+item = "Square flange 5 width K"
+value = 20
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2503
+item = "Square flange 6 width K"
+value = 22
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2504
+item = "Square flange 8 width K"
+value = 22
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2505
+item = "Square flange 8M width K"
+value = 22
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2506
+item = "Square flange 10 width K"
+value = 23
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2507
+item = "Square flange 10M width K"
+value = 23
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2508
+item = "Square flange 12 width K"
+value = 28
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2509
+item = "Square flange 13 width K"
+value = 30
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2510
+item = "Square flange 15 width K"
+value = 32
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2511
+item = "Square flange 16 width K"
+value = 33
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2512
+item = "Square flange 18 width K"
+value = 39
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2513
+item = "Square flange 20 width K"
+value = 39
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2514
+item = "Square flange 25 width K"
+value = 44
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2515
+item = "Square flange 30 width K"
+value = 52
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2516
+item = "Square flange 35 width K"
+value = 65
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2517
+item = "Square flange 40 width K"
+value = 75
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"
+
+[[dimension]]
+id = 2518
+item = "Square flange 50 width K"
+value = 90
+status = "labelled"
+source = ["S294"]
+page = "294: standard and long sleeve dimensions table, K column"

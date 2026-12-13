@@ -20,7 +20,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S295 | MISUMI FA 2019 US: Hex Socket Set Screw included alteration table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf | 295; PDF page index 0 |
 | S297 | MISUMI FA 2019 US: thick-sleeve MB accessory table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0296.pdf | 297; PDF page index 0 |
 
-397 cited rows (2 derived, 395 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+416 cited rows (2 derived, 414 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -421,6 +421,25 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 2418 | long sleeve second axial tap station |  | S296 | 296: long sleeve D16 and larger side view | derived |
 | 2419 | round flange set-screw angular separation | 90 | S294 | 294: round flange front view | labelled |
 | 2420 | round flange set-screw angular separation | 90 | S296 | 296: round flange front view | labelled |
+| 2500 | Square flange 3 width K | 16 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2501 | Square flange 4 width K | 19 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2502 | Square flange 5 width K | 20 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2503 | Square flange 6 width K | 22 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2504 | Square flange 8 width K | 22 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2505 | Square flange 8M width K | 22 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2506 | Square flange 10 width K | 23 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2507 | Square flange 10M width K | 23 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2508 | Square flange 12 width K | 28 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2509 | Square flange 13 width K | 30 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2510 | Square flange 15 width K | 32 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2511 | Square flange 16 width K | 33 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2512 | Square flange 18 width K | 39 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2513 | Square flange 20 width K | 39 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2514 | Square flange 25 width K | 44 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2515 | Square flange 30 width K | 52 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2516 | Square flange 35 width K | 65 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2517 | Square flange 40 width K | 75 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
+| 2518 | Square flange 50 width K | 90 | S294 | 294: standard and long sleeve dimensions table, K column | labelled |
 
 Data tables (every row cites a source id and page):
 
@@ -430,19 +449,22 @@ Data tables (every row cites a source id and page):
 - `data/mounting-taps.csv`: 8 rows
 - `data/refused.csv`: 50 rows
 - `data/sizes.csv`: 19 rows
+- `data/square-availability.csv`: 7 rows
+- `data/square-sizes.csv`: 19 rows
+- `data/square-types.csv`: 7 rows
 - `data/thick-availability.csv`: 8 rows
 - `data/thick-sizes.csv`: 12 rows
 - `data/thick-types.csv`: 8 rows
 - `data/types.csv`: 11 rows
 
-Sources hash: `sha256:a56eeb32942bae33edf8997fe018a7c136cc929743b717fb1d25737a830d5f26` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:3a4a7fe08be092af9be278861963a7522625a7a1ea839d31aedde56cdb1b93c3` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 103.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 102.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -451,7 +473,7 @@ Sources hash: `sha256:a56eeb32942bae33edf8997fe018a7c136cc929743b717fb1d25737a83
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Incomplete port: square, compact, end mounting and slit/clamp geometries remain unimplemented.
+- Incomplete port: thick square, compact, end mounting and slit/clamp geometries remain unimplemented.
 - Supplied MB screws are metadata only, not modeled. Set-screw taps and their angular placement are not modeled; printed thread, axial positions and 90 degree angular separation are runtime GAP rows.
 - Tapped mounting M1 is modeled as nominal cylinders; thread helices are a runtime GAP.
 - No chamfers, surface finish thickness or supplied screws modeled. Geometry, diagnostic front overlays and preview await CI; side overlays are absent.
@@ -464,7 +486,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sth.flanged-shaft-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:a56eeb32942bae33edf8997fe018a7c136cc929743b717fb1d25737a830d5f26"
+  "sources_hash": "sha256:3a4a7fe08be092af9be278861963a7522625a7a1ea839d31aedde56cdb1b93c3"
 }
 ```
 

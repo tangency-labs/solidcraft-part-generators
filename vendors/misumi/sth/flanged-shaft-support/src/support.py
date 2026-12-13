@@ -15,6 +15,9 @@ MOUNTING_TAPS = {r['key']: r for r in read('mounting-taps')}
 THICK_SIZES = {r['key']: r for r in read('thick-sizes')}
 THICK_TYPES = {r['key']: r for r in read('thick-types')}
 THICK_AVAILABILITY = {r['key']: set(r['sizes'].split('|')) for r in read('thick-availability')}
+SQUARE_SIZES = {r['key']: r for r in read('square-sizes')}
+SQUARE_TYPES = {r['key']: r for r in read('square-types')}
+SQUARE_AVAILABILITY = {r['key']: set(r['sizes'].split('|')) for r in read('square-availability')}
 KNOWN_TYPES = {r['key'] for r in read('known-types')}
 REFUSED = {r['key']: r['standard'] for r in read('refused')}
 @dataclass(frozen=True)
@@ -25,7 +28,9 @@ class Support:
     accessory: str = "NONE"
 
     @property
-    def type_spec(self): return (THICK_TYPES if self.part_type in THICK_TYPES else TYPES)[self.part_type]
+    def type_spec(self): return (SQUARE_TYPES if self.square else THICK_TYPES if self.part_type in THICK_TYPES else TYPES)[self.part_type]
+    @property
+    def square(self): return self.part_type in SQUARE_TYPES
     @property
     def thick(self): return self.part_type in THICK_TYPES
     @property
@@ -45,7 +50,7 @@ class Support:
     def mounting_d(self):
         return float(MOUNTING_TAPS[self.size]['thread_d'] if self.part_type.endswith('T') else self.spec['hole_d'])
     @property
-    def spec(self): return (THICK_SIZES if self.thick else SIZES)[self.size]
+    def spec(self): return (SQUARE_SIZES if self.square else THICK_SIZES if self.thick else SIZES)[self.size]
 def parse(code, **opts):
     code = code.strip().upper()
     if code.startswith(('E-', 'C-')):
@@ -59,6 +64,12 @@ def parse(code, **opts):
     match = re.fullmatch(r'([A-Z]+)([0-9]+M?)', base)
     if not match: raise ValueError('ordering rule: type followed by catalog size; alterations not modeled')
     typ, size = match.groups()
+    if typ in SQUARE_TYPES:
+        if size not in SQUARE_SIZES:
+            raise ValueError('size not listed in 2019 US p.294')
+        if size not in SQUARE_AVAILABILITY[typ]:
+            raise ValueError('type/size not available in 2019 US p.294 Available Types table')
+        return Support(code, typ, size, 'MB' if separator else 'NONE')
     if typ in THICK_TYPES:
         if size not in THICK_SIZES:
             raise ValueError('size not listed in 2019 US p.296')

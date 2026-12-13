@@ -56,7 +56,7 @@ class STH(unittest.TestCase):
         self.assertTrue(any(row[0] is False for row in rows))
 
     def test_known_types_are_explicit_catalog_entries(self):
-        for typ in s.KNOWN_TYPES - s.TYPES.keys() - s.THICK_TYPES.keys():
+        for typ in s.KNOWN_TYPES - s.TYPES.keys() - s.THICK_TYPES.keys() - s.SQUARE_TYPES.keys():
             with self.assertRaisesRegex(ValueError, 'valid type, not modelled'):
                 s.parse(typ+'12')
         for typ in ('STHINVENTED', 'SSTHRBL', 'BTHS', 'NONSENSE'):
@@ -166,8 +166,8 @@ class STH(unittest.TestCase):
                     s.parse(code[1:])
             else:
                 accepted.add(s.parse(code).code)
-        self.assertEqual(accepted, {typ+size for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY).items()
-                                    for size in sizes} | {typ+size+"-MB" for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY).items()
+        self.assertEqual(accepted, {typ+size for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY | s.SQUARE_AVAILABILITY).items()
+                                    for size in sizes} | {typ+size+"-MB" for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY | s.SQUARE_AVAILABILITY).items()
                                     for size in sizes})
 
     def test_mb_accessory_catalog_rules(self):
@@ -324,7 +324,7 @@ class STH(unittest.TestCase):
             self.assertEqual(rows['set-screw tap count'][2], str(count))
 
     def test_h7_limits_are_asymmetric_for_every_catalog_size(self):
-        for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY).items():
+        for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY | s.SQUARE_AVAILABILITY).items():
             for size in sizes:
                 part = s.parse(typ+size)
                 nominal = float(size.rstrip('M'))
@@ -341,7 +341,7 @@ class STH(unittest.TestCase):
                         self.assertIs(row[0], passes)
 
     def test_long_sleeve_second_station_is_a_declared_gap(self):
-        for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY).items():
+        for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY | s.SQUARE_AVAILABILITY).items():
             for size in sizes:
                 part = s.parse(typ+size)
                 rows = {row[1]:row for row in c.evaluate(part, {}, []).rows}
@@ -356,7 +356,7 @@ class STH(unittest.TestCase):
 
     def test_tilted_mounting_holes_fail_for_every_supported_size(self):
         from math import sin, cos, radians
-        for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY).items():
+        for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY | s.SQUARE_AVAILABILITY).items():
             for size in sizes:
                 part = s.parse(typ+size)
                 pitch = float(part.spec['pitch'])/2
@@ -384,7 +384,7 @@ class STH(unittest.TestCase):
         self.assertTrue(all(row[0] for row in rows if row[1].startswith('mounting hole ')))
 
     def test_flange_wall_diameter_is_independent_of_envelope(self):
-        for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY).items():
+        for typ, sizes in (s.AVAILABILITY | s.THICK_AVAILABILITY | s.SQUARE_AVAILABILITY).items():
             for size in sizes:
                 part = s.parse(typ+size)
                 spec = part.spec

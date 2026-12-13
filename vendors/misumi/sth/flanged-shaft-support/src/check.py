@@ -2,7 +2,7 @@
 from runtime.check import Rows, run_measure, hole_cylinders
 from math import isfinite
 
-def evaluate(part, measurement, faces, flange_thickness=None):
+def evaluate(part, measurement, faces, flange_thickness=None, square_width=None):
     r = Rows()
     s = part.spec
     source = 'S296 p.296' if part.thick else 'S294 p.294'
@@ -24,7 +24,8 @@ def evaluate(part, measurement, faces, flange_thickness=None):
              if abs(h['axis'][1]) <= 1e-6 and abs(h['axis'][2]) <= 1e-6]
     central = [h for h in holes if abs(h['origin'][1])+abs(h['origin'][2]) < .005]
     central.sort(key=lambda h: h['radius'])
-    bore = central[0] if len(central) == 3 else None
+    expected_cylinders = 3
+    bore = central[0] if len(central) == expected_cylinders else None
     sleeve = central[1] if len(central) == 3 else None
     flange = central[2] if len(central) == 3 else None
     # An envelope alone does not establish a circular flange. Check the
@@ -55,6 +56,8 @@ def evaluate(part, measurement, faces, flange_thickness=None):
     if part.part_type.endswith('T'):
         r.rows.append(('GAP', 'mounting thread M1 detail', str(part.mounting_d), '-', '', source,
                        'DECLARED GAP: nominal mounting cylinders only; thread helices not modeled.'))
+    if part.square:
+        r.num('square flange width K', float(s['square_width']), square_width, .005, source)
     screw_key = 'long_screw_at' if long else 'screw_at'
     for key in (screw_key, 'thread_d'):
         r.rows.append(('GAP', key, s[key], '-', '', source, 'DECLARED GAP: independent probes not implemented; taps omitted. No measured pass claimed.'))
@@ -95,15 +98,31 @@ def thickness_probe(part):
     s = part.spec
     from math import sqrt
     diagonal = (float(s['sleeve_d']) + float(s['flange_d'])) / (4*sqrt(2))
+    if part.square:
+        diagonal = (float(s['sleeve_d']) + float(s['square_width'])) / (4*sqrt(2))
     return {'command': 'inspect.measure', 'params': {'items': [
         {'type': 'face', 'body': part.code, 'point': [x, diagonal, diagonal]}
         for x in (0, float(s['flange_t']))]}}
 
 
+def square_probe(part):
+    """Measure opposing diagonal flats directly; printed width K is normal to them."""
+    from math import sqrt
+    q = float(part.spec['square_width'])/(2*sqrt(2))
+    return {'command': 'inspect.measure', 'params': {'items': [
+        {'type': 'face', 'body': part.code,
+         'point': [float(part.spec['flange_t'])/2, sign*q, sign*q]}
+        for sign in (-1, 1)]}}
+
+
 def check(part, design, out):
-    result = run_measure(design, [
+    probes = [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},
-        thickness_probe(part)], out, 'sth-support')
+        thickness_probe(part)]
+    if part.square:
+        probes.append(square_probe(part))
+    result = run_measure(design, probes, out, 'sth-support')
     faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
-    return evaluate(part, result[0], faces, result[2].get('distance_mm'))
+    return evaluate(part, result[0], faces, result[2].get('distance_mm'),
+                    result[3].get('distance_mm') if part.square else None)

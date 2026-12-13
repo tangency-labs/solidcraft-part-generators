@@ -1,0 +1,68 @@
+"""Square support routing and independent printed flat-width measurement."""
+import importlib
+import math
+import unittest
+
+BASE = 'vendors.misumi.sth.flanged-shaft-support.src.'
+s = importlib.import_module(BASE+'support')
+c = importlib.import_module(BASE+'check')
+
+
+class SquareSupport(unittest.TestCase):
+    def test_square_availability(self):
+        for typ in s.SQUARE_TYPES:
+            for size in s.SQUARE_SIZES:
+                with self.subTest(code=typ+size):
+                    if size not in s.SQUARE_AVAILABILITY[typ]:
+                        with self.assertRaisesRegex(ValueError, 'Available Types'):
+                            s.parse(typ+size)
+                    else:
+                        part = s.parse(typ+size+'-MB')
+                        self.assertTrue(part.square)
+                        self.assertEqual(part.spec, s.SQUARE_SIZES[size])
+                        self.assertIsNotNone(part.screws)
+
+    def test_independent_width_missing_and_wrong_fail(self):
+        for size, spec in s.SQUARE_SIZES.items():
+            part = s.parse('STHSB'+size)
+            for measured in (None, float(spec['square_width'])-1,
+                             float(spec['square_width']), float(spec['square_width'])+1):
+                rows = c.evaluate(part, {}, [], square_width=measured).rows
+                row = next(r for r in rows if r[1] == 'square flange width K')
+                self.assertEqual(row[0], measured == float(spec['square_width']))
+
+    def test_flat_and_thickness_probes_are_inside_the_faces(self):
+        for size, spec in s.SQUARE_SIZES.items():
+            part = s.parse('STHSB'+size)
+            h, k = float(spec['flange_d']), float(spec['square_width'])
+            # Circle remains at all four extrema; diagonal flats intersect it.
+            self.assertLess(h/math.sqrt(2), k)
+            self.assertLess(k, h)
+            for item in c.square_probe(part)['params']['items']:
+                x,y,z = item['point']
+                self.assertAlmostEqual(abs(y)+abs(z), k/math.sqrt(2))
+                self.assertLess(math.hypot(y,z), h/2)
+            for item in c.thickness_probe(part)['params']['items']:
+                x,y,z = item['point']
+                self.assertLess(abs(y)+abs(z), k/math.sqrt(2))
+                self.assertGreater(math.hypot(y,z), float(spec['sleeve_d'])/2)
+
+    def test_square_only_availability_exclusions(self):
+        for code in ('SSTHS3', 'SSTHS4', 'SSTHS5', 'SSTHS18',
+                     'ATHS8M', 'ATHS10M', 'ATHS13', 'ATHS18', 'ATHS30', 'ATHS50'):
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'Available Types'):
+                s.parse(code)
+
+    def test_recipe_diagonal_flats_use_printed_k_for_every_row(self):
+        import json
+        from pathlib import Path
+        commands = json.loads((Path(s.__file__).parent.parent /
+                               'parametric/sth-square/sth-square.recipe.json').read_text())['commands']
+        cuts = [item for item in commands if item['command'] == 'solid.extrude']
+        self.assertEqual(len(cuts), 4)
+        self.assertTrue(all(item['params']['operation'] == 'cut' for item in cuts))
+        for item in commands:
+            if item['command'] == 'config.row':
+                size = item['params']['name'].rstrip('L')
+                self.assertEqual(item['params']['values']['param:square_width'],
+                                 s.SQUARE_SIZES[size]['square_width'])

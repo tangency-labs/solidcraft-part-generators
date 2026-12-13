@@ -47,3 +47,10 @@ is not guaranteed. Supplied screws remain metadata only.
 Thick-sleeve front overlays use the p.296 shared schematic, 0.608 pt
 outline. They remain diagnostic GAPs; side overlays and independent
 second scale references remain outstanding.
+
+Square standard and long-sleeve supports (2019 US p.294) now have a separate
+`sth-square` recipe: STHSB, STHS, SSTHS, ATHS, STHSBL, STHSL and SSTHSL.
+The circular rim is trimmed by four named diagonal flats using printed K.
+The independent checker measures K between opposite flat faces. Availability
+follows the square columns, including no SSTHS in sizes 3–5. These recipes
+and diagnostic overlays await CI; this is not a Checked generator.
