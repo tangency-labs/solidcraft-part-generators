@@ -1,0 +1,67 @@
+"""Draft recipe routing and source constraints, without building geometry."""
+import csv
+import json
+from pathlib import Path
+import tomllib
+import unittest
+
+from vendors.misumi.scs.collar.src.catalog import slit_samples, slit_selection, _rows
+from vendors.misumi.scs.collar.src.tables import tables
+
+ROOT = Path(__file__).resolve().parent.parent
+DESIGN = ROOT / 'vendors/misumi/scs/collar/parametric/scs-slit'
+
+
+class SlitDraft(unittest.TestCase):
+    def test_all_unambiguous_availability_cells(self):
+        codes = slit_samples()
+        self.assertEqual(len(codes), len(set(codes)))
+        expected = {typ + r['D'] + '-' + r['B']
+                    for r in _rows('slit-standard') if r['types']
+                    and not any('/' in r[k] for k in ('D1', 'M', 'd', 'R', 'X', 'Y'))
+                    for typ in r['types'].split('|')}
+        self.assertEqual(set(codes), expected)
+        for code in codes:
+            with self.subTest(code=code):
+                row = slit_selection(code)
+                self.assertEqual(row['source'], 'US332')
+                self.assertEqual(row['page'], '2019 US p.332')
+
+    def test_unavailable_and_ambiguous_codes(self):
+        for code in ('SCSAB3-8', 'SCS60-22', 'SCS8-10', 'PSCS20-15',
+                     'SCSAW25-15', 'SCS5-9', 'SCS03-8', 'SCS3-08',
+                     'SCS3-8-T', 'SCS3.0-8'):
+            with self.subTest(code=code), self.assertRaises(ValueError):
+                slit_selection(code)
+        with self.assertRaisesRegex(ValueError, 'US standard code: SCSAW6-8'):
+            slit_selection('C-SCSAW6-8')
+
+    def test_recipe_rows_and_tables_follow_independent_source(self):
+        recipe = json.loads((DESIGN / 'scs-slit.recipe.json').read_text())
+        configs = {c['params']['name']: c['params']['values']
+                   for c in recipe['commands'] if c['command'] == 'config.row'}
+        manifest = tomllib.loads((DESIGN / 'generator.toml').read_text())
+        self.assertEqual(set(configs), set(manifest['rows']))
+        for code in slit_samples():
+            row = slit_selection(code)
+            values = configs[row['D'] + '-' + row['B']]
+            for param, column in {'bore_d':'D', 'width':'B', 'outer_d':'D1',
+                                  'slit_w':'W', 'screw_x':'X', 'counterbore_y':'Y',
+                                  'clearance_d':'d', 'head_r':'R'}.items():
+                self.assertEqual(float(values['param:' + param]), float(row[column]))
+            z = list(map(float, row['Z'].split(':')))
+            self.assertLessEqual(z[0], float(values['param:slit_end']))
+            self.assertGreaterEqual(z[-1], float(values['param:slit_end']))
+            self.assertEqual(manifest['rows'][row['D'] + '-' + row['B']]['status'], 'needs_review')
+        for name, expected in tables('scs-slit').items():
+            with (DESIGN / 'tables' / name).open(newline='') as stream:
+                self.assertEqual(list(csv.reader(stream)), expected)
+
+    def test_no_fillet_fit_claim(self):
+        recipe = json.loads((DESIGN / 'scs-slit.recipe.json').read_text())
+        self.assertFalse(any('fillet' in c['command'] for c in recipe['commands']))
+        # Printed screw seats must fit axially for every represented size.
+        for code in slit_samples():
+            row = slit_selection(code)
+            self.assertLessEqual(2 * float(row['R']), float(row['B']))
+            self.assertGreater(float(row['D1']), float(row['D']))

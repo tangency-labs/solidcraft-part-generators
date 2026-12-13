@@ -191,3 +191,34 @@ def shoulder_samples():
     return [typ + r['D'] + '-' + r['Ds'] for r in _rows('shoulder')
             for typ in r['types'].split('|')
             if typ not in ('SCSNAW', 'SCSNAB', 'SCSLAW', 'SCSLAB')]
+
+
+def slit_selection(code):
+    """Select unambiguous p.332 rows for the draft recipe, not model support.
+
+    Parenthesized alternatives are preserved as evidence and refused until
+    their material applicability is established. Z intervals remain intervals.
+    """
+    code = code.strip().upper()
+    message = refusal(code)
+    if message:
+        raise ValueError(message)
+    match = re.fullmatch(r'(SCSAW|SCSAB|SCSA|PSCS|SSCS|SCS)([1-9][0-9]*)-([1-9][0-9]*)', code)
+    if not match:
+        raise ValueError('slit standard rule: TYPE<D>-<B>, integer D and B; no added options')
+    typ, bore, width = match.groups()
+    row = next((r for r in _rows('slit-standard') if r['D'] == bore and r['B'] == width), None)
+    if row is None:
+        raise ValueError('D and B must be listed in 2019 US p.332')
+    if typ not in row['types'].split('|'):
+        raise ValueError('type unavailable for this D and B in 2019 US p.332')
+    if any('/' in row[k] for k in ('D1', 'M', 'd', 'R', 'X', 'Y')):
+        raise ValueError('CONFLICT: parenthesized alternatives need material applicability review (p.332)')
+    return dict(row, type=typ)
+
+
+def slit_samples():
+    """Unambiguous availability only; draft geometry is incomplete."""
+    return [typ + r['D'] + '-' + r['B'] for r in _rows('slit-standard')
+            if not any('/' in r[k] for k in ('D1', 'M', 'd', 'R', 'X', 'Y'))
+            for typ in r['types'].split('|') if typ]

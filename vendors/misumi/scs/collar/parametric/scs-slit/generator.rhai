@@ -1,0 +1,20 @@
+// Draft only. Root registration is withheld until all printed features exist.
+fn resolve(fields) {
+    let typ = fields.part_type.to_upper();
+    let key = fields.bore.to_string() + "-" + fields.width_code.to_string();
+    let types = table("sizes", key, "types");
+    if types == () {
+        refuse("invalid", "D and B must be listed unambiguously in 2019 US p.332; parenthesized alternatives are not modeled");
+    }
+    let allowed = types.to_string().split("|");
+    if !allowed.contains(typ) {
+        refuse("invalid", "type unavailable for this D and B in 2019 US p.332");
+    }
+    let params = #{ part_type: typ, bore: fields.bore.to_string(), width_code: fields.width_code.to_string() };
+    let props = #{ part_number: typ + key, description: "Draft slit collar: clamp thread, chamfers and tolerances not modeled. Z uses the printed lower bound. Not verified by MISUMI." };
+    #{ configuration: key.to_string(), parameters: params, properties: props }
+}
+
+fn fields(configuration, parameters) {
+    #{ part_type: parameters.part_type, bore: parameters.bore, width_code: parameters.width_code }
+}

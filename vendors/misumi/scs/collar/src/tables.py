@@ -1,0 +1,11 @@
+"""Reproduce draft design tables from independently cited catalog data."""
+from .catalog import _rows
+
+
+def tables(design):
+    if design != 'scs-slit':
+        raise ValueError(design)
+    rows = [r for r in _rows('slit-standard') if r['types']
+            and not any('/' in r[k] for k in ('D1', 'M', 'd', 'R', 'X', 'Y'))]
+    return {'sizes.csv': [['key', 'types']] + [
+        [r['D'] + '-' + r['B'], r['types']] for r in rows]}
