@@ -18,3 +18,18 @@ class MeasurementEvidenceTests(unittest.TestCase):
             with self.subTest(response=response):
                 with self.assertRaisesRegex(ValueError, 'No measured faces.*test_Block1'):
                     checker.measured_faces('test_Block1', response)
+
+
+class EdgeEvidenceTests(unittest.TestCase):
+    def test_supported_wrappers_preserve_boundaries(self):
+        edges = [dict(start=[0, 0, 0], end=[1, 0, 0],
+                      mid=[.5, 0, 0], length=1)]
+        for response in ({'edges': edges}, [{'edges': edges}]):
+            self.assertIs(checker.measured_edges('test_Block1', response), edges)
+
+    def test_missing_boundaries_name_the_body(self):
+        for response in ({}, {'edges': []}, [], [{'edges': []}],
+                         {'edges': None}, {'edges': 'invalid'}):
+            with self.subTest(response=response):
+                with self.assertRaisesRegex(ValueError, 'No measured edges.*test_Block1'):
+                    checker.measured_edges('test_Block1', response)

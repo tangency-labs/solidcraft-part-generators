@@ -235,6 +235,18 @@ def measured_faces(name, result):
     return faces
 
 
+def measured_edges(name, result):
+    """Require boundary evidence before measuring depths and side steps."""
+    payload = result
+    if isinstance(payload, list) and len(payload) == 1:
+        payload = payload[0]
+    edges = payload.get('edges') if isinstance(payload, dict) else None
+    if not isinstance(edges, list) or not edges:
+        raise ValueError(f'No measured edges for existing HG body {name}; '
+                         'cannot measure depths or side steps')
+    return edges
+
+
 def check(part, design, out):
     result = run_measure(design, [{'command': 'inspect.measure', 'params': {}}], out, 'hg-envelope')
     bodies = {b['name']: b for b in result[0]['bodies']}
@@ -245,7 +257,9 @@ def check(part, design, out):
         raise ValueError('Incomplete HG face measurement responses')
     faces = {n: measured_faces(n, v) for (n,b),v in zip(selected,face_results)}
     edge_results = run_measure(design, [{'command':'model.edges','params':{'body':n}} for n,b in selected], out, 'hg-depths') if selected else []
-    edges = {n: v['edges'] for (n,b),v in zip(selected,edge_results)}
+    if len(edge_results) != len(selected):
+        raise ValueError('Incomplete HG edge measurement responses')
+    edges = {n: measured_edges(n, v) for (n,b),v in zip(selected,edge_results)}
     rail = next((b for n, b in bodies.items() if n.endswith('_Rail')), None)
     if part.kind != 'block':
         rail_datums(rows, part, rail['bbox'] if rail else None)
