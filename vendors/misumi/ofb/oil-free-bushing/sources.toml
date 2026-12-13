@@ -24,7 +24,7 @@ catalogue = "MISUMI FA 2019 US: bronze straight and shoulder oil-free bushings"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0448.pdf"
 pages = "449: SHBZ/SHBR/SHFZ ordering tables; d, D, N, L, H, t and fit deviations"
 status = "published"
-notes = "Special Bronze Castings; lubrication required. SHBZ F7/m6, SHBR E7/r6, SHFZ E7/r6. Length deviations -0.3/-0.1 mm; shoulder t deviations -0.1/0 mm. Housing and stopper dimensions are recommendations, not part dimensions. H is checked at its printed nominal value without an invented fit tolerance. The section views print two bore end rounds R0.5-2, a 15-degree inlet guide of axial length 1-2.5 mm, straight outside chamfer C0.3-0.5, and SHFZ two flange chamfers C0.3-0.5 and shoulder root R0.3-0.5 mm. End details remain individual runtime GAP rows. Bronze recipes use printed fit midpoints, including shoulder thickness; its independent face-to-face check fails absent or out-of-band measurements. Material metadata uses the printed Special Bronze Castings label; lubrication is required. The geometry guarantee remains incomplete."
+notes = "Special Bronze Castings; lubrication required. SHBZ F7/m6, SHBR E7/r6, SHFZ E7/r6. Length deviations -0.3/-0.1 mm; shoulder t deviations -0.1/0 mm. Housing and stopper dimensions are recommendations, not part dimensions. H is checked at its printed nominal value without an invented fit tolerance. The section views print two bore end rounds R0.5-2, a 15-degree inlet guide of axial length 1-2.5 mm, straight outside chamfer C0.3-0.5, and SHFZ two flange chamfers C0.3-0.5 and shoulder root R0.3-0.5 mm. End details are transcribed in bronze-end-details.csv and remain individual runtime GAP rows. Bronze recipes use printed fit midpoints, including shoulder thickness; its independent face-to-face check fails absent or out-of-band measurements. Material metadata uses the printed Special Bronze Castings label; lubrication is required. The geometry guarantee remains incomplete."
 
 [[source]]
 id = "S447"
@@ -32,7 +32,7 @@ catalogue = "MISUMI FA 2019 US: F7 flange integrated oil-free bushings"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0446_001.pdf"
 pages = "447: MPTZ/MPTSZ/MPTNZ F7 ordering table and dimensioned views"
 status = "published"
-notes = "d F7, D h7, L, H, T, t, d1, d2, P.C.D., W, F and A transcribed independently. W applies to square flanges; F and A to compact flanges. Mounting hole count from the views. Length deviations -0.3/-0.1 mm; T deviations -0.1/0 mm. High Tensile Brass Alloy with graphite. End treatments and guide detail remain unmodeled. No mass or density claim."
+notes = "d F7, D h7, L, H, T, t, d1, d2, P.C.D., W, F and A transcribed independently. W applies to square flanges; F and A to compact flanges. Mounting hole count from the views. Length deviations -0.3/-0.1 mm; T deviations -0.1/0 mm. High Tensile Brass Alloy with graphite. End treatments and guide detail are transcribed in flange-end-details.csv, including detail A opposite-side extent 2-4 mm. They remain unmodeled runtime GAP rows. No mass or density claim."
 
 [[source]]
 id = "S1"

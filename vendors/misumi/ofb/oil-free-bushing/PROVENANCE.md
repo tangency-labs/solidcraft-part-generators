@@ -25,13 +25,15 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 Data tables (every row cites a source id and page):
 
+- `data/bronze-end-details.csv`: 13 rows
 - `data/bronze-sizes.csv`: 33 rows
+- `data/flange-end-details.csv`: 18 rows
 - `data/flange-sizes.csv`: 36 rows
 - `data/refusals.csv`: 29 rows
 - `data/straight-end-details.csv`: 9 rows
 - `data/straight-sizes.csv`: 42 rows
 
-Sources hash: `sha256:f884bbffc2fec0512a1df6a5bf5db260728918206a022a20002ded6c051ad11e` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:0e24fb24363037405034b65b9a856a4350493d526692d7bba3394e641b5673b7` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -60,7 +62,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.ofb.oil-free-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:f884bbffc2fec0512a1df6a5bf5db260728918206a022a20002ded6c051ad11e"
+  "sources_hash": "sha256:0e24fb24363037405034b65b9a856a4350493d526692d7bba3394e641b5673b7"
 }
 ```
 

@@ -7,6 +7,7 @@ import math
 
 from runtime.check import GAP, hole_cylinders
 from .flange import catalogue
+from .end_details import details
 from .flange_check import evaluate as envelope
 
 
@@ -52,14 +53,10 @@ def evaluate(code, measurement, faces, flange_thickness=None, recess_depths=()):
         rows.num('P.C.D. mounting circle ' + str(index+1), pitch, actual, 0, source)
         rows.num('t counterbore depth ' + str(index+1), float(spec['counterbore_depth_mm']),
                  recess_depths[index] if index < len(recess_depths) else None, 0, source)
-    for label, printed in [
-            ('inlet guide axial length', '1 to 3 mm'),
-            ('inlet guide angle', '15 deg'),
-            ('detail A radius', 'R1 to R3 mm'),
-            ('detail A angle', '10 deg'),
-            ('detail A extent', '3 to 7 mm')]:
-        rows.rows.append((GAP, label, printed, '-', '', source,
-                          'Printed section-view label; end treatment not modeled.'))
+    for detail in details(spec['type']):
+        citation = detail['source'] + ' 2019 US p.' + detail['page']
+        rows.rows.append((GAP, detail['dimension'], detail['printed'], '-', '', citation,
+                          detail['view'] + ': printed dimension; end treatment not modeled.'))
     return rows
 
 

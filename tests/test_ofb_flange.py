@@ -137,3 +137,22 @@ class RoundMeasurements(unittest.TestCase):
                 self.assertEqual(items[0]['point'][0], 0)
                 self.assertGreater(items[1]['point'][0], 0)
             self.assertTrue(any(row[0] is False and row[1].startswith('t counterbore') for row in rows))
+
+
+class EndDetailInventory(unittest.TestCase):
+    def test_cited_end_labels_cover_every_flange_size(self):
+        from ofb_flange_src.end_details import details
+        from ofb_flange_src.round_check import evaluate
+        for code in samples():
+            row = catalogue(code)
+            labels = details(row['type'])
+            self.assertEqual(len(labels), 6, code)
+            for detail in labels:
+                self.assertEqual((detail['source'], detail['page'], detail['status']),
+                                 ('S447', '447', 'published'))
+                self.assertLessEqual(float(detail['lower']), float(detail['upper']))
+            if row['type'] == 'MPTZ':
+                gaps = {r[1]: r for r in evaluate(code, {}, []).rows if r[0] == 'GAP'}
+                for detail in labels:
+                    self.assertEqual(gaps[detail['dimension']][2], detail['printed'])
+                self.assertEqual(gaps['detail A opposite-side extent'][2], '2 to 4 mm')

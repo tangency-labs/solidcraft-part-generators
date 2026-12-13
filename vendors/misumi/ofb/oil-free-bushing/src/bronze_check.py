@@ -7,6 +7,7 @@ import math
 
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
 from .bronze import catalogue
+from .end_details import details
 
 
 def evaluate(code, measurement, faces, shoulder_distance=None):
@@ -52,21 +53,10 @@ def evaluate(code, measurement, faces, shoulder_distance=None):
                  'Printed nominal H; no tolerance stated. Exact nominal check, not a fit guarantee.')
         interval('t flange thickness', limits(float(spec['flange_t_mm']), 'flange_t'),
                  shoulder_distance)
-    # These labels appear in the section views, not in the size table. Keep
-    # every omitted feature visible instead of silently passing an envelope.
-    details = [
-        ('bore end rounds (2)', 'R0.5 to R2 mm'),
-        ('inlet guide angle', '15 deg'),
-        ('inlet guide axial length', '1 to 2.5 mm'),
-    ]
-    if spec['type'] == 'SHFZ':
-        details += [('flange outer chamfers (2)', 'C0.3 to C0.5 mm'),
-                    ('shoulder root round', 'R0.3 to R0.5 mm')]
-    else:
-        details += [('outside end chamfer', 'C0.3 to C0.5 mm')]
-    for label, printed in details:
-        rows.rows.append((GAP, label, printed, '-', '', source,
-                          'Printed section-view dimension; end treatment not modeled.'))
+    for detail in details(spec['type']):
+        citation = detail['source'] + ' 2019 US p.' + detail['page']
+        rows.rows.append((GAP, detail['dimension'], detail['printed'], '-', '', citation,
+                          detail['view'] + ': printed dimension; end treatment not modeled.'))
     return rows
 
 
