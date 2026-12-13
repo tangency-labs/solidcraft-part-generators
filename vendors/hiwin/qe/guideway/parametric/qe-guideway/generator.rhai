@@ -1,8 +1,11 @@
 // G99TE24-2410 printed p.108. Validation is separate from geometry readiness.
 fn take_prefix(text, choices, rule) {
     for choice in choices {
-        if text.starts_with(choice) {
-            return [choice, text.sub_string(choice.len())];
+        let matches = text.starts_with(choice);
+        if matches {
+            let prefix_length = choice.len();
+            let rest = text.sub_string(prefix_length);
+            return [choice, rest];
         }
     }
     refuse("invalid", rule);
@@ -11,23 +14,31 @@ fn take_prefix(text, choices, rule) {
 fn digits(text) {
     let value = "";
     for ch in text.chars() {
-        if !"0123456789".contains(ch) { break; }
+        let is_digit = "0123456789".contains(ch);
+        if !is_digit { break; }
         value += ch;
     }
-    [value, text.sub_string(value.len())]
+    let digit_count = value.len();
+    let rest = text.sub_string(digit_count);
+    [value, rest]
 }
 
-fn catalogue(code) {
-    let normalised = code.to_upper();
-    normalised.replace(" ", "");
-    let pieces = normalised.split("+");
+fn catalog(code) {
+    let normalized = code.to_upper();
+    normalized.replace(" ", "");
+    let pieces = normalized.split("+");
     let core = pieces[0];
     let seen = [];
     let protection = "SS";
     let cap = false;
-    for i in 1..pieces.len() {
+    let piece_count = pieces.len();
+    for i in 1..piece_count {
         let option = pieces[i];
-        if seen.contains(option) || !["ZZ", "DD", "KK", "RC"].contains(option) {
+        let repeated = seen.contains(option);
+        let options = ["ZZ", "DD", "KK", "RC"];
+        let supported = options.contains(option);
+        let invalid_option = repeated || !supported;
+        if invalid_option {
             refuse("invalid", "p.108: options must be distinct ZZ, DD, KK or RC");
         }
         seen.push(option);
@@ -39,8 +50,10 @@ fn catalogue(code) {
     }
     let prefix = take_prefix(core, ["EGR", "QER", "QEH", "QEW"],
         "p.108: expected QE block or EG/QE rail");
-    let rail_only = ["EGR", "QER"].contains(prefix[0]);
-    let square = prefix[0] == "QEH";
+    let prefix_name = prefix[0];
+    let rail_prefixes = ["EGR", "QER"];
+    let rail_only = rail_prefixes.contains(prefix_name);
+    let square = prefix_name == "QEH";
     let size_field = take_prefix(prefix[1], ["15", "20", "25", "30", "35"],
         "p.108: size must be 15, 20, 25, 30 or 35");
     let size = size_field[0];
@@ -54,7 +67,10 @@ fn catalogue(code) {
         if square && mount_field[0] == "B" {
             refuse("invalid", "pp.116–118: square blocks have top mounting A only");
         }
-        block_key = prefix[0] + size + load_field[0] + mount_field[0];
+        block_key = prefix_name;
+        block_key += size;
+        block_key += load_field[0];
+        block_key += mount_field[0];
         tail = mount_field[1];
         if tail.starts_with("E") { special = true; tail = tail.sub_string(1); }
         kind = "block";
@@ -65,7 +81,9 @@ fn catalogue(code) {
     if !rail_only {
         let number = digits(tail);
         if number[0] != "" {
-            if number[0].starts_with("0") { refuse("invalid", "p.108: block count must be positive with no leading zero"); }
+            let count_text = number[0];
+            let leading_zero = count_text.starts_with("0");
+            if leading_zero { refuse("invalid", "p.108: block count must be positive with no leading zero"); }
             count = number[0];
             tail = number[1];
             kind = "assembly";
@@ -120,7 +138,7 @@ fn catalogue(code) {
 }
 
 fn resolve(fields) {
-    let parsed = catalogue(fields.code);
+    let parsed = catalog(fields.code);
     refuse("not_modelled", "QE geometry and vector proof are incomplete; no insertion available");
 }
 
