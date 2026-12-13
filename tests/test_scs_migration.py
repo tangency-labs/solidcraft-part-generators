@@ -184,3 +184,58 @@ class ThroughHoleCatalog(unittest.TestCase):
                               ('C-SCSMAW6-8', 'not sold on MISUMI US')]:
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, message):
                 select(code)
+
+
+class UrethaneCatalog(unittest.TestCase):
+    def test_every_ordering_cell_and_conflict(self):
+        from vendors.misumi.scs.collar.src.catalog import _rows, urethane_selection, urethane_samples
+        codes = urethane_samples()
+        self.assertEqual(len(codes), len(set(codes)))
+        self.assertEqual(len(codes), 119)
+        for family, count in [('standard', 16), ('compact', 9)]:
+            rows = _rows('urethane-' + family)
+            self.assertEqual(len(rows), count)
+            for row in rows:
+                for material in _rows('urethane-types'):
+                    if material['family'] != family:
+                        continue
+                    typ = material['type']
+                    code = typ + row['D'] + ('-' + row['B'] if family == 'compact' else '')
+                    with self.subTest(code=code):
+                        if family == 'standard' and row['D'] == '12':
+                            self.assertNotIn(code, codes)
+                            with self.assertRaisesRegex(ValueError, 'CONFLICT'):
+                                urethane_selection(code)
+                        elif typ in row['types'].split('|'):
+                            self.assertIn(code, codes)
+                            self.assertEqual(urethane_selection(code)['source'], 'US343')
+                        else:
+                            self.assertNotIn(code, codes)
+                            with self.assertRaisesRegex(ValueError, 'unavailable'):
+                                urethane_selection(code)
+
+    def test_width_grammar_and_printed_exceptions(self):
+        from vendors.misumi.scs.collar.src.catalog import urethane_selection as select
+        self.assertEqual(select('SCSPD8')['B'], '18')
+        self.assertEqual(select('scspdj10-10')['B1'], '8')
+        self.assertEqual(select('SCD35')['Z'], '17.5:21')
+        self.assertEqual(select('SSCDJ50-21')['M'], 'M8')
+        for code, rule in [('SCD8-18', 'omit'), ('SCDJ8', 'required'),
+                           ('SCDJ8-18', 'B must be 10'), ('SCD7', 'D must'),
+                           ('SCD08', 'integer'), ('SCD8-N', 'no added options'),
+                           ('SSCD50', 'unavailable'), ('SCSPD3', 'starred'),
+                           ('SCSPDJ40-15', 'starred'), ('E-SCD8', 'not sold on MISUMI US')]:
+            with self.subTest(code=code), self.assertRaisesRegex(ValueError, rule):
+                select(code)
+
+    def test_dimensions_and_relationships(self):
+        from vendors.misumi.scs.collar.src.catalog import _rows
+        for family in ('standard', 'compact'):
+            for row in _rows('urethane-' + family):
+                with self.subTest(family=family, bore=row['D']):
+                    self.assertEqual(float(row['B1']) + float(row['t']), float(row['B']))
+                    self.assertLess(2 * float(row['R']), float(row['B1']))
+                    self.assertGreater(float(row['D1']), float(row['D']))
+                    z = list(map(float, row['Z'].split(':')))
+                    self.assertEqual(z, sorted(z))
+                    self.assertEqual(row['page'], '2019 US p.343')

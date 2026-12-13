@@ -115,3 +115,45 @@ def through_samples():
     return [typ + row['D'] + '-' + row['B']
             for row in _rows('through-holes') if row['ordering_conflict'] == 'false'
             for typ in row['types'].split('|')]
+
+
+def urethane_selection(code):
+    """Audit p.343 ordering tables; success does not establish model support.
+
+    Standard widths are fixed and omitted from the code. Compact widths are
+    required, even when the bore uniquely determines the width.
+    """
+    code = code.strip().upper()
+    message = refusal(code)
+    if message:
+        raise ValueError(message)
+    match = re.fullmatch(r'(PSCSPDJ|SSCSPDJ|SCSPDJ|PSCDJ|SSCDJ|SCDJ|PSCSPD|SSCSPD|SCSPD|PSCD|SSCD|SCD)([1-9][0-9]*)(?:-([1-9][0-9]*))?', code)
+    if not match:
+        raise ValueError('urethane rule: standard TYPE<D>; compact TYPE<D>-<B>; integer dimensions; no added options')
+    typ, bore, width = match.groups()
+    material = next(r for r in _rows('urethane-types') if r['type'] == typ)
+    family = material['family']
+    if family == 'standard' and width is not None:
+        raise ValueError('standard urethane rule: B is fixed; omit the width from TYPE<D> (p.343)')
+    if family == 'compact' and width is None:
+        raise ValueError('compact urethane rule: B is required in TYPE<D>-<B> (p.343)')
+    row = next((r for r in _rows('urethane-' + family) if r['D'] == bore), None)
+    if row is None:
+        raise ValueError('D must be listed in the 2019 US p.343 ' + family + ' table')
+    if any(r['family'] == family and r['D'] == bore for r in _rows('urethane-conflicts')):
+        raise ValueError('CONFLICT: p.343 standard D12 has D1=35 in main table and D1=40 in comparison table')
+    if width is not None and width != row['B']:
+        raise ValueError('B must be ' + row['B'] + ' for D' + bore + ' (2019 US p.343)')
+    if typ not in row['types'].split('|'):
+        raise ValueError('unavailable: p.343 starred sizes exclude split types; standard SSCD excludes D50')
+    return dict(row, **{key: value for key, value in material.items()
+                        if key not in ('source', 'page')})
+
+
+def urethane_samples():
+    """Enumerate every p.343 available ordering combination."""
+    return [typ + r['D'] + ('-' + r['B'] if family == 'compact' else '')
+            for family in ('standard', 'compact') for r in _rows('urethane-' + family)
+            if not any(c['family'] == family and c['D'] == r['D']
+                       for c in _rows('urethane-conflicts'))
+            for typ in r['types'].split('|')]

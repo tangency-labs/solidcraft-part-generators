@@ -45,3 +45,10 @@ unambiguous ordering combinations. All D18 combinations remain refused: the
 shared D18/D20 availability cells and starred widths conflict with the D18
 `tapped only` footnote. M is the clamp screw; M1 is the independent mounting
 thread. No aluminum equivalence is inferred from a product URL.
+
+The p.343 urethane audit includes standard and compact dimensional tables,
+material and accessory tables, common labels, and ordering-code selection.
+Standard codes omit width; compact codes require their printed width suffix.
+Standard D12 remains a source conflict: D1 is 35 in the main table and 40 in
+the size-comparison table. Its codes are refused pending clarification.
+These audit tables do not provide an insertable collar design.

@@ -1,0 +1,13 @@
+type,family,geometry,material,finish,screw_material,accessory_quantity,source,page
+SCD,standard,slit,1045 carbon steel or equivalent,black oxide coating,4137 alloy steel or equivalent,1,US343,2019 US p.343
+SCSPD,standard,split,1045 carbon steel or equivalent,black oxide coating,4137 alloy steel or equivalent,1,US343,2019 US p.343
+PSCD,standard,slit,1045 carbon steel or equivalent,electroless nickel plating,304 stainless steel or equivalent,1,US343,2019 US p.343
+PSCSPD,standard,split,1045 carbon steel or equivalent,electroless nickel plating,304 stainless steel or equivalent,1,US343,2019 US p.343
+SSCD,standard,slit,304 stainless steel or equivalent,NONE,304 stainless steel or equivalent,1,US343,2019 US p.343
+SSCSPD,standard,split,304 stainless steel or equivalent,NONE,304 stainless steel or equivalent,1,US343,2019 US p.343
+SCDJ,compact,slit,1045 carbon steel or equivalent,black oxide coating,4137 alloy steel or equivalent,2,US343,2019 US p.343
+SCSPDJ,compact,split,1045 carbon steel or equivalent,black oxide coating,4137 alloy steel or equivalent,2,US343,2019 US p.343
+PSCDJ,compact,slit,1045 carbon steel or equivalent,electroless nickel plating,304 stainless steel or equivalent,2,US343,2019 US p.343
+PSCSPDJ,compact,split,1045 carbon steel or equivalent,electroless nickel plating,304 stainless steel or equivalent,2,US343,2019 US p.343
+SSCDJ,compact,slit,304 stainless steel or equivalent,NONE,304 stainless steel or equivalent,2,US343,2019 US p.343
+SSCSPDJ,compact,split,304 stainless steel or equivalent,NONE,304 stainless steel or equivalent,2,US343,2019 US p.343
