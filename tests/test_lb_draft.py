@@ -109,7 +109,7 @@ class LinearBushingDraft(unittest.TestCase):
 
 
 class LinearBushingCheck(unittest.TestCase):
-    def measure(self, code='LMU12', bore=6, split=False, eccentric=False, root=True, distances=None, volume_delta=0, axial_shift=0):
+    def measure(self, code='LMU12', bore=6, split=False, eccentric=False, root=True, distances=None, volume_delta=0, axial_shift=0, bore_axis=None, bore_origin=None):
         from unittest.mock import patch
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         part = gen.module('bushing').parse(code)
@@ -117,8 +117,8 @@ class LinearBushingCheck(unittest.TestCase):
         outer = float(spec['outer_d']) / 2
         faces = [dict(cylinder=dict(radius=outer, axis=[1, 0, 0], origin=[0, 0, 0]))]
         if bore is not None:
-            faces.append(dict(cylinder=dict(radius=bore, axis=[1, 0, 0],
-                                           origin=[0, 1 if eccentric else 0, 0])))
+            faces.append(dict(cylinder=dict(radius=bore, axis=bore_axis or [1, 0, 0],
+                                           origin=bore_origin or [0, 1 if eccentric else 0, 0])))
             if split:
                 faces.append(dict(cylinder=dict(radius=bore, axis=[-1, 0, 0], origin=[7, 0, 0])))
         if root and float(spec['groove_w']):
@@ -179,6 +179,19 @@ class LinearBushingCheck(unittest.TestCase):
         for args in (dict(bore=6.2), dict(bore=None), dict(eccentric=True)):
             rows = self.measure(**args)
             self.assertFalse(next(r[0] for r in rows if r[1] == 'shaft bore'))
+
+    def test_tilted_bore_fails_even_with_nominal_diameter_and_volume(self):
+        import math
+        # Unit axes within the former .999 X-direction filter still put the
+        # bore well off center at the far end. Test both signs and planes.
+        for dy, dz in ((.01, 0), (-.01, 0), (0, .01), (0, -.01)):
+            with self.subTest(dy=dy, dz=dz):
+                rows = self.measure(bore_axis=[math.sqrt(1-dy*dy-dz*dz), dy, dz])
+                self.assertFalse(next(r[0] for r in rows if r[1] == 'shaft bore'))
+
+    def test_axis_origin_may_be_anywhere_on_same_line(self):
+        rows = self.measure(bore_axis=[-1, 0, 0], bore_origin=[100, 0, 0])
+        self.assertTrue(next(r[0] for r in rows if r[1] == 'shaft bore'))
 
     def test_omissions_are_gaps_without_invented_measurements(self):
         gaps = [r for r in self.measure() if r[0] == 'GAP']

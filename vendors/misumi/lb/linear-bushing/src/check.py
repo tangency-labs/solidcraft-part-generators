@@ -79,9 +79,24 @@ def check(part, design, out):
         dimension(rows, part, key+str(axis), key, hi[axis]-lo[axis] if lo and hi else None)
     # The helper groups cylindrical surfaces, including the outside of the sleeve.
     # Select the innermost coaxial wall without using the expected shaft diameter.
-    cylinders = [h for h in hole_cylinders(faces)
-                 if abs(h['axis'][0]) > .999
-                 and math.hypot(h['origin'][1], h['origin'][2]) < .005]
+    # Test each cylinder's axis at both end planes. An X component near one
+    # alone admits a tilted bore (up to 2.56 degrees at the old .999 cutoff).
+    # The .005 mm allowance is a numerical datum check for this nominal recipe,
+    # not a claim to certify the catalog's physical bearing eccentricity.
+    length = float(part.spec['length'])
+    def on_sleeve_axis(cylinder):
+        axis, origin = cylinder['axis'], cylinder['origin']
+        if abs(axis[0]) < 1e-12:
+            return False
+        for end in (0, length):
+            travel = (end-origin[0])/axis[0]
+            offset = math.hypot(origin[1]+travel*axis[1],
+                                origin[2]+travel*axis[2])
+            if offset > .005:
+                return False
+        return True
+
+    cylinders = [h for h in hole_cylinders(faces) if on_sleeve_axis(h)]
     radii = sorted(h['radius'] for h in cylinders)
     bore = 2*radii[0] if len(radii) >= 2 else None
     dimension(rows, part, 'shaft bore', 'shaft_d', bore)
