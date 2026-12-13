@@ -85,6 +85,10 @@ def expression_errors(expression, parameters):
 
 def audit(generator=GEN):
     from runtime.rhai_depth import depths
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("cg_reader_depth", generator / "src/reader_depth.py")
+    guard = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(guard)
 
     failures = []
     manifest = tomllib.loads((generator / 'generator.toml').read_text())
@@ -103,6 +107,9 @@ def audit(generator=GEN):
                 failures.append(f'{path.relative_to(generator)}: {path.stat().st_size} bytes exceeds file limit')
         reader = (package / 'generator.rhai').read_text()
         failures.extend(f'{package.name}: {error}' for error in reader_errors(reader))
+        for name, depth, _ in guard.budgets(reader):
+            if depth > 10:
+                failures.append(f"{package.name} {name}: conservative depth {depth} exceeds 10")
         metadata = tomllib.loads((package / 'generator.toml').read_text())
         for name, row in metadata.get('rows', {}).items():
             if row.get('status') not in {'verified', 'needs_review', 'not_modelled'}:

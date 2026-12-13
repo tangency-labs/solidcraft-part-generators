@@ -99,7 +99,7 @@ class CGBlockRecipe(unittest.TestCase):
                          'protection'} <= declared)
         self.assertFalse({'m', 'mm', 'in', 'deg'} & declared)
         reader = (GEN / 'parametric/cg-block/generator.rhai').read_text()
-        self.assertIn('if kind != "block"', reader)
+        self.assertIn('= kind != "block";', reader)
         self.assertIn('DD end geometry is not implemented', reader)
         self.assertEqual(table_hook().tables('cg-block'), table_hook().tables('cg-guideway'))
 
@@ -268,3 +268,27 @@ class CGFlangeSpans(unittest.TestCase):
             depth = 'outer_hole_depth' if i <= 4 else 'hole_depth'
             self.assertEqual(holes[f'MountingHole{i}']['height'], depth)
             self.assertEqual(holes[f'MountingHole{i}']['base'][2], 'assembly_height-'+depth)
+
+
+class CGReaderDepth(unittest.TestCase):
+    def guard(self):
+        spec = importlib.util.spec_from_file_location('cg_depth', GEN / 'src/reader_depth.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_all_reader_functions_fit_ci_budget(self):
+        for path in (GEN / 'parametric').glob('*/generator.rhai'):
+            for name, depth, _ in self.guard().budgets(path.read_text()):
+                with self.subTest(design=path.parent.name, function=name):
+                    self.assertLessEqual(depth, 10)
+
+    def test_guard_counts_loop_calls_indexes_and_else_chains(self):
+        guard = self.guard()
+        simple = 'fn f() { while ready { advance(); } }'
+        nested = 'fn f() { while pos < tail.len() && digits.contains(tail.sub_string(pos, 1)) { advance(); } }'
+        self.assertGreater(guard.measure(nested), guard.measure(simple))
+        self.assertGreater(guard.measure('fn f() { use_value(a[b[c[d]]]); }'), 10)
+        self.assertGreater(guard.measure('if a {} else if b {} else if c {} else {}'),
+                           guard.measure('if a {}'))
+        self.assertEqual(guard.budgets('fn f() { let text = "{[()] }"; // }\n }')[0][1], 0)
