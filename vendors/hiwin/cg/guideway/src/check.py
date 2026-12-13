@@ -1,10 +1,11 @@
 """Independent printed-dimension inventory; never read parametric tables.
 
-Measurements use catalogue labels qualified by component, e.g. block.H.
+Measurements use catalog labels qualified by component, e.g. block.H.
 Absent geometric measurements fail. Mass remains an explicit GAP until a
-catalogue material and independent density source have been established.
+catalog material and independent density source have been established.
 """
 import csv
+from dataclasses import replace
 import math
 from pathlib import Path
 from runtime.check import Rows, GAP, hole_cylinders, run_measure
@@ -100,7 +101,7 @@ def single_body_bounds(measurement):
 def rail_measurements(measurement, faces, mounting):
     """Extract rail X width, Y length, Z height and vertical mounting axes.
 
-    No design parameters or catalogue dimensions are used for extraction.
+    No design parameters or catalog dimensions are used for extraction.
     A single rail body is required. Cylinder groups use measured radii, so a
     wrong diameter cannot be silently replaced by its expected value.
     Axial depths are extracted separately from circular boundary edges.
@@ -223,7 +224,7 @@ def evaluate_rail(part, measurement, faces, edges=()):
     for i in range(count):
         station = stations[i] if i < len(stations) else (None, None)
         rows.num(f'rail hole {i+1} from first end', end+i*pitch, station[0], 1e-6, source)
-        rows.num(f'rail hole {i+1} on centreline', 0, station[1], 1e-6, source)
+        rows.num(f'rail hole {i+1} on centerline', 0, station[1], 1e-6, source)
     last = measured['rail.L']-stations[-1][0] if stations else None
     rows.num('rail last end distance', end, last, 1e-6, source)
     if part.mounting == 'R':
@@ -237,7 +238,7 @@ def evaluate_rail(part, measurement, faces, edges=()):
             y, x = positions[i] if i < len(positions) else (None, None)
             rows.num(f'rail counterbore {i+1} from first end', end+i*pitch,
                      y-bounds[0][1] if y is not None and bounds else None, 1e-6, source)
-            rows.num(f'rail counterbore {i+1} on centreline', 0,
+            rows.num(f'rail counterbore {i+1} on centerline', 0,
                      x-(bounds[0][0]+bounds[1][0])/2 if x is not None and bounds else None,
                      1e-6, source)
     return rows
@@ -247,7 +248,7 @@ def block_measurements(measurement, faces):
     """Extract envelope and a four-hole rectangular grid in X/Y.
 
     Coordinates are relative to the measured body, so translation cannot
-    supply an assembly-height datum. No catalogue value selects cylinders.
+    supply an assembly-height datum. No catalog value selects cylinders.
     Six-hole flanges have outer rows at C and a centre row at C1.
     """
     bounds = single_body_bounds(measurement)
@@ -372,11 +373,11 @@ def assembly_bounds(measurement):
     return rail, sorted(bounds, key=lambda box: (box[0][1], box[0][0], box[0][2]))
 
 
-def evaluate_assembly(part, measurement):
+def evaluate_assembly(part, measurement, components=()):
     """Check every block's assembly datums against the measured rail bottom.
 
-    Bounds cannot establish raceways, hole patterns or internal dimensions.
-    Those rows deliberately remain failures, never nominal-value fallbacks.
+    Per-body face and edge replies establish mounting patterns and depths.
+    Bounds alone cannot establish internal dimensions; absent replies fail.
     Both lateral overhangs and every block are checked independently.
     """
     if part.kind != 'assembly':
@@ -392,7 +393,36 @@ def evaluate_assembly(part, measurement):
         measured.update({'block.W': hi[0]-lo[0], 'block.L': hi[1]-lo[1],
                          'block.H': hi[2]-rail[0][2], 'block.H1': lo[2]-rail[0][2],
                          'block.N': rail[0][0]-lo[0]})
+    component_rows = []
+    for index, box in enumerate(([rail] + blocks) if rail else []):
+        matches = [item for item in components if single_body_bounds(item[0]) == box]
+        # Never borrow another component's faces or silently select a duplicate.
+        faces, edges = matches[0][1:] if len(matches) == 1 else ([], [])
+        body_measurement = {'bodies': [{'closed': True, 'bbox': {'min': box[0], 'max': box[1]}}]}
+        if index == 0:
+            component = replace(part, kind='rail', model=None, count=0)
+            extracted, _ = rail_measurements(body_measurement, faces, part.mounting)
+            depths = rail_depths(body_measurement, faces, edges, part.mounting)
+            if depths and all(d is not None for _, d in depths):
+                extracted['rail.depth' if part.mounting == 'T' else 'rail.h'] = depths[0][1]
+            measured.update(extracted)
+            checked = evaluate_rail(component, body_measurement, faces, edges)
+            prefix = 'component rail '
+        else:
+            component = replace(part, kind='block', length=None, count=1)
+            extracted, _ = block_measurements(body_measurement, faces)
+            depths = block_depths(body_measurement, faces, edges)
+            if len(depths) == 4 and all(d is not None for _, _, d in depths):
+                extracted['block.l'] = depths[0][2]
+            if index == 1:
+                measured.update(extracted)
+            checked = evaluate_block(component, body_measurement, faces, edges)
+            prefix = f'component block {index} '
+        for row in checked.rows:
+            if row[1] not in ('block.H', 'block.H1', 'block.N'):
+                component_rows.append((row[0], prefix + row[1], *row[2:]))
     rows = evaluate(part, measured)
+    rows.rows.extend(component_rows)
     spec = BLOCKS[part.model]
     source = spec['source'] + ' p.' + spec['page']
     rows.eq('assembly closed body count', part.count+1,
@@ -425,7 +455,20 @@ def check(part, design, out):
         replies = run_measure(design, [
             {'command': 'inspect.measure', 'params': {}},
         ], out, 'cg-assembly')
-        return evaluate_assembly(part, replies[0])
+        measurement = replies[0]
+        bodies = measurement.get('bodies', [])
+        names = [body.get('name') for body in bodies]
+        components = []
+        if all(isinstance(name, str) and name for name in names) and len(set(names)) == len(names):
+            for body in bodies:
+                geometry = run_measure(design, [
+                    {'command': 'model.faces', 'params': {'body': body['name']}},
+                    {'command': 'model.edges', 'params': {'body': body['name']}},
+                ], out, f'cg-assembly-component-{len(components)}')
+                faces, edges = [reply[key] if isinstance(reply, dict) else reply[0][key]
+                                for reply, key in zip(geometry, ('faces', 'edges'))]
+                components.append(({'bodies': [body]}, faces, edges))
+        return evaluate_assembly(part, measurement, components)
     replies = run_measure(design, [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},

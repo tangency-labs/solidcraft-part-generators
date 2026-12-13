@@ -27,3 +27,10 @@ of the standard plastic end jig and covered rail on page 149, section (6).
 The checker does not substitute the bare rail height for HC. These rows fail
 until independently measured geometry is available. The optional metal end jig
 has its own cited transcription, but no ordering selector is claimed for it.
+
+Assembly checks additionally request faces and edges separately for each uniquely
+named measured body. They associate replies by measured bounds, without using
+component names to choose the rail. Each block has its own mounting-pattern
+and depth rows; the rail has every station, diameter and depth checked.
+Missing or duplicate component replies cannot establish a passing hole row.
+These adapters have synthetic regression coverage only, pending CI geometry.

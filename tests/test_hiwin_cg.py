@@ -549,3 +549,45 @@ class CGCoverStrip(unittest.TestCase):
         for suffix in ('', '+RC'):
             part = cg.parse('CGR25R280P'+suffix)
             self.assertFalse(any(n.startswith('cover_jig.') for n,_,_ in self.checker.requirements(part)))
+
+
+class CGAssemblyInterfaces(unittest.TestCase):
+    setUpClass = classmethod(CGAssemblyChecks.setUpClass.__func__)
+    assembly = CGAssemblyChecks.assembly
+
+    def test_every_blocks_pattern_is_checked_separately(self):
+        import copy
+        for model, spec in cg.BLOCKS.items():
+            part, measurement = self.assembly(model, (41, -13, 71))
+            rail, blocks = self.checker.assembly_bounds(measurement)
+            components = []
+            for lo, hi in blocks:
+                b, c, diameter = (float(spec[k]) for k in ('B', 'C', 'M'))
+                pairs = [(x, y) for x in ((lo[0]+hi[0]-b)/2, (lo[0]+hi[0]+b)/2)
+                         for y in ((lo[1]+hi[1]-c)/2, (lo[1]+hi[1]+c)/2)]
+                if model.endswith('C'):
+                    c1 = float(spec['C1'])
+                    pairs.extend(((lo[0]+hi[0])/2, y)
+                                 for y in ((lo[1]+hi[1]-c1)/2, (lo[1]+hi[1]+c1)/2))
+                faces = [{'cylinder': {'radius': diameter/2, 'origin': [x, y, 0],
+                                      'axis': [0, 0, 1]}} for x, y in pairs]
+                components.append(({'bodies': [{'closed': True, 'bbox': {'min': lo, 'max': hi}}]}, faces, []))
+            for defect in (None, 'second diameter', 'duplicate', 'missing'):
+                replies = copy.deepcopy(components)
+                if defect == 'second diameter':
+                    for face in replies[1][1]:
+                        face['cylinder']['radius'] += .5
+                elif defect == 'duplicate':
+                    replies.append(copy.deepcopy(replies[1]))
+                elif defect == 'missing':
+                    replies.pop()
+                rows = self.checker.evaluate_assembly(part, measurement, replies).rows
+                for index in (1, 2):
+                    row = next(r for r in rows if r[1] == f'component block {index} block.M')
+                    self.assertIs(row[0], index == 1 or defect is None, (model, defect, index))
+
+    def test_no_faces_never_establishes_assembly_holes(self):
+        part, measurement = self.assembly('CGH25CA')
+        rows = self.checker.evaluate_assembly(part, measurement).rows
+        for name in ('component rail rail.d', 'component block 1 block.M', 'component block 2 block.M'):
+            self.assertIs(next(r for r in rows if r[1] == name)[0], False)
