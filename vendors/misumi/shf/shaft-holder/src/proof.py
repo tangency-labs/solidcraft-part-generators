@@ -1,7 +1,7 @@
-"""Per-size diagnostic overlays of the shared US p.307 front view."""
-from .holder import parse, SIZES
+"""Per-size diagnostic overlays of the shared US p.307 front views."""
+from .holder import parse, SIZES, WIDE_SIZES
 
-# The catalog prints one schematic for all standard sizes. Keep each size's
+# The catalog prints one schematic for all sizes. Keep each size's
 # calibration explicit; configurable H is applied only when resolving a code.
 DRAWINGS = {
     size: dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf',
@@ -10,12 +10,16 @@ DRAWINGS = {
 }
 
 
+WIDE_DRAWINGS = {size: dict(url="https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf",
+    page=0, clip=[859, 500, 916, 570], stroke_pt=.539) for size in WIDE_SIZES}
+
 def drawing(code):
     part = parse(code)
     height = part.height + float(part.spec['top_extra'])
-    return dict(DRAWINGS[part.size], size_mm=(float(part.spec['L']), height),
+    metadata = WIDE_DRAWINGS if part.part_type.endswith('N') else DRAWINGS
+    return dict(metadata[part.size], size_mm=(float(part.spec['L']), height),
                 origin_mm=(0, height/2), plane='x', at=0, pad=.1,
-                source_html='MISUMI 2019 US p.307, standard slit support front view')
+                source_html='MISUMI 2019 US p.307, slit support front view')
 
 
 def outline(code, pdf, spec):
@@ -43,7 +47,7 @@ def independent(code, props, build):
 
 def notes(code, props, drw):
     return [
-        'The catalog reuses one schematic front view for every standard SHST size. '
+        'The catalog reuses one schematic front view for every SHST size. '
         'This overlay is diagnostic, not a drawing-match claim. Printed dimensions '
         'win; no geometry was tuned to this drawing.',
         f"Two-axis calibration from printed L and H1 gives x/y scale ratio "

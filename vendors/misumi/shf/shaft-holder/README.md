@@ -1,6 +1,6 @@
 # MISUMI shaft holders
 
-Draft recipe for US SHST standard T-shaped slit supports, 2019 US p.307.
+Draft recipe for US SHST standard and wide T-shaped slit supports, 2019 US p.307.
 Selectable and 0.1 mm configurable heights use the printed table. Steel,
 stainless steel and aluminum finishes share the same nominal geometry.
 Economy E-/C- codes are refused, with their known US replacement.
@@ -8,7 +8,7 @@ Economy E-/C- codes are refused, with their known US replacement.
 The model is a named T-profile extrusion with shaft bore, slit and mounting
 holes plus the clamp clearance hole, counterbore and nominal tapped-jaw
 thread envelope. It is not Checked.
-The thread helix, thread minor diameter and hardware are omitted; wide types,
+The thread helix, thread minor diameter and hardware are omitted;
 side slit types, dowel types and SHA remain unmodeled and are refused.
 See the root lane notes for outstanding scope and proof work.
 
@@ -21,3 +21,7 @@ Per-size proof hooks locate the shared p.307 front-view schematic at the
 extrusion start face x=0. Printed L and H1 calibrate both axes; proof notes
 report the scale ratio and half-stroke uncertainty for the requested size and
 height. These overlays are diagnostic and have not been executed in CI.
+
+Wide SHST uses the separate p.307 table, including 5052 aluminum for SHSTAN.
+D8–25 have two mounting holes and one clamp; D30–50 use a second recipe
+with four mounting holes and two clamps at quarter-depth stations.

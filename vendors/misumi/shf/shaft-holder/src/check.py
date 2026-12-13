@@ -4,10 +4,12 @@ from runtime.check import Rows, run_measure, hole_cylinders
 
 def evaluate(part, measurement, faces, planar=None):
     rows = Rows()
+    double = part.part_type.endswith('N') and int(part.size) >= 30
+    stations = [float(part.spec['T'])/4, 3*float(part.spec['T'])/4] if double else [float(part.spec['T'])/2]
     s = {k: float(v) for k, v in part.spec.items()
          if k in ('D', 'L', 'top_extra', 'T', 'S', 'W', 'L1', 'mount_d',
                   'E', 'screw_d', 'd2', 'd1', 'counter_depth', 'slit')}
-    source = 'S307 2019 US p.307 standard slit support table'
+    source = 'S307 2019 US p.307 slit support table'
     bodies = measurement.get('bodies', [])
     rows.eq('one closed support', 1, len(bodies) if all(b.get('closed') for b in bodies) else 0, source)
     if not bodies:
@@ -29,28 +31,28 @@ def evaluate(part, measurement, faces, planar=None):
                           ('foot center', (lo[1]+hi[1])/2)]:
         rows.num(label, 0, actual, .005, source)
     rows.num('shaft center L/2', 0, bore['origin'][1] if bore else None, .005, source)
-    mounts = sorted([h for h in holes if abs(h['axis'][2])>.999],key=lambda h:h['origin'][1])
-    rows.eq('mounting hole count',2,len(mounts),source)
-    # Always report both printed locations. Missing holes are failures, and
-    # surplus cylinders must not be assigned an invented third location.
-    for i in range(2):
-        h = mounts[i] if len(mounts) == 2 else None
-        rows.num('mount d '+str(i),s['mount_d'],2*h['radius'] if h else None,.005,source)
-        rows.num('mount center T/2 '+str(i), s['T']/2, h['origin'][0] if h else None, .005, source)
-        rows.num('mount center '+str(i),(-1 if i==0 else 1)*s['L1']/2,h['origin'][1] if h else None,.005,source)
-    rows.num('L1', s['L1'],
-             mounts[1]['origin'][1]-mounts[0]['origin'][1] if len(mounts) == 2 else None,
-             .005, source)
+    mounts = [h for h in holes if abs(h['axis'][2])>.999]
+    rows.eq('mounting hole count', 2*len(stations), len(mounts), source)
+    for station, x in enumerate(stations):
+        prefix = '' if station == 0 else 'second station '
+        group = sorted([h for h in mounts if abs(h['origin'][0]-x)<.005],
+                       key=lambda h:h['origin'][1])
+        for i in range(2):
+            h = group[i] if len(group) == 2 else None
+            rows.num(prefix+'mount d '+str(i), s['mount_d'], 2*h['radius'] if h else None, .005, source)
+            rows.num(prefix+'mount center T/2 '+str(i), x, h['origin'][0] if h else None, .005, source)
+            rows.num(prefix+'mount center '+str(i), (-1 if i==0 else 1)*s['L1']/2, h['origin'][1] if h else None, .005, source)
+        rows.num(prefix+'L1', s['L1'], group[1]['origin'][1]-group[0]['origin'][1] if len(group)==2 else None, .005, source)
     clamps = [h for h in holes if abs(h['axis'][1]) > .999]
-    rows.eq('clamp cylindrical surfaces', 3, len(clamps), source)
-    for key in ('d2', 'd1', 'screw_d'):
-        candidates = [h for h in clamps if abs(2*h['radius']-s[key]) < .005]
-        cylinder = candidates[0] if len(candidates) == 1 else None
-        rows.num(key, s[key], 2*cylinder['radius'] if cylinder else None, .005, source)
-        rows.num(key+' center T/2', s['T']/2,
-                 cylinder['origin'][0] if cylinder else None, .005, source)
-        rows.num(key+' E', s['E'],
-                 cylinder['origin'][2]-part.height if cylinder else None, .005, source)
+    rows.eq('clamp cylindrical surfaces', 3*len(stations), len(clamps), source)
+    for station, x in enumerate(stations):
+        prefix = '' if station == 0 else 'second station '
+        for key in ('d2', 'd1', 'screw_d'):
+            candidates = [h for h in clamps if abs(2*h['radius']-s[key]) < .005 and abs(h['origin'][0]-x)<.005]
+            cylinder = candidates[0] if len(candidates) == 1 else None
+            rows.num(prefix+key, s[key], 2*cylinder['radius'] if cylinder else None, .005, source)
+            rows.num(prefix+key+' center T/2', x, cylinder['origin'][0] if cylinder else None, .005, source)
+            rows.num(prefix+key+' E', s['E'], cylinder['origin'][2]-part.height if cylinder else None, .005, source)
     # A nominal major-diameter envelope does not claim a thread helix or
     # tapping drill diameter. Check the printed axial extent independently.
     if part.spec['tap_mode'] == 'blind':
@@ -71,6 +73,9 @@ def evaluate(part, measurement, faces, planar=None):
                               'DECLARED GAP: planar probe results unavailable'))
         else:
             rows.num(key, s[key], planar.get(key), .005, source)
+    if double and part.spec['tap_mode'] == 'blind':
+        rows.rows.append(('GAP', 'second station tapped jaw depth', part.spec['tap_depth'], '-', '', source,
+                          'DECLARED GAP: second blind end face probe not implemented'))
     if part.size in ('3','4'):
         if planar is None:
             rows.rows.append(('GAP','slit extension','4','-','',source,
@@ -85,6 +90,7 @@ def check(part, design, out):
     # Probe flat interiors, away from mounting holes, bore and profile corners.
     x = s['T']/4
     jaw_z = part.height+(s['D']/2+s['E']-s['d1']/2)/2
+    clamp_x = s['T']/4 if part.part_type.endswith('N') and int(part.size)>=30 else s['T']/2
     pairs = [
         ([x, (s['W']+s['L1']-s['mount_d'])/4, 0],
          [x, (s['W']+s['L1']-s['mount_d'])/4, s['S']]),
@@ -94,9 +100,9 @@ def check(part, design, out):
          [x, s['slit']/2, jaw_z]),
         # Outer jaw plane versus the annular counterbore shoulder. The
         # shoulder point is halfway between the two printed radii.
-        ([s['T']/2, s['W']/2,
+        ([clamp_x, s['W']/2,
           part.height+s['E']+(s['top_extra']-s['E']+s['d1']/2)/2],
-         [s['T']/2, s['W']/2-s['counter_depth'],
+         [clamp_x, s['W']/2-s['counter_depth'],
           part.height+s['E']+(s['d1']+s['d2'])/4]),
     ]
     keys = ['S', 'W', 'slit', 'counter_depth']
@@ -109,9 +115,9 @@ def check(part, design, out):
     if part.spec['tap_mode'] == 'blind':
         # Compare the slit wall with the flat end of the nominal thread
         # envelope. Both points are on real faces, away from their edges.
-        pairs.append(([s['T']/2, -s['slit']/2,
+        pairs.append(([clamp_x, -s['slit']/2,
                        part.height+(s['E']+s['top_extra'])/2],
-                      [s['T']/2, -s['slit']/2-float(part.spec['tap_depth']),
+                      [clamp_x, -s['slit']/2-float(part.spec['tap_depth']),
                        part.height+s['E']]))
         keys.append('tapped jaw depth')
     commands = [{'command':'inspect.measure','params':{}},

@@ -22,6 +22,16 @@ params = {}
 examples = ["SHSTM8-25", "SHSTB12-15"]
 negative_examples = ["E-SHSTM8-25", "SHA10"]
 [inputs]
-type = { choices = ["SHSTB", "SHSTM", "SHSTS", "SHSTA", "SHSTD", "SHSTBH", "SHSTMH", "SHSTSH", "SHSTAH", "SHSTDH"] }
+type = { choices = ["SHSTB", "SHSTM", "SHSTS", "SHSTA", "SHSTD", "SHSTBH", "SHSTMH", "SHSTSH", "SHSTAH", "SHSTDH", "SHSTBN", "SHSTMN", "SHSTSN", "SHSTAN"] }
 [guarantee]
-not_guaranteed = ["Draft: standard SHST only; wide, side slit and SHA geometry remain unmodeled.", "Clamp screw, thread helix, thread minor diameter, surface roughness and manufacturing tolerances are not modeled.", "No mass or density is printed for this type."]
+not_guaranteed = ["Draft: standard and wide SHST; side slit and SHA geometry remain unmodeled.", "Clamp screw, thread helix, thread minor diameter, surface roughness and manufacturing tolerances are not modeled.", "No mass or density is printed for this type."]
+
+[[declares.matches]]
+id = "shst-wide"
+generator = "holder"
+pattern = '^SHST[BMSA]N[0-9]+-[0-9]+(?:\.[0-9])?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SHSTMN20-30", "SHSTBN30-40"]
+negative_examples = ["E-SHSTMN20-60"]

@@ -308,3 +308,50 @@ class ShaftSupportMountFailureTests(unittest.TestCase):
                                   'mount center T/2 0', 'mount center T/2 1'):
                         self.assertIs(next(r[0] for r in rows if r[1] == label), False)
                     self.assertFalse(any(r[1] == 'mount d 2' for r in rows))
+
+
+class WideSupportTests(unittest.TestCase):
+    def test_printed_wide_samples_and_topologies(self):
+        samples = set((GEN/'codes.txt').read_text().splitlines())
+        for typ in holder.WIDE_TYPES:
+            for size, row in holder.WIDE_SIZES.items():
+                for height in row['heights'].split('|'):
+                    code = f'{typ}{size}-{height}'
+                    self.assertIn(code, samples)
+                    self.assertEqual(holder.parse(code).spec, row)
+        for code in ('SHSTBN18-30', 'SHSTBN8-10.1', 'SHSTAN50-81'):
+            with self.assertRaises(ValueError):
+                holder.parse(code)
+        for name, double in (('shst-wide', False), ('shst-wide-double', True)):
+            commands = json.loads((GEN/'parametric'/name/(name+'.recipe.json')).read_text())['commands']
+            configs = [c['params'] for c in commands if c['command']=='config.row']
+            self.assertEqual({c['name'] for c in configs},
+                             {s for s in holder.WIDE_SIZES if (int(s)>=30)==double})
+            for row in configs:
+                v = row['values']; depth = float(v['param:depth'])
+                self.assertEqual(float(v['param:station_x']), depth/(4 if double else 2))
+                self.assertEqual(float(v['param:station2_x']), depth*(.75 if double else .5))
+                # The two mounting bores fit within the extrusion at both stations.
+                self.assertGreater(float(v['param:station_x']), float(v['param:mount_d'])/2)
+
+    def test_wide_cylinder_checks_detect_missing_second_station(self):
+        spec = importlib.util.spec_from_file_location('shf_wide_check', GEN/'src/check.py')
+        checker = importlib.util.module_from_spec(spec); spec.loader.exec_module(checker)
+        for size, s in holder.WIDE_SIZES.items():
+            part = holder.parse(f"SHSTBN{size}-{s['heights'].split('|')[0]}")
+            depth, length = float(s['T']), float(s['L'])
+            measurement = {'bodies':[{'closed': True, 'bbox': {
+                'min':[0,-length/2,0], 'max':[depth,length/2,part.height+float(s['top_extra'])]}}]}
+            stations = [depth/4,3*depth/4] if int(size)>=30 else [depth/2]
+            faces = [{'cylinder':{'radius':float(s['D'])/2,'axis':[1,0,0],'origin':[0,0,part.height]}}]
+            for x in stations:
+                for sign in (-1,1):
+                    faces.append({'cylinder':{'radius':float(s['mount_d'])/2,'axis':[0,0,1], 'origin':[x,sign*float(s['L1'])/2,0]}})
+                for key in ('d1','d2','screw_d'):
+                    faces.append({'cylinder':{'radius':float(s[key])/2,'axis':[0,1,0], 'origin':[x,0,part.height+float(s['E'])]}})
+            with self.subTest(size=size):
+                rows = checker.evaluate(part, measurement, faces).rows
+                self.assertFalse([r for r in rows if r[0] is False])
+                if len(stations)==2:
+                    rows = checker.evaluate(part, measurement, faces[:-5]).rows
+                    self.assertIs(next(r[0] for r in rows if r[1]=='second station d1'),False)

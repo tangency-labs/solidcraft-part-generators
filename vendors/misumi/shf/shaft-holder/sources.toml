@@ -2368,3 +2368,2157 @@ status = "labelled"
 source = ["S307"]
 page = "2019 US p.307 standard slit support table, Tightening Screw M"
 note = "Printed M12 Depth 24; nominal cylindrical thread envelope; helix and minor diameter are not modeled. Zero in tap_depth denotes Through, never a zero-depth hole."
+
+[[dimension]]
+id = 280
+item = "Wide SHST D8 D"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 281
+item = "Wide SHST D8 L"
+value = 48
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 282
+item = "Wide SHST D8 top_extra"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 283
+item = "Wide SHST D8 T"
+value = 15
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 284
+item = "Wide SHST D8 S"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 285
+item = "Wide SHST D8 W"
+value = 24
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 286
+item = "Wide SHST D8 L1"
+value = 36
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 287
+item = "Wide SHST D8 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 288
+item = "Wide SHST D8 E"
+value = 11
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 289
+item = "Wide SHST D8 screw_d"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 290
+item = "Wide SHST D8 d2"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 291
+item = "Wide SHST D8 d1"
+value = 11
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 292
+item = "Wide SHST D8 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 293
+item = "Wide SHST D8 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 295
+item = "Wide SHST D8 selectable H"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 296
+item = "Wide SHST D8 selectable H"
+value = 15
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 297
+item = "Wide SHST D8 selectable H"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 298
+item = "Wide SHST D8 selectable H"
+value = 25
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 299
+item = "Wide SHST D8 selectable H"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 300
+item = "Wide SHST D8 selectable H"
+value = 40
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 301
+item = "Wide SHST D10 D"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 302
+item = "Wide SHST D10 L"
+value = 48
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 303
+item = "Wide SHST D10 top_extra"
+value = 19
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 304
+item = "Wide SHST D10 T"
+value = 15
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 305
+item = "Wide SHST D10 S"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 306
+item = "Wide SHST D10 W"
+value = 24
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 307
+item = "Wide SHST D10 L1"
+value = 36
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 308
+item = "Wide SHST D10 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 309
+item = "Wide SHST D10 E"
+value = 12
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 310
+item = "Wide SHST D10 screw_d"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 311
+item = "Wide SHST D10 d2"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 312
+item = "Wide SHST D10 d1"
+value = 11
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 313
+item = "Wide SHST D10 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 314
+item = "Wide SHST D10 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 316
+item = "Wide SHST D10 selectable H"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 317
+item = "Wide SHST D10 selectable H"
+value = 15
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 318
+item = "Wide SHST D10 selectable H"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 319
+item = "Wide SHST D10 selectable H"
+value = 25
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 320
+item = "Wide SHST D10 selectable H"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 321
+item = "Wide SHST D10 selectable H"
+value = 40
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 322
+item = "Wide SHST D10 selectable H"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 323
+item = "Wide SHST D10 selectable H"
+value = 60
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 324
+item = "Wide SHST D12 D"
+value = 12
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 325
+item = "Wide SHST D12 L"
+value = 48
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 326
+item = "Wide SHST D12 top_extra"
+value = 21
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 327
+item = "Wide SHST D12 T"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 328
+item = "Wide SHST D12 S"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 329
+item = "Wide SHST D12 W"
+value = 24
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 330
+item = "Wide SHST D12 L1"
+value = 36
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 331
+item = "Wide SHST D12 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 332
+item = "Wide SHST D12 E"
+value = 14
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 333
+item = "Wide SHST D12 screw_d"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 334
+item = "Wide SHST D12 d2"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 335
+item = "Wide SHST D12 d1"
+value = 11
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 336
+item = "Wide SHST D12 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 337
+item = "Wide SHST D12 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 339
+item = "Wide SHST D12 selectable H"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 340
+item = "Wide SHST D12 selectable H"
+value = 15
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 341
+item = "Wide SHST D12 selectable H"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 342
+item = "Wide SHST D12 selectable H"
+value = 25
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 343
+item = "Wide SHST D12 selectable H"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 344
+item = "Wide SHST D12 selectable H"
+value = 40
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 345
+item = "Wide SHST D12 selectable H"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 346
+item = "Wide SHST D12 selectable H"
+value = 60
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 347
+item = "Wide SHST D13 D"
+value = 13
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 348
+item = "Wide SHST D13 L"
+value = 48
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 349
+item = "Wide SHST D13 top_extra"
+value = 21
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 350
+item = "Wide SHST D13 T"
+value = 18
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 351
+item = "Wide SHST D13 S"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 352
+item = "Wide SHST D13 W"
+value = 24
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 353
+item = "Wide SHST D13 L1"
+value = 36
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 354
+item = "Wide SHST D13 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 355
+item = "Wide SHST D13 E"
+value = 14
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 356
+item = "Wide SHST D13 screw_d"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 357
+item = "Wide SHST D13 d2"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 358
+item = "Wide SHST D13 d1"
+value = 11
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 359
+item = "Wide SHST D13 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 360
+item = "Wide SHST D13 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 362
+item = "Wide SHST D13 selectable H"
+value = 15
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 363
+item = "Wide SHST D13 selectable H"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 364
+item = "Wide SHST D13 selectable H"
+value = 25
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 365
+item = "Wide SHST D13 selectable H"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 366
+item = "Wide SHST D13 selectable H"
+value = 40
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 367
+item = "Wide SHST D13 selectable H"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 368
+item = "Wide SHST D13 selectable H"
+value = 60
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 369
+item = "Wide SHST D15 D"
+value = 15
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 370
+item = "Wide SHST D15 L"
+value = 54
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 371
+item = "Wide SHST D15 top_extra"
+value = 23
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 372
+item = "Wide SHST D15 T"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 373
+item = "Wide SHST D15 S"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 374
+item = "Wide SHST D15 W"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 375
+item = "Wide SHST D15 L1"
+value = 42
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 376
+item = "Wide SHST D15 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 377
+item = "Wide SHST D15 E"
+value = 16
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 378
+item = "Wide SHST D15 screw_d"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 379
+item = "Wide SHST D15 d2"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 380
+item = "Wide SHST D15 d1"
+value = 11
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 381
+item = "Wide SHST D15 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 382
+item = "Wide SHST D15 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 384
+item = "Wide SHST D15 selectable H"
+value = 15
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 385
+item = "Wide SHST D15 selectable H"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 386
+item = "Wide SHST D15 selectable H"
+value = 25
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 387
+item = "Wide SHST D15 selectable H"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 388
+item = "Wide SHST D15 selectable H"
+value = 40
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 389
+item = "Wide SHST D15 selectable H"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 390
+item = "Wide SHST D15 selectable H"
+value = 60
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 391
+item = "Wide SHST D16 D"
+value = 16
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 392
+item = "Wide SHST D16 L"
+value = 54
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 393
+item = "Wide SHST D16 top_extra"
+value = 23
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 394
+item = "Wide SHST D16 T"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 395
+item = "Wide SHST D16 S"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 396
+item = "Wide SHST D16 W"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 397
+item = "Wide SHST D16 L1"
+value = 42
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 398
+item = "Wide SHST D16 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 399
+item = "Wide SHST D16 E"
+value = 16
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 400
+item = "Wide SHST D16 screw_d"
+value = 6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 401
+item = "Wide SHST D16 d2"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 402
+item = "Wide SHST D16 d1"
+value = 11
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 403
+item = "Wide SHST D16 counter_depth"
+value = 6.5
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 404
+item = "Wide SHST D16 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 406
+item = "Wide SHST D16 selectable H"
+value = 15
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 407
+item = "Wide SHST D16 selectable H"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 408
+item = "Wide SHST D16 selectable H"
+value = 25
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 409
+item = "Wide SHST D16 selectable H"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 410
+item = "Wide SHST D16 selectable H"
+value = 40
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 411
+item = "Wide SHST D16 selectable H"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 412
+item = "Wide SHST D16 selectable H"
+value = 60
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 413
+item = "Wide SHST D20 D"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 414
+item = "Wide SHST D20 L"
+value = 67
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 415
+item = "Wide SHST D20 top_extra"
+value = 29
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 416
+item = "Wide SHST D20 T"
+value = 25
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 417
+item = "Wide SHST D20 S"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 418
+item = "Wide SHST D20 W"
+value = 35
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 419
+item = "Wide SHST D20 L1"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 420
+item = "Wide SHST D20 mount_d"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 421
+item = "Wide SHST D20 E"
+value = 19
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 422
+item = "Wide SHST D20 screw_d"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 423
+item = "Wide SHST D20 d2"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 424
+item = "Wide SHST D20 d1"
+value = 14
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 425
+item = "Wide SHST D20 counter_depth"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 426
+item = "Wide SHST D20 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 428
+item = "Wide SHST D20 selectable H"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 429
+item = "Wide SHST D20 selectable H"
+value = 25
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 430
+item = "Wide SHST D20 selectable H"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 431
+item = "Wide SHST D20 selectable H"
+value = 40
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 432
+item = "Wide SHST D20 selectable H"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 433
+item = "Wide SHST D20 selectable H"
+value = 60
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 434
+item = "Wide SHST D20 selectable H"
+value = 80
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 435
+item = "Wide SHST D25 D"
+value = 25
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 436
+item = "Wide SHST D25 L"
+value = 67
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 437
+item = "Wide SHST D25 top_extra"
+value = 31
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 438
+item = "Wide SHST D25 T"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 439
+item = "Wide SHST D25 S"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 440
+item = "Wide SHST D25 W"
+value = 35
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 441
+item = "Wide SHST D25 L1"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 442
+item = "Wide SHST D25 mount_d"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 443
+item = "Wide SHST D25 E"
+value = 22
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 444
+item = "Wide SHST D25 screw_d"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 445
+item = "Wide SHST D25 d2"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 446
+item = "Wide SHST D25 d1"
+value = 14
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 447
+item = "Wide SHST D25 counter_depth"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 448
+item = "Wide SHST D25 slit"
+value = 2
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 450
+item = "Wide SHST D25 selectable H"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 451
+item = "Wide SHST D25 selectable H"
+value = 25
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 452
+item = "Wide SHST D25 selectable H"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 453
+item = "Wide SHST D25 selectable H"
+value = 40
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 454
+item = "Wide SHST D25 selectable H"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 455
+item = "Wide SHST D25 selectable H"
+value = 60
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 456
+item = "Wide SHST D25 selectable H"
+value = 80
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 457
+item = "Wide SHST D30 D"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 458
+item = "Wide SHST D30 L"
+value = 85
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 459
+item = "Wide SHST D30 top_extra"
+value = 33
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 460
+item = "Wide SHST D30 T"
+value = 35
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 461
+item = "Wide SHST D30 S"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 462
+item = "Wide SHST D30 W"
+value = 45
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 463
+item = "Wide SHST D30 L1"
+value = 65
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 464
+item = "Wide SHST D30 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 465
+item = "Wide SHST D30 E"
+value = 24
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 466
+item = "Wide SHST D30 screw_d"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 467
+item = "Wide SHST D30 d2"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 468
+item = "Wide SHST D30 d1"
+value = 14
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 469
+item = "Wide SHST D30 counter_depth"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 470
+item = "Wide SHST D30 slit"
+value = 3
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 472
+item = "Wide SHST D30 selectable H"
+value = 25
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 473
+item = "Wide SHST D30 selectable H"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 474
+item = "Wide SHST D30 selectable H"
+value = 40
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 475
+item = "Wide SHST D30 selectable H"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 476
+item = "Wide SHST D30 selectable H"
+value = 60
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 477
+item = "Wide SHST D30 selectable H"
+value = 80
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 478
+item = "Wide SHST D35 D"
+value = 35
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 479
+item = "Wide SHST D35 L"
+value = 85
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 480
+item = "Wide SHST D35 top_extra"
+value = 36
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 481
+item = "Wide SHST D35 T"
+value = 35
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 482
+item = "Wide SHST D35 S"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 483
+item = "Wide SHST D35 W"
+value = 45
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 484
+item = "Wide SHST D35 L1"
+value = 65
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 485
+item = "Wide SHST D35 mount_d"
+value = 6.6
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 486
+item = "Wide SHST D35 E"
+value = 27
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 487
+item = "Wide SHST D35 screw_d"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 488
+item = "Wide SHST D35 d2"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 489
+item = "Wide SHST D35 d1"
+value = 14
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 490
+item = "Wide SHST D35 counter_depth"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 491
+item = "Wide SHST D35 slit"
+value = 3
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 493
+item = "Wide SHST D35 selectable H"
+value = 25
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 494
+item = "Wide SHST D35 selectable H"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 495
+item = "Wide SHST D35 selectable H"
+value = 40
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 496
+item = "Wide SHST D35 selectable H"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 497
+item = "Wide SHST D35 selectable H"
+value = 60
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 498
+item = "Wide SHST D35 selectable H"
+value = 80
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 499
+item = "Wide SHST D40 D"
+value = 40
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 500
+item = "Wide SHST D40 L"
+value = 100
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 501
+item = "Wide SHST D40 top_extra"
+value = 38
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 502
+item = "Wide SHST D40 T"
+value = 40
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 503
+item = "Wide SHST D40 S"
+value = 10
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 504
+item = "Wide SHST D40 W"
+value = 60
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 505
+item = "Wide SHST D40 L1"
+value = 80
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 506
+item = "Wide SHST D40 mount_d"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 507
+item = "Wide SHST D40 E"
+value = 29
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 508
+item = "Wide SHST D40 screw_d"
+value = 8
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 509
+item = "Wide SHST D40 d2"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 510
+item = "Wide SHST D40 d1"
+value = 14
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 511
+item = "Wide SHST D40 counter_depth"
+value = 9
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 512
+item = "Wide SHST D40 slit"
+value = 3
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 513
+item = "Wide SHST D40 tap_depth"
+value = 16
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 514
+item = "Wide SHST D40 selectable H"
+value = 30
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 515
+item = "Wide SHST D40 selectable H"
+value = 40
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 516
+item = "Wide SHST D40 selectable H"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 517
+item = "Wide SHST D40 selectable H"
+value = 60
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 518
+item = "Wide SHST D40 selectable H"
+value = 80
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 519
+item = "Wide SHST D50 D"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 520
+item = "Wide SHST D50 L"
+value = 125
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 521
+item = "Wide SHST D50 top_extra"
+value = 51
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 522
+item = "Wide SHST D50 T"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 523
+item = "Wide SHST D50 S"
+value = 15
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 524
+item = "Wide SHST D50 W"
+value = 75
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 525
+item = "Wide SHST D50 L1"
+value = 100
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 526
+item = "Wide SHST D50 mount_d"
+value = 11
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 527
+item = "Wide SHST D50 E"
+value = 38
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 528
+item = "Wide SHST D50 screw_d"
+value = 12
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 529
+item = "Wide SHST D50 d2"
+value = 14
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 530
+item = "Wide SHST D50 d1"
+value = 20
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 531
+item = "Wide SHST D50 counter_depth"
+value = 13
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 532
+item = "Wide SHST D50 slit"
+value = 3
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 533
+item = "Wide SHST D50 tap_depth"
+value = 24
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+note = "top_extra is H1-H; zero tap_depth denotes Through, not a blind depth."
+
+[[dimension]]
+id = 534
+item = "Wide SHST D50 selectable H"
+value = 40
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 535
+item = "Wide SHST D50 selectable H"
+value = 50
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 536
+item = "Wide SHST D50 selectable H"
+value = 60
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"
+
+[[dimension]]
+id = 537
+item = "Wide SHST D50 selectable H"
+value = 80
+status = "labelled"
+source = ["S307"]
+page = "2019 US p.307 wide slit support table"

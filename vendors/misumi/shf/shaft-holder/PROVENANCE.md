@@ -15,7 +15,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S307 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf | 307 |
 | S308 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/ | US product availability |
 
-262 cited rows (262 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+510 cited rows (510 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -281,21 +281,271 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 277 | SHST D35 tapped jaw depth | 16 | S307 | 2019 US p.307 standard slit support table, Tightening Screw M | labelled |
 | 278 | SHST D40 tapped jaw depth | 16 | S307 | 2019 US p.307 standard slit support table, Tightening Screw M | labelled |
 | 279 | SHST D50 tapped jaw depth | 24 | S307 | 2019 US p.307 standard slit support table, Tightening Screw M | labelled |
+| 280 | Wide SHST D8 D | 8 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 281 | Wide SHST D8 L | 48 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 282 | Wide SHST D8 top_extra | 18 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 283 | Wide SHST D8 T | 15 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 284 | Wide SHST D8 S | 6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 285 | Wide SHST D8 W | 24 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 286 | Wide SHST D8 L1 | 36 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 287 | Wide SHST D8 mount_d | 6.6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 288 | Wide SHST D8 E | 11 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 289 | Wide SHST D8 screw_d | 6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 290 | Wide SHST D8 d2 | 6.6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 291 | Wide SHST D8 d1 | 11 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 292 | Wide SHST D8 counter_depth | 6.5 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 293 | Wide SHST D8 slit | 2 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 295 | Wide SHST D8 selectable H | 10 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 296 | Wide SHST D8 selectable H | 15 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 297 | Wide SHST D8 selectable H | 20 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 298 | Wide SHST D8 selectable H | 25 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 299 | Wide SHST D8 selectable H | 30 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 300 | Wide SHST D8 selectable H | 40 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 301 | Wide SHST D10 D | 10 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 302 | Wide SHST D10 L | 48 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 303 | Wide SHST D10 top_extra | 19 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 304 | Wide SHST D10 T | 15 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 305 | Wide SHST D10 S | 6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 306 | Wide SHST D10 W | 24 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 307 | Wide SHST D10 L1 | 36 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 308 | Wide SHST D10 mount_d | 6.6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 309 | Wide SHST D10 E | 12 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 310 | Wide SHST D10 screw_d | 6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 311 | Wide SHST D10 d2 | 6.6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 312 | Wide SHST D10 d1 | 11 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 313 | Wide SHST D10 counter_depth | 6.5 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 314 | Wide SHST D10 slit | 2 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 316 | Wide SHST D10 selectable H | 10 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 317 | Wide SHST D10 selectable H | 15 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 318 | Wide SHST D10 selectable H | 20 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 319 | Wide SHST D10 selectable H | 25 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 320 | Wide SHST D10 selectable H | 30 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 321 | Wide SHST D10 selectable H | 40 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 322 | Wide SHST D10 selectable H | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 323 | Wide SHST D10 selectable H | 60 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 324 | Wide SHST D12 D | 12 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 325 | Wide SHST D12 L | 48 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 326 | Wide SHST D12 top_extra | 21 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 327 | Wide SHST D12 T | 18 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 328 | Wide SHST D12 S | 6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 329 | Wide SHST D12 W | 24 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 330 | Wide SHST D12 L1 | 36 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 331 | Wide SHST D12 mount_d | 6.6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 332 | Wide SHST D12 E | 14 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 333 | Wide SHST D12 screw_d | 6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 334 | Wide SHST D12 d2 | 6.6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 335 | Wide SHST D12 d1 | 11 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 336 | Wide SHST D12 counter_depth | 6.5 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 337 | Wide SHST D12 slit | 2 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 339 | Wide SHST D12 selectable H | 10 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 340 | Wide SHST D12 selectable H | 15 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 341 | Wide SHST D12 selectable H | 20 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 342 | Wide SHST D12 selectable H | 25 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 343 | Wide SHST D12 selectable H | 30 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 344 | Wide SHST D12 selectable H | 40 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 345 | Wide SHST D12 selectable H | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 346 | Wide SHST D12 selectable H | 60 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 347 | Wide SHST D13 D | 13 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 348 | Wide SHST D13 L | 48 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 349 | Wide SHST D13 top_extra | 21 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 350 | Wide SHST D13 T | 18 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 351 | Wide SHST D13 S | 6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 352 | Wide SHST D13 W | 24 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 353 | Wide SHST D13 L1 | 36 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 354 | Wide SHST D13 mount_d | 6.6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 355 | Wide SHST D13 E | 14 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 356 | Wide SHST D13 screw_d | 6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 357 | Wide SHST D13 d2 | 6.6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 358 | Wide SHST D13 d1 | 11 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 359 | Wide SHST D13 counter_depth | 6.5 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 360 | Wide SHST D13 slit | 2 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 362 | Wide SHST D13 selectable H | 15 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 363 | Wide SHST D13 selectable H | 20 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 364 | Wide SHST D13 selectable H | 25 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 365 | Wide SHST D13 selectable H | 30 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 366 | Wide SHST D13 selectable H | 40 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 367 | Wide SHST D13 selectable H | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 368 | Wide SHST D13 selectable H | 60 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 369 | Wide SHST D15 D | 15 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 370 | Wide SHST D15 L | 54 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 371 | Wide SHST D15 top_extra | 23 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 372 | Wide SHST D15 T | 20 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 373 | Wide SHST D15 S | 6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 374 | Wide SHST D15 W | 30 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 375 | Wide SHST D15 L1 | 42 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 376 | Wide SHST D15 mount_d | 6.6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 377 | Wide SHST D15 E | 16 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 378 | Wide SHST D15 screw_d | 6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 379 | Wide SHST D15 d2 | 6.6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 380 | Wide SHST D15 d1 | 11 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 381 | Wide SHST D15 counter_depth | 6.5 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 382 | Wide SHST D15 slit | 2 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 384 | Wide SHST D15 selectable H | 15 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 385 | Wide SHST D15 selectable H | 20 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 386 | Wide SHST D15 selectable H | 25 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 387 | Wide SHST D15 selectable H | 30 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 388 | Wide SHST D15 selectable H | 40 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 389 | Wide SHST D15 selectable H | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 390 | Wide SHST D15 selectable H | 60 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 391 | Wide SHST D16 D | 16 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 392 | Wide SHST D16 L | 54 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 393 | Wide SHST D16 top_extra | 23 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 394 | Wide SHST D16 T | 20 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 395 | Wide SHST D16 S | 6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 396 | Wide SHST D16 W | 30 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 397 | Wide SHST D16 L1 | 42 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 398 | Wide SHST D16 mount_d | 6.6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 399 | Wide SHST D16 E | 16 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 400 | Wide SHST D16 screw_d | 6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 401 | Wide SHST D16 d2 | 6.6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 402 | Wide SHST D16 d1 | 11 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 403 | Wide SHST D16 counter_depth | 6.5 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 404 | Wide SHST D16 slit | 2 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 406 | Wide SHST D16 selectable H | 15 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 407 | Wide SHST D16 selectable H | 20 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 408 | Wide SHST D16 selectable H | 25 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 409 | Wide SHST D16 selectable H | 30 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 410 | Wide SHST D16 selectable H | 40 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 411 | Wide SHST D16 selectable H | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 412 | Wide SHST D16 selectable H | 60 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 413 | Wide SHST D20 D | 20 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 414 | Wide SHST D20 L | 67 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 415 | Wide SHST D20 top_extra | 29 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 416 | Wide SHST D20 T | 25 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 417 | Wide SHST D20 S | 8 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 418 | Wide SHST D20 W | 35 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 419 | Wide SHST D20 L1 | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 420 | Wide SHST D20 mount_d | 9 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 421 | Wide SHST D20 E | 19 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 422 | Wide SHST D20 screw_d | 8 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 423 | Wide SHST D20 d2 | 9 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 424 | Wide SHST D20 d1 | 14 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 425 | Wide SHST D20 counter_depth | 9 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 426 | Wide SHST D20 slit | 2 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 428 | Wide SHST D20 selectable H | 20 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 429 | Wide SHST D20 selectable H | 25 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 430 | Wide SHST D20 selectable H | 30 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 431 | Wide SHST D20 selectable H | 40 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 432 | Wide SHST D20 selectable H | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 433 | Wide SHST D20 selectable H | 60 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 434 | Wide SHST D20 selectable H | 80 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 435 | Wide SHST D25 D | 25 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 436 | Wide SHST D25 L | 67 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 437 | Wide SHST D25 top_extra | 31 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 438 | Wide SHST D25 T | 30 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 439 | Wide SHST D25 S | 8 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 440 | Wide SHST D25 W | 35 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 441 | Wide SHST D25 L1 | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 442 | Wide SHST D25 mount_d | 9 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 443 | Wide SHST D25 E | 22 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 444 | Wide SHST D25 screw_d | 8 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 445 | Wide SHST D25 d2 | 9 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 446 | Wide SHST D25 d1 | 14 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 447 | Wide SHST D25 counter_depth | 9 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 448 | Wide SHST D25 slit | 2 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 450 | Wide SHST D25 selectable H | 20 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 451 | Wide SHST D25 selectable H | 25 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 452 | Wide SHST D25 selectable H | 30 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 453 | Wide SHST D25 selectable H | 40 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 454 | Wide SHST D25 selectable H | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 455 | Wide SHST D25 selectable H | 60 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 456 | Wide SHST D25 selectable H | 80 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 457 | Wide SHST D30 D | 30 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 458 | Wide SHST D30 L | 85 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 459 | Wide SHST D30 top_extra | 33 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 460 | Wide SHST D30 T | 35 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 461 | Wide SHST D30 S | 10 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 462 | Wide SHST D30 W | 45 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 463 | Wide SHST D30 L1 | 65 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 464 | Wide SHST D30 mount_d | 6.6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 465 | Wide SHST D30 E | 24 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 466 | Wide SHST D30 screw_d | 8 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 467 | Wide SHST D30 d2 | 9 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 468 | Wide SHST D30 d1 | 14 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 469 | Wide SHST D30 counter_depth | 9 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 470 | Wide SHST D30 slit | 3 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 472 | Wide SHST D30 selectable H | 25 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 473 | Wide SHST D30 selectable H | 30 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 474 | Wide SHST D30 selectable H | 40 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 475 | Wide SHST D30 selectable H | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 476 | Wide SHST D30 selectable H | 60 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 477 | Wide SHST D30 selectable H | 80 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 478 | Wide SHST D35 D | 35 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 479 | Wide SHST D35 L | 85 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 480 | Wide SHST D35 top_extra | 36 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 481 | Wide SHST D35 T | 35 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 482 | Wide SHST D35 S | 10 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 483 | Wide SHST D35 W | 45 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 484 | Wide SHST D35 L1 | 65 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 485 | Wide SHST D35 mount_d | 6.6 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 486 | Wide SHST D35 E | 27 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 487 | Wide SHST D35 screw_d | 8 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 488 | Wide SHST D35 d2 | 9 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 489 | Wide SHST D35 d1 | 14 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 490 | Wide SHST D35 counter_depth | 9 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 491 | Wide SHST D35 slit | 3 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 493 | Wide SHST D35 selectable H | 25 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 494 | Wide SHST D35 selectable H | 30 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 495 | Wide SHST D35 selectable H | 40 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 496 | Wide SHST D35 selectable H | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 497 | Wide SHST D35 selectable H | 60 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 498 | Wide SHST D35 selectable H | 80 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 499 | Wide SHST D40 D | 40 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 500 | Wide SHST D40 L | 100 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 501 | Wide SHST D40 top_extra | 38 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 502 | Wide SHST D40 T | 40 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 503 | Wide SHST D40 S | 10 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 504 | Wide SHST D40 W | 60 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 505 | Wide SHST D40 L1 | 80 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 506 | Wide SHST D40 mount_d | 9 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 507 | Wide SHST D40 E | 29 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 508 | Wide SHST D40 screw_d | 8 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 509 | Wide SHST D40 d2 | 9 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 510 | Wide SHST D40 d1 | 14 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 511 | Wide SHST D40 counter_depth | 9 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 512 | Wide SHST D40 slit | 3 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 513 | Wide SHST D40 tap_depth | 16 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 514 | Wide SHST D40 selectable H | 30 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 515 | Wide SHST D40 selectable H | 40 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 516 | Wide SHST D40 selectable H | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 517 | Wide SHST D40 selectable H | 60 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 518 | Wide SHST D40 selectable H | 80 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 519 | Wide SHST D50 D | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 520 | Wide SHST D50 L | 125 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 521 | Wide SHST D50 top_extra | 51 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 522 | Wide SHST D50 T | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 523 | Wide SHST D50 S | 15 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 524 | Wide SHST D50 W | 75 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 525 | Wide SHST D50 L1 | 100 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 526 | Wide SHST D50 mount_d | 11 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 527 | Wide SHST D50 E | 38 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 528 | Wide SHST D50 screw_d | 12 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 529 | Wide SHST D50 d2 | 14 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 530 | Wide SHST D50 d1 | 20 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 531 | Wide SHST D50 counter_depth | 13 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 532 | Wide SHST D50 slit | 3 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 533 | Wide SHST D50 tap_depth | 24 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 534 | Wide SHST D50 selectable H | 40 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 535 | Wide SHST D50 selectable H | 50 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 536 | Wide SHST D50 selectable H | 60 | S307 | 2019 US p.307 wide slit support table | labelled |
+| 537 | Wide SHST D50 selectable H | 80 | S307 | 2019 US p.307 wide slit support table | labelled |
 
 Data tables (every row cites a source id and page):
 
 - `data/refused.csv`: 16 rows
 - `data/sizes.csv`: 17 rows
 - `data/types.csv`: 10 rows
+- `data/wide_sizes.csv`: 12 rows
+- `data/wide_types.csv`: 4 rows
 
-Sources hash: `sha256:12d6f0c160ce4a94e5a26d3a69e75d776409b766df6057cf79479eee60e53fe7` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:88914def69bffbe59acca8c00ed5b59a54a74590134d911ff4c0cc8ada5cf3b9` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 22.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 24.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -304,7 +554,7 @@ Sources hash: `sha256:12d6f0c160ce4a94e5a26d3a69e75d776409b766df6057cf79479eee60
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Draft: standard SHST only; wide, side slit and SHA geometry remain unmodeled.
+- Draft: standard and wide SHST; side slit and SHA geometry remain unmodeled.
 - Clamp screw, thread helix, thread minor diameter, surface roughness and manufacturing tolerances are not modeled.
 - No mass or density is printed for this type.
 
@@ -315,7 +565,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shf.shaft-holder",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:12d6f0c160ce4a94e5a26d3a69e75d776409b766df6057cf79479eee60e53fe7"
+  "sources_hash": "sha256:88914def69bffbe59acca8c00ed5b59a54a74590134d911ff4c0cc8ada5cf3b9"
 }
 ```
 
