@@ -162,3 +162,6 @@ text = "Rail diagnostic proof: printed p.43 vector clip [115,255,167,305] points
 
 [[note]]
 text = "HGL: H, H1, N, W, B, B1, C, L1, L, M and l transcribed in data/hgl.csv from S7 printed p.39 table (2). Sizes 15,25,30,35,45,55 only; 15 has C only. Auxiliary dimensions remain declared GAP rows."
+
+[[notes]]
+text = "Auxiliary datums: p.38 plan K1 runs from a mounting-hole axis to the top end-cap port axis; side K2 runs outward from the steel end to a different side port axis. They do not locate the same feature. Removed the 71 assumption-based auxiliary-conflicts rows; no published value changed. G is the fitting projection beyond the overall end, H2 its axis drop below the top, H3 the side-port axis drop below the top. Port diameters/depths and fitting shape are appearance, approximate. T/T1/T2 remain unimplemented and explicitly GAP; no common datum is inferred from differing views."

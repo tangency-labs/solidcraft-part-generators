@@ -79,8 +79,8 @@ class PrintedAuditTests(unittest.TestCase):
                 checker.catalogue_gaps(rows, part)
                 labels = [r[1] for r in rows.rows]
                 if part.kind != 'rail':
-                    self.assertIn('block K1', labels)
-                    self.assertIn('block H3', labels)
+                    self.assertIn('block T', labels)
+                    self.assertNotIn('block H3', labels)
                     self.assertIn('block mass kg', labels)
                 if part.kind != 'block':
                     self.assertIn('rail mass kg/m', labels)

@@ -34,4 +34,6 @@ def tables(design):
                         continue
                     blocks.append(['HG'+kind+size+load+mount] + [str(b[k]) for k in ('H','H1','W','B','C','L1','L')] +
                                   [str(b.get('hole_d', b['M'][1:])), str(b['M_depth'] or b['H']-b['H1'])])
-    return {'blocks.csv': blocks, 'refusals.csv': refusals, 'rails.csv': rails}
+    details = read_csv(Path(__file__).parents[1]/'data/block-details.csv')
+    auxiliary = [['key', 'K1', 'K2', 'G', 'H2', 'H3']] + [[r[k] for k in ('key','K1','K2','G','H2','H3')] for r in details]
+    return {'auxiliary.csv': auxiliary, 'blocks.csv': blocks, 'refusals.csv': refusals, 'rails.csv': rails}

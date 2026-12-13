@@ -1,31 +1,51 @@
-"""Keep the incompatible printed end-screw locations reproducible."""
+"""Independent accessory datums must not be conflated across drawing views."""
 import csv
 import importlib
+import json
 from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]/'vendors/hiwin/hg/guideway'
 parse = importlib.import_module('vendors.hiwin.hg.guideway.src.catalogue').parse
+checker = importlib.import_module('vendors.hiwin.hg.guideway.src.check')
 
 
-class AuxiliaryConflictTests(unittest.TestCase):
-    def test_conflict_inventory_matches_independent_catalog_tables(self):
-        with (ROOT/'data/auxiliary-conflicts.csv').open() as stream:
-            recorded = {r['key']: r for r in csv.DictReader(stream)}
-        expected = set()
+class AuxiliaryDatumTests(unittest.TestCase):
+    def test_each_size_measures_separate_port_datums(self):
+        from runtime.check import Rows
         with (ROOT/'data/block-details.csv').open() as stream:
-            for row in csv.DictReader(stream):
-                b = parse(row['key']).block
-                from_k1 = b['C']/2+float(row['K1'])
-                from_k2 = b['L1']/2+float(row['K2'])
-                if abs(from_k1-from_k2) <= .005:
-                    continue
-                expected.add(row['key'])
-                saved = recorded[row['key']]
-                self.assertAlmostEqual(float(saved['from_K1_mm']), from_k1)
-                self.assertAlmostEqual(float(saved['from_K2_mm']), from_k2)
-                self.assertAlmostEqual(float(saved['difference_mm']), from_k2-from_k1)
-                self.assertEqual(saved['source'], row['source'])
-                self.assertEqual(saved['page'], row['page'])
-        self.assertEqual(set(recorded), expected)
-        self.assertEqual(len(expected), 71)
+            for detail in csv.DictReader(stream):
+                with self.subTest(code=detail['key']):
+                    part = parse(detail['key'])
+                    b = part.block
+                    box = dict(min=[-b['L1']/2, -b['W']/2, b['H1']],
+                               max=[b['L1']/2, b['W']/2, b['H']])
+                    bodies, faces = {}, {}
+                    for side in (-1, 1):
+                        name = f'test_End{side} (appearance, approximate)'
+                        x = side*(b['L1']+b['L'])/4
+                        bodies[name] = dict(bbox=dict(min=[x, 0, 0], max=[x, 0, 0]))
+                        faces[name] = [dict(cylinder=dict(radius=1, axis=axis, origin=origin))
+                            for axis, origin in [([0, 0, 1], [side*(b['C']/2+float(detail['K1'])), 0, b['H']]),
+                                                 ([0, 1, 0], [side*(b['L1']/2+float(detail['K2'])), 0, b['H']-float(detail['H3'])])]]
+                    z = b['H']-float(detail['H2'])
+                    bodies['test_Grease (appearance, approximate)'] = dict(bbox=dict(
+                        min=[-b['L']/2-float(detail['G']), -1, z-1],
+                        max=[-b['L']/2, 1, z+1]))
+                    rows = Rows()
+                    checker.auxiliary(rows, part, box, bodies, faces)
+                    self.assertTrue(all(r[0] is True for r in rows.rows), rows.rows)
+                    # A translation of a port must fail its datum measurement.
+                    faces['test_End1 (appearance, approximate)'][0]['cylinder']['origin'][0] += 1
+                    rows = Rows()
+                    checker.auxiliary(rows, part, box, bodies, faces)
+                    self.assertTrue(any(r[0] is False and 'K1' in r[1] for r in rows.rows))
+
+    def test_accessories_are_only_in_block_patterns(self):
+        recipe = json.loads((ROOT/'parametric/hg-guideway/hg-guideway.recipe.json').read_text())
+        for command in recipe['commands']:
+            if command['command'] == 'solid.pattern.rectangular':
+                p = command['params']
+                if p['name'].endswith('RailHolePitch'):
+                    self.assertFalse(any('Port' in f or 'Grease' in f for f in p['features']))
+        self.assertFalse((ROOT/'data/auxiliary-conflicts.csv').exists())

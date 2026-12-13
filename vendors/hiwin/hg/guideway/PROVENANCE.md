@@ -34,7 +34,6 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 Data tables (every row cites a source id and page):
 
-- `data/auxiliary-conflicts.csv`: 71 rows
 - `data/block-details.csv`: 71 rows
 - `data/hgh.csv`: 8 rows
 - `data/hgl.csv`: 6 rows
@@ -43,7 +42,7 @@ Data tables (every row cites a source id and page):
 - `data/rail-masses.csv`: 16 rows
 - `data/rails.csv`: 8 rows
 
-Sources hash: `sha256:f633891f6f142215feb02a0856d0cf092a42a481b560b5fcb93a4becd18741d6` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:2a0c3e2d621ebccbac940d07debf19eeb9b52b4c661e2fe7b7ae5da0aab33aa9` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -61,7 +60,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Draft envelope geometry only; flange steps and raceways await catalog vector measurement. No drawing-match claim.
 - Standard block and assembly fields drive nominal envelope parameters; special E geometry, matched multi-rail axes and RC accessories remain unsupported.
-- Seals, grease nipples, end caps, screws, chamfers, preload and accuracy effects are not modeled. Block end envelopes are appearance, approximate.
+- Seals, chamfers, preload and accuracy effects are not modeled. End-cap envelopes, screw-port diameters/depths and grease-fitting shape/diameter are appearance, approximate; printed accessory positions and projection are parameterized.
 - Mass is a GAP: balls, seals, end caps, flange steps and rail raceways are omitted; envelope volumes do not represent complete catalog parts.
 - Block placement and 10 mm spacing are illustration choices.
 
@@ -72,7 +71,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.hg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:f633891f6f142215feb02a0856d0cf092a42a481b560b5fcb93a4becd18741d6"
+  "sources_hash": "sha256:2a0c3e2d621ebccbac940d07debf19eeb9b52b4c661e2fe7b7ae5da0aab33aa9"
 }
 ```
 

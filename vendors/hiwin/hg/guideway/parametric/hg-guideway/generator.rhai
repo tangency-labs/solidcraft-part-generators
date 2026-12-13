@@ -173,6 +173,7 @@ fn block_or_set(code) {
             if key != "ordering_code" { params[prefix+key.sub_string(rp.len())] = rail_result.parameters[key]; }
         }
     }
+    for label in ["K1","K2","G","H2","H3"] { params[prefix+"block0_"+label] = table("auxiliary",stem,label).to_string(); }
     let overall = num(table("blocks",stem,"L"));
     if assembly && count*overall+(count-1)*10.0 > length { refuse("invalid", "block count fit: envelopes plus 10 mm display gaps exceed rail, S7 pp.23,38-42"); }
     let center = 0.0;

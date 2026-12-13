@@ -3,6 +3,246 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "gblockA_block0_K1",
+        "expression": "12.25",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gblockA_block0_K2",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gblockA_block0_G",
+        "expression": "12",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gblockA_block0_H2",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gblockA_block0_H3",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gblockB_block0_K1",
+        "expression": "12.25",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gblockB_block0_K2",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gblockB_block0_G",
+        "expression": "12",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gblockB_block0_H2",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gblockB_block0_H3",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetRA_block0_K1",
+        "expression": "12.25",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetRA_block0_K2",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetRA_block0_G",
+        "expression": "12",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetRA_block0_H2",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetRA_block0_H3",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetRB_block0_K1",
+        "expression": "12.25",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetRB_block0_K2",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetRB_block0_G",
+        "expression": "12",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetRB_block0_H2",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetRB_block0_H3",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetTA_block0_K1",
+        "expression": "12.25",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetTA_block0_K2",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetTA_block0_G",
+        "expression": "12",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetTA_block0_H2",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetTA_block0_H3",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetTB_block0_K1",
+        "expression": "12.25",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetTB_block0_K2",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetTB_block0_G",
+        "expression": "12",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetTB_block0_H2",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetTB_block0_H3",
+        "expression": "6",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "ordering_code",
         "expression": "HGH20CA2R1000ZAH",
         "unit": "text"
@@ -6565,6 +6805,94 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockA_block0_TopPort-1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "gblockA_block0_centre-(gblockA_block0_spacing_c/2+gblockA_block0_K1)",
+          0,
+          "gblockA_block0_top-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gblockA_block0_End-1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockA_block0_SidePort-1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "gblockA_block0_centre-(gblockA_block0_steel_length/2+gblockA_block0_K2)",
+          "-gblockA_block0_width/2",
+          "gblockA_block0_top-gblockA_block0_H3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gblockA_block0_End-1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockA_block0_TopPort1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "gblockA_block0_centre+(gblockA_block0_spacing_c/2+gblockA_block0_K1)",
+          0,
+          "gblockA_block0_top-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gblockA_block0_End1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockA_block0_SidePort1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "gblockA_block0_centre+(gblockA_block0_steel_length/2+gblockA_block0_K2)",
+          "-gblockA_block0_width/2",
+          "gblockA_block0_top-gblockA_block0_H3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gblockA_block0_End1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockA_block0_Grease (appearance, approximate)",
+        "body_name": "gblockA_block0_Grease (appearance, approximate)",
+        "diameter": "2",
+        "height": "gblockA_block0_G",
+        "axis": "X",
+        "base": [
+          "gblockA_block0_centre-gblockA_block0_overall_length/2-gblockA_block0_G",
+          0,
+          "gblockA_block0_top-gblockA_block0_H2"
+        ],
+        "operation": "new"
+      }
+    },
+    {
       "command": "solid.box",
       "params": {
         "name": "gblockB_Block1",
@@ -6738,6 +7066,94 @@
           "gblockB_Block1"
         ],
         "diameter": "gblockB_block_bore"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockB_block0_TopPort-1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "gblockB_block0_centre-(gblockB_block0_spacing_c/2+gblockB_block0_K1)",
+          0,
+          "gblockB_block0_top-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gblockB_block0_End-1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockB_block0_SidePort-1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "gblockB_block0_centre-(gblockB_block0_steel_length/2+gblockB_block0_K2)",
+          "-gblockB_block0_width/2",
+          "gblockB_block0_top-gblockB_block0_H3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gblockB_block0_End-1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockB_block0_TopPort1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "gblockB_block0_centre+(gblockB_block0_spacing_c/2+gblockB_block0_K1)",
+          0,
+          "gblockB_block0_top-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gblockB_block0_End1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockB_block0_SidePort1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "gblockB_block0_centre+(gblockB_block0_steel_length/2+gblockB_block0_K2)",
+          "-gblockB_block0_width/2",
+          "gblockB_block0_top-gblockB_block0_H3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gblockB_block0_End1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gblockB_block0_Grease (appearance, approximate)",
+        "body_name": "gblockB_block0_Grease (appearance, approximate)",
+        "diameter": "2",
+        "height": "gblockB_block0_G",
+        "axis": "X",
+        "base": [
+          "gblockB_block0_centre-gblockB_block0_overall_length/2-gblockB_block0_G",
+          0,
+          "gblockB_block0_top-gblockB_block0_H2"
+        ],
+        "operation": "new"
       }
     },
     {
@@ -7000,6 +7416,94 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRA_block0_TopPort-1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "gsetRA_block0_centre-(gsetRA_block0_spacing_c/2+gsetRA_block0_K1)",
+          0,
+          "gsetRA_block0_top-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetRA_block0_End-1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRA_block0_SidePort-1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "gsetRA_block0_centre-(gsetRA_block0_steel_length/2+gsetRA_block0_K2)",
+          "-gsetRA_block0_width/2",
+          "gsetRA_block0_top-gsetRA_block0_H3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetRA_block0_End-1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRA_block0_TopPort1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "gsetRA_block0_centre+(gsetRA_block0_spacing_c/2+gsetRA_block0_K1)",
+          0,
+          "gsetRA_block0_top-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetRA_block0_End1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRA_block0_SidePort1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "gsetRA_block0_centre+(gsetRA_block0_steel_length/2+gsetRA_block0_K2)",
+          "-gsetRA_block0_width/2",
+          "gsetRA_block0_top-gsetRA_block0_H3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetRA_block0_End1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRA_block0_Grease (appearance, approximate)",
+        "body_name": "gsetRA_block0_Grease (appearance, approximate)",
+        "diameter": "2",
+        "height": "gsetRA_block0_G",
+        "axis": "X",
+        "base": [
+          "gsetRA_block0_centre-gsetRA_block0_overall_length/2-gsetRA_block0_G",
+          0,
+          "gsetRA_block0_top-gsetRA_block0_H2"
+        ],
+        "operation": "new"
+      }
+    },
+    {
       "command": "solid.pattern.rectangular",
       "params": {
         "name": "gsetRA_Blocks",
@@ -7010,7 +7514,12 @@
           "gsetRA_block0_EndChannel-1",
           "gsetRA_block0_End1 (appearance, approximate)",
           "gsetRA_block0_EndChannel1",
-          "gsetRA_block0_MountingHoles"
+          "gsetRA_block0_MountingHoles",
+          "gsetRA_block0_TopPort-1 (appearance, approximate)",
+          "gsetRA_block0_SidePort-1 (appearance, approximate)",
+          "gsetRA_block0_TopPort1 (appearance, approximate)",
+          "gsetRA_block0_SidePort1 (appearance, approximate)",
+          "gsetRA_block0_Grease (appearance, approximate)"
         ],
         "dir1": [
           1,
@@ -7280,6 +7789,94 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRB_block0_TopPort-1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "gsetRB_block0_centre-(gsetRB_block0_spacing_c/2+gsetRB_block0_K1)",
+          0,
+          "gsetRB_block0_top-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetRB_block0_End-1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRB_block0_SidePort-1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "gsetRB_block0_centre-(gsetRB_block0_steel_length/2+gsetRB_block0_K2)",
+          "-gsetRB_block0_width/2",
+          "gsetRB_block0_top-gsetRB_block0_H3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetRB_block0_End-1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRB_block0_TopPort1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "gsetRB_block0_centre+(gsetRB_block0_spacing_c/2+gsetRB_block0_K1)",
+          0,
+          "gsetRB_block0_top-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetRB_block0_End1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRB_block0_SidePort1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "gsetRB_block0_centre+(gsetRB_block0_steel_length/2+gsetRB_block0_K2)",
+          "-gsetRB_block0_width/2",
+          "gsetRB_block0_top-gsetRB_block0_H3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetRB_block0_End1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetRB_block0_Grease (appearance, approximate)",
+        "body_name": "gsetRB_block0_Grease (appearance, approximate)",
+        "diameter": "2",
+        "height": "gsetRB_block0_G",
+        "axis": "X",
+        "base": [
+          "gsetRB_block0_centre-gsetRB_block0_overall_length/2-gsetRB_block0_G",
+          0,
+          "gsetRB_block0_top-gsetRB_block0_H2"
+        ],
+        "operation": "new"
+      }
+    },
+    {
       "command": "solid.pattern.rectangular",
       "params": {
         "name": "gsetRB_Blocks",
@@ -7290,7 +7887,12 @@
           "gsetRB_block0_EndChannel-1",
           "gsetRB_block0_End1 (appearance, approximate)",
           "gsetRB_block0_EndChannel1",
-          "gsetRB_block0_MountingHoles"
+          "gsetRB_block0_MountingHoles",
+          "gsetRB_block0_TopPort-1 (appearance, approximate)",
+          "gsetRB_block0_SidePort-1 (appearance, approximate)",
+          "gsetRB_block0_TopPort1 (appearance, approximate)",
+          "gsetRB_block0_SidePort1 (appearance, approximate)",
+          "gsetRB_block0_Grease (appearance, approximate)"
         ],
         "dir1": [
           1,
@@ -7559,6 +8161,94 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTA_block0_TopPort-1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "gsetTA_block0_centre-(gsetTA_block0_spacing_c/2+gsetTA_block0_K1)",
+          0,
+          "gsetTA_block0_top-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetTA_block0_End-1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTA_block0_SidePort-1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "gsetTA_block0_centre-(gsetTA_block0_steel_length/2+gsetTA_block0_K2)",
+          "-gsetTA_block0_width/2",
+          "gsetTA_block0_top-gsetTA_block0_H3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetTA_block0_End-1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTA_block0_TopPort1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "gsetTA_block0_centre+(gsetTA_block0_spacing_c/2+gsetTA_block0_K1)",
+          0,
+          "gsetTA_block0_top-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetTA_block0_End1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTA_block0_SidePort1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "gsetTA_block0_centre+(gsetTA_block0_steel_length/2+gsetTA_block0_K2)",
+          "-gsetTA_block0_width/2",
+          "gsetTA_block0_top-gsetTA_block0_H3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetTA_block0_End1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTA_block0_Grease (appearance, approximate)",
+        "body_name": "gsetTA_block0_Grease (appearance, approximate)",
+        "diameter": "2",
+        "height": "gsetTA_block0_G",
+        "axis": "X",
+        "base": [
+          "gsetTA_block0_centre-gsetTA_block0_overall_length/2-gsetTA_block0_G",
+          0,
+          "gsetTA_block0_top-gsetTA_block0_H2"
+        ],
+        "operation": "new"
+      }
+    },
+    {
       "command": "solid.pattern.rectangular",
       "params": {
         "name": "gsetTA_Blocks",
@@ -7569,7 +8259,12 @@
           "gsetTA_block0_EndChannel-1",
           "gsetTA_block0_End1 (appearance, approximate)",
           "gsetTA_block0_EndChannel1",
-          "gsetTA_block0_MountingHoles"
+          "gsetTA_block0_MountingHoles",
+          "gsetTA_block0_TopPort-1 (appearance, approximate)",
+          "gsetTA_block0_SidePort-1 (appearance, approximate)",
+          "gsetTA_block0_TopPort1 (appearance, approximate)",
+          "gsetTA_block0_SidePort1 (appearance, approximate)",
+          "gsetTA_block0_Grease (appearance, approximate)"
         ],
         "dir1": [
           1,
@@ -7837,6 +8532,94 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTB_block0_TopPort-1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "gsetTB_block0_centre-(gsetTB_block0_spacing_c/2+gsetTB_block0_K1)",
+          0,
+          "gsetTB_block0_top-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetTB_block0_End-1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTB_block0_SidePort-1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "gsetTB_block0_centre-(gsetTB_block0_steel_length/2+gsetTB_block0_K2)",
+          "-gsetTB_block0_width/2",
+          "gsetTB_block0_top-gsetTB_block0_H3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetTB_block0_End-1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTB_block0_TopPort1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Z",
+        "base": [
+          "gsetTB_block0_centre+(gsetTB_block0_spacing_c/2+gsetTB_block0_K1)",
+          0,
+          "gsetTB_block0_top-2"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetTB_block0_End1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTB_block0_SidePort1 (appearance, approximate)",
+        "diameter": "2",
+        "height": "2",
+        "axis": "Y",
+        "base": [
+          "gsetTB_block0_centre+(gsetTB_block0_steel_length/2+gsetTB_block0_K2)",
+          "-gsetTB_block0_width/2",
+          "gsetTB_block0_top-gsetTB_block0_H3"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetTB_block0_End1 (appearance, approximate)"
+        ]
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "gsetTB_block0_Grease (appearance, approximate)",
+        "body_name": "gsetTB_block0_Grease (appearance, approximate)",
+        "diameter": "2",
+        "height": "gsetTB_block0_G",
+        "axis": "X",
+        "base": [
+          "gsetTB_block0_centre-gsetTB_block0_overall_length/2-gsetTB_block0_G",
+          0,
+          "gsetTB_block0_top-gsetTB_block0_H2"
+        ],
+        "operation": "new"
+      }
+    },
+    {
       "command": "solid.pattern.rectangular",
       "params": {
         "name": "gsetTB_Blocks",
@@ -7847,7 +8630,12 @@
           "gsetTB_block0_EndChannel-1",
           "gsetTB_block0_End1 (appearance, approximate)",
           "gsetTB_block0_EndChannel1",
-          "gsetTB_block0_MountingHoles"
+          "gsetTB_block0_MountingHoles",
+          "gsetTB_block0_TopPort-1 (appearance, approximate)",
+          "gsetTB_block0_SidePort-1 (appearance, approximate)",
+          "gsetTB_block0_TopPort1 (appearance, approximate)",
+          "gsetTB_block0_SidePort1 (appearance, approximate)",
+          "gsetTB_block0_Grease (appearance, approximate)"
         ],
         "dir1": [
           1,
@@ -8219,7 +9007,37 @@
           "gsetTB_block0_hole_d",
           "gsetTB_block_bore",
           "gsetTB_block_count",
-          "gsetTB_block_step"
+          "gsetTB_block_step",
+          "gblockA_block0_K1",
+          "gblockA_block0_K2",
+          "gblockA_block0_G",
+          "gblockA_block0_H2",
+          "gblockA_block0_H3",
+          "gblockB_block0_K1",
+          "gblockB_block0_K2",
+          "gblockB_block0_G",
+          "gblockB_block0_H2",
+          "gblockB_block0_H3",
+          "gsetRA_block0_K1",
+          "gsetRA_block0_K2",
+          "gsetRA_block0_G",
+          "gsetRA_block0_H2",
+          "gsetRA_block0_H3",
+          "gsetRB_block0_K1",
+          "gsetRB_block0_K2",
+          "gsetRB_block0_G",
+          "gsetRB_block0_H2",
+          "gsetRB_block0_H3",
+          "gsetTA_block0_K1",
+          "gsetTA_block0_K2",
+          "gsetTA_block0_G",
+          "gsetTA_block0_H2",
+          "gsetTA_block0_H3",
+          "gsetTB_block0_K1",
+          "gsetTB_block0_K2",
+          "gsetTB_block0_G",
+          "gsetTB_block0_H2",
+          "gsetTB_block0_H3"
         ],
         "features": [
           "c0_Rail",
@@ -8449,7 +9267,37 @@
           "gsetTB_block0_EndChannel1",
           "gsetTB_block0_HoleSketch",
           "gsetTB_block0_MountingHoles",
-          "gsetTB_Blocks"
+          "gsetTB_Blocks",
+          "gblockA_block0_TopPort-1 (appearance, approximate)",
+          "gblockA_block0_SidePort-1 (appearance, approximate)",
+          "gblockA_block0_TopPort1 (appearance, approximate)",
+          "gblockA_block0_SidePort1 (appearance, approximate)",
+          "gblockA_block0_Grease (appearance, approximate)",
+          "gblockB_block0_TopPort-1 (appearance, approximate)",
+          "gblockB_block0_SidePort-1 (appearance, approximate)",
+          "gblockB_block0_TopPort1 (appearance, approximate)",
+          "gblockB_block0_SidePort1 (appearance, approximate)",
+          "gblockB_block0_Grease (appearance, approximate)",
+          "gsetRA_block0_TopPort-1 (appearance, approximate)",
+          "gsetRA_block0_SidePort-1 (appearance, approximate)",
+          "gsetRA_block0_TopPort1 (appearance, approximate)",
+          "gsetRA_block0_SidePort1 (appearance, approximate)",
+          "gsetRA_block0_Grease (appearance, approximate)",
+          "gsetRB_block0_TopPort-1 (appearance, approximate)",
+          "gsetRB_block0_SidePort-1 (appearance, approximate)",
+          "gsetRB_block0_TopPort1 (appearance, approximate)",
+          "gsetRB_block0_SidePort1 (appearance, approximate)",
+          "gsetRB_block0_Grease (appearance, approximate)",
+          "gsetTA_block0_TopPort-1 (appearance, approximate)",
+          "gsetTA_block0_SidePort-1 (appearance, approximate)",
+          "gsetTA_block0_TopPort1 (appearance, approximate)",
+          "gsetTA_block0_SidePort1 (appearance, approximate)",
+          "gsetTA_block0_Grease (appearance, approximate)",
+          "gsetTB_block0_TopPort-1 (appearance, approximate)",
+          "gsetTB_block0_SidePort-1 (appearance, approximate)",
+          "gsetTB_block0_TopPort1 (appearance, approximate)",
+          "gsetTB_block0_SidePort1 (appearance, approximate)",
+          "gsetTB_block0_Grease (appearance, approximate)"
         ]
       }
     },
@@ -8715,7 +9563,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -8970,7 +9848,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -9214,7 +10122,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -9458,7 +10396,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -9700,7 +10668,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -9966,7 +10964,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -10221,7 +11249,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -10476,7 +11534,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -10723,7 +11811,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -10970,7 +12088,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -11217,7 +12365,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -11464,7 +12642,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -11711,7 +12919,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -11958,7 +13196,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -12205,7 +13473,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -12452,7 +13750,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -12699,7 +14027,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -12935,7 +14293,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": false,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": false,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": false,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": false,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": false,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -13171,7 +14559,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": false,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": false,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": false,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": false,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": false,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -13407,7 +14825,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": false,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": false,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": false,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": false,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": false,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -13643,7 +15091,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": false,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": false,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": false,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": false,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": false,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -13879,7 +15357,37 @@
           "suppress:gsetTB_block0_EndChannel1": true,
           "suppress:gsetTB_block0_HoleSketch": true,
           "suppress:gsetTB_block0_MountingHoles": true,
-          "suppress:gsetTB_Blocks": true
+          "suppress:gsetTB_Blocks": true,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": false,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": false,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": false,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": false,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": false,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": true
         }
       }
     },
@@ -14115,7 +15623,37 @@
           "suppress:gsetTB_block0_EndChannel1": false,
           "suppress:gsetTB_block0_HoleSketch": false,
           "suppress:gsetTB_block0_MountingHoles": false,
-          "suppress:gsetTB_Blocks": false
+          "suppress:gsetTB_Blocks": false,
+          "suppress:gblockA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockA_block0_Grease (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gblockB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetRB_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort-1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_TopPort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_SidePort1 (appearance, approximate)": true,
+          "suppress:gsetTA_block0_Grease (appearance, approximate)": true,
+          "suppress:gsetTB_block0_TopPort-1 (appearance, approximate)": false,
+          "suppress:gsetTB_block0_SidePort-1 (appearance, approximate)": false,
+          "suppress:gsetTB_block0_TopPort1 (appearance, approximate)": false,
+          "suppress:gsetTB_block0_SidePort1 (appearance, approximate)": false,
+          "suppress:gsetTB_block0_Grease (appearance, approximate)": false
         }
       }
     }

@@ -139,7 +139,7 @@ def check(part, design, out):
     result = run_measure(design, [{'command': 'inspect.measure', 'params': {}}], out, 'hg-envelope')
     bodies = {b['name']: b for b in result[0]['bodies']}
     rows = Rows()
-    selected = [(n,b) for n,b in bodies.items() if n.endswith('_Rail') or any(n.endswith('_Block'+str(i+1)) for i in range(part.n_blocks))]
+    selected = [(n,b) for n,b in bodies.items() if n.endswith('_Rail') or '(appearance, approximate)' in n or any(n.endswith('_Block'+str(i+1)) for i in range(part.n_blocks))]
     face_results = run_measure(design, [{'command':'model.faces','params':{'body':n}} for n,b in selected], out, 'hg-mounting') if selected else []
     faces = {n: (v['faces'] if isinstance(v,dict) else v[0]['faces']) for (n,b),v in zip(selected,face_results)}
     edge_results = run_measure(design, [{'command':'model.edges','params':{'body':n}} for n,b in selected], out, 'hg-depths') if selected else []
@@ -174,6 +174,7 @@ def check(part, design, out):
                       if box and len(ends) == 2 else None)
             rows.num('block '+str(i+1)+' L', part.block['L'], length, .005,
                      'S7 p.38-42', 'Overall end envelopes; end shape is appearance, approximate')
+            auxiliary(rows, part, box, bodies, faces)
             mounting(rows, faces.get(block['name'],[]) if block else [], part, part.block, box,
                      rail['bbox'] if rail else None)
             hole_depths(rows, edges.get(block['name'],[]) if block else [], faces.get(block['name'],[]) if block else [], part, part.block)
@@ -191,7 +192,7 @@ def catalogue_gaps(rows, part):
         key = part.series + part.size + part.load + part.mount
         detail = next(r for r in read_csv(DATA/'block-details.csv') if r['key'] == key)
         source = detail['source'] + ' ' + detail['page']
-        for label in ('K1', 'K2', 'G', 'T', 'T1', 'T2', 'H2', 'H3'):
+        for label in ('T', 'T1', 'T2'):
             if detail[label]:
                 omission(rows, 'block '+label, float(detail[label]), source,
                          'Printed datum; stepped body/accessory interface is not yet measured independently.')
@@ -203,3 +204,37 @@ def catalogue_gaps(rows, part):
         source = detail['source'] + ' ' + detail['page']
         omission(rows, 'rail mass kg/m', float(detail['mass_kg_m']), source,
                  'Rail raceways are omitted: envelope volume is not the catalogue rail section. Mass comparison awaits the complete drawn profile and a cited material density; no density fitting.')
+
+
+def auxiliary(rows, part, box, bodies, faces):
+    """Measure printed accessory datums from cylinder axes and body bounds."""
+    detail = next(r for r in read_csv(DATA/'block-details.csv')
+                  if r['key'] == part.series+part.size+part.load+part.mount)
+    source = detail['source']+' '+detail['page']
+    center = (box['min'][0]+box['max'][0])/2 if box else None
+    for side in (-1, 1):
+        ends = [(name, body) for name, body in bodies.items()
+                if f'_End{side} (appearance, approximate)' in name and box
+                and abs((body['bbox']['min'][0]+body['bbox']['max'][0])/2-center)
+                < part.block['L']/2]
+        cylinders = [h for name, body in ends for h in hole_cylinders(faces.get(name, []))]
+        for axis, label, reference in ((2, 'K1', part.block['C']/2),
+                                       (1, 'K2', part.block['L1']/2)):
+            group = [h for h in cylinders if abs(h['axis'][axis]) > .999]
+            rows.eq(f'block {label} axis count {side}', 1, len(group), source)
+            origin = group[0]['origin'] if len(group)==1 else None
+            actual = side*(origin[0]-center)-reference if origin and center is not None else None
+            rows.num(f'block {label} {side}', float(detail[label]), actual, .005, source)
+            if axis == 1:
+                rows.num(f'block H3 {side}', float(detail['H3']),
+                         box['max'][2]-origin[2] if origin and box else None, .005, source)
+    grease = [b['bbox'] for n,b in bodies.items()
+              if '_Grease (appearance, approximate)' in n and center is not None
+              and abs(b['bbox']['max'][0]-(center-part.block['L']/2)) < .005]
+    bounds = grease[0] if len(grease)==1 else None
+    rows.eq('block grease envelope count', 1, len(grease), source)
+    rows.num('block G', float(detail['G']),
+             bounds['max'][0]-bounds['min'][0] if bounds else None, .005, source)
+    rows.num('block H2', float(detail['H2']),
+             box['max'][2]-(bounds['max'][2]+bounds['min'][2])/2 if bounds and box else None,
+             .005, source)
