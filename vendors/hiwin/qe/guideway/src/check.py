@@ -400,8 +400,11 @@ def assembly_check(part, design, out):
     components = []
     for index, body in enumerate(bodies):
         component = replace(part, kind='rail' if index == 0 else 'block',
-                            code=body['name'])
-        # check() already uses independent catalog rows and finite face probes.
+                            code='Rail' if index == 0 else body['name'])
+        # Assembly recipes explicitly name the rail Rail. The insertion host
+        # can report the ordering code as its display name; face selectors
+        # must use the recipe body name, including the shoulder probes.
+        # check() uses independent catalog rows and finite face probes.
         observed = {}
         check(component, design, out, measurement={'bodies': [body]}, measured=observed)
         components.append(observed)

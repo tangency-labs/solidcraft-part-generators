@@ -34,7 +34,7 @@ class AssemblyProbes(unittest.TestCase):
             return rows
         with patch.object(check, 'run_measure', return_value=[measurement]), patch.object(check, 'check', side_effect=probe):
             rows = check.assembly_check(part, 'design', 'out').rows
-        self.assertCountEqual(called, [('rail', 'rail'), ('block', 'first'), ('block', 'second')])
+        self.assertCountEqual(called, [('rail', 'Rail'), ('block', 'first'), ('block', 'second')])
         self.assertFalse(next(r[0] for r in rows if r[1] == 'B'))
         self.assertTrue(next(r[0] for r in rows if r[1] == 'd'))
 
@@ -57,3 +57,24 @@ class AssemblyProbes(unittest.TestCase):
         for command in commands:
             for item in command['params']['items']:
                 self.assertEqual(item['point'][1], 250)
+
+    def test_rail_selector_uses_recipe_name_even_with_ordering_code_display(self):
+        codes = [f'QEW{size}CA2R1000ZAP' for size in ('15', '20', '25', '30', '35')]
+        codes.append('QEW15CA2U1000ZBUPMIV+KK+RC')
+        for code in codes:
+            with self.subTest(code=code):
+                _, measurement = self.fixture()
+                part = parse(code)
+                measurement['bodies'][1]['name'] = part.code
+                selectors = []
+                def probe(component, *args, **kwargs):
+                    if component.kind == 'rail':
+                        selectors.append(component.code)
+                        for row in check.spec_rows(component):
+                            kwargs['measured'][row['dimension']] = float(row['value'])
+                    return Rows()
+                with patch.object(check, 'run_measure', return_value=[measurement]), patch.object(check, 'check', side_effect=probe):
+                    rows = check.assembly_check(part, 'design', 'out').rows
+                self.assertEqual(selectors, ['Rail'])
+                for label in ('d', 'D', 'h', 'E', 'P'):
+                    self.assertTrue(next(row[0] for row in rows if row[1] == label))
