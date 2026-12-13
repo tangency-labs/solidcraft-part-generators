@@ -9318,6 +9318,2406 @@
       }
     },
     {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left100Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left100Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left10Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left10Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left11Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left11Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left12Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left12Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left13Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left13Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left14Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left14Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left15Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left15Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left16Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left16Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left17Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left17Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left18Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left18Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left19Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left19Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left1Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left1Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left20Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left20Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left21Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left21Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left22Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left22Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left23Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left23Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left24Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left24Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left25Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left25Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left26Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left26Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left27Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left27Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left28Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left28Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left29Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left29Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left2Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left2Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left30Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left30Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left31Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left31Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left32Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left32Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left33Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left33Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left34Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left34Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left35Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left35Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left36Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left36Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left37Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left37Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left38Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left38Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left39Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left39Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left3Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left3Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left40Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left40Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left41Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left41Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left42Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left42Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left43Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left43Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left44Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left44Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left45Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left45Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left46Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left46Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left47Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left47Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left48Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left48Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left49Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left49Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left4Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left4Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left50Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left50Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left51Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left51Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left52Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left52Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left53Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left53Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left54Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left54Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left55Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left55Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left56Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left56Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left57Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left57Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left58Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left58Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left59Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left59Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left5Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left5Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left60Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left60Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left61Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left61Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left62Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left62Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left63Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left63Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left64Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left64Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left65Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left65Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left66Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left66Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left67Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left67Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left68Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left68Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left69Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left69Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left6Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left6Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left70Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left70Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left71Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left71Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left72Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left72Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left73Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left73Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left74Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left74Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left75Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left75Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left76Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left76Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left77Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left77Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left78Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left78Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left79Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left79Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left7Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left7Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left80Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left80Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left81Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left81Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left82Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left82Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left83Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left83Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left84Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left84Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left85Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left85Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left86Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left86Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left87Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left87Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left88Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left88Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left89Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left89Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left8Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left8Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left90Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left90Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left91Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left91Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left92Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left92Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left93Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left93Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left94Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left94Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left95Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left95Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left96Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left96Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left97Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left97Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left98Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left98Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left99Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left99Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left9Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Left9Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right100Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right100Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right10Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right10Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right11Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right11Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right12Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right12Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right13Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right13Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right14Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right14Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right15Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right15Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right16Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right16Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right17Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right17Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right18Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right18Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right19Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right19Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right1Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right1Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right20Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right20Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right21Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right21Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right22Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right22Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right23Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right23Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right24Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right24Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right25Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right25Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right26Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right26Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right27Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right27Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right28Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right28Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right29Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right29Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right2Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right2Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right30Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right30Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right31Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right31Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right32Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right32Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right33Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right33Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right34Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right34Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right35Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right35Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right36Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right36Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right37Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right37Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right38Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right38Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right39Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right39Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right3Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right3Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right40Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right40Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right41Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right41Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right42Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right42Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right43Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right43Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right44Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right44Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right45Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right45Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right46Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right46Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right47Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right47Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right48Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right48Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right49Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right49Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right4Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right4Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right50Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right50Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right51Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right51Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right52Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right52Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right53Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right53Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right54Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right54Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right55Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right55Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right56Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right56Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right57Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right57Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right58Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right58Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right59Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right59Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right5Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right5Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right60Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right60Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right61Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right61Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right62Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right62Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right63Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right63Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right64Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right64Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right65Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right65Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right66Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right66Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right67Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right67Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right68Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right68Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right69Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right69Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right6Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right6Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right70Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right70Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right71Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right71Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right72Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right72Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right73Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right73Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right74Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right74Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right75Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right75Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right76Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right76Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right77Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right77Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right78Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right78Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right79Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right79Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right7Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right7Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right80Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right80Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right81Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right81Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right82Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right82Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right83Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right83Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right84Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right84Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right85Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right85Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right86Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right86Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right87Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right87Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right88Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right88Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right89Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right89Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right8Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right8Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right90Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right90Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right91Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right91Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right92Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right92Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right93Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right93Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right94Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right94Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right95Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right95Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right96Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right96Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right97Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right97Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right98Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right98Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right99Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right99Hole"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right9Counterbore"
+      }
+    },
+    {
+      "command": "config.column",
+      "params": {
+        "name": "suppress:Right9Hole"
+      }
+    },
+    {
       "command": "config.row",
       "params": {
         "name": "17_110",

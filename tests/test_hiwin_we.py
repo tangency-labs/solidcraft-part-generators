@@ -122,6 +122,26 @@ class Catalogue(unittest.TestCase):
 
 
 class RailRecipe(unittest.TestCase):
+    def test_suppression_columns_exist_before_rows_in_every_recipe(self):
+        import json
+        paths = sorted((ROOT / 'vendors/hiwin/we/guideway/parametric').glob('*/*.recipe.json'))
+        self.assertTrue(paths)
+        for path in paths:
+            columns = set()
+            features = set()
+            for step, command in enumerate(json.loads(path.read_text())['commands'], 1):
+                params = command['params']
+                if command['command'].startswith('solid.') and 'name' in params:
+                    features.add(params['name'])
+                if command['command'] == 'config.column':
+                    columns.add(params['name'])
+                if command['command'] == 'config.row':
+                    for key in params['values']:
+                        if key.startswith('suppress:'):
+                            with self.subTest(recipe=path.name, step=step, column=key):
+                                self.assertIn(key, columns)
+                                self.assertIn(key.split(':', 1)[1], features)
+
     def test_rail_configurations_match_independent_catalogue(self):
         import json
         design = ROOT / 'vendors/hiwin/we/guideway/parametric/we-rail'
