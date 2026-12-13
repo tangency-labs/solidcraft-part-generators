@@ -471,6 +471,30 @@ class CheckerTests(unittest.TestCase):
                 self.assertTrue(by_name['rail D'][0])
                 self.assertTrue(by_name['rail P'][0])
 
+    def test_blind_depth_requires_a_floor_at_every_mounting_hole(self):
+        codes = [code for code in VALID if guideway.parse(code).family == 'H']
+        for code in codes:
+            for mode in ('missing', 'displaced', 'duplicate', 'wrong_depth'):
+                measurement, faces = ideal(guideway.parse(code))
+                floors = [f for f in faces['Block 1']
+                          if f.get('plane_normal') == [0, 0, 1]
+                          and f['point'][2] < params(guideway.parse(code))['block_h']]
+                floor = floors[0]
+                if mode in ('missing', 'duplicate'):
+                    faces['Block 1'].remove(floor)
+                    if mode == 'duplicate':
+                        faces['Block 1'].append(dict(floors[1]))
+                elif mode == 'displaced':
+                    floor['point'][1] += 100
+                else:
+                    floor['point'][2] += .5
+                by_name = {r[1]: r for r in check.evaluate(
+                    guideway.parse(code), measurement, faces).rows}
+                with self.subTest(code=code, mode=mode):
+                    self.assertFalse(by_name['block 1 thread_depth'][0])
+                    self.assertTrue(by_name['block 1 B'][0])
+                    self.assertTrue(by_name['block 1 C'][0])
+
     def test_mass_is_never_a_pass(self):
         part = guideway.parse('QHH25CA2R640ZAC')
         result = check.evaluate(part, *ideal(part))

@@ -184,11 +184,18 @@ def steel_measurements(bounds, faces, datum):
         if edge is not None:
             result['B1'] = edge
 
-        floors = [hi[2]-z for point, z in horizontal(faces, 1)
-                  if z < hi[2]-TOL and near_hole(pattern, point, pattern['diameter']/2)]
-        depth = same(floors)
-        if depth is not None and len(floors) >= 4:
-            result['thread_depth'] = depth
+        # Require a floor at every hole. Counting faces alone can accept
+        # duplicate or split faces at one hole while another floor is absent.
+        floors = horizontal(faces, 1)
+        depths = [same(hi[2]-z for point, z in floors
+                       if z < hi[2]-TOL
+                       and math.hypot(point[0]-x, point[1]-y)
+                       <= pattern['diameter']/2+1e-3)
+                  for x, y in pattern['points']]
+        if all(depth is not None for depth in depths):
+            depth = same(depths)
+            if depth is not None:
+                result['thread_depth'] = depth
     # Downward faces above the underside: the side step at T, the flange
     # underside at T1 and, inside a wider cylinder around a hole, the relief
     # roof at T2. The roof can lie above the side step, so split them first.
