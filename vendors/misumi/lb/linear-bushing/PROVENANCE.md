@@ -14,8 +14,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |----|----------|-----|-----------|
 | S1 | MISUMI FA 2019 US standard straight single and double dimension tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf | 374–375 |
 | S2 | MISUMI FA 2019 US straight short-type dimension table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf | 374 |
+| S3 | MISUMI FA 2019 US compact straight single and double dimension tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0376.pdf | 376 |
 
-787 cited rows (26 derived, 761 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+952 cited rows (26 derived, 926 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -806,10 +807,176 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1557 | short20 shaft_d_minus | 0.01 | S2 | 374 | labelled |
 | 1558 | short20 outer_d_minus | 0.016 | S2 | 374 | labelled |
 | 1559 | short20 length_minus | 0.2 | S2 | 374 | labelled |
+| 1560 | compact_single6 shaft_d | 6 | S3 | 376 | labelled |
+| 1561 | compact_single6 outer_d | 10 | S3 | 376 | labelled |
+| 1562 | compact_single6 length | 19 | S3 | 376 | labelled |
+| 1563 | compact_single6 groove_span | 11.3 | S3 | 376 | labelled |
+| 1564 | compact_single6 groove_w | 1.15 | S3 | 376 | labelled |
+| 1565 | compact_single6 groove_d | 9.6 | S3 | 376 | labelled |
+| 1566 | compact_single6 end_c | 0.1 | S3 | 376 | labelled |
+| 1567 | compact_single6 eccentricity_max | 0.012 | S3 | 376 | labelled |
+| 1568 | compact_single6 ball_rows | 6 | S3 | 376 | labelled |
+| 1569 | compact_single6 dynamic_n | 131 | S3 | 376 | labelled |
+| 1570 | compact_single6 static_n | 155 | S3 | 376 | labelled |
+| 1571 | compact_single6 mass_g | 6 | S3 | 376 | labelled |
+| 1572 | compact_single6 shaft_d_minus | 0.009 | S3 | 376 | labelled |
+| 1573 | compact_single6 outer_d_minus | 0.009 | S3 | 376 | labelled |
+| 1574 | compact_single6 length_minus | 0.2 | S3 | 376 | labelled |
+| 1575 | compact_single6 groove_span_minus | 0.4 | S3 | 376 | labelled |
+| 1576 | compact_single8 shaft_d | 8 | S3 | 376 | labelled |
+| 1577 | compact_single8 outer_d | 13 | S3 | 376 | labelled |
+| 1578 | compact_single8 length | 24 | S3 | 376 | labelled |
+| 1579 | compact_single8 groove_span | 15.3 | S3 | 376 | labelled |
+| 1580 | compact_single8 groove_w | 1.15 | S3 | 376 | labelled |
+| 1581 | compact_single8 groove_d | 12.4 | S3 | 376 | labelled |
+| 1582 | compact_single8 end_c | 0.2 | S3 | 376 | labelled |
+| 1583 | compact_single8 eccentricity_max | 0.012 | S3 | 376 | labelled |
+| 1584 | compact_single8 ball_rows | 6 | S3 | 376 | labelled |
+| 1585 | compact_single8 dynamic_n | 235 | S3 | 376 | labelled |
+| 1586 | compact_single8 static_n | 277 | S3 | 376 | labelled |
+| 1587 | compact_single8 mass_g | 12 | S3 | 376 | labelled |
+| 1588 | compact_single8 shaft_d_minus | 0.009 | S3 | 376 | labelled |
+| 1589 | compact_single8 outer_d_minus | 0.011 | S3 | 376 | labelled |
+| 1590 | compact_single8 length_minus | 0.2 | S3 | 376 | labelled |
+| 1591 | compact_single8 groove_span_minus | 0.4 | S3 | 376 | labelled |
+| 1592 | compact_single10 shaft_d | 10 | S3 | 376 | labelled |
+| 1593 | compact_single10 outer_d | 17 | S3 | 376 | labelled |
+| 1594 | compact_single10 length | 29 | S3 | 376 | labelled |
+| 1595 | compact_single10 groove_span | 19.4 | S3 | 376 | labelled |
+| 1596 | compact_single10 groove_w | 1.15 | S3 | 376 | labelled |
+| 1597 | compact_single10 groove_d | 16.2 | S3 | 376 | labelled |
+| 1598 | compact_single10 end_c | 0.2 | S3 | 376 | labelled |
+| 1599 | compact_single10 eccentricity_max | 0.012 | S3 | 376 | labelled |
+| 1600 | compact_single10 ball_rows | 6 | S3 | 376 | labelled |
+| 1601 | compact_single10 dynamic_n | 368 | S3 | 376 | labelled |
+| 1602 | compact_single10 static_n | 433 | S3 | 376 | labelled |
+| 1603 | compact_single10 mass_g | 26 | S3 | 376 | labelled |
+| 1604 | compact_single10 shaft_d_minus | 0.009 | S3 | 376 | labelled |
+| 1605 | compact_single10 outer_d_minus | 0.011 | S3 | 376 | labelled |
+| 1606 | compact_single10 length_minus | 0.2 | S3 | 376 | labelled |
+| 1607 | compact_single10 groove_span_minus | 0.4 | S3 | 376 | labelled |
+| 1608 | compact_single12 shaft_d | 12 | S3 | 376 | labelled |
+| 1609 | compact_single12 outer_d | 19 | S3 | 376 | labelled |
+| 1610 | compact_single12 length | 30 | S3 | 376 | labelled |
+| 1611 | compact_single12 groove_span | 20.4 | S3 | 376 | labelled |
+| 1612 | compact_single12 groove_w | 1.35 | S3 | 376 | labelled |
+| 1613 | compact_single12 groove_d | 18 | S3 | 376 | labelled |
+| 1614 | compact_single12 end_c | 0.2 | S3 | 376 | labelled |
+| 1615 | compact_single12 eccentricity_max | 0.012 | S3 | 376 | labelled |
+| 1616 | compact_single12 ball_rows | 6 | S3 | 376 | labelled |
+| 1617 | compact_single12 dynamic_n | 381 | S3 | 376 | labelled |
+| 1618 | compact_single12 static_n | 449 | S3 | 376 | labelled |
+| 1619 | compact_single12 mass_g | 32 | S3 | 376 | labelled |
+| 1620 | compact_single12 shaft_d_minus | 0.009 | S3 | 376 | labelled |
+| 1621 | compact_single12 outer_d_minus | 0.013 | S3 | 376 | labelled |
+| 1622 | compact_single12 length_minus | 0.2 | S3 | 376 | labelled |
+| 1623 | compact_single12 groove_span_minus | 0.4 | S3 | 376 | labelled |
+| 1624 | compact_single16 shaft_d | 16 | S3 | 376 | labelled |
+| 1625 | compact_single16 outer_d | 26 | S3 | 376 | labelled |
+| 1626 | compact_single16 length | 37 | S3 | 376 | labelled |
+| 1627 | compact_single16 groove_span | 23.3 | S3 | 376 | labelled |
+| 1628 | compact_single16 groove_w | 1.35 | S3 | 376 | labelled |
+| 1629 | compact_single16 groove_d | 24.9 | S3 | 376 | labelled |
+| 1630 | compact_single16 end_c | 0.3 | S3 | 376 | labelled |
+| 1631 | compact_single16 eccentricity_max | 0.012 | S3 | 376 | labelled |
+| 1632 | compact_single16 ball_rows | 6 | S3 | 376 | labelled |
+| 1633 | compact_single16 dynamic_n | 608 | S3 | 376 | labelled |
+| 1634 | compact_single16 static_n | 716 | S3 | 376 | labelled |
+| 1635 | compact_single16 mass_g | 58 | S3 | 376 | labelled |
+| 1636 | compact_single16 shaft_d_minus | 0.009 | S3 | 376 | labelled |
+| 1637 | compact_single16 outer_d_minus | 0.013 | S3 | 376 | labelled |
+| 1638 | compact_single16 length_minus | 0.2 | S3 | 376 | labelled |
+| 1639 | compact_single16 groove_span_minus | 0.4 | S3 | 376 | labelled |
+| 1640 | compact_double6 shaft_d | 6 | S3 | 376 | labelled |
+| 1641 | compact_double6 outer_d | 10 | S3 | 376 | labelled |
+| 1642 | compact_double6 length | 35 | S3 | 376 | labelled |
+| 1643 | compact_double6 groove_span | 24.8 | S3 | 376 | labelled |
+| 1644 | compact_double6 groove_w | 1.15 | S3 | 376 | labelled |
+| 1645 | compact_double6 groove_d | 9.6 | S3 | 376 | labelled |
+| 1646 | compact_double6 end_c | 0.1 | S3 | 376 | labelled |
+| 1647 | compact_double6 eccentricity_max | 0.015 | S3 | 376 | labelled |
+| 1648 | compact_double6 ball_rows | 6 | S3 | 376 | labelled |
+| 1649 | compact_double6 dynamic_n | 206 | S3 | 376 | labelled |
+| 1650 | compact_double6 static_n | 309 | S3 | 376 | labelled |
+| 1651 | compact_double6 static_moment_nm | 2.46 | S3 | 376 | labelled |
+| 1652 | compact_double6 mass_g | 12 | S3 | 376 | labelled |
+| 1653 | compact_double6 shaft_d_minus | 0.01 | S3 | 376 | labelled |
+| 1654 | compact_double6 outer_d_minus | 0.009 | S3 | 376 | labelled |
+| 1655 | compact_double6 length_minus | 0.3 | S3 | 376 | labelled |
+| 1656 | compact_double6 groove_span_minus | 0.5 | S3 | 376 | labelled |
+| 1657 | compact_double8 shaft_d | 8 | S3 | 376 | labelled |
+| 1658 | compact_double8 outer_d | 13 | S3 | 376 | labelled |
+| 1659 | compact_double8 length | 45 | S3 | 376 | labelled |
+| 1660 | compact_double8 groove_span | 32.8 | S3 | 376 | labelled |
+| 1661 | compact_double8 groove_w | 1.15 | S3 | 376 | labelled |
+| 1662 | compact_double8 groove_d | 12.4 | S3 | 376 | labelled |
+| 1663 | compact_double8 end_c | 0.2 | S3 | 376 | labelled |
+| 1664 | compact_double8 eccentricity_max | 0.015 | S3 | 376 | labelled |
+| 1665 | compact_double8 ball_rows | 6 | S3 | 376 | labelled |
+| 1666 | compact_double8 dynamic_n | 383 | S3 | 376 | labelled |
+| 1667 | compact_double8 static_n | 555 | S3 | 376 | labelled |
+| 1668 | compact_double8 static_moment_nm | 5.76 | S3 | 376 | labelled |
+| 1669 | compact_double8 mass_g | 24 | S3 | 376 | labelled |
+| 1670 | compact_double8 shaft_d_minus | 0.01 | S3 | 376 | labelled |
+| 1671 | compact_double8 outer_d_minus | 0.011 | S3 | 376 | labelled |
+| 1672 | compact_double8 length_minus | 0.3 | S3 | 376 | labelled |
+| 1673 | compact_double8 groove_span_minus | 0.5 | S3 | 376 | labelled |
+| 1674 | compact_double10 shaft_d | 10 | S3 | 376 | labelled |
+| 1675 | compact_double10 outer_d | 17 | S3 | 376 | labelled |
+| 1676 | compact_double10 length | 55 | S3 | 376 | labelled |
+| 1677 | compact_double10 groove_span | 41.4 | S3 | 376 | labelled |
+| 1678 | compact_double10 groove_w | 1.15 | S3 | 376 | labelled |
+| 1679 | compact_double10 groove_d | 16.2 | S3 | 376 | labelled |
+| 1680 | compact_double10 end_c | 0.2 | S3 | 376 | labelled |
+| 1681 | compact_double10 eccentricity_max | 0.015 | S3 | 376 | labelled |
+| 1682 | compact_double10 ball_rows | 6 | S3 | 376 | labelled |
+| 1683 | compact_double10 dynamic_n | 585 | S3 | 376 | labelled |
+| 1684 | compact_double10 static_n | 867 | S3 | 376 | labelled |
+| 1685 | compact_double10 static_moment_nm | 10.99 | S3 | 376 | labelled |
+| 1686 | compact_double10 mass_g | 52 | S3 | 376 | labelled |
+| 1687 | compact_double10 shaft_d_minus | 0.01 | S3 | 376 | labelled |
+| 1688 | compact_double10 outer_d_minus | 0.011 | S3 | 376 | labelled |
+| 1689 | compact_double10 length_minus | 0.3 | S3 | 376 | labelled |
+| 1690 | compact_double10 groove_span_minus | 0.5 | S3 | 376 | labelled |
+| 1691 | compact_double12 shaft_d | 12 | S3 | 376 | labelled |
+| 1692 | compact_double12 outer_d | 19 | S3 | 376 | labelled |
+| 1693 | compact_double12 length | 57 | S3 | 376 | labelled |
+| 1694 | compact_double12 groove_span | 43.4 | S3 | 376 | labelled |
+| 1695 | compact_double12 groove_w | 1.35 | S3 | 376 | labelled |
+| 1696 | compact_double12 groove_d | 18 | S3 | 376 | labelled |
+| 1697 | compact_double12 end_c | 0.2 | S3 | 376 | labelled |
+| 1698 | compact_double12 eccentricity_max | 0.015 | S3 | 376 | labelled |
+| 1699 | compact_double12 ball_rows | 6 | S3 | 376 | labelled |
+| 1700 | compact_double12 dynamic_n | 608 | S3 | 376 | labelled |
+| 1701 | compact_double12 static_n | 899 | S3 | 376 | labelled |
+| 1702 | compact_double12 static_moment_nm | 11.85 | S3 | 376 | labelled |
+| 1703 | compact_double12 mass_g | 64 | S3 | 376 | labelled |
+| 1704 | compact_double12 shaft_d_minus | 0.01 | S3 | 376 | labelled |
+| 1705 | compact_double12 outer_d_minus | 0.013 | S3 | 376 | labelled |
+| 1706 | compact_double12 length_minus | 0.3 | S3 | 376 | labelled |
+| 1707 | compact_double12 groove_span_minus | 0.5 | S3 | 376 | labelled |
+| 1708 | compact_double16 shaft_d | 16 | S3 | 376 | labelled |
+| 1709 | compact_double16 outer_d | 26 | S3 | 376 | labelled |
+| 1710 | compact_double16 length | 70 | S3 | 376 | labelled |
+| 1711 | compact_double16 groove_span | 49.8 | S3 | 376 | labelled |
+| 1712 | compact_double16 groove_w | 1.35 | S3 | 376 | labelled |
+| 1713 | compact_double16 groove_d | 24.9 | S3 | 376 | labelled |
+| 1714 | compact_double16 end_c | 0.3 | S3 | 376 | labelled |
+| 1715 | compact_double16 eccentricity_max | 0.015 | S3 | 376 | labelled |
+| 1716 | compact_double16 ball_rows | 6 | S3 | 376 | labelled |
+| 1717 | compact_double16 dynamic_n | 965 | S3 | 376 | labelled |
+| 1718 | compact_double16 static_n | 1431 | S3 | 376 | labelled |
+| 1719 | compact_double16 static_moment_nm | 23.48 | S3 | 376 | labelled |
+| 1720 | compact_double16 mass_g | 116 | S3 | 376 | labelled |
+| 1721 | compact_double16 shaft_d_minus | 0.01 | S3 | 376 | labelled |
+| 1722 | compact_double16 outer_d_minus | 0.013 | S3 | 376 | labelled |
+| 1723 | compact_double16 length_minus | 0.3 | S3 | 376 | labelled |
+| 1724 | compact_double16 groove_span_minus | 0.5 | S3 | 376 | labelled |
 
 Data tables (every row cites a source id and page):
 
 - `data/accuracy.csv`: 30 rows
+- `data/compact_sizes.csv`: 10 rows
 - `data/materials.csv`: 17 rows
 - `data/ratings.csv`: 30 rows
 - `data/short_sizes.csv`: 7 rows
@@ -817,7 +984,7 @@ Data tables (every row cites a source id and page):
 - `data/tolerances.csv`: 30 rows
 - `data/types.csv`: 17 rows
 
-Sources hash: `sha256:88bb8028452f0c6b76e41e922951bb5b56eea5d6867a7620f8780029f15703ef` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:398135260eed8b38e81aab5b1fd93161a53037fb6db4dc22b417f25011d45500` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -846,7 +1013,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lb.linear-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:88bb8028452f0c6b76e41e922951bb5b56eea5d6867a7620f8780029f15703ef"
+  "sources_hash": "sha256:398135260eed8b38e81aab5b1fd93161a53037fb6db4dc22b417f25011d45500"
 }
 ```
 
