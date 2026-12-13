@@ -456,6 +456,21 @@ class CheckerTests(unittest.TestCase):
                 self.assertTrue(by_name['block 1 C'][0])
                 self.assertFalse(by_name['block 1 mounting pattern centered along L1'][0])
 
+    def test_rail_depth_requires_a_floor_at_every_counterbore(self):
+        part = guideway.parse('QHH25CA2R640ZAC')
+        for mode in ('missing', 'displaced'):
+            measurement, faces = ideal(part)
+            floor = next(f for f in faces['Rail'] if 'point' in f)
+            if mode == 'missing':
+                faces['Rail'].remove(floor)
+            else:
+                floor['point'][1] += 100
+            by_name = {r[1]: r for r in check.evaluate(part, measurement, faces).rows}
+            with self.subTest(mode=mode):
+                self.assertFalse(by_name['rail h'][0])
+                self.assertTrue(by_name['rail D'][0])
+                self.assertTrue(by_name['rail P'][0])
+
     def test_mass_is_never_a_pass(self):
         part = guideway.parse('QHH25CA2R640ZAC')
         result = check.evaluate(part, *ideal(part))

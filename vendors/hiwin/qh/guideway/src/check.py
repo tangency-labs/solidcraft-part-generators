@@ -129,9 +129,20 @@ def rail_measurements(bodies, faces):
     pitch = same(b-a for a, b in zip(small, small[1:]))
     if pitch is not None:
         result['P'] = pitch
-    floors = [z for point, z in horizontal(faces.get('Rail', []), 1) if z < hi[2]-TOL]
-    depth = same(hi[2]-z for z in floors)
-    if depth is not None and len(floors) >= len(small):
+    # A counterbore floor must lie on the annulus at each hole, rather than
+    # on an unrelated upward face that happens to have the expected height.
+    floors = horizontal(faces.get('Rail', []), 1)
+    depths = []
+    for x in small:
+        depth = same(hi[2]-z for point, z in floors
+                     if z < hi[2]-TOL
+                     and diameters[0]/2-TOL <= math.hypot(point[0]-x, point[1]-midline)
+                     <= diameters[1]/2+TOL)
+        if depth is None:
+            break
+        depths.append(depth)
+    depth = same(depths)
+    if depth is not None and len(depths) == len(small):
         result['h'] = depth
     return result
 
