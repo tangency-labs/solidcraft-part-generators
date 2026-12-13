@@ -81,7 +81,11 @@ the draft reader is not the public Economy Series refusal handler.
 evaluator for the slit draft. It preserves printed tolerances and the Z
 interval, and declares omitted threads, chamfers and perpendicularity as GAP.
 Missing observations for represented features fail. In particular, nominal D
-fails the printed positive bore deviations. This evaluator still needs a
+fails the printed positive bore deviations. The draft bore cut now uses D plus
+the midpoint of the printed +0.01/+0.05 deviations (D+0.03 mm), preserving
+nominal D in the configuration and ordering code. The two deviations are named
+recipe parameters citing US332; no source dimension was adjusted.
+This evaluator still needs a
 SolidCraft measurement adapter; no inserted geometry has been verified.
 
 The p.334 split and p.337 counterbored source requirements are available through

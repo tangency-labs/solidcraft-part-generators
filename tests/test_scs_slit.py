@@ -65,3 +65,28 @@ class SlitDraft(unittest.TestCase):
             row = slit_selection(code)
             self.assertLessEqual(2 * float(row['R']), float(row['B']))
             self.assertGreater(float(row['D1']), float(row['D']))
+
+    def test_cut_bore_uses_printed_tolerance_midpoint(self):
+        from vendors.misumi.scs.collar.src.check import requirements, evaluate
+        recipe = json.loads((DESIGN / 'scs-slit.recipe.json').read_text())
+        parameters = {c['params']['name']: c['params']['expression']
+                      for c in recipe['commands'] if c['command'] == 'parameters.add'}
+        common = {r['key']: float(r['value']) for r in _rows('slit-standard-common')}
+        for key in ('bore_lower_deviation', 'bore_upper_deviation'):
+            self.assertEqual(float(parameters[key]), common[key])
+        self.assertEqual(parameters['shaft_bore_d'],
+                         'bore_d+(bore_lower_deviation+bore_upper_deviation)/2')
+        cut = next(c['params'] for c in recipe['commands']
+                   if c['params'].get('name') == 'ShaftBore')
+        self.assertEqual(cut['diameter'], 'shaft_bore_d')
+        # Check every configured diameter against the independent source bounds.
+        # This validates the recipe expression, not an inserted solid.
+        for code in slit_samples():
+            spec, bounds, _ = requirements(code)
+            actual = float(spec['D']) + (common['bore_lower_deviation'] +
+                                         common['bore_upper_deviation']) / 2
+            lo, hi = bounds['D']
+            self.assertLess(lo, actual)
+            self.assertGreater(hi, actual)
+            result = evaluate(code, {'D': actual})
+            self.assertIs(next(r[0] for r in result.rows if r[1] == 'D'), True)

@@ -109,6 +109,33 @@
       }
     },
     {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_lower_deviation",
+        "expression": "0.01",
+        "unit": "mm",
+        "comment": "US332, 2019 US p.332: printed lower bore deviation"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bore_upper_deviation",
+        "expression": "0.05",
+        "unit": "mm",
+        "comment": "US332, 2019 US p.332: printed upper bore deviation"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shaft_bore_d",
+        "expression": "bore_d+(bore_lower_deviation+bore_upper_deviation)/2",
+        "unit": "mm",
+        "comment": "US332, 2019 US p.332: midpoint of printed bore limits; bore_d remains ordering nominal"
+      }
+    },
+    {
       "command": "component.create",
       "params": {
         "name": "Slit collar draft"
@@ -132,7 +159,7 @@
     {
       "command": "solid.cylinder",
       "params": {
-        "diameter": "bore_d",
+        "diameter": "shaft_bore_d",
         "height": "width+2",
         "base": [
           0,
