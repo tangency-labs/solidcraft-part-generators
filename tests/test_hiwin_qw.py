@@ -287,6 +287,25 @@ class QWMeasurementTests(unittest.TestCase):
                     self.assertIn('block 2: N left',
                                   self.failures(self.check.evaluate_assembly(part, rail, shifted)))
 
+    def test_every_printed_dimension_has_a_spec_row_for_every_model(self):
+        # Audit row coverage from the independently transcribed source, including
+        # conflicts and mass gaps. Synthetic faces exercise row emission only;
+        # they do not establish that the SolidCraft recipe passes these checks.
+        for model in {r['model'] for r in qw.DIMENSIONS}:
+            part = qw.parse(model + '1R1000ZAC')
+            rail = fake_rail(dataclasses.replace(part, kind='rail'))
+            block = fake_block(dataclasses.replace(part, kind='block'), part.block_starts()[0])
+            rows = self.check.evaluate_assembly(part, rail, [block]).rows
+            labels = {r[1].split(': ', 1)[-1].split()[0] for r in rows}
+            if any(r[1] == 'rail: rail mass kg/m' for r in rows):
+                labels.add('rail_kg_m')
+            for spec in qw.DIMENSIONS:
+                if spec['model'] != model or spec['value'] == '-':
+                    continue
+                with self.subTest(model=model, dimension=spec['label']):
+                    self.assertIn(spec['label'], labels)
+            self.assertTrue(all(r[0] == 'GAP' for r in rows if 'mass kg/m' in r[1] or 'block_kg' in r[1]))
+
     def test_check_reads_bodies_by_the_names_the_pattern_gives(self):
         part = qw.parse('QWH17CA2R310ZAC')
         self.assertEqual(self.check.body_names(part), [('Block', 'Nipple'), ('Block (2)', 'Nipple (2)')])
@@ -340,6 +359,27 @@ class QWProofTests(unittest.TestCase):
             self.assertEqual(d['page'], 131 if model.startswith('QWH') else 132)
             self.assertEqual((d['plane'], d['stroke_pt']), ('y', .41))
             self.assertEqual(d['origin_mm'], (0, float(spec['H'])/2))
+            self.assertAlmostEqual(d['at'], qw.parse(code).block_starts()[0] + .01)
+
+    def test_codes_include_a_provable_standard_assembly_for_every_model(self):
+        covered = set()
+        for line in (ROOT / 'vendors/hiwin/qw/guideway/codes.txt').read_text().splitlines():
+            if not line or line.startswith(('#', '!')):
+                continue
+            part = qw.parse(line)
+            if part.kind == 'assembly' and not part.options:
+                self.proof.drawing(line)
+                covered.add(part.model)
+        self.assertEqual(covered, set(self.proof.DRAWINGS))
+
+    def test_import_with_pypdf_unavailable(self):
+        from unittest.mock import patch
+        spec = importlib.util.spec_from_file_location(
+            self.package + '.proof_without_pdf', ROOT / 'vendors/hiwin/qw/guideway/src/proof.py')
+        with patch.dict(sys.modules, {'pypdf': None, 'pypdf.generic': None}):
+            module = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(module)
+            self.assertEqual(module.drawing('QWH17CA1R1000ZAC')['plane'], 'y')
 
     def test_refuses_unlike_views_and_unsupported_variants(self):
         for code in ['QWR17R110C', 'QWH17CAZAC', 'QWH17CA1T1000ZAC', 'QWH17CAE1R1000ZAC',

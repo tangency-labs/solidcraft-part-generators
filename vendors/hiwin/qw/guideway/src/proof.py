@@ -7,7 +7,8 @@ from .catalogue import parse
 
 URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
 # Clips are page points, top-left origin. Full-document PDF index = printed + 2.
-# tools/proof strokes checked all five distinct clips: outlines use 0.41 pt.
+# tools/proof strokes on the supplied single-page PDFs confirmed 0.41 pt
+# in all five distinct clips (page 0 locally, indices 131/132 in the full PDF).
 DRAWINGS = {
     'QWH17CA': dict(page=131, clip=[217, 162, 291, 188]),
     'QWH21CA': dict(page=131, clip=[216, 348, 294, 379]),
@@ -31,7 +32,7 @@ def drawing(code):
     spec = part.spec
     return dict(DRAWINGS[part.model], size_mm=(float(spec['W']), float(spec['H'])),
                 origin_mm=(0, float(spec['H'])/2), plane='y',
-                at=part.block_starts()[0] + part.block_length/2, pad=.1,
+                at=part.block_starts()[0] + .01, pad=.1,
                 source_html='HIWIN G99TE24-2410 (2024), printed p.' +
                 ('129' if part.model.startswith('QWH') else '130'))
 
@@ -58,8 +59,9 @@ def notes(code, props, drw):
         f'End-view x/y scale ratio: {ratio:.6f}; isotropic scale retained.',
         f'Half-stroke uncertainty at this size: +/-{uncertainty:.6f} mm.',
         'Printed W and H set the two axis scales; they are not independent drawing checks.',
-        'The end view shows end caps, hidden lines and fittings; a section through the middle of a block '
-        'compares the outline and rail section only. Block and rail sections were read from these views, '
+        'The end view shows end caps, hidden lines and fittings; the section 0.01 mm inside the first '
+        'end cap compares the end outline and rail section only. Projected fittings and hidden lines '
+        'are not section boundaries. Block and rail sections were read from these views, '
         'so agreement is not an independent confirmation.',
         'H35 uses the 27 artwork and W21 and W27 the 35 artwork, scaled between printed dimensions.',
         'No density or material composition is cited; printed masses remain GAPs, with no pass credit.',
