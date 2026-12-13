@@ -59,6 +59,37 @@ def independent(code, props, build):
     return []
 
 
+def mass_notes(code):
+    """Expose printed masses without inventing an actual value or density.
+
+    The independent-table interface requires a numeric actual value even for a
+    GAP. Keep unavailable masses in explicit notes and in the spec GAP rows,
+    rather than supplying a dummy mass that would produce a false difference.
+    """
+    from runtime.table import read_csv
+    from .catalogue import DATA
+    part = parse(code)
+    rows = read_csv(DATA/'supplement.csv')
+    result = []
+    if part.kind != 'block':
+        row = next(r for r in rows if r['size'] == part.size)
+        result.append(
+            f"GAP: rail mass per length, printed {row['rail_kg_m']} kg/m "
+            f"({row['source']} {row['page']}); total for {part.rail_length:g} mm "
+            f"is {float(row['rail_kg_m'])*part.rail_length/1000:g} kg. "
+            'No measured mass: no cited density; roller tracks and reliefs are omitted.')
+    if part.block:
+        row = next(r for r in rows if r['size'] == part.size
+                   and r['series'] == part.series and r['load'] == part.load)
+        for i in range(part.n_blocks):
+            result.append(
+                f"GAP: Block {i+1} mass, printed {row['block_kg']} kg "
+                f"({row['source']} {row['page']}). No measured mass: no cited "
+                'density or material split for the approximate end components; '
+                'roller tracks and internal reliefs are omitted.')
+    return result
+
+
 def notes(code, props, drw):
     ratio = drw.get('scale_x_vs_y')
     scale_note = ('GAP: schematic x/y scale ratio has not been measured.' if ratio is None else
@@ -69,6 +100,5 @@ def notes(code, props, drw):
         (f"Half-stroke reading uncertainty: X ±{drw['uncertainty_x']:.6f} mm; Y ±{drw['uncertainty_y']:.6f} mm. Separate printed W/H scales; diagnostic envelope only."
          if 'uncertainty_x' in drw else 'GAP: half-stroke reading uncertainty unavailable.'),
         'GAP: flange steps, roller tracks and T/T1 end-face detail remain incomplete. Individual drawn-only profile values have not been established; envelope reading uncertainties do not prove those features.',
-        'Printed block kg and rail kg/m are in data/supplement.csv. GAP: roller tracks and internal reliefs are omitted, and approximate end envelopes have no material split; mass is not counted as a pass.',
         'Standalone block section has no rail. End-view overlay is diagnostic until a like-for-like exterior face and path selection are proved.',
-    ]
+    ] + mass_notes(code)

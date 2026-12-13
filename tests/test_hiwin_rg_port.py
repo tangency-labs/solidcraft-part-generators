@@ -882,3 +882,30 @@ class RGPackageLimits(unittest.TestCase):
     def test_all_offline_limits(self):
         from vendors.hiwin.rg.guideway.src.package_audit import audit
         self.assertEqual(audit(), [])
+
+
+class RGMassDisclosures(unittest.TestCase):
+    def test_all_printed_masses_are_disclosed_without_dummy_actuals(self):
+        RGIndependentRows.setUpClass()
+        proof = RGIndependentRows.proof
+        from runtime.table import read_csv
+        for row in read_csv(DIRECTORY/'data/supplement.csv'):
+            mount = 'A' if row['series'] == 'RGH' else 'C'
+            code = row['series']+row['size']+row['load']+mount
+            with self.subTest(code=code):
+                notes = proof.mass_notes(code)
+                self.assertEqual(len(notes), 1)
+                self.assertIn('printed '+row['block_kg']+' kg', notes[0])
+                self.assertIn(row['page'], notes[0])
+                self.assertIn('GAP:', notes[0])
+                self.assertIn('No measured mass', notes[0])
+                self.assertEqual(proof.independent(code, {}, {}), [])
+        notes = proof.mass_notes('RGH20CA2R1000ZAH')
+        self.assertEqual(len(notes), 3)
+        self.assertIn('2.76 kg/m', notes[0])
+        self.assertIn('2.76 kg.', notes[0])
+        self.assertIn('Block 1', notes[1])
+        self.assertIn('Block 2', notes[2])
+        notes = proof.mass_notes('RGR15R160')
+        self.assertEqual(len(notes), 1)
+        self.assertIn('0.288 kg.', notes[0])
