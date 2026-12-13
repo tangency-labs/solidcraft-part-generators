@@ -158,6 +158,36 @@ class WrenchFlatTests(unittest.TestCase):
             with self.subTest(code=code), self.assertRaises(ValueError):
                 parse(code)
 
+    def test_wrench_face_area_probes_follow_position_probe(self):
+        from unittest.mock import patch
+        from sfj_test.check import check
+        part = parse('SFJ20-100-SC5')
+        result = [{}, {'distance_mm': 17}, {'distance_mm': 5},
+                  {'items': [{'area_mm2': 60}]}, {'items': [{'area_mm2': 61}]}]
+        with patch('sfj_test.check.run_measure', return_value=result) as measure, \
+                patch('sfj_test.check.evaluate') as evaluate_mock:
+            check(part, 'design', 'out')
+        commands = measure.call_args.args[1]
+        self.assertEqual(len(commands), 5)
+        points = [c['params']['items'][0]['point'] for c in commands[-2:]]
+        axial = float(FLATS['20']['flat_length'])
+        half = float(FLATS['20']['width'])/2
+        self.assertEqual(points, [[5+axial/2, 0, -half], [5+axial/2, 0, half]])
+        self.assertEqual(evaluate_mock.call_args.args[-2:], ({'SC': 5}, [60, 61]))
+
+    def test_each_wrench_flat_length_is_required(self):
+        from math import sqrt
+        for size, flat in FLATS.items():
+            part = parse(f'SFJ{size}-100-SC5')
+            chord = 2*sqrt((int(size)/2)**2-(float(flat['width'])/2)**2)
+            axial = float(flat['flat_length'])
+            for lengths in ((axial-1, axial+1), (axial, axial+1), ()):
+                with self.subTest(size=size, lengths=lengths):
+                    rows = evaluate(part, {}, flat_areas=[chord*x for x in lengths]).rows
+                    individual = [r for r in rows if 'individual axial length' in r[1]]
+                    self.assertEqual(len(individual), 2)
+                    self.assertTrue(any(r[0] is False for r in individual))
+
     def test_flat_width_and_removed_volume(self):
         from math import acos, sqrt
         for size, flat in FLATS.items():
@@ -167,7 +197,9 @@ class WrenchFlatTests(unittest.TestCase):
             volume = pi*radius**2*100-2*segment*float(flat['flat_length'])
             body = {'closed': True, 'volume_mm3': volume,
                     'bbox': {'min': [0,-radius,-radius], 'max': [100,radius,radius]}}
-            rows = evaluate(part, {'bodies': [body]}, 2*half, positions={'SC': 5}).rows
+            area = 2*sqrt(radius**2-half**2)*float(flat['flat_length'])
+            rows = evaluate(part, {'bodies': [body]}, 2*half, positions={'SC': 5},
+                            flat_areas=(area, area)).rows
             self.assertFalse(any(r[0] is False for r in rows))
             bad = evaluate(part, {'bodies': [body]}, 2*half+1).rows
             self.assertTrue(any(r[0] is False and 'width W' in r[1] for r in bad))

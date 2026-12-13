@@ -235,6 +235,13 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
         inferred = None if actual_volume is None else (pi*radius**2*part.length-actual_volume)/(2*segment)
         rows.num('SC axial length l1 (from removed volume)', axial, inferred, .002,
                  'S203 p.203 wrench flats table', 'Two circular segments; W separately measured between planar faces.')
+        chord_width = 2 * sqrt(radius**2-half**2)
+        for index, side in enumerate(('negative Z', 'positive Z')):
+            area = flat_areas[index] if index < len(flat_areas) else None
+            rows.num('SC ' + side + ' individual axial length l1', axial,
+                     None if area is None else area/chord_width, .002,
+                     'S203 p.203 wrench flats table',
+                     'Each flat face area divided by chord width; W measured separately.')
         position(rows, 'SC axial position', part.flat_at, positions.get('SC'))
     if part.flat_length is not None:
         radius = diameter/2
@@ -344,6 +351,13 @@ def check(part, design, out):
         z = float(part.size)/2 - float(DEPTHS[part.size]['depth'])
         for x in (part.flat_start + part.flat_length/2,
                   part.length - part.flat_end - part.flat_length/2):
+            commands.append({'command': 'inspect.measure', 'params': {'items': [
+                {'type': 'face', 'body': part.code, 'point': [x, 0, z]}]}})
+            area_count += 1
+    if part.flat_at is not None:
+        flat = FLATS[part.size]
+        x = part.flat_at + float(flat['flat_length'])/2
+        for z in (-float(flat['width'])/2, float(flat['width'])/2):
             commands.append({'command': 'inspect.measure', 'params': {'items': [
                 {'type': 'face', 'body': part.code, 'point': [x, 0, z]}]}})
             area_count += 1
