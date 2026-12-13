@@ -67,3 +67,11 @@ detail A radius, angle and extent. MPBZU has three: outer and inner radii
 not ordering options. The checker emits a separate sourced runtime GAP for
 each omitted label at every size, rather than hiding them in one general row.
 No geometry or measured value is claimed for these omitted features.
+
+`src/flange_check.py` adds independent L, d F7 and D h7 checks from measured
+bounds and concentric axial cylindrical surfaces. It rejects missing bore or
+barrel measurements, including when an off-axis mounting hole is present.
+The existing p.447 flange dimension columns each produce an individual runtime
+GAP row until their geometry and measurement are implemented; inapplicable
+shape columns produce no row. T uses its printed tolerance interval. These
+preparatory checks do not complete or register the flange designs.

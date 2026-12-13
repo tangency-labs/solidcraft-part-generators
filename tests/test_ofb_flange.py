@@ -49,3 +49,39 @@ class FlangeOrdering(unittest.TestCase):
     def test_economy_refusal_first(self):
         with self.assertRaisesRegex(ValueError, 'not sold on MISUMI US'):
             catalogue('C-MUTZ12-30')
+
+
+class FlangeChecks(unittest.TestCase):
+    def test_every_ordering_combination_has_independent_rows(self):
+        from ofb_flange_src.flange_check import DIMENSIONS, evaluate
+        for code in samples():
+            with self.subTest(code=code):
+                spec = catalogue(code)
+                rows = evaluate(code, {}, []).rows
+                gaps = [r for r in rows if r[0] == 'GAP']
+                self.assertEqual({r[1] for r in gaps},
+                                 {label for key, label in DIMENSIONS.items() if spec[key]})
+                self.assertTrue(all(r[5] == 'US447 2019 US p.447' for r in rows))
+                self.assertTrue(all(r[0] is False for r in rows if r[0] != 'GAP'))
+
+    def test_fits_use_cylinders_and_length_uses_bounds(self):
+        from ofb_flange_src.flange_check import evaluate
+        measurement = {'bodies': [{'closed': True, 'bbox': {
+            'min': [0, -12.5, -12.5], 'max': [14.8, 12.5, 12.5]}}]}
+        faces = [{'cylinder': {'axis': [1, 0, 0], 'origin': [0, 0, 0], 'radius': r}}
+                 for r in (3.008, 4.99625, 12.5)]
+        self.assertFalse(any(r[0] is False for r in evaluate('MPTZ6-15', measurement, faces).rows))
+        # A mounting-hole cylinder cannot substitute for a missing bore.
+        faces[0]['cylinder']['origin'] = [0, 8.5, 0]
+        failed = {r[1] for r in evaluate('MPTZ6-15', measurement, faces).rows if r[0] is False}
+        self.assertIn('d F7 bore diameter', failed)
+        self.assertIn('D h7 barrel diameter', failed)
+
+    def test_nominal_bore_and_length_fail_printed_fits(self):
+        from ofb_flange_src.flange_check import evaluate
+        measurement = {'bodies': [{'closed': True, 'bbox': {
+            'min': [0, -12.5, -12.5], 'max': [15, 12.5, 12.5]}}]}
+        faces = [{'cylinder': {'axis': [1, 0, 0], 'origin': [0, 0, 0], 'radius': r}}
+                 for r in (3, 5, 12.5)]
+        failed = {r[1] for r in evaluate('MPTZ6-15', measurement, faces).rows if r[0] is False}
+        self.assertTrue({'d F7 bore diameter', 'L overall length'} <= failed)
