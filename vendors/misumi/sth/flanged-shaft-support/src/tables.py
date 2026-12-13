@@ -11,5 +11,5 @@ def tables(design):
         if design == 'sth-thick-square' and name.startswith('thick-'): name = name.replace('thick-', 'thick-square-', 1)
         rows = read(name)
         cols = list(rows[0])
-        result[name+'.csv'] = [cols]+[[r[c] for c in cols] for r in rows]
+        result[name.replace('-', '_')+'.csv'] = [cols]+[[r[c] for c in cols] for r in rows]
     return result

@@ -23,6 +23,17 @@ def missing_columns(source, design):
 
 
 class SupportPackage(unittest.TestCase):
+    def test_package_table_names_are_plain(self):
+        for path in GEN.glob('parametric/*/tables/*.csv'):
+            with self.subTest(table=str(path.relative_to(GEN))):
+                self.assertRegex(path.stem, r'^[A-Za-z0-9_]+$')
+                with path.open(newline='') as stream:
+                    for row in csv.reader(stream):
+                        self.assertTrue(all(len(cell) <= 512 for cell in row))
+        for reader in GEN.glob('parametric/*/generator.rhai'):
+            for name in re.findall(r'table\("([^"\n]+)"', reader.read_text()):
+                self.assertRegex(name, r'^[A-Za-z0-9_]+$')
+
     def test_lookup_columns_exist_in_packaged_tables(self):
         for design in (GEN / 'parametric').iterdir():
             with self.subTest(design=design.name):
@@ -30,8 +41,8 @@ class SupportPackage(unittest.TestCase):
 
     def test_detects_previous_square_reader_defect(self):
         design = GEN / 'parametric/sth-square'
-        source = 'table("square-availability", typ, "square-sizes")'
-        self.assertEqual(missing_columns(source, design), [('square-availability', 'square-sizes')])
+        source = 'table("square_availability", typ, "square-sizes")'
+        self.assertEqual(missing_columns(source, design), [('square_availability', 'square-sizes')])
 
     def test_package_size_parameter_and_entry_limits(self):
         for path in GEN.rglob('*'):

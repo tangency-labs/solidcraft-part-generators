@@ -18,34 +18,34 @@ fn resolve(fields) {
     }
     let typ = base_code.sub_string(0, pos);
     let size = base_code.sub_string(pos);
-    let long_sleeve = table("square-types", typ, "long_sleeve");
+    let long_sleeve = table("square_types", typ, "long_sleeve");
     if long_sleeve == () {
-        let known = table("known-types", typ, "source");
+        let known = table("known_types", typ, "source");
         if known != () { refuse("unmodelled", "valid type, not modelled"); }
         refuse("invalid", "unknown shaft-support type");
     }
-    let length = table("square-sizes", size, "length");
+    let length = table("square_sizes", size, "length");
     if length == () { refuse("invalid", "size not listed in 2019 US p.294"); }
     if (typ == "ATHS") && (size == "8M" || size == "10M") {
         refuse("invalid", "6061 aluminum not available for 8M or 10M (US p.294)");
     }
     let row = size;
     if long_sleeve.to_string() == "true" {
-        length = table("square-sizes", size, "long_length");
+        length = table("square_sizes", size, "long_length");
         if length == 0 { refuse("invalid", "long sleeve only for starred sizes 12, 16, 20, 25, 30 (US p.294)"); }
         row += "L";
     }
     if typ.ends_with("T") {
-        let mounting_d = table("mounting-taps", size, "thread_d");
+        let mounting_d = table("mounting_taps", size, "thread_d");
         if mounting_d == () { refuse("invalid", "tapped mounting holes only for starred sizes 8M, 10M, 12, 15, 16, 20, 25, 30 (US p.294)"); }
         row += "T";
     }
-    let available = table("square-availability", typ, "sizes").to_string().split("|");
+    let available = table("square_availability", typ, "sizes").to_string().split("|");
     if !available.contains(size) {
         refuse("invalid", "type/size not available in 2019 US p.294 Available Types table");
     }
-    let material = table("square-types", typ, "material");
-    let surface = table("square-types", typ, "surface");
+    let material = table("square_types", typ, "material");
+    let surface = table("square_types", typ, "surface");
     let desc = "MISUMI 2019 US p.294; H7 bore. Set-screw taps not modeled. Not made, endorsed or checked by MISUMI.";
     if typ.ends_with("T") { desc += " Mounting threads are nominal cylinders; helices not modeled (M1, US p.294)."; }
     if ordering.len() == 2 {

@@ -20,7 +20,7 @@ fn resolve(fields) {
     let size = base_code.sub_string(pos);
     let long_sleeve = table("types", typ, "long_sleeve");
     if long_sleeve == () {
-        let known = table("known-types", typ, "source");
+        let known = table("known_types", typ, "source");
         if known != () { refuse("unmodelled", "valid type, not modelled"); }
         refuse("invalid", "unknown shaft-support type");
     }
@@ -36,7 +36,7 @@ fn resolve(fields) {
         row += "L";
     }
     if typ.ends_with("T") {
-        let mounting_d = table("mounting-taps", size, "thread_d");
+        let mounting_d = table("mounting_taps", size, "thread_d");
         if mounting_d == () { refuse("invalid", "tapped mounting holes only for starred sizes 8M, 10M, 12, 15, 16, 20, 25, 30 (US p.294)"); }
         row += "T";
     }
