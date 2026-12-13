@@ -96,6 +96,22 @@ class ShaftTests(unittest.TestCase):
                     conditions(params['rules'])
             self.assertLessEqual(len(declared), 64)
 
+    def test_all_text_parameters_fit_host_limits(self):
+        import tomllib
+        manifests = sorted((SRC.parent / 'parametric').glob('*/generator.toml'))
+        self.assertEqual(len(manifests), 6)
+        for path in manifests:
+            parameters = tomllib.loads(path.read_text())['parameters']
+            for name, parameter in parameters.items():
+                if parameter['type'] != 'text':
+                    continue
+                with self.subTest(design=path.parent.name, parameter=name):
+                    self.assertIs(type(parameter.get('min')), int)
+                    self.assertIs(type(parameter.get('max')), int)
+                    self.assertLessEqual(1, parameter['min'])
+                    self.assertLessEqual(parameter['min'], parameter['max'])
+                    self.assertLessEqual(parameter['max'], 128)
+
     def test_reader_schema_and_parser_traps(self):
         import csv
         import re

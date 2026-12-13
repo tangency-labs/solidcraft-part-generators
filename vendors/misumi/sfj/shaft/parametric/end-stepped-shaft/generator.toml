@@ -13,7 +13,7 @@ step_p = { type = "int", min = 1, max = 60 }
 thread_m = { type = "text", min = 1, max = 4, escape = "[0-9.]" }
 step_t = { type = "int", min = 0, max = 300 }
 sc = { type = "int", min = 0, max = 1500 }
-alts = { type = "text", min = 1, max = 150, escape = "[A-Za-z0-9.-]" }
+alts = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.-]" }
 
 [[template]]
 pattern = '{part_type}{size}-{length}-F{step_f}-P{step_p}-M{thread_m}[-T{step_t}]-SC{sc}[-{alts}]'
