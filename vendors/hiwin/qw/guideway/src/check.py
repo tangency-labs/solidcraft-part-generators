@@ -255,6 +255,7 @@ def evaluate_assembly(part, rail, blocks):
     rail_bodies = rail[0].get('bodies', [])
     rail_lo, rail_hi = bounds(rail_bodies[0] if len(rail_bodies) == 1 else None)
     block_part = replace(part, kind='block', length=0, count=0)
+    previous_end = None
     for index, (measurement, faces, nipple) in enumerate(blocks):
         prefix = f'block {index+1}: '
         checked = evaluate_block(block_part, measurement, faces, nipple)
@@ -262,6 +263,11 @@ def evaluate_assembly(part, rail, blocks):
         bodies = measurement.get('bodies', [])
         lo, hi = bounds(bodies[0] if len(bodies) == 1 else None)
         valid = bool(lo and hi and rail_lo and rail_hi)
+        if index:
+            rows.true(prefix + 'separate from previous block',
+                      bool(lo and previous_end is not None and lo[1] >= previous_end - TOL),
+                      'Assembly integrity; block spacing is a display choice, not a catalog dimension')
+        previous_end = hi[1] if hi else None
         # N is the side overhang relative to the actual rail sides.
         for side, measured in (('left', rail_lo[0] - lo[0] if valid else None),
                                ('right', hi[0] - rail_hi[0] if valid else None)):

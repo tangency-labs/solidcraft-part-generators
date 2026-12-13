@@ -327,6 +327,19 @@ class QWMeasurementTests(unittest.TestCase):
                     self.assertIn('block 2: N left',
                                   self.failures(self.check.evaluate_assembly(part, rail, shifted)))
 
+    def test_assembly_rejects_overlapping_or_reversed_pattern_copies(self):
+        for model in {r['model'] for r in qw.DIMENSIONS}:
+            part = qw.parse(model + '3R1000ZAC')
+            rail = fake_rail(dataclasses.replace(part, kind='rail'))
+            block = dataclasses.replace(part, kind='block', length=0, count=0)
+            positions = part.block_starts()
+            for starts in [(positions[0], positions[0], positions[2]),
+                           (positions[1], positions[0], positions[2])]:
+                with self.subTest(model=model, starts=starts):
+                    blocks = [fake_block(block, y) for y in starts]
+                    failures = self.failures(self.check.evaluate_assembly(part, rail, blocks))
+                    self.assertIn('block 2: separate from previous block', failures)
+
     def test_every_printed_dimension_has_a_spec_row_for_every_model(self):
         # Audit row coverage from the independently transcribed source, including
         # conflicts and mass gaps. Synthetic faces exercise row emission only;
