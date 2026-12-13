@@ -42,7 +42,7 @@ Sources hash: `sha256:c0451e903c95706267d2b1b6c75750d7d117437075220548c98b94c6c7
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 24.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 64.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.

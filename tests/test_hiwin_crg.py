@@ -538,3 +538,18 @@ class CRGRailMeasurementTests(unittest.TestCase):
                     if row[0] == 'GAP']
             self.assertEqual({row[1] for row in gaps}, {'HC', 'rail mass kg/m'})
             self.assertTrue(all(row[3] == '-' and 'S183' in row[5] for row in gaps))
+
+class CRGRefusedFamilySamplesTests(unittest.TestCase):
+    def test_every_size_has_decodable_but_unbuilt_family_samples(self):
+        samples = set((ROOT / 'codes.txt').read_text().splitlines())
+        for size in reader.RAILS:
+            codes = [f'CRGR{size}R1000P+CS',
+                     f'CRGH{size}CA2R1000ZAPII+CS']
+            codes.extend(f'CRGH{size}CAZAP+{option}+CS'
+                         for option in ('ZZ', 'DD', 'KK'))
+            for code in codes:
+                with self.subTest(code=code):
+                    self.assertIn('!' + code, samples)
+                    reader.ordering(code)
+                    with self.assertRaises(ValueError):
+                        reader.parse(code)
