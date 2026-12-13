@@ -283,3 +283,28 @@ class ShaftSupportHeightMatrixTests(unittest.TestCase):
             for size, row in holder.SIZES.items():
                 for height in row['heights'].split('|'):
                     self.assertIn(f'{typ}{size}-{height}', samples)
+
+
+class ShaftSupportMountFailureTests(unittest.TestCase):
+    def test_missing_and_surplus_mounts_report_failures_for_every_size(self):
+        check_spec = importlib.util.spec_from_file_location('shf_mount_test', GEN/'src/check.py')
+        checker = importlib.util.module_from_spec(check_spec)
+        check_spec.loader.exec_module(checker)
+        for size, s in holder.SIZES.items():
+            part = holder.parse(f"SHSTB{size}-{s['heights'].split('|')[0]}")
+            measurement = {'bodies': [{'closed': True, 'bbox': {
+                'min': [0, -float(s['L'])/2, 0],
+                'max': [float(s['T']), float(s['L'])/2,
+                        part.height+float(s['top_extra'])]}}]}
+            for count in (0, 1, 3):
+                faces = [{'cylinder': {'radius': float(s['mount_d'])/2,
+                          'axis': [0, 0, 1],
+                          'origin': [float(s['T'])/2, i*float(s['L1']), 0]}}
+                         for i in range(count)]
+                rows = checker.evaluate(part, measurement, faces).rows
+                with self.subTest(size=size, count=count):
+                    for label in ('mounting hole count', 'L1', 'mount d 0',
+                                  'mount d 1', 'mount center 0', 'mount center 1',
+                                  'mount center T/2 0', 'mount center T/2 1'):
+                        self.assertIs(next(r[0] for r in rows if r[1] == label), False)
+                    self.assertFalse(any(r[1] == 'mount d 2' for r in rows))

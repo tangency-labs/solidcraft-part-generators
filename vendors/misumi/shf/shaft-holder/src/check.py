@@ -31,10 +31,13 @@ def evaluate(part, measurement, faces, planar=None):
     rows.num('shaft center L/2', 0, bore['origin'][1] if bore else None, .005, source)
     mounts = sorted([h for h in holes if abs(h['axis'][2])>.999],key=lambda h:h['origin'][1])
     rows.eq('mounting hole count',2,len(mounts),source)
-    for i,h in enumerate(mounts):
-        rows.num('mount d '+str(i),s['mount_d'],2*h['radius'],.005,source)
-        rows.num('mount center T/2 '+str(i), s['T']/2, h['origin'][0], .005, source)
-        rows.num('mount center '+str(i),(-1 if i==0 else 1)*s['L1']/2,h['origin'][1],.005,source)
+    # Always report both printed locations. Missing holes are failures, and
+    # surplus cylinders must not be assigned an invented third location.
+    for i in range(2):
+        h = mounts[i] if len(mounts) == 2 else None
+        rows.num('mount d '+str(i),s['mount_d'],2*h['radius'] if h else None,.005,source)
+        rows.num('mount center T/2 '+str(i), s['T']/2, h['origin'][0] if h else None, .005, source)
+        rows.num('mount center '+str(i),(-1 if i==0 else 1)*s['L1']/2,h['origin'][1] if h else None,.005,source)
     rows.num('L1', s['L1'],
              mounts[1]['origin'][1]-mounts[0]['origin'][1] if len(mounts) == 2 else None,
              .005, source)
