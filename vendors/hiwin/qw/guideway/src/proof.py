@@ -58,6 +58,10 @@ def notes(code, props, drw):
     return [
         f'End-view x/y scale ratio: {ratio:.6f}; isotropic scale retained.',
         f'Half-stroke uncertainty at this size: +/-{uncertainty:.6f} mm.',
+        'Runtime limitation: the proof build records edges of only the first body, and the section engine '
+        'requires edges on the selected plane. These hooks do not establish a combined assembly section. '
+        'The Y-plane section axes are (Z, X); the artwork axes are (X, Z). Axis mapping and body '
+        'selection must be resolved before these diagnostic overlays can be used as proof.',
         'Printed W and H set the two axis scales; they are not independent drawing checks.',
         'The end view shows end caps, hidden lines and fittings; the section 0.01 mm inside the first '
         'end cap compares the end outline and rail section only. Projected fittings and hidden lines '

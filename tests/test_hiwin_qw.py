@@ -402,6 +402,24 @@ class QWMeasurementTests(unittest.TestCase):
                          'maximum protection projection length'} <= gaps)
         self.assertTrue(all(r[5] for r in rows.rows if r[0] == 'GAP'))
 
+    def test_installation_limits_are_cited_gaps_for_every_size(self):
+        for size, spec in qw.MOUNTING.items():
+            for code, labels in [(f'QWR{size}R1000C', ('r1_max', 'E1')),
+                                 (f'QWH{size}CAZAC', ('r2_max', 'E2')),
+                                 (f'QWW{size}CCZAC', ('r2_max', 'E2'))]:
+                part = qw.parse(code)
+                rows = (self.check.evaluate_rail(part, *fake_rail(part)) if part.kind == 'rail'
+                        else self.check.evaluate_block(part, *fake_block(part))).rows
+                selected = [r for r in rows if r[1].startswith('support ')]
+                with self.subTest(code=code):
+                    self.assertEqual(len(selected), 2)
+                    self.assertEqual({r[1] for r in selected}, {'support ' + k for k in labels})
+                    for row in selected:
+                        self.assertEqual(row[0], 'GAP')
+                        self.assertEqual(row[2], spec[row[1].removeprefix('support ')])
+                        self.assertEqual(row[5], 'S127 p.127')
+                        self.assertIn('mating support', row[6])
+
     def test_assembly_components_overhang_and_counts(self):
         for size in qw.RAILS:
             for family, flange in [('H', 'A'), ('W', 'C')]:

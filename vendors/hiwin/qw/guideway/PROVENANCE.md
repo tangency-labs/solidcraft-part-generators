@@ -575,6 +575,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Seals, scrapers, lubrication recess, reinforced caps (RC) and drill points are not modeled. Preload and precision do not change the geometry.
 - Block positions along the rail are a display choice (equal gaps).
 - No material density is cited: block and rail masses are declared gaps.
+- Mating-support fillet limits and shoulder heights on p.127 are declared gaps; mating supports are not modeled.
 - Special (E) blocks and rails and bottom-mounted (T) rails are refused.
 
 ## Stamp stored on a placed part

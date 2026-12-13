@@ -122,6 +122,7 @@ def evaluate_rail(part, measurement, faces):
         rows.num(f'E row {side+1} start', end, first[1] - lo[1] if first and lo else None, TOL, source)
         rows.num(f'E row {side+1} finish', end, hi[1] - last[1] if last and hi else None, TOL, source)
     gap(rows, 'rail mass kg/m', spec['rail_kg_m'], source, 'no cited material density; mass not calculated')
+    rows.rows.extend(support_rows(part).rows)
     return rows
 
 
@@ -283,13 +284,24 @@ def evaluate_assembly(part, rail, blocks):
     return rows
 
 
+def support_rows(part):
+    """Installation limits describe the unmodeled mating supports, not part rounds."""
+    rows = Rows()
+    spec = next(r for r in read('mounting.csv') if r['size'] == part.size)
+    labels = ('r1_max', 'E1') if part.kind == 'rail' else ('r2_max', 'E2')
+    for label in labels:
+        gap(rows, 'support ' + label, spec[label], spec['source'] + ' p.' + spec['page'],
+            'mating support is not modeled; installation limit, not an inserted-part dimension')
+    return rows
+
+
 def auxiliary_rows(part):
     """Printed accessory dimensions of parts that are not modeled: never a pass.
 
     Installation shoulders and corner limits on p.127 belong to the mating
     support, not the inserted part.
     """
-    rows = Rows()
+    rows = support_rows(part)
     if part.kind == 'rail':
         return rows
     for filename, labels in [('lubrication.csv', ('oring_do', 'oring_width', 'Tmax')),
