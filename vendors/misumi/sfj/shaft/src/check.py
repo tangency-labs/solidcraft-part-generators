@@ -51,9 +51,12 @@ def evaluate_tapped(part, measurement, faces=(), threads=(), walls=(), flat_widt
         rows.num('F step length', part.step_f, steps.get('F'), .002, src)
         if part.step_t:
             rows.num('T step length', part.step_t, steps.get('T'), .002, src)
-        hits = [2*f['cylinder']['radius'] for f in faces if f.get('cylinder')]
-        step_diameter = min(hits, key=lambda v: abs(v-part.step_p), default=None)
-        rows.num('P step diameter', part.step_p, step_diameter, .002, src)
+        # Probe each exterior step wall separately. A nearest-radius search over
+        # all faces can let one correct end hide an incorrect second end.
+        step_diameter = steps.get('P left')
+        for end in ('left', 'right') if part.step_t else ('left',):
+            rows.num('P ' + end + ' step diameter', part.step_p, steps.get('P ' + end), .002, src,
+                     'Exterior cylindrical face area divided by pi times the independently measured step length.')
         declared_gap(rows, 'P g6 tolerance', part.step_p, step_diameter, src,
                      'The drawing specifies P g6; nominal geometry does not verify a manufacturing tolerance.')
         declared_gap(rows, 'R step relief maximum', float(STEP[part.family + part.size]['r_max']), 0 if bodies else None, src,
@@ -174,6 +177,10 @@ def check_tapped(part, design, out):
             right = face([part.length, diameter/4, 0])
         extra.append('L')
         commands.append({'command': 'inspect.measure', 'params': {'items': [shoulder, right]}})
+        for label, x in [('P left', -part.step_f/2)] + (
+                [('P right', part.length + part.step_t/2)] if part.step_t else []):
+            extra.append(label)
+            commands.append({'command': 'inspect.measure', 'params': {'items': [face([x, step/2, 0])]}})
     result = run_measure(design, commands, out, 'shaft-tapped')
     faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
     count = len(part.threads)
@@ -183,6 +190,12 @@ def check_tapped(part, design, out):
     area = values['area']['items'][0].get('area_mm2') if 'area' in values else None
     distance = values.get('position', {}).get('distance_mm')
     steps = {k: values[k].get('distance_mm') for k in ('F', 'T', 'L') if k in values}
+    for label, axial in (('P left', 'F'), ('P right', 'T')):
+        if label in values:
+            items = values[label].get('items', [])
+            wall_area = items[0].get('area_mm2') if items else None
+            length = steps.get(axial)
+            steps[label] = wall_area/(pi*length) if wall_area is not None and length else None
     return evaluate_tapped(part, result[0], faces, result[2]['threads'], walls, width, distance, area, steps)
 
 

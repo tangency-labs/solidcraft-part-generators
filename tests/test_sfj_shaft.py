@@ -479,12 +479,47 @@ class SteppedTests(unittest.TestCase):
                 thread['start'] = -part.step_f if thread['start'] == 0 else part.length + part.step_t - width
                 thread['end'] = thread['start'] + width
             measured['faces'].append({'cylinder': {'radius': part.step_p/2}})
-            steps = {'F': part.step_f, 'L': part.length, 'T': part.step_t}
+            steps = {'F': part.step_f, 'L': part.length, 'T': part.step_t,
+                     'P left': part.step_p, 'P right': part.step_p}
             with self.subTest(code=code):
                 rows = evaluate_tapped(part, {'bodies': [body]}, steps=steps, **measured).rows
                 self.assertEqual([r[1] for r in rows if r[0] is False], [])
                 wrong = evaluate_tapped(part, {'bodies': [body]}, steps=dict(steps, F=1), **measured).rows
                 self.assertTrue(any(r[0] is False and r[1] == 'F step length' for r in wrong))
+
+    def test_step_wall_measurements_reach_their_own_rows(self):
+        from unittest.mock import patch
+        from sfj_test.check import check_tapped
+        part = parse('SFPH20-100-F25-P16-M10-T20-SC0')
+        result = [{}, {'faces': []}, {'threads': []},
+                  {'items': [{}]}, {'items': [{}]},  # pilot walls
+                  {'distance_mm': 17}, {'items': [{'area_mm2': 99}]},  # wrench flats
+                  {'distance_mm': 25}, {'distance_mm': 20}, {'distance_mm': 100},
+                  {'items': [{'area_mm2': pi*16*25}]},
+                  {'items': [{'area_mm2': pi*15*20}]}]
+        with patch('sfj_test.check.run_measure', return_value=result) as measure:
+            rows = check_tapped(part, None, None).rows
+        self.assertIs(next(r for r in rows if r[1] == 'P left step diameter')[0], True)
+        self.assertIs(next(r for r in rows if r[1] == 'P right step diameter')[0], False)
+        flat = next(r for r in rows if r[1] == 'SC axial length l1 (flat face area)')
+        self.assertEqual(float(flat[3]), 99)
+        commands = measure.call_args.args[1]
+        probes = [c['params']['items'][0]['point'] for c in commands[-2:]]
+        self.assertEqual(probes, [[-12.5, 8, 0], [110, 8, 0]])
+
+    def test_each_step_diameter_is_required_independently(self):
+        for key in STEP:
+            part = parse(stepped_code('SF' + key[:2], key))
+            for end in ('left', 'right') if part.step_t else ('left',):
+                for value in (None, part.step_p + 1):
+                    steps = {'P left': part.step_p, 'P right': part.step_p}
+                    steps['P ' + end] = value
+                    # A correct cylinder elsewhere must never satisfy this end.
+                    rows = evaluate_tapped(part, {},
+                        faces=[{'cylinder': {'radius': part.step_p/2}}], steps=steps).rows
+                    with self.subTest(code=part.code, end=end, value=value):
+                        row = next(r for r in rows if r[1] == 'P ' + end + ' step diameter')
+                        self.assertIs(row[0], False)
 
     def test_standard_geometric_tolerances_are_gaps_for_every_size(self):
         for key in STEP:
