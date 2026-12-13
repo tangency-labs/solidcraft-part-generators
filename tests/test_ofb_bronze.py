@@ -43,6 +43,58 @@ class BronzeOrdering(unittest.TestCase):
             with self.subTest(code=code), self.assertRaises(ValueError):
                 catalogue(code)
 
+
+class BronzeChecks(unittest.TestCase):
+    @staticmethod
+    def geometry(code):
+        row = catalogue(code)
+        def midpoint(field, prefix):
+            return float(row[field]) + (float(row[prefix + '_lower_mm'])
+                                       + float(row[prefix + '_upper_mm']))/2
+        length = midpoint('length_mm', 'length')
+        radii = [midpoint('bore_mm', 'bore')/2, midpoint('outer_mm', 'outer')/2]
+        if row['flange_d_mm']:
+            radii.append(float(row['flange_d_mm'])/2)
+        measurement = {'bodies': [{'closed': True, 'bbox': {
+            'min': [0, -max(radii), -max(radii)],
+            'max': [length, max(radii), max(radii)]}}]}
+        faces = [{'cylinder': {'axis': [1, 0, 0], 'origin': [0, 0, 0], 'radius': r}}
+                 for r in radii]
+        return measurement, faces
+
+    def test_every_size_and_length_against_printed_fit_intervals(self):
+        from ofb_bronze_src.bronze_check import evaluate
+        for code in samples():
+            with self.subTest(code=code):
+                measurement, faces = self.geometry(code)
+                rows = evaluate(code, measurement, faces).rows
+                self.assertFalse(any(r[0] is False for r in rows))
+                gaps = {r[1] for r in rows if r[0] == 'GAP'}
+                self.assertEqual(gaps, {'H flange diameter', 't flange thickness'}
+                                 if code.startswith('SHFZ') else set())
+                self.assertTrue(all(r[5] == 'US449 2019 US p.449' for r in rows))
+
+    def test_missing_geometry_fails_real_checks(self):
+        from ofb_bronze_src.bronze_check import evaluate
+        rows = evaluate('SHFZ10-12', {}, []).rows
+        self.assertTrue(all(r[0] is False for r in rows if r[0] != 'GAP'))
+        measurement, faces = self.geometry('SHFZ10-12')
+        faces[0]['cylinder']['origin'] = [0, 3, 0]
+        failed = {r[1] for r in evaluate('SHFZ10-12', measurement, faces).rows if r[0] is False}
+        self.assertTrue({'d bore diameter', 'D barrel diameter'} <= failed)
+
+    def test_nominal_dimensions_fail_positive_fit_and_negative_length_limits(self):
+        from ofb_bronze_src.bronze_check import evaluate
+        for code in ('SHBZ10-12', 'SHBR10-12', 'SHFZ10-12'):
+            with self.subTest(code=code):
+                measurement, faces = self.geometry(code)
+                row = catalogue(code)
+                measurement['bodies'][0]['bbox']['max'][0] = float(row['length_mm'])
+                faces[0]['cylinder']['radius'] = float(row['bore_mm'])/2
+                faces[1]['cylinder']['radius'] = float(row['outer_mm'])/2
+                failed = {r[1] for r in evaluate(code, measurement, faces).rows if r[0] is False}
+                self.assertTrue({'L overall length', 'd bore diameter', 'D barrel diameter'} <= failed)
+
     def test_economy_refusal_priority(self):
         for code in ('E-SHBZ10-12', 'E-SHFZ30-50'):
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'US standard code:'):

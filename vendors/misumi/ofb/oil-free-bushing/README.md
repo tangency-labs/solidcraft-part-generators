@@ -75,3 +75,10 @@ The existing p.447 flange dimension columns each produce an individual runtime
 GAP row until their geometry and measurement are implemented; inapplicable
 shape columns produce no row. T uses its printed tolerance interval. These
 preparatory checks do not complete or register the flange designs.
+
+`src/bronze_check.py` independently checks L, d, D and reference wall N
+against the existing p.449 fit limits for all 155 SHBZ/SHBR/SHFZ ordering
+combinations. It reads actual bounds and concentric axial cylindrical surfaces;
+missing measurements fail. SHFZ H and t remain individual runtime GAP rows.
+End treatments, bronze recipes and drawing overlays remain outstanding, so
+these checks do not establish full catalog compliance.
