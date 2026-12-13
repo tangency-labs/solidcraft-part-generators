@@ -1,5 +1,7 @@
 """Offline insertion contract checks for the EG package."""
+import csv
 import json
+import re
 from pathlib import Path
 import tomllib
 import unittest
@@ -11,6 +13,43 @@ PACKAGE = ROOT / 'vendors/hiwin/eg/guideway'
 
 
 class EgPackage(unittest.TestCase):
+    def test_valid_codes_are_never_refused_by_tables(self):
+        valid = set()
+        for line in (PACKAGE / 'codes.txt').read_text().splitlines():
+            text = line.split('#', 1)[0].strip()
+            if text and not text.startswith('!'):
+                valid.add(text.split()[0])
+        self.assertIn('EGW20SA1R500', valid)
+        tables = [PACKAGE / 'data/refusals.csv']
+        tables.extend((PACKAGE / 'parametric').glob('*/tables/refusals.csv'))
+        self.assertGreater(len(tables), 1)
+        for path in tables:
+            with path.open(newline='') as stream:
+                refused = {row['code'] for row in csv.DictReader(stream)}
+            with self.subTest(table=str(path.relative_to(PACKAGE))):
+                self.assertFalse(valid & refused, sorted(valid & refused))
+
+    def test_parser_contracts(self):
+        allowed_types = {'choice', 'map', 'int', 'decimal', 'text'}
+        allowed_statuses = {'verified', 'needs_review', 'not_modelled'}
+        for design in (PACKAGE / 'parametric').iterdir():
+            manifest = tomllib.loads((design / 'generator.toml').read_text())
+            for name, parameter in manifest['parameters'].items():
+                with self.subTest(parameter=name):
+                    self.assertIn(parameter['type'], allowed_types)
+            for name, row in manifest['rows'].items():
+                with self.subTest(row=name):
+                    self.assertIn(row['status'], allowed_statuses)
+            for table in (design / 'tables').glob('*.csv'):
+                self.assertRegex(table.stem, r'^[A-Za-z0-9_]+$')
+                with table.open(newline='') as stream:
+                    for row in csv.reader(stream):
+                        self.assertTrue(all(len(cell) <= 512 for cell in row), table.name)
+            reader = (design / 'generator.rhai').read_text()
+            # These mutate strings and cannot be chained as value expressions.
+            self.assertIsNone(re.search(
+                r'\.(?:trim|make_upper|pad|truncate)\s*\(', reader))
+
     def test_package_file_sizes(self):
         for path in PACKAGE.rglob('*'):
             if path.is_file() and '__pycache__' not in path.parts:
