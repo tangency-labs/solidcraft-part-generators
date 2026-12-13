@@ -779,3 +779,29 @@ class RGExpressionAudit(unittest.TestCase):
                 self.assertEqual(parameter_name_errors([name], 'recipe'),
                                  [f'recipe: forbidden parameter name {name}'])
         self.assertEqual(parameter_name_errors(['thread_d', 'block_height'], 'recipe'), [])
+
+
+class RGConfigurationAudit(unittest.TestCase):
+    def test_configuration_targets_resolve_in_every_recipe(self):
+        import json
+        from vendors.hiwin.rg.guideway.src.package_audit import configuration_errors
+        for path in DIRECTORY.glob('parametric/*/*.recipe.json'):
+            with self.subTest(design=path.parent.name):
+                self.assertEqual(configuration_errors(
+                    json.loads(path.read_text())['commands'], path.name), [])
+
+    def test_unknown_targets_are_rejected_in_each_configuration_command(self):
+        from vendors.hiwin.rg.guideway.src.package_audit import configuration_errors
+        declared = [dict(command='parameters.add', params=dict(name='height')),
+                    dict(command='solid.box', params=dict(name='Envelope'))]
+        for command, params in [
+                ('config.configure', dict(params=['height'], features=['Envelope'])),
+                ('config.column', dict(target='param:height')),
+                ('config.column', dict(target='suppress:Envelope')),
+                ('config.row', dict(values={'param:height': '20', 'suppress:Envelope': True}))]:
+            with self.subTest(command=command, params=params):
+                self.assertEqual(configuration_errors(
+                    declared+[dict(command=command, params=params)], 'recipe'), [])
+                # Removing declarations must reject references, including row values.
+                self.assertTrue(configuration_errors(
+                    [dict(command=command, params=params)], 'recipe'))

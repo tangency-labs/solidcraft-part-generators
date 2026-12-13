@@ -66,6 +66,33 @@ def parameter_name_errors(names, prefix):
             for name in sorted(set(names) & (UNIT_NAMES | RESERVED_NAMES))]
 
 
+def configuration_errors(commands, prefix):
+    """Check configuration references against the recipe's actual declarations."""
+    parameters = {c['params']['name'] for c in commands
+                  if c['command'] == 'parameters.add'}
+    features = {c['params']['name'] for c in commands
+                if c['command'].startswith('solid.') and 'name' in c['params']}
+    errors = []
+    def target_error(target):
+        kind, separator, name = target.partition(':')
+        known = parameters if kind == 'param' else features if kind == 'suppress' else set()
+        if not separator or name not in known:
+            errors.append(f'{prefix}: unknown configuration target {target}')
+    for command in commands:
+        params = command['params']
+        if command['command'] == 'config.configure':
+            for name in params.get('params', []):
+                target_error('param:'+name)
+            for name in params.get('features', []):
+                target_error('suppress:'+name)
+        elif command['command'] == 'config.column':
+            target_error(params.get('target', ''))
+        elif command['command'] == 'config.row':
+            for target in params.get('values', {}):
+                target_error(target)
+    return errors
+
+
 def audit(root=ROOT):
     """Return failures without running SolidCraft or importing PDF packages."""
     errors = package_metadata_errors(root)
@@ -81,6 +108,7 @@ def audit(root=ROOT):
                 if c['command'] == 'config.row'}
         prefix = str(path.relative_to(root))
         errors.extend(parameter_name_errors(declared, prefix))
+        errors.extend(configuration_errors(commands, prefix))
         if len(declared) > 64:
             errors.append(f'{prefix}: parameter count {len(declared)} exceeds 64')
         for command in commands:
@@ -93,10 +121,6 @@ def audit(root=ROOT):
             if command['command'] == 'config.activate':
                 if params.get('row', params.get('name')) not in rows:
                     errors.append(f'{prefix}: unknown activated row')
-            if command['command'] == 'config.column':
-                target = params.get('target', '').removeprefix('param:')
-                if target not in declared:
-                    errors.append(f'{prefix}: unknown column target {target}')
         reader = path.parent/'generator.rhai'
         for name, actual, limit in budgets(reader.read_text()):
             if actual > limit:
