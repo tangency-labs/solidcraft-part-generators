@@ -51,7 +51,7 @@ def dimensions(code, props, drw):
     z0, z1, x0, x1 = props['bbox']
     return [dict(item=label, tier=1, printed=float(spec[label]), drawing=None,
                  ours=value, tol=1e-6,
-                 note='Printed label wins over schematic end-view proportions; CG149 p.149.')
+                 note='Printed label wins over schematic end-view proportions; S149 p.149.')
             for label, value in [('WR', x1-x0), ('HR', z1-z0)]]
 
 

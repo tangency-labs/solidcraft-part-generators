@@ -15,7 +15,7 @@ class CGRules(unittest.TestCase):
     def test_published_rows(self):
         self.assertEqual(len(cg.BLOCKS), 42)
         for name, row in cg.BLOCKS.items():
-            self.assertEqual(row['source'], 'CG'+row['page'])
+            self.assertEqual(row['source'], 'S'+row['page'])
             self.assertAlmostEqual(float(row['W']), float(row['WR'])+2*float(row['N']))
             self.assertAlmostEqual(float(row['W']), float(row['B'])+2*float(row['B1']))
             self.assertGreater(float(row['D']),float(row['d']))
@@ -80,7 +80,7 @@ class CGChecks(unittest.TestCase):
             length = expected[part.size][model[-2] == 'H']
             requirements = {name: (value, source) for name, value, source
                             in self.checker.requirements(part)}
-            self.assertEqual(requirements['block.L'], (length, 'CG141 p.141'))
+            self.assertEqual(requirements['block.L'], (length, 'S141 p.141'))
             rows = self.checker.evaluate(part, {'block.L': float(cg.BLOCKS[model]['L'])}).rows
             self.assertIs(next(r for r in rows if r[1] == 'block.L')[0], False)
             rows = self.checker.evaluate(part, {'block.L': length}).rows
@@ -91,13 +91,13 @@ class CGChecks(unittest.TestCase):
             part = cg.parse(model+'Z0C')
             seal = self.checker.SEALS[f'CG{part.size}{model[-2]}']
             self.assertEqual(float(seal['SS']), float(row['L']))
-            self.assertEqual(seal['source'], 'CG141')
+            self.assertEqual(seal['source'], 'S141')
             self.assertEqual(seal['page'], '141')
 
     def test_bottom_rail_uses_page_149(self):
         part = cg.parse('CGR25T280P')
         specs = {name: (value, source) for name, value, source in self.checker.requirements(part)}
-        self.assertEqual(specs['rail.depth'], (12, 'CG149 p.149'))
+        self.assertEqual(specs['rail.depth'], (12, 'S149 p.149'))
         self.assertNotIn('rail.D', specs)
 
     def test_length_maxima_and_unknown_size(self):
@@ -523,7 +523,7 @@ class CGCoverStrip(unittest.TestCase):
     def test_page_149_inventory(self):
         self.assertEqual(len(self.checker.COVER_JIGS), 12)
         for row in self.checker.COVER_JIGS.values():
-            self.assertEqual((row['source'], row['page']), ('CG149', '149'))
+            self.assertEqual((row['source'], row['page']), ('S149', '149'))
             self.assertAlmostEqual(float(row['H3']), float(row['HC'])+float(row['H2']))
             self.assertAlmostEqual(float(row['N']), float(row['N1'])+float(row['N2']))
             self.assertAlmostEqual(float(row['HC']), float(cg.BLOCKS['CGH'+row['size']+'CA']['HR'])+0.2)
@@ -539,7 +539,7 @@ class CGCoverStrip(unittest.TestCase):
                         requirements = {n: (v, s) for n,v,s in self.checker.requirements(part)}
                         for label in self.checker.COVER_LABELS:
                             expected = float(self.checker.COVER_JIGS['plastic'+str(size)][label])
-                            self.assertEqual(requirements['cover_jig.'+label], (expected, 'CG149 p.149'))
+                            self.assertEqual(requirements['cover_jig.'+label], (expected, 'S149 p.149'))
                         rows = self.checker.evaluate(part, {}).rows
                         jig_rows = [r for r in rows if r[1].startswith('cover_jig.')]
                         self.assertEqual(len(jig_rows), 8)

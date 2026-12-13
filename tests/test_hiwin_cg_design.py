@@ -40,15 +40,17 @@ class CGDesignTables(unittest.TestCase):
             manifest = tomllib.load(stream)
         with (GEN / 'data/blocks.csv').open() as stream:
             blocks = list(csv.DictReader(stream))
-        expected = {r['model'] for r in blocks} | {
-            f'CGR{size}{mounting}' for size in (15, 20, 25, 30, 35, 45)
-            for mounting in ('R', 'T')}
+        with (GEN / 'data/lengths.csv').open() as stream:
+            lengths = list(csv.DictReader(stream))
+        expected = set()
+        for row in lengths:
+            count = int((float(row['max_length'])-2*float(row['E']))//float(row['P']))+1
+            expected.update(f"CGR{row['size']}{mount}_{n}"
+                            for mount in ('R', 'T') for n in range(1, count+1))
         self.assertEqual(set(manifest['rows']), expected)
         for row in manifest['rows'].values():
             self.assertEqual(row['status'], 'needs_review')
-            self.assertEqual(row['source'], 'CG' + row['page'])
-        for block in blocks:
-            self.assertEqual(manifest['rows'][block['model']]['page'], block['page'])
+            self.assertEqual(row['source'], 'S' + row['page'])
 
     def test_reader_preserves_round_trip_code_and_no_empty_sentinel(self):
         reader = (PACKAGE / 'generator.rhai').read_text()
@@ -101,3 +103,48 @@ class CGBlockRecipe(unittest.TestCase):
         self.assertIn('if kind != "block"', reader)
         self.assertIn('DD end geometry is not implemented', reader)
         self.assertEqual(table_hook().tables('cg-block'), table_hook().tables('cg-guideway'))
+
+
+class CGRailRecipe(unittest.TestCase):
+    def test_every_standard_length_has_exact_station_suppression(self):
+        import json
+        commands = json.loads((PACKAGE / 'cg-guideway.recipe.json').read_text())['commands']
+        configurations = [c['params'] for c in commands if c['command'] == 'config.row']
+        with (GEN / 'data/bottom-rails.csv').open() as stream:
+            bottom = {r['size']: r for r in csv.DictReader(stream)}
+        with (GEN / 'data/blocks.csv').open() as stream:
+            top = {r['model'][3:5]: r for r in csv.DictReader(stream) if r['model'].startswith('CGH') and r['model'].endswith('CA')}
+        for config in configurations:
+            name, values = config['name'], config['values']
+            size, mount = name[3:5], name[5]
+            count = int(name.split('_')[1])
+            row = bottom[size] if mount == 'T' else top[size]
+            with self.subTest(configuration=name):
+                for param, label in [('rail_width', 'WR'), ('rail_height', 'HR'), ('rail_pitch', 'P'), ('rail_end', 'E')]:
+                    self.assertEqual(values['param:'+param], row[label])
+                self.assertEqual(float(values['param:rail_length']), (count-1)*float(row['P'])+2*float(row['E']))
+                self.assertEqual(values['param:hole_d'], row['thread_d' if mount == 'T' else 'd'])
+                self.assertEqual(values['param:hole_depth'], row['depth' if mount == 'T' else 'HR'])
+                for i in range(67):
+                    self.assertEqual(values[f'suppress:MountingHole{i+1}'], i >= count)
+                    self.assertEqual(values[f'suppress:Counterbore{i+1}'], mount == 'T' or i >= count)
+                if mount == 'R':
+                    self.assertEqual(values['param:counter_d'], row['D'])
+                    self.assertEqual(values['param:counter_depth'], row['h'])
+        self.assertFalse(any('fillet' in c['command'] for c in commands))
+
+
+class CGRegistration(unittest.TestCase):
+    def test_registered_designs_have_matching_recipe_rows_and_parameters(self):
+        import json
+        from runtime import registry
+        generator = next(g for g in registry.generators() if g.id == 'hiwin.cg.guideway')
+        self.assertEqual(tomllib.loads((GEN / 'generator.toml').read_text())['version'], '0.1.0')
+        for directory in (GEN / 'parametric').iterdir():
+            manifest = tomllib.loads((directory / 'generator.toml').read_text())
+            commands = json.loads((directory / (directory.name+'.recipe.json')).read_text())['commands']
+            configs = {c['params']['name'] for c in commands if c['command'] == 'config.row'}
+            self.assertEqual(configs, set(manifest['rows']))
+            parameters = [c['params']['name'] for c in commands if c['command'] == 'parameters.add']
+            self.assertEqual(len(parameters), len(set(parameters)))
+            self.assertFalse({'m', 'mm', 'in', 'deg'} & set(parameters))

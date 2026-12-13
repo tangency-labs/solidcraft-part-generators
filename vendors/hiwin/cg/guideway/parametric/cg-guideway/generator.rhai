@@ -133,9 +133,11 @@ fn resolve(fields) {
             refuse("invalid", "p.144: standard rail requires L=(n-1)P+2E, L<=4000; custom E requires a drawing");
         }
     }
+    if kind == "assembly" { refuse("invalid", "Assembly recipe is unfinished; no assembly geometry is claimed"); }
     if kind == "block" { refuse("invalid", "block-only codes use the cg-block design"); }
     let configuration = model;
-    if kind == "rail" { configuration = "CGR" + size + mounting; }
+    if kind == "rail" { let stations = round((length - 2.0 * tnum("lengths", size, "E")) / tnum("lengths", size, "P")).to_int() + 1;
+        configuration = "CGR" + size + mounting + "_" + stations.to_string(); }
     let protection = "NONE";
     if opts.len() > 0 { protection = opts.join("+"); }
     let params = #{ order_code: code, part_kind: kind, rail_length: length.to_string(),

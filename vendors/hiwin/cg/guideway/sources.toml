@@ -1,71 +1,75 @@
 [[source]]
-id = "CG133"
+id = "S133"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 pages = "133 (printed); PDF page 136"
 
 [[source]]
-id = "CG144"
+id = "S144"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 pages = "144 (printed); PDF page 147"
 
 [[source]]
-id = "CG145"
+id = "S145"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 pages = "145 (printed); PDF page 148"
 
 [[source]]
-id = "CG146"
+id = "S146"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 pages = "146 (printed); PDF page 149"
 
 [[source]]
-id = "CG147"
+id = "S147"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 pages = "147 (printed); PDF page 150"
 
 [[source]]
-id = "CG148"
+id = "S148"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 pages = "148 (printed); PDF page 151"
 
 [[source]]
-id = "CG149"
+id = "S149"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 pages = "149 (printed); PDF page 152"
 
 [[dimension]]
-name = "Block, rail and assembly dimensions and published masses"
-source = "CG145, CG146, CG147, CG148"
+id = "cg-dimensions-1"
+item = "Block, rail and assembly dimensions and published masses"
+source = ["S145", "S146", "S147", "S148"]
 status = "labelled"
 note = "Transcription of dimension tables; no geometry verification claimed."
 
 [[source]]
-id = "CG141"
+id = "S141"
 catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 pages = "141 (printed); PDF page 144"
 
 [[dimension]]
-name = "Overall block length with standard and double seals"
-source = "CG141"
+id = "cg-dimensions-2"
+item = "Overall block length with standard and double seals"
+source = ["S141"]
 status = "labelled"
 note = "Table 2-8-18. DD+CS differs from DD for sizes 30 and 35. Total length does not establish seal extension at each end."
 
 [[dimension]]
-name = "Cover strip and end jig dimensions"
-source = "CG149"
+id = "cg-dimensions-3"
+item = "Cover strip and end jig dimensions"
+source = ["S149"]
 status = "labelled"
 note = "Section (6): H3, HC, H2, N, N1, N2, B and B1 for all six sizes, separately for standard plastic and optional metal end jigs. HC is the rail height with cover strip. No metal jig ordering selector is printed on page 133."
 
 [[dimension]]
-name = "Bottom-rail end-view scale audit"
-source = "CG149"
+id = "cg-dimensions-4"
+item = "Bottom-rail end-view scale audit"
+source = ["S149"]
 status = "measured"
 note = "Section (5), clip [201,108,250,157] page points, top-left origin. Outline stroke 0.5 pt; bounds 46.0041 by 47.2682 pt. data/end-view-scales.csv records WR/HR two-axis calibration for each size and half-stroke uncertainty at the mean isotropic scale. These are drawing measurements, not printed dimensions. No back-solve, shape reconstruction or drawing match claimed."

@@ -1,335 +1,3399 @@
 format = "solidcraft-generator/2"
 id = "cg-guideway"
-name = "HIWIN CG guideway"
+name = "HIWIN CG rail"
 license = "Apache-2.0"
 model = "cg-guideway.sc"
-
 [parameters]
 code = { type = "text", min = 8, max = 100, escape = "[A-Za-z0-9+]" }
-
 [[template]]
 pattern = '{code}'
-
-[rows."CGH15CA"]
-source = "CG145"
+[rows."CGR15R_1"]
+source = "S145"
 page = "145"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGH20CA"]
-source = "CG145"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_2"]
+source = "S145"
 page = "145"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGH20HA"]
-source = "CG145"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_3"]
+source = "S145"
 page = "145"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGH25CA"]
-source = "CG145"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_4"]
+source = "S145"
 page = "145"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGH25HA"]
-source = "CG145"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_5"]
+source = "S145"
 page = "145"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGH30CA"]
-source = "CG145"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_6"]
+source = "S145"
 page = "145"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGH30HA"]
-source = "CG145"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_7"]
+source = "S145"
 page = "145"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGH35CA"]
-source = "CG145"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_8"]
+source = "S145"
 page = "145"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGH35HA"]
-source = "CG145"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_9"]
+source = "S145"
 page = "145"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGH45CA"]
-source = "CG145"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_10"]
+source = "S145"
 page = "145"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGH45HA"]
-source = "CG145"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_11"]
+source = "S145"
 page = "145"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGL15CA"]
-source = "CG146"
-page = "146"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGL25CA"]
-source = "CG146"
-page = "146"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGL25HA"]
-source = "CG146"
-page = "146"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGL30CA"]
-source = "CG146"
-page = "146"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGL30HA"]
-source = "CG146"
-page = "146"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGL35CA"]
-source = "CG146"
-page = "146"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGL35HA"]
-source = "CG146"
-page = "146"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGL45CA"]
-source = "CG146"
-page = "146"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGL45HA"]
-source = "CG146"
-page = "146"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW15CA"]
-source = "CG147"
-page = "147"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW20CA"]
-source = "CG147"
-page = "147"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW20HA"]
-source = "CG147"
-page = "147"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW25CA"]
-source = "CG147"
-page = "147"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW25HA"]
-source = "CG147"
-page = "147"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW30CA"]
-source = "CG147"
-page = "147"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW30HA"]
-source = "CG147"
-page = "147"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW35CA"]
-source = "CG147"
-page = "147"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW35HA"]
-source = "CG147"
-page = "147"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW45CA"]
-source = "CG147"
-page = "147"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW45HA"]
-source = "CG147"
-page = "147"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW15CC"]
-source = "CG148"
-page = "148"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW20CC"]
-source = "CG148"
-page = "148"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW20HC"]
-source = "CG148"
-page = "148"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW25CC"]
-source = "CG148"
-page = "148"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW25HC"]
-source = "CG148"
-page = "148"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW30CC"]
-source = "CG148"
-page = "148"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW30HC"]
-source = "CG148"
-page = "148"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW35CC"]
-source = "CG148"
-page = "148"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW35HC"]
-source = "CG148"
-page = "148"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW45CC"]
-source = "CG148"
-page = "148"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGW45HC"]
-source = "CG148"
-page = "148"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGR15R"]
-source = "CG145"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_12"]
+source = "S145"
 page = "145"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGR15T"]
-source = "CG149"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_13"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_14"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_15"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_16"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_17"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_18"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_19"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_20"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_21"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_22"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_23"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_24"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_25"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_26"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_27"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_28"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_29"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_30"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_31"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_32"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_33"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_34"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_35"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_36"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_37"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_38"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_39"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_40"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_41"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_42"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_43"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_44"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_45"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_46"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_47"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_48"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_49"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_50"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_51"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_52"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_53"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_54"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_55"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_56"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_57"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_58"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_59"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_60"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_61"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_62"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_63"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_64"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_65"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_66"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15R_67"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_1"]
+source = "S149"
 page = "149"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGR20R"]
-source = "CG145"
-page = "145"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGR20T"]
-source = "CG149"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_2"]
+source = "S149"
 page = "149"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGR25R"]
-source = "CG145"
-page = "145"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGR25T"]
-source = "CG149"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_3"]
+source = "S149"
 page = "149"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGR30R"]
-source = "CG145"
-page = "145"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGR30T"]
-source = "CG149"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_4"]
+source = "S149"
 page = "149"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGR35R"]
-source = "CG145"
-page = "145"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGR35T"]
-source = "CG149"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_5"]
+source = "S149"
 page = "149"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGR45R"]
-source = "CG145"
-page = "145"
-status = "needs_review"
-note = "Recipe and CI geometry pending"
-
-[rows."CGR45T"]
-source = "CG149"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_6"]
+source = "S149"
 page = "149"
 status = "needs_review"
-note = "Recipe and CI geometry pending"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_7"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_8"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_9"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_10"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_11"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_12"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_13"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_14"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_15"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_16"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_17"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_18"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_19"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_20"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_21"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_22"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_23"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_24"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_25"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_26"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_27"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_28"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_29"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_30"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_31"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_32"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_33"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_34"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_35"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_36"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_37"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_38"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_39"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_40"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_41"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_42"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_43"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_44"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_45"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_46"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_47"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_48"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_49"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_50"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_51"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_52"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_53"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_54"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_55"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_56"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_57"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_58"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_59"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_60"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_61"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_62"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_63"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_64"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_65"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_66"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR15T_67"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_1"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_2"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_3"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_4"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_5"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_6"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_7"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_8"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_9"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_10"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_11"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_12"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_13"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_14"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_15"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_16"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_17"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_18"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_19"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_20"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_21"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_22"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_23"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_24"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_25"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_26"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_27"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_28"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_29"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_30"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_31"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_32"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_33"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_34"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_35"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_36"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_37"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_38"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_39"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_40"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_41"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_42"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_43"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_44"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_45"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_46"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_47"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_48"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_49"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_50"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_51"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_52"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_53"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_54"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_55"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_56"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_57"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_58"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_59"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_60"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_61"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_62"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_63"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_64"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_65"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_66"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20R_67"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_1"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_2"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_3"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_4"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_5"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_6"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_7"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_8"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_9"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_10"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_11"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_12"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_13"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_14"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_15"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_16"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_17"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_18"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_19"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_20"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_21"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_22"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_23"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_24"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_25"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_26"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_27"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_28"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_29"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_30"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_31"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_32"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_33"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_34"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_35"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_36"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_37"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_38"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_39"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_40"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_41"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_42"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_43"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_44"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_45"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_46"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_47"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_48"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_49"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_50"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_51"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_52"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_53"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_54"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_55"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_56"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_57"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_58"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_59"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_60"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_61"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_62"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_63"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_64"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_65"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_66"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR20T_67"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_1"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_2"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_3"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_4"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_5"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_6"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_7"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_8"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_9"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_10"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_11"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_12"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_13"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_14"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_15"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_16"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_17"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_18"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_19"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_20"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_21"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_22"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_23"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_24"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_25"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_26"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_27"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_28"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_29"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_30"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_31"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_32"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_33"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_34"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_35"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_36"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_37"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_38"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_39"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_40"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_41"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_42"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_43"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_44"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_45"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_46"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_47"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_48"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_49"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_50"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_51"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_52"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_53"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_54"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_55"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_56"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_57"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_58"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_59"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_60"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_61"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_62"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_63"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_64"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_65"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_66"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25R_67"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_1"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_2"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_3"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_4"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_5"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_6"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_7"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_8"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_9"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_10"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_11"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_12"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_13"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_14"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_15"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_16"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_17"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_18"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_19"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_20"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_21"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_22"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_23"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_24"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_25"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_26"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_27"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_28"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_29"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_30"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_31"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_32"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_33"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_34"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_35"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_36"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_37"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_38"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_39"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_40"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_41"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_42"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_43"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_44"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_45"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_46"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_47"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_48"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_49"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_50"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_51"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_52"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_53"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_54"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_55"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_56"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_57"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_58"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_59"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_60"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_61"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_62"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_63"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_64"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_65"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_66"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR25T_67"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_1"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_2"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_3"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_4"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_5"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_6"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_7"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_8"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_9"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_10"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_11"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_12"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_13"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_14"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_15"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_16"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_17"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_18"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_19"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_20"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_21"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_22"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_23"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_24"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_25"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_26"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_27"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_28"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_29"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_30"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_31"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_32"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_33"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_34"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_35"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_36"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_37"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_38"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_39"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_40"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_41"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_42"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_43"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_44"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_45"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_46"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_47"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_48"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_49"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30R_50"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_1"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_2"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_3"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_4"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_5"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_6"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_7"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_8"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_9"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_10"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_11"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_12"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_13"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_14"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_15"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_16"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_17"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_18"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_19"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_20"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_21"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_22"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_23"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_24"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_25"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_26"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_27"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_28"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_29"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_30"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_31"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_32"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_33"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_34"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_35"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_36"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_37"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_38"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_39"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_40"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_41"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_42"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_43"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_44"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_45"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_46"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_47"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_48"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_49"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR30T_50"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_1"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_2"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_3"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_4"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_5"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_6"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_7"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_8"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_9"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_10"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_11"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_12"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_13"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_14"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_15"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_16"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_17"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_18"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_19"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_20"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_21"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_22"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_23"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_24"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_25"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_26"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_27"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_28"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_29"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_30"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_31"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_32"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_33"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_34"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_35"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_36"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_37"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_38"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_39"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_40"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_41"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_42"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_43"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_44"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_45"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_46"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_47"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_48"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_49"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35R_50"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_1"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_2"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_3"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_4"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_5"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_6"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_7"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_8"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_9"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_10"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_11"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_12"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_13"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_14"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_15"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_16"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_17"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_18"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_19"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_20"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_21"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_22"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_23"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_24"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_25"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_26"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_27"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_28"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_29"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_30"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_31"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_32"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_33"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_34"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_35"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_36"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_37"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_38"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_39"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_40"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_41"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_42"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_43"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_44"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_45"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_46"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_47"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_48"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_49"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR35T_50"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_1"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_2"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_3"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_4"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_5"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_6"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_7"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_8"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_9"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_10"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_11"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_12"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_13"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_14"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_15"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_16"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_17"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_18"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_19"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_20"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_21"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_22"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_23"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_24"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_25"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_26"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_27"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_28"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_29"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_30"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_31"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_32"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_33"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_34"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_35"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_36"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_37"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45R_38"]
+source = "S145"
+page = "145"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_1"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_2"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_3"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_4"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_5"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_6"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_7"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_8"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_9"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_10"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_11"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_12"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_13"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_14"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_15"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_16"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_17"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_18"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_19"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_20"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_21"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_22"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_23"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_24"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_25"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_26"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_27"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_28"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_29"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_30"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_31"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_32"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_33"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_34"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_35"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_36"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_37"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"
+[rows."CGR45T_38"]
+source = "S149"
+page = "149"
+status = "needs_review"
+note = "Nominal rail holes; raceways unfinished; CI pending"

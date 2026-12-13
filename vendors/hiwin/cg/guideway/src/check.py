@@ -46,7 +46,7 @@ def requirements(part):
         labels = ('WR', 'HR', 'thread_d', 'thread_pitch', 'depth', 'P', 'E') if part.mounting == 'T' else RAIL_LABELS
         for label in labels:
             yield 'rail.' + label, float(rail[label]), rail['source'] + ' p.' + rail['page']
-        yield 'rail.L', part.length, 'CG144 p.144 equation 2.1'
+        yield 'rail.L', part.length, 'S144 p.144 equation 2.1'
         if 'CS' in part.options:
             # Page 149 explicitly identifies the plastic end jig as standard.
             # The metal jig is optional, without a code selector on page 133.
@@ -208,7 +208,7 @@ def evaluate_rail(part, measurement, faces, edges=()):
         # Individual rows below also reject a wrong depth at any station.
         measured[label] = valid_depths[0]
     rows = evaluate(part, measured)
-    source = 'CG144 p.144 table 2-8-25 and equation 2.1'
+    source = 'S144 p.144 table 2-8-25 and equation 2.1'
     spec = BOTTOM[str(part.size)] if part.mounting == 'T' else BLOCKS[f'CGH{part.size}CA']
     pitch, end = float(spec['P']), float(spec['E'])
     count = round((part.length-2*end)/pitch)+1
@@ -249,7 +249,7 @@ def block_measurements(measurement, faces):
 
     Coordinates are relative to the measured body, so translation cannot
     supply an assembly-height datum. No catalog value selects cylinders.
-    Six-hole flanges have outer rows at C and a centre row at C1.
+    Six-hole flanges have outer rows at C and a center row at C1.
     """
     bounds = single_body_bounds(measurement)
     if bounds is None:
@@ -328,7 +328,7 @@ def evaluate_block(part, measurement, faces, edges=()):
                                     ('diameter', float(spec['M']), actual[2])):
             if label == 'Y' and 'DD' in part.options:
                 rows.rows.append((GAP, f'block hole {i+1} Y', '-', '-', '',
-                                  'CG141 p.141 table 2-8-18',
+                                  'S141 p.141 table 2-8-18',
                                   'DECLARED GAP: total DD length does not locate holes from the extended ends.'))
             else:
                 rows.num(f'block hole {i+1} {label}', wanted, got, 1e-6, source)
@@ -340,7 +340,7 @@ def evaluate_block(part, measurement, faces, edges=()):
                                        ('depth', float(spec['l']), actual[2])):
                 if label == 'Y' and 'DD' in part.options:
                     rows.rows.append((GAP, f'block blind hole {i+1} Y', '-', '-', '',
-                                      'CG141 p.141 table 2-8-18',
+                                      'S141 p.141 table 2-8-18',
                                       'DECLARED GAP: total DD length does not locate holes from the extended ends.'))
                 else:
                     rows.num(f'block blind hole {i+1} {label}', wanted, got, 1e-6, source)
@@ -442,7 +442,7 @@ def evaluate_assembly(part, measurement, components=()):
         fits = None
         if box and rail:
             fits = box[0][1] >= rail[0][1]-1e-6 and box[1][1] <= rail[1][1]+1e-6
-        rows.eq(f'assembly block {i+1} within rail ends', True, fits, 'CG144 p.144')
+        rows.eq(f'assembly block {i+1} within rail ends', True, fits, 'S144 p.144')
     for i in range(1, len(blocks)):
         rows.eq(f'assembly blocks {i} and {i+1} do not overlap', True,
                 blocks[i][0][1] >= blocks[i-1][1][1]-1e-6, source)

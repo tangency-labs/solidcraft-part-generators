@@ -70,7 +70,7 @@ class CGProof(unittest.TestCase):
             self.assertAlmostEqual(float(row['scale_y_pt_mm']), sy, places=8)
             self.assertAlmostEqual(float(row['scale_ratio']), sx/sy, places=8)
             self.assertAlmostEqual(float(row['half_stroke_mm']), .5*float(row['stroke_pt'])/((sx+sy)/2), places=8)
-            self.assertEqual((row['source'], row['page']), ('CG149', '149'))
+            self.assertEqual((row['source'], row['page']), ('S149', '149'))
 
     def test_outline_swaps_pdf_xz_into_section_zx(self):
         drawing = types.ModuleType('runtime.proof.drawing')

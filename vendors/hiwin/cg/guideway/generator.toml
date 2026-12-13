@@ -1,0 +1,42 @@
+id = "hiwin.cg.guideway"
+name = "HIWIN CG heavy-load ball linear guideway"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.57.0"
+preview_code = "CGH15CAZ0C"
+
+[entry]
+parse = "guideway:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["CG linear guideway", "Rail", "Block"]
+keywords = ["linear motion", "ball guide", "heavy load"]
+vendor = "HIWIN"
+
+[[declares.matches]]
+id = "cg-guideway"
+generator = "guideway"
+pattern = '^CG(?:R|[HWL])(?:15|20|25|30|35|45)'
+flags = "i"
+confidence = "prefix"
+examples = ["CGH15CAZ0C", "CGR45R570P"]
+negative_examples = ["HGR25R280P", "CGR55R280P"]
+
+[inputs]
+size = { choices = ["15", "20", "25", "30", "35", "45"] }
+kind = { choices = ["rail", "block", "assembly"] }
+mounting = { choices = ["R", "T"] }
+accuracy = { choices = ["C", "H", "P", "SP", "UP"] }
+preload = { choices = ["Z0", "ZA", "ZB"] }
+
+[guarantee]
+not_guaranteed = [
+  "Internal raceways and rectangular block clearance are appearance, approximate; no raceway fit claim.",
+  "Remaining printed block details and assembly geometry are unfinished and fail independent checks.",
+  "Seals, grease nipples, end caps and rail protection accessories are not modeled.",
+  "Threaded holes are nominal cylinders; thread pitch is not modeled.",
+  "Printed masses are declared GAPs: no stated, cited density is available.",
+  "Drawing overlays and SolidCraft execution require CI; no drawing match is claimed."
+]

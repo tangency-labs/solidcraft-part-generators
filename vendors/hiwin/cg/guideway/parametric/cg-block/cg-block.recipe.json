@@ -6,7 +6,7 @@
         "name": "block_width",
         "expression": "34",
         "unit": "mm",
-        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+        "comment": "Printed block dimensions, S145\u2013S148; clearance is appearance, approximate"
       }
     },
     {
@@ -15,7 +15,7 @@
         "name": "block_length",
         "expression": "58.2",
         "unit": "mm",
-        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+        "comment": "Printed block dimensions, S145\u2013S148; clearance is appearance, approximate"
       }
     },
     {
@@ -24,7 +24,7 @@
         "name": "assembly_height",
         "expression": "28",
         "unit": "mm",
-        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+        "comment": "Printed block dimensions, S145\u2013S148; clearance is appearance, approximate"
       }
     },
     {
@@ -33,7 +33,7 @@
         "name": "bottom_height",
         "expression": "4.1",
         "unit": "mm",
-        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+        "comment": "Printed block dimensions, S145\u2013S148; clearance is appearance, approximate"
       }
     },
     {
@@ -42,7 +42,7 @@
         "name": "rail_width",
         "expression": "15",
         "unit": "mm",
-        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+        "comment": "Printed block dimensions, S145\u2013S148; clearance is appearance, approximate"
       }
     },
     {
@@ -51,7 +51,7 @@
         "name": "rail_height",
         "expression": "16.2",
         "unit": "mm",
-        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+        "comment": "Printed block dimensions, S145\u2013S148; clearance is appearance, approximate"
       }
     },
     {
@@ -60,7 +60,7 @@
         "name": "hole_span_x",
         "expression": "26",
         "unit": "mm",
-        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+        "comment": "Printed block dimensions, S145\u2013S148; clearance is appearance, approximate"
       }
     },
     {
@@ -69,7 +69,7 @@
         "name": "hole_span_y",
         "expression": "26",
         "unit": "mm",
-        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+        "comment": "Printed block dimensions, S145\u2013S148; clearance is appearance, approximate"
       }
     },
     {
@@ -78,7 +78,7 @@
         "name": "hole_d",
         "expression": "4",
         "unit": "mm",
-        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+        "comment": "Printed block dimensions, S145\u2013S148; clearance is appearance, approximate"
       }
     },
     {
@@ -87,7 +87,7 @@
         "name": "hole_depth",
         "expression": "6",
         "unit": "mm",
-        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+        "comment": "Printed block dimensions, S145\u2013S148; clearance is appearance, approximate"
       }
     },
     {
@@ -96,7 +96,7 @@
         "name": "center_span",
         "expression": "1",
         "unit": "mm",
-        "comment": "Printed block dimensions, CG145\u2013CG148; clearance is appearance, approximate"
+        "comment": "Printed block dimensions, S145\u2013S148; clearance is appearance, approximate"
       }
     },
     {

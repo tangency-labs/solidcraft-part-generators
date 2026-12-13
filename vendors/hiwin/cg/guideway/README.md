@@ -1,57 +1,32 @@
-# HIWIN CG guideway catalog groundwork
+# HIWIN CG heavy-load ball linear guideway
 
-Catalog: HIWIN Linear Guideway, G99TE24-2410 (2024), chapter 2-8, printed pages 130–149.
+Catalog: HIWIN Linear Guideway, G99TE24-2410 (2024), chapter 2-8,
+printed pages 130–149. Dimensions come only from the supplied public catalog.
 
-This folder is incomplete and is not an insertable generator. It contains cited dimension transcriptions and independently testable ordering rules. See LANE-NOTES.md for outstanding model and proof work. No geometry, mass or drawing comparison has passed.
+Version 0.1.0 is registered for CI validation. It is incomplete and has no
+Checked guarantee. No SolidCraft geometry or drawing match has passed locally.
 
-`src/check.py` inventories the transcribed printed geometric labels separately
-from any future design tables. Its evaluator requires independent measurements:
-missing values fail, and mass rows are declared GAPs pending a cited material
-density. The rail-only measurement adapter extracts body bounds and cylinder axes from
-SolidCraft results, checking every station and both end distances. Circular boundary edges independently measure top counterbore and bottom blind-hole
-depths at every station. The block adapter measures envelope W/L and, for A mounting, the four-hole B/C/B1/M pattern and each labeled blind-hole depth l. These checks use translated body bounds, cylinder axes and circular boundary edges; they do not infer assembly H from block thickness. CC/HC six-hole patterns also measure C1 and every hole position. Other block dimensions and rail thread pitch remain unmeasured. The assembly adapter measures every block’s H/H1/N/W/L relative to the unique lowest closed body (the rail), checks both overhangs, body counts, rail-end fit and block overlap, and refuses ambiguous or invalid bounds. Remaining assembly dimensions still fail explicitly.
-Synthetic regression tests exercise this adapter; no built model has been checked.
-Bottom-mounted rails use the distinct dimensions on printed page 149.
-Matched rail-set numerals are preserved by the ordering-code parser; special E
-parts are refused with the requirement for a separate manufacturer drawing.
+The `cg-block` recipe provides all 42 printed block configurations' envelopes,
+rectangular rail clearances (appearance, approximate), and nominal mounting
+holes. Other printed block features remain unfinished. The `cg-guideway`
+recipe provides all six rail sizes, top counterbored and bottom blind nominal
+mounting holes, and every standard length permitted by printed page 144.
+Each standard length selects a configuration that suppresses unused stations;
+spacing and both end distances remain the printed values. Internal raceways
+remain unfinished. Neither recipe contains fillets or invented radii.
 
-Double-seal block codes (`+DD`) use the overall length in printed page 141,
-table 2-8-18, rather than the standard block length. The separate DD+CS column
-is preserved in `data/seal-lengths.csv`; sealed assemblies remain refused.
-Page 141 does not establish hole offsets from the extended block ends, so
-those longitudinal position rows are declared GAPs. Transverse positions,
-pattern spans, diameters and measured depths remain independently checked.
+Assembly geometry, DD seals, cover strips, reinforced caps, grease nipples and
+end caps remain unfinished or not modeled. The Python checker inventories
+printed dimensions independently from `data/`, never from design tables.
+Missing measurements fail; printed masses are GAPs without a cited density.
+Nominal threaded holes do not establish thread pitch. Assembly codes remain in
+`codes.txt` so CI exposes their missing recipe support instead of hiding it.
 
-Cover-strip codes (`+CS`) additionally require the eight printed dimensions
-of the standard plastic end jig and covered rail on page 149, section (6).
-The checker does not substitute the bare rail height for HC. These rows fail
-until independently measured geometry is available. The optional metal end jig
-has its own cited transcription, but no ordering selector is claimed for it.
+`src/proof.py` defines bottom-rail end-view overlays for all six sizes on
+printed page 149. Two-axis scale ratios and half-stroke uncertainty are in
+`data/end-view-scales.csv`. No drawn-only value was fitted or back-solved.
+Block, top-rail and assembly overlays still require implementation.
 
-Assembly checks additionally request faces and edges separately for each uniquely
-named measured body. They associate replies by measured bounds, without using
-component names to choose the rail. Each block has its own mounting-pattern
-and depth rows; the rail has every station, diameter and depth checked.
-Missing or duplicate component replies cannot establish a passing hole row.
-These adapters have synthetic regression coverage only, pending CI geometry.
-
-The unregistered `parametric/cg-guideway` package now contains a Rhai reader,
-configuration metadata and tables generated by `src/tables.py`. Its ordering
-rules mirror the Python rules; execution and parity still require CI. Its rail and assembly recipe is still missing. The separate `cg-block` package
-now has a recipe for block envelopes and nominal holes across all 42 rows,
-with rectangular rail clearance explicitly treated as appearance, approximate.
-Its internal profiles and other printed details remain unfinished; no fit or
-geometry verification is claimed. DD blocks are refused by this package because
-the accessory end geometry is not implemented. No package is registered yet. Direct tests verify table regeneration and
-source identities independently of repository registration.
-
-`src/proof.py` now routes all six plain bottom-mounted rail sizes to the end
-view on printed page 149, section (5). The clip and 0.5 pt outline stroke were
-checked against the supplied vector page. `data/end-view-scales.csv` records
-both scales, their ratio, and half-stroke uncertainty for each size. The
-comparison retains an isotropic scale so schematic distortion remains visible.
-Other views are explicitly refused; no overlay has been run against a model.
-
-The block recipe contains no fillets. Offline tests check every configuration
-against its cited dimensions and ensure hole depths fit within the block
-envelope. These checks do not establish SolidCraft execution or drawing fit.
+See the repository's LANE-NOTES.md and LANE-TESTS.md for implementation status
+and the permitted offline validation results. Preview and real geometry
+checks require CI. Nothing here claims that this is a finished, correct part.
