@@ -16,8 +16,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S308 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/ | US product availability |
 | S308_SIDE | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0308.pdf | 308 |
 | S308_WIDE | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0308.pdf | 308 |
+| S303 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0302.pdf | 303 |
 
-982 cited rows (982 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+1090 cited rows (1090 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -1003,9 +1004,118 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1007 | SHWT wide D40 H 50 | 50 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
 | 1008 | SHWT wide D40 H 60 | 60 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
 | 1009 | SHWT wide D40 H 80 | 80 | S308_WIDE | 2019 US p.308 wide side slit table | labelled |
+| 1010 | SHA wide D10 D | 10 | S303 | 2019 US p.303 | labelled |
+| 1011 | SHA wide D10 H | 20 | S303 | 2019 US p.303 | labelled |
+| 1012 | SHA wide D10 L | 44 | S303 | 2019 US p.303 | labelled |
+| 1013 | SHA wide D10 H1 | 40 | S303 | 2019 US p.303 | labelled |
+| 1014 | SHA wide D10 T | 20 | S303 | 2019 US p.303 | labelled |
+| 1015 | SHA wide D10 L1 | 32 | S303 | 2019 US p.303 | labelled |
+| 1016 | SHA wide D10 d | 6.6 | S303 | 2019 US p.303 | labelled |
+| 1017 | SHA wide D10 L2 | 18 | S303 | 2019 US p.303 | labelled |
+| 1018 | SHA wide D10 S | 8 | S303 | 2019 US p.303 | labelled |
+| 1019 | SHA wide D10 E | 13 | S303 | 2019 US p.303 | labelled |
+| 1020 | SHA wide D10 C | 2 | S303 | 2019 US p.303 | labelled |
+| 1021 | SHA wide D10 screw_d | 5 | S303 | 2019 US p.303 | labelled |
+| 1022 | SHA wide D10 d1 | 9 | S303 | 2019 US p.303 | labelled |
+| 1023 | SHA wide D10 d2 | 5.5 | S303 | 2019 US p.303 | labelled |
+| 1024 | SHA wide D10 counter_depth | 5.5 | S303 | 2019 US p.303 | labelled |
+| 1025 | SHA wide D10 mass_steel_g | 129 | S303 | 2019 US p.303 | labelled |
+| 1026 | SHA wide D10 mass_aluminum_g | 44 | S303 | 2019 US p.303 | labelled |
+| 1027 | SHA wide D12 D | 12 | S303 | 2019 US p.303 | labelled |
+| 1028 | SHA wide D12 H | 20 | S303 | 2019 US p.303 | labelled |
+| 1029 | SHA wide D12 L | 44 | S303 | 2019 US p.303 | labelled |
+| 1030 | SHA wide D12 H1 | 40 | S303 | 2019 US p.303 | labelled |
+| 1031 | SHA wide D12 T | 20 | S303 | 2019 US p.303 | labelled |
+| 1032 | SHA wide D12 L1 | 32 | S303 | 2019 US p.303 | labelled |
+| 1033 | SHA wide D12 d | 6.6 | S303 | 2019 US p.303 | labelled |
+| 1034 | SHA wide D12 L2 | 18 | S303 | 2019 US p.303 | labelled |
+| 1035 | SHA wide D12 S | 8 | S303 | 2019 US p.303 | labelled |
+| 1036 | SHA wide D12 E | 13 | S303 | 2019 US p.303 | labelled |
+| 1037 | SHA wide D12 C | 2 | S303 | 2019 US p.303 | labelled |
+| 1038 | SHA wide D12 screw_d | 5 | S303 | 2019 US p.303 | labelled |
+| 1039 | SHA wide D12 d1 | 9 | S303 | 2019 US p.303 | labelled |
+| 1040 | SHA wide D12 d2 | 5.5 | S303 | 2019 US p.303 | labelled |
+| 1041 | SHA wide D12 counter_depth | 5.5 | S303 | 2019 US p.303 | labelled |
+| 1042 | SHA wide D12 mass_steel_g | 124 | S303 | 2019 US p.303 | labelled |
+| 1043 | SHA wide D12 mass_aluminum_g | 43 | S303 | 2019 US p.303 | labelled |
+| 1044 | SHA wide D16 D | 16 | S303 | 2019 US p.303 | labelled |
+| 1045 | SHA wide D16 H | 25 | S303 | 2019 US p.303 | labelled |
+| 1046 | SHA wide D16 L | 52 | S303 | 2019 US p.303 | labelled |
+| 1047 | SHA wide D16 H1 | 48 | S303 | 2019 US p.303 | labelled |
+| 1048 | SHA wide D16 T | 25 | S303 | 2019 US p.303 | labelled |
+| 1049 | SHA wide D16 L1 | 40 | S303 | 2019 US p.303 | labelled |
+| 1050 | SHA wide D16 d | 6.6 | S303 | 2019 US p.303 | labelled |
+| 1051 | SHA wide D16 L2 | 25 | S303 | 2019 US p.303 | labelled |
+| 1052 | SHA wide D16 S | 10 | S303 | 2019 US p.303 | labelled |
+| 1053 | SHA wide D16 E | 15 | S303 | 2019 US p.303 | labelled |
+| 1054 | SHA wide D16 C | 2 | S303 | 2019 US p.303 | labelled |
+| 1055 | SHA wide D16 screw_d | 6 | S303 | 2019 US p.303 | labelled |
+| 1056 | SHA wide D16 d1 | 11 | S303 | 2019 US p.303 | labelled |
+| 1057 | SHA wide D16 d2 | 6.6 | S303 | 2019 US p.303 | labelled |
+| 1058 | SHA wide D16 counter_depth | 6.5 | S303 | 2019 US p.303 | labelled |
+| 1059 | SHA wide D16 mass_steel_g | 244 | S303 | 2019 US p.303 | labelled |
+| 1060 | SHA wide D16 mass_aluminum_g | 84 | S303 | 2019 US p.303 | labelled |
+| 1061 | SHA wide D20 D | 20 | S303 | 2019 US p.303 | labelled |
+| 1062 | SHA wide D20 H | 30 | S303 | 2019 US p.303 | labelled |
+| 1063 | SHA wide D20 L | 62 | S303 | 2019 US p.303 | labelled |
+| 1064 | SHA wide D20 H1 | 59 | S303 | 2019 US p.303 | labelled |
+| 1065 | SHA wide D20 T | 30 | S303 | 2019 US p.303 | labelled |
+| 1066 | SHA wide D20 T1 | 18 | S303 | 2019 US p.303 | labelled |
+| 1067 | SHA wide D20 L1 | 46 | S303 | 2019 US p.303 | labelled |
+| 1068 | SHA wide D20 d | 6.6 | S303 | 2019 US p.303 | labelled |
+| 1069 | SHA wide D20 L2 | 30 | S303 | 2019 US p.303 | labelled |
+| 1070 | SHA wide D20 S | 10 | S303 | 2019 US p.303 | labelled |
+| 1071 | SHA wide D20 E | 19 | S303 | 2019 US p.303 | labelled |
+| 1072 | SHA wide D20 C | 2 | S303 | 2019 US p.303 | labelled |
+| 1073 | SHA wide D20 screw_d | 8 | S303 | 2019 US p.303 | labelled |
+| 1074 | SHA wide D20 d1 | 14 | S303 | 2019 US p.303 | labelled |
+| 1075 | SHA wide D20 d2 | 9 | S303 | 2019 US p.303 | labelled |
+| 1076 | SHA wide D20 counter_depth | 9 | S303 | 2019 US p.303 | labelled |
+| 1077 | SHA wide D20 mass_steel_g | 408 | S303 | 2019 US p.303 | labelled |
+| 1078 | SHA wide D20 mass_aluminum_g | 140 | S303 | 2019 US p.303 | labelled |
+| 1079 | SHA wide D25 D | 25 | S303 | 2019 US p.303 | labelled |
+| 1080 | SHA wide D25 H | 30 | S303 | 2019 US p.303 | labelled |
+| 1081 | SHA wide D25 L | 66 | S303 | 2019 US p.303 | labelled |
+| 1082 | SHA wide D25 H1 | 61 | S303 | 2019 US p.303 | labelled |
+| 1083 | SHA wide D25 T | 35 | S303 | 2019 US p.303 | labelled |
+| 1084 | SHA wide D25 T1 | 20 | S303 | 2019 US p.303 | labelled |
+| 1085 | SHA wide D25 L1 | 50 | S303 | 2019 US p.303 | labelled |
+| 1086 | SHA wide D25 d | 6.6 | S303 | 2019 US p.303 | labelled |
+| 1087 | SHA wide D25 L2 | 35 | S303 | 2019 US p.303 | labelled |
+| 1088 | SHA wide D25 S | 10 | S303 | 2019 US p.303 | labelled |
+| 1089 | SHA wide D25 E | 22 | S303 | 2019 US p.303 | labelled |
+| 1090 | SHA wide D25 C | 2 | S303 | 2019 US p.303 | labelled |
+| 1091 | SHA wide D25 screw_d | 8 | S303 | 2019 US p.303 | labelled |
+| 1092 | SHA wide D25 d1 | 14 | S303 | 2019 US p.303 | labelled |
+| 1093 | SHA wide D25 d2 | 9 | S303 | 2019 US p.303 | labelled |
+| 1094 | SHA wide D25 counter_depth | 9 | S303 | 2019 US p.303 | labelled |
+| 1095 | SHA wide D25 mass_steel_g | 526 | S303 | 2019 US p.303 | labelled |
+| 1096 | SHA wide D25 mass_aluminum_g | 181 | S303 | 2019 US p.303 | labelled |
+| 1097 | SHA wide D30 D | 30 | S303 | 2019 US p.303 | labelled |
+| 1098 | SHA wide D30 H | 30 | S303 | 2019 US p.303 | labelled |
+| 1099 | SHA wide D30 L | 85 | S303 | 2019 US p.303 | labelled |
+| 1100 | SHA wide D30 H1 | 63 | S303 | 2019 US p.303 | labelled |
+| 1101 | SHA wide D30 T | 40 | S303 | 2019 US p.303 | labelled |
+| 1102 | SHA wide D30 T1 | 20 | S303 | 2019 US p.303 | labelled |
+| 1103 | SHA wide D30 L1 | 65 | S303 | 2019 US p.303 | labelled |
+| 1104 | SHA wide D30 d | 6.6 | S303 | 2019 US p.303 | labelled |
+| 1105 | SHA wide D30 L2 | 44 | S303 | 2019 US p.303 | labelled |
+| 1106 | SHA wide D30 S | 12 | S303 | 2019 US p.303 | labelled |
+| 1107 | SHA wide D30 E | 24 | S303 | 2019 US p.303 | labelled |
+| 1108 | SHA wide D30 C | 3 | S303 | 2019 US p.303 | labelled |
+| 1109 | SHA wide D30 screw_d | 8 | S303 | 2019 US p.303 | labelled |
+| 1110 | SHA wide D30 d1 | 14 | S303 | 2019 US p.303 | labelled |
+| 1111 | SHA wide D30 d2 | 9 | S303 | 2019 US p.303 | labelled |
+| 1112 | SHA wide D30 counter_depth | 9 | S303 | 2019 US p.303 | labelled |
+| 1113 | SHA wide D30 mass_steel_g | 790 | S303 | 2019 US p.303 | labelled |
+| 1114 | SHA wide D30 mass_aluminum_g | 272 | S303 | 2019 US p.303 | labelled |
+| 1115 | SHA wide corner radius R | 1 | S303 | 2019 US p.303 wide drawing | labelled |
+| 1116 | SHA wide side chamfer C | 1 | S303 | 2019 US p.303 wide drawing | labelled |
+| 1117 | SHA wide shaft center height tolerance | 0.02 | S303 | 2019 US p.303 wide drawing | labelled |
 
 Data tables (every row cites a source id and page):
 
+- `data/cast_wide_sizes.csv`: 6 rows
 - `data/dowel_sizes.csv`: 13 rows
 - `data/dowel_types.csv`: 3 rows
 - `data/refused.csv`: 16 rows
@@ -1018,7 +1128,7 @@ Data tables (every row cites a source id and page):
 - `data/wide_sizes.csv`: 12 rows
 - `data/wide_types.csv`: 4 rows
 
-Sources hash: `sha256:e8bc08dd8d85a2ace74bd2851c4333d6f0b2d5ae137e47d64cd486d7534ec410` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:7a82240e8e20eaae41cb6eb5883f3564e1a60718e45f86736feb8c7df348ad54` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -1045,7 +1155,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shf.shaft-holder",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:e8bc08dd8d85a2ace74bd2851c4333d6f0b2d5ae137e47d64cd486d7534ec410"
+  "sources_hash": "sha256:7a82240e8e20eaae41cb6eb5883f3564e1a60718e45f86736feb8c7df348ad54"
 }
 ```
 

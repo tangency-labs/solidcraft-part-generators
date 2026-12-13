@@ -44,3 +44,10 @@ All selectable heights are sampled. D30–40 uses a separate recipe with two
 clamps and four mounting holes at quarter-depth stations, spaced T/2 apart.
 The checker measures both clamp stations and their blind depths independently.
 SHA remains unfinished. No geometry proof is claimed.
+
+The pending precision-cast wide SHA inventory in `data/cast_wide_sizes.csv`
+records the six sizes on 2019 US p.303. Its `not_modelled` rows are source
+transcriptions, not accepted ordering codes or geometry checks. `NONE` means
+T1 is absent for D10–16. Mass columns are grams per piece, with separate
+printed values for steel and aluminum. No density has been established for
+these pending types. SHATN, SHAMN, SHASSN and SHAN remain explicitly refused.
