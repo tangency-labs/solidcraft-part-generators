@@ -190,6 +190,16 @@ class Recipe(unittest.TestCase):
                 for label in names.get(column, (column,)):
                     self.assertIn(label, labels, f'{model} {column}')
 
+    def test_extra_body_without_bounds_cannot_escape_classification(self):
+        # A closed body with no bounds used to be skipped by classify(), so
+        # every expected group count and dimension could still pass.
+        for suffix in ('ZAP', '1R1000ZAP', '3T1000ZAP'):
+            with self.subTest(suffix=suffix):
+                def extra(bodies, faces):
+                    bodies.append({'name': 'Unexpected', 'closed': True})
+                result = rows('WEH17CA' + suffix, extra)
+                self.assertEqual([r[1] for r in failures(result)], ['total body count'])
+
     def test_masses_are_gaps_and_never_passes(self):
         for row in rows('WEW35CC2R1000ZAP'):
             if 'kg' in row[1]:

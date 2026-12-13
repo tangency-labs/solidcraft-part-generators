@@ -407,6 +407,8 @@ def evaluate_carriage(part, bodies, faces):
     source = 'S1 G99TE24-2410 printed p.62'
     groups = classify(bodies)
     count = 1 if part.kind == 'block' else int(part.fields['count'])
+    rows.eq('total body count', 4 * count + int(part.kind == 'assembly'), len(bodies), source,
+            'One steel body, two end caps and one grease nipple per block, plus the rail')
     rows.eq('all bodies closed', 1, int(bool(bodies) and all(b.get('closed') for b in bodies)), source)
     for key, expected in [('rail', int(part.kind == 'assembly')), ('block', count), ('cap', 2 * count),
                           ('nipple', count)]:
