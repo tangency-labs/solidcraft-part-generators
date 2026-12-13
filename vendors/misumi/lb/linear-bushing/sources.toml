@@ -3777,3 +3777,543 @@ status = "labelled"
 source = ["S1"]
 page = "375"
 note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1192
+item = "single3 eccentricity_max"
+value = 0.008
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1193
+item = "single3 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1194
+item = "single4 eccentricity_max"
+value = 0.008
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1195
+item = "single4 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1196
+item = "single5 eccentricity_max"
+value = 0.008
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1197
+item = "single5 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1198
+item = "single6 eccentricity_max"
+value = 0.012
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1199
+item = "single6 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1200
+item = "single8 eccentricity_max"
+value = 0.012
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1201
+item = "single8 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1202
+item = "single10 eccentricity_max"
+value = 0.012
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1203
+item = "single10 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1204
+item = "single12 eccentricity_max"
+value = 0.012
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1205
+item = "single12 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1206
+item = "single13 eccentricity_max"
+value = 0.012
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1207
+item = "single13 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1208
+item = "single16 eccentricity_max"
+value = 0.012
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1209
+item = "single16 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1210
+item = "single20 eccentricity_max"
+value = 0.015
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1211
+item = "single20 ball_rows"
+value = 5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1212
+item = "single25 eccentricity_max"
+value = 0.015
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1213
+item = "single25 ball_rows"
+value = 6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1214
+item = "single30 eccentricity_max"
+value = 0.015
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1215
+item = "single30 ball_rows"
+value = 6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1216
+item = "single35 eccentricity_max"
+value = 0.020
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1217
+item = "single35 ball_rows"
+value = 6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1218
+item = "single40 eccentricity_max"
+value = 0.020
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1219
+item = "single40 ball_rows"
+value = 6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1220
+item = "single50 eccentricity_max"
+value = 0.020
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1221
+item = "single50 ball_rows"
+value = 6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1222
+item = "double3 eccentricity_max"
+value = 0.010
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1223
+item = "double3 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1224
+item = "double4 eccentricity_max"
+value = 0.010
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1225
+item = "double4 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1226
+item = "double5 eccentricity_max"
+value = 0.010
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1227
+item = "double5 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1228
+item = "double6 eccentricity_max"
+value = 0.015
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1229
+item = "double6 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1230
+item = "double8 eccentricity_max"
+value = 0.015
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1231
+item = "double8 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1232
+item = "double10 eccentricity_max"
+value = 0.015
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1233
+item = "double10 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1234
+item = "double12 eccentricity_max"
+value = 0.015
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1235
+item = "double12 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1236
+item = "double13 eccentricity_max"
+value = 0.015
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1237
+item = "double13 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1238
+item = "double16 eccentricity_max"
+value = 0.015
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1239
+item = "double16 ball_rows"
+value = 4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1240
+item = "double20 eccentricity_max"
+value = 0.020
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1241
+item = "double20 ball_rows"
+value = 5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1242
+item = "double25 eccentricity_max"
+value = 0.020
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1243
+item = "double25 ball_rows"
+value = 6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1244
+item = "double30 eccentricity_max"
+value = 0.020
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1245
+item = "double30 ball_rows"
+value = 6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1246
+item = "double35 eccentricity_max"
+value = 0.025
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1247
+item = "double35 ball_rows"
+value = 6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1248
+item = "double40 eccentricity_max"
+value = 0.025
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1249
+item = "double40 ball_rows"
+value = 6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."
+
+[[dimension]]
+id = 1250
+item = "double50 eccentricity_max"
+value = 0.025
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope."
+
+[[dimension]]
+id = 1251
+item = "double50 ball_rows"
+value = 6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "Printed Rows of Balls; internal rolling elements are not modeled."

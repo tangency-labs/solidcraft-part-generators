@@ -14,7 +14,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |----|----------|-----|-----------|
 | S1 | MISUMI FA 2019 US standard straight single and double dimension tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf | 375 |
 
-419 cited rows (419 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+479 cited rows (479 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -437,15 +437,76 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1189 | double50 dynamic_n | 6080 | S1 | 375 | labelled |
 | 1190 | double50 static_n | 15900 | S1 | 375 | labelled |
 | 1191 | double50 static_moment_nm | 397 | S1 | 375 | labelled |
+| 1192 | single3 eccentricity_max | 0.008 | S1 | 375 | labelled |
+| 1193 | single3 ball_rows | 4 | S1 | 375 | labelled |
+| 1194 | single4 eccentricity_max | 0.008 | S1 | 375 | labelled |
+| 1195 | single4 ball_rows | 4 | S1 | 375 | labelled |
+| 1196 | single5 eccentricity_max | 0.008 | S1 | 375 | labelled |
+| 1197 | single5 ball_rows | 4 | S1 | 375 | labelled |
+| 1198 | single6 eccentricity_max | 0.012 | S1 | 375 | labelled |
+| 1199 | single6 ball_rows | 4 | S1 | 375 | labelled |
+| 1200 | single8 eccentricity_max | 0.012 | S1 | 375 | labelled |
+| 1201 | single8 ball_rows | 4 | S1 | 375 | labelled |
+| 1202 | single10 eccentricity_max | 0.012 | S1 | 375 | labelled |
+| 1203 | single10 ball_rows | 4 | S1 | 375 | labelled |
+| 1204 | single12 eccentricity_max | 0.012 | S1 | 375 | labelled |
+| 1205 | single12 ball_rows | 4 | S1 | 375 | labelled |
+| 1206 | single13 eccentricity_max | 0.012 | S1 | 375 | labelled |
+| 1207 | single13 ball_rows | 4 | S1 | 375 | labelled |
+| 1208 | single16 eccentricity_max | 0.012 | S1 | 375 | labelled |
+| 1209 | single16 ball_rows | 4 | S1 | 375 | labelled |
+| 1210 | single20 eccentricity_max | 0.015 | S1 | 375 | labelled |
+| 1211 | single20 ball_rows | 5 | S1 | 375 | labelled |
+| 1212 | single25 eccentricity_max | 0.015 | S1 | 375 | labelled |
+| 1213 | single25 ball_rows | 6 | S1 | 375 | labelled |
+| 1214 | single30 eccentricity_max | 0.015 | S1 | 375 | labelled |
+| 1215 | single30 ball_rows | 6 | S1 | 375 | labelled |
+| 1216 | single35 eccentricity_max | 0.02 | S1 | 375 | labelled |
+| 1217 | single35 ball_rows | 6 | S1 | 375 | labelled |
+| 1218 | single40 eccentricity_max | 0.02 | S1 | 375 | labelled |
+| 1219 | single40 ball_rows | 6 | S1 | 375 | labelled |
+| 1220 | single50 eccentricity_max | 0.02 | S1 | 375 | labelled |
+| 1221 | single50 ball_rows | 6 | S1 | 375 | labelled |
+| 1222 | double3 eccentricity_max | 0.01 | S1 | 375 | labelled |
+| 1223 | double3 ball_rows | 4 | S1 | 375 | labelled |
+| 1224 | double4 eccentricity_max | 0.01 | S1 | 375 | labelled |
+| 1225 | double4 ball_rows | 4 | S1 | 375 | labelled |
+| 1226 | double5 eccentricity_max | 0.01 | S1 | 375 | labelled |
+| 1227 | double5 ball_rows | 4 | S1 | 375 | labelled |
+| 1228 | double6 eccentricity_max | 0.015 | S1 | 375 | labelled |
+| 1229 | double6 ball_rows | 4 | S1 | 375 | labelled |
+| 1230 | double8 eccentricity_max | 0.015 | S1 | 375 | labelled |
+| 1231 | double8 ball_rows | 4 | S1 | 375 | labelled |
+| 1232 | double10 eccentricity_max | 0.015 | S1 | 375 | labelled |
+| 1233 | double10 ball_rows | 4 | S1 | 375 | labelled |
+| 1234 | double12 eccentricity_max | 0.015 | S1 | 375 | labelled |
+| 1235 | double12 ball_rows | 4 | S1 | 375 | labelled |
+| 1236 | double13 eccentricity_max | 0.015 | S1 | 375 | labelled |
+| 1237 | double13 ball_rows | 4 | S1 | 375 | labelled |
+| 1238 | double16 eccentricity_max | 0.015 | S1 | 375 | labelled |
+| 1239 | double16 ball_rows | 4 | S1 | 375 | labelled |
+| 1240 | double20 eccentricity_max | 0.02 | S1 | 375 | labelled |
+| 1241 | double20 ball_rows | 5 | S1 | 375 | labelled |
+| 1242 | double25 eccentricity_max | 0.02 | S1 | 375 | labelled |
+| 1243 | double25 ball_rows | 6 | S1 | 375 | labelled |
+| 1244 | double30 eccentricity_max | 0.02 | S1 | 375 | labelled |
+| 1245 | double30 ball_rows | 6 | S1 | 375 | labelled |
+| 1246 | double35 eccentricity_max | 0.025 | S1 | 375 | labelled |
+| 1247 | double35 ball_rows | 6 | S1 | 375 | labelled |
+| 1248 | double40 eccentricity_max | 0.025 | S1 | 375 | labelled |
+| 1249 | double40 ball_rows | 6 | S1 | 375 | labelled |
+| 1250 | double50 eccentricity_max | 0.025 | S1 | 375 | labelled |
+| 1251 | double50 ball_rows | 6 | S1 | 375 | labelled |
 
 Data tables (every row cites a source id and page):
 
+- `data/accuracy.csv`: 30 rows
 - `data/ratings.csv`: 30 rows
 - `data/sizes.csv`: 30 rows
 - `data/tolerances.csv`: 30 rows
 - `data/types.csv`: 4 rows
 
-Sources hash: `sha256:6fd2a54db6af5780f24afce3656f3f6771c71951e0151850ce426cef3b79c210` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:77a04a5ca26ca8f7caac25130c837a452d2b2a05b90c99bd3855d1bee9b4d78a` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -474,7 +535,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lb.linear-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:6fd2a54db6af5780f24afce3656f3f6771c71951e0151850ce426cef3b79c210"
+  "sources_hash": "sha256:77a04a5ca26ca8f7caac25130c837a452d2b2a05b90c99bd3855d1bee9b4d78a"
 }
 ```
 

@@ -121,7 +121,7 @@ class LinearBushingCheck(unittest.TestCase):
     def test_omissions_are_gaps_without_invented_measurements(self):
         gaps = [r for r in self.measure() if r[0] == 'GAP']
         self.assertEqual({r[1] for r in gaps},
-                         {'end_r', 'mass_g', 'dynamic_n', 'static_n'})
+                         {'end_r', 'mass_g', 'dynamic_n', 'static_n', 'eccentricity_max', 'ball_rows'})
         self.assertTrue(all(r[3] == '-' for r in gaps))
 
     def test_wrong_or_missing_groove_measurements_fail(self):
@@ -192,3 +192,35 @@ class LinearBushingToleranceBands(unittest.TestCase):
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         for key, row in gen.module('check').RATINGS.items():
             self.assertEqual(bool(row['static_moment_nm']), key.startswith('double'))
+
+
+class LinearBushingAccuracy(unittest.TestCase):
+    def test_accuracy_rows_cover_sizes_and_have_individual_citations(self):
+        import tomllib
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        accuracy = gen.module('check').ACCURACY
+        self.assertEqual(set(accuracy), set(gen.module('bushing').SIZES))
+        citations = {r['item']: r for r in tomllib.loads(
+            (gen.dir / 'sources.toml').read_text())['dimension']}
+        for size, row in accuracy.items():
+            self.assertEqual(row['source'], 'S1')
+            self.assertEqual(row['page'], '375')
+            for field in ('eccentricity_max', 'ball_rows'):
+                cite = citations[size + ' ' + field]
+                self.assertEqual(float(row[field]), cite['value'])
+                self.assertEqual(cite['source'], ['S1'])
+                self.assertEqual(cite['page'], '375')
+
+    def test_accuracy_group_boundaries_from_single_and_double_tables(self):
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        accuracy = gen.module('check').ACCURACY
+        for shape, limits in (('single', (.008, .012, .015, .020)),
+                              ('double', (.010, .015, .020, .025))):
+            for sizes, expected in (((3, 4, 5), limits[0]),
+                                    ((6, 8, 10, 12, 13, 16), limits[1]),
+                                    ((20, 25, 30), limits[2]),
+                                    ((35, 40, 50), limits[3])):
+                for size in sizes:
+                    self.assertEqual(float(accuracy[shape+str(size)]['eccentricity_max']), expected)
+            for size, count in ((16, 4), (20, 5), (25, 6), (50, 6)):
+                self.assertEqual(int(accuracy[shape+str(size)]['ball_rows']), count)

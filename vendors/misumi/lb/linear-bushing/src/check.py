@@ -4,6 +4,7 @@ from runtime.check import Rows, run_measure, hole_cylinders
 from .bushing import read
 
 TOLERANCES = {r["key"]: r for r in read("tolerances")}
+ACCURACY = {r["key"]: r for r in read("accuracy")}
 RATINGS = {r["key"]: r for r in read("ratings")}
 
 
@@ -72,4 +73,9 @@ def check(part, design, out):
         if value:
             rows.rows.append(('GAP', key, value, '-', '', 'S1 p.375',
                               'DECLARED GAP: Load ratings require physical testing; not inferred from geometry.'))
+    for key, reason in (
+            ('eccentricity_max', 'Physical bearing accuracy is not established by the nominal sleeve and bore.'),
+            ('ball_rows', 'Internal rolling elements are not modeled.')):
+        rows.rows.append(('GAP', key, ACCURACY[part.size][key], '-', '',
+                          'S1 p.375', 'DECLARED GAP: ' + reason))
     return rows
