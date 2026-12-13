@@ -38,7 +38,7 @@ Data tables (every row cites a source id and page):
 - `data/caps.csv`: 2 rows
 - `data/rails.csv`: 4 rows
 
-Sources hash: `sha256:3c2ef5b98e450ff7151daf781abe67b1eec2e52f0c5babd8b1b2e3538ec1bc0f` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:7cb15f6724280b1e1b1249bcd26bbc3db8da0eb366b2efd5138e96e7a6f0d6f0` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -72,7 +72,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.mg.rail-set",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:3c2ef5b98e450ff7151daf781abe67b1eec2e52f0c5babd8b1b2e3538ec1bc0f"
+  "sources_hash": "sha256:7cb15f6724280b1e1b1249bcd26bbc3db8da0eb366b2efd5138e96e7a6f0d6f0"
 }
 ```
 

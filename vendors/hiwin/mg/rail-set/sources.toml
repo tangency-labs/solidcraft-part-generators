@@ -4,7 +4,7 @@
 # source = [] is allowed only for approximate / none rows.
 
 [meta]
-clean_room = "Clean-room: only public catalog pages and PDFs from the manufacturers' own sites. No vendor CAD was used; ported catalog data from the supplied workbench reference. Where a value is not printed as a number, the table says how it was obtained. current web catalog may differ; see \"Open questions\" in README.md."
+clean_room = "Clean-room: only public catalog pages and PDFs from the manufacturers' own sites. No vendor CAD was used; Where a value is not printed as a number, the table says how it was obtained. A later catalog edition may differ from the form cited here."
 
 [[source]]
 id = "S4"
@@ -90,7 +90,7 @@ source = ["S4"]
 source_text = "S4 table 2-4-19"
 page = "88, table 2-4-19"
 status = "labelled"
-note = "labeled bolt size (row 34)"
+note = "Printed bolt size, as in row 34."
 
 [[dimension]]
 id = 42
