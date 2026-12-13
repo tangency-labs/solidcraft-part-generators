@@ -158,7 +158,7 @@ def check_tapped(part, design, out):
     return evaluate_tapped(part, result[0], faces, result[2]['threads'], walls, width, distance, area, steps)
 
 
-def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=None, positions=None):
+def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=None, positions=None, flat_areas=()):
     positions = positions or {}
     rows = Rows()
     bodies = measurement.get('bodies', [])
@@ -210,9 +210,13 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
         rows.num(length_label, part.flat_length, inferred, .002,
                  'S203 p.203', 'Depth independently measured between flat and opposite cylindrical tangent.')
         if part.flat_end is not None:
-            for location in ('left', 'right'):
-                rows.rows.append(('GAP', 'WFC ' + location + ' individual length', str(part.flat_length), '-', '',
-                                  'S203 p.203', 'DECLARED GAP: total removed volume establishes only combined length.'))
+            chord_width = 2 * sqrt(radius**2-chord**2)
+            for index, location in enumerate(('left', 'right')):
+                area = flat_areas[index] if index < len(flat_areas) else None
+                actual_length = None if area is None else area/chord_width
+                rows.num('WFC ' + location + ' individual length', part.flat_length,
+                         actual_length, .002, 'S203 p.203 WFC alteration',
+                         'Flat face area divided by chord width; depth separately measured.')
             rows.num('WFC second depth h', depth, second_depth, .002, 'S203 p.203 set screw flat table')
             position(rows, 'WFC position E', part.flat_end, positions.get('E'))
             rows.rows.append(('GAP', 'WFC relative orientation', 'random', '-', '',
@@ -294,8 +298,18 @@ def check(part, design, out):
     for _, *points in probes:
         commands.append({'command': 'inspect.measure', 'params': {'items': [
             {'type': 'face', 'body': part.code, 'point': p} for p in points]}})
+    area_count = 0
+    if part.flat_end is not None:
+        z = float(part.size)/2 - float(DEPTHS[part.size]['depth'])
+        for x in (part.flat_start + part.flat_length/2,
+                  part.length - part.flat_end - part.flat_length/2):
+            commands.append({'command': 'inspect.measure', 'params': {'items': [
+                {'type': 'face', 'body': part.code, 'point': [x, 0, z]}]}})
+            area_count += 1
     result = run_measure(design, commands, out, 'shaft-stock')
-    positions = {name: r.get('distance_mm') for (name, *_), r in zip(probes, result[len(result)-len(probes):])}
+    probe_start = len(commands) - area_count - len(probes)
+    positions = {name: r.get('distance_mm') for (name, *_), r in zip(probes, result[probe_start:probe_start+len(probes)])}
+    areas = [r['items'][0].get('area_mm2') for r in result[len(result)-area_count:]] if area_count else []
     width = result[1].get('distance_mm') if len(result) > 1 else None
     depth = None
     if part.flat_length is not None and width is not None:
@@ -305,4 +319,4 @@ def check(part, design, out):
         distance = result[2].get('distance_mm')
         if distance is not None:
             second = float(part.size)-distance
-    return evaluate(part, result[0], width, depth, second, positions)
+    return evaluate(part, result[0], width, depth, second, positions, areas)

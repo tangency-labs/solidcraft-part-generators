@@ -263,10 +263,17 @@ class TwoSetFlatTests(unittest.TestCase):
             body = {'closed': True, 'volume_mm3': pi*radius**2*100-10*segment,
                     'bbox': {'min': [0,-radius,-radius], 'max': [100,radius,radius]}}
             rows = evaluate(part, {'bodies': [body]}, flat_depth=depth, second_depth=depth,
-                            positions={'E': 2}).rows
+                            positions={'E': 2}, flat_areas=[10*sqrt(radius**2-chord**2)]*2).rows
             self.assertFalse(any(r[0] is False for r in rows))
             gaps = [r for r in rows if r[0] == 'GAP' and r[1].startswith('WFC')]
-            self.assertEqual(len(gaps), 4)
+            self.assertEqual(len(gaps), 2)
+            # Opposite length errors preserve volume and must fail both local rows.
+            area = 2*sqrt(radius**2-chord**2)
+            wrong = evaluate(part, {'bodies': [body]}, flat_depth=depth, second_depth=depth,
+                             positions={'E': 2}, flat_areas=[4*area, 6*area]).rows
+            self.assertEqual(sum(r[0] is False and 'individual length' in r[1] for r in wrong), 2)
+            missing = evaluate(part, {'bodies': [body]}, flat_depth=depth, second_depth=depth).rows
+            self.assertEqual(sum(r[0] is False and 'individual length' in r[1] for r in missing), 2)
             rows = evaluate(part, {'bodies': [body]}, flat_depth=depth, second_depth=depth+1).rows
             self.assertTrue(any(r[0] is False and r[1] == 'WFC second depth h' for r in rows))
 
