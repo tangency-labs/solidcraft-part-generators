@@ -379,3 +379,17 @@ class BottomRailProof(unittest.TestCase):
         self.assertEqual(result['raster_clip_mm'], [(0, 0), (5, 6)])
         self.assertEqual(result['clip_mm'], [(0, 0), (6, 5)])
         self.assertEqual(result['raster_transform'], [0, -1, -1, 0, 0, 0])
+
+
+class RailReaderRules(unittest.TestCase):
+    def test_both_designs_validate_before_table_lookup(self):
+        # Guard the refusal contract even when the Rhai engine is CI-only.
+        for name, mounting in [('we-rail', 'R'), ('we-bottom-rail', 'T')]:
+            reader = (ROOT / 'vendors/hiwin/we/guideway/parametric' /
+                      name / 'generator.rhai').read_text()
+            self.assertLess(reader.index(f'validate_rail(code, "{mounting}");'),
+                            reader.index('let configuration = table('))
+            for rule in ('part_kind', 'grammar', 'size', 'rail_mount', 'design',
+                         'options', 'special', 'accuracy', 'length', 'end_distance'):
+                self.assertIn(f'refuse("{rule}",', reader)
+            self.assertIn('configuration.to_string()', reader)

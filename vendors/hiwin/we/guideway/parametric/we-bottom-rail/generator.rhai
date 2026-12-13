@@ -1,9 +1,58 @@
+// Validate p.62 rail fields before consulting the implemented geometry rows.
+fn validate_rail(code, mounting) {
+    if !code.starts_with("WER") {
+        refuse("part_kind", "p.62: this design accepts standalone WER rails; blocks and assemblies require their own design");
+    }
+    if code.len() < 9 {
+        refuse("grammar", "p.62: expected WER<size><R|T><length><C|H|P>");
+    }
+    let size = code.sub_string(3, 2);
+    if !["17", "21", "27", "35", "50"].contains(size) {
+        refuse("size", "p.62: WE sizes are 17, 21, 27, 35 and 50");
+    }
+    let rail_mount = code.sub_string(5, 1);
+    if rail_mount != "R" && rail_mount != "T" {
+        refuse("rail_mount", "p.62: rail mounting must be R (top) or T (bottom)");
+    }
+    if rail_mount != mounting {
+        refuse("design", "p.62: use the rail design matching the R or T mounting field");
+    }
+    if code.contains("+") {
+        refuse("options", "p.62: rail options allow RC only; RC caps are not yet modeled by this design");
+    }
+    if code.contains("E") && code.sub_string(6).contains("E") {
+        refuse("special", "p.62: special E rails require a customer drawing");
+    }
+    if code.ends_with("SP") || code.ends_with("UP") {
+        refuse("accuracy", "p.62: interchangeable rails support accuracy C, H or P only");
+    }
+    let accuracy = code.sub_string(code.len() - 1, 1);
+    if !["C", "H", "P"].contains(accuracy) {
+        refuse("accuracy", "p.62: interchangeable rails support accuracy C, H or P only");
+    }
+    let digits = code.sub_string(6, code.len() - 7);
+    for digit in digits.chars() {
+        if !"0123456789".contains(digit) {
+            refuse("length", "pp.63,72: rail length must be an integer from 100 to 4000 mm");
+        }
+    }
+    // Bound the text before parsing to avoid integer overflow on malformed input.
+    if digits.len() > 4 || digits.len() < 3 || digits.starts_with("0") {
+        refuse("length", "pp.63,72: rail length must be 100 to 4000 mm, without leading zeros");
+    }
+    let rail_length = parse_int(digits);
+    if rail_length < 100 || rail_length > 4000 {
+        refuse("length", "pp.63,72: rail length must be 100 to 4000 mm");
+    }
+}
+
 // Development subset only: lengths with standard end distance per size, bottom mounting.
 fn resolve(fields) {
     let code = fields.ordering_code.to_upper();
+    validate_rail(code, "T");
     let configuration = table("bottom_rail_codes", code, "configuration");
     if configuration == () {
-        refuse("unsupported", "Development rail design: only p.72 lengths with standard end distance, bottom mounting T, accuracy C/H/P; blocks, other lengths and options await modeling");
+        refuse("end_distance", "p.72 Eq.2.3: this development design implements standard E only; a valid length requiring other end distances awaits modeling");
     }
     let params = #{ ordering_code: code };
     let props = #{ part_number: code, description: "HIWIN WE rail development envelope. S1 pp.72,75. Raceway geometry, rounds and chamfers not modeled. Nominal blind thread envelopes; thread helices not modeled. Not made or checked by HIWIN." };
