@@ -21,6 +21,33 @@ class LinearBushingDraft(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'not sold on MISUMI US'):
                 gen.module('bushing').parse(code)
 
+    def test_economy_codes_reach_explicit_recipe_refusal(self):
+        import tomllib
+        from runtime.fieldtemplate import Template
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        design = gen.dir / 'parametric' / 'straight'
+        manifest = tomllib.loads((design / 'generator.toml').read_text())
+        templates = [Template.parse(row['pattern'], parameters=manifest['parameters'])
+                     for row in manifest['template'] if 'economy' in row['pattern']]
+        self.assertEqual(len(templates), 2)
+        # All supplied Economy samples must reach the refusal resolver, without
+        # accidentally accepting a US standard ordering code in these templates.
+        codes = [line[1:] for line in (gen.dir / 'codes.txt').read_text().splitlines()
+                 if line.startswith(('!E-', '!C-'))]
+        self.assertTrue(codes)
+        for code in codes:
+            with self.subTest(code=code):
+                self.assertEqual(sum(t.match(code) is not None for t in templates), 1)
+                with self.assertRaisesRegex(ValueError,
+                        r'^not sold on MISUMI US \(2019 US catalogue\)$'):
+                    gen.module('bushing').parse(code)
+        for code in ('LMU12', 'SLMUW30H', 'LHFR12', 'GARBAGE12'):
+            self.assertFalse(any(t.match(code) is not None for t in templates))
+        reader = (design / 'generator.rhai').read_text()
+        refusal = reader.index('not sold on MISUMI US (2019 US catalogue)')
+        self.assertLess(refusal, reader.index('fields.part_type'))
+        self.assertLess(refusal, reader.index('table('))
+
     def test_unmodelled_types_are_distinct_from_invalid_codes(self):
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         parse = gen.module('bushing').parse

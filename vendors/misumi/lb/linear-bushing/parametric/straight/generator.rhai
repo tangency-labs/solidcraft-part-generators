@@ -1,5 +1,8 @@
 // US standard envelope draft. Numeric table cells are converted explicitly.
 fn resolve(fields) {
+    if fields.economy != () {
+        refuse("invalid", "not sold on MISUMI US (2019 US catalogue)");
+    }
     let typ = fields.part_type.to_upper();
     let shape = table("types", typ, "shape");
     if shape == () {
