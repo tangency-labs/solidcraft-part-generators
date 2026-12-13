@@ -257,6 +257,30 @@ def block_hole_measurements(part, measurement, faces):
     return result
 
 
+def block_clearance_commands(part, measurement):
+    """Measure N on both sides using the actual finite clearance walls.
+
+    Catalog coordinates select faces only. Their separation comes from the
+    host; an off-center opening must fail even when its width is correct.
+    The section is below the rail top and above the block bottom, away from
+    the nominal mounting holes. Missing walls remain failed measurements.
+    """
+    if closed_bounds(measurement) is None:
+        return []
+    spec = {r['dimension']: float(r['value']) for r in spec_rows(part)
+            if r['dimension'] in ('W', 'H1')}
+    # WR and HR select the rail-facing surfaces; neither is a block check.
+    rail = {r['dimension']: float(r['value']) for r in SPEC
+            if r['model'] == part.block and r['dimension'] in ('WR', 'HR')}
+    height = (spec['H1'] + rail['HR'])/2
+    return [{'command': 'inspect.measure', 'params': {'items': [
+        {'type': 'face', 'body': part.code,
+         'point': [side*spec['W']/2, 0, height]},
+        {'type': 'face', 'body': part.code,
+         'point': [side*rail['WR']/2, 0, height]}]}}
+        for side in (-1, 1)]
+
+
 def block_depth_commands(part, measurement, faces):
     """Measure blind nominal holes from the top land to the finite floor.
 
@@ -299,6 +323,12 @@ def check(part, design, out):
         actual = block_measurements(result[0])
         faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
         actual.update(block_hole_measurements(part, result[0], faces))
+        clearance = block_clearance_commands(part, result[0])
+        if clearance:
+            replies = run_measure(design, clearance, out, 'qe-block-clearance')
+            expected = next(float(r['value']) for r in spec_rows(part)
+                            if r['dimension'] == 'N')
+            actual['N'] = measured_depth(replies, len(clearance), expected)
         commands = block_depth_commands(part, result[0], faces)
         if commands:
             depths = run_measure(design, commands, out, 'qe-block-depth')

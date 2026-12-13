@@ -61,3 +61,9 @@ split equally between ends. This cut convention is provisional, not a catalog
 guarantee; the independent E row stays failing when the measured end distance
 differs from the printed E. A complete cut-length ruling remains outstanding.
 No fillets are authored in either recipe.
+
+The independent N probe selects both block side faces and both rail-clearance
+walls below the rail top. Each measured lateral distance is compared with the
+printed N (pp.116–118); the worst residual is retained. Missing replies or an
+off-center opening fail. Synthetic tests cover every block size and mounting
+variant, an offset opening and missing walls. Host execution remains unverified.
