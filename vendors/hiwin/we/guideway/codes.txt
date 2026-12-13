@@ -54,3 +54,22 @@ WER50R4000H
 # Equal-end holes intersect the rail end; custom ends need agreement.
 !WER17R121C
 !WER17T121C
+
+# Blocks with each protection option, pp.62,69,73-74
+WEH17CAZ0C+ZZ
+WEH21CAZ0H+KK
+WEH27CAZAP+DD
+WEW35CCZ0C+KK
+
+# Rails with blocks: both rail mountings, one and several blocks, matched rails
+WEH17CA1R110ZAH
+WEH35CA2T1000ZAP+RC
+WEW50CC3R1960Z0UP+ZZ
+WEW21CC2T780ZBSPII
+
+!WEH21CA20R1000ZAP # Blocks do not fit on the rail
+!WEH27CA0R1000ZAP # At least one block
+!WEW35CC2R1000ZAX # Unknown accuracy
+!WEH17CAZ0C+ZZ+DD # One dust-protection option
+!WEH19CAZ0C # Size not listed
+!WEW27CC2R121ZAP # Blocks do not fit on the rail

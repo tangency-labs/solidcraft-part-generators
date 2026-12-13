@@ -1,46 +1,42 @@
-"""Catalog dimension inventory; unfinished geometry must remain a GAP.
+"""Independent built-model checks for WE rails, blocks and rails with blocks.
 
-This inventory intentionally supplies no measured values. The top-rail checker
-below supplies independent probes; the remaining inventory still needs probes.
-It must never substitute a design parameter for an actual measurement.
+Every value is measured from body bounds, cylindrical walls and planar faces of
+the inserted design, against the printed table row read from data/. Recipe
+parameters and design tables are never consulted. A declared GAP is not a pass.
 """
+import math
+import re
+from dataclasses import replace
+
 from .catalogue import BLOCKS, BOTTOM, read
 
-ASSEMBLY = ('H', 'H1', 'N')
-BLOCK = ('W', 'B', 'B1', 'C', 'L1', 'L', 'K1', 'K2', 'G', 'Mxl', 'M',
-         'T', 'T1', 'H2', 'H3')
-RAIL = ('WR', 'WB', 'HR', 'D', 'h', 'd', 'P', 'E', 'S', 'bolt')
+TOL = .005
 
 
-def specification_rows():
-    """One inventory row for each applicable printed dimensional table cell."""
-    rows = []
-    for model, spec in list(BLOCKS.items()) + [(r['model'], r) for r in BOTTOM.values()]:
-        for label in ASSEMBLY + BLOCK + RAIL:
-            if label not in spec or spec[label] == '-':
-                continue
-            rows.append(dict(model=model, label=label, expected=spec[label],
-                             source=spec['source'], page=spec['page'],
-                             status='GAP', measured=None,
-                             reason='Independent SolidCraft geometry probe not implemented'))
-        for label in ('block_kg', 'rail_kg_m'):
-            if label in spec:
-                rows.append(dict(model=model, label=label, expected=spec[label],
-                                 source=spec['source'], page=spec['page'],
-                                 status='GAP', measured=None,
-                                 reason='No sourced material density or independent built volume'))
-    for table, labels in [('protection', ('SS', 'SS_max', 'ZZ', 'ZZ_max', 'DD', 'DD_max',
-                                           'KK', 'KK_max', 'scraper_t2', 'cap_D', 'cap_H')),
-                          ('seals', ('seal_t1',)),
-                          ('lengths', ('standard_lengths', 'P', 'E', 'max_length', 'max_standard_length'))]:
-        for spec in read(table):
-            for label in labels:
-                rows.append(dict(model='WE' + spec['size'], label=label,
-                                 expected=spec[label], source=spec['source'], page=spec['page'],
-                                 status='GAP', measured=None,
-                                 reason='Independent SolidCraft geometry probe not implemented'))
-    return rows
+def on_axis_depths(faces, points):
+    """Heights of the planar z-faces centered on each (x, y) hole axis."""
+    levels = []
+    for x, y in points:
+        levels.append(sorted(f['centroid'][2] for f in faces
+                             if f.get('plane_normal') and abs(f['plane_normal'][2]) > .999999
+                             and math.hypot(f['centroid'][0] - x, f['centroid'][1] - y) < TOL))
+    return levels
 
+
+def rail_depths(part, faces):
+    """Counterbore depth (R) or blind hole depth (T) at every station and side."""
+    spec = part.spec
+    top = float(spec['HR'])
+    points = [(side * float(spec['WB']) / 2, part.end + station * float(spec['P']))
+              for station in range(part.stations) for side in (-1, 1)]
+    depths = []
+    for levels in on_axis_depths(faces, points):
+        inner = [z for z in levels if TOL < z < top - TOL]
+        if len(inner) != 1:
+            depths.append(None)
+        else:
+            depths.append(top - inner[0] if part.fields['rail_mount'] == 'R' else inner[0])
+    return depths
 
 
 def rail_datums(rows, spec, lo, hi, source):
@@ -67,7 +63,6 @@ def evaluate_rail(part, measurement, faces, depths):
     are measured against the top face, rather than inferred from cylinder
     origins (which may lie anywhere along their axes).
     """
-    import math
     from runtime.check import Rows, hole_cylinders
     if part.kind != 'rail' or part.fields['rail_mount'] != 'R':
         raise ValueError('Rail geometry probes currently require a top-mounted R rail')
@@ -142,38 +137,8 @@ def evaluate_rail(part, measurement, faces, depths):
     return rows
 
 
-def check(part, design, out):
-    """Entry point for independent probes of the existing development rail."""
-    from runtime.check import run_measure
-    if part.kind != 'rail':
-        raise ValueError('Independent built-model checks for blocks and assemblies are not implemented')
-    bottom = part.fields['rail_mount'] == 'T'
-    spec = part.spec
-    commands = [{'command': 'inspect.measure', 'params': {}},
-                {'command': 'model.faces', 'params': {'body': part.code}}]
-    for station in range(part.stations):
-        y = part.end + station * float(spec['P'])
-        for side in (-1, 1):
-            x = side * float(spec['WB']) / 2
-            if bottom:
-                points = [[0, y, 0], [x, y, float(spec['h'])]]
-            else:
-                annulus_x = x + (float(spec['D']) + float(spec['d'])) / 4
-                points = [[0, y, float(spec['HR'])],
-                          [annulus_x, y, float(spec['HR']) - float(spec['h'])]]
-            commands.append({'command': 'inspect.measure', 'params': {'items': [
-                {'type': 'face', 'body': part.code, 'point': point} for point in points]}})
-    result = run_measure(design, commands, out, 'we-bottom-rail' if bottom else 'we-rail')
-    face_result = result[1]
-    faces = face_result['faces'] if isinstance(face_result, dict) else face_result[0]['faces']
-    evaluate = evaluate_bottom_rail if bottom else evaluate_rail
-    return evaluate(part, result[0], faces, [r.get('distance_mm') for r in result[2:]])
-
-
 def evaluate_bottom_rail(part, measurement, faces, depths):
     """Independent p.75 nominal blind-hole probes, measured from the underside."""
-    import math
-    import re
     from runtime.check import Rows, hole_cylinders
     if part.kind != 'rail' or part.fields['rail_mount'] != 'T':
         raise ValueError('Bottom rail probes require a T rail')
@@ -230,3 +195,250 @@ def evaluate_bottom_rail(part, measurement, faces, depths):
             ('raceway outline', '-', 'Drawn-only section not yet modeled or measured')]:
         rows.rows.append(('GAP', label, expected, '-', '', source, 'DECLARED GAP: ' + reason))
     return rows
+
+
+def declared_gap(rows, name, value, source, reason):
+    rows.rows.append(('GAP', name, value, '-', '', source, 'DECLARED GAP: ' + reason))
+
+
+def extent(body, axis):
+    box = (body or {}).get('bbox') or {}
+    low, high = box.get('min'), box.get('max')
+    return (low[axis], high[axis]) if low and high else (None, None)
+
+
+def difference(a, b):
+    return None if a is None or b is None else a - b
+
+
+def classify(bodies):
+    """Sort bodies by shape alone, so that no pattern naming is assumed.
+
+    The rail stands on the datum, a grease nipple is narrower than 10 mm, an
+    end cap is shorter than 25 mm along the rail and a block is the rest.
+    """
+    groups = dict(rail=[], nipple=[], cap=[], block=[])
+    for body in bodies:
+        x0, x1 = extent(body, 0)
+        y0, y1 = extent(body, 1)
+        z0, _ = extent(body, 2)
+        if x0 is None:
+            continue
+        if z0 < .5:
+            groups['rail'].append(body)
+        elif x1 - x0 < 10:
+            groups['nipple'].append(body)
+        elif y1 - y0 < 25:
+            groups['cap'].append(body)
+        else:
+            groups['block'].append(body)
+    for items in groups.values():
+        items.sort(key=lambda b: extent(b, 1)[0] + extent(b, 1)[1])
+    return groups
+
+
+def cylinders_along(faces, axis):
+    from runtime.check import hole_cylinders
+    return [c for c in hole_cylinders(faces) if abs(c['axis'][axis]) > .999999]
+
+
+def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
+    """One block: a steel body, two end caps and a grease nipple.
+
+    `faces` maps a body name to its model.faces list. Heights are measured from
+    the datum at the underside of the rail.
+    """
+    spec = part.spec
+    flange = part.fields['shape'] == 'W'
+    size = part.size
+    source = f"S1 G99TE24-2410 printed p.{spec['page']}"
+    protection_source = 'S1 G99TE24-2410 printed p.69'
+
+    def num(label, expected, got, src=source, note=''):
+        rows.num(prefix + label, float(expected), got, TOL, src, note)
+
+    block_faces = faces.get((block or {}).get('name'), [])
+    x0, x1 = extent(block, 0)
+    y0, y1 = extent(block, 1)
+    z0, z1 = extent(block, 2)
+    center = None if y0 is None else (y0 + y1) / 2
+    num('H', spec['H'], z1, note='Top of the block above the rail underside')
+    num('H1', spec['H1'], z0, note='Underside of the block above the rail underside')
+    num('W', spec['W'], difference(x1, x0))
+    num('L1', spec['L1'], difference(y1, y0))
+    ends = [extent(b, 1) for b in (block, front, back)]
+    overall = None if any(e[0] is None for e in ends) else max(e[1] for e in ends) - min(e[0] for e in ends)
+    num('L', spec['L'], overall, protection_source if spec.get('length_page') == '69' else source)
+
+    # Rail channel: the innermost x-facing wall on each side, and its ceiling.
+    walls = [f['centroid'][0] for f in block_faces
+             if f.get('plane_normal') and abs(f['plane_normal'][0]) > .999999]
+    middle = None if x0 is None else (x0 + x1) / 2
+    left = max((x for x in walls if middle is not None and x < middle), default=None)
+    right = min((x for x in walls if middle is not None and x > middle), default=None)
+    num('N left', spec['N'], difference(left, x0))
+    num('N right', spec['N'], difference(x1, right))
+    num('channel width (WR)', spec['WR'], difference(right, left))
+    ceiling = [f['centroid'][2] for f in block_faces
+               if f.get('plane_normal') and abs(f['plane_normal'][2]) > .999999
+               and center is not None and abs(f['centroid'][0] - middle) < TOL
+               and abs(f['centroid'][1] - center) < TOL and f['centroid'][2] < z1 - TOL]
+    num('channel ceiling (HR)', spec['HR'], ceiling[0] if len(ceiling) == 1 else None)
+
+    # Mounting holes, located by their own cylindrical walls.
+    holes = cylinders_along(block_faces, 2)
+    six = flange or size >= 27
+    columns = ['left', 'center', 'right'] if six else ['left', 'right']
+    lines = []
+    for hole in holes:
+        key = (round(hole['origin'][0], 2), round(hole['origin'][1], 2))
+        if key not in lines:
+            lines.append(key)
+    lines.sort(key=lambda k: (k[1], k[0]))
+    rows.eq(prefix + 'mounting hole count', 2 * len(columns), len(lines), source)
+    complete = len(lines) == 2 * len(columns)
+    grid = [lines[:len(columns)], lines[len(columns):]] if complete else None
+    thread = float(spec['M'][1:]) if flange else float(spec['Mxl'][1:].split('x')[0])
+    levels = on_axis_depths(block_faces, lines) if complete else []
+    thread_label = 'M' if flange else 'Mxl diameter'
+    for row_index, row_name in enumerate(('front', 'back')):
+        for column, column_name in enumerate(columns):
+            name = f'{row_name} {column_name} hole '
+            radii, depths = [], []
+            if complete:
+                key = grid[row_index][column]
+                radii = sorted(h['radius'] for h in holes
+                               if math.hypot(h['origin'][0] - key[0], h['origin'][1] - key[1]) < .02)
+                depths = [z for z in levels[row_index * len(columns) + column] if z < z1 - TOL]
+            # The thread bore is narrower than the clearance below it (flange
+            # type) or wider than the tap drill below it (square type).
+            radius = (radii[0] if flange else radii[-1]) if len(radii) == 2 else None
+            num(name + thread_label, thread, None if radius is None else 2 * radius)
+            if flange:
+                num(name + 'T', spec['T'], z1 - max(depths) if depths else None)
+            else:
+                length = spec['Mxl'].split('x')[1]
+                num(name + 'Mxl length', length, z1 - max(depths) if len(depths) == 2 else None)
+                num(name + 'T', spec['T'], z1 - min(depths) if len(depths) == 2 else None)
+    front_y = grid[0][0][1] if complete else None
+    back_y = grid[1][0][1] if complete else None
+    left_x = grid[0][0][0] if complete else None
+    right_x = grid[0][-1][0] if complete else None
+    num('B', spec['B'], difference(right_x, left_x))
+    num('B1 left', spec['B1'], difference(left_x, x0))
+    num('B1 right', spec['B1'], difference(x1, right_x))
+    num('C', spec['C'], difference(back_y, front_y))
+    if flange:
+        hole_keys = set(lines)
+        under = [(abs(f['centroid'][0] - middle), f['centroid'][2]) for f in block_faces
+                 if f.get('plane_normal') and abs(f['plane_normal'][2]) > .999999 and middle is not None
+                 and (round(f['centroid'][0], 2), round(f['centroid'][1], 2)) not in hole_keys
+                 and abs(f['centroid'][0] - middle) > 1]
+        outer = max(under, default=None)
+        num('T1', spec['T1'], None if outer is None else z1 - outer[1])
+
+    # End caps: top lubrication port (K1) and side screw recess (K2, H3).
+    for cap, name, row_y, face_y, sign in ((front, 'front', front_y, y0, -1), (back, 'back', back_y, y1, 1)):
+        cap_faces = faces.get((cap or {}).get('name'), [])
+        ports = cylinders_along(cap_faces, 2)
+        if spec['K1'] == '-':
+            rows.eq(prefix + name + ' cap top port absent (K1 not printed)', 0, len(ports), source)
+        else:
+            port = ports[0]['origin'][1] if len(ports) == 1 else None
+            offset = difference(port, row_y)
+            num(name + ' K1', spec['K1'], None if offset is None else sign * offset)
+        screws = cylinders_along(cap_faces, 0)
+        screw = screws[0]['origin'] if len(screws) == 1 else None
+        offset = difference(screw[1] if screw else None, face_y)
+        num(name + ' K2', spec['K2'], None if offset is None else sign * offset)
+        num(name + ' H3', spec['H3'], difference(z1, screw[2] if screw else None))
+
+    n0, n1 = extent(nipple, 1)
+    cap_front = extent(front, 1)[0]
+    num('G', spec['G'], difference(cap_front, n0))
+    num('grease nipple seated on the cap', 0, difference(cap_front, n1))
+    nz0, nz1 = extent(nipple, 2)
+    num('H2', spec['H2'], None if nz0 is None or z1 is None else z1 - (nz0 + nz1) / 2)
+
+
+def block_gaps(part, rows):
+    spec = part.spec
+    size = part.size
+    source = f"S1 G99TE24-2410 printed p.{spec['page']}"
+    declared_gap(rows, 'block kg', spec['block_kg'], source, 'no cited material density; mass not checked')
+    declared_gap(rows, 'L maximum', spec.get('L_max', '-'), 'S1 G99TE24-2410 printed p.69',
+                 'screw head projection not modeled')
+    seals = next(r for r in read('seals') if int(r['size']) == size)
+    declared_gap(rows, 'seal_t1', seals['seal_t1'], 'S1 G99TE24-2410 printed p.68', 'seals not modeled')
+    protection = next(r for r in read('protection') if int(r['size']) == size)
+    for label in ('scraper_t2', 'cap_D', 'cap_H'):
+        declared_gap(rows, label, protection[label], 'S1 G99TE24-2410 printed p.69',
+                     'scraper and reinforced cap not modeled')
+    declared_gap(rows, 'sculpted outline and lower body width', '-', source,
+                 'drawn-only; simplified to printed envelope')
+
+
+def rail_of(part):
+    """The rail of an assembly, with the printed row that dimensions it."""
+    spec = BOTTOM[part.size] if part.fields['rail_mount'] == 'T' else BLOCKS[f'WEH{part.size}CA']
+    return replace(part, kind='rail', spec=spec, options=())
+
+
+def evaluate_carriage(part, bodies, faces):
+    from runtime.check import Rows
+    rows = Rows()
+    source = 'S1 G99TE24-2410 printed p.62'
+    groups = classify(bodies)
+    count = 1 if part.kind == 'block' else int(part.fields['count'])
+    rows.eq('all bodies closed', 1, int(bool(bodies) and all(b.get('closed') for b in bodies)), source)
+    for key, expected in [('rail', int(part.kind == 'assembly')), ('block', count), ('cap', 2 * count),
+                          ('nipple', count)]:
+        rows.eq(key + ' body count', expected, len(groups[key]), source)
+
+    def item(key, index):
+        return groups[key][index] if index < len(groups[key]) else None
+
+    rail = None
+    if part.kind == 'assembly':
+        rail = item('rail', 0)
+        rail_part = rail_of(part)
+        rail_faces = faces.get((rail or {}).get('name'), [])
+        evaluate = evaluate_bottom_rail if part.fields['rail_mount'] == 'T' else evaluate_rail
+        checked = evaluate(rail_part, {'bodies': [rail] if rail else []}, rail_faces,
+                           rail_depths(rail_part, rail_faces))
+        rows.rows.extend((r[0], 'rail: ' + r[1], *r[2:]) for r in checked.rows)
+    for index in range(count):
+        prefix = f'block {index + 1}: ' if count > 1 else ''
+        block = item('block', index)
+        evaluate_block(part, block, item('cap', 2 * index), item('cap', 2 * index + 1),
+                       item('nipple', index), faces, rows, prefix)
+        if part.kind == 'assembly':
+            spec_source = f"S1 G99TE24-2410 printed p.{part.spec['page']}"
+            rx0, rx1 = extent(rail, 0)
+            bx0, bx1 = extent(block, 0)
+            rz0 = extent(rail, 2)[0]
+            bz0, bz1 = extent(block, 2)
+            rows.num(prefix + 'assembly H', float(part.spec['H']), difference(bz1, rz0), TOL, spec_source)
+            rows.num(prefix + 'assembly H1', float(part.spec['H1']), difference(bz0, rz0), TOL, spec_source)
+            rows.num(prefix + 'assembly N left', float(part.spec['N']), difference(rx0, bx0), TOL, spec_source)
+            rows.num(prefix + 'assembly N right', float(part.spec['N']), difference(bx1, rx1), TOL, spec_source)
+    block_gaps(part, rows)
+    if part.kind == 'assembly':
+        declared_gap(rows, 'mounting bolt', part.spec['bolt'], f"S1 printed p.{part.spec['page']}",
+                     'bolts are not part of the product model')
+    return rows
+
+
+def check(part, design, out):
+    """Measure the inserted design: all bodies first, then each body's faces."""
+    from runtime.check import run_measure
+    name = 'we-' + part.kind
+    bodies = run_measure(design, [{'command': 'inspect.measure', 'params': {}}], out, name)[0].get('bodies', [])
+    commands = [{'command': 'model.faces', 'params': {'body': b['name']}} for b in bodies]
+    replies = run_measure(design, commands, out, name + '-faces') if commands else []
+    faces = {b['name']: reply['faces'] for b, reply in zip(bodies, replies)}
+    if part.kind != 'rail':
+        return evaluate_carriage(part, bodies, faces)
+    rail_faces = faces.get(bodies[0]['name'], []) if len(bodies) == 1 else []
+    evaluate = evaluate_bottom_rail if part.fields['rail_mount'] == 'T' else evaluate_rail
+    return evaluate(part, {'bodies': bodies}, rail_faces, rail_depths(part, rail_faces))

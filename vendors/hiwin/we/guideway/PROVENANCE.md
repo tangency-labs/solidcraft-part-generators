@@ -483,7 +483,7 @@ Sources hash: `sha256:2e477b493f3f6886a851e53b1bfe91598cc4c74659a3d528d5fa565f7e
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 12.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 18.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -492,11 +492,14 @@ Sources hash: `sha256:2e477b493f3f6886a851e53b1bfe91598cc4c74659a3d528d5fa565f7e
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- Development only: neither recipe has been built or independently checked against SolidCraft geometry.
-- Rail lengths from 100 to 4000 mm have equal-end layouts only where nominal holes fit without touching an end face; blocks, assemblies and options remain unfinished.
-- Raceways, rounds and chamfers are omitted. Rectangular rail envelope only; no drawing-match claim.
-- Mounting holes use nominal diameters; bottom-mounted thread helices are omitted.
-- Mass is a declared GAP: no cited material density. Seals, caps, grease nipples and rolling elements are omitted.
+- No design has yet been accepted by a maintainer; no drawing-match claim.
+- Blocks are simplified envelopes: the sculpted outline, raceways, rounds and chamfers are not modeled. The flange block's lower body and end caps take the printed width of the square block of the same size (appearance, approximate).
+- Rails are rectangular envelopes with nominal holes; raceways and thread helices are not modeled.
+- The tap drill and clearance bore below a mounting thread, the grease nipple diameter, the side screw recesses and the top lubrication port diameters are appearance, approximate. Positions and depths that are printed are checked.
+- Seals, scrapers, reinforced caps (RC), rolling elements and mounting bolts are not modeled. Preload and accuracy do not change the geometry.
+- Block positions along the rail are a display choice; one rail of a matched set is drawn.
+- Block and rail masses are declared gaps: the catalog states no material density.
+- Special (E) blocks and rails need a customer drawing and are refused.
 
 ## Stamp stored on a placed part
 

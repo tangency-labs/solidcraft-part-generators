@@ -1,0 +1,299 @@
+"""Recipe-driven geometry test for the WE block and rail-with-blocks design.
+
+A small box-and-cylinder evaluator runs the committed recipe for a
+configuration and feeds the resulting bounds and faces to the independent
+checker. It makes no SolidCraft claim; it keeps the recipe, the design tables,
+the configuration rows and the checker consistent with each other.
+"""
+import copy
+import importlib.util
+import json
+from pathlib import Path
+import sys
+import unittest
+
+ROOT = Path(__file__).resolve().parents[1]
+GENERATOR = ROOT / 'vendors/hiwin/we/guideway'
+NAME = 'hiwin_we_carriage_test'
+SPEC = importlib.util.spec_from_file_location(
+    NAME, GENERATOR / 'src/__init__.py', submodule_search_locations=[str(GENERATOR / 'src')])
+PKG = importlib.util.module_from_spec(SPEC)
+sys.modules[NAME] = PKG
+SPEC.loader.exec_module(PKG)
+catalogue = importlib.import_module(NAME + '.catalogue')
+check = importlib.import_module(NAME + '.check')
+tables = importlib.import_module(NAME + '.tables')
+
+DESIGN = GENERATOR / 'parametric/we-carriage'
+COMMANDS = json.loads((DESIGN / 'we-carriage.recipe.json').read_text())['commands']
+CONFIGS = {c['params']['name']: c['params']['values'] for c in COMMANDS if c['command'] == 'config.row'}
+
+
+def configuration(part):
+    model = f"WE{part.fields['shape']}{part.size}C{part.fields['mount']}"
+    if part.kind == 'block':
+        return model + '_block'
+    return f"{model}_{part.fields['rail_mount']}{'1' if part.fields['count'] == '1' else 'n'}"
+
+
+def parameters(part):
+    """The configuration row, then what the code reader sets for this code."""
+    values = CONFIGS[configuration(part)]
+    result = {k[6:]: float(v) for k, v in values.items() if k.startswith('param:')}
+    result.update(total_l=float(part.spec['L']), block_y=0)
+    if part.kind == 'assembly':
+        count = int(part.fields['count'])
+        result.update(rail_length=part.length, end_distance=part.end, hole_count=part.stations,
+                      block_count=count, block_pitch=part.length / count, block_y=part.length / (2 * count))
+    suppressed = {k[9:] for k, v in values.items() if k.startswith('suppress:') and v}
+    return result, suppressed
+
+
+def plane(axis, at):
+    normal = [0, 0, 0]
+    normal[axis] = 1
+    return {'plane_normal': normal, 'centroid': at}
+
+
+def run(part):
+    """-> (bodies, faces by body) of the recipe for one code."""
+    values, suppressed = parameters(part)
+    bodies = {}
+
+    def ev(expression):
+        return float(eval(str(expression), {'__builtins__': {}}, values))
+
+    def face(body, item):
+        bodies[body]['faces'].append(item)
+
+    def floors(name, target, base, height):
+        """A hole end inside the body leaves a planar floor or step on its axis,
+        except below a flange, where the hole passes through."""
+        body = bodies[target]
+        through_flange = (name.endswith('HoleLower') and 'Center' not in name
+                          and part.kind != 'rail' and part.fields['shape'] == 'W')
+        for z in (base[2], base[2] + height):
+            if body['low'][2] + 1e-9 < z < body['high'][2] - 1e-9 and not (through_flange and z == base[2]):
+                level = plane(2, [base[0], base[1], round(z, 9)])
+                if level not in body['faces']:
+                    face(target, level)
+
+    holes = []
+    for command in COMMANDS:
+        p = command['params']
+        if not command['command'].startswith('solid.') or p.get('name') in suppressed:
+            continue
+        if command['command'] == 'solid.box':
+            low = [ev(v) for v in p['corner']]
+            high = [low[0] + ev(p['length']), low[1] + ev(p['width']), low[2] + ev(p['height'])]
+            if p['operation'] == 'new':
+                bodies[p['body_name']] = dict(low=low, high=high, faces=[])
+                face(p['body_name'], plane(2, [0, (low[1] + high[1]) / 2, high[2]]))
+                continue
+            for target in p['targets']:
+                body = bodies[target]
+                if p['name'] == 'RailChannel':
+                    y = (body['low'][1] + body['high'][1]) / 2
+                    face(target, plane(0, [low[0], y, (body['low'][2] + high[2]) / 2]))
+                    face(target, plane(0, [high[0], y, (body['low'][2] + high[2]) / 2]))
+                    face(target, plane(2, [0, y, high[2]]))
+                else:
+                    inner = [max(low[0], body['low'][0]), min(high[0], body['high'][0])]
+                    y = (body['low'][1] + body['high'][1]) / 2
+                    face(target, plane(2, [sum(inner) / 2, y, high[2]]))
+        elif command['command'] == 'solid.cylinder':
+            base = [ev(v) for v in p['base']]
+            radius, height = ev(p['diameter']) / 2, ev(p['height'])
+            axis = 'XYZ'.index(p['axis'])
+            direction = [int(i == axis) for i in range(3)]
+            wall = {'cylinder': {'radius': radius, 'origin': base, 'axis': direction}}
+            if p['operation'] == 'new':
+                low = [base[0] - radius, base[1], base[2] - radius]
+                high = [base[0] + radius, base[1] + height, base[2] + radius]
+                bodies[p['body_name']] = dict(low=low, high=high, faces=[wall])
+                continue
+            for target in p['targets']:
+                face(target, wall)
+                if axis == 2:
+                    holes.append((p['name'], target, base, height))
+                    floors(p['name'], target, base, height)
+        elif command['command'] == 'solid.pattern.rectangular':
+            count, spacing = int(ev(p['count1'])), ev(p['spacing1'])
+            for i in range(1, count):
+                if 'bodies' in p:
+                    for name in p['bodies']:
+                        clone = copy.deepcopy(bodies[name])
+                        clone['low'][1] += i * spacing
+                        clone['high'][1] += i * spacing
+                        for item in clone['faces']:
+                            key = 'centroid' if 'centroid' in item else None
+                            target = item[key] if key else item['cylinder']['origin']
+                            target[1] += i * spacing
+                        bodies[f'{name} ({i + 1})'] = clone
+                else:
+                    for name, target, base, height in [h for h in holes if h[0] in p['features']]:
+                        original = next(c['params'] for c in COMMANDS if c['params'].get('name') == name)
+                        moved = [base[0], base[1] + i * spacing, base[2]]
+                        face(target, {'cylinder': {'radius': ev(original['diameter']) / 2,
+                                                   'origin': moved, 'axis': [0, 0, 1]}})
+                        floors(name, target, moved, height)
+    listed = [{'name': name, 'closed': True, 'bbox': {'min': b['low'], 'max': b['high']}}
+              for name, b in bodies.items()]
+    return listed, {name: b['faces'] for name, b in bodies.items()}
+
+
+def rows(code, edit=None):
+    part = catalogue.parse(code)
+    bodies, faces = run(part)
+    if edit:
+        edit(bodies, faces)
+    return check.evaluate_carriage(part, bodies, faces).rows
+
+
+def failures(result):
+    return [r for r in result if r[0] is False]
+
+
+MODELS = list(catalogue.BLOCKS)
+
+
+class Recipe(unittest.TestCase):
+    def test_every_block_model_and_protection_option_measures_as_printed(self):
+        for model in MODELS:
+            for option in ('', '+ZZ', '+KK', '+DD'):
+                with self.subTest(code=model + option):
+                    self.assertEqual(failures(rows(model + 'Z0C' + option)), [])
+
+    def test_every_model_as_rail_with_blocks_in_both_mountings(self):
+        for model in MODELS:
+            for mounting in 'RT':
+                for count in (1, 3):
+                    code = f'{model}{count}{mounting}1000ZAP'
+                    with self.subTest(code=code):
+                        self.assertEqual(failures(rows(code)), [])
+
+    def test_every_printed_cell_has_a_row(self):
+        names = {'Mxl': ('front left hole Mxl diameter', 'front left hole Mxl length'), 'M': ('front left hole M',),
+                 'T': ('front left hole T',), 'WR': ('rail: WR',), 'HR': ('rail: HR',),
+                 'WB': ('rail: station 1 WB',), 'P': ('rail: station 2 P',), 'E': ('rail: first E',),
+                 'D': ('rail: station 1 left D',), 'd': ('rail: station 1 left d',),
+                 'h': ('rail: station 1 left h',), 'H': ('assembly H',), 'H1': ('assembly H1',),
+                 'N': ('assembly N left',), 'B1': ('B1 left',), 'K1': ('front K1',), 'K2': ('front K2',),
+                 'H3': ('front H3',), 'rail_kg_m': ('rail: rail kg/m',), 'block_kg': ('block kg',),
+                 'bolt': ('mounting bolt',)}
+        ratings = {'model', 'source', 'page', 'status', 'load_dynamic', 'load_static', 'MR', 'MP', 'MY'}
+        for model in MODELS:
+            labels = {r[1] for r in rows(model + '1R1000ZAP')}
+            for column, value in catalogue.BLOCKS[model].items():
+                if column in ratings or value == '-':
+                    continue
+                for label in names.get(column, (column,)):
+                    self.assertIn(label, labels, f'{model} {column}')
+
+    def test_masses_are_gaps_and_never_passes(self):
+        for row in rows('WEW35CC2R1000ZAP'):
+            if 'kg' in row[1]:
+                self.assertEqual(row[0], 'GAP')
+
+    def test_wrong_geometry_fails(self):
+        def move(name, axis, delta, kind):
+            def edit(bodies, faces):
+                for item in faces[name]:
+                    if kind == 'cylinder' and 'cylinder' in item and abs(item['cylinder']['axis'][axis]) == 1:
+                        item['cylinder']['radius'] += delta
+                        return
+                    if kind == 'plane' and 'centroid' in item and item['plane_normal'][axis] == 1:
+                        item['centroid'][axis] += delta
+                        return
+                raise AssertionError('nothing to alter')
+            return edit
+
+        def widen(bodies, faces):
+            next(b for b in bodies if b['name'] == 'Block')['bbox']['max'][0] += .1
+
+        def short_nipple(bodies, faces):
+            next(b for b in bodies if b['name'] == 'Nipple')['bbox']['min'][1] += .1
+
+        def no_cap(bodies, faces):
+            bodies[:] = [b for b in bodies if b['name'] != 'CapBack']
+
+        for code in ('WEH27CA1R1000ZAP', 'WEW17CC1T1000ZAP'):
+            for edit in (move('Block', 2, .1, 'cylinder'), move('Block', 0, .1, 'plane'),
+                         move('CapFront', 0, .1, 'cylinder'), widen, short_nipple, no_cap):
+                self.assertTrue(failures(rows(code, edit)), code)
+
+    def test_body_names_are_not_assumed(self):
+        def rename(bodies, faces):
+            for index, body in enumerate(bodies):
+                faces[f'Body {index}'] = faces.pop(body['name'])
+                body['name'] = f'Body {index}'
+
+        self.assertEqual(failures(rows('WEW50CC2R1000ZAP', rename)), [])
+
+
+class Design(unittest.TestCase):
+    def test_reader_parameters_exist_and_rows_match_the_manifest(self):
+        import tomllib
+        manifest = tomllib.loads((DESIGN / 'generator.toml').read_text())
+        self.assertEqual(set(manifest['rows']), set(CONFIGS))
+        self.assertEqual(len(CONFIGS), len(MODELS) * 5)
+        added = {c['params']['name'] for c in COMMANDS if c['command'] == 'parameters.add'}
+        reader = (DESIGN / 'generator.rhai').read_text()
+        for column in (*tables.BLOCK_COLUMNS, *tables.RAIL_COLUMNS):
+            self.assertIn(column, added)
+            self.assertIn(f'"{column}"', reader)
+        for name in ('total_l', 'block_y', 'block_pitch', 'block_count', 'rail_length', 'end_distance',
+                     'hole_count', 'shape', 'code_tail'):
+            self.assertIn(name, added)
+            self.assertIn(f'params.{name}', reader)
+
+    def test_committed_tables_and_values(self):
+        import csv
+        for name, expected in tables.tables('we-carriage').items():
+            with (DESIGN / 'tables' / name).open(newline='') as stream:
+                self.assertEqual(list(csv.reader(stream)), [[str(v) for v in row] for row in expected])
+        for model in MODELS:
+            values = tables.block_values(model)
+            self.assertGreater(float(values['lower_len']), 0)
+            # The nipple clears the rail and stays on the end cap face.
+            top = float(values['block_h']) - float(values['nipple_drop'])
+            self.assertLessEqual(top + tables.NIPPLE_D / 2, float(values['block_h']))
+            self.assertGreaterEqual(top - tables.NIPPLE_D / 2, float(values['rail_h']))
+            # Mounting holes end above the rail channel.
+            self.assertGreater(float(values['block_h']) - float(values['thread_len']) - float(values['lower_len']),
+                               float(values['rail_h']))
+
+    def test_every_cut_of_the_unconfigured_recipe_reaches_its_target(self):
+        # SolidCraft builds the recipe before any configuration suppresses a
+        # feature, so the default values must give every cut some material.
+        values = {c['params']['name']: c['params']['expression'] for c in COMMANDS
+                  if c['command'] == 'parameters.add' and c['params']['unit'] != 'text'}
+        values = {k: float(v) for k, v in values.items()}
+
+        def ev(expression):
+            return float(eval(str(expression), {'__builtins__': {}}, values))
+
+        bodies = {}
+        for command in COMMANDS:
+            p = command['params']
+            if command['command'] == 'solid.box':
+                low = [ev(v) for v in p['corner']]
+                high = [low[i] + ev(p[k]) for i, k in enumerate(('length', 'width', 'height'))]
+            elif command['command'] == 'solid.cylinder':
+                base, radius = [ev(v) for v in p['base']], ev(p['diameter']) / 2
+                axis = 'XYZ'.index(p['axis'])
+                low = [base[i] - (0 if i == axis else radius) for i in range(3)]
+                high = [base[i] + (ev(p['height']) if i == axis else radius) for i in range(3)]
+            else:
+                continue
+            if p['operation'] == 'new':
+                bodies[p['body_name']] = (low, high)
+                continue
+            for target in p['targets']:
+                lo, hi = bodies[target]
+                self.assertTrue(all(min(high[i], hi[i]) - max(low[i], lo[i]) > 1e-6 for i in range(3)),
+                                f"{p['name']} misses {target}")
+
+
+if __name__ == '__main__':
+    unittest.main()

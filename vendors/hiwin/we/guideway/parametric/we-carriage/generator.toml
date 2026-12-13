@@ -1,0 +1,312 @@
+format = "solidcraft-generator/2"
+id = "we-carriage"
+name = "HIWIN WE block and rail with blocks"
+license = "CC0-1.0"
+model = "we-carriage.sc"
+
+[parameters]
+shape = { type = "choice", values = ["H", "W"] }
+code_tail = { type = "text", min = 6, max = 40, escape = "[A-Za-z0-9+]" }
+
+[[template]]
+pattern = 'WE{shape}{code_tail}'
+
+[rows."WEH17CA_block"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH17CA_R1"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH17CA_Rn"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH17CA_T1"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH17CA_Tn"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH21CA_block"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH21CA_R1"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH21CA_Rn"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH21CA_T1"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH21CA_Tn"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH27CA_block"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH27CA_R1"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH27CA_Rn"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH27CA_T1"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH27CA_Tn"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH35CA_block"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH35CA_R1"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH35CA_Rn"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH35CA_T1"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH35CA_Tn"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH50CA_block"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH50CA_R1"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH50CA_Rn"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH50CA_T1"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH50CA_Tn"]
+source = "S1"
+page = "73"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW17CC_block"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW17CC_R1"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW17CC_Rn"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW17CC_T1"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW17CC_Tn"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW21CC_block"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW21CC_R1"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW21CC_Rn"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW21CC_T1"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW21CC_Tn"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW27CC_block"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW27CC_R1"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW27CC_Rn"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW27CC_T1"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW27CC_Tn"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW35CC_block"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW35CC_R1"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW35CC_Rn"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW35CC_T1"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW35CC_Tn"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW50CC_block"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW50CC_R1"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW50CC_Rn"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW50CC_T1"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEW50CC_Tn"]
+source = "S1"
+page = "74"
+status = "needs_review"
+note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"

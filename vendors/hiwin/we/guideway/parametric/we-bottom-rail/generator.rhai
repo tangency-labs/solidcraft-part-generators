@@ -14,9 +14,6 @@ fn validate_rail(code, mounting) {
     if rail_mount != "R" && rail_mount != "T" {
         refuse("rail_mount", "p.62: rail mounting must be R (top) or T (bottom)");
     }
-    if rail_mount != mounting {
-        refuse("design", "p.62: use the rail design matching the R or T mounting field");
-    }
     if code.contains("+") {
         refuse("options", "p.62: rail options allow RC only; RC caps are omitted; no other rail option is permitted");
     }
@@ -44,11 +41,15 @@ fn validate_rail(code, mounting) {
     if rail_length < 100 || rail_length > 4000 {
         refuse("length", "pp.63,72: rail length must be 100 to 4000 mm");
     }
+    if rail_mount != mounting {
+        refuse("design", "p.62: use the rail design matching the R or T mounting field");
+    }
 }
 
 // Equal-end rail lengths, S1 p.72 Eq.2.3.
 fn resolve(fields) {
-    let ordering_code = fields.ordering_code.to_upper();
+    let tail = fields.code_tail.to_upper();
+    let ordering_code = "WER" + tail;
     let code = ordering_code;
     if code.ends_with("+RC") {
         code = code.sub_string(0, code.len() - 3);
@@ -60,11 +61,11 @@ fn resolve(fields) {
     if configuration == () || end_distance == () {
         refuse("end_distance", "pp.72-75: selected equal-end layout intersects a nominal mounting hole; custom end distances require HIWIN agreement");
     }
-    let params = #{ ordering_code: ordering_code, rail_length: rail_length.to_string(), end_distance: end_distance.to_string() };
+    let params = #{ ordering_code: ordering_code, code_tail: tail, rail_length: rail_length.to_string(), end_distance: end_distance.to_string() };
     let props = #{ part_number: ordering_code, description: "HIWIN WE rail development envelope. S1 pp.72,75. Raceway geometry, rounds and chamfers not modeled. Nominal blind thread envelopes; thread helices not modeled. RC caps are omitted (appearance, approximate). Not made or checked by HIWIN." };
     #{ configuration: configuration.to_string(), parameters: params, properties: props }
 }
 
 fn fields(configuration, parameters) {
-    #{ ordering_code: parameters.ordering_code }
+    #{ code_tail: parameters.code_tail }
 }

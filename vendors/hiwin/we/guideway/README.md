@@ -1,60 +1,53 @@
-# HIWIN WE guideway catalog groundwork
+# HIWIN WE wide linear guideway
 
-This directory is incomplete and is **registered for development validation only**.
-No model, dimensional check or drawing proof has passed. Do not publish it as
-Checked. The intended generator id is `hiwin.we.guideway`, version `0.1.0`.
+Rails, blocks and rails with blocks of the four-row wide HIWIN WE series, sizes 17, 21, 27, 35 and 50, from the HIWIN
+Linear Guideway catalog G99TE24-2410 (2024), chapter 2-3. Page numbers here are the printed ones.
 
-The independent Python reader covers blocks, rails and matched assemblies from
-G99TE24-2410 (2024), printed page 62. Data covers all five sizes in the tables on
-pages 73–75, protection dimensions on pages 68–69, with the equal-end rail length equation on page 72. Matched-rail counts use canonical Roman numerals (no numeral for one rail);
-there is no catalog limit of ten rails. Reinforced cap option RC is accepted
-for rails and assemblies, and refused for standalone blocks. Special E parts
-are refused because they require a customer drawing. Protection options select the printed overall block length and maximum
-envelope on p.69; reinforced cap geometry remains unmodeled. The reader
-checks assembly fit against the maximum envelope, including screws and lips. No dimensions are inferred from photographs.
+No design has been built and accepted yet: there is no `checks/` result and no proof page, so the generator has no
+guarantee level. CI builds the designs and runs the checks.
 
-`src/check.py` inventories printed dimensional cells and published masses as
-GAPs. Its top-mounted rail checker now probes built body bounds, all bore axes and diameters, row and longitudinal pitch, end distances and every counterbore floor. These probes have offline synthetic fault tests but have not been executed against SolidCraft geometry. The inventory remains GAP until an actual build is measured. No material density has been assumed or fitted.
-The data tables preserve thread designations and the catalog's absent K1
-values for size 17. Load ratings and rated moments are retained as catalog
-metadata, not geometric dimensions.
+## Ordering codes (p.62)
 
-The `parametric/we-rail` development design covers top-mounted rail lengths from 100–4000 mm whose equal-end holes fit across the five sizes, accuracy C/H/P. Each layout satisfies Eq.2.3 with equal end distances no greater than half the pitch. Printed standard ends are retained where possible. This includes every listed and maximum standard length. It uses rectangular
-envelopes and nominal counterbores; raceways, rounds and chamfers are not
-modeled. Its reader refuses every other code explicitly. CI has not built it.
+| Part | Code | Example |
+|---|---|---|
+| Block | `WE` `H`/`W` size `C` `A`/`C` preload accuracy [`+ZZ`/`+KK`/`+DD`] | `WEW27CCZ0H+ZZ` |
+| Rail | `WER` size `R`/`T` length accuracy [`+RC`] | `WER35R1000P` |
+| Rail with blocks | `WE` `H`/`W` size `C` `A`/`C` count `R`/`T` length preload accuracy [matched] [options] | `WEW17CC2R1000ZBUPII+KK+RC` |
 
-Remaining work: full rail, block and assembly recipes and Rhai readers, block and assembly geometry probes,
-vector drawing measurements and proof hooks, fillet-fit tests and CI-generated preview. There is no workbench generator in
-this worktree to compare against. No manufacturer CAD was consulted.
+- `H` is the square block (`CA`, p.73), `W` the flange block (`CC`, p.74). `R` rails are bolted from the top, `T` rails
+  from the bottom (p.75).
+- Blocks and rails sold alone take preload Z0 or ZA and accuracy C, H or P. ZB, SP and UP belong to rails with blocks.
+- Rail length is 100 to 4000 mm with equal end distances (p.72, Eq.2.3). A length whose end hole would break out of the
+  end face is refused.
+- The roman numeral counts matched rails (none for one rail). One rail is drawn.
+- Refused: special `E` blocks and rails, repeated or conflicting options, `RC` on a lone block, and blocks that do not
+  fit on the rail at their maximum protected length (p.69).
 
-The separate `parametric/we-bottom-rail` development design covers
-integer lengths from 100–4000 mm whose equal-end holes fit with bottom mounting T and accuracy C/H/P (S1 pp.72,75). Two blind
-holes per station use the printed S nominal major diameter and h depth from
-the underside. Thread helices are not modeled. The independent checker
-measures the rail envelope, cylindrical hole walls, pattern and blind floor
-depths; mass, thread helices and raceway profiles remain explicit GAPs.
-Offline tests cover every configuration and synthetic hole/depth faults.
-Neither development design has been built or validated against SolidCraft.
+## Designs
 
-Bottom-mounted rail proof hooks now locate the p.75 schematic end view for all
-five sizes. The 0.5 pt outer paths exclude 0.3 pt hidden thread lines. A section
-at the end before the first mounting station compares like with like. Notes report separate WR/HR
-scales, their ratio and half-stroke uncertainty; the overlay preserves an
-isotropic scale. Raceways remain an explicit gap and this is no drawing-match
-claim. Top-mounted rail, block and assembly proof views remain unfinished.
+| Folder | Parts |
+|---|---|
+| `parametric/we-rail` | top-bolted rails |
+| `parametric/we-bottom-rail` | bottom-bolted rails |
+| `parametric/we-carriage` | blocks, and rails with blocks |
 
-Both rail readers consider integer lengths from 100 through 4000 mm
-using p.72 Eq.2.3. Configuration rows select the hole-station topology;
-reader parameters supply the requested length and equal end distances.
-The extra 21_100 row covers two stations at E=25 mm, which no standard-end
-row in the previous design represented. Existing standard-length rows stay
-unchanged. Geometry
-execution and parameter override behavior still require PR CI validation.
+## What is modeled
 
-Equal-end layouts that touch or cut through an end face are refused. The end
-clearance must exceed half the printed counterbore D for top mounting, or half
-the nominal thread S diameter for bottom mounting (S1 pp.73,75). This is a
-geometric containment condition, not a catalog minimum E. The p.72 constraint
-E <= P/2 leaves no alternative symmetric station count in those cases. Custom
-end arrangements require agreement with HIWIN. For example, 121 mm size 17
-rails have E=0.5 mm and are refused for both mounting types.
+- Rails: a rectangular section WR x HR with nominal holes (counterbored for `R`, blind for `T`).
+- Blocks: the printed envelope (W, H, H1, L1, L), the flange thickness T1, the rail channel, every mounting hole with its
+  printed thread and depths, the top lubrication ports (K1), the side screw recesses (K2, H3) and the grease nipple
+  (G, H2).
+
+Approximate, not checked: tap drill and clearance bore diameters, grease nipple, screw and port diameters, and the
+width of the flange block's lower body and end caps (taken as W of the square block of that size; the p.74 views of
+sizes 17 and 27 measure 49.4 and 61.4 mm against 50 and 62 mm). The sculpted outline, raceways, seals, scrapers,
+reinforced caps and bolts are not modeled.
+
+## Checks and gaps
+
+`src/check.py` measures the inserted part (body bounds, cylinder walls, planar faces) against the printed rows in
+`data/`. Masses (block kg, rail kg/m) are declared gaps: the catalog states no material density. No printed value has
+been back-solved and no conflict between printed values is declared.
+
+`src/proof.py` overlays the p.75 end view on `T` rails and the p.73/p.74 end views on blocks. The catalog prints end
+views for some sizes only; other sizes are compared with the shared artwork, and the proof notes state the scale ratio.

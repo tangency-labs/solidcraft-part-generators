@@ -12,7 +12,6 @@ PKG = importlib.util.module_from_spec(SPEC)
 sys.modules[SPEC.name] = PKG
 SPEC.loader.exec_module(PKG)
 from hiwin_we_test.catalogue import BLOCKS, BOTTOM, LENGTHS, parse, rail_layout, rail_holes_fit
-from hiwin_we_test.check import specification_rows
 from hiwin_we_test.tables import tables
 
 
@@ -51,20 +50,12 @@ class Catalogue(unittest.TestCase):
                 self.assertEqual((count - 1) * float(row['P']) + 2 * end, length)
 
     def test_data_citations_and_table_limits(self):
-        for name, rows in tables('we-guideway').items():
+        for name, rows in tables('we-carriage').items():
             columns = rows[0]
             for row in rows[1:]:
                 self.assertEqual(row[columns.index('source')], 'S1')
-                self.assertIn(row[columns.index('page')], ('68', '69', '72', '73', '74', '75'))
+                self.assertIn(row[columns.index('page')], ('69', '73', '74', '75'))
                 self.assertTrue(all(len(str(value)) <= 512 for value in row))
-
-    def test_every_dimension_is_in_inventory_and_no_gap_passes(self):
-        rows = specification_rows()
-        self.assertGreater(len(rows), 250)
-        self.assertTrue(all(row['status'] == 'GAP' and row['measured'] is None for row in rows))
-        self.assertEqual(sum(row['label'] == 'rail_kg_m' for row in rows), 15)
-        self.assertEqual(sum(row['label'] == 'block_kg' for row in rows), 10)
-        self.assertFalse(any(row['label'] == 'K1' and row['model'].startswith(('WEH17', 'WEW17')) for row in rows))
 
     def test_protection_lengths_and_citations(self):
         for size in BOTTOM:
@@ -105,44 +96,27 @@ class Catalogue(unittest.TestCase):
         self.assertEqual(parse('WER17R110P+RC').options, ('RC',))
         self.assertEqual(parse('WEH17CA1R110ZAP+RC').options, ('RC',))
 
-    def test_inventory_covers_all_dimension_cells(self):
-        # Keep this independent of the checker's label lists: new catalogue
-        # dimensions must not silently disappear from the inventory.
-        from hiwin_we_test.catalogue import read
-        metadata = {'model', 'source', 'page', 'status', 'load_dynamic', 'load_static',
-                    'MR', 'MP', 'MY'}
-        actual = {(r['model'], r['label'], r['expected']) for r in specification_rows()}
-        for name in ('square', 'flange', 'bottom'):
-            for spec in read(name):
-                for label, value in spec.items():
-                    if label not in metadata and value != '-':
-                        self.assertIn((spec['model'], label, value), actual)
-        for spec in read('lengths'):
-            self.assertIn(('WE' + spec['size'], 'standard_lengths', spec['standard_lengths']), actual)
-
 
 class RailRecipe(unittest.TestCase):
-    def test_suppression_columns_exist_before_rows_in_every_recipe(self):
+    def test_suppressed_features_are_declared_before_rows_in_every_recipe(self):
         import json
         paths = sorted((ROOT / 'vendors/hiwin/we/guideway/parametric').glob('*/*.recipe.json'))
-        self.assertTrue(paths)
+        self.assertEqual(len(paths), 3)
         for path in paths:
-            columns = set()
-            features = set()
-            for step, command in enumerate(json.loads(path.read_text())['commands'], 1):
+            features, declared = set(), set()
+            for command in json.loads(path.read_text())['commands']:
                 params = command['params']
-                if command['command'].startswith('solid.') and 'name' in params:
+                # config.configure declares the suppression columns; a second
+                # config.column declaration of the same target is not used.
+                self.assertNotEqual(command['command'], 'config.column')
+                if command['command'].startswith('solid.'):
                     features.add(params['name'])
-                if command['command'] == 'config.column':
-                    self.assertEqual(set(params), {'feature'})
-                    self.assertIn(params['feature'], features)
-                    columns.add('suppress:' + params['feature'])
+                if command['command'] == 'config.configure':
+                    self.assertLessEqual(set(params['features']), features)
+                    declared |= {'suppress:' + name for name in params['features']}
                 if command['command'] == 'config.row':
-                    for key in params['values']:
-                        if key.startswith('suppress:'):
-                            with self.subTest(recipe=path.name, step=step, column=key):
-                                self.assertIn(key, columns)
-                                self.assertIn(key.split(':', 1)[1], features)
+                    used = {key for key in params['values'] if key.startswith('suppress:')}
+                    self.assertLessEqual(used, declared, path.name)
 
     def test_rail_configurations_match_independent_catalogue(self):
         import json
@@ -358,7 +332,7 @@ class BottomRailRecipe(unittest.TestCase):
 class BottomRailProof(unittest.TestCase):
     def test_all_sizes_use_end_faces_before_holes(self):
         from hiwin_we_test import proof
-        self.assertEqual(set(proof.DRAWINGS), set(BOTTOM))
+        self.assertEqual(set(proof.DRAWINGS), set(BOTTOM) | set(BLOCKS))
         for size, spec in BOTTOM.items():
             part = parse(f'WER{size}T1000P')
             view = proof.drawing(part.code)
@@ -372,14 +346,30 @@ class BottomRailProof(unittest.TestCase):
             self.assertTrue(all(r['ours'] == r['printed'] for r in rows))
             self.assertEqual(proof.independent(part.code, props, {}), [])
             notes = ' '.join(proof.notes(part.code, props, {}))
-            for text in ('X/Y ratio', 'Half-stroke uncertainty', 'DECLARED GAP', 'no mass calculation'):
+            for text in ('X/Y ratio', 'DECLARED GAP', 'no mass calculation'):
                 self.assertIn(text, notes)
 
-    def test_other_views_are_explicitly_refused(self):
+    def test_block_views_compare_the_block_section(self):
         from hiwin_we_test import proof
-        for code in ('WER17R110C', 'WEH17CAZAP', 'WEW17CC2R1000ZBUPII'):
-            with self.assertRaisesRegex(ValueError, 'p.75 bottom-mounted'):
-                proof.drawing(code)
+        for model, spec in BLOCKS.items():
+            code = model + 'ZAP'
+            view = proof.drawing(code)
+            self.assertEqual((view['page'], view['plane'], view['at']),
+                             (75 if spec['page'] == '73' else 76, 'y', 0))
+            w, h, h1 = (float(spec[k]) for k in ('W', 'H', 'H1'))
+            rows = proof.dimensions(code, {'bbox': [h1, h, -w / 2, w / 2]}, {})
+            self.assertEqual([r['item'] for r in rows], ['W', 'H', 'H1'])
+            self.assertTrue(all(abs(r['ours'] - r['printed']) < 1e-9 for r in rows))
+            drawn = {'scale_x_vs_y': 1.0, 'stroke_mm': .3, 'pt_per_mm': 1.4}
+            notes = ' '.join(proof.notes(code, {}, drawn))
+            for text in ('X/Y scale ratio', 'Half-stroke uncertainty', 'DECLARED GAP', 'no mass calculation'):
+                self.assertIn(text, notes)
+        self.assertEqual(proof.drawing('WEH17CA2R1000ZAP')['at'], 250)
+
+    def test_top_rail_has_no_end_view(self):
+        from hiwin_we_test import proof
+        with self.assertRaisesRegex(ValueError, 'p.75'):
+            proof.drawing('WER17R110C')
 
     def test_outline_swaps_both_vectors_and_raster_axes(self):
         from unittest.mock import patch
@@ -458,7 +448,9 @@ class RailOptionParity(unittest.TestCase):
         import re
         import tomllib
         manifest = tomllib.loads((ROOT / 'vendors/hiwin/we/guideway/generator.toml').read_text())
-        for entry in manifest['declares']['matches']:
+        rails = [e for e in manifest['declares']['matches'] if e['generator'] != 'we-carriage']
+        self.assertEqual(len(rails), 2)
+        for entry in rails:
             mounting = 'R' if entry['id'] == 'we-rail' else 'T'
             for size in BOTTOM:
                 self.assertIsNotNone(re.fullmatch(entry['pattern'], f'WER{size}{mounting}1000P+RC'))

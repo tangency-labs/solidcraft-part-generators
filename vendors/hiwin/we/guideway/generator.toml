@@ -1,8 +1,8 @@
 id = "hiwin.we.guideway"
-name = "HIWIN WE wide linear guideway (development)"
+name = "HIWIN WE wide linear guideway: rail, block or rail with blocks"
 version = "0.1.0"
 kind = "generator"
-min_host_version = "0.55.0"
+min_host_version = "0.57.0"
 preview_code = "WER17R110C"
 
 [entry]
@@ -11,7 +11,7 @@ check = "check:check"
 shots = "shots"
 
 [declares]
-labels = ["WE wide linear guideway", "WE rail"]
+labels = ["WE wide linear guideway", "WE rail", "WE block", "WEH", "WEW", "WER"]
 keywords = ["linear guide", "wide rail", "WE"]
 vendor = "HIWIN"
 
@@ -33,10 +33,38 @@ confidence = "possible"
 examples = ["WER17T110C", "WER50T3000P"]
 negative_examples = ["WER17R110C", "WEW17CCZ0C"]
 
+[[declares.matches]]
+id = "we-block"
+generator = "we-carriage"
+pattern = '^WE(?:H(?:17|21|27|35|50)CA|W(?:17|21|27|35|50)CC)(?:Z0|ZA)[CHP](?:\+(?:ZZ|KK|DD))?$'
+flags = "i"
+confidence = "possible"
+examples = ["WEH17CAZAP", "WEW27CCZ0H+ZZ"]
+negative_examples = ["WEH17CCZAP", "WEH17CAZBP"]
+
+[[declares.matches]]
+id = "we-set"
+generator = "we-carriage"
+pattern = '^WE(?:H(?:17|21|27|35|50)CA|W(?:17|21|27|35|50)CC)[1-9][0-9]*[RT][0-9]+(?:Z0|ZA|ZB)(?:SP|UP|C|H|P)[IVXLCDM]*(?:\+(?:ZZ|KK|DD|RC))*$'
+flags = "i"
+confidence = "possible"
+examples = ["WEH35CA2R1000ZAP", "WEW27CC2R1600ZAPII+KK+RC"]
+negative_examples = ["WEH35CAZAP", "WER35R1000P"]
+
 [inputs]
 size = { choices = ["17", "21", "27", "35", "50"] }
+block_type = { choices = ["H", "W"] }
 rail_mount = { choices = ["R", "T"] }
 accuracy = { choices = ["C", "H", "P"] }
 
 [guarantee]
-not_guaranteed = ["Development only: neither recipe has been built or independently checked against SolidCraft geometry.", "Rail lengths from 100 to 4000 mm have equal-end layouts only where nominal holes fit without touching an end face; blocks, assemblies and options remain unfinished.", "Raceways, rounds and chamfers are omitted. Rectangular rail envelope only; no drawing-match claim.", "Mounting holes use nominal diameters; bottom-mounted thread helices are omitted.", "Mass is a declared GAP: no cited material density. Seals, caps, grease nipples and rolling elements are omitted."]
+not_guaranteed = [
+  "No design has yet been accepted by a maintainer; no drawing-match claim.",
+  "Blocks are simplified envelopes: the sculpted outline, raceways, rounds and chamfers are not modeled. The flange block's lower body and end caps take the printed width of the square block of the same size (appearance, approximate).",
+  "Rails are rectangular envelopes with nominal holes; raceways and thread helices are not modeled.",
+  "The tap drill and clearance bore below a mounting thread, the grease nipple diameter, the side screw recesses and the top lubrication port diameters are appearance, approximate. Positions and depths that are printed are checked.",
+  "Seals, scrapers, reinforced caps (RC), rolling elements and mounting bolts are not modeled. Preload and accuracy do not change the geometry.",
+  "Block positions along the rail are a display choice; one rail of a matched set is drawn.",
+  "Block and rail masses are declared gaps: the catalog states no material density.",
+  "Special (E) blocks and rails need a customer drawing and are refused.",
+]
