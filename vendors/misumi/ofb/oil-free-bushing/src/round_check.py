@@ -60,7 +60,7 @@ def evaluate(code, measurement, faces, flange_thickness=None, recess_depths=()):
     return rows
 
 
-def check(part, design, out):
+def check(part, design, out, *, measure=None):
     """Request opposing planar faces; never substitute the expected distance."""
     from runtime.check import run_measure
     code = part if isinstance(part, str) else part.code
@@ -89,7 +89,7 @@ def check(part, design, out):
     for y, z in positions:
         scale = 1-annulus/(pitch/2)
         commands.append(distance([float(spec['counterbore_depth_mm']), y*scale, z*scale]))
-    result = run_measure(design, commands, out, 'ofb-round')
+    result = (measure or run_measure)(design, commands, out, 'ofb-round')
     faces = result[1]
     if isinstance(faces, list):
         faces = faces[0]

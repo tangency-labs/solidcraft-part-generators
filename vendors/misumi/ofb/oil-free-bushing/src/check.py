@@ -69,9 +69,9 @@ def evaluate(code, measurement, faces):
     return rows
 
 
-def check(part, design, out):
+def check(part, design, out, *, measure=None):
     code = part if isinstance(part, str) else part.code
-    result = run_measure(design, [
+    result = (measure or run_measure)(design, [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': code}},
     ], out, 'ofb-straight')

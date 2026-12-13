@@ -60,7 +60,7 @@ def evaluate(code, measurement, faces, shoulder_distance=None):
     return rows
 
 
-def check(part, design, out):
+def check(part, design, out, *, measure=None):
     code = part if isinstance(part, str) else part.code
     spec = catalogue(code)
     commands = [
@@ -78,7 +78,7 @@ def check(part, design, out):
             {'type': 'face', 'body': code, 'point': [0, radius, 0]},
             {'type': 'face', 'body': code, 'point': [thickness, radius, 0]},
         ]}})
-    result = run_measure(design, commands, out, 'ofb-bronze')
+    result = (measure or run_measure)(design, commands, out, 'ofb-bronze')
     face_result = result[1]
     if isinstance(face_result, list):
         face_result = face_result[0]

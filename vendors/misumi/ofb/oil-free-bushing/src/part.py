@@ -1,6 +1,8 @@
 """Registered routing for prepared US recipes and independent measurements."""
 from dataclasses import dataclass
 
+from runtime.check import run_measure
+
 from . import ordering
 
 
@@ -23,7 +25,7 @@ def check(part, design, out):
     from . import check as straight_check, bronze_check, round_check
     kind = part.spec['type']
     if kind.startswith('SH'):
-        return bronze_check.check(part, design, out)
+        return bronze_check.check(part, design, out, measure=run_measure)
     if kind == 'MPTZ':
-        return round_check.check(part, design, out)
-    return straight_check.check(part, design, out)
+        return round_check.check(part, design, out, measure=run_measure)
+    return straight_check.check(part, design, out, measure=run_measure)

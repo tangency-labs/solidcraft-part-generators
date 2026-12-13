@@ -1,5 +1,9 @@
 """Registered OFB routing must preserve independent ordering rules."""
 import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from runtime import model
 from runtime import registry
 
 
@@ -28,3 +32,61 @@ class Registration(unittest.TestCase):
     def test_no_alterations(self):
         with self.assertRaisesRegex(ValueError, 'no ordering alterations'):
             registry.find('SHBZ10-12').parse('SHBZ10-12', tapping=True)
+
+
+class InsertedBodyMeasurements(unittest.TestCase):
+    def test_every_route_uses_registered_measurement_hook(self):
+        generator = registry.find('SHBZ10-12')
+        module = generator.module('part')
+        for sample in generator.codes():
+            if not sample.valid:
+                continue
+            code = sample.code
+            with self.subTest(code=code):
+                part = generator.parse(code)
+                requests = []
+
+                def measure(design, commands, out, name):
+                    requests.extend(commands)
+                    return [
+                        {'bodies': []} if command['command'] == 'inspect.measure'
+                        and not command['params'] else
+                        {'faces': []} if command['command'] == 'model.faces' else
+                        {'distance_mm': None}
+                        for command in commands
+                    ]
+
+                with patch.object(module, 'run_measure', side_effect=measure) as hook:
+                    rows = model.spec_check(generator, part, Path('unused.sc'),
+                                            '.lane', 'InsertedBushing', code)
+                    self.assertIs(module.run_measure, hook)
+                self.assertTrue(rows.rows)
+                self.assertEqual(hook.call_count, 1)
+                self.assertTrue(requests)
+                bodies = []
+
+                def collect(value):
+                    if isinstance(value, dict):
+                        for key, item in value.items():
+                            if key == 'body':
+                                bodies.append(item)
+                            collect(item)
+                    elif isinstance(value, list):
+                        for item in value:
+                            collect(item)
+
+                collect(requests)
+                self.assertTrue(bodies)
+                self.assertEqual(set(bodies), {'InsertedBushing'})
+                # Missing native measurements still fail; the hook must not
+                # turn absent geometry into successful catalog checks.
+                self.assertTrue(any(row[0] is False for row in rows.rows))
+
+    def test_hook_is_restored_after_measurement_error(self):
+        generator = registry.find('SHBZ10-12')
+        module = generator.module('part')
+        with patch.object(module, 'run_measure', side_effect=RuntimeError('measurement failed')) as hook:
+            with self.assertRaisesRegex(RuntimeError, 'measurement failed'):
+                model.spec_check(generator, generator.parse('SHBZ10-12'),
+                                 Path('unused.sc'), '.lane', 'InsertedBushing', 'SHBZ10-12')
+            self.assertIs(module.run_measure, hook)
