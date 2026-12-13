@@ -427,6 +427,14 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "gblockF_block0_tap_depth",
+        "expression": "10",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "gblockF_block0_flange_depth",
         "expression": "10",
         "unit": "mm"
@@ -491,6 +499,14 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "gsetRF_block0_tap_depth",
+        "expression": "10",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "gsetRF_block0_flange_depth",
         "expression": "10",
         "unit": "mm"
@@ -549,6 +565,14 @@
       "params": {
         "name": "gsetTF_block0_side_depth",
         "expression": "8",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "gsetTF_block0_tap_depth",
+        "expression": "10",
         "unit": "mm"
       }
     },

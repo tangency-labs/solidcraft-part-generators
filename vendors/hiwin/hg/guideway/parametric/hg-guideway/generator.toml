@@ -146,6 +146,7 @@ gblockS_block0_side_step = { type = "decimal", min = 0, max = 4000, unit = "mm" 
 gblockS_block0_side_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gblockF_block0_side_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gblockF_block0_side_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gblockF_block0_tap_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gblockF_block0_flange_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gblockF_block0_body_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gblockF_block0_end_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
@@ -154,6 +155,7 @@ gsetRS_block0_side_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gsetRS_block0_side_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gsetRF_block0_side_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gsetRF_block0_side_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetRF_block0_tap_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gsetRF_block0_flange_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gsetRF_block0_body_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gsetRF_block0_end_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
@@ -162,6 +164,7 @@ gsetTS_block0_side_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gsetTS_block0_side_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gsetTF_block0_side_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gsetTF_block0_side_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+gsetTF_block0_tap_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gsetTF_block0_flange_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gsetTF_block0_body_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 gsetTF_block0_end_width = { type = "decimal", min = 0, max = 4000, unit = "mm" }
