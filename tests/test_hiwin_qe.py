@@ -458,3 +458,27 @@ class BlockRecipeFit(unittest.TestCase):
                     for px,py,pr in centers:
                         self.assertGreater((x-px)**2+(y-py)**2, (radius+pr)**2)
                     centers.append((x,y,radius))
+
+class EndViewReferences(unittest.TestCase):
+    def test_every_variant_has_cited_two_axis_scale(self):
+        from vendors.hiwin.qe.guideway.src import proof
+        self.assertEqual(set(proof.DRAWINGS), set(qe.BLOCKS))
+        for key, reference in proof.DRAWINGS.items():
+            row = proof.ENDVIEWS[key]
+            block = qe.BLOCKS[key]
+            sx = float(row['span_x_pt']) / float(block['W'])
+            sy = float(row['span_y_pt']) / float(block['H'])
+            self.assertAlmostEqual(float(row['scale_x_pt_mm']), sx, places=8)
+            self.assertAlmostEqual(float(row['scale_y_pt_mm']), sy, places=8)
+            self.assertAlmostEqual(float(row['scale_x_vs_y']), sx/sy, places=8)
+            self.assertAlmostEqual(float(row['half_stroke_mm']), .25/min(sx, sy), places=8)
+            self.assertEqual(reference['page'], int(block['page'])+2)
+            self.assertEqual(reference['stroke_pt'], .5)
+            self.assertEqual(row['source'], block['source'])
+            self.assertIn('x/y scale ratio', ' '.join(proof.notes(key+'ZAC', {}, {})))
+
+    def test_references_do_not_claim_a_model_overlay(self):
+        from vendors.hiwin.qe.guideway.src import proof
+        for code in ('QEH15CAZAC', 'EGR35R1000C', 'QEW25CB2R1000ZAP'):
+            with self.assertRaisesRegex(ValueError, 'GAP:.*matching model'):
+                proof.drawing(code)
