@@ -439,3 +439,39 @@ class EgIndependentPositions(unittest.TestCase):
             points = [c['params']['items'][1]['point'][0]
                       for c in measure.call_args.args[1][-part.holes:]]
             self.assertEqual(len(set(points)), part.holes)
+
+
+class EgEvidence(unittest.TestCase):
+    @staticmethod
+    def module(suffix):
+        import importlib
+        name = 'eg_evidence_tests'
+        package = type(sys)(name)
+        package.__path__ = [str(DIR / 'src')]
+        sys.modules[name] = package
+        return importlib.import_module(name + '.' + suffix)
+
+    def test_dimension_rows_cite_the_ordered_mounting_table(self):
+        from unittest.mock import patch
+        checker = self.module('check')
+        for series, mount, page, table in [('EGH', 'A', 57, 1),
+                                          ('EGW', 'A', 58, 2),
+                                          ('EGW', 'B', 59, 3)]:
+            for size in eg.SIZES:
+                for load in ('S', 'C'):
+                    code = f'{series}{size}{load}{mount}'
+                    with self.subTest(code=code), patch.object(
+                            checker, 'run_measure', return_value=[{'bodies': []}]):
+                        rows = checker.check(eg.parse(code), None, None).rows
+                        self.assertTrue(rows)
+                        for row in rows:
+                            self.assertIn(f'S15 p.{page} table ({table})', row[5])
+
+    def test_rail_uncertainty_uses_the_current_drawing_scale(self):
+        proof = self.module('proof')
+        for size, stroke in [('15', .258), ('35', .584)]:
+            with self.subTest(size=size):
+                notes = proof.notes(f'EGR{size}R160', {},
+                                    {'stroke_mm': stroke, 'scale_x_vs_y': 1.07576})
+                self.assertIn(f'{stroke/2:.4f} mm', ' '.join(notes))
+                self.assertIn('not to scale', ' '.join(notes))

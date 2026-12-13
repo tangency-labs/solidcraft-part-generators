@@ -51,11 +51,13 @@ def dimensions(code, props, drw):
     part = parse(code)
     u0, u1, v0, v1 = props['bbox']
     if part.kind == 'block':
+        page = 57 if part.series == 'EGH' else 59 if part.mount == 'B' else 58
+        table = page-56
         return [dict(item=label, tier=1, printed=part.block[label], drawing=None,
-                     ours=actual, tol=.005, note='S15 printed pp.57-59 block columns')
+                     ours=actual, tol=.005, note=f'S15 printed p.{page} table ({table}) block columns')
                 for label, actual in [('L', u1-u0), ('W', v1-v0)]]
     return [dict(item=label, tier=1, printed=part.rail[label], drawing=None,
-                 ours=actual, tol=.005, note='S15 printed pp.57-59 rail columns')
+                 ours=actual, tol=.005, note='S15 printed p.57 table (1) rail columns')
             for label, actual in [('WR', u1-u0), ('HR', v1-v0)]]
 
 
@@ -80,7 +82,8 @@ def notes(code, props, drw):
         'Printed WR and HR set independent axes; the outline keeps the isotropic mean scale. '
         f"Drawing x/y scale ratio: {drw['scale_x_vs_y']:.5f} (1 means one scale).",
         'The rail raceways are not modeled. Outline mismatch is expected; no drawing match claimed.',
-        'The audited EG15 clip gives x/y 1.07576 and half-stroke uncertainty 0.129 mm; '
-        'other sizes reuse this schematic with their own printed scales. No back-solving.',
+        f"Half-stroke uncertainty at this size: {drw['stroke_mm']/2:.4f} mm. "
+        'The catalog schematic is not to scale when its x/y ratio differs from 1; '
+        'no back-solving was performed.',
         'Mass GAP: raceway and recirculation voids are not modeled; block plastic caps and seals are excluded.',
     ]

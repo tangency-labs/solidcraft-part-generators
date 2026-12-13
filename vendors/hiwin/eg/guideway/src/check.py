@@ -15,6 +15,10 @@ BLOCK_MASS = {series: {r['size']: (num(r['short_kg']), num(r['long_kg']))
 
 
 def check(part, design, out):
+    block_source = ('S15 p.57 table (1) EGH-SA/CA' if part.series == 'EGH' else
+                    'S15 p.59 table (3) EGW-SB/CB' if part.mount == 'B' else
+                    'S15 p.58 table (2) EGW-SA/CA')
+    rail_source = 'S15 p.57 table (1) rail dimensions'
     commands = [{'command': 'inspect.measure', 'params': {}}]
     if part.kind != 'block':
         commands.append({'command': 'model.faces', 'params': {'body': 'Rail'}})
@@ -56,13 +60,14 @@ def check(part, design, out):
         lo, hi = bounds.get('min', [None]*3), bounds.get('max', [None]*3)
         for axis, label, expected in [(0, 'Rail length', part.rail_length), (1, 'WR', part.rail['WR']), (2, 'HR', part.rail['HR'])]:
             actual = None if lo[axis] is None else hi[axis]-lo[axis]
-            rows.num(label, expected, actual, .005, 'S15 p.56-59')
+            rows.num(label, expected, actual, .005,
+                     'S15 p.56 Table 2-2-22 and Eq.2.2' if axis == 0 else rail_source)
     if part.block:
         for i in range(part.n_blocks):
             bounds = bodies.get(f'Block {i+1}', {}).get('bbox', {})
             lo, hi = bounds.get('min', [None]*3), bounds.get('max', [None]*3)
             for label, expected, actual in [('H', part.block['H'], hi[2]), ('H1', part.block['H1'], lo[2]), ('W', part.block['W'], None if lo[1] is None else hi[1]-lo[1]), ('L1', part.block['L1'], None if lo[0] is None else hi[0]-lo[0])]:
-                rows.num(f'Block {i+1} {label}', expected, actual, .005, 'S15 p.57-59')
+                rows.num(f'Block {i+1} {label}', expected, actual, .005, block_source)
     # Keep unmodeled printed features visible as declared gaps. Measurements
     # of implemented geometry must still fail when the kernel returns no value.
     if part.kind != 'block':
@@ -76,13 +81,13 @@ def check(part, design, out):
             expected = part.rail[label]
             group = sorted((h for h in holes if abs(2*h['radius']-expected) < .005),
                            key=lambda h: h['origin'][0])
-            rows.eq('Rail '+label+' count', part.holes, len(group), 'S15 p.56-59')
+            rows.eq('Rail '+label+' count', part.holes, len(group), rail_source)
             for i in range(part.holes):
                 h = group[i] if i < len(group) else None
                 rows.num(f'Rail {label} {i+1} diameter', expected,
-                         2*h['radius'] if h else None, .005, 'S15 p.57-59')
+                         2*h['radius'] if h else None, .005, rail_source)
                 rows.num(f'Rail {label} {i+1} center Y', 0,
-                         h['origin'][1] if h else None, .005, 'S15 p.57-59')
+                         h['origin'][1] if h else None, .005, rail_source)
                 rows.num(f'Rail {label} {i+1} position E+iP',
                          part.end_distance+i*part.rail['P'],
                          h['origin'][0] if h else None, .005, 'S15 p.56 Eq.2.2')
@@ -107,9 +112,9 @@ def check(part, design, out):
             suffix = '' if j == 0 else f' bore {j+1}'
             rows.num('Rail h'+suffix, part.rail['h'],
                      result[index].get('distance_mm') if len(result) > index else None,
-                     .005, 'S15 p.57-59')
+                     .005, rail_source)
         rows.gap('Rail mass kg/m (model volume mm3 shown)', RAIL_MASS[part.size],
-                 bodies.get('Rail', {}).get('volume_mm3'), 'S15 p.57-59 Weight',
+                 bodies.get('Rail', {}).get('volume_mm3'), rail_source+' Weight',
                  'Raceway material removal is not modeled; envelope volume cannot establish catalog rail mass')
     if part.block:
         offset = 2 if part.kind != 'block' else 1
@@ -120,10 +125,10 @@ def check(part, design, out):
                 reply = reply[0] if reply else {}
             holes = [h for h in hole_cylinders(reply.get('faces', []))
                      if abs(h['axis'][2]) > .999]
-            rows.eq(label+'mounting hole count', part.block['n_holes'], len(holes), 'S15 p.57-59')
+            rows.eq(label+'mounting hole count', part.block['n_holes'], len(holes), block_source)
             nominal = part.block.get('hole_d', float(part.block['M'][1:]))
             for j, hole in enumerate(holes):
-                rows.num(label+f'mounting diameter {j+1}', nominal, 2*hole['radius'], .005, 'S15 p.57-59')
+                rows.num(label+f'mounting diameter {j+1}', nominal, 2*hole['radius'], .005, block_source)
             centre = 0 if part.kind == 'block' else (
                 part.rail_length/2 + (i-(part.n_blocks-1)/2)*(part.block['L']+10))
             expected_xs = [centre] if part.load == 'S' else [
@@ -145,25 +150,25 @@ def check(part, design, out):
                 for axis, name in enumerate(('X', 'Y')):
                     rows.num(label+f'mounting center {j+1} {name}', expected[axis],
                              actual_points[j][axis] if j < len(actual_points) else None,
-                             .005, 'S15 p.57-59')
+                             .005, block_source)
             ys = uniq([h['origin'][1] for h in holes])
             xs = uniq([h['origin'][0] for h in holes])
             bounds = bodies.get(f'Block {i+1}', {}).get('bbox', {})
             lo, hi = bounds.get('min', [None]*3), bounds.get('max', [None]*3)
-            rows.num(label+'B', part.block['B'], ys[-1]-ys[0] if len(ys) == 2 else None, .005, 'S15 p.57-59')
+            rows.num(label+'B', part.block['B'], ys[-1]-ys[0] if len(ys) == 2 else None, .005, block_source)
             for side in (0, 1):
                 actual = None
                 if len(ys) == 2 and lo[1] is not None:
                     actual = ys[0]-lo[1] if side == 0 else hi[1]-ys[-1]
-                rows.num(label+f'B1 side {side+1}', part.block['B1'], actual, .005, 'S15 p.57-59')
-            rows.num(label+'N', part.block['N'], -lo[1]-part.rail['WR']/2 if lo[1] is not None else None, .005, 'S15 p.57-59')
+                rows.num(label+f'B1 side {side+1}', part.block['B1'], actual, .005, block_source)
+            rows.num(label+'N', part.block['N'], -lo[1]-part.rail['WR']/2 if lo[1] is not None else None, .005, block_source)
             if part.block['C'] is not None:
-                rows.num(label+'C', part.block['C'], xs[-1]-xs[0] if len(xs) == 2 else None, .005, 'S15 p.57-59')
+                rows.num(label+'C', part.block['C'], xs[-1]-xs[0] if len(xs) == 2 else None, .005, block_source)
             ends = [bodies.get(f'Block {i+1} End {side} (appearance, approximate)', {}).get('bbox', {})
                     for side in (-1, 1)]
             start = ends[0].get('min', [None]*3)[0]
             end = ends[1].get('max', [None]*3)[0]
-            rows.num(label+'L', part.block['L'], end-start if start is not None and end is not None else None, .005, 'S15 p.57-59')
+            rows.num(label+'L', part.block['L'], end-start if start is not None and end is not None else None, .005, block_source)
         raw = (_EGH if part.series == 'EGH' else _EGW)[part.size]
         for block_index in range(part.n_blocks):
             gap_prefix = 'Block ' if block_index == 0 else f'Block {block_index+1} '
@@ -176,7 +181,7 @@ def check(part, design, out):
                 # No geometric measurement exists for this omitted feature. Keep
                 # the printed value, but never count the declaration as a pass.
                 rows.rows.append((GAP, gap_prefix+label, f'{num(raw[key]):.4g}',
-                                  '-', '', 'S15 '+raw['page'],
+                                  '-', '', block_source,
                                   'DECLARED GAP: Feature not modeled in the recipe; '
                                   'no independent geometric measurement is available'))
         if part.mount == 'A':
@@ -188,11 +193,11 @@ def check(part, design, out):
                     rows.num(f'Block {i+1} mounting depth {depth_label}'+suffix,
                              part.block['M_depth'],
                              result[index].get('distance_mm') if len(result) > index else None,
-                             .005, 'S15 '+raw['page'])
+                             .005, block_source)
         for block_index in range(part.n_blocks):
             mass_label = ('Block mass kg (model steel volume mm3 shown)' if block_index == 0
                           else f'Block {block_index+1} mass kg (model steel volume mm3 shown)')
             rows.gap(mass_label, BLOCK_MASS[part.series][part.size][part.load == 'C'],
-                     bodies.get(f'Block {block_index+1}', {}).get('volume_mm3'), 'S15 '+raw['page']+' Weight',
+                     bodies.get(f'Block {block_index+1}', {}).get('volume_mm3'), block_source+' Weight',
                      'Plastic end caps and seals are excluded; raceway and recirculation voids are not modeled')
     return rows
