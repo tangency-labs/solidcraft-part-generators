@@ -24,7 +24,7 @@ class StraightOrdering(unittest.TestCase):
                 row = catalogue(code)
                 self.assertEqual(float(row['outer_mm']) - float(row['bore_mm']),
                                  2 * float(row['wall_mm']))
-                self.assertEqual(row['source'], 'US' + row['page'])
+                self.assertEqual(row['source'], 'S' + row['page'])
 
     def test_thick_wall_variants_are_distinct(self):
         self.assertEqual(catalogue('MPBZ20A-50')['outer_mm'], '30')

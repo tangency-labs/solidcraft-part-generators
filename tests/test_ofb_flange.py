@@ -20,7 +20,7 @@ class FlangeOrdering(unittest.TestCase):
         for code in samples():
             with self.subTest(code=code):
                 row = catalogue(code)
-                self.assertEqual((row['source'], row['page']), ('US447', '447'))
+                self.assertEqual((row['source'], row['page']), ('S447', '447'))
                 self.assertLess(float(row['bore_lower_mm']), float(row['bore_upper_mm']))
                 self.assertLess(float(row['outer_lower_mm']), float(row['outer_upper_mm']))
                 self.assertGreater(float(row['flange_t_mm']), float(row['counterbore_depth_mm']))
@@ -61,7 +61,7 @@ class FlangeChecks(unittest.TestCase):
                 gaps = [r for r in rows if r[0] == 'GAP']
                 self.assertEqual({r[1] for r in gaps},
                                  {label for key, label in DIMENSIONS.items() if spec[key]})
-                self.assertTrue(all(r[5] == 'US447 2019 US p.447' for r in rows))
+                self.assertTrue(all(r[5] == 'S447 2019 US p.447' for r in rows))
                 self.assertTrue(all(r[0] is False for r in rows if r[0] != 'GAP'))
 
     def test_fits_use_cylinders_and_length_uses_bounds(self):

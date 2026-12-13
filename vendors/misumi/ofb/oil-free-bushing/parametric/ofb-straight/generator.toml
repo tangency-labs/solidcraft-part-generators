@@ -13,253 +13,253 @@ length = { type = "int", min = 1, max = 200 }
 pattern = '{part_type}{size_code}-{length}'
 
 [rows."MPBZ5"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ6"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ8"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ10"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ12"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ13"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ15"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ16"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ18"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ20"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ20A"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ25"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ25A"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ30"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ32"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ35"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ38"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ40"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ45"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ50"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ55"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ60"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ65"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ70"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ80"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ90"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZ100"]
-source = "US442"
+source = "S442"
 page = "2019 US p.442"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZU5"]
-source = "US443"
+source = "S443"
 page = "2019 US p.443"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZU6"]
-source = "US443"
+source = "S443"
 page = "2019 US p.443"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZU8"]
-source = "US443"
+source = "S443"
 page = "2019 US p.443"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZU10"]
-source = "US443"
+source = "S443"
 page = "2019 US p.443"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZU12"]
-source = "US443"
+source = "S443"
 page = "2019 US p.443"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZU13"]
-source = "US443"
+source = "S443"
 page = "2019 US p.443"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZU15"]
-source = "US443"
+source = "S443"
 page = "2019 US p.443"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZU16"]
-source = "US443"
+source = "S443"
 page = "2019 US p.443"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZU18"]
-source = "US443"
+source = "S443"
 page = "2019 US p.443"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZU20"]
-source = "US443"
+source = "S443"
 page = "2019 US p.443"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZU25"]
-source = "US443"
+source = "S443"
 page = "2019 US p.443"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZU30"]
-source = "US443"
+source = "S443"
 page = "2019 US p.443"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZU35"]
-source = "US443"
+source = "S443"
 page = "2019 US p.443"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZU40"]
-source = "US443"
+source = "S443"
 page = "2019 US p.443"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"
 
 [rows."MPBZU50"]
-source = "US443"
+source = "S443"
 page = "2019 US p.443"
 status = "needs_review"
 note = "Nominal envelope only; guide and end treatments not modeled"

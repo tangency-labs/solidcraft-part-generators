@@ -13,67 +13,67 @@ length = { type = "int", min = 1, max = 200 }
 pattern = '{part_type}{size_code}-{length}'
 
 [rows."SHFZ5"]
-source = "US449"
+source = "S449"
 page = "2019 US p.449"
 status = "needs_review"
 note = "Mid-band fits; end treatments and lubrication omitted"
 
 [rows."SHFZ6"]
-source = "US449"
+source = "S449"
 page = "2019 US p.449"
 status = "needs_review"
 note = "Mid-band fits; end treatments and lubrication omitted"
 
 [rows."SHFZ8"]
-source = "US449"
+source = "S449"
 page = "2019 US p.449"
 status = "needs_review"
 note = "Mid-band fits; end treatments and lubrication omitted"
 
 [rows."SHFZ10"]
-source = "US449"
+source = "S449"
 page = "2019 US p.449"
 status = "needs_review"
 note = "Mid-band fits; end treatments and lubrication omitted"
 
 [rows."SHFZ12"]
-source = "US449"
+source = "S449"
 page = "2019 US p.449"
 status = "needs_review"
 note = "Mid-band fits; end treatments and lubrication omitted"
 
 [rows."SHFZ13"]
-source = "US449"
+source = "S449"
 page = "2019 US p.449"
 status = "needs_review"
 note = "Mid-band fits; end treatments and lubrication omitted"
 
 [rows."SHFZ15"]
-source = "US449"
+source = "S449"
 page = "2019 US p.449"
 status = "needs_review"
 note = "Mid-band fits; end treatments and lubrication omitted"
 
 [rows."SHFZ16"]
-source = "US449"
+source = "S449"
 page = "2019 US p.449"
 status = "needs_review"
 note = "Mid-band fits; end treatments and lubrication omitted"
 
 [rows."SHFZ20"]
-source = "US449"
+source = "S449"
 page = "2019 US p.449"
 status = "needs_review"
 note = "Mid-band fits; end treatments and lubrication omitted"
 
 [rows."SHFZ25"]
-source = "US449"
+source = "S449"
 page = "2019 US p.449"
 status = "needs_review"
 note = "Mid-band fits; end treatments and lubrication omitted"
 
 [rows."SHFZ30"]
-source = "US449"
+source = "S449"
 page = "2019 US p.449"
 status = "needs_review"
 note = "Mid-band fits; end treatments and lubrication omitted"

@@ -1,1 +1,1 @@
-"""Preparatory US catalogue readers; generator registration is outstanding."""
+"""MISUMI US oil-free bushing recipes and independent catalog checks."""

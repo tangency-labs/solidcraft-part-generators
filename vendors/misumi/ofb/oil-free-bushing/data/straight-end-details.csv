@@ -1,10 +1,10 @@
-type,dimension,unit,lower,upper,view,source,page
-MPBZ,outer edge chamfer C,mm,.3,.5,side view,US442,442
-MPBZ,inlet axial extent,mm,1,3,side view,US442,442
-MPBZ,inlet angle,deg,15,15,side view,US442,442
-MPBZ,end radius R,mm,1,3,detail A both sides,US442,442
-MPBZ,end angle,deg,10,10,detail A both sides,US442,442
-MPBZ,end axial extent,mm,0,4,detail A both sides,US442,442
-MPBZU,outer end radius (two places),mm,.2,.3,side view,US443,443
-MPBZU,inner end radius (two places),mm,.5,1,side view,US443,443
-MPBZU,inlet guide diameter deviation from nominal D,mm,-.05,-.03,side view,US443,443
+type,dimension,unit,lower,upper,view,source,page,status
+MPBZ,outer edge chamfer C,mm,.3,.5,side view,S442,442,published
+MPBZ,inlet axial extent,mm,1,3,side view,S442,442,published
+MPBZ,inlet angle,deg,15,15,side view,S442,442,published
+MPBZ,end radius R,mm,1,3,detail A both sides,S442,442,published
+MPBZ,end angle,deg,10,10,detail A both sides,S442,442,published
+MPBZ,end axial extent,mm,0,4,detail A both sides,S442,442,published
+MPBZU,outer end radius (two places),mm,.2,.3,side view,S443,443,published
+MPBZU,inner end radius (two places),mm,.5,1,side view,S443,443,published
+MPBZU,inlet guide diameter deviation from nominal D,mm,-.05,-.03,side view,S443,443,published

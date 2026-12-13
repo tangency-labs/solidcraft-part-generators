@@ -1,9 +1,9 @@
 [meta]
 clean_room = "Transcribed from supplied 2019 MISUMI US catalog pages only; no vendor CAD."
-edition_note = "Preparatory ordering data only; recipe and complete dimensional specification outstanding."
+edition_note = "Registered draft recipes; complete dimensional geometry and drawing proofs remain outstanding."
 
 [[source]]
-id = "US442"
+id = "S442"
 catalogue = "MISUMI FA 2019 US: oil-free bushings, standard straight MPBZ ordering table"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0442_001.pdf"
 pages = "442: MPBZ d F7, D m6, N, discrete L table and length deviations"
@@ -11,7 +11,7 @@ status = "published"
 notes = "Fit deviations are transcribed per size from the ordering table; L deviations -0.3/-0.1 mm from the side view. Recipe uses interval midpoints, not nominal sizes. N is nominal wall thickness; its check propagates the d and D fit intervals. Housing and rotation stopper dimensions are reference assembly advice, not bushing dimensions. Printed end-detail ranges are transcribed in straight-end-details.csv from the side view and detail A where present. Each omitted label is a separate runtime GAP; geometry remains unmodeled. No mass or density claim."
 
 [[source]]
-id = "US443"
+id = "S443"
 catalogue = "MISUMI FA 2019 US: oil-free bushings, thin-wall straight MPBZU ordering table"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0442_001.pdf"
 pages = "443: MPBZU d F7, D m6, N, discrete L table and length deviations"
@@ -19,7 +19,7 @@ status = "published"
 notes = "Fit deviations are transcribed per size from the ordering table; L deviations -0.3/-0.1 mm from the side view. Recipe uses interval midpoints, not nominal sizes. N is nominal wall thickness; its check propagates the d and D fit intervals. Housing and rotation stopper dimensions are reference assembly advice, not bushing dimensions. Printed end-detail ranges are transcribed in straight-end-details.csv from the side view and detail A where present. Each omitted label is a separate runtime GAP; geometry remains unmodeled. No mass or density claim."
 
 [[source]]
-id = "US449"
+id = "S449"
 catalogue = "MISUMI FA 2019 US: bronze straight and shoulder oil-free bushings"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0448.pdf"
 pages = "449: SHBZ/SHBR/SHFZ ordering tables; d, D, N, L, H, t and fit deviations"
@@ -27,9 +27,17 @@ status = "published"
 notes = "Special Bronze Castings; lubrication required. SHBZ F7/m6, SHBR E7/r6, SHFZ E7/r6. Length deviations -0.3/-0.1 mm; shoulder t deviations -0.1/0 mm. Housing and stopper dimensions are recommendations, not part dimensions. H is checked at its printed nominal value without an invented fit tolerance. The section views print two bore end rounds R0.5-2, a 15-degree inlet guide of axial length 1-2.5 mm, straight outside chamfer C0.3-0.5, and SHFZ two flange chamfers C0.3-0.5 and shoulder root R0.3-0.5 mm. End details remain individual runtime GAP rows. Bronze recipes use printed fit midpoints, including shoulder thickness; its independent face-to-face check fails absent or out-of-band measurements. Material metadata uses the printed Special Bronze Castings label; lubrication is required. The geometry guarantee remains incomplete."
 
 [[source]]
-id = "US447"
+id = "S447"
 catalogue = "MISUMI FA 2019 US: F7 flange integrated oil-free bushings"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0446_001.pdf"
 pages = "447: MPTZ/MPTSZ/MPTNZ F7 ordering table and dimensioned views"
 status = "published"
 notes = "d F7, D h7, L, H, T, t, d1, d2, P.C.D., W, F and A transcribed independently. W applies to square flanges; F and A to compact flanges. Mounting hole count from the views. Length deviations -0.3/-0.1 mm; T deviations -0.1/0 mm. High Tensile Brass Alloy with graphite. End treatments and guide detail remain unmodeled. No mass or density claim."
+
+[[source]]
+id = "S1"
+catalogue = "MISUMI US product-code availability lookup supplied with the port brief"
+url = "https://us.misumi-ec.com/"
+pages = "US code resolution checked 2026-12-11; availability only"
+status = "published"
+notes = "Supplied availability lookup, not a dimensional source. Economy prefixes are unavailable; only exact resolved counterparts are named."

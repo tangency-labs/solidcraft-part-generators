@@ -1,0 +1,29 @@
+"""Registered routing for prepared US recipes and independent measurements."""
+from dataclasses import dataclass
+
+from . import ordering
+
+
+@dataclass(frozen=True)
+class Part:
+    code: str
+    spec: dict
+
+
+def parse(code, **opts):
+    if opts:
+        raise ValueError('no ordering alterations are listed for these US types')
+    spec = ordering.catalogue(code)
+    if spec['type'] in ('MPTSZ', 'MPTNZ'):
+        raise ValueError(spec['type'] + ': valid type, not modelled (2019 US p.447)')
+    return Part(code.strip().upper(), spec)
+
+
+def check(part, design, out):
+    from . import check as straight_check, bronze_check, round_check
+    kind = part.spec['type']
+    if kind.startswith('SH'):
+        return bronze_check.check(part, design, out)
+    if kind == 'MPTZ':
+        return round_check.check(part, design, out)
+    return straight_check.check(part, design, out)

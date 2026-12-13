@@ -1,4 +1,4 @@
-"""Independent round-flange diameter and mounting checks from US447.
+"""Independent round-flange diameter and mounting checks from S447.
 
 Thickness and counterbore depth require separate face distances. Missing
 measurements fail; no design lookup table is read by this checker.

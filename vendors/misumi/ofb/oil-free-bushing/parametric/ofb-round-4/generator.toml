@@ -13,43 +13,43 @@ length = { type = "int", min = 1, max = 200 }
 pattern = '{part_type}{size_code}-{length}'
 
 [rows."MPTZ16"]
-source = "US447"
+source = "S447"
 page = "2019 US p.447"
 status = "needs_review"
 note = "End treatments, graphite distribution and accessories omitted"
 
 [rows."MPTZ20"]
-source = "US447"
+source = "S447"
 page = "2019 US p.447"
 status = "needs_review"
 note = "End treatments, graphite distribution and accessories omitted"
 
 [rows."MPTZ25"]
-source = "US447"
+source = "S447"
 page = "2019 US p.447"
 status = "needs_review"
 note = "End treatments, graphite distribution and accessories omitted"
 
 [rows."MPTZ30"]
-source = "US447"
+source = "S447"
 page = "2019 US p.447"
 status = "needs_review"
 note = "End treatments, graphite distribution and accessories omitted"
 
 [rows."MPTZ35"]
-source = "US447"
+source = "S447"
 page = "2019 US p.447"
 status = "needs_review"
 note = "End treatments, graphite distribution and accessories omitted"
 
 [rows."MPTZ40"]
-source = "US447"
+source = "S447"
 page = "2019 US p.447"
 status = "needs_review"
 note = "End treatments, graphite distribution and accessories omitted"
 
 [rows."MPTZ50"]
-source = "US447"
+source = "S447"
 page = "2019 US p.447"
 status = "needs_review"
 note = "End treatments, graphite distribution and accessories omitted"

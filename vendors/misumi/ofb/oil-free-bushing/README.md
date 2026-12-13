@@ -1,7 +1,7 @@
-# Oil-free bushing port preparation
+# Oil-free bushing draft generator
 
 This folder contains an independently tested refusal policy for Economy codes.
-It is not a registered generator and cannot insert a part. The intended generator
+It is a registered draft generator. SolidCraft insertion remains untested. Its
 id is `misumi.ofb.oil-free-bushing`, with initial version `0.1.0`.
 
 `data/refusals.csv` preserves the supplied US availability lookup. This evidence
@@ -39,17 +39,17 @@ insertion remains untested in SolidCraft.
 include only listed lengths. The table records d, D, H, T, t, d1, d2, P.C.D.,
 shape-specific W/F/A, fit deviations and mounting-hole counts. Empty shape
 fields mean not applicable. `src/flange.py` validates ordering membership;
-these rows still need recipes, independent geometry checks and drawing overlays.
+round-flange recipes and checks exist; square and compact recipes and all drawing overlays remain outstanding.
 G6 MPTP/MPTNP types are outside this preparatory parser. Guide and end-treatment
 ranges, accessory specifications and finish labels remain outstanding.
 
-The unregistered `parametric/ofb-straight` design now provides MPBZ and
+The draft `parametric/ofb-straight` design now provides MPBZ and
 MPBZU cylindrical envelopes with mid-band fits for every prepared size, with discrete-length
 validation in its Rhai reader. Its tables are derived by `src/tables.py`.
 `src/check.py` independently measures bore, outside diameter, length and radial
 wall from inserted geometry. Guide/end-treatment and finish rows are runtime
 GAP declarations, so the envelope checks cannot imply full catalog compliance.
-This is still an incomplete generator: registration, the remaining geometries,
+This is still an incomplete generator:  the remaining geometries,
 complete dimension transcription and drawing overlays are outstanding. No model
 has been built or checked in SolidCraft.
 
@@ -75,7 +75,7 @@ barrel measurements, including when an off-axis mounting hole is present.
 The existing p.447 flange dimension columns each produce an individual runtime
 GAP row until their geometry and measurement are implemented; inapplicable
 shape columns produce no row. T uses its printed tolerance interval. These
-preparatory checks do not complete or register the flange designs.
+preparatory checks do not complete the flange designs.
 
 `src/bronze_check.py` independently checks L, d, D and reference wall N
 against the existing p.449 fit limits for all 155 SHBZ/SHBR/SHFZ ordering
@@ -89,12 +89,12 @@ these checks do not establish full catalog compliance.
 through their independent ordering validators. Known types on pp.446–447 and
 460–461 without prepared geometry receive an explicit valid-type refusal;
 this does not validate their sizes or options. Economy refusal takes priority.
-This Python router is preparation for design routing, not a registered reader.
+The registered Python reader uses this router and refuses square and compact geometries until their recipes exist.
 The straight checker now requires concentric bore and outside cylinders as
 well as the bounding envelope. Missing or off-axis cylinders cannot supply
 wall thickness or pass a diameter check.
 
-The unregistered `ofb-bronze-straight` recipe covers SHBZ/SHBR and
+The draft `ofb-bronze-straight` recipe covers SHBZ/SHBR and
 `ofb-bronze-shoulder` covers SHFZ. Each size has exactly one configuration
 and reader table row. Bore, barrel diameter, length and shoulder thickness use
 printed fit midpoints; H uses its printed nominal. Named barrel, shoulder and
@@ -104,7 +104,7 @@ claim. End rounds, guides and chamfers are omitted and remain separate GAP
 rows. The shoulder checker selects opposing annular faces to measure t; absent
 or out-of-band measurements fail. No insertion or geometric proof is claimed.
 
-Two unregistered round-flange designs, `ofb-round-2` and `ofb-round-4`, cover
+Two draft round-flange designs, `ofb-round-2` and `ofb-round-4`, cover
 all 12 MPTZ sizes on page 447. Separate topologies carry two and four mounting
 holes respectively. Named SolidCraft barrel, shoulder, through-bore, clearance
 and counterbore features use printed table dimensions and fit midpoints.
@@ -113,3 +113,9 @@ hole count, flange thickness and counterbore depths. Missing measurements fail.
 The face-distance hooks still require CI validation. Square and compact flange
 recipes, end details, graphite distribution, accessory screws and overlays
 remain outstanding; these designs do not establish catalog compliance.
+
+Registration at version 0.1.0 connects the five prepared designs to independent
+checks and CI camera views. `codes.txt` enumerates every prepared size and
+length, plus Economy, unfinished type and invalid-length refusals. No Checked
+status is claimed. Square and compact flange ordering tables remain available
+for future recipes, but the registered reader refuses these types explicitly.

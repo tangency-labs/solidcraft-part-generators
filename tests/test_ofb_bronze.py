@@ -21,7 +21,7 @@ class BronzeOrdering(unittest.TestCase):
         for code in codes:
             with self.subTest(code=code):
                 row = catalogue(code)
-                self.assertEqual(row['source'], 'US449')
+                self.assertEqual(row['source'], 'S449')
                 self.assertEqual(row['page'], '449')
                 self.assertEqual(float(row['outer_mm']) - float(row['bore_mm']),
                                  2 * float(row['wall_mm']))
@@ -76,7 +76,7 @@ class BronzeChecks(unittest.TestCase):
                 expected |= ({'flange outer chamfers (2)', 'shoulder root round'}
                              if code.startswith('SHFZ') else {'outside end chamfer'})
                 self.assertEqual(gaps, expected)
-                self.assertTrue(all(r[5] == 'US449 2019 US p.449' for r in rows))
+                self.assertTrue(all(r[5] == 'S449 2019 US p.449' for r in rows))
 
     def test_missing_geometry_fails_real_checks(self):
         from ofb_bronze_src.bronze_check import evaluate
@@ -134,7 +134,7 @@ class BronzeChecks(unittest.TestCase):
             for label, printed in expected.items():
                 self.assertEqual(rows[label][0], 'GAP')
                 self.assertEqual(rows[label][2], printed)
-                self.assertEqual(rows[label][5], 'US449 2019 US p.449')
+                self.assertEqual(rows[label][5], 'S449 2019 US p.449')
 
     def test_shoulder_thickness_requires_independent_measurement(self):
         from ofb_bronze_src.bronze_check import evaluate
