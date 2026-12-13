@@ -152,6 +152,14 @@ class HiwinMG(unittest.TestCase):
                 'Block 1 B1 right': block['B1'],
                 'Block 1 L Max': look['Lmax'],
             }
+            for j in range(part.holes):
+                expected['rail h '+str(j)] = rail['h']
+            for j in range(4):
+                expected['Block 1 M nominal '+str(j)] = float(block['M'][1:])
+                expected['Block 1 M depth '+str(j)] = block['M_depth']
+            for j in range(2):
+                expected['Block 1 Gn nominal '+str(j)] = look['Gn']
+                expected['Block 1 H2 '+str(j)] = look['H2']
             if look['G'] is not None:
                 expected['Block 1 G'] = look['G']
             for name, value in expected.items():
@@ -418,7 +426,8 @@ class HiwinMG(unittest.TestCase):
                     with patch.object(checker,'run_measure',return_value=result), \
                          patch.object(checker,'cyl_groups',return_value=groups):
                         rows = checker.check(part,None,None).rows
-                    centers = [r for r in rows if ' transverse center ' in r[1]]
+                    centers = [r for r in rows if r[1].startswith('rail ')
+                               and ' transverse center ' in r[1]]
                     self.assertEqual(len(centers),2*part.holes)
                     self.assertTrue(all(r[0] == (offset==0) for r in centers))
 
@@ -478,8 +487,11 @@ class HiwinMG(unittest.TestCase):
                     count = next(r for r in rows if r[1]=='Block 1 lubrication axis count')
                     self.assertEqual(count[0], not missing)
                     dimensions = [r for r in rows if ' Gn nominal ' in r[1] or ' H2 ' in r[1]]
-                    self.assertEqual(len(dimensions),2 if missing else 4)
-                    self.assertTrue(all(r[0] is True for r in dimensions))
+                    self.assertEqual(len(dimensions), 4)
+                    self.assertEqual(sum(r[0] is True for r in dimensions),
+                                     2 if missing else 4)
+                    self.assertEqual(sum(r[0] is False for r in dimensions),
+                                     2 if missing else 0)
 
     def test_two_bores_on_one_end_cannot_replace_the_opposite_bore(self):
         import importlib

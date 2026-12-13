@@ -119,7 +119,7 @@ def check(part, design, out):
                if abs(h['axis'][2]) > .999 and abs(2*h['radius']-part.rail['D']) < .005]
     depths = floor_depth(rail_faces,part.rail['HR'],cb_axes)
     rows.eq('rail counterbore floor count',part.holes,len(depths),src)
-    for j,depth in enumerate(depths):
+    for j,depth in enumerate(depths + [None]*max(0, part.holes-len(depths))):
         rows.num('rail h '+str(j),part.rail['h'],depth,.005,src)
     # Measure mounting axes from each body's surfaces, never design parameters.
     for i in range(part.n_blocks):
@@ -178,11 +178,12 @@ def check(part, design, out):
             rows.num(name+' B1 '+side,part.block['B1'],actual,.005,src)
         rows.num(name+' N',part.block['N'],
                  (-part.rail['WR']/2-lo[1]) if lo[1] is not None else None,.005,src)
-        for j,hole in enumerate(holes):
-            rows.num(name+' M nominal '+str(j),float(part.block['M'][1:]),2*hole['radius'],.005,src)
+        for j,hole in enumerate(holes + [None]*max(0, 4-len(holes))):
+            diameter = 2*hole['radius'] if hole else None
+            rows.num(name+' M nominal '+str(j),float(part.block['M'][1:]),diameter,.005,src)
         depths = floor_depth(result[3*i+2]['faces'],part.block['H'],
                              [h['origin'][:2] for h in holes])
-        for j,depth in enumerate(depths):
+        for j,depth in enumerate(depths + [None]*max(0, 4-len(depths))):
             rows.num(name+' M depth '+str(j),part.block['M_depth'],depth,.005,src)
         # Deduplicate within each body: opposite end bores are coaxial but
         # belong to separate solids and must each be checked.
@@ -193,12 +194,12 @@ def check(part, design, out):
             rows.eq(name+' lubrication '+side+' axis count', 1, len(end_bores), src)
             lube.extend(end_bores)
         rows.eq(name+' lubrication axis count',2,len(lube),src)
-        for j,hole in enumerate(lube):
+        for j,hole in enumerate(lube + [None]*max(0, 2-len(lube))):
             rows.num(name+' Gn nominal '+str(j),look['Gn'],
-                     2*hole['radius'],.005,src)
-            rows.num(name+' H2 '+str(j),look['H2'],hi[2]-hole['origin'][2] if box else None,.005,src)
+                     2*hole['radius'] if hole else None,.005,src)
+            rows.num(name+' H2 '+str(j),look['H2'],hi[2]-hole['origin'][2] if box and hole else None,.005,src)
             rows.num(name+' lubrication transverse center '+str(j),0,
-                     hole['origin'][1],.005,src+'; end-view centerline')
+                     hole['origin'][1] if hole else None,.005,src+'; end-view centerline')
         # L Max: measured over the two seal lip bodies (p.88 note 3).
         lips = [bodies.get(f'Seal lip {i+1} {side}', {}).get('bbox') for side in ('start','end')]
         rows.num(name+' L Max', look['Lmax'],
