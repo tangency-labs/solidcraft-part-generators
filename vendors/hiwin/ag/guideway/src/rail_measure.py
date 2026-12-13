@@ -12,6 +12,22 @@ from runtime.proof.section import Edge
 from .rail import requirements
 
 
+def valid_edge(edge):
+    """Only finite, complete inspection records can establish a hole rim."""
+    if not isinstance(edge, dict):
+        return False
+    for key in ('start', 'end', 'mid'):
+        point = edge.get(key)
+        if not isinstance(point, (list, tuple)) or len(point) != 3:
+            return False
+        if not all(isinstance(v, (int, float)) and not isinstance(v, bool)
+                   and math.isfinite(v) for v in point):
+            return False
+    length = edge.get('length')
+    return (isinstance(length, (int, float)) and not isinstance(length, bool)
+            and math.isfinite(length) and length > 0)
+
+
 def rim_levels(cylinder, edges):
     """Trim elevations from circular edges on a cylinder, never its axis origin.
 
@@ -23,6 +39,8 @@ def rim_levels(cylinder, edges):
     rims = []
     tau = 2 * math.pi
     for edge in edges:
+        if not valid_edge(edge):
+            continue
         points = [edge[key] for key in ('start', 'end', 'mid')]
         if max(p[2] for p in points) - min(p[2] for p in points) > 1e-6:
             continue

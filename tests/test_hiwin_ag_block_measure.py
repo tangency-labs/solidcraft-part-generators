@@ -197,10 +197,33 @@ class BlockEnvelopeTests(unittest.TestCase):
 
     def test_missing_reversed_nonfinite_and_flat_bounds_fail(self):
         from ag_rail_tests.block_measure import envelope
-        for bounds in ({}, {'min': [], 'max': []},
+        for bounds in (None, [], 'invalid', {}, {'min': [], 'max': []},
                        {'min': [0, 0, 0], 'max': [92.2, 1, 0]},
                        {'min': [0, 0, 0], 'max': [-92.2, 1, 1]},
                        {'min': [0, 0, 0], 'max': [92.2, float('nan'), 1]},
                        {'min': [0, 0, 0], 'max': [92.2, True, 1]}):
             with self.subTest(bounds=bounds):
                 self.assertIs(envelope('AG20H', {'bbox': bounds}).rows[0][0], False)
+
+
+class MalformedRimTests(unittest.TestCase):
+    def test_invalid_edges_fail_depth_without_aborting_other_rows(self):
+        bad_edges = [None, {}, {'start': [0, 0]},
+                     dict(start=[0, 0, 0], end=[1, 1, 1], mid=[True, 0, 0], length=1),
+                     dict(start=[0, 0, 0], end=[1, 1, 1], mid=[0, 0, 0], length=float('nan'))]
+        for model in SIZES:
+            for axis in (0, 1):
+                with self.subTest(model=model, axis=axis):
+                    rows = evaluate(model, fixture(model, axis), axis, bad_edges).rows
+                    depths = [r for r in rows if r[1].endswith(' l')]
+                    self.assertTrue(depths)
+                    self.assertTrue(all(r[0] is False for r in depths))
+                    diameters = [r for r in rows if r[1].endswith(' M')]
+                    self.assertTrue(all(r[0] is True for r in diameters))
+
+    def test_invalid_edges_cannot_complete_partial_rail_rim(self):
+        from ag_rail_tests.rail_measure import rim_levels
+        cylinder = dict(origin=[0, 0, 0], radius=1)
+        partial = dict(start=[1, 0, 0], end=[-1, 0, 0], mid=[0, 1, 0], length=math.pi)
+        invalid = dict(start=[1, 0, 0], end=[-1, 0, 0], mid=[0, -1, 0], length=True)
+        self.assertEqual(rim_levels(cylinder, [partial, invalid, None, {}]), [])

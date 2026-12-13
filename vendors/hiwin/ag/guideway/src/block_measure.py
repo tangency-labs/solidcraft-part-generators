@@ -55,11 +55,12 @@ def evaluate(model, faces, longitudinal=0, edges=None):
             # Permute the mounting axis onto Z so the same complete-circle
             # reconstruction used for rail counterbores measures blind holes.
             # Cylinder origins alone cannot establish a trimmed depth.
-            from .rail_measure import rim_levels
+            from .rail_measure import rim_levels, valid_edge
             order = [i for i in range(3) if i != axis] + [axis]
             projected = [dict(edge, **{
                 key: [edge[key][i] for i in order]
-                for key in ('start', 'end', 'mid')}) for edge in edges]
+                for key in ('start', 'end', 'mid')}) for edge in edges
+                         if valid_edge(edge)]
             for index, hole in enumerate(holes):
                 cylinder = dict(hole, origin=[hole['origin'][i] for i in order])
                 levels = rim_levels(cylinder, projected)
@@ -119,7 +120,8 @@ def envelope(model, body, longitudinal=0):
     """
     if longitudinal not in (0, 1):
         raise ValueError('Block longitudinal axis must be X or Y')
-    bounds = body.get('bbox', {})
+    bounds = body.get('bbox')
+    bounds = bounds if isinstance(bounds, dict) else {}
     lo, hi = bounds.get('min'), bounds.get('max')
     valid = (isinstance(lo, (list, tuple)) and isinstance(hi, (list, tuple))
              and len(lo) == len(hi) == 3)
