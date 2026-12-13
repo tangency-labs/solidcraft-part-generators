@@ -39,8 +39,8 @@ def evaluate(part, measurement, faces, planar=None):
              mounts[1]['origin'][1]-mounts[0]['origin'][1] if len(mounts) == 2 else None,
              .005, source)
     clamps = [h for h in holes if abs(h['axis'][1]) > .999]
-    rows.eq('clamp cylindrical surfaces', 2, len(clamps), source)
-    for key in ('d2', 'd1'):
+    rows.eq('clamp cylindrical surfaces', 3, len(clamps), source)
+    for key in ('d2', 'd1', 'screw_d'):
         candidates = [h for h in clamps if abs(2*h['radius']-s[key]) < .005]
         cylinder = candidates[0] if len(candidates) == 1 else None
         rows.num(key, s[key], 2*cylinder['radius'] if cylinder else None, .005, source)
@@ -48,15 +48,20 @@ def evaluate(part, measurement, faces, planar=None):
                  cylinder['origin'][0] if cylinder else None, .005, source)
         rows.num(key+' E', s['E'],
                  cylinder['origin'][2]-part.height if cylinder else None, .005, source)
-    # These omissions are explicit GAP rows, never fabricated measurements.
-    for key in ('screw_d',):
-        rows.rows.append(('GAP',key,str(s[key]),'-','',source,
-                          'DECLARED GAP: tapped jaw and screw hardware not modeled'))
-    tap_mode = part.spec['tap_mode']
-    rows.rows.append(('GAP', 'tapped jaw extent',
-                      part.spec['tap_depth']+' mm' if tap_mode == 'blind' else 'Through',
-                      '-', '', source,
-                      'DECLARED GAP: printed Tightening Screw M extent; tapped jaw not modeled'))
+    # A nominal major-diameter envelope does not claim a thread helix or
+    # tapping drill diameter. Check the printed axial extent independently.
+    if part.spec['tap_mode'] == 'blind':
+        if planar is None:
+            rows.rows.append(('GAP', 'tapped jaw depth', part.spec['tap_depth'],
+                              '-', '', source, 'DECLARED GAP: planar probe results unavailable'))
+        else:
+            rows.num('tapped jaw depth', float(part.spec['tap_depth']),
+                     planar.get('tapped jaw depth'), .005, source)
+    else:
+        rows.rows.append(('GAP', 'tapped jaw through', 'Through', '-', '', source,
+                          'DECLARED GAP: cylindrical face extent not measured'))
+    rows.rows.append(('GAP', 'thread helix', 'M'+part.spec['screw_d'], '-', '', source,
+                      'DECLARED GAP: nominal major-diameter envelope only; helix and minor diameter not modeled'))
     for key in ('S', 'W', 'slit', 'counter_depth'):
         if planar is None:
             rows.rows.append(('GAP', key, str(s[key]), '-', '', source,
@@ -98,6 +103,14 @@ def check(part, design, out):
         floor_z = part.height-s['D']/2-4
         pairs.append(([x, 0, 0], [x, 0, floor_z]))
         keys.append('slit extension')
+    if part.spec['tap_mode'] == 'blind':
+        # Compare the slit wall with the flat end of the nominal thread
+        # envelope. Both points are on real faces, away from their edges.
+        pairs.append(([s['T']/2, -s['slit']/2,
+                       part.height+(s['E']+s['top_extra'])/2],
+                      [s['T']/2, -s['slit']/2-float(part.spec['tap_depth']),
+                       part.height+s['E']]))
+        keys.append('tapped jaw depth')
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':part.code}}]
     for a, b in pairs:

@@ -69,6 +69,12 @@ fn resolve(fields) {
     params.clearance_d = num(table("sizes", size, "d2")).to_string();
     params.counterbore_d = num(table("sizes", size, "d1")).to_string();
     params.counterbore_depth = num(table("sizes", size, "counter_depth")).to_string();
+    params.tap_nominal_d = num(table("sizes", size, "screw_d")).to_string();
+    let tap_length = num(table("sizes", size, "tap_depth"));
+    if table("sizes", size, "tap_mode").to_string() == "through" {
+        tap_length = (num(table("sizes", size, "W"))-num(table("sizes", size, "slit")))/2.0+1.0;
+    }
+    params.tap_length = tap_length.to_string();
     params.slit_extension = "0";
     if size == "3" || size == "4" { params.slit_extension = "4"; }
     let props = #{ part_number: code, material: table("types",typ,"material"), surface: table("types",typ,"finish"), description: "MISUMI 2019 US p.307. Clamp hardware omitted. https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf Not made, endorsed or checked by MISUMI." };

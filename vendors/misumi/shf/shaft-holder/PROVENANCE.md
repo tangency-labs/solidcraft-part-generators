@@ -288,7 +288,7 @@ Data tables (every row cites a source id and page):
 - `data/sizes.csv`: 17 rows
 - `data/types.csv`: 10 rows
 
-Sources hash: `sha256:e8ab246cd7d166e01a82d8599973a81d674c02f5f30c93c156e2ad5bad53529c` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:12d6f0c160ce4a94e5a26d3a69e75d776409b766df6057cf79479eee60e53fe7` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -305,7 +305,7 @@ Sources hash: `sha256:e8ab246cd7d166e01a82d8599973a81d674c02f5f30c93c156e2ad5bad
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Draft: standard SHST only; wide, side slit and SHA geometry remain unmodeled.
-- Clamp screw, tapped hole, surface roughness and manufacturing tolerances are not modeled.
+- Clamp screw, thread helix, thread minor diameter, surface roughness and manufacturing tolerances are not modeled.
 - No mass or density is printed for this type.
 
 ## Stamp stored on a placed part
@@ -315,7 +315,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shf.shaft-holder",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:e8ab246cd7d166e01a82d8599973a81d674c02f5f30c93c156e2ad5bad53529c"
+  "sources_hash": "sha256:12d6f0c160ce4a94e5a26d3a69e75d776409b766df6057cf79479eee60e53fe7"
 }
 ```
 

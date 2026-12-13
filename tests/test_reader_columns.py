@@ -50,7 +50,8 @@ class ReaderColumns(unittest.TestCase):
                             continue
                         if col in GUARDED:
                             g, want = GUARDED[col]
-                            if not (r[g] == want or (want == "*" and r[g])):
+                            # Other series can publish this column unconditionally.
+                            if g in r and not (r[g] == want or (want == "*" and r[g])):
                                 continue
                         self.assertTrue(isnum(r[col]), f"{col} is {r[col]!r}")
                         n += 1

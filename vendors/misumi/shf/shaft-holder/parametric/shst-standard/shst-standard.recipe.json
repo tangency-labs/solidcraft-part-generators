@@ -129,6 +129,22 @@
       }
     },
     {
+      "command": "parameters.add",
+      "params": {
+        "name": "tap_nominal_d",
+        "expression": "4",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tap_length",
+        "expression": "9",
+        "unit": "mm"
+      }
+    },
+    {
       "command": "component.create",
       "params": {
         "name": "ShaftSupport"
@@ -284,6 +300,21 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "tap_nominal_d",
+        "height": "tap_length+slit_width/2",
+        "base": [
+          "depth/2",
+          "-slit_width/2-tap_length",
+          "shaft_height+clamp_offset"
+        ],
+        "axis": "Y",
+        "operation": "cut",
+        "name": "NominalTappedJaw"
+      }
+    },
+    {
       "command": "config.configure",
       "params": {
         "params": [
@@ -301,7 +332,9 @@
           "clamp_offset",
           "clearance_d",
           "counterbore_d",
-          "counterbore_depth"
+          "counterbore_depth",
+          "tap_nominal_d",
+          "tap_length"
         ],
         "features": []
       }
@@ -324,7 +357,9 @@
           "param:clamp_offset": "7",
           "param:clearance_d": "3.5",
           "param:counterbore_d": "6.5",
-          "param:counterbore_depth": "3.5"
+          "param:counterbore_depth": "3.5",
+          "param:tap_nominal_d": "3",
+          "param:tap_length": "5.25"
         }
       }
     },
@@ -346,7 +381,9 @@
           "param:clamp_offset": "7",
           "param:clearance_d": "3.5",
           "param:counterbore_d": "6.5",
-          "param:counterbore_depth": "3.5"
+          "param:counterbore_depth": "3.5",
+          "param:tap_nominal_d": "3",
+          "param:tap_length": "5.25"
         }
       }
     },
@@ -368,7 +405,9 @@
           "param:clamp_offset": "8",
           "param:clearance_d": "3.5",
           "param:counterbore_d": "6.5",
-          "param:counterbore_depth": "3.5"
+          "param:counterbore_depth": "3.5",
+          "param:tap_nominal_d": "3",
+          "param:tap_length": "5.25"
         }
       }
     },
@@ -390,7 +429,9 @@
           "param:clamp_offset": "8",
           "param:clearance_d": "3.5",
           "param:counterbore_d": "6.5",
-          "param:counterbore_depth": "3.5"
+          "param:counterbore_depth": "3.5",
+          "param:tap_nominal_d": "3",
+          "param:tap_length": "5.25"
         }
       }
     },
@@ -412,7 +453,9 @@
           "param:clamp_offset": "11",
           "param:clearance_d": "4.5",
           "param:counterbore_d": "8",
-          "param:counterbore_depth": "4.5"
+          "param:counterbore_depth": "4.5",
+          "param:tap_nominal_d": "4",
+          "param:tap_length": "9"
         }
       }
     },
@@ -434,7 +477,9 @@
           "param:clamp_offset": "11",
           "param:clearance_d": "4.5",
           "param:counterbore_d": "8",
-          "param:counterbore_depth": "4.5"
+          "param:counterbore_depth": "4.5",
+          "param:tap_nominal_d": "4",
+          "param:tap_length": "9"
         }
       }
     },
@@ -456,7 +501,9 @@
           "param:clamp_offset": "13",
           "param:clearance_d": "4.5",
           "param:counterbore_d": "8",
-          "param:counterbore_depth": "4.5"
+          "param:counterbore_depth": "4.5",
+          "param:tap_nominal_d": "4",
+          "param:tap_length": "9"
         }
       }
     },
@@ -478,7 +525,9 @@
           "param:clamp_offset": "13",
           "param:clearance_d": "4.5",
           "param:counterbore_d": "8",
-          "param:counterbore_depth": "4.5"
+          "param:counterbore_depth": "4.5",
+          "param:tap_nominal_d": "4",
+          "param:tap_length": "9"
         }
       }
     },
@@ -500,7 +549,9 @@
           "param:clamp_offset": "15",
           "param:clearance_d": "4.5",
           "param:counterbore_d": "8",
-          "param:counterbore_depth": "4.5"
+          "param:counterbore_depth": "4.5",
+          "param:tap_nominal_d": "4",
+          "param:tap_length": "8"
         }
       }
     },
@@ -522,7 +573,9 @@
           "param:clamp_offset": "15",
           "param:clearance_d": "4.5",
           "param:counterbore_d": "8",
-          "param:counterbore_depth": "4.5"
+          "param:counterbore_depth": "4.5",
+          "param:tap_nominal_d": "4",
+          "param:tap_length": "8"
         }
       }
     },
@@ -544,7 +597,9 @@
           "param:clamp_offset": "18",
           "param:clearance_d": "6.6",
           "param:counterbore_d": "11",
-          "param:counterbore_depth": "6.5"
+          "param:counterbore_depth": "6.5",
+          "param:tap_nominal_d": "6",
+          "param:tap_length": "17.5"
         }
       }
     },
@@ -566,7 +621,9 @@
           "param:clamp_offset": "18",
           "param:clearance_d": "6.6",
           "param:counterbore_d": "11",
-          "param:counterbore_depth": "6.5"
+          "param:counterbore_depth": "6.5",
+          "param:tap_nominal_d": "6",
+          "param:tap_length": "17.5"
         }
       }
     },
@@ -588,7 +645,9 @@
           "param:clamp_offset": "21",
           "param:clearance_d": "6.6",
           "param:counterbore_d": "11",
-          "param:counterbore_depth": "6.5"
+          "param:counterbore_depth": "6.5",
+          "param:tap_nominal_d": "6",
+          "param:tap_length": "17.5"
         }
       }
     },
@@ -610,7 +669,9 @@
           "param:clamp_offset": "24",
           "param:clearance_d": "9",
           "param:counterbore_d": "14",
-          "param:counterbore_depth": "9"
+          "param:counterbore_depth": "9",
+          "param:tap_nominal_d": "8",
+          "param:tap_length": "16"
         }
       }
     },
@@ -632,7 +693,9 @@
           "param:clamp_offset": "27",
           "param:clearance_d": "9",
           "param:counterbore_d": "14",
-          "param:counterbore_depth": "9"
+          "param:counterbore_depth": "9",
+          "param:tap_nominal_d": "8",
+          "param:tap_length": "16"
         }
       }
     },
@@ -654,7 +717,9 @@
           "param:clamp_offset": "29",
           "param:clearance_d": "9",
           "param:counterbore_d": "14",
-          "param:counterbore_depth": "9"
+          "param:counterbore_depth": "9",
+          "param:tap_nominal_d": "8",
+          "param:tap_length": "16"
         }
       }
     },
@@ -676,7 +741,9 @@
           "param:clamp_offset": "38",
           "param:clearance_d": "14",
           "param:counterbore_d": "20",
-          "param:counterbore_depth": "13"
+          "param:counterbore_depth": "13",
+          "param:tap_nominal_d": "12",
+          "param:tap_length": "24"
         }
       }
     }

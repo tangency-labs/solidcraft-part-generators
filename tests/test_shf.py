@@ -51,7 +51,7 @@ class ShaftSupportTests(unittest.TestCase):
             for sign in (-1, 1):
                 faces.append({'cylinder': {'radius': float(s['mount_d'])/2,
                     'axis': [0, 0, 1], 'origin': [depth/2, sign*float(s['L1'])/2, 0]}})
-            for key in ('d2', 'd1'):
+            for key in ('d2', 'd1', 'screw_d'):
                 faces.append({'cylinder': {'radius': float(s[key])/2,
                     'axis': [0, 1, 0], 'origin': [depth/2, 0, h+float(s['E'])]}})
             measurement = {'bodies': [{'closed': True, 'bbox': {
@@ -106,7 +106,7 @@ class ShaftSupportTests(unittest.TestCase):
             for height in row['heights'].split('|'):
                 part = holder.parse(f'SHSTB{size}-{height}')
                 def run(design, commands, out, name):
-                    self.assertEqual(len(commands), 7 if size in ('3', '4') else 6)
+                    self.assertEqual(len(commands), 6 + int(size in ('3', '4')) + int(row['tap_mode'] == 'blind'))
                     for command in commands[2:5]:
                         points = [item['point'] for item in command['params']['items']]
                         self.assertEqual(points[0][0], float(row['T'])/4)
@@ -130,6 +130,8 @@ class ShaftSupportTests(unittest.TestCase):
                         self.assertEqual(bottom, [float(row['T'])/4, 0, 0])
                         self.assertAlmostEqual(floor[2], part.height-float(row['D'])/2-4)
                         results.append({'distance_mm': floor[2]})
+                    if row['tap_mode'] == 'blind':
+                        results.append({'distance_mm': float(row['tap_depth'])})
                     return results
                 with patch.object(checker, 'run_measure', side_effect=run):
                     checker.check(part, None, None)
@@ -185,9 +187,9 @@ class ShaftSupportTests(unittest.TestCase):
                     'min': [0, 0, 0], 'max': [float(s['T']), float(s['L']),
                                               part.height+float(s['top_extra'])]}}]}
                 rows = checker.evaluate(part, measurement, []).rows
-                gap = next(row for row in rows if row[1] == 'tapped jaw extent')
+                gap = next(row for row in rows if row[1] == ('tapped jaw depth' if expected else 'tapped jaw through'))
                 self.assertEqual(gap[0], 'GAP')
-                self.assertEqual(gap[2], str(expected)+' mm' if expected else 'Through')
+                self.assertEqual(gap[2], str(expected) if expected else 'Through')
 
 
 class ShaftSupportGrammarTests(unittest.TestCase):
@@ -213,3 +215,39 @@ class ShaftSupportGrammarTests(unittest.TestCase):
                 rows = checker.evaluate(part, measurement, faces).rows
                 with self.subTest(size=size, error=error):
                     self.assertIs(next(r[0] for r in rows if r[1] == 'H1-H'), error == 0)
+
+
+class NominalTappedJawTests(unittest.TestCase):
+    def test_recipe_envelope_and_printed_extent_for_every_size(self):
+        recipe = json.loads((GEN/'parametric/shst-standard/shst-standard.recipe.json').read_text())
+        configs = {c['params']['name']: c['params']['values'] for c in recipe['commands']
+                   if c['command'] == 'config.row'}
+        for size, s in holder.SIZES.items():
+            with self.subTest(size=size):
+                values = configs[size]
+                self.assertEqual(float(values['param:tap_nominal_d']), float(s['screw_d']))
+                length = float(values['param:tap_length'])
+                jaw = (float(s['W'])-float(s['slit']))/2
+                if s['tap_mode'] == 'blind':
+                    self.assertEqual(length, float(s['tap_depth']))
+                    self.assertLess(length, jaw)
+                else:
+                    self.assertGreater(length, jaw)
+
+    def test_wrong_or_missing_blind_depth_fails(self):
+        spec = importlib.util.spec_from_file_location('shf_tap_depth_test', GEN/'src/check.py')
+        checker = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(checker)
+        for size, s in holder.SIZES.items():
+            if s['tap_mode'] != 'blind':
+                continue
+            part = holder.parse(f"SHSTB{size}-{s['heights'].split('|')[0]}")
+            measurement = {'bodies': [{'closed': True, 'bbox': {
+                'min': [0, -float(s['L'])/2, 0],
+                'max': [float(s['T']), float(s['L'])/2, part.height+float(s['top_extra'])]}}]}
+            expected = float(s['tap_depth'])
+            for actual in (expected, expected+1, None):
+                with self.subTest(size=size, actual=actual):
+                    rows = checker.evaluate(part, measurement, [], {'tapped jaw depth': actual}).rows
+                    row = next(r for r in rows if r[1] == 'tapped jaw depth')
+                    self.assertIs(row[0], actual == expected)
