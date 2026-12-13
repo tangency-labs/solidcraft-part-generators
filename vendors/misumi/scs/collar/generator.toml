@@ -18,15 +18,15 @@ vendor = "MISUMI"
 [[declares.matches]]
 id = "scs-collar"
 generator = "collar"
-pattern = '^(?:SCSM|PSCSM|SSCSM|SCSAW|SCSAB|SCSA|PSCS|SSCS|SCS|PSCSP|SSCSP|SCNPAW|SCNPA|SCSP|PSCSG|SSCSG|SCSG)[0-9]+-[0-9]+$'
+pattern = '^(?:SCSM|PSCSM|SSCSM|SCSAW|SCSAB|SCSA|PSCS|SSCS|SCS|PSCSP|SSCSP|SCNPAW|SCNPA|SCSP|PSCSGT|SSCSGT|SCSGT|PSCSG|SSCSG|SCSG)[0-9]+-[0-9]+$'
 flags = "i"
 confidence = "exact"
 params = {}
 examples = ["SCS10-10", "SCSP10-10", "SCSG10-10"]
-negative_examples = ["E-SCS10-10", "SCSGT10-10"]
+negative_examples = ["E-SCS10-10", "SCSGT6-8"]
 
 [inputs]
-type = { choices = ["SCSM", "PSCSM", "SSCSM", "PSCS", "PSCSG", "PSCSP", "SCNPA", "SCNPAW", "SCS", "SCSA", "SCSAB", "SCSAW", "SCSG", "SCSP", "SSCS", "SSCSG", "SSCSP"] }
+type = { choices = ["SCSGT", "PSCSGT", "SSCSGT", "SCSM", "PSCSM", "SSCSM", "PSCS", "PSCSG", "PSCSP", "SCNPA", "SCNPAW", "SCS", "SCSA", "SCSAB", "SCSAW", "SCSG", "SCSP", "SSCS", "SSCSG", "SSCSP"] }
 
 [guarantee]
-not_guaranteed = ["Draft needs review; CI geometry validation pending.", "Clamp threads and printed edge chamfers are absent. Datum perpendicularity, material properties and finish are not verified.", "Only slit, split standard, two-hole counterbored and two-hole through mounting designs are registered; other topology families are not modeled.", "Per-size drawing overlays and drawing uncertainty analysis remain outstanding. No drawing-match claim.", "Unimplemented measurement probes are declared GAPs, never passes. Accessories are not modeled."]
+not_guaranteed = ["Draft needs review; CI geometry validation pending.", "Clamp threads and printed edge chamfers are absent. Datum perpendicularity, material properties and finish are not verified.", "Only slit, split standard, two- and three-hole counterbored and two-hole through mounting designs are registered; other topology families are not modeled.", "Per-size drawing overlays and drawing uncertainty analysis remain outstanding. No drawing-match claim.", "Unimplemented measurement probes are declared GAPs, never passes. Accessories are not modeled."]

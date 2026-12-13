@@ -23,7 +23,7 @@ def parse(code, **opts):
         "through-holes": ("SCSM", "PSCSM", "SSCSM"),
         "slit": ("SCS", "PSCS", "SSCS", "SCSA", "SCSAW", "SCSAB"),
         "split-standard": ("SCSP", "PSCSP", "SSCSP", "SCNPA", "SCNPAW"),
-        "counterbored": ("SCSG", "PSCSG", "SSCSG"),
+        "counterbored": ("SCSG", "PSCSG", "SSCSG", "SCSGT", "PSCSGT", "SSCSGT"),
     }
     selectors = {"through-holes": catalog.through_selection, "slit": catalog.slit_selection,
                  "split-standard": catalog.split_selection,

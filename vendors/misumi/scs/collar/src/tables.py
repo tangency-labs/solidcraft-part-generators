@@ -8,6 +8,12 @@ def tables(design):
             [r['D'] + '-' + r['B'], '|'.join(
                 t for t in r['types'].split('|') if t.endswith('M'))]
             for r in _rows('through-holes') if r['ordering_conflict'] == 'false']}
+    if design == 'scs-three':
+        return {'sizes.csv': [['key', 'types']] + [
+            [r['D'] + '-' + r['B'], '|'.join(
+                t for t in r['types'].split('|') if t.endswith('GT'))]
+            for r in _rows('counterbored') if any(
+                t.endswith('GT') for t in r['types'].split('|'))]}
     if design == 'scs-counterbored':
         return {'sizes.csv': [['key', 'types']] + [
             [r['D'] + '-' + r['B'], '|'.join(

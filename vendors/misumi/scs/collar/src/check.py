@@ -106,6 +106,8 @@ def mounting_requirements(code, family):
                     else 'screw_counterbore_diameter']
     bounds['counterbore diameter'] = (float(spec['R']) * factor,) * 2
     if family == 'counterbored' and spec['holes'] == '3':
+        for label in ('d1', 'd2'):
+            bounds[label + ' top'] = bounds[label + ' left']
         bounds['third hole offset'] = (float(spec['P']) * common['third_hole_offset'],) * 2
     return spec, bounds, common
 
@@ -252,6 +254,14 @@ def cylinder_observations(faces, family):
                 observations['d1 ' + side] = 2 * group[0]['radius']
                 observations['d2 ' + side] = 2 * group[1]['radius']
             observations['P'] = right[0]['origin'][0] - left[0]['origin'][0]
+    if family == 'counterbored':
+        top = sorted((c for c in axial if abs(c['origin'][0]) < 1e-6
+                      and c['origin'][1] > 1e-6), key=lambda c: c['radius'])
+        if len(top) == 2:
+            if abs(top[0]['origin'][1] - top[1]['origin'][1]) < 1e-6:
+                observations['d1 top'] = 2 * top[0]['radius']
+                observations['d2 top'] = 2 * top[1]['radius']
+                observations['third hole offset'] = top[0]['origin'][1]
     return observations
 
 

@@ -1,7 +1,7 @@
 # MISUMI US shaft collar migration audit
 
-Version 0.1.0 registers four draft recipe designs: slit standard (p.332),
-split standard (p.334), and two-hole counterbored mounting collars (p.337), and two-hole through mounting collars (p.338).
+Version 0.1.0 registers five draft recipe designs: slit standard (p.332),
+split standard (p.334), and two- and three-hole counterbored mounting collars (p.337), and two-hole through mounting collars (p.338).
 CI geometry validation is pending; no Checked status is claimed.
 The checker measures the envelope, bore and identifiable cylinder patterns independently; pending probes and
 omitted manufacturing features appear as explicit GAP rows.
@@ -114,8 +114,10 @@ geometry validation remain outstanding. Configuration status is needs_review.
 The registered `parametric/scs-counterbored` draft covers the 27 p.337
 size rows for the two-hole SCSG/PSCSG/SSCSG family. Named axial through holes
 and counterbores use P, d1, d2 and t; the slit/clamp dimensions use the same
-page's independent table. Three-hole GT types are explicitly refused by this
-reader. Clamp threads and chamfers are still absent; no inserted geometry,
+page's independent table. This reader refuses GT types; the separate
+`parametric/scs-three` reader accepts their 16 listed size rows. Its third
+through hole and counterbore use P/2, d1, d2 and t. The slit is on the
+side opposite the clamp screw, as drawn on p.337. Clamp threads and chamfers are still absent; no inserted geometry,
 material property or drawing-overlay pass is claimed.
 
 
