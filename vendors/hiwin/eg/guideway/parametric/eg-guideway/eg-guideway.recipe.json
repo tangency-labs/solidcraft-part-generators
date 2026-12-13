@@ -3,6 +3,15 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "top_fastener_offset",
+        "expression": "14.8",
+        "unit": "mm",
+        "comment": "K1: S15 pp.57-59; top-view positioning envelope, size appearance, approximate"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "fastener_drop",
         "expression": "6",
         "unit": "mm",
@@ -878,6 +887,70 @@
       }
     },
     {
+      "command": "solid.box",
+      "params": {
+        "length": "grease_width",
+        "width": "grease_width",
+        "height": "grease_width",
+        "corner": [
+          "centre1+-1*(hole_c/2+top_fastener_offset)-grease_width/2",
+          "-grease_width/2",
+          "block_h-fastener_drop-grease_width/2"
+        ],
+        "operation": "new",
+        "body_name": "Block 1 Top Fastener -1 (appearance, approximate)",
+        "name": "block1TopFastener-1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "grease_width",
+        "width": "grease_width",
+        "height": "grease_width",
+        "corner": [
+          "centre1+1*(hole_c/2+top_fastener_offset)-grease_width/2",
+          "-grease_width/2",
+          "block_h-fastener_drop-grease_width/2"
+        ],
+        "operation": "new",
+        "body_name": "Block 1 Top Fastener 1 (appearance, approximate)",
+        "name": "block1TopFastener1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "grease_width",
+        "width": "grease_width",
+        "height": "grease_width",
+        "corner": [
+          "centre2+-1*(hole_c/2+top_fastener_offset)-grease_width/2",
+          "-grease_width/2",
+          "block_h-fastener_drop-grease_width/2"
+        ],
+        "operation": "new",
+        "body_name": "Block 2 Top Fastener -1 (appearance, approximate)",
+        "name": "block2TopFastener-1"
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "length": "grease_width",
+        "width": "grease_width",
+        "height": "grease_width",
+        "corner": [
+          "centre2+1*(hole_c/2+top_fastener_offset)-grease_width/2",
+          "-grease_width/2",
+          "block_h-fastener_drop-grease_width/2"
+        ],
+        "operation": "new",
+        "body_name": "Block 2 Top Fastener 1 (appearance, approximate)",
+        "name": "block2TopFastener1"
+      }
+    },
+    {
       "command": "config.configure",
       "params": {
         "params": [
@@ -905,7 +978,8 @@
           "grease_drop",
           "grease_width",
           "fastener_offset",
-          "fastener_drop"
+          "fastener_drop",
+          "top_fastener_offset"
         ],
         "features": [
           "RailEnvelope",
@@ -932,7 +1006,11 @@
           "block1Fastener-1",
           "block1Fastener1",
           "block2Fastener-1",
-          "block2Fastener1"
+          "block2Fastener1",
+          "block1TopFastener-1",
+          "block1TopFastener1",
+          "block2TopFastener-1",
+          "block2TopFastener1"
         ]
       }
     },
@@ -990,7 +1068,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "14.8",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -1048,7 +1131,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "10.15",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -1106,7 +1194,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": false,
-          "suppress:block2Fastener1": false
+          "suppress:block2Fastener1": false,
+          "param:top_fastener_offset": "12.3",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": false,
+          "suppress:block2TopFastener1": false
         }
       }
     },
@@ -1164,7 +1257,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": false,
-          "suppress:block2Fastener1": false
+          "suppress:block2Fastener1": false,
+          "param:top_fastener_offset": "21.9",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": false,
+          "suppress:block2TopFastener1": false
         }
       }
     },
@@ -1222,7 +1320,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "21.05",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -1280,7 +1383,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "20",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -1338,7 +1446,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "10.15",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -1396,7 +1509,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "18.75",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -1454,7 +1572,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": false,
-          "suppress:block2Fastener1": false
+          "suppress:block2Fastener1": false,
+          "param:top_fastener_offset": "16.15",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": false,
+          "suppress:block2TopFastener1": false
         }
       }
     },
@@ -1512,7 +1635,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "21.9",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -1570,7 +1698,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "21.05",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -1628,7 +1761,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": false,
-          "suppress:block2Fastener1": false
+          "suppress:block2Fastener1": false,
+          "param:top_fastener_offset": "20",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": false,
+          "suppress:block2TopFastener1": false
         }
       }
     },
@@ -1686,7 +1824,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "28.5",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -1744,7 +1887,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "10.15",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -1802,7 +1950,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "12.3",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -1860,7 +2013,12 @@
           "suppress:block1Fastener-1": true,
           "suppress:block1Fastener1": true,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "10.15",
+          "suppress:block1TopFastener-1": true,
+          "suppress:block1TopFastener1": true,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -1918,7 +2076,12 @@
           "suppress:block1Fastener-1": true,
           "suppress:block1Fastener1": true,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "12.3",
+          "suppress:block1TopFastener-1": true,
+          "suppress:block1TopFastener1": true,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -1976,7 +2139,12 @@
           "suppress:block1Fastener-1": true,
           "suppress:block1Fastener1": true,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "16.15",
+          "suppress:block1TopFastener-1": true,
+          "suppress:block1TopFastener1": true,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -2034,7 +2202,12 @@
           "suppress:block1Fastener-1": true,
           "suppress:block1Fastener1": true,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "21.05",
+          "suppress:block1TopFastener-1": true,
+          "suppress:block1TopFastener1": true,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -2092,7 +2265,12 @@
           "suppress:block1Fastener-1": true,
           "suppress:block1Fastener1": true,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "20",
+          "suppress:block1TopFastener-1": true,
+          "suppress:block1TopFastener1": true,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -2150,7 +2328,12 @@
           "suppress:block1Fastener-1": true,
           "suppress:block1Fastener1": true,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "10.15",
+          "suppress:block1TopFastener-1": true,
+          "suppress:block1TopFastener1": true,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     },
@@ -2208,7 +2391,12 @@
           "suppress:block1Fastener-1": false,
           "suppress:block1Fastener1": false,
           "suppress:block2Fastener-1": true,
-          "suppress:block2Fastener1": true
+          "suppress:block2Fastener1": true,
+          "param:top_fastener_offset": "18.75",
+          "suppress:block1TopFastener-1": false,
+          "suppress:block1TopFastener1": false,
+          "suppress:block2TopFastener-1": true,
+          "suppress:block2TopFastener1": true
         }
       }
     }

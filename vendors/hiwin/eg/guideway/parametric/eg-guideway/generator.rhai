@@ -166,6 +166,7 @@ fn block_or_set(code) {
     let hole_c = 0.0;
     if load == "C" { hole_c = tnum(tbl, size, "C_ca"); }
     params.hole_c = hole_c.to_string()+" mm";
+    params.top_fastener_offset = tnum(tbl, size, "K1_"+variant).to_string()+" mm";
     let diameter = parse_float(table(tbl, size, "M").to_string().sub_string(1));
     let depth = tnum(tbl, size, "T");
     if series == "EGH" { depth = tnum(tbl, size, "l"); }

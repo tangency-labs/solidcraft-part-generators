@@ -229,6 +229,18 @@ def check(part, design, out):
                     rows.num(label+dim+f' side {side}', expected, actual, .005, block_source)
                 rows.num(label+f'fastener center Y side {side}', 0,
                          (fmin[1]+fmax[1])/2 if fmin and fmax else None, .005, block_source)
+            # K1 is measured in the top view from the outer mounting axis,
+            # independently of the side-view K2 axis.
+            for side in (-1, 1):
+                top = bodies.get(
+                    f'Block {i+1} Top Fastener {side} (appearance, approximate)', {}).get('bbox', {})
+                tlo, thi = top.get('min'), top.get('max')
+                tx = (tlo[0]+thi[0])/2 if tlo and thi else None
+                axis = (xs[0] if side == -1 else xs[-1]) if len(xs) == len(expected_xs) else None
+                rows.num(label+f'K1 side {side}',
+                         num(raw['K1_sa' if part.load == 'S' else 'K1_ca']),
+                         side*(tx-axis) if tx is not None and axis is not None else None,
+                         .005, block_source)
             # A correct span alone permits both faces to shift together.
             # Anchor each printed length to the independently measured mounting
             # pattern, retaining a failure when either face or axis is absent.
@@ -243,7 +255,7 @@ def check(part, design, out):
         raw = (_EGH if part.series == 'EGH' else _EGW)[part.size]
         for block_index in range(part.n_blocks):
             gap_prefix = 'Block ' if block_index == 0 else f'Block {block_index+1} '
-            for label in ('K1', 'T', 'T1'):
+            for label in ('T', 'T1'):
                 if label == 'T' and part.series == 'EGW' and part.mount == 'A':
                     continue  # Measured mounting depth below.
                 if label == 'T1' and part.series == 'EGH':

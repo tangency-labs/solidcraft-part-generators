@@ -66,7 +66,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Nominal mounting bores only; thread helices not modeled
 - Rail, block and one/two-block assembly ordering fields exposed; special parts, accessories and multi-rail sets are refused
 - Mass GAP: raceway and recirculation voids are not modeled; block plastic end caps and seals are excluded
-- K1, T and T1 feature geometry pending; not modeled; end-cap fastener shape is appearance, approximate
+- T and T1 feature geometry pending; not modeled; K1 top-view and K2 side-view fastener positioning envelopes have appearance, approximate shape
 - Block spacing uses an approximate 10 mm illustration gap
 
 ## Stamp stored on a placed part

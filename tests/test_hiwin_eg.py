@@ -188,7 +188,7 @@ class EgCatalogue(unittest.TestCase):
         with patch.object(checker, 'run_measure', return_value=[{'bodies': bodies}]):
             rows = checker.check(eg.parse('EGH20CA2R1000ZAH'), None, None).rows
         gaps = {row[1]: row for row in rows if row[0] == 'GAP'}
-        for dimension in ('K1', 'T'):
+        for dimension in ('T',):
             self.assertIn('Block '+dimension, gaps)
             self.assertIn('Block 2 '+dimension, gaps)
         masses = [row for row in gaps.values() if 'mass kg (' in row[1]]
@@ -718,3 +718,34 @@ class EgStandaloneDatum(unittest.TestCase):
                     self.assertEqual(len(datum), 2)
                     self.assertTrue(all(r[0] == GAP and r[3] == '-' for r in datum))
                     self.assertTrue(all('no measured rail datum' in r[-1] for r in datum))
+
+
+class EgTopFastenerDatums(unittest.TestCase):
+    def test_k1_detects_missing_shifted_envelopes_and_mounting_axes(self):
+        from unittest.mock import patch
+        checker = EgEvidence.module('check')
+        for series, mount in (('EGH', 'A'), ('EGW', 'A'), ('EGW', 'B')):
+            for size in eg.SIZES:
+                for load in ('S', 'C'):
+                    part = eg.parse(f'{series}{size}{load}{mount}')
+                    raw = (checker._EGH if series == 'EGH' else checker._EGW)[size]
+                    k1 = float(raw['K1_sa' if load == 'S' else 'K1_ca'])
+                    center = 123.0
+                    xs = [center] if load == 'S' else [center-part.block['C']/2, center+part.block['C']/2]
+                    for mutation in ('none', 'missing', 'envelope', 'axis'):
+                        bodies = []
+                        for side, axis in ((-1, xs[0]), (1, xs[-1])):
+                            if mutation == 'missing' and side == 1:
+                                continue
+                            x = axis+side*k1+(1 if mutation == 'envelope' and side == 1 else 0)
+                            bodies.append({'name': f'Block 1 Top Fastener {side} (appearance, approximate)',
+                                           'bbox': {'min': [x-.5, -.5, 5], 'max': [x+.5, .5, 6]}})
+                        faces = [{'cylinder': {'axis': [0, 0, 1], 'radius': 2,
+                                  'origin': [x+(1 if mutation == 'axis' else 0), y, 0]}}
+                                 for x in xs for y in (-part.block['B']/2, part.block['B']/2)]
+                        with self.subTest(series=series, size=size, load=load, mutation=mutation), patch.object(
+                                checker, 'run_measure', return_value=[{'bodies': bodies}, {'faces': faces}]):
+                            rows = checker.check(part, None, None).rows
+                            datum = [r for r in rows if r[1].startswith('Block 1 K1 side')]
+                            self.assertEqual(len(datum), 2)
+                            self.assertEqual(all(r[0] is True for r in datum), mutation == 'none')

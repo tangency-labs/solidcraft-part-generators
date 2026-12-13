@@ -30,6 +30,7 @@ grease_drop = { type = "decimal", min = 0, max = 20, unit = "mm" }
 grease_width = { type = "decimal", min = 0, max = 20, unit = "mm" }
 fastener_offset = { type = "decimal", min = 0, max = 20, unit = "mm" }
 fastener_drop = { type = "decimal", min = 0, max = 20, unit = "mm" }
+top_fastener_offset = { type = "decimal", min = 0, max = 50, unit = "mm" }
 [[template]]
 pattern = "{code}"
 
