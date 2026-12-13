@@ -25,15 +25,18 @@ def parse(code, **opts):
     code = code.strip().upper()
     if code.startswith(('E-', 'C-')):
         raise ValueError('not sold on MISUMI US (2019 US catalogue)')
-    match = re.fullmatch(r'(LMUF-N|LMUW-N|LMUWR|LMUR|LMUWMF|SLMUWS|LMU-N|LMUMF|LMUWF|LMUWM|SLMUS|SLMUW|LMUF|LMUM|LMUW|SLMU|LMU)([1-9][0-9]*)([LGH]?)', code)
+    # Split syntax from the cited type/size inventory. Adding a catalog type
+    # must not require a second, independently maintained regex alternative.
+    match = re.fullmatch(r'([A-Z-]+)([1-9][0-9]*)([LGH]?)', code)
     if not match:
-        pending = re.fullmatch(r'([A-Z-]+)([1-9][0-9]*)([LGH]?)', code)
-        if pending and pending[1] in UNMODELLED:
-            raise ValueError('valid type, not modelled')
-        if re.match(r'(?:LMUF-N|LMUW-N|LMUWR|LMUR|LMUWMF|SLMUWS|LMU-N|LMUMF|LMUWF|LMUWM|SLMUS|SLMUW|LMUF|LMUM|LMUW|SLMU|LMU)[0-9]', code):
+        if re.match(r'[A-Z-]+[0-9]', code):
             raise ValueError('ordering rule: unpadded shaft size followed only by optional L, G or H grease; length, tapping and finish alterations are not supported')
         raise ValueError('invalid US linear-bushing type or ordering code')
     typ, size, grease = match.groups()
+    if typ in UNMODELLED:
+        raise ValueError('valid type, not modelled')
+    if typ not in TYPES:
+        raise ValueError('invalid US linear-bushing type or ordering code')
     key = TYPES[typ]['shape'] + size
     if typ == 'LMUWR' and int(size) < 5:
         raise ValueError('ordering rule: page 374 black chrome double shaft sizes are 5–30 mm')

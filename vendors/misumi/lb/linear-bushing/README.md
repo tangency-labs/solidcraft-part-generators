@@ -80,3 +80,9 @@ height and base expressions, reader identifier restrictions, table cell lengths,
 package sizes and reader depth estimates. A mutation test confirms that an
 undeclared parameter in a base coordinate is rejected. These checks do not
 replace native insertion and dimension checks in CI.
+
+The reader matches the catalog type as a choice before reading the shaft size.
+This keeps two-digit sizes such as LMU13, LMU16, LMU25 and LMU35 intact;
+all four sizes are printed on page 375, with the type limits in its ordering
+matrix. Recognized pending types still receive the explicit unmodeled-type
+refusal. This grammar check does not certify their geometry.

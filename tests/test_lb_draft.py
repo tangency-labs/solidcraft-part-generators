@@ -27,7 +27,7 @@ class LinearBushingDraft(unittest.TestCase):
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         design = gen.dir / 'parametric' / 'straight'
         manifest = tomllib.loads((design / 'generator.toml').read_text())
-        templates = [Template.parse(row['pattern'], parameters=manifest['parameters'])
+        templates = [Template.parse(row['pattern'], choices={k: v['values'] for k, v in manifest['parameters'].items() if v['type'] == 'choice'}, parameters=manifest['parameters'])
                      for row in manifest['template'] if 'economy' in row['pattern']]
         self.assertEqual(len(templates), 2)
         # All supplied Economy samples must reach the refusal resolver, without
@@ -70,7 +70,7 @@ class LinearBushingDraft(unittest.TestCase):
         self.assertEqual(set(re.findall(r'"([A-Z-]+)"', pending)), set(mod.UNMODELLED))
         manifest = tomllib.loads((design / 'generator.toml').read_text())
         templates = Template.parse(manifest['template'][0]['pattern'],
-                                   parameters=manifest['parameters'])
+                                   choices={k: v['values'] for k, v in manifest['parameters'].items() if v['type'] == 'choice'}, parameters=manifest['parameters'])
         for typ in mod.UNMODELLED:
             code = typ + '12'
             with self.subTest(code=code):

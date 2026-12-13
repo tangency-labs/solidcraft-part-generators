@@ -48,13 +48,51 @@ class LinearBushingPackage(unittest.TestCase):
                     self.assertIn(field['type'], allowed)
             if 'template' not in manifest:
                 continue
-            templates = [Template.parse(t['pattern'], parameters=manifest['parameters'])
+            templates = [Template.parse(t['pattern'], choices={k: v['values'] for k, v in manifest['parameters'].items() if v['type'] == 'choice'}, parameters=manifest['parameters'])
                          for t in manifest['template']]
             for line in (self.gen.dir / 'codes.txt').read_text().splitlines():
                 if not line or line.startswith('!'):
                     continue
                 with self.subTest(code=line):
                     self.assertEqual(sum(t.match(line) is not None for t in templates), 1)
+
+    def test_ci_reported_sizes_have_complete_insertion_routes(self):
+        import csv
+        design = self.gen.dir / 'parametric' / 'straight'
+        manifest = tomllib.loads((design / 'generator.toml').read_text())
+        template = Template.parse(manifest['template'][0]['pattern'],
+                                  choices={k: v['values'] for k, v in manifest['parameters'].items() if v['type'] == 'choice'}, parameters=manifest['parameters'])
+        commands = json.loads((design / 'straight.recipe.json').read_text())['commands']
+        configurations = {c['params']['name'] for c in commands
+                          if c['command'] == 'config.row'}
+        with (design / 'tables' / 'sizes.csv').open() as stream:
+            sizes = {row['key']: row for row in csv.DictReader(stream)}
+        module = self.gen.module('bushing')
+        samples = {row.code for row in self.gen.codes() if row.valid}
+        checked = 0
+        # Page 375 lists all four sizes; only LMU/LMUW/LMUM/LMUWM
+        # extend beyond shaft size 30. Exercise every grease option too.
+        for typ, record in module.TYPES.items():
+            for size in (13, 16, 25, 35):
+                if size > int(record['max_size']):
+                    continue
+                for grease in ('', 'L', 'G', 'H'):
+                    code = typ + str(size) + grease
+                    with self.subTest(code=code):
+                        part = self.gen.parse(code)
+                        fields = template.match(code)
+                        self.assertIsNotNone(fields)
+                        self.assertEqual(fields['part_type'], typ)
+                        self.assertEqual(str(fields['size']), str(size))
+                        self.assertEqual(part.size, record['shape'] + str(size))
+                        self.assertIn(code, samples)
+                        self.assertIn(part.size, configurations)
+                        self.assertIn(part.size, manifest['rows'])
+                        self.assertEqual(sizes[part.size]['shaft_d'], str(size))
+                        self.assertEqual(sizes[part.size]['source'], 'S1')
+                        self.assertEqual(sizes[part.size]['page'], '375')
+                    checked += 1
+        self.assertEqual(checked, 220)
 
     def test_package_size_and_entry_modules(self):
         for path in self.gen.dir.rglob('*'):
