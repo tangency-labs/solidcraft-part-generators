@@ -56,3 +56,24 @@ class CatalogAuditTests(unittest.TestCase):
                     text.replace('HGH20CA 0', 'HGH20CA')):
             with self.subTest(text=bad[:40]), self.assertRaises(ValueError):
                 audit.printed_rows(bad)
+
+    def test_bottom_rail_source_audit_and_corruption(self):
+        # Synthetic source rows: fixture values are independent of the CSV loader.
+        text = '''HGR15T 15 15 M5 x 0.8P 8 60 20 1.48
+HGR20T 20 17.5 M6 x 1P 10 60 20 2.29
+HGR25T 23 22 M6 x 1P 12 60 20 3.35
+HGR30T 28 26 M8 x 1.25P 15 80 20 4.67
+HGR35T 34 29 M8x1.25P 17 80 20 6.51
+HGR45T 45 38 M12 x 1.75P 24 105 22.5 10.87
+HGR55T 53 44 M14 x 2P 24 120 30 15.67
+HGR65T 63 53 M20 x 2.5P 30 150 35 21.73'''
+        self.assertEqual(audit.audit_bottom_rail(text), (56, []))
+        count, errors = audit.audit_bottom_rail(text.replace('17.5', '17.6'))
+        self.assertEqual(count, 56)
+        self.assertEqual(len(errors), 1)
+        self.assertIn('HGR20T HR', errors[0])
+        for bad in (text.split('\n', 1)[1], text+'\n'+text.splitlines()[0],
+                    text.replace('M5 x 0.8P', 'M5 unknown'),
+                    text.replace('0.8P', '0P')):
+            with self.subTest(text=bad[:40]), self.assertRaises(ValueError):
+                audit.audit_bottom_rail(bad)

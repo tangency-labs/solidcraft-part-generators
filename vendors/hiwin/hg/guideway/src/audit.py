@@ -100,9 +100,47 @@ def audit(text, family="HGH"):
     return count, errors
 
 
+def audit_bottom_rail(text):
+    """Audit printed p.43 table (6), including nominal thread and pitch.
+
+    The model retains the nominal thread only; the printed thread pitch is
+    parsed for completeness but is not claimed as helical geometry.
+    """
+    pattern = (r'^HGR(\d{2})T\s+(\S+)\s+(\S+)\s+'
+               r'(M\d+)\s*x\s*(\S+)P\s+(\S+)\s+(\S+)\s+(\S+)\s+(\S+)\s*$')
+    rows = {}
+    for line in text.splitlines():
+        if not line.startswith('HGR'):
+            continue
+        match = re.fullmatch(pattern, line)
+        if not match:
+            raise ValueError('Malformed bottom-rail source row')
+        size, *values = match.groups()
+        if size in rows:
+            raise ValueError('Duplicate bottom-rail source row')
+        rows[size] = dict(zip(('WR', 'HR', 'S', 'thread_pitch', 'hT', 'P', 'Es', 'mass'), values))
+    rails = {r['size']: r for r in read_csv(DATA/'rails.csv')}
+    masses = {r['key']: r for r in read_csv(DATA/'rail-masses.csv')}
+    if set(rows) != set(rails):
+        raise ValueError('Bottom-rail source sizes are incomplete or unexpected')
+    errors, count = [], 0
+    for size, row in rows.items():
+        # Thread pitch must be numeric even though only the nominal S is modeled.
+        if Decimal(row['thread_pitch']) <= 0:
+            raise ValueError('Invalid printed thread pitch')
+        retained = {k: rails[size][k] for k in ('WR', 'HR', 'S', 'hT', 'P', 'Es')}
+        retained['mass'] = masses['HGR'+size+'T']['mass_kg_m']
+        for label, actual in retained.items():
+            count += 1
+            if not equal(row[label], actual):
+                errors.append(f'HGR{size}T {label}: printed {row[label]}, retained {actual}')
+    return count, errors
+
+
 if __name__ == '__main__':
     family = sys.argv[2] if len(sys.argv) > 2 else "HGH"
-    count, errors = audit(Path(sys.argv[1]).read_text(), family)
+    text = Path(sys.argv[1]).read_text()
+    count, errors = audit_bottom_rail(text) if family == "HGRT" else audit(text, family)
     print(f'{family} source table: {count} dimension/mass cells checked; {len(errors)} differences')
     for error in errors:
         print(error)
