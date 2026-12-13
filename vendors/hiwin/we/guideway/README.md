@@ -54,6 +54,8 @@ reinforced caps and bolts are not modeled.
 been back-solved and no conflict between printed values is declared.
 
 `src/proof.py` overlays the p.75 end view on `T` rails and the p.73/p.74 end views on blocks.
+The p.75 view is generic: no size is designated. Calibration with the requested row is diagnostic only;
+it cannot establish the drawing scale independently or supply drawn-only geometry for that size.
 Block comparisons use the steel body front face at center minus L1/2: the proof runner reads existing face
 edges rather than cutting an interior section. The catalog prints end
 views for some sizes only; other sizes are compared with the shared artwork, and the proof notes state the scale ratio.

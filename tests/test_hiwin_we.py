@@ -339,6 +339,19 @@ class BottomRailProof(unittest.TestCase):
             for text in ('X/Y ratio', 'DECLARED GAP', 'no mass calculation'):
                 self.assertIn(text, notes)
 
+    def test_generic_rail_artwork_does_not_claim_size_specific_evidence(self):
+        from hiwin_we_test import proof
+        for size in BOTTOM:
+            code = f'WER{size}T1000P'
+            with self.subTest(size=size):
+                self.assertIn('size not designated', proof.drawing(code)['source_html'])
+                notes = ' '.join(proof.notes(code, {}, {
+                    'scale_x_vs_y': 1, 'stroke_mm': .1, 'pt_per_mm': 2}))
+                self.assertIn('not an independently established drawing scale', notes)
+                self.assertIn('Do not derive geometry', notes)
+                self.assertIn('does not identify which size', notes)
+                self.assertIn('X/Y scale ratio 1.000000', notes)
+
     def test_block_views_compare_the_block_section(self):
         from hiwin_we_test import proof
         for model, spec in BLOCKS.items():

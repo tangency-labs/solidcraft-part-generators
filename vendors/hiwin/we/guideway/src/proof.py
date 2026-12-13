@@ -58,7 +58,7 @@ def drawing(code):
             raise ValueError('The p.75 end view shows bottom-mounted T rails; no R rail end view is printed alone')
         # The end face precedes the first mounting station and has no hole voids.
         return dict(DRAWINGS[part.size], plane='y', at=0, pad=.1,
-                    source_html='HIWIN G99TE24-2410 (2024), printed p.75; schematic end view')
+                    source_html='HIWIN G99TE24-2410 (2024), printed p.75; generic schematic end view, size not designated')
     model = model_of(part)
     center = 0 if part.kind == 'block' else part.length / (2 * int(part.fields['count']))
     page = BLOCKS[model]['page']
@@ -131,6 +131,11 @@ def notes(code, props, drw):
         result.append('Schematic end view: the X/Y ratio and half-stroke uncertainty are reported once the drawing is read.')
     result.append('No drawn-only dimension was back-solved. Printed labels win; scale distortion alone is not a source conflict.')
     if rail:
+        result.append('DECLARED GAP: p.75 supplies one generic rail end view without a designated size. '
+                      'The requested row supplies WR and HR for a diagnostic calibration only; '
+                      'this is not an independently established drawing scale or evidence for this size. '
+                      'Do not derive geometry from this calibration. A near-unity X/Y ratio does not '
+                      'identify which size the schematic depicts.')
         result += ['DECLARED GAP: raceways, underside relief and rounds are not yet modeled. '
                    'This overlay is diagnostic and establishes no drawing-match claim.',
                    f"DECLARED GAP: printed rail mass {part.spec['rail_kg_m']} kg/m (S1 p.{part.spec['page']}); "
