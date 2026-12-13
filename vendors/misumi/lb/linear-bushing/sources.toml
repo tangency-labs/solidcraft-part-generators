@@ -2058,3 +2058,1722 @@ status = "labelled"
 source = ["S1"]
 page = "375"
 note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4. Draft, not verified."
+
+[[dimension]]
+id = 1001
+item = "single3 shaft_d_minus"
+value = 0.008
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1002
+item = "single3 outer_d_minus"
+value = 0.009
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1003
+item = "single3 length_minus"
+value = 0.12
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1004
+item = "single4 shaft_d_minus"
+value = 0.008
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1005
+item = "single4 outer_d_minus"
+value = 0.009
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1006
+item = "single4 length_minus"
+value = 0.12
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1007
+item = "single5 shaft_d_minus"
+value = 0.008
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1008
+item = "single5 outer_d_minus"
+value = 0.009
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1009
+item = "single5 length_minus"
+value = 0.12
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1010
+item = "single5 groove_span_minus"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1011
+item = "single6 shaft_d_minus"
+value = 0.009
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1012
+item = "single6 outer_d_minus"
+value = 0.011
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1013
+item = "single6 length_minus"
+value = 0.2
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1014
+item = "single6 groove_span_minus"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1015
+item = "single8 shaft_d_minus"
+value = 0.009
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1016
+item = "single8 outer_d_minus"
+value = 0.011
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1017
+item = "single8 length_minus"
+value = 0.2
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1018
+item = "single8 groove_span_minus"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1019
+item = "single10 shaft_d_minus"
+value = 0.009
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1020
+item = "single10 outer_d_minus"
+value = 0.013
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1021
+item = "single10 length_minus"
+value = 0.2
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1022
+item = "single10 groove_span_minus"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1023
+item = "single12 shaft_d_minus"
+value = 0.009
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1024
+item = "single12 outer_d_minus"
+value = 0.013
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1025
+item = "single12 length_minus"
+value = 0.2
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1026
+item = "single12 groove_span_minus"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1027
+item = "single13 shaft_d_minus"
+value = 0.009
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1028
+item = "single13 outer_d_minus"
+value = 0.013
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1029
+item = "single13 length_minus"
+value = 0.2
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1030
+item = "single13 groove_span_minus"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1031
+item = "single16 shaft_d_minus"
+value = 0.009
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1032
+item = "single16 outer_d_minus"
+value = 0.013
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1033
+item = "single16 length_minus"
+value = 0.2
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1034
+item = "single16 groove_span_minus"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1035
+item = "single20 shaft_d_minus"
+value = 0.01
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1036
+item = "single20 outer_d_minus"
+value = 0.016
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1037
+item = "single20 length_minus"
+value = 0.2
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1038
+item = "single20 groove_span_minus"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1039
+item = "single25 shaft_d_minus"
+value = 0.01
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1040
+item = "single25 outer_d_minus"
+value = 0.016
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1041
+item = "single25 length_minus"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1042
+item = "single25 groove_span_minus"
+value = 0.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1043
+item = "single30 shaft_d_minus"
+value = 0.01
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1044
+item = "single30 outer_d_minus"
+value = 0.016
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1045
+item = "single30 length_minus"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1046
+item = "single30 groove_span_minus"
+value = 0.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1047
+item = "single35 shaft_d_minus"
+value = 0.012
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1048
+item = "single35 outer_d_minus"
+value = 0.019
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1049
+item = "single35 length_minus"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1050
+item = "single35 groove_span_minus"
+value = 0.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1051
+item = "single40 shaft_d_minus"
+value = 0.012
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1052
+item = "single40 outer_d_minus"
+value = 0.019
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1053
+item = "single40 length_minus"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1054
+item = "single40 groove_span_minus"
+value = 0.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1055
+item = "single50 shaft_d_minus"
+value = 0.012
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1056
+item = "single50 outer_d_minus"
+value = 0.019
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1057
+item = "single50 length_minus"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1058
+item = "single50 groove_span_minus"
+value = 0.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1059
+item = "double3 shaft_d_minus"
+value = 0.01
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1060
+item = "double3 outer_d_minus"
+value = 0.011
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1061
+item = "double3 length_minus"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1062
+item = "double4 shaft_d_minus"
+value = 0.01
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1063
+item = "double4 outer_d_minus"
+value = 0.011
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1064
+item = "double4 length_minus"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1065
+item = "double5 shaft_d_minus"
+value = 0.01
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1066
+item = "double5 outer_d_minus"
+value = 0.011
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1067
+item = "double5 length_minus"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1068
+item = "double5 groove_span_minus"
+value = 0.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1069
+item = "double6 shaft_d_minus"
+value = 0.01
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1070
+item = "double6 outer_d_minus"
+value = 0.013
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1071
+item = "double6 length_minus"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1072
+item = "double6 groove_span_minus"
+value = 0.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1073
+item = "double8 shaft_d_minus"
+value = 0.01
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1074
+item = "double8 outer_d_minus"
+value = 0.013
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1075
+item = "double8 length_minus"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1076
+item = "double8 groove_span_minus"
+value = 0.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1077
+item = "double10 shaft_d_minus"
+value = 0.01
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1078
+item = "double10 outer_d_minus"
+value = 0.016
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1079
+item = "double10 length_minus"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1080
+item = "double10 groove_span_minus"
+value = 0.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1081
+item = "double12 shaft_d_minus"
+value = 0.01
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1082
+item = "double12 outer_d_minus"
+value = 0.016
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1083
+item = "double12 length_minus"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1084
+item = "double12 groove_span_minus"
+value = 0.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1085
+item = "double13 shaft_d_minus"
+value = 0.01
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1086
+item = "double13 outer_d_minus"
+value = 0.016
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1087
+item = "double13 length_minus"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1088
+item = "double13 groove_span_minus"
+value = 0.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1089
+item = "double16 shaft_d_minus"
+value = 0.01
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1090
+item = "double16 outer_d_minus"
+value = 0.016
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1091
+item = "double16 length_minus"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1092
+item = "double16 groove_span_minus"
+value = 0.5
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1093
+item = "double20 shaft_d_minus"
+value = 0.012
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1094
+item = "double20 outer_d_minus"
+value = 0.019
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1095
+item = "double20 length_minus"
+value = 0.3
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1096
+item = "double20 groove_span_minus"
+value = 0.6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1097
+item = "double25 shaft_d_minus"
+value = 0.012
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1098
+item = "double25 outer_d_minus"
+value = 0.019
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1099
+item = "double25 length_minus"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1100
+item = "double25 groove_span_minus"
+value = 0.6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1101
+item = "double30 shaft_d_minus"
+value = 0.012
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1102
+item = "double30 outer_d_minus"
+value = 0.019
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1103
+item = "double30 length_minus"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1104
+item = "double30 groove_span_minus"
+value = 0.6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1105
+item = "double35 shaft_d_minus"
+value = 0.015
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1106
+item = "double35 outer_d_minus"
+value = 0.022
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1107
+item = "double35 length_minus"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1108
+item = "double35 groove_span_minus"
+value = 0.6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1109
+item = "double40 shaft_d_minus"
+value = 0.015
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1110
+item = "double40 outer_d_minus"
+value = 0.022
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1111
+item = "double40 length_minus"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1112
+item = "double40 groove_span_minus"
+value = 0.6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1113
+item = "double50 shaft_d_minus"
+value = 0.015
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1114
+item = "double50 outer_d_minus"
+value = 0.022
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1115
+item = "double50 length_minus"
+value = 0.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1116
+item = "double50 groove_span_minus"
+value = 0.6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1117
+item = "single3 dynamic_n"
+value = 69
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1118
+item = "single3 static_n"
+value = 105
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1119
+item = "single4 dynamic_n"
+value = 88
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1120
+item = "single4 static_n"
+value = 127
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1121
+item = "single5 dynamic_n"
+value = 167
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1122
+item = "single5 static_n"
+value = 206
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1123
+item = "single6 dynamic_n"
+value = 206
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1124
+item = "single6 static_n"
+value = 265
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1125
+item = "single8 dynamic_n"
+value = 265
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1126
+item = "single8 static_n"
+value = 380
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1127
+item = "single10 dynamic_n"
+value = 372
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1128
+item = "single10 static_n"
+value = 549
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1129
+item = "single12 dynamic_n"
+value = 412
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1130
+item = "single12 static_n"
+value = 598
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1131
+item = "single13 dynamic_n"
+value = 510
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1132
+item = "single13 static_n"
+value = 784
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1133
+item = "single16 dynamic_n"
+value = 775
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1134
+item = "single16 static_n"
+value = 1180
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1135
+item = "single20 dynamic_n"
+value = 882
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1136
+item = "single20 static_n"
+value = 1370
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1137
+item = "single25 dynamic_n"
+value = 980
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1138
+item = "single25 static_n"
+value = 1570
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1139
+item = "single30 dynamic_n"
+value = 1570
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1140
+item = "single30 static_n"
+value = 2740
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1141
+item = "single35 dynamic_n"
+value = 1670
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1142
+item = "single35 static_n"
+value = 3140
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1143
+item = "single40 dynamic_n"
+value = 2160
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1144
+item = "single40 static_n"
+value = 4020
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1145
+item = "single50 dynamic_n"
+value = 3820
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1146
+item = "single50 static_n"
+value = 7940
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1147
+item = "double3 dynamic_n"
+value = 138
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1148
+item = "double3 static_n"
+value = 210
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1149
+item = "double3 static_moment_nm"
+value = 0.51
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1150
+item = "double4 dynamic_n"
+value = 176
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1151
+item = "double4 static_n"
+value = 254
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1152
+item = "double4 static_moment_nm"
+value = 0.63
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1153
+item = "double5 dynamic_n"
+value = 263
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1154
+item = "double5 static_n"
+value = 412
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1155
+item = "double5 static_moment_nm"
+value = 1.38
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1156
+item = "double6 dynamic_n"
+value = 324
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1157
+item = "double6 static_n"
+value = 529
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1158
+item = "double6 static_moment_nm"
+value = 2.18
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1159
+item = "double8 dynamic_n"
+value = 431
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1160
+item = "double8 static_n"
+value = 784
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1161
+item = "double8 static_moment_nm"
+value = 4.31
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1162
+item = "double10 dynamic_n"
+value = 588
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1163
+item = "double10 static_n"
+value = 1100
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1164
+item = "double10 static_moment_nm"
+value = 7.24
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1165
+item = "double12 dynamic_n"
+value = 657
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1166
+item = "double12 static_n"
+value = 1200
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1167
+item = "double12 static_moment_nm"
+value = 10.9
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1168
+item = "double13 dynamic_n"
+value = 813
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1169
+item = "double13 static_n"
+value = 1570
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1170
+item = "double13 static_moment_nm"
+value = 11.6
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1171
+item = "double16 dynamic_n"
+value = 1230
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1172
+item = "double16 static_n"
+value = 2350
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1173
+item = "double16 static_moment_nm"
+value = 19.7
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1174
+item = "double20 dynamic_n"
+value = 1400
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1175
+item = "double20 static_n"
+value = 2740
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1176
+item = "double20 static_moment_nm"
+value = 26.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1177
+item = "double25 dynamic_n"
+value = 1560
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1178
+item = "double25 static_n"
+value = 3140
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1179
+item = "double25 static_moment_nm"
+value = 43.4
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1180
+item = "double30 dynamic_n"
+value = 2490
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1181
+item = "double30 static_n"
+value = 5490
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1182
+item = "double30 static_moment_nm"
+value = 82.8
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1183
+item = "double35 dynamic_n"
+value = 2650
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1184
+item = "double35 static_n"
+value = 6270
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1185
+item = "double35 static_moment_nm"
+value = 110
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1186
+item = "double40 dynamic_n"
+value = 3430
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1187
+item = "double40 static_n"
+value = 8040
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1188
+item = "double40 static_moment_nm"
+value = 147
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1189
+item = "double50 dynamic_n"
+value = 6080
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1190
+item = "double50 static_n"
+value = 15900
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."
+
+[[dimension]]
+id = 1191
+item = "double50 static_moment_nm"
+value = 397
+status = "labelled"
+source = ["S1"]
+page = "375"
+note = "2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference."

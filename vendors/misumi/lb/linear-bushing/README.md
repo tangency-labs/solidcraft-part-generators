@@ -2,7 +2,7 @@
 
 Version 0.1.0 transcribes the standard straight single and double envelope and retaining-groove dimensions from printed page 375 of the 2019 US catalog. LMU, LMUW, SLMU and SLMUW are registered with grease suffixes L/G/H. No Economy dimensions are used.
 
-The recipe makes the shaft bore and, for sizes 5 and larger, two retaining grooves from the printed B, W and D1 dimensions. Sizes 3 and 4 have no retaining grooves. This is an incomplete port, requires review and has no Checked claim. End rounds, internal components, printed tolerances, other treatments and all flange shapes remain pending. Runtime gaps expose the omitted dimensions. No mass result, proof overlay or rendered preview has been fabricated.
+The recipe makes the shaft bore and, for sizes 5 and larger, two retaining grooves from the printed B, W and D1 dimensions. Sizes 3 and 4 have no retaining grooves. This is an incomplete port, requires review and has no Checked claim. End rounds, internal components, other treatments and all flange shapes remain pending. Runtime gaps expose the omitted dimensions. No mass result, proof overlay or rendered preview has been fabricated.
 
 The checker distinguishes the bore from the outside cylindrical wall and groups
 split faces before measuring. Groove-root diameter has an independent cylindrical-face check. Both groove widths and the spacing between inner groove walls use independent
@@ -14,3 +14,5 @@ or H). Unknown types are invalid; 192 recognized pending types from catalog spre
 Length, tapping and finish alterations are refused. Grease suffixes remain
 part of the inserted part number. These rules do not establish geometry
 coverage for the pending types.
+
+The independent checker uses the printed unilateral tolerance bands for shaft diameter, untreated outside diameter, length and groove spacing. `data/tolerances.csv` records the magnitude of each negative deviation; the upper deviation is zero. Groove width and root diameter have no printed tolerance on page 375 and retain the dimensional precision check. `data/ratings.csv` transcribes dynamic/static loads and the double type static moment. These ratings are physical-testing GAPs; geometry cannot establish bearing capacity. Both tables cite S1, printed page 375. Treated outside-diameter tolerance bands are outside the current untreated-type coverage.

@@ -14,7 +14,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |----|----------|-----|-----------|
 | S1 | MISUMI FA 2019 US standard straight single and double dimension tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf | 375 |
 
-228 cited rows (228 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+419 cited rows (419 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -246,13 +246,206 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 238 | double50 groove_d | 76.5 | S1 | 375 | labelled |
 | 239 | double50 end_r | 1.5 | S1 | 375 | labelled |
 | 240 | double50 mass_g | 3100 | S1 | 375 | labelled |
+| 1001 | single3 shaft_d_minus | 0.008 | S1 | 375 | labelled |
+| 1002 | single3 outer_d_minus | 0.009 | S1 | 375 | labelled |
+| 1003 | single3 length_minus | 0.12 | S1 | 375 | labelled |
+| 1004 | single4 shaft_d_minus | 0.008 | S1 | 375 | labelled |
+| 1005 | single4 outer_d_minus | 0.009 | S1 | 375 | labelled |
+| 1006 | single4 length_minus | 0.12 | S1 | 375 | labelled |
+| 1007 | single5 shaft_d_minus | 0.008 | S1 | 375 | labelled |
+| 1008 | single5 outer_d_minus | 0.009 | S1 | 375 | labelled |
+| 1009 | single5 length_minus | 0.12 | S1 | 375 | labelled |
+| 1010 | single5 groove_span_minus | 0.4 | S1 | 375 | labelled |
+| 1011 | single6 shaft_d_minus | 0.009 | S1 | 375 | labelled |
+| 1012 | single6 outer_d_minus | 0.011 | S1 | 375 | labelled |
+| 1013 | single6 length_minus | 0.2 | S1 | 375 | labelled |
+| 1014 | single6 groove_span_minus | 0.4 | S1 | 375 | labelled |
+| 1015 | single8 shaft_d_minus | 0.009 | S1 | 375 | labelled |
+| 1016 | single8 outer_d_minus | 0.011 | S1 | 375 | labelled |
+| 1017 | single8 length_minus | 0.2 | S1 | 375 | labelled |
+| 1018 | single8 groove_span_minus | 0.4 | S1 | 375 | labelled |
+| 1019 | single10 shaft_d_minus | 0.009 | S1 | 375 | labelled |
+| 1020 | single10 outer_d_minus | 0.013 | S1 | 375 | labelled |
+| 1021 | single10 length_minus | 0.2 | S1 | 375 | labelled |
+| 1022 | single10 groove_span_minus | 0.4 | S1 | 375 | labelled |
+| 1023 | single12 shaft_d_minus | 0.009 | S1 | 375 | labelled |
+| 1024 | single12 outer_d_minus | 0.013 | S1 | 375 | labelled |
+| 1025 | single12 length_minus | 0.2 | S1 | 375 | labelled |
+| 1026 | single12 groove_span_minus | 0.4 | S1 | 375 | labelled |
+| 1027 | single13 shaft_d_minus | 0.009 | S1 | 375 | labelled |
+| 1028 | single13 outer_d_minus | 0.013 | S1 | 375 | labelled |
+| 1029 | single13 length_minus | 0.2 | S1 | 375 | labelled |
+| 1030 | single13 groove_span_minus | 0.4 | S1 | 375 | labelled |
+| 1031 | single16 shaft_d_minus | 0.009 | S1 | 375 | labelled |
+| 1032 | single16 outer_d_minus | 0.013 | S1 | 375 | labelled |
+| 1033 | single16 length_minus | 0.2 | S1 | 375 | labelled |
+| 1034 | single16 groove_span_minus | 0.4 | S1 | 375 | labelled |
+| 1035 | single20 shaft_d_minus | 0.01 | S1 | 375 | labelled |
+| 1036 | single20 outer_d_minus | 0.016 | S1 | 375 | labelled |
+| 1037 | single20 length_minus | 0.2 | S1 | 375 | labelled |
+| 1038 | single20 groove_span_minus | 0.4 | S1 | 375 | labelled |
+| 1039 | single25 shaft_d_minus | 0.01 | S1 | 375 | labelled |
+| 1040 | single25 outer_d_minus | 0.016 | S1 | 375 | labelled |
+| 1041 | single25 length_minus | 0.3 | S1 | 375 | labelled |
+| 1042 | single25 groove_span_minus | 0.5 | S1 | 375 | labelled |
+| 1043 | single30 shaft_d_minus | 0.01 | S1 | 375 | labelled |
+| 1044 | single30 outer_d_minus | 0.016 | S1 | 375 | labelled |
+| 1045 | single30 length_minus | 0.3 | S1 | 375 | labelled |
+| 1046 | single30 groove_span_minus | 0.5 | S1 | 375 | labelled |
+| 1047 | single35 shaft_d_minus | 0.012 | S1 | 375 | labelled |
+| 1048 | single35 outer_d_minus | 0.019 | S1 | 375 | labelled |
+| 1049 | single35 length_minus | 0.3 | S1 | 375 | labelled |
+| 1050 | single35 groove_span_minus | 0.5 | S1 | 375 | labelled |
+| 1051 | single40 shaft_d_minus | 0.012 | S1 | 375 | labelled |
+| 1052 | single40 outer_d_minus | 0.019 | S1 | 375 | labelled |
+| 1053 | single40 length_minus | 0.3 | S1 | 375 | labelled |
+| 1054 | single40 groove_span_minus | 0.5 | S1 | 375 | labelled |
+| 1055 | single50 shaft_d_minus | 0.012 | S1 | 375 | labelled |
+| 1056 | single50 outer_d_minus | 0.019 | S1 | 375 | labelled |
+| 1057 | single50 length_minus | 0.3 | S1 | 375 | labelled |
+| 1058 | single50 groove_span_minus | 0.5 | S1 | 375 | labelled |
+| 1059 | double3 shaft_d_minus | 0.01 | S1 | 375 | labelled |
+| 1060 | double3 outer_d_minus | 0.011 | S1 | 375 | labelled |
+| 1061 | double3 length_minus | 0.3 | S1 | 375 | labelled |
+| 1062 | double4 shaft_d_minus | 0.01 | S1 | 375 | labelled |
+| 1063 | double4 outer_d_minus | 0.011 | S1 | 375 | labelled |
+| 1064 | double4 length_minus | 0.3 | S1 | 375 | labelled |
+| 1065 | double5 shaft_d_minus | 0.01 | S1 | 375 | labelled |
+| 1066 | double5 outer_d_minus | 0.011 | S1 | 375 | labelled |
+| 1067 | double5 length_minus | 0.3 | S1 | 375 | labelled |
+| 1068 | double5 groove_span_minus | 0.5 | S1 | 375 | labelled |
+| 1069 | double6 shaft_d_minus | 0.01 | S1 | 375 | labelled |
+| 1070 | double6 outer_d_minus | 0.013 | S1 | 375 | labelled |
+| 1071 | double6 length_minus | 0.3 | S1 | 375 | labelled |
+| 1072 | double6 groove_span_minus | 0.5 | S1 | 375 | labelled |
+| 1073 | double8 shaft_d_minus | 0.01 | S1 | 375 | labelled |
+| 1074 | double8 outer_d_minus | 0.013 | S1 | 375 | labelled |
+| 1075 | double8 length_minus | 0.3 | S1 | 375 | labelled |
+| 1076 | double8 groove_span_minus | 0.5 | S1 | 375 | labelled |
+| 1077 | double10 shaft_d_minus | 0.01 | S1 | 375 | labelled |
+| 1078 | double10 outer_d_minus | 0.016 | S1 | 375 | labelled |
+| 1079 | double10 length_minus | 0.3 | S1 | 375 | labelled |
+| 1080 | double10 groove_span_minus | 0.5 | S1 | 375 | labelled |
+| 1081 | double12 shaft_d_minus | 0.01 | S1 | 375 | labelled |
+| 1082 | double12 outer_d_minus | 0.016 | S1 | 375 | labelled |
+| 1083 | double12 length_minus | 0.3 | S1 | 375 | labelled |
+| 1084 | double12 groove_span_minus | 0.5 | S1 | 375 | labelled |
+| 1085 | double13 shaft_d_minus | 0.01 | S1 | 375 | labelled |
+| 1086 | double13 outer_d_minus | 0.016 | S1 | 375 | labelled |
+| 1087 | double13 length_minus | 0.3 | S1 | 375 | labelled |
+| 1088 | double13 groove_span_minus | 0.5 | S1 | 375 | labelled |
+| 1089 | double16 shaft_d_minus | 0.01 | S1 | 375 | labelled |
+| 1090 | double16 outer_d_minus | 0.016 | S1 | 375 | labelled |
+| 1091 | double16 length_minus | 0.3 | S1 | 375 | labelled |
+| 1092 | double16 groove_span_minus | 0.5 | S1 | 375 | labelled |
+| 1093 | double20 shaft_d_minus | 0.012 | S1 | 375 | labelled |
+| 1094 | double20 outer_d_minus | 0.019 | S1 | 375 | labelled |
+| 1095 | double20 length_minus | 0.3 | S1 | 375 | labelled |
+| 1096 | double20 groove_span_minus | 0.6 | S1 | 375 | labelled |
+| 1097 | double25 shaft_d_minus | 0.012 | S1 | 375 | labelled |
+| 1098 | double25 outer_d_minus | 0.019 | S1 | 375 | labelled |
+| 1099 | double25 length_minus | 0.4 | S1 | 375 | labelled |
+| 1100 | double25 groove_span_minus | 0.6 | S1 | 375 | labelled |
+| 1101 | double30 shaft_d_minus | 0.012 | S1 | 375 | labelled |
+| 1102 | double30 outer_d_minus | 0.019 | S1 | 375 | labelled |
+| 1103 | double30 length_minus | 0.4 | S1 | 375 | labelled |
+| 1104 | double30 groove_span_minus | 0.6 | S1 | 375 | labelled |
+| 1105 | double35 shaft_d_minus | 0.015 | S1 | 375 | labelled |
+| 1106 | double35 outer_d_minus | 0.022 | S1 | 375 | labelled |
+| 1107 | double35 length_minus | 0.4 | S1 | 375 | labelled |
+| 1108 | double35 groove_span_minus | 0.6 | S1 | 375 | labelled |
+| 1109 | double40 shaft_d_minus | 0.015 | S1 | 375 | labelled |
+| 1110 | double40 outer_d_minus | 0.022 | S1 | 375 | labelled |
+| 1111 | double40 length_minus | 0.4 | S1 | 375 | labelled |
+| 1112 | double40 groove_span_minus | 0.6 | S1 | 375 | labelled |
+| 1113 | double50 shaft_d_minus | 0.015 | S1 | 375 | labelled |
+| 1114 | double50 outer_d_minus | 0.022 | S1 | 375 | labelled |
+| 1115 | double50 length_minus | 0.4 | S1 | 375 | labelled |
+| 1116 | double50 groove_span_minus | 0.6 | S1 | 375 | labelled |
+| 1117 | single3 dynamic_n | 69 | S1 | 375 | labelled |
+| 1118 | single3 static_n | 105 | S1 | 375 | labelled |
+| 1119 | single4 dynamic_n | 88 | S1 | 375 | labelled |
+| 1120 | single4 static_n | 127 | S1 | 375 | labelled |
+| 1121 | single5 dynamic_n | 167 | S1 | 375 | labelled |
+| 1122 | single5 static_n | 206 | S1 | 375 | labelled |
+| 1123 | single6 dynamic_n | 206 | S1 | 375 | labelled |
+| 1124 | single6 static_n | 265 | S1 | 375 | labelled |
+| 1125 | single8 dynamic_n | 265 | S1 | 375 | labelled |
+| 1126 | single8 static_n | 380 | S1 | 375 | labelled |
+| 1127 | single10 dynamic_n | 372 | S1 | 375 | labelled |
+| 1128 | single10 static_n | 549 | S1 | 375 | labelled |
+| 1129 | single12 dynamic_n | 412 | S1 | 375 | labelled |
+| 1130 | single12 static_n | 598 | S1 | 375 | labelled |
+| 1131 | single13 dynamic_n | 510 | S1 | 375 | labelled |
+| 1132 | single13 static_n | 784 | S1 | 375 | labelled |
+| 1133 | single16 dynamic_n | 775 | S1 | 375 | labelled |
+| 1134 | single16 static_n | 1180 | S1 | 375 | labelled |
+| 1135 | single20 dynamic_n | 882 | S1 | 375 | labelled |
+| 1136 | single20 static_n | 1370 | S1 | 375 | labelled |
+| 1137 | single25 dynamic_n | 980 | S1 | 375 | labelled |
+| 1138 | single25 static_n | 1570 | S1 | 375 | labelled |
+| 1139 | single30 dynamic_n | 1570 | S1 | 375 | labelled |
+| 1140 | single30 static_n | 2740 | S1 | 375 | labelled |
+| 1141 | single35 dynamic_n | 1670 | S1 | 375 | labelled |
+| 1142 | single35 static_n | 3140 | S1 | 375 | labelled |
+| 1143 | single40 dynamic_n | 2160 | S1 | 375 | labelled |
+| 1144 | single40 static_n | 4020 | S1 | 375 | labelled |
+| 1145 | single50 dynamic_n | 3820 | S1 | 375 | labelled |
+| 1146 | single50 static_n | 7940 | S1 | 375 | labelled |
+| 1147 | double3 dynamic_n | 138 | S1 | 375 | labelled |
+| 1148 | double3 static_n | 210 | S1 | 375 | labelled |
+| 1149 | double3 static_moment_nm | 0.51 | S1 | 375 | labelled |
+| 1150 | double4 dynamic_n | 176 | S1 | 375 | labelled |
+| 1151 | double4 static_n | 254 | S1 | 375 | labelled |
+| 1152 | double4 static_moment_nm | 0.63 | S1 | 375 | labelled |
+| 1153 | double5 dynamic_n | 263 | S1 | 375 | labelled |
+| 1154 | double5 static_n | 412 | S1 | 375 | labelled |
+| 1155 | double5 static_moment_nm | 1.38 | S1 | 375 | labelled |
+| 1156 | double6 dynamic_n | 324 | S1 | 375 | labelled |
+| 1157 | double6 static_n | 529 | S1 | 375 | labelled |
+| 1158 | double6 static_moment_nm | 2.18 | S1 | 375 | labelled |
+| 1159 | double8 dynamic_n | 431 | S1 | 375 | labelled |
+| 1160 | double8 static_n | 784 | S1 | 375 | labelled |
+| 1161 | double8 static_moment_nm | 4.31 | S1 | 375 | labelled |
+| 1162 | double10 dynamic_n | 588 | S1 | 375 | labelled |
+| 1163 | double10 static_n | 1100 | S1 | 375 | labelled |
+| 1164 | double10 static_moment_nm | 7.24 | S1 | 375 | labelled |
+| 1165 | double12 dynamic_n | 657 | S1 | 375 | labelled |
+| 1166 | double12 static_n | 1200 | S1 | 375 | labelled |
+| 1167 | double12 static_moment_nm | 10.9 | S1 | 375 | labelled |
+| 1168 | double13 dynamic_n | 813 | S1 | 375 | labelled |
+| 1169 | double13 static_n | 1570 | S1 | 375 | labelled |
+| 1170 | double13 static_moment_nm | 11.6 | S1 | 375 | labelled |
+| 1171 | double16 dynamic_n | 1230 | S1 | 375 | labelled |
+| 1172 | double16 static_n | 2350 | S1 | 375 | labelled |
+| 1173 | double16 static_moment_nm | 19.7 | S1 | 375 | labelled |
+| 1174 | double20 dynamic_n | 1400 | S1 | 375 | labelled |
+| 1175 | double20 static_n | 2740 | S1 | 375 | labelled |
+| 1176 | double20 static_moment_nm | 26.8 | S1 | 375 | labelled |
+| 1177 | double25 dynamic_n | 1560 | S1 | 375 | labelled |
+| 1178 | double25 static_n | 3140 | S1 | 375 | labelled |
+| 1179 | double25 static_moment_nm | 43.4 | S1 | 375 | labelled |
+| 1180 | double30 dynamic_n | 2490 | S1 | 375 | labelled |
+| 1181 | double30 static_n | 5490 | S1 | 375 | labelled |
+| 1182 | double30 static_moment_nm | 82.8 | S1 | 375 | labelled |
+| 1183 | double35 dynamic_n | 2650 | S1 | 375 | labelled |
+| 1184 | double35 static_n | 6270 | S1 | 375 | labelled |
+| 1185 | double35 static_moment_nm | 110 | S1 | 375 | labelled |
+| 1186 | double40 dynamic_n | 3430 | S1 | 375 | labelled |
+| 1187 | double40 static_n | 8040 | S1 | 375 | labelled |
+| 1188 | double40 static_moment_nm | 147 | S1 | 375 | labelled |
+| 1189 | double50 dynamic_n | 6080 | S1 | 375 | labelled |
+| 1190 | double50 static_n | 15900 | S1 | 375 | labelled |
+| 1191 | double50 static_moment_nm | 397 | S1 | 375 | labelled |
 
 Data tables (every row cites a source id and page):
 
+- `data/ratings.csv`: 30 rows
 - `data/sizes.csv`: 30 rows
+- `data/tolerances.csv`: 30 rows
 - `data/types.csv`: 4 rows
 
-Sources hash: `sha256:46e9e129db547732b5f934b46d527a984c1adb3795cb75ee95cde7bd4217bb50` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:6fd2a54db6af5780f24afce3656f3f6771c71951e0151850ce426cef3b79c210` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -271,7 +464,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Retaining grooves awaiting CI validation; end rounds not modeled
 - Balls, retainer, seals and lubrication not modeled
 - Flanged, pilot, center flanged, compact, short and treated types pending
-- Printed tolerances and load ratings pending transcription
+- Printed tolerance bands checked; load ratings are declared physical-testing GAPs
 - Mass comparison GAP: no sourced density; no drawing overlay yet
 
 ## Stamp stored on a placed part
@@ -281,7 +474,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lb.linear-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:46e9e129db547732b5f934b46d527a984c1adb3795cb75ee95cde7bd4217bb50"
+  "sources_hash": "sha256:6fd2a54db6af5780f24afce3656f3f6771c71951e0151850ce426cef3b79c210"
 }
 ```
 

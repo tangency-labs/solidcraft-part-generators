@@ -1,6 +1,21 @@
 """Independent envelope, bore and retaining-groove checks; remaining gaps are explicit."""
 import math
 from runtime.check import Rows, run_measure, hole_cylinders
+from .bushing import read
+
+TOLERANCES = {r["key"]: r for r in read("tolerances")}
+RATINGS = {r["key"]: r for r in read("ratings")}
+
+
+def dimension(rows, part, name, key, actual):
+    """Check the printed unilateral band, including both boundary values."""
+    nominal = float(part.spec[key])
+    minus = float(TOLERANCES[part.size].get(key + "_minus") or 0)
+    if minus:
+        rows.num(name, nominal - minus/2, actual, minus/2 + 1e-9,
+                 "S1 p.375", f"Printed nominal {nominal:g} mm; deviations -{minus:g}/+0 mm")
+    else:
+        rows.num(name, nominal, actual, .005, "S1 p.375")
 def check(part, design, out):
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':part.code}}]
@@ -26,7 +41,7 @@ def check(part, design, out):
     bounds = body.get('bbox', {})
     lo, hi = bounds.get('min'), bounds.get('max')
     for axis, key in ((0,'length'),(1,'outer_d'),(2,'outer_d')):
-        rows.num(key+str(axis), float(part.spec[key]), hi[axis]-lo[axis] if lo and hi else None, .005, 'S1 p.375')
+        dimension(rows, part, key+str(axis), key, hi[axis]-lo[axis] if lo and hi else None)
     # The helper groups cylindrical surfaces, including the outside of the sleeve.
     # Select the innermost coaxial wall without using the expected shaft diameter.
     cylinders = [h for h in hole_cylinders(faces)
@@ -34,7 +49,7 @@ def check(part, design, out):
                  and math.hypot(h['origin'][1], h['origin'][2]) < .005]
     radii = sorted(h['radius'] for h in cylinders)
     bore = 2*radii[0] if len(radii) >= 2 else None
-    rows.num('shaft bore', float(part.spec['shaft_d']), bore, .005, 'S1 p.375')
+    dimension(rows, part, 'shaft bore', 'shaft_d', bore)
     if float(part.spec['groove_w']):
         # Root diameter is the intermediate coaxial cylinder, independent of
         # the expected root value.
@@ -44,13 +59,17 @@ def check(part, design, out):
         for index, (name, key) in enumerate((('groove_w first', 'groove_w'),
                                              ('groove_w last', 'groove_w'),
                                              ('groove_span', 'groove_span'))):
-            rows.num(name, float(part.spec[key]),
-                     distances[index] if index < len(distances) else None,
-                     .005, 'S1 p.375')
+            dimension(rows, part, name, key,
+                      distances[index] if index < len(distances) else None)
     for key in ('end_r','mass_g'):
         # No independent measurement exists for these dimensions. Rows.gap treats
         # None as a failed measurement, so record an explicit declaration rather
         # than substituting volume (mm3) for a length (mm) or mass (g).
         rows.rows.append(('GAP', key, f"{float(part.spec[key]):.4g}", '-', '',
                           'S1 p.375', 'DECLARED GAP: End rounds not modeled; mass has no sourced density.'))
+    for key in ('dynamic_n', 'static_n', 'static_moment_nm'):
+        value = RATINGS[part.size][key]
+        if value:
+            rows.rows.append(('GAP', key, value, '-', '', 'S1 p.375',
+                              'DECLARED GAP: Load ratings require physical testing; not inferred from geometry.'))
     return rows

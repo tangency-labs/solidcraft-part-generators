@@ -121,12 +121,12 @@ class LinearBushingCheck(unittest.TestCase):
     def test_omissions_are_gaps_without_invented_measurements(self):
         gaps = [r for r in self.measure() if r[0] == 'GAP']
         self.assertEqual({r[1] for r in gaps},
-                         {'end_r', 'mass_g'})
+                         {'end_r', 'mass_g', 'dynamic_n', 'static_n'})
         self.assertTrue(all(r[3] == '-' for r in gaps))
 
     def test_wrong_or_missing_groove_measurements_fail(self):
         for distances in ([1.4, 1.3, 20.4], [1.3, 1.4, 20.4],
-                          [1.3, 1.3, 20.5], [None, None, None], []):
+                          [1.3, 1.3, 20.5], [1.3, 1.3, 19.9], [None, None, None], []):
             with self.subTest(distances=distances):
                 rows = self.measure(distances=distances)
                 self.assertTrue(any(r[0] is False and r[1].startswith('groove_')
@@ -164,3 +164,31 @@ class LinearBushingLands(unittest.TestCase):
                     self.assertLess(float(values['param:groove_d']), float(spec['outer_d']))
                 else:
                     self.assertEqual(float(values['param:groove_d']), float(spec['outer_d']))
+
+
+class LinearBushingToleranceBands(unittest.TestCase):
+    def test_every_printed_tolerance_boundary_and_outside(self):
+        from runtime.check import Rows
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        mod, checker = gen.module('bushing'), gen.module('check')
+        self.assertEqual(set(checker.TOLERANCES), set(mod.SIZES))
+        self.assertEqual(set(checker.RATINGS), set(mod.SIZES))
+        for size, spec in mod.SIZES.items():
+            part = mod.parse(('LMUW' if size.startswith('double') else 'LMU') + spec['shaft_d'])
+            for key in ('shaft_d', 'outer_d', 'length', 'groove_span'):
+                minus = checker.TOLERANCES[size][key+'_minus']
+                if not minus:
+                    continue
+                nominal, minus = float(spec[key]), float(minus)
+                for actual, expected in ((nominal, True), (nominal-minus, True),
+                                         (nominal+.0001, False), (nominal-minus-.0001, False),
+                                         (None, False)):
+                    with self.subTest(size=size, key=key, actual=actual):
+                        rows = Rows()
+                        checker.dimension(rows, part, key, key, actual)
+                        self.assertIs(rows.rows[0][0], expected)
+
+    def test_only_double_types_have_printed_static_moments(self):
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        for key, row in gen.module('check').RATINGS.items():
+            self.assertEqual(bool(row['static_moment_nm']), key.startswith('double'))
