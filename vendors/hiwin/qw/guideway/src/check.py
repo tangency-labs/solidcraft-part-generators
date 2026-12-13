@@ -55,7 +55,9 @@ def flange_depth(faces, point, diameter, top, bottom):
     to locate the access ceiling. Plane normals describe the supporting
     surface and need not follow the orientation of a trimmed face. The
     ceiling is the deepest horizontal face at this pocket; the shallower
-    thread shoulder must not be mistaken for it.
+    thread shoulder must not be mistaken for it. A lone shoulder plane
+    cannot establish the access ceiling: CI observations at H - T are
+    not measurements of T1, even when a coaxial pocket cylinder exists.
     """
     pockets = [c['radius'] for c in hole_cylinders(faces)
                if abs(c['axis'][2]) > .999 and 2 * c['radius'] > diameter + .25
@@ -202,7 +204,8 @@ def evaluate_block(part, measurement, faces, nipple=None):
                                                cylinder=cylinder))
                     diagnostic = (f'Unresolved access ceiling at {point}: nearby horizontal faces '
                                   f'and cylinders {nearby}; measured depth candidates '
-                                  f'{floor_depths(faces, point[0], point[1], diameter, top, lo[2])}')
+                                  f'{floor_depths(faces, point[0], point[1], diameter, top, lo[2])}; '
+                                  'a lone thread shoulder does not establish T1')
                 rows.num(f'T1 flange thickness {i+1}', float(spec['T1']),
                          thickness, TOL, source, diagnostic)
         else:

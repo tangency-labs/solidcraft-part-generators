@@ -2,6 +2,7 @@
 import copy
 import dataclasses
 import importlib.util
+import json
 from pathlib import Path
 import sys
 import types
@@ -253,6 +254,29 @@ class QWMeasurementTests(unittest.TestCase):
 
     def failures(self, rows):
         return [r[1] for r in rows.rows if r[0] is False]
+
+    def test_ci_faces_identify_thread_shoulders_not_flange_ceilings(self):
+        # Real CI observations, not synthetic geometry or expected-value probes.
+        observations = json.loads((ROOT / 'tests/fixtures/hiwin_qw_ci_flange.json').read_text())
+        self.assertEqual(len({item['code'] for item in observations}), 11)
+        for item in observations:
+            part = qw.parse(item['code'])
+            spec = part.spec
+            top, bottom = float(spec['H']), float(spec['H1'])
+            diameter = float(spec['M'][1:].split('x')[0])
+            with self.subTest(code=item['code'], point=item['point']):
+                depths = self.check.floor_depths(item['faces'], *item['point'][:2],
+                                                 diameter, top, bottom)
+                self.assertEqual(len(depths), 1)
+                self.assertAlmostEqual(depths[0], float(spec['T']))
+                self.assertNotAlmostEqual(depths[0], item['expected'])
+                self.assertIsNone(self.check.flange_depth(
+                    item['faces'], item['point'], diameter, top, bottom))
+                # Even a measured coaxial access cylinder cannot turn the
+                # sole observed shoulder into evidence for a second plane.
+                faces = item['faces'] + [bore(1.5 * diameter, *item['point'][:2])]
+                self.assertIsNone(self.check.flange_depth(
+                    faces, item['point'], diameter, top, bottom))
 
     def test_flange_ceiling_uses_measured_pocket_radius(self):
         for code in all_block_codes():
