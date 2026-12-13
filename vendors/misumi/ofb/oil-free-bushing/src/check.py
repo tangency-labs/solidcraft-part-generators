@@ -5,6 +5,7 @@ independent transcription and corresponding geometry before registration.
 """
 from runtime.check import GAP, Rows, hole_cylinders, run_measure
 from .straight import catalogue
+from .end_details import details
 
 
 def evaluate(code, measurement, faces):
@@ -49,8 +50,11 @@ def evaluate(code, measurement, faces):
              'Nominal N with interval propagated from printed d F7 and D m6 limits.')
     # Rows.gap treats a missing measurement as FAIL. These declared omissions
     # have no honest measurement, so emit explicit GAP tuples without inventing one.
-    rows.rows.append((GAP, 'guide and end treatments', 'printed ranges', '-', '', source,
-                      'Not modeled; nominal envelope does not establish end-treatment compliance.'))
+    for detail in details(spec['type']):
+        limits = detail['lower'] + ' to ' + detail['upper'] + ' ' + detail['unit']
+        citation = detail['source'] + ' 2019 US p.' + detail['page']
+        rows.rows.append((GAP, detail['dimension'], limits, '-', '', citation,
+                          detail['view'] + ': printed dimension; not modeled.'))
     rows.rows.append((GAP, 'surface roughness', 'printed finish',
                       '-', '', source,
                       'Manufacturing finish is not geometry; no surface texture measurement is available.'))

@@ -59,3 +59,11 @@ minus 0.2 mm. Independent checks compare actual dimensions with the printed
 intervals. Nominal dimensions fail these checks. N is a nominal reference wall;
 its interval is propagated from the two printed diameter fits. This change does
 not complete the inlet guide or end treatments and carries no mass claim.
+
+`data/straight-end-details.csv` now records the printed end-detail labels on
+pp.442–443. MPBZ has six labels: chamfer C, inlet extent and angle, and
+detail A radius, angle and extent. MPBZU has three: outer and inner radii
+(two places each), and inlet diameter deviation from nominal D. These are
+not ordering options. The checker emits a separate sourced runtime GAP for
+each omitted label at every size, rather than hiding them in one general row.
+No geometry or measured value is claimed for these omitted features.

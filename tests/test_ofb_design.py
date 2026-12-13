@@ -45,7 +45,7 @@ class StraightDesign(unittest.TestCase):
         rows = evaluate('MPBZ5-8', {}, []).rows
         self.assertTrue(any(r[0] is False and r[1] == 'd bore diameter' for r in rows))
         gaps = [r for r in rows if r[0] == 'GAP']
-        self.assertEqual(len(gaps), 2)
+        self.assertEqual(len(gaps), 7)
         self.assertTrue(all(r[0] is not False for r in gaps))
 
     def test_measurements_drive_rows_including_missing_bore(self):
@@ -96,3 +96,28 @@ class StraightDesign(unittest.TestCase):
                 self.assertEqual(tuple(float(SIZES[key][field]) for field in (
                     'bore_lower_mm', 'bore_upper_mm', 'outer_lower_mm', 'outer_upper_mm')),
                     tuple(map(float, values)))
+
+    def test_printed_end_details_stay_gaps_for_every_size(self):
+        from ofb_design_src.end_details import details
+        for kind, size in SIZES:
+            spec = SIZES[kind, size]
+            rows = evaluate(kind + size + '-' + spec['lengths_mm'].split('|')[0], {}, []).rows
+            expected = details(kind)
+            self.assertEqual(len(expected), 6 if kind == 'MPBZ' else 3)
+            for detail in expected:
+                matches = [r for r in rows if r[1] == detail['dimension']]
+                self.assertEqual(len(matches), 1)
+                self.assertEqual(matches[0][0], 'GAP')
+                self.assertIn('p.' + spec['page'], matches[0][5])
+                self.assertLessEqual(float(detail['lower']), float(detail['upper']))
+
+    def test_end_detail_labels_match_printed_ranges(self):
+        from ofb_design_src.end_details import details
+        expected = {
+            'MPBZ': [(0.3, 0.5, 'mm'), (1, 3, 'mm'), (15, 15, 'deg'),
+                     (1, 3, 'mm'), (10, 10, 'deg'), (0, 4, 'mm')],
+            'MPBZU': [(0.2, 0.3, 'mm'), (0.5, 1, 'mm'), (-0.05, -0.03, 'mm')],
+        }
+        for kind, printed in expected.items():
+            self.assertEqual([(float(r['lower']), float(r['upper']), r['unit'])
+                              for r in details(kind)], printed)

@@ -8,7 +8,7 @@ catalogue = "MISUMI FA 2019 US: oil-free bushings, standard straight MPBZ orderi
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0442_001.pdf"
 pages = "442: MPBZ d F7, D m6, N, discrete L table and length deviations"
 status = "published"
-notes = "Fit deviations are transcribed per size from the ordering table; L deviations -0.3/-0.1 mm from the side view. Recipe uses interval midpoints, not nominal sizes. N is nominal wall thickness; its check propagates the d and D fit intervals. Housing and rotation stopper dimensions are reference assembly advice, not bushing dimensions. End treatments and guide ranges remain unmodeled. No mass or density claim."
+notes = "Fit deviations are transcribed per size from the ordering table; L deviations -0.3/-0.1 mm from the side view. Recipe uses interval midpoints, not nominal sizes. N is nominal wall thickness; its check propagates the d and D fit intervals. Housing and rotation stopper dimensions are reference assembly advice, not bushing dimensions. Printed end-detail ranges are transcribed in straight-end-details.csv from the side view and detail A where present. Each omitted label is a separate runtime GAP; geometry remains unmodeled. No mass or density claim."
 
 [[source]]
 id = "US443"
@@ -16,7 +16,7 @@ catalogue = "MISUMI FA 2019 US: oil-free bushings, thin-wall straight MPBZU orde
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0442_001.pdf"
 pages = "443: MPBZU d F7, D m6, N, discrete L table and length deviations"
 status = "published"
-notes = "Fit deviations are transcribed per size from the ordering table; L deviations -0.3/-0.1 mm from the side view. Recipe uses interval midpoints, not nominal sizes. N is nominal wall thickness; its check propagates the d and D fit intervals. Housing and rotation stopper dimensions are reference assembly advice, not bushing dimensions. End treatments and guide ranges remain unmodeled. No mass or density claim."
+notes = "Fit deviations are transcribed per size from the ordering table; L deviations -0.3/-0.1 mm from the side view. Recipe uses interval midpoints, not nominal sizes. N is nominal wall thickness; its check propagates the d and D fit intervals. Housing and rotation stopper dimensions are reference assembly advice, not bushing dimensions. Printed end-detail ranges are transcribed in straight-end-details.csv from the side view and detail A where present. Each omitted label is a separate runtime GAP; geometry remains unmodeled. No mass or density claim."
 
 [[source]]
 id = "US449"
