@@ -1,11 +1,48 @@
+fn require_integer(number, message) {
+    for digit in number.chars() {
+        let bad = digit_ok(digit);
+        if bad { refuse("invalid", message); }
+    }
+}
+fn unique_option(used, label) {
+    if used { refuse("invalid", "duplicate " + label); }
+}
+fn digit_ok(digit) {
+    let text = digit.to_string();
+    !"0123456789".contains(text)
+}
+fn unknown_type(typ) {
+        let known = table("unmodelled", typ, "source");
+        let rule_8 = known != ();
+        if rule_8 { refuse("unmodelled", "valid type, not modeled"); }
+        let rule_9 = typ.ends_with("PG") || typ.ends_with("PU") || typ.ends_with("PH") || typ.ends_with("HU");
+        if rule_9 {
+            refuse("invalid", "stepped types are ordered L-F-P-M[-T]-SC[-LKC] (US pp.248, 252); F, P, T and SC in 1 mm increments");
+        }
+        for letter in ["T", "C", "W", "Z"] {
+            let stem = typ.sub_string(0, typ.len() - 1);
+            let listed = table("types", stem, "material") != ();
+            let rule_10 = typ.len() > 1 && typ.ends_with(letter) && listed;
+            if rule_10 {
+                refuse("invalid", "tapped types need a thread after L, for example -M4 (US pp.204-211)");
+            }
+        }
+        refuse("invalid", "type not listed in the modeled US tables");
+}
 // Numeric lookups name incomplete source rows instead of failing in to_float.
 fn tnum(tbl, key, column) {
+    let label = tbl + "/" + key;
+    label += "/" + column;
+    let missing = "a table value the reader needs is missing: " + label;
+    missing += " has no value";
     let cell = table(tbl, key, column);
-    if cell == () {
-        refuse("invalid", "a table value the reader needs is missing: " + tbl + "/" + key + "/" + column + " has no value");
+    let rule_1 = cell == ();
+    if rule_1 {
+        refuse("invalid", missing);
     }
-    if cell.to_string() == "" {
-        refuse("invalid", "a table value the reader needs is missing: " + tbl + "/" + key + "/" + column + " has no value");
+    let rule_2 = cell.to_string() == "";
+    if rule_2 {
+        refuse("invalid", missing);
     }
     cell.to_float()
 }
@@ -14,45 +51,45 @@ fn resolve(fields) {
     let typ = fields.part_type.to_upper();
     let size = fields.size.to_string();
     let alt = "NONE";
-    if fields.alts != () { alt = fields.alts.to_upper(); }
+    let rule_3 = fields.alts != ();
+    if rule_3 { alt = fields.alts.to_upper(); }
     let pn = typ + size + "-" + fields.length.to_string();
-    if alt != "NONE" { pn += "-" + alt; }
-    if typ.starts_with("E-") || typ.starts_with("C-") {
+    let rule_4 = alt != "NONE";
+    if rule_4 { pn += "-" + alt; }
+    let rule_5 = typ.starts_with("E-") || typ.starts_with("C-");
+    if rule_5 {
         let suggestion = table("refusals", pn, "standard");
         let message = "not sold on MISUMI US (2019 US catalog)";
-        if suggestion != () && suggestion.to_string() != "NONE" {
-            message += "; US standard code: " + suggestion.to_string();
+        let rule_6 = suggestion != () && suggestion.to_string() != "NONE";
+        if rule_6 {
+            message += "; US standard code: "; message += suggestion.to_string();
         }
         refuse("invalid", message);
     }
     let material = table("types", typ, "material");
-    if material == () {
-        let known = table("unmodelled", typ, "source");
-        if known != () { refuse("unmodelled", "valid type, not modeled"); }
-        if typ.ends_with("PG") || typ.ends_with("PU") || typ.ends_with("PH") || typ.ends_with("HU") {
-            refuse("invalid", "stepped types are ordered L-F-P-M[-T]-SC[-LKC] (US pp.248, 252); F, P, T and SC in 1 mm increments");
-        }
-        for letter in ["T", "C", "W", "Z"] {
-            if typ.len() > 1 && typ.ends_with(letter) && table("types", typ.sub_string(0, typ.len() - 1), "material") != () {
-                refuse("invalid", "tapped types need a thread after L, for example -M4 (US pp.204-211)");
-            }
-        }
-        refuse("invalid", "type not listed in the modeled US tables");
+    let rule_7 = material == ();
+    if rule_7 {
+        unknown_type(typ);
     }
     let minimum = table("sizes", size, "l_min");
-    if minimum == () { refuse("invalid", "diameter not listed on US p.202"); }
+    let rule_11 = minimum == ();
+    if rule_11 { refuse("invalid", "diameter not listed on US p.202"); }
     let stock_key = typ + size;
-    if typ == "RSFJ" || typ == "ZSFJ" {
-        if table("stock", stock_key, "l_min") == () {
-            refuse("invalid", "diameter not listed for " + typ + " on US p.202");
+    let rule_12 = typ == "RSFJ" || typ == "ZSFJ";
+    if rule_12 {
+        let rule_13 = table("stock", stock_key, "l_min") == ();
+        if rule_13 {
+            refuse("invalid", "diameter not listed for this type on US p.202");
         }
     }
-    if typ == "ZSFJ" && alt != "NONE" {
+    let rule_14 = typ == "ZSFJ" && alt != "NONE";
+    if rule_14 {
         refuse("unmodelled", "ZSFJ stocked fixed dimensions only (US p.202); alterations not modeled");
     }
     let options = alt.split("-");
     for option in options {
-        if option.starts_with("WSC") {
+        let rule_15 = option.starts_with("WSC");
+        if rule_15 {
             refuse("unmodelled", "CONFLICT: US p.203 prints WSC+W+l1+2<L but the drawing locates two l1 cuts using WSC and X; WSC not modeled pending source clarification");
         }
     }
@@ -60,53 +97,74 @@ fn resolve(fields) {
     let fc = "NONE";
     let apos = "NONE";
     for option in options {
-        if option == "LKC" {
-            if precision { refuse("invalid", "duplicate LKC"); }
+        let rule_16 = option == "LKC";
+        if rule_16 {
+            let rule_17 = precision;
+            unique_option(rule_17, "LKC");
             precision = true;
-        } else if option.starts_with("FC") && option.len() > 2 {
-            if fc != "NONE" { refuse("invalid", "duplicate FC"); }
-            fc = option.sub_string(2);
-        } else if option.starts_with("A") && option.len() > 1 {
-            if apos != "NONE" { refuse("invalid", "duplicate A"); }
-            apos = option.sub_string(1);
-        } else { refuse("unmodelled", "only FC-A and LKC are supported (US p.203)"); }
-    }
-    if fc == "NONE" || apos == "NONE" { refuse("invalid", "FC requires one FC length and one A position (US p.203)"); }
-    for number in [fc, apos] {
-        for digit in number.chars() {
-            if !"0123456789".contains(digit.to_string()) { refuse("invalid", "FC and A require nonnegative 1 mm increments (US p.203)"); }
+            continue;
         }
+        let rule_18 = option.starts_with("FC") && option.len() > 2;
+        if rule_18 {
+            let rule_19 = fc != "NONE";
+            unique_option(rule_19, "FC");
+            fc = option.sub_string(2);
+            continue;
+        }
+        let rule_20 = option.starts_with("A") && option.len() > 1;
+        if rule_20 {
+            let rule_21 = apos != "NONE";
+            unique_option(rule_21, "A");
+            apos = option.sub_string(1);
+            continue;
+        }
+        { refuse("unmodelled", "only FC-A and LKC are supported (US p.203)"); }
+    }
+    let rule_22 = fc == "NONE" || apos == "NONE";
+    if rule_22 { refuse("invalid", "FC requires one FC length and one A position (US p.203)"); }
+    for number in [fc, apos] {
+        require_integer(number, "FC and A require nonnegative 1 mm increments (US p.203)");
     }
     let cut_length = fc.to_float();
     let cut_start = apos.to_float();
     let scale = 1.0;
-    if precision { scale = 10.0; }
+    let rule_24 = precision;
+    if rule_24 { scale = 10.0; }
     let length = fields.length.to_float();
     let scaled = length * scale;
-    if (scaled - scaled.round()).abs() > 0.000001 {
+    let rule_25 = (scaled - scaled.round()).abs() > 0.000001;
+    if rule_25 {
         refuse("invalid", "L requires 1 mm increments, or 0.1 mm with LKC (US pp.202–203)");
     }
     minimum = tnum("sizes", size, "l_min");
     let maximum = tnum("sizes", size, "l_max");
-    if typ == "RSFJ" || typ == "ZSFJ" {
+    let rule_26 = typ == "RSFJ" || typ == "ZSFJ";
+    if rule_26 {
         minimum = tnum("stock", stock_key, "l_min");
         maximum = tnum("stock", stock_key, "l_max");
     }
-    if typ == "ZSFJ" {
+    let rule_27 = typ == "ZSFJ";
+    if rule_27 {
         let allowed = table("stock", stock_key, "fixed_lengths").to_string().split("|");
         let stocked = false;
         for item in allowed {
-            if item.to_float() == length { stocked = true; }
+            let rule_28 = item.to_float() == length;
+            if rule_28 { stocked = true; }
         }
-        if !stocked { refuse("invalid", "ZSFJ requires a stocked fixed length (US p.202)"); }
+        let rule_29 = !stocked;
+        if rule_29 { refuse("invalid", "ZSFJ requires a stocked fixed length (US p.202)"); }
     }
-    if length < minimum || length > maximum {
+    let rule_30 = length < minimum || length > maximum;
+    if rule_30 {
         refuse("invalid", "L outside diameter-specific US p.202 range");
     }
     let diameter = fields.size.to_float();
-    if cut_length <= 0.0 || cut_length > 3.0*diameter { refuse("invalid", "FC must be positive and <= 3xD (US p.203)"); }
-    if 2.0*cut_length > 3.0*diameter && 2.0*cut_length > length { refuse("invalid", "when 1.5xD < FC, FC must be <= L/2 (US p.203)"); }
-    if cut_start == 1.0 || cut_start + cut_length > length { refuse("invalid", "A must be 0 or >=2, and A+FC <= L (US p.203)"); }
+    let rule_31 = cut_length <= 0.0 || cut_length > 3.0*diameter;
+    if rule_31 { refuse("invalid", "FC must be positive and <= 3xD (US p.203)"); }
+    let rule_32 = 2.0*cut_length > 3.0*diameter && 2.0*cut_length > length;
+    if rule_32 { refuse("invalid", "when 1.5xD < FC, FC must be <= L/2 (US p.203)"); }
+    let rule_33 = cut_start == 1.0 || cut_start + cut_length > length;
+    if rule_33 { refuse("invalid", "A must be 0 or >=2, and A+FC <= L (US p.203)"); }
     let desc = "MISUMI 2019 US pp.202–203. End chamfers not modeled. Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: typ, diameter: fields.size, length: fields.length, alts: alt, cut_length: fc, cut_start: apos, cut_depth: table("set_flats", size, "depth").to_string() };
     let finish = table("types", typ, "finish").to_string();
@@ -115,6 +173,7 @@ fn resolve(fields) {
 }
 fn fields(configuration, parameters) {
     let alt = ();
-    if parameters.alts != "NONE" { alt = parameters.alts; }
+    let rule_34 = parameters.alts != "NONE";
+    if rule_34 { alt = parameters.alts; }
     #{ part_type: parameters.part_type, size: parameters.diameter, length: parameters.length, alts: alt }
 }

@@ -51,6 +51,18 @@ class ShaftTests(unittest.TestCase):
                 with self.subTest(reader=reader.parent.name, line=line):
                     self.assertLessEqual(depth, 14 if in_function else 12)
 
+    def test_conservative_reader_depth(self):
+        from sfj_test.reader_depth import budgets, measure
+        for reader in (SRC.parent / 'parametric').glob('*/generator.rhai'):
+            for name, depth, _ in budgets(reader.read_text()):
+                with self.subTest(reader=reader.parent.name, function=name):
+                    self.assertLessEqual(depth, 10)
+        simple = 'fn f(x) { if x { 1 } }'
+        ladder = 'fn f(x) { if x { 1 } else if x { 2 } else if x { 3 } }'
+        self.assertGreater(measure(ladder), measure(simple))
+        self.assertGreater(measure('fn f(x) { x[x[x[0]]] }'),
+                           measure('fn f(x) { x[0] }'))
+
     def test_recipe_parameters_and_configuration_targets(self):
         import re
         # Numeric geometry fields may contain parameter expressions. Text fields
