@@ -388,3 +388,37 @@ class CRGOrderingTests(unittest.TestCase):
             reader.ordering(code)
             with self.assertRaises(ValueError):
                 reader.parse(code)
+
+
+class CRGRailLayoutTests(unittest.TestCase):
+    def test_all_sizes_retain_both_printed_ends(self):
+        # Independent transcription: P, E and one integer-length pattern.
+        expected = {'15': (30, 20, 100), '20': (30, 20, 100),
+                    '25': (30, 20, 100), '30': (40, 20, 120),
+                    '35': (40, 20, 120), '45': (52.5, 22.5, 150),
+                    '55': (60, 30, 120), '65': (75, 35, 145)}
+        for size, (pitch, end, length) in expected.items():
+            with self.subTest(size=size):
+                for cover in ('', '+CS'):
+                    request = reader.ordering(f'CRGR{size}R{length}P{cover}')
+                    layout = reader.standard_rail_layout(request)
+                    self.assertEqual((layout.pitch, layout.end), (pitch, end))
+                    self.assertEqual(layout.centers[0], end)
+                    self.assertEqual(length-layout.centers[-1], end)
+                    self.assertTrue(all(b-a == pitch for a, b in
+                                        zip(layout.centers, layout.centers[1:])))
+                    # Adjacent length remains grammatically valid but must
+                    # not silently acquire a made-up symmetric end distance.
+                    other = reader.ordering(f'CRGR{size}R{length+1}P{cover}')
+                    with self.assertRaisesRegex(ValueError, '2E'):
+                        reader.standard_rail_layout(other)
+
+    def test_fractional_pitch_and_request_kind(self):
+        layout = reader.standard_rail_layout(reader.ordering('CRGR45R150P+CS'))
+        self.assertEqual(layout.centers, (22.5, 75, 127.5))
+        with self.assertRaisesRegex(ValueError, 'special rail'):
+            reader.standard_rail_layout(reader.ordering('CRGR45R150EP+CS'))
+        with self.assertRaisesRegex(ValueError, 'rail or assembly'):
+            reader.standard_rail_layout(reader.ordering('CRGH20CAZAP+CS'))
+        layout = reader.standard_rail_layout(reader.ordering('CRGH20CA2R100ZAPII+CS'))
+        self.assertEqual(layout.centers, (20, 50, 80))

@@ -100,3 +100,39 @@ def parse(code, **opts):
     if request.protection != 'SS':
         raise ValueError('pp.178–179: optional seal extension is not modeled')
     return Block(request.code, request.model, request.size, request.preload, request.accuracy)
+
+
+@dataclass(frozen=True)
+class RailLayout:
+    """Standard symmetric hole pattern from printed P and E (p.183).
+
+    This is a specification, not a model or a measured dimension. A cut
+    length requiring nonstandard ends needs a separate, cited end policy.
+    """
+    length: int
+    pitch: float
+    end: float
+    centers: tuple[float, ...]
+
+
+def standard_rail_layout(request):
+    """Return only patterns that retain both printed end distances.
+
+    L = 2E + (n - 1)P. Use exact decimal arithmetic because size 45
+    prints a fractional pitch. Do not round a requested length or silently
+    center a different pattern to make it fit.
+    """
+    from decimal import Decimal
+    if request.kind not in ('rail', 'assembly'):
+        raise ValueError('p.173: rail hole layout requires a rail or assembly code')
+    if request.special_rail:
+        raise ValueError('p.173: E special rail has no standard end-distance rule')
+    spec = RAILS[request.size]
+    pitch, end = (Decimal(spec[key]) for key in ('P', 'E'))
+    span = Decimal(request.length) - 2 * end
+    if span < 0 or span % pitch:
+        raise ValueError('p.183: standard rail length must equal 2E + (n - 1)P; '
+                         'nonstandard end distances are not specified')
+    count = int(span / pitch) + 1
+    centers = tuple(float(end + i * pitch) for i in range(count))
+    return RailLayout(request.length, float(pitch), float(end), centers)

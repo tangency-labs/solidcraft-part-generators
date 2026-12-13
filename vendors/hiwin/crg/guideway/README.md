@@ -55,3 +55,11 @@ this range alone does not establish an end distance or mounting hole count.
 `parse(code)` continues to refuse rails, assemblies, special blocks, and optional
 protection because their recipes are unfinished. Decoding a request does not
 claim that its geometry has been built or checked.
+
+The independent reader exposes `standard_rail_layout(ordering(code))` as a
+specification helper. It retains the tabulated P pitch and E distance at both
+ends (printed p.183), requiring `L = 2E + (n - 1)P`. For example, size 45 at
+150 mm has centers at 22.5, 75 and 127.5 mm. This helper rejects special rails
+and lengths needing nonstandard ends; it does not change the catalog ordering
+decoder's 100–4000 mm range (printed p.174). It does not establish a custom-cut
+end policy, generate geometry or enable rail insertion.
