@@ -1,13 +1,13 @@
-family,applies,dimension,value,unit,source,page,note
-both,all,bore_lower,0.01,mm,US343,2019 US p.343,Drawing tolerance
-both,except standard SCD,bore_upper,0.05,mm,US343,2019 US p.343,Drawing tolerance
-standard,SCD,bore_upper,0.08,mm,US343,2019 US p.343,Explicit SCD footnote overrides drawing
-both,all,outer_diameter_tolerance,0.1,mm,US343,2019 US p.343,Symmetric tolerance on D1
-standard,D3:D13,chamfer,0.5,mm,US343,2019 US p.343,Printed C star note
-standard,D15:D50,chamfer,1,mm,US343,2019 US p.343,Printed C star note
-compact,all,chamfer,0.5,mm,US343,2019 US p.343,Printed C0.5 labels
-both,all,counterbore_diameter,2R,mm,US343,2019 US p.343,Printed relationship
-standard,D3:D6,damper_hardness,70,Shore A,US343,2019 US p.343,Ester urethane
-standard,D8:D50,damper_hardness,90,Shore A,US343,2019 US p.343,Urethane; ester not specified for these sizes
-compact,all,damper_hardness,70,Shore A,US343,2019 US p.343,Ester urethane
-both,all,allowable_temperature,70,C,US343,2019 US p.343,Printed damper limit
+family,applies,dimension,value,unit,source,page,note,status
+both,all,bore_lower,0.01,mm,US343,2019 US p.343,Drawing tolerance,labelled
+both,except standard SCD,bore_upper,0.05,mm,US343,2019 US p.343,Drawing tolerance,labelled
+standard,SCD,bore_upper,0.08,mm,US343,2019 US p.343,Explicit SCD footnote overrides drawing,labelled
+both,all,outer_diameter_tolerance,0.1,mm,US343,2019 US p.343,Symmetric tolerance on D1,labelled
+standard,D3:D13,chamfer,0.5,mm,US343,2019 US p.343,Printed C star note,labelled
+standard,D15:D50,chamfer,1,mm,US343,2019 US p.343,Printed C star note,labelled
+compact,all,chamfer,0.5,mm,US343,2019 US p.343,Printed C0.5 labels,labelled
+both,all,counterbore_diameter,2R,mm,US343,2019 US p.343,Printed relationship,labelled
+standard,D3:D6,damper_hardness,70,Shore A,US343,2019 US p.343,Ester urethane,labelled
+standard,D8:D50,damper_hardness,90,Shore A,US343,2019 US p.343,Urethane; ester not specified for these sizes,labelled
+compact,all,damper_hardness,70,Shore A,US343,2019 US p.343,Ester urethane,labelled
+both,all,allowable_temperature,70,C,US343,2019 US p.343,Printed damper limit,labelled

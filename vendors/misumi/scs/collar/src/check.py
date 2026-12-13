@@ -2,9 +2,9 @@
 
 Observations are measured lengths in mm, keyed by printed label. This module
 never reads recipe parameters or design tables. SolidCraft measurement
-adapters are still required before this can be registered as a public checker.
+adapters cover only envelope and bore; remaining probes are explicit GAPs.
 """
-from runtime.check import GAP, Rows
+from runtime.check import GAP, Rows, run_measure
 from .catalog import _rows, slit_selection
 
 
@@ -70,7 +70,7 @@ def evaluate(code, observations):
 def mounting_requirements(code, family):
     """Independent p.334/p.337 limits for future measurement adapters.
 
-    This selects source evidence only. Neither family has a recipe yet.
+    This selects source evidence independently of the family recipes.
     A caller must explicitly choose the family; selection never falls back
     after an availability or source-conflict refusal.
     """
@@ -199,4 +199,39 @@ def evaluate_remaining(code, family, observations):
     for label, expected in gaps:
         rows.rows.append((GAP, label, expected, '-', '', source,
                           'DECLARED GAP: No family recipe or measurement adapter exists.'))
+    return rows
+
+
+def check(part, design, out):
+    """Measure the inserted envelope; retain explicit gaps for pending probes."""
+    from runtime.check import hole_cylinders
+    result = run_measure(design, [
+        {'command': 'inspect.measure', 'params': {}},
+        {'command': 'model.faces', 'params': {'body': part.code}},
+    ], out, 'scs-collar')
+    bodies = result[0].get('bodies', [])
+    observations = {}
+    if bodies:
+        boxes = [b.get('bbox', {}) for b in bodies]
+        if all(b.get('min') and b.get('max') for b in boxes):
+            low = [min(b['min'][i] for b in boxes) for i in range(3)]
+            high = [max(b['max'][i] for b in boxes) for i in range(3)]
+            observations['B'] = high[2] - low[2]
+            # A split removes material at the Y extrema; its bounding box
+            # cannot honestly measure the original outer diameter.
+            if part.family != 'split-standard':
+                observations['D1'] = high[0] - low[0]
+    reply = result[1]
+    faces = reply.get('faces', []) if isinstance(reply, dict) else reply[0]['faces']
+    cylinders = hole_cylinders(faces)
+    axial = [c for c in cylinders if abs(c['axis'][2]) > .999]
+    nominal = float(part.spec['D'])
+    bores = [c for c in axial if nominal <= 2*c['radius'] <= nominal+.1]
+    if len(bores) == 1:
+        observations['D'] = 2*bores[0]['radius']
+    rows = (evaluate(part.code, observations) if part.family == 'slit' else
+            evaluate_mounting(part.code, part.family, observations))
+    rows.at_least('inserted closed bodies', 1,
+                  len(bodies) if all(b.get('closed') for b in bodies) else 0,
+                  part.spec['source'] + ' ' + part.spec['page'])
     return rows

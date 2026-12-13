@@ -1,31 +1,31 @@
-code,standard_code,product_url,source,checked
-C-SCSAW6-8,SCSAW6-8,https://us.misumi-ec.com/vona2/detail/110302636410/?HissuCode=SCSAW6-8,US_LOOKUP,2026-12-11
-C-SCSAW12-10,SCSAW12-10,https://us.misumi-ec.com/vona2/detail/110302636410/?HissuCode=SCSAW12-10,US_LOOKUP,2026-12-11
-C-SCSAW30-15,SCSAW30-15,https://us.misumi-ec.com/vona2/detail/110302636410/?HissuCode=SCSAW30-15,US_LOOKUP,2026-12-11
-C-SCNPAW6-8,SCNPAW6-8,https://us.misumi-ec.com/vona2/detail/110302636570/?HissuCode=SCNPAW6-8,US_LOOKUP,2026-12-11
-C-SCNPAW16-12,SCNPAW16-12,https://us.misumi-ec.com/vona2/detail/110302636570/?HissuCode=SCNPAW16-12,US_LOOKUP,2026-12-11
-C-SCNPAW25-15,SCNPAW25-15,https://us.misumi-ec.com/vona2/detail/110302636570/?HissuCode=SCNPAW25-15,US_LOOKUP,2026-12-11
-C-SCSMAW8-8,SCSMAW8-8,https://us.misumi-ec.com/vona2/detail/110300019020/?HissuCode=SCSMAW8-8,US_LOOKUP,2026-12-11
-C-SCSMAW20-15,SCSMAW20-15,https://us.misumi-ec.com/vona2/detail/110300019020/?HissuCode=SCSMAW20-15,US_LOOKUP,2026-12-11
-C-SCSMAW30-15,,,US_LOOKUP,2026-12-11
-C-SCSGAW8-10,,,US_LOOKUP,2026-12-11
-C-SCSGAW12-10,,,US_LOOKUP,2026-12-11
-C-SCSGAW30-15,,,US_LOOKUP,2026-12-11
-C-SCSBNAW6-9,,,US_LOOKUP,2026-12-11
-C-SCSBNAW12-16,,,US_LOOKUP,2026-12-11
-C-SCSBNAW30-35,,,US_LOOKUP,2026-12-11
-E-SCSPD6,SCSPD6,https://us.misumi-ec.com/vona2/detail/110302636750/?HissuCode=SCSPD6,US_LOOKUP,2026-12-11
-E-SCSPD13,SCSPD13,https://us.misumi-ec.com/vona2/detail/110302636750/?HissuCode=SCSPD13,US_LOOKUP,2026-12-11
-E-PSCSPD20,PSCSPD20,https://us.misumi-ec.com/vona2/detail/110302636750/?HissuCode=PSCSPD20,US_LOOKUP,2026-12-11
-E-SSCSPD25,SSCSPD25,https://us.misumi-ec.com/vona2/detail/110302636750/?HissuCode=SSCSPD25,US_LOOKUP,2026-12-11
-E-SCSPD30,SCSPD30,https://us.misumi-ec.com/vona2/detail/110302636750/?HissuCode=SCSPD30,US_LOOKUP,2026-12-11
-E-PSCD4,PSCD4,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=PSCD4,US_LOOKUP,2026-12-11
-E-SCD12,SCD12,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=SCD12,US_LOOKUP,2026-12-11
-E-SSCD16,SSCD16,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=SSCD16,US_LOOKUP,2026-12-11
-E-PSCD35,PSCD35,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=PSCD35,US_LOOKUP,2026-12-11
-E-SCD50,SCD50,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=SCD50,US_LOOKUP,2026-12-11
-E-SCDJ8-10,SCDJ8-10,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=SCDJ8-10,US_LOOKUP,2026-12-11
-E-SCDJ12-10,SCDJ12-10,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=SCDJ12-10,US_LOOKUP,2026-12-11
-E-PSCDJ20-13,PSCDJ20-13,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=PSCDJ20-13,US_LOOKUP,2026-12-11
-E-SSCDJ30-15,SSCDJ30-15,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=SSCDJ30-15,US_LOOKUP,2026-12-11
-E-SCDJ40-15,SCDJ40-15,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=SCDJ40-15,US_LOOKUP,2026-12-11
+code,standard_code,product_url,source,checked,status,page
+C-SCSAW6-8,SCSAW6-8,https://us.misumi-ec.com/vona2/detail/110302636410/?HissuCode=SCSAW6-8,S900,2026-12-11,labelled,Ordering-code resolution audit
+C-SCSAW12-10,SCSAW12-10,https://us.misumi-ec.com/vona2/detail/110302636410/?HissuCode=SCSAW12-10,S900,2026-12-11,labelled,Ordering-code resolution audit
+C-SCSAW30-15,SCSAW30-15,https://us.misumi-ec.com/vona2/detail/110302636410/?HissuCode=SCSAW30-15,S900,2026-12-11,labelled,Ordering-code resolution audit
+C-SCNPAW6-8,SCNPAW6-8,https://us.misumi-ec.com/vona2/detail/110302636570/?HissuCode=SCNPAW6-8,S900,2026-12-11,labelled,Ordering-code resolution audit
+C-SCNPAW16-12,SCNPAW16-12,https://us.misumi-ec.com/vona2/detail/110302636570/?HissuCode=SCNPAW16-12,S900,2026-12-11,labelled,Ordering-code resolution audit
+C-SCNPAW25-15,SCNPAW25-15,https://us.misumi-ec.com/vona2/detail/110302636570/?HissuCode=SCNPAW25-15,S900,2026-12-11,labelled,Ordering-code resolution audit
+C-SCSMAW8-8,SCSMAW8-8,https://us.misumi-ec.com/vona2/detail/110300019020/?HissuCode=SCSMAW8-8,S900,2026-12-11,labelled,Ordering-code resolution audit
+C-SCSMAW20-15,SCSMAW20-15,https://us.misumi-ec.com/vona2/detail/110300019020/?HissuCode=SCSMAW20-15,S900,2026-12-11,labelled,Ordering-code resolution audit
+C-SCSMAW30-15,,,S900,2026-12-11,labelled,Ordering-code resolution audit
+C-SCSGAW8-10,,,S900,2026-12-11,labelled,Ordering-code resolution audit
+C-SCSGAW12-10,,,S900,2026-12-11,labelled,Ordering-code resolution audit
+C-SCSGAW30-15,,,S900,2026-12-11,labelled,Ordering-code resolution audit
+C-SCSBNAW6-9,,,S900,2026-12-11,labelled,Ordering-code resolution audit
+C-SCSBNAW12-16,,,S900,2026-12-11,labelled,Ordering-code resolution audit
+C-SCSBNAW30-35,,,S900,2026-12-11,labelled,Ordering-code resolution audit
+E-SCSPD6,SCSPD6,https://us.misumi-ec.com/vona2/detail/110302636750/?HissuCode=SCSPD6,S900,2026-12-11,labelled,Ordering-code resolution audit
+E-SCSPD13,SCSPD13,https://us.misumi-ec.com/vona2/detail/110302636750/?HissuCode=SCSPD13,S900,2026-12-11,labelled,Ordering-code resolution audit
+E-PSCSPD20,PSCSPD20,https://us.misumi-ec.com/vona2/detail/110302636750/?HissuCode=PSCSPD20,S900,2026-12-11,labelled,Ordering-code resolution audit
+E-SSCSPD25,SSCSPD25,https://us.misumi-ec.com/vona2/detail/110302636750/?HissuCode=SSCSPD25,S900,2026-12-11,labelled,Ordering-code resolution audit
+E-SCSPD30,SCSPD30,https://us.misumi-ec.com/vona2/detail/110302636750/?HissuCode=SCSPD30,S900,2026-12-11,labelled,Ordering-code resolution audit
+E-PSCD4,PSCD4,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=PSCD4,S900,2026-12-11,labelled,Ordering-code resolution audit
+E-SCD12,SCD12,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=SCD12,S900,2026-12-11,labelled,Ordering-code resolution audit
+E-SSCD16,SSCD16,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=SSCD16,S900,2026-12-11,labelled,Ordering-code resolution audit
+E-PSCD35,PSCD35,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=PSCD35,S900,2026-12-11,labelled,Ordering-code resolution audit
+E-SCD50,SCD50,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=SCD50,S900,2026-12-11,labelled,Ordering-code resolution audit
+E-SCDJ8-10,SCDJ8-10,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=SCDJ8-10,S900,2026-12-11,labelled,Ordering-code resolution audit
+E-SCDJ12-10,SCDJ12-10,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=SCDJ12-10,S900,2026-12-11,labelled,Ordering-code resolution audit
+E-PSCDJ20-13,PSCDJ20-13,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=PSCDJ20-13,S900,2026-12-11,labelled,Ordering-code resolution audit
+E-SSCDJ30-15,SSCDJ30-15,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=SSCDJ30-15,S900,2026-12-11,labelled,Ordering-code resolution audit
+E-SCDJ40-15,SCDJ40-15,https://us.misumi-ec.com/vona2/detail/110302636660/?HissuCode=SCDJ40-15,S900,2026-12-11,labelled,Ordering-code resolution audit

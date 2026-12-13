@@ -52,3 +52,45 @@ through_holes = "US338, printed page 338: lower dimensional and availability tab
 urethane = "US343, printed page 343: upper standard and lower compact dimensional tables, expanded merged cells; colon retains Z interval. Asterisks exclude split types; SSCD D50 separately excluded. Upper and lower material tables preserve accessory quantities literally, without inferring installed screw counts. Common drawing labels and damper notes are in urethane-common.csv. Standard D12 D1 is 35 in main table but 40 in size-comparison table: retained as a source conflict and refused."
 
 shoulder = "US347, printed page 347: right-hand dimensional table D through Z and five paired availability columns; merged cells expanded. Colon retains interval. Stars and availability dots preserved independently. All aluminum ordering combinations remain a CONFLICT between the type note and the starred-size footnote. Upper drawing and material table supply common labels and type properties."
+
+[[source]]
+id = "S332"
+catalogue = "MISUMI FA catalog 2019 US: Slit standard"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0332.pdf"
+pages = "332; PDF page index 0"
+
+[[source]]
+id = "S334"
+catalogue = "MISUMI FA catalog 2019 US: Split standard"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0334.pdf"
+pages = "334; PDF page index 0"
+
+[[source]]
+id = "S337"
+catalogue = "MISUMI FA catalog 2019 US: Counterbored mounting holes"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0336.pdf"
+pages = "337; PDF page index 0"
+
+[[source]]
+id = "S338"
+catalogue = "MISUMI FA catalog 2019 US: Through mounting holes"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0338.pdf"
+pages = "338; PDF page index 0"
+
+[[source]]
+id = "S343"
+catalogue = "MISUMI FA catalog 2019 US: Urethane slit and split"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0342.pdf"
+pages = "343; PDF page index 0"
+
+[[source]]
+id = "S347"
+catalogue = "MISUMI FA catalog 2019 US: Bearing fixing slit"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0346.pdf"
+pages = "347; PDF page index 0"
+
+[[source]]
+id = "S900"
+catalogue = "Supplied MISUMI US exact-code resolution audit"
+url = "https://us.misumi-ec.com/"
+pages = "Ordering-code resolution only; checked 2026-12-11"

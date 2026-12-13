@@ -1,4 +1,4 @@
-// Draft only. Root registration is withheld until all printed features exist.
+// Registered draft; omitted features are declared in the root manifest.
 fn resolve(fields) {
     if fields.market != () {
         let code = fields.market.to_string() + "-" + fields.economy_code.to_string().to_upper();

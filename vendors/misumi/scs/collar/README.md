@@ -1,7 +1,10 @@
 # MISUMI US shaft collar migration audit
 
-This directory is preparation for `misumi.scs.collar`, not an insertable generator.
-No manifest, model, dimensional guarantee or Checked status is claimed.
+Version 0.1.0 registers three draft recipe designs: slit standard (p.332),
+split standard (p.334), and two-hole counterbored mounting collars (p.337).
+CI geometry validation is pending; no Checked status is claimed.
+The checker measures the envelope and bore independently; pending probes and
+omitted manufacturing features appear as explicit GAP rows.
 
 `data/migration.csv` records the supplied exact-code lookup results. Its product
 URLs establish ordering-code resolution only. They do not supply dimensions or

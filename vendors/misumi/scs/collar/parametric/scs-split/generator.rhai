@@ -1,4 +1,4 @@
-// Draft only. Root registration is withheld until all printed features exist.
+// Registered draft; omitted features are declared in the root manifest.
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
     let key = fields.bore.to_string() + "-" + fields.width_code.to_string();
