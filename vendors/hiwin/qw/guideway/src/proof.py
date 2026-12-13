@@ -37,11 +37,37 @@ def drawing(code):
                 ('129' if part.model.startswith('QWH') else '130'))
 
 
+def outline(code, pdf, spec):
+    """Map end-view (X, Z) artwork into the section engine's (Z, X)."""
+    from runtime.proof import drawing as dr
+    result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
+                        spec['size_mm'], spec['origin_mm'])
+    return section_axes(result)
+
+
+def section_axes(result):
+    """Swap both vector coordinates and raster placement, preserving scale."""
+    def swap(point):
+        return (point[1], point[0])
+
+    def segments(items):
+        return [[kind, [swap(point) for point in points]] for kind, points in items]
+
+    result['segments'] = segments(result['segments'])
+    result['all_paths_mm'] = [[op, width, segments(items)]
+                              for op, width, items in result['all_paths_mm']]
+    # SVG uses (u, -v), so swapping world axes negates both off-diagonals.
+    result['raster_clip_mm'] = result['clip_mm']
+    result['raster_transform'] = [0, -1, -1, 0, 0, 0]
+    result['clip_mm'] = [swap(point) for point in result['clip_mm']]
+    return result
+
+
 def dimensions(code, props, drw):
     # Only extents independently measured by the section engine are used here.
     # Other labels must come from feature probes, never from this scaled artwork.
     part = parse(code)
-    x0, x1, z0, z1 = props['bbox']
+    z0, z1, x0, x1 = props['bbox']
     return [dict(item=label, tier=1, printed=float(part.spec[label]),
                  drawing=None, ours=value, tol=.005,
                  note='Printed assembly envelope; diagnostic end-view overlay')
@@ -60,8 +86,8 @@ def notes(code, props, drw):
         f'Half-stroke uncertainty at this size: +/-{uncertainty:.6f} mm.',
         'Runtime limitation: the proof build records edges of only the first body, and the section engine '
         'requires edges on the selected plane. These hooks do not establish a combined assembly section. '
-        'The Y-plane section axes are (Z, X); the artwork axes are (X, Z). Axis mapping and body '
-        'selection must be resolved before these diagnostic overlays can be used as proof.',
+        'The artwork vectors and raster are mapped from (X, Z) to the Y-plane axes (Z, X). Body '
+        'selection and section-plane placement must be resolved before these diagnostic overlays can be used as proof.',
         'Printed W and H set the two axis scales; they are not independent drawing checks.',
         'The end view shows end caps, hidden lines and fittings; the section 0.01 mm inside the first '
         'end cap compares the end outline and rail section only. Projected fittings and hidden lines '

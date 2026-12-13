@@ -573,6 +573,24 @@ class QWProofTests(unittest.TestCase):
             with self.subTest(code=code), self.assertRaises(ValueError):
                 self.proof.drawing(code)
 
+    def test_end_view_axes_map_vectors_raster_and_envelope(self):
+        # Unequal spans and a nonzero datum expose a swapped width/height.
+        path = [['l', [(-30, 4), (30, 24)]]]
+        result = self.proof.section_axes(dict(
+            segments=path, all_paths_mm=[['S', .41, path]],
+            clip_mm=[(-31, 3), (31, 25)], scale_x_vs_y=1.012))
+        self.assertEqual(result['segments'], [['l', [(4, -30), (24, 30)]]])
+        self.assertEqual(result['all_paths_mm'][0][2], result['segments'])
+        self.assertEqual(result['raster_clip_mm'], [(-31, 3), (31, 25)])
+        self.assertEqual(result['clip_mm'], [(3, -31), (25, 31)])
+        a, b, c, d, e, f = result['raster_transform']
+        x, z = 7, 19
+        self.assertEqual((a*x+c*(-z)+e, b*x+d*(-z)+f), (z, -x))
+        self.assertEqual(result['scale_x_vs_y'], 1.012)
+        rows = self.proof.dimensions('QWH17CA1R1000ZAC',
+                                     {'bbox': [4, 24, -30, 30]}, {})
+        self.assertEqual({r['item']: r['ours'] for r in rows}, {'W': 60, 'H': 20})
+
     def test_notes_disclose_scale_uncertainty_and_gaps(self):
         notes = ' '.join(self.proof.notes('QWH17CA1R1000ZAC', {},
                          {'scale_x_vs_y': 1.012345, 'stroke_mm': .2}))
