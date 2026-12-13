@@ -239,6 +239,11 @@ def cylinder_observations(faces, family):
     # Exactly two centered radii identify the inner and outer walls.
     if len(centered) == 2:
         observations['D'] = 2 * min(c['radius'] for c in centered)
+    if family == 'shoulder' and len(centered) == 3:
+        radii = sorted(c['radius'] for c in centered)
+        if radii[0] < radii[1] < radii[2]:
+            observations['D'] = 2 * radii[0]
+            observations['Ds'] = 2 * radii[1]
     if family in ('counterbored', 'through-holes'):
         mounts = [c for c in axial if abs(c['origin'][0]) > 1e-6
                   and abs(c['origin'][1]) < 1e-6]
@@ -287,7 +292,7 @@ def check(part, design, out):
     faces = reply.get('faces', []) if isinstance(reply, dict) else reply[0]['faces']
     observations.update(cylinder_observations(faces, part.family))
     rows = (evaluate_remaining(part.code, part.family, observations)
-            if part.family == 'through-holes' else evaluate(part.code, observations) if part.family == 'slit' else
+            if part.family in ('through-holes', 'shoulder') else evaluate(part.code, observations) if part.family == 'slit' else
             evaluate_mounting(part.code, part.family, observations))
     rows.at_least('inserted closed bodies', 1,
                   len(bodies) if all(b.get('closed') for b in bodies) else 0,

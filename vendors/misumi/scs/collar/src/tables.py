@@ -3,6 +3,16 @@ from .catalog import _rows
 
 
 def tables(design):
+    if design == 'scs-shoulder':
+        from .catalog import shoulder_samples, shoulder_selection
+        grouped = {}
+        for code in shoulder_samples():
+            row = shoulder_selection(code)
+            length = 'long' if row['type'].endswith('LS') else 'short'
+            key = row['D'] + '-' + row['Ds'] + '-' + length
+            grouped.setdefault(key, []).append(row['type'])
+        return {'sizes.csv': [['key', 'types']] + [
+            [key, '|'.join(types)] for key, types in sorted(grouped.items())]}
     if design == 'scs-through':
         return {'sizes.csv': [['key', 'types']] + [
             [r['D'] + '-' + r['B'], '|'.join(

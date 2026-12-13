@@ -73,7 +73,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Draft needs review; CI geometry validation pending.
 - Clamp threads and printed edge chamfers are absent. Datum perpendicularity, material properties and finish are not verified.
-- Only slit, split standard, two- and three-hole counterbored and two-hole through mounting designs are registered; other topology families are not modeled.
+- Only slit, split standard, two- and three-hole counterbored two-hole through mounting and bearing fixing shoulder designs are registered; other topology families are not modeled.
 - Per-size drawing overlays and drawing uncertainty analysis remain outstanding. No drawing-match claim.
 - Unimplemented measurement probes are declared GAPs, never passes. Accessories are not modeled.
 

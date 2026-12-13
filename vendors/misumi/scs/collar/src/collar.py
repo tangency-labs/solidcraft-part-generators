@@ -20,12 +20,13 @@ def parse(code, **opts):
     typ = re.match(r"[A-Z]+", code)
     typ = typ.group() if typ else ""
     families = {
+        "shoulder": ("SCSBN", "PSCSBN", "SSCSBN", "SCSLS", "PSCSLS", "SSCSLS", "SCSNAW", "SCSNAB", "SCSLAW", "SCSLAB"),
         "through-holes": ("SCSM", "PSCSM", "SSCSM"),
         "slit": ("SCS", "PSCS", "SSCS", "SCSA", "SCSAW", "SCSAB"),
         "split-standard": ("SCSP", "PSCSP", "SSCSP", "SCNPA", "SCNPAW"),
         "counterbored": ("SCSG", "PSCSG", "SSCSG", "SCSGT", "PSCSGT", "SSCSGT"),
     }
-    selectors = {"through-holes": catalog.through_selection, "slit": catalog.slit_selection,
+    selectors = {"shoulder": catalog.shoulder_selection, "through-holes": catalog.through_selection, "slit": catalog.slit_selection,
                  "split-standard": catalog.split_selection,
                  "counterbored": catalog.counterbored_selection}
     for family, types in families.items():

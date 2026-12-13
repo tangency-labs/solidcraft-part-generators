@@ -1,6 +1,6 @@
 # MISUMI US shaft collar migration audit
 
-Version 0.1.0 registers five draft recipe designs: slit standard (p.332),
+Version 0.1.0 registers six draft recipe designs: slit standard (p.332),
 split standard (p.334), and two- and three-hole counterbored mounting collars (p.337), and two-hole through mounting collars (p.338).
 CI geometry validation is pending; no Checked status is claimed.
 The checker measures the envelope, bore and identifiable cylinder patterns independently; pending probes and
@@ -63,7 +63,7 @@ diameter Ds; short and long shoulder types use widths B and B1 respectively.
 availability. All aluminum combinations remain refused with CONFLICT: the
 type note permits only starred Ds while the footnote excludes starred Ds.
 The original dots and stars remain in the data; no rule has been chosen to
-resolve that contradiction. These tables do not establish model support.
+resolve that contradiction. Steel and stainless model support is registered below; aluminum remains refused.
 
 The registered `parametric/scs-slit/` draft now contains a named-feature
 SolidCraft recipe and Rhai reader for 39 unambiguous p.332 size rows (168
@@ -129,3 +129,12 @@ not modeled; no plain cylinder is substituted for a thread. The checker
 measures mounting S separately on each side and P between their axes. Missing
 features and measurements remain GAPs. Printed threads, chamfers, manufacturing
 properties, overlays and CI geometry validation remain outstanding.
+
+The registered `parametric/scs-shoulder` draft adds 100 short/long shoulder
+configurations and 280 steel/stainless ordering combinations from p.347.
+Named body and bearing-shoulder cylinders use b, B/B1 and Ds; the shoulder
+and bore use midpoints of their printed deviations. The clamp axis is at b/2.
+Aluminum shoulder types remain CONFLICT refusals. The checker independently
+observes bore and shoulder diameters from three distinct coaxial cylinders;
+ambiguous surfaces remain GAPs. Threads, chamfers, bounded-face measurements,
+per-size overlays and CI geometry validation remain outstanding.
