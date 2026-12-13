@@ -30,6 +30,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S457 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0456.pdf | 457: MHCTS MHCTW MHCAS MHCAW type labels and listed seal variants |
 | S458 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0458.pdf | 458: MHUTS MHUTW MHUAS MHUAW type labels and listed seal variants |
 | S459 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0458.pdf | 459: SMZ SMZF SMZH MHSR type labels and listed seal variants |
+| S446 | MISUMI FA 2019 US: oil-free bushings, copper alloy | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0446_001.pdf | 446: MPGZ standard shoulder dimensions, E7/r6 fits and section detail A |
 
 0 cited rows (). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
@@ -41,20 +42,22 @@ Data tables (every row cites a source id and page):
 - `data/bronze-end-details.csv`: 13 rows
 - `data/bronze-flange-sizes.csv`: 8 rows
 - `data/bronze-sizes.csv`: 33 rows
+- `data/copper-shoulder-end-details.csv`: 7 rows
+- `data/copper-shoulder-sizes.csv`: 14 rows
 - `data/flange-end-details.csv`: 21 rows
 - `data/flange-sizes.csv`: 36 rows
 - `data/refusals.csv`: 29 rows
 - `data/straight-end-details.csv`: 9 rows
 - `data/straight-sizes.csv`: 42 rows
 
-Sources hash: `sha256:d8fce9ff64cdc21d3a717fc9199adb6f814a4590f991ef207c43ce2514cd9fc9` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:1c82d4e7c17ea4648702a869215f15462d634df6030402b16696668db967066a` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 147.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 150.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -76,7 +79,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.ofb.oil-free-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:d8fce9ff64cdc21d3a717fc9199adb6f814a4590f991ef207c43ce2514cd9fc9"
+  "sources_hash": "sha256:1c82d4e7c17ea4648702a869215f15462d634df6030402b16696668db967066a"
 }
 ```
 

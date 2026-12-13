@@ -1,4 +1,4 @@
-"""Independent bronze fit checks from S449, without design-table access.
+"""Independent bronze/copper-alloy fit checks from S446/S449, without design-table access.
 
 Shoulder thickness uses a face-to-face measurement. End details remain
 declared gaps; this is not a complete catalog check.

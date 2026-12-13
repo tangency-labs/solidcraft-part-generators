@@ -257,6 +257,174 @@
           "param:flange_t": "4.9500"
         }
       }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPGZ6",
+        "values": {
+          "param:bore_d": "6.0260",
+          "param:outer_d": "12.0285",
+          "param:flange_d": "22.0000",
+          "param:flange_t": "2.9850"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPGZ8",
+        "values": {
+          "param:bore_d": "8.0325",
+          "param:outer_d": "14.0285",
+          "param:flange_d": "25.0000",
+          "param:flange_t": "2.9850"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPGZ10",
+        "values": {
+          "param:bore_d": "10.0325",
+          "param:outer_d": "16.0285",
+          "param:flange_d": "25.0000",
+          "param:flange_t": "2.9850"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPGZ12",
+        "values": {
+          "param:bore_d": "12.0410",
+          "param:outer_d": "18.0285",
+          "param:flange_d": "30.0000",
+          "param:flange_t": "2.9850"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPGZ13",
+        "values": {
+          "param:bore_d": "13.0410",
+          "param:outer_d": "19.0345",
+          "param:flange_d": "30.0000",
+          "param:flange_t": "2.9850"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPGZ15",
+        "values": {
+          "param:bore_d": "15.0410",
+          "param:outer_d": "21.0345",
+          "param:flange_d": "35.0000",
+          "param:flange_t": "2.9850"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPGZ16",
+        "values": {
+          "param:bore_d": "16.0410",
+          "param:outer_d": "22.0345",
+          "param:flange_d": "35.0000",
+          "param:flange_t": "2.9850"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPGZ18",
+        "values": {
+          "param:bore_d": "18.0410",
+          "param:outer_d": "24.0345",
+          "param:flange_d": "40.0000",
+          "param:flange_t": "2.9850"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPGZ20",
+        "values": {
+          "param:bore_d": "20.0505",
+          "param:outer_d": "28.0345",
+          "param:flange_d": "45.0000",
+          "param:flange_t": "4.9850"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPGZ25",
+        "values": {
+          "param:bore_d": "25.0505",
+          "param:outer_d": "33.0420",
+          "param:flange_d": "50.0000",
+          "param:flange_t": "4.9850"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPGZ30",
+        "values": {
+          "param:bore_d": "30.0505",
+          "param:outer_d": "38.0420",
+          "param:flange_d": "55.0000",
+          "param:flange_t": "4.9850"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPGZ35",
+        "values": {
+          "param:bore_d": "35.0625",
+          "param:outer_d": "44.0420",
+          "param:flange_d": "65.0000",
+          "param:flange_t": "4.9850"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPGZ40",
+        "values": {
+          "param:bore_d": "40.0625",
+          "param:outer_d": "50.0420",
+          "param:flange_d": "70.0000",
+          "param:flange_t": "6.9850"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPGZ50",
+        "values": {
+          "param:bore_d": "50.0625",
+          "param:outer_d": "62.0505",
+          "param:flange_d": "90.0000",
+          "param:flange_t": "7.9850"
+        }
+      }
     }
   ]
 }

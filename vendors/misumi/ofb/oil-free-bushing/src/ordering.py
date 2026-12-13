@@ -115,7 +115,7 @@ NOT_MODELLED = {
     'MPNT': '450',
     'MPNTW': '450',
 
-    'MPGZ': '446', 'MPSZ': '446', 'MPKZ': '446',
+    'MPSZ': '446', 'MPKZ': '446',
     'MPTP': '447', 'MPTNP': '447',
     'MDZB': '460', 'MDZF': '460', 'MDZW': '460',
     'BFLB': '461', 'MDRA': '461', 'MDRAW': '461',
@@ -123,7 +123,7 @@ NOT_MODELLED = {
 READERS = {
     'SHTZ': flange.catalogue,
     **dict.fromkeys(('MPBZ', 'MPBZU'), straight.catalogue),
-    **dict.fromkeys(('SHBZ', 'SHBR', 'SHFZ'), bronze.catalogue),
+    **dict.fromkeys(('SHBZ', 'SHBR', 'SHFZ', 'MPGZ'), bronze.catalogue),
     **dict.fromkeys(('MPTZ', 'MPTSZ', 'MPTNZ'), flange.catalogue),
 }
 

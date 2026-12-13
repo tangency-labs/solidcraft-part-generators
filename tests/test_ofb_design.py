@@ -148,10 +148,12 @@ class StraightDesign(unittest.TestCase):
 class BronzeDesign(unittest.TestCase):
     def test_bronze_rows_and_tables_cover_each_size_once(self):
         import tomllib
-        from ofb_design_src.bronze import SIZES as bronze_sizes
+        from ofb_design_src.bronze import SIZES, COPPER_SIZES
+        bronze_sizes = dict(SIZES)
+        bronze_sizes.update(COPPER_SIZES)
         owners = {}
         for design, kinds in [('ofb-bronze-straight', ('SHBZ', 'SHBR')),
-                              ('ofb-bronze-shoulder', ('SHFZ',))]:
+                              ('ofb-bronze-shoulder', ('SHFZ', 'MPGZ'))]:
             folder = ROOT / 'parametric' / design
             manifest = tomllib.loads((folder / 'generator.toml').read_text())
             commands = json.loads((folder / (design + '.recipe.json')).read_text())['commands']
@@ -176,10 +178,12 @@ class BronzeDesign(unittest.TestCase):
                     lo = float(spec[field+'_mm']) + float(spec[field+'_lower_mm'])
                     hi = float(spec[field+'_mm']) + float(spec[field+'_upper_mm'])
                     self.assertAlmostEqual(value, (lo+hi)/2)
-                if kind == 'SHFZ':
+                if kind in ('SHFZ', 'MPGZ'):
                     self.assertEqual(float(config['param:flange_d']), float(spec['flange_d_mm']))
                     thickness = float(config['param:flange_t'])
-                    self.assertAlmostEqual(thickness, float(spec['flange_t_mm']) - .05)
+                    self.assertAlmostEqual(thickness, float(spec['flange_t_mm']) +
+                                           (float(spec['flange_t_lower_mm']) +
+                                            float(spec['flange_t_upper_mm']))/2)
                     self.assertGreater(float(config['param:flange_d']), float(config['param:outer_d']))
                     for length in spec['lengths_mm'].split('|'):
                         self.assertLess(thickness, float(length)-.2)
@@ -187,11 +191,11 @@ class BronzeDesign(unittest.TestCase):
                     self.assertGreater(float(length)-.2, 0)
             cylinders = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
             self.assertEqual([c['name'] for c in cylinders],
-                             ['Barrel', 'Shoulder', 'ThroughBore'] if kinds == ('SHFZ',)
+                             ['Barrel', 'Shoulder', 'ThroughBore'] if 'SHFZ' in kinds
                              else ['Barrel', 'ThroughBore'])
             self.assertEqual(cylinders[-1]['operation'], 'cut')
             self.assertEqual(cylinders[-1]['height'], 'length+2')
-            if kinds == ('SHFZ',):
+            if 'SHFZ' in kinds:
                 self.assertEqual(cylinders[1]['operation'], 'add')
                 self.assertEqual(cylinders[1]['base'], [0, 0, 0])
             # No edge rounds are authored: there are no adjacent fillets to collide.

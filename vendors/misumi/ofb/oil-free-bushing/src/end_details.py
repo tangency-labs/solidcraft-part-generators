@@ -6,7 +6,7 @@ from pathlib import Path
 def details(kind):
     """Return applicable printed labels; missing geometry remains a declared GAP."""
     families = {'MPBZ': 'straight', 'MPBZU': 'straight',
-                'SHBZ': 'bronze', 'SHBR': 'bronze', 'SHFZ': 'bronze',
+                'MPGZ': 'copper-shoulder', 'SHBZ': 'bronze', 'SHBR': 'bronze', 'SHFZ': 'bronze',
                 'SHTZ': 'flange', 'MPTZ': 'flange', 'MPTSZ': 'flange', 'MPTNZ': 'flange'}
     path = (Path(__file__).resolve().parent.parent / 'data' /
             (families[kind] + '-end-details.csv'))

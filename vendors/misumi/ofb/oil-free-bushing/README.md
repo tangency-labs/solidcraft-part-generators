@@ -140,3 +140,9 @@ The reader names Special Bronze Castings and the lubrication requirement.
 The checker measures the envelope, bore, barrel, flange and mounting geometry;
 printed inlet extent, inlet angle and shoulder rounds remain explicit GAPs.
 End treatments, overlays and native validation are still outstanding.
+
+MPGZ standard thrust shoulders (2019 US p.446) use the existing shoulder
+recipe with independent E7 bore and r6 barrel fit intervals. All 14 sizes
+and their printed discrete lengths are registered. End rounds, inlet guides
+and detail A remain declared GAPs. This is incomplete geometry coverage;
+native insertion, overlays and public proofs still require validation.
