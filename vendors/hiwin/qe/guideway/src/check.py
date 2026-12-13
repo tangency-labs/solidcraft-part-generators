@@ -169,7 +169,13 @@ def rail_measurements(part, measurement, faces):
     stations = []
     for cylinder in sorted(cylinders, key=lambda c: c['origin'][1]):
         x, y, _ = cylinder['origin']
-        if abs(x-(lo[0]+hi[0])/2) > .005:
+        radius = cylinder['radius']
+        # A complete nominal mounting bore must lie inside the rail envelope.
+        # In particular, the declared cut-end E gap must not hide stations
+        # outside the solid or counterbores breaking through a cut end.
+        if (abs(x-(lo[0]+hi[0])/2) > .005
+                or x-radius < lo[0]-.005 or x+radius > hi[0]+.005
+                or y-radius < lo[1]-.005 or y+radius > hi[1]+.005):
             return result
         if not stations or abs(y-stations[-1][0]) > .005:
             stations.append((y, []))

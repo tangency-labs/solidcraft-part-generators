@@ -266,6 +266,24 @@ class RailMeasurements(unittest.TestCase):
                         else:
                             self.assertIs(row[0], actual.get('E') == end)
 
+    def test_cut_end_gap_cannot_hide_bores_outside_rail(self):
+        for size in ('15', '20', '25', '30', '35'):
+            for direction in (-1, 1):
+                check, part, measurement, faces = self.fixture(size)
+                radius = float(part.spec['D'])/2
+                # Keep every diameter and pitch correct while moving the
+                # entire pattern beyond one end of the measured solid.
+                target = radius/2 if direction < 0 else 1000-radius/2
+                anchor = 0 if direction < 0 else -1
+                shift = target-faces[anchor]['cylinder']['origin'][1]
+                for face in faces:
+                    face['cylinder']['origin'][1] += shift
+                actual = check.rail_measurements(part, measurement, faces)
+                rows = {r[1]: r for r in check.evaluate(part, actual).rows}
+                for label in ('d', 'D', 'P'):
+                    self.assertIs(rows[label][0], False, (size, direction, label))
+                self.assertEqual(check.depth_commands(part, measurement, faces), [])
+
     def test_split_walls_and_reversed_axes(self):
         import copy
         check, part, measurement, faces = self.fixture()
