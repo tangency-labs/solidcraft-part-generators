@@ -36,3 +36,9 @@ assembly for all 30 size/load/mount combinations, and all five rail sizes.
 With kernel geometry absent, every implemented dimension must fail and each
 listed omission must retain its GAP status. Actual insertion and public
 proof results must come from CI.
+
+DRAWING-SCALES.md records the measured scale ratio and conservative two-axis
+half-stroke uncertainty for all 35 registered size/view combinations. Reproduce
+it with `python3 -m vendors.hiwin.eg.guideway.src.drawing_audit <pages>` using
+the supplied single-page source PDFs. This audits the schematic registrations;
+it does not supply missing drawn-only profile features or insertion evidence.
