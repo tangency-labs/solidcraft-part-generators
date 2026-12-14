@@ -148,7 +148,7 @@ class ShaftTests(unittest.TestCase):
         # Numeric geometry fields may contain parameter expressions. Text fields
         # such as feature names, thread designations and axes are not expressions.
         scalar = {'diameter', 'distance', 'length', 'width', 'height', 'radius'}
-        vector = {'center', 'corner', 'base'}
+        vector = {'center', 'corner', 'base', 'from'}
         units = {'mm', 'deg', 'in', 'm'}
         for recipe in (SRC.parent / 'parametric').glob('*/*.recipe.json'):
             commands = json.loads(recipe.read_text())['commands']
@@ -995,3 +995,28 @@ class SteppedTests(unittest.TestCase):
         built = {c['params']['name'] for c in commands if c['command'] in ('solid.cylinder', 'solid.thread', 'solid.box')}
         rules = [r for c in commands if c['command'] == 'config.rule' for r in c['params']['rules']]
         self.assertEqual({r['effect']['feature'] for r in rules}, built - {'StepLeft'})
+
+class DepthAndThreadProbeTests(unittest.TestCase):
+    def test_absent_tangent_depth_is_gap(self):
+        from sfj_test.check import flat_depth_row
+        from runtime.check import Rows
+        rows = Rows()
+        flat_depth_row(rows, 'FC depth h', .5, None)
+        self.assertEqual(rows.rows[0][0], 'GAP')
+        rows = Rows()
+        flat_depth_row(rows, 'FC depth h', .5, 3)
+        self.assertIs(rows.rows[0][0], False)
+
+    def test_thread_points_follow_variable_end_faces(self):
+        for name in ('end-tapped-shaft', 'end-stepped-shaft'):
+            path = SRC.parent / 'parametric' / name / (name + '.recipe.json')
+            for command in json.loads(path.read_text())['commands']:
+                if command['command'] != 'solid.thread':
+                    continue
+                params = command['params']
+                left = params['name'].startswith('TapL')
+                origin = ('-step_f' if name == 'end-stepped-shaft' else '0') if left else (
+                    'length+step_t' if name == 'end-stepped-shaft' else 'length')
+                with self.subTest(design=name, feature=params['name']):
+                    self.assertEqual(params['from'][0], origin)
+                    self.assertEqual(params['faces'][0]['point'][0], origin + ('+0.5' if left else '-0.5'))

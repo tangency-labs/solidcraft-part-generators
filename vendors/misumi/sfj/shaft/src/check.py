@@ -277,12 +277,12 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
         count = 2 if part.flat_end is not None else 1
         volume -= count*segment*part.flat_length
         prefix = 'WFC' if part.flat_end is not None else 'FC'
-        rows.num(prefix + ' depth h', depth, flat_depth, .002, 'S203 p.203 set screw flat table')
+        flat_depth_row(rows, prefix + ' depth h', depth, flat_depth)
         measured_volume = body.get('volume_mm3')
         inferred = None if measured_volume is None else (pi*radius**2*part.length-measured_volume)/(count*segment)
         length_label = 'WFC mean axial length (from total removed volume)' if count == 2 else 'FC axial length (from removed volume)'
         rows.num(length_label, part.flat_length, inferred, .002,
-                 'S203 p.203', 'Depth independently measured between flat and opposite cylindrical tangent.')
+                 'S203 p.203', 'Removed volume divided by the segment area from printed D and h; depth measurement is a separate row.')
         chord_width = 2 * sqrt(radius**2-chord**2)
         if part.flat_end is None:
             area = flat_areas[0] if flat_areas else None
@@ -297,7 +297,7 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
                 rows.num('WFC ' + location + ' individual length', part.flat_length,
                          actual_length, .002, 'S203 p.203 WFC alteration',
                          'Flat face area divided by chord width; depth separately measured.')
-            rows.num('WFC second depth h', depth, second_depth, .002, 'S203 p.203 set screw flat table')
+            flat_depth_row(rows, 'WFC second depth h', depth, second_depth)
             position(rows, 'WFC position E', part.flat_end, positions.get('E'))
             rows.rows.append(('GAP', 'WFC relative orientation', 'random', '-', '',
                               'S203 p.203', 'DECLARED GAP: coplanar depiction is appearance only.'))
@@ -324,6 +324,16 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
     declared_gap(rows, 'end chamfer C maximum', float(spec['c_max']), 0 if bodies else None, 'S202 p.202',
              'Chamfer geometry is not modeled; only an upper bound is printed.')
     return rows
+
+
+def flat_depth_row(rows, name, expected, measured):
+    """Do not interpret cylinder/plane minimum distance as a flat depth."""
+    if measured is None:
+        declared_gap(rows, name, expected, None, 'S203 p.203 set screw flat table',
+                     'No supported tangent-depth observation; cylinder-to-plane minimum distance is not thickness. '
+                     'The recipe uses printed h; face areas and removed volume are checked separately.')
+    else:
+        rows.num(name, expected, measured, .002, 'S203 p.203 set screw flat table')
 
 
 def position(rows, name, spec, got):
@@ -399,12 +409,7 @@ def check(part, design, out):
     positions = {name: r.get('distance_mm') for (name, *_), r in zip(probes, result[probe_start:probe_start+len(probes)])}
     areas = [r['items'][0].get('area_mm2') for r in result[len(result)-area_count:]] if area_count else []
     width = result[1].get('distance_mm') if len(result) > 1 else None
-    depth = None
-    if part.flat_length is not None and width is not None:
-        depth = float(part.size)-width
-    second = None
-    if part.flat_end is not None and len(result) > 2:
-        distance = result[2].get('distance_mm')
-        if distance is not None:
-            second = float(part.size)-distance
+    # Cylinder-to-plane minimum distance is not tangent-to-plane thickness.
+    # Keep the unsupported depth observation absent, rather than reporting D.
+    depth = second = None
     return evaluate(part, result[0], width, depth, second, positions, areas)
