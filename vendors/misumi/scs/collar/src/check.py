@@ -296,7 +296,8 @@ def cylinder_observations(faces, family):
     centered = [c for c in axial if all(abs(c['origin'][i]) < 1e-6 for i in (0, 1))]
     # model.faces includes the convex outside cylinder as well as the bore.
     # Exactly two centered radii identify the inner and outer walls.
-    if len(centered) == 2 and centered[0]['radius'] != centered[1]['radius']:
+    if (family != 'shoulder' and len(centered) == 2 and
+            centered[0]['radius'] != centered[1]['radius']):
         observations['D'] = 2 * min(c['radius'] for c in centered)
         observations['D1'] = 2 * max(c['radius'] for c in centered)
     if family == 'shoulder' and len(centered) == 3:
@@ -304,6 +305,7 @@ def cylinder_observations(faces, family):
         if radii[0] < radii[1] < radii[2]:
             observations['D'] = 2 * radii[0]
             observations['Ds'] = 2 * radii[1]
+            observations['D1'] = 2 * radii[2]
     if family in ('counterbored', 'through-holes'):
         mounts = [c for c in axial if abs(c['origin'][0]) > 1e-6
                   and abs(c['origin'][1]) < 1e-6]

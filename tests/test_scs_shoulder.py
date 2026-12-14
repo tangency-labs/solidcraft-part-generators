@@ -45,3 +45,48 @@ class Shoulder(unittest.TestCase):
         self.assertIs(next(r[0] for r in rows if r[1] == 'Ds'), False)
         self.assertEqual(next(r[0] for r in rows if r[1] == 'b'), GAP)
         self.assertNotIn('Ds', cylinder_observations(faces[:2], 'shoulder'))
+
+
+    @staticmethod
+    def walls(radii):
+        # Axial surface origins are arbitrary; opposite normals are equivalent.
+        return [{'cylinder': {'radius': radius, 'axis': [0, 0, sign],
+                              'origin': [0, 0, 100 * index]}}
+                for index, (radius, sign) in enumerate(zip(radii, [1, -1, 1, -1]))]
+
+    def test_all_shoulder_diameters_use_independent_bounds(self):
+        from vendors.misumi.scs.collar.src.check import remaining_requirements
+        for code in shoulder_samples():
+            with self.subTest(code=code):
+                _, bounds = remaining_requirements(code, 'shoulder')
+                diameters = [(sum(bounds[label]) / 2) for label in ('D', 'Ds', 'D1')]
+                faces = self.walls([value / 2 for value in diameters])
+                observed = cylinder_observations(faces, 'shoulder')
+                for label, value in zip(('D', 'Ds', 'D1'), diameters):
+                    self.assertEqual(observed[label], value)
+                rows = evaluate_remaining(code, 'shoulder', observed).rows
+                for label in ('D', 'Ds', 'D1'):
+                    self.assertIs(next(r[0] for r in rows if r[1] == label), True)
+                # A wrong outside wall must fail without choosing a nominal radius.
+                faces[-1]['cylinder']['radius'] += 1
+                observed = cylinder_observations(faces, 'shoulder')
+                rows = evaluate_remaining(code, 'shoulder', observed).rows
+                self.assertIs(next(r[0] for r in rows if r[1] == 'D1'), False)
+
+    def test_incomplete_or_ambiguous_shoulder_walls_are_gaps(self):
+        for radii in ((5, 7), (5, 15), (7, 15), (5, 7, 15, 20), (5, 5, 15)):
+            with self.subTest(radii=radii):
+                observed = cylinder_observations(self.walls(radii), 'shoulder')
+                for label in ('D', 'Ds', 'D1'):
+                    self.assertNotIn(label, observed)
+                rows = evaluate_remaining('SCSBN10-14', 'shoulder', observed).rows
+                for label in ('D', 'Ds', 'D1'):
+                    self.assertEqual(next(r[0] for r in rows if r[1] == label), GAP)
+
+    def test_tilted_or_off_center_shoulder_wall_is_not_identified(self):
+        for field, value in (('axis', [0.01, 0, 0.99995]), ('origin', [1, 0, 0])):
+            with self.subTest(field=field):
+                faces = self.walls([5, 7, 15])
+                faces[-1]['cylinder'][field] = value
+                observed = cylinder_observations(faces, 'shoulder')
+                self.assertFalse(set(observed) & {'D', 'Ds', 'D1'})
