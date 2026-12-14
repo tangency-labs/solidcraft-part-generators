@@ -10,7 +10,7 @@ class StraightProof(unittest.TestCase):
         self.straight = gen.module('straight')
 
     def test_every_size_and_length_has_a_front_face_overlay(self):
-        self.assertEqual(set(self.proof.DRAWINGS), set(self.straight.SIZES))
+        self.assertEqual({key for key in self.proof.DRAWINGS if key[0].startswith("MPBZ")}, set(self.straight.SIZES))
         for code in self.straight.samples():
             with self.subTest(code=code):
                 row = self.straight.catalogue(code)
@@ -41,4 +41,37 @@ class StraightProof(unittest.TestCase):
 
     def test_other_families_are_not_given_a_straight_drawing(self):
         with self.assertRaises(ValueError):
-            self.proof.drawing('MPKZ6-10')
+            self.proof.drawing('MPTZ6-15')
+
+
+class ThrustProof(unittest.TestCase):
+    def test_every_printed_size_and_length(self):
+        proof = registry.find('MPKZ6-10').module('thrust_proof')
+        self.assertEqual(len(proof.DRAWINGS), 27)
+        for (kind, size), row in proof.ROWS.items():
+            for length in row['lengths_mm'].split('|'):
+                code = kind+size+'-'+length
+                with self.subTest(code=code):
+                    spec = proof.drawing(code)
+                    diameter = float(row['flange_d_mm'])
+                    self.assertEqual(spec['size_mm'], (diameter, diameter))
+                    self.assertEqual((spec['plane'], spec['at']), ('x', 0))
+                    self.assertEqual(spec['stroke_pt'], .510)
+                    bbox = [-diameter/2, diameter/2, -diameter/2, diameter/2]
+                    rows = proof.dimensions(code, {'bbox': bbox}, {})
+                    self.assertTrue(all(r['ours'] == r['printed'] for r in rows))
+                    wrong = proof.dimensions(code, {'bbox': [0, diameter+1, 0, diameter+1]}, {})
+                    self.assertTrue(all(abs(r['ours']-r['printed']) > r['tol'] for r in wrong))
+                    routed = registry.find(code).module('proof')
+                    self.assertEqual(routed.drawing(code), spec)
+                    self.assertEqual(routed.dimensions(code, {'bbox': bbox}, {}), rows)
+                    self.assertEqual(routed.independent(code, {}, {}), [])
+                    self.assertIn('Diagnostic', routed.notes(code, {}, {})[0])
+
+    def test_mounting_count_selects_correct_front_artwork(self):
+        proof = registry.find('MPKZ6-10').module('thrust_proof')
+        self.assertEqual(proof.drawing('MPKZ12-12')['clip'], proof.CLIPS['MPKZ2'])
+        self.assertEqual(proof.drawing('MPKZ15-12')['clip'], proof.CLIPS['MPKZ4'])
+        for code in ('MPSZ6-10', 'MPKZ13-12', 'MPGZ6-11'):
+            with self.assertRaises(ValueError):
+                proof.drawing(code)

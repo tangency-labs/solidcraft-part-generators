@@ -46,7 +46,7 @@ MPKZ thrust bushings (2019 US p.446) use the two-hole and four-hole round
 recipes. The independent `data/thrust-flange-sizes.csv` records all 13 sizes
 and 50 listed lengths, F7/m6 fits, flange thickness limits and counterbores.
 End treatments and supplied screws are omitted; end dimensions remain GAPs.
-Native geometry validation and drawing overlays remain outstanding.
+Native geometry validation and rendered drawing overlays remain outstanding.
 
 MPSZ ordering data is independently inventoried in
 `data/countersunk-thrust-sizes.csv` (S446, printed 2019 US p.446):
@@ -61,4 +61,9 @@ size scales the shared artwork using its printed outside diameter. These
 are diagnostic overlays: schematic bore proportions do not override printed
 fit limits, and the front view cannot verify axial end details. Native
 sections, rendered overlays and public proofs still require CI validation.
+MPGZ and MPKZ also have diagnostic front hooks for all 27 listed sizes
+and 116 size/length combinations (S446, printed US p.446). MPKZ selects
+the two-hole or four-hole artwork from its printed mounting count. Each
+size uses printed H in both axes at X=0. These hooks do not validate axial
+end details or certify schematic bore, mounting or graphite proportions.
 Other modeled families still need drawing hooks.

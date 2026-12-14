@@ -4,6 +4,7 @@ PDF dependencies are loaded only when an outline is requested. Each size uses
 its own printed D scale; the reused artwork is not a dimensional bore claim.
 """
 from .straight import SIZES, catalogue
+from . import thrust_proof
 
 URL = 'https://us.misumi-ec.com/pdf/fa/2019/2019_US_0442_001.pdf'
 CLIPS = {'MPBZ': [382, 128, 424, 169],
@@ -15,8 +16,16 @@ DRAWINGS = {
     for key, row in SIZES.items()
 }
 
+DRAWINGS.update(thrust_proof.DRAWINGS)
+
+
+def is_thrust(code):
+    return code.strip().upper().startswith(("MPGZ", "MPKZ"))
+
 
 def drawing(code):
+    if is_thrust(code):
+        return thrust_proof.drawing(code)
     row = catalogue(code)
     return dict(DRAWINGS[row['type'], row['size']], plane='x', at=0, pad=.1,
                 source_html='MISUMI 2019 US p.' + row['page'])
@@ -29,6 +38,8 @@ def outline(code, pdf, spec):
 
 
 def dimensions(code, props, drw):
+    if is_thrust(code):
+        return thrust_proof.dimensions(code, props, drw)
     row = catalogue(code)
     nominal = float(row['outer_mm'])
     lo = nominal + float(row['outer_lower_mm'])
@@ -41,11 +52,15 @@ def dimensions(code, props, drw):
 
 
 def independent(code, props, build):
+    if is_thrust(code):
+        return thrust_proof.independent(code, props, build)
     catalogue(code)
     return []
 
 
 def notes(code, props, drw):
+    if is_thrust(code):
+        return thrust_proof.notes(code, props, drw)
     row = catalogue(code)
     return [
         'Diagnostic overlay only: shared schematic front artwork, scaled separately for each listed size using printed D in both axes. Bore proportions are not guaranteed by this artwork; printed F7/m6 limits win.',
