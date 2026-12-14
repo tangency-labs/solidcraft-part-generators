@@ -157,15 +157,14 @@ def rail_measurements(measurement, faces, mounting):
     result = {'rail.WR': hi[0]-lo[0], 'rail.L': hi[1]-lo[1],
               'rail.HR': hi[2]-lo[2]}
     groups = rail_cylinder_groups(faces)
-    expected_groups = 1 if mounting == 'T' else 2
-    if len(groups) != expected_groups:
+    if not groups:
         return result, []
     small = groups[0]
     radii = [group[0]['radius'] for group in groups]
     stations = sorted((c['origin'][1]-lo[1], c['origin'][0]-(lo[0]+hi[0])/2)
                       for c in small)
     result['rail.thread_d' if mounting == 'T' else 'rail.d'] = 2*radii[0]
-    if mounting == 'R':
+    if mounting == 'R' and len(groups) >= 2:
         result['rail.D'] = 2*radii[1]
     if stations:
         result['rail.E'] = stations[0][0]
@@ -288,8 +287,8 @@ def evaluate_rail(part, measurement, faces, edges=()):
         rows.rows = [(GAP, *row[1:3], '-', '', row[5],
                       'DECLARED GAP: one-station rail has no second axis from which to measure pitch.')
                      if row[1] == 'rail.P' else row for row in rows.rows]
-    # Report raw geometry separately: station extraction rejects an unexpected
-    # radius-group count, which otherwise looks identical to absent holes.
+    # Keep topology failures separate from measured bore positions. Missing
+    # counterbores must not erase the stations of the remaining bores.
     groups = rail_cylinder_groups(faces)
     rows.eq('rail vertical cylinder radius group count',
             1 if part.mounting == 'T' else 2, len(groups), source)

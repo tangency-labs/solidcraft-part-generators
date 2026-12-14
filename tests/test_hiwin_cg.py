@@ -340,8 +340,12 @@ class CGRailDepths(unittest.TestCase):
                 self.assertEqual(group[3], str(group_count))
                 self.assertEqual(axes[3], str(axis_count))
                 self.assertEqual(bool(group[0]), group_count == 2)
-                if group_count != 2:
-                    self.assertIs(rows['rail mounting station count'][0], False)
+                self.assertEqual(bool(rows['rail mounting station count'][0]), group_count > 0)
+                if group_count == 1:
+                    self.assertIs(rows['rail.D'][0], False)
+                    self.assertIs(rows['rail counterbore count'][0], False)
+                    self.assertIs(rows['rail.P'][0], True)
+                    self.assertIs(rows['rail last end distance'][0], True)
 
     def test_every_size_and_mounting_depth(self):
         for size in cg.SIZES:
