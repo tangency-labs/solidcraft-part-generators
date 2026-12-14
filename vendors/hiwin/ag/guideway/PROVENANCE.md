@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Checked**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.57.0.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.64.0.
 
 **Declared source conflicts** (10 codes): the source's own printed values contradict each other here, so these rows are shown as CONFLICT and are not counted as passes:
 
@@ -30,7 +30,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S209 | HIWIN Linear Guideway G99TE24-2410 (2024): Length rules | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 209 (PDF page 212) |
 | S210 | HIWIN Linear Guideway G99TE24-2410 (2024): Dimensions for AG series | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 210 (PDF page 213) |
 
-129 cited rows (2 approximate, 1 derived, 122 labelled, 4 measured). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+129 cited rows (2 approximate, 1 derived, 122 labelled, 4 measured). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -176,21 +176,21 @@ Sources hash: `sha256:51144ef30f9392114f5ff921c96e96e8e38dfa849bf45ce7f3de320cae
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.57.0: 5985 of 5985 dimension rows match, over 10 codes.
+   - SolidCraft 0.64.0: 5985 of 5985 dimension rows match, over 10 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `AG20H2R1000/R1000Z0PII` | - | 1060/1060 + 8 conflicts | `checks/0.57.0/AG20H2R1000_R1000Z0PII.txt` |
-   | `AG25C2R1000/R1000ZAPII` | - | 956/956 + 8 conflicts | `checks/0.57.0/AG25C2R1000_R1000ZAPII.txt` |
-   | `AG25H2R1000/R1000ZBPII` | - | 1060/1060 + 8 conflicts | `checks/0.57.0/AG25H2R1000_R1000ZBPII.txt` |
-   | `AG30C2R1000/R1000Z0PII` | - | 796/796 + 8 conflicts | `checks/0.57.0/AG30C2R1000_R1000Z0PII.txt` |
-   | `AG30H2R1000/R1000Z0PII` | - | 900/900 + 8 conflicts | `checks/0.57.0/AG30H2R1000_R1000Z0PII.txt` |
-   | `AG20H1R220/R280Z0PI` | - | 195/195 + 2 conflicts | `checks/0.57.0/AG20H1R220_R280Z0PI.txt` |
-   | `AG25C1R340/R340ZAPI` | - | 199/199 + 2 conflicts | `checks/0.57.0/AG25C1R340_R340ZAPI.txt` |
-   | `AG25H1R640/R460ZBPI` | - | 295/295 + 2 conflicts | `checks/0.57.0/AG25H1R640_R460ZBPI.txt` |
-   | `AG30C1R440/R600Z0PI` | - | 219/219 + 2 conflicts | `checks/0.57.0/AG30C1R440_R600Z0PI.txt` |
-   | `AG30H1R760/R760Z0PI` | - | 305/305 + 2 conflicts | `checks/0.57.0/AG30H1R760_R760Z0PI.txt` |
+   | `AG20H2R1000/R1000Z0PII` | - | 1060/1060 + 8 conflicts | `checks/0.64.0/AG20H2R1000_R1000Z0PII.txt` |
+   | `AG25C2R1000/R1000ZAPII` | - | 956/956 + 8 conflicts | `checks/0.64.0/AG25C2R1000_R1000ZAPII.txt` |
+   | `AG25H2R1000/R1000ZBPII` | - | 1060/1060 + 8 conflicts | `checks/0.64.0/AG25H2R1000_R1000ZBPII.txt` |
+   | `AG30C2R1000/R1000Z0PII` | - | 796/796 + 8 conflicts | `checks/0.64.0/AG30C2R1000_R1000Z0PII.txt` |
+   | `AG30H2R1000/R1000Z0PII` | - | 900/900 + 8 conflicts | `checks/0.64.0/AG30H2R1000_R1000Z0PII.txt` |
+   | `AG20H1R220/R280Z0PI` | - | 195/195 + 2 conflicts | `checks/0.64.0/AG20H1R220_R280Z0PI.txt` |
+   | `AG25C1R340/R340ZAPI` | - | 199/199 + 2 conflicts | `checks/0.64.0/AG25C1R340_R340ZAPI.txt` |
+   | `AG25H1R640/R460ZBPI` | - | 295/295 + 2 conflicts | `checks/0.64.0/AG25H1R640_R460ZBPI.txt` |
+   | `AG30C1R440/R600Z0PI` | - | 219/219 + 2 conflicts | `checks/0.64.0/AG30C1R440_R600Z0PI.txt` |
+   | `AG30H1R760/R760Z0PI` | - | 305/305 + 2 conflicts | `checks/0.64.0/AG30H1R760_R760Z0PI.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 25.
 
@@ -199,7 +199,7 @@ Sources hash: `sha256:51144ef30f9392114f5ff921c96e96e8e38dfa849bf45ce7f3de320cae
 
 ## Not guaranteed
 
-Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
+Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Rail side profile, ball grooves and the block's rail channel are read from the p.210 drawing (drawn-only, 0.27 mm); AG30 is the AG25 profile scaled to the AG30 WR and HR. The relief notch in the AG25 and AG30 rail base is not modeled.
 - End caps (outline and height), their center tabs, screws, end ports and grease nipples are appearance, approximate; only the positions and sizes the table prints (L, L2, C3, K1, K2, H2, G) are checked.
