@@ -518,6 +518,37 @@ class Citations(unittest.TestCase):
 
 
 class Checker(unittest.TestCase):
+    def test_every_model_emits_all_printed_dimensions_and_mass_gaps(self):
+        assemblies = [reader.parse(code) for code in codes()[0]
+                      if reader.parse(code).kind == 'assembly']
+        by_model = {part.model: part for part in assemblies}
+        self.assertEqual(set(by_model), set(reader.BLOCKS))
+        common = {'L', 'L1', 'W', 'H', 'H1', 'N', 'mounting nominal M',
+                  'B', 'C', 'B1', 'T', 'K1', 'K2', 'H3', 'G', 'H2'}
+        rail = {'rail length', 'WR', 'HR', 'HC', 'D', 'd', 'h',
+                'E first (d)', 'E last (d)', 'P (d, worst step)',
+                'E first (D)', 'E last (D)', 'P (D, worst step)'}
+        for model, part in by_model.items():
+            with self.subTest(model=model):
+                measurement, faces, _ = interpret(part)
+                rows = check.evaluate(part, measurement, faces).rows
+                passed = {row[1] for row in rows if row[0] is True}
+                self.assertLessEqual(rail, passed)
+                extra = {'C1', 'T1'} if model[3] == 'W' else {'thread depth l'}
+                for index in range(1, part.count + 1):
+                    tag = f'block {index} '
+                    self.assertLessEqual({tag + label for label in common | extra}, passed)
+                    masses = [row for row in rows if row[1] == tag + 'block mass kg']
+                    self.assertEqual(len(masses), 1)
+                    self.assertEqual(masses[0][0], GAP)
+                    self.assertEqual(masses[0][3], '-')
+                    self.assertIn('density', masses[0][6])
+                masses = [row for row in rows if row[1] == 'rail mass kg/m']
+                self.assertEqual(len(masses), 1)
+                self.assertEqual(masses[0][0], GAP)
+                self.assertEqual(masses[0][3], '-')
+                self.assertIn('density', masses[0][6])
+
     def test_every_code_built_from_its_recipe_passes(self):
         for code in codes()[0]:
             with self.subTest(code=code):

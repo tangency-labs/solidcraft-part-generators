@@ -27,6 +27,12 @@ the inserted model from body bounds and faces and compares it with these tables.
 N needs a rail, so `codes.txt` has at least one assembly for each of the 43
 block models.
 
+`tests/test_hiwin_crg.py` requires the printed rail and block dimension rows
+for every block model's assembly case, including C1 and T1 for flange blocks
+and thread depth l for square blocks. It also requires separate block and rail
+mass GAP rows with no measured value and an explanation of the missing density.
+These local recipe checks do not replace measurements of the SolidCraft build.
+
 The tables' mounting bolt for the rail, load ratings and static moments are
 not dimensions of the part and are not modeled.
 
