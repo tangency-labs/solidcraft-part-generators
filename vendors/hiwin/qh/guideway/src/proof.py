@@ -74,6 +74,37 @@ def select(paths, keep_rail, bottom=None):
     return result
 
 
+# Vector path indices in the cited, fixed catalog PDF (page_paths order).
+# These trace the exterior and the seal/channel boundary, not the rail,
+# end-cap seam, screw circles, grease nipple or hidden mounting-hole lines.
+# Keeping source paths intact also preserves the catalog's corner chamfers.
+BLOCK_PATHS = {
+    'H': set(range(527, 541)) | {567, 568, 569, 570, 758, 847,
+        819, 820, 817, 823, 807, 839, 802, 841, 803, 840,
+        794, 863, 798, 799, 848, 811},
+    'WA': {1103, 1104, 1109, 1119, 1111, 1112, 1113, 1114,
+        1115, 1116, 1151, 1158, 1200, 1205, 1210, 1211,
+        1142, 1143, 1108, 1206, 1106, 1208, 1075, 1180,
+        1152, 1153, 1149, 1156, 1137, 1172, 1132, 1174,
+        1133, 1173, 1124, 1194, 1128, 1182, 1129, 1181, 1141},
+}
+
+
+def block_paths(paths, view):
+    """Select only the catalog block end-face boundary, by source path identity."""
+    if view not in BLOCK_PATHS:
+        return select(paths, False, BLOCK_BOTTOM[view])
+    selected = [path for index, path in enumerate(paths) if index in BLOCK_PATHS[view]]
+    if view == 'WA':
+        # The body side continues behind the flange: only its exposed portion
+        # belongs to the exterior silhouette, below the flange underside.
+        selected = [dict(path, items=[
+            (item[0],) + tuple((x, max(y, 313.336)) for x, y in item[1:])
+            if index in (1108, 1206) else item for item in path['items']])
+            for index, path in enumerate(paths) if index in BLOCK_PATHS[view]]
+    return selected
+
+
 def drawing(code):
     part = parse(code)
     # Assemblies use the rail end: block and rail ends are not coplanar.
@@ -106,9 +137,8 @@ def outline(code, pdf, spec):
         if spec['rail_only']:
             paths = select(paths, True)
         else:
-            # The rail outline is elsewhere on the p.104-106 views, so the
-            # underside alone separates block and rail there.
-            paths = select(paths, False, spec['block_bottom'])
+            # Keep the block silhouette and channel, excluding internal details.
+            paths = block_paths(paths, view_of(parse(code)))
     return dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
                       spec['size_mm'], spec['origin_mm'], paths=paths)
 
@@ -147,9 +177,17 @@ def notes(code, props, drw):
     if part.kind != 'rail':
         text += [
             'The end view also shows end cap screws, the grease nipple, seal lips and top surface recesses, '
-            'which are not modeled. They remain unmatched by design.',
+            'which are not modeled and are excluded from block outline comparison. '
+            'Rail paths, hidden lines and end-cap seams are also excluded; '
+            'the exterior and channel boundary remain in the comparison.',
             'The catalog draws the depth T step lower than the printed T; the model follows the printed value.',
         ]
+    if part.kind != 'block':
+        text.append('The size-25 rail reference is 23 by 22 mm. Its aspect ratio '
+                    'differs from size 20 (20 by 17.5 mm), giving a scale ratio '
+                    'near 0.915. The runtime uses the mean axis scale, so the '
+                    'overlay retains aspect-ratio error; it is not a separate '
+                    'size-20 drawing or independent profile validation.')
     if part.kind == 'assembly':
         text.append('Assembly overlay compares only the rail end at x = 0 with the rail paths '
                     'of the p.103 end view; it does not compare the block.')

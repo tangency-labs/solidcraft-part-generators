@@ -794,6 +794,15 @@ class ProofDefinitionTests(unittest.TestCase):
                 self.assertEqual(any(note.startswith('N GAP:') for note in notes),
                                  part.kind == 'block')
 
+    def test_block_selection_excludes_internal_catalog_paths(self):
+        paths = [dict(items=[('l', (0, 320), (1, 321))]) for _ in range(1300)]
+        for view, excluded in [('H', (575, 689, 790, 866)),
+                               ('WA', (1015, 1120, 1197))]:
+            selected = proof.block_paths(paths, view)
+            self.assertEqual(len(selected), len(proof.BLOCK_PATHS[view]))
+            for index in excluded:
+                self.assertNotIn(index, proof.BLOCK_PATHS[view])
+
     def test_rail_selection_follows_the_drawn_outline(self):
         polyline = proof.rail_polyline()
         self.assertTrue(proof.near_rail(polyline[0], polyline))
