@@ -562,11 +562,13 @@ class SetFlatTests(unittest.TestCase):
             if start:
                 result.append({'distance_mm': start})
             result.append({'items': [{'area_mm2': 60}]})
+            result.append({'faces': [{'plane_normal': [0, 0, 1],
+                                       'centroid': [start+2.5, 0, 8]}]})
             with patch('sfj_test.check.run_measure', return_value=result) as measure, \
                     patch('sfj_test.check.evaluate') as evaluated:
                 check(part, None, None)
             commands = measure.call_args.args[1]
-            self.assertEqual(commands[-1]['params']['items'][0]['point'], [start+2.5, 0, 8])
+            self.assertEqual(commands[-2]['params']['items'][0]['point'], [start+2.5, 0, 8])
             self.assertEqual(evaluated.call_args.args[-1], [60])
             self.assertEqual(evaluated.call_args.args[-2], {'A': start} if start else {})
 
@@ -1050,14 +1052,16 @@ class FlatAreaDepthTests(unittest.TestCase):
         for area in (None, -1, 0, 101):
             self.assertIsNone(area_depth(10, 10, area))
 
-    def test_check_uses_each_flat_area(self):
+    def test_check_uses_each_flat_plane(self):
         from unittest.mock import patch
         from sfj_test.check import check, area_depth
         from math import sqrt
         part = parse('SFJ20-100-WFC5-A2-E2')
         areas = [2*sqrt(100-(10-depth)**2)*5 for depth in (2, 3)]
         responses = [{}, {'distance_mm': 2}, {'distance_mm': 2}] + [
-            {'items': [{'area_mm2': area}]} for area in areas]
+            {'items': [{'area_mm2': area}]} for area in areas] + [{'faces': [
+                {'plane_normal': [0, 0, 1], 'centroid': [4.5, 0, 8]},
+                {'plane_normal': [0, 0, 1], 'centroid': [95.5, 0, 7]}]}]
         with patch('sfj_test.check.run_measure', return_value=responses) as run, \
                 patch('sfj_test.check.evaluate') as evaluate_mock:
             check(part, None, None)
@@ -1065,3 +1069,22 @@ class FlatAreaDepthTests(unittest.TestCase):
         self.assertAlmostEqual(args[3], 2)
         self.assertAlmostEqual(args[4], 3)
         self.assertEqual(len(run.call_args.args[1]), len(responses))
+
+
+class PlanarDepthTests(unittest.TestCase):
+    def test_depth_does_not_depend_on_area_or_expected_depth(self):
+        from sfj_test.check import planar_depth
+        from sfj_test.shaft import DEPTHS
+        for size, row in DEPTHS.items():
+            radius = float(size)/2
+            depth = float(row["depth"])
+            face = {"plane_normal": [0, 0, 1], "centroid": [5, 0, radius-depth]}
+            self.assertAlmostEqual(planar_depth(float(size), 2, 6, [face]), depth)
+        for depth in (.5, 2, 3, 7):
+            face = {'plane_normal': [0, 0, 1], 'centroid': [5, 0, 10-depth]}
+            self.assertEqual(planar_depth(20, 2, 6, [face]), depth)
+            self.assertIsNone(planar_depth(20, 10, 6, [face]))
+            self.assertIsNone(planar_depth(20, 2, 6, [face, face]))
+        self.assertIsNone(planar_depth(20, 2, 6, []))
+        self.assertIsNone(planar_depth(20, 2, 6, [
+            {'plane_normal': [1, 0, 0], 'centroid': [5, 0, 9.5]}]))

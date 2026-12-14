@@ -342,15 +342,35 @@ def area_depth(diameter, length, area):
     return radius - sqrt(radius**2 - (chord/2)**2)
 
 
+def planar_depth(diameter, start, length, faces):
+    """Locate one positive-Z flat without filtering by its expected depth.
+
+    Stock datum rows separately verify the cylinder axis at Y=Z=0. A missing
+    or ambiguous plane cannot establish a depth. Selection uses only the
+    ordered axial interval and plane orientation, never the expected h.
+    """
+    candidates = []
+    for face in faces:
+        normal = face.get('plane_normal')
+        center = face.get('centroid')
+        if normal is None or center is None:
+            continue
+        if abs(normal[2] - 1) > 1e-6:
+            continue
+        if start < center[0] < start + length:
+            candidates.append(diameter/2 - center[2])
+    return candidates[0] if len(candidates) == 1 else None
+
+
 def flat_depth_row(rows, name, expected, measured):
     """Do not interpret cylinder/plane minimum distance as a flat depth."""
     if measured is None:
         declared_gap(rows, name, expected, None, 'S203 p.203 set screw flat table',
-                     'Flat area cannot establish a minor-segment depth; cylinder-to-plane minimum distance is not thickness. '
+                     'No unique positive-Z planar face was found in the ordered axial interval. '
                      'The recipe uses printed h; face areas and removed volume are checked separately.')
     else:
         rows.num(name, expected, measured, .002, 'S203 p.203 set screw flat table',
-                 'Inferred from flat face area and ordered axial length; dependent on that length. '
+                 'Measured from the planar face centroid to the nominal cylindrical tangent; stock datum checked separately. '
                  'Total removed volume is checked separately.')
 
 
@@ -410,13 +430,24 @@ def check(part, design, out):
             commands.append({'command': 'inspect.measure', 'params': {'items': [
                 {'type': 'face', 'body': part.code, 'point': [x, 0, z]}]}})
             area_count += 1
+    if part.flat_length is not None:
+        commands.append({'command': 'model.faces', 'params': {'body': part.code}})
     result = run_measure(design, commands, out, 'shaft-stock')
+    faces = []
+    if part.flat_length is not None:
+        face_result = result[-1]
+        faces = face_result['faces'] if isinstance(face_result, dict) else face_result[0]['faces']
+        result = result[:-1]
+        commands = commands[:-1]
     probe_start = len(commands) - area_count - len(probes)
     positions = {name: r.get('distance_mm') for (name, *_), r in zip(probes, result[probe_start:probe_start+len(probes)])}
     areas = [r['items'][0].get('area_mm2') for r in result[len(result)-area_count:]] if area_count else []
     width = result[1].get('distance_mm') if len(result) > 1 else None
     # Never use cylinder-to-plane minimum distance as tangent thickness.
-    depths = [area_depth(float(part.size), part.flat_length, area) for area in areas] if part.flat_length is not None else []
+    starts = [part.flat_start] if part.flat_length is not None else []
+    if part.flat_end is not None:
+        starts.append(part.length - part.flat_end - part.flat_length)
+    depths = [planar_depth(float(part.size), start, part.flat_length, faces) for start in starts]
     depth = depths[0] if depths else None
     second = depths[1] if len(depths) > 1 else None
     return evaluate(part, result[0], width, depth, second, positions, areas)
