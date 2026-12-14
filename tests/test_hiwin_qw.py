@@ -299,9 +299,30 @@ class QWMeasurementTests(unittest.TestCase):
                                          'max': [1, 1, top - expected]})
                 self.assertIsNone(self.check.flange_depth(
                     [face, other], [0, 0, 0], diameter, top, bottom))
+                # One bounded fragment cannot stand in for an unbounded
+                # fragment of the same trimmed access pocket.
+                unbounded = bore(1.5 * diameter, 0, 0)
+                self.assertIsNone(self.check.flange_depth(
+                    [face, unbounded], [0, 0, 0], diameter, top, bottom))
+                detached = dict(face, bbox={'min': [-1, -1, bottom + 1],
+                                            'max': [1, 1, top - expected]})
+                self.assertIsNone(self.check.flange_depth(
+                    [face, detached], [0, 0, 0], diameter, top, bottom))
                 face.pop('bbox')
                 self.assertIsNone(self.check.flange_depth(
                     [face], [0, 0, 0], diameter, top, bottom))
+
+    def test_captured_ci_pocket_faces_do_not_establish_a_ceiling(self):
+        # One full observed probe per size from the supplied CI feedback.
+        observations = json.loads((ROOT / 'tests/fixtures/hiwin_qw_ci_pockets.json').read_text())
+        self.assertEqual(len(observations), 4)
+        for size, item in zip(qw.RAILS, observations):
+            spec = qw.parse(f'QWW{size}CCZAC').spec
+            diameter = float(spec['M'][1:].split('x')[0])
+            with self.subTest(size=size):
+                self.assertIsNone(self.check.flange_depth(
+                    item['faces'], item['point'], diameter,
+                    float(spec['H']), float(spec['H1'])))
 
     def test_ci_observed_planes_do_not_bound_printed_flange(self):
         observations = json.loads((ROOT / 'tests/fixtures/hiwin_qw_ci_flange.json').read_text())

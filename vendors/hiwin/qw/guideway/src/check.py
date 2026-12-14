@@ -77,16 +77,20 @@ def flange_depth(faces, point, diameter, top, bottom):
     for face in faces:
         cylinder = face.get('cylinder')
         lo, hi = bounds(face)
-        if not cylinder or not lo or not hi:
+        if not cylinder:
             continue
         if (abs(cylinder['axis'][2]) < .999
                 or 2 * cylinder['radius'] <= diameter + .25
                 or abs(cylinder['origin'][0] - point[0]) >= TOL
                 or abs(cylinder['origin'][1] - point[1]) >= TOL):
             continue
+        if not lo or not hi:
+            return None
         if (abs(lo[2] - bottom) <= TOL
                 and bottom + .01 < hi[2] < top - .01):
             ceilings.append(hi[2])
+        else:
+            return None
     # Split faces must agree on their upper extent. Incomplete or conflicting
     # bounds do not justify replacing a missing ceiling with a shoulder.
     if ceilings and max(ceilings) - min(ceilings) <= TOL:
