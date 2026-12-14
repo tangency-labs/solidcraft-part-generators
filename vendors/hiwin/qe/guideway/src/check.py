@@ -415,7 +415,7 @@ def assembly_measurements(part, measurement):
 
 
 def assembly_check(part, design, out):
-    """Inspect each observed body by its host name, including finite shoulders.
+    """Inspect each observed body by its recipe selector, including finite shoulders.
 
     Body order and display placement do not establish dimensions. A missing
     probe on either block remains unavailable; the other block cannot mask it.
@@ -426,18 +426,18 @@ def assembly_check(part, design, out):
     actual = assembly_measurements(part, measurement)
     if not actual:
         return evaluate(part, {})
-    bodies = sorted(measurement['bodies'], key=lambda b: b['bbox']['min'][2])
-    names = [body.get('name') for body in bodies]
-    if any(not isinstance(name, str) or not name for name in names) or len(set(names)) != part.count + 1:
-        return evaluate(part, actual)
+    # Host display names can be absent, duplicated or replaced by ordering
+    # codes. Recipe selectors are stable: Rail, then Block1..BlockN in Y order.
+    rail, *blocks = sorted(measurement['bodies'], key=lambda b: b['bbox']['min'][2])
+    bodies = [rail, *sorted(blocks, key=lambda b: b['bbox']['min'][1])]
     expected = {r['dimension']: float(r['value']) for r in spec_rows(part)}
     components = []
     for index, body in enumerate(bodies):
         component = replace(part, kind='rail' if index == 0 else 'block',
-                            code='Rail' if index == 0 else body['name'])
+                            code='Rail' if index == 0 else f'Block{index}')
         # Assembly recipes explicitly name the rail Rail. The insertion host
-        # can report the ordering code as its display name; face selectors
-        # must use the recipe body name, including the shoulder probes.
+        # can report ordering codes as display names for any component; face
+        # selectors must use recipe names, including finite-depth probes.
         # check() uses independent catalog rows and finite face probes.
         observed = {}
         check(component, design, out, measurement={'bodies': [body]}, measured=observed)

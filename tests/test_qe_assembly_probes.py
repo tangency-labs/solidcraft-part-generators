@@ -27,14 +27,14 @@ class AssemblyProbes(unittest.TestCase):
             rows = Rows()
             for spec in check.spec_rows(component):
                 value = float(spec['value'])
-                if spec['dimension'] == 'B' and component.code == 'second':
+                if spec['dimension'] == 'B' and component.code == 'Block2':
                     value += .00504
                 measured[spec['dimension']] = value
                 rows.num(spec['dimension'], float(spec['value']), value, .005, 'test')
             return rows
         with patch.object(check, 'run_measure', return_value=[measurement]), patch.object(check, 'check', side_effect=probe):
             rows = check.assembly_check(part, 'design', 'out').rows
-        self.assertCountEqual(called, [('rail', 'Rail'), ('block', 'first'), ('block', 'second')])
+        self.assertCountEqual(called, [('rail', 'Rail'), ('block', 'Block1'), ('block', 'Block2')])
         self.assertFalse(next(r[0] for r in rows if r[1] == 'B'))
         self.assertTrue(next(r[0] for r in rows if r[1] == 'd'))
 
@@ -42,13 +42,28 @@ class AssemblyProbes(unittest.TestCase):
         part, measurement = self.fixture()
         def probe(component, *args, **kwargs):
             rows = Rows()
-            if component.code != 'second':
+            if component.code != 'Block2':
                 kwargs['measured']['B'] = 26
                 rows.num('B', 26, 26, .005, 'test')
             return rows
         with patch.object(check, 'run_measure', return_value=[measurement]), patch.object(check, 'check', side_effect=probe):
             rows = check.assembly_check(part, 'design', 'out').rows
         self.assertFalse(next(r[0] for r in rows if r[1] == 'B'))
+
+    def test_display_names_do_not_control_component_selectors(self):
+        for display_name in (None, '', 'same ordering code'):
+            with self.subTest(display_name=display_name):
+                part, measurement = self.fixture()
+                for body in measurement['bodies']:
+                    body['name'] = display_name
+                selected = []
+                def probe(component, *args, **kwargs):
+                    selected.append((component.code,
+                                     kwargs['measurement']['bodies'][0]['bbox']['min'][1]))
+                    return Rows()
+                with patch.object(check, 'run_measure', return_value=[measurement]), patch.object(check, 'check', side_effect=probe):
+                    check.assembly_check(part, 'design', 'out')
+                self.assertEqual(selected, [('Rail', -500), ('Block1', -279.8), ('Block2', 220.2)])
 
     def test_clearance_faces_follow_observed_block_center(self):
         part, measurement = self.fixture()
