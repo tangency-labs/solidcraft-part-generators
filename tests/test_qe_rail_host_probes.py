@@ -1,0 +1,97 @@
+"""Exercise assembly rail probes through host replies, without a model builder."""
+import json
+from pathlib import Path
+import unittest
+from unittest.mock import patch
+
+from vendors.hiwin.qe.guideway.src import check
+from vendors.hiwin.qe.guideway.src.guideway import parse
+
+ROOT = Path(__file__).resolve().parents[1] / 'vendors/hiwin/qe/guideway'
+# Printed rail columns, pp.116–118: WR, HR, d, D, h, P, E.
+RAILS = {
+    '15': (15, 12.5, 3.5, 6, 4.5, 60, 20),
+    '20': (20, 15.5, 6, 9.5, 8.5, 60, 20),
+    '25': (23, 18, 7, 11, 9, 60, 20),
+    '30': (28, 23, 7, 11, 9, 80, 20),
+    '35': (34, 27.5, 9, 14, 12, 80, 20),
+}
+
+
+class RailHostProbes(unittest.TestCase):
+    def exercise(self, code, error=0, missing=False):
+        part = parse(code)
+        width, height, bore, counterbore, depth, pitch, end = RAILS[part.size]
+        def body(name, lo, hi):
+            return dict(name=name, closed=True, bbox=dict(min=lo, max=hi))
+        # The display name differs from the body's recipe selector after insertion.
+        rail = body(code, [-width/2, -500, 0], [width/2, 500, height])
+        bodies = [rail]
+        spec = part.spec
+        length = float(part.protection_spec['L_max'])
+        for i in range(part.count):
+            center = -500 + (i+.5)*1000/part.count
+            bodies.append(body(f'Block{i+1}',
+                               [-float(spec['W'])/2, center-length/2, float(spec['H1'])],
+                               [float(spec['W'])/2, center+length/2, float(spec['H'])]))
+        measurement = dict(bodies=bodies)
+        faces = [dict(cylinder=dict(radius=diameter/2, axis=[0, 0, 1], origin=[0, y, 0]))
+                 for y in range(-500+end, 501-end, pitch)
+                 for diameter in (bore+error, counterbore)]
+        selectors = []
+        def host(design, commands, out, label):
+            if label == 'qe-assembly':
+                return [measurement]
+            if label in ('qe-rail', 'qe-block'):
+                selector = commands[1]['params']['body']
+                if label == 'qe-rail':
+                    selectors.append(selector)
+                    return [measurement, [] if missing else
+                            {'faces': faces if selector == 'Rail' else []}]
+                return [measurement, {'faces': []}]
+            if label == 'qe-rail-depth':
+                for command in commands:
+                    self.assertEqual({item['body'] for item in command['params']['items']}, {'Rail'})
+                return [dict(distance_mm=depth) for _ in commands]
+            if label == 'qe-block-clearance':
+                return [dict(distance_mm=float(spec['N'])) for _ in commands]
+            self.fail(f'Unexpected host request {label}')
+        with patch.object(check, 'run_measure', side_effect=host):
+            rows = check.check(part, 'design', 'out').rows
+        self.assertEqual(selectors, ['Rail'])
+        return {row[1]: row for row in rows}
+
+    def test_reported_failures_use_real_rail_probes(self):
+        codes = [f'QEW{size}CA2R1000ZAP' for size in RAILS]
+        codes += [f'QEH{size}CA1R1000ZAP' for size in RAILS]
+        codes += ['QEW15CA2U1000ZBUPMIV+KK+RC']
+        codes += [f'QEH{size}CA{count}R1000ZAP'
+                  for size in RAILS for count in (3, 4)]
+        for code in codes:
+            with self.subTest(code=code):
+                rows = self.exercise(code)
+                for label in ('d', 'D', 'h', 'E', 'P'):
+                    self.assertIs(rows[label][0], True, rows[label])
+
+    def test_incorrect_bore_remains_a_failure(self):
+        rows = self.exercise('QEW15CA2R1000ZAP', error=.02)
+        self.assertIs(rows['d'][0], False)
+
+    def test_absent_host_faces_fail_without_crashing(self):
+        rows = self.exercise('QEW15CA2R1000ZAP', missing=True)
+        for label in ('d', 'D', 'h', 'E', 'P'):
+            self.assertIs(rows[label][0], False)
+
+    def test_all_assembly_recipe_selectors(self):
+        for folder in ROOT.glob('parametric/*assembly'):
+            commands = json.loads((folder / (folder.name+'.recipe.json')).read_text())['commands']
+            names = [c['params']['body_name'] for c in commands
+                     if c['command'] == 'solid.box' and 'body_name' in c['params']]
+            print(f'{folder.name} recipe body names: {names}')
+            self.assertEqual(names[0], 'Rail')
+
+    def test_ambiguous_or_malformed_payload_is_unavailable(self):
+        for reply in ([], [{}, {}], {}, None, 1, {'faces': None}, [None]):
+            self.assertIsNone(check.inspected_faces(reply))
+        for reply in ({'faces': []}, [{'faces': []}]):
+            self.assertEqual(check.inspected_faces(reply), [])

@@ -111,6 +111,22 @@ def closed_bounds(measurement):
     return lo, hi
 
 
+def inspected_faces(reply):
+    """Accept the host's object or single-body list response without guessing.
+
+    An absent or ambiguous face payload cannot establish a mounting feature.
+    Return None so the independent probes leave those dimensions unavailable.
+    """
+    if isinstance(reply, list):
+        if len(reply) != 1:
+            return None
+        reply = reply[0]
+    if not isinstance(reply, dict):
+        return None
+    faces = reply.get('faces')
+    return faces if isinstance(faces, list) else None
+
+
 def measured_cylinders(faces):
     """Validate inspection data before consolidating split cylindrical walls.
 
@@ -447,7 +463,7 @@ def check(part, design, out, measurement=None, measured=None):
         ], out, 'qe-block')
         observed = measurement if measurement is not None else result[0]
         actual = block_measurements(observed)
-        faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
+        faces = inspected_faces(result[1])
         actual.update(block_hole_measurements(part, observed, faces))
         clearance = block_clearance_commands(part, observed)
         if clearance:
@@ -468,7 +484,7 @@ def check(part, design, out, measurement=None, measured=None):
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},
     ], out, 'qe-rail')
-    faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
+    faces = inspected_faces(result[1])
     observed = measurement if measurement is not None else result[0]
     actual = rail_measurements(part, observed, faces)
     commands = depth_commands(part, observed, faces)
