@@ -7,6 +7,41 @@ features = importlib.import_module('vendors.hiwin.hg.guideway.src.features')
 
 
 class InventoryTests(unittest.TestCase):
+    def test_every_accepted_sample_block(self):
+        commands = json.loads(features.RECIPE.read_text())['commands']
+        codes = features.RECIPE.parents[2] / 'codes.txt'
+        covered = set()
+        # Samples lack a bottom-mounted flange assembly; cover that topology too.
+        lines = codes.read_text().splitlines() + ['HGW25CA2T1000ZAC']
+        for line in lines:
+            code = line.split('#', 1)[0].strip()
+            if not code or code.startswith('!'):
+                continue
+            part = features.parse(code)
+            if part.kind == 'rail':
+                continue
+            with self.subTest(code=code):
+                blocks = features.inventory(code, commands)
+                self.assertEqual(len(blocks), part.n_blocks)
+                covered.add(blocks[0]['topology'])
+        self.assertEqual(covered, {'blockS', 'blockF', 'setRS', 'setRF', 'setTS', 'setTF'})
+
+    def test_hole_targeting_another_active_body_is_rejected(self):
+        commands = json.loads(features.RECIPE.read_text())['commands']
+        hole = next(c['params'] for c in commands
+                    if c['params'].get('name') == 'gsetRS_block0_MountingHoles1')
+        hole['targets'] = ['gsetRS_block0_End1 (appearance, approximate)']
+        with self.assertRaisesRegex(ValueError, 'must cut the steel block'):
+            features.inventory(features.EXAMPLES[0], commands)
+
+    def test_suppressed_body_is_rejected(self):
+        commands = json.loads(features.RECIPE.read_text())['commands']
+        row = next(c['params'] for c in commands
+                   if c['command'] == 'config.row' and c['params']['name'] == 'setRS')
+        row['values']['suppress:gsetRS_Block1'] = True
+        with self.assertRaisesRegex(ValueError, 'Missing active block body'):
+            features.inventory(features.EXAMPLES[0], commands)
+
     def test_ci_examples_include_all_blocks(self):
         for code, count in zip(features.EXAMPLES, (2, 2, 1)):
             with self.subTest(code=code):

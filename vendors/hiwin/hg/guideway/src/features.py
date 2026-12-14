@@ -38,10 +38,23 @@ def inventory(code, commands=None):
                if prefix + 'block0_' + n not in active]
     if missing:
         raise ValueError('Missing active block features: ' + ', '.join(missing))
+    body = prefix + 'Block1'
+    if body not in active:
+        raise ValueError('Missing active block body: ' + body)
+    for name in seeds:
+        params = active[name]['params']
+        if params.get('operation') == 'cut':
+            targets = params.get('targets', [])
+            if not targets or any(target not in active for target in targets):
+                raise ValueError('Block cut has missing active targets: ' + name)
+            if 'MountingHoles' in name and targets != [body]:
+                raise ValueError('Mounting hole must cut the steel block: ' + name)
     if part.kind == 'set':
         pattern = active.get(prefix + 'Blocks', {}).get('params', {})
         if pattern.get('count1') != 'block_count':
             raise ValueError('Assembly pattern does not use block_count')
+        if pattern.get('spacing1') != 'block_step' or pattern.get('dir1') != [1, 0, 0]:
+            raise ValueError('Assembly pattern must follow block_step along X')
         if not set(seeds + [prefix + 'Block1']) <= set(pattern.get('features', [])):
             raise ValueError('Assembly pattern omits block features')
     return [{'block': n, 'topology': topology, 'features': seeds}

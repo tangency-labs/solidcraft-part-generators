@@ -2,7 +2,8 @@
 
 Version 0.1.0 draft port of the HG heavy-load ball guideway. The recipe contains
 sample rail, block and assembly configurations, with named parameters and features.
-It does not yet implement the full catalog profiles or arbitrary ordering codes.
+The reader computes supported lengths and block counts; the recipe does not
+yet implement the full catalog profiles.
 Do not treat this draft as Checked or use it to establish mounting clearance.
 
 Source: HIWIN Linear Guideway, G99TE24-2410 (2024), chapter 2-1,
@@ -45,5 +46,7 @@ The reader accepts the catalog preload, precision and material suffixes for
 the existing sample geometries. Interchangeable blocks allow Z0/ZA and C/H/P;
 interchangeable rails allow C/H/P, whereas matched assemblies also allow ZB
 and SP/UP (p.23). Stainless suffixes are limited by note 5. Special E parts,
-matched multi-rail axes and accessories are explicitly not modeled. New lengths,
-block counts and block types still require recipe configurations.
+matched multi-rail axes and RC are explicitly refused. Other accessory suffixes
+carry no geometry guarantee. Supported lengths and counts use shared recipe
+configurations. See [GRAMMAR.md](GRAMMAR.md) for the source audit and input
+conventions that the printed ordering diagram does not explicitly specify.
