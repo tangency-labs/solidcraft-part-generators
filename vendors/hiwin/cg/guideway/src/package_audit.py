@@ -91,6 +91,10 @@ def audit(generator=GEN):
     spec.loader.exec_module(guard)
 
     failures = []
+    # The published package includes source and data as well as designs.
+    for path in sorted(generator.rglob('*')):
+        if path.is_file() and '__pycache__' not in path.parts and path.stat().st_size >= 200*1024:
+            failures.append(f'{path.relative_to(generator)}: {path.stat().st_size} bytes exceeds file limit')
     manifest = tomllib.loads((generator / 'generator.toml').read_text())
     for entry, target in manifest['entry'].items():
         module = target.split(':')[0]
@@ -102,9 +106,6 @@ def audit(generator=GEN):
     for package in sorted((generator / 'parametric').iterdir()):
         if not package.is_dir():
             continue
-        for path in sorted(package.rglob('*')):
-            if path.is_file() and '__pycache__' not in path.parts and path.stat().st_size >= 200*1024:
-                failures.append(f'{path.relative_to(generator)}: {path.stat().st_size} bytes exceeds file limit')
         reader = (package / 'generator.rhai').read_text()
         failures.extend(f'{package.name}: {error}' for error in reader_errors(reader))
         for name, depth, _ in guard.budgets(reader):

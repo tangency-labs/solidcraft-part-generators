@@ -109,3 +109,36 @@ class CGProof(unittest.TestCase):
         self.assertEqual(result['raster_clip_mm'], [(-5, 0), (5, 10)])
         self.assertEqual(result['clip_mm'], [(0, -5), (10, 5)])
         self.assertEqual(result['raster_transform'], [0, -1, -1, 0, 0, 0])
+
+
+class CGShots(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        load_hooks()
+        import importlib
+        cls.shots = importlib.import_module(PACKAGE + '.shots')
+        cls.guideway = importlib.import_module(PACKAGE + '.guideway')
+
+    def test_bottom_rail_camera_uses_bottom_rail_height(self):
+        for size, row in self.shots.BOTTOM.items():
+            length = 570 if size == '45' else 280
+            part = self.guideway.parse(f'CGR{size}T{length}C')
+            camera = self.shots.views(part)[0][1]
+            self.assertEqual(camera['target'], [0, length/2, float(row['HR'])/2])
+
+    def test_block_camera_includes_seals_and_nipple(self):
+        for model, row in self.guideway.BLOCKS.items():
+            for suffix in ('', '+DD'):
+                with self.subTest(model=model, suffix=suffix):
+                    part = self.guideway.parse(model + 'Z0C' + suffix)
+                    length = self.guideway.sealed_length(model, part.options)
+                    nipple = float(row['G'])
+                    camera = self.shots.views(part)[0][1]
+                    self.assertEqual(camera['target'][1], (length-nipple)/2)
+                    self.assertGreaterEqual(camera['distance'], 2.5*(length+nipple))
+
+    def test_assembly_camera_uses_full_rail_length(self):
+        part = self.guideway.parse('CGH25CA2R460ZAC')
+        camera = self.shots.views(part)[0][1]
+        self.assertEqual(camera['target'][1], 230)
+        self.assertGreaterEqual(camera['distance'], 1150)
