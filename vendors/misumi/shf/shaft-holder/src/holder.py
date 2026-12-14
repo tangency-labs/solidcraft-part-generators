@@ -18,6 +18,40 @@ SIDE_WIDE_TYPES = {r['key']: r for r in read('side_wide_types')}
 SIDE_SIZES = {r['key']: r for r in read('side_sizes')}
 SIDE_TYPES = {r['key']: r for r in read('side_types')}
 REFUSED = {r['key']: r['standard'] for r in read('refused')}
+CAST_TYPES = {r['key']: r for r in read('cast_types')}
+CAST_STANDARD_SIZES = {r['key']: r for r in read('cast_standard_sizes')}
+CAST_WIDE_SIZES = {r['key']: r for r in read('cast_wide_sizes')}
+
+
+def cast_order(code):
+    """Validate the printed p.303 ordering grammar without claiming geometry.
+
+    The standard ordering number includes alternate center heights (e.g. 1220).
+    It is a table key, never an inferred shaft diameter or a free height option.
+    """
+    code = code.strip().upper()
+    match = re.fullmatch(r'(SHASSN|SHATN|SHAMN|SHAN|SHASS|SHAKD|SHAT|SHAM|SHA)([0-9]+)', code,
+                         flags=re.ASCII)
+    if not match:
+        raise ValueError('Use a printed SHA type and ordering number from 2019 US p.303; '
+                         'separate height, tapping, length and finish alterations are not listed')
+    typ, number = match.groups()
+    family = CAST_TYPES[typ]['family']
+    sizes = CAST_WIDE_SIZES if family == 'wide' else CAST_STANDARD_SIZES
+    if number not in sizes:
+        raise ValueError('Ordering number must be listed in the 2019 US p.303 '+family+' table')
+    row = sizes[number]
+    if family == 'standard' and typ not in row['types'].split('|'):
+        raise ValueError(typ+' is not available for ordering number '+number+' in 2019 US p.303')
+    if typ in ('SHAT', 'SHAM', 'SHASS') and number == '6':
+        raise ValueError('valid type, not modeled; unresolved 2019 US p.303 ordering conflict: '
+                         'No.6 availability dots contradict the starred-size restriction')
+    if typ == 'SHAKD':
+        raise ValueError('valid type, not modeled; unresolved 2019 US p.303 ordering conflict: '
+                         'main type SHAKD differs from availability header SHAD; no alias is inferred')
+    return typ, row
+
+
 @dataclass(frozen=True)
 class Holder:
     code: str
@@ -33,6 +67,11 @@ def parse(code, **opts):
     if code.startswith(('E-', 'C-')):
         extra = '; US standard code: '+REFUSED[code] if code in REFUSED else ''
         raise ValueError('not sold on MISUMI US (2019 US catalogue)'+extra)
+    if code.startswith('SHA'):
+        if code.startswith('SHAD'):
+            raise ValueError('valid type, not modeled; unresolved 2019 US p.303 SHAD/SHAKD spelling; no alias is inferred')
+        cast_order(code)
+        raise ValueError(code + ': valid type, not modeled')
     m = re.fullmatch(r'(SHWT[BMSA]N|SHWT[BMSA]H?|SHST[BMSAD]H?|SHST[BMSA]N|SHST[BMS]K)([0-9]+)-([0-9]+(?:\.[0-9])?)', code, flags=re.ASCII)
     if not m:
         if re.match(r'(SHWT|SHA|SHF|SHT|SHPT|SHST[BMS]K|SHST[BMSA]N)',code):

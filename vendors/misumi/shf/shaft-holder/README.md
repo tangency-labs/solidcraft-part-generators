@@ -73,3 +73,10 @@ rounds, two side foot C1 chamfers and the center height tolerance of ±0.02 mm.
 Standard supports also specify A ±0.05 mm; A is not the center height.
 These 149 callout records remain `not_modelled`. They do not establish a
 fillet fit, a manufacturing tolerance check or a geometry proof.
+
+The independent reader validates pending SHA orders against the p.303 tables
+before reporting missing geometry. Alternate ordering numbers such as 1220
+are exact table keys (D12, H20), not free height options. Unlisted numbers,
+material/size combinations and separate alterations are rejected with the
+catalog rule. Steel No.6 and the SHAD/SHAKD spelling receive explicit unresolved
+ordering-conflict messages; neither is accepted or silently aliased.
