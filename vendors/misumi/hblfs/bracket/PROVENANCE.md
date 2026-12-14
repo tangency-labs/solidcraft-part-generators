@@ -19,7 +19,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S5 | MISUMI FA catalogue 2019 US: Bracket and captured-washer screw compatibility | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2858.pdf | 2858; PDF page index 0 |
 | S6 | JIS H 5302 Aluminium alloy die castings: ADC12 reference density | https://www.jisc.go.jp/ | ADC12 reference value; 2.70 g/cm3, reviewer-specified reference |
 
-35 cited rows (19 labelled, 15 measured, 1 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+35 cited rows (19 labelled, 15 measured, 1 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -95,7 +95,7 @@ Sources hash: `sha256:d82a5bfce10e8a22e47ba2a9c0591f690226d604503f9c0913f8b541d6
 
 ## Not guaranteed
 
-Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
+Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - backside reliefs: not modelled (no drawing on the US page)
 - Mass is a declared gap: unmodelled backside reliefs make the casting expected heavier.

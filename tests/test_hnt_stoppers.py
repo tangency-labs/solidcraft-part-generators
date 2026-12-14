@@ -19,7 +19,7 @@ sc = importlib.import_module(PKG+'stopper_check')
 tb = importlib.import_module(PKG+'tables')
 ROOT = Path(__file__).resolve().parent.parent
 GEN = nut.DATA.parent
-DESIGNS = ('hnt-nut', 'hnta-nut', 'hnst-stopper', 'shnte-nut', 'hntasn8-nut')
+DESIGNS = ('hnt-nut', 'hnta-nut', 'hnst-stopper', 'shnte-nut', 'hntasn8-nut', 'hntu-nut', 'shntu8-nut')
 REFUSAL = re.escape(nut.REFUSAL)
 
 UNIT_NAMES = {'m', 'mm', 'cm', 'in', 'deg', 'rad', 'ft', 'um', 'text'}
@@ -148,7 +148,7 @@ class SharedSlotValues(unittest.TestCase):
         want = {r['name']: r for r in hnta.read(hnta.DATA/'hnta-outline.csv') if r['size'] == '8'}
         self.assertEqual({k: v[3] for k, v in got.items()}, {k: v['value'] for k, v in want.items()})
         self.assertEqual(sorted(p.name for p in (nut.DATA).glob('*outline*.csv')),
-                         ['hnst-outline.csv', 'hnta-outline.csv', 'outline.csv', 'shnte-outline.csv'])
+                         ['hnst-outline.csv', 'hnta-outline.csv', 'hntu-outline.csv', 'outline.csv', 'shnte-outline.csv'])
 
 
 class Geometry(unittest.TestCase):

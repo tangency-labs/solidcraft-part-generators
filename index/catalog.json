@@ -441,7 +441,7 @@
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.3.0",
+   "version": "0.4.0",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -454,6 +454,8 @@
     "HNST8",
     "SHNTE6",
     "SHNTE8",
+    "HNTE6",
+    "HNTE8",
     "HNTASN8"
    ],
    "keywords": [
@@ -521,7 +523,7 @@
     {
      "id": "shnte-nut",
      "generator": "shnte",
-     "pattern": "^SHNTE[68](?:-[0-9]+)?$",
+     "pattern": "^S?HNTE[68](?:-[0-9]+)?$",
      "flags": "i",
      "confidence": "exact",
      "params": {},
@@ -529,10 +531,12 @@
       "SHNTE6-3",
       "SHNTE6-6",
       "SHNTE8-3",
-      "SHNTE8-8"
+      "SHNTE8-8",
+      "HNTE6-6",
+      "HNTE8-8"
      ],
      "negative_examples": [
-      "HNTE6-5",
+      "HNTE10-3",
       "SHNTE5-5",
       "SHNTE7-7",
       "SHNTU6-6"
@@ -555,11 +559,39 @@
       "HNTAT8-8",
       "HNTASN7-7"
      ]
+    },
+    {
+     "id": "hntu-nut",
+     "generator": "hntu",
+     "pattern": "^(?:PACK-)?(?:HNTU[VZ]?[68]|SHNTU6)(?:-[0-9]+)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "HNTU6-6"
+     ],
+     "negative_examples": [
+      "HNTU5-5"
+     ]
+    },
+    {
+     "id": "shntu8-nut",
+     "generator": "hntu",
+     "pattern": "^(?:PACK-)?SHNTU8(?:-[0-9]+)?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "SHNTU8-8"
+     ],
+     "negative_examples": [
+      "HNTU5-5"
+     ]
     }
    ],
    "path": "vendors/misumi/hnt/nut",
    "level": "Checked",
-   "sources_hash": "sha256:247307a35731ba8bac407858a108976c7104e8b47224075edfe3656426fc5e83"
+   "sources_hash": "sha256:12270c469c011d9a143439b691c1cf5eb768f8b066f26910d19e57b1b595385e"
   }
  ]
 }

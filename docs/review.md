@@ -1,6 +1,6 @@
 # Independent review (the Reviewed level)
 
-A generator is **Reviewed** when someone who did not write it has re-read every dimension row against the cited catalogue page, and
+A generator is **Reviewed** when someone who did not write it has re-read every dimension row against the cited catalog page, and
 `review.toml` in the generator folder records that. `runtime/provenance.py` (`review_problems`) counts the review only when:
 
 - every `[[dimension]]` id in `sources.toml` has a `[[row]]` whose verdict is `agree` or `corrected`;
@@ -31,7 +31,7 @@ unless `reviewer_kind = "person"`.
 
 ## Declared source conflicts
 
-Sometimes a catalogue contradicts itself. The printed dimensions, the printed area (or mass) and the printed moments cannot all be
+Sometimes a catalog contradicts itself. The printed dimensions, the printed area (or mass) and the printed moments cannot all be
 true of one shape. A **declared source conflict** says so in the open instead of bending the model to fit one of them.
 `skills/prove-a-part/SKILL.md` ("When the source contradicts itself") is the rule; this section is what a contributor does and what a
 reviewer checks.

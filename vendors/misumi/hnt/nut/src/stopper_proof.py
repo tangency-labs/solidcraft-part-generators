@@ -17,7 +17,7 @@ HOLE_EXCLUDE_MM = 3.0
 
 def _part(code):
     code = code.strip().upper()
-    return shnte.parse(code) if code.startswith('SHNTE') else hnst.parse(code)
+    return shnte.parse(code) if code.startswith(('SHNTE', 'HNTE')) else hnst.parse(code)
 
 
 def _plane(p):

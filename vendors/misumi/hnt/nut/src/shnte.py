@@ -30,12 +30,15 @@ class Nut:
 
 def parse(code, **opts):
     code = code.strip().upper()
-    match = re.fullmatch(r'(SHNTE[0-9]+)(?:-([0-9]+))?', code)
+    match = re.fullmatch(r'((?:S)?HNTE[0-9]+)(?:-([0-9]+))?', code)
     if not match:
         raise ValueError('not an SHNTE ordering code')
     typ, m = match.groups()
     if typ not in TYPES or m is None:       # no default thread is printed for a bare code
         raise ValueError(REFUSAL)
-    if m not in SIZES[TYPES[typ]['size']]['threads'].split('|'):
+    sold = SIZES[TYPES[typ]['size']]['threads'].split('|')
+    if typ == 'HNTE8':
+        sold = ['4', '5', '6', '8']
+    if m not in sold:
         raise ValueError(REFUSAL)
     return Nut(code, typ, TYPES[typ]['size'], int(m))
