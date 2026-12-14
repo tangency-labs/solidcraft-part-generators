@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Checked**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.57.0.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.64.0.
 
 ## Based on
 
@@ -14,7 +14,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |----|----------|-----|-----------|
 | S4 | HIWIN "Linear Guideways" catalog, form G99TE24-2410 (c) 2024, MG Series chapter 2-4 (hiwin.com, HIWIN-Linear-Guideway-Catalog-1.pdf, 245 PDF pages) | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | printed page numbers (PDF page = printed + 3): p.76 (2-4-2 construction), p.78 (2-4-10 model number), p.85 (2-4-17, Table 2-4-15), p.82 (Table 2-4-9 bolt caps), p.88 2-4-19 dimension tables MGN-C / MGN-H (incl. L Max, G, Gn, H2) |
 
-13 cited rows (2 approximate, 2 derived, 4 labelled, 5 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+13 cited rows (2 approximate, 2 derived, 4 labelled, 5 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -43,21 +43,21 @@ Sources hash: `sha256:7cb15f6724280b1e1b1249bcd26bbc3db8da0eb366b2efd5138e96e7a6
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.57.0: 1455 of 1455 dimension rows match, over 10 codes.
+   - SolidCraft 0.64.0: 1455 of 1455 dimension rows match, over 10 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `MGN12H2R300Z0C` | - | 199/199 | `checks/0.57.0/MGN12H2R300Z0C.txt` |
-   | `MGN12H2R300Z0C` | caps | 272/272 | `checks/0.57.0/MGN12H2R300Z0C-caps.txt` |
-   | `MGN15H1R200Z0C` | - | 102/102 | `checks/0.57.0/MGN15H1R200Z0C.txt` |
-   | `MGN15H1R200Z0C` | caps | 133/133 | `checks/0.57.0/MGN15H1R200Z0C-caps.txt` |
-   | `MGN9C1R195ZFH` | - | 135/135 | `checks/0.57.0/MGN9C1R195ZFH.txt` |
-   | `MGN7C1R100Z0C` | - | 114/114 | `checks/0.57.0/MGN7C1R100Z0C.txt` |
-   | `MGN7H1R100Z0C` | - | 114/114 | `checks/0.57.0/MGN7H1R100Z0C.txt` |
-   | `MGN9H1R195ZFH` | - | 135/135 | `checks/0.57.0/MGN9H1R195ZFH.txt` |
-   | `MGN12C1R300Z0C` | - | 149/149 | `checks/0.57.0/MGN12C1R300Z0C.txt` |
-   | `MGN15C1R200Z0C` | - | 102/102 | `checks/0.57.0/MGN15C1R200Z0C.txt` |
+   | `MGN12H2R300Z0C` | - | 199/199 | `checks/0.64.0/MGN12H2R300Z0C.txt` |
+   | `MGN12H2R300Z0C` | caps | 272/272 | `checks/0.64.0/MGN12H2R300Z0C-caps.txt` |
+   | `MGN15H1R200Z0C` | - | 102/102 | `checks/0.64.0/MGN15H1R200Z0C.txt` |
+   | `MGN15H1R200Z0C` | caps | 133/133 | `checks/0.64.0/MGN15H1R200Z0C-caps.txt` |
+   | `MGN9C1R195ZFH` | - | 135/135 | `checks/0.64.0/MGN9C1R195ZFH.txt` |
+   | `MGN7C1R100Z0C` | - | 114/114 | `checks/0.64.0/MGN7C1R100Z0C.txt` |
+   | `MGN7H1R100Z0C` | - | 114/114 | `checks/0.64.0/MGN7H1R100Z0C.txt` |
+   | `MGN9H1R195ZFH` | - | 135/135 | `checks/0.64.0/MGN9H1R195ZFH.txt` |
+   | `MGN12C1R300Z0C` | - | 149/149 | `checks/0.64.0/MGN12C1R300Z0C.txt` |
+   | `MGN15C1R200Z0C` | - | 102/102 | `checks/0.64.0/MGN15C1R200Z0C.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 10.
 
@@ -66,7 +66,7 @@ Sources hash: `sha256:7cb15f6724280b1e1b1249bcd26bbc3db8da0eb366b2efd5138e96e7a6
 
 ## Not guaranteed
 
-Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
+Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - Awaiting CI geometry and proof validation; not Checked.
 - Ball raceways, chamfers, screws, seal detail and recirculation are not modeled.
