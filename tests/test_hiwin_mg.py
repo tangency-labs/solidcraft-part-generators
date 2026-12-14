@@ -298,6 +298,25 @@ class HiwinMG(unittest.TestCase):
                     self.assertIn('no mass comparison is made', mass)
                     self.assertEqual(proof.independent(code, {}, {}), [])
 
+    def test_overlay_excludes_details_but_keeps_envelope(self):
+        import types
+        import importlib
+        from unittest.mock import patch
+        package = types.ModuleType('hiwin_mask_test')
+        package.__path__ = [str(GEN/'src')]
+        with patch.dict(sys.modules, {'hiwin_mask_test': package, 'pypdf': None}):
+            proof = importlib.import_module('hiwin_mask_test.proof')
+            envelope = [['l', [(-5, 0), (5, 0)]],
+                        ['l', [(5, 0), (5, 8)]]]
+            self.assertEqual(proof.detail_exclusions(envelope, (10, 8), (0, 4), .1), [])
+            groove = ['c', [(5, 3), (3, 3), (3, 5), (5, 5)]]
+            circles = proof.detail_exclusions(envelope + [groove], (10, 8), (0, 4), .1)
+            self.assertEqual(len(circles), 1)
+            x, y, radius = circles[0]
+            for px, py in groove[1]:
+                self.assertLessEqual(((px-x)**2+(py-y)**2)**.5, radius)
+            self.assertLess(radius, 2)
+
     def test_proof_scale_notes_require_measured_drawing(self):
         import types
         from unittest.mock import patch

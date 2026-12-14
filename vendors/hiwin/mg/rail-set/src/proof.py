@@ -3,6 +3,8 @@
 tools/proof cuts the first body of the inserted part, which is the rail, so the section is the rail's own end face at x = 0 and
 the drawing side is the rail's strokes inside the p.88 assembly end view.
 """
+import math
+
 from .catalogue import parse, RAILS, LOOK
 URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
 # Printed p.88 is PDF page 91 (zero-based index 90). Local extracts use page 0.
@@ -37,7 +39,44 @@ def outline(code, pdf, spec):
     s, (cx, cy), (u, v) = result['pt_per_mm'], result['centre_pt'], spec['origin_mm']
     left, top, right, bottom = spec['clip']
     result['clip_mm'] = [((left-cx)/s+u, -(bottom-cy)/s+v), ((right-cx)/s+u, -(top-cy)/s+v)]
+    # Calibrate each axis from its printed dimension; retain the original ratio
+    # as evidence that this shared illustration is not an isotropic scale drawing.
+    ratio = result['scale_x_vs_y']
+    ax, ay = (1 + 1/ratio)/2, (1 + ratio)/2
+    transform = lambda q: (u + (q[0]-u)*ax, v + (q[1]-v)*ay)
+    result['raster_clip_mm'] = result['clip_mm']
+    result['raster_transform'] = [ax, 0, 0, ay, u*(1-ax), -v*(1-ay)]
+    result['clip_mm'] = [transform(q) for q in result['clip_mm']]
+    result['segments'] = [[kind, [transform(q) for q in points]]
+                          for kind, points in result['segments']]
+    result['all_paths_mm'] = [[op, width, [[kind, [transform(q) for q in points]]
+                                            for kind, points in segments]]
+                              for op, width, segments in result['all_paths_mm']]
+    spec['exclude'] = detail_exclusions(result['segments'], spec['size_mm'],
+                                         spec['origin_mm'], result['stroke_mm']/2)
     return result
+
+
+def detail_exclusions(segments, size, origin, uncertainty):
+    """Bound each drawn detail outside the four envelope lines, without fitting it.
+
+    A Bezier lies inside its control polygon, hence inside this bounding circle.
+    The full detail stays visible and contributes to the unmasked distance.
+    """
+    w, h = size
+    u, v = origin
+    circles = []
+    for kind, points in segments:
+        on_envelope = any(all(abs(q[axis]-edge) <= uncertainty for q in points)
+                          for axis, edge in [(0,u-w/2), (0,u+w/2),
+                                             (1,v-h/2), (1,v+h/2)])
+        if on_envelope:
+            continue
+        xs, ys = zip(*points)
+        cx, cy = (min(xs)+max(xs))/2, (min(ys)+max(ys))/2
+        radius = math.hypot(max(xs)-min(xs), max(ys)-min(ys))/2
+        circles.append((cx, cy, radius + uncertainty))
+    return circles
 
 def dimensions(code, props, drw):
     p = parse(code)
@@ -59,9 +98,9 @@ def notes(code, props, drw):
     if ratio is not None and stroke is not None:
         scale_note = (f"Rail strokes of the p.88 end view: horizontal scale from printed WR = {part.rail['WR']:g} mm, "
                       f"vertical scale from printed HR = {part.rail['HR']:g} mm; x/y scale ratio {ratio:.3f}; "
-                      f"half-stroke uncertainty {stroke/2:.4f} mm. The overlay retains the average scale, so distortion remains visible.")
+                      f"half-stroke uncertainty {stroke/2:.4f} mm. The overlay calibrates x and y separately from WR and HR; the reported ratio is the original artwork distortion.")
     return [scale_note,
             'One end view serves MGN7, MGN9 and MGN12, so it cannot be to scale for all three; MGN15 has its own.',
-            'GAP: the overlay is diagnostic. The rail ball grooves, chamfers and bottom notch are drawn and not modeled (no printed dimension); no drawing-match claim.',
+            'GAP: envelope-only comparison. Rail raceway grooves, chamfers and the bottom notch are not modeled (no printed dimensions). Every source segment outside the half-stroke bands of the four envelope lines is excluded with a circle bounding its control polygon plus half-stroke uncertainty. These details remain visible; the unmasked and reverse distances still include them. No full-profile match is claimed.',
             'The block is not in this section; its printed dimensions are spec rows.',
             f'GAP: HIWIN G99TE24-2410 printed p.88 table 2-4-19 (1) publishes {block_mass:g} kg per MGN{part.size}{part.block_type} block and {rail_mass:g} kg/m for the rail. Plastic end caps, seals and steel raceways are omitted; no assembly density is established and no mass comparison is made. Checker volume is diagnostic only.']
