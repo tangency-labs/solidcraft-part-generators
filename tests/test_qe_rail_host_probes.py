@@ -39,7 +39,16 @@ class RailHostProbes(unittest.TestCase):
                  for y in range(-500+end, 501-end, pitch)
                  for diameter in (bore+error, counterbore)]
         selectors = []
+        artifact_names = []
         def host(design, commands, out, label):
+            artifact_names.append(label)
+            if label != 'qe-assembly':
+                selector = (commands[1]['params']['body']
+                            if commands[0]['command'] == 'inspect.measure'
+                            and 'items' not in commands[0]['params']
+                            else commands[0]['params']['items'][0]['body'])
+                self.assertTrue(label.endswith('-' + selector), label)
+                label = label.removesuffix('-' + selector)
             if label == 'qe-assembly':
                 return [measurement]
             if label in ('qe-rail', 'qe-block'):
@@ -58,6 +67,7 @@ class RailHostProbes(unittest.TestCase):
             self.fail(f'Unexpected host request {label}')
         with patch.object(check, 'run_measure', side_effect=host):
             rows = check.check(part, 'design', 'out').rows
+        self.assertEqual(len(artifact_names), len(set(artifact_names)), artifact_names)
         self.assertEqual(selectors, ['Rail'])
         return {row[1]: row for row in rows}
 

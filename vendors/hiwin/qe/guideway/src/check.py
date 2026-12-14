@@ -469,24 +469,32 @@ def assembly_check(part, design, out):
 def check(part, design, out, measurement=None, measured=None):
     if part.kind == 'assembly':
         return assembly_check(part, design, out)
+    # Assembly components share a process and output directory. Preserve each
+    # selector's requests and replies instead of overwriting the previous
+    # block's inspection artifacts. Standalone filenames remain unchanged.
+    def probe_name(name):
+        if measurement is not None:
+            return name + '-' + part.code
+        return name
+
     if part.kind == 'block':
         result = run_measure(design, [
             {'command': 'inspect.measure', 'params': {}},
             {'command': 'model.faces', 'params': {'body': part.code}},
-        ], out, 'qe-block')
+        ], out, probe_name('qe-block'))
         observed = measurement if measurement is not None else result[0]
         actual = block_measurements(observed)
         faces = inspected_faces(result[1])
         actual.update(block_hole_measurements(part, observed, faces))
         clearance = block_clearance_commands(part, observed)
         if clearance:
-            replies = run_measure(design, clearance, out, 'qe-block-clearance')
+            replies = run_measure(design, clearance, out, probe_name('qe-block-clearance'))
             expected = next(float(r['value']) for r in spec_rows(part)
                             if r['dimension'] == 'N')
             actual['N'] = measured_depth(replies, len(clearance), expected)
         commands = block_depth_commands(part, observed, faces)
         if commands:
-            depths = run_measure(design, commands, out, 'qe-block-depth')
+            depths = run_measure(design, commands, out, probe_name('qe-block-depth'))
             expected = next(float(r['value']) for r in spec_rows(part)
                             if r['dimension'] == 'hole_depth')
             actual['hole_depth'] = measured_depth(depths, len(commands), expected)
@@ -496,13 +504,13 @@ def check(part, design, out, measurement=None, measured=None):
     result = run_measure(design, [
         {'command': 'inspect.measure', 'params': {}},
         {'command': 'model.faces', 'params': {'body': part.code}},
-    ], out, 'qe-rail')
+    ], out, probe_name('qe-rail'))
     faces = inspected_faces(result[1])
     observed = measurement if measurement is not None else result[0]
     actual = rail_measurements(part, observed, faces)
     commands = depth_commands(part, observed, faces)
     if commands:
-        depths = run_measure(design, commands, out, 'qe-rail-depth')
+        depths = run_measure(design, commands, out, probe_name('qe-rail-depth'))
         expected = next(float(r['value']) for r in spec_rows(part)
                         if r['dimension'] == 'h')
         actual['h'] = measured_depth(depths, len(commands), expected)
