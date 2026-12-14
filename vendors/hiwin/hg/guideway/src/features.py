@@ -13,6 +13,25 @@ RECIPE = Path(__file__).parents[1] / 'parametric/hg-guideway/hg-guideway.recipe.
 EXAMPLES = ('HGH20CA2R1000ZAH', 'HGW20HB2R820ZBC', 'HGW30CA1R445ZAH')
 
 
+def terminal_features(active):
+    """Select each body's last operation, rather than its intermediate solids.
+
+    A rectangular pattern copies feature results. Selecting the initial box
+    alongside later cuts can retain a bare copy of that box. The complete seed
+    history stays active; only its final result belongs in the pattern.
+    """
+    terminals = {}
+    for name, command in active.items():
+        params = command['params']
+        if params.get('operation') == 'new':
+            terminals[name] = name
+        for body in params.get('targets', []):
+            if body in terminals:
+                terminals[body] = name
+    return [feature for body, feature in terminals.items()
+            if not body.endswith('_Rail')]
+
+
 def inventory(code, commands=None):
     part = parse(code)
     shape = 'F' if part.series == 'HGW' else 'S'
@@ -55,9 +74,10 @@ def inventory(code, commands=None):
             raise ValueError('Assembly pattern does not use block_count')
         if pattern.get('spacing1') != 'block_step' or pattern.get('dir1') != [1, 0, 0]:
             raise ValueError('Assembly pattern must follow block_step along X')
-        if not set(seeds + [prefix + 'Block1']) <= set(pattern.get('features', [])):
-            raise ValueError('Assembly pattern omits block features')
-    return [{'block': n, 'topology': topology, 'features': seeds}
+        if pattern.get('features') != terminal_features(active):
+            raise ValueError('Assembly pattern must select final body features only')
+    return [{'block': n, 'topology': topology, 'features': seeds,
+             'pattern_sources': terminal_features(active) if part.kind == 'set' else []}
             for n in range(1, part.n_blocks + 1)]
 
 

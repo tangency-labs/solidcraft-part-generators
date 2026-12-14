@@ -53,8 +53,8 @@ class InventoryTests(unittest.TestCase):
         commands = json.loads(features.RECIPE.read_text())['commands']
         pattern = next(c['params'] for c in commands
                        if c['params'].get('name') == 'gsetRS_Blocks')
-        pattern['features'].remove('gsetRS_block0_MountingHoles2')
-        with self.assertRaisesRegex(ValueError, 'omits block features'):
+        pattern['features'].remove('gsetRS_block0_MountingHoles4')
+        with self.assertRaisesRegex(ValueError, 'final body features only'):
             features.inventory(features.EXAMPLES[0], commands)
 
     def test_suppressed_seed_is_rejected(self):
@@ -63,4 +63,12 @@ class InventoryTests(unittest.TestCase):
                    if c['command'] == 'config.row' and c['params']['name'] == 'setRS')
         row['values']['suppress:gsetRS_block0_Channel'] = True
         with self.assertRaisesRegex(ValueError, 'Missing active block features'):
+            features.inventory(features.EXAMPLES[0], commands)
+
+    def test_intermediate_bare_body_is_rejected(self):
+        commands = json.loads(features.RECIPE.read_text())['commands']
+        pattern = next(c['params'] for c in commands
+                       if c['params'].get('name') == 'gsetRS_Blocks')
+        pattern['features'].insert(0, 'gsetRS_Block1')
+        with self.assertRaisesRegex(ValueError, 'final body features only'):
             features.inventory(features.EXAMPLES[0], commands)

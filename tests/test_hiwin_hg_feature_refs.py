@@ -48,7 +48,8 @@ class FeatureReferenceTests(unittest.TestCase):
                        {'command': 'solid.box', 'params': {'name': 'Hole'}}]
                 self.assertTrue(feature_problems(bad))
 
-    def test_all_four_mounting_cuts_are_patterned_for_each_assembly(self):
+    def test_assembly_patterns_copy_final_results_of_four_bodies(self):
+        from vendors.hiwin.hg.guideway.src.features import terminal_features
         for recipe in ROOT.rglob('*.recipe.json'):
             commands = json.loads(recipe.read_text())['commands']
             patterns = [c['params'] for c in commands
@@ -56,6 +57,12 @@ class FeatureReferenceTests(unittest.TestCase):
                         and c['params']['name'].endswith('_Blocks')]
             self.assertEqual(len(patterns), 4)
             for pattern in patterns:
-                prefix = pattern['name'].removesuffix('_Blocks') + '_block0_MountingHoles'
-                self.assertEqual([f for f in pattern['features'] if f.startswith(prefix)],
-                                 [prefix + str(n) for n in range(1, 5)])
+                prefix = pattern['name'].removesuffix('Blocks')
+                active = {c['params']['name']: c for c in commands
+                          if c['command'].startswith('solid.')
+                          and c['params'].get('name', '').startswith(prefix)}
+                self.assertEqual(pattern['features'], terminal_features(active))
+                self.assertEqual(len(pattern['features']), 4)
+                steel = 'Relief4' if prefix.endswith('F_') else 'MountingHoles4'
+                self.assertEqual(pattern['features'][0], prefix+'block0_'+steel)
+                self.assertNotIn(prefix+'Block1', pattern['features'])
