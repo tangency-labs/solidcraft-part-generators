@@ -76,22 +76,22 @@ def select(paths, keep_rail, bottom=None):
 
 def drawing(code):
     part = parse(code)
-    spec = DRAWINGS[view_of(part), part.size]
-    if part.kind == 'rail':
+    # Assemblies use the rail end: block and rail ends are not coplanar.
+    rail_only = part.kind != 'block'
+    spec = DRAWINGS['rail' if rail_only else view_of(part), part.size]
+    if rail_only:
         rail = RAILS[part.size]
         size = (float(rail['WR']), float(rail['HR']))
-        origin, at = (0, size[1]/2), float(rail['E'])+float(rail['P'])/2
+        origin, at = (0, size[1]/2), 0.0
     else:
         from .catalogue import BLOCKS
         block = BLOCKS[part.block]
         width, top, bottom = float(block['W']), float(block['H']), float(block['H1'])
-        if part.kind == 'block':
-            size, origin, at = (width, top-bottom), (0, (top+bottom)/2), 0.0
-        else:
-            size, origin, at = (width, top), (0, top/2), part.centers[0]
+        size, origin = (width, top-bottom), (0, (top+bottom)/2)
+        at = -float(block['L1'])/2
     result = dict(spec, size_mm=size, origin_mm=origin, plane='x', at=at, pad=.1,
                   source_html=f'HIWIN G99TE24-2410 printed p.{spec["printed"]}, end view')
-    result['rail_only'] = part.kind == 'rail'
+    result['rail_only'] = rail_only
     result['block_only'] = part.kind == 'block'
     result['block_bottom'] = BLOCK_BOTTOM.get(view_of(part))
     return result
@@ -116,17 +116,15 @@ def outline(code, pdf, spec):
 def dimensions(code, props, drw):
     part = parse(code)
     u0, u1, v0, v1 = props['bbox']
-    if part.kind == 'rail':
+    if part.kind != 'block':
         rail = RAILS[part.size]
         rows = [('WR', float(rail['WR']), u1-u0), ('HR', float(rail['HR']), v1-v0)]
     else:
         from .catalogue import BLOCKS
         block = BLOCKS[part.block]
-        height = float(block['H'])
-        if part.kind == 'block':
-            height -= float(block['H1'])
+        height = float(block['H']) - float(block['H1'])
         rows = [('W', float(block['W']), u1-u0),
-                ('H - H1' if part.kind == 'block' else 'H', height, v1-v0)]
+                ('H - H1', height, v1-v0)]
     return [dict(item=label, tier=1, printed=printed, drawing=None, ours=ours, tol=.005,
                  note='Printed table value') for label, printed, ours in rows]
 
@@ -149,9 +147,12 @@ def notes(code, props, drw):
     if part.kind != 'rail':
         text += [
             'The end view also shows end cap screws, the grease nipple, seal lips and top surface recesses, '
-            'which a section at mid length does not contain. They remain unmatched by design.',
+            'which are not modeled. They remain unmatched by design.',
             'The catalog draws the depth T step lower than the printed T; the model follows the printed value.',
         ]
+    if part.kind == 'assembly':
+        text.append('Assembly overlay compares only the rail end at x = 0 with the rail paths '
+                    'of the p.103 end view; it does not compare the block.')
     # Show the published evidence even though no independent mass can be
     # calculated without a sourced density. Never substitute a passing value.
     if part.kind != 'block':
