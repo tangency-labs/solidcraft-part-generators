@@ -581,6 +581,27 @@ class QWMeasurementTests(unittest.TestCase):
                     self.assertIn('block 2: N left',
                                   self.failures(self.check.evaluate_assembly(part, rail, shifted)))
 
+    def test_assembly_heights_use_measured_rail_base_for_every_size(self):
+        for model in {r['model'] for r in qw.DIMENSIONS}:
+            part = qw.parse(model + '1R1000ZAC')
+            rail = fake_rail(dataclasses.replace(part, kind='rail'))
+            block = fake_block(dataclasses.replace(part, kind='block'), part.block_starts()[0])
+            for missing in (False, True):
+                changed = copy.deepcopy(rail)
+                if missing:
+                    changed[0]['bodies'] = []
+                else:
+                    # Preserve the rail height while changing the assembly's
+                    # measured base. Absolute block heights still match.
+                    for end in ('min', 'max'):
+                        changed[0]['bodies'][0]['bbox'][end][2] += 1
+                with self.subTest(model=model, missing=missing):
+                    failures = self.failures(self.check.evaluate_assembly(part, changed, [block]))
+                    self.assertIn('block 1: H above rail base', failures)
+                    self.assertIn('block 1: H1 above rail base', failures)
+                    self.assertNotIn('block 1: H', failures)
+                    self.assertNotIn('block 1: H1', failures)
+
     def test_assembly_rejects_overlapping_or_reversed_pattern_copies(self):
         for model in {r['model'] for r in qw.DIMENSIONS}:
             part = qw.parse(model + '3R1000ZAC')

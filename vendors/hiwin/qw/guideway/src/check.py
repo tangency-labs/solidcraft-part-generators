@@ -344,6 +344,12 @@ def evaluate_assembly(part, rail, blocks):
                       bool(lo and previous_end is not None and lo[1] >= previous_end - TOL),
                       'Assembly integrity; block spacing is a display choice, not a catalog dimension')
         previous_end = hi[1] if hi else None
+        # Assembly heights use the measured rail base, rather than assuming
+        # the rail still occupies the recipe's Z=0 datum.
+        for label, height in (('H', hi[2] if valid else None),
+                              ('H1', lo[2] if valid else None)):
+            rows.num(prefix + label + ' above rail base', float(part.spec[label]),
+                     height - rail_lo[2] if valid else None, TOL, source)
         # N is the side overhang relative to the actual rail sides.
         for side, measured in (('left', rail_lo[0] - lo[0] if valid else None),
                                ('right', hi[0] - rail_hi[0] if valid else None)):

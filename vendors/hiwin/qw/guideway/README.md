@@ -26,6 +26,8 @@ the rail.
   and a clearance for bolts from below on flange blocks), end-cap joints L1 apart, side screw holes (K2, H3) and the
   grease fitting stub (G, H2).
 - Rail with blocks: the same two, with the blocks spaced by equal gaps. The spacing is a display choice.
+  Assembly H and H1 are also checked relative to the measured rail base, so a displaced rail cannot
+  pass solely because the block remains at its absolute design height.
 - Protection options change the overall block length to the p.126 value.
 
 Sections are read from the vector end views on pp.129-130 (`data/sections.csv`) and carry no dimension check. H35 is
