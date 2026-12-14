@@ -23,6 +23,7 @@ Tapped and stepped shafts accept LKC. Economy E-/C- codes are refused, naming th
 - M2.6 has a pilot bore and no thread feature.
 - End chamfers C and the step relief R are printed as upper bounds only and are not modeled.
 - General tolerances are on p.198, outside the supplied pages. D and stepped P g6 diameter tolerances are declared GAP rows; geometry is nominal.
+- FC/WFC depth is inferred from each measured flat face area and the ordered axial length. This depends on the length; removed volume is checked separately. Missing or impossible area leaves depth a GAP and fails the required area check.
 - The catalog draws one schematic per family, not to scale along the axis. The proof overlays the end view only.
 
 ## Refused

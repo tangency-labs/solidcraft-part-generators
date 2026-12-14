@@ -326,14 +326,32 @@ def evaluate(part, measurement, flat_width=None, flat_depth=None, second_depth=N
     return rows
 
 
+def area_depth(diameter, length, area):
+    """Infer minor-segment depth from a flat area and the ordered axial length.
+
+    This is dependent on the printed length, not a tangent measurement. The
+    independent total-volume row also constrains length/depth combinations.
+    Invalid or absent areas cannot establish a depth; area rows still fail.
+    """
+    if area is None or length <= 0 or area <= 0:
+        return None
+    chord = area / length
+    if chord > diameter:
+        return None
+    radius = diameter / 2
+    return radius - sqrt(radius**2 - (chord/2)**2)
+
+
 def flat_depth_row(rows, name, expected, measured):
     """Do not interpret cylinder/plane minimum distance as a flat depth."""
     if measured is None:
         declared_gap(rows, name, expected, None, 'S203 p.203 set screw flat table',
-                     'No supported tangent-depth observation; cylinder-to-plane minimum distance is not thickness. '
+                     'Flat area cannot establish a minor-segment depth; cylinder-to-plane minimum distance is not thickness. '
                      'The recipe uses printed h; face areas and removed volume are checked separately.')
     else:
-        rows.num(name, expected, measured, .002, 'S203 p.203 set screw flat table')
+        rows.num(name, expected, measured, .002, 'S203 p.203 set screw flat table',
+                 'Inferred from flat face area and ordered axial length; dependent on that length. '
+                 'Total removed volume is checked separately.')
 
 
 def position(rows, name, spec, got):
@@ -371,18 +389,6 @@ def check(part, design, out):
         commands.append({'command': 'inspect.measure', 'params': {'items': [
             {'type': 'face', 'body': part.code, 'point': [x, 0, z]}
             for z in (-half, half)]}})
-    if part.flat_length is not None:
-        x = part.flat_start + part.flat_length/2
-        diameter = float(part.size)
-        depth = float(DEPTHS[part.size]['depth'])
-        commands.append({'command': 'inspect.measure', 'params': {'items': [
-            {'type': 'face', 'body': part.code, 'point': [x, 0, z]}
-            for z in (-diameter/2, diameter/2-depth)]}})
-        if part.flat_end is not None:
-            x = part.length-part.flat_end-part.flat_length/2
-            commands.append({'command': 'inspect.measure', 'params': {'items': [
-                {'type': 'face', 'body': part.code, 'point': [x, 0, z]}
-                for z in (-diameter/2, diameter/2-depth)]}})
     probes = shoulder_probes(part)
     for _, *points in probes:
         commands.append({'command': 'inspect.measure', 'params': {'items': [
@@ -409,7 +415,8 @@ def check(part, design, out):
     positions = {name: r.get('distance_mm') for (name, *_), r in zip(probes, result[probe_start:probe_start+len(probes)])}
     areas = [r['items'][0].get('area_mm2') for r in result[len(result)-area_count:]] if area_count else []
     width = result[1].get('distance_mm') if len(result) > 1 else None
-    # Cylinder-to-plane minimum distance is not tangent-to-plane thickness.
-    # Keep the unsupported depth observation absent, rather than reporting D.
-    depth = second = None
+    # Never use cylinder-to-plane minimum distance as tangent thickness.
+    depths = [area_depth(float(part.size), part.flat_length, area) for area in areas] if part.flat_length is not None else []
+    depth = depths[0] if depths else None
+    second = depths[1] if len(depths) > 1 else None
     return evaluate(part, result[0], width, depth, second, positions, areas)

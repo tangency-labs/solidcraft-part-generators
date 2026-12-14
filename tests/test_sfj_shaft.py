@@ -1020,3 +1020,48 @@ class DepthAndThreadProbeTests(unittest.TestCase):
                 with self.subTest(design=name, feature=params['name']):
                     self.assertEqual(params['from'][0], origin)
                     self.assertEqual(params['faces'][0]['point'][0], origin + ('+0.5' if left else '-0.5'))
+
+
+class FlatAreaDepthTests(unittest.TestCase):
+    def test_every_published_depth_and_wrong_cut(self):
+        from sfj_test.check import area_depth, segment_area
+        from sfj_test.shaft import DEPTHS
+        from math import sqrt
+        for size, row in DEPTHS.items():
+            diameter = float(size)
+            radius = diameter/2
+            expected = float(row['depth'])
+            for length in (5, 17, 30):
+                for depth in (expected, min(radius, expected + 1)):
+                    area = 2*sqrt(radius**2-(radius-depth)**2)*length
+                    with self.subTest(size=size, length=length, depth=depth):
+                        self.assertAlmostEqual(area_depth(diameter, length, area), depth)
+                # Changing length to hide a wrong depth in face area cannot
+                # also preserve removed volume: the two constraints differ.
+                wrong = min(radius, expected + 1)
+                chord = 2*sqrt(radius**2-(radius-expected)**2)
+                wrong_chord = 2*sqrt(radius**2-(radius-wrong)**2)
+                disguised_length = length*chord/wrong_chord
+                self.assertNotAlmostEqual(segment_area(radius, radius-expected)*length,
+                                          segment_area(radius, radius-wrong)*disguised_length)
+
+    def test_absent_or_impossible_area_does_not_invent_depth(self):
+        from sfj_test.check import area_depth
+        for area in (None, -1, 0, 101):
+            self.assertIsNone(area_depth(10, 10, area))
+
+    def test_check_uses_each_flat_area(self):
+        from unittest.mock import patch
+        from sfj_test.check import check, area_depth
+        from math import sqrt
+        part = parse('SFJ20-100-WFC5-A2-E2')
+        areas = [2*sqrt(100-(10-depth)**2)*5 for depth in (2, 3)]
+        responses = [{}, {'distance_mm': 2}, {'distance_mm': 2}] + [
+            {'items': [{'area_mm2': area}]} for area in areas]
+        with patch('sfj_test.check.run_measure', return_value=responses) as run, \
+                patch('sfj_test.check.evaluate') as evaluate_mock:
+            check(part, None, None)
+        args = evaluate_mock.call_args.args
+        self.assertAlmostEqual(args[3], 2)
+        self.assertAlmostEqual(args[4], 3)
+        self.assertEqual(len(run.call_args.args[1]), len(responses))
