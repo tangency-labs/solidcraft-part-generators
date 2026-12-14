@@ -29,6 +29,8 @@ def accepts(design, code):
     if m is None:
         return False
     f = m[1]; tok = str(f.get(DESIGNS[design]) or ""); typ = f["part_type"].upper(); t = tables(design)
+    if typ.startswith("K"):           # the fixed-length K reads as part of the type choice (split_k in the Rhai)
+        typ = typ[1:]
     if typ in t["other_only_types"] or (typ in t["other_pair_types"] and tok in t.get(f"other_pairs_{typ}", [])):
         return False
     if design == "hfs-extrusion" and any(c.isalpha() for c in tok):
@@ -52,6 +54,22 @@ class Routing(unittest.TestCase):
                     self.assertEqual(owners, ["hfs-other-shapes" if free else "hfs-extrusion"])
                 n += 1
         self.assertGreater(n, 300)
+
+    def test_type_choice_matches_tables(self):
+        """part_type is a choice so every code starts with a listed prefix: this design's drawn types, each with K, then every
+        other known type, each with K, all from the generated tables (the order keeps the drawn types inside the 64 listed prefixes)."""
+        import tomllib
+        for design in DESIGNS:
+            t = {k: [x for x in v if x] for k, v in tables(design).items()}
+            drawn = t["types5"] + t["types6"] + t["types8"]
+            other = sorted(set(t["other_types"] + t["other_pair_types"] + t["other_only_types"]) - set(drawn))
+            want = drawn + ["K" + x for x in drawn] + other + ["K" + x for x in other]
+            m = tomllib.loads((GEN / "parametric" / design / "generator.toml").read_text())
+            with self.subTest(design=design):
+                self.assertEqual(m["parameters"]["part_type"], {"type": "choice", "values": want})
+                self.assertLessEqual(2 * len(drawn), 64)
+                for tp in m["template"]:
+                    self.assertTrue(tp["pattern"].startswith("{part_type}"), tp["pattern"])
 
     def test_named_codes(self):
         for c, d in (("HFSR5-404020-300-TPW", "hfs-other-shapes"), ("HFS60A5-20-400-LTP", "hfs-other-shapes"),
