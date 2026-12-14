@@ -1,6 +1,6 @@
-"""Compare the extracted printed pp.38-42 tables with retained block data.
+"""Compare extracted printed pp.37-43 tables with retained catalog data.
 
-Run as a module with the local page text file and optional HGH/HGL/HGWA/HGWB/HGWC table. This is a
+Run as a module with the local page text file and optional HGH/HGL/HGWA/HGWB/HGWC/HGRT/LENGTHS table. This is a
 source transcription audit, not a geometry check. No PDF library is required.
 """
 import re
@@ -137,11 +137,75 @@ def audit_bottom_rail(text):
     return count, errors
 
 
+def audit_rail_lengths(text):
+    """Audit p.37 table 2-1-27 and its printed Eq.2.1 pairs.
+
+    Standard lengths are checked against printed pitch/end distance, independently
+    of the retained tables. The extracted short rows omit trailing empty columns.
+    """
+    sizes = ('15', '20', '25', '30', '35', '45', '55', '65')
+    if not re.search(r'Item\s+' + r'\s+'.join('HG'+s for s in sizes), text):
+        raise ValueError('Missing or unexpected rail-length column headings')
+    def cells(label):
+        matches = re.findall(r'^'+re.escape(label)+r'\s+([^\n]+)', text, re.M)
+        if len(matches) != 1:
+            raise ValueError('Missing or duplicate rail-length row: '+label)
+        values = matches[0].replace(',', '').split()
+        if len(values) != len(sizes):
+            raise ValueError('Truncated rail-length row: '+label)
+        return [Decimal(v) for v in values]
+    pitches = cells('Pitch (P)')
+    ends = cells('Distance to End (Es)')
+    maxima = cells('Max. Length')
+    rails = {r['size']: r for r in read_csv(DATA/'rails.csv')}
+    params = {r['name']: r['value'] for r in read_csv(DATA/'params.csv')}
+    errors, count = [], 0
+    for i, size in enumerate(sizes):
+        for label, value, retained in (('P', pitches[i], rails[size]['P']),
+                                       ('Es', ends[i], rails[size]['Es']),
+                                       ('max_len', maxima[i], params['max_len'])):
+            count += 1
+            if value != Decimal(retained):
+                errors.append(f'HG{size} {label}: printed {value}, retained {retained}')
+    standard = text.split('Standard Length L(n)\n', 1)
+    if len(standard) != 2:
+        raise ValueError('Missing standard-length table')
+    body = standard[1].split('Pitch (P)', 1)[0]
+    max_rows = re.findall(r'^Max\. Standard Length (.+)$', text, re.M)
+    if len(max_rows) != 1:
+        raise ValueError('Missing or duplicate maximum standard-length row')
+    lines = body.strip().splitlines() + max_rows
+    expected_counts = (8, 8, 8, 8, 7, 7, 7, 4, 3, 8)
+    if len(lines) != len(expected_counts):
+        raise ValueError('Incomplete standard-length table')
+    for line, expected in zip(lines, expected_counts):
+        pairs = re.findall(r'([\d,]+)\s*\((\d+)\)', line)
+        if len(pairs) != expected or re.sub(r'([\d,]+)\s*\((\d+)\)', '', line).strip():
+            raise ValueError('Malformed standard-length pairs')
+        # The last two short rows start at HG20 and HG25 respectively.
+        start = 1 if expected == 4 else 2 if expected == 3 else 0
+        for i, (length, holes) in enumerate(pairs, start):
+            count += 1
+            calculated = (int(holes)-1)*pitches[i]+2*ends[i]
+            if Decimal(length.replace(',', '')) != calculated:
+                errors.append(f'HG{sizes[i]} standard L({holes}): printed {length}, Eq.2.1 {calculated}')
+    stainless = re.findall(r'HGR15/HGR20/HGR25 of stainless steel is supplied with the maximum length of (\d+)mm', text)
+    if len(stainless) != 1:
+        raise ValueError('Missing or duplicate stainless length limit')
+    count += 1
+    if Decimal(stainless[0]) != Decimal(params['max_len_stainless']):
+        errors.append('Stainless maximum length differs from retained limit')
+    return count, errors
+
+
 if __name__ == '__main__':
     family = sys.argv[2] if len(sys.argv) > 2 else "HGH"
     text = Path(sys.argv[1]).read_text()
-    count, errors = audit_bottom_rail(text) if family == "HGRT" else audit(text, family)
-    print(f'{family} source table: {count} dimension/mass cells checked; {len(errors)} differences')
+    if family == "LENGTHS":
+        count, errors = audit_rail_lengths(text)
+    else:
+        count, errors = audit_bottom_rail(text) if family == "HGRT" else audit(text, family)
+    print(f'{family} source table: {count} source comparisons; {len(errors)} differences')
     for error in errors:
         print(error)
     sys.exit(bool(errors))

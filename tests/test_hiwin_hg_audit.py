@@ -77,3 +77,20 @@ HGR65T 63 53 M20 x 2.5P 30 150 35 21.73'''
                     text.replace('0.8P', '0P')):
             with self.subTest(text=bad[:40]), self.assertRaises(ValueError):
                 audit.audit_bottom_rail(bad)
+
+    def test_rail_length_table_and_corruption(self):
+        # Numeric source fixture is independent of the retained CSV loader.
+        text = 'Item HG15 HG20 HG25 HG30 HG35 HG45 HG55 HG65\nStandard Length L(n)\n160 (3) 220 (4) 220 (4) 280 (4) 280 (4) 570 (6) 780 (7) 1,270 (9)\n220 (4) 280 (5) 280 (5) 440 (6) 440 (6) 885 (9) 1,020 (9) 1,570 (11)\n280 (5) 340 (6) 340 (6) 600 (8) 600 (8) 1,200 (12) 1,260 (11) 2,020 (14)\n340 (6) 460 (8) 460 (8) 760 (10) 760 (10) 1,620 (16) 1,500 (13) 2,620 (18)\n460 (8) 640 (11) 640 (11) 1,000 (13) 1,000 (13) 2,040 (20) 1,980 (17)\n640 (11) 820 (14) 820 (14) 1,640 (21) 1,640 (21) 2,460 (24) 2,580 (22)\n820 (14) 1,000 (17) 1,000 (17) 2,040 (26) 2,040 (26) 2,985 (29) 2,940 (25)\n1,240 (21) 1,240 (21) 2,520 (32) 2,520 (32)\n1,600 (27) 3,000 (38) 3,000 (38)\nPitch (P) 60 60 60 80 80 105 120 150\nDistance to End (Es) 20 20 20 20 20 22.5 30 35\nMax. Standard Length 4,000(67) 4,000 (67) 4,000 (67) 3,960 (50) 3,960 (50) 3,930 (38) 3,900 (33) 3,970 (27)\nMax. Length 4,000 4,000 4,000 4,000 4,000 4,000 4,000 4,000\nHGR15/HGR20/HGR25 of stainless steel is supplied with the maximum length of 2000mm.\n'
+        self.assertEqual(audit.audit_rail_lengths(text), (93, []))
+        for old, new in (('160 (3)', '161 (3)'), ('4,000 4,000', '4,001 4,000'),
+                         ('2000mm', '2001mm')):
+            with self.subTest(old=old):
+                count, errors = audit.audit_rail_lengths(text.replace(old, new, 1))
+                self.assertEqual(count, 93)
+                self.assertEqual(len(errors), 1)
+        for bad in (text.replace('HG65', 'HG66'),
+                    text.replace('160 (3)', '160'),
+                    text.replace('1,600 (27) 3,000 (38) 3,000 (38)\n', ''),
+                    text+'Pitch (P) 60 60 60 80 80 105 120 150\n'):
+            with self.subTest(text=bad[:40]), self.assertRaises(ValueError):
+                audit.audit_rail_lengths(bad)
