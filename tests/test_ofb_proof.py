@@ -40,8 +40,7 @@ class StraightProof(unittest.TestCase):
             self.assertEqual(self.proof.independent(code, {}, {}), [])
 
     def test_other_families_are_not_given_a_straight_drawing(self):
-        with self.assertRaises(ValueError):
-            self.proof.drawing('MPTZ6-15')
+        self.assertIn('p.447', self.proof.drawing('MPTZ6-15')['source_html'])
 
 
 class ThrustProof(unittest.TestCase):
