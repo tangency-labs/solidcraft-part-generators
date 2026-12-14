@@ -80,3 +80,7 @@ CRGL65 and super heavy size 15 are not tabulated.
 CI ordering-code examples cover every block model assembled with each protection
 option (SS, ZZ, DD and KK, pp.173 and 179). The local recipe checks exercise
 these same codes; actual SolidCraft insertion remains a CI check.
+
+Interchangeable block examples also cover every model with each of Z0H, Z0P,
+ZAH and ZAP and all four protection options (p.173). This exercises each
+reader option through CI insertion; grades do not change the geometry.

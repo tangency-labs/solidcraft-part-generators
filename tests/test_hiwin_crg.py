@@ -191,6 +191,17 @@ class Grammar(unittest.TestCase):
                          {(model, protection) for model in reader.BLOCKS
                           for protection in ('SS', 'ZZ', 'DD', 'KK')})
 
+    def test_ci_blocks_cover_every_model_grade_and_protection(self):
+        parts = [reader.parse(code) for code in codes()[0]]
+        combinations = {(p.model, p.preload, p.accuracy, p.protection)
+                        for p in parts if p.kind == 'block'}
+        self.assertEqual(combinations,
+                         {(model, preload, accuracy, protection)
+                          for model in reader.BLOCKS
+                          for preload in ('Z0', 'ZA')
+                          for accuracy in ('H', 'P')
+                          for protection in ('SS', 'ZZ', 'DD', 'KK')})
+
     def test_every_refused_code_names_a_rule(self):
         for code in codes()[1]:
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, r'p\.|model'):
