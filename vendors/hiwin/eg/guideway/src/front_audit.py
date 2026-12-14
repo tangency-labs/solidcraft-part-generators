@@ -1,4 +1,4 @@
-"""Measure the EGW front-view slopes from S15 printed pp.58–59 vectors.
+"""Measure EG front-view walls from S15 printed pp.57–59 vectors.
 
 This is drawing evidence, not a builder. Run with the supplied source-page
 folder; the output is a drawing-free Markdown report. No back-solving.
@@ -6,12 +6,13 @@ folder; the output is a drawing-free Markdown report. No back-solving.
 import argparse
 from pathlib import Path
 
-from .catalogue import _EGW
+from .catalogue import _EGW, _EGH
 from . import proof
 from runtime.table import num
 
 CLIP = [63, 358, 157, 394]
-FRONT_VIEWS = {"A": (58, CLIP), "B": (59, [89, 349, 185, 384])}
+FRONT_VIEWS = {"A": (58, CLIP), "B": (59, [89, 349, 185, 384]),
+               "H": (57, [84.8, 352, 149.6, 387.4])}
 
 
 def slope_widths(segments, width, height):
@@ -38,20 +39,49 @@ def slope_widths(segments, width, height):
                 upper_width=right[1][0]-left[1][0])
 
 
+def top_chamfers(segments, width, height):
+    """Select the two straight outer top corners, excluding internal details.
+
+    The top endpoint must lie at the printed top extent and each entire
+    segment in its outer fifth. Reject missing or duplicated source lines.
+    """
+    sides = {-1: [], 1: []}
+    for kind, points in segments:
+        if kind != 'l':
+            continue
+        a, b = sorted(points, key=lambda p: p[1])
+        if abs(b[1]-height/2) > height*1e-5 or b[1] <= a[1]:
+            continue
+        for sign in sides:
+            if all(sign*p[0] > width*.4 for p in (a, b)):
+                run = sign*(a[0]-b[0])
+                if run > 0:
+                    sides[sign].append((run, b[1]-a[1]))
+    if any(len(items) != 1 for items in sides.values()):
+        raise ValueError('Expected exactly one outer top chamfer on each side')
+    return dict(left_run=sides[-1][0][0], left_drop=sides[-1][0][1],
+                right_run=sides[1][0][0], right_drop=sides[1][0][1])
+
+
 def audit(pages, measure=None, mount="A"):
     printed, clip = FRONT_VIEWS[mount]
     if measure is None:
         measure = proof.outline
-    for size, row in _EGW.items():
+    table = _EGH if mount == "H" else _EGW
+    series = "EGH" if mount == "H" else "EGW"
+    for size, row in table.items():
         width, height = num(row['W']), num(row['H'])-num(row['H1'])
         spec = dict(page=0, clip=clip, stroke_pt=.5,
                     size_mm=(width, height), origin_mm=(0, 0))
-        result = measure('EGW'+size+'S'+mount, Path(pages)/f'hiwin2024_p{printed:03}.pdf', spec)
-        values = slope_widths(result['segments'], width, height)
+        suffix = 'SA' if mount == 'H' else 'S'+mount
+        result = measure(series+size+suffix, Path(pages)/f'hiwin2024_p{printed:03}.pdf', spec)
+        select = top_chamfers if mount == 'H' else slope_widths
+        values = select(result['segments'], width, height)
         # A width uses two independently stroked endpoints: sum their
         # half-stroke bounds, rather than quoting a one-endpoint uncertainty.
         yield dict(size=size, **values, ratio=result['scale_x_vs_y'],
-                   uncertainty=result['stroke_axes_mm'][0])
+                   uncertainty=result['stroke_axes_mm'][0],
+                   vertical_uncertainty=result['stroke_axes_mm'][1])
 
 
 def main():
@@ -60,6 +90,21 @@ def main():
     parser.add_argument("--mount", choices=tuple(FRONT_VIEWS), default="A")
     args = parser.parse_args()
     printed, clip = FRONT_VIEWS[args.mount]
+    if args.mount == 'H':
+        print('# EGH drawn-only top corner audit\n')
+        print('S15 G99TE24-2410 (2024), printed p.57 front section; 0.5 pt stroke.')
+        print(f'PDF clip {clip} pt. Independent axes W and H−H1.')
+        print('Straight top corner lines only; not a complete profile or printed dimensions.\n')
+        print('| Size | Left run mm | Left drop mm | Right run mm | Right drop mm | Run uncertainty mm | Drop uncertainty mm | x/y ratio |')
+        print('| --- | --- | --- | --- | --- | --- | --- | --- |')
+        for row in audit(args.pages, mount='H'):
+            keys = ('left_run', 'left_drop', 'right_run', 'right_drop',
+                    'uncertainty', 'vertical_uncertainty', 'ratio')
+            print('| '+row['size']+' | '+' | '.join(f'{row[k]:.6f}' for k in keys)+' |')
+        print('\nUncertainties sum two endpoint half-stroke bounds per axis. Unequal x/y ratios')
+        print('show that the schematic is not to scale. No back-solving or geometry-match claim.')
+        print('These readings are not yet consumed by the recipe; other profile details remain unaudited.')
+        return
     print(f'# EGW-{args.mount} drawn-only front wall audit\n')
     print(f'S15 G99TE24-2410 (2024), printed p.{printed}, front section, 0.5 pt stroke;')
     print(f'PDF clip {clip} pt. W and H−H1 set independent axes.')

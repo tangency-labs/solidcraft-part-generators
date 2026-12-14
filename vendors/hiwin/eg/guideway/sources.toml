@@ -169,7 +169,7 @@ text = "\"Published\" = printed in a catalogue table or text. All dimensions are
 text = "modelling choices where the catalogue gives no dimension."
 
 [[note]]
-text = "Source count for family EG: 18 rows (1200-1217): 13 published, 3 approximate, 2 measured (rows 1206 and 1213 carry an approximate part too); one document (S15, the same catalog as S7)."
+text = "Source count for family EG: 19 rows (1200-1218): 13 published, 3 approximate, 3 measured (rows 1206 and 1213 carry an approximate part too); one document (S15, the same catalog as S7)."
 
 [[note]]
 text = "Not drawn: the bottom-mounted T rail (no tapped-hole dimensions are printed), the dust-protection block lengths ZZ / DD / KK (p.53), end seals / scrapers / bolt caps, accuracy and preload effects (recorded in the code only)."
@@ -192,7 +192,7 @@ source = ["S15"]
 source_text = "S15 printed p.58 front section, EGW-SA/CA"
 page = "p.58 table (2) and front section"
 status = "measured"
-note = "Measured from vector line endpoints with independent axes W and H-H1, 0.5 pt stroke, PDF clip [63,358,157,394] pt. Width uncertainty sums both horizontal half-stroke bounds. Corner curves excluded; not flange thickness or corner radii. Reproduce with src.front_audit. No back-solving; printed T1 wins. EGH and EGW-B not covered."
+note = "Measured from vector line endpoints with independent axes W and H-H1, 0.5 pt stroke, PDF clip [63,358,157,394] pt. Width uncertainty sums both horizontal half-stroke bounds. Corner curves excluded; not flange thickness or corner radii. Reproduce with src.front_audit. No back-solving; printed T1 wins. EGH and EGW-B have separate audits."
 
 [[dimension]]
 id = 1217
@@ -203,3 +203,13 @@ source_text = "S15 printed p.59 front section, EGW-SB/CB"
 page = "p.59 table (3) and front section"
 status = "measured"
 note = "Measured independently from p.59 vector line endpoints, not copied from EGW-A. Independent axes W and H-H1, 0.5 pt stroke, PDF clip [89,349,185,384] pt. Width uncertainty sums both horizontal half-stroke bounds. Corner curves excluded; not flange thickness or corner radii. Reproduce with src.front_audit --mount B. No back-solving; printed T1 wins."
+
+[[dimension]]
+id = 1218
+item = "EGH drawn-only straight top corner run and drop, all five sizes"
+value = "See FRONT-CORNERS-H.md; not consumed by the recipe"
+source = ["S15"]
+source_text = "S15 printed p.57 front section, EGH-SA/CA"
+page = "p.57 table (1) and front section"
+status = "measured"
+note = "Vector straight top corner lines only, independent W and H-H1 axes, 0.5 pt stroke, PDF clip [84.8,352,149.6,387.4] pt. Run/drop uncertainties each sum two endpoint half-stroke bounds in the corresponding axis. Reproduce with src.front_audit --mount H. Unequal axis ratios show schematic distortion. No back-solving; not a complete front profile."

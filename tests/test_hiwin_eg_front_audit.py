@@ -57,3 +57,37 @@ class FrontWallAudit(unittest.TestCase):
             self.assertNotEqual(spec['clip'], front_audit.CLIP)
             self.assertEqual(row['uncertainty'], .5)
             self.assertEqual(row['ratio'], .95)
+
+    def test_top_corners_reject_internal_missing_and_duplicate_lines(self):
+        corners = [('l', [(-17, 8.5), (-16, 9.75)]),
+                   ('l', [(17, 8.25), (15.5, 9.75)])]
+        noise = [('l', [(-15, 7), (-14, 9)]),
+                 ('l', [(2, 8), (3, 9.75)]),
+                 ('c', [(-17, 8), (-17, 9), (-16, 9.75)])]
+        self.assertEqual(front_audit.top_chamfers(corners+noise, 34, 19.5),
+                         dict(left_run=1, left_drop=1.25,
+                              right_run=1.5, right_drop=1.5))
+        for invalid in (noise, corners[:1], corners+corners[:1]):
+            with self.assertRaises(ValueError):
+                front_audit.top_chamfers(invalid, 34, 19.5)
+
+    def test_egh_uses_page_57_and_both_axis_uncertainties(self):
+        calls = []
+        def measure(code, path, spec):
+            calls.append((code, path.name, spec))
+            w, h = spec['size_mm']
+            return dict(segments=[('l', [(-w/2, h*.4), (-w*.47, h/2)]),
+                                  ('l', [(w/2, h*.4), (w*.47, h/2)])],
+                        scale_x_vs_y=.97, stroke_axes_mm=[.3, .4])
+        rows = list(front_audit.audit('unused', measure, mount='H'))
+        self.assertEqual(len(rows), 5)
+        for row, (code, name, spec) in zip(rows, calls):
+            raw = front_audit._EGH[row['size']]
+            self.assertEqual(code, 'EGH'+row['size']+'SA')
+            self.assertEqual(name, 'hiwin2024_p057.pdf')
+            self.assertEqual(spec['clip'], [84.8, 352, 149.6, 387.4])
+            self.assertEqual(spec['size_mm'],
+                             (float(raw['W']), float(raw['H'])-float(raw['H1'])))
+            self.assertEqual((row['uncertainty'], row['vertical_uncertainty']), (.3, .4))
+            self.assertAlmostEqual(row['left_run'], float(raw['W'])*.03)
+            self.assertAlmostEqual(row['right_drop'], spec['size_mm'][1]*.1)
