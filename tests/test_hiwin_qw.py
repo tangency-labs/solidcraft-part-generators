@@ -278,6 +278,31 @@ class QWMeasurementTests(unittest.TestCase):
                 self.assertIsNone(self.check.flange_depth(
                     faces, item['point'], diameter, top, bottom))
 
+    def test_flange_extent_fallback_requires_explicit_consistent_bounds(self):
+        # Synthetic schema coverage: the captured CI replies lack face bounds.
+        for size in qw.RAILS:
+            part = qw.parse(f'QWW{size}CCZAC')
+            top, bottom = float(part.spec['H']), float(part.spec['H1'])
+            expected = float(part.spec['T1'])
+            diameter = float(part.spec['M'][1:].split('x')[0])
+            face = bore(1.5 * diameter, 0, 0)
+            face['bbox'] = {'min': [-1, -1, bottom],
+                            'max': [1, 1, top - expected]}
+            with self.subTest(size=size):
+                self.assertAlmostEqual(self.check.flange_depth(
+                    [face], [0, 0, 0], diameter, top, bottom), expected)
+                # No comparison with the expected thickness inside the probe.
+                face['bbox']['max'][2] -= .2
+                self.assertAlmostEqual(self.check.flange_depth(
+                    [face], [0, 0, 0], diameter, top, bottom), expected + .2)
+                other = dict(face, bbox={'min': [-1, -1, bottom],
+                                         'max': [1, 1, top - expected]})
+                self.assertIsNone(self.check.flange_depth(
+                    [face, other], [0, 0, 0], diameter, top, bottom))
+                face.pop('bbox')
+                self.assertIsNone(self.check.flange_depth(
+                    [face], [0, 0, 0], diameter, top, bottom))
+
     def test_ci_observed_planes_do_not_bound_printed_flange(self):
         observations = json.loads((ROOT / 'tests/fixtures/hiwin_qw_ci_flange.json').read_text())
         checked = set()

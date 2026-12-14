@@ -57,7 +57,8 @@ def flange_depth(faces, point, diameter, top, bottom):
     ceiling is the deepest horizontal face at this pocket; the shallower
     thread shoulder must not be mistaken for it. A lone shoulder plane
     cannot establish the access ceiling: CI observations at H - T are
-    not measurements of T1, even when a coaxial pocket cylinder exists.
+    not measurements of T1. A coaxial pocket cylinder can establish its
+    ceiling only when explicit face bounds report its upper extent.
     """
     pockets = [c['radius'] for c in hole_cylinders(faces)
                if abs(c['axis'][2]) > .999 and 2 * c['radius'] > diameter + .25
@@ -68,7 +69,29 @@ def flange_depth(faces, point, diameter, top, bottom):
     depths = floor_depths(faces, point[0], point[1], max(pockets), top, bottom)
     # A shoulder alone cannot establish the flange thickness. Both the
     # thread shoulder and the separate access ceiling must be observed.
-    return depths[-1] if len(depths) == 2 else None
+    if len(depths) == 2:
+        return depths[-1]
+    # A trimmed cylindrical face's centroid is not its axial midpoint.
+    # Only explicit face bounds establish the pocket's upper extent.
+    ceilings = []
+    for face in faces:
+        cylinder = face.get('cylinder')
+        lo, hi = bounds(face)
+        if not cylinder or not lo or not hi:
+            continue
+        if (abs(cylinder['axis'][2]) < .999
+                or 2 * cylinder['radius'] <= diameter + .25
+                or abs(cylinder['origin'][0] - point[0]) >= TOL
+                or abs(cylinder['origin'][1] - point[1]) >= TOL):
+            continue
+        if (abs(lo[2] - bottom) <= TOL
+                and bottom + .01 < hi[2] < top - .01):
+            ceilings.append(hi[2])
+    # Split faces must agree on their upper extent. Incomplete or conflicting
+    # bounds do not justify replacing a missing ceiling with a shoulder.
+    if ceilings and max(ceilings) - min(ceilings) <= TOL:
+        return top - max(ceilings)
+    return None
 
 
 def evaluate_rail(part, measurement, faces):
