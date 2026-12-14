@@ -40,7 +40,8 @@ def audit(base=BASE):
         if not path.is_file() or '__pycache__' in path.parts:
             continue
         relative = path.relative_to(base)
-        if path.stat().st_size >= 200 * 1024:
+        # the SolidCraft package is the design folders under parametric/; preview.png, shots/ and PROOF pages are not in it
+        if relative.parts[0] == 'parametric' and path.stat().st_size >= 200 * 1024:
             errors.append(f'{relative}: file must be under 200 KiB')
         if path.name == 'generator.toml' and path.parent != base:
             design = tomllib.loads(path.read_text())

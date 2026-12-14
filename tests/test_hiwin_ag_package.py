@@ -26,7 +26,7 @@ class PackageLimitsTests(unittest.TestCase):
                 {'command': 'config.column', 'params': {'parameter': 'missing_column'}},
             ])
             recipe.write_text(json.dumps(content))
-            (base / 'oversized.txt').write_text('x' * (200 * 1024))
+            (recipe.parent / 'oversized.txt').write_text('x' * (200 * 1024))
             (base / 'deep.rhai').write_text('fn f() {\n let a = ' + '(' * 9 + '1' + ')' * 9 + ';\n}')
             manifest = base / 'generator.toml'
             manifest.write_text(manifest.read_text().replace('shots = "shots"', 'shots = "absent"'))
