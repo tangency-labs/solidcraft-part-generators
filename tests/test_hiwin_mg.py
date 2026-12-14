@@ -827,7 +827,7 @@ class PackageLimitTests(unittest.TestCase):
                 self.assertLessEqual(used, limit)
 
     def test_package_file_sizes(self):
-        for path in GEN.rglob('*'):
+        for path in (GEN/'parametric').rglob('*'):  # the SolidCraft package; preview, shots and PROOF pages are not in it
             if path.is_file() and '__pycache__' not in path.parts:
                 with self.subTest(path=path.name):
                     self.assertLess(path.stat().st_size, 200*1024)
