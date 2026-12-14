@@ -15,7 +15,7 @@ seams retain a declared GAP. Mass remains a GAP without a cited density; absent
 grooves are not treated as printed zero dimensions.
 
 Ordering codes use an unpadded shaft size and at most one grease suffix (L, G
-or H). Unknown types are invalid; 239 recognized pending types from catalog spreads 374–403 are refused as valid types not yet modeled.
+or H). Unknown types are invalid; 237 recognized pending types from catalog spreads 374–403 are refused as valid types not yet modeled.
 Length, tapping and finish alterations are refused. Grease suffixes remain
 part of the inserted part number. These rules do not establish geometry
 coverage for the pending types.
@@ -92,9 +92,12 @@ refusal. This grammar check does not certify their geometry.
 The independent source inventory `data/short_sizes.csv` transcribes the seven
 LMUT/SLMUT rows on printed page 374 (S2). It includes dr, D, L, R, f, (r),
 eccentricity, ball rows, load ratings, mass and the three unilateral tolerance
-bands. R and (r) are distinct printed labels. This inventory does not enable
-short-type insertion: those types retain the explicit valid-type refusal until
-their R/f features and short topology, checker and overlays are implemented.
+bands. R and (r) are distinct printed labels. LMUT and SLMUT now have a separate short recipe with a circular R/f center groove,
+outer end rounds and shaft bore. All seven sizes have default/L/G/H samples.
+Native R/f measurement remains a declared GAP. The short checker measures
+length, outside diameter, shaft bore and end rounds independently. Its limited
+outer-rim overlay uses a quarter-length section, clear of the center groove.
+Native insertion, overlay calibration and public proofs await CI.
 
 `data/out_of_scope_types.csv` records later chapter type tables on printed
 pages 392–403, with a source and printed page per type. Long-pilot long types

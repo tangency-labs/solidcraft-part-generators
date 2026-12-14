@@ -1,4 +1,4 @@
-"""Keep pending short-type source data separate from supported geometry."""
+"""Short-type source citations and independent recipe routing."""
 import tomllib
 import unittest
 from runtime import registry
@@ -23,9 +23,9 @@ class ShortInventory(unittest.TestCase):
                     self.assertEqual(citation['source'], ['S2'])
                     self.assertEqual(citation['page'], '374')
                     self.assertEqual(citation['status'], 'labelled')
-            # Source inventory must never accidentally route to the standard
-            # sleeve: the printed R/f features need their own topology.
+            # Short codes must never route to the standard two-groove sleeve.
             for typ in ('LMUT', 'SLMUT'):
                 for grease in ('', 'L', 'G', 'H'):
-                    with self.assertRaisesRegex(ValueError, 'valid type, not modelled'):
-                        reader.parse(typ + row['shaft_d'] + grease)
+                    part = reader.parse(typ + row['shaft_d'] + grease)
+                    self.assertEqual(part.design_name, 'short')
+                    self.assertEqual(part.spec, row)

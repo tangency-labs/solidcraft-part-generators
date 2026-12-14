@@ -3,7 +3,7 @@
 This view proves only the outside diameter. Seal and ball paths do not
 represent the simplified shaft bore and are deliberately excluded.
 """
-from .bushing import parse, SIZES
+from .bushing import parse, SIZES, SHORT_SIZES
 
 DRAWINGS = {
     key: dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf',
@@ -13,9 +13,21 @@ DRAWINGS = {
     for key, row in SIZES.items()
 }
 
+SHORT_DRAWINGS = {
+    key: dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf',
+              page=0, clip=[363, 152, 407, 196], stroke_pt=.567,
+              size_mm=(float(row['outer_d']), float(row['outer_d'])),
+              origin_mm=(0, 0))
+    for key, row in SHORT_SIZES.items()
+}
+
 
 def drawing(code):
     part = parse(code)
+    if part.design_name == 'short':
+        return dict(SHORT_DRAWINGS[part.size], plane='x',
+                    at=float(part.spec['length'])/4, pad=.1,
+                    source_html='MISUMI 2019 US catalog, printed page 374; shared outer rim only')
     return dict(DRAWINGS[part.size], plane='x', at=float(part.spec['length'])/2, pad=.1,
                 source_html='MISUMI 2019 US catalog, printed page 375; shared end view compared at center land')
 
@@ -60,6 +72,11 @@ def independent(code, props, build):
 
 
 def notes(code, props, drw):
+    if parse(code).design_name == 'short':
+        return ['Short outer-rim overlay only, scaled by D on both axes; no axial drawing match claimed.',
+                'Section at one quarter length avoids the center groove and end rounds.',
+                'Center groove R/f native measurements and mass remain declared GAPs.',
+                f"End-view x/y scale ratio: {drw.get('scale_x_vs_y', 1):.6f}; half-stroke uncertainty {drw.get('stroke_mm', 0)/2:.6f} mm."]
     return [
         'Mass is a declared spec-check GAP: no cited density, and internal rolling elements and seals are omitted.',
         'Shared schematic end view scaled separately for each catalog size. Only the outer rim is compared; this is not a full bearing drawing match.',

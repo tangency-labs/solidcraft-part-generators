@@ -1172,7 +1172,7 @@ Sources hash: `sha256:3fa8f462c9e24315e228c33d0993cf20063fc65fea9680431da0205e44
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 314.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 315.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -1183,7 +1183,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Retaining grooves awaiting CI validation; outer end rounds awaiting CI validation
 - Balls, retainer, seals and lubrication not modeled
-- Flanged, pilot, center flanged, compact, short types pending
+- Flanged, pilot, center flanged, compact types pending
 - Printed tolerance bands checked; load ratings are declared physical-testing GAPs
 - Mass comparison GAP: no sourced density; outer-rim overlay only; axial overlays pending
 

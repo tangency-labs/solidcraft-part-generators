@@ -13,7 +13,8 @@ from runtime.fieldtemplate import Template
 # Keep the schema explicit: treating every string as an expression would mistake
 # feature names and operation labels for undeclared parameters.
 EXPRESSION_FIELDS = {'solid.cylinder': {'diameter', 'height', 'base'},
-                     'sketch.line': {'points'}, 'sketch.fillet': {'radius'}}
+                     'sketch.line': {'points'},
+                     'sketch.circle.center': {'center', 'diameter'}, 'sketch.fillet': {'radius'}}
 
 
 def expression_names(value):
@@ -54,6 +55,8 @@ class LinearBushingPackage(unittest.TestCase):
                          for t in manifest['template']]
             for line in (self.gen.dir / 'codes.txt').read_text().splitlines():
                 if not line or line.startswith('!'):
+                    continue
+                if self.gen.module('bushing').parse(line).design_name != path.parent.name:
                     continue
                 with self.subTest(code=line):
                     self.assertEqual(sum(t.match(line) is not None for t in templates), 1)

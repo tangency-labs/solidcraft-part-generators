@@ -92,6 +92,9 @@ def end_round_radii(reply, length, outside_radius):
 
 
 def check(part, design, out):
+    if part.design_name == "short":
+        from .short_check import check as short_check
+        return short_check(part, design, out)
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':part.code}},
                 {'command':'model.edges','params':{'body':part.code}}]

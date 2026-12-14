@@ -1,6 +1,10 @@
 """Reproducible tables from cited catalog data."""
 from .bushing import read
 def tables(design):
+    if design == 'short':
+        rows = read('short_sizes')
+        cols = list(rows[0])
+        return {'short_sizes.csv': [cols] + [[r[c] for c in cols] for r in rows]}
     if design != 'straight':
         raise ValueError(design)
     result = {}

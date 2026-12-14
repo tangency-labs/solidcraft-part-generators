@@ -1,0 +1,50 @@
+"""Offline short recipe constraints and checker honesty; native validation is CI-only."""
+import json
+import math
+import unittest
+from unittest.mock import patch
+from runtime import registry
+
+
+class ShortGeometry(unittest.TestCase):
+    def setUp(self):
+        self.gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        self.reader = self.gen.module('bushing')
+
+    def test_rounds_and_center_groove_do_not_overlap(self):
+        commands = json.loads((self.gen.dir/'parametric/short/short.recipe.json').read_text())['commands']
+        configs = {c['params']['name']: c['params']['values'] for c in commands if c['command'] == 'config.row'}
+        for key, spec in self.reader.SHORT_SIZES.items():
+            d, bore, length, radius, depth, end = [float(spec[n]) for n in
+                ('outer_d', 'shaft_d', 'length', 'printed_r', 'printed_f', 'end_r')]
+            # A radius-R circular cut whose center is R-f above the rim
+            # reaches depth f and has this half chord at the original rim.
+            half_width = math.sqrt(2*radius*depth-depth**2)
+            self.assertLess(half_width+end, length/2)
+            self.assertLess(end, (d-bore)/2)
+            self.assertLess(2*end, length)
+            self.assertGreater(d/2-depth, bore/2)
+            for name in ('shaft_d', 'outer_d', 'length', 'printed_r', 'printed_f', 'end_r'):
+                self.assertEqual(float(configs[key]['param:'+name]), float(spec[name]))
+        circles = [c for c in commands if c['command'] == 'sketch.circle.center']
+        self.assertEqual(circles[0]['params']['center'], ['length/2', 'outer_d/2+printed_r-printed_f'])
+
+    def test_absent_native_measurements_fail_dimensions_but_keep_declared_gaps(self):
+        checker = self.gen.module('short_check')
+        part = self.reader.parse('LMUT12')
+        with patch.object(checker, 'run_measure', return_value=[{}, {'faces': []}, {'edges': []}]):
+            rows = checker.check(part, None, None).rows
+        states = {r[1]: r[0] for r in rows}
+        self.assertIs(states['shaft bore'], False)
+        self.assertEqual(states['printed_r'], 'GAP')
+        self.assertEqual(states['printed_f'], 'GAP')
+        self.assertEqual(states['mass_g'], 'GAP')
+
+    def test_short_overlay_avoids_groove_and_ends(self):
+        proof = self.gen.module('proof')
+        for key, spec in self.reader.SHORT_SIZES.items():
+            part = self.reader.parse('LMUT'+spec['shaft_d'])
+            drawing = proof.drawing(part.code)
+            self.assertEqual(drawing['at'], float(spec['length'])/4)
+            self.assertEqual(drawing['plane'], 'x')
+            self.assertIn('374', drawing['source_html'])

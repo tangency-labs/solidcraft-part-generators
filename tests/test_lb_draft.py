@@ -51,7 +51,7 @@ class LinearBushingDraft(unittest.TestCase):
     def test_unmodelled_types_are_distinct_from_invalid_codes(self):
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         parse = gen.module('bushing').parse
-        for code in ('LMUT6', 'LHFRD12', 'LHICD12'):
+        for code in ('LHFRD12', 'LHICD12'):
             with self.assertRaisesRegex(ValueError, '^valid type, not modelled$'):
                 parse(code)
         for code in ('GARBAGE12', 'LMU', 'LHUNKNOWN12'):
@@ -169,6 +169,8 @@ class LinearBushingCheck(unittest.TestCase):
             if not code or code.startswith(('!', '#')):
                 continue
             part = reader.parse(code)
+            if part.design_name != 'straight':
+                continue  # Short topology has its own independent checker tests.
             with self.subTest(code=code):
                 rows = self.measure(code, bore=float(part.spec['shaft_d'])/2)
                 self.assertFalse([r for r in rows if r[0] is False])

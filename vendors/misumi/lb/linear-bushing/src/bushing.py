@@ -8,9 +8,10 @@ def read(name):
     with (DATA / (name+'.csv')).open() as stream:
         return list(csv.DictReader(stream))
 SIZES = {r['key']: r for r in read('sizes')}
+SHORT_SIZES = {r['key']: r for r in read('short_sizes')}
 TYPES = {r['key']: r for r in read('types')}
 from .pending import UNMODELED_SPREADS
-UNMODELLED = frozenset(UNMODELED_SPREADS)
+UNMODELLED = frozenset(UNMODELED_SPREADS) - {'LMUT', 'SLMUT'}
 @dataclass(frozen=True)
 class Bushing:
     code: str
@@ -20,7 +21,7 @@ class Bushing:
     design_name: str = 'straight'
     @property
     def spec(self):
-        return SIZES[self.size]
+        return (SHORT_SIZES if self.design_name == 'short' else SIZES)[self.size]
 def parse(code, **opts):
     code = code.strip().upper()
     if code.startswith(('E-', 'C-')):
@@ -33,6 +34,11 @@ def parse(code, **opts):
             raise ValueError('ordering rule: unpadded shaft size followed only by optional L, G or H grease; length, tapping and finish alterations are not supported')
         raise ValueError('invalid US linear-bushing type or ordering code')
     typ, size, grease = match.groups()
+    if typ in ('LMUT', 'SLMUT'):
+        key = 'short' + size
+        if key not in SHORT_SIZES:
+            raise ValueError('ordering rule: short shaft sizes are 6, 8, 10, 12, 13, 16 and 20 mm')
+        return Bushing(code, typ, key, grease or 'NONE', 'short')
     if typ in UNMODELLED:
         raise ValueError('valid type, not modelled')
     if typ not in TYPES:
