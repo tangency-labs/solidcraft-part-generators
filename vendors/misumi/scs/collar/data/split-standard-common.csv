@@ -9,3 +9,5 @@ chamfer_small,0.5,mm,D3:D25,US334,2019 US p.334,labelled
 chamfer_medium,1,mm,D30:D60,US334,2019 US p.334,labelled
 chamfer_large,1.5,mm,D80:D100,US334,2019 US p.334,labelled
 screw_count,2,count,all,US334,2019 US p.334,labelled
+surface_roughness,6.3,um,marked faces,US334,2019 US p.334,labelled
+general_surface_roughness,25,um,unmarked faces,US334,2019 US p.334,labelled

@@ -86,6 +86,7 @@ class MountingRequirements(unittest.TestCase):
                                            'edge chamfer', 'included clamp screw count'}
                                           if family == 'split-standard' else
                                           {'M clamp thread', 'edge chamfer', 'included clamp screw count'})
+                                         | {'surface roughness, marked faces', 'surface roughness, unmarked faces'}
                                          | ({label} if actual is None else set()))
             self.assertGreater(len(seen), 20)
 

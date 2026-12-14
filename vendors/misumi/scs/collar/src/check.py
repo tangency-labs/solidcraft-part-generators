@@ -159,10 +159,17 @@ def evaluate_mounting(code, family, observations):
                           'DECLARED GAP: Clamp thread geometry and its measurement adapter are absent.'))
     rows.rows.append((GAP, 'edge chamfer', str(common[chamfer_key]), '-', '', source,
                       'DECLARED GAP: Printed chamfers and their measurement adapter are absent.'))
-    evidence = next(r for r in _rows(family + '-common') if r['key'] == 'screw_count')
-    rows.rows.append((GAP, 'included clamp screw count', evidence['value'] + ' ' + evidence['unit'],
-                      '-', '', evidence['source'] + ' ' + evidence['page'],
-                      'DECLARED GAP: Included screws are accessories and are not modeled.'))
+    evidence = {r['key']: r for r in _rows(family + '-common')}
+    for key, label, reason in (
+        ('screw_count', 'included clamp screw count', 'Included screws are not modeled.'),
+        ('surface_roughness', 'surface roughness, marked faces',
+         'Surface roughness measurement is not implemented.'),
+        ('general_surface_roughness', 'surface roughness, unmarked faces',
+         'Surface roughness measurement is not implemented.'),
+    ):
+        row = evidence[key]
+        rows.rows.append((GAP, label, row['value'] + ' ' + row['unit'], '-', '',
+                          row['source'] + ' ' + row['page'], 'DECLARED GAP: ' + reason))
     return rows
 
 

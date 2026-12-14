@@ -9,3 +9,5 @@ chamfer_small,0.5,mm,D6:D25,US337,2019 US p.337,labelled
 chamfer_large,1,mm,D30:D50,US337,2019 US p.337,labelled
 screw_count,1,count,all,US337,2019 US p.337,labelled
 third_hole_offset,0.5,P,SCSGT|PSCSGT|SSCSGT,US337,2019 US p.337,labelled
+surface_roughness,6.3,um,marked faces,US337,2019 US p.337,labelled
+general_surface_roughness,25,um,unmarked faces,US337,2019 US p.337,labelled
