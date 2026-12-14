@@ -232,6 +232,33 @@ class Grammar(unittest.TestCase):
             with self.subTest(code=code):
                 self.assertEqual(sum(bool(p.search(code)) for p in patterns), 1)
 
+    def test_ci_covers_symmetric_length_boundaries(self):
+        from decimal import Decimal
+        parts = [reader.parse(code) for code in codes()[0]]
+        for size, rail in reader.RAILS.items():
+            pitch, end = Decimal(rail['P']), Decimal(rail['E'])
+            # Ordering codes express integer millimeters. Fractional-pitch
+            # rails must retain both printed ends even at the range limits.
+            lengths = [length for length in range(100, 4001)
+                       if (Decimal(length) - 2 * end) % pitch == 0]
+            for length in (min(lengths), max(lengths)):
+                for cover in (False, True):
+                    with self.subTest(size=size, length=length, cover=cover):
+                        self.assertTrue(any(p.kind == 'rail' and p.size == size
+                                            and p.length == length and p.cover == cover
+                                            for p in parts))
+            for length in (min(lengths) - 1, max(lengths) + 1):
+                with self.subTest(size=size, refused_length=length):
+                    with self.assertRaisesRegex(ValueError, r'p\.174|2E'):
+                        reader.parse(f'CRGR{size}R{length}H')
+
+    def test_ci_covers_all_matched_grades(self):
+        parts = [reader.parse(code) for code in codes()[0]]
+        self.assertEqual({(p.preload, p.accuracy) for p in parts
+                          if p.kind == 'assembly'},
+                         {(preload, accuracy) for preload in ('Z0', 'ZA', 'ZB')
+                          for accuracy in ('H', 'P', 'SP', 'UP')})
+
 
 class Data(unittest.TestCase):
     def test_every_row_cites_a_source_and_page(self):
