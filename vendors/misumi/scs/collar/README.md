@@ -138,3 +138,11 @@ Aluminum shoulder types remain CONFLICT refusals. The checker independently
 observes bore and shoulder diameters from three distinct coaxial cylinders;
 ambiguous surfaces remain GAPs. Threads, chamfers, bounded-face measurements,
 per-size overlays and CI geometry validation remain outstanding.
+
+`data/slit-not-modeled.csv` explicitly lists the 18 valid ordering combinations
+from the three parenthesized p.332 rows excluded from the draft. The slit reader
+returns their stated reason from a reproducible exclusion table. These codes
+are absent from the valid sample list; no catalog dimension is inferred.
+Offline sample coverage checks every valid code against exactly one reader
+availability row and recipe configuration. SolidCraft CI execution is still
+required, including the refusals reported in the supplied CI feedback.

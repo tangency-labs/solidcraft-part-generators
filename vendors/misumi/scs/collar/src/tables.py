@@ -41,5 +41,7 @@ def tables(design):
     migration = [['key', 'standard_code']] + [
         [code, row['standard_code'] or 'NONE']
         for code, row in sorted(MIGRATION.items())]
-    return {'migration.csv': migration, 'sizes.csv': [['key', 'types']] + [
+    excluded = [['key', 'reason']] + [
+        [r['code'], r['reason']] for r in _rows('slit-not-modeled')]
+    return {'migration.csv': migration, 'excluded.csv': excluded, 'sizes.csv': [['key', 'types']] + [
         [r['D'] + '-' + r['B'], r['types']] for r in rows]}

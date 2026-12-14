@@ -11,9 +11,13 @@ fn resolve(fields) {
     }
     let typ = fields.part_type.to_upper();
     let key = fields.bore.to_string() + "-" + fields.width_code.to_string();
+    let excluded = table("excluded", typ + key, "reason");
+    if excluded != () {
+        refuse("invalid", excluded.to_string());
+    }
     let types = table("sizes", key, "types");
     if types == () {
-        refuse("invalid", "D and B must be listed unambiguously in 2019 US p.332; parenthesized alternatives are not modeled");
+        refuse("invalid", "D and B must be listed in 2019 US p.332");
     }
     let allowed = types.to_string().split("|");
     if !allowed.contains(typ) {
