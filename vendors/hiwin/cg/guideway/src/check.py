@@ -288,6 +288,14 @@ def evaluate_rail(part, measurement, faces, edges=()):
         rows.rows = [(GAP, *row[1:3], '-', '', row[5],
                       'DECLARED GAP: one-station rail has no second axis from which to measure pitch.')
                      if row[1] == 'rail.P' else row for row in rows.rows]
+    # Report raw geometry separately: station extraction rejects an unexpected
+    # radius-group count, which otherwise looks identical to absent holes.
+    groups = rail_cylinder_groups(faces)
+    rows.eq('rail vertical cylinder radius group count',
+            1 if part.mounting == 'T' else 2, len(groups), source)
+    rows.eq('rail vertical cylinder axis count',
+            count * (1 if part.mounting == 'T' else 2),
+            sum(len(group) for group in groups), source)
     rows.eq('rail mounting station count', count, len(stations), source)
     depth_source = spec['source'] + ' p.' + spec['page']
     rows.eq('rail depth station count', count, len(depths), depth_source)

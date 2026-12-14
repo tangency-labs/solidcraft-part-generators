@@ -327,6 +327,22 @@ class CGRailDepths(unittest.TestCase):
         part = cg.parse(f'CGR{size}{mounting}{int(length)}P')
         return part, body, faces, edges
 
+    def test_missing_counterbores_are_distinct_from_missing_all_holes(self):
+        part, body, faces, edges = self.fixture(25, 'R')
+        small = min(face['cylinder']['radius'] for face in faces)
+        bores = [face for face in faces if face['cylinder']['radius'] == small]
+        for geometry, group_count, axis_count in ((faces, 2, 6), (bores, 1, 3), ([], 0, 0)):
+            with self.subTest(groups=group_count):
+                rows = {row[1]: row for row in
+                        self.checker.evaluate_rail(part, body, geometry, edges).rows}
+                group = rows['rail vertical cylinder radius group count']
+                axes = rows['rail vertical cylinder axis count']
+                self.assertEqual(group[3], str(group_count))
+                self.assertEqual(axes[3], str(axis_count))
+                self.assertEqual(bool(group[0]), group_count == 2)
+                if group_count != 2:
+                    self.assertIs(rows['rail mounting station count'][0], False)
+
     def test_every_size_and_mounting_depth(self):
         for size in cg.SIZES:
             for mounting in ('R', 'T'):
