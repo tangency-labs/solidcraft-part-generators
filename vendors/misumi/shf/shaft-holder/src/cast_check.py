@@ -3,6 +3,7 @@
 No geometry is accepted by this module. A future recipe must supply measured
 values under the printed labels; missing probes remain explicit runtime GAPs.
 """
+import math
 from runtime.check import Rows
 from .holder import cast_order, CAST_TYPES, read
 
@@ -36,8 +37,23 @@ def evaluate(code, measured=None):
             rows.num(key, float(spec[key]), value, .005, source)
     for callout in read('cast_callouts'):
         if callout['family'] == family and callout['size'] == spec['key']:
-            rows.rows.append(('GAP', callout['feature'], callout['value'], '-', '',
-                              source, 'DECLARED GAP: drawing callout not verified'))
+            feature = callout['feature']
+            # A manufacturing tolerance cannot be established by measuring the
+            # nominal solid. Each repeated radius/chamfer needs its own probe.
+            count = int(callout['count'])
+            values = measured.get(feature)
+            if 'tolerance' in feature or values is None:
+                rows.rows.append(('GAP', feature, callout['value'], '-', '',
+                                  source, 'DECLARED GAP: drawing callout not verified'))
+                continue
+            if not isinstance(values, (list, tuple)) or len(values) != count:
+                raise ValueError(feature + ': supply one measurement per printed occurrence ('
+                                 + str(count) + ')')
+            for index, value in enumerate(values, 1):
+                if not isinstance(value, (int, float)) or not math.isfinite(value):
+                    raise ValueError(feature + ': measurements must be finite numbers')
+                rows.num(feature + ' ' + str(index), float(callout['value']),
+                         value, .005, source)
     aluminum = CAST_TYPES[typ]['material'].startswith('Aluminum')
     mass = spec['mass_aluminum_g' if aluminum else 'mass_steel_g']
     rows.rows.append(('GAP', 'mass (g)', mass, '-', '', source,

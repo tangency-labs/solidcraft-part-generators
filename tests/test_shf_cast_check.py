@@ -59,3 +59,38 @@ class CastCheckTests(unittest.TestCase):
         for code in ('SHAT6', 'SHAKD10', 'SHAD10', 'SHA999'):
             with self.assertRaises(ValueError):
                 self.check.evaluate(code)
+
+    def test_each_printed_round_and_chamfer_needs_independent_evidence(self):
+        for code in self.orders():
+            typ, spec = self.holder.cast_order(code)
+            family = self.holder.CAST_TYPES[typ]['family']
+            callouts = [r for r in self.holder.read('cast_callouts')
+                        if r['family'] == family and r['size'] == spec['key']
+                        and 'tolerance' not in r['feature']]
+            for callout in callouts:
+                feature = callout['feature']
+                count = int(callout['count'])
+                expected = float(callout['value'])
+                with self.subTest(code=code, feature=feature):
+                    probes = [expected] * count
+                    good = self.check.evaluate(code, {feature: probes}).rows
+                    names = {feature + ' ' + str(i+1) for i in range(count)}
+                    self.assertEqual({r[1] for r in good if r[0] is True}, names)
+                    for i in range(count):
+                        changed = probes.copy()
+                        changed[i] += 1
+                        bad = self.check.evaluate(code, {feature: changed}).rows
+                        self.assertEqual([r[1] for r in bad if r[0] is False],
+                                         [feature + ' ' + str(i+1)])
+
+    def test_round_probes_cannot_hide_missing_occurrences(self):
+        for invalid in (1, [1], [1, 1, 1], [1, None], [1, float('nan')],
+                        [1, float('inf')]):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                self.check.evaluate('SHA10', {'front top radius': invalid})
+
+    def test_tolerance_is_gap_even_if_nominal_measurement_is_supplied(self):
+        rows = self.check.evaluate('SHA10', {
+            'shaft center height tolerance': [0.02], 'A tolerance': [0.05]}).rows
+        for feature in ('shaft center height tolerance', 'A tolerance'):
+            self.assertEqual(next(r[0] for r in rows if r[1] == feature), 'GAP')
