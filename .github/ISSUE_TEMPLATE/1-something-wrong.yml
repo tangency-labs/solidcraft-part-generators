@@ -1,12 +1,12 @@
 name: Something is wrong with a part
-description: A defect. The part does not match the catalogue, or its geometry is broken.
+description: A defect. The part does not match the catalog, or its geometry is broken.
 title: "<generator id>: <what is wrong> for <ordering code>"
 labels: ["bug"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Which one is this?** The part is *wrong* (does not match the catalogue, or is broken): this template. The part is right but *simplified*, or you want another option: use "I'd like more (or different) detail" instead.
+        **Which one is this?** The part is *wrong* (does not match the catalog, or is broken): this template. The part is right but *simplified*, or you want another option: use "I'd like more (or different) detail" instead.
   - type: input
     id: code
     attributes:
@@ -25,9 +25,9 @@ body:
     attributes:
       label: What kind of problem
       options:
-        - A dimension does not match the catalogue
+        - A dimension does not match the catalog
         - The ordering code builds the wrong part
-        - A feature the catalogue shows is missing, or one is extra
+        - A feature the catalog shows is missing, or one is extra
         - Broken geometry (will not open, not solid, fails in SolidCraft)
         - Something else
     validations:
@@ -36,14 +36,14 @@ body:
     id: what
     attributes:
       label: What is wrong
-      description: The value or feature the part has, and what the catalogue gives.
+      description: The value or feature the part has, and what the catalog gives.
     validations:
       required: true
   - type: textarea
     id: citation
     attributes:
-      label: Catalogue page and table
-      description: Catalogue title and edition, page and table that show the right value. Please don't attach catalogue page images or manufacturer CAD files.
+      label: Catalog page and table
+      description: Catalog title and edition, page and table that show the right value. Please don't attach catalog page images or manufacturer CAD files.
   - type: textarea
     id: screenshot
     attributes:

@@ -1,12 +1,12 @@
 name: I'd like more (or different) detail
-description: A request. The part matches the catalogue, but you'd like more detail or another option.
+description: A request. The part matches the catalog, but you'd like more detail or another option.
 title: "<generator id>: more detail for <ordering code>: <what>"
 labels: ["enhancement"]
 body:
   - type: markdown
     attributes:
       value: |
-        **Which one is this?** The part is right but *simplified*, or you want another option, size or variant: this template. The part is *wrong* (does not match the catalogue, or is broken): use "Something is wrong with a part" instead.
+        **Which one is this?** The part is right but *simplified*, or you want another option, size or variant: this template. The part is *wrong* (does not match the catalog, or is broken): use "Something is wrong with a part" instead.
 
         Our parts are simplified on purpose wherever that does not change fit or function. That is not a defect, but we are glad to hear where more detail would help. We weigh each request against file size and speed.
   - type: input

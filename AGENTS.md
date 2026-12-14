@@ -1,9 +1,9 @@
 # solidcraft-part-generators: instructions for agents
 
-Catalogue part generators for SolidCraft. A generator is a SolidCraft design you insert: type the ordering code, get the part.
+Catalog part generators for SolidCraft. A generator is a SolidCraft design you insert: type the ordering code, get the part.
 Its parametric model is committed as a recipe (SolidCraft commands), a Rhai code reader picks the row and parameter values, and
-a Python checker measures the inserted part against the cited catalogue tables. Every dimension is cited to the manufacturer's
-published catalogue. **To add or prove a part, follow `skills/prove-a-part/SKILL.md`.** Humans start at `README.md` and `CONTRIBUTING.md`; this file is the short form for
+a Python checker measures the inserted part against the cited catalog tables. Every dimension is cited to the manufacturer's
+published catalog. **To add or prove a part, follow `skills/prove-a-part/SKILL.md`.** Humans start at `README.md` and `CONTRIBUTING.md`; this file is the short form for
 coding agents, and those two files win if they ever disagree.
 
 ## Hard rules
@@ -24,13 +24,13 @@ coding agents, and those two files win if they ever disagree.
 6. **Pull requests only.** Never push to `main`.
 7. **Nothing private in files or commits**: no personal paths or addresses, no development-session links or trailers, no
    tool or AI attribution lines. Use a GitHub noreply address as the commit email.
-8. **UK English** in docs, messages and comments (catalogue, aluminium, licence), matching SolidCraft.
+8. **UK English** in docs, messages and comments (aluminium, licence), matching SolidCraft, except **catalog** (US spelling, as in the library name "Catalog parts"; keys such as `catalogue` in `sources.toml` keep their spelling).
 9. **Geometry is made by SolidCraft only**, from the design's recipe (`docs/designs.md`). Never build a part in Python, never
    commit or hand-edit a `.sc` model. The checker (Python 3.11 or newer, standard library only; `tools/proof` alone uses
-   `pypdf`, `pypdfium2`, `pillow` and a headless Chromium) reads the catalogue tables on its own and never reads the design's tables.
-10. **Defect or detail.** A part that does not match the catalogue or is broken is a defect (`bug`, fixed first). A part that
+   `pypdf`, `pypdfium2`, `pillow` and a headless Chromium) reads the catalog tables on its own and never reads the design's tables.
+10. **Defect or detail.** A part that does not match the catalog or is broken is a defect (`bug`, fixed first). A part that
     is correct but simplified, or a wish for another option, is a request (`enhancement`). Parts are simplified on purpose
-    where that does not change fit or function; do not add detail the catalogue does not give.
+    where that does not change fit or function; do not add detail the catalog does not give.
 
 ## Before you push
 

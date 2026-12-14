@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: Checked**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.57.0.
+**Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.64.0.
 
 ## Based on
 
@@ -19,7 +19,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S5 | MISUMI FA catalogue 2019 US: Bracket and captured-washer screw compatibility | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2858.pdf | 2858; PDF page index 0 |
 | S6 | JIS H 5302 Aluminium alloy die castings: ADC12 reference density | https://www.jisc.go.jp/ | ADC12 reference value; 2.70 g/cm3, reviewer-specified reference |
 
-35 cited rows (19 labelled, 15 measured, 1 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+35 cited rows (19 labelled, 15 measured, 1 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -74,19 +74,19 @@ Sources hash: `sha256:d82a5bfce10e8a22e47ba2a9c0591f690226d604503f9c0913f8b541d6
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.57.0: 136 of 136 dimension rows match, over 8 codes.
+   - SolidCraft 0.64.0: 136 of 136 dimension rows match, over 8 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `HBLFS6` | - | 17/17 | `checks/0.57.0/HBLFS6.txt` |
-   | `HBLFSB6` | - | 17/17 | `checks/0.57.0/HBLFSB6.txt` |
-   | `HBLFS8` | - | 17/17 | `checks/0.57.0/HBLFS8.txt` |
-   | `HBLFSB8` | - | 17/17 | `checks/0.57.0/HBLFSB8.txt` |
-   | `HBLFS6-C` | - | 17/17 | `checks/0.57.0/HBLFS6-C.txt` |
-   | `HBLFS8-C` | - | 17/17 | `checks/0.57.0/HBLFS8-C.txt` |
-   | `HBLFS6-SET` | - | 17/17 | `checks/0.57.0/HBLFS6-SET.txt` |
-   | `HBLFS8-SEC` | - | 17/17 | `checks/0.57.0/HBLFS8-SEC.txt` |
+   | `HBLFS6` | - | 17/17 | `checks/0.64.0/HBLFS6.txt` |
+   | `HBLFSB6` | - | 17/17 | `checks/0.64.0/HBLFSB6.txt` |
+   | `HBLFS8` | - | 17/17 | `checks/0.64.0/HBLFS8.txt` |
+   | `HBLFSB8` | - | 17/17 | `checks/0.64.0/HBLFSB8.txt` |
+   | `HBLFS6-C` | - | 17/17 | `checks/0.64.0/HBLFS6-C.txt` |
+   | `HBLFS8-C` | - | 17/17 | `checks/0.64.0/HBLFS8-C.txt` |
+   | `HBLFS6-SET` | - | 17/17 | `checks/0.64.0/HBLFS6-SET.txt` |
+   | `HBLFS8-SEC` | - | 17/17 | `checks/0.64.0/HBLFS8-SEC.txt` |
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 2.
 
@@ -95,7 +95,7 @@ Sources hash: `sha256:d82a5bfce10e8a22e47ba2a9c0591f690226d604503f9c0913f8b541d6
 
 ## Not guaranteed
 
-Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
+Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
 - backside reliefs: not modelled (no drawing on the US page)
 - Mass is a declared gap: unmodelled backside reliefs make the casting expected heavier.

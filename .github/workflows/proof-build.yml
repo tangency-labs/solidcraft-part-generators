@@ -2,6 +2,8 @@ name: proof build
 # By hand on any branch: insert the given codes in SolidCraft and record what a proof page needs (tools/proof's build step).
 # Uploads only our own model's data: build.json, the measure replies and the snapshot renders of the inserted part. The vendor
 # drawing is never fetched here; the page is made locally with `tools/proof CODE --skip-build` from this artifact.
+# It also renders preview.png of each generator the codes belong to (tools/preview, the generator's preview_code), as a second
+# artifact preview-sc-<ver>: tools/preview needs solidcraft-cli, so it runs here and the file is committed from the artifact.
 on:
   workflow_dispatch:
     inputs:
@@ -31,14 +33,17 @@ jobs:
         run: |
           dirs=$(python3 -c 'import sys; from runtime import registry; print(" ".join(sorted({str(registry.find(c).dir) for c in sys.argv[1:]})))' $CODES)
           tools/model $dirs
+          echo "GEN_DIRS=$dirs" >> "$GITHUB_ENV"
+      - name: Preview of each generator
+        run: python3 tools/preview $GEN_DIRS
       - name: Insert and record
         run: |
           for code in $CODES; do
             python3 - "$code" <<'PY'
           import json, sys
           from pathlib import Path
-          from runtime.proof import build as bd
-          code = sys.argv[1].strip().upper(); out = Path(".proof") / code
+          from runtime.proof import build as bd, folder
+          code = sys.argv[1].strip().upper(); out = Path(".proof") / folder(code)
           b = bd.build(code, out)
           b["shots"] = bd.shots(code, Path(b["host"]), out)
           (out / "build.json").write_text(json.dumps(b, indent=1, default=str))
@@ -54,3 +59,8 @@ jobs:
             .proof/*/shot-*.png
           if-no-files-found: error
           include-hidden-files: true
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-sc-${{ inputs.sc_ver }}
+          path: vendors/*/*/*/preview.png
+          if-no-files-found: error

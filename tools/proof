@@ -14,8 +14,8 @@
         the codes, unpack its artifact into .proof/, and run tools/proof CODE --skip-build. It uploads only our model's data
         (build.json, measure replies, snapshots); the vendor drawing is fetched and rendered locally, never in CI.
     tools/proof fetch URL
-        downloads a catalogue PDF into .proof/sources/ (git-ignored) and prints its path and page count. One PDF can hold two
-        catalogue pages (a spread, e.g. p2_529.pdf holds 2-529 and 2-530 on page index 0): the clip, not the page index, picks
+        downloads a catalog PDF into .proof/sources/ (git-ignored) and prints its path and page count. One PDF can hold two
+        catalog pages (a spread, e.g. p2_529.pdf holds 2-529 and 2-530 on page index 0): the clip, not the page index, picks
         the drawing.
     tools/proof strokes PDF PAGE X0,Y0,X1,Y1 [--dump WIDTH_PT --size W,H]
         the line widths drawn inside a clip of a PDF page (points, top-left origin), to find a drawing's outline width. With
@@ -63,7 +63,8 @@ def main():
         gen = registry.find(code)
     except ValueError as ex:
         raise SystemExit(str(ex))
-    out = Path(a.out or ROOT / ".proof" / code); out.mkdir(parents=True, exist_ok=True)
+    from runtime.proof import folder
+    out = Path(a.out or ROOT / ".proof" / folder(code)); out.mkdir(parents=True, exist_ok=True)
     if a.skip_build:
         b = json.loads((out / "build.json").read_text())
     else:
@@ -103,7 +104,7 @@ def main():
     print(render.pdf_png(pdf, out / "proof.png"))                   # the whole page as one picture, to look at before sending
     if a.public:
         from runtime.proof import public
-        cmd = f"SC_CLI=<solidcraft-cli> tools/proof {code}    # writes .proof/{code}/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)"
+        cmd = f"SC_CLI=<solidcraft-cli> tools/proof {code}    # writes .proof/{folder(code)}/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)"
         print(public.write(gen.dir, out, b, props, cmpd, rows, ind, notes, d, cmd))
 
 main()

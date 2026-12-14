@@ -1,0 +1,270 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "HNTASN8",
+        "unit": "text",
+        "comment": "Ordering type"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "20",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "width",
+        "expression": "14.5",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "neck",
+        "expression": "9.8",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thickness",
+        "expression": "6",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shoulder",
+        "expression": "4.5",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "thread_d",
+        "expression": "8",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bottom_half",
+        "expression": "4.204953",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bevel_inset",
+        "expression": "0.755618",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "back_round",
+        "expression": "0.432373",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "crest_round",
+        "expression": "1.55169",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "tip_round",
+        "expression": "0.19",
+        "unit": "mm",
+        "comment": "Catalogue or drawn-only value; see sources.toml"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Insertion nut"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "YZ",
+        "name": "SeatingSection"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "-bottom_half",
+            0
+          ],
+          [
+            "-width/2",
+            "shoulder-bevel_inset"
+          ],
+          [
+            "-width/2",
+            "shoulder"
+          ],
+          [
+            "-neck/2",
+            "shoulder"
+          ],
+          [
+            "-neck/2",
+            "thickness"
+          ],
+          [
+            "neck/2",
+            "thickness"
+          ],
+          [
+            "neck/2",
+            "shoulder"
+          ],
+          [
+            "width/2",
+            "shoulder"
+          ],
+          [
+            "width/2",
+            "shoulder-bevel_inset"
+          ],
+          [
+            "bottom_half",
+            0
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "points": [
+          "l10.end",
+          "l9.end"
+        ],
+        "radius": "back_round"
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "points": [
+          "l1.end",
+          "l8.end"
+        ],
+        "radius": "crest_round"
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "points": [
+          "l2.end",
+          "l4.end",
+          "l5.end",
+          "l7.end"
+        ],
+        "radius": "tip_round"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.extrude",
+      "params": {
+        "distance": "length",
+        "name": "SeatingBody",
+        "body_name": "Nut"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "thread_d",
+        "height": "thickness+2",
+        "base": [
+          "length/2",
+          0,
+          -1
+        ],
+        "axis": "Z",
+        "operation": "cut",
+        "name": "NominalThreadHole"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "length",
+          "width",
+          "neck",
+          "thickness",
+          "shoulder",
+          "thread_d",
+          "bottom_half",
+          "bevel_inset",
+          "back_round",
+          "crest_round",
+          "tip_round"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "8",
+        "values": {
+          "param:length": "20",
+          "param:width": "14.5",
+          "param:neck": "9.8",
+          "param:thickness": "6",
+          "param:shoulder": "4.5",
+          "param:thread_d": "8",
+          "param:bottom_half": "4.204953",
+          "param:bevel_inset": "0.755618",
+          "param:back_round": "0.432373",
+          "param:crest_round": "1.55169",
+          "param:tip_round": "0.19"
+        }
+      }
+    }
+  ]
+}

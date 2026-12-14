@@ -1,8 +1,8 @@
-# solidcraft-part-generators: catalogue part generators for SolidCraft
+# solidcraft-part-generators: catalog part generators for SolidCraft
 
 **A generator is a SolidCraft design you insert: type the ordering code, get the part.** `HFS5-2020-500` in, a 500 mm MISUMI
 5-series 2020 extrusion out, as a native, parametric SolidCraft design. Every dimension comes from the manufacturer's
-published catalogue, is cited by page and table, and is checked automatically on the inserted part for every listed code.
+published catalog, is cited by page and table, and is checked automatically on the inserted part for every listed code.
 
 Each generator is:
 
@@ -13,8 +13,8 @@ Each generator is:
 2. **A code reader**: `generator.toml` and a short Rhai script that SolidCraft runs to turn an ordering code into a
    configuration row and parameter values of the design (or a refusal that says why).
 3. **Its sources**: every number a row in `data/*.csv`, with the page it came from, in `sources.toml`.
-4. **A checker**: Python that reads the same catalogue tables on its own and measures the part SolidCraft inserted
-   (`tools/check`), and a proof page against the catalogue drawing for the maintainer (`tools/proof`).
+4. **A checker**: Python that reads the same catalog tables on its own and measures the part SolidCraft inserted
+   (`tools/check`), and a proof page against the catalog drawing for the maintainer (`tools/proof`).
 
 Generators are added one at a time, one pull request each, and each is merged only after a maintainer has read its proof
 and checked it by hand.
@@ -22,10 +22,10 @@ and checked it by hand.
 ## Trademarks and affiliation
 
 Manufacturer names, ordering codes and series names that appear in this repository are trademarks of their owners and are
-used only to say which catalogue part a generator models. This project is not made, endorsed, sponsored or checked by any
-manufacturer, and no part here is an official manufacturer model. No manufacturer CAD file, logo, photo or catalogue page
-image is included or was used to make a part; the numbers come from the manufacturers' published catalogue pages, cited
-row by row in each generator's `sources.toml`. Check every dimension against the current catalogue before you order or
+used only to say which catalog part a generator models. This project is not made, endorsed, sponsored or checked by any
+manufacturer, and no part here is an official manufacturer model. No manufacturer CAD file, logo, photo or catalog page
+image is included or was used to make a part; the numbers come from the manufacturers' published catalog pages, cited
+row by row in each generator's `sources.toml`. Check every dimension against the current catalog before you order or
 build from a part.
 
 A manufacturer who wants a generator, a name or a citation changed or removed can open an issue in this repository; it will
@@ -62,7 +62,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 Each generator's `PROVENANCE.md` (generated, never hand-edited) states where its numbers come from and how they were checked.
 
 The draft [MISUMI HNTT6/HNTT8 insertion nut generator](vendors/misumi/hnt/nut/)
-is registered for catalogue-code discovery. Its geometry and public proofs await
+is registered for catalog-code discovery. Its geometry and public proofs await
 CI; publication in the generated index and parts library requires Checked results.
 
 ## Use
@@ -72,7 +72,7 @@ tools/gen <ordering code>                 # -> out/<code>.sc: SolidCraft's gener
 tools/model                               # build every design's .sc from its recipe (tools/check and tools/gen do it too)
 tools/check                               # every generator: insert each code in codes.txt, run the spec check, write checks/
 tools/check vendors/<vendor>/<series>/<generator>
-tools/proof <ordering code>               # proof page against the catalogue drawing, in .proof/ (local only)
+tools/proof <ordering code>               # proof page against the catalog drawing, in .proof/ (local only)
 tools/proof <ordering code> --public      # also write the drawing-free PROOF-<CODE>.md and shots/proof-*.png into the generator (committed)
 tools/provenance && tools/lint && tools/build-index
 ```
