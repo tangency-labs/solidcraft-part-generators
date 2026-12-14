@@ -190,6 +190,43 @@ class Recipe(unittest.TestCase):
                 for label in names.get(column, (column,)):
                     self.assertIn(label, labels, f'{model} {column}')
 
+    def test_protection_table_cells_keep_independent_rows_and_citations(self):
+        # Cover every option cell on p.69, rather than checking only the
+        # default L on the main block table. Maximum envelopes and missing
+        # accessories must remain explicit gaps until geometry exists.
+        protection = {int(r['size']): r for r in catalogue.read('protection')}
+        seals = {int(r['size']): r for r in catalogue.read('seals')}
+        for model in MODELS:
+            size = int(model[3:5])
+            for option in ('SS', 'ZZ', 'DD', 'KK'):
+                for mounting in ('', '1R1000', '1T1000'):
+                    code = model + mounting + 'ZAP' + ('' if option == 'SS' else '+' + option)
+                    with self.subTest(code=code):
+                        measured = rows(code)
+                        by_name = {r[1]: r for r in measured}
+                        length = by_name['L']
+                        self.assertIs(length[0], True)
+                        self.assertEqual(float(length[2]), float(protection[size][option]))
+                        for label, expected, page in (
+                                ('L maximum', protection[size][option + '_max'], 69),
+                                ('seal_t1', seals[size]['seal_t1'], 68),
+                                ('scraper_t2', protection[size]['scraper_t2'], 69)):
+                            row = by_name[label]
+                            self.assertEqual(row[0], 'GAP')
+                            self.assertEqual(float(row[2]), float(expected))
+                            self.assertIn('S1', row[5])
+                            self.assertIn(f'p.{page}', row[5])
+                            self.assertIn('DECLARED GAP:', row[6])
+                        for label in ('cap_D', 'cap_H'):
+                            key = 'rail: ' + label
+                            if mounting == '1R1000':
+                                row = by_name[key]
+                                self.assertEqual(row[0], 'GAP')
+                                self.assertEqual(float(row[2]), float(protection[size][label]))
+                                self.assertIn('p.69 Table 2-3-13', row[5])
+                            else:
+                                self.assertNotIn(key, by_name)
+
     def test_extra_body_without_bounds_cannot_escape_classification(self):
         # A closed body with no bounds used to be skipped by classify(), so
         # every expected group count and dimension could still pass.
