@@ -2,6 +2,49 @@
  "schema": 1,
  "generators": [
   {
+   "id": "hiwin.qh.guideway",
+   "name": "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.57.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Linear guideway",
+    "QH",
+    "SynchMotion"
+   ],
+   "keywords": [
+    "linear guide",
+    "rail",
+    "block",
+    "quiet",
+    "heavy load"
+   ],
+   "matches": [
+    {
+     "id": "qh-guideway",
+     "generator": "qh-guideway",
+     "pattern": "^(?:QH[HW]\\s*(?:15|20|25|30|35|45)[CH][ABC]|(?:HG|QH)R(?:15|20|25|30|35|45)[RT])[A-Z0-9+/]*$",
+     "flags": "i",
+     "confidence": "possible",
+     "params": {},
+     "examples": [
+      "QHH25CA2R640ZAC",
+      "QHW25CCZAH",
+      "HGR25R640C"
+     ],
+     "negative_examples": [
+      "MGN15C",
+      "HGR55R100C",
+      "QHH10CAZAH"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/qh/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:ccf3dbeb4ba1e29bfb5fb9d02e83c9c86f39c3c706ee8be638676b92a67259ac"
+  },
+  {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
    "version": "0.1.0",

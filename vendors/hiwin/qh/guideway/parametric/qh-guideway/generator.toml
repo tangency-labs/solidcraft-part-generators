@@ -1,0 +1,149 @@
+format = "solidcraft-generator/2"
+id = "qh-guideway"
+name = "HIWIN QH guideway"
+license = "CC0-1.0"
+model = "qh-guideway.sc"
+
+[parameters]
+ordering_code = { type = "text", min = 1, max = 64, escape = "[+/]" }
+rail_w = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+rail_h = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+rail_length = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+end_dist = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+pitch = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+hole_count = { type = "int", min = 1, max = 100 }
+bore_d = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+cb_d = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+cb_h = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block_w = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+block_h = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+h1 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+l1 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+l_over = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+t_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+notch_in = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+cap_half = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+cap_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+flange_t = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+body_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+body_bot = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+hole_b = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+hole_c = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+hole_d = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+hole_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+hole_ext = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+pocket_d = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+pocket_h = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+k1 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+k2 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+g_len = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+seal_t = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+port_d = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+port_depth = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+side_d = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+side_z = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+nipple_d = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+nipple_z = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+xc1 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+xc2 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+xc3 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+xc4 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+
+[[template]]
+pattern = "{ordering_code}"
+
+[rows."rail"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
+
+[rows."block-h"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
+
+[rows."block-wa"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
+
+[rows."block-wp"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
+
+[rows."set-h1"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
+
+[rows."set-h2"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
+
+[rows."set-h3"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
+
+[rows."set-h4"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
+
+[rows."set-wa1"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
+
+[rows."set-wa2"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
+
+[rows."set-wa3"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
+
+[rows."set-wa4"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
+
+[rows."set-wp1"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
+
+[rows."set-wp2"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
+
+[rows."set-wp3"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
+
+[rows."set-wp4"]
+source = "S103"
+page = "103-106"
+status = "needs_review"
+note = "Catalog dimensions; CI build and proof review pending"
