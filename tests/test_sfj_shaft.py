@@ -381,6 +381,23 @@ class ShaftTests(unittest.TestCase):
                 rows = proof.dimensions(code, {'bbox': (-size/2, size/2, -size/2, size/2)}, {})
                 self.assertEqual([row['ours'] for row in rows], [size, size])
 
+    def test_proof_section_accounts_for_end_flats(self):
+        from sfj_test import proof
+        from sfj_test.shaft import DEPTHS
+        for code in ('SFJ20-100-SC0', 'SFJC20-100-M5-SC0',
+                     'SFPG20-100-F10-P16-M6-SC0',
+                     'SFJ20-100-FC5-A0', 'SFJ20-100-WFC5-A0-E10'):
+            part = parse(code)
+            vertical = (float(FLATS[part.size]['width']) if part.flat_at == 0
+                        else 20-float(DEPTHS[part.size]['depth']))
+            with self.subTest(code=code):
+                rows = proof.dimensions(code, {'bbox': (-10, 10, -10, vertical-10)}, {})
+                self.assertEqual([r['printed'] for r in rows], [20, vertical])
+                self.assertEqual([r['ours'] for r in rows], [20, vertical])
+                wrong = proof.dimensions(code, {'bbox': (-10, 10, -10, 10)}, {})
+                self.assertGreater(abs(wrong[1]['ours']-wrong[1]['printed']), wrong[1]['tol'])
+                self.assertIn('cannot establish a drawing match', ' '.join(proof.notes(code, {}, {})))
+
     def test_end_view_diameter_checks_both_axes_for_every_size(self):
         from sfj_test import proof
         codes = [line.strip() for line in (SRC.parent / 'codes.txt').read_text().splitlines()

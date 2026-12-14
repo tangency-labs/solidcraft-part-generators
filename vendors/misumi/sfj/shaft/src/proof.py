@@ -3,7 +3,7 @@
 Each family prints one schematic drawing for all sizes. Its side view is not to scale
 (the drawn L/D is fixed), so the overlay uses the end view, a circle that carries D.
 """
-from .shaft import parse, SIZES, TAP, STEP
+from .shaft import parse, SIZES, TAP, STEP, FLATS, DEPTHS
 
 BASE = 'https://us.misumi-ec.com/pdf/fa/2019/'
 # end: (x0, y0, x1, y1) of the outer end view circle, page points. side: drawn (body length, D).
@@ -56,11 +56,24 @@ def outline(code, pdf, spec):
 def dimensions(code, props, drw):
     part = parse(code)
     u0, u1, v0, v1 = props['bbox']
-    return [dict(item='D (' + axis + ')', tier=1, printed=float(part.size),
+    diameter = float(part.size)
+    vertical = diameter
+    label = 'D (vertical)'
+    # The section is at X=0. Cuts that start there change its vertical span,
+    # even when the overall stock bounding box still has the full diameter.
+    if part.flat_at == 0:
+        vertical = float(FLATS[part.size]['width'])
+        label = 'W (vertical)'
+    elif part.flat_length is not None and part.flat_start == 0:
+        vertical -= float(DEPTHS[part.size]['depth'])
+        label = 'D - h (vertical)'
+    return [dict(item=name, tier=1, printed=value,
                  drawing=None, ours=span, tol=.005,
-                 note='Printed diameter checked on both section axes; the end view is scaled to D, '
-                      'so the drawing gives no independent size.')
-            for axis, span in (('horizontal', u1-u0), ('vertical', v1-v0))]
+                 note='Section at X=0; nominal span from printed dimensions. '
+                      'The schematic circle is scaled to D and gives no independent size.')
+            for name, value, span in (('D (horizontal)', diameter, u1-u0),
+                                      (label, vertical, v1-v0))]
+
 
 
 def independent(code, props, build):
@@ -85,7 +98,9 @@ def notes(code, props, drw):
            'End chamfers not modeled; only a maximum is printed.',
            'General tolerances reference p.198, outside the supplied pages.']
     if part.flat_at == 0:
-        out.append('SC = 0 cuts the wrench flats into the end face, which the plain end view does not show.')
+        out.append('SC = 0 cuts the wrench flats into the section: its vertical span is W. The circle overlay does not show these cuts and cannot establish a drawing match.')
+    if part.flat_length is not None and part.flat_start == 0:
+        out.append('A = 0 cuts the set screw flat into the section: its vertical span is D - h. The circle overlay does not show this cut and cannot establish a drawing match.')
     if part.family:
         out.append('Thread cosmetic on an ISO 261 tap drill bore; pilot depth and drill point are not dimensioned.')
     return out

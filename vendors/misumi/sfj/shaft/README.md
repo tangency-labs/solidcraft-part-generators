@@ -24,7 +24,7 @@ Tapped and stepped shafts accept LKC. Economy E-/C- codes are refused, naming th
 - End chamfers C and the step relief R are printed as upper bounds only and are not modeled.
 - General tolerances are on p.198, outside the supplied pages. D and stepped P g6 diameter tolerances are declared GAP rows; geometry is nominal.
 - FC/WFC depth is measured from each positive-Z planar face centroid to the nominal cylinder tangent. Stock datum rows verify the axis separately; selection uses the axial interval and plane normal, without filtering by the expected depth. Missing or ambiguous planes leave depth a declared GAP. Flat area, individual length and removed volume are checked separately.
-- The catalog draws one schematic per family, not to scale along the axis. The proof overlays the end view only.
+- The catalog draws one schematic per family, not to scale along the axis. The proof overlays the end view only. When SC = 0 or A = 0 cuts a flat into the section, the dimension rows check W or D - h respectively; the schematic circle omits the cut and cannot establish a drawing match.
 
 ## Refused
 
