@@ -15,7 +15,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sc_ver: ["0.55.0", "0.57.0"]   # 0.55.0: the first release with generator.parse / generator.insert
+        sc_ver: ["0.55.0", "0.57.0", "0.64.0"]   # 0.55.0: the first release with generator.parse / generator.insert; 0.64.0: the current release
     env:
       SC_VER: ${{ matrix.sc_ver }}
     steps:

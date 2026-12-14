@@ -7,6 +7,12 @@ drawing.py  the source drawing: fetches the vendor PDF into the local proof fold
 compare.py  outline distance between the drawing and the built section
 page.py     the proof page (one HTML file, local only: it shows the vendor's drawing)
 
-Everything is written to the proof folder (default .proof/<code>/), which git ignores: vendor pages and images never enter the
+Everything is written to the proof folder (default .proof/<code>/, see folder()), which git ignores: vendor pages and images never enter the
 repository or a pull request. Generators add their family's checks in src/proof.py (see skills/prove-a-part/SKILL.md).
 """
+
+
+def folder(code: str) -> str:
+    """The file-name form of a code: its proof folder .proof/<folder>/ and PROOF-<folder>.md. A code may hold "/" (two-rail
+    sets such as AG20H2R1000/R1000Z0PII), which would otherwise open a subfolder; it becomes "_"."""
+    return code.replace("/", "_")
