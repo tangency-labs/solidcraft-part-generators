@@ -516,3 +516,44 @@ class LinearBushingSurfaceTreatmentOptions(unittest.TestCase):
                 rows = Rows()
                 checker.dimension(rows, plain, 'untreated outside', 'outer_d', nominal-band)
                 self.assertIs(rows.rows[0][0], False)
+
+
+class LinearBushingSingleFlangeInventory(unittest.TestCase):
+    def test_printed_sizes_and_missing_compact_flat(self):
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        rows = gen.module('bushing').read('flange_single_sizes')
+        self.assertEqual([int(r['shaft_d']) for r in rows],
+                         [3, 4, 5, 6, 8, 10, 12, 13, 16, 20, 25, 30, 35, 40, 50])
+        for row in rows:
+            self.assertEqual(row['compact_f'] == '', int(row['shaft_d']) < 16)
+            self.assertGreater(float(row['counterbore_d']), float(row['mounting_d']))
+            self.assertLess(float(row['counterbore_depth']), float(row['flange_t']))
+            self.assertEqual((row['source'], row['page'], row['status']),
+                             ('S10', '379', 'needs_review'))
+
+    def test_every_inventory_value_has_an_individual_citation(self):
+        import tomllib
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        sources = tomllib.loads((gen.dir / 'sources.toml').read_text())
+        source = next(s for s in sources['source'] if s['id'] == 'S10')
+        self.assertEqual(source['pages'], '379')
+        self.assertTrue(source['url'].endswith('/2019_US_0378.pdf'))
+        dimensions = {d['item']: d for d in sources['dimension']}
+        for row in gen.module('bushing').read('flange_single_sizes'):
+            for field, value in row.items():
+                if field in ('key', 'source', 'page', 'status'):
+                    continue
+                name = row['key'] + ' ' + field
+                if not value:
+                    self.assertNotIn(name, dimensions)
+                    continue
+                cited = dimensions[name]
+                self.assertEqual(float(value), cited['value'])
+                self.assertEqual((cited['source'], cited['page'], cited['status']),
+                                 (['S10'], '379', 'labelled'))
+
+    def test_inventory_does_not_claim_insertion_coverage(self):
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        for typ in ('LHFR', 'LHFS', 'LHFC', 'SLHFR', 'SLHFS', 'SLHFC'):
+            with self.assertRaisesRegex(ValueError, 'valid type, not modelled'):
+                gen.module('bushing').parse(typ + '12')

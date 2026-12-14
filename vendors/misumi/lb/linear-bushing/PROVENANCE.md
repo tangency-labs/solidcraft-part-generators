@@ -21,8 +21,9 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S7 | MISUMI FA 2019 US linear bushing type tables; recognition only | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0398_001.pdf | 398–399 |
 | S8 | MISUMI FA 2019 US linear bushing type tables; recognition only | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0400_001.pdf | 400–401 |
 | S9 | MISUMI FA 2019 US linear bushing type tables; recognition only | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0402.pdf | 402–403 |
+| S10 | MISUMI FA 2019 US standard single flanged dimension table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0378.pdf | 379 |
 
-952 cited rows (26 derived, 926 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+1124 cited rows (26 derived, 1098 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -978,11 +979,184 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1722 | compact_double16 outer_d_minus | 0.013 | S3 | 376 | labelled |
 | 1723 | compact_double16 length_minus | 0.3 | S3 | 376 | labelled |
 | 1724 | compact_double16 groove_span_minus | 0.5 | S3 | 376 | labelled |
+| 1725 | flange_single3 shaft_d | 3 | S10 | 379 | labelled |
+| 1726 | flange_single3 outer_d | 7 | S10 | 379 | labelled |
+| 1727 | flange_single3 length | 10 | S10 | 379 | labelled |
+| 1728 | flange_single3 flange_h | 19 | S10 | 379 | labelled |
+| 1729 | flange_single3 flange_t | 3.5 | S10 | 379 | labelled |
+| 1730 | flange_single3 mounting_d | 2.5 | S10 | 379 | labelled |
+| 1731 | flange_single3 counterbore_d | 4.5 | S10 | 379 | labelled |
+| 1732 | flange_single3 counterbore_depth | 2.1 | S10 | 379 | labelled |
+| 1733 | flange_single3 pitch_d | 13 | S10 | 379 | labelled |
+| 1734 | flange_single3 square_w | 15 | S10 | 379 | labelled |
+| 1735 | flange_single3 compact_a | 13 | S10 | 379 | labelled |
+| 1736 | flange_single4 shaft_d | 4 | S10 | 379 | labelled |
+| 1737 | flange_single4 outer_d | 8 | S10 | 379 | labelled |
+| 1738 | flange_single4 length | 12 | S10 | 379 | labelled |
+| 1739 | flange_single4 flange_h | 20 | S10 | 379 | labelled |
+| 1740 | flange_single4 flange_t | 3.5 | S10 | 379 | labelled |
+| 1741 | flange_single4 mounting_d | 2.5 | S10 | 379 | labelled |
+| 1742 | flange_single4 counterbore_d | 4.5 | S10 | 379 | labelled |
+| 1743 | flange_single4 counterbore_depth | 2.1 | S10 | 379 | labelled |
+| 1744 | flange_single4 pitch_d | 14 | S10 | 379 | labelled |
+| 1745 | flange_single4 square_w | 16 | S10 | 379 | labelled |
+| 1746 | flange_single4 compact_a | 14 | S10 | 379 | labelled |
+| 1747 | flange_single5 shaft_d | 5 | S10 | 379 | labelled |
+| 1748 | flange_single5 outer_d | 10 | S10 | 379 | labelled |
+| 1749 | flange_single5 length | 15 | S10 | 379 | labelled |
+| 1750 | flange_single5 flange_h | 25 | S10 | 379 | labelled |
+| 1751 | flange_single5 flange_t | 5 | S10 | 379 | labelled |
+| 1752 | flange_single5 mounting_d | 3.5 | S10 | 379 | labelled |
+| 1753 | flange_single5 counterbore_d | 6 | S10 | 379 | labelled |
+| 1754 | flange_single5 counterbore_depth | 3.1 | S10 | 379 | labelled |
+| 1755 | flange_single5 pitch_d | 17 | S10 | 379 | labelled |
+| 1756 | flange_single5 square_w | 20 | S10 | 379 | labelled |
+| 1757 | flange_single5 compact_a | 17 | S10 | 379 | labelled |
+| 1758 | flange_single6 shaft_d | 6 | S10 | 379 | labelled |
+| 1759 | flange_single6 outer_d | 12 | S10 | 379 | labelled |
+| 1760 | flange_single6 length | 19 | S10 | 379 | labelled |
+| 1761 | flange_single6 flange_h | 28 | S10 | 379 | labelled |
+| 1762 | flange_single6 flange_t | 5 | S10 | 379 | labelled |
+| 1763 | flange_single6 mounting_d | 3.5 | S10 | 379 | labelled |
+| 1764 | flange_single6 counterbore_d | 6 | S10 | 379 | labelled |
+| 1765 | flange_single6 counterbore_depth | 3.1 | S10 | 379 | labelled |
+| 1766 | flange_single6 pitch_d | 20 | S10 | 379 | labelled |
+| 1767 | flange_single6 square_w | 22 | S10 | 379 | labelled |
+| 1768 | flange_single6 compact_a | 20 | S10 | 379 | labelled |
+| 1769 | flange_single8 shaft_d | 8 | S10 | 379 | labelled |
+| 1770 | flange_single8 outer_d | 15 | S10 | 379 | labelled |
+| 1771 | flange_single8 length | 24 | S10 | 379 | labelled |
+| 1772 | flange_single8 flange_h | 32 | S10 | 379 | labelled |
+| 1773 | flange_single8 flange_t | 5 | S10 | 379 | labelled |
+| 1774 | flange_single8 mounting_d | 3.5 | S10 | 379 | labelled |
+| 1775 | flange_single8 counterbore_d | 6 | S10 | 379 | labelled |
+| 1776 | flange_single8 counterbore_depth | 3.1 | S10 | 379 | labelled |
+| 1777 | flange_single8 pitch_d | 24 | S10 | 379 | labelled |
+| 1778 | flange_single8 square_w | 25 | S10 | 379 | labelled |
+| 1779 | flange_single8 compact_a | 24 | S10 | 379 | labelled |
+| 1780 | flange_single10 shaft_d | 10 | S10 | 379 | labelled |
+| 1781 | flange_single10 outer_d | 19 | S10 | 379 | labelled |
+| 1782 | flange_single10 length | 29 | S10 | 379 | labelled |
+| 1783 | flange_single10 flange_h | 40 | S10 | 379 | labelled |
+| 1784 | flange_single10 flange_t | 6 | S10 | 379 | labelled |
+| 1785 | flange_single10 mounting_d | 4.5 | S10 | 379 | labelled |
+| 1786 | flange_single10 counterbore_d | 7.5 | S10 | 379 | labelled |
+| 1787 | flange_single10 counterbore_depth | 4.1 | S10 | 379 | labelled |
+| 1788 | flange_single10 pitch_d | 29 | S10 | 379 | labelled |
+| 1789 | flange_single10 square_w | 30 | S10 | 379 | labelled |
+| 1790 | flange_single10 compact_a | 29 | S10 | 379 | labelled |
+| 1791 | flange_single12 shaft_d | 12 | S10 | 379 | labelled |
+| 1792 | flange_single12 outer_d | 21 | S10 | 379 | labelled |
+| 1793 | flange_single12 length | 30 | S10 | 379 | labelled |
+| 1794 | flange_single12 flange_h | 42 | S10 | 379 | labelled |
+| 1795 | flange_single12 flange_t | 6 | S10 | 379 | labelled |
+| 1796 | flange_single12 mounting_d | 4.5 | S10 | 379 | labelled |
+| 1797 | flange_single12 counterbore_d | 7.5 | S10 | 379 | labelled |
+| 1798 | flange_single12 counterbore_depth | 4.1 | S10 | 379 | labelled |
+| 1799 | flange_single12 pitch_d | 32 | S10 | 379 | labelled |
+| 1800 | flange_single12 square_w | 32 | S10 | 379 | labelled |
+| 1801 | flange_single12 compact_a | 32 | S10 | 379 | labelled |
+| 1802 | flange_single13 shaft_d | 13 | S10 | 379 | labelled |
+| 1803 | flange_single13 outer_d | 23 | S10 | 379 | labelled |
+| 1804 | flange_single13 length | 32 | S10 | 379 | labelled |
+| 1805 | flange_single13 flange_h | 43 | S10 | 379 | labelled |
+| 1806 | flange_single13 flange_t | 6 | S10 | 379 | labelled |
+| 1807 | flange_single13 mounting_d | 4.5 | S10 | 379 | labelled |
+| 1808 | flange_single13 counterbore_d | 7.5 | S10 | 379 | labelled |
+| 1809 | flange_single13 counterbore_depth | 4.1 | S10 | 379 | labelled |
+| 1810 | flange_single13 pitch_d | 33 | S10 | 379 | labelled |
+| 1811 | flange_single13 square_w | 34 | S10 | 379 | labelled |
+| 1812 | flange_single13 compact_a | 33 | S10 | 379 | labelled |
+| 1813 | flange_single16 shaft_d | 16 | S10 | 379 | labelled |
+| 1814 | flange_single16 outer_d | 28 | S10 | 379 | labelled |
+| 1815 | flange_single16 length | 37 | S10 | 379 | labelled |
+| 1816 | flange_single16 flange_h | 48 | S10 | 379 | labelled |
+| 1817 | flange_single16 flange_t | 6 | S10 | 379 | labelled |
+| 1818 | flange_single16 mounting_d | 4.5 | S10 | 379 | labelled |
+| 1819 | flange_single16 counterbore_d | 7.5 | S10 | 379 | labelled |
+| 1820 | flange_single16 counterbore_depth | 4.1 | S10 | 379 | labelled |
+| 1821 | flange_single16 pitch_d | 38 | S10 | 379 | labelled |
+| 1822 | flange_single16 square_w | 37 | S10 | 379 | labelled |
+| 1823 | flange_single16 compact_f | 22 | S10 | 379 | labelled |
+| 1824 | flange_single16 compact_a | 31 | S10 | 379 | labelled |
+| 1825 | flange_single20 shaft_d | 20 | S10 | 379 | labelled |
+| 1826 | flange_single20 outer_d | 32 | S10 | 379 | labelled |
+| 1827 | flange_single20 length | 42 | S10 | 379 | labelled |
+| 1828 | flange_single20 flange_h | 54 | S10 | 379 | labelled |
+| 1829 | flange_single20 flange_t | 8 | S10 | 379 | labelled |
+| 1830 | flange_single20 mounting_d | 5.5 | S10 | 379 | labelled |
+| 1831 | flange_single20 counterbore_d | 9 | S10 | 379 | labelled |
+| 1832 | flange_single20 counterbore_depth | 5.1 | S10 | 379 | labelled |
+| 1833 | flange_single20 pitch_d | 43 | S10 | 379 | labelled |
+| 1834 | flange_single20 square_w | 42 | S10 | 379 | labelled |
+| 1835 | flange_single20 compact_f | 24 | S10 | 379 | labelled |
+| 1836 | flange_single20 compact_a | 36 | S10 | 379 | labelled |
+| 1837 | flange_single25 shaft_d | 25 | S10 | 379 | labelled |
+| 1838 | flange_single25 outer_d | 40 | S10 | 379 | labelled |
+| 1839 | flange_single25 length | 59 | S10 | 379 | labelled |
+| 1840 | flange_single25 flange_h | 62 | S10 | 379 | labelled |
+| 1841 | flange_single25 flange_t | 8 | S10 | 379 | labelled |
+| 1842 | flange_single25 mounting_d | 5.5 | S10 | 379 | labelled |
+| 1843 | flange_single25 counterbore_d | 9 | S10 | 379 | labelled |
+| 1844 | flange_single25 counterbore_depth | 5.1 | S10 | 379 | labelled |
+| 1845 | flange_single25 pitch_d | 51 | S10 | 379 | labelled |
+| 1846 | flange_single25 square_w | 50 | S10 | 379 | labelled |
+| 1847 | flange_single25 compact_f | 32 | S10 | 379 | labelled |
+| 1848 | flange_single25 compact_a | 40 | S10 | 379 | labelled |
+| 1849 | flange_single30 shaft_d | 30 | S10 | 379 | labelled |
+| 1850 | flange_single30 outer_d | 45 | S10 | 379 | labelled |
+| 1851 | flange_single30 length | 64 | S10 | 379 | labelled |
+| 1852 | flange_single30 flange_h | 74 | S10 | 379 | labelled |
+| 1853 | flange_single30 flange_t | 10 | S10 | 379 | labelled |
+| 1854 | flange_single30 mounting_d | 6.6 | S10 | 379 | labelled |
+| 1855 | flange_single30 counterbore_d | 11 | S10 | 379 | labelled |
+| 1856 | flange_single30 counterbore_depth | 6.1 | S10 | 379 | labelled |
+| 1857 | flange_single30 pitch_d | 60 | S10 | 379 | labelled |
+| 1858 | flange_single30 square_w | 58 | S10 | 379 | labelled |
+| 1859 | flange_single30 compact_f | 35 | S10 | 379 | labelled |
+| 1860 | flange_single30 compact_a | 49 | S10 | 379 | labelled |
+| 1861 | flange_single35 shaft_d | 35 | S10 | 379 | labelled |
+| 1862 | flange_single35 outer_d | 52 | S10 | 379 | labelled |
+| 1863 | flange_single35 length | 70 | S10 | 379 | labelled |
+| 1864 | flange_single35 flange_h | 82 | S10 | 379 | labelled |
+| 1865 | flange_single35 flange_t | 10 | S10 | 379 | labelled |
+| 1866 | flange_single35 mounting_d | 6.6 | S10 | 379 | labelled |
+| 1867 | flange_single35 counterbore_d | 11 | S10 | 379 | labelled |
+| 1868 | flange_single35 counterbore_depth | 6.1 | S10 | 379 | labelled |
+| 1869 | flange_single35 pitch_d | 67 | S10 | 379 | labelled |
+| 1870 | flange_single35 square_w | 64 | S10 | 379 | labelled |
+| 1871 | flange_single35 compact_f | 38 | S10 | 379 | labelled |
+| 1872 | flange_single35 compact_a | 55 | S10 | 379 | labelled |
+| 1873 | flange_single40 shaft_d | 40 | S10 | 379 | labelled |
+| 1874 | flange_single40 outer_d | 60 | S10 | 379 | labelled |
+| 1875 | flange_single40 length | 80 | S10 | 379 | labelled |
+| 1876 | flange_single40 flange_h | 96 | S10 | 379 | labelled |
+| 1877 | flange_single40 flange_t | 13 | S10 | 379 | labelled |
+| 1878 | flange_single40 mounting_d | 9 | S10 | 379 | labelled |
+| 1879 | flange_single40 counterbore_d | 14 | S10 | 379 | labelled |
+| 1880 | flange_single40 counterbore_depth | 8.1 | S10 | 379 | labelled |
+| 1881 | flange_single40 pitch_d | 78 | S10 | 379 | labelled |
+| 1882 | flange_single40 square_w | 75 | S10 | 379 | labelled |
+| 1883 | flange_single40 compact_f | 45 | S10 | 379 | labelled |
+| 1884 | flange_single40 compact_a | 64 | S10 | 379 | labelled |
+| 1885 | flange_single50 shaft_d | 50 | S10 | 379 | labelled |
+| 1886 | flange_single50 outer_d | 80 | S10 | 379 | labelled |
+| 1887 | flange_single50 length | 100 | S10 | 379 | labelled |
+| 1888 | flange_single50 flange_h | 116 | S10 | 379 | labelled |
+| 1889 | flange_single50 flange_t | 13 | S10 | 379 | labelled |
+| 1890 | flange_single50 mounting_d | 9 | S10 | 379 | labelled |
+| 1891 | flange_single50 counterbore_d | 14 | S10 | 379 | labelled |
+| 1892 | flange_single50 counterbore_depth | 8.1 | S10 | 379 | labelled |
+| 1893 | flange_single50 pitch_d | 98 | S10 | 379 | labelled |
+| 1894 | flange_single50 square_w | 92 | S10 | 379 | labelled |
+| 1895 | flange_single50 compact_f | 56 | S10 | 379 | labelled |
+| 1896 | flange_single50 compact_a | 80 | S10 | 379 | labelled |
 
 Data tables (every row cites a source id and page):
 
 - `data/accuracy.csv`: 30 rows
 - `data/compact_sizes.csv`: 10 rows
+- `data/flange_single_sizes.csv`: 15 rows
 - `data/materials.csv`: 17 rows
 - `data/out_of_scope_types.csv`: 60 rows
 - `data/ratings.csv`: 30 rows
@@ -991,7 +1165,7 @@ Data tables (every row cites a source id and page):
 - `data/tolerances.csv`: 30 rows
 - `data/types.csv`: 17 rows
 
-Sources hash: `sha256:0a439729e4eb263dc124cc3b82dc6566a2ce1818803f8c005948249ba08adfe5` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:3fa8f462c9e24315e228c33d0993cf20063fc65fea9680431da0205e44bebc8d` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -1020,7 +1194,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lb.linear-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:0a439729e4eb263dc124cc3b82dc6566a2ce1818803f8c005948249ba08adfe5"
+  "sources_hash": "sha256:3fa8f462c9e24315e228c33d0993cf20063fc65fea9680431da0205e44bebc8d"
 }
 ```
 

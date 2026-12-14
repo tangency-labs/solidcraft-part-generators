@@ -1,4 +1,5 @@
 [meta]
+flange_single_notes = "S10 p.379: dr=shaft_d, D=outer_d, L=length, H=flange_h, T=flange_t, d=mounting_d, d1=counterbore_d, t=counterbore_depth, P.C.D.=pitch_d, W=square_w, F=compact_f, A=compact_a. Empty F is a printed dash, not zero. Shared size inventory only; shape, hole-count and type availability rules remain unmodeled. No drawn-only geometry or inferred dimensions."
 dimension_notes = ["2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference.", "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope.", "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry.", "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs.", "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve.", "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled.", "Printed LMK/LMKW table; (C) is an end chamfer, not a radius. Negative deviations are magnitudes; upper deviations are zero. Empty single static moment is not published. Source inventory only; compact geometry remains unmodeled."]
 clean_room = "2019 US catalog tables only; no CAD or Economy dimensions."
 edition_note = "Draft standard straight envelope; not checked."
@@ -8622,3 +8623,1385 @@ id = "S9"
 catalogue = "MISUMI FA 2019 US linear bushing type tables; recognition only"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0402.pdf"
 pages = "402–403"
+
+[[source]]
+id = "S10"
+catalogue = "MISUMI FA 2019 US standard single flanged dimension table"
+url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0378.pdf"
+pages = "379"
+
+[[dimension]]
+id=1725
+item="flange_single3 shaft_d"
+value=3
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1726
+item="flange_single3 outer_d"
+value=7
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1727
+item="flange_single3 length"
+value=10
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1728
+item="flange_single3 flange_h"
+value=19
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1729
+item="flange_single3 flange_t"
+value=3.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1730
+item="flange_single3 mounting_d"
+value=2.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1731
+item="flange_single3 counterbore_d"
+value=4.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1732
+item="flange_single3 counterbore_depth"
+value=2.1
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1733
+item="flange_single3 pitch_d"
+value=13
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1734
+item="flange_single3 square_w"
+value=15
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1735
+item="flange_single3 compact_a"
+value=13
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1736
+item="flange_single4 shaft_d"
+value=4
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1737
+item="flange_single4 outer_d"
+value=8
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1738
+item="flange_single4 length"
+value=12
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1739
+item="flange_single4 flange_h"
+value=20
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1740
+item="flange_single4 flange_t"
+value=3.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1741
+item="flange_single4 mounting_d"
+value=2.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1742
+item="flange_single4 counterbore_d"
+value=4.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1743
+item="flange_single4 counterbore_depth"
+value=2.1
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1744
+item="flange_single4 pitch_d"
+value=14
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1745
+item="flange_single4 square_w"
+value=16
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1746
+item="flange_single4 compact_a"
+value=14
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1747
+item="flange_single5 shaft_d"
+value=5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1748
+item="flange_single5 outer_d"
+value=10
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1749
+item="flange_single5 length"
+value=15
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1750
+item="flange_single5 flange_h"
+value=25
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1751
+item="flange_single5 flange_t"
+value=5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1752
+item="flange_single5 mounting_d"
+value=3.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1753
+item="flange_single5 counterbore_d"
+value=6
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1754
+item="flange_single5 counterbore_depth"
+value=3.1
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1755
+item="flange_single5 pitch_d"
+value=17
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1756
+item="flange_single5 square_w"
+value=20
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1757
+item="flange_single5 compact_a"
+value=17
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1758
+item="flange_single6 shaft_d"
+value=6
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1759
+item="flange_single6 outer_d"
+value=12
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1760
+item="flange_single6 length"
+value=19
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1761
+item="flange_single6 flange_h"
+value=28
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1762
+item="flange_single6 flange_t"
+value=5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1763
+item="flange_single6 mounting_d"
+value=3.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1764
+item="flange_single6 counterbore_d"
+value=6
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1765
+item="flange_single6 counterbore_depth"
+value=3.1
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1766
+item="flange_single6 pitch_d"
+value=20
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1767
+item="flange_single6 square_w"
+value=22
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1768
+item="flange_single6 compact_a"
+value=20
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1769
+item="flange_single8 shaft_d"
+value=8
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1770
+item="flange_single8 outer_d"
+value=15
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1771
+item="flange_single8 length"
+value=24
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1772
+item="flange_single8 flange_h"
+value=32
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1773
+item="flange_single8 flange_t"
+value=5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1774
+item="flange_single8 mounting_d"
+value=3.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1775
+item="flange_single8 counterbore_d"
+value=6
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1776
+item="flange_single8 counterbore_depth"
+value=3.1
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1777
+item="flange_single8 pitch_d"
+value=24
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1778
+item="flange_single8 square_w"
+value=25
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1779
+item="flange_single8 compact_a"
+value=24
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1780
+item="flange_single10 shaft_d"
+value=10
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1781
+item="flange_single10 outer_d"
+value=19
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1782
+item="flange_single10 length"
+value=29
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1783
+item="flange_single10 flange_h"
+value=40
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1784
+item="flange_single10 flange_t"
+value=6
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1785
+item="flange_single10 mounting_d"
+value=4.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1786
+item="flange_single10 counterbore_d"
+value=7.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1787
+item="flange_single10 counterbore_depth"
+value=4.1
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1788
+item="flange_single10 pitch_d"
+value=29
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1789
+item="flange_single10 square_w"
+value=30
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1790
+item="flange_single10 compact_a"
+value=29
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1791
+item="flange_single12 shaft_d"
+value=12
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1792
+item="flange_single12 outer_d"
+value=21
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1793
+item="flange_single12 length"
+value=30
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1794
+item="flange_single12 flange_h"
+value=42
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1795
+item="flange_single12 flange_t"
+value=6
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1796
+item="flange_single12 mounting_d"
+value=4.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1797
+item="flange_single12 counterbore_d"
+value=7.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1798
+item="flange_single12 counterbore_depth"
+value=4.1
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1799
+item="flange_single12 pitch_d"
+value=32
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1800
+item="flange_single12 square_w"
+value=32
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1801
+item="flange_single12 compact_a"
+value=32
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1802
+item="flange_single13 shaft_d"
+value=13
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1803
+item="flange_single13 outer_d"
+value=23
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1804
+item="flange_single13 length"
+value=32
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1805
+item="flange_single13 flange_h"
+value=43
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1806
+item="flange_single13 flange_t"
+value=6
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1807
+item="flange_single13 mounting_d"
+value=4.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1808
+item="flange_single13 counterbore_d"
+value=7.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1809
+item="flange_single13 counterbore_depth"
+value=4.1
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1810
+item="flange_single13 pitch_d"
+value=33
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1811
+item="flange_single13 square_w"
+value=34
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1812
+item="flange_single13 compact_a"
+value=33
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1813
+item="flange_single16 shaft_d"
+value=16
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1814
+item="flange_single16 outer_d"
+value=28
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1815
+item="flange_single16 length"
+value=37
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1816
+item="flange_single16 flange_h"
+value=48
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1817
+item="flange_single16 flange_t"
+value=6
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1818
+item="flange_single16 mounting_d"
+value=4.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1819
+item="flange_single16 counterbore_d"
+value=7.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1820
+item="flange_single16 counterbore_depth"
+value=4.1
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1821
+item="flange_single16 pitch_d"
+value=38
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1822
+item="flange_single16 square_w"
+value=37
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1823
+item="flange_single16 compact_f"
+value=22
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1824
+item="flange_single16 compact_a"
+value=31
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1825
+item="flange_single20 shaft_d"
+value=20
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1826
+item="flange_single20 outer_d"
+value=32
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1827
+item="flange_single20 length"
+value=42
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1828
+item="flange_single20 flange_h"
+value=54
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1829
+item="flange_single20 flange_t"
+value=8
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1830
+item="flange_single20 mounting_d"
+value=5.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1831
+item="flange_single20 counterbore_d"
+value=9
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1832
+item="flange_single20 counterbore_depth"
+value=5.1
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1833
+item="flange_single20 pitch_d"
+value=43
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1834
+item="flange_single20 square_w"
+value=42
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1835
+item="flange_single20 compact_f"
+value=24
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1836
+item="flange_single20 compact_a"
+value=36
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1837
+item="flange_single25 shaft_d"
+value=25
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1838
+item="flange_single25 outer_d"
+value=40
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1839
+item="flange_single25 length"
+value=59
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1840
+item="flange_single25 flange_h"
+value=62
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1841
+item="flange_single25 flange_t"
+value=8
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1842
+item="flange_single25 mounting_d"
+value=5.5
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1843
+item="flange_single25 counterbore_d"
+value=9
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1844
+item="flange_single25 counterbore_depth"
+value=5.1
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1845
+item="flange_single25 pitch_d"
+value=51
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1846
+item="flange_single25 square_w"
+value=50
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1847
+item="flange_single25 compact_f"
+value=32
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1848
+item="flange_single25 compact_a"
+value=40
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1849
+item="flange_single30 shaft_d"
+value=30
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1850
+item="flange_single30 outer_d"
+value=45
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1851
+item="flange_single30 length"
+value=64
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1852
+item="flange_single30 flange_h"
+value=74
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1853
+item="flange_single30 flange_t"
+value=10
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1854
+item="flange_single30 mounting_d"
+value=6.6
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1855
+item="flange_single30 counterbore_d"
+value=11
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1856
+item="flange_single30 counterbore_depth"
+value=6.1
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1857
+item="flange_single30 pitch_d"
+value=60
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1858
+item="flange_single30 square_w"
+value=58
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1859
+item="flange_single30 compact_f"
+value=35
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1860
+item="flange_single30 compact_a"
+value=49
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1861
+item="flange_single35 shaft_d"
+value=35
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1862
+item="flange_single35 outer_d"
+value=52
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1863
+item="flange_single35 length"
+value=70
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1864
+item="flange_single35 flange_h"
+value=82
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1865
+item="flange_single35 flange_t"
+value=10
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1866
+item="flange_single35 mounting_d"
+value=6.6
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1867
+item="flange_single35 counterbore_d"
+value=11
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1868
+item="flange_single35 counterbore_depth"
+value=6.1
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1869
+item="flange_single35 pitch_d"
+value=67
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1870
+item="flange_single35 square_w"
+value=64
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1871
+item="flange_single35 compact_f"
+value=38
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1872
+item="flange_single35 compact_a"
+value=55
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1873
+item="flange_single40 shaft_d"
+value=40
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1874
+item="flange_single40 outer_d"
+value=60
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1875
+item="flange_single40 length"
+value=80
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1876
+item="flange_single40 flange_h"
+value=96
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1877
+item="flange_single40 flange_t"
+value=13
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1878
+item="flange_single40 mounting_d"
+value=9
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1879
+item="flange_single40 counterbore_d"
+value=14
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1880
+item="flange_single40 counterbore_depth"
+value=8.1
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1881
+item="flange_single40 pitch_d"
+value=78
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1882
+item="flange_single40 square_w"
+value=75
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1883
+item="flange_single40 compact_f"
+value=45
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1884
+item="flange_single40 compact_a"
+value=64
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1885
+item="flange_single50 shaft_d"
+value=50
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1886
+item="flange_single50 outer_d"
+value=80
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1887
+item="flange_single50 length"
+value=100
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1888
+item="flange_single50 flange_h"
+value=116
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1889
+item="flange_single50 flange_t"
+value=13
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1890
+item="flange_single50 mounting_d"
+value=9
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1891
+item="flange_single50 counterbore_d"
+value=14
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1892
+item="flange_single50 counterbore_depth"
+value=8.1
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1893
+item="flange_single50 pitch_d"
+value=98
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1894
+item="flange_single50 square_w"
+value=92
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1895
+item="flange_single50 compact_f"
+value=56
+status="labelled"
+source=["S10"]
+page="379"
+
+[[dimension]]
+id=1896
+item="flange_single50 compact_a"
+value=80
+status="labelled"
+source=["S10"]
+page="379"

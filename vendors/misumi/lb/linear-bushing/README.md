@@ -102,3 +102,12 @@ and housed bushings remain outside the implemented geometry. Both readers
 recognize these names and refuse them as "valid type, not modelled". This
 recognition does not validate a shaft size or ordering option. Sources cite the
 original US PDF filenames, including the `_001` suffix where supplied.
+
+`data/flange_single_sizes.csv` inventories the 15 standard single flange
+size rows on printed page 379 (S10, spread 0378). It records dr, D, L, H,
+T, d, d1, t, P.C.D., W, F and A. Empty F cells preserve printed dashes for
+sizes below 16; they are not zero dimensions. Round, square and compact
+outlines share this table, but their shape and hole-count rules still need
+recipes and independent checks. This inventory does not establish type or
+option availability. Tolerances, ratings, accuracy and masses for these
+flanged types remain to be transcribed. No flanged code is enabled by it.
