@@ -2,6 +2,46 @@
  "schema": 1,
  "generators": [
   {
+   "id": "hiwin.ag.guideway",
+   "name": "HIWIN AG angle linear guideway",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "AG angle linear guideway",
+    "AG cross linear guideway"
+   ],
+   "keywords": [
+    "linear guide",
+    "perpendicular rails",
+    "AG20",
+    "AG25",
+    "AG30"
+   ],
+   "matches": [
+    {
+     "id": "ag-guideway",
+     "generator": "guideway",
+     "pattern": "^AG(?:20|25|30)[CH]",
+     "flags": "i",
+     "confidence": "prefix",
+     "examples": [
+      "AG20H2R1000/R1000Z0PII",
+      "AG25H2R1000/R1000Z0PII",
+      "AG30H2R1000/R1000Z0PII"
+     ],
+     "negative_examples": [
+      "HG25H",
+      "AGR25R1000"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/ag/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:51144ef30f9392114f5ff921c96e96e8e38dfa849bf45ce7f3de320cae0bf2f2"
+  },
+  {
    "id": "hiwin.qh.guideway",
    "name": "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks",
    "version": "0.1.0",
