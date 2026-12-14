@@ -135,19 +135,13 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
             index = i*6+j
             actual = mounting_depths[index] if index < len(mounting_depths) else None
             rows.num(f'{name} hole {j+1} nominal bore depth', b['M_depth'], actual,
-                     .005, 'S17 p.166 l' if part.series == 'RGH' else 'S17 p.168 T (nominal bore interpretation)')
+                     .005, 'S17 p.166 l' if part.series == 'RGH' else 'S17 p.168 T1 (nominal bore depth)')
         remaining = list(holes)
         for j, (x, y) in enumerate(expected):
             hole = min(remaining, key=lambda h: (h['origin'][0]-x)**2+(h['origin'][1]-y)**2) if remaining else None
             if hole: remaining.remove(hole)
             for label, value, actual in [('M nominal diameter', float(b['M'][1:]), 2*hole['radius'] if hole else None), ('center X', x, hole['origin'][0] if hole else None), ('center Y', y, hole['origin'][1] if hole else None)]:
                 rows.num(f'{name} hole {j+1} {label}', value, actual, .005, source)
-    if part.block and part.series == 'RGW':
-        flange = next(r for r in read_csv(DATA/'rgw.csv') if r['size'] == part.size)
-        for i in range(part.n_blocks):
-            omission(f'Block {i+1} T1', num(flange['T1']), f'Block {i+1}',
-                     flange['source']+' '+flange['page'],
-                     'Flange step not modeled; T1 is not the nominal mounting bore depth.')
     supplement = read_csv(DATA/'supplement.csv')
     if part.kind != 'block':
         # Rail mass is shared across both block series and load classes.

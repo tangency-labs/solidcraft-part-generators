@@ -99,6 +99,6 @@ def notes(code, props, drw):
         scale_note,
         (f"Half-stroke reading uncertainty: X ±{drw['uncertainty_x']:.6f} mm; Y ±{drw['uncertainty_y']:.6f} mm. Separate printed W/H scales; diagnostic envelope only."
          if 'uncertainty_x' in drw else 'GAP: half-stroke reading uncertainty unavailable.'),
-        'GAP: flange steps, roller tracks and T/T1 end-face detail remain incomplete. Individual drawn-only profile values have not been established; envelope reading uncertainties do not prove those features.',
+        'GAP: flange steps, roller tracks and T flange thickness remain incomplete. Individual drawn-only profile values have not been established; envelope reading uncertainties do not prove those features.',
         'Standalone block section has no rail. End-view overlay is diagnostic until a like-for-like exterior face and path selection are proved.',
     ] + mass_notes(code)

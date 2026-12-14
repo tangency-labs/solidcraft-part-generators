@@ -23,7 +23,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1602 | Block H, H1, N, W, B, B1, C, L1, L, K2, G, H2, H3 for RGH 15-65 (table (1), RGH-CA heavy load and RGH-HA super heavy load; C, L1, L, K1 are printed per row, the other columns are shared by CA and HA); the RGH15 table has the CA row only |  | S17 | p.166 | published |
 | 1603 | RGH block thread M x depth l (M4x8, M5x8, M6x8, M8x10, M8x12, M10x17, M12x18, M16x20) and T (printed, not used) |  | S17 | p.166 "Mxl", "T" | published |
 | 1604 | Block H, H1, N, W, B, B1, C, C1, L1, L, K2, G, H2, H3 for RGW 15-65 (table (3), RGW-CC heavy load and RGW-HC super heavy load; L1, L, K1 are printed per row, the other columns are shared by CC and HC); the RGW15 table has the CC row only |  | S17 | p.168 | published |
-| 1605 | RGW mounting thread M (M5 ... M16) and its length T (6 ... 22), T1 |  | S17 | p.168 "M", "T", "T1" | published |
+| 1605 | RGW mounting thread M (M5 ... M16), flange thickness T and nominal bore depth T1 |  | S17 | p.168 "M", "T", "T1" | published |
 | 1606 | Number and position of the block mounting holes: six (legend 6-Mxl on the RGH drawing, 6-M on the RGW drawing). RGH: two columns C apart times three rows (the flank rows B apart and one row on the rail axis); RGW: four flange holes at C x B and two holes on the rail axis C1 apart |  | S17 | p.166, p.168 drawings | published |
 | 1607 | Rail WR, HR, D, h, d and the mounting bolt for RGR 15-65 (top-mounted R rail) |  | S17 | p.166, p.168 rail columns | published |
 | 1608 | Rail standard pitch P (30, 30, 30, 40, 40, 52.5, 60, 75), distance to end Es (20, 20, 20, 20, 20, 22.5, 30, 35), L = (n-1)P + 2E, E no greater than P/2 for non-standard lengths |  | S17 | p.165 Table 2-9-29 | published |
@@ -46,7 +46,7 @@ Data tables (every row cites a source id and page):
 - `data/rgw.csv`: 8 rows
 - `data/supplement.csv`: 30 rows
 
-Sources hash: `sha256:5e73ed1184d29ab071cce4507bc84f48f839e75a0a92a22b6c1dcb905cf33398` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:3a98b0b10c2231a06c3ca10f09632a711520d55455a65daf7441005b6f5f6fd8` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -65,8 +65,8 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Draft: rail and block dimensions are computed from catalog rows; assemblies support explicit counts 1, 2, 3, 7 and 100
 - GAP: drawn-only outlines and flange geometry have not been measured
 - End components have appearance, approximate transverse envelopes to printed length L; seals, roller tracks and chamfers are not modeled; port diameters/depths and grease fitting shape are appearance, approximate
-- K1/K2/G/H2/H3 locations are modeled; GAP: T/T1 flange and end-face details remain incomplete
-- Mounting bores are nominal cylinders; thread helices are not modeled; RGW depth T is an interpretation
+- K1/K2/G/H2/H3 locations are modeled; GAP: T flange thickness remains incomplete
+- Mounting bores are nominal cylinders; thread helices are not modeled; RGW nominal bore depth follows printed T1
 - GAP: mass, density and drawing overlays await independent proof
 - Block spacing of 10 mm is appearance, approximate
 - Special E variants, E2 and RC options are recorded only
@@ -78,7 +78,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.rg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:5e73ed1184d29ab071cce4507bc84f48f839e75a0a92a22b6c1dcb905cf33398"
+  "sources_hash": "sha256:3a98b0b10c2231a06c3ca10f09632a711520d55455a65daf7441005b6f5f6fd8"
 }
 ```
 

@@ -585,21 +585,27 @@ class RGAssemblyBodyNames(unittest.TestCase):
             rg.parse('RGH25CA1R640ZAC')
 
 class RGFlangeDeclarations(unittest.TestCase):
-    def test_each_flange_step_is_declared_once_per_block(self):
+    def test_flange_thickness_remains_a_gap_and_bore_depth_uses_t1(self):
         from runtime.check import GAP
         from runtime.table import read_csv
         RGIndependentRows.setUpClass()
-        for size in rg.SIZES:
+        for row in read_csv(DIRECTORY/'data/rgw.csv'):
+            size = row['size']
             part = rg.parse(f'RGW{size}CC2R1000')
-            rows = RGIndependentRows.check.evaluate(part, dict(bodies=[]), {}).rows
+            self.assertEqual(part.block['M_depth'], float(row['T1']))
+            rows = RGIndependentRows.check.evaluate(
+                part, dict(bodies=[]), {},
+                mounting_depths=[float(row['T1'])]*12).rows
             for i in (1, 2):
-                step = [r for r in rows if r[1].startswith(f'Block {i} T1 ')]
-                self.assertEqual(len(step), 1)
-                self.assertEqual(step[0][0], GAP)
-                self.assertEqual(float(step[0][2]), float(next(
-                    r for r in read_csv(
-                        DIRECTORY/'data/rgw.csv') if r['size'] == size)['T1']))
-            self.assertFalse(any(r[1].startswith(('rgw T ', 'rgw T1 ')) for r in rows))
+                thickness = [r for r in rows if r[1].startswith(f'Block {i} T ')]
+                self.assertEqual(len(thickness), 1)
+                self.assertEqual(thickness[0][0], GAP)
+                self.assertEqual(float(thickness[0][2]), float(row['T']))
+            depths = [r for r in rows if 'nominal bore depth' in r[1]]
+            self.assertEqual(len(depths), 12)
+            self.assertTrue(all(r[0] is True for r in depths))
+            self.assertTrue(all('T1' in r[5] for r in depths))
+            self.assertFalse(any(r[1].startswith('Block 1 T1 ') for r in rows))
 
 class RGAuxiliaryAxes(unittest.TestCase):
     def test_each_printed_size_and_load_uses_distinct_datums(self):
