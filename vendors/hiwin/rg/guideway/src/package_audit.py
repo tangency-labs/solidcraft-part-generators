@@ -135,8 +135,10 @@ def configuration_errors(commands, prefix):
         elif command['command'] == 'config.column':
             target_error(params.get('target', ''))
         elif command['command'] == 'config.row':
-            for target in params.get('values', {}):
+            for target, value in params.get('values', {}).items():
                 target_error(target)
+                if target.startswith('param:') and value == '':
+                    errors.append(f'{prefix}: empty parameter value for {target}; use NONE')
     return errors
 
 

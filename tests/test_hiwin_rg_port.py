@@ -832,6 +832,16 @@ class RGConfigurationAudit(unittest.TestCase):
                 self.assertTrue(configuration_errors(
                     [dict(command=command, params=params)], 'recipe'))
 
+    def test_empty_parameter_values_are_rejected(self):
+        from vendors.hiwin.rg.guideway.src.package_audit import configuration_errors
+        declared = [dict(command='parameters.add', params=dict(name='option'))]
+        for value, valid in [('', False), ('NONE', True), ('0', True), (0, True)]:
+            with self.subTest(value=value):
+                command = dict(command='config.row',
+                               params=dict(values={'param:option': value}))
+                errors = configuration_errors(declared+[command], 'recipe')
+                self.assertEqual(not errors, valid)
+
 
 class RGEntryAudit(unittest.TestCase):
     def test_check_import_must_be_at_module_level(self):
