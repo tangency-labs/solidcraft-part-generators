@@ -52,6 +52,27 @@ class CGModels(unittest.TestCase):
             self.assertTrue(rows)
             return rows
 
+    def test_ci_option_codes_keep_their_design(self):
+        for code, design in (('CGH25CAZ0C+DD', 'cg-block'),
+                             ('CGW25CCZAH+DD', 'cg-block'),
+                             ('CGR25T580H+RC', 'cg-guideway')):
+            part = cg_model.rules_module.parse(code)
+            self.assertEqual(cg_model.design_of(part), design)
+            self.assert_no_failure(code)
+
+    def test_rail_seed_is_never_suppressed_by_mounting(self):
+        # A suppressed seed can invalidate downstream cuts during recompute.
+        features = recipe.rail_features()
+        cuts = [c['params']['name'] for c in features
+                if c['params'].get('operation') == 'cut']
+        self.assertEqual(cuts, ['ThroughHole', 'Counterbore'])
+        rules = recipe.rail_rules()
+        self.assertFalse(any(r['effect']['feature'] == 'ThroughHole' for r in rules))
+        for size in cg_model.rules_module.SIZES:
+            for mounting in ('R', 'T'):
+                length = 570 if size == 45 else 280
+                self.assert_no_failure(f'CGR{size}{mounting}{length}C')
+
     def test_committed_recipes_are_current(self):
         self.assertEqual(recipe.main(['--check']), 0)
 

@@ -216,9 +216,18 @@ fn rail_part(part) {
     part
 }
 
+fn protection_text(options) {
+    if options.len() == 0 { return "NONE"; }
+    let result = "";
+    for option in options {
+        if result != "" { result += "+"; }
+        result += option;
+    }
+    result
+}
+
 fn common_parameters(part) {
-    let protection = "NONE";
-    if part.opts.len() > 0 { protection = part.opts.join("+"); }
+    let protection = protection_text(part.opts);
     #{ order_code: part.code, part_kind: part.kind, rail_mounting: part.mounting,
        preload_code: part.preload, accuracy_code: part.accuracy,
        matched_set: part.matched, protection: protection }

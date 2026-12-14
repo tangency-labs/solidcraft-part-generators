@@ -179,11 +179,10 @@ def rail_features():
         command('component.create', name=body),
         box('RailEnvelope', ['-rail_width/2', 0, 0], 'rail_width', 'rail_length',
             'rail_height', body=body),
-        # The narrower, shallower bottom hole comes first: at build time, before
-        # a rule suppresses one of the two, each cut still removes material.
-        hole('BottomHole', 'thread_d', 'thread_depth', 0),
-        pattern('BottomPattern', 'BottomHole'),
-        hole('ThroughHole', 'hole_d', 'rail_height', 0),
+        # One seed serves both mounting styles. Suppressing an earlier cut
+        # can suppress dependent features, including the other mounting style.
+        hole('ThroughHole', '(1-bottom_mount)*hole_d+bottom_mount*thread_d',
+             '(1-bottom_mount)*rail_height+bottom_mount*thread_depth', 0),
         pattern('ThroughPattern', 'ThroughHole'),
         hole('Counterbore', 'counter_d', 'counter_depth', 'rail_height-counter_depth'),
         pattern('CounterborePattern', 'Counterbore'),
@@ -206,13 +205,13 @@ def switch(feature, when):
 
 
 def rail_rules():
-    top, low = condition('bottom_mount', 'eq', 0), condition('bottom_mount', 'eq', 1)
+    top = condition('bottom_mount', 'eq', 0)
     repeat = condition('station_count', 'ge', 2)
     out = []
-    for feature, when in (('ThroughHole', top), ('Counterbore', top), ('BottomHole', low)):
+    for feature, when in (('Counterbore', top),):
         out += switch(feature, when)
-    for feature, when in (('ThroughPattern', top), ('CounterborePattern', top),
-                          ('BottomPattern', low)):
+    for feature, when in (('ThroughPattern', condition('station_count', 'ge', 1)),
+                          ('CounterborePattern', top)):
         out += switch(feature, dict(type='all', conditions=[when, repeat]))
     return out
 
