@@ -161,6 +161,38 @@ def sleeve_end_rows(part, distance):
     return rows
 
 
+
+def sleeve_projection_probe(part):
+    """Measure the sleeve end from the flange shoulder (derived L-T/L1-T).
+
+    The shoulder point lies outside the sleeve and inside the flange. A
+    diagonal ray avoids mounting holes and remains inside square flats.
+    """
+    from math import sqrt
+    s = part.spec
+    rim = float(s['square_width'] if part.square else s['flange_d'])
+    shoulder_radius = (float(s['sleeve_d']) + rim)/4
+    q = shoulder_radius/sqrt(2)
+    end_radius = (float(part.size.rstrip('M')) + float(s['sleeve_d']))/4
+    key = 'long_length' if part.type_spec['long_sleeve'] == 'true' else 'length'
+    return {'command': 'inspect.measure', 'params': {'items': [
+        {'type': 'face', 'body': part.code,
+         'point': [float(s['flange_t']), q, q]},
+        {'type': 'face', 'body': part.code,
+         'point': [float(s[key]), end_radius, 0]}]}}
+
+
+def sleeve_projection_rows(part, distance):
+    rows = Rows()
+    long = part.type_spec['long_sleeve'] == 'true'
+    key = 'long_length' if long else 'length'
+    rows.num('sleeve projection '+('L1-T' if long else 'L-T'),
+             float(part.spec[key])-float(part.spec['flange_t']), distance, .01,
+             part.spec['source']+' p.'+part.spec['page'],
+             'Derived from printed length and flange thickness; two 0.005 mm allowances.')
+    return rows
+
+
 def check(part, design, out):
     probes = [
         {'command': 'inspect.measure', 'params': {}},
@@ -168,10 +200,12 @@ def check(part, design, out):
         thickness_probe(part)]
     if part.square:
         probes.append(square_probe(part))
+    probes.append(sleeve_projection_probe(part))
     probes.append(sleeve_end_probe(part))
     result = run_measure(design, probes, out, 'sth-support')
     faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
     rows = evaluate(part, result[0], faces, result[2].get('distance_mm'),
                     result[3].get('distance_mm') if part.square else None)
+    rows.rows.extend(sleeve_projection_rows(part, result[-2].get('distance_mm')).rows)
     rows.rows.extend(sleeve_end_rows(part, result[-1].get('distance_mm')).rows)
     return rows

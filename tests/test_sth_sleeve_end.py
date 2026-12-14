@@ -46,6 +46,7 @@ class SleeveEnd(unittest.TestCase):
             results = [{}, {'faces': []}, {'distance_mm': 6}]
             if part.square:
                 results.append({'distance_mm': float(part.spec['square_width'])})
+            results.append({'distance_mm': 3})
             results.append({'distance_mm': 2})
             with self.subTest(code=code), patch.object(check, 'run_measure', return_value=results) as run:
                 rows = check.check(part, 'design', 'out').rows
@@ -53,3 +54,32 @@ class SleeveEnd(unittest.TestCase):
                 row = next(r for r in rows if r[1].startswith('sleeve end from'))
                 self.assertIs(row[0], False)
                 self.assertEqual(float(row[3]), 2)
+
+    def test_shoulder_probe_and_projection_for_every_size(self):
+        from math import hypot
+        for part in self.parts():
+            with self.subTest(code=part.code):
+                shoulder, end = check.sleeve_projection_probe(part)['params']['items']
+                x, y, z = shoulder['point']
+                self.assertEqual(x, float(part.spec['flange_t']))
+                self.assertGreater(hypot(y, z), float(part.spec['sleeve_d'])/2)
+                rim = part.spec['square_width' if part.square else 'flange_d']
+                self.assertLess(hypot(y, z), float(rim)/2)
+                self.assertEqual(y, z)
+                expected = end['point'][0]-x
+                for measured, valid in ((expected, True), (expected-.1, False),
+                                        (expected+.1, False), (None, False)):
+                    row, = check.sleeve_projection_rows(part, measured).rows
+                    self.assertIs(row[0], valid)
+                    self.assertEqual(row[5], part.spec['source']+' p.'+part.spec['page'])
+
+    def test_actual_shoulder_measurement_is_used(self):
+        part = support.parse('STHRB12')
+        results = [{}, {'faces': []}, {'distance_mm': 6},
+                   {'distance_mm': 1}, {'distance_mm': 24}]
+        with patch.object(check, 'run_measure', return_value=results) as run:
+            rows = check.check(part, 'design', 'out').rows
+        self.assertEqual(run.call_args.args[1][-2], check.sleeve_projection_probe(part))
+        row = next(r for r in rows if r[1].startswith('sleeve projection'))
+        self.assertIs(row[0], False)
+        self.assertEqual(float(row[3]), 1)
