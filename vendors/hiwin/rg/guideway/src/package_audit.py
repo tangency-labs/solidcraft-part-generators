@@ -77,11 +77,41 @@ def reader_syntax_errors(source):
         arguments.extend(re.findall(r'[A-Za-z_]\w*', match.group(1)))
     for name in sorted(set(declarations + keys + arguments) & RESERVED_NAMES):
         errors.append('reserved Rhai name '+name)
+    errors.extend(map_expression_errors(code))
     for line, text in enumerate(code.splitlines(), 1):
         for loop in re.finditer(r'\b(?:for|while|loop)\b', text):
             if text[:loop.start()].strip():
                 errors.append(f'line {line}: loop must start on its own line')
     return errors
+
+
+def map_expression_errors(code):
+    """Reject conditional expressions anywhere inside a Rhai map value.
+
+    The caller masks comments and strings while preserving line breaks. Track
+    ordinary blocks separately so nested maps and conditional blocks cannot
+    accidentally close an enclosing map.
+    """
+    stack = []
+    errors = []
+    for token in re.finditer(r"#\{|[{}]|\bif\b", code):
+        value = token.group()
+        if value in ('#{', '{'):
+            stack.append(value)
+        elif value == '}':
+            if stack:
+                stack.pop()
+        elif '#{' in stack:
+            line = code.count('\n', 0, token.start()) + 1
+            errors.append(f'line {line}: inline if-expression inside map literal')
+    return errors
+
+
+def package_file_errors(root):
+    """Only the inserted SolidCraft package has the per-file size budget."""
+    return [f'{path.relative_to(root)}: file exceeds package limit'
+            for path in sorted((root/'parametric').rglob('*'))
+            if path.is_file() and path.stat().st_size >= 200*1024]
 
 
 def chained_string_mutations(source):
@@ -169,10 +199,7 @@ def entry_errors(root):
 def audit(root=ROOT):
     """Return failures without running SolidCraft or importing PDF packages."""
     errors = package_metadata_errors(root)
-    for path in sorted(root.rglob('*')):
-        if (path.is_file() and '__pycache__' not in path.parts
-                and path.stat().st_size >= 200*1024):
-            errors.append(f'{path.relative_to(root)}: file exceeds package limit')
+    errors.extend(package_file_errors(root))
     for path in sorted(root.glob('parametric/*/*.recipe.json')):
         commands = json.loads(path.read_text())['commands']
         declared = {c['params']['name'] for c in commands

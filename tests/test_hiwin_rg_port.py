@@ -978,3 +978,36 @@ class RGReaderSyntaxLimits(unittest.TestCase):
                 self.assertEqual(reader_syntax_errors('  '+loop), [])
                 self.assertTrue(reader_syntax_errors('let x = 1; '+loop))
                 self.assertEqual(reader_syntax_errors('// '+loop+'\n"'+loop+'";'), [])
+
+
+class RGMapExpressionAudit(unittest.TestCase):
+    def test_nested_map_conditionals_and_masked_text(self):
+        from vendors.hiwin.rg.guideway.src.package_audit import reader_syntax_errors
+        for source in (
+                'let row = #{a: if flag { 1 } else { 2 }};',
+                'let row = #{a: #{b: f(if flag { 1 } else { 2 })}};',
+                'let row = #{a: #{b: 1}, c: if flag { 2 } else { 3 }};'):
+            with self.subTest(source=source):
+                self.assertTrue(any('inline if-expression' in e
+                                    for e in reader_syntax_errors(source)))
+        for source in (
+                'let value = if flag { 1 } else { 2 }; let row = #{a: value};',
+                'let row = #{a: "if flag { 1 }"}; // #{a: if flag {}}',
+                '/* #{a: if flag {}} */ let row = #{a: f(1)};',
+                'let row = #{a: #{b: 1}}; if flag { let x = 1; }'):
+            with self.subTest(source=source):
+                self.assertEqual(reader_syntax_errors(source), [])
+
+    def test_size_limit_applies_only_to_inserted_package(self):
+        import tempfile
+        from vendors.hiwin.rg.guideway.src.package_audit import package_file_errors
+        with tempfile.TemporaryDirectory(dir=ROOT/'.lane') as temporary:
+            root = pathlib.Path(temporary)
+            for directory in ('parametric/design', 'shots', 'checks/0.1.0'):
+                (root/directory).mkdir(parents=True)
+                (root/directory/'large').write_bytes(b' '*(200*1024))
+            (root/'PROOF-example.md').write_bytes(b' '*(200*1024))
+            errors = package_file_errors(root)
+            self.assertEqual(errors, ['parametric/design/large: file exceeds package limit'])
+            (root/'parametric/design/large').write_bytes(b' '*(200*1024-1))
+            self.assertEqual(package_file_errors(root), [])
