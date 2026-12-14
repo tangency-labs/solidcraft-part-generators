@@ -42,7 +42,7 @@ Data tables (every row cites a source id and page):
 - `data/shoulder-types.csv`: 10 rows
 - `data/shoulder.csv`: 50 rows
 - `data/slit-not-modeled.csv`: 18 rows
-- `data/slit-standard-common.csv`: 10 rows
+- `data/slit-standard-common.csv`: 13 rows
 - `data/slit-standard.csv`: 45 rows
 - `data/split-standard-common.csv`: 10 rows
 - `data/split-standard-types.csv`: 5 rows
@@ -56,7 +56,7 @@ Data tables (every row cites a source id and page):
 - `data/urethane-standard.csv`: 16 rows
 - `data/urethane-types.csv`: 12 rows
 
-Sources hash: `sha256:2b2d35e85d817daa9b89eb44ee00993dad63421cf5ac1d1708dcb92cd0bd24e7` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:49e60f1bce7d2b1309461144cb23b50c4e42b08cde536146dc46af07a7693f24` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -85,7 +85,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.scs.collar",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:2b2d35e85d817daa9b89eb44ee00993dad63421cf5ac1d1708dcb92cd0bd24e7"
+  "sources_hash": "sha256:49e60f1bce7d2b1309461144cb23b50c4e42b08cde536146dc46af07a7693f24"
 }
 ```
 

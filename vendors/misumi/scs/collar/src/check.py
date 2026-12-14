@@ -67,6 +67,19 @@ def evaluate(code, observations):
          'Datum-based perpendicularity measurement is not implemented.'),
     ):
         rows.rows.append((GAP, label, expected, '-', '', source, 'DECLARED GAP: ' + reason))
+    # Accessory quantities and surface finish are independent printed requirements.
+    # Their absence must stay visible even when every length is measurable.
+    evidence = {r['key']: r for r in _rows('slit-standard-common')}
+    for key, label, reason in (
+        ('screw_count', 'included clamp screw count', 'Included screws are not modeled.'),
+        ('surface_roughness', 'surface roughness, marked faces',
+         'Surface roughness measurement is not implemented.'),
+        ('general_surface_roughness', 'surface roughness, unmarked faces',
+         'Surface roughness measurement is not implemented.'),
+    ):
+        row = evidence[key]
+        rows.rows.append((GAP, label, row['value'] + ' ' + row['unit'], '-', '',
+                          row['source'] + ' ' + row['page'], 'DECLARED GAP: ' + reason))
     return rows
 
 

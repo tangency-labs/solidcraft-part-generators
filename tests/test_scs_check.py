@@ -40,7 +40,9 @@ class SlitRequirements(unittest.TestCase):
         rows = evaluate('SCS3-8', {}).rows
         gaps = [r for r in rows if r[0] == GAP]
         self.assertEqual({r[1] for r in gaps},
-                         {'M clamp thread', 'edge chamfer', 'perpendicularity'}
+                         {'M clamp thread', 'edge chamfer', 'perpendicularity',
+                      'included clamp screw count', 'surface roughness, marked faces',
+                      'surface roughness, unmarked faces'}
                          | set(requirements('SCS3-8')[1]))
         self.assertTrue(all(r[3] == '-' and r[6].startswith('DECLARED GAP:') for r in gaps))
         self.assertEqual(sum(r[0] is False for r in rows), 0)

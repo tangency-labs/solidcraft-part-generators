@@ -9,3 +9,6 @@ counterbore_diameter,2,R,all,US332,2019 US p.332,labelled
 chamfer_small,0.5,mm,D3:D25,US332,2019 US p.332,labelled
 chamfer_medium,1,mm,D30:D60,US332,2019 US p.332,labelled
 chamfer_large,1.5,mm,D80:D100,US332,2019 US p.332,labelled
+screw_count,1,count,all,US332,2019 US p.332,labelled
+surface_roughness,6.3,um,marked faces,US332,2019 US p.332,labelled
+general_surface_roughness,25,um,unmarked faces,US332,2019 US p.332,labelled
