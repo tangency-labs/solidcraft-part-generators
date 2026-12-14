@@ -76,3 +76,7 @@ all required bodies.
 | 185 | CRGW15CC, CRGW20CC/HC, CRGW25CC/HC, CRGW30CC/HC, CRGW35CC/HC, CRGW45CC/HC, CRGW55CC/HC, CRGW65CC/HC |
 
 CRGL65 and super heavy size 15 are not tabulated.
+
+CI ordering-code examples cover every block model assembled with each protection
+option (SS, ZZ, DD and KK, pp.173 and 179). The local recipe checks exercise
+these same codes; actual SolidCraft insertion remains a CI check.

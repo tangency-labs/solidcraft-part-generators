@@ -183,6 +183,14 @@ class Grammar(unittest.TestCase):
         self.assertEqual({p.count for p in parts if p.kind == 'assembly'}, {1, 2, 3, 4})
         self.assertGreater(len(refused), 15)
 
+    def test_ci_assemblies_cover_every_model_and_protection(self):
+        parts = [reader.parse(code) for code in codes()[0]]
+        combinations = {(part.model, part.protection) for part in parts
+                        if part.kind == 'assembly'}
+        self.assertEqual(combinations,
+                         {(model, protection) for model in reader.BLOCKS
+                          for protection in ('SS', 'ZZ', 'DD', 'KK')})
+
     def test_every_refused_code_names_a_rule(self):
         for code in codes()[1]:
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, r'p\.|model'):
@@ -320,6 +328,15 @@ class Package(unittest.TestCase):
         for entry in metadata['entry'].values():
             module = entry.split(':', 1)[0]
             self.assertTrue((GEN / 'src' / (module + '.py')).is_file(), module)
+
+    def test_check_entry_imports_run_measure_at_module_scope(self):
+        metadata = tomllib.loads((GEN / 'generator.toml').read_text())
+        module = metadata['entry']['check'].split(':', 1)[0]
+        tree = ast.parse((GEN / 'src' / (module + '.py')).read_text())
+        self.assertTrue(any(isinstance(node, ast.ImportFrom)
+                            and node.module == 'runtime.check'
+                            and any(alias.name == 'run_measure' for alias in node.names)
+                            for node in tree.body))
 
     def test_host_parameter_and_table_limits(self):
         allowed = {'choice', 'map', 'int', 'decimal', 'text'}
