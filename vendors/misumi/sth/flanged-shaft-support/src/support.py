@@ -62,11 +62,12 @@ def parse(code, **opts):
         if hint: message += '; US standard code: '+hint
         raise ValueError(message)
     base, separator, alteration = code.partition('-')
-    if separator and alteration != 'MB':
-        raise ValueError('ordering rule: only one MB accessory alteration is available (US p.295)')
     match = re.fullmatch(r'([A-Z]+)([0-9]+M?)', base)
     if not match: raise ValueError('ordering rule: type followed by catalog size; alterations not modeled')
     typ, size = match.groups()
+    if separator and alteration != 'MB':
+        page = '297' if typ in THICK_TYPES or typ in THICK_SQUARE_TYPES else '295'
+        raise ValueError('ordering rule: only one MB accessory alteration is available (US p.'+page+')')
     if typ in THICK_SQUARE_TYPES:
         if size not in THICK_SQUARE_SIZES:
             raise ValueError('size not listed in 2019 US p.296')
