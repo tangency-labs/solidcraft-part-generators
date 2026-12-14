@@ -38,8 +38,25 @@ class CGProof(unittest.TestCase):
             self.assertEqual(spec['stroke_pt'], .5)
             self.assertEqual(spec['origin_mm'], (0, spec['size_mm'][1]/2))
 
+    def test_every_top_rail_size_has_calibrated_end_view(self):
+        self.assertEqual(set(self.hooks.TOP_DRAWINGS), set(self.hooks.DRAWINGS))
+        for size in self.hooks.TOP_DRAWINGS:
+            length = 570 if size == '45' else 280
+            code = f'CGR{size}R{length}C'
+            spec = self.hooks.drawing(code)
+            row = self.hooks.BLOCKS[f'CGH{size}CA']
+            self.assertEqual((spec['page'], spec['plane'], spec['at']), (147, 'y', 0))
+            self.assertEqual(spec['size_mm'], (float(row['WR']), float(row['HR'])))
+            self.assertIn('p.145', spec['source_html'])
+            width, height = spec['size_mm']
+            rows = self.hooks.dimensions(code, {'bbox': [0, height, -width/2, width/2]}, {})
+            self.assertTrue(all(r['ours'] == r['printed'] for r in rows))
+            self.assertTrue(all('p.145' in r['note'] for r in rows))
+            notes = ' '.join(self.hooks.notes(code, {}, {'scale_x_vs_y': 1, 'stroke_mm': .2}))
+            self.assertIn('p.145', notes)
+
     def test_unestablished_views_are_explicitly_refused(self):
-        for code in ('CGR25R280C', 'CGH25CA1T280Z0C', 'CGR25T280C+CS'):
+        for code in ('CGH25CA1T280Z0C', 'CGR25T280C+CS'):
             with self.subTest(code=code), self.assertRaisesRegex(ValueError, 'overlay currently covers'):
                 self.hooks.drawing(code)
 

@@ -1,6 +1,6 @@
 """Catalog end views, each scaled by two printed dimensions.
 
-Bottom-mounted rail ends come from page 149. Block end views come from pages
+Top-mounted rail ends come from page 145; bottom-mounted ends from page 149. Block end views come from pages
 145-148, one per block family; each draws the block on its rail, so it is
 calibrated by W and H. Only the block is sectioned: the rail lines inside the
 same view have no counterpart. Bottom-rail scaling is audited on page 149.
@@ -23,6 +23,17 @@ DRAWINGS = {
 }
 
 
+# Rail-only clip within the CGH end view. Bounds exclude the block's edges;
+# tools/proof strokes confirms the rail outline uses 0.5 pt strokes.
+TOP_DRAWINGS = {
+    size: dict(url=URL, page=147, clip=[144.4, 377.4, 189.4, 419.6], stroke_pt=.5,
+               size_mm=(float(BLOCKS[f'CGH{size}CA']['WR']),
+                        float(BLOCKS[f'CGH{size}CA']['HR'])),
+               origin_mm=(0, float(BLOCKS[f'CGH{size}CA']['HR'])/2))
+    for size in BOTTOM
+}
+
+
 # Outline bounds of each page's end view (0.5 pt strokes) plus 1 pt, in page
 # points with a top-left origin. Printed page -> (catalog page index, clip).
 END_VIEWS = {'145': (147, [120, 346, 214, 421]), '146': (148, [86, 349, 181, 414]),
@@ -42,11 +53,13 @@ def drawing(code):
         middle = sealed_length(part.model, part.options)/2
         return dict(BLOCK_DRAWINGS[part.model], plane='y', at=middle, pad=.1,
                     source_html=f'HIWIN G99TE24-2410 (2024), printed p.{printed}, end view')
-    if part.kind != 'rail' or part.mounting != 'T' or part.options:
-        raise ValueError('Drawing overlay currently covers block end views and plain bottom-mounted rail '
+    if part.kind != 'rail' or part.options:
+        raise ValueError('Drawing overlay currently covers block end views and plain rail '
                          'ends only; the proof sections one body, so a rail with blocks is not overlaid.')
-    return dict(DRAWINGS[str(part.size)], plane='y', at=0, pad=.1,
-                source_html='HIWIN G99TE24-2410 (2024), printed p.149, section (5)')
+    drawings = DRAWINGS if part.mounting == 'T' else TOP_DRAWINGS
+    page = '149' if part.mounting == 'T' else '145'
+    return dict(drawings[str(part.size)], plane='y', at=0, pad=.1,
+                source_html=f'HIWIN G99TE24-2410 (2024), printed p.{page}, rail end view')
 
 
 def outline(code, pdf, spec):
@@ -77,9 +90,10 @@ def dimensions(code, props, drw):
                   ('H-H1', float(row['H'])-float(row['H1']), z1-z0)]
         note = f"Printed label wins over schematic end-view proportions; p.{row['page']}."
     else:
-        spec = BOTTOM[str(part.size)]
+        spec = (BOTTOM[str(part.size)] if part.mounting == 'T'
+                else BLOCKS[f'CGH{part.size}CA'])
         labels = [('WR', float(spec['WR']), x1-x0), ('HR', float(spec['HR']), z1-z0)]
-        note = 'Printed label wins over schematic end-view proportions; S149 p.149.'
+        note = f"Printed label wins over schematic end-view proportions; {spec['source']} p.{spec['page']}."
     return [dict(item=label, tier=1, printed=printed, drawing=None, ours=value, tol=1e-6,
                  note=note)
             for label, printed, value in labels]
@@ -100,7 +114,8 @@ def notes(code, props, drw):
                  'draws the rail; rail lines have no counterpart in a block-only part.')
         second = 'Two-axis calibration uses printed W and H.'
     else:
-        first = ('End section X/Z at the first rail end compared with the p.149 end view. Hidden '
+        page = '149' if part.mounting == 'T' else '145'
+        first = (f'End section X/Z at the first rail end compared with the p.{page} end view. Hidden '
                  'mounting-hole lines use a thinner stroke and are excluded.')
         second = 'Two-axis calibration uses printed WR and HR.'
     return [
