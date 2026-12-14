@@ -4,7 +4,7 @@ Generator `hiwin.mg.rail-set` 0.1.0, solidcraft-cli 0.57.0; the part is made by 
 
 Source: HIWIN G99TE24-2410 printed p.88 table (1), end view.
 
-This file is the proof without the vendor's drawing. The full page, with the drawing, the overlay and the zoom, is made on your own computer from the public catalogue (it is never committed or uploaded):
+This file is the proof without the vendor's drawing. The full page, with the drawing, the overlay and the zoom, is made on your own computer from the public catalog (it is never committed or uploaded):
 
 ```
 SC_CLI=<solidcraft-cli> tools/proof MGN7C1R100Z0C    # writes .proof/MGN7C1R100Z0C/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
@@ -36,7 +36,7 @@ Section of the inserted part: area 33.600 mm², Iu 64.5 mm⁴, Iv 137.2 mm⁴ (e
 
 1. Rail strokes of the p.88 end view: horizontal scale from printed WR = 7 mm, vertical scale from printed HR = 4.8 mm; x/y scale ratio 0.946; half-stroke uncertainty 0.0724 mm. The overlay calibrates x and y separately from WR and HR; the reported ratio is the original artwork distortion.
 2. One end view serves MGN7, MGN9 and MGN12, so it cannot be to scale for all three; MGN15 has its own.
-3. GAP: envelope-only comparison. Rail raceway grooves, chamfers and the bottom notch are not modeled (no printed dimensions). Every source segment outside the half-stroke bands of the four envelope lines is excluded with a circle bounding its control polygon plus half-stroke uncertainty. These details remain visible; the unmasked and reverse distances still include them. No full-profile match is claimed.
+3. GAP: envelope-only comparison. The catalog draws the rail raceway grooves, chamfers and the bottom end notch but does not dimension them, so they are not modeled; they account for the 0.58 to 1.08 mm ours-to-drawing (reverse) maximum across MGN7 to MGN15 (this page's figure is given above). Every source segment outside the half-stroke bands of the four envelope lines is excluded with a circle bounding its control polygon plus half-stroke uncertainty. These details remain visible; the unmasked and reverse distances still include them. No full-profile match is claimed.
 4. The block is not in this section; its printed dimensions are spec rows.
 5. GAP: HIWIN G99TE24-2410 printed p.88 table 2-4-19 (1) publishes 0.01 kg per MGN7C block and 0.22 kg/m for the rail. Plastic end caps, seals and steel raceways are omitted; no assembly density is established and no mass comparison is made. Checker volume is diagnostic only.
 
