@@ -82,6 +82,11 @@ def check(part, design, out):
         if isinstance(reply, list):
             reply = reply[0] if reply else {}
         holes = [h for h in hole_cylinders(reply.get('faces', [])) if abs(h['axis'][2]) > .999]
+        rail_bounds = bodies.get('Rail', {}).get('bbox', {})
+        rail_lo = rail_bounds.get('min', [None]*3)
+        rail_hi = rail_bounds.get('max', [None]*3)
+        rail_center_y = ((rail_lo[1]+rail_hi[1])/2
+                         if rail_lo[1] is not None and rail_hi[1] is not None else None)
         # Group by measured diameter, then check every axis location rather
         # than taking a mean that could hide an incorrect pitch or radius.
         for label in ('D', 'd'):
@@ -94,10 +99,12 @@ def check(part, design, out):
                 rows.num(f'Rail {label} {i+1} diameter', expected,
                          2*h['radius'] if h else None, .005, rail_source)
                 rows.num(f'Rail {label} {i+1} center Y', 0,
-                         h['origin'][1] if h else None, .005, rail_source)
+                         h['origin'][1]-rail_center_y
+                         if h and rail_center_y is not None else None, .005, rail_source)
                 rows.num(f'Rail {label} {i+1} position E+iP',
                          part.end_distance+i*part.rail['P'],
-                         h['origin'][0] if h else None, .005, 'S15 p.56 Eq.2.2')
+                         h['origin'][0]-rail_lo[0]
+                         if h and rail_lo[0] is not None else None, .005, 'S15 p.56 Eq.2.2')
         # Explicit printed pitch and both end distances, measured from the
         # small-bore axes and the rail's measured bounding faces.
         axes = sorted((h['origin'][0] for h in holes

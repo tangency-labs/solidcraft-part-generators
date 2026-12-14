@@ -562,6 +562,32 @@ class EgIndependentPositions(unittest.TestCase):
             self.assertTrue(all(r[0] is expected for r in pitch))
             self.assertTrue(all(r[0] is True for r in rows if 'Rail E end' in r[1]))
 
+    def test_rail_positions_use_measured_faces_for_every_size(self):
+        from unittest.mock import patch
+        for size in eg.SIZES:
+            part = eg.parse(f'EGR{size}R1000')
+            for translated, misplaced, missing in ((False, False, False),
+                    (True, False, False), (True, True, False), (True, False, True)):
+                dx, dy = (17, -9) if translated else (0, 0)
+                rail = part.rail
+                faces = [{'cylinder': {'axis': [0, 0, 1],
+                          'origin': [dx+part.end_distance+j*rail['P']+int(misplaced),
+                                     dy+int(misplaced), 0], 'radius': rail[label]/2}}
+                         for label in ('d', 'D') for j in range(part.holes)]
+                bodies = [] if missing else [{'name': 'Rail', 'bbox': {
+                    'min': [dx, dy-rail['WR']/2, 0],
+                    'max': [dx+1000, dy+rail['WR']/2, rail['HR']]}}]
+                with self.subTest(size=size, translated=translated,
+                                  misplaced=misplaced, missing=missing), patch.object(
+                        self.checker, 'run_measure', return_value=[
+                            {'bodies': bodies}, {'faces': faces}]):
+                    rows = self.checker.check(part, None, None).rows
+                    positions = [r for r in rows if r[1].startswith(('Rail D ', 'Rail d '))
+                                 and ('center Y' in r[1] or 'position E+iP' in r[1])]
+                    self.assertEqual(len(positions), 4*part.holes)
+                    self.assertTrue(all(r[0] is (not misplaced and not missing)
+                                        for r in positions))
+
     def test_every_blind_bore_depth_is_measured(self):
         from unittest.mock import patch
         for code in ('EGH20CA', 'EGW35SA', 'EGW25CA2R640ZAP'):
