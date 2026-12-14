@@ -1,5 +1,6 @@
-"""Catalog grammar and independent nominal requirements, not a geometry builder."""
+"""Catalog grammar and the checker's own reading of a code (never the design's tables)."""
 import csv
+import math
 import re
 from pathlib import Path
 from dataclasses import dataclass
@@ -8,7 +9,13 @@ def read(name):
     with (DATA / name).open() as stream:
         return list(csv.DictReader(stream))
 SIZES = {r['model']: r for r in read('dimensions.csv')}
+DESIGNS = tuple('ag-' + model[2:].lower() for model in SIZES)
 LENGTHS = {r['size']: r for r in read('lengths.csv')}
+def station(spec):
+    """Spacing of neighboring block stations: a layout choice, not a catalog value."""
+    return math.ceil(float(spec['L']) + 2 * float(spec['G']) + 20)
+
+
 @dataclass(frozen=True)
 class CatalogueCode:
     code: str
@@ -40,14 +47,25 @@ def parse_catalogue(code):
                         else roman_values[v] for i, v in enumerate(rails))
     if opts:
         raise ValueError('p.203/207: accessory combination requires separate dimensional validation; not modeled')
+    if (xm, ym) != ('R', 'R'):
+        raise ValueError('p.204: bottom-mounted (T) rail dimensions are in the HG chapter; not modeled')
+    if not 1 <= int(count) <= 2:
+        raise ValueError('p.203: this generator models 1 or 2 blocks per rail')
+    if matched_rails != int(count):
+        raise ValueError('p.202/203: each block sits where an X rail crosses a Y rail, so rails per axis must equal blocks per rail')
     for length in (int(xl), int(yl)):
         row = LENGTHS[size]
         if length > int(row['maximum']) or length < 100:
             raise ValueError('p.203/209: rail length must be 100 to 1200 mm; AG30 1640/2040 entries conflict with maximum')
         if (length - 2*int(row['end'])) % int(row['pitch']):
             raise ValueError('p.209: standard end distance 20 mm requires L=(n-1)P+40; special end distances not modeled')
+    spec = SIZES[model]
+    overall = float(spec['L']) + 2 * float(spec['G'])
+    needed = (station(spec) if int(count) == 2 else 0) + overall
+    if min(int(xl), int(yl)) < needed:
+        raise ValueError('p.210: the blocks (length L plus nipples) do not fit on a rail this short')
     return CatalogueCode(code, model, int(count), int(xl), int(yl), preload, opts or '', xm, ym, matched_rails)
 
 def parse(code, **opts):
-    """Return the independent specification for the diagnostic insertion."""
+    """Return the independent specification for the insertion."""
     return parse_catalogue(code)

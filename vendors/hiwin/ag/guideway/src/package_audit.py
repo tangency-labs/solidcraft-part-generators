@@ -118,6 +118,15 @@ def audit(base=BASE):
                 for key in ('points', 'center', 'diameter', 'radius'):
                     if key in params:
                         expression(params[key])
+            if kind == 'sketch.create' and isinstance(params.get('plane'), dict):
+                expression(params['plane']['origin'])
+            if kind == 'sketch.point':
+                expression(params['point'])
+            if kind == 'solid.box':
+                for key in ('length', 'width', 'height', 'corner'):
+                    expression(params[key])
+            if kind == 'solid.pattern.rectangular':
+                expression(params['count1'])
             if kind == 'solid.cylinder':
                 for key in ('diameter', 'height', 'base'):
                     expression(params[key])

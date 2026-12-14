@@ -3,7 +3,7 @@ name = "HIWIN AG angle linear guideway"
 version = "0.1.0"
 kind = "generator"
 min_host_version = "0.55.0"
-preview_code = "AG25H2R1000/R1000Z0PII"
+preview_code = "AG25H2R460/R460Z0PII"
 
 [entry]
 parse = "catalogue:parse"
@@ -11,7 +11,7 @@ check = "check:check"
 shots = "shots"
 
 [declares]
-labels = ["AG angle linear guideway"]
+labels = ["AG angle linear guideway", "AG cross linear guideway"]
 keywords = ["linear guide", "perpendicular rails", "AG20", "AG25", "AG30"]
 vendor = "HIWIN"
 
@@ -30,4 +30,12 @@ load_type = { choices = ["C", "H"] }
 preload = { choices = ["Z0", "ZA", "ZB"] }
 
 [guarantee]
-not_guaranteed = ["Incomplete diagnostic recipe: rectangular rail envelopes with nominal mounting bores and counterbores; blocks and perpendicular mating interfaces are missing. No fit guarantee.", "Bottom-mount rail dimensions require HG chapter validation.", "Seals, grease nipples, end caps, circulation and raceways are not modeled.", "Mass and density are not published in the supplied chapter; mass rows are declared GAPs.", "Vector overlays and drawn-only geometry are unverified; no drawing match claimed.", "AG30 listed lengths 1640/2040 conflict with the printed 1200 maximum and are refused."]
+not_guaranteed = [
+  "Rail side profile, ball grooves and the block's rail channel are read from the p.210 drawing (drawn-only, 0.27 mm); AG30 is the AG25 profile scaled to the AG30 WR and HR. The relief notch in the AG25 and AG30 rail base is not modeled.",
+  "End caps (outline and height), their center tabs, screws, end ports and grease nipples are appearance, approximate; only the positions and sizes the table prints (L, L2, C3, K1, K2, H2, G) are checked.",
+  "Spacing between blocks on a grid, and so between parallel rails, is a layout choice; the catalog leaves it to the machine.",
+  "Mounting holes are nominal cylinders at the M size; threads are not modeled. Seals, balls, retainers and circulation are not modeled.",
+  "H3 as printed contradicts H and H2 and is shown as a conflict; the end ports follow H2.",
+  "Bottom-mounted (T) rails, special (E) blocks and rails, dust protection and lubrication options, more than two blocks per rail, and rails per axis different from blocks per rail are refused.",
+  "The chapter prints no block mass and no rail mass, so no mass is checked.",
+]

@@ -1,9 +1,98 @@
-"""No verified vector clips yet; refuse rather than compare unlike sections."""
-DRAWINGS = {}
+"""Rail end section against the lower rail drawn in the p.210 end views.
+
+The section is the X rail 1 start face (plane x = 0). The page draws one H type
+(AG20H proportions) and one C type (AG25C proportions) end view at one scale.
+Only the rail's own outline segments are compared: the block channel, the
+hidden mounting hole and the dimension lines are other widths or other places.
+AG30 has no view of its own, so the C type view is read on two axes with the
+AG30 printed WR and HR; that comparison is a diagnostic, not a match claim.
+"""
+from .catalogue import SIZES, parse, read, station
+
+URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
+PT_PER_MM = 0.89141
+# Rail center and base of each drawn view, in page points from the top left.
+VIEWS = {'20': dict(clip=[125, 246, 152, 265], center=138.13, base=263.54),
+         '25': dict(clip=[122, 478, 152, 503], center=136.55, base=501.36)}
+DRAWINGS = {
+    size: dict(url=URL, page=212, clip=VIEWS['20' if size == '20' else '25']['clip'],
+               stroke_pt=0.475, size_mm=(float(SIZES[model]['WR']), float(SIZES[model]['HR'])))
+    for size, model in (('20', 'AG20H'), ('25', 'AG25C'), ('30', 'AG30C'))
+}
+
+
 def drawing(code):
-    raise ValueError('GAP: p.210 vector clips, stroke widths and two-axis scales have not been verified')
-def notes(code, section, drawing):
-    return ['GAP: no drawing match claimed; x/y scale ratio is unmeasured.',
-            'No drawn-only values have been inferred or back-solved.',
-            'CONFLICT: p.209 AG30 1640/2040 mm entries exceed printed 1200 mm maximum.',
-            'Mass and density are not published in the supplied chapter.']
+    size = parse(code).model[2:4]
+    return dict(DRAWINGS[size], plane='x', at=0, pad=2.0, source_html='HIWIN G99TE24-2410 p.210')
+
+
+def vertices(size):
+    """Drawn rail vertices in page points, from the drawn-only profile table."""
+    drawn = '20' if size == '20' else '25'
+    view = VIEWS[drawn]
+    points = [(float(r['u']), float(r['w'])) for r in read('profile.csv')
+              if r['size'] == drawn and r['outline'] == 'rail']
+    points.append((points[0][0], 0.0))
+    return [(view['center'] + sign * u * PT_PER_MM, view['base'] - w * PT_PER_MM)
+            for u, w in points for sign in (-1, 1)]
+
+
+def rail_paths(paths, size, stroke_pt, tolerance=0.45):
+    """Outline paths whose every end point is a drawn rail vertex."""
+    known = vertices(size)
+
+    def near(point):
+        return any(abs(point[0] - x) <= tolerance and abs(point[1] - y) <= tolerance for x, y in known)
+
+    return [path for path in paths
+            if path['op'] in ('stroke', 'fillstroke') and abs(path['width'] - stroke_pt) <= 0.01
+            and all(near(item[1]) and near(item[-1]) for item in path['items'])]
+
+
+def outline(code, pdf, spec):
+    from runtime.proof import drawing as dr
+    from runtime.proof.pdfvec import page_paths
+    part = parse(code)
+    values = SIZES[part.model]
+    half_gap = station(values) / 2 if part.blocks == 2 else 0
+    origin = (part.y_length / 2 - half_gap, float(values['HR']) / 2)
+    paths = rail_paths(page_paths(str(pdf), spec['page']), part.model[2:4], spec['stroke_pt'])
+    result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'], spec['size_mm'], origin, paths=paths)
+    if part.model.startswith('AG30'):
+        result = two_axis(result, origin)
+    return result
+
+
+def two_axis(result, origin):
+    """Scale each axis from its own printed dimension (WR across, HR up)."""
+    ratio = result['scale_x_vs_y']
+    factors = ((1 + ratio) / (2 * ratio), (1 + ratio) / 2)
+
+    def stretch(point):
+        return tuple(o + (q - o) * f for q, o, f in zip(point, origin, factors))
+
+    result['segments'] = [[kind, [stretch(q) for q in points]] for kind, points in result['segments']]
+    return result
+
+
+def dimensions(code, props, drw):
+    part = parse(code)
+    values = SIZES[part.model]
+    u0, u1, v0, v1 = props['bbox']
+    return [dict(item=key, tier=1, printed=float(values[key]), drawing=None, ours=actual, tol=0.005,
+                 note='Printed p.210 value')
+            for key, actual in (('WR', u1 - u0), ('HR', v1 - v0))]
+
+
+def independent(code, props, build):
+    return []  # The chapter prints no mass and no rail section property.
+
+
+def notes(code, props, drw):
+    part = parse(code)
+    out = [f'Drawing x/y scale ratio {drw["scale_x_vs_y"]:.4f} from the printed WR and HR.',
+           'Rail side profile and ball grooves are drawn-only values (half line width 0.27 mm).',
+           'The relief notch drawn in the middle of the AG25 rail base is not modeled.']
+    if part.model.startswith('AG30'):
+        out.append('AG30 has no end view of its own: the AG25C view is scaled to AG30 WR and HR; diagnostic only.')
+    return out

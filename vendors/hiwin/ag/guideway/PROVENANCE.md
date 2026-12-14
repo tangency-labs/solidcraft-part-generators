@@ -19,7 +19,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S209 | HIWIN Linear Guideway G99TE24-2410 (2024): Length rules | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 209 (PDF page 212) |
 | S210 | HIWIN Linear Guideway G99TE24-2410 (2024): Dimensions for AG series | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 210 (PDF page 213) |
 
-121 cited rows (121 labelled). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+129 cited rows (2 approximate, 1 derived, 122 labelled, 4 measured). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -144,20 +144,30 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 119 | AG30H h | 12 | S210 | 210: section 2-12-12 dimension table | labelled |
 | 120 | AG30H d | 9 | S210 | 210: section 2-12-12 dimension table | labelled |
 | 121 | AG30H P | 80 | S210 | 210: section 2-12-12 dimension table | labelled |
+| 122 | AG20 rail side profile | 15 vertices | S210 | 210: end view vectors at 0.89141 pt per mm | measured |
+| 123 | AG20 block rail channel | 10 vertices | S210 | 210: end view vectors at 0.89141 pt per mm | measured |
+| 124 | AG25 rail side profile | 14 vertices | S210 | 210: end view vectors at 0.89141 pt per mm | measured |
+| 125 | AG25 block rail channel | 8 vertices | S210 | 210: end view vectors at 0.89141 pt per mm | measured |
+| 126 | AG30 rail side profile and block rail channel | AG25 scaled by 28/23 and 26/22 | S210 | 210 | derived |
+| 127 | End cap height, center tab width, screw, port and nipple diameters | see recipes | S210 | 210 | approximate |
+| 128 | Station spacing | ceil(L+2G+20) | S210 | 210 | approximate |
+| 129 | Rail pitch and end distance | P 60/60/80, E 20 | S209 | 209 | labelled |
 
 Data tables (every row cites a source id and page):
 
+- `data/conflicts.csv`: 7 rows
 - `data/dimensions.csv`: 5 rows
 - `data/lengths.csv`: 3 rows
+- `data/profile.csv`: 47 rows
 
-Sources hash: `sha256:e3549ab8834a9ba528d0ba3807b073029f140d91f8f3a690cdd02032350c2aac` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:51144ef30f9392114f5ff921c96e96e8e38dfa849bf45ce7f3de320cae0bf2f2` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 10.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 25.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -166,12 +176,13 @@ Sources hash: `sha256:e3549ab8834a9ba528d0ba3807b073029f140d91f8f3a690cdd0203235
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- Incomplete diagnostic recipe: rectangular rail envelopes with nominal mounting bores and counterbores; blocks and perpendicular mating interfaces are missing. No fit guarantee.
-- Bottom-mount rail dimensions require HG chapter validation.
-- Seals, grease nipples, end caps, circulation and raceways are not modeled.
-- Mass and density are not published in the supplied chapter; mass rows are declared GAPs.
-- Vector overlays and drawn-only geometry are unverified; no drawing match claimed.
-- AG30 listed lengths 1640/2040 conflict with the printed 1200 maximum and are refused.
+- Rail side profile, ball grooves and the block's rail channel are read from the p.210 drawing (drawn-only, 0.27 mm); AG30 is the AG25 profile scaled to the AG30 WR and HR. The relief notch in the AG25 and AG30 rail base is not modeled.
+- End caps (outline and height), their center tabs, screws, end ports and grease nipples are appearance, approximate; only the positions and sizes the table prints (L, L2, C3, K1, K2, H2, G) are checked.
+- Spacing between blocks on a grid, and so between parallel rails, is a layout choice; the catalog leaves it to the machine.
+- Mounting holes are nominal cylinders at the M size; threads are not modeled. Seals, balls, retainers and circulation are not modeled.
+- H3 as printed contradicts H and H2 and is shown as a conflict; the end ports follow H2.
+- Bottom-mounted (T) rails, special (E) blocks and rails, dust protection and lubrication options, more than two blocks per rail, and rails per axis different from blocks per rail are refused.
+- The chapter prints no block mass and no rail mass, so no mass is checked.
 
 ## Stamp stored on a placed part
 
@@ -180,7 +191,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.ag.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:e3549ab8834a9ba528d0ba3807b073029f140d91f8f3a690cdd02032350c2aac"
+  "sources_hash": "sha256:51144ef30f9392114f5ff921c96e96e8e38dfa849bf45ce7f3de320cae0bf2f2"
 }
 ```
 

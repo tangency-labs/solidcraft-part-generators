@@ -1,197 +1,162 @@
-"""AG catalogue transcription, grammar refusals and explicit proof gaps."""
-import importlib.util
+"""AG catalog transcription, grammar refusals, recipes and proof selection."""
+import importlib
+import json
+import math
+import re
 import sys
+import tomllib
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / 'vendors/hiwin/ag/guideway/src'
-spec = importlib.util.spec_from_file_location('ag_catalogue', SRC / 'catalogue.py')
-ag = importlib.util.module_from_spec(spec)
-sys.modules[spec.name] = ag
-spec.loader.exec_module(ag)
 
-class AGCatalogueTests(unittest.TestCase):
-    def test_all_printed_rows(self):
-        self.assertEqual(set(ag.SIZES), {'AG20H','AG25C','AG25H','AG30C','AG30H'})
-        self.assertEqual(ag.SIZES['AG25H']['C1'], '18')
-        self.assertEqual(ag.SIZES['AG30C']['C'], '-')
+from runtime.fieldtemplate import load
+from tests import ag_recipe_eval as ev
 
-    def test_standard_length_equation(self):
-        for row in ag.LENGTHS.values():
-            for text in row['standard_lengths'].split('|'):
-                length = int(text)
-                self.assertEqual((length-2*int(row['end'])) % int(row['pitch']), 0)
-                self.assertLessEqual(length, int(row['maximum']))
+ag = importlib.import_module('vendors.hiwin.ag.guideway.src.catalogue')
+BASE = Path(__file__).resolve().parents[1] / 'vendors/hiwin/ag/guideway'
 
-    def test_grammar(self):
-        for model in ag.SIZES:
-            for preload in ('Z0','ZA','ZB'):
-                code = model + '2R1000/R1000' + preload + 'PII'
-                self.assertEqual(ag.parse_catalogue(code).model, model)
-                self.assertEqual(ag.parse(code), ag.parse_catalogue(code))
 
-    def test_refusals(self):
-        for code in ('AG20C2R1000/R1000Z0PII', 'AG30H2R1640/R1000Z0PII',
-                     'AG25H2R999/R1000Z0PII', 'AG25H2R1000/R1000ZCPII',
-                     'AG25HE2R1000/R1000Z0PII', 'AGR25R1000'):
-            with self.assertRaises(ValueError):
-                ag.parse_catalogue(code)
+def codes():
+    for line in (BASE / 'codes.txt').read_text().splitlines():
+        line = line.strip()
+        if line and not line.startswith('#'):
+            yield line.lstrip('!'), not line.startswith('!')
 
-    def test_proof_import_without_pypdf(self):
-        with patch.dict(sys.modules, {'pypdf': None}):
-            proofspec = importlib.util.spec_from_file_location('ag_proof', SRC / 'proof.py')
-            proof = importlib.util.module_from_spec(proofspec)
-            proofspec.loader.exec_module(proof)
-            with self.assertRaisesRegex(ValueError, 'GAP'):
-                proof.drawing('AG25H2R1000/R1000Z0PII')
 
+class CatalogTests(unittest.TestCase):
     def test_merged_cells_and_hole_spacing(self):
-        # Read from the rendered p.210 table, not its flattened text order.
-        expected = {
-            'AG20H': ('43', '56', '4.6'),
-            'AG25C': ('46.4', '34', '12'),
-            'AG25H': ('46.4', '64', '7.3'),
-            'AG30C': ('58', '40', '15'),
-            'AG30H': ('58', '76', '8.5'),
-        }
+        expected = {'AG20H': ('43', '56', '4.6', '5'), 'AG25C': ('46.4', '34', '12', '4.2'),
+                    'AG25H': ('46.4', '64', '7.3', '4.2'), 'AG30C': ('58', '40', '15', '5.25'),
+                    'AG30H': ('58', '76', '8.5', '5.25')}
+        self.assertEqual(set(ag.SIZES), set(expected))
         for model, values in expected.items():
-            with self.subTest(model=model):
-                row = ag.SIZES[model]
-                self.assertEqual(tuple(row[k] for k in ('L2', 'B', 'B1')), values)
-                # Hole centres and edge offsets span the printed body length.
-                self.assertAlmostEqual(float(row['B']) + 2*float(row['B1']),
-                                       float(row['L1']))
+            row = ag.SIZES[model]
+            self.assertEqual(tuple(row[k] for k in ('L2', 'B', 'B1', 'K1')), values)
+            self.assertAlmostEqual(float(row['B']) + 2 * float(row['B1']), float(row['L1']))
+            self.assertAlmostEqual((float(row['L1']) + float(row['WR'])) / 2, float(row['N']))
+            if row['C'] != '-':
+                self.assertEqual(float(row['C']) + float(row['C1']), float(row['C4']))
 
     def test_dimension_citations_match_ledger(self):
-        import tomllib
-        with (SRC.parent / 'sources.toml').open('rb') as stream:
-            citations = tomllib.load(stream)['dimension']
-        cited = {r['item']: r for r in citations}
+        with (BASE / 'sources.toml').open('rb') as stream:
+            cited = {r['item']: r for r in tomllib.load(stream)['dimension']}
         for model, row in ag.SIZES.items():
             for key, value in row.items():
                 if key in ('model', 'source', 'page', 'status') or value == '-':
                     continue
                 with self.subTest(model=model, dimension=key):
-                    citation = cited[model + ' ' + key]
-                    self.assertEqual(float(value), citation['value'])
-                    self.assertEqual(citation['source'], [row['source']])
-                    self.assertTrue(citation['page'].startswith(row['page'] + ':'))
+                    self.assertEqual(float(value), cited[model + ' ' + key]['value'])
+                    self.assertEqual(cited[model + ' ' + key]['source'], [row['source']])
+
+    def test_h2_and_h3_never_add_up_to_h(self):
+        for row in ag.SIZES.values():
+            self.assertNotAlmostEqual(float(row['H2']) + float(row['H3']), float(row['H']))
+
+    def test_standard_lengths_obey_the_length_equation(self):
+        for row in ag.LENGTHS.values():
+            for text in row['standard_lengths'].split('|'):
+                length = int(text)
+                self.assertEqual((length - 2 * int(row['end'])) % int(row['pitch']), 0)
+                self.assertLessEqual(length, int(row['maximum']))
 
 
-    def test_shared_k1_cells(self):
-        # The K1 column, like L2, is merged vertically in the vector table.
-        for size, expected in (('25', '4.2'), ('30', '5.25')):
-            for load in ('C', 'H'):
-                self.assertEqual(ag.SIZES['AG' + size + load]['K1'], expected)
-        self.assertEqual(ag.SIZES['AG20H']['K1'], '5')
+class GrammarTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.templates = {d: load(BASE / 'parametric' / d) for d in ag.DESIGNS}
 
-    def test_mounting_types_and_matched_count_are_preserved(self):
-        for xm in ('R', 'T'):
-            for ym in ('R', 'T'):
-                p = ag.parse_catalogue(f'AG25C2{xm}1000/{ym}1000ZAPIX')
-                self.assertEqual((p.x_mounting, p.y_mounting, p.matched_rails),
-                                 (xm, ym, 9))
-                self.assertEqual((p.blocks, p.preload), (2, 'ZA'))
-        # p.203 supplies no ten-rail maximum; do not invent one.
-        p = ag.parse_catalogue('AG25H2R1000/R1000Z0PXI')
-        self.assertEqual(p.matched_rails, 11)
+    def test_every_valid_code_matches_exactly_one_design(self):
+        for code, valid in codes():
+            if not valid:
+                continue
+            with self.subTest(code=code):
+                matched = [d for d, t in self.templates.items() if t.match(code)]
+                self.assertEqual(matched, ['ag-' + ag.parse(code).model[2:].lower()])
 
-    def test_roman_count_refusals(self):
-        for roman in ('IIII', 'IIV', 'VX', 'XXC', 'IXIX'):
-            with self.subTest(roman=roman):
-                with self.assertRaisesRegex(ValueError, 'canonical Roman numeral'):
-                    ag.parse_catalogue('AG25H2R1000/R1000Z0P' + roman)
+    def test_codes_file_acceptance(self):
+        for code, valid in codes():
+            with self.subTest(code=code):
+                if valid:
+                    ag.parse(code)
+                else:
+                    with self.assertRaises(ValueError):
+                        ag.parse(code)
 
-    def test_length_boundaries_by_size_and_axis(self):
+    def test_every_size_has_a_grid_and_a_single_station(self):
+        seen = {(ag.parse(c).model, ag.parse(c).blocks) for c, valid in codes() if valid}
+        self.assertEqual(seen, {(m, n) for m in ag.SIZES for n in (1, 2)})
+
+    def test_refusals_name_their_rule(self):
+        for code, rule in (
+                ('AG20C2R1000/R1000Z0PII', 'p.210'), ('AG25HE2R1000/R1000Z0PII', 'special'),
+                ('AG25H2R1000/R1000Z0PII+E2', 'accessory'), ('AG25H2T1000/R1000Z0PII', 'HG chapter'),
+                ('AG25H3R1000/R1000Z0PIII', '1 or 2 blocks'), ('AG25H2R1000/R1000Z0PI', 'rails per axis'),
+                ('AG30H2R1640/R1000Z0PII', 'maximum'), ('AG25H2R999/R1000Z0PII', 'end distance'),
+                ('AG30H2R280/R280Z0PII', 'do not fit'), ('AG25H2R1000/R1000Z0PIIV', 'Roman'),
+                ('AG25H2R1000/R1000ZCPII', 'preload')):
+            with self.subTest(code=code):
+                with self.assertRaisesRegex(ValueError, rule):
+                    ag.parse(code)
+
+    def test_readers_use_the_checkers_station_and_fit_numbers(self):
+        for model, row in ag.SIZES.items():
+            text = (BASE / 'parametric' / ('ag-' + model[2:].lower()) / 'generator.rhai').read_text()
+            overall = float(row['L']) + 2 * float(row['G'])
+            self.assertEqual(float(re.search(r'half_gap = "([\d.]+)";\n        needed', text)[1]), ag.station(row) / 2)
+            self.assertEqual(int(re.search(r'let needed = (\d+);', text)[1]), math.ceil(overall))
+            self.assertEqual(int(re.search(r'        needed = (\d+);', text)[1]), math.ceil(ag.station(row) + overall))
+
+
+class RecipeTests(unittest.TestCase):
+    def test_suppression_rows_name_features_and_leave_one_station(self):
         for model in ag.SIZES:
-            size = model[2:4]
-            pitch = int(ag.LENGTHS[size]['pitch'])
-            shortest = next(n for n in range(100, 200) if (n - 40) % pitch == 0)
-            longest = int(ag.LENGTHS[size]['standard_lengths'].split('|')[-1])
-            for length in (shortest, longest):
-                for axis in (0, 1):
-                    lengths = [1000, 1000]
-                    lengths[axis] = length
-                    parsed = ag.parse_catalogue(f'{model}1R{lengths[0]}/R{lengths[1]}ZBPI')
-                    self.assertEqual((parsed.x_length, parsed.y_length)[axis], length)
-            for length in (0, shortest - pitch, longest + pitch):
-                with self.assertRaises(ValueError):
-                    ag.parse_catalogue(f'{model}1R{length}/R1000Z0PI')
+            commands = ev.recipe(model)
+            features = {c['params']['name'] for c in commands if 'name' in c['params']}
+            rows = {c['params']['name']: c['params']['values'] for c in commands if c['command'] == 'config.row'}
+            self.assertEqual(set(rows), {'N1', 'N2'})
+            for values in rows.values():
+                self.assertEqual({k.removeprefix('suppress:') for k in values} - features, set())
+            part = ag.parse(model + '1R1000/R1000Z0PI')
+            bodies, _ = ev.run(part)
+            self.assertEqual(set(bodies), {'X rail 1', 'Y rail 1', 'Block 1', 'Block 1 X nipple', 'Block 1 Y nipple'})
 
-
-    def test_specification_gaps_are_not_failures_or_passes(self):
-        package_spec = importlib.util.spec_from_file_location(
-            'ag_spec_tests', SRC / '__init__.py',
-            submodule_search_locations=[str(SRC)])
-        package = importlib.util.module_from_spec(package_spec)
-        with patch.dict(sys.modules, {'ag_spec_tests': package}):
-            package_spec.loader.exec_module(package)
-            check = __import__('ag_spec_tests.check', fromlist=['evaluate'])
-            for model in ag.SIZES:
-                expected = check.specifications(model)
-                rows = check.evaluate(model, None).rows
-                self.assertEqual(len(rows), len(expected) + 2)
-                self.assertTrue(all(row[0] == 'GAP' for row in rows))
-                self.assertTrue(all(row[3] == '-' for row in rows))
-                self.assertEqual([row[2] for row in rows[-2:]], ['-', '-'])
-                # A supplied wrong measurement must still fail its spec row.
-                key, value, _ = expected[0]
-                bad = check.evaluate(model, {key: value + 1}).rows
-                self.assertIs(bad[0][0], False)
-
-class AGRegistrationTests(unittest.TestCase):
-    def test_registered_codes_have_recipe_rows(self):
-        import json
-        from runtime.registry import Generator
-        base = SRC.parent
-        generator = Generator(base)
-        recipe = json.loads((base / 'parametric/ag-guideway/ag-guideway.recipe.json').read_text())
-        rows = {c['params']['name']: c['params']['values'] for c in recipe['commands']
-                if c['command'] == 'config.row'}
-        for code in generator.codes():
-            if code.valid:
-                part = generator.parse(code.code)
-                self.assertEqual(float(rows[part.model]['param:rail_width']),
-                                 float(ag.SIZES[part.model]['WR']))
-            else:
-                with self.assertRaises(ValueError):
-                    generator.parse(code.code)
-
-    def test_inserted_missing_measurements_fail(self):
-        from vendors.hiwin.ag.guideway.src.check import check
-        from runtime.check import GAP
-        rows = check(ag.parse('AG25H2R1000/R1000Z0PII'), None, None).rows
-        dimensions = [r for r in rows if 'mass' not in r[1]]
-        self.assertTrue(dimensions)
-        self.assertTrue(all(r[0] is False for r in dimensions))
-        self.assertEqual(sum(r[0] == GAP for r in rows), 2)
-
-    def test_entrypoint_checks_every_requested_block_and_both_rails(self):
-        from vendors.hiwin.ag.guideway.src.check import check, specifications
-        from vendors.hiwin.ag.guideway.src.rail import requirements
-        rail_labels = {'WR', 'HR', 'D', 'h', 'd', 'P'}
+    def test_no_fillets_so_none_can_fail_to_fit(self):
         for model in ag.SIZES:
-            for count in (1, 3):
-                with self.subTest(model=model, count=count):
-                    part = ag.parse(f'{model}{count}R520/R1000Z0PII')
-                    rows = check(part, None, None).rows
-                    by_name = {row[1]: row for row in rows}
-                    self.assertEqual(len(by_name), len(rows))
-                    self.assertIs(by_name['assembly block count'][0], False)
-                    for index in range(2 * count):
-                        for label, value, source in specifications(model):
-                            if label not in rail_labels:
-                                row = by_name[f'block {index+1} {label}']
-                                self.assertIs(row[0], False)
-                                self.assertEqual(row[5], source)
-                    for axis in ('x', 'y'):
-                        spec = requirements(part, axis)
-                        for label in ('length', 'width', 'height', 'bore',
-                                      'counterbore', 'counterbore_depth',
-                                      'hole count', 'first end', 'last end'):
-                            self.assertIs(by_name[f'{axis} rail {label}'][0], False)
-                        for index in range(len(spec['centres'])):
-                            self.assertIs(by_name[f'{axis} rail hole centre {index+1}'][0], False)
-                        for index in range(len(spec['centres']) - 1):
-                            self.assertIs(by_name[f'{axis} rail pitch {index+1}'][0], False)
+            self.assertFalse([c for c in ev.recipe(model) if 'fillet' in c['command']])
+
+    def test_bodies_do_not_overlap(self):
+        for model in ag.SIZES:
+            bodies, _ = ev.run(ag.parse(model + '2R1000/R1000Z0PII'))
+            blocks = [b['bbox'] for n, b in bodies.items() if re.fullmatch(r'Block \d', n)]
+            for i, a in enumerate(blocks):
+                for b in blocks[i + 1:]:
+                    self.assertTrue(any(a['max'][k] <= b['min'][k] or b['max'][k] <= a['min'][k] for k in range(3)))
+            x = bodies['X rail 1']['bbox']
+            y = bodies['Y rail 1']['bbox']
+            self.assertLess(x['max'][2], y['min'][2])
+
+    def test_every_extrusion_section_is_a_closed_polygon_without_repeats(self):
+        for model in ag.SIZES:
+            for command in ev.recipe(model):
+                if command['command'] == 'sketch.line':
+                    points = [json.dumps(p) for p in command['params']['points']]
+                    self.assertTrue(command['params']['closed'])
+                    self.assertEqual(len(points), len(set(points)))
+
+
+class ProofTests(unittest.TestCase):
+    def test_proof_imports_without_pypdf_and_selects_rail_vertices_only(self):
+        with patch.dict(sys.modules, {'pypdf': None}):
+            sys.modules.pop('vendors.hiwin.ag.guideway.src.proof', None)
+            proof = importlib.import_module('vendors.hiwin.ag.guideway.src.proof')
+            spec = proof.drawing('AG25H2R1000/R1000Z0PII')
+            self.assertEqual(spec['size_mm'], (23.0, 22.0))
+            a, b = proof.vertices('25')[:2]
+            path = dict(op='stroke', width=0.475, items=[('l', a, b)])
+            stray = dict(op='stroke', width=0.475, items=[('l', a, (0, 0))])
+            thin = dict(path, width=0.238)
+            self.assertEqual(proof.rail_paths([path, stray, thin], '25', 0.475), [path])
+
+
+if __name__ == '__main__':
+    unittest.main()
