@@ -44,9 +44,57 @@ def sleeve_volume(spec):
     return volume
 
 
+def end_round_radii(reply, length, outside_radius):
+    """Recover the two meridian seam radii from native edge samples.
+
+    Circumferential edges lie in constant-X planes and are excluded. No
+    expected radius enters selection or the three-point circle calculation.
+    Kernels that omit torus seams cannot certify this dimension.
+    """
+    ends = [[], []]
+    if outside_radius is None:
+        return [None, None]
+    for edge in reply.get('edges', []):
+        points = [edge.get(key) for key in ('start', 'mid', 'end')]
+        if any(point is None for point in points):
+            continue
+        a, m, b = points
+        if max(p[0] for p in points)-min(p[0] for p in points) < 1e-7:
+            continue
+        u = [m[i]-a[i] for i in range(3)]
+        v = [b[i]-a[i] for i in range(3)]
+        cross = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2],
+                 u[0]*v[1]-u[1]*v[0]]
+        area2 = math.sqrt(sum(c*c for c in cross))
+        if area2 < 1e-10:
+            continue  # Straight axial edges do not measure a round.
+        radius = math.dist(a, m)*math.dist(m, b)*math.dist(b, a)/(2*area2)
+        # Require the sampled curve and its native length to describe a
+        # quarter circle; three points alone cannot establish circularity.
+        if abs(edge.get('length', -1)-math.pi*radius/2) > 1e-7*max(1, radius):
+            continue
+        if abs(math.dist(a, b)-math.sqrt(2)*radius) > 1e-7*max(1, radius):
+            continue
+        radial = [math.hypot(p[1], p[2]) for p in (a, b)]
+        if abs(max(radial)-outside_radius) > 1e-6:
+            continue
+        if abs(abs(radial[1]-radial[0])-radius) > 1e-6:
+            continue
+        # A round seam touches its end plane. Interior curved edges cannot
+        # substitute for either of the two exterior end corners.
+        for index, datum in enumerate((0, length)):
+            if min(abs(p[0]-datum) for p in (a, b)) < 1e-6:
+                ends[index].append(radius)
+    # Multiple inconsistent seams are ambiguous, rather than a licence to
+    # choose whichever radius happens to match the catalog.
+    return [sum(values)/len(values) if values and max(values)-min(values) < 1e-6
+            else None for values in ends]
+
+
 def check(part, design, out):
     commands = [{'command':'inspect.measure','params':{}},
-                {'command':'model.faces','params':{'body':part.code}}]
+                {'command':'model.faces','params':{'body':part.code}},
+                {'command':'model.edges','params':{'body':part.code}}]
     # Probe the four annular groove walls midway between the root and outside.
     # Points select faces; inspect.measure returns their independently measured
     # separation rather than a distance calculated from these coordinates.
@@ -121,7 +169,7 @@ def check(part, design, out):
         # the expected root value.
         root_d = 2*radii[1] if len(radii) == 3 else None
         rows.num('groove_d', float(part.spec['groove_d']), root_d, .005, 'S1 p.375')
-        distances = [r.get('distance_mm') for r in result[2:]]
+        distances = [r.get('distance_mm') for r in result[3:]]
         for index, (name, key) in enumerate((('groove_w first', 'groove_w'),
                                              ('groove_w last', 'groove_w'),
                                              ('groove_span', 'groove_span'))):
@@ -132,9 +180,21 @@ def check(part, design, out):
                  distances[3] if len(distances) > 3 else None, .005, 'S1 p.375',
                  'Nominal layout consistency: centered groove pair gives (L-B)/2-W; '
                  'derived from printed dimensions, not an additional catalog tolerance.')
+    radii_at_ends = end_round_radii(result[2], float(part.spec['length']),
+                                    (hi[1]-lo[1])/2 if lo and hi else None)
+    for label, radius in zip(('first', 'last'), radii_at_ends):
+        if radius is not None:
+            rows.num('end_r ' + label, float(part.spec['end_r']), radius,
+                     .005, 'S1 p.375', 'Radius from native meridian seam edge samples.')
+    if all(radius is not None for radius in radii_at_ends):
+        rows.num('end_r', float(part.spec['end_r']), max(radii_at_ends),
+                 .005, 'S1 p.375', 'Both end rounds checked independently above.')
+    else:
+        rows.rows.append(('GAP', 'end_r', f"{float(part.spec['end_r']):.4g}",
+                          '-', '', 'S1 p.375', 'DECLARED GAP: Outer end rounds '
+                          'require meridian seam edges at both ends; native edge inventory is incomplete.'))
     for key, reason in (
-            ('end_r', 'Outer end rounds are modeled; independent radius measurement awaits CI support.'),
-            ('mass_g', 'No cited material density; internal rolling elements and seals are omitted.')):
+            ('mass_g', 'No cited material density; internal rolling elements and seals are omitted.'),):
         # No independent measurement exists for these dimensions. Rows.gap treats
         # None as a failed measurement, so record an explicit declaration rather
         # than substituting volume (mm3) for a length (mm) or mass (g).

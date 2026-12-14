@@ -109,7 +109,7 @@ class LinearBushingDraft(unittest.TestCase):
 
 
 class LinearBushingCheck(unittest.TestCase):
-    def measure(self, code='LMU12', bore=6, split=False, eccentric=False, root=True, distances=None, volume_delta=0, axial_shift=0, bore_axis=None, bore_origin=None):
+    def measure(self, code='LMU12', bore=6, split=False, eccentric=False, root=True, distances=None, volume_delta=0, axial_shift=0, bore_axis=None, bore_origin=None, edges=None):
         from unittest.mock import patch
         gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
         part = gen.module('bushing').parse(code)
@@ -127,7 +127,7 @@ class LinearBushingCheck(unittest.TestCase):
         checker = gen.module('check')
         result = [dict(bodies=[dict(closed=True, volume_mm3=checker.sleeve_volume(spec)+volume_delta,
                        bbox=dict(min=[axial_shift, -outer, -outer],
-                                 max=[float(spec['length'])+axial_shift, outer, outer]))]), dict(faces=faces)]
+                                 max=[float(spec['length'])+axial_shift, outer, outer]))]), dict(faces=faces), dict(edges=edges or [])]
         if float(spec['groove_w']):
             if distances is None:
                 distances = [float(spec['groove_w'])] * 2 + [float(spec['groove_span']),
@@ -136,6 +136,30 @@ class LinearBushingCheck(unittest.TestCase):
         checker = gen.module('check')
         with patch.object(checker, 'run_measure', return_value=result):
             return checker.check(part, None, None).rows
+
+    def test_end_rounds_are_measured_separately(self):
+        import math
+        def seam(at, radius, direction):
+            return dict(start=[at, 10.5-radius, 0],
+                        mid=[at+direction*radius*(1-1/math.sqrt(2)),
+                             10.5-radius+radius/math.sqrt(2), 0],
+                        end=[at+direction*radius, 10.5, 0],
+                        length=math.pi*radius/2)
+        gen = next(g for g in registry.generators() if g.id == 'misumi.lb.linear-bushing')
+        spec = gen.parse('LMU12').spec
+        radius, length = float(spec['end_r']), float(spec['length'])
+        first, last = seam(0, radius, 1), seam(length, radius, -1)
+        rows = {row[1]: row for row in self.measure(edges=[first, last])}
+        self.assertIs(rows['end_r first'][0], True)
+        self.assertIs(rows['end_r last'][0], True)
+        self.assertIs(rows['end_r'][0], True)
+        rows = {row[1]: row for row in self.measure(edges=[seam(0, radius*2, 1), last])}
+        self.assertIs(rows['end_r first'][0], False)
+        self.assertIs(rows['end_r last'][0], True)
+        for edges in ([first], [dict(first, length=1)],
+                      [first, seam(0, radius*2, 1), last]):
+            rows = {row[1]: row for row in self.measure(edges=edges)}
+            self.assertEqual(rows['end_r'][0], 'GAP')
 
     def test_every_sample_has_independent_dimension_rows(self):
         gen = next(g for g in registry.generators()
@@ -189,7 +213,7 @@ class LinearBushingCheck(unittest.TestCase):
                 hi[axis] += shift
                 result = [dict(bodies=[dict(closed=True,
                     volume_mm3=checker.sleeve_volume(part.spec),
-                    bbox=dict(min=lo, max=hi))]), dict(faces=[])]
+                    bbox=dict(min=lo, max=hi))]), dict(faces=[]), dict(edges=[])]
                 with self.subTest(axis=axis, shift=shift):
                     with patch.object(checker, 'run_measure', return_value=result):
                         rows = checker.check(part, None, None).rows

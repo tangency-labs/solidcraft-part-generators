@@ -8,8 +8,11 @@ The checker distinguishes the bore from the outside cylindrical wall and groups
 split faces before measuring. Groove-root diameter has an independent cylindrical-face check. Both groove widths and the spacing between inner groove walls use independent
 face-distance measurements. A fourth measurement locates the first groove from
 the first end: the centered nominal layout gives `(L-B)/2-W`. This is a
-derived layout consistency check, not a separately printed tolerance; end-radius measurements
-and mass remain GAP rows without a measured value; absent grooves are not treated as printed zero dimensions.
+derived layout consistency check, not a separately printed tolerance. End radii use
+independent three-point circle measurements of native meridian seam edges at each
+end, with quarter-circle chord and native arc-length checks. Missing or ambiguous
+seams retain a declared GAP. Mass remains a GAP without a cited density; absent
+grooves are not treated as printed zero dimensions.
 
 Ordering codes use an unpadded shaft size and at most one grease suffix (L, G
 or H). Unknown types are invalid; 239 recognized pending types from catalog spreads 374–403 are refused as valid types not yet modeled.
@@ -33,7 +36,7 @@ inferred from these properties.
 only its complete outer circle is selected. The section crosses the center land at half the length. This comparison establishes neither the bore nor the axial dimensions,
 and is not a full drawing-match claim. Seals, retainer and rolling elements
 are excluded. Mass remains a declared checker GAP without a cited density.
-Axial overlays, end-radius measurements and generated public proof artifacts remain
+Axial overlays, native validation of end-radius measurements and generated public proof artifacts remain
 outstanding; CI must validate the hook against the built section.
 
 
@@ -44,7 +47,7 @@ present and the revolved quarter-circle outer end corners; it uses only independ
 comparison precision is a geometry consistency check, not a catalog tolerance
 or a mass comparison. The first end must lie at the recipe datum X=0 so that
 groove probes select the intended faces. The radius remains a declared GAP
-until it has an independent face measurement. The volume check includes the
+where native edges do not expose both exterior round seams. The volume check includes the
 rounds and is checked offline against numerical integration for every size.
 
 
