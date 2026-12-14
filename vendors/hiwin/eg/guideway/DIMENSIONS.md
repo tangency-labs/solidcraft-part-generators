@@ -48,3 +48,9 @@ EGW-A at all five sizes (S15 printed p.58, source dimension 1216), with
 independent W and H−H1 scales and two-endpoint stroke uncertainty. Reproduce
 with `python3 -m vendors.hiwin.eg.guideway.src.front_audit <pages>`. These
 are evidence for subsequent profile work; the recipe does not consume them.
+
+FRONT-WALLS-B.md independently records the corresponding EGW-B readings
+from printed p.59 (source dimension 1217). Reproduce with the same command
+and `--mount B`. These use the B artwork, not the A measurements, and
+retain separate two-axis scale ratios and endpoint uncertainty. Neither
+report establishes the flange underside or replaces printed T/T1.

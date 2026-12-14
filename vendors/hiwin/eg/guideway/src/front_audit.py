@@ -1,4 +1,4 @@
-"""Measure the EGW-A front-view slopes from S15 printed p.58 vectors.
+"""Measure the EGW front-view slopes from S15 printed pp.58–59 vectors.
 
 This is drawing evidence, not a builder. Run with the supplied source-page
 folder; the output is a drawing-free Markdown report. No back-solving.
@@ -11,6 +11,7 @@ from . import proof
 from runtime.table import num
 
 CLIP = [63, 358, 157, 394]
+FRONT_VIEWS = {"A": (58, CLIP), "B": (59, [89, 349, 185, 384])}
 
 
 def slope_widths(segments, width, height):
@@ -37,14 +38,15 @@ def slope_widths(segments, width, height):
                 upper_width=right[1][0]-left[1][0])
 
 
-def audit(pages, measure=None):
+def audit(pages, measure=None, mount="A"):
+    printed, clip = FRONT_VIEWS[mount]
     if measure is None:
         measure = proof.outline
     for size, row in _EGW.items():
         width, height = num(row['W']), num(row['H'])-num(row['H1'])
-        spec = dict(page=0, clip=CLIP, stroke_pt=.5,
+        spec = dict(page=0, clip=clip, stroke_pt=.5,
                     size_mm=(width, height), origin_mm=(0, 0))
-        result = measure('EGW'+size+'SA', Path(pages)/'hiwin2024_p058.pdf', spec)
+        result = measure('EGW'+size+'S'+mount, Path(pages)/f'hiwin2024_p{printed:03}.pdf', spec)
         values = slope_widths(result['segments'], width, height)
         # A width uses two independently stroked endpoints: sum their
         # half-stroke bounds, rather than quoting a one-endpoint uncertainty.
@@ -55,22 +57,24 @@ def audit(pages, measure=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('pages', type=Path)
+    parser.add_argument("--mount", choices=tuple(FRONT_VIEWS), default="A")
     args = parser.parse_args()
-    print('# EGW-A drawn-only front wall audit\n')
-    print('S15 G99TE24-2410 (2024), printed p.58, front section, 0.5 pt stroke;')
-    print('PDF clip [63, 358, 157, 394] pt. W and H−H1 set independent axes.')
+    printed, clip = FRONT_VIEWS[args.mount]
+    print(f'# EGW-{args.mount} drawn-only front wall audit\n')
+    print(f'S15 G99TE24-2410 (2024), printed p.{printed}, front section, 0.5 pt stroke;')
+    print(f'PDF clip {clip} pt. W and H−H1 set independent axes.')
     print('Widths join the left/right endpoints of the straight outer sloping walls;')
     print('corner curves are excluded. These are drawn-only values, not printed dimensions.')
     print('The catalog reuses this schematic across sizes and loads. Ratios other than')
     print('1 indicate unequal axis scales. No back-solving, tuning or geometry-match claim.\n')
     print('| Size | Lower endpoint width mm | Upper endpoint width mm | Width uncertainty mm | x/y scale ratio |')
     print('| --- | --- | --- | --- | --- |')
-    for row in audit(args.pages):
+    for row in audit(args.pages, mount=args.mount):
         print(f"| {row['size']} | {row['lower_width']:.6f} | {row['upper_width']:.6f} | "
               f"±{row['uncertainty']:.6f} | {row['ratio']:.6f} |")
     print('\nWidth uncertainty sums the two horizontal half-stroke bounds. These readings')
     print('do not locate the flange underside: printed T1 wins over the schematic.')
-    print('They are not yet consumed by the recipe. EGH and EGW-B need separate audits.')
+    print('They are not yet consumed by the recipe. EGH needs a separate audit.')
 
 
 if __name__ == '__main__':

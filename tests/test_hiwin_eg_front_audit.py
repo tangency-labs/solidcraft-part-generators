@@ -37,3 +37,23 @@ class FrontWallAudit(unittest.TestCase):
             self.assertEqual(spec['size_mm'],
                              (float(raw['W']), float(raw['H'])-float(raw['H1'])))
             self.assertEqual((name, spec['page']), ('hiwin2024_p058.pdf', 0))
+
+    def test_bottom_mount_uses_its_own_artwork(self):
+        calls = []
+        def measure(code, path, spec):
+            calls.append((code, path.name, spec))
+            w, h = spec['size_mm']
+            return dict(segments=[('l', [(-w*.4, -h*.4), (-w*.45, h*.2)]),
+                                  ('l', [(w*.4, -h*.4), (w*.45, h*.2)])],
+                        scale_x_vs_y=.95, stroke_axes_mm=[.5, .2])
+        rows = list(front_audit.audit('unused', measure, mount='B'))
+        self.assertEqual(len(rows), 5)
+        self.assertEqual({r['size'] for r in rows}, {'15', '20', '25', '30', '35'})
+        for row, (code, name, spec) in zip(rows, calls):
+            self.assertTrue(code.endswith('SB'))
+            self.assertEqual(name, 'hiwin2024_p059.pdf')
+            self.assertEqual(spec['page'], 0)
+            self.assertEqual(spec['clip'], [89, 349, 185, 384])
+            self.assertNotEqual(spec['clip'], front_audit.CLIP)
+            self.assertEqual(row['uncertainty'], .5)
+            self.assertEqual(row['ratio'], .95)
