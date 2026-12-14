@@ -31,6 +31,9 @@ block models.
 for every block model's assembly case, including C1 and T1 for flange blocks
 and thread depth l for square blocks. It also requires separate block and rail
 mass GAP rows with no measured value and an explanation of the missing density.
+Standalone block and rail cases also require their printed rows, with HC only
+when the cover strip is present and N reserved for assemblies. For every rail
+size, displaced or missing bores and incorrect counterbore depths must fail.
 These local recipe checks do not replace measurements of the SolidCraft build.
 
 The tables' mounting bolt for the rail, load ratings and static moments are

@@ -549,6 +549,63 @@ class Checker(unittest.TestCase):
                 self.assertEqual(masses[0][3], '-')
                 self.assertIn('density', masses[0][6])
 
+    def test_standalone_blocks_emit_all_printed_dimensions(self):
+        required = {'L', 'L1', 'W', 'H', 'H1', 'mounting nominal M', 'B', 'C',
+                    'B1', 'T', 'K1', 'K2', 'H3', 'G', 'H2',
+                    'maximum L with screw heads and seal lips',
+                    'front end seal t1', 'rear end seal t1'}
+        for model in reader.BLOCKS:
+            with self.subTest(model=model):
+                part = reader.parse(model + 'ZAP+CS')
+                measured, faces, _ = interpret(part)
+                rows = check.evaluate(part, measured, faces).rows
+                extra = {'C1', 'T1'} if model[3] == 'W' else {'thread depth l'}
+                self.assertLessEqual(required | extra,
+                                     {r[1] for r in rows if r[0] is True})
+                self.assertNotIn('N', {r[1] for r in rows})
+                masses = [r for r in rows if r[1] == 'block mass kg']
+                self.assertEqual(len(masses), 1)
+                self.assertEqual(masses[0][0], GAP)
+                self.assertEqual(masses[0][3], '-')
+                self.assertIn('density', masses[0][6])
+
+    def test_standalone_rail_rows_and_defects_for_every_size(self):
+        import copy
+        required = {'rail length', 'WR', 'HR', 'D', 'd', 'h',
+                    'E first (d)', 'E last (d)', 'P (d, worst step)',
+                    'E first (D)', 'E last (D)', 'P (D, worst step)'}
+        for size in reader.RAILS:
+            for cover in (False, True):
+                code = rail_code(size)
+                if not cover:
+                    code = code.removesuffix('+CS')
+                with self.subTest(code=code):
+                    part = reader.parse(code)
+                    measured, faces, _ = interpret(part)
+                    rows = check.evaluate(part, measured, faces).rows
+                    self.assertLessEqual(required | ({'HC'} if cover else set()),
+                                         {r[1] for r in rows if r[0] is True})
+                    self.assertEqual('HC' in {r[1] for r in rows}, cover)
+                    mass = [r for r in rows if r[1] == 'rail mass kg/m']
+                    self.assertEqual(len(mass), 1)
+                    self.assertEqual(mass[0][0], GAP)
+                    self.assertEqual(mass[0][3], '-')
+                    self.assertIn('density', mass[0][6])
+                    for defect in ('position', 'depth', 'missing'):
+                        changed = copy.deepcopy(faces)
+                        cylinders = [f for f in changed['Rail'] if 'cylinder' in f]
+                        if defect == 'position':
+                            cylinders[0]['cylinder']['origin'][0] += 1
+                        elif defect == 'missing':
+                            changed['Rail'].remove(cylinders[0])
+                        else:
+                            floor = next(f for f in changed['Rail']
+                                         if f.get('plane_normal') and
+                                         abs(f['plane_normal'][2]) > .999999 and
+                                         0 < f['centroid'][2] < float(reader.RAILS[size]['HR']))
+                            floor['centroid'][2] += .1
+                        self.assertTrue(failures(check.evaluate(part, measured, changed)), defect)
+
     def test_every_code_built_from_its_recipe_passes(self):
         for code in codes()[0]:
             with self.subTest(code=code):
