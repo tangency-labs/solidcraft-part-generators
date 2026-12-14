@@ -84,3 +84,9 @@ limits, plus a 1e-6 mm measurement allowance. The row names this derived
 reference explicitly; it is not a replacement nominal diameter. Missing, open,
 displaced or duplicate central loops yield no bore measurement. The source
 remains p.294 for standard sleeves and p.296 for thick sleeves.
+
+The runtime check independently measures L/L1 between the mounting face and
+the annular sleeve end face. Its probe lies between bore D and sleeve D1;
+a correct bounding-box length alone cannot pass this row. Missing end-face
+measurements fail. Sources are the standard sleeve table on p.294 and the
+thick sleeve table on p.296, including their long-sleeve columns.

@@ -101,10 +101,10 @@ class STH(unittest.TestCase):
 
     def test_checker_passes_actual_face_distance_to_evaluator(self):
         from unittest.mock import patch
-        results = [{}, {'faces': []}, {'distance_mm': 5.75}]
+        results = [{}, {'faces': []}, {'distance_mm': 5.75}, {'distance_mm': 24}]
         with patch.object(c, 'run_measure', return_value=results) as measure:
             rows = c.check(s.parse('STHRB12'), 'design', 'out').rows
-        self.assertEqual(len(measure.call_args.args[1]), 3)
+        self.assertEqual(len(measure.call_args.args[1]), 4)
         row = next(row for row in rows if row[1] == 'flange thickness T')
         self.assertIs(row[0], False)
 

@@ -125,6 +125,32 @@ def square_probe(part):
         for sign in (-1, 1)]}}
 
 
+
+def sleeve_end_probe(part):
+    """Measure L/L1 on the annular sleeve end, independently of body bounds.
+
+    The radial midpoint is strictly between the bore and sleeve walls. Both
+    selected faces are normal to X; the mounting face is the datum at X=0.
+    """
+    nominal = float(part.size.rstrip('M'))
+    radius = (nominal + float(part.spec['sleeve_d']))/4
+    key = 'long_length' if part.type_spec['long_sleeve'] == 'true' else 'length'
+    return {'command': 'inspect.measure', 'params': {'items': [
+        {'type': 'face', 'body': part.code, 'point': [x, radius, 0]}
+        for x in (0, float(part.spec[key]))]}}
+
+
+def sleeve_end_rows(part, distance):
+    """Missing end faces fail; never substitute the body's overall extent."""
+    rows = Rows()
+    long = part.type_spec['long_sleeve'] == 'true'
+    key = 'long_length' if long else 'length'
+    source = part.spec['source']+' p.'+part.spec['page']
+    rows.num('sleeve end from mounting face '+('L1' if long else 'L'),
+             float(part.spec[key]), distance, .005, source)
+    return rows
+
+
 def check(part, design, out):
     probes = [
         {'command': 'inspect.measure', 'params': {}},
@@ -132,7 +158,10 @@ def check(part, design, out):
         thickness_probe(part)]
     if part.square:
         probes.append(square_probe(part))
+    probes.append(sleeve_end_probe(part))
     result = run_measure(design, probes, out, 'sth-support')
     faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
-    return evaluate(part, result[0], faces, result[2].get('distance_mm'),
+    rows = evaluate(part, result[0], faces, result[2].get('distance_mm'),
                     result[3].get('distance_mm') if part.square else None)
+    rows.rows.extend(sleeve_end_rows(part, result[-1].get('distance_mm')).rows)
+    return rows
