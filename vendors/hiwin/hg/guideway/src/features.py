@@ -1,0 +1,54 @@
+"""List configured recipe features per block; does not claim CAD insertion.
+
+Run with ordering codes as arguments. Defaults reproduce the CI failure examples.
+The independent catalog parser selects topology and block count; no CAD is run.
+"""
+import json
+from pathlib import Path
+import sys
+
+from .catalogue import parse
+
+RECIPE = Path(__file__).parents[1] / 'parametric/hg-guideway/hg-guideway.recipe.json'
+EXAMPLES = ('HGH20CA2R1000ZAH', 'HGW20HB2R820ZBC', 'HGW30CA1R445ZAH')
+
+
+def inventory(code, commands=None):
+    part = parse(code)
+    shape = 'F' if part.series == 'HGW' else 'S'
+    topology = ('set' + part.rail_mount if part.kind == 'set' else 'block') + shape
+    if part.kind == 'rail':
+        raise ValueError('Block inventory requires a block or assembly code')
+    if commands is None:
+        commands = json.loads(RECIPE.read_text())['commands']
+    prefix = 'g' + topology + '_'
+    row = next(c['params']['values'] for c in commands
+               if c['command'] == 'config.row' and c['params']['name'] == topology)
+    active = {c['params']['name']: c for c in commands
+              if c['command'].startswith('solid.')
+              and c['params'].get('name', '').startswith(prefix)
+              and row.get('suppress:' + c['params']['name']) is False}
+    seeds = sorted(n for n in active if n.startswith(prefix + 'block0_'))
+    required = ['Channel', 'EndChannel-1', 'EndChannel1']
+    required += ['MountingHoles' + str(n) for n in range(1, 5)]
+    required += [n + ' (appearance, approximate)' for n in
+                 ('End-1', 'End1', 'TopPort-1', 'TopPort1',
+                  'SidePort-1', 'SidePort1', 'Grease')]
+    missing = [prefix + 'block0_' + n for n in required
+               if prefix + 'block0_' + n not in active]
+    if missing:
+        raise ValueError('Missing active block features: ' + ', '.join(missing))
+    if part.kind == 'set':
+        pattern = active.get(prefix + 'Blocks', {}).get('params', {})
+        if pattern.get('count1') != 'block_count':
+            raise ValueError('Assembly pattern does not use block_count')
+        if not set(seeds + [prefix + 'Block1']) <= set(pattern.get('features', [])):
+            raise ValueError('Assembly pattern omits block features')
+    return [{'block': n, 'topology': topology, 'features': seeds}
+            for n in range(1, part.n_blocks + 1)]
+
+
+if __name__ == '__main__':
+    for code in sys.argv[1:] or EXAMPLES:
+        print(json.dumps({'code': code, 'evidence': 'static recipe inventory',
+                          'blocks': inventory(code)}))
