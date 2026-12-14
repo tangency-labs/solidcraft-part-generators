@@ -32,7 +32,10 @@ drawn there have no printed dimension and are not modeled, so the overlay is dia
 ## Ordering codes and rail length
 
 The model number is p.78's non-interchangeable form. A single rail has no rails-per-axis
-symbol, so a trailing `I` is refused like `II`. Mounting holes follow p.85 Eq.2.4 with the
+symbol, so a trailing `I` is refused like `II`. The supported fields and refusals are
+listed in [the ordering-code grammar](../../../../docs/grammar.md#hiwinmgrail-set).
+The design supports one to four blocks with 10 mm illustration spacing between them;
+this spacing is a design limit, not a printed assembly dimension. Mounting holes follow p.85 Eq.2.4 with the
 most holes that keep E at or above the table's Es (used as E-min). On a non-standard length
 E can therefore exceed the recommended P/2.
 
