@@ -17,6 +17,16 @@ def evaluate(part, measurement, faces, flange_thickness=None, square_width=None)
     for axis, name, expected in [(0,'length',float(s['long_length' if long else 'length'])), (1,'flange diameter Y',float(s['flange_d'])), (2,'flange diameter Z',float(s['flange_d']))]:
         actual = None if lo[axis] is None else hi[axis]-lo[axis]
         r.num(name, expected, actual, .005, source)
+    # H is centered on the shaft axis in the printed front view. Spans alone
+    # admit a translated flange with the right size but the wrong shaft fit.
+    half_flange = float(s['flange_d'])/2
+    for axis, label in ((1, 'Y'), (2, 'Z')):
+        r.num('flange '+label+' minimum from shaft axis', -half_flange,
+              lo[axis], .005, source,
+              'Derived -H/2 from the printed centered flange envelope.')
+        r.num('flange '+label+' maximum from shaft axis', half_flange,
+              hi[axis], .005, source,
+              'Derived H/2 from the printed centered flange envelope.')
     r.num('flange thickness T', float(s['flange_t']), flange_thickness, .005, source)
     # Locate the mounting face as well as checking the envelope size.
     r.num('mounting face X', 0, lo[0], .005, source)
