@@ -42,3 +42,9 @@ half-stroke uncertainty for all 35 registered size/view combinations. Reproduce
 it with `python3 -m vendors.hiwin.eg.guideway.src.drawing_audit <pages>` using
 the supplied single-page source PDFs. This audits the schematic registrations;
 it does not supply missing drawn-only profile features or insertion evidence.
+
+FRONT-WALLS.md records drawn-only straight outer wall endpoint widths for
+EGW-A at all five sizes (S15 printed p.58, source dimension 1216), with
+independent W and H−H1 scales and two-endpoint stroke uncertainty. Reproduce
+with `python3 -m vendors.hiwin.eg.guideway.src.front_audit <pages>`. These
+are evidence for subsequent profile work; the recipe does not consume them.

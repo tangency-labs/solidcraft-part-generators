@@ -14,7 +14,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |----|----------|-----|-----------|
 | S15 | HIWIN "Linear Guideway" catalogue, form G99TE24-2410 (2024), EG Series, Low Profile Ball Type (section 2-2); the same document as S7 (HG series generator), cited separately for this generator; page numbers are the printed ones, PDF page = printed + 3 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | p.44-45 (2-2-3 model number), p.46 (2-2-4 Tables 2-2-1 and 2-2-2), p.49 (2-2-6 preload), p.54 (Tables 2-2-18, 2-2-19), p.56 (2-2-12, Table 2-2-22, Eq. 2.2), p.57-59 (2-2-13 dimension tables (1) EGH-SA/CA, (2) EGW-SA/CA, (3) EGW-SB/CB) |
 
-16 cited rows (3 approximate, 13 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+17 cited rows (3 approximate, 1 measured, 13 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -34,6 +34,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1213 | Block envelope W x L1 x (H - H1) with the rail channel cut to the rail envelope WR x (HR - H1); rail drawn as a WR x HR box |  |  | - | approximate |
 | 1214 | Gap of 10 mm between two blocks on one rail |  |  | - | approximate |
 | 1215 | Lubrication fitting transverse envelope width and height | 1 mm |  | - | approximate |
+| 1216 | EGW-A drawn-only straight outer wall endpoint widths, all five sizes | See FRONT-WALLS.md; not consumed by the recipe | S15 | p.58 table (2) and front section | measured |
 
 Data tables (every row cites a source id and page):
 
@@ -45,7 +46,7 @@ Data tables (every row cites a source id and page):
 - `data/rails.csv`: 5 rows
 - `data/refusals.csv`: 8 rows
 
-Sources hash: `sha256:fed3be93a6d7138dde4f0ce0975da636ff5f41d5339a886645bdb1571b455c63` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:90556b03603fe1280cccf207a29746e723e91277a243a5ad5fc49254c2da046a` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -76,7 +77,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.eg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:fed3be93a6d7138dde4f0ce0975da636ff5f41d5339a886645bdb1571b455c63"
+  "sources_hash": "sha256:90556b03603fe1280cccf207a29746e723e91277a243a5ad5fc49254c2da046a"
 }
 ```
 
