@@ -70,3 +70,41 @@ def map_diagnostic(result, measured):
     result['stroke_mm'] *= max(ax, ay)
     result.update(measured)
     return result
+
+
+def report(excerpts):
+    """Return per-size scale evidence from the supplied single-page excerpts.
+
+    Read each schematic once. Every size retains its own printed W/H frame;
+    sharing one scale across sizes would conceal the reused drawing's distortion.
+    This reports envelope evidence only, not measured roller or flange geometry.
+    """
+    from pathlib import Path
+    from runtime.proof.pdfvec import page_paths
+    paths_by_page = {}
+    rows = []
+    for (series, size), spec in DRAWINGS.items():
+        printed = spec['page']-2
+        if printed not in paths_by_page:
+            pdf = Path(excerpts)/f'hiwin2024_p{printed}.pdf'
+            paths_by_page[printed] = page_paths(str(pdf), 0)
+        part = parse(f'{series}{size}C'+('A' if series == 'RGH' else 'C'))
+        evidence = scales(paths_by_page[printed], spec,
+                          part.block['W'], part.block['H'])
+        rows.append(dict(series=series, size=size, source='S17', page=printed,
+                         status='diagnostic', **evidence))
+    return rows
+
+
+def main():
+    """Write local JSON evidence; catalog drawings are never exported."""
+    import argparse
+    import json
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('excerpts', help='Directory containing single-page catalog PDFs')
+    args = parser.parse_args()
+    print(json.dumps(report(args.excerpts), indent=2))
+
+
+if __name__ == '__main__':
+    main()
