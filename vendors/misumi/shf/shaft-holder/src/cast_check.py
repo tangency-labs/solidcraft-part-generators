@@ -13,6 +13,13 @@ WIDE_DIMENSIONS = ('D', 'H', 'L', 'H1', 'T', 'T1', 'L1', 'd', 'L2',
                    'S', 'E', 'C', 'screw_d', 'd1', 'd2', 'counter_depth')
 
 
+def finite_probe(feature, value):
+    """Reject invalid measurement evidence before it reaches numeric rows."""
+    if type(value) not in (int, float) or not math.isfinite(value):
+        raise ValueError(feature + ': measurements must be finite numbers')
+    return value
+
+
 def evaluate(code, measured=None):
     """Compare independent measurements in mm with every printed table label.
 
@@ -34,7 +41,7 @@ def evaluate(code, measured=None):
             rows.rows.append(('GAP', key, spec[key], '-', '', source,
                               'DECLARED GAP: precision-cast geometry probe unavailable'))
         else:
-            rows.num(key, float(spec[key]), value, .005, source)
+            rows.num(key, float(spec[key]), finite_probe(key, value), .005, source)
     for callout in read('cast_callouts'):
         if callout['family'] == family and callout['size'] == spec['key']:
             feature = callout['feature']
@@ -42,16 +49,21 @@ def evaluate(code, measured=None):
             # nominal solid. Each repeated radius/chamfer needs its own probe.
             count = int(callout['count'])
             values = measured.get(feature)
-            if 'tolerance' in feature or values is None:
+            if 'tolerance' in feature:
                 rows.rows.append(('GAP', feature, callout['value'], '-', '',
                                   source, 'DECLARED GAP: drawing callout not verified'))
+                continue
+            if values is None:
+                for index in range(1, count + 1):
+                    rows.rows.append(('GAP', feature + ' ' + str(index),
+                                      callout['value'], '-', '', source,
+                                      'DECLARED GAP: drawing callout probe unavailable'))
                 continue
             if not isinstance(values, (list, tuple)) or len(values) != count:
                 raise ValueError(feature + ': supply one measurement per printed occurrence ('
                                  + str(count) + ')')
             for index, value in enumerate(values, 1):
-                if not isinstance(value, (int, float)) or not math.isfinite(value):
-                    raise ValueError(feature + ': measurements must be finite numbers')
+                finite_probe(feature, value)
                 rows.num(feature + ' ' + str(index), float(callout['value']),
                          value, .005, source)
     aluminum = CAST_TYPES[typ]['material'].startswith('Aluminum')

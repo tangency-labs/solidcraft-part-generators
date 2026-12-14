@@ -94,3 +94,37 @@ class CastCheckTests(unittest.TestCase):
             'shaft center height tolerance': [0.02], 'A tolerance': [0.05]}).rows
         for feature in ('shaft center height tolerance', 'A tolerance'):
             self.assertEqual(next(r[0] for r in rows if r[1] == feature), 'GAP')
+
+    def test_missing_callouts_have_one_gap_per_printed_occurrence(self):
+        for code in self.orders():
+            typ, spec = self.holder.cast_order(code)
+            family = self.holder.CAST_TYPES[typ]['family']
+            rows = self.check.evaluate(code).rows
+            for callout in self.holder.read('cast_callouts'):
+                if (callout['family'], callout['size']) != (family, spec['key']):
+                    continue
+                if 'tolerance' in callout['feature']:
+                    continue
+                for index in range(1, int(callout['count']) + 1):
+                    name = callout['feature'] + ' ' + str(index)
+                    matches = [row for row in rows if row[1] == name]
+                    self.assertEqual(len(matches), 1, (code, name))
+                    self.assertEqual(matches[0][0], 'GAP')
+
+    def test_invalid_evidence_is_rejected_for_every_scalar_dimension(self):
+        for code in self.orders():
+            typ, spec = self.holder.cast_order(code)
+            keys = (self.check.WIDE_DIMENSIONS if self.holder.CAST_TYPES[typ]['family']
+                    == 'wide' else self.check.STANDARD_DIMENSIONS)
+            for key in keys:
+                if spec[key] == 'NONE':
+                    continue
+                for value in (True, False, '1', [], float('nan'),
+                              float('inf'), -float('inf')):
+                    with self.subTest(code=code, dimension=key, value=value):
+                        with self.assertRaisesRegex(ValueError, 'finite numbers'):
+                            self.check.evaluate(code, {key: value})
+
+    def test_boolean_callout_is_not_measurement_evidence(self):
+        with self.assertRaisesRegex(ValueError, 'finite numbers'):
+            self.check.evaluate('SHA10', {'front top radius': [True, 1]})
