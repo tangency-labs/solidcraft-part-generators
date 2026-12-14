@@ -610,7 +610,7 @@ class QWProofTests(unittest.TestCase):
             if name == cls.package or name.startswith(cls.package + '.'):
                 del sys.modules[name]
 
-    def test_every_size_uses_its_own_printed_scales_and_full_pdf_page(self):
+    def test_every_size_uses_printed_scales_and_an_existing_end_face(self):
         self.assertEqual(set(self.proof.DRAWINGS), {r['model'] for r in qw.DIMENSIONS})
         for model in self.proof.DRAWINGS:
             code = model + '1R1000ZAC'
@@ -620,7 +620,7 @@ class QWProofTests(unittest.TestCase):
             self.assertEqual(d['page'], 131 if model.startswith('QWH') else 132)
             self.assertEqual((d['plane'], d['stroke_pt']), ('y', .41))
             self.assertEqual(d['origin_mm'], (0, float(spec['H'])/2))
-            self.assertAlmostEqual(d['at'], qw.parse(code).block_starts()[0] + .01)
+            self.assertAlmostEqual(d['at'], qw.parse(code).block_starts()[0])
 
     def test_codes_include_a_provable_standard_assembly_for_every_model(self):
         covered = set()

@@ -50,3 +50,11 @@ The installation limits on p.127 describe the mating support, not this part.
 `data/` holds every number with its source and page. `src/tables.py` compiles the design tables from it
 (`tools/tables`). `parametric/` has three designs: `qw-guideway` (rail), `qw-block` and `qw-assembly`. `src/check.py`
 measures the built model from its faces and reads `data/` itself, never the design tables.
+
+## Diagnostic drawing overlays
+
+Each size has a cited end-view clip. The overlay plane is the first block end face: the proof
+engine selects existing boundary edges and cannot generate an interior slice. Assembly body
+selection remains unresolved because the shared proof build records only the first body.
+Standalone block and rail overlays are still outstanding. These hooks do not establish a
+verified assembly outline; CI must validate the selected edges before a proof can be claimed.

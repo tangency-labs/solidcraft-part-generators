@@ -32,7 +32,7 @@ def drawing(code):
     spec = part.spec
     return dict(DRAWINGS[part.model], size_mm=(float(spec['W']), float(spec['H'])),
                 origin_mm=(0, float(spec['H'])/2), plane='y',
-                at=part.block_starts()[0] + .01, pad=.1,
+                at=part.block_starts()[0], pad=.1,
                 source_html='HIWIN G99TE24-2410 (2024), printed p.' +
                 ('129' if part.model.startswith('QWH') else '130'))
 
@@ -85,12 +85,13 @@ def notes(code, props, drw):
         f'End-view x/y scale ratio: {ratio:.6f}; isotropic scale retained.',
         f'Half-stroke uncertainty at this size: +/-{uncertainty:.6f} mm.',
         'Runtime limitation: the proof build records edges of only the first body, and the section engine '
-        'requires edges on the selected plane. These hooks do not establish a combined assembly section. '
+        'requires edges on the selected plane. The selected plane is the actual end face. '
+        'These hooks do not establish a combined assembly section. '
         'The artwork vectors and raster are mapped from (X, Z) to the Y-plane axes (Z, X). Body '
-        'selection and section-plane placement must be resolved before these diagnostic overlays can be used as proof.',
+        'selection must be resolved and end-face edges validated in CI before these diagnostic overlays can be used as proof.',
         'Printed W and H set the two axis scales; they are not independent drawing checks.',
-        'The end view shows end caps, hidden lines and fittings; the section 0.01 mm inside the first '
-        'end cap compares the end outline and rail section only. Projected fittings and hidden lines '
+        'The end view shows end caps, hidden lines and fittings; the plane at the first '
+        'end face selects existing boundary edges rather than requesting an unsupported interior slice. Projected fittings and hidden lines '
         'are not section boundaries. Block and rail sections were read from these views, '
         'so agreement is not an independent confirmation.',
         'H35 uses the 27 artwork and W21 and W27 the 35 artwork, scaled between printed dimensions.',
