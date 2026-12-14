@@ -232,6 +232,28 @@ class Recipe(unittest.TestCase):
                          move('CapFront', 0, .1, 'cylinder'), widen, short_nipple, no_cap):
                 self.assertTrue(failures(rows(code, edit)), code)
 
+    def test_each_flange_shoulder_thickness_is_independent(self):
+        for size in (17, 21, 27, 35, 50):
+            for suffix in ('ZAP', '1R1000ZAP', '1T1000ZAP'):
+                code = f'WEW{size}CC{suffix}'
+                for side, sign in (('left', -1), ('right', 1)):
+                    for delta in (-.1, .1):
+                        def edit(bodies, faces):
+                            spec = catalogue.BLOCKS[f'WEW{size}CC']
+                            height = float(spec['H']) - float(spec['T1'])
+                            block = next(b for b in bodies if b['name'] == 'Block')
+                            center = sum(block['bbox'][edge][1] for edge in ('min', 'max')) / 2
+                            shoulder = next(f for f in faces['Block']
+                                            if f.get('plane_normal', [0, 0, 0])[2]
+                                            and abs(f['centroid'][2] - height) < 1e-8
+                                            and sign * f['centroid'][0] > 0
+                                            and abs(f['centroid'][1] - center) < 1e-8)
+                            shoulder['centroid'][2] += delta
+                        with self.subTest(code=code, side=side, delta=delta):
+                            result = rows(code, edit)
+                            self.assertTrue(any(r[0] is False and r[1] == 'T1 ' + side
+                                                for r in result))
+
     def test_detached_or_overlapping_caps_fail_even_with_correct_overall_length(self):
         for model in MODELS:
             for cap_name, edge, label in (('CapFront', 'max', 'front'),

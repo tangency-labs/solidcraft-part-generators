@@ -375,12 +375,19 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
     num('C', spec['C'], difference(back_y, front_y))
     if flange:
         hole_keys = set(lines)
-        under = [(abs(f['centroid'][0] - middle), f['centroid'][2]) for f in block_faces
+        under = [(f['centroid'][0] - middle, f['centroid'][2]) for f in block_faces
                  if f.get('plane_normal') and abs(f['plane_normal'][2]) > .999999 and middle is not None
                  and (round(f['centroid'][0], 2), round(f['centroid'][1], 2)) not in hole_keys
                  and abs(f['centroid'][0] - middle) > 1]
-        outer = max(under, default=None)
-        num('T1', spec['T1'], None if outer is None else z1 - outer[1])
+        # The two flange undersides are independent faces. Selecting only the
+        # outermost face of either side lets the opposite thickness go unchecked.
+        shoulders = []
+        for side, sign in (('left', -1), ('right', 1)):
+            outer = max(((sign * x, z) for x, z in under if sign * x > 0), default=None)
+            thickness = None if outer is None else z1 - outer[1]
+            num('T1 ' + side, spec['T1'], thickness)
+            shoulders.append(thickness)
+        num('T1', spec['T1'], shoulders[0] if all(t is not None for t in shoulders) else None)
 
     # End caps: top lubrication port (K1) and side screw recess (K2, H3).
     for cap, name, row_y, face_y, sign in ((front, 'front', front_y, y0, -1), (back, 'back', back_y, y1, 1)):
