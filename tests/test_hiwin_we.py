@@ -143,6 +143,16 @@ class Catalogue(unittest.TestCase):
             with self.subTest(symbol=symbol), self.assertRaisesRegex(ValueError, 'p.62'):
                 parse('WEW27CC2R1600ZAP' + symbol)
 
+    def test_oversized_block_counts_refuse_with_the_catalog_fit_rule(self):
+        # Python limits decimal conversion length; that implementation error
+        # must not replace the same named fit refusal used by the Rhai reader.
+        for model in BLOCKS:
+            for mount in 'RT':
+                for count in ('1000', '9' * 5000):
+                    with self.subTest(model=model, mount=mount, digits=len(count)):
+                        with self.assertRaisesRegex(ValueError, 'p.73/74: block envelopes cannot fit'):
+                            parse(f'{model}{count}{mount}4000ZAP')
+
     def test_standalone_block_cannot_order_rail_caps(self):
         with self.assertRaisesRegex(ValueError, 'RC reinforced caps'):
             parse('WEH17CAZAP+RC')

@@ -128,6 +128,10 @@ def parse(code, **opts):
     stations, end = rail_layout(size, length) if length else (0, 0)
     if length and not rail_holes_fit(size, end, fields['rail_mount']):
         raise ValueError('pp.72-75: selected equal-end layout intersects a nominal mounting hole; custom end distances require HIWIN agreement')
+    # Match the recipe reader before converting user-controlled decimal text.
+    # Even the shortest block cannot fit 1000 times on a 4000 mm rail.
+    if kind == 'assembly' and len(fields['count']) > 3:
+        raise ValueError('p.73/74: block envelopes cannot fit on this rail length')
     if kind == 'assembly' and int(fields['count']) * float(spec['L']) > length:
         raise ValueError('p.73/74: block envelopes cannot fit on this rail length')
     if kind != 'rail':
