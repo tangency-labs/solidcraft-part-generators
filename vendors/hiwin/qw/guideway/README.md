@@ -40,6 +40,8 @@ The installation limits on p.127 describe the mating support, not this part.
 
 - K1 for sizes 21 and 35 does not equal (L1 - C) / 2 + K2 from the same table row: 14.68 against 15.0, 21.5 against
   22, 9.68 against 10.0 and 16.50 against 17 (`data/conflicts.csv`). The side holes are placed from L1 and K2.
+- T1 flange thickness (S130 p.130) remains a GAP when the reported faces do not establish the access ceiling.
+  Cylinder origins and split-face centroids alone do not establish the pocket height.
 - No material density is printed, so block and rail masses are GAP rows.
 - N is checked only on rail-with-blocks codes. L is not measurable under ZZ, DD or KK protection.
 

@@ -217,8 +217,13 @@ def evaluate_block(part, measurement, faces, nipple=None):
                                   f'printed T1 requires ceiling Z={top - float(spec["T1"]):g} '
                                   f'below measured top Z={top:g}; '
                                   'a lone thread shoulder does not establish T1')
-                rows.num(f'T1 flange thickness {i+1}', float(spec['T1']),
-                         thickness, TOL, source, diagnostic)
+                if thickness is None:
+                    gap(rows, f'T1 flange thickness {i+1}', float(spec['T1']), source,
+                        'Access ceiling is not independently measurable from the reported faces. '
+                        + diagnostic)
+                else:
+                    rows.num(f'T1 flange thickness {i+1}', float(spec['T1']),
+                             thickness, TOL, source)
         else:
             rows.num(f'l thread depth {i+1}', float(spec['M'].split('x')[1]),
                      depths[0] if depths else None, TOL, source)

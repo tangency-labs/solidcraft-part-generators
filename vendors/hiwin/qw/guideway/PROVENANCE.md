@@ -570,6 +570,7 @@ Sources hash: `sha256:537b68d4788eb86505a8c0a8ff559173d959f873eb9159f207cbebcbe8
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
+- T1 flange thickness (p.130) is a declared gap when the reported faces do not establish the access ceiling; no pass credit is granted.
 - Block outline, rail section, rail clearance, end caps, side screw holes and grease fitting are read from the end views or approximate; they carry no dimension check.
 - H35, W21 and W27 block outlines are scaled from a shared drawing between printed dimensions.
 - Seals, scrapers, lubrication recess, reinforced caps (RC) and drill points are not modeled. Preload and precision do not change the geometry.

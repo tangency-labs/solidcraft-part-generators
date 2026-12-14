@@ -309,9 +309,12 @@ class QWMeasurementTests(unittest.TestCase):
                 self.assertFalse(self.failures(rows))
                 missing = [f for f in faces if f not in ceilings]
                 rows = self.check.evaluate_block(part, measurement, missing, nipple)
-                self.assertTrue(any(name.startswith('T1 ') for name in self.failures(rows)))
+                self.assertFalse(any(name.startswith('T1 ') for name in self.failures(rows)))
+                self.assertTrue(any(r[0] == 'GAP' and r[1].startswith('T1 ')
+                                    and r[2] == float(part.spec['T1'])
+                                    and r[5] == 'S130 p.130' for r in rows.rows))
                 unresolved = [r for r in rows.rows if r[1].startswith('T1 ')]
-                self.assertTrue(all(r[0] is False and r[3] == '-' for r in unresolved))
+                self.assertTrue(all(r[0] == 'GAP' and r[3] == '-' for r in unresolved))
                 self.assertTrue(all('nearby horizontal faces' in r[6] for r in unresolved))
                 for face in ceilings:
                     face['centroid'][2] -= .1
@@ -326,7 +329,7 @@ class QWMeasurementTests(unittest.TestCase):
         unresolved = [r for r in rows.rows if r[1].startswith('T1 ')]
         self.assertTrue(unresolved)
         for row in unresolved:
-            self.assertIs(row[0], False)
+            self.assertEqual(row[0], 'GAP')
             self.assertEqual(row[3], '-')
             for field in ('keys', 'centroid', 'normal', 'cylinder', 'radius',
                           'measured depth candidates', 'printed T1 requires ceiling Z=',
@@ -344,7 +347,7 @@ class QWMeasurementTests(unittest.TestCase):
         unresolved = [r for r in rows.rows if r[1].startswith('T1 ')]
         self.assertTrue(unresolved)
         for row in unresolved:
-            self.assertIs(row[0], False)
+            self.assertEqual(row[0], 'GAP')
             self.assertIn('all horizontal faces', row[6])
             self.assertIn(str(faces[-1]['centroid']), row[6])
 
@@ -383,7 +386,10 @@ class QWMeasurementTests(unittest.TestCase):
                             if (f.get('plane_normal') or [0, 0, 0])[2] < -.999]
                 missing = [f for f in faces if f not in ceilings]
                 rows = self.check.evaluate_block(part, measurement, missing, nipple)
-                self.assertTrue(any(name.startswith('T1 ') for name in self.failures(rows)))
+                self.assertFalse(any(name.startswith('T1 ') for name in self.failures(rows)))
+                self.assertTrue(any(r[0] == 'GAP' and r[1].startswith('T1 ')
+                                    and r[2] == float(part.spec['T1'])
+                                    and r[5] == 'S130 p.130' for r in rows.rows))
 
     def test_every_rail_length_passes_and_missing_holes_fail(self):
         for size, record in qw.RAILS.items():
