@@ -54,3 +54,11 @@ MPSZ ordering data is independently inventoried in
 d1 (mouth), d2 (clearance), h and screw designation. This inventory does
 not enable insertion: countersunk recipes and independent geometry checks
 are still required. MPSZ remains explicitly refused as not modeled.
+
+Straight MPBZ/MPBZU front-section proof hooks now cover every listed size,
+including A wall variants, using the p.442/443 front artwork at X=0. Each
+size scales the shared artwork using its printed outside diameter. These
+are diagnostic overlays: schematic bore proportions do not override printed
+fit limits, and the front view cannot verify axial end details. Native
+sections, rendered overlays and public proofs still require CI validation.
+Other modeled families still need drawing hooks.
