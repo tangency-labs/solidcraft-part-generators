@@ -80,3 +80,10 @@ are exact table keys (D12, H20), not free height options. Unlisted numbers,
 material/size combinations and separate alterations are rejected with the
 catalog rule. Steel No.6 and the SHAD/SHAKD spelling receive explicit unresolved
 ordering-conflict messages; neither is accepted or silently aliased.
+
+`src/cast_check.py` prepares independent runtime rows for every printed p.303
+standard/wide table dimension. Supplied probes are compared with the source;
+missing probes are GAP rows. Printed masses select the material-specific
+column and remain GAPs until a density for that material is cited. A dash in
+T1 creates no numeric dimension. This module does not enable SHA insertion or
+establish geometry coverage; the recipes and probe integration remain pending.
