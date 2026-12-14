@@ -1,0 +1,20 @@
+== HBLFS6
+PASS      one closed casting               spec         1  got          1           [S1 2019 US p.2735]
+PASS      width                            spec        20  got    20.0000  +-0.005  [S1 2019 US p.2735]
+PASS      base leg                         spec        28  got    28.0000  +-0.005  [S1 2019 US p.2735]
+PASS      upright leg                      spec        28  got    28.0000  +-0.005  [S1 2019 US p.2735]
+PASS      base tab projection              spec       0.7  got     0.7000  +-0.005  [S1 2019 US p.2735]
+PASS      upright tab projection           spec       0.7  got     0.7000  +-0.005  [S1 2019 US p.2735]
+PASS      upright mounting hole diameter   spec       6.3  got     6.3000  +-0.005  [S1 2019 US p.2735]
+PASS      upright hole from heel           spec        20  got    20.0000  +-0.005  [S1 2019 US p.2735]
+PASS      upright width half left          spec        10  got    10.0000  +-0.005  [S1 2019 US p.2735]
+PASS      upright width half right         spec        10  got    10.0000  +-0.005  [S1 2019 US p.2735]
+PASS      base mounting hole diameter      spec       6.3  got     6.3000  +-0.005  [S1 2019 US p.2735]
+PASS      base hole from heel              spec        20  got    20.0000  +-0.005  [S1 2019 US p.2735]
+PASS      base width half left             spec        10  got    10.0000  +-0.005  [S1 2019 US p.2735]
+PASS      base width half right            spec        10  got    10.0000  +-0.005  [S1 2019 US p.2735]
+PASS      base toe thickness               spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.2735]
+PASS      upright toe thickness            spec       4.5  got     4.5000  +-0.005  [S1 2019 US p.2735]
+GAP       mass at ADC12 reference density  spec        13  got    15.8614           [S1 2019 US p.2735; S6 JIS H 5302] DECLARED GAP: The modelled casting omits the unmodelled backside reliefs, so it is expected heavier; no underside or transverse drawing on the US page. No density fitting.
+PASS      cover taps explicitly omitted    spec       yes  got        yes           [S1 2019 US p.2735] No optional tap requested
+17/17 passed, 1 declared gap (GAP rows: shown, not counted)

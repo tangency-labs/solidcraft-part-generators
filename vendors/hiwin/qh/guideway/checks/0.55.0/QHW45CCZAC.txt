@@ -1,0 +1,25 @@
+== QHW45CCZAC
+PASS      closed bodies                               spec         6  got          6           [S103 p.103]
+PASS      bodies in the part                          spec         6  got          6           [S103 p.103]
+PASS      block 1 H                                   spec        60  got    60.0000  +-0.005  [S106 p.106]
+PASS      block 1 H1                                  spec       9.2  got     9.2000  +-0.005  [S106 p.106]
+GAP       block 1 N                                   spec      37.5  got          -           [S106 p.106] DECLARED GAP: N is measured from the rail side; a block alone has no rail. Checked on the assembly codes.
+PASS      block 1 W                                   spec       120  got   120.0000  +-0.005  [S106 p.106]
+PASS      block 1 B                                   spec       100  got   100.0000  +-0.005  [S106 p.106]
+PASS      block 1 B1                                  spec        10  got    10.0000  +-0.005  [S106 p.106]
+PASS      block 1 C                                   spec        80  got    80.0000  +-0.005  [S106 p.106]
+PASS      block 1 L1                                  spec        97  got    97.0000  +-0.005  [S106 p.106]
+PASS      block 1 L                                   spec     139.4  got   139.4000  +-0.005  [S106 p.106]
+PASS      block 1 K1                                  spec        13  got    13.0000  +-0.005  [S106 p.106]
+PASS      block 1 K2                                  spec        10  got    10.0000  +-0.005  [S106 p.106]
+PASS      block 1 G                                   spec      12.9  got    12.9000  +-0.005  [S106 p.106]
+PASS      block 1 nominal_hole                        spec        12  got    12.0000  +-0.005  [S106 p.106]
+PASS      block 1 T                                   spec      15.1  got    15.1000  +-0.005  [S106 p.106]
+PASS      block 1 H2                                  spec       8.5  got     8.5000  +-0.005  [S106 p.106]
+PASS      block 1 H3                                  spec        10  got    10.0000  +-0.005  [S106 p.106]
+GAP       block 1 block_kg                            spec      2.79  got          -           [S106 p.106] DECLARED GAP: chapter 2-5 states no material density; no mass comparison and no density fitting.
+PASS      block 1 T2                                  spec        15  got    15.0000  +-0.005  [S106 p.106]
+PASS      block 1 T1                                  spec        22  got    22.0000  +-0.005  [S106 p.106]
+PASS      block 1 end_seal_t                          spec       3.6  got     3.6000  +-0.005  [S100 p.100 table 2-5-15]
+PASS      block 1 mounting pattern centered along L1  spec         0  got    -0.0000  +-0.005  [S106 p.106] Symmetric mounting pattern in the catalog top view; not an additional printed dimension.
+21/21 passed, 2 declared gaps (GAP rows: shown, not counted)
