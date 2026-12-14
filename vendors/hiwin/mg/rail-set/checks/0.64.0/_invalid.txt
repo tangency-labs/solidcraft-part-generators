@@ -1,0 +1,10 @@
+MGN12H2R3000	p.85 maximum single rail length exceeded
+MGN7C1R700	p.85 maximum single rail length exceeded
+MGN12HE2R300Z0C	`MGN12HE2R300Z0C` is not a HIWIN MGN miniature rail sets ordering code
+MGN12H2R300EZ0C	script failed: line 49, column 27: refuse() takes "invalid" or "not_modelled", not "unsupported"
+MGN12H2R300Z0CII	script failed: line 49, column 27: refuse() takes "invalid" or "not_modelled", not "unsupported"
+MGN12H2R300Z0CI	script failed: line 49, column 27: refuse() takes "invalid" or "not_modelled", not "unsupported"
+MGN12H2R300Z0C+EL	`MGN12H2R300Z0C+EL` is not a HIWIN MGN miniature rail sets ordering code
+MGN12H4R100	blocks do not fit on rail
+MGN12H5R600	one to four blocks supported
+MGN12H2R300NONE	script failed: line 49, column 27: refuse() takes "invalid" or "not_modelled", not "unsupported"

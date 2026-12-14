@@ -1,0 +1,35 @@
+id = "hiwin.mg.rail-set"
+name = "HIWIN MG miniature linear guide: rail with blocks"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "MGN12H2R300Z0C"
+
+[entry]
+parse  = "catalogue:parse"
+check  = "check:check"
+shots  = "shots"
+
+[declares]
+labels   = ["Linear guide", "Linear rail", "Miniature guide", "MGN", "Block"]
+keywords = ["linear guideway", "miniature rail", "carriage", "slider", "HIWIN MGN rail set"]
+vendor   = "HIWIN"
+
+[[declares.matches]]
+id         = "mgn-set"
+generator  = "rail-set"
+pattern    = '^MGN\s*(?P<size>7|9|12|15)\s*(?P<block>[CH])\s*E?\s*(?P<blocks>\d+)\s*R\s*(?P<length>\d{2,4})'
+flags      = "i"
+confidence = "exact"
+params     = { size = "{size}", block = "{block}", blocks = "{blocks}", length_mm = "{length}" }
+examples          = ["MGN12H2R300Z0C", "MGN9C1R195ZFH", "MGN15H1R200Z0C"]
+negative_examples = ["MGN12", "MGW12H2R300", "MGNR12", "MGN12H"]
+
+[inputs]
+size  = { choices = ["7", "9", "12", "15"] }
+block = { choices = ["C", "H"] }
+blocks = { min = 1, max = 4 }
+length_mm = { min = 40, max = 2000 }
+
+[guarantee]
+not_guaranteed = ["Awaiting CI geometry and proof validation; not Checked.", "Ball raceways, chamfers, screws, seal detail and recirculation are not modeled.", "Seal lip cross sections and the end region cross sections are appearance, approximate; the symmetric split of L Max over both ends is derived.", "The MGN15 grease nipple diameter (4.17 mm) and shape are appearance, approximate; only its projection G is printed and checked.", "Lubrication bore depth (1 mm) is appearance, approximate.", "Bolt caps are plain cylinders of the printed diameter and thickness; the drawn taper is not modeled.", "A bolt cap overlaps its counterbore by 0.075 mm on the radius: the printed cap diameter 6.15 and counterbore 6 are both modeled as printed.", "Thread holes are nominal cylinders without helices. The rail channel is an envelope clearance, appearance, approximate.", "Printed masses are declared gaps because plastic end caps, seals and raceways are omitted; no density is fitted.", "Special E blocks and rails, multiple rails, accessories and MGW are outside this design."]
