@@ -75,7 +75,7 @@ def notes(code, props, drw):
     if parse(code).design_name == 'short':
         return ['Short outer-rim overlay only, scaled by D on both axes; no axial drawing match claimed.',
                 'Section at one quarter length avoids the center groove and end rounds.',
-                'Center groove R/f native measurements and mass remain declared GAPs.',
+                'Center groove R/f use native meridian seams when available; missing or ambiguous seams and mass remain declared GAPs.',
                 f"End-view x/y scale ratio: {drw.get('scale_x_vs_y', 1):.6f}; half-stroke uncertainty {drw.get('stroke_mm', 0)/2:.6f} mm."]
     return [
         'Mass is a declared spec-check GAP: no cited density, and internal rolling elements and seals are omitted.',

@@ -94,8 +94,10 @@ LMUT/SLMUT rows on printed page 374 (S2). It includes dr, D, L, R, f, (r),
 eccentricity, ball rows, load ratings, mass and the three unilateral tolerance
 bands. R and (r) are distinct printed labels. LMUT and SLMUT now have a separate short recipe with a circular R/f center groove,
 outer end rounds and shaft bore. All seven sizes have default/L/G/H samples.
-Native R/f measurement remains a declared GAP. The short checker measures
-length, outside diameter, shaft bore and end rounds independently. Its limited
+The short checker measures R and f from a concave circular meridian seam,
+validating its native arc length and radial plane without expected dimensions.
+Missing or ambiguous seams remain a declared GAP. Length, outside diameter,
+shaft bore and end rounds are measured independently. Its limited
 outer-rim overlay uses a quarter-length section, clear of the center groove.
 Native insertion, overlay calibration and public proofs await CI.
 

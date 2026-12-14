@@ -48,3 +48,34 @@ class ShortGeometry(unittest.TestCase):
             self.assertEqual(drawing['at'], float(spec['length'])/4)
             self.assertEqual(drawing['plane'], 'x')
             self.assertIn('374', drawing['source_html'])
+
+    def test_groove_measurement_all_sizes_and_wrong_geometry(self):
+        measure = self.gen.module('short_check').groove_dimensions
+        for spec in self.reader.SHORT_SIZES.values():
+            outside, radius, depth, length = [float(spec[k]) for k in
+                ('outer_d', 'printed_r', 'printed_f', 'length')]
+            # Independent analytic fixture for a circular concave seam.
+            for turn in (0, .7, 2.1):
+                half = math.sqrt(2*radius*depth-depth*depth)
+                def point(x, r):
+                    return [x, r*math.cos(turn), r*math.sin(turn)]
+                edge = dict(start=point(length/2-half, outside/2),
+                            mid=point(length/2, outside/2-depth),
+                            end=point(length/2+half, outside/2),
+                            length=2*radius*math.acos(1-depth/radius))
+                found = measure({'edges': [edge]}, outside/2)
+                for actual, expected in zip(found, (radius, depth, length/2)):
+                    self.assertAlmostEqual(actual, expected)
+                edge['length'] *= 1.1
+                self.assertIsNone(measure({'edges': [edge]}, outside/2))
+        self.assertIsNone(measure({'edges': []}, 10))
+        self.assertIsNone(measure({'edges': [{}]}, 10))
+
+    def test_groove_ambiguity_does_not_choose_expected_seam(self):
+        measure = self.gen.module('short_check').groove_dimensions
+        edge = dict(start=[-1, 10, 0], mid=[0, 9.5, 0], end=[1, 10, 0],
+                    length=4*1.25*math.atan2(.5, 1))
+        shifted = dict(edge, start=[0, 10, 0], mid=[1, 9.5, 0], end=[2, 10, 0])
+        self.assertIsNone(measure({'edges': [edge, shifted]}, 10))
+        rotated = dict(edge, mid=[0, 0, 9.5])
+        self.assertIsNone(measure({'edges': [rotated]}, 10))
