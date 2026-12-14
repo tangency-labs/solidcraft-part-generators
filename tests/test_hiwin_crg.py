@@ -800,6 +800,20 @@ class Proof(unittest.TestCase):
             self.assertEqual(spec['size_mm'],
                              tuple(float(row[k]) for k in (('WR', 'HR') if rail else ('W', 'H'))))
 
+    def test_rail_height_is_a_span_not_an_absolute_coordinate(self):
+        # A displaced rail must not hide a short section by keeping its top
+        # at the catalog height. The spec checker handles the base datum.
+        for size, rail in reader.RAILS.items():
+            code = next(code for code in codes()[0]
+                        if reader.parse(code).kind == 'rail'
+                        and reader.parse(code).size == size)
+            width, height = float(rail['WR']), float(rail['HR'])
+            props = {'bbox': (-width/2, width/2, 1, height)}
+            rows = proof.dimensions(code, props, {})
+            hr = next(row for row in rows if row['item'] == 'HR')
+            self.assertEqual(hr['ours'], height - 1, size)
+            self.assertGreater(abs(hr['printed'] - hr['ours']), hr['tol'], size)
+
     def test_assembly_proof_does_not_claim_to_measure_block_or_strip(self):
         code = 'CRGW35CC2R440ZAPII+CS'
         rail = reader.RAILS['35']

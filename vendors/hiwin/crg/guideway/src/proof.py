@@ -132,7 +132,7 @@ def dimensions(code, props, drw):
     if part.kind != 'block':
         rail = RAILS[part.size]
         values = [('WR', rail['WR'], u1 - u0),
-                  ('HR', rail['HR'], v1)]
+                  ('HR', rail['HR'], v1 - v0)]
     else:
         spec = BLOCKS[part.model]
         values = [('W', spec['W'], u1 - u0), ('H', spec['H'], v1)]
