@@ -75,3 +75,8 @@ axis scales expose schematic distortion: for SHTNZ6-15 the x/y scale
 ratio is 1.197726, so the artwork is not to scale against these labels.
 Printed labels win. These diagnostic hooks do not establish a drawing
 match or verify mounting geometry, end details or native insertion.
+
+MPTP (round) and MPTNP (compact) use the printed G6 bore table on 2019 US
+p.447 (S447), including all nine sizes and 21 size/length combinations per type.
+Their named features share the existing flange recipes; the independent checker
+uses G6 limits rather than F7. End treatments remain declared GAPs.

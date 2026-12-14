@@ -89,3 +89,33 @@ source = "S446"
 page = "2019 US p.446"
 status = "needs_review"
 note = "End treatments and accessories omitted"
+
+[rows."MPTP6"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "G6 bore; end treatments and accessories omitted"
+
+[rows."MPTP8"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "G6 bore; end treatments and accessories omitted"
+
+[rows."MPTP10"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "G6 bore; end treatments and accessories omitted"
+
+[rows."MPTP12"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "G6 bore; end treatments and accessories omitted"
+
+[rows."MPTP13"]
+source = "S447"
+page = "2019 US p.447"
+status = "needs_review"
+note = "G6 bore; end treatments and accessories omitted"

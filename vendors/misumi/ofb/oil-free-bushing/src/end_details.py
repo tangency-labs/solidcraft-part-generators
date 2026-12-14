@@ -9,6 +9,6 @@ def details(kind):
                 'MPKZ': 'copper-shoulder', 'MPGZ': 'copper-shoulder', 'SHBZ': 'bronze', 'SHBR': 'bronze', 'SHFZ': 'bronze',
                 'SHTNZ': 'flange', 'SHTZ': 'flange', 'MPTZ': 'flange', 'MPTSZ': 'flange', 'MPTNZ': 'flange'}
     path = (Path(__file__).resolve().parent.parent / 'data' /
-            (families[kind] + '-end-details.csv'))
+            (families[{'MPTP': 'MPTZ', 'MPTNP': 'MPTNZ'}.get(kind, kind)] + '-end-details.csv'))
     with path.open(newline='') as stream:
-        return [row for row in csv.DictReader(stream) if row['type'] == kind]
+        return [row for row in csv.DictReader(stream) if row['type'] == {'MPTP': 'MPTZ', 'MPTNP': 'MPTNZ'}.get(kind, kind)]

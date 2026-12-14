@@ -42,7 +42,7 @@ class FlangeOrdering(unittest.TestCase):
 
     def test_no_invented_length_increments_or_alterations(self):
         for code in ('MPTZ6-16', 'MPTZ8-15', 'MPTNZ30-30', 'MPTSZ13-40',
-                     'MPTZ14-30', 'MPTZ06-15', 'MPTZ12-30-T', 'MPTP6-15'):
+                     'MPTZ14-30', 'MPTZ06-15', 'MPTZ12-30-T', 'MPTP6-20'):
             with self.subTest(code=code), self.assertRaises(ValueError):
                 catalogue(code)
 

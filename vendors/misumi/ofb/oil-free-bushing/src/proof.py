@@ -3,6 +3,7 @@
 PDF dependencies are loaded only when an outline is requested. Each size uses
 its own printed D scale; the reused artwork is not a dimensional bore claim.
 """
+from . import g6_flange_proof
 from .straight import SIZES, catalogue
 from . import thrust_proof, bronze_proof, brass_flange_proof, bronze_flange_proof
 
@@ -16,6 +17,7 @@ DRAWINGS = {
     for key, row in SIZES.items()
 }
 
+DRAWINGS.update(g6_flange_proof.DRAWINGS)
 DRAWINGS.update(thrust_proof.DRAWINGS)
 DRAWINGS.update(bronze_proof.DRAWINGS)
 DRAWINGS.update(brass_flange_proof.DRAWINGS)
@@ -27,6 +29,8 @@ def is_thrust(code):
 
 
 def drawing(code):
+    if code.strip().upper().startswith(('MPTP', 'MPTNP')):
+        return g6_flange_proof.drawing(code)
     if code.strip().upper().startswith(('SHTZ', 'SHTNZ')):
         return bronze_flange_proof.drawing(code)
     if code.strip().upper().startswith('MPTZ'):
@@ -47,6 +51,8 @@ def outline(code, pdf, spec):
 
 
 def dimensions(code, props, drw):
+    if code.strip().upper().startswith(('MPTP', 'MPTNP')):
+        return g6_flange_proof.dimensions(code, props, drw)
     if code.strip().upper().startswith(('SHTZ', 'SHTNZ')):
         return bronze_flange_proof.dimensions(code, props, drw)
     if code.strip().upper().startswith('MPTZ'):
@@ -67,6 +73,8 @@ def dimensions(code, props, drw):
 
 
 def independent(code, props, build):
+    if code.strip().upper().startswith(('MPTP', 'MPTNP')):
+        return g6_flange_proof.independent(code, props, build)
     if code.strip().upper().startswith(('SHTZ', 'SHTNZ')):
         return bronze_flange_proof.independent(code, props, build)
     if code.strip().upper().startswith('MPTZ'):
@@ -80,6 +88,8 @@ def independent(code, props, build):
 
 
 def notes(code, props, drw):
+    if code.strip().upper().startswith(('MPTP', 'MPTNP')):
+        return g6_flange_proof.notes(code, props, drw)
     if code.strip().upper().startswith(('SHTZ', 'SHTNZ')):
         return bronze_flange_proof.notes(code, props, drw)
     if code.strip().upper().startswith('MPTZ'):

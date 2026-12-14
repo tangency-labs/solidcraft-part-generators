@@ -115,7 +115,6 @@ NOT_MODELLED = {
     'MPNTW': '450',
 
     'MPSZ': '446',
-    'MPTP': '447', 'MPTNP': '447',
     'MDZB': '460', 'MDZF': '460', 'MDZW': '460',
     'BFLB': '461', 'MDRA': '461', 'MDRAW': '461',
 }
@@ -124,7 +123,7 @@ READERS = {
     'SHTNZ': flange.catalogue,
     **dict.fromkeys(('MPBZ', 'MPBZU'), straight.catalogue),
     **dict.fromkeys(('SHBZ', 'SHBR', 'SHFZ', 'MPGZ'), bronze.catalogue),
-    **dict.fromkeys(('MPTZ', 'MPTSZ', 'MPTNZ', 'MPKZ'), flange.catalogue),
+    **dict.fromkeys(('MPTZ', 'MPTSZ', 'MPTNZ', 'MPKZ', 'MPTP', 'MPTNP'), flange.catalogue),
 }
 
 
@@ -143,4 +142,5 @@ def catalogue(code):
 
 def samples():
     """Every transcribed combination, with no duplicate reader ownership."""
-    return straight.samples() + bronze.samples() + flange.samples() + bronze_flange.samples()
+    from .g6_flange import samples as g6_samples
+    return g6_samples() + straight.samples() + bronze.samples() + flange.samples() + bronze_flange.samples()

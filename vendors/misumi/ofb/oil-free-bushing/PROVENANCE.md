@@ -15,7 +15,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S442 | MISUMI FA 2019 US: oil-free bushings, standard straight MPBZ ordering table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0442_001.pdf | 442: MPBZ d F7, D m6, N, discrete L table and length deviations |
 | S443 | MISUMI FA 2019 US: oil-free bushings, thin-wall straight MPBZU ordering table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0442_001.pdf | 443: MPBZU d F7, D m6, N, discrete L table and length deviations |
 | S449 | MISUMI FA 2019 US: bronze straight and shoulder oil-free bushings | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0448.pdf | 449: SHBZ/SHBR/SHFZ ordering tables; d, D, N, L, H, t and fit deviations |
-| S447 | MISUMI FA 2019 US: F7 flange integrated oil-free bushings | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0446_001.pdf | 447: MPTZ/MPTSZ/MPTNZ F7 ordering table and dimensioned views |
+| S447 | MISUMI FA 2019 US: F7/G6 flange integrated oil-free bushings | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0446_001.pdf | 447: MPTZ/MPTSZ/MPTNZ F7 and MPTP/MPTNP G6 ordering tables and dimensioned views |
 | S1 | MISUMI US product-code availability lookup supplied with the port brief | https://us.misumi-ec.com/ | US code resolution checked 2026-12-11; availability only |
 | S444 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0444.pdf | 444: MPBR/MPBRU and MPBP/MPBPU type labels |
 | S445 | MISUMI FA 2019 US: oil-free bushings type inventory | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0444.pdf | 445: MPFZ/MPFZU type labels |
@@ -48,19 +48,20 @@ Data tables (every row cites a source id and page):
 - `data/countersunk-thrust-sizes.csv`: 13 rows
 - `data/flange-end-details.csv`: 24 rows
 - `data/flange-sizes.csv`: 36 rows
+- `data/g6-flange-sizes.csv`: 18 rows
 - `data/refusals.csv`: 29 rows
 - `data/straight-end-details.csv`: 9 rows
 - `data/straight-sizes.csv`: 42 rows
 - `data/thrust-flange-sizes.csv`: 13 rows
 
-Sources hash: `sha256:1457b359616832c31fcda696164852a0a6e4fad634215662477e7295486d2353` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:c29b8a0cb010611e089ec38a9ee2a26f679e4568dbcf016d4c0d314df8175e76` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 157.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 160.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -82,7 +83,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.ofb.oil-free-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:1457b359616832c31fcda696164852a0a6e4fad634215662477e7295486d2353"
+  "sources_hash": "sha256:c29b8a0cb010611e089ec38a9ee2a26f679e4568dbcf016d4c0d314df8175e76"
 }
 ```
 

@@ -605,6 +605,70 @@
           "param:mount_pcd": "78"
         }
       }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTP16",
+        "values": {
+          "param:bore_d": "16.0115",
+          "param:outer_d": "21.9895",
+          "param:flange_d": "40",
+          "param:flange_t": "4.95",
+          "param:mount_d": "4.5",
+          "param:recess_d": "7.5",
+          "param:recess_depth": "3",
+          "param:mount_pcd": "30"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTP20",
+        "values": {
+          "param:bore_d": "20.0135",
+          "param:outer_d": "27.9895",
+          "param:flange_d": "49",
+          "param:flange_t": "5.95",
+          "param:mount_d": "5.5",
+          "param:recess_d": "9",
+          "param:recess_depth": "3.7",
+          "param:mount_pcd": "38"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTP25",
+        "values": {
+          "param:bore_d": "25.0135",
+          "param:outer_d": "32.9875",
+          "param:flange_d": "54",
+          "param:flange_t": "5.95",
+          "param:mount_d": "5.5",
+          "param:recess_d": "9",
+          "param:recess_depth": "3.7",
+          "param:mount_pcd": "43"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "MPTP30",
+        "values": {
+          "param:bore_d": "30.0135",
+          "param:outer_d": "37.9875",
+          "param:flange_d": "63",
+          "param:flange_t": "7.95",
+          "param:mount_d": "6.6",
+          "param:recess_d": "11",
+          "param:recess_depth": "4.2",
+          "param:mount_pcd": "50"
+        }
+      }
     }
   ]
 }

@@ -27,6 +27,6 @@ def check(part, design, out):
     if kind == 'MPTSZ':
         from .square_check import check
         return check(part, design, out, measure=run_measure)
-    if kind in ('MPKZ', 'MPTZ', 'MPTNZ', 'SHTZ', 'SHTNZ'):
+    if kind in ('MPKZ', 'MPTZ', 'MPTNZ', 'SHTZ', 'SHTNZ', 'MPTP', 'MPTNP'):
         return round_check.check(part, design, out, measure=run_measure)
     return straight_check.check(part, design, out, measure=run_measure)

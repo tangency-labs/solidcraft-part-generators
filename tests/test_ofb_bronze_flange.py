@@ -96,6 +96,7 @@ class BronzeFlange(unittest.TestCase):
         gen = registry.find('SHTNZ16-25')
         specs = {'SHTNZ'+s: r for s, r in gen.module('bronze_flange').COMPACT.items()}
         specs.update({k+s: r for (k, s), r in gen.module('flange').SIZES.items() if k == 'MPTNZ'})
+        specs.update({k+s: r for (k, s), r in gen.module('g6_flange').SIZES.items() if k == 'MPTNP'})
         owners = set()
         for count in (2, 4):
             folder = gen.dir / 'parametric' / ('ofb-compact-'+str(count))
@@ -122,4 +123,4 @@ class BronzeFlange(unittest.TestCase):
                 for i, a in enumerate(points):
                     for b in points[i+1:]:
                         self.assertGreater(math.dist(a, b), 2*radius)
-        self.assertEqual(len(owners), 20)
+        self.assertEqual(len(owners), 29)
