@@ -319,6 +319,33 @@ class Recipe(unittest.TestCase):
                                         r[1].endswith('other steel body cylindrical walls')
                                         for r in result))
 
+    def test_assembly_fit_uses_measured_positions(self):
+        def translate(names, delta):
+            def edit(bodies, faces):
+                for body in bodies:
+                    if body['name'] not in names:
+                        continue
+                    for edge in ('min', 'max'):
+                        body['bbox'][edge][1] += delta
+                    for face in faces[body['name']]:
+                        point = face.get('centroid')
+                        if point is None:
+                            point = face['cylinder']['origin']
+                        point[1] += delta
+            return edit
+
+        for model in MODELS:
+            for mounting in 'RT':
+                code = model + '2' + mounting + '1000ZAP'
+                first = ['Block', 'CapFront', 'CapBack', 'Nipple']
+                for delta, label in ((-500, 'rail start clearance'),
+                                     (1000, 'rail end clearance'),
+                                     (500, 'previous block clearance')):
+                    with self.subTest(code=code, delta=delta):
+                        result = rows(code, translate(first, delta))
+                        self.assertTrue(any(r[0] is False and label in r[1] for r in result))
+                        self.assertFalse(any(r[0] is False and r[1].endswith('assembly H') for r in result))
+
     def test_body_names_are_not_assumed(self):
         def rename(bodies, faces):
             for index, body in enumerate(bodies):

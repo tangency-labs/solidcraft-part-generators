@@ -469,6 +469,29 @@ def evaluate_carriage(part, bodies, faces):
             rows.num(prefix + 'assembly H1', float(part.spec['H1']), difference(bz0, rz0), TOL, spec_source)
             rows.num(prefix + 'assembly N left', float(part.spec['N']), difference(rx0, bx0), TOL, spec_source)
             rows.num(prefix + 'assembly N right', float(part.spec['N']), difference(bx1, rx1), TOL, spec_source)
+    if part.kind == 'assembly':
+        # Check fit from measured steel faces and the printed end extension. Correct local dimensions do not
+        # establish that the patterned blocks lie on their rail or stay apart.
+        rail_start, rail_end = extent(rail, 1)
+        previous_end = None
+        for index in range(count):
+            steel_start, steel_end = extent(item('block', index), 1)
+            extension = (float(part.spec['L']) - float(part.spec['L1'])) / 2
+            start = None if steel_start is None else steel_start - extension
+            end = None if steel_end is None else steel_end + extension
+            source = 'S1 G99TE24-2410 printed pp.69,72-74'
+            for name, clearance in (
+                    ('rail start clearance', difference(start, rail_start)),
+                    ('rail end clearance', difference(rail_end, end))):
+                rows.eq(f'block {index + 1}: ' + name, True,
+                        clearance is not None and clearance >= -TOL, source,
+                        'Printed L envelope located from measured steel faces must fit within the measured rail length')
+            if index:
+                clearance = difference(start, previous_end)
+                rows.eq(f'block {index + 1}: previous block clearance', True,
+                        clearance is not None and clearance >= -TOL, source,
+                        'Adjacent printed L envelopes located from measured steel faces must not overlap')
+            previous_end = end
     block_gaps(part, rows)
     if part.kind == 'assembly':
         declared_gap(rows, 'mounting bolt', part.spec['bolt'], f"S1 printed p.{part.spec['page']}",
