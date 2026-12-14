@@ -66,3 +66,10 @@ the unstarred No.6 steel availability contradiction and SHAD/SHAKD header
 mismatch explicit. Neither has been resolved into accepted geometry or an
 ordering alias. Every inventoried size/type combination has a refused sample
 in `codes.txt`; CI must continue to reject them until models are implemented.
+
+`data/cast_callouts.csv` separately inventories the p.303 drawing labels for
+every standard and wide size: two front top R1 rounds, two side foot R1
+rounds, two side foot C1 chamfers and the center height tolerance of ±0.02 mm.
+Standard supports also specify A ±0.05 mm; A is not the center height.
+These 149 callout records remain `not_modelled`. They do not establish a
+fillet fit, a manufacturing tolerance check or a geometry proof.

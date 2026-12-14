@@ -18,7 +18,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S308_WIDE | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0308.pdf | 308 |
 | S303 | MISUMI 2019 US Shaft Supports | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0302.pdf | 303 |
 
-1540 cited rows (1540 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+1549 cited rows (1549 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -1562,9 +1562,19 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1565 | SHA standard No.50 screw_d | 12 | S303 | 2019 US p.303 | labelled |
 | 1566 | SHA standard No.50 mass_steel_g | 2167 | S303 | 2019 US p.303 | labelled |
 | 1567 | SHA standard No.50 mass_aluminum_g | 750 | S303 | 2019 US p.303 | labelled |
+| 1568 | SHA standard front top radius | 1 | S303 | 2019 US p.303 | labelled |
+| 1569 | SHA standard side foot radius | 1 | S303 | 2019 US p.303 | labelled |
+| 1570 | SHA standard side foot chamfer | 1 | S303 | 2019 US p.303 | labelled |
+| 1571 | SHA standard shaft center height tolerance | 0.02 | S303 | 2019 US p.303 | labelled |
+| 1572 | SHA standard A tolerance | 0.05 | S303 | 2019 US p.303 | labelled |
+| 1693 | SHA wide front top radius | 1 | S303 | 2019 US p.303 | labelled |
+| 1694 | SHA wide side foot radius | 1 | S303 | 2019 US p.303 | labelled |
+| 1695 | SHA wide side foot chamfer | 1 | S303 | 2019 US p.303 | labelled |
+| 1696 | SHA wide shaft center height tolerance | 0.02 | S303 | 2019 US p.303 | labelled |
 
 Data tables (every row cites a source id and page):
 
+- `data/cast_callouts.csv`: 149 rows
 - `data/cast_ordering_conflicts.csv`: 2 rows
 - `data/cast_standard_sizes.csv`: 25 rows
 - `data/cast_types.csv`: 9 rows
@@ -1581,7 +1591,7 @@ Data tables (every row cites a source id and page):
 - `data/wide_sizes.csv`: 12 rows
 - `data/wide_types.csv`: 4 rows
 
-Sources hash: `sha256:01f44334e0d9d78c0f1dc14ab857910adca3dcf7bf5d339497d52399b6bf3b1b` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:6c3de0136ee9e356a374bb10f99ac5e77dbcbd95558ef22f42d1cc020dd614f4` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -1609,7 +1619,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shf.shaft-holder",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:01f44334e0d9d78c0f1dc14ab857910adca3dcf7bf5d339497d52399b6bf3b1b"
+  "sources_hash": "sha256:6c3de0136ee9e356a374bb10f99ac5e77dbcbd95558ef22f42d1cc020dd614f4"
 }
 ```
 

@@ -1,0 +1,150 @@
+key,family,size,feature,value,unit,count,source,page,status
+standard_3_front_top_radius,standard,3,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_3_side_foot_radius,standard,3,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_3_side_foot_chamfer,standard,3,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_3_shaft_center_height_tolerance,standard,3,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_3_A_tolerance,standard,3,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_4_front_top_radius,standard,4,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_4_side_foot_radius,standard,4,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_4_side_foot_chamfer,standard,4,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_4_shaft_center_height_tolerance,standard,4,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_4_A_tolerance,standard,4,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_5_front_top_radius,standard,5,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_5_side_foot_radius,standard,5,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_5_side_foot_chamfer,standard,5,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_5_shaft_center_height_tolerance,standard,5,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_5_A_tolerance,standard,5,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_6_front_top_radius,standard,6,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_6_side_foot_radius,standard,6,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_6_side_foot_chamfer,standard,6,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_6_shaft_center_height_tolerance,standard,6,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_6_A_tolerance,standard,6,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_815_front_top_radius,standard,815,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_815_side_foot_radius,standard,815,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_815_side_foot_chamfer,standard,815,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_815_shaft_center_height_tolerance,standard,815,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_815_A_tolerance,standard,815,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_8_front_top_radius,standard,8,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_8_side_foot_radius,standard,8,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_8_side_foot_chamfer,standard,8,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_8_shaft_center_height_tolerance,standard,8,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_8_A_tolerance,standard,8,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_10_front_top_radius,standard,10,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_10_side_foot_radius,standard,10,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_10_side_foot_chamfer,standard,10,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_10_shaft_center_height_tolerance,standard,10,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_10_A_tolerance,standard,10,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_1220_front_top_radius,standard,1220,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_1220_side_foot_radius,standard,1220,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_1220_side_foot_chamfer,standard,1220,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_1220_shaft_center_height_tolerance,standard,1220,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_1220_A_tolerance,standard,1220,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_12_front_top_radius,standard,12,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_12_side_foot_radius,standard,12,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_12_side_foot_chamfer,standard,12,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_12_shaft_center_height_tolerance,standard,12,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_12_A_tolerance,standard,12,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_1320_front_top_radius,standard,1320,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_1320_side_foot_radius,standard,1320,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_1320_side_foot_chamfer,standard,1320,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_1320_shaft_center_height_tolerance,standard,1320,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_1320_A_tolerance,standard,1320,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_13_front_top_radius,standard,13,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_13_side_foot_radius,standard,13,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_13_side_foot_chamfer,standard,13,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_13_shaft_center_height_tolerance,standard,13,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_13_A_tolerance,standard,13,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_15_front_top_radius,standard,15,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_15_side_foot_radius,standard,15,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_15_side_foot_chamfer,standard,15,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_15_shaft_center_height_tolerance,standard,15,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_15_A_tolerance,standard,15,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_1625_front_top_radius,standard,1625,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_1625_side_foot_radius,standard,1625,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_1625_side_foot_chamfer,standard,1625,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_1625_shaft_center_height_tolerance,standard,1625,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_1625_A_tolerance,standard,1625,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_16_front_top_radius,standard,16,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_16_side_foot_radius,standard,16,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_16_side_foot_chamfer,standard,16,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_16_shaft_center_height_tolerance,standard,16,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_16_A_tolerance,standard,16,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_18_front_top_radius,standard,18,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_18_side_foot_radius,standard,18,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_18_side_foot_chamfer,standard,18,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_18_shaft_center_height_tolerance,standard,18,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_18_A_tolerance,standard,18,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_2025_front_top_radius,standard,2025,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_2025_side_foot_radius,standard,2025,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_2025_side_foot_chamfer,standard,2025,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_2025_shaft_center_height_tolerance,standard,2025,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_2025_A_tolerance,standard,2025,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_2030_front_top_radius,standard,2030,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_2030_side_foot_radius,standard,2030,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_2030_side_foot_chamfer,standard,2030,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_2030_shaft_center_height_tolerance,standard,2030,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_2030_A_tolerance,standard,2030,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_20_front_top_radius,standard,20,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_20_side_foot_radius,standard,20,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_20_side_foot_chamfer,standard,20,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_20_shaft_center_height_tolerance,standard,20,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_20_A_tolerance,standard,20,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_2530_front_top_radius,standard,2530,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_2530_side_foot_radius,standard,2530,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_2530_side_foot_chamfer,standard,2530,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_2530_shaft_center_height_tolerance,standard,2530,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_2530_A_tolerance,standard,2530,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_25_front_top_radius,standard,25,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_25_side_foot_radius,standard,25,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_25_side_foot_chamfer,standard,25,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_25_shaft_center_height_tolerance,standard,25,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_25_A_tolerance,standard,25,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_3030_front_top_radius,standard,3030,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_3030_side_foot_radius,standard,3030,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_3030_side_foot_chamfer,standard,3030,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_3030_shaft_center_height_tolerance,standard,3030,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_3030_A_tolerance,standard,3030,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_30_front_top_radius,standard,30,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_30_side_foot_radius,standard,30,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_30_side_foot_chamfer,standard,30,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_30_shaft_center_height_tolerance,standard,30,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_30_A_tolerance,standard,30,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_35_front_top_radius,standard,35,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_35_side_foot_radius,standard,35,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_35_side_foot_chamfer,standard,35,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_35_shaft_center_height_tolerance,standard,35,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_35_A_tolerance,standard,35,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_40_front_top_radius,standard,40,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_40_side_foot_radius,standard,40,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_40_side_foot_chamfer,standard,40,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_40_shaft_center_height_tolerance,standard,40,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_40_A_tolerance,standard,40,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+standard_50_front_top_radius,standard,50,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_50_side_foot_radius,standard,50,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+standard_50_side_foot_chamfer,standard,50,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+standard_50_shaft_center_height_tolerance,standard,50,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+standard_50_A_tolerance,standard,50,A tolerance,0.05,mm,1,S303,2019 US p.303,not_modelled
+wide_10_front_top_radius,wide,10,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+wide_10_side_foot_radius,wide,10,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+wide_10_side_foot_chamfer,wide,10,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+wide_10_shaft_center_height_tolerance,wide,10,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+wide_12_front_top_radius,wide,12,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+wide_12_side_foot_radius,wide,12,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+wide_12_side_foot_chamfer,wide,12,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+wide_12_shaft_center_height_tolerance,wide,12,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+wide_16_front_top_radius,wide,16,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+wide_16_side_foot_radius,wide,16,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+wide_16_side_foot_chamfer,wide,16,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+wide_16_shaft_center_height_tolerance,wide,16,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+wide_20_front_top_radius,wide,20,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+wide_20_side_foot_radius,wide,20,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+wide_20_side_foot_chamfer,wide,20,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+wide_20_shaft_center_height_tolerance,wide,20,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+wide_25_front_top_radius,wide,25,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+wide_25_side_foot_radius,wide,25,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+wide_25_side_foot_chamfer,wide,25,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+wide_25_shaft_center_height_tolerance,wide,25,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
+wide_30_front_top_radius,wide,30,front top radius,1,mm,2,S303,2019 US p.303,not_modelled
+wide_30_side_foot_radius,wide,30,side foot radius,1,mm,2,S303,2019 US p.303,not_modelled
+wide_30_side_foot_chamfer,wide,30,side foot chamfer,1,mm,2,S303,2019 US p.303,not_modelled
+wide_30_shaft_center_height_tolerance,wide,30,shaft center height tolerance,0.02,mm,1,S303,2019 US p.303,not_modelled
