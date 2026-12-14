@@ -73,6 +73,17 @@ def dimensions(code, props, drw):
                  ours=value, tol=.005,
                  note='Printed envelope; shared schematic is diagnostic only')
             for axis, value in [('Y', u1-u0), ('Z', v1-v0)]]
+    # A span alone accepts a flange shifted relative to the shaft bore.
+    # Keep the section's signed coordinates, just as the independent spec does.
+    half_flange = float(part.spec['flange_d'])/2
+    for axis, lower, upper in (('Y', u0, u1), ('Z', v0, v1)):
+        for end, printed, actual in (('minimum', -half_flange, lower),
+                                      ('maximum', half_flange, upper)):
+            rows.append(dict(item='Flange '+axis+' '+end+' from shaft axis',
+                             tier=1, printed=printed, drawing=None, ours=actual,
+                             tol=.005,
+                             note='MISUMI 2019 US p.'+part.spec['page']+
+                             '; derived signed H/2 from printed centered envelope'))
     # Only closed circular inner loops are holes. The outer rim and sleeve
     # silhouette must never be mistaken for mounting bores.
     from math import hypot, pi, sqrt, isfinite

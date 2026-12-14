@@ -265,8 +265,8 @@ class STH(unittest.TestCase):
                     self.assertEqual(spec['size_mm'], (diameter, diameter))
                     rows = proof.dimensions(code, {'bbox': [-diameter/2, diameter/2,
                                                             -diameter/2, diameter/2]}, {})
-                    self.assertTrue(all(row['ours'] == row['printed'] for row in rows[:2]))
-                    self.assertTrue(all(row['ours'] is None for row in rows[2:]))
+                    self.assertTrue(all(row['ours'] == row['printed'] for row in rows[:6]))
+                    self.assertTrue(all(row['ours'] is None for row in rows[6:]))
                     self.assertTrue(any('DECLARED GAP' in note for note in proof.notes(code, {}, {})))
                     self.assertEqual(proof.independent(code, {}, {}), [])
 

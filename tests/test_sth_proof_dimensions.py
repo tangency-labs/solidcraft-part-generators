@@ -36,10 +36,32 @@ class FrontDimensions(unittest.TestCase):
                     part = support.parse(typ+size)
                     with self.subTest(code=part.code):
                         rows = proof.dimensions(part.code, section(part), {})
-                        self.assertEqual(len(rows), 12 if part.square else 10)
+                        self.assertEqual(len(rows), 16 if part.square else 14)
                         for row in rows:
                             from runtime.proof.page import evaluate
                             self.assertTrue(evaluate(row)[1])
+
+    def test_shifted_flange_fails_even_with_correct_spans(self):
+        from runtime.proof.page import evaluate
+        for typ, sizes in (('STHRB', support.SIZES), ('STHSB', support.SQUARE_SIZES),
+                           ('STHRBN', support.THICK_SIZES),
+                           ('STHSBN', support.THICK_SQUARE_SIZES)):
+            for size in sizes:
+                part = support.parse(typ+size)
+                for axis in (0, 1):
+                    for shift in (-.1, 0, .1):
+                        props = section(part)
+                        props['bbox'][2*axis] += shift
+                        props['bbox'][2*axis+1] += shift
+                        rows = proof.dimensions(part.code, props, {})
+                        datum = [r for r in rows if 'from shaft axis' in r['item']]
+                        with self.subTest(code=part.code, axis=axis, shift=shift):
+                            self.assertEqual(len(datum), 4)
+                            self.assertEqual(sum(not evaluate(r)[1] for r in datum),
+                                             0 if shift == 0 else 2)
+                            self.assertTrue(all(evaluate(r)[1] for r in rows[:2]))
+                            self.assertTrue(all('p.'+part.spec['page'] in r['note']
+                                                for r in datum))
 
     def test_missing_and_wrong_holes_do_not_echo_expected_values(self):
         part = support.parse('STHRB12')
