@@ -145,6 +145,20 @@ class RecipeTests(unittest.TestCase):
 
 
 class ProofTests(unittest.TestCase):
+    def test_two_axis_calibration_preserves_origin_and_stroke_uncertainty(self):
+        from vendors.hiwin.ag.guideway.src.proof import two_axis
+        for ratio in (1.006, 1.012, 0.982):
+            with self.subTest(ratio=ratio):
+                origin = (10, 20)
+                # The shared proof helper initially divides both axes by their mean scale.
+                point = (10 + 23 * 2 * ratio / (1 + ratio), 20 + 22 * 2 / (1 + ratio))
+                result = two_axis(dict(scale_x_vs_y=ratio, stroke_mm=0.5,
+                                       segments=[['l', [origin, point]]]), origin)
+                self.assertEqual(result['segments'][0][1][0], origin)
+                for got, expected in zip(result['segments'][0][1][1], (33, 42)):
+                    self.assertAlmostEqual(got, expected)
+                self.assertGreaterEqual(result['stroke_mm'], 0.5)
+
     def test_proof_imports_without_pypdf_and_selects_rail_vertices_only(self):
         with patch.dict(sys.modules, {'pypdf': None}):
             sys.modules.pop('vendors.hiwin.ag.guideway.src.proof', None)

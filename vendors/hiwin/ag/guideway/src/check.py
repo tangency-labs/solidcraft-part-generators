@@ -9,7 +9,7 @@ height from its own rail base toward the other rail.
 """
 import math
 
-from runtime.check import Rows, hole_cylinders, run_measure
+from runtime.check import GAP, Rows, hole_cylinders, run_measure
 from .catalogue import SIZES, LENGTHS
 
 TOL = 0.005
@@ -261,6 +261,10 @@ def evaluate(part, bodies, probes):
     spec = SIZES[part.model]
     rows = Rows()
     rails, blocks, nipples = body_names(part.blocks)
+    for item in ("block mass (kg)", "rail mass per length (kg/m)"):
+        rows.rows.append((GAP, item, "not published", "not checked", "", DIM,
+                          "DECLARED GAP: Chapter 2-12 prints neither mass nor density; "
+                          "no mass comparison or inferred density is claimed."))
     expected = rails + blocks + nipples
     for name in expected:
         rows.eq('one body ' + name, 1, 1 if name in bodies else 0, 'S203 p.203')

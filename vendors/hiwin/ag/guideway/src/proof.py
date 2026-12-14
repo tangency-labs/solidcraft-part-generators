@@ -58,9 +58,7 @@ def outline(code, pdf, spec):
     origin = (part.y_length / 2 - half_gap, float(values['HR']) / 2)
     paths = rail_paths(page_paths(str(pdf), spec['page']), part.model[2:4], spec['stroke_pt'])
     result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'], spec['size_mm'], origin, paths=paths)
-    if part.model.startswith('AG30'):
-        result = two_axis(result, origin)
-    return result
+    return two_axis(result, origin)
 
 
 def two_axis(result, origin):
@@ -72,6 +70,12 @@ def two_axis(result, origin):
         return tuple(o + (q - o) * f for q, o, f in zip(point, origin, factors))
 
     result['segments'] = [[kind, [stretch(q) for q in points]] for kind, points in result['segments']]
+    # Preserve a conservative half-stroke band after anisotropic calibration.
+    result['stroke_mm'] *= max(factors)
+    result['all_paths_mm'] = [
+        [op, width * max(factors), [[kind, [stretch(q) for q in points]]
+                                  for kind, points in items]]
+        for op, width, items in result.get('all_paths_mm', [])]
     return result
 
 
@@ -92,7 +96,8 @@ def notes(code, props, drw):
     part = parse(code)
     out = [f'Drawing x/y scale ratio {drw["scale_x_vs_y"]:.4f} from the printed WR and HR.',
            'Rail side profile and ball grooves are drawn-only values (half line width 0.27 mm).',
-           'The relief notch drawn in the middle of the AG25 rail base is not modeled.']
+           'Each drawing axis is calibrated independently; the stroke band uses the larger axis conversion.',
+           'The relief notch drawn in the middle of the AG25 rail base is not modeled; no full outline match is claimed.']
     if part.model.startswith('AG30'):
         out.append('AG30 has no end view of its own: the AG25C view is scaled to AG30 WR and HR; diagnostic only.')
     return out

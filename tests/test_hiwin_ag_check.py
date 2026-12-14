@@ -1,8 +1,9 @@
 """The checker against the recipes' own coordinates (offline), and against damaged ones."""
 import copy
 import unittest
+from unittest.mock import patch
 
-from runtime.check import CONFLICT, label
+from runtime.check import CONFLICT, GAP, label
 from tests import ag_recipe_eval as ev
 from vendors.hiwin.ag.guideway.src.catalogue import parse
 from vendors.hiwin.ag.guideway.src.check import circle, evaluate
@@ -28,10 +29,46 @@ class CheckTests(unittest.TestCase):
                 self.assertTrue(all(' H3 ' in name for name in conflicts))
 
     def test_two_by_two_grid_names_four_blocks(self):
-        bodies, _ = ev.run(parse(CODES[0]))
-        self.assertEqual({n for n in bodies if n.startswith('Block') and 'nipple' not in n},
-                         {'Block 1', 'Block 2', 'Block 3', 'Block 4'})
-        self.assertEqual(len([n for n in bodies if 'rail' in n]), 4)
+        for code in CODES[:5]:
+            with self.subTest(code=code):
+                part = parse(code)
+                commands = ev.recipe(part.model)
+                steel = [c['params']['body_name'] for c in commands
+                         if c['command'] == 'solid.box' and c['params']['operation'] == 'new']
+                self.assertEqual(steel, ['Block 1', 'Block 2', 'Block 3', 'Block 4'])
+                bodies, _ = ev.run(part)
+                self.assertEqual({n for n in bodies if n.startswith('Block') and 'nipple' not in n},
+                                 set(steel))
+                self.assertEqual(len([n for n in bodies if 'rail' in n]), 4)
+
+    def test_native_inspection_duplicate_fourth_block_is_a_failure(self):
+        from vendors.hiwin.ag.guideway.src import check as checker
+        for code in CODES[:5]:
+            with self.subTest(code=code):
+                part = parse(code)
+                bodies, probes = ev.run(part)
+                records = list(copy.deepcopy(bodies).values())
+                next(b for b in records if b['name'] == 'Block 4')['name'] = 'Block 3'
+
+                def measure(design, commands, out, stem):
+                    if stem == 'ag-bodies':
+                        return [dict(bodies=records)]
+                    return [{key: probes.get(c['params']['body'], {}).get(key, [])}
+                            for c in commands
+                            for key in [c['command'].split('.')[1]]]
+
+                with patch.object(checker, 'run_measure', side_effect=measure):
+                    names = [n for n, _, _ in failures(checker.check(part, None, None))]
+                self.assertIn('unique body names', names)
+                self.assertIn('one body Block 4', names)
+                self.assertIn('Block 4 L along X', names)
+
+    def test_unpublished_masses_are_gaps_never_passes(self):
+        part = parse(CODES[0])
+        rows = evaluate(part, *ev.run(part))
+        masses = [r for r in rows.rows if 'mass' in r[1]]
+        self.assertEqual(len(masses), 2)
+        self.assertTrue(all(r[0] == GAP and label(r[0]) == 'GAP' for r in masses))
 
     def test_every_printed_label_has_a_measured_row(self):
         part = parse('AG25H2R1000/R1000Z0PII')
