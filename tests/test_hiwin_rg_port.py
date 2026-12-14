@@ -618,7 +618,7 @@ class RGAuxiliaryAxes(unittest.TestCase):
             box = dict(min=[-b['L1']/2,-b['W']/2,b['H1']], max=[b['L1']/2,b['W']/2,b['H']])
             grease = dict(min=[-b['L']/2-float(detail['G']),-1,b['H']-float(detail['H2'])-1],
                           max=[-b['L']/2,1,b['H']-float(detail['H2'])+1])
-            bodies = [dict(name='Block 1', bbox=box),dict(name='Block 1 grease fitting (appearance, approximate)',bbox=grease)]
+            bodies = [dict(name='Block 1 front end envelope (appearance, approximate)', bbox=dict(min=[-b['L']/2,-b['W']/2,b['H1']], max=[-b['L1']/2,b['W']/2,b['H']])), dict(name='Block 1', bbox=box),dict(name='Block 1 grease fitting (appearance, approximate)',bbox=grease)]
             faces = {'Block 1': [dict(cylinder=dict(axis=[0,0,1],radius=1,
                      origin=[x*b['C']/2,y*b['B']/2,b['H']]))
                      for x in (-1,1) for y in (-1,1)]}
@@ -719,18 +719,34 @@ class RGFittingDatum(unittest.TestCase):
                         max=[center+b['L1']/2, b['W']/2, b['H']])),
                         dict(name=f'Block {i+1} grease fitting (appearance, approximate)', bbox=dict(
                             min=[center-b['L']/2-float(detail['G']), -1, b['H']-float(detail['H2'])-1],
-                            max=[center-b['L']/2, 1, b['H']-float(detail['H2'])+1]))]
+                            max=[center-b['L']/2, 1, b['H']-float(detail['H2'])+1])),
+                        dict(name=f'Block {i+1} front end envelope (appearance, approximate)', bbox=dict(
+                            min=[center-b['L']/2, -b['W']/2, b['H1']],
+                            max=[center-b['L1']/2, b['W']/2, b['H']]))]
                 def projection_rows():
                     return [r for r in RGIndependentRows.check.evaluate(part, dict(bodies=bodies), {}).rows
                             if 'G front projection' in r[1]]
                 with self.subTest(code=part.code):
                     self.assertEqual(len(projection_rows()), count)
                     self.assertTrue(all(r[0] is True for r in projection_rows()))
-                    for body in bodies[1::2]:
+                    for body in bodies[1::3]:
                         for bound in ('min', 'max'):
                             body['bbox'][bound][0] += .25
                     self.assertTrue(all(r[0] is False for r in projection_rows()))
-                    bodies[:] = bodies[::2]
+                    for body in bodies[1::3]:
+                        for bound in ('min', 'max'):
+                            body['bbox'][bound][0] -= .25
+                    # A moving end datum cannot be hidden by nominal L.
+                    for body in bodies[2::3]:
+                        body['bbox']['min'][0] += .25
+                    self.assertTrue(all(r[0] is False for r in projection_rows()))
+                    for body in bodies[2::3]:
+                        body['bbox']['min'][0] -= .25
+                    self.assertTrue(all(r[0] is True for r in projection_rows()))
+                    saved = bodies[:]
+                    bodies[:] = [body for body in saved if 'front end envelope' not in body['name']]
+                    self.assertTrue(all(r[0] is False for r in projection_rows()))
+                    bodies[:] = [body for body in saved if 'grease fitting' not in body['name']]
                     self.assertTrue(all(r[0] is False for r in projection_rows()))
 
 

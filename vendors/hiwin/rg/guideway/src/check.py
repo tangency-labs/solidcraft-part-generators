@@ -194,10 +194,12 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
             rows.num(name+' G', num(detail['G']),
                      grease['max'][0]-grease['min'][0] if grease else None, .005, source)
             # G is dimensioned from the front end face, not just the fitting's
-            # own bounds. A translated fitting of the right length must fail.
+            # own bounds. Measure the end envelope datum too: a displaced
+            # end face must fail even when the fitting has not moved.
+            front = bodies.get(name+' front end envelope (appearance, approximate)', {}).get('bbox')
             rows.num(name+' G front projection', num(detail['G']),
-                     center-part.block['L']/2-grease['min'][0]
-                     if center is not None and grease else None, .005, source)
+                     front['min'][0]-grease['min'][0]
+                     if front and grease else None, .005, source)
             rows.num(name+' H2', num(detail['H2']),
                      box['max'][2]-(grease['max'][2]+grease['min'][2])/2 if box and grease else None,
                      .005, source)
