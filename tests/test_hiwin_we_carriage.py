@@ -246,6 +246,23 @@ class Recipe(unittest.TestCase):
                                               label + ' cap seated on steel body')[0])
                         self.assertTrue(next(r for r in result if r[1] == 'L')[0])
 
+    def test_asymmetric_end_extensions_fail_even_with_correct_overall_length(self):
+        for model in MODELS:
+            for option in ('SS', 'ZZ', 'DD', 'KK'):
+                code = model + 'ZAP' + ('' if option == 'SS' else '+' + option)
+                for delta in (-.1, .1):
+                    def edit(bodies, faces):
+                        for name, edge in (('CapFront', 'min'), ('CapBack', 'max')):
+                            cap = next(b for b in bodies if b['name'] == name)
+                            cap['bbox'][edge][1] += delta
+                    with self.subTest(code=code, delta=delta):
+                        result = rows(code, edit)
+                        self.assertTrue(next(r for r in result if r[1] == 'L')[0])
+                        for end in ('front', 'back'):
+                            row = next(r for r in result if r[1] == end + ' end extension (L-L1)/2')
+                            self.assertFalse(row[0])
+                            self.assertIn('derived from L and L1', row[6])
+
     def test_displaced_middle_mounting_column_fails_for_every_six_hole_model(self):
         # Keep the outer B/C spans and every bore diameter/depth unchanged.
         # Move the middle bores and their floors together to isolate position.

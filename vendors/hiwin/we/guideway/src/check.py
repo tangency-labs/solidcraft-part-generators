@@ -290,6 +290,11 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
         inner = extent(cap, 1)[cap_edge]
         num(name + ' cap seated on steel body', 0, difference(inner, steel_edge),
             note='Contiguous end cap and steel body in the printed L/L1 side view')
+        outer = extent(cap, 1)[1 - cap_edge]
+        extension = difference(steel_edge, outer) if name == 'front' else difference(outer, steel_edge)
+        num(name + ' end extension (L-L1)/2', (float(spec['L']) - float(spec['L1'])) / 2,
+            extension, protection_source if spec.get('length_page') == '69' else source,
+            'Symmetric end extensions in the printed side view; derived from L and L1')
 
     # Rail channel: the innermost x-facing wall on each side, and its ceiling.
     walls = [f['centroid'][0] for f in block_faces
