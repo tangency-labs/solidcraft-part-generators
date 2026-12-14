@@ -49,7 +49,7 @@ fn check_type(fields) {           // -> series ("5" or "6"); refuses
     let typ = fields.part_type.to_upper();
     let last = ch(typ, typ.len() - 1);
     if last != "5" && last != "6" && last != "8" {
-        let shown = code_template(fields);
+        let shown = fields.code;
         refuse("invalid", `'${shown}': expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP`);
     }
     let types_here = sorted_list(plist("types" + last));
@@ -330,10 +330,21 @@ fn foreign(fields) {
     has_letter(tok)
 }
 
+// the code reads the fixed-length K and the type as one choice (so every code starts with a listed prefix);
+// split them here, and keep the code as written for the part number and the messages
+fn split_k(f) {
+    let t = f.part_type.to_upper();
+    f.code = code_template(f);
+    f.fixed = t.starts_with("K");
+    f.part_type = if f.fixed { t.sub_string(1) } else { t };
+    f
+}
+
 // ---- resolve: fields -> the configuration row and the parameter values -----------------------------------------
 fn resolve(fields) {
+    let fields = split_k(fields);
     if foreign(fields) {
-        let shown = code_template(fields);
+        let shown = fields.code;
         refuse("invalid", "`" + shown + "` is not a MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080 ordering code");
     }
     let typ = fields.part_type.to_upper();
@@ -367,7 +378,7 @@ fn resolve(fields) {
     let params = make_parameters(typ, prof, mk, length, fields.fixed, r, d);
     let ptype = (if fields.fixed { "K" } else { "" }) + typ;
     let desc = describe_part(ptype, tok, prof, mk, surface, material, length, r, d, tap_thread, tap_depth);
-    let pn = code_template(fields);
+    let pn = fields.code;
     #{ configuration: prof, parameters: params,
        properties: #{ part_number: pn, description: desc, material: material, surface: surface, tolerance: r.tolerance, notes: r.notes, type_name: ptype } }
 }
@@ -409,7 +420,7 @@ fn fields(configuration, parameters) {
     if parameters.wr_shift != "0 mm" { alts.push("FR"); }
     let prof = configuration;
     if parameters.part_type == "HFSP5" && parameters.mill_y == "1" { prof = prof.sub_string(2) + prof.sub_string(0, 2); }     // 2040 on its side: 4020
-    let f = #{ fixed: parameters.fixed == "1", part_type: parameters.part_type, profile: prof, length: parse_float(parameters.length.split(" ")[0]), alts: () };
+    let f = #{ part_type: (if parameters.fixed == "1" { "K" } else { "" }) + parameters.part_type, profile: prof, length: parse_float(parameters.length.split(" ")[0]), alts: () };
     if alts.len() > 0 { f.alts = join(alts, "-"); }
     f
 }
