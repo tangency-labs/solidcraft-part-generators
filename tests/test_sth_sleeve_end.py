@@ -48,9 +48,11 @@ class SleeveEnd(unittest.TestCase):
                 results.append({'distance_mm': float(part.spec['square_width'])})
             results.append({'distance_mm': 3})
             results.append({'distance_mm': 2})
+            if part.square:
+                results.append({'distance_mm': float(part.spec['square_width'])})
             with self.subTest(code=code), patch.object(check, 'run_measure', return_value=results) as run:
                 rows = check.check(part, 'design', 'out').rows
-                self.assertEqual(run.call_args.args[1][-1], check.sleeve_end_probe(part))
+                self.assertEqual(run.call_args.args[1][-2 if part.square else -1], check.sleeve_end_probe(part))
                 row = next(r for r in rows if r[1].startswith('sleeve end from'))
                 self.assertIs(row[0], False)
                 self.assertEqual(float(row[3]), 2)

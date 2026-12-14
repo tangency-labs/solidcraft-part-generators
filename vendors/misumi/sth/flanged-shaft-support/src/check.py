@@ -125,13 +125,15 @@ def thickness_probe(part):
         for x in (0, float(s['flange_t']))]}}
 
 
-def square_probe(part):
+def square_probe(part, direction=1):
     """Measure opposing diagonal flats directly; printed width K is normal to them."""
     from math import sqrt
+    if direction not in (-1, 1):
+        raise ValueError("square flat direction must be -1 or 1")
     q = float(part.spec['square_width'])/(2*sqrt(2))
     return {'command': 'inspect.measure', 'params': {'items': [
         {'type': 'face', 'body': part.code,
-         'point': [float(part.spec['flange_t'])/2, sign*q, sign*q]}
+         'point': [float(part.spec['flange_t'])/2, sign*q, direction*sign*q]}
         for sign in (-1, 1)]}}
 
 
@@ -202,10 +204,18 @@ def check(part, design, out):
         probes.append(square_probe(part))
     probes.append(sleeve_projection_probe(part))
     probes.append(sleeve_end_probe(part))
+    if part.square:
+        probes.append(square_probe(part, -1))
     result = run_measure(design, probes, out, 'sth-support')
     faces = result[1]['faces'] if isinstance(result[1], dict) else result[1][0]['faces']
     rows = evaluate(part, result[0], faces, result[2].get('distance_mm'),
                     result[3].get('distance_mm') if part.square else None)
-    rows.rows.extend(sleeve_projection_rows(part, result[-2].get('distance_mm')).rows)
-    rows.rows.extend(sleeve_end_rows(part, result[-1].get('distance_mm')).rows)
+    projection_index = 4 if part.square else 3
+    rows.rows.extend(sleeve_projection_rows(part, result[projection_index].get('distance_mm')).rows)
+    rows.rows.extend(sleeve_end_rows(part, result[projection_index+1].get('distance_mm')).rows)
+    if part.square:
+        rows.num('square flange width K Y-Z', float(part.spec['square_width']),
+                 result[-1].get('distance_mm'), .005,
+                 part.spec['source']+' p.'+part.spec['page'],
+                 'Opposite flats in the second printed K direction.')
     return rows
