@@ -4,7 +4,7 @@ PDF dependencies are loaded only when an outline is requested. Each size uses
 its own printed D scale; the reused artwork is not a dimensional bore claim.
 """
 from .straight import SIZES, catalogue
-from . import thrust_proof
+from . import thrust_proof, bronze_proof
 
 URL = 'https://us.misumi-ec.com/pdf/fa/2019/2019_US_0442_001.pdf'
 CLIPS = {'MPBZ': [382, 128, 424, 169],
@@ -17,6 +17,7 @@ DRAWINGS = {
 }
 
 DRAWINGS.update(thrust_proof.DRAWINGS)
+DRAWINGS.update(bronze_proof.DRAWINGS)
 
 
 def is_thrust(code):
@@ -24,6 +25,8 @@ def is_thrust(code):
 
 
 def drawing(code):
+    if code.strip().upper().startswith(('SHBZ', 'SHBR', 'SHFZ')):
+        return bronze_proof.drawing(code)
     if is_thrust(code):
         return thrust_proof.drawing(code)
     row = catalogue(code)
@@ -38,6 +41,8 @@ def outline(code, pdf, spec):
 
 
 def dimensions(code, props, drw):
+    if code.strip().upper().startswith(('SHBZ', 'SHBR', 'SHFZ')):
+        return bronze_proof.dimensions(code, props, drw)
     if is_thrust(code):
         return thrust_proof.dimensions(code, props, drw)
     row = catalogue(code)
@@ -52,6 +57,8 @@ def dimensions(code, props, drw):
 
 
 def independent(code, props, build):
+    if code.strip().upper().startswith(('SHBZ', 'SHBR', 'SHFZ')):
+        return bronze_proof.independent(code, props, build)
     if is_thrust(code):
         return thrust_proof.independent(code, props, build)
     catalogue(code)
@@ -59,6 +66,8 @@ def independent(code, props, build):
 
 
 def notes(code, props, drw):
+    if code.strip().upper().startswith(('SHBZ', 'SHBR', 'SHFZ')):
+        return bronze_proof.notes(code, props, drw)
     if is_thrust(code):
         return thrust_proof.notes(code, props, drw)
     row = catalogue(code)
