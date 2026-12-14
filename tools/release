@@ -8,6 +8,10 @@ packed and the release is refused. Out come, in DIR (default dist/):
   <library>-<version>.zip         the "folder" format, version 1, of the SolidCraft parts index (docs/library-format.md there):
                                   <folder>/<Vendor>/<SERIES generator>/<code>.sc|.step, each generator's README.md (its
                                   PROVENANCE.md) and preview.png, and a top-level README.md and LICENSE. No programs or scripts.
+                                  <folder>/Generators/<id>/: every generator package (generator.toml, its .sc model, its
+                                  sandboxed .rhai script and tables), the same files as the Workshop zip tools/workshop
+                                  writes, so a Parts Library install also makes the codes available to Insert From
+                                  Ordering Code (tangency-labs/solidcraft#32549).
   <library>-<version>.zip.sha256  sha256sum format
   <library>-card-<version>.png    the card picture (library.toml `card`, runtime/card.py), pinned in the manifest as release.artwork
   <publisher>/<library>.json      the manifest to add as libraries/<publisher>/<library>.json in tangency-labs/solidcraft-parts,
@@ -62,8 +66,22 @@ def vendor_name(g) -> str:
 def folder_name(g) -> str:
     return f"{g.dir.parent.name.upper()} {g.dir.name}"
 
+def workshop():
+    """tools/workshop as a module, for the package files it validates and ships."""
+    global _workshop
+    if _workshop is None:
+        import importlib.machinery, importlib.util
+        loader = importlib.machinery.SourceFileLoader("workshop_tool", str(ROOT / "tools" / "workshop"))
+        spec = importlib.util.spec_from_loader("workshop_tool", loader)
+        _workshop = importlib.util.module_from_spec(spec); loader.exec_module(_workshop)
+    return _workshop
+
+_workshop = None
+GENERATORS = "Generators"        # <folder>/Generators/<id>/: one generator package each
+PACKAGE_EXTS = {".toml", ".rhai", ".csv"}   # allowed only inside a package folder
 problems: list[str] = []
 rows = []
+packages: dict[str, str] = {}    # package id -> generator id
 for g in registry.generators():
     level, why = provenance.badge(g)
     if level is None:
@@ -97,6 +115,19 @@ for g in registry.generators():
     shutil.copyfile(g.dir / "PROVENANCE.md", gdir / "README.md")
     if (g.dir / "preview.png").exists():
         shutil.copyfile(g.dir / "preview.png", gdir / "preview.png")
+    for manifest in sorted(g.dir.glob("parametric/*/generator.toml")):
+        try:
+            model.build_design(manifest.parent)
+            m, pfiles = workshop().package_files(g, manifest.parent)
+        except (ValueError, OSError, model.ModelError) as ex:
+            problems.append(f"{g.id} package {manifest.parent.name}: {ex}"); continue
+        if m["id"] in packages:
+            problems.append(f"{g.id} package {m['id']}: the id is also used by {packages[m['id']]}"); continue
+        packages[m["id"]] = g.id
+        for name, data in pfiles.items():
+            dest = top / GENERATORS / m["id"] / name
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            dest.write_bytes(data)
     rows.append((vendor_name(g), folder_name(g), g, level, n))
 
 if problems:
@@ -115,6 +146,10 @@ lines = [f"# {lib['name']}", "", lib["description"], "",
          "| Folder | Generator | Level | Parts |", "|---|---|---|---|"]
 for v, f, g, level, n in rows:
     lines.append(f"| {v}/{f} | `{g.id}` {g.manifest['version']} | {level} | {n} |")
+if packages:
+    lines += ["", f"{GENERATORS}/ holds the generator packages ({', '.join(sorted(packages))}): type an ordering code in SolidCraft's",
+              "Insert Part From Ordering Code to get any listed size, not only the parts above. SolidCraft reads them from an installed",
+              "library, or copy one package folder into SolidCraft's generators folder."]
 lines += ["", "Manufacturer names and ordering codes are used only to say what each part is. This library is not made, endorsed or",
           "checked by the manufacturers. No manufacturer CAD file was used to make it.", "",
           f"Licence: {lib['license']} (LICENSE)."]
@@ -131,6 +166,8 @@ for p in files:
         problems.append(f"unsafe path {rel}")
     elif ext in PART_EXTS:
         parts += 1
+    elif ext in PACKAGE_EXTS and p.relative_to(top).parts[0] == GENERATORS and len(p.relative_to(top).parts) >= 3:
+        pass
     elif not (p.name[:1] in ".~" or ext in SIDE_EXTS or p.stem.lower() in SIDE_NAMES):
         problems.append(f"{rel}: not a part, picture or note (the parts index refuses it)")
 if problems:

@@ -78,6 +78,35 @@ tags = ["parts"]
         self.assertNotIn("commit", self.manifest()["release"])
         self.assertNotIn("artwork", self.manifest()["release"])
 
+    def test_generator_packages_ship_in_generators_folder(self):
+        # a design folder (parametric/<id>/) ships whole under <folder>/Generators/<id>/, the files tools/workshop zips,
+        # so a Parts Library install also gives Insert From Ordering Code its packages (solidcraft#32549)
+        toolrepo.copy_tools(self.root, ["workshop"])
+        model = self.root / "runtime/model.py"
+        model.write_text(model.read_text() + """
+def build_design(pkg, force=False):
+    import tomllib
+    out = Path(pkg) / tomllib.loads((Path(pkg) / "generator.toml").read_text())["model"]
+    out.write_text("model fixture")
+    return out
+""")
+        pkg = self.d + "/parametric/ab-part"
+        write(self.root, pkg + "/generator.toml", 'format = "solidcraft-generator/2"\nid = "ab-part"\nname = "AB part"\n'
+              'model = "ab-part.sc"\nscript = "generator.rhai"\n[[template]]\npattern = "AB-{n: int 1..9}"\n')
+        write(self.root, pkg + "/ab-part.recipe.json", '{"commands": []}\n')
+        write(self.root, pkg + "/generator.rhai", "fn resolve(fields) { fields }\n")
+        write(self.root, pkg + "/tables/sizes.csv", "key,a\n1,2\n")
+        write(self.root, self.d + "/sources.toml", "[[source]]\nid = \"S1\"\ncatalogue = \"Catalog\"\nurl = \"https://example.org/c.pdf\"\n")
+        r = self.run_()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        with zipfile.ZipFile(self.root / "dist/parts-2.3.4.zip") as z:
+            names = set(z.namelist())
+            for name in ("generator.toml", "ab-part.sc", "generator.rhai", "tables/sizes.csv", "PROVENANCE.md"):
+                self.assertIn("Catalog/Generators/ab-part/" + name, names)
+            self.assertNotIn("Catalog/Generators/ab-part/ab-part.recipe.json", names)
+            self.assertEqual(z.read("Catalog/Generators/ab-part/ab-part.sc"), b"model fixture")
+            self.assertIn("Generators/ holds the generator packages (ab-part)", z.read("Catalog/README.md").decode())
+
     def _card(self, width, height, pad=0):
         import struct, zlib
         def chunk(kind, data):

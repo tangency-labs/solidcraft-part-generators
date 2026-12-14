@@ -25,7 +25,7 @@ fn not_modeled(rule) {
 }
 
 fn resolve(fields) {
-    let code = fields.ordering_code.to_upper();
+    let code = (fields.series + fields.ordering_code).to_upper();
     code.trim();
     let groups = code.split("+");
     let options = read_options(groups);
@@ -37,7 +37,14 @@ fn resolve(fields) {
 }
 
 fn fields(configuration, parameters) {
-    #{ ordering_code: parameters.ordering_code }
+    // The template reads the series ("QH" blocks and sets, "HGR" rails) apart from the rest, so the
+    // code dialog can offer QH and HGR as prefixes; the design keeps the whole code.
+    let code = parameters.ordering_code.to_upper();
+    if code.starts_with("HGR") {
+        #{ series: "HGR", ordering_code: code.sub_string(3) }
+    } else {
+        #{ series: "QH", ordering_code: code.sub_string(2) }
+    }
 }
 
 // Accessory groups: +ZZ, +KK/E2, +KK/E2+RC.

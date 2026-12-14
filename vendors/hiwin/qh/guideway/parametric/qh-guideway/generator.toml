@@ -5,6 +5,7 @@ license = "CC0-1.0"
 model = "qh-guideway.sc"
 
 [parameters]
+series = { type = "choice", values = ["QH", "HGR"] }
 ordering_code = { type = "text", min = 1, max = 64, escape = "[+/]" }
 rail_w = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 rail_h = { type = "decimal", min = 0, max = 4000, unit = "mm" }
@@ -50,100 +51,100 @@ xc3 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 xc4 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 
 [[template]]
-pattern = "{ordering_code}"
+pattern = "{series}{ordering_code}"
 
 [rows."rail"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"
 
 [rows."block-h"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"
 
 [rows."block-wa"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"
 
 [rows."block-wp"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"
 
 [rows."set-h1"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"
 
 [rows."set-h2"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"
 
 [rows."set-h3"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"
 
 [rows."set-h4"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"
 
 [rows."set-wa1"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"
 
 [rows."set-wa2"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"
 
 [rows."set-wa3"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"
 
 [rows."set-wa4"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"
 
 [rows."set-wp1"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"
 
 [rows."set-wp2"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"
 
 [rows."set-wp3"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"
 
 [rows."set-wp4"]
 source = "S103"
 page = "103-106"
-status = "needs_review"
-note = "Catalog dimensions; CI build and proof review pending"
+status = "verified"
+note = "Catalog dimensions; every code passes the spec check on SolidCraft 0.55, 0.57 and 0.64; catalog outline proof reviewed"

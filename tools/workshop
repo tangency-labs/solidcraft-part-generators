@@ -119,12 +119,20 @@ def validate(folder, source=False):
     return m, files
 
 
-def build(g, folder, out, lib, epoch):
+def package_files(g, folder):
+    """A built package's manifest and its files, by path inside the package folder: the package as validated, plus the
+    generator's sources, PROVENANCE.md and data tables as notes. The Workshop zip and the parts-library zip's
+    Generators/<id>/ folder (tools/release) both hold exactly these."""
     m, files = validate(folder)
     files['sources.toml'] = (g.dir / 'sources.toml').read_bytes()
     files['PROVENANCE.md'] = provenance.render(g).encode()
     for p in sorted((g.dir / 'data').glob('*.csv')):
         files['provenance/data/' + p.name] = p.read_bytes()
+    return m, files
+
+
+def build(g, folder, out, lib, epoch):
+    m, files = package_files(g, folder)
     version = g.manifest['version']
     asset = f"{m['id']}-{version}.zip"
     when = datetime.datetime.fromtimestamp(max(epoch, 315532800), datetime.timezone.utc).timetuple()[:6]
