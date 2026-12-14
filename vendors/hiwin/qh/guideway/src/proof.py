@@ -182,6 +182,19 @@ def notes(code, props, drw):
             'the exterior and channel boundary remain in the comparison.',
             'The catalog draws the depth T step lower than the printed T; the model follows the printed value.',
         ]
+    if part.kind == 'block':
+        chamfers = ('The catalog draws block corner chamfers but does not dimension them; '
+                    'the model has sharp corners')
+        maximum = {'QHH25CAZAC': '1.22', 'QHW25CAZAC': '0.97'}.get(code)
+        if maximum:
+            chamfers += f'; this accounts for the {maximum} mm maximum.'
+        else:
+            chamfers += '; these outline differences remain visible in the comparison.'
+        text.append(chamfers)
+        text.append('No block corner chamfer size or general chamfer standard was found in '
+                    'QH pp.94-106 or the general technical pages. Table 2-5-21 on p.102 '
+                    'limits fillets on mating mounting surfaces; it does not dimension '
+                    'the block corner chamfers.')
     if part.kind != 'block':
         text.append('The size-25 rail reference is 23 by 22 mm. Its aspect ratio '
                     'differs from size 20 (20 by 17.5 mm), giving a scale ratio '

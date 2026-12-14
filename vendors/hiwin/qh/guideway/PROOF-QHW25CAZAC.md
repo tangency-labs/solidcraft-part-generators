@@ -10,7 +10,7 @@ This file is the proof without the vendor's drawing. The full page, with the dra
 SC_CLI=<solidcraft-cli> tools/proof QHW25CAZAC    # writes .proof/QHW25CAZAC/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
 ```
 
-**Verdict.** NOT all matching: outline distance. Declared gaps (shown, not counted as matching): block 1 N; block 1 block_kg. Listed differences and gaps: 7.
+**Verdict.** NOT all matching: outline distance. Declared gaps (shown, not counted as matching): block 1 N; block 1 block_kg. Listed differences and gaps: 9.
 
 ## Outline against the drawing
 
@@ -39,8 +39,10 @@ Section of the inserted part: area 1362.991 mm², Iu 94240.7 mm⁴, Iv 524456.3 
 3. Rail and channel profiles, end cap drop and width, side step and flange body are drawn-only values measured from the p.103/p.104 vectors (data/drawn.csv, data/profiles.csv).
 4. The end view also shows end cap screws, the grease nipple, seal lips and top surface recesses, which are not modeled and are excluded from block outline comparison. Rail paths, hidden lines and end-cap seams are also excluded; the exterior and channel boundary remain in the comparison.
 5. The catalog draws the depth T step lower than the printed T; the model follows the printed value.
-6. Mass GAP: block .59 kg per block, printed p.104 (S104); the chapter states no density; no mass is compared.
-7. N GAP: a standalone block has no rail side from which to measure N; the independent N measurement applies to assemblies only.
+6. The catalog draws block corner chamfers but does not dimension them; the model has sharp corners; this accounts for the 0.97 mm maximum.
+7. No block corner chamfer size or general chamfer standard was found in QH pp.94-106 or the general technical pages. Table 2-5-21 on p.102 limits fillets on mating mounting surfaces; it does not dimension the block corner chamfers.
+8. Mass GAP: block .59 kg per block, printed p.104 (S104); the chapter states no density; no mass is compared.
+9. N GAP: a standalone block has no rail side from which to measure N; the independent N measurement applies to assemblies only.
 
 ## The generator's spec check on the inserted part (20 of 20 pass, 2 declared gaps)
 

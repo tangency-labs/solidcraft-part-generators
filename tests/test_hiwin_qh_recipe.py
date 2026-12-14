@@ -631,7 +631,8 @@ class PackageLimitTests(unittest.TestCase):
                 self.assertLessEqual(depth, limit)
 
     def test_file_sizes_and_parameter_count(self):
-        for path in GEN.rglob('*'):
+        # the SolidCraft package is the design folders under parametric/; shots/ and PROOF pages are not in it
+        for path in (GEN/'parametric').rglob('*'):
             if path.is_file() and '__pycache__' not in path.parts:
                 with self.subTest(path=path.name):
                     self.assertLess(path.stat().st_size, 200*1024)
@@ -772,6 +773,15 @@ class ProofDefinitionTests(unittest.TestCase):
                 self.assertIn('does not independently establish', notes[0])
                 self.assertTrue(any('scale ratio' in note for note in notes))
                 self.assertTrue(any('Mass GAP' in note for note in notes))
+
+    def test_proof_discloses_undimensioned_corner_chamfers(self):
+        for code, maximum in (('QHH25CAZAC', '1.22'), ('QHW25CAZAC', '0.97')):
+            with self.subTest(code=code):
+                notes = proof.notes(code, {}, {'scale_x_vs_y': 1.0, 'stroke_mm': .36})
+                self.assertIn('The catalog draws block corner chamfers but does not dimension '
+                              'them; the model has sharp corners; this accounts for the '
+                              f'{maximum} mm maximum.', notes)
+                self.assertTrue(any('mating mounting surfaces' in note for note in notes))
 
     def test_proof_discloses_published_masses_and_standalone_gap(self):
         for code in VALID:
