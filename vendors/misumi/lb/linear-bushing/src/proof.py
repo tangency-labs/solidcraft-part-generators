@@ -87,7 +87,7 @@ def independent(code, props, build):
 def notes(code, props, drw):
     if parse(code).design_name == 'compact':
         return ['Page 376 shared end view; outer rim only, scaled by D on both axes. Axial overlay pending.',
-                'Chamfers, internal rolling elements and mass remain declared check GAPs. No drawn-only dimensions inferred.']
+                'Chamfer legs use native straight seams when available; missing or ambiguous seams remain declared GAPs. Internal rolling elements and mass remain declared GAPs. No drawn-only dimensions inferred.']
     if parse(code).design_name == 'short':
         return ['Short outer-rim overlay only, scaled by D on both axes; no axial drawing match claimed.',
                 'Section at one quarter length avoids the center groove and end rounds.',

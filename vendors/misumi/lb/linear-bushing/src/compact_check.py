@@ -16,6 +16,56 @@ def sleeve_volume(spec):
     # Two triangular corners revolved about X (Pappus's centroid theorem).
     return volume - 2*math.pi*chamfer**2*(outside/2-chamfer/3)
 
+def end_chamfers(reply, length, outside_radius):
+    """Measure straight meridian seams without selecting by expected chamfer size.
+
+    Return axial and radial legs separately: an incorrect angle must fail even
+    when one leg matches. Missing or ambiguous seams cannot certify a chamfer.
+    """
+    ends = [[], []]
+    if outside_radius is None:
+        return [None, None]
+    for edge in reply.get('edges', []):
+        points = [edge.get(key) for key in ('start', 'mid', 'end')]
+        if any(point is None for point in points):
+            continue
+        a, mid, b = points
+        axial = abs(b[0]-a[0])
+        radial = [math.hypot(p[1], p[2]) for p in (a, b)]
+        leg = abs(radial[1]-radial[0])
+        if min(axial, leg) < 1e-7:
+            continue
+        # Exclude arcs and circumferential/helical edges. A meridian seam is
+        # straight and lies on one radial ray about the sleeve axis.
+        if math.dist(mid, [(a[i]+b[i])/2 for i in range(3)]) > 1e-7:
+            continue
+        chord = math.dist(a, b)
+        if abs(edge.get('length', -1)-chord) > 1e-7:
+            continue
+        if abs(chord-math.hypot(axial, leg)) > 1e-7:
+            continue
+        if abs(max(radial)-outside_radius) > 1e-6:
+            continue
+        for index, datum in enumerate((0, length)):
+            near, far = sorted((a, b), key=lambda p: abs(p[0]-datum))
+            if abs(near[0]-datum) > 1e-6:
+                continue
+            if math.hypot(near[1], near[2]) >= math.hypot(far[1], far[2]):
+                continue
+            if not 0 <= far[0] <= length:
+                continue
+            ends[index].append((axial, leg))
+    measured = []
+    for candidates in ends:
+        if not candidates or any(max(v[i] for v in candidates)-min(v[i] for v in candidates)
+                                 > 1e-6 for i in (0, 1)):
+            measured.append(None)
+        else:
+            measured.append(tuple(sum(v[i] for v in candidates)/len(candidates)
+                                  for i in (0, 1)))
+    return measured
+
+
 def check(part, design, out):
     commands = [{'command':'inspect.measure','params':{}},
                 {'command':'model.faces','params':{'body':part.code}},
@@ -105,8 +155,18 @@ def check(part, design, out):
                  distances[3] if len(distances) > 3 else None, .005, 'S3 p.376',
                  'Nominal layout consistency: centered groove pair gives (L-B)/2-W; '
                  'derived from printed dimensions, not an additional catalog tolerance.')
+    chamfers = end_chamfers(result[2], length, (hi[1]-lo[1])/2 if lo and hi else None)
+    for label, legs in zip(('first', 'last'), chamfers):
+        if legs is None:
+            rows.rows.append(('GAP', 'end_c ' + label, part.spec['end_c'], '-', '',
+                              'S3 p.376', 'DECLARED GAP: Missing or ambiguous straight '
+                              'meridian chamfer seam; neither leg can be certified.'))
+        else:
+            for axis, actual in zip(('axial', 'radial'), legs):
+                rows.num('end_c ' + label + ' ' + axis, float(part.spec['end_c']),
+                         actual, .005, 'S3 p.376',
+                         'Independent native straight seam leg; both legs establish the chamfer angle.')
     for key, reason in (
-        ('end_c', 'End chamfer seam measurement pending; no radius is substituted.'),
         ('mass_g', 'No cited density; rolling elements and seals omitted.'),
         ('dynamic_n', 'Requires physical testing.'),
         ('static_n', 'Requires physical testing.'),

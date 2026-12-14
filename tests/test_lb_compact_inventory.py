@@ -60,3 +60,68 @@ class CompactInventory(unittest.TestCase):
                 self.assertLess(chamfer, radius-bore)
                 self.assertGreater(checker.sleeve_volume(row), 0)
                 self.assertLess(checker.sleeve_volume(row), 3.141593*(radius**2-bore**2)*float(row['length']))
+
+
+class CompactChamferMeasurement(unittest.TestCase):
+    def setUp(self):
+        gen = next(g for g in registry.generators()
+                   if g.id == 'misumi.lb.linear-bushing')
+        self.measure = gen.module('compact_check').end_chamfers
+
+    @staticmethod
+    def seam(a, b):
+        import math
+        return {'start': a, 'mid': [(x+y)/2 for x, y in zip(a, b)],
+                'end': b, 'length': math.dist(a, b)}
+
+    def test_both_ends_and_wrong_angle_remain_measurable(self):
+        edges = [self.seam([0, 4.8, 0], [.2, 5, 0]),
+                 self.seam([19.8, 5, 0], [20, 4.7, 0])]
+        values = self.measure({'edges': edges}, 20, 5)
+        for actual, expected in zip(values, ((.2, .2), (.2, .3))):
+            for value, target in zip(actual, expected):
+                self.assertAlmostEqual(value, target)
+
+    def test_curves_interior_edges_and_ambiguous_seams_do_not_certify(self):
+        good = self.seam([0, 4.8, 0], [.2, 5, 0])
+        curved = dict(good, mid=[.1, 4.95, 0])
+        interior = self.seam([3, 4.8, 0], [3.2, 5, 0])
+        circumferential = self.seam([0, 0, 4.8], [.2, 5, 0])
+        self.assertEqual(self.measure({'edges': [curved, interior, circumferential]}, 20, 5),
+                         [None, None])
+        other = self.seam([0, 4.7, 0], [.3, 5, 0])
+        self.assertEqual(self.measure({'edges': [good, other]}, 20, 5), [None, None])
+        self.assertEqual(self.measure({}, 20, None), [None, None])
+
+    def test_every_catalog_size_at_rotated_seam(self):
+        import math
+        gen = next(g for g in registry.generators()
+                   if g.id == 'misumi.lb.linear-bushing')
+        for row in gen.module('bushing').read('compact_sizes'):
+            length, radius, chamfer = (float(row['length']),
+                                       float(row['outer_d'])/2, float(row['end_c']))
+            for turn in (0, .7, 2.1):
+                def point(x, r):
+                    return [x, r*math.cos(turn), r*math.sin(turn)]
+                edges = [self.seam(point(0, radius-chamfer), point(chamfer, radius)),
+                         self.seam(point(length-chamfer, radius), point(length, radius-chamfer))]
+                with self.subTest(size=row['key'], turn=turn):
+                    for legs in self.measure({'edges': edges}, length, radius):
+                        self.assertIsNotNone(legs)
+                        for value in legs:
+                            self.assertAlmostEqual(value, chamfer)
+
+    def test_checker_reports_measured_legs_and_preserves_missing_seam_gap(self):
+        from unittest.mock import patch
+        gen = next(g for g in registry.generators()
+                   if g.id == 'misumi.lb.linear-bushing')
+        checker = gen.module('compact_check')
+        part = gen.module('bushing').parse('LMK6')
+        # All other measurements are deliberately absent; this test isolates
+        # chamfer reporting without substituting expected geometry for them.
+        reply = [{}, {'faces': []}, {'edges': []}]
+        with patch.object(checker, 'run_measure', return_value=reply):
+            states = {r[1]: r[0] for r in checker.check(part, None, None).rows}
+        self.assertEqual(states['end_c first'], 'GAP')
+        self.assertEqual(states['end_c last'], 'GAP')
+        self.assertIs(states['shaft bore'], False)
