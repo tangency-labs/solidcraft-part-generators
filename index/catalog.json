@@ -2,6 +2,57 @@
  "schema": 1,
  "generators": [
   {
+   "id": "hiwin.mg.rail-set",
+   "name": "HIWIN MG miniature linear guide: rail with blocks",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Linear guide",
+    "Linear rail",
+    "Miniature guide",
+    "MGN",
+    "Block"
+   ],
+   "keywords": [
+    "linear guideway",
+    "miniature rail",
+    "carriage",
+    "slider",
+    "HIWIN MGN rail set"
+   ],
+   "matches": [
+    {
+     "id": "mgn-set",
+     "generator": "rail-set",
+     "pattern": "^MGN\\s*(?P<size>7|9|12|15)\\s*(?P<block>[CH])\\s*E?\\s*(?P<blocks>\\d+)\\s*R\\s*(?P<length>\\d{2,4})",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "block": "{block}",
+      "blocks": "{blocks}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "MGN12H2R300Z0C",
+      "MGN9C1R195ZFH",
+      "MGN15H1R200Z0C"
+     ],
+     "negative_examples": [
+      "MGN12",
+      "MGW12H2R300",
+      "MGNR12",
+      "MGN12H"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/mg/rail-set",
+   "level": "Checked",
+   "sources_hash": "sha256:7cb15f6724280b1e1b1249bcd26bbc3db8da0eb366b2efd5138e96e7a6f0d6f0"
+  },
+  {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
    "version": "0.1.0",
