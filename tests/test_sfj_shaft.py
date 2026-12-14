@@ -18,6 +18,65 @@ from sfj_test.shaft import TAP, STEP, STEP_TYPES
 
 
 class ShaftTests(unittest.TestCase):
+    def test_valid_code_template_captures_and_type_tables(self):
+        """Keep CI's valid codes aligned with the packaged reader inputs."""
+        import csv
+        import tomllib
+        from runtime.fieldtemplate import Template
+        designs = {}
+        for design in (SRC.parent / 'parametric').iterdir():
+            manifest = tomllib.loads((design / 'generator.toml').read_text())
+            templates = [Template.parse(row['pattern'], choices={k: v['values'] for k, v in manifest['parameters'].items() if v['type'] == 'choice'}, parameters=manifest['parameters'])
+                         for row in manifest['template']]
+            with (design / 'tables/types.csv').open(newline='') as stream:
+                types = {row['key'] for row in csv.DictReader(stream)}
+            designs[design.name] = templates, types
+        checked = 0
+        for raw in (SRC.parent / 'codes.txt').read_text().splitlines():
+            code = raw.strip()
+            if not code or code.startswith(('#', '!')):
+                continue
+            part = parse(code)
+            if part.step_p:
+                name = 'end-stepped-shaft'
+            elif part.family:
+                name = 'end-tapped-shaft'
+            elif part.flat_end is not None:
+                name = 'two-set-flat-shaft'
+            elif part.flat_length is not None:
+                name = 'set-flat-shaft'
+            elif part.flat_at is not None:
+                name = 'wrench-shaft'
+            else:
+                name = 'straight-shaft'
+            templates, types = designs[name]
+            with self.subTest(code=code, design=name):
+                captures = next((m for t in templates if (m := t.match(code)) is not None), None)
+                self.assertIsNotNone(captures)
+                self.assertEqual(captures['part_type'], part.part_type)
+                self.assertEqual(str(captures['size']), part.size)
+                self.assertIn(part.base_type, types)
+            checked += 1
+        self.assertGreater(checked, 1000)
+
+    def test_type_choices_preserve_economy_refusals(self):
+        from runtime.fieldtemplate import load
+        import re
+        for design in (SRC.parent / 'parametric').iterdir():
+            templates = load(design)
+            for code in REFUSALS:
+                match = templates.match(code)
+                # The geometry-specific template need not accept every code,
+                # but every capture must preserve its complete type prefix.
+                if match is not None:
+                    with self.subTest(design=design.name, code=code):
+                        self.assertEqual(match[1]['part_type'], re.match(r'[A-Z-]+', code)[0])
+        templates = load(SRC.parent / 'parametric/straight-shaft')
+        for prefix in ('E-', 'C-'):
+            for typ in TYPES:
+                code = prefix + typ + '13-100'
+                self.assertEqual(templates.match(code)[1]['part_type'], prefix + typ)
+
     def test_configuration_activations_reference_preceding_rows(self):
         recipes = sorted((SRC.parent / 'parametric').glob('*/*.recipe.json'))
         self.assertEqual(len(recipes), 6)
