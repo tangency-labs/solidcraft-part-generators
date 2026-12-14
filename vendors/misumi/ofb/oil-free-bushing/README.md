@@ -67,3 +67,11 @@ the two-hole or four-hole artwork from its printed mounting count. Each
 size uses printed H in both axes at X=0. These hooks do not validate axial
 end details or certify schematic bore, mounting or graphite proportions.
 Other modeled families still need drawing hooks.
+
+SHTZ and SHTNZ front hooks cover all 16 listed sizes and 50 size/length
+combinations (S450, printed US p.450). Round flanges use H in both axes;
+compact flanges use nominal D+6 horizontally and H vertically. Separate
+axis scales expose schematic distortion: for SHTNZ6-15 the x/y scale
+ratio is 1.197726, so the artwork is not to scale against these labels.
+Printed labels win. These diagnostic hooks do not establish a drawing
+match or verify mounting geometry, end details or native insertion.
