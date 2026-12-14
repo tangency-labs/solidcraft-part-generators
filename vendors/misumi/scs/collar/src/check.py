@@ -11,7 +11,9 @@ from .catalog import _rows, slit_selection
 
 def _length_row(rows, label, low, high, observations, source):
     """An unavailable probe is a GAP; a measured mismatch remains a failure."""
-    note = 'Printed bounds ' + str(low) + ' to ' + str(high) + ' mm'
+    basis = ('Derived from printed P and centered mounting pattern; bounds '
+             if label.startswith('mounting offset ') else 'Printed bounds ')
+    note = basis + str(low) + ' to ' + str(high) + ' mm'
     actual = observations.get(label)
     if actual is None:
         rows.rows.append((GAP, label, str(low) + ' to ' + str(high), '-', '',
@@ -97,6 +99,9 @@ def mounting_requirements(code, family):
             high += tolerance
         bounds[label] = (low, high)
     if family == 'counterbored':
+        # Derived from P and the centered mounting pattern in the cited view.
+        bounds['mounting offset left'] = (float(spec['P']) / 2,) * 2
+        bounds['mounting offset right'] = bounds['mounting offset left']
         for label in ('d1', 'd2'):
             interval = bounds.pop(label)
             for side in ('left', 'right'):
@@ -189,6 +194,9 @@ def remaining_requirements(code, family):
         interval = bounds.pop('S')
         bounds['S left'] = interval
         bounds['S right'] = interval
+        # Derived from P and the centered mounting pattern in the cited view.
+        bounds['mounting offset left'] = (float(spec['P']) / 2,) * 2
+        bounds['mounting offset right'] = bounds['mounting offset left']
     bounds['counterbore diameter'] = (2 * float(spec['R']),) * 2
     if family != 'urethane':
         bounds['screw axial position'] = (float(spec['b' if family == 'shoulder' else 'B']) / 2,) * 2
@@ -314,16 +322,19 @@ def cylinder_observations(faces, family):
         if family == 'through-holes' and len(left) == len(right) == 1:
             observations['S left'] = 2 * left[0]['radius']
             observations['S right'] = 2 * right[0]['radius']
+            observations['mounting offset left'] = -left[0]['origin'][0]
+            observations['mounting offset right'] = right[0]['origin'][0]
             observations['P'] = right[0]['origin'][0] - left[0]['origin'][0]
         paired = lambda group: (len(group) == 2 and
                                   group[0]['radius'] < group[1]['radius'] and
                                   all(abs(group[0]['origin'][i] - group[1]['origin'][i]) < 1e-6
                                       for i in (0, 1)))
-        if paired(left) and paired(right):
+        if family == 'counterbored' and paired(left) and paired(right):
             # Keep each side as an independent observation: never average a mismatch away.
             for side, group in (('left', left), ('right', right)):
                 observations['d1 ' + side] = 2 * group[0]['radius']
                 observations['d2 ' + side] = 2 * group[1]['radius']
+                observations['mounting offset ' + side] = abs(group[0]['origin'][0])
             observations['P'] = right[0]['origin'][0] - left[0]['origin'][0]
     if family == 'counterbored':
         top = sorted((c for c in axial if abs(c['origin'][0]) < 1e-6
