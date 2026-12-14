@@ -202,8 +202,17 @@ def evaluate_block(part, measurement, faces, nipple=None):
                             nearby.append(dict(index=index, keys=sorted(face),
                                                centroid=center, normal=face.get('plane_normal'),
                                                cylinder=cylinder))
+                    # A flange underside may be one shared face whose centroid is
+                    # far from every bore. Preserve those observations for CI
+                    # diagnosis without treating proximity as containment.
+                    horizontal = [dict(index=j, centroid=f.get('centroid'),
+                                       normal=f.get('plane_normal'))
+                                  for j, f in enumerate(faces)
+                                  if f.get('plane_normal')
+                                  and abs(f['plane_normal'][2]) > .999]
                     diagnostic = (f'Unresolved access ceiling at {point}: nearby horizontal faces '
-                                  f'and cylinders {nearby}; measured depth candidates '
+                                  f'and cylinders {nearby}; all horizontal faces {horizontal}; '
+                                  f'measured depth candidates '
                                   f'{floor_depths(faces, point[0], point[1], diameter, top, lo[2])}; '
                                   f'printed T1 requires ceiling Z={top - float(spec["T1"]):g} '
                                   f'below measured top Z={top:g}; '
