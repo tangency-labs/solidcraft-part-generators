@@ -92,6 +92,9 @@ def end_round_radii(reply, length, outside_radius):
 
 
 def check(part, design, out):
+    if part.design_name == "compact":
+        from .compact_check import check as compact_check
+        return compact_check(part, design, out)
     if part.design_name == "short":
         from .short_check import check as short_check
         return short_check(part, design, out)

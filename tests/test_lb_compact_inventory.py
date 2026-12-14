@@ -34,5 +34,29 @@ class CompactInventory(unittest.TestCase):
                         self.assertEqual(citation['page'], '376')
                         self.assertEqual(citation['status'], 'labelled')
                 for grease in ('', 'L', 'G', 'H'):
-                    with self.assertRaisesRegex(ValueError, 'valid type, not modelled'):
-                        reader.parse(typ + row['shaft_d'] + grease)
+                    part = reader.parse(typ + row['shaft_d'] + grease)
+                    self.assertEqual(part.design_name, 'compact')
+                    self.assertEqual(part.spec, row)
+
+    def test_recipe_chamfers_fit_every_size(self):
+        import json
+        gen = next(g for g in registry.generators()
+                   if g.id == 'misumi.lb.linear-bushing')
+        commands = json.loads((gen.dir / 'parametric/compact/compact.recipe.json').read_text())['commands']
+        self.assertFalse(any(c['command'] == 'sketch.fillet' for c in commands))
+        configurations = {c['params']['name']: c['params']['values'] for c in commands
+                          if c['command'] == 'config.row'}
+        checker = gen.module('compact_check')
+        for row in gen.module('bushing').read('compact_sizes'):
+            with self.subTest(size=row['key']):
+                values = configurations[row['key']]
+                for key in ('shaft_d', 'outer_d', 'length', 'groove_span', 'groove_w', 'groove_d', 'end_c'):
+                    self.assertEqual(float(values['param:'+key]), float(row[key]))
+                radius = float(row['outer_d'])/2
+                bore = float(row['shaft_d'])/2
+                chamfer = float(row['end_c'])
+                end_land = (float(row['length'])-float(row['groove_span']))/2-float(row['groove_w'])
+                self.assertLess(chamfer, end_land)
+                self.assertLess(chamfer, radius-bore)
+                self.assertGreater(checker.sleeve_volume(row), 0)
+                self.assertLess(checker.sleeve_volume(row), 3.141593*(radius**2-bore**2)*float(row['length']))

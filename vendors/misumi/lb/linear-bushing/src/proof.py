@@ -3,7 +3,7 @@
 This view proves only the outside diameter. Seal and ball paths do not
 represent the simplified shaft bore and are deliberately excluded.
 """
-from .bushing import parse, SIZES, SHORT_SIZES
+from .bushing import parse, SIZES, SHORT_SIZES, COMPACT_SIZES
 
 DRAWINGS = {
     key: dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf',
@@ -22,8 +22,21 @@ SHORT_DRAWINGS = {
 }
 
 
+COMPACT_DRAWINGS = {
+    key: dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_0376.pdf',
+              page=0, clip=[491, 162, 524, 195], stroke_pt=.567,
+              size_mm=(float(row['outer_d']), float(row['outer_d'])),
+              origin_mm=(0, 0))
+    for key, row in COMPACT_SIZES.items()
+}
+
+
 def drawing(code):
     part = parse(code)
+    if part.design_name == 'compact':
+        return dict(COMPACT_DRAWINGS[part.size], plane='x',
+                    at=float(part.spec['length'])/2, pad=.1,
+                    source_html='MISUMI 2019 US catalog, printed page 376; shared outer rim only')
     if part.design_name == 'short':
         return dict(SHORT_DRAWINGS[part.size], plane='x',
                     at=float(part.spec['length'])/4, pad=.1,
@@ -72,6 +85,9 @@ def independent(code, props, build):
 
 
 def notes(code, props, drw):
+    if parse(code).design_name == 'compact':
+        return ['Page 376 shared end view; outer rim only, scaled by D on both axes. Axial overlay pending.',
+                'Chamfers, internal rolling elements and mass remain declared check GAPs. No drawn-only dimensions inferred.']
     if parse(code).design_name == 'short':
         return ['Short outer-rim overlay only, scaled by D on both axes; no axial drawing match claimed.',
                 'Section at one quarter length avoids the center groove and end rounds.',

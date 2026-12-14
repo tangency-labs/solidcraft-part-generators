@@ -8,10 +8,11 @@ def read(name):
     with (DATA / (name+'.csv')).open() as stream:
         return list(csv.DictReader(stream))
 SIZES = {r['key']: r for r in read('sizes')}
+COMPACT_SIZES = {r['key']: r for r in read('compact_sizes')}
 SHORT_SIZES = {r['key']: r for r in read('short_sizes')}
 TYPES = {r['key']: r for r in read('types')}
 from .pending import UNMODELED_SPREADS
-UNMODELLED = frozenset(UNMODELED_SPREADS) - {'LMUT', 'SLMUT'}
+UNMODELLED = frozenset(UNMODELED_SPREADS) - {'LMUT', 'SLMUT', 'LMK', 'LMKW'}
 @dataclass(frozen=True)
 class Bushing:
     code: str
@@ -21,6 +22,8 @@ class Bushing:
     design_name: str = 'straight'
     @property
     def spec(self):
+        if self.design_name == 'compact':
+            return COMPACT_SIZES[self.size]
         return (SHORT_SIZES if self.design_name == 'short' else SIZES)[self.size]
 def parse(code, **opts):
     code = code.strip().upper()
@@ -39,6 +42,11 @@ def parse(code, **opts):
         if key not in SHORT_SIZES:
             raise ValueError('ordering rule: short shaft sizes are 6, 8, 10, 12, 13, 16 and 20 mm')
         return Bushing(code, typ, key, grease or 'NONE', 'short')
+    if typ in ('LMK', 'LMKW'):
+        key = ('compact_single' if typ == 'LMK' else 'compact_double') + size
+        if key not in COMPACT_SIZES:
+            raise ValueError('ordering rule: compact shaft sizes are 6, 8, 10, 12 and 16 mm')
+        return Bushing(code, typ, key, grease or 'NONE', 'compact')
     if typ in UNMODELLED:
         raise ValueError('valid type, not modelled')
     if typ not in TYPES:

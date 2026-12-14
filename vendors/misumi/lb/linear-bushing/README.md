@@ -116,3 +116,5 @@ outlines share this table, but their shape and hole-count rules still need
 recipes and independent checks. This inventory does not establish type or
 option availability. Tolerances, ratings, accuracy and masses for these
 flanged types remain to be transcribed. No flanged code is enabled by it.
+
+Compact LMK/LMKW sleeves: page 376 sizes 6, 8, 10, 12 and 16, each with optional L/G/H grease. Separate compact recipe uses printed end chamfers (C), not standard sleeve radii. Native geometry and the shared outer-rim proof await CI; axial overlays and chamfer measurements remain pending.
