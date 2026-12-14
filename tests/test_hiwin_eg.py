@@ -800,3 +800,63 @@ class EgTopFastenerDatums(unittest.TestCase):
                             datum = [r for r in rows if r[1].startswith('Block 1 K1 side')]
                             self.assertEqual(len(datum), 2)
                             self.assertEqual(all(r[0] is True for r in datum), mutation == 'none')
+
+
+class EgPrintedDimensionCoverage(unittest.TestCase):
+    """Missing kernel geometry must retain every printed dimensional row."""
+
+    def test_all_block_dimensions_for_every_variant_and_inserted_block(self):
+        from unittest.mock import patch
+        from runtime.check import GAP
+        checker = EgEvidence.module('check')
+        common = ('H', 'H1', 'N', 'W', 'B', 'B1', 'L1', 'L',
+                  'K1', 'K2', 'G', 'H2', 'H3')
+        for series, mount in (('EGH', 'A'), ('EGW', 'A'), ('EGW', 'B')):
+            for size in eg.SIZES:
+                for load in ('S', 'C'):
+                    code = f'{series}{size}{load}{mount}2R1000'
+                    with self.subTest(code=code), patch.object(
+                            checker, 'run_measure', return_value=[{'bodies': []}]):
+                        rows = checker.check(eg.parse(code), None, None).rows
+                        for block in (1, 2):
+                            prefix = f'Block {block} '
+                            labels = list(common)
+                            if load == 'C':
+                                labels.append('C')
+                            for dimension in labels:
+                                matches = [r for r in rows if r[1] == prefix+dimension
+                                           or r[1].startswith(prefix+dimension+' side')]
+                                self.assertTrue(matches, (code, block, dimension))
+                                self.assertTrue(all(r[0] is False for r in matches), matches)
+                            # T/T1 currently have explicit omissions. Never allow
+                            # those declarations to turn into successful rows.
+                            gap_prefix = 'Block ' if block == 1 else prefix
+                            gaps = ['T'] if series == 'EGH' else ['T1']
+                            if series == 'EGW' and mount == 'B':
+                                gaps.append('T')
+                            for dimension in gaps:
+                                matches = [r for r in rows if r[1] == gap_prefix+dimension]
+                                self.assertEqual(len(matches), 1)
+                                self.assertEqual(matches[0][0], GAP)
+                            bores = [r for r in rows if r[1].startswith(prefix+'mounting diameter')]
+                            self.assertTrue(bores, code)
+                            self.assertTrue(all(r[0] is False for r in bores))
+                            if mount == 'A':
+                                depth = 'l' if series == 'EGH' else 'T'
+                                matches = [r for r in rows if r[1].startswith(prefix+'mounting depth '+depth)]
+                                self.assertTrue(matches, code)
+                                self.assertTrue(all(r[0] is False for r in matches))
+
+    def test_all_rail_dimensions_retain_failures_without_geometry(self):
+        from unittest.mock import patch
+        checker = EgEvidence.module('check')
+        for size in eg.SIZES:
+            with self.subTest(size=size), patch.object(
+                    checker, 'run_measure', return_value=[{'bodies': []}]):
+                rows = checker.check(eg.parse(f'EGR{size}R1000'), None, None).rows
+                for label in ('Rail length', 'WR', 'HR', 'Rail D 1 diameter',
+                              'Rail d 1 diameter', 'Rail h', 'Rail P interval 1',
+                              'Rail E end 1', 'Rail E end 2'):
+                    matches = [r for r in rows if r[1] == label]
+                    self.assertEqual(len(matches), 1, label)
+                    self.assertIs(matches[0][0], False, label)
