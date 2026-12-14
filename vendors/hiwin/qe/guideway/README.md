@@ -74,3 +74,13 @@ off-center opening fail. Synthetic tests cover every block size and mounting
 variant, an offset opening and missing walls. Host execution remains unverified.
 
 Three- and four-block assemblies use separate recipes, with block centers in equal rail-length cells as a display arrangement. The reader refuses arrangements whose protection envelopes meet or overlap. Profiles remain approximate; this does not establish catalog conformity.
+
+For an offline assembly selection diagnosis, save `inspect.measure` as
+`reply.json` and a JSON object mapping recipe selectors (`Rail`, `Block1`,
+`Block2`, and so on) to their `model.faces` replies as `faces.json`. Run
+`python3 -m vendors.hiwin.qe.guideway.src.diagnose_assembly QEW15CA2R1000ZAP reply.json --faces faces.json`.
+The report lists observed bodies, selected bounds, cylindrical walls, rail
+measurements, and the finite counterbore-depth requests the checker would send.
+It does not execute those requests or establish depth from cylinder origins.
+Omit `--faces` for a bounds-only diagnosis. Missing face replies leave bore
+measurements unavailable; display names cannot replace recipe selectors.

@@ -30,6 +30,27 @@ class AssemblyProbes(unittest.TestCase):
         self.assertFalse(report(part.code, measurement)['selection_valid'])
         self.assertEqual(report(part.code, measurement)['selected'], [])
 
+    def test_diagnostic_reports_actual_rail_faces_and_probe_requests(self):
+        from vendors.hiwin.qe.guideway.src.diagnose_assembly import report
+        part, measurement = self.fixture()
+        faces = [dict(cylinder=dict(radius=diameter/2, axis=[0, 0, 1],
+                                    origin=[0, y, 0]))
+                 for y in range(-480, 481, 60) for diameter in (3.5, 6)]
+        result = report(part.code, measurement, {'Rail': {'faces': faces}})
+        rail = result['inspections'][0]
+        self.assertTrue(rail['faces_available'])
+        self.assertEqual(rail['measurements']['d'], 3.5)
+        self.assertEqual(rail['measurements']['D'], 6)
+        self.assertEqual(rail['measurements']['E'], 20)
+        self.assertEqual(rail['measurements']['P'], 60)
+        self.assertNotIn('h', rail['measurements'])
+        self.assertTrue(rail['depth_requests'])
+        self.assertFalse(result['inspections'][1]['faces_available'])
+        # A display-name key cannot supply the recipe selector's face reply.
+        wrong = report(part.code, measurement, {'rail': {'faces': faces}})
+        self.assertNotIn('d', wrong['inspections'][0]['measurements'])
+        self.assertEqual(wrong['inspections'][0]['depth_requests'], [])
+
     def test_all_components_and_worst_error(self):
         part, measurement = self.fixture()
         called = []
