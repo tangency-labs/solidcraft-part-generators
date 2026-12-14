@@ -170,14 +170,22 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
             name = f'Block {i+1}'
             box = bodies.get(name, {}).get('bbox')
             center = (box['min'][0]+box['max'][0])/2 if box else None
+            mounting = [h for h in hole_cylinders(faces.get(name, []))
+                        if abs(h['axis'][2]) > .999 and abs(h['origin'][1]) > .005]
             for side, end in ((-1, 'front'), (1, 'rear')):
                 cylinders = hole_cylinders(faces.get(name+f' {end} end envelope (appearance, approximate)', []))
-                for axis, label, datum in ((2, 'K1', part.block['C']/2),
-                                           (1, 'K2', part.block['L1']/2)):
+                # K1 starts at the outer mounting-hole row; K2 starts at
+                # the steel body's end face. Use measured datums, not the
+                # nominal C/L1 values already checked elsewhere.
+                mounting_x = [h['origin'][0] for h in mounting]
+                hole_datum = (min(mounting_x) if side < 0 else max(mounting_x)) if len(mounting_x) == 4 else None
+                body_datum = box['min' if side < 0 else 'max'][0] if box else None
+                for axis, label, datum in ((2, 'K1', hole_datum),
+                                           (1, 'K2', body_datum)):
                     group = [h for h in cylinders if abs(h['axis'][axis]) > .999]
                     rows.eq(f'{name} {label} {end} axis count', 1, len(group), source)
                     origin = group[0]['origin'] if len(group) == 1 else None
-                    actual = side*(origin[0]-center)-datum if origin and center is not None else None
+                    actual = side*(origin[0]-datum) if origin and datum is not None else None
                     rows.num(f'{name} {label} {end}', num(detail[label]), actual, .005, source)
                     if axis == 1:
                         rows.num(f'{name} H3 {end}', num(detail['H3']),

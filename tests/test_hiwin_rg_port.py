@@ -619,7 +619,9 @@ class RGAuxiliaryAxes(unittest.TestCase):
             grease = dict(min=[-b['L']/2-float(detail['G']),-1,b['H']-float(detail['H2'])-1],
                           max=[-b['L']/2,1,b['H']-float(detail['H2'])+1])
             bodies = [dict(name='Block 1', bbox=box),dict(name='Block 1 grease fitting (appearance, approximate)',bbox=grease)]
-            faces = {}
+            faces = {'Block 1': [dict(cylinder=dict(axis=[0,0,1],radius=1,
+                     origin=[x*b['C']/2,y*b['B']/2,b['H']]))
+                     for x in (-1,1) for y in (-1,1)]}
             for sign,end in ((-1,'front'),(1,'rear')):
                 faces[f'Block 1 {end} end envelope (appearance, approximate)'] = [
                     dict(cylinder=dict(axis=[0,0,1],radius=1,origin=[sign*(b['C']/2+float(detail['K1'])),0,b['H']-2])),
@@ -630,7 +632,20 @@ class RGAuxiliaryAxes(unittest.TestCase):
             with self.subTest(code=code):
                 self.assertEqual(len(auxiliary()),13)
                 self.assertTrue(all(r[0] is True for r in auxiliary()))
-                for group in faces.values():
+                # A moved mounting datum must change K1 even though the port
+                # itself has not moved. Missing mounting evidence cannot pass.
+                faces['Block 1'][0]['cylinder']['origin'][0] -= .25
+                self.assertIs(next(r[0] for r in auxiliary() if r[1] == 'Block 1 K1 front'), False)
+                faces['Block 1'][0]['cylinder']['origin'][0] += .25
+                saved = faces.pop('Block 1')
+                self.assertEqual(sum(r[0] is False for r in auxiliary()), 2)
+                faces['Block 1'] = saved
+                box['max'][0] += .5
+                self.assertIs(next(r[0] for r in auxiliary() if r[1] == 'Block 1 K2 rear'), False)
+                box['max'][0] -= .5
+                for key, group in faces.items():
+                    if key == 'Block 1':
+                        continue
                     for face in group:
                         face['cylinder']['origin'][0] += .25
                 self.assertEqual(sum(r[0] is False for r in auxiliary()),4)
