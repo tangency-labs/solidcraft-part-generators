@@ -3,6 +3,8 @@
 Each family prints one schematic drawing for all sizes. Its side view is not to scale
 (the drawn L/D is fixed), so the overlay uses the end view, a circle that carries D.
 """
+from math import acos, pi, sqrt
+
 from .shaft import parse, SIZES, TAP, STEP, FLATS, DEPTHS
 
 BASE = 'https://us.misumi-ec.com/pdf/fa/2019/'
@@ -67,12 +69,37 @@ def dimensions(code, props, drw):
     elif part.flat_length is not None and part.flat_start == 0:
         vertical -= float(DEPTHS[part.size]['depth'])
         label = 'D - h (vertical)'
-    return [dict(item=name, tier=1, printed=value,
+    rows = [dict(item=name, tier=1, printed=value,
                  drawing=None, ours=span, tol=.005,
                  note='Section at X=0; nominal span from printed dimensions. '
                       'The schematic circle is scaled to D and gives no independent size.')
             for name, value, span in (('D (horizontal)', diameter, u1-u0),
                                       (label, vertical, v1-v0))]
+    # A span alone cannot detect missing material or a square section. Check
+    # the section integral as well, using only printed D, W and h. Tapped and
+    # stepped shoulder sections need separate bore/face treatment.
+    if not part.family:
+        radius = diameter / 2
+        area = pi * radius**2
+        source = 'S202 p.202 D'
+        chord = None
+        cuts = 1
+        if part.flat_at == 0:
+            chord = vertical / 2
+            cuts = 2
+            source += '; S203 p.203 W'
+        elif part.flat_length is not None and part.flat_start == 0:
+            chord = radius - float(DEPTHS[part.size]['depth'])
+            source += '; S203 p.203 h'
+        if chord is not None:
+            area -= cuts * (radius**2 * acos(chord/radius)
+                            - chord * sqrt(radius**2-chord**2))
+        rows.append(dict(item='Section area from printed dimensions', tier=1,
+                         printed=area, drawing=None, ours=props.get('area'),
+                         tol=area * 1e-6,
+                         note=source + '; derived nominal area, not a published area. '
+                              'Section at X=0; numerical integration allowance 1 ppm.'))
+    return rows
 
 
 

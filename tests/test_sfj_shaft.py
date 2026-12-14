@@ -364,6 +364,24 @@ class ShaftTests(unittest.TestCase):
                 self.assertEqual(len([r for r in rows if r[1].startswith('L LKC ')
                                       and r[0] == 'GAP']), 2)
 
+    def test_proof_section_area_detects_missing_material(self):
+        from sfj_test import proof
+        from math import acos, sqrt
+        cases = [('SFJ20-100', pi*100),
+                 ('SFJ20-100-SC0', pi*100 - 2*(100*acos(8.5/10)-8.5*sqrt(27.75))),
+                 ('SFJ20-100-FC5-A0', pi*100-(100*acos(8/10)-8*6)),
+                 ('SFJ20-100-WFC5-A0-E10', pi*100-(100*acos(8/10)-8*6)),
+                 ('SFJ20-100-FC5-A10', pi*100)]
+        for code, area in cases:
+            with self.subTest(code=code):
+                row = proof.dimensions(code, {'bbox': (-10,10,-10,10), 'area': area}, {})[-1]
+                self.assertAlmostEqual(row['printed'], area)
+                self.assertLessEqual(abs(row['ours']-row['printed']), row['tol'])
+                bad = proof.dimensions(code, {'bbox': (-10,10,-10,10), 'area': area-1}, {})[-1]
+                self.assertGreater(abs(bad['ours']-bad['printed']), bad['tol'])
+                missing = proof.dimensions(code, {'bbox': (-10,10,-10,10)}, {})[-1]
+                self.assertIsNone(missing['ours'])
+
     def test_proof_import_without_pypdf(self):
         # Whole import is under the stub: no hidden dependency on proof packages.
         from unittest.mock import patch
@@ -379,7 +397,7 @@ class ShaftTests(unittest.TestCase):
                 notes = ' '.join(proof.notes(code, {}, {}))
                 self.assertIn('not to scale', notes)
                 rows = proof.dimensions(code, {'bbox': (-size/2, size/2, -size/2, size/2)}, {})
-                self.assertEqual([row['ours'] for row in rows], [size, size])
+                self.assertEqual([row['ours'] for row in rows[:2]], [size, size])
 
     def test_proof_section_accounts_for_end_flats(self):
         from sfj_test import proof
@@ -392,8 +410,8 @@ class ShaftTests(unittest.TestCase):
                         else 20-float(DEPTHS[part.size]['depth']))
             with self.subTest(code=code):
                 rows = proof.dimensions(code, {'bbox': (-10, 10, -10, vertical-10)}, {})
-                self.assertEqual([r['printed'] for r in rows], [20, vertical])
-                self.assertEqual([r['ours'] for r in rows], [20, vertical])
+                self.assertEqual([r['printed'] for r in rows[:2]], [20, vertical])
+                self.assertEqual([r['ours'] for r in rows[:2]], [20, vertical])
                 wrong = proof.dimensions(code, {'bbox': (-10, 10, -10, 10)}, {})
                 self.assertGreater(abs(wrong[1]['ours']-wrong[1]['printed']), wrong[1]['tol'])
                 self.assertIn('cannot establish a drawing match', ' '.join(proof.notes(code, {}, {})))
@@ -415,10 +433,10 @@ class ShaftTests(unittest.TestCase):
                 bounds[2*axis+1] += 1
                 rows = proof.dimensions(code, {'bbox': bounds}, {})
                 with self.subTest(code=code, axis=axis):
-                    self.assertEqual(len(rows), 2)
-                    self.assertEqual(len({row['item'] for row in rows}), 2)
+                    self.assertEqual(len(rows), 2 if part.family else 3)
+                    self.assertEqual(len({row['item'] for row in rows}), len(rows))
                     self.assertEqual([abs(row['ours'] - row['printed']) > row['tol']
-                                      for row in rows], [axis == 0, axis == 1])
+                                      for row in rows[:2]], [axis == 0, axis == 1])
         self.assertEqual(covered, {tuple(key.split(':')) for key in proof.DRAWINGS})
 
     def test_overlay_registry_covers_each_catalog_size(self):

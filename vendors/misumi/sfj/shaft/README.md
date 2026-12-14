@@ -38,3 +38,8 @@ No SolidCraft check results are recorded yet, so the generator carries no verifi
 LKC checks preserve the ordered nominal length separately from the printed manufacturing
 tolerance. The lower and upper manufacturing limits are declared GAP rows: a nominal
 SolidCraft model cannot verify the manufactured tolerance.
+
+For untapped shafts, the end-section proof also compares measured area with the
+area derived from printed D and any end-face W or h cuts (US pp.202–203).
+This is a derived nominal check, not a published area or a mass check. Tapped
+and stepped sections need separate bore and shoulder treatment.
