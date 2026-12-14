@@ -18,6 +18,18 @@ class AssemblyProbes(unittest.TestCase):
         ]}
         return part, measurement
 
+    def test_saved_reply_diagnostic_uses_checker_selection(self):
+        from vendors.hiwin.qe.guideway.src.diagnose_assembly import report
+        part, measurement = self.fixture()
+        result = report(part.code, measurement)
+        self.assertTrue(result['selection_valid'])
+        self.assertEqual([item['selector'] for item in result['selected']],
+                         ['Rail', 'Block1', 'Block2'])
+        self.assertEqual(result['selected'][0]['bbox']['min'][2], 0)
+        measurement['bodies'].pop()
+        self.assertFalse(report(part.code, measurement)['selection_valid'])
+        self.assertEqual(report(part.code, measurement)['selected'], [])
+
     def test_all_components_and_worst_error(self):
         part, measurement = self.fixture()
         called = []

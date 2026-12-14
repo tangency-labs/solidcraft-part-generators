@@ -414,6 +414,20 @@ def assembly_measurements(part, measurement):
     return actual
 
 
+def assembly_components(part, measurement):
+    """Return validated selector/body pairs for checking and offline diagnosis.
+
+    Invalid or ambiguous engagement yields no selection. This shares the
+    checker selection with diagnostics so display names cannot mask a drift.
+    """
+    if not assembly_measurements(part, measurement):
+        return []
+    rail, *blocks = sorted(measurement['bodies'], key=lambda b: b['bbox']['min'][2])
+    bodies = [rail, *sorted(blocks, key=lambda b: b['bbox']['min'][1])]
+    return [('Rail' if index == 0 else f'Block{index}', body)
+            for index, body in enumerate(bodies)]
+
+
 def assembly_check(part, design, out):
     """Inspect each observed body by its recipe selector, including finite shoulders.
 
@@ -428,13 +442,12 @@ def assembly_check(part, design, out):
         return evaluate(part, {})
     # Host display names can be absent, duplicated or replaced by ordering
     # codes. Recipe selectors are stable: Rail, then Block1..BlockN in Y order.
-    rail, *blocks = sorted(measurement['bodies'], key=lambda b: b['bbox']['min'][2])
-    bodies = [rail, *sorted(blocks, key=lambda b: b['bbox']['min'][1])]
+    selected = assembly_components(part, measurement)
     expected = {r['dimension']: float(r['value']) for r in spec_rows(part)}
     components = []
-    for index, body in enumerate(bodies):
+    for index, (selector, body) in enumerate(selected):
         component = replace(part, kind='rail' if index == 0 else 'block',
-                            code='Rail' if index == 0 else f'Block{index}')
+                            code=selector)
         # Assembly recipes explicitly name the rail Rail. The insertion host
         # can report ordering codes as display names for any component; face
         # selectors must use recipe names, including finite-depth probes.
