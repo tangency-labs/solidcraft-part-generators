@@ -137,11 +137,19 @@ def evaluate_mounting(code, family, observations):
     chamfer_key = ('chamfer_small' if bore <= 25 else
                    'chamfer_medium' if family == 'split-standard' and bore <= 60
                    else 'chamfer_large')
-    for label, expected, reason in (
-        ('M clamp thread', spec['M'], 'Clamp thread geometry and its measurement adapter are absent.'),
-        ('edge chamfer', str(common[chamfer_key]), 'Printed chamfers and their measurement adapter are absent.'),
-    ):
-        rows.rows.append((GAP, label, expected, '-', '', source, 'DECLARED GAP: ' + reason))
+    # The split collar has two independent clamp stations. A shared thread
+    # designation must not hide an absent or incorrect thread at either station.
+    thread_labels = (['M clamp thread negative', 'M clamp thread positive']
+                     if family == 'split-standard' else ['M clamp thread'])
+    for label in thread_labels:
+        rows.rows.append((GAP, label, spec['M'], '-', '', source,
+                          'DECLARED GAP: Clamp thread geometry and its measurement adapter are absent.'))
+    rows.rows.append((GAP, 'edge chamfer', str(common[chamfer_key]), '-', '', source,
+                      'DECLARED GAP: Printed chamfers and their measurement adapter are absent.'))
+    evidence = next(r for r in _rows(family + '-common') if r['key'] == 'screw_count')
+    rows.rows.append((GAP, 'included clamp screw count', evidence['value'] + ' ' + evidence['unit'],
+                      '-', '', evidence['source'] + ' ' + evidence['page'],
+                      'DECLARED GAP: Included screws are accessories and are not modeled.'))
     return rows
 
 

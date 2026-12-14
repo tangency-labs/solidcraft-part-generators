@@ -80,9 +80,32 @@ class MountingRequirements(unittest.TestCase):
                                          (code, label, actual))
                         self.assertTrue(all(r[5] == spec['source'] + ' ' + spec['page'] for r in rows))
                         self.assertEqual({r[1] for r in rows if r[0] == GAP},
-                                         {'M clamp thread', 'edge chamfer'}
+                                         ({'M clamp thread negative', 'M clamp thread positive',
+                                           'edge chamfer', 'included clamp screw count'}
+                                          if family == 'split-standard' else
+                                          {'M clamp thread', 'edge chamfer', 'included clamp screw count'})
                                          | ({label} if actual is None else set()))
             self.assertGreater(len(seen), 20)
+
+    def test_accessory_counts_and_each_split_thread_remain_cited_gaps(self):
+        from vendors.misumi.scs.collar.src.catalog import split_samples, counterbored_samples
+        from vendors.misumi.scs.collar.src.check import evaluate_mounting
+        for family, codes, count, page in (
+            ('split-standard', split_samples(), '2 count', 'US334 2019 US p.334'),
+            ('counterbored', counterbored_samples(), '1 count', 'US337 2019 US p.337'),
+        ):
+            for code in codes:
+                with self.subTest(code=code):
+                    rows = {r[1]: r for r in evaluate_mounting(code, family, {}).rows}
+                    row = rows['included clamp screw count']
+                    self.assertEqual((row[0], row[2], row[3], row[5]), (GAP, count, '-', page))
+                    labels = (['M clamp thread negative', 'M clamp thread positive']
+                              if family == 'split-standard' else ['M clamp thread'])
+                    for label in labels:
+                        self.assertEqual(rows[label][0], GAP)
+                        self.assertEqual(rows[label][5], page)
+                    if family == 'split-standard':
+                        self.assertNotIn('M clamp thread', rows)
 
     def test_printed_limits_and_third_hole_are_explicit(self):
         from vendors.misumi.scs.collar.src.check import mounting_requirements
