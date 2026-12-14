@@ -102,4 +102,5 @@ def write(gen_dir: Path, proof_dir: Path, b: dict, props: dict, cmpd: dict | Non
           "## Pictures (ours only)", "",
           *[f"![{p}](shots/{p})" for p in pics], "",
           f"`{pics[0]}`: the end face of the inserted part from its exact edges. The others: SolidCraft's own renderer.", ""]
-    p = gen_dir / f"PROOF-{b['code']}.md"; p.write_text("\n".join(L)); return p
+    from runtime.proof import folder
+    p = gen_dir / f"PROOF-{folder(b['code'])}.md"; p.write_text("\n".join(L)); return p
