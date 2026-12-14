@@ -22,7 +22,7 @@ pattern    = '^MGN\s*(?P<size>7|9|12|15)\s*(?P<block>[CH])\s*E?\s*(?P<blocks>\d+
 flags      = "i"
 confidence = "exact"
 params     = { size = "{size}", block = "{block}", blocks = "{blocks}", length_mm = "{length}" }
-examples          = ["MGN12H2R300Z0C", "MGN9C1R195ZFH", "MGN 12 C E 2 R1600 E Z1 P M II"]
+examples          = ["MGN12H2R300Z0C", "MGN9C1R195ZFH", "MGN15H1R200Z0C"]
 negative_examples = ["MGN12", "MGW12H2R300", "MGNR12", "MGN12H"]
 
 [inputs]

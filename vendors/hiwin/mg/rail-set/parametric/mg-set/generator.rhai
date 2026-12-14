@@ -41,7 +41,10 @@ fn resolve(fields) {
     let holes = floor((length-2*end_min)/pitch)+1;
     if holes < 1 { refuse("invalid", "p.85 rail must accommodate mounting holes"); }
     let end_dist = (length-(holes-1)*pitch)/2;
+    // Code matching ignores case, but a text field keeps the case typed.
     let suffix = fields.suffix;
+    let ordered = "";
+    if suffix != () { suffix = suffix.to_upper(); ordered = suffix; }
     let standard_suffix = known_suffix(suffix);
     if !standard_suffix { refuse("unsupported", "p.78 special rail, block, accessories or multiple rails are not modeled; a single rail has no symbol"); }
     let bl = tnum("blocks", key, "L");
@@ -52,6 +55,6 @@ fn resolve(fields) {
     if type_of(order) == "map" { if order.caps == true { caps_fitted = 1; } }
     if caps_fitted == 1 && size != "12" && size != "15" { refuse("invalid", "p.82 table 2-4-9 lists bolt caps for MGN12 and MGN15 only"); }
     let params = #{rail_length: length, block_count: count, hole_count: holes, end_distance: end_dist, caps_fitted: caps_fitted};
-    let props = #{part_number: "MGN"+key+fields.blocks.to_string()+"R"+fields.rail_mm.to_string(), description: "HIWIN MGN, G99TE24-2410 pp.78,85,88. Simplified envelope; seal lips and nipple are appearance, approximate; raceways not modeled. Not made, endorsed or checked by HIWIN."};
+    let props = #{part_number: "MGN"+key+fields.blocks.to_string()+"R"+fields.rail_mm.to_string()+ordered, description: "HIWIN MGN, G99TE24-2410 pp.78,85,88. Simplified envelope; seal lips and nipple are appearance, approximate; raceways not modeled. Not made, endorsed or checked by HIWIN."};
     #{configuration: key.to_string(), parameters: params, properties: props}
 }

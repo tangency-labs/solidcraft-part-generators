@@ -32,6 +32,21 @@ class HiwinMG(unittest.TestCase):
         self.assertIn('fields.rail_mm.to_float()', reader)
         self.assertNotIn('fields.length', reader)
 
+    def test_reader_ignores_suffix_case_and_keeps_it_in_the_part_number(self):
+        reader = (GEN/'parametric/mg-set/generator.rhai').read_text()
+        self.assertIn('suffix = suffix.to_upper(); ordered = suffix;', reader)
+        self.assertIn('fields.rail_mm.to_string()+ordered', reader)
+
+    def test_registry_examples_are_accepted_codes(self):
+        import tomllib
+        from runtime.fieldtemplate import load
+        templates = load(GEN/'parametric/mg-set')
+        match = tomllib.loads((GEN/'generator.toml').read_text())['declares']['matches'][0]
+        for code in match['examples']:
+            with self.subTest(code=code):
+                mg.parse(code)
+                self.assertIsNotNone(templates.match(code))
+
     def test_reader_preserves_numeric_table_values(self):
         # Match the established HFS conversion: never stringify host numbers.
         reader = (GEN/"parametric/mg-set/generator.rhai").read_text()
