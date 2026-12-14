@@ -200,6 +200,26 @@ class CGRailMeasurements(unittest.TestCase):
                               'origin': [21.5, y, 10], 'axis': [0, 0, -1]}})
         return body, faces
 
+    def test_radius_roundoff_preserves_all_stations(self):
+        for mounting in ('R', 'T'):
+            body, faces = self.fixture(mounting)
+            for index, face in enumerate(faces):
+                face['cylinder']['radius'] += index*1e-9
+            measured, stations = self.checker.rail_measurements(body, faces, mounting)
+            self.assertEqual(len(stations), 5)
+            self.assertEqual(measured['rail.P'], 60)
+
+    def test_every_station_has_its_own_diameter_requirement(self):
+        body, faces = self.fixture()
+        part = cg.parse('CGR25R280P')
+        rows = self.checker.evaluate_rail(part, body, faces).rows
+        for label in ('d', 'D'):
+            self.assertEqual(len([r for r in rows
+                                  if r[1].startswith('rail hole ') and r[1].endswith(' '+label)]), 5)
+        faces[-1]['cylinder']['radius'] += .01
+        rows = self.checker.evaluate_rail(part, body, faces).rows
+        self.assertTrue(any(r[0] is False for r in rows if r[1] == 'rail hole 5 D'))
+
     def test_extracts_translated_body_without_design_tables(self):
         body, faces = self.fixture()
         measured, stations = self.checker.rail_measurements(body, faces, 'R')

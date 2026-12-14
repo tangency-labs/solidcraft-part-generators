@@ -126,6 +126,22 @@ def single_body_bounds(measurement):
     return body_bounds(bodies[0])
 
 
+def rail_cylinder_groups(faces):
+    """Group measured vertical radii within geometric tolerance, not by labels.
+
+    Keep each original radius for individual diameter checks. A representative
+    is never averaged or substituted into another cylinder's measurement.
+    """
+    cylinders = [c for c in hole_cylinders(faces, tol=1e-7)
+                 if abs(c['axis'][2]) > 1-1e-9]
+    groups = []
+    for cylinder in sorted(cylinders, key=lambda c: c['radius']):
+        if not groups or cylinder['radius']-groups[-1][0]['radius'] > 1e-7:
+            groups.append([])
+        groups[-1].append(cylinder)
+    return groups
+
+
 def rail_measurements(measurement, faces, mounting):
     """Extract rail X width, Y length, Z height and vertical mounting axes.
 
@@ -140,13 +156,12 @@ def rail_measurements(measurement, faces, mounting):
     lo, hi = bounds
     result = {'rail.WR': hi[0]-lo[0], 'rail.L': hi[1]-lo[1],
               'rail.HR': hi[2]-lo[2]}
-    cylinders = [c for c in hole_cylinders(faces, tol=1e-7)
-                 if abs(c['axis'][2]) > 1-1e-9]
-    radii = sorted(set(c['radius'] for c in cylinders))
+    groups = rail_cylinder_groups(faces)
     expected_groups = 1 if mounting == 'T' else 2
-    if len(radii) != expected_groups:
+    if len(groups) != expected_groups:
         return result, []
-    small = [c for c in cylinders if c['radius'] == radii[0]]
+    small = groups[0]
+    radii = [group[0]['radius'] for group in groups]
     stations = sorted((c['origin'][1]-lo[1], c['origin'][0]-(lo[0]+hi[0])/2)
                       for c in small)
     result['rail.thread_d' if mounting == 'T' else 'rail.d'] = 2*radii[0]
@@ -229,17 +244,13 @@ def rail_depths(measurement, faces, edges, mounting):
     if bounds is None:
         return []
     lo, hi = bounds
-    cylinders = [c for c in hole_cylinders(faces, tol=1e-7)
-                 if abs(c['axis'][2]) > 1-1e-9]
-    radii = sorted(set(c['radius'] for c in cylinders))
-    if len(radii) != (1 if mounting == 'T' else 2):
+    groups = rail_cylinder_groups(faces)
+    if len(groups) != (1 if mounting == 'T' else 2):
         return []
-    radius = radii[-1]
     circles = circular_boundaries(edges)
     result = []
-    for cylinder in cylinders:
-        if cylinder['radius'] != radius:
-            continue
+    for cylinder in groups[-1]:
+        radius = cylinder['radius']
         x, y, _ = cylinder['origin']
         levels = sorted({round(z, 7) for cx, cy, r, z in circles
                          if abs(cx-x) < 1e-7 and abs(cy-y) < 1e-7
@@ -290,6 +301,16 @@ def evaluate_rail(part, measurement, faces, edges=()):
         station = stations[i] if i < len(stations) else (None, None)
         rows.num(f'rail hole {i+1} from first end', end+i*pitch, station[0], 1e-6, source)
         rows.num(f'rail hole {i+1} on centerline', 0, station[1], 1e-6, source)
+    groups = rail_cylinder_groups(faces)
+    labels = ('thread_d',) if part.mounting == 'T' else ('d', 'D')
+    for group_index, diameter_label in enumerate(labels):
+        group = groups[group_index] if len(groups) == len(labels) else []
+        group = sorted(group, key=lambda c: c['origin'][1])
+        rows.eq(f'rail {diameter_label} cylinder count', count, len(group), depth_source)
+        for i in range(count):
+            diameter = 2*group[i]['radius'] if i < len(group) else None
+            rows.num(f'rail hole {i+1} {diameter_label}', float(spec[diameter_label]),
+                     diameter, 1e-6, depth_source)
     last = measured['rail.L']-stations[-1][0] if stations else None
     rows.num('rail last end distance', end, last, 1e-6, source)
     if part.mounting == 'R':
