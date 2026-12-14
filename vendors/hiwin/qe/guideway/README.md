@@ -72,3 +72,5 @@ walls below the rail top. Each measured lateral distance is compared with the
 printed N (pp.116–118); the worst residual is retained. Missing replies or an
 off-center opening fail. Synthetic tests cover every block size and mounting
 variant, an offset opening and missing walls. Host execution remains unverified.
+
+Three- and four-block assemblies use separate recipes, with block centers in equal rail-length cells as a display arrangement. The reader refuses arrangements whose protection envelopes meet or overlap. Profiles remain approximate; this does not establish catalog conformity.
