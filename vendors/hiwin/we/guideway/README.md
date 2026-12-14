@@ -45,7 +45,9 @@ Lengths are parameters rather than enumerated configuration rows.
 Approximate, not checked: tap drill and clearance bore diameters, grease nipple, screw and port diameters, and the
 width of the flange block's lower body and end caps (taken as W of the square block of that size; the p.74 views of
 sizes 17 and 27 measure 49.4 and 61.4 mm against 50 and 62 mm). The sculpted outline, raceways, seals, scrapers,
-reinforced caps and bolts are not modeled.
+rail mounting-hole bolt caps, reinforced caps and bolts are not modeled.
+The p.69 Table 2-3-13 bolt caps are included with R rails independently of RC;
+their diameter and thickness have explicit GAP rows on rail checks.
 
 ## Checks and gaps
 

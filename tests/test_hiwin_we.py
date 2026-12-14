@@ -306,7 +306,7 @@ class RailMeasurements(unittest.TestCase):
             rows = self.evaluate(self.fixture(size))
             self.assertFalse(any(row[0] is False for row in rows), size)
             self.assertEqual([row[1] for row in rows if row[0] == 'GAP'],
-                             ['rail kg/m', 'raceway outline'])
+                             ['rail kg/m', 'raceway outline', 'cap_D', 'cap_H'])
 
     def test_missing_geometry_and_each_wrong_interface_fail(self):
         import copy

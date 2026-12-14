@@ -312,6 +312,24 @@ class Recipe(unittest.TestCase):
 
 
 class PrintedGapCoverage(unittest.TestCase):
+    def test_bolt_cap_dimensions_belong_to_top_rails_including_assemblies(self):
+        for model in catalogue.BLOCKS:
+            for mounting in ('R', 'T'):
+                for option in ('', '+RC'):
+                    code = model + '2' + mounting + '1000ZAP' + option
+                    with self.subTest(code=code):
+                        result = rows(code)
+                        caps = [r for r in result if r[1] in ('rail: cap_D', 'rail: cap_H')]
+                        self.assertEqual(len(caps), 2 if mounting == 'R' else 0)
+                        printed = catalogue.PROTECTION[catalogue.parse(code).size]
+                        for row in caps:
+                            self.assertEqual(row[0], 'GAP')
+                            self.assertEqual(row[2], printed[row[1].removeprefix('rail: ')])
+                            self.assertIn('p.69 Table 2-3-13', row[5])
+                            self.assertIn('bolt caps', row[6])
+                        standalone = rows(model + 'ZAP')
+                        self.assertFalse(any(r[1] in ('cap_D', 'cap_H') for r in standalone))
+
     def test_protection_dimensions_remain_cited_gaps_for_every_option(self):
         from runtime.check import Rows
         for model in catalogue.BLOCKS:
@@ -326,8 +344,6 @@ class PrintedGapCoverage(unittest.TestCase):
                     for label, value, page in (
                             ('L maximum', printed[option + '_max'], '69'),
                             ('scraper_t2', printed['scraper_t2'], '69'),
-                            ('cap_D', printed['cap_D'], '69'),
-                            ('cap_H', printed['cap_H'], '69'),
                             ('block kg', part.spec['block_kg'], part.spec['page'])):
                         row = gaps[label]
                         self.assertEqual(row[0], 'GAP')

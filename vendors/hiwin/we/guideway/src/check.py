@@ -136,6 +136,7 @@ def evaluate_rail(part, measurement, faces, depths):
                       'DECLARED GAP: no cited material density; mass not checked'))
     rows.rows.append(('GAP', 'raceway outline', '-', '-', '', source,
                       'DECLARED GAP: drawn-only section features not yet modeled or measured'))
+    rail_cap_gaps(part, rows)
     return rows
 
 
@@ -201,6 +202,15 @@ def evaluate_bottom_rail(part, measurement, faces, depths):
 
 def declared_gap(rows, name, value, source, reason):
     rows.rows.append(('GAP', name, value, '-', '', source, 'DECLARED GAP: ' + reason))
+
+
+def rail_cap_gaps(part, rows):
+    """Table 2-3-13 caps are included with R rails, independently of RC."""
+    protection = next(r for r in read('protection') if int(r['size']) == part.size)
+    for label in ('cap_D', 'cap_H'):
+        declared_gap(rows, label, protection[label],
+                     'S1 G99TE24-2410 printed p.69 Table 2-3-13',
+                     'included rail mounting-hole bolt caps not modeled; not RC reinforced caps')
 
 
 def extent(body, axis):
@@ -401,9 +411,9 @@ def block_gaps(part, rows):
     seals = next(r for r in read('seals') if int(r['size']) == size)
     declared_gap(rows, 'seal_t1', seals['seal_t1'], 'S1 G99TE24-2410 printed p.68', 'seals not modeled')
     protection = next(r for r in read('protection') if int(r['size']) == size)
-    for label in ('scraper_t2', 'cap_D', 'cap_H'):
+    for label in ('scraper_t2',):
         declared_gap(rows, label, protection[label], 'S1 G99TE24-2410 printed p.69',
-                     'scraper and reinforced cap not modeled')
+                     'scraper not modeled')
     declared_gap(rows, 'sculpted outline and lower body width', '-', source,
                  'drawn-only; simplified to printed envelope')
 
