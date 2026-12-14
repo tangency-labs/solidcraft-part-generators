@@ -62,7 +62,9 @@ class Routing(unittest.TestCase):
         for design in DESIGNS:
             t = {k: [x for x in v if x] for k, v in tables(design).items()}
             drawn = t["types5"] + t["types6"] + t["types8"]
-            other = sorted(set(t["other_types"] + t["other_pair_types"] + t["other_only_types"]) - set(drawn))
+            # EFSB6 is not in the type tables: the other shapes refuse it as not sold on MISUMI US (check_type), so it must still reach them
+            extra = {"EFSB6"} if design == "hfs-other-shapes" else set()
+            other = sorted((set(t["other_types"] + t["other_pair_types"] + t["other_only_types"]) | extra) - set(drawn))
             want = drawn + ["K" + x for x in drawn] + other + ["K" + x for x in other]
             m = tomllib.loads((GEN / "parametric" / design / "generator.toml").read_text())
             with self.subTest(design=design):
