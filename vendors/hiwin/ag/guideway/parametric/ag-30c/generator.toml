@@ -28,11 +28,11 @@ pattern = 'AG30C[{special_block}]{block_count: int 0..999999}{x_mounting}{x_leng
 [rows.N1]
 source = "S210"
 page = "210"
-status = "needs_review"
+status = "verified"
 note = "One block on one X rail and one Y rail"
 
 [rows.N2]
 source = "S210"
 page = "210"
-status = "needs_review"
+status = "verified"
 note = "Four blocks on two X rails and two Y rails"

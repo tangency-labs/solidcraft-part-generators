@@ -330,7 +330,9 @@ class ConfigurationTests(unittest.TestCase):
         source = (DESIGN/'generator.rhai').read_text()
         declared = tomllib.loads((DESIGN/'generator.toml').read_text())['parameters']
         recipe = {c['params']['name'] for c in COMMANDS if c['command'] == 'parameters.add'}
-        self.assertEqual(set(declared), recipe)
+        # `series` (QH or HGR) is a template field only: it gives the code dialog its prefixes; the design keeps the whole code
+        self.assertEqual(set(declared) - {'series'}, recipe)
+        self.assertEqual(declared['series']['values'], ['QH', 'HGR'])
         used = set(re.findall(r'params\.(\w+)', source)) | {'ordering_code'}
         used |= {f'xc{i}' for i in range(1, 5)}
         self.assertEqual(used, recipe)
