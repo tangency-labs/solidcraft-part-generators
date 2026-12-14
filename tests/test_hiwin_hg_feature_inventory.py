@@ -72,3 +72,33 @@ class InventoryTests(unittest.TestCase):
         pattern['features'].insert(0, 'gsetRS_Block1')
         with self.assertRaisesRegex(ValueError, 'final body features only'):
             features.inventory(features.EXAMPLES[0], commands)
+
+    def test_channel_cutting_an_end_body_is_rejected(self):
+        commands = json.loads(features.RECIPE.read_text())['commands']
+        channel = next(c['params'] for c in commands
+                       if c['params'].get('name') == 'gsetRS_block0_Channel')
+        channel['targets'] = ['gsetRS_block0_End1 (appearance, approximate)']
+        with self.assertRaisesRegex(ValueError, 'Cut precedes|must cut its own'):
+            features.inventory(features.EXAMPLES[0], commands)
+
+    def test_pattern_before_final_cuts_is_rejected(self):
+        commands = json.loads(features.RECIPE.read_text())['commands']
+        index = next(i for i, c in enumerate(commands)
+                     if c['params'].get('name') == 'gsetRS_Blocks')
+        pattern = commands.pop(index)
+        index = next(i for i, c in enumerate(commands)
+                     if c['params'].get('name') == 'gsetRS_block0_MountingHoles4')
+        commands.insert(index, pattern)
+        with self.assertRaisesRegex(ValueError, 'precedes completed'):
+            features.inventory(features.EXAMPLES[0], commands)
+
+    def test_every_pattern_source_has_a_complete_body_history(self):
+        for code in features.EXAMPLES:
+            for block in features.inventory(code):
+                histories = block['body_histories']
+                self.assertEqual(len(histories), 4)
+                self.assertEqual([history[-1] for history in histories.values()],
+                                 block['pattern_sources'])
+                steel = next(h for body, h in histories.items() if body.endswith('_Block1'))
+                self.assertEqual(sum('MountingHoles' in name for name in steel), 4)
+                self.assertTrue(any(name.endswith('_Channel') for name in steel))
