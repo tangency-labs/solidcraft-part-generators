@@ -37,8 +37,8 @@ jobs:
             python3 - "$code" <<'PY'
           import json, sys
           from pathlib import Path
-          from runtime.proof import build as bd
-          code = sys.argv[1].strip().upper(); out = Path(".proof") / code
+          from runtime.proof import build as bd, folder
+          code = sys.argv[1].strip().upper(); out = Path(".proof") / folder(code)
           b = bd.build(code, out)
           b["shots"] = bd.shots(code, Path(b["host"]), out)
           (out / "build.json").write_text(json.dumps(b, indent=1, default=str))

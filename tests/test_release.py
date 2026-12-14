@@ -16,9 +16,9 @@ class Release(unittest.TestCase):
         write(self.root, "library.toml", '''version = "2.3.4"
 library = "parts"
 publisher = "example"
-folder = "Catalogue"
+folder = "Catalog"
 name = "Example parts"
-description = "Catalogue parts for testing."
+description = "Catalog parts for testing."
 license = "MIT"
 homepage = "https://example.org/parts"
 repo = "example/parts"
@@ -54,16 +54,16 @@ tags = ["parts"]
             "release": {"tag": "v2.3.4", "asset": "parts-2.3.4.zip", "sha256": digest,
                         "size": zpath.stat().st_size, "commit": "a" * 40},
             "format": "folder", "format_version": 1, "min_solidcraft": "0.57.0", "license": "MIT",
-            "description": "Catalogue parts for testing.", "tags": ["parts"],
+            "description": "Catalog parts for testing.", "tags": ["parts"],
             "homepage": "https://example.org/parts", "tier": "unverified"})
         with zipfile.ZipFile(zpath) as z:
-            self.assertEqual(set(z.namelist()), {"Catalogue/", "Catalogue/V/", "Catalogue/V/S g/",
-                "Catalogue/LICENSE", "Catalogue/README.md", "Catalogue/V/S g/README.md",
-                "Catalogue/V/S g/AB-1.sc", "Catalogue/V/S g/AB-1.step"})
-            self.assertEqual(z.read("Catalogue/LICENSE"), b"Test licence\n")
-            self.assertEqual(z.read("Catalogue/V/S g/README.md"), b"Catalogue citation fixture.\n")
-            self.assertEqual(z.read("Catalogue/V/S g/AB-1.sc"), b"native fixture")
-            notes = z.read("Catalogue/README.md").decode()
+            self.assertEqual(set(z.namelist()), {"Catalog/", "Catalog/V/", "Catalog/V/S g/",
+                "Catalog/LICENSE", "Catalog/README.md", "Catalog/V/S g/README.md",
+                "Catalog/V/S g/AB-1.sc", "Catalog/V/S g/AB-1.step"})
+            self.assertEqual(z.read("Catalog/LICENSE"), b"Test licence\n")
+            self.assertEqual(z.read("Catalog/V/S g/README.md"), b"Catalog citation fixture.\n")
+            self.assertEqual(z.read("Catalog/V/S g/AB-1.sc"), b"native fixture")
+            notes = z.read("Catalog/README.md").decode()
             for text in ("# Example parts\n", "Version 2.3.4, built with SolidCraft 0.57.0.",
                          "| V/S g | `v.s.g` 1.2.3 | Checked | 1 |", "Licence: MIT (LICENSE)."):
                 self.assertIn(text, notes)
@@ -119,7 +119,7 @@ tags = ["parts"]
         write(self.root, f"{self.d}/checks/0.57.0/AB-1-alpha-zebra.txt", "1/1 passed\n")
         r = self.run_("--keep", "--out", "packed parts")
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
-        top = self.root / "packed parts/parts-2.3.4/Catalogue/Example Vendor/S g"
+        top = self.root / "packed parts/parts-2.3.4/Catalog/Example Vendor/S g"
         self.assertEqual((top / "AB-1 (alpha) (zebra).step").read_text(), "step fixture")
         self.assertEqual((top / "preview.png").read_text(), "preview fixture")
 
@@ -192,10 +192,10 @@ tags = ["parts"]
 
     def test_parse_refusal_is_reported(self):
         write(self.root, f"{self.d}/src/reader.py",
-              'def parse(code, **opts): raise SystemExit("catalogue size unavailable")\n')
+              'def parse(code, **opts): raise SystemExit("catalog size unavailable")\n')
         r = self.run_()
         self.assertEqual(r.returncode, 1)
-        self.assertIn("REFUSED  v.s.g AB-1: catalogue size unavailable", r.stdout)
+        self.assertIn("REFUSED  v.s.g AB-1: catalog size unavailable", r.stdout)
         self.assertEqual(r.stderr, "1 code(s) failed: no release written\n")
 
     def test_no_dry_run_option(self):

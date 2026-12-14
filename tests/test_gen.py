@@ -54,7 +54,7 @@ pattern = '^AB-[0-9]+$'
     write(root, f"{d}/src/reader.py", 'def parse(code, **opts): return {"code": code}\n')
     write(root, f"{d}/codes.txt", "AB-1\n!AB-0\n")
     write(root, f"{d}/checks/0.57.0/AB-1.txt", "PASS  length\n1/1 passed\n")
-    write(root, f"{d}/PROVENANCE.md", "Catalogue citation fixture.\n")
+    write(root, f"{d}/PROVENANCE.md", "Catalog citation fixture.\n")
     return d
 
 

@@ -1,0 +1,11 @@
+key,size,threads,material,surface,package_qty,source,page,status
+HNTU6,6,3|4|5|6,1010 carbon steel,trivalent chromate,1,S5,2757,labelled
+HNTUV6,6,6,1010 carbon steel,trivalent chromate,1,S5,2757,labelled
+HNTUZ6,6,6,1010 carbon steel,trivalent chromate,1,S5,2757,labelled
+SHNTU6,6,3|4|5|6,304 stainless steel (sintering),none,1,S5,2757,labelled
+PACK-HNTU6,6,3|4|5|6,1010 carbon steel,trivalent chromate,100,S5,2757,labelled
+PACK-SHNTU6,6,3|4|5|6,304 stainless steel (sintering),none,100,S5,2757,labelled
+HNTU8,8,3|4|5|6|8,1010 carbon steel,trivalent chromate,1,S6,2797,labelled
+HNTUV8,8,8,1010 carbon steel,trivalent chromate,1,S6,2797,labelled
+HNTUZ8,8,8,1010 carbon steel,trivalent chromate,1,S6,2797,labelled
+PACK-HNTU8,8,4|5|6|8,1010 carbon steel,trivalent chromate,100,S6,2797,labelled

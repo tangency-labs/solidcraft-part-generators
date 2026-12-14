@@ -40,13 +40,18 @@ class Nut:
 def parse(code, **opts):
     code = code.strip().upper()
     # Version 0.3.0 designs, each with its own geometry: exactly one reader (and one checker module) takes each code.
+    if re.match(r'(?:PACK-)?(?:HNTU|SHNTU)', code):
+        from .hntu import parse as parse_hntu
+        return parse_hntu(code)
     if re.match(r'(?:PACK-)?HNTASN8', code):
         from .hntasn import parse as parse_hntasn
         return parse_hntasn(code)
     if code.startswith('HNST'):
         from .hnst import parse as parse_hnst
         return parse_hnst(code)
-    if code.startswith('SHNTE'):
+    if code.startswith(('PACK-HNTE', 'PACK-SHNTE')):
+        raise ValueError(REFUSAL)
+    if code.startswith(('SHNTE', 'HNTE')):
         from .shnte import parse as parse_shnte
         return parse_shnte(code)
     if code.startswith('SHNST'):
