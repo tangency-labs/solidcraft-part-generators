@@ -6,13 +6,13 @@ person or an AI agent adding one part, is `skills/prove-a-part/SKILL.md`.
 ```
 vendors/<vendor>/<series>/<generator>/
   generator.toml            what the generator is: id, version, the codes it declares, the guarantee, the checker's entry points
-  data/*.csv  sources.toml  every catalogue number, with its source and page; data/conflicts.csv declares a printed value
+  data/*.csv  sources.toml  every catalog number, with its source and page; data/conflicts.csv declares a printed value
                             that contradicts the source's own others, data/materials.csv a density per stated material
   codes.txt                 the codes tools/check inserts (and the `!CODE`s it must see refused)
   parametric/<design>/      one folder per design: exactly what SolidCraft's generator.insert takes
     generator.toml          format solidcraft-generator/2: the code template, the parameters, the configuration rows
     generator.rhai          the code reader
-    tables/*.csv            the catalogue rows the code reader looks up (tools/tables writes them from data/ through
+    tables/*.csv            the catalog rows the code reader looks up (tools/tables writes them from data/ through
                             src/tables.py; never typed by hand, and CI fails when they drift)
     <design>.recipe.json    the recipe: the SolidCraft commands that make the model
     <design>.sc             the model, built from the recipe (never committed)
@@ -60,7 +60,7 @@ parametric/<design>/` (SolidCraft's `script` export of the design history; it le
 `src/` reads `data/*.csv` itself, never the design's `tables/`, and reads the code itself (entry `parse`). `tools/check` inserts
 each code with SolidCraft and runs the check (entry `check`) on the inserted body: faces, edges, holes, bounding box and
 section, against the printed numbers. A mistake in the recipe or the code reader shows up as a failed row; it can't be copied
-into the check, because the check never sees them. `tools/proof` goes one step further, to the catalogue drawing itself
+into the check, because the check never sees them. `tools/proof` goes one step further, to the catalog drawing itself
 (`skills/prove-a-part/SKILL.md`).
 
 Entry points in the generator's `generator.toml`:

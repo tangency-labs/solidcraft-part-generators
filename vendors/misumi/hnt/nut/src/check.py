@@ -31,6 +31,9 @@ def evaluate(part, measurement, faces, distances):
 
 def check(part, design, out):
     kind = getattr(part, 'kind', None)
+    if kind == 'hntu':
+        from .hntu_check import check as spring_check
+        return spring_check(part, design, out)
     if kind in ('hnst', 'shnte'):
         from .stopper_check import check as stopper_check
         return stopper_check(part, design, out)

@@ -95,3 +95,21 @@ side are drawn but not dimensioned and are not modelled. No mass is printed for 
 17 x 8 x 9.1) and no section, sheet thickness or bend radius: they are left out, and refused by every reader. HNTE6/HNTE8
 (carbon steel body, same drawing as SHNTE) and the other siblings (HNTAT, HNTBT, HNTF, HNKK, HNAST, HNBST, HNTJ, HNTC, HNTHSN,
 HNTU) are not claimed. All rows need review: CI must build, check and prove each new code.
+
+Version 0.4.0 adds HNTE6 (M3/M4/M5/M6) and HNTE8 (M4/M5/M6/M8)
+to the existing `shnte-nut` design, from the same 2019 US pp.2757/2797
+drawing. The main body is 1010 carbon steel with trivalent chromate;
+the stopper is polyamide. No bare-code default or PACK code is printed.
+The existing printed dimensions, drawn-only values and declared gaps apply.
+No mass is printed. The HNTU continuation is described below; see LANE-NOTES.md.
+
+The 0.4.0 continuation adds HNTU6/8, HNTUV6/8, HNTUZ6/8 and SHNTU6/8,
+with the printed PACK-HNTU and PACK-SHNTU availability. Explicit thread
+sizes are mandatory. `hntu-nut` covers carbon steel and SHNTU6;
+`shntu8-nut` has the distinct printed L1=5.5 hole centre. Availability,
+dimensions, vector scales and gaps are recorded in the root LANE-NOTES.md.
+Ball, spring, internal recess and small shoulder detents are not modelled;
+the diagnostic outline is a GAP. SHNTU8 has a material CONFLICT (316 in the
+ordering table versus 304 in the material table). No material grade guarantee
+is made for it. No mass or density is printed. CI builds and public proofs
+remain required; version 0.4.0 remains unreleased.

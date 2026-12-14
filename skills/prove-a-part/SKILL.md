@@ -1,6 +1,6 @@
 ---
 name: prove-a-part
-description: Add one part (one profile, one size series) to solidcraft-part-generators as a SolidCraft design a user inserts by ordering code, and prove it matches its public source - pick the source, author the design and its recipe in SolidCraft, write the code reader and the checker, run tools/proof, and open a one-part pull request with the proof summary. Use when asked to add, model, check or prove a catalogue part.
+description: Add one part (one profile, one size series) to solidcraft-part-generators as a SolidCraft design a user inserts by ordering code, and prove it matches its public source - pick the source, author the design and its recipe in SolidCraft, write the code reader and the checker, run tools/proof, and open a one-part pull request with the proof summary. Use when asked to add, model, check or prove a catalog part.
 ---
 
 # Prove a part
@@ -9,7 +9,7 @@ This skill is for any contributor's AI agent. It takes **one part** from "the ma
 check in two minutes". Read `CONTRIBUTING.md` ("What counts as correct") and `AGENTS.md` first: they win if this file disagrees.
 
 One part per pull request. "One part" means one profile or one size of one generator, for example the MISUMI 5-series 2020
-extrusion. It doesn't mean a whole catalogue page.
+extrusion. It doesn't mean a whole catalog page.
 
 ## 0. What a generator is
 
@@ -22,7 +22,7 @@ A generator is a **SolidCraft design you insert**: type the ordering code, get t
 | The sources | `data/*.csv` (every number, with its page) and `sources.toml` | everyone |
 | The checker | `src/` in Python: its own reading of the code (`parse`), the spec check (`check.py`), camera views (`shots.py`), proof hooks (`proof.py`) | `tools/check`, `tools/proof` |
 
-The Python never builds the part. It checks the part SolidCraft made against the catalogue tables, independently of the design.
+The Python never builds the part. It checks the part SolidCraft made against the catalog tables, independently of the design.
 
 **One design or several.** One design covers every shape its configuration table can drive: a sketch per profile, features
 switched on by row or by parameter. When a shape needs a different topology that no row of the design can reach (1-slot against
@@ -35,18 +35,18 @@ values is the part. `tools/check` fails if two designs accept the same code.
 1. Open an issue first if the generator or the manufacturer is new (`CONTRIBUTING.md`, "Open an issue first").
 2. Find the best **public** source, in this order:
    1. The maker's CAD model. Use it only if its licence allows comparing against it. MISUMI's never does, so MISUMI parts use
-      the catalogue.
-   2. The maker's drawing, datasheet or catalogue page.
+      the catalog.
+   2. The maker's drawing, datasheet or catalog page.
    3. The standard the part is made to.
    4. A reseller's page, only when nothing above publishes the number.
-3. Write the source in the generator's `sources.toml`: catalogue name, edition, URL and page. Download nothing into the
+3. Write the source in the generator's `sources.toml`: catalog name, edition, URL and page. Download nothing into the
    repository: `tools/proof fetch <URL>` puts the PDF in `.proof/sources/` (git-ignored) and prints its page count. One PDF can
-   hold two catalogue pages (MISUMI's `p2_529.pdf` is the spread 2-529 / 2-530, page index 0): the page index picks the PDF page,
-   the clip picks the drawing on it, and `sources.toml` names the catalogue page the number is printed on.
+   hold two catalog pages (MISUMI's `p2_529.pdf` is the spread 2-529 / 2-530, page index 0): the page index picks the PDF page,
+   the clip picks the drawing on it, and `sources.toml` names the catalog page the number is printed on.
 4. Check the licence once more before you compare against any maker CAD. If in doubt, don't compare.
 5. A page a task or a note points to may not exist (HTTP 404 for every number you try). Cite the page that does (an older edition's
    table), record the numbers you tried in `sources.toml`, and say in `not_guaranteed` that no page of the newer edition confirms it.
-6. A generator that cites two catalogue **editions** names the edition wherever a page is named: the part text, the table's `page`
+6. A generator that cites two catalog **editions** names the edition wherever a page is named: the part text, the table's `page`
    column ("2019 (US) p.2688"), the checker rows. Keep one map from source id to edition (`EDITION` in `src/profiles.py`) and
    let every reader print from it. The same goes for a feature printed on a different page than the profile's own (the Slot Bottom
    Details): map the profile's source to where that feature is printed (`GROOVE_SRC`).
@@ -63,7 +63,7 @@ values is the part. `tools/check` fails if two designs accept the same code.
    `not_guaranteed`.
 
 **Constants the source does not print** (density is the usual one) are set **per stated material**, in this order:
-1. the value the maker prints, on any page of the same catalogue, cited;
+1. the value the maker prints, on any page of the same catalog, cited;
 2. else one value back-solved from **that material's own** printed figures (for density: printed mass per metre / printed sectional
    area, each with half a unit of its last digit, intersected over every profile whose table row lists a type of that material).
    Use printed figures on both sides, never our model's, so the mass row stays a real check of our area;
@@ -106,7 +106,7 @@ its own rounding (a moment 1 % out) is no conflict either: write the numbers and
 (solidcraft for the owner, 2026-12-08, on top of ruling (D)). Ruling (D) lets you back-solve ONE drawn-only dimension of a profile; if that
 dimension is also on the profile's siblings, you have just given one profile its own copy of a number the series prints or draws
 identically. So:
-1. **Define a shared value once**: what the catalogue marks "common to all series" and anything drawn identically across the profiles of
+1. **Define a shared value once**: what the catalog marks "common to all series" and anything drawn identically across the profiles of
    a series goes in ONE series table (here `data/series-common.csv`: value, source and page, the profiles it applies to, the profile
    fields it fills), and every profile reads it. The profile table holds only what is the profile's own, and the loader refuses a profile
    row that still carries a value for a shared column. Audit the profile table for columns whose values repeat across profiles before and
@@ -177,7 +177,7 @@ reader shallow (SolidCraft refuses expressions nested more than 16 deep inside a
 
 Every number of every tier is a row in `data/*.csv` with a source id and page. The design's `tables/*.csv` are written from
 those rows by `tools/tables` (through the generator's `src/tables.py`; never typed by hand, and CI fails when they drift), so
-the code reader and the checker read the same catalogue numbers.
+the code reader and the checker read the same catalog numbers.
 
 ## 3. Author the design in SolidCraft
 
@@ -187,7 +187,7 @@ parameters, run `solidcraft-cli commands` (every command) and `solidcraft-cli sk
 ids, expressions, units) where SolidCraft is installed. Sketch curve ids count each kind from 1 within the sketch, and
 `sketch.fillet` makes arcs too, so arcs you draw after a fillet are numbered after its arcs.
 
-1. Make every catalogue number a **parameter** (`parameters.add`), and drive sketches and features from parameters, not
+1. Make every catalog number a **parameter** (`parameters.add`), and drive sketches and features from parameters, not
    literals. Name features after what they are (`Profile2020`, `TapLeft`): the configuration rules and the checker refer to
    them by name.
 2. One configuration **row** per shape the code can select (one per profile), with **rules** that set parameters and switch
@@ -237,8 +237,8 @@ Most parts after the first are a new row in a design that already exists. The de
 ## 4. Write the code reader and the checker
 
 - **Code reader** (`generator.toml` + `generator.rhai`): the template of the ordering code, the parameters it sets, the row it
-  picks. Every code the catalogue sells but the design doesn't model is **refused with a message** ("valid type, but not
-  modelled"), never built as the wrong part, and every code the catalogue does **not** sell (a type not listed for that
+  picks. Every code the catalog sells but the design doesn't model is **refused with a message** ("valid type, but not
+  modelled"), never built as the wrong part, and every code the catalog does **not** sell (a type not listed for that
   profile) is refused as not sold. Put those codes in `codes.txt` as `!CODE` lines. Which type is sold in which profile lives in
   `data/types.csv`, and three readers must agree on it: the checker (`src/`), the code reader (through `tools/tables`) and
   `codes.txt`.
@@ -341,7 +341,7 @@ the zoom; section 5 SolidCraft's pictures. A blank panel or a note saying a rend
   never widen it to make a row pass.
 - **Outline distance:** it should be under half the drawing's line width. A larger distance at one spot is a feature you
   missed (a groove, a chamfer, a notch). Zoom in on it, decide its tier, model it or list it, and run again.
-- **Pictures:** the part looks like the catalogue picture and sits at the origin.
+- **Pictures:** the part looks like the catalog picture and sits at the origin.
 
 If something doesn't match, fix the design or list the difference in `notes`. Nothing is hidden. A row that fails stays
 visible on the page.
