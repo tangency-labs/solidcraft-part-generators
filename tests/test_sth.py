@@ -64,8 +64,8 @@ class STH(unittest.TestCase):
                 s.parse(typ+'12')
 
     def test_only_active_sleeve_position_has_gap(self):
-        for code, active, absent in [('STHRB12', 'screw_at', 'long_screw_at'),
-                                     ('STHRBL12', 'long_screw_at', 'screw_at')]:
+        for code, active, absent in [('STHRB12', 'set-screw axial station l', 'set-screw axial station l1'),
+                                     ('STHRBL12', 'set-screw axial station l1', 'set-screw axial station l')]:
             gaps = {row[1] for row in c.evaluate(s.parse(code), {}, []).rows
                     if row[0] == 'GAP'}
             self.assertIn(active, gaps)

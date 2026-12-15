@@ -87,8 +87,12 @@ def evaluate(part, measurement, faces, flange_thickness=None, square_width=None)
     if part.square:
         r.num('square flange width K', float(s['square_width']), square_width, .005, source)
     screw_key = 'long_screw_at' if long else 'screw_at'
-    for key in (screw_key, 'thread_d'):
-        r.rows.append(('GAP', key, s[key], '-', '', source, 'DECLARED GAP: independent probes not implemented; taps omitted. No measured pass claimed.'))
+    station_label = 'set-screw axial station '+('l1' if long else 'l')
+    for key, label in ((screw_key, station_label), ('thread_d', 'set-screw thread M')):
+        r.rows.append(('GAP', label, s[key], '-', '', source,
+                       'DECLARED GAP: printed catalog '+('l1' if long else 'l')+
+                       ' station and M coarse thread; taps omitted. '
+                       'No measured pass claimed.'))
     if long and int(part.size.rstrip('M')) >= 16:
         # The long-sleeve side view repeats l1 between the two tap stations.
         # Keep the spacing and second station visible even while taps are omitted.
