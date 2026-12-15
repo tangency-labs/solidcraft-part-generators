@@ -60,7 +60,7 @@ source = ["S4"]
 source_text = "S4 table 2-4-19 (1), p.88, columns L Max, G, Gn, H2 (values in `data/blocks.csv` columns Lmax, G, Gn, H2)"
 page = "table 2-4-19 (1), p.88, columns L Max, G, Gn, H2 (values in `data/blocks.csv` columns Lmax, G, Gn, H2)"
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 [[dimension]]
 id = 47
@@ -80,7 +80,7 @@ source = ["S4"]
 source_text = "S4 section 2-4-2, p.76"
 page = "section 2-4-2, p.76"
 status = "labelled"
-note = "labelled (text and drawing)"
+note = "labeled (text and drawing)"
 
 [[dimension]]
 id = 41
@@ -100,7 +100,7 @@ source = ["S4"]
 source_text = "S4 p.82, Table 2-4-9 and its text. Modeled as separate cylinders when the caps insert option is set"
 page = "p.82, Table 2-4-9"
 status = "labelled"
-note = "labelled"
+note = "labeled"
 
 
 [[dimension]]
