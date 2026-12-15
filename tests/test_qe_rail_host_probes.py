@@ -91,6 +91,7 @@ class RailHostProbes(unittest.TestCase):
         rows = self.exercise('QEW15CA2R1000ZAP', missing=True)
         for label in ('d', 'D', 'h', 'E', 'P'):
             self.assertIs(rows[label][0], False)
+            self.assertIn('unavailable face inspection', rows[label][-1])
 
     def test_all_assembly_recipe_selectors(self):
         for folder in ROOT.glob('parametric/*assembly'):
@@ -170,3 +171,24 @@ class RailRejectionEvidence(unittest.TestCase):
         self.assertIsNone(evidence['rejection'])
         self.assertEqual((actual['d'], actual['D'], actual['E'], actual['P']),
                          (3.5, 6, 20, 60))
+
+
+class RailFailureMessages(unittest.TestCase):
+    def test_rejection_reaches_numeric_failures_without_changing_gaps(self):
+        part = parse('QEW15CA2R1000ZAP')
+        reason = 'A mounting station does not have two distinct bore diameters.'
+        rows = {row[1]: row for row in check.evaluate(
+            part, {'h': None, 'rail_inspection_error': reason}).rows}
+        for label in ('d', 'D', 'h', 'P', 'E'):
+            self.assertIs(rows[label][0], False)
+            self.assertEqual(rows[label][-1], reason)
+        self.assertEqual(rows['rail_kg_m'][0], 'GAP')
+        self.assertEqual(rows['T'][0], 'GAP')
+        self.assertEqual(rows['W'][-1], 'Independent model measurement unavailable.')
+
+    def test_incompatible_cut_end_remains_gap_despite_rejected_inspection(self):
+        rows = {row[1]: row for row in check.evaluate(
+            parse('QER30R999P'), {'rail_inspection_error': 'No cylindrical walls.'}).rows}
+        self.assertEqual(rows['E'][0], 'GAP')
+        self.assertIs(rows['d'][0], False)
+        self.assertEqual(rows['d'][-1], 'No cylindrical walls.')

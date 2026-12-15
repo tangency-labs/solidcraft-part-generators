@@ -95,10 +95,13 @@ def evaluate(part, measurements):
               and part.length < 2*rail_spec["E"]+float(row['value'])):
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
                               'DECLARED GAP: a single mounting station has no measurable pitch.'))
-        elif name in measurements:
+        elif measurements.get(name) is not None:
             rows.num(name,float(row['value']),measurements[name],.005,source)
         else:
             rows.num(name,float(row['value']),None,.005,source,
+                     measurements.get('rail_inspection_error',
+                                      'Independent model measurement unavailable.')
+                     if name in RAIL_DIMENSIONS else
                      'Independent model measurement unavailable.')
     return rows
 
@@ -564,13 +567,20 @@ def check(part, design, out, measurement=None, measured=None):
     ], out, probe_name('qe-rail'))
     faces = inspected_faces(result[1])
     observed = measurement if measurement is not None else result[0]
-    actual = rail_measurements(part, observed, faces)
+    diagnostic = {}
+    actual = rail_measurements(part, observed, faces, diagnostic)
+    if diagnostic['rejection'] is not None:
+        actual['rail_inspection_error'] = diagnostic['rejection']
     commands = depth_commands(part, observed, faces)
     if commands:
         depths = run_measure(design, commands, out, probe_name('qe-rail-depth'))
         expected = next(float(r['value']) for r in spec_rows(part)
                         if r['dimension'] == 'h')
         actual['h'] = measured_depth(depths, len(commands), expected)
+        if actual['h'] is None:
+            actual['rail_inspection_error'] = (
+                'Counterbore shoulder inspection did not return one finite '
+                'nonnegative distance per mounting station.')
     if measured is not None:
         measured.update(actual)
     return evaluate(part, actual)
