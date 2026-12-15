@@ -21,3 +21,9 @@ MGN15C1R200Z0C
 !MGN12H4R100  # block arrangement does not fit on rail
 !MGN12H5R600  # the design models one to four blocks per rail
 !MGN12H2R300NONE  # p.78 has no NONE ordering suffix
+
+# Reader mirror regressions: normalization, boundary refusals, and cap support.
+!MGN12C0R300
+!MGN12C1R1
+!MGN7C1R100 caps
+!MGN12C1R300Q

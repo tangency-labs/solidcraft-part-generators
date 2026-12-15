@@ -65,7 +65,7 @@ Sources hash: `sha256:51a5f3633384086ab1bc129b423a564e0b514d9e75993fbcca7ac32c6b
    | `MGN12C1R300Z0C` | - | 149/149 | `checks/0.64.0/MGN12C1R300Z0C.txt` |
    | `MGN15C1R200Z0C` | - | 102/102 | `checks/0.64.0/MGN15C1R200Z0C.txt` |
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 10.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 14.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
