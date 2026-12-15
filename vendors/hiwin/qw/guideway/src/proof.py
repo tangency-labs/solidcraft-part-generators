@@ -97,3 +97,41 @@ def notes(code, props, drw):
         'H35 uses the 27 artwork and W21 and W27 the 35 artwork, scaled between printed dimensions.',
         'No density or material composition is cited; printed masses remain GAPs, with no pass credit.',
     ]
+
+
+def audit_drawings(pages):
+    """Audit local single-page catalog PDFs without building a model.
+
+    Retain the stroke dump's measured scales, including distortion when artwork
+    is reused for another size. This is source evidence, not a geometry proof.
+    """
+    from pathlib import Path
+    import subprocess
+
+    root = Path(__file__).resolve().parents[5]
+    records = []
+    for model, view in DRAWINGS.items():
+        code = model + '1R1000ZAC'
+        spec = drawing(code)
+        printed_page = view['page'] - 2
+        pdf = Path(pages).resolve() / f'hiwin2024_p{printed_page}.pdf'
+        reply = subprocess.run(
+            [str(root / 'tools/proof'), 'strokes', str(pdf), '0',
+             ','.join(str(v) for v in view['clip']), '--dump', str(view['stroke_pt']),
+             '--size', ','.join(str(v) for v in spec['size_mm'])],
+            cwd=root, capture_output=True, text=True, check=True)
+        header = next(iter(reply.stdout.splitlines()), '')
+        if not header.startswith('# ') or 'x/y scale ratio' not in header:
+            raise ValueError(f'{model}: stroke dump did not report drawing scales')
+        records.append(dict(model=model, source='S129' if printed_page == 129 else 'S130',
+                            page=printed_page, clip=view['clip'], stroke_pt=view['stroke_pt'],
+                            size_mm=spec['size_mm'], scales=header[2:]))
+    return records
+
+
+if __name__ == '__main__':
+    import argparse
+    import json
+    parser = argparse.ArgumentParser(description='Audit QW end-view scales from local catalog pages')
+    parser.add_argument('pages', help='Directory containing hiwin2024_p129.pdf and hiwin2024_p130.pdf')
+    print(json.dumps(audit_drawings(parser.parse_args().pages), indent=2))

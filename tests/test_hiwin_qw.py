@@ -771,6 +771,28 @@ class QWProofTests(unittest.TestCase):
                                      {'bbox': [4, 24, -30, 30]}, {})
         self.assertEqual({r['item']: r['ours'] for r in rows}, {'W': 60, 'H': 20})
 
+    def test_local_drawing_audit_covers_every_size_without_building(self):
+        from unittest.mock import patch
+        import subprocess
+        reply = subprocess.CompletedProcess([], 0,
+            '# 1.2345 pt/mm, x/y scale ratio 1.01234, line 0.332 mm; segments\n', '')
+        with patch('subprocess.run', return_value=reply) as run:
+            records = self.proof.audit_drawings(ROOT / '.codex-ref/pages')
+        self.assertEqual([r['model'] for r in records], list(self.proof.DRAWINGS))
+        for record, call in zip(records, run.call_args_list):
+            command = call.args[0]
+            self.assertEqual(command[1], 'strokes')
+            self.assertEqual(command[3], '0')  # supplied PDFs contain one page
+            self.assertIn(f"hiwin2024_p{record['page']}.pdf", command[2])
+            self.assertIn('1.01234', record['scales'])
+            self.assertTrue(call.kwargs['check'])
+        with patch('subprocess.run', return_value=subprocess.CompletedProcess([], 0, '', '')):
+            with self.assertRaises(ValueError):
+                self.proof.audit_drawings(ROOT / '.codex-ref/pages')
+        with patch('subprocess.run', side_effect=subprocess.CalledProcessError(1, ['strokes'])):
+            with self.assertRaises(subprocess.CalledProcessError):
+                self.proof.audit_drawings(ROOT / '.codex-ref/pages')
+
     def test_notes_disclose_scale_uncertainty_and_gaps(self):
         notes = ' '.join(self.proof.notes('QWH17CA1R1000ZAC', {},
                          {'scale_x_vs_y': 1.012345, 'stroke_mm': .2}))

@@ -60,3 +60,12 @@ engine selects existing boundary edges and cannot generate an interior slice. As
 selection remains unresolved because the shared proof build records only the first body.
 Standalone block and rail overlays are still outstanding. These hooks do not establish a
 verified assembly outline; CI must validate the selected edges before a proof can be claimed.
+
+Audit all eight view scales from the supplied local single-page PDFs with
+`python3 -m vendors.hiwin.qw.guideway.src.proof <pages-directory>`.
+This runs only `tools/proof strokes`; it does not build or validate geometry.
+At the printed W/H scales, the x/y ratios are H17 1.00000, H21 0.99998,
+H27 0.99997, H35 0.80368, W17 0.99998, W21 1.05881, W27 1.15713,
+and W35 0.99999. Reused artwork is distorted at the target size. The proof
+retains isotropic scaling and reports this distortion; these diagnostic
+views must not be presented as matched outlines or used to tune dimensions.
