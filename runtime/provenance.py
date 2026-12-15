@@ -131,8 +131,8 @@ def render(g: Generator) -> str:
     cnt: dict = {}
     for r in rows:
         cnt[r["status"]] = cnt.get(r["status"], 0) + 1
-    L.append(f"\n{len(rows)} cited rows ({', '.join(f'{v} {k}' for k, v in sorted(cnt.items()))}). \"labelled\" / \"published\" = a number printed in the "
-             "catalog; \"measured\" = read from the vertex coordinates of the published vector drawing; \"derived\" = computed from labelled "
+    L.append(f"\n{len(rows)} cited rows ({', '.join(f'{v} {k}' for k, v in sorted(cnt.items()))}). \"labeled\" / \"published\" = a number printed in the "
+             "catalog; \"measured\" = read from the vertex coordinates of the published vector drawing; \"derived\" = computed from labeled "
              "numbers; \"approximate\" = an estimate, shown only as appearance or as an illustration choice.\n")
     L.append("| # | Item | Value | Source | Page / how | Status |\n|---|------|-------|--------|-----------|--------|")
     for r in rows:

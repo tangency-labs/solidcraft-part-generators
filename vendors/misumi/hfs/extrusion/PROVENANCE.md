@@ -99,7 +99,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S41 | MISUMI FA catalogue 2019 US, HFS6 series | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2728.pdf | 2728 and 2729, type and product tables and section drawings |
 | S42 | MISUMI FA catalogue 2019 US, HFS6 series | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2730.pdf | 2730 and 2731, type and product tables and section drawings |
 
-142 cited rows (14 derived, 48 labelled, 24 measured, 2 none, 54 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+142 cited rows (14 derived, 48 labelled, 24 measured, 2 none, 54 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|

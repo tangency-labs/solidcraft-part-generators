@@ -19,7 +19,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S5 | MISUMI FA catalogue 2019 US: Bracket and captured-washer screw compatibility | https://us.misumi-ec.com/pdf/fa/2019/2019_US_2858.pdf | 2858; PDF page index 0 |
 | S6 | JIS H 5302 Aluminium alloy die castings: ADC12 reference density | https://www.jisc.go.jp/ | ADC12 reference value; 2.70 g/cm3, reviewer-specified reference |
 
-35 cited rows (19 labelled, 15 measured, 1 published). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+35 cited rows (19 labelled, 15 measured, 1 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
