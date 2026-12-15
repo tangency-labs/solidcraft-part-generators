@@ -15,6 +15,23 @@ c = importlib.import_module("vendors.misumi.hblfs.bracket.src.check")
 
 
 class HBLFS(unittest.TestCase):
+    def test_templates_only_read_catalog_bracket_types(self):
+        from pathlib import Path
+        from runtime import fieldtemplate
+        design = Path(b.__file__).resolve().parents[1] / "parametric/hblfs-bracket"
+        templates = fieldtemplate.load(design)
+        self.assertEqual(set(templates.templates[0].parameters["part_type"]["values"]),
+                         set(b.TYPES))
+        for typ in b.TYPES:
+            for suffix in ("", "-C", "-SET", "-C-SEC"):
+                with self.subTest(code=typ + suffix):
+                    self.assertIsNotNone(templates.match(typ + suffix))
+                    self.assertIsNotNone(templates.match((typ + suffix).lower()))
+        for code in ("MGN12H2R300Z0C", "QHH15CAZAC", "HFS30A5-20-500",
+                     "HNTTSS6-6", "WIDGET6", "HBLFS9"):
+            with self.subTest(code=code):
+                self.assertIsNone(templates.match(code))
+
     def test_all_sizes_and_finishes_use_adc12_and_correct_mass(self):
         for size, mass in [("6", 13), ("8", 54)]:
             for finish in ["", "B"]:

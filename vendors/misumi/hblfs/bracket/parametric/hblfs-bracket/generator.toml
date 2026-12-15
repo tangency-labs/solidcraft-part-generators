@@ -5,7 +5,7 @@ license = "CC0-1.0"
 model = "hblfs-bracket.sc"
 
 [parameters]
-part_type = { type = "text", min = 6, max = 7, escape = "[A-Za-z0-9]" }
+part_type = { type = "choice", values = ["HBLFS6", "HBLFSB6", "HBLFS8", "HBLFSB8"] }
 alts = { type = "text", min = 1, max = 20, escape = "[A-Za-z0-9-]" }
 
 [[template]]
