@@ -746,3 +746,6 @@ KEFS6-30300-4000
 !KEFS6-606030-4000  # not sold on MISUMI US (2019 US catalog)
 !EFSB6-606030-500  # not sold on MISUMI US (2019 US catalog)
 !KEFSB6-606030-4000  # not sold on MISUMI US (2019 US catalog)
+
+# Drawn type discovery-prefix coverage (data/types.csv and data/fixed.csv).
+HFSY5-2020-500
