@@ -2,6 +2,7 @@
 """tools/lint: the repository rules that no spec check can see.
   - every generator folder is complete (generator.toml, README.md, PROVENANCE.md, icon.svg, preview.png, src/, data/, sources.toml,
     codes.txt, checks/) and PROVENANCE.md is exactly what tools/provenance writes;
+  - no duplicate or contradictory codes.txt cases after case/separator normalization, preserving options and template meaning;
   - every row of every data/*.csv names a source id that exists in sources.toml and has a page and a status; every source has a URL;
   - no vendor CAD, logo or photo files (CAD extensions anywhere; images only as icon.svg, preview.png and shots/*.png; no <image> in an svg);
   - no personal paths, development-session text or (locally) private words in any file (runtime/privacy.py), inflate-aware: PNG
@@ -11,7 +12,7 @@ import csv, json, re, struct, subprocess, sys, tomllib, warnings, zlib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from runtime import registry, provenance, privacy, fieldtemplate, spelling
+from runtime import registry, provenance, privacy, fieldtemplate, spelling, code_duplicates
 
 CAD = {".step", ".stp", ".iges", ".igs", ".x_t", ".x_b", ".sldprt", ".sldasm", ".ipt", ".iam", ".catpart", ".prt", ".3dm", ".dwg", ".dxf", ".stl", ".sat", ".f3d"}
 IMG = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tif", ".tiff", ".ico", ".svg", ".pdf"}
@@ -81,6 +82,8 @@ for p in files():
 need = ["generator.toml", "README.md", "PROVENANCE.md", "icon.svg", "preview.png", "sources.toml", "codes.txt"]
 for g in registry.generators():
     rel = g.dir.relative_to(ROOT)
+    for message in code_duplicates.duplicates(g):
+        bad(f"{rel}/{message}")
     for n in need:
         if not (g.dir / n).is_file(): bad(f"{rel}: missing {n}")
     for n in ("src", "data", "checks"):
