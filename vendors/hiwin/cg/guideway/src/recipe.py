@@ -179,12 +179,15 @@ def rail_features():
         command('component.create', name=body),
         box('RailEnvelope', ['-rail_width/2', 0, 0], 'rail_width', 'rail_length',
             'rail_height', body=body),
+        # Cutters extend outside the mounting face to avoid coincident boolean
+        # end faces. The bottom blind endpoint and counterbore floor remain
+        # at their printed depths; the extra millimeter removes no material.
         # One seed serves both mounting styles. Suppressing an earlier cut
         # can suppress dependent features, including the other mounting style.
         hole('ThroughHole', '(1-bottom_mount)*hole_d+bottom_mount*thread_d',
-             '(1-bottom_mount)*rail_height+bottom_mount*thread_depth', 0),
+             '(1-bottom_mount)*(rail_height+2)+bottom_mount*(thread_depth+1)', -1),
         pattern('ThroughPattern', 'ThroughHole'),
-        hole('Counterbore', 'counter_d', 'counter_depth', 'rail_height-counter_depth'),
+        hole('Counterbore', 'counter_d', 'counter_depth+1', 'rail_height-counter_depth'),
         pattern('CounterborePattern', 'Counterbore'),
     ]
 

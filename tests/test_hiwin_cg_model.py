@@ -73,6 +73,32 @@ class CGModels(unittest.TestCase):
                 length = 570 if size == 45 else 280
                 self.assert_no_failure(f'CGR{size}{mounting}{length}C')
 
+    def test_rail_cutters_cross_exterior_faces_and_keep_printed_floors(self):
+        # Coincident end faces are unnecessary for cuts. Check both mounting
+        # styles and every configuration, including each blind endpoint.
+        cuts = {c['params']['name']: c['params'] for c in recipe.rail_features()
+                if c['params'].get('operation') == 'cut'}
+        for size in cg_model.rules_module.SIZES:
+            for mounting in ('R', 'T'):
+                length = 570 if size == 45 else 280
+                part = cg_model.rules_module.parse(f'CGR{size}{mounting}{length}C')
+                env, _ = cg_model.state(part)
+                def value(expression):
+                    return eval(str(expression), {'__builtins__': {}}, env)
+                with self.subTest(size=size, mounting=mounting):
+                    bore = cuts['ThroughHole']
+                    low = value(bore['base'][2])
+                    high = low + value(bore['height'])
+                    self.assertLess(low, 0)
+                    if mounting == 'R':
+                        self.assertGreater(high, env['rail_height'])
+                    else:
+                        self.assertAlmostEqual(high, env['thread_depth'])
+                    counter = cuts['Counterbore']
+                    floor = value(counter['base'][2])
+                    self.assertAlmostEqual(floor, env['rail_height']-env['counter_depth'])
+                    self.assertGreater(floor + value(counter['height']), env['rail_height'])
+
     def test_committed_recipes_are_current(self):
         self.assertEqual(recipe.main(['--check']), 0)
 
