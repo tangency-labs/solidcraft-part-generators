@@ -1,6 +1,9 @@
 """Independent catalog checks with explicit declarations for missing features."""
 import csv
 import math
+import json
+import os
+from pathlib import Path
 from dataclasses import replace
 from runtime.check import Rows, run_measure, hole_cylinders
 from .guideway import DATA
@@ -439,7 +442,9 @@ def assembly_check(part, design, out):
     ], out, 'qe-assembly')[0]
     actual = assembly_measurements(part, measurement)
     if not actual:
-        return evaluate(part, {})
+        rows = evaluate(part, {})
+        save_assembly_diagnostic(part, measurement, out, rows)
+        return rows
     # Host display names can be absent, duplicated or replaced by ordering
     # codes. Recipe selectors are stable: Rail, then Block1..BlockN in Y order.
     selected = assembly_components(part, measurement)
@@ -463,7 +468,37 @@ def assembly_check(part, design, out):
                                 key=lambda value: abs(value-expected[label]))
         else:
             actual.pop(label, None)
-    return evaluate(part, actual)
+    rows = evaluate(part, actual)
+    save_assembly_diagnostic(part, measurement, out, rows)
+    return rows
+
+
+def save_assembly_diagnostic(part, measurement, out, rows):
+    """Attach selection and finite-probe evidence to each real assembly check.
+
+    Read only this process's saved replies; missing replies stay unavailable.
+    No extra host call is needed and no synthetic geometry is introduced.
+    """
+    from .diagnose_assembly import report
+    folder = Path(out)
+    if not folder.is_dir():
+        return
+    pid = os.getpid()
+    faces = {}
+    for selector, _ in assembly_components(part, measurement):
+        name = "qe-rail" if selector == "Rail" else "qe-block"
+        path = folder / f"{name}-{selector}.{pid}.measure.res.json"
+        if path.exists():
+            replies = json.loads(path.read_text())
+            if len(replies) > 1:
+                faces[selector] = replies[1]
+    diagnostic = report(part.code, measurement, faces)
+    depth = folder / f"qe-rail-depth-Rail.{pid}.measure.res.json"
+    diagnostic["rail_depth_replies"] = json.loads(depth.read_text()) if depth.exists() else None
+    diagnostic["rail_rows"] = [list(row) for row in rows.rows
+                               if row[1] in RAIL_DIMENSIONS]
+    path = folder / f"qe-assembly-diagnostic-{part.code}.{pid}.json"
+    path.write_text(json.dumps(diagnostic, indent=2) + "\n")
 
 
 def check(part, design, out, measurement=None, measured=None):

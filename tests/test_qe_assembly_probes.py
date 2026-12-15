@@ -51,6 +51,41 @@ class AssemblyProbes(unittest.TestCase):
         self.assertNotIn('d', wrong['inspections'][0]['measurements'])
         self.assertEqual(wrong['inspections'][0]['depth_requests'], [])
 
+    def test_check_saves_rail_selection_faces_and_finite_depth_evidence(self):
+        import json
+        import os
+        import tempfile
+        from pathlib import Path
+        part, measurement = self.fixture()
+        faces = [dict(cylinder=dict(radius=d/2, axis=[0, 0, 1], origin=[0, y, 0]))
+                 for y in range(-480, 481, 60) for d in (3.5, 6)]
+        with tempfile.TemporaryDirectory(dir='.lane') as directory:
+            folder = Path(directory)
+            pid = os.getpid()
+            (folder / f'qe-rail-Rail.{pid}.measure.res.json').write_text(
+                json.dumps([measurement, {'faces': faces}]))
+            depths = [{'distance_mm': 4.5}] * 17
+            (folder / f'qe-rail-depth-Rail.{pid}.measure.res.json').write_text(
+                json.dumps(depths))
+            # A stale reply from another process must never be selected.
+            (folder / 'qe-block-Block1.stale.measure.res.json').write_text(
+                json.dumps([measurement, {'faces': faces}]))
+            rows = check.evaluate(part, {'d': 3.5, 'D': 6, 'h': 4.5, 'E': 20, 'P': 60})
+            check.save_assembly_diagnostic(part, measurement, folder, rows)
+            result = json.loads((folder / f'qe-assembly-diagnostic-{part.code}.{pid}.json').read_text())
+            self.assertEqual(result['selected'][0]['selector'], 'Rail')
+            self.assertEqual(result['inspections'][0]['measurements']['d'], 3.5)
+            self.assertTrue(result['inspections'][0]['depth_requests'])
+            self.assertFalse(result['inspections'][1]['faces_available'])
+            self.assertEqual(result['rail_depth_replies'], depths)
+            self.assertTrue(next(row[0] for row in result['rail_rows'] if row[1] == 'h'))
+            # Invalid engagement still produces a report, without a false selection.
+            measurement['bodies'].pop()
+            check.save_assembly_diagnostic(part, measurement, folder, rows)
+            result = json.loads((folder / f'qe-assembly-diagnostic-{part.code}.{pid}.json').read_text())
+            self.assertFalse(result['selection_valid'])
+            self.assertEqual(result['selected'], [])
+
     def test_all_components_and_worst_error(self):
         part, measurement = self.fixture()
         called = []
