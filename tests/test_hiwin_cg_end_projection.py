@@ -27,6 +27,28 @@ class CGEndProjection(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'measured bodies'):
             self.module.project({}, {})
 
+    def test_body_identity_errors_stop_before_querying_geometry(self):
+        for names in (['rail', 'rail'], [''], [None], ['   ']):
+            with self.subTest(names=names):
+                measurement = {'bodies': [{'name': name} for name in names]}
+                with self.assertRaisesRegex(ValueError, 'unique, nonempty'):
+                    self.module.project(measurement, {})
+                with patch('runtime.check.run_measure') as measure:
+                    with self.assertRaisesRegex(ValueError, 'unique, nonempty'):
+                        self.module.write_from_build({'measure': measurement}, None, 'local')
+                    measure.assert_not_called()
+
+    def test_wrapped_edge_replies_and_missing_geometry(self):
+        measurement = {'bodies': [{'name': 'rail'}]}
+        reply = {'edges': [dict(start=[0, 0, 0], mid=[1, 0, 0],
+                                end=[2, 0, 0], length=2)]}
+        expected = {'rail': [[(0, 0), (2, 0)]]}
+        self.assertEqual(self.module.project(measurement, {'rail': [reply]}), expected)
+        for invalid in (None, [], [reply, reply], [None], {}):
+            with self.subTest(reply=invalid):
+                with self.assertRaisesRegex(ValueError, 'Missing measured edges'):
+                    self.module.project(measurement, {'rail': invalid})
+
     def test_arc_in_oblique_plane_preserves_measured_points(self):
         edge = dict(start=[1, 0, 0], mid=[0, .6, .8], end=[-1, 0, 0], length=math.pi)
         points = self.module.sample(edge)

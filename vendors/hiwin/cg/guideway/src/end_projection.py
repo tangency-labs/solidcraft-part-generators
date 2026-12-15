@@ -44,20 +44,32 @@ def sample(edge):
              for k in range(3)] for i in range(129)]
 
 
+def body_names(measurement):
+    """Require unique measured identities before requesting or projecting edges."""
+    bodies = measurement.get('bodies', [])
+    if not bodies:
+        raise ValueError('End projection requires measured bodies')
+    names = [body.get('name') for body in bodies]
+    if (not all(isinstance(name, str) and name.strip() for name in names)
+            or len(set(names)) != len(names)):
+        raise ValueError('End projection requires unique, nonempty body names')
+    return names
+
+
 def project(measurement, geometry):
     """Require one model.edges reply per measured body; project X/Z unchanged.
 
     geometry maps inspect.measure body names to their model.edges replies.
     No catalog dimension supplies any of the projected coordinates.
     """
-    bodies = measurement.get('bodies', [])
-    if not bodies:
-        raise ValueError('End projection requires measured bodies')
+    names = body_names(measurement)
     result = {}
-    for body in bodies:
-        name = body['name']
+    for name in names:
         reply = geometry.get(name, {})
-        if not reply.get('edges'):
+        # Match the checker's handling of per-command body reply wrappers.
+        if isinstance(reply, list) and len(reply) == 1:
+            reply = reply[0]
+        if not isinstance(reply, dict) or not reply.get('edges'):
             raise ValueError(f'Missing measured edges for body {name}')
         result[name] = [[(p[0], p[2]) for p in sample(edge)] for edge in reply['edges']]
     return result
@@ -113,13 +125,11 @@ def write_from_build(build, pdf, output):
     that incomplete edge set. No design table supplies geometry.
     """
     from runtime.check import run_measure
-    bodies = build['measure'].get('bodies', [])
-    if not bodies:
-        raise ValueError('End projection requires measured bodies')
-    commands = [{'command': 'model.edges', 'params': {'body': body['name']}}
-                for body in bodies]
+    names = body_names(build['measure'])
+    commands = [{'command': 'model.edges', 'params': {'body': name}}
+                for name in names]
     replies = run_measure(build['host'], commands, str(output), 'end-projection')
-    if len(replies) != len(bodies):
+    if len(replies) != len(names):
         raise ValueError('Missing body edge replies for end projection')
-    geometry = {body['name']: reply for body, reply in zip(bodies, replies)}
+    geometry = dict(zip(names, replies))
     return write_overlay(build['code'], build['measure'], geometry, pdf, output)
