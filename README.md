@@ -106,8 +106,8 @@ Since v0.5.2, `part-generators-<version>.zip` contains both static parts and gen
   `tables/*.csv`, the built `.sc` model, `sources.toml`, `PROVENANCE.md`, and `provenance/data/*.csv`.
 - A top-level `README.md` and `LICENSE`.
 
-SolidCraft installs the library and makes its packages available to **Insert From Ordering Code**; the Parts Library panel
-hides the package folders. Each package's ordering-code prefixes come from the templates in its `generator.toml`, rather
+A SolidCraft release that supports library generator packages makes them available to **Insert From Ordering Code**
+when the library is installed, and its Parts Library panel hides the package folders; older releases show them as folders. Each package's ordering-code prefixes come from the templates in its `generator.toml`, rather
 than its folder name. Contributors can run `tools/workshop --check` locally to validate eligible packages without building
 models or running SolidCraft. See [the release layout and validation limits](docs/parts-library.md#generator-packages).
 

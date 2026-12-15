@@ -7,8 +7,8 @@ file in the index (`libraries/<publisher>/<library>.json`); the Workshop reads t
 
 This repository ships such a release. It contains every valid code of every Checked (or higher) generator's `codes.txt` as a
 native design and a STEP file, each spec-checked on the file shipped. Since v0.5.2 it also includes generator packages under
-`Catalog parts/Generators/`, so installing the library makes its generators available to **Insert From Ordering Code**.
-SolidCraft's Parts Library panel hides these package folders. Host-side Python checkers and build scripts are not shipped.
+`Catalog parts/Generators/`. On a SolidCraft release that supports library generator packages, installing the library makes
+them available to **Insert From Ordering Code** and the Parts Library panel hides the package folders. Host-side Python checkers and build scripts are not shipped.
 
 ## Make a release
 
