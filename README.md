@@ -91,6 +91,8 @@ source; the design authored in SolidCraft and committed as its recipe; `tools/ch
 with its `checks/` results committed; the drawing-free proof (`tools/proof <code> --public`: `PROOF-<CODE>.md`) committed and its summary in the pull request; the preview, provenance and index regenerated; and
 a row added to the table above.
 
+Run `tools/new-generator <vendor>/<series>/<family>` to create an unfinished starter folder for an existing vendor.
+
 Every design template must yield non-empty ordering-code prefixes: SolidCraft uppercases the leading literal text, drops separators (`-`, `_`, space, `/`, `.`), and expands the next choice or letter-map field into at most 64 prefixes.
 `tools/lint` rejects templates that start with an optional part or an unrestricted field before any literal or choice, and warns when a leading choice has more than 64 values.
 For a leading choice, list the types the design draws first, within the first 64 prefixes. No other generator's design may
