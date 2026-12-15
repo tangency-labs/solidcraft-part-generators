@@ -53,7 +53,7 @@ def outline_distance(drawing: dict, props: dict, exclude=()) -> dict:
 BAND_ALLOW_MM = 0.1      # a filled band is the drawing's ink: ours may sit this far past the band's half width
 
 def outline_ok(cmpd: dict) -> bool:
-    """A stroked outline is a centre line: every drawing point within half its line width of ours. A filled band (the drawing's ink,
+    """A stroked outline is a center line: every drawing point within half its line width of ours. A filled band (the drawing's ink,
     no stroke) has two edges: ours must lie within half the band width + BAND_ALLOW_MM of its nearest band edge all the way round."""
     if cmpd.get("fill"):
         return cmpd["reverse_max"] <= cmpd["stroke_mm"] / 2 + BAND_ALLOW_MM

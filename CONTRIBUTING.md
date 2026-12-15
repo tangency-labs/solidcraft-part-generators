@@ -28,7 +28,7 @@ Pull requests only: nothing is pushed to `main` directly. Coding agents read `AG
   and listed under `not_guaranteed` in `generator.toml`; it never gets a dimension check.
 - **No personal paths or addresses** in any file (`tools/lint`, inflate-aware: PNG chunks are scanned too).
 - US English everywhere: code, comments, commit messages, docs (center, aluminum, color, catalog, -ize, license as noun and verb). Keep file names and identifiers unchanged; quote published document titles as published.
-  `tools/lint` reports spelling warnings in user-visible fields while vendor text is migrated. Published `source.catalogue` titles and code identifiers are excluded.
+  `tools/lint` rejects UK spelling in user-visible fields. Published `source.catalogue` titles and code identifiers are excluded.
 
 ## What counts as correct
 
