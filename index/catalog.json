@@ -682,7 +682,7 @@
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.4.1",
+   "version": "0.4.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
