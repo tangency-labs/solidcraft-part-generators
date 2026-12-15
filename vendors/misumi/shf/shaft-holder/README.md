@@ -87,3 +87,13 @@ missing probes are GAP rows. Printed masses select the material-specific
 column and remain GAPs until a density for that material is cited. A dash in
 T1 creates no numeric dimension. This module does not enable SHA insertion or
 establish geometry coverage; the recipes and probe integration remain pending.
+
+`src/cast_proof.py` prepares a separate diagnostic front-view calibration for
+all 25 standard ordering numbers and six wide sizes on p.303. Its clips and
+outline strokes were inspected from the catalog vectors, not copied from a
+neighboring series. The shared schematic is distorted: for SHA10, the
+L/H1 calibration gives an x/y scale ratio of 0.75720; for SHAN10, 0.88145.
+The notes report each size's own ratio and half-stroke uncertainty when an
+outline is supplied. No anisotropic rescaling, measured step inset or
+back-solve is claimed. This preparation does not enable insertion or provide
+an actual built overlay; SHA recipes and their face probes remain pending.
