@@ -43,8 +43,8 @@ End caps, grease fitting shape and diameter, port diameters and depth, bolt
 relief diameter, side chamfers, cover strip width, the flange center-row hole
 depth and the G + 5 mm running gap between blocks are appearance only. Rollers,
 and thread helices are not modeled. End seals, second seals and scrapers are separate
-bodies with printed t1 or t2 thickness, selected by the protection option. Their lateral outline and placement use the
-approximate cap envelope. Small appearance cylinders represent the printed
+bodies with printed t1 or t2 thickness, selected by the protection option. Their lateral outline uses the approximate cap envelope. The checker verifies
+that each axial protection layer meets the preceding seal without a gap or overlap. Small appearance cylinders represent the printed
 maximum-L projections; their diameter and lateral placement are approximate.
 
 ## Declared gaps

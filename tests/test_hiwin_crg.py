@@ -754,6 +754,24 @@ class Checker(unittest.TestCase):
                         name = end + ' ' + kind + ' ' + label
                         self.assertIs(next(r[0] for r in rows if r[1] == name), False)
 
+    def test_detached_protection_layers_fail_even_with_correct_thickness(self):
+        import copy
+        for option in ('ZZ', 'DD', 'KK'):
+            part = reader.parse('CRGW35CCZAP+' + option + '+CS')
+            measurement, faces, _ = interpret(part)
+            self.assertFalse(failures(check.evaluate(part, measurement, faces)))
+            for body in measurement['bodies']:
+                if not any(kind in body['name'] for kind in ('second seal', 'scraper')):
+                    continue
+                with self.subTest(option=option, body=body['name']):
+                    moved = copy.deepcopy(measurement)
+                    target = next(b for b in moved['bodies'] if b['name'] == body['name'])
+                    for bound in ('min', 'max'):
+                        target['bbox'][bound][0] += .1
+                    rows = check.evaluate(part, moved, faces).rows
+                    contact = [r for r in rows if 'meets previous seal' in r[1]]
+                    self.assertTrue(any(r[0] is False for r in contact))
+
     def test_every_model_protection_length_is_measured(self):
         accepted = set(codes()[0])
         for model in reader.BLOCKS:

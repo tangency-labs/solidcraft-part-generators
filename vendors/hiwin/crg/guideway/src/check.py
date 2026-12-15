@@ -247,6 +247,21 @@ def block_rows(rows, part, index, boxes, faces):
     axis = (nipple['min'][2] + nipple['max'][2])/2 if nipple else None
     rows.num(tag + 'H2', float(spec['H2']), sub(top, axis), TOL, source)
 
+    # Printed layer thicknesses and overall L imply contiguous protection
+    # layers. Thickness alone would accept a detached or overlapping scraper.
+    for end in ('front', 'rear'):
+        previous = boxes.get(f'Block {index} {end} end seal (appearance outline, approximate)')
+        for kind, options in (('second seal', ('DD', 'KK')), ('scraper', ('ZZ', 'KK'))):
+            if part.protection not in options:
+                continue
+            layer = boxes.get(f'Block {index} {end} {kind} (appearance outline, approximate)')
+            inner, outer = ('max', 'min') if end == 'front' else ('min', 'max')
+            rows.num(tag + end + ' ' + kind + ' meets previous seal', 0,
+                     sub(layer[inner][0] if layer else None,
+                         previous[outer][0] if previous else None), TOL,
+                     'S179, G99TE24-2410 (2024), printed p.179, table 2-10-17')
+            previous = layer
+
     seals = 'S179, G99TE24-2410 (2024), printed p.179'
     projections = [boxes.get(f'Block {index} {end} maximum projection (appearance, approximate)')
                    for end in ('front', 'rear')]
