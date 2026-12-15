@@ -125,3 +125,12 @@ def notes(code, props, drw):
         'One schematic drawing serves several sizes with different proportions. Outline distance is diagnostic; no drawing match is claimed.',
         'Printed mass remains a declared GAP: no stated, cited material density is available. No mass pass is claimed.',
     ]
+
+
+def write_end_views(build, pdf, output):
+    """Local all-body end projection, separate from the section proof page.
+
+    The output includes catalog vectors and must stay in a local proof folder.
+    """
+    from .end_projection import write_from_build
+    return write_from_build(build, pdf, output)

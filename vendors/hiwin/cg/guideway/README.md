@@ -46,5 +46,19 @@ and bottom-mounted rail ends (page 149). Each page draws one schematic view for
 several sizes, so the overlays are diagnostic. Horizontal to vertical scale
 ratios run from 0.87 to 1.09 on the block views.
 
+`src/end_projection.py` provides a separate local end-view wireframe overlay
+for blocks, rails and assemblies. Call `write_overlay(code, measurement,
+geometry, pdf, output)` with the inserted part's `inspect.measure` reply and a
+mapping from every measured body name to its `model.edges` reply. Missing bodies
+are refused. Use the full catalog PDF and a local proof output directory; the
+SVG contains source vectors and must never be committed. Alternatively, call
+`write_from_build(build, pdf, output)` with an existing proof build record; it
+queries every body in the inserted host for its measured edges. The overlay projects
+all measured X/Z edges, including hidden edges, using the same two-axis source
+calibration and mean isotropic scale. It reports scale ratio and half-stroke
+uncertainty. It does not claim a silhouette match. Block-only projections omit
+the rail drawn in the source. Unlike the shared section runner, it includes all
+assembly bodies; it still needs actual inserted geometry from CI.
+
 Not modeled or approximate items are listed under `not_guaranteed` in
 `generator.toml` and in `sources.toml`.
