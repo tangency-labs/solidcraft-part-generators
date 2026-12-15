@@ -700,6 +700,23 @@ class Checker(unittest.TestCase):
                 rows = check.evaluate(part, measurement, faces)
                 self.assertEqual(failures(rows), [])
 
+    def test_extra_rail_bore_fails_even_when_printed_diameters_pass(self):
+        import copy
+        for size, spec in reader.RAILS.items():
+            part = reader.parse(rail_code(size))
+            measurement, faces, _ = interpret(part)
+            self.assertEqual(failures(check.evaluate(part, measurement, faces)), [])
+            for axis in ([0., 0., 1.], [1., 0., 0.]):
+                with self.subTest(size=size, axis=axis):
+                    changed = copy.deepcopy(faces)
+                    changed['Rail'].append({'cylinder': {
+                        'origin': [part.length/2, 0., 0.], 'axis': axis,
+                        'radius': (float(spec['d']) + float(spec['D']))/4}})
+                    rows = check.evaluate(part, measurement, changed).rows
+                    self.assertIs(next(r[0] for r in rows
+                                       if r[1] == 'rail cylindrical surface count'), False)
+                    self.assertTrue(all(r[0] is True for r in rows if r[1] in ('D', 'd')))
+
     def test_displaced_mounting_corner_fails_despite_correct_spans(self):
         import copy
         for model in reader.BLOCKS:

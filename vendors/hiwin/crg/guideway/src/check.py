@@ -88,7 +88,12 @@ def rail_rows(rows, part, boxes, faces):
                  source + '; with cover strip')
     pitch, end = float(spec['P']), float(spec['E'])
     count = round((part.length - 2*end)/pitch) + 1
-    cylinders = along(faces.get('Rail', []), 2)
+    rail_faces = faces.get('Rail', [])
+    # Count all distinct cylindrical surfaces before selecting diameter groups.
+    # Otherwise an extra intermediate-radius or tilted bore is ignored.
+    rows.eq('rail cylindrical surface count', 2*count,
+            len(hole_cylinders(rail_faces)), source)
+    cylinders = along(rail_faces, 2)
     for label, key, pick in (('D', 'D', max), ('d', 'd', min)):
         radius = pick((c['radius'] for c in cylinders), default=None)
         holes = sorted((c['origin'] for c in cylinders if abs(c['radius'] - radius) < TOL),

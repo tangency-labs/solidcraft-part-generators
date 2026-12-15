@@ -34,6 +34,10 @@ mass GAP rows with no measured value and an explanation of the missing density.
 Standalone block and rail cases also require their printed rows, with HC only
 when the cover strip is present and N reserved for assemblies. For every rail
 size, displaced or missing bores and incorrect counterbore depths must fail.
+The checker also counts all distinct cylindrical surfaces before selecting D
+and d: an extra intermediate-diameter or tilted bore fails even when the
+printed diameter groups still match. Each printed mounting position has two
+cylindrical surfaces, the through bore and its counterbore (p.183).
 These local recipe checks do not replace measurements of the SolidCraft build.
 
 The tables' mounting bolt for the rail, load ratings and static moments are
