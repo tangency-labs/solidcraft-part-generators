@@ -149,3 +149,13 @@ required, including the refusals reported in the supplied CI feedback.
 
 The printed X = 8 (7) cell spans D8/B8 and D8/B10. Both widths retain
 the alternative and are excluded until material applicability is resolved.
+
+The slit proof hook now supplies a p.332 front-view overlay for every supported
+slit ordering combination, scaled to that row's printed D1. The crop's outline
+stroke is 0.577 pt, confirmed from the supplied PDF vectors. The section is the
+existing Z=0 end face. The common schematic uses D1 on both axes: it does not
+provide two independent printed calibration dimensions, and cannot establish
+every size's bore ratio. Proof notes retain this calibration GAP, the x/y scale
+ratio and half-stroke uncertainty. No drawn-only dimensions are inferred or
+back-solved. These overlays are diagnostic pending CI and visual review; other
+families' overlays, public proofs and screenshots remain outstanding.
