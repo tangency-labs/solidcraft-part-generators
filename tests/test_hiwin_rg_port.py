@@ -28,6 +28,32 @@ class RGPort(unittest.TestCase):
         for path in [*reference.glob('data/*.csv')]:
             self.assertEqual(path.read_bytes(), (DIRECTORY/path.relative_to(reference)).read_bytes())
 
+    def test_registered_refusals_keep_catalog_rule_in_every_design(self):
+        # The runtime reports the first design's substantive refusal. A block
+        # reader tried before the rail reader must retain the rail's rule.
+        from runtime.table import read_csv
+        refused = [line[1:].split()[0] for line in
+                   (DIRECTORY/'codes.txt').read_text().splitlines()
+                   if line.startswith('!')]
+        for reader in DIRECTORY.glob('parametric/*/generator.rhai'):
+            source = reader.read_text()
+            lookup = 'let reason = table("refusals", code, "reason");'
+            with self.subTest(design=reader.parent.name):
+                self.assertIn(lookup, source)
+                self.assertIn('refuse("invalid", reason.to_string());', source)
+                # Run this before any geometry-family-specific validation.
+                resolve = source.split('fn resolve(fields) {', 1)[1]
+                prefix, tail = resolve.split(lookup, 1)
+                self.assertNotIn('require_valid(', prefix)
+                self.assertNotIn('require_modeled(', prefix)
+                self.assertTrue(tail.lstrip().startswith('if type_of(reason) != "()"'))
+                rows = {r['key']: r['reason'] for r in
+                        read_csv(reader.parent/'tables/refusals.csv')}
+                for code in refused:
+                    with self.assertRaises(ValueError) as result:
+                        rg.parse(code)
+                    self.assertEqual(rows[code], str(result.exception))
+
     def test_no_rounds_need_tangent_clearance(self):
         import json
         for path in DIRECTORY.glob('parametric/*/*.recipe.json'):

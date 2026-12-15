@@ -20,6 +20,12 @@ fn num(value) {
 // S17 pp.153,165: dimensions by size; length and hole pattern from the code.
 fn resolve(fields) {
  let code = fields.code.to_upper();
+ // Registered refusals retain the catalog rule even when another design
+ // is tried first. The shared table is generated from the independent reader.
+ let reason = table("refusals", code, "reason");
+ if type_of(reason) != "()" {
+ refuse("invalid", reason.to_string());
+ }
  if code.len() < 7 || code.sub_string(0, 3) != "RGR" {
  refuse("invalid", "Rail prefix must be RGR (p.153)");
  }

@@ -62,6 +62,12 @@ fn num(value) {
 }
 fn resolve(fields) {
  let code = fields.code.to_upper();
+ // Registered refusals retain the catalog rule even when another design
+ // is tried first. The shared table is generated from the independent reader.
+ let reason = table("refusals", code, "reason");
+ if type_of(reason) != "()" {
+ refuse("invalid", reason.to_string());
+ }
  let rejected = code.len() < 7 || !code.starts_with("RG");
  require_valid(!rejected, "series must be RG (p.152)");
  let kind = code.sub_string(2,1);
