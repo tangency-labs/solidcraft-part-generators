@@ -126,6 +126,9 @@ tags = ["parts"]
         toolrepo.copy_tools(self.root, ["workshop"])
         model = self.root / "runtime/model.py"
         model.write_text(model.read_text() + """
+def package_dirs(gen):
+    return sorted(p.parent for p in (gen.dir / "parametric").glob("*/generator.toml"))
+
 def build_design(pkg, force=False):
     import tomllib
     out = Path(pkg) / tomllib.loads((Path(pkg) / "generator.toml").read_text())["model"]
