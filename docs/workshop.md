@@ -16,6 +16,13 @@ status entries and table columns are preserved byte for byte; catalog statuses
 such as `labelled` in the original data are not promoted to an engine review badge.
 No vendor images, logos, host programs or build scripts are included.
 
+Since v0.5.2, `tools/release` also uses `package_files` to put these same package
+contents in `Catalog parts/Generators/<id>/` inside the parts-library zip.
+Installing that library makes the packages available to **Insert From Ordering
+Code**; the Parts Library panel hides the package folders. Package ordering-code
+prefixes come from the manifest's `[[template]]` patterns and parameter definitions,
+not from the package folder name. See [the library layout](parts-library.md#generator-packages).
+
 Archives sort entries, fix permissions and use the commit timestamp (or
 `SOURCE_DATE_EPOCH`). Generator versions name assets; the repository library
 version names the release tag, matching the existing parts-library workflow.
