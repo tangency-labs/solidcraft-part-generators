@@ -282,11 +282,8 @@ def check(part, design, out):
                 rows.num('block '+str(i+1)+' '+key, expected, actual, .005, 'S7 p.38-42')
             # End envelopes are separate appearance bodies. Measure their union
             # with the steel body, rather than substituting the requested L.
-            ends = []
-            if block:
-                prefix = block['name'].rsplit('Block', 1)[0] + 'block' + str(i) + '_End'
-                ends = [b['bbox'] for n, b in bodies.items()
-                        if n.startswith(prefix) and '(appearance, approximate)' in n]
+            ends = [body['bbox'] for side in (-1, 1)
+                    for name, body in end_envelopes(box, bodies, side)]
             overall = ([box] if box else []) + ends
             length = (max(b['max'][0] for b in overall)-min(b['min'][0] for b in overall)
                       if box and len(ends) == 2 else None)
@@ -323,6 +320,21 @@ def catalogue_gaps(rows, part):
                  'Rail raceways are omitted: envelope volume is not the catalog rail section. Mass comparison awaits the complete drawn profile and a cited material density; no density fitting.')
 
 
+def end_envelopes(box, bodies, side):
+    """Locate an end by its shared steel face, independent of pattern suffixes.
+
+    Use measured steel bounds rather than the expected catalog length. A
+    displaced or duplicated end must remain missing or ambiguous evidence.
+    """
+    if box is None:
+        return []
+    steel_face = box['min' if side < 0 else 'max'][0]
+    touching = 'max' if side < 0 else 'min'
+    return [(name, body) for name, body in bodies.items()
+            if f'_End{side} (appearance, approximate)' in name
+            and abs(body['bbox'][touching][0]-steel_face) < .005]
+
+
 def auxiliary(rows, part, box, bodies, faces):
     """Measure printed accessory datums from cylinder axes and body bounds."""
     detail = next(r for r in read_csv(DATA/'block-details.csv')
@@ -330,10 +342,7 @@ def auxiliary(rows, part, box, bodies, faces):
     source = detail['source']+' '+detail['page']
     center = (box['min'][0]+box['max'][0])/2 if box else None
     for side in (-1, 1):
-        ends = [(name, body) for name, body in bodies.items()
-                if f'_End{side} (appearance, approximate)' in name and box
-                and abs((body['bbox']['min'][0]+body['bbox']['max'][0])/2-center)
-                < part.block['L']/2]
+        ends = end_envelopes(box, bodies, side)
         rows.eq(f'block end envelope count {side}', 1, len(ends), source)
         cylinders = [h for name, body in ends for h in hole_cylinders(faces.get(name, []))]
         for axis, label, reference in ((2, 'K1', part.block['C']/2),

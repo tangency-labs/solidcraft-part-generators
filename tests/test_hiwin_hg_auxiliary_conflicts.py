@@ -23,8 +23,10 @@ class AuxiliaryDatumTests(unittest.TestCase):
                     bodies, faces = {}, {}
                     for side in (-1, 1):
                         name = f'test_End{side} (appearance, approximate)'
-                        x = side*(b['L1']+b['L'])/4
-                        bodies[name] = dict(bbox=dict(min=[x, 0, 0], max=[x, 0, 0]))
+                        x0, x1 = sorted((side*b['L1']/2, side*b['L']/2))
+                        bodies[name] = dict(bbox=dict(
+                            min=[x0, -b['W']/2, b['H1']],
+                            max=[x1, b['W']/2, b['H']]))
                         faces[name] = [dict(cylinder=dict(radius=1, axis=axis, origin=origin))
                             for axis, origin in [([0, 0, 1], [side*(b['C']/2+float(detail['K1'])), 0, b['H']]),
                                                  ([0, 1, 0], [side*(b['L1']/2+float(detail['K2'])), 0, b['H']-float(detail['H3'])])]]
