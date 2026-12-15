@@ -7,6 +7,7 @@ from runtime.check_summary import report
 class CheckSummaryTests(unittest.TestCase):
     def setUp(self):
         scratch = Path(__file__).resolve().parents[1] / '.lane'
+        scratch.mkdir(exist_ok=True)
         self.tmp = tempfile.TemporaryDirectory(dir=scratch)
         self.root = Path(self.tmp.name)
 

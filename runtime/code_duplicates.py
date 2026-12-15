@@ -18,7 +18,10 @@ def duplicates(generator):
             fieldtemplate.load(path.parent)
             for path in sorted((generator.dir / "parametric").glob("*/generator.toml"))
         ]
-    except (ValueError, KeyError, TypeError) as error:
+    except KeyError as error:
+        if error.args != ("template",): raise
+        return ["codes.txt: cannot compare codes: a design has no [[template]] entry"]
+    except (ValueError, TypeError) as error:
         return [f"codes.txt: cannot compare template meanings: {error}"]
     seen = {}
     messages = []

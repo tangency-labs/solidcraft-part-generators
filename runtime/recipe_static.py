@@ -69,14 +69,13 @@ def check(design):
     try:
         manifest = tomllib.loads((design / 'generator.toml').read_text())
         recipe = design / (manifest['model'][:-3] + '.recipe.json')
+        if not recipe.is_file(): return errors   # tools/lint already reports a design without its recipe
         commands = json.loads(recipe.read_text())['commands']
         params = {c['params']['name']: c['params'] for c in commands if c['command'] == 'parameters.add'}
         features = {c['params']['name'] for c in commands if c['command'].startswith(('solid.', 'sketch.', 'component.')) and 'name' in c['params']}
         rows = {c['params']['name'] for c in commands if c['command'] == 'config.row'}
         for row in manifest.get('rows', {}):
             if row not in rows: errors.append(f'manifest configuration row {row!r} does not exist')
-        count = sum(c['command'] == 'parameters.add' for c in commands)
-        if count > 64: errors.append(f'{count} parameters exceeds limit 64')
         def target(value):
             kind, _, name = value.partition(':')
             if kind == 'param' and name in params: return

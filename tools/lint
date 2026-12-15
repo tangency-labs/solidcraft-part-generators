@@ -12,11 +12,8 @@ import csv, json, re, struct, subprocess, sys, tomllib, warnings, zlib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from runtime import registry, provenance, privacy, fieldtemplate, spelling, markdown_links
-from runtime import registry, provenance, privacy, fieldtemplate, spelling, code_duplicates
-from runtime import registry, provenance, privacy, fieldtemplate, spelling, record_consistency
-from runtime import registry, provenance, privacy, fieldtemplate, spelling, recipe_static
-from runtime import registry, provenance, privacy, fieldtemplate, spelling, rhai_static
+from runtime import (registry, provenance, privacy, fieldtemplate, spelling, markdown_links,
+                     code_duplicates, record_consistency, recipe_static, rhai_static)
 
 CAD = {".step", ".stp", ".iges", ".igs", ".x_t", ".x_b", ".sldprt", ".sldasm", ".ipt", ".iam", ".catpart", ".prt", ".3dm", ".dwg", ".dxf", ".stl", ".sat", ".f3d"}
 IMG = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tif", ".tiff", ".ico", ".svg", ".pdf"}

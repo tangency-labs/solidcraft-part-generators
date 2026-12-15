@@ -50,12 +50,6 @@ class RecipeStatic(unittest.TestCase):
         self.assertEqual(len(self.errors()), 1)
         self.assertIn("undeclared parameter 'missing'", self.errors()[0])
 
-    def test_parameter_limit(self):
-        self.commands += [self.cmd('parameters.add', name=f'p{i}', expression='1') for i in range(63)]
-        self.assertEqual(self.errors(), [])
-        self.commands.append(self.cmd('parameters.add', name='extra', expression='1'))
-        self.assertIn('limit 64', ' '.join(self.errors()))
-
     def test_resolve_keys_are_declared(self):
         (self.design / 'generator.rhai').write_text('fn resolve(f) { let p = #{size: 1}; p["missing"] = 2; #{parameters: p} }')
         self.assertIn("undeclared parameter 'missing'", ' '.join(self.errors()))

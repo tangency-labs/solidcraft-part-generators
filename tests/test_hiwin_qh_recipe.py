@@ -134,8 +134,8 @@ def loops(p):
 
 @lru_cache(maxsize=512)
 def _loops(items):
-    p = dict(items)
     """sketch name -> closed point loops in sketch coordinates (arcs through their mid point)."""
+    p = dict(items)
     result, ends, points, name = {}, {}, [], None
     counts = {}
 

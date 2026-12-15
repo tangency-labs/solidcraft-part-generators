@@ -37,6 +37,7 @@ class NewGenerator(unittest.TestCase):
         problems = [line.removeprefix('LINT  ') for line in lint.stdout.splitlines() if line.startswith('LINT  ')]
         base = 'vendors/example/series/family'
         self.assertEqual(problems, [
+            f'{base}/codes.txt: cannot compare codes: a design has no [[template]] entry',
             f'{base}: missing PROVENANCE.md',
             f'{base}: missing preview.png',
             f'{base}: missing checks/',
