@@ -83,6 +83,28 @@ class CGModels(unittest.TestCase):
                 if spec['C1']:
                     self.assert_no_failure(model + 'Z0C')
 
+    def test_outer_hole_order_at_rounding_boundary(self):
+        # Opposite axis errors straddle decimal bins but remain inside the
+        # measurement allowance; they must not reverse longitudinal stations.
+        original = check.axis_cylinders
+
+        def noisy(faces, axis):
+            cylinders = original(faces, axis)
+            if axis != 2:
+                return cylinders
+            result = []
+            for cylinder in cylinders:
+                item = dict(cylinder)
+                origin = list(item['origin'])
+                origin[0] += 6e-8 if origin[1] < 70 else -6e-8
+                item['origin'] = origin
+                result.append(item)
+            return result
+
+        with patch.object(check, 'axis_cylinders', side_effect=noisy):
+            for code in ('CGH45CAZ0C', 'CGL45CAZ0C'):
+                self.assert_no_failure(code, (5e-8, 0, 0))
+
     def test_ci_option_codes_keep_their_design(self):
         for code, design in (('CGH25CAZ0C+DD', 'cg-block'),
                              ('CGW25CCZAH+DD', 'cg-block'),
