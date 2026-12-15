@@ -324,6 +324,44 @@ class QWMeasurementTests(unittest.TestCase):
                     item['faces'], item['point'], diameter,
                     float(spec['H']), float(spec['H1'])))
 
+    def test_captured_pockets_produce_cited_gaps_for_every_size(self):
+        # Replay the observed trimmed faces at each outer mounting location.
+        # This tests the complete row policy, not only the depth helper.
+        from copy import deepcopy
+        observations = json.loads((ROOT / 'tests/fixtures/hiwin_qw_ci_pockets.json').read_text())
+        for size, observation in zip(qw.RAILS, observations):
+            part = qw.parse(f'QWW{size}CCZAC')
+            measurement, faces, nipple = fake_block(part)
+            diameter = float(part.spec['M'][1:].split('x')[0])
+            locations = [f['cylinder']['origin'] for f in faces
+                         if f.get('cylinder')
+                         and abs(2 * f['cylinder']['radius'] - 1.5 * diameter) < .001]
+            for point in locations:
+                def at_location(face):
+                    center = (face.get('cylinder') or {}).get('origin', face.get('centroid'))
+                    return (center and abs(center[0] - point[0]) < .001
+                            and abs(center[1] - point[1]) < .001)
+                faces = [f for f in faces if not at_location(f)]
+                for observed in observation['faces']:
+                    face = deepcopy(observed)
+                    face['plane_normal'] = face.pop('normal', None)
+                    for coordinate in (face.get('centroid'),
+                                       (face.get('cylinder') or {}).get('origin')):
+                        if coordinate:
+                            for axis in (0, 1):
+                                coordinate[axis] += point[axis] - observation['point'][axis]
+                    faces.append(face)
+            with self.subTest(size=size):
+                rows = self.check.evaluate_block(part, measurement, faces, nipple)
+                thickness = [r for r in rows.rows if r[1].startswith('T1 ')]
+                self.assertEqual(len(thickness), 4)
+                for row in thickness:
+                    self.assertEqual(row[0], 'GAP')
+                    self.assertEqual(row[2], float(part.spec['T1']))
+                    self.assertEqual(row[3], '-')
+                    self.assertIn('S130 p.130', row[5])
+                self.assertFalse(any(name.startswith('T thread') for name in self.failures(rows)))
+
     def test_ci_observed_planes_do_not_bound_printed_flange(self):
         observations = json.loads((ROOT / 'tests/fixtures/hiwin_qw_ci_flange.json').read_text())
         checked = set()
