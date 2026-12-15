@@ -24,7 +24,11 @@ class Prefixes(unittest.TestCase):
             ("{a: A|B}{b: C|D}", {}, ["A", "B"]),
             ("", {}, []),
             ("{a}", {"a": []}, []),
-            ("{a}", {"a": ["-"]}, []),
+            ("{a}", {"a": ["-"]}, ["-"]),
+            # as SolidCraft: separators drop out of the literal, a choice value is only upper-cased
+            ("pack-{a}", {"a": ["hntt-6", "HNTA6"]}, ["PACKHNTT-6", "PACKHNTA6"]),
+            ("{part_type}[-{m: int 1..9}]", {"part_type": ["PACK-HNTT6"]}, ["PACK-HNTT6"]),
+            ("mgn{size}{tail: rest}", {"size": [7]}, ["MGN7"]),
         ]
         for pattern, choices, expected in cases:
             with self.subTest(pattern=pattern):

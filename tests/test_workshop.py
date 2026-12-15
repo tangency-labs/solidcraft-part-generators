@@ -101,3 +101,102 @@ class Workshop(unittest.TestCase):
         self.assertEqual(self.run_().returncode, 0)
         write(self.pkg, 'generator.toml', MANIFEST + '\n[parameters.n]\ntype = "int"\nmin = 9\nmax = 1\n')
         self.refused('invalid range')
+
+    def test_parameter_count(self):
+        for count in (64, 65):
+            write(self.pkg, 'generator.toml', MANIFEST + ''.join(
+                f'\n[parameters.p{i}]\ntype = "text"\n' for i in range(count)))
+            if count == 64:
+                self.assertEqual(self.run_().returncode, 0)
+            else:
+                self.refused('parameter count')
+
+    def test_package_extensions(self):
+        for name in ('unexpected.exe', 'notes/file.py'):
+            with self.subTest(name=name):
+                p = write(self.pkg, name, 'unexpected')
+                self.refused('invalid package extension: ' + name)
+                p.unlink()
+
+    def test_script_extension(self):
+        write(self.pkg, 'generator.toml', 'script = "reader.md"\n' + MANIFEST)
+        write(self.pkg, 'reader.md', '// script')
+        # Allowed note extension, but not a forbidden package extension.
+        self.assertEqual(self.run_().returncode, 0)
+        write(self.pkg, 'generator.toml', 'script = "reader.py"\n' + MANIFEST)
+        write(self.pkg, 'reader.py', '// script')
+        self.refused('invalid package extension: reader.py')
+
+    def test_symbolic_links(self):
+        for name, target in (('generator.rhai', 'reader.md'),
+                             ('tables', 'real_tables'),
+                             ('dangling.md', 'absent'),
+                             ('notes.md', 'reader.md')):
+            with self.subTest(name=name):
+                write(self.pkg, 'reader.md', '// reader')
+                write(self.pkg, 'real_tables/parts.csv', 'id\nA\n')
+                link = self.pkg / name
+                link.symlink_to(target)
+                self.refused('symbolic link in package: ' + name)
+                link.unlink()
+
+    def test_existing_limits(self):
+        for extra, message in (
+            ('\n' + '\n'.join(f'[rows.r{i}]' for i in range(5001)), 'row count'),
+            ('\n[parameters.n]\ntype = "bool"\n', 'invalid parameter type'),
+            ('\n[parameters.n]\ntype = "text"\nmax = 129\n', 'invalid text length'),
+        ):
+            with self.subTest(message=message):
+                write(self.pkg, 'generator.toml', MANIFEST + extra)
+                self.refused(message)
+        write(self.pkg, 'generator.toml', MANIFEST.replace('test-part', 'ab'))
+        self.refused('invalid id')
+        write(self.pkg, 'generator.toml', MANIFEST)
+        p = write(self.pkg, 'tables/bad-name.csv', 'id\nA\n')
+        self.refused('invalid table name')
+        p.unlink()
+
+    def test_file_size_limits(self):
+        for name, limit in (('generator.toml', 256 * 1024),
+                            ('generator.rhai', 32 * 1024),
+                            ('tables/parts.csv', 256 * 1024)):
+            with self.subTest(name=name):
+                base = MANIFEST if name == 'generator.toml' else '// reader\n' if name.endswith('.rhai') else 'id\n'
+                data = base + ('#' if name.endswith('.toml') else '')
+                data += ' ' * (limit - len(data))
+                write(self.pkg, name, data + ' ')
+                self.refused('file size limit: ' + name)
+                if name != 'generator.toml':
+                    (self.pkg / name).unlink()
+                write(self.pkg, 'generator.toml', MANIFEST)
+
+    def test_release_package_files_checks_sources_and_limits(self):
+        import importlib.machinery
+        import importlib.util
+        from types import SimpleNamespace
+        from unittest.mock import patch
+        loader = importlib.machinery.SourceFileLoader('workshop_limits', str(self.root / 'tools/workshop'))
+        spec = importlib.util.spec_from_loader('workshop_limits', loader)
+        workshop = importlib.util.module_from_spec(spec)
+        loader.exec_module(workshop)
+        g = SimpleNamespace(dir=self.root / self.gen)
+        write(self.pkg, 'part.sc', 'test model placeholder')
+        write(g.dir, 'sources.toml', '')
+        with patch.object(workshop.provenance, 'render', return_value='Notes'):
+            m, files = workshop.package_files(g, self.pkg)
+            self.assertNotIn('part.recipe.json', files)
+            self.assertIn('part.sc', files)
+            write(self.pkg, 'generator.toml', MANIFEST + ''.join(
+                f'\n[parameters.p{i}]\ntype = "text"\n' for i in range(65)))
+            with self.assertRaisesRegex(ValueError, 'parameter count'):
+                workshop.package_files(g, self.pkg)
+            write(self.pkg, 'generator.toml', MANIFEST)
+            write(g.dir, 'data/real.csv', 'id\nA\n')
+            (g.dir / 'data/link.csv').symlink_to('real.csv')
+            with self.assertRaisesRegex(ValueError, 'symbolic link'):
+                workshop.package_files(g, self.pkg)
+            (g.dir / 'data/link.csv').unlink()
+            (g.dir / 'sources.toml').unlink()
+            (g.dir / 'sources.toml').symlink_to('data/real.csv')
+            with self.assertRaisesRegex(ValueError, 'symbolic link'):
+                workshop.package_files(g, self.pkg)

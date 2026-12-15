@@ -74,7 +74,12 @@ tools/workshop --check
 ```
 
 This validates source packages for Checked (or higher) generators: manifests, paths, required files, templates, tables,
-limits and unique package ids. It requires the model recipe but permits the built `.sc` model to be absent, reporting models
+limits and unique package ids. Manifests and each configuration CSV are limited to 256 KiB; scripts to 32 KiB.
+Each package allows at most 5,000 row entries and 64 parameters, with types choice, map, int, decimal or text
+(text maximum length 128). Table names use letters, digits and underscores and start with a letter or underscore.
+Package IDs must be unique and contain 3 to 64 lowercase letters, digits or hyphens.
+Package files allow only .toml, .rhai, .csv, .sc and .md extensions and no symbolic links, including links
+within the source package or its source notes. The designated recipe JSON is checked as source but never shipped. It requires the model recipe but permits the built `.sc` model to be absent, reporting models
 that will be built during release packaging. It does not compile Rhai, evaluate geometry or replace the inserted-part spec
 checks performed by `tools/release`. See [Workshop generator releases](workshop.md) for standalone package assets.
 
