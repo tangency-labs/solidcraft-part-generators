@@ -33,6 +33,7 @@ def tables(design: str) -> dict:
             continue                                        # a type row of the other design's profiles
         keys = [f'{r["type"]}:{p}' for p in mine] if r["profiles"] else [r["type"]]
         types += [[k, r["type"], r["series"], r["material"], r["surface"], r["source"], r["page"], r["status"]] for k in keys]
+    not_sold = read_csv(DATA / "not_sold.csv") if other else []
     params = [["name", "value", "unit", "source", "page", "status"]]
     params += [[r["name"], r["value"], r["unit"], r["source"], r["page"], r["status"]] for r in read_csv(DATA / "params.csv")]
     # HFSR5 is a "valid type, not drawn" for the first design (the catalogue's other-type list it always was in), the second design draws it
@@ -55,6 +56,9 @@ def tables(design: str) -> dict:
     derived += [("other_only_types", sorted(their_types - (mytypes - {"HFSR5"} if not other else mytypes)))]
     where = "p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)" if other else "p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688)"
     params += [[n, "|".join(v), "", "S33" if other else "S1", where, "labelled"] for n, v in derived]
+    params += [["not_sold_types", "|".join(sorted({r["type"] for r in not_sold})), "",
+                "|".join(sorted({r["source"] for r in not_sold})),
+                "; ".join(sorted({r["page"] for r in not_sold})), "published"]]
     # the HFSP5 sizes this design draws (milled_sizes: every size the page sells, for the refusal that lists them): the HFS5 section each is cut from (the reader looks its section up by that key), the milled depth, the axis the
     # two milled faces are normal to, and the printed A and T (data/milled.csv, merged with series-common.csv mill_d)
     milled = [["key", "size", "base", "axis", "mill", "a", "t", "source", "page", "status"]] + [
@@ -62,6 +66,9 @@ def tables(design: str) -> dict:
         for k, p in sorted(ext.P.items()) if p.mill_axis and k in mykeys]
     params += [["milled_sizes", "|".join(sorted(p.size for p in ext.P.values() if p.mill_axis)), "", "S35", "p.2690 product table", "labelled"]]
     out = {"sections.csv": sections, "types.csv": types, "params.csv": params}
+    if other:
+        header = ["key", "type", "size", "message", "source", "page", "status"]
+        out["not_sold.csv"] = [header] + [[r[c] for c in header] for r in not_sold]
     if any(len(r) > 1 for r in milled[1:]):
         out["milled.csv"] = milled
     if not other:

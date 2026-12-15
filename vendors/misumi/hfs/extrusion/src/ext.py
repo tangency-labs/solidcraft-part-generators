@@ -18,6 +18,7 @@ class NotModelled(CodeError):
 
 # ---- grammar tables (docs/grammar.md) -------------------------------------------------------------
 # Types drawn here: code -> (material, surface). S1 p.529. A row with `profiles` set applies to those profiles only (NFS on 2020).
+_NOT_SOLD = {r["key"]: r["message"] for r in read_csv(DATA / "not_sold.csv")}
 _TYPE_ROWS = read_csv(DATA / "types.csv")
 TYPES5 = {_r["type"]: (_r["material"], _r["surface"]) for _r in _TYPE_ROWS if _r["series"] == "5"}
 TYPES6 = {_r["type"]: (_r["material"], _r["surface"]) for _r in _TYPE_ROWS if _r["series"] == "6"}
@@ -189,8 +190,8 @@ def parse(code: str) -> Extrusion:
     if not m:
         raise CodeError(f"{raw!r}: expected [K]<type>5-<profile>-<length>[-<alteration>...], e.g. HFS5-2020-800-LTP-RTP")
     k, typ, token, length_s, alts_s = m.groups()
-    if typ in ("EFS6", "EFSB6") and token in ("3030", "3060", "3090", "30120", "606030"):
-        raise CodeError("not sold on MISUMI US (2019 US catalogue)")
+    if f"{typ}:{token}" in _NOT_SOLD:
+        raise CodeError(_NOT_SOLD[f"{typ}:{token}"])
     prof = profile_key(typ, token)
     series = int(typ[-1])
     if typ in OTHER_TYPES:
