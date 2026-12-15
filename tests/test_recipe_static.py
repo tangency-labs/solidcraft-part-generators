@@ -1,0 +1,89 @@
+"""Small file-only fixtures for each recipe reference rule."""
+import json
+from pathlib import Path
+import tempfile
+import unittest
+from runtime.recipe_static import check, check_entries, reader_keys
+
+
+class RecipeStatic(unittest.TestCase):
+    def setUp(self):
+        scratch = Path(__file__).resolve().parents[1] / '.lane'
+        scratch.mkdir(exist_ok=True)
+        self.tmp = tempfile.TemporaryDirectory(dir=scratch)
+        self.addCleanup(self.tmp.cleanup)
+        self.design = Path(self.tmp.name)
+        (self.design / 'generator.toml').write_text('model = "part.sc"\n[entry]\nmodule = "generator.rhai"\n')
+        (self.design / 'generator.rhai').write_text('fn resolve(f) { #{parameters: #{size: 3}} }')
+        self.commands = [self.cmd('parameters.add', name='size', expression='1', unit='mm'),
+                         self.cmd('solid.box', name='Body', length='size'),
+                         self.cmd('config.row', name='small', values={'param:size': '2', 'suppress:Body': False}),
+                         self.cmd('config.activate', row='small')]
+
+    @staticmethod
+    def cmd(command, **params):
+        return dict(command=command, params=params)
+
+    def errors(self):
+        (self.design / 'part.recipe.json').write_text(json.dumps({'commands': self.commands}))
+        return check(self.design)
+
+    def test_valid_recipe(self):
+        self.assertEqual(self.errors(), [])
+
+    def test_activated_row_exists(self):
+        self.commands[-1]['params']['row'] = 'missing'
+        self.assertIn('activated row', ' '.join(self.errors()))
+
+    def test_configuration_columns_target_parameters_or_features(self):
+        for col in ('param:missing', 'suppress:missing'):
+            with self.subTest(column=col):
+                self.commands[2]['params']['values'] = {col: '1'}
+                self.assertIn('configuration column', ' '.join(self.errors()))
+
+    def test_configure_targets_exist(self):
+        self.commands.append(self.cmd('config.configure', params=['missing'], features=['Absent']))
+        self.assertEqual(len(self.errors()), 2)
+
+    def test_expression_parameters_are_declared(self):
+        self.commands[1]['params']['length'] = 'sqrt(size)+missing+1e-3 mm'
+        self.assertEqual(len(self.errors()), 1)
+        self.assertIn("undeclared parameter 'missing'", self.errors()[0])
+
+    def test_parameter_limit(self):
+        self.commands += [self.cmd('parameters.add', name=f'p{i}', expression='1') for i in range(63)]
+        self.assertEqual(self.errors(), [])
+        self.commands.append(self.cmd('parameters.add', name='extra', expression='1'))
+        self.assertIn('limit 64', ' '.join(self.errors()))
+
+    def test_resolve_keys_are_declared(self):
+        (self.design / 'generator.rhai').write_text('fn resolve(f) { let p = #{size: 1}; p["missing"] = 2; #{parameters: p} }')
+        self.assertIn("undeclared parameter 'missing'", ' '.join(self.errors()))
+
+    def test_entry_module_exists(self):
+        (self.design / 'generator.toml').write_text('model="part.sc"\n[entry]\nmodule="missing.rhai"\n')
+        self.assertIn('entry module', ' '.join(self.errors()))
+
+    def test_reader_helpers_comments_and_properties(self):
+        self.assertEqual(reader_keys('''
+            fn helper() { #{size: 1} }
+            fn resolve(f) {
+                // parameters: #{fake: 2}
+                let p = helper();
+                p.size = 2;
+                #{parameters: p, properties: #{description: "parameters: #{fake: 1}"}}
+            }
+            fn fields(c, p) { #{unrelated: 1} }
+        '''), {'size'})
+
+    def test_generator_entry_modules_exist(self):
+        (self.design / 'generator.toml').write_text('[entry]\nparse="missing:parse"\n')
+        self.assertIn('missing', ' '.join(check_entries(self.design)))
+        (self.design / 'src').mkdir()
+        (self.design / 'src' / 'missing.py').write_text('raise RuntimeError("must never import")')
+        self.assertEqual(check_entries(self.design), [])
+
+    def test_manifest_rows_exist_in_recipe_configuration_table(self):
+        with (self.design / 'generator.toml').open('a') as stream:
+            stream.write('\n[rows.missing]\nsource="S1"\n')
+        self.assertIn('manifest configuration row', ' '.join(self.errors()))

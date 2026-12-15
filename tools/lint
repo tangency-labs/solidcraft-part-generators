@@ -15,6 +15,7 @@ sys.path.insert(0, str(ROOT))
 from runtime import registry, provenance, privacy, fieldtemplate, spelling, markdown_links
 from runtime import registry, provenance, privacy, fieldtemplate, spelling, code_duplicates
 from runtime import registry, provenance, privacy, fieldtemplate, spelling, record_consistency
+from runtime import registry, provenance, privacy, fieldtemplate, spelling, recipe_static
 
 CAD = {".step", ".stp", ".iges", ".igs", ".x_t", ".x_b", ".sldprt", ".sldasm", ".ipt", ".iam", ".catpart", ".prt", ".3dm", ".dwg", ".dxf", ".stl", ".sat", ".f3d"}
 IMG = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tif", ".tiff", ".ico", ".svg", ".pdf"}
@@ -134,6 +135,8 @@ import json, tomllib
 # command list, {"commands": [{"command": ..., "params": {...}}]}) and never a committed model (runtime/model.py builds it)
 for g in registry.generators():
     rel = g.dir.relative_to(ROOT)
+    for error in recipe_static.check_entries(g.dir):
+        bad(f"{rel}: {error}")
     designs = [t.parent for t in sorted((g.dir / "parametric").glob("*/generator.toml"))]
     if not designs:
         bad(f"{rel}: no design (parametric/<design>/generator.toml)")
@@ -142,6 +145,8 @@ for g in registry.generators():
             m = tomllib.loads((d / "generator.toml").read_text())
         except tomllib.TOMLDecodeError as ex:
             bad(f"{rel}/parametric/{d.name}/generator.toml: {ex}"); continue
+        for error in recipe_static.check(d):
+            bad(f"{d.relative_to(ROOT)}: {error}")
         # every template must give SolidCraft non-empty ordering-code prefixes (README "Add a generator")
         choices = {k: v["values"] for k, v in m.get("parameters", {}).items()
                    if v.get("type") == "choice"}
