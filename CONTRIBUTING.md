@@ -140,6 +140,11 @@ tools/commit-scope origin/main..HEAD
 
 If generated files are stale, run `tools/tables`, `tools/provenance` and `tools/build-index` as needed, then check again.
 The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.64.0.
+Its spec-check matrix fails only for failed codes or tool errors, and uploads the check records as
+`spec-checks-sc-<version>`. A separate **generated files (committed tree)** job runs provenance, lint, tables, catalog-index,
+and Workshop checks on a fresh checkout, without the matrix's newly written records. It reports stale file paths in the
+check logs and runs all checks even if one fails. A red generated-files job therefore describes the committed tree;
+it does not mean that a code failed the spec check.
 Pull requests run the light checks and build changed designs in `quick.yml`; they do not run the full spec matrix.
 
 Run `git config core.hooksPath tools/hooks` once per clone. The pre-push hook runs `tools/lint` (files) and `tools/privacy`
