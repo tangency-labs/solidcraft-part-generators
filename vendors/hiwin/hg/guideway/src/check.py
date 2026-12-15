@@ -1,5 +1,5 @@
 """Independent body-bound and cylindrical mounting-interface measurements."""
-from math import dist, pi
+from math import atan2, dist, pi
 
 from runtime.check import GAP, Rows, run_measure, hole_cylinders, uniq
 from .catalogue import parse, DATA
@@ -156,11 +156,57 @@ def side_steps(rows, edges, part, box):
         rows.num('block T1', float(detail['T1']), box['max'][2]-min(high) if high else None, .005, source)
 
 
+def circular_levels(edges, origin, diameter):
+    """Require complete circular coverage, allowing CAD seam-split arcs.
+
+    All three edge samples must lie on the measured cylinder at one height.
+    Arc lengths must agree with their angular sweep; overlaps and missing arcs
+    cannot supply the circumference of a boundary.
+    """
+    radius = diameter/2
+    groups = {}
+    for edge in edges:
+        points = [edge[k] for k in ('start', 'mid', 'end')]
+        if any(abs(p[2]-points[0][2]) > 1e-6 or
+               abs(dist(p[:2], origin[:2])-radius) > .0025 for p in points):
+            continue
+        angles = [atan2(p[1]-origin[1], p[0]-origin[0]) % (2*pi) for p in points]
+        start, mid, end = angles
+        if dist(points[0], points[2]) < 1e-6:
+            if abs(edge['length']-pi*diameter) > .005 or abs((mid-start) % (2*pi)-pi) > .005/radius:
+                continue
+            intervals = [(0, 2*pi)]
+        else:
+            sweep = (end-start) % (2*pi)
+            if (mid-start) % (2*pi) > sweep:
+                start, sweep = end, 2*pi-sweep
+            if abs(edge['length']-radius*sweep) > .005:
+                continue
+            stop = start+sweep
+            intervals = ([(start, stop)] if stop <= 2*pi else
+                         [(start, 2*pi), (0, stop-2*pi)])
+        z = points[0][2]
+        key = next((h for h in groups if abs(h-z) < 1e-6), z)
+        groups.setdefault(key, []).extend(intervals)
+    levels = []
+    for z, intervals in groups.items():
+        cursor = 0
+        complete = True
+        for start, stop in sorted(intervals):
+            if abs(start-cursor)*radius > .005:
+                complete = False
+                break
+            cursor = stop
+        if complete and abs(cursor-2*pi)*radius <= .005:
+            levels.append(z)
+    return uniq(levels)
+
+
 def hole_depths(rows, edges, faces, part, block=None, *, rail_bore=False):
     """Measure depths between circular boundary edges of each cylindrical hole.
 
-    Full circles are recognized by closure and circumference, not edge names.
-    Split arcs are deliberately not inferred: missing boundary data fails.
+    Circular coverage is measured from edge samples and arc lengths, including
+    seam-split boundaries. Missing or overlapping boundary data fails.
     """
     source = 'S7 p.38-43'
     if block is None and part.rail_mount == 'R' and not rail_bore:
@@ -188,18 +234,7 @@ def hole_depths(rows, edges, faces, part, block=None, *, rail_bore=False):
              if abs(h['axis'][2]) > .999 and abs(2*h['radius']-diameter) < .005]
     rows.eq(label+' axis count', 4 if block is not None else part.holes, len(holes), source)
     for i, hole in enumerate(holes):
-        levels = []
-        for edge in edges:
-            a, b, mid = (edge[k] for k in ('start', 'end', 'mid'))
-            if dist(a, b) > 1e-6 or abs(a[2]-mid[2]) > 1e-6:
-                continue
-            if abs(edge['length']-pi*diameter) > .005:
-                continue
-            centre = [(a[k]+mid[k])/2 for k in (0, 1)]
-            radius = dist(a[:2], centre)
-            if abs(2*radius-diameter) < .005 and dist(centre, hole['origin'][:2]) < .005:
-                levels.append(a[2])
-        levels = uniq(levels)
+        levels = circular_levels(edges, hole['origin'], diameter)
         actual = levels[-1]-levels[0] if len(levels) == 2 else None
         rows.num(label+' '+str(i+1), expected, actual, .005, source,
                  'Nominal cylindrical extent between measured circular boundaries')
