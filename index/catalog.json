@@ -104,7 +104,7 @@
    ],
    "path": "vendors/hiwin/mg/rail-set",
    "level": "Checked",
-   "sources_hash": "sha256:7cb15f6724280b1e1b1249bcd26bbc3db8da0eb366b2efd5138e96e7a6f0d6f0"
+   "sources_hash": "sha256:51a5f3633384086ab1bc129b423a564e0b514d9e75993fbcca7ac32c6b02def0"
   },
   {
    "id": "hiwin.qh.guideway",
