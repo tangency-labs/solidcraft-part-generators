@@ -321,6 +321,22 @@ class Template:
 
     # ---- fields -> code
     def print(self, params):
+        # Keep the read-back guard in code_template.rs Template::print: valid
+        # field values can still form an ambiguous or unreadable ordering code.
+        out = self._print(params)
+        read = self.match(out)
+        if read is None:
+            raise ValueError("field code: the printed code cannot be read back")
+        if self._print(read) != out or any(
+                field.name in params and
+                (field.name not in read or
+                 field.printed(params[field.name]) != field.printed(read[field.name]))
+                for field in self.fields):
+            raise ValueError("field code: the printed code reads as different fields")
+        return out
+
+    def _print(self, params):
+        """Emit without the public read-back guard (also used to check it)."""
         def emit(nodes):
             s = ""
             for n in nodes:
