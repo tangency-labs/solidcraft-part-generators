@@ -398,10 +398,27 @@ class Template:
 
     # ---- fields -> code
     def print(self, params):
-        def present(nodes, values):
-            return any((n[0] == "field" and n[1].name in values and
-                        values[n[1].name] != self.parameters.get(n[1].name, {}).get("default", object())) or
-                       (n[0] == "opt" and (values.get(n[2]) is True or present(n[1], values))) for n in nodes)
+        """The ordering code of `params`; refused when the code cannot be read back as the same fields."""
+        out = self._print(params)
+        if len(out) > MAX_CODE: raise ValueError("code longer than 128 characters")
+        read = self.match(out)
+        if read is None or self._print(read) != out: raise ValueError("printed code cannot be read back")
+        def verify(nodes):
+            for n in nodes:
+                if n[0] == "field" and n[1].name in params:
+                    f = n[1]
+                    if f.name not in read or f.printed(params[f.name]) != f.printed(read[f.name]): raise ValueError("printed code reads as different fields")
+                elif n[0] == "opt" and (params.get(n[2]) is True if n[2] else self._present(n[1], params)): verify(n[1])
+        verify(self.nodes)
+        return out
+
+    def _present(self, nodes, values):
+        return any((n[0] == "field" and n[1].name in values and
+                    values[n[1].name] != self.parameters.get(n[1].name, {}).get("default", object())) or
+                   (n[0] == "opt" and (values.get(n[2]) is True or self._present(n[1], values))) for n in nodes)
+
+    def _print(self, params):
+        """The code without the read-back checks of print() (they use it too)."""
         def emit(nodes, values):
             s = ""
             for n in nodes:
@@ -417,21 +434,10 @@ class Template:
                         if not pairs: raise ValueError(f"field {f.name}: letter-map token does not match value")
                         s += pairs[0][0]
                     else: s += f.printed(values[f.name])
-                elif (values.get(n[2]) is True if n[2] else present(n[1], values)):
+                elif (values.get(n[2]) is True if n[2] else self._present(n[1], values)):
                     s += emit(n[1], values)
             return s
-        out = emit(self.nodes, params)
-        if len(out) > MAX_CODE: raise ValueError("code longer than 128 characters")
-        read = self.match(out)
-        if read is None or emit(self.nodes, read) != out: raise ValueError("printed code cannot be read back")
-        def verify(nodes):
-            for n in nodes:
-                if n[0] == "field" and n[1].name in params:
-                    f = n[1]
-                    if f.name not in read or f.printed(params[f.name]) != f.printed(read[f.name]): raise ValueError("printed code reads as different fields")
-                elif n[0] == "opt" and (params.get(n[2]) is True if n[2] else present(n[1], params)): verify(n[1])
-        verify(self.nodes)
-        return out
+        return emit(self.nodes, params)
 
 def prefixes(template):
     """Return up to 64 discovery prefixes from a parsed Template.
