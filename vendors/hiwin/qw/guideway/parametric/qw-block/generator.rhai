@@ -1,0 +1,55 @@
+// Interchangeable QW block (p.120). Outline and clearance are drawn-only appearance.
+fn check_size(size) {
+    if table("rails", size) == () {
+        refuse("invalid", "p.120: the model size must be 17, 21, 27 or 35");
+    }
+}
+fn check_block(fields) {
+    let square = fields.block_type == "H" && fields.flange == "A";
+    let flange = fields.block_type == "W" && fields.flange == "C";
+    if !square && !flange {
+        refuse("invalid", "pp.129-130: the square block is QWH-CA and the flange block is QWW-CC");
+    }
+    if fields.special {
+        refuse("not_modelled", "p.120: E is a special block; its dimensions come from the manufacturer");
+    }
+}
+fn option_of(fields) {
+    if "protection" in fields { fields.protection } else { "SS" }
+}
+fn block_params(size, model_code, option) {
+    let params = #{};
+    for column in ["block_width", "assembly_height", "block_base", "body_length", "mount_span_x", "mount_span_y", "mount_d",
+        "thread_depth", "hole_depth", "ear", "pocket_d", "cols", "end_offset_k2", "height_h2", "height_h3", "grease_g",
+        "s_zc", "s_a", "s_b", "s_zr", "s_c", "s_d", "s_e1z", "s_e2x", "s_e2z", "s_ux", "s_uz", "s_p1x", "s_p1z",
+        "s_p2x", "s_p2z", "s_p3x", "drill_d", "nipple_d", "side_d"] {
+        params[column] = table("blocks", model_code, column).to_string();
+    }
+    for column in ["rail_width", "rail_height", "r_s", "r_t", "r_x0", "r_z0", "r_x1", "r_z1", "r_x2", "r_z2",
+        "r_x3", "r_z3", "r_x4", "r_z4", "r_x5", "r_z5", "r_x6", "r_z6"] {
+        params[column] = table("rails", size, column).to_string();
+    }
+    params.block_length = table("protection", size + "-" + option, "length").to_string();
+    params
+}
+fn resolve(fields) {
+    let size = fields.size.to_string();
+    check_size(size);
+    check_block(fields);
+    if fields.preload == "ZB" {
+        refuse("invalid", "p.120: an interchangeable block is preload Z0 or ZA");
+    }
+    if fields.accuracy == "SP" || fields.accuracy == "UP" {
+        refuse("invalid", "p.120: an interchangeable block is precision C, H or P");
+    }
+    if fields.rc {
+        refuse("invalid", "p.120: RC is a rail or matched-set option, not a block option");
+    }
+    let model_code = "QW" + fields.block_type + size + "C" + fields.flange;
+    let params = block_params(size, model_code, option_of(fields));
+    params.block_start = "0";
+    let pn = model_code + fields.preload + fields.accuracy;
+    if "protection" in fields { pn += "+" + fields.protection; }
+    let text = "HIWIN QW block, printed envelope and mounting holes (pp.129-130). Outline, end caps and fitting drawn-only, approximate. Seals not modeled. Not made, endorsed or checked by HIWIN.";
+    #{configuration: model_code, parameters: params, properties: #{part_number: pn, description: text}}
+}

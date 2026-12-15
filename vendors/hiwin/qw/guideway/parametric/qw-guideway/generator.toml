@@ -1,0 +1,40 @@
+format = "solidcraft-generator/2"
+id = "qw-guideway"
+name = "HIWIN QW rails"
+license = "CC0-1.0"
+model = "qw-guideway.sc"
+
+[parameters]
+rail_type = { type = "choice", values = ["QWR", "WER"] }
+size = { type = "int", min = 0, max = 99 }
+mounting = { type = "choice", values = ["R", "T"] }
+rail_length = { type = "int", min = 0, max = 99999 }
+accuracy = { type = "choice", values = ["C", "H", "P", "SP", "UP"] }
+protection = { type = "choice", values = ["ZZ", "KK", "DD"] }
+
+[[template]]
+pattern = '{rail_type}{size}{mounting}{rail_length}[E:special]{accuracy}[+{protection}][+RC:rc]'
+
+[rows."17"]
+source = "S129"
+page = "129"
+status = "needs_review"
+note = "Rail dimensions pp.129-130 and lengths p.128; drawn section awaits CI"
+
+[rows."21"]
+source = "S129"
+page = "129"
+status = "needs_review"
+note = "Rail dimensions pp.129-130 and lengths p.128; drawn section awaits CI"
+
+[rows."27"]
+source = "S129"
+page = "129"
+status = "needs_review"
+note = "Rail dimensions pp.129-130 and lengths p.128; drawn section awaits CI"
+
+[rows."35"]
+source = "S129"
+page = "129"
+status = "needs_review"
+note = "Rail dimensions pp.129-130 and lengths p.128; drawn section awaits CI"

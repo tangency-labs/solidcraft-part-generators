@@ -1,0 +1,662 @@
+[
+  {
+    "point": [
+      -26.499999999999996,
+      12.500000000000005,
+      0.0
+    ],
+    "faces": [
+      {
+        "index": 30,
+        "keys": [
+          "area",
+          "centroid",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -26.50000000000001,
+          12.500000000000012,
+          11.899999999999999
+        ],
+        "normal": [
+          7.065565127605005e-16,
+          -1.3743629247471075e-15,
+          1.0
+        ],
+        "cylinder": null
+      },
+      {
+        "index": 31,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -26.5,
+          12.500000000000004,
+          14.450000000000001
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -26.499999999999996,
+            12.500000000000005,
+            11.9
+          ],
+          "radius": 1.9999999999999938
+        }
+      },
+      {
+        "index": 32,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -26.496774715300543,
+          12.497653777063167,
+          11.449456080314953
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -26.5,
+            12.499999999999993,
+            10.0
+          ],
+          "radius": 1.6500000000000072
+        }
+      },
+      {
+        "index": 47,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -24.113215450439007,
+          11.721916476883226,
+          7.139227096215213
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -26.499999999999996,
+            12.500000000000005,
+            1.5
+          ],
+          "radius": 2.999999999999995
+        }
+      },
+      {
+        "index": 48,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -24.900934861763485,
+          14.876861755167438,
+          7.872033172572335
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -26.499999999999996,
+            12.500000000000005,
+            1.5
+          ],
+          "radius": 2.999999999999995
+        }
+      }
+    ]
+  },
+  {
+    "point": [
+      -29.999999999999996,
+      15.000000000000007,
+      0.0
+    ],
+    "faces": [
+      {
+        "index": 31,
+        "keys": [
+          "area",
+          "centroid",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -30.0,
+          14.999999999999998,
+          13.7
+        ],
+        "normal": [
+          -2.372410707818732e-16,
+          1.3824445376783204e-15,
+          1.0
+        ],
+        "cylinder": null
+      },
+      {
+        "index": 32,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -30.0,
+          14.999999999999996,
+          17.349999999999998
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -29.999999999999996,
+            15.000000000000007,
+            13.7
+          ],
+          "radius": 2.4999999999999925
+        }
+      },
+      {
+        "index": 33,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -30.0,
+          15.0,
+          13.35
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -30.0,
+            15.0,
+            12.0
+          ],
+          "radius": 2.099999999999999
+        }
+      },
+      {
+        "index": 54,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -27.281167424466837,
+          13.717616825256442,
+          8.444731238241708
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            -3.8742020230509304e-16,
+            -2.725668519380395e-16,
+            1.0
+          ],
+          "origin": [
+            -30.0,
+            15.0,
+            2.0
+          ],
+          "radius": 3.75
+        }
+      },
+      {
+        "index": 55,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -28.408715594073602,
+          18.120568653536026,
+          9.087789602535585
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            -3.8742020230509304e-16,
+            -2.725668519380395e-16,
+            1.0
+          ],
+          "origin": [
+            -30.0,
+            15.0,
+            2.0
+          ],
+          "radius": 3.75
+        }
+      }
+    ]
+  },
+  {
+    "point": [
+      -35.0,
+      16.6,
+      0.0
+    ],
+    "faces": [
+      {
+        "index": 31,
+        "keys": [
+          "area",
+          "centroid",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -34.999999999999986,
+          16.600000000000005,
+          18.999999999999996
+        ],
+        "normal": [
+          0.0,
+          -0.0,
+          1.0
+        ],
+        "cylinder": null
+      },
+      {
+        "index": 32,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -34.999999999999986,
+          16.599999999999994,
+          22.99999999999999
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -35.0,
+            16.6,
+            19.0
+          ],
+          "radius": 2.9999999999999982
+        }
+      },
+      {
+        "index": 33,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -35.00000000000001,
+          16.6,
+          18.000000000000004
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -35.0,
+            16.6,
+            16.0
+          ],
+          "radius": 2.5000000000000004
+        }
+      },
+      {
+        "index": 54,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -31.708391075815776,
+          15.096905640562824,
+          11.073103889802267
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -35.0,
+            16.60000000000001,
+            3.0
+          ],
+          "radius": 4.499999999999994
+        }
+      },
+      {
+        "index": 55,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -33.040399959180114,
+          20.32622053747035,
+          11.92897753410019
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -35.0,
+            16.60000000000001,
+            3.0
+          ],
+          "radius": 4.499999999999994
+        }
+      }
+    ]
+  },
+  {
+    "point": [
+      -53.5,
+      23.5,
+      0.0
+    ],
+    "faces": [
+      {
+        "index": 31,
+        "keys": [
+          "area",
+          "centroid",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -53.49999999999999,
+          23.500000000000036,
+          23.799999999999997
+        ],
+        "normal": [
+          -3.826716335126231e-15,
+          -1.5502667646474474e-15,
+          1.0
+        ],
+        "cylinder": null
+      },
+      {
+        "index": 32,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -53.49999999999998,
+          23.5,
+          29.400000000000006
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -53.5,
+            23.5,
+            23.8
+          ],
+          "radius": 4.000000000000002
+        }
+      },
+      {
+        "index": 33,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -53.50000000000001,
+          23.49999999999999,
+          22.400000000000002
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -53.5,
+            23.499999999999986,
+            20.0
+          ],
+          "radius": 3.400000000000013
+        }
+      },
+      {
+        "index": 54,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -49.06544201027374,
+          21.545513388328118,
+          13.236480219578239
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -53.5,
+            23.499999999999996,
+            3.0
+          ],
+          "radius": 6.000000000000005
+        }
+      },
+      {
+        "index": 55,
+        "keys": [
+          "area",
+          "centroid",
+          "cylinder",
+          "exact",
+          "index",
+          "name",
+          "plane_normal",
+          "point",
+          "surface_type"
+        ],
+        "centroid": [
+          -50.79825813284721,
+          28.446713626007714,
+          14.358741436989982
+        ],
+        "normal": null,
+        "cylinder": {
+          "axis": [
+            0.0,
+            0.0,
+            1.0
+          ],
+          "origin": [
+            -53.5,
+            23.499999999999996,
+            3.0
+          ],
+          "radius": 6.000000000000005
+        }
+      }
+    ]
+  }
+]
