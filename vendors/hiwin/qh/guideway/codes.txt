@@ -151,3 +151,7 @@ QHH20CA1R340ZACM
 !QHW25CAE2R1600EZAPMII+KK/E2+RC
 !QHH25CA0R640ZAC
 !QHH25CA2R640C
+
+# Reader/checker exact refusal regressions (pp.103-106 and p.95 table 2-5-3).
+!QHH20HBZAC # pp.103-106: this block/load/mounting combination is not listed
+!QHR20R99C # p.95 table 2-5-3: rail length must be 100-4000 mm
