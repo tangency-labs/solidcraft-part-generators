@@ -56,6 +56,8 @@ class BuildIndex(unittest.TestCase):
         write(self.root, f"{d}/codes.txt", codes)
         write(self.root, f"{d}/sources.toml", "")
         write(self.root, f"{d}/data/a.csv", "a\n1\n")
+        write(self.root, f"{d}/parametric/one/generator.toml",
+              'format = "solidcraft-generator/2"\n[[template]]\npattern = "AB-{n: int 1..9}"\n')
         if checked:
             write(self.root, f"{d}/checks/0.57.0/AB-1.txt", "PASS  x\n1/1 passed\n")
         return d
@@ -73,7 +75,23 @@ class BuildIndex(unittest.TestCase):
         cat = json.loads((self.root / "index/catalog.json").read_text())
         (e,) = cat["generators"]
         self.assertEqual((e["id"], e["level"], e["path"]), ("t.s.g", "Checked", "vendors/t/s/g"))
+        self.assertEqual(e["prefixes"], ["AB"])
         self.assertEqual(self.run_("--check").returncode, 0)
+
+    def test_prefixes_union_designs_and_templates_in_order(self):
+        d = self.gen()
+        write(self.root, f"{d}/parametric/one/generator.toml",
+              'format = "solidcraft-generator/2"\n'
+              '[[template]]\npattern = "ab-{kind: c|D}{n: int 1..9}"\n'
+              '[[template]]\npattern = "AB-C{tail: rest}"\n')
+        write(self.root, f"{d}/parametric/two/generator.toml",
+              'format = "solidcraft-generator/2"\n'
+              '[[template]]\npattern = "{kind}{n: int 1..9}"\n'
+              '[parameters.kind]\ntype = "choice"\nvalues = ["ab-d", "EF"]\n')
+        result = self.run_()
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        entry, = json.loads((self.root / "index/catalog.json").read_text())["generators"]
+        self.assertEqual(entry["prefixes"], ["ABC", "ABD", "EF"])
 
     def test_below_checked_is_refused_and_not_written(self):
         self.gen(checked=False)

@@ -6,11 +6,31 @@ import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from runtime.fieldtemplate import Template, TemplateError, TemplateSet, Refusal, default_no_match, load
+from runtime.fieldtemplate import Template, TemplateError, TemplateSet, Refusal, default_no_match, load, prefixes
 
 
 
 class Templates(unittest.TestCase):
+    def test_prefix_discovery(self):
+        cases = [
+            ("ab-_ / .c{n: int 1..9}", ["ABC"]),
+            (r"a\-b{x: c|D|c}", ["ABC", "ABD"]),
+            ("{kind: c=standard, h=heavy}{n: int 1..9}", ["C", "H"]),
+            ("P{kind: A|B}suffix", ["PA", "PB"]),
+            ("P[E:flag]{kind: A|B}", ["P"]),
+            ("[P]{kind: A|B}", []),
+            ("{n: int 1..9}ABC", []),
+            ("P{x: text 1..9}ABC", ["P"]),
+            ("P{x: rest}", ["P"]),
+            ("P{x: bag(M:int)}", ["P"]),
+            ("", []),
+        ]
+        for pattern, expected in cases:
+            with self.subTest(pattern=pattern):
+                self.assertEqual(prefixes(Template.parse(pattern)), expected)
+        template = Template.parse("{kind}", choices={"kind": [str(i) for i in range(70)]})
+        self.assertEqual(prefixes(template), [str(i) for i in range(64)])
+
     def test_empty(self):
         template = Template.parse("")
         self.assertEqual(template.match(""), {})

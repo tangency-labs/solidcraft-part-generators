@@ -337,6 +337,27 @@ class Template:
             return s
         return emit(self.nodes)
 
+def prefixes(template):
+    """Return normalized discovery prefixes from a parsed Template, in declaration order.
+
+    Keep leading literals, optionally expanding the first choice or letter map
+    (up to 64 distinct prefixes). Every other node ends discovery. Empty
+    prefixes are omitted because they identify no ordering-code family.
+    """
+    leading = ""
+    for node in template.nodes:
+        if node[0] == "lit":
+            leading += _norm("".join(character for character, _ in node[1]))
+        elif node[0] == "field" and node[1].kind in ("choice", "map"):
+            field = node[1]
+            values = field.values if field.kind == "choice" else field.map
+            return list(dict.fromkeys(leading + _norm(value) for value in values
+                                      if leading + _norm(value)))[:64]
+        else:
+            break
+    return [leading] if leading else []
+
+
 class TemplateSet:
     """Several templates tried in order: the first complete match wins."""
     def __init__(self, templates, name="generator"): self.templates, self.name = templates, name
