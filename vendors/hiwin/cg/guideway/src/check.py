@@ -475,7 +475,8 @@ def block_measurements(measurement, faces, edges=(), datum=0.0):
     # Kernel axes in the same column can differ by floating-point noise.
     holes['outer'] = sorted((station(c) for c in outer),
                             key=lambda row: (round(row[0], 7), round(row[1], 7)))
-    holes['center'] = sorted(station(c) for c in inner)
+    # Center holes share one X station; order by their longitudinal axis.
+    holes['center'] = sorted((station(c) for c in inner), key=lambda row: row[1])
     xs = levels(x for x, _, _, _ in holes['outer'])
     ys = levels(y for _, y, _, _ in holes['outer'])
     if len(holes['outer']) == 4 and len(xs) == len(ys) == 2:

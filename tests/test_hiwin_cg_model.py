@@ -78,6 +78,10 @@ class CGModels(unittest.TestCase):
         with patch.object(check, 'axis_cylinders', side_effect=noisy):
             self.assert_no_failure('CGH45CAZ0C')
             self.assert_no_failure('CGL45CAZ0C')
+            # The center pair in six-hole flanges also shares one X station.
+            for model, spec in BLOCKS.items():
+                if spec['C1']:
+                    self.assert_no_failure(model + 'Z0C')
 
     def test_ci_option_codes_keep_their_design(self):
         for code, design in (('CGH25CAZ0C+DD', 'cg-block'),
