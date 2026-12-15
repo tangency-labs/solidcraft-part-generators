@@ -4,6 +4,8 @@ name = "HIWIN EG guideway"
 license = "CC0-1.0"
 model = "eg-guideway.sc"
 [parameters]
+bottom_corner_run = { type = "decimal", min = 0.1, max = 5, unit = "mm" }
+bottom_corner_drop = { type = "decimal", min = 0.1, max = 5, unit = "mm" }
 corner_run = { type = "decimal", min = 0.1, max = 5, unit = "mm" }
 corner_drop = { type = "decimal", min = 0.1, max = 5, unit = "mm" }
 code = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.+]" }

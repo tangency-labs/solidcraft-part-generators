@@ -3,6 +3,24 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "bottom_corner_drop",
+        "expression": "1.124871",
+        "unit": "mm",
+        "comment": "S15 p.57 drawn-only bottom corner; source dimension 1219, BOTTOM-CORNERS-H.md"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bottom_corner_run",
+        "expression": "1.062375",
+        "unit": "mm",
+        "comment": "S15 p.57 drawn-only bottom corner; source dimension 1219, BOTTOM-CORNERS-H.md"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "corner_drop",
         "expression": "1.049991",
         "unit": "mm",
@@ -384,12 +402,16 @@
       "params": {
         "points": [
           [
-            "-block_w/2",
+            "-block_w/2+bottom_corner_run",
+            "block_bottom"
+          ],
+          [
+            "block_w/2-bottom_corner_run",
             "block_bottom"
           ],
           [
             "block_w/2",
-            "block_bottom"
+            "block_bottom+bottom_corner_drop"
           ],
           [
             "block_w/2",
@@ -406,6 +428,10 @@
           [
             "-block_w/2",
             "block_h-corner_drop"
+          ],
+          [
+            "-block_w/2",
+            "block_bottom+bottom_corner_drop"
           ]
         ],
         "closed": true
@@ -685,12 +711,16 @@
       "params": {
         "points": [
           [
-            "-block_w/2",
+            "-block_w/2+bottom_corner_run",
+            "block_bottom"
+          ],
+          [
+            "block_w/2-bottom_corner_run",
             "block_bottom"
           ],
           [
             "block_w/2",
-            "block_bottom"
+            "block_bottom+bottom_corner_drop"
           ],
           [
             "block_w/2",
@@ -707,6 +737,10 @@
           [
             "-block_w/2",
             "block_h-corner_drop"
+          ],
+          [
+            "-block_w/2",
+            "block_bottom+bottom_corner_drop"
           ]
         ],
         "closed": true
@@ -1149,7 +1183,9 @@
           "fastener_drop",
           "top_fastener_offset",
           "corner_run",
-          "corner_drop"
+          "corner_drop",
+          "bottom_corner_run",
+          "bottom_corner_drop"
         ],
         "features": [
           "RailEnvelope",
@@ -1247,7 +1283,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -1312,7 +1350,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -1377,7 +1417,9 @@
           "suppress:block2TopFastener-1": false,
           "suppress:block2TopFastener1": false,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -1442,7 +1484,9 @@
           "suppress:block2TopFastener-1": false,
           "suppress:block2TopFastener1": false,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -1507,7 +1551,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -1572,7 +1618,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -1637,7 +1685,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -1702,7 +1752,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -1767,7 +1819,9 @@
           "suppress:block2TopFastener-1": false,
           "suppress:block2TopFastener1": false,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -1832,7 +1886,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -1897,7 +1953,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -1962,7 +2020,9 @@
           "suppress:block2TopFastener-1": false,
           "suppress:block2TopFastener1": false,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -2027,7 +2087,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -2092,7 +2154,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -2157,7 +2221,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -2222,7 +2288,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -2287,7 +2355,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -2352,7 +2422,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -2417,7 +2489,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -2482,7 +2556,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -2547,7 +2623,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -2612,7 +2690,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": true,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -2677,7 +2757,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -2742,7 +2824,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -2807,7 +2891,9 @@
           "suppress:block2TopFastener-1": false,
           "suppress:block2TopFastener1": false,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": false
+          "suppress:block2CornerSteel": false,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -2872,7 +2958,9 @@
           "suppress:block2TopFastener-1": false,
           "suppress:block2TopFastener1": false,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": false
+          "suppress:block2CornerSteel": false,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -2937,7 +3025,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -3002,7 +3092,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -3067,7 +3159,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -3132,7 +3226,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -3197,7 +3293,9 @@
           "suppress:block2TopFastener-1": false,
           "suppress:block2TopFastener1": false,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": false
+          "suppress:block2CornerSteel": false,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -3262,7 +3360,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -3327,7 +3427,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -3392,7 +3494,9 @@
           "suppress:block2TopFastener-1": false,
           "suppress:block2TopFastener1": false,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": false
+          "suppress:block2CornerSteel": false,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -3457,7 +3561,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -3522,7 +3628,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -3587,7 +3695,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     },
@@ -3652,7 +3762,9 @@
           "suppress:block2TopFastener-1": true,
           "suppress:block2TopFastener1": true,
           "suppress:block1CornerSteel": false,
-          "suppress:block2CornerSteel": true
+          "suppress:block2CornerSteel": true,
+          "param:bottom_corner_run": "1.062375",
+          "param:bottom_corner_drop": "1.124871"
         }
       }
     }

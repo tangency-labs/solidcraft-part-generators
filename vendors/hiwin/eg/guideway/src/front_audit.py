@@ -63,7 +63,14 @@ def top_chamfers(segments, width, height):
                 right_run=sides[1][0][0], right_drop=sides[1][0][1])
 
 
-def audit(pages, measure=None, mount="A"):
+def bottom_chamfers(segments, width, height):
+    """Read bottom corners independently, by reflecting only the audit axes."""
+    reflected = [(kind, [(x, -y) for x, y in points])
+                 for kind, points in segments]
+    return top_chamfers(reflected, width, height)
+
+
+def audit(pages, measure=None, mount="A", bottom=False):
     printed, clip = FRONT_VIEWS[mount]
     if measure is None:
         measure = proof.outline
@@ -75,7 +82,9 @@ def audit(pages, measure=None, mount="A"):
                     size_mm=(width, height), origin_mm=(0, 0))
         suffix = 'SA' if mount == 'H' else 'S'+mount
         result = measure(series+size+suffix, Path(pages)/f'hiwin2024_p{printed:03}.pdf', spec)
-        select = top_chamfers if mount == 'H' else slope_widths
+        select = slope_widths
+        if mount == 'H':
+            select = bottom_chamfers if bottom else top_chamfers
         values = select(result['segments'], width, height)
         # A width uses two independently stroked endpoints: sum their
         # half-stroke bounds, rather than quoting a one-endpoint uncertainty.
@@ -88,22 +97,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('pages', type=Path)
     parser.add_argument("--mount", choices=tuple(FRONT_VIEWS), default="A")
+    parser.add_argument("--bottom", action="store_true", help="Measure EGH bottom corners")
     args = parser.parse_args()
+    if args.bottom and args.mount != "H":
+        parser.error("--bottom requires --mount H")
     printed, clip = FRONT_VIEWS[args.mount]
     if args.mount == 'H':
-        print('# EGH drawn-only top corner audit\n')
+        position = 'bottom' if args.bottom else 'top'
+        print(f'# EGH drawn-only {position} corner audit\n')
         print('S15 G99TE24-2410 (2024), printed p.57 front section; 0.5 pt stroke.')
         print(f'PDF clip {clip} pt. Independent axes W and H−H1.')
-        print('Straight top corner lines only; not a complete profile or printed dimensions.\n')
+        print(f'Straight {position} corner lines only; not a complete profile or printed dimensions.\n')
         print('| Size | Left run mm | Left drop mm | Right run mm | Right drop mm | Run uncertainty mm | Drop uncertainty mm | x/y ratio |')
         print('| --- | --- | --- | --- | --- | --- | --- | --- |')
-        for row in audit(args.pages, mount='H'):
+        for row in audit(args.pages, mount='H', bottom=args.bottom):
             keys = ('left_run', 'left_drop', 'right_run', 'right_drop',
                     'uncertainty', 'vertical_uncertainty', 'ratio')
             print('| '+row['size']+' | '+' | '.join(f'{row[k]:.6f}' for k in keys)+' |')
         print('\nUncertainties sum two endpoint half-stroke bounds per axis. Unequal x/y ratios')
         print('show that the schematic is not to scale. No back-solving or geometry-match claim.')
-        print('These readings are not yet consumed by the recipe; other profile details remain unaudited.')
+        print('The EGH steel profile consumes these readings; other profile details remain unaudited.')
         return
     print(f'# EGW-{args.mount} drawn-only front wall audit\n')
     print(f'S15 G99TE24-2410 (2024), printed p.{printed}, front section, 0.5 pt stroke;')

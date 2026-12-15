@@ -14,7 +14,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |----|----------|-----|-----------|
 | S15 | HIWIN "Linear Guideway" catalogue, form G99TE24-2410 (2024), EG Series, Low Profile Ball Type (section 2-2); the same document as S7 (HG series generator), cited separately for this generator; page numbers are the printed ones, PDF page = printed + 3 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | p.44-45 (2-2-3 model number), p.46 (2-2-4 Tables 2-2-1 and 2-2-2), p.49 (2-2-6 preload), p.54 (Tables 2-2-18, 2-2-19), p.56 (2-2-12, Table 2-2-22, Eq. 2.2), p.57-59 (2-2-13 dimension tables (1) EGH-SA/CA, (2) EGW-SA/CA, (3) EGW-SB/CB) |
 
-19 cited rows (3 approximate, 3 measured, 13 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+20 cited rows (3 approximate, 4 measured, 13 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -37,11 +37,13 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1216 | EGW-A drawn-only straight outer wall endpoint widths, all five sizes | See FRONT-WALLS.md; not consumed by the recipe | S15 | p.58 table (2) and front section | measured |
 | 1217 | EGW-B drawn-only straight outer wall endpoint widths, all five sizes | See FRONT-WALLS-B.md; not consumed by the recipe | S15 | p.59 table (3) and front section | measured |
 | 1218 | EGH drawn-only straight top corner run and drop, all five sizes | See data/egh_corners.csv and FRONT-CORNERS-H.md; consumed by the EGH steel profile | S15 | p.57 table (1) and front section | measured |
+| 1219 | EGH drawn-only straight bottom corner run and rise, all five sizes | See data/egh_bottom_corners.csv and BOTTOM-CORNERS-H.md; consumed by the EGH steel profile | S15 | p.57 table (1) and front section | measured |
 
 Data tables (every row cites a source id and page):
 
 - `data/configurations.csv`: 21 rows
 - `data/egh.csv`: 5 rows
+- `data/egh_bottom_corners.csv`: 5 rows
 - `data/egh_corners.csv`: 5 rows
 - `data/egw.csv`: 5 rows
 - `data/masses.csv`: 10 rows
@@ -49,7 +51,7 @@ Data tables (every row cites a source id and page):
 - `data/rails.csv`: 5 rows
 - `data/refusals.csv`: 8 rows
 
-Sources hash: `sha256:6bf31cb7543d271d479db6fb9bb24f76ce89feb4c50f22faa78af6af257dc970` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:f4bc60add52207d0930faff91edb00d9348aa40fa103ae8a2c0f95300b191a4b` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -65,7 +67,7 @@ Sources hash: `sha256:6bf31cb7543d271d479db6fb9bb24f76ce89feb4c50f22faa78af6af25
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
-- EGH steel top corners are drawn-only measurements from S15 p.57, with two-axis endpoint uncertainty; the schematic is not to scale (see FRONT-CORNERS-H.md)
+- EGH steel top and bottom corners are drawn-only measurements from S15 p.57, with two-axis endpoint uncertainty; the schematic is not to scale (see FRONT-CORNERS-H.md and BOTTOM-CORNERS-H.md)
 - Catalog envelopes only: flange outline, ball raceways, seals and end-cap shape not modeled; lubrication fitting shape is appearance, approximate
 - End extensions are appearance, approximate; no split into caps and seals
 - Nominal mounting bores only; thread helices not modeled
@@ -81,7 +83,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.eg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:6bf31cb7543d271d479db6fb9bb24f76ce89feb4c50f22faa78af6af257dc970"
+  "sources_hash": "sha256:f4bc60add52207d0930faff91edb00d9348aa40fa103ae8a2c0f95300b191a4b"
 }
 ```
 

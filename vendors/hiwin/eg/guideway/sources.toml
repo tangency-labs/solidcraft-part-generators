@@ -213,3 +213,13 @@ source_text = "S15 printed p.57 front section, EGH-SA/CA"
 page = "p.57 table (1) and front section"
 status = "measured"
 note = "Vector straight top corner lines only, independent W and H-H1 axes, 0.5 pt stroke, PDF clip [84.8,352,149.6,387.4] pt. Run/drop uncertainties each sum two endpoint half-stroke bounds in the corresponding axis. Reproduce with src.front_audit --mount H. Unequal axis ratios show schematic distortion. No back-solving; not a complete front profile."
+
+[[dimension]]
+id = 1219
+item = "EGH drawn-only straight bottom corner run and rise, all five sizes"
+value = "See data/egh_bottom_corners.csv and BOTTOM-CORNERS-H.md; consumed by the EGH steel profile"
+source = ["S15"]
+source_text = "S15 printed p.57 front section, EGH-SA/CA"
+page = "p.57 table (1) and front section"
+status = "measured"
+note = "Independently selected bottom vector lines, not assumed equal to top corners. Independent W and H-H1 axes, 0.5 pt stroke, PDF clip [84.8,352,149.6,387.4] pt. Each uncertainty sums two endpoint half-stroke bounds. Reproduce with src.front_audit --mount H --bottom. Drop denotes positive rise from the bottom face. No back-solving; not a complete front profile."

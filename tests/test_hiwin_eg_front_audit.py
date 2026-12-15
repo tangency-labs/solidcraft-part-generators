@@ -91,3 +91,27 @@ class FrontWallAudit(unittest.TestCase):
             self.assertEqual((row['uncertainty'], row['vertical_uncertainty']), (.3, .4))
             self.assertAlmostEqual(row['left_run'], float(raw['W'])*.03)
             self.assertAlmostEqual(row['right_drop'], spec['size_mm'][1]*.1)
+
+    def test_bottom_corners_are_selected_independently_of_top(self):
+        bottom = [('l', [(-17, -8), (-15, -9.75)]),
+                  ('l', [(17, -8.5), (16, -9.75)])]
+        top = [('l', [(-17, 8.5), (-16, 9.75)]),
+               ('l', [(17, 8.5), (16, 9.75)])]
+        self.assertEqual(front_audit.bottom_chamfers(bottom+top, 34, 19.5),
+                         dict(left_run=2, left_drop=1.75,
+                              right_run=1, right_drop=1.25))
+        for invalid in (top, bottom[:1], bottom+bottom[:1]):
+            with self.assertRaises(ValueError):
+                front_audit.bottom_chamfers(invalid, 34, 19.5)
+
+    def test_bottom_option_reaches_bottom_selector(self):
+        def measure(code, path, spec):
+            w, h = spec['size_mm']
+            return dict(segments=[('l', [(-w/2, -h*.4), (-w*.47, -h/2)]),
+                                  ('l', [(w/2, -h*.4), (w*.47, -h/2)])],
+                        scale_x_vs_y=1, stroke_axes_mm=[.2, .3])
+        rows = list(front_audit.audit('unused', measure, mount='H', bottom=True))
+        self.assertEqual(len(rows), 5)
+        self.assertTrue(all(row['left_run'] > 0 for row in rows))
+        with self.assertRaises(ValueError):
+            list(front_audit.audit('unused', measure, mount='H'))

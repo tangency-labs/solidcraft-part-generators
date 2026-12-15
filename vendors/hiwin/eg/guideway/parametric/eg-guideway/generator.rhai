@@ -162,6 +162,8 @@ fn block_or_set(code) {
     }
     if series == "EGH" {
         base += "_H";
+        params.bottom_corner_run = tnum("egh_bottom_corners", size, "run").to_string()+" mm";
+        params.bottom_corner_drop = tnum("egh_bottom_corners", size, "drop").to_string()+" mm";
         params.corner_run = tnum("egh_corners", size, "run").to_string()+" mm";
         params.corner_drop = tnum("egh_corners", size, "drop").to_string()+" mm";
     }
@@ -186,5 +188,5 @@ fn block_or_set(code) {
     params.centre1 = (center-offset).to_string()+" mm";
     params.centre2 = (center+offset).to_string()+" mm";
     #{ configuration: base.to_string(), parameters: params,
-       properties: #{ part_number: code, description: "HIWIN EG catalog envelope, pp.57-59. Nominal mounting bores; EGH steel top corners drawn-only, not printed dimensions (p.57). Raceway and flange profiles not modeled; end caps, lubrication fitting shape and block spacing appearance, approximate. Not made, endorsed or checked by HIWIN." } }
+       properties: #{ part_number: code, description: "HIWIN EG catalog envelope, pp.57-59. Nominal mounting bores; EGH steel top and bottom corners drawn-only, not printed dimensions (p.57). Raceway and flange profiles not modeled; end caps, lubrication fitting shape and block spacing appearance, approximate. Not made, endorsed or checked by HIWIN." } }
 }

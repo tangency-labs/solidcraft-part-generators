@@ -47,3 +47,30 @@ class EgCorners(unittest.TestCase):
                         self.assertTrue(profile)
         reader = (path.parent / 'generator.rhai').read_text()
         self.assertIn('if series == "EGH" {\n        base += "_H";', reader)
+
+    def test_bottom_corners_preserve_channel_and_side_wall(self):
+        def rows(name):
+            with (ROOT / 'data' / name).open() as stream:
+                return {r['size']: r for r in csv.DictReader(stream)}
+        bottom = rows('egh_bottom_corners.csv')
+        top = rows('egh_corners.csv')
+        blocks = rows('egh.csv')
+        rails = rows('rails.csv')
+        self.assertEqual(set(bottom), set(blocks))
+        for size, row in blocks.items():
+            with self.subTest(size=size):
+                corner = bottom[size]
+                run = float(corner['run']) + float(corner['run_uncertainty'])
+                rise = float(corner['drop']) + float(corner['drop_uncertainty'])
+                self.assertGreater((float(row['W'])-float(rails[size]['WR']))/2, run)
+                self.assertGreater(float(row['H'])-float(row['H1']),
+                                   rise+float(top[size]['drop'])+float(top[size]['drop_uncertainty']))
+                self.assertEqual((corner['source'], corner['status']), ('S15', 'measured'))
+        commands = json.loads((ROOT / 'parametric/eg-guideway/eg-guideway.recipe.json').read_text())['commands']
+        profiles = [c['params']['points'] for c in commands
+                    if c['command'] == 'sketch.line' and 'bottom_corner_run' in str(c)]
+        self.assertEqual(len(profiles), 2)
+        for points in profiles:
+            self.assertEqual(len(points), 8)
+            self.assertIn(['block_w/2', 'block_bottom+bottom_corner_drop'], points)
+            self.assertIn(['-block_w/2', 'block_bottom+bottom_corner_drop'], points)

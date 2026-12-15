@@ -60,3 +60,10 @@ data/egh_corners.csv (source dimension 1218, printed p.57). Separate internal
 _H configurations select that profile while retaining the rectangular EGW
 profile. Both corners use the measured run and drop without back-solving;
 these are not printed dimension checks. End caps remain approximate.
+
+The EGH steel profile also consumes independently selected bottom corner lines
+from printed p.57 (source dimension 1219), in data/egh_bottom_corners.csv.
+BOTTOM-CORNERS-H.md records both sides and both axis uncertainties. The bottom
+measurements agree with the top measurements, but were selected separately;
+they are not inferred from symmetry. Positive drop in this table means rise
+from the bottom face. The recipe retains independent top/bottom parameters.
