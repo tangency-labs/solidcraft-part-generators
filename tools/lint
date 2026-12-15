@@ -83,6 +83,21 @@ for g in registry.generators():
         if not (g.dir / n).is_file(): bad(f"{rel}: missing {n}")
     for n in ("src", "data", "checks"):
         if not (g.dir / n).is_dir(): bad(f"{rel}: missing {n}/")
+    if (g.dir / "codes.txt").is_file():
+        for line, raw in enumerate((g.dir / "codes.txt").read_text().splitlines(), 1):
+            # Match registry.Generator.codes: embedded hashes are screw sizes.
+            comment = re.search(r"(?:^|\s)#", raw)
+            body = (raw[:comment.start()] if comment else raw).strip()
+            note = raw[comment.end():].strip() if comment else ""
+            if not body:
+                continue
+            label = f"{rel}/codes.txt:{line}"
+            if body.startswith("!"):
+                if not note:
+                    bad(f"{label}: invalid code needs a # comment explaining why it is refused")
+            elif re.search(r"\b(?:not|no|invalid|unsupported|unavailable|unlisted|refus\w*|reject\w*|"
+                           r"cannot|can't|doesn't|won't|must|requires?|only|exceeds?|overlap\w*)\b", note, re.I):
+                bad(f"{label}: valid code comment contains refusal wording (use ! for an invalid code)")
     if (g.dir / "sources.toml").is_file():
         src = tomllib.loads((g.dir / "sources.toml").read_text())
         ids = {s["id"] for s in src.get("source", [])}

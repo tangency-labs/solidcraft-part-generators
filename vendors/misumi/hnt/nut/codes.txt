@@ -16,17 +16,17 @@ PACK-HNTT8-6
 PACK-HNTT8-8
 HNTT6
 HNTT8
-!HNTT6-8
-!HNTT8-3
-!HNTT6-7
-!PACK-HNTT8
-!HNTT8-10
+!HNTT6-8  # not sold on MISUMI US (2019 US catalog)
+!HNTT8-3  # not sold on MISUMI US (2019 US catalog)
+!HNTT6-7  # not sold on MISUMI US (2019 US catalog)
+!PACK-HNTT8  # not sold on MISUMI US (2019 US catalog)
+!HNTT8-10  # not sold on MISUMI US (2019 US catalog)
 HNTTSS6-6
 HNTTSS8-8
 HNTTZ6-6
 HNTTZ8-8
-!HNTTSS6-5
-!HNTTZ8-6
+!HNTTSS6-5  # not sold on MISUMI US (2019 US catalog)
+!HNTTZ8-6  # not sold on MISUMI US (2019 US catalog)
 HNTA6-3
 HNTA6-4
 HNTA6-5
@@ -49,15 +49,15 @@ PACK-HNTA8-8
 HNTAV8-8
 HNTAZ8-8
 HNTASS8-8
-!HNTA6
-!HNTA8
-!PACK-HNTA6
-!HNTA6-8
-!HNTA8-3
-!HNTAV6-4
-!HNTAZ8-6
-!HNTASS8-4
-!HNTA5-5
+!HNTA6  # not sold on MISUMI US (2019 US catalog)
+!HNTA8  # not sold on MISUMI US (2019 US catalog)
+!PACK-HNTA6  # not sold on MISUMI US (2019 US catalog)
+!HNTA6-8  # not sold on MISUMI US (2019 US catalog)
+!HNTA8-3  # not sold on MISUMI US (2019 US catalog)
+!HNTAV6-4  # not sold on MISUMI US (2019 US catalog)
+!HNTAZ8-6  # not sold on MISUMI US (2019 US catalog)
+!HNTASS8-4  # not sold on MISUMI US (2019 US catalog)
+!HNTA5-5  # not sold on MISUMI US (2019 US catalog)
 HNTASN6-3
 HNTASN6-4
 HNTASN6-5
@@ -69,8 +69,8 @@ PACK-HNTASN6-6
 HNST6
 HNST8
 !HNST6-6  # the page prints no thread for a stopper
-!HNST8-8
-!HNST5
+!HNST8-8  # not sold on MISUMI US (2019 US catalog)
+!HNST5  # not sold on MISUMI US (2019 US catalog)
 SHNTE6-3
 SHNTE6-4
 SHNTE6-5
@@ -81,10 +81,10 @@ SHNTE8-5
 SHNTE8-6
 SHNTE8-8
 !SHNTE6  # no default thread is printed
-!SHNTE8
-!SHNTE6-2
-!SHNTE6-8
-!SHNTE8-7
+!SHNTE8  # not sold on MISUMI US (2019 US catalog)
+!SHNTE6-2  # not sold on MISUMI US (2019 US catalog)
+!SHNTE6-8  # not sold on MISUMI US (2019 US catalog)
+!SHNTE8-7  # not sold on MISUMI US (2019 US catalog)
 HNTASN8-4
 HNTASN8-5
 HNTASN8-6
@@ -94,21 +94,21 @@ PACK-HNTASN8-5
 PACK-HNTASN8-6
 PACK-HNTASN8-8
 !HNTASN8  # no default thread is printed
-!PACK-HNTASN8
-!HNTASN8-3
-!PACK-HNTASN8-7
+!PACK-HNTASN8  # not sold on MISUMI US (2019 US catalog)
+!HNTASN8-3  # not sold on MISUMI US (2019 US catalog)
+!PACK-HNTASN8-7  # not sold on MISUMI US (2019 US catalog)
 !SHNST6  # not modelled: isometric sheet clip with no section
-!SHNST8
+!SHNST8  # SHNST is not modeled: the 2019 US pages give no sectional drawing of the sheet clip
 
 HNTE6-3
 HNTE6-6
 HNTE8-4
 HNTE8-8
-!HNTE6
-!HNTE8
-!HNTE8-3
-!PACK-HNTE6-6
-!PACK-HNTE8-8
+!HNTE6  # not sold on MISUMI US (2019 US catalog)
+!HNTE8  # not sold on MISUMI US (2019 US catalog)
+!HNTE8-3  # not sold on MISUMI US (2019 US catalog)
+!PACK-HNTE6-6  # not sold on MISUMI US (2019 US catalog)
+!PACK-HNTE8-8  # not sold on MISUMI US (2019 US catalog)
 
 # Spring nuts, explicit threads only
 HNTU6-3
@@ -148,11 +148,11 @@ PACK-SHNTU8-4
 PACK-SHNTU8-5
 PACK-SHNTU8-6
 PACK-SHNTU8-8
-!HNTU6
-!HNTU8
-!SHNTU8
-!HNTUV6-3
-!HNTUZ8-6
-!PACK-HNTU8-3
-!PACK-HNTUV6-6
-!SHNTU8-3
+!HNTU6  # not sold on MISUMI US (2019 US catalog)
+!HNTU8  # not sold on MISUMI US (2019 US catalog)
+!SHNTU8  # not sold on MISUMI US (2019 US catalog)
+!HNTUV6-3  # not sold on MISUMI US (2019 US catalog)
+!HNTUZ8-6  # not sold on MISUMI US (2019 US catalog)
+!PACK-HNTU8-3  # not sold on MISUMI US (2019 US catalog)
+!PACK-HNTUV6-6  # not sold on MISUMI US (2019 US catalog)
+!SHNTU8-3  # not sold on MISUMI US (2019 US catalog)
