@@ -18,6 +18,35 @@ from sfj_test.shaft import TAP, STEP, STEP_TYPES
 
 
 class ShaftTests(unittest.TestCase):
+    def test_parity_codes_and_independent_parameters(self):
+        from runtime.parity_codes import misumi_sfj_shaft as maker
+        from types import SimpleNamespace
+        gen = SimpleNamespace(dir=SRC.parent)
+        probes = maker.codes(gen, 2)
+        self.assertEqual(probes, maker.codes(gen, 2))
+        self.assertEqual(len(dict(probes)), len(probes))
+        with self.assertRaises(ValueError):
+            maker.codes(gen, -1)
+        families = set()
+        for code, kind in probes:
+            with self.subTest(code=code):
+                if kind == 'valid':
+                    part = parse(code)
+                    families.add(part.family)
+                    result = maker.expected(part)
+                    self.assertEqual(result['configuration'], part.size)
+                    self.assertEqual(result['parameters']['length'], part.length)
+                elif kind.startswith('invalid:'):
+                    with self.assertRaises(ValueError):
+                        parse(code)
+        self.assertEqual(families, {'', 'T', 'C', 'W', 'Z', 'PG', 'PH'})
+        flat = maker.expected(parse('SFJ20-100-WFC5-A2-E4'))['parameters']
+        self.assertEqual((flat['cut_depth'], flat['cut_start'], flat['cut_end']), ('2', 2, 4))
+        step = maker.expected(parse('SFPG12-100-F10-P8-M4-SC5'))['parameters']
+        self.assertEqual((step['step_d'], step['step_f'], step['step_t'], step['both_ends']), (8, 10, 1, 0))
+        tapped = maker.expected(parse('SFJW12-100-M4-N5'))['parameters']
+        self.assertEqual((tapped['tap_m'], tapped['tap_n'], tapped['pilot_l'], tapped['pilot_r']), (4, 5, 10, 12.5))
+
     def test_valid_code_template_captures_and_type_tables(self):
         """Keep CI's valid codes aligned with the packaged reader inputs."""
         import csv

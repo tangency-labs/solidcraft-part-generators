@@ -47,3 +47,12 @@ centroid away from the cut; symmetric wrench cuts leave it at zero. These
 checks detect misplaced material even when the spans and area agree. All are
 derived nominal checks, not published area, centroid or mass values. Tapped
 and stepped sections need separate bore and shoulder treatment.
+
+Reader parity can be checked in CI with `tools/parity vendors/misumi/sfj/shaft`.
+The code maker includes every registered sample and probes each printed straight
+shaft length limit, LKC increments, duplicate alterations and unsupported options.
+Its expected feature controls come from the independent catalog reader, including
+both end taps, individual pilot depths, steps and each set screw flat location.
+It does not read the packaged design tables. This check requires SolidCraft and
+has not been run locally; passing offline code generation does not prove Rhai
+acceptance or geometry.
