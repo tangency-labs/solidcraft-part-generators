@@ -156,7 +156,7 @@
   {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -204,8 +204,8 @@
   },
   {
    "id": "misumi.hfs.extrusion",
-   "name": "MISUMI aluminium extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.17.2",
+   "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
+   "version": "0.17.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -677,7 +677,7 @@
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
-   "sources_hash": "sha256:0b514211694aa08b59aec35e460118d901b5bea786a86c3e9f42ffe0394b3c0c"
+   "sources_hash": "sha256:bde36d80206e5c64a89ecd52695a6ac6f37340dd59e82517a032388cb03e6d2d"
   },
   {
    "id": "misumi.hnt.nut",
