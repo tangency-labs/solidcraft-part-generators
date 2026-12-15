@@ -271,6 +271,7 @@ def check(part, design, out):
         hole_depths(rows, edges.get(rail['name'],[]) if rail else [], faces.get(rail['name'],[]) if rail else [], part)
     if part.kind != 'rail':
         for i in range(part.n_blocks):
+            first_row = len(rows.rows)
             block = next((b for n, b in bodies.items() if n.endswith('_Block'+str(i+1))), None)
             box = block['bbox'] if block else None
             for key, expected, actual in [
@@ -297,6 +298,7 @@ def check(part, design, out):
             mounting(rows, faces.get(block['name'],[]) if block else [], part, part.block, box,
                      rail['bbox'] if rail else None)
             hole_depths(rows, edges.get(block['name'],[]) if block else [], faces.get(block['name'],[]) if block else [], part, part.block)
+            identify_block_rows(rows, first_row, i + 1)
     catalogue_gaps(rows, part)
     omission(rows, 'catalog outline', 0, 'S7 p.38-43', 'Raceways, chamfers, the sloped flange underside and end-cap detail are not modeled.')
     return rows
@@ -354,3 +356,18 @@ def auxiliary(rows, part, box, bodies, faces):
     rows.num('block H2', float(detail['H2']),
              box['max'][2]-(bounds['max'][2]+bounds['min'][2])/2 if bounds and box else None,
              .005, source)
+
+
+def identify_block_rows(rows, first, number):
+    """Keep repeated component measurements distinguishable in CI spec reports.
+
+    Envelope rows already carry their instance number. All interface and
+    accessory rows must carry it too, including missing-feature failures.
+    Preserve the result, expected value, actual value, tolerance and citation.
+    """
+    prefix = f'block {number} '
+    for index in range(first, len(rows.rows)):
+        status, name, *evidence = rows.rows[index]
+        if not name.startswith(prefix):
+            name = prefix + name.removeprefix('block ')
+        rows.rows[index] = (status, name, *evidence)
