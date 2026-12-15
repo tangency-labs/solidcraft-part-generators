@@ -11,7 +11,7 @@ import csv, json, re, struct, subprocess, sys, tomllib, warnings, zlib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from runtime import registry, provenance, privacy, fieldtemplate, spelling
+from runtime import registry, provenance, privacy, fieldtemplate, spelling, record_consistency
 
 CAD = {".step", ".stp", ".iges", ".igs", ".x_t", ".x_b", ".sldprt", ".sldasm", ".ipt", ".iam", ".catpart", ".prt", ".3dm", ".dwg", ".dxf", ".stl", ".sat", ".f3d"}
 IMG = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tif", ".tiff", ".ico", ".svg", ".pdf"}
@@ -81,6 +81,7 @@ for p in files():
 need = ["generator.toml", "README.md", "PROVENANCE.md", "icon.svg", "preview.png", "sources.toml", "codes.txt"]
 for g in registry.generators():
     rel = g.dir.relative_to(ROOT)
+    problems.extend(record_consistency.problems(g))
     for n in need:
         if not (g.dir / n).is_file(): bad(f"{rel}: missing {n}")
     for n in ("src", "data", "checks"):
