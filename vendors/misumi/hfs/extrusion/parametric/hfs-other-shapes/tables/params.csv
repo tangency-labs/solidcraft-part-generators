@@ -90,4 +90,5 @@ other_pairs_HFSY5,2020,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, 
 other_pairs_NFS5,2020|2040|4040,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 other_pairs_NFSB5,2020|2040|4040,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
 other_only_types,CAF5|HFSB5|HFSY5|NFS5|NFSB5,,S33,"p.2689 (the other shapes; the 6 series: S34 p.571, S36 p.573 to p.577)",labelled
+not_sold_types,EFS6|EFSB6,,S38|S39|S41,2019 (US) p.2722 type and product tables; 2019 (US) p.2723 type and product tables; 2019 (US) p.2724 type and product tables; 2019 (US) p.2729 type and product tables,published
 milled_sizes,2020|2040|2060|2080|2525|2550|4020|4040|404020|4060|4080|5025|6020|6040|8020|8040,,S35,p.2690 product table,labelled

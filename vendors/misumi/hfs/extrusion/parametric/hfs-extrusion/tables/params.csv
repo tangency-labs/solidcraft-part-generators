@@ -80,4 +80,5 @@ other_pairs_HFSR5,2020|404020,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2
 other_pairs_HFSY6,3030,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 other_pairs_HFSY8,4040,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
 other_only_types,CAF6|CAF8|EFS6|HFS30A5|HFS45A5|HFS6|HFS60A5|HFS8|HFSB6|HFSB8|HFSR5|HFSY6|HFSY8,,S1,p.529 / p.530 (the 2060 and 2080 rows: S31 p.2688),labelled
+not_sold_types,,,,,published
 milled_sizes,2020|2040|2060|2080|2525|2550|4020|4040|404020|4060|4080|5025|6020|6040|8020|8040,,S35,p.2690 product table,labelled
