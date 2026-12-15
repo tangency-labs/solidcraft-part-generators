@@ -16,7 +16,7 @@ OPTIONS = ('SS', 'ZZ', 'DD', 'KK')
 
 BLOCK_COLUMNS = ('block_w', 'body_w', 'block_h', 'under_h', 'flange_t', 'steel_l', 'rail_w', 'rail_h',
                  'row_b', 'row_c', 'thread_d', 'thread_len', 'lower_d', 'lower_len', 'nipple_g',
-                 'nipple_drop', 'nipple_d', 'side_off', 'side_drop', 'side_d', 'port_off', 'port_d')
+                 'nipple_drop', 'nipple_d', 'side_off', 'side_drop', 'side_d', 'port_off', 'port_d', 'seal_t')
 RAIL_COLUMNS = ('rail_row', 'hole_d', 'hole_h', 'cb_d', 'cb_h', 'hole_pitch')
 
 
@@ -49,6 +49,7 @@ def block_values(model):
         nipple_g=spec['G'], nipple_drop=spec['H2'], nipple_d=NIPPLE_D,
         side_off=spec['K2'], side_drop=spec['H3'], side_d=SIDE_D,
         # Size 17 prints no K1; its port features are suppressed.
+        seal_t=next(r['seal_t1'] for r in read('seals') if int(r['size']) == size),
         port_off=spec['K1'] if spec['K1'] != '-' else 0, port_d=PORT_D)
     return {key: number(values[key]) for key in BLOCK_COLUMNS}
 
@@ -71,7 +72,7 @@ def carriage_tables():
     models = [['model', *BLOCK_COLUMNS, 'source', 'page']]
     for model, spec in BLOCKS.items():
         values = block_values(model)
-        models.append([model, *[values[c] for c in BLOCK_COLUMNS], spec['source'], spec['page']])
+        models.append([model, *[values[c] for c in BLOCK_COLUMNS], spec['source'], spec['page'] + ',68'])
     rails = [['key', *RAIL_COLUMNS, 'standard_end', 'fit_d', 'source', 'page']]
     for size in sorted(BOTTOM):
         for mounting in ('R', 'T'):

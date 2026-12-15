@@ -209,7 +209,6 @@ class Recipe(unittest.TestCase):
                         self.assertEqual(float(length[2]), float(protection[size][option]))
                         for label, expected, page in (
                                 ('L maximum', protection[size][option + '_max'], 69),
-                                ('seal_t1', seals[size]['seal_t1'], 68),
                                 ('scraper_t2', protection[size]['scraper_t2'], 69)):
                             row = by_name[label]
                             self.assertEqual(row[0], 'GAP')
@@ -217,6 +216,11 @@ class Recipe(unittest.TestCase):
                             self.assertIn('S1', row[5])
                             self.assertIn(f'p.{page}', row[5])
                             self.assertIn('DECLARED GAP:', row[6])
+                        for side in ('front', 'back'):
+                            seal = by_name[side + ' seal_t1']
+                            self.assertIs(seal[0], True)
+                            self.assertEqual(float(seal[2]), float(seals[size]['seal_t1']))
+                            self.assertIn('p.68', seal[5])
                         for label in ('cap_D', 'cap_H'):
                             key = 'rail: ' + label
                             if mounting == '1R1000':
@@ -241,6 +245,24 @@ class Recipe(unittest.TestCase):
         for row in rows('WEW35CC2R1000ZAP'):
             if 'kg' in row[1]:
                 self.assertEqual(row[0], 'GAP')
+
+    def test_seal_thickness_and_seating_fail_independently(self):
+        for model in MODELS:
+            for side in ('Front', 'Back'):
+                with self.subTest(model=model, side=side):
+                    def thin(bodies, faces):
+                        seal = next(b for b in bodies if b['name'] == 'Seal' + side)
+                        seal['bbox']['max'][1] -= .1
+                    labels = [r[1] for r in failures(rows(model + 'ZAP', thin))]
+                    self.assertIn(side.lower() + ' seal_t1', labels)
+
+                    def shift(bodies, faces):
+                        seal = next(b for b in bodies if b['name'] == 'Seal' + side)
+                        for bound in ('min', 'max'):
+                            seal['bbox'][bound][1] += .1
+                    result = rows(model + 'ZAP', shift)
+                    self.assertIn(side.lower() + ' seal seating', [r[1] for r in failures(result)])
+                    self.assertIs(next(r for r in result if r[1] == side.lower() + ' seal_t1')[0], True)
 
     def test_wrong_geometry_fails(self):
         def move(name, axis, delta, kind):

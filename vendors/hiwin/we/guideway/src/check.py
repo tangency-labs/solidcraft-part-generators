@@ -226,10 +226,10 @@ def difference(a, b):
 def classify(bodies):
     """Sort bodies by shape alone, so that no pattern naming is assumed.
 
-    The rail stands on the datum, a grease nipple is narrower than 10 mm, an
+    The rail stands on the datum, a grease nipple is narrower than 10 mm, a seal is at most 2.5 mm thick, an
     end cap is shorter than 25 mm along the rail and a block is the rest.
     """
-    groups = dict(rail=[], nipple=[], cap=[], block=[])
+    groups = dict(rail=[], nipple=[], seal=[], cap=[], block=[])
     for body in bodies:
         x0, x1 = extent(body, 0)
         y0, y1 = extent(body, 1)
@@ -240,6 +240,8 @@ def classify(bodies):
             groups['rail'].append(body)
         elif x1 - x0 < 10:
             groups['nipple'].append(body)
+        elif y1 - y0 <= 2.5 + TOL:
+            groups['seal'].append(body)
         elif y1 - y0 < 25:
             groups['cap'].append(body)
         else:
@@ -255,7 +257,7 @@ def cylinders_along(faces, axis):
 
 
 def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
-    """One block: a steel body, two end caps and a grease nipple.
+    """One block: a steel body, two end-cap envelopes and a grease nipple.
 
     `faces` maps a body name to its model.faces list. Heights are measured from
     the datum at the underside of the rail.
@@ -420,8 +422,6 @@ def block_gaps(part, rows):
     declared_gap(rows, 'block kg', spec['block_kg'], source, 'no cited material density; mass not checked')
     declared_gap(rows, 'L maximum', spec.get('L_max', '-'), 'S1 G99TE24-2410 printed p.69',
                  'screw head projection not modeled')
-    seals = next(r for r in read('seals') if int(r['size']) == size)
-    declared_gap(rows, 'seal_t1', seals['seal_t1'], 'S1 G99TE24-2410 printed p.68', 'seals not modeled')
     protection = next(r for r in read('protection') if int(r['size']) == size)
     for label in ('scraper_t2',):
         declared_gap(rows, label, protection[label], 'S1 G99TE24-2410 printed p.69',
@@ -442,10 +442,10 @@ def evaluate_carriage(part, bodies, faces):
     source = 'S1 G99TE24-2410 printed p.62'
     groups = classify(bodies)
     count = 1 if part.kind == 'block' else int(part.fields['count'])
-    rows.eq('total body count', 4 * count + int(part.kind == 'assembly'), len(bodies), source,
-            'One steel body, two end caps and one grease nipple per block, plus the rail')
+    rows.eq('total body count', 6 * count + int(part.kind == 'assembly'), len(bodies), source,
+            'One steel body, two end caps, two seals and one grease nipple per block, plus the rail')
     rows.eq('all bodies closed', 1, int(bool(bodies) and all(b.get('closed') for b in bodies)), source)
-    for key, expected in [('rail', int(part.kind == 'assembly')), ('block', count), ('cap', 2 * count),
+    for key, expected in [('rail', int(part.kind == 'assembly')), ('block', count), ('cap', 2 * count), ('seal', 2 * count),
                           ('nipple', count)]:
         rows.eq(key + ' body count', expected, len(groups[key]), source)
 
@@ -464,8 +464,32 @@ def evaluate_carriage(part, bodies, faces):
     for index in range(count):
         prefix = f'block {index + 1}: ' if count > 1 else ''
         block = item('block', index)
-        evaluate_block(part, block, item('cap', 2 * index), item('cap', 2 * index + 1),
-                       item('nipple', index), faces, rows, prefix)
+        # Envelope proxies preserve the outer seal datum for L and G while
+        # the cap's own face list supplies its independent screw/port probes.
+        caps = []
+        seal_spec = next(r for r in read('seals') if int(r['size']) == part.size)
+        seal_source = 'S1 G99TE24-2410 printed p.68 Table 2-3-11'
+        for side, offset in (('front', 0), ('back', 1)):
+            cap = item('cap', 2 * index + offset)
+            seal = item('seal', 2 * index + offset)
+            low, high = extent(seal, 1)
+            rows.num(prefix + side + ' seal_t1', float(seal_spec['seal_t1']),
+                     difference(high, low), TOL, seal_source)
+            cap_low, cap_high = extent(cap, 1)
+            rows.num(prefix + side + ' seal seating', 0,
+                     difference(high, cap_low) if offset == 0 else difference(low, cap_high),
+                     TOL, seal_source, 'Seal abuts the end cap inside the printed L envelope')
+            if cap and seal:
+                proxy = dict(cap, bbox=dict(cap['bbox']))
+                proxy['bbox']['min'] = list(cap['bbox']['min'])
+                proxy['bbox']['max'] = list(cap['bbox']['max'])
+                thickness = high - low
+                proxy['bbox']['min' if offset == 0 else 'max'][1] = (
+                    cap_low - thickness if offset == 0 else cap_high + thickness)
+                caps.append(proxy)
+            else:
+                caps.append(cap)
+        evaluate_block(part, block, *caps, item('nipple', index), faces, rows, prefix)
         if part.kind == 'assembly':
             spec_source = f"S1 G99TE24-2410 printed p.{part.spec['page']}"
             rx0, rx1 = extent(rail, 0)

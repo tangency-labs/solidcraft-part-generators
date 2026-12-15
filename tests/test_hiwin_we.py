@@ -107,7 +107,8 @@ class Catalogue(unittest.TestCase):
             columns = rows[0]
             for row in rows[1:]:
                 self.assertEqual(row[columns.index('source')], 'S1')
-                self.assertIn(row[columns.index('page')], ('69', '73', '74', '75'))
+                for page in row[columns.index('page')].split(','):
+                    self.assertIn(page, ('68', '69', '73', '74', '75'))
                 self.assertTrue(all(len(str(value)) <= 512 for value in row))
 
     def test_protection_lengths_and_citations(self):

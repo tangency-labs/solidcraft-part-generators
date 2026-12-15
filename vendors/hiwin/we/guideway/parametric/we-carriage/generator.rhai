@@ -125,7 +125,7 @@ fn block_parameters(model_code) {
     let params = #{};
     for column in ["block_w", "body_w", "block_h", "under_h", "flange_t", "steel_l", "rail_w", "rail_h", "row_b",
                    "row_c", "thread_d", "thread_len", "lower_d", "lower_len", "nipple_g", "nipple_drop",
-                   "nipple_d", "side_off", "side_drop", "side_d", "port_off", "port_d"] {
+                   "nipple_d", "side_off", "side_drop", "side_d", "port_off", "port_d", "seal_t"] {
         params[column] = table("blocks", model_code, column).to_string();
     }
     params
@@ -191,7 +191,7 @@ fn resolve(fields) {
     } else {
         params.block_y = "0";
     }
-    description += " Sculpted outline, raceways and seals not modeled; nipple, ports and screw recesses are appearance, approximate. Not made, endorsed or checked by HIWIN.";
+    description += " Sculpted outline, raceways not modeled; seal profile is appearance, approximate; nipple, ports and screw recesses are appearance, approximate. Not made, endorsed or checked by HIWIN.";
     let configuration = part.model + "_" + variant;
     #{ configuration: configuration, parameters: params, properties: #{ part_number: ordering_code, description: description } }
 }

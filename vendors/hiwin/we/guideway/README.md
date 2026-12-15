@@ -47,7 +47,7 @@ Lengths are parameters rather than enumerated configuration rows.
 
 Approximate, not checked: tap drill and clearance bore diameters, grease nipple, screw and port diameters, and the
 width of the flange block's lower body and end caps (taken as W of the square block of that size; the p.74 views of
-sizes 17 and 27 measure 49.4 and 61.4 mm against 50 and 62 mm). The sculpted outline, raceways, seals, scrapers,
+sizes 17 and 27 measure 49.4 and 61.4 mm against 50 and 62 mm). The sculpted outline, raceways, scrapers,
 rail mounting-hole bolt caps, reinforced caps and bolts are not modeled.
 The p.69 Table 2-3-13 bolt caps are included with R rails independently of RC;
 their diameter and thickness have explicit GAP rows on rail checks.
@@ -68,3 +68,8 @@ it cannot establish the drawing scale independently or supply drawn-only geometr
 Block comparisons use the steel body front face at center minus L1/2: the proof runner reads existing face
 edges rather than cutting an interior section. The catalog prints end
 views for some sizes only; other sizes are compared with the shared artwork, and the proof notes state the scale ratio.
+
+End seals are separate bodies at both ends of each block. Their thickness t1
+is printed in S1 p.68 Table 2-3-11 and checked from body bounds. Their profile
+follows the simplified end cap (appearance, approximate). The seals lie inside
+the printed L envelope; double-seal and scraper detail remains omitted.
