@@ -19,7 +19,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from runtime import provenance, registry, model
-from runtime.fieldtemplate import load
+from runtime.fieldtemplate import load, prefixes
 
 # Set this to the first release carrying the generator engine when that release is known.
 ENGINE_MIN_SOLIDCRAFT = "0.55.0"
@@ -95,7 +95,12 @@ def validate(folder, source=False):
     for t in templates:
         keys(t, {'pattern','description','fields'})
         require(len(t['pattern']) <= 256, 'template length')
-    load(folder)  # Existing pure-Python field-template parser; no Rhai or CLI.
+    parsed = load(folder)  # Existing pure-Python field-template parser; no Rhai or CLI.
+    for index, template in enumerate(parsed.templates, 1):
+        found = prefixes(template)
+        require(found and all(found),
+                f"package {m['id']} template {index} {templates[index - 1]['pattern']!r}: "
+                "must yield non-empty ordering-code prefixes")
     require(len(m.get('rows', {})) <= 5000, 'row count')
     for r in m.get('rows', {}).values():
         keys(r, {'source','page','status','note','description'})

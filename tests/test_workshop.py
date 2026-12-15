@@ -101,3 +101,12 @@ class Workshop(unittest.TestCase):
         self.assertEqual(self.run_().returncode, 0)
         write(self.pkg, 'generator.toml', MANIFEST + '\n[parameters.n]\ntype = "int"\nmin = 9\nmax = 1\n')
         self.refused('invalid range')
+
+    def test_template_without_ordering_code_prefix_is_refused(self):
+        for pattern in ("{n: int 1..9}", "[-AB]{n: int 1..9}"):
+            with self.subTest(pattern=pattern):
+                write(self.pkg, 'generator.toml', MANIFEST + '\n[[template]]\npattern = "' + pattern + '"\n')
+                self.refused(f"package test-part template 2 {pattern!r}: "
+                             "must yield non-empty ordering-code prefixes")
+                self.assertFalse((self.root / 'dist').exists())
+                self.assertFalse((self.pkg / 'part.sc').exists())
