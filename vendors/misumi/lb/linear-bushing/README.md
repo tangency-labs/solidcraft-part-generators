@@ -118,3 +118,8 @@ option availability. Tolerances, ratings, accuracy and masses for these
 flanged types remain to be transcribed. No flanged code is enabled by it.
 
 Compact LMK/LMKW sleeves: page 376 sizes 6, 8, 10, 12 and 16, each with optional L/G/H grease. Separate compact recipe uses printed end chamfers (C), not standard sleeve radii. Native geometry and the shared outer-rim proof await CI; axial overlays remain pending. The checker measures both legs of each straight chamfer seam when native edges expose it; missing or ambiguous seams produce a declared GAP.
+
+Short LMUT/SLMUT material, minimum hardness, retainer, seal and operating
+temperature limits are independently inventoried in `data/short_materials.csv`
+from the page 374 material table (S2). The checker reports these as certification
+GAPs for each short code; the nominal sleeve cannot establish them.

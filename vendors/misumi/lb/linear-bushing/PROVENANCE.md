@@ -23,7 +23,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S9 | MISUMI FA 2019 US linear bushing type tables; recognition only | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0402.pdf | 402–403 |
 | S10 | MISUMI FA 2019 US standard single flanged dimension table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0378.pdf | 379 |
 
-1124 cited rows (26 derived, 1098 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+1144 cited rows (26 derived, 1118 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -1151,6 +1151,26 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1894 | flange_single50 square_w | 92 | S10 | 379 | labelled |
 | 1895 | flange_single50 compact_f | 56 | S10 | 379 | labelled |
 | 1896 | flange_single50 compact_a | 80 | S10 | 379 | labelled |
+| 1897 | LMUT outer_material | 52100 bearing steel | S2 | 374 | labelled |
+| 1898 | LMUT hardness_min_hrc | 58 | S2 | 374 | labelled |
+| 1899 | LMUT balls_material | 52100 bearing steel | S2 | 374 | labelled |
+| 1900 | LMUT retainer_material | Plastic (Duracon M90 equivalent) | S2 | 374 | labelled |
+| 1901 | LMUT ambient_min_c | -20 | S2 | 374 | labelled |
+| 1902 | LMUT ambient_max_c | 80 | S2 | 374 | labelled |
+| 1903 | LMUT seal_material | Nitrile rubber | S2 | 374 | labelled |
+| 1904 | LMUT seal_min_c | -20 | S2 | 374 | labelled |
+| 1905 | LMUT seal_max_c | 120 | S2 | 374 | labelled |
+| 1906 | SLMUT outer_material | 440C stainless steel equivalent | S2 | 374 | labelled |
+| 1907 | SLMUT hardness_min_hrc | 56 | S2 | 374 | labelled |
+| 1908 | SLMUT balls_material | 440C stainless steel equivalent | S2 | 374 | labelled |
+| 1909 | SLMUT retainer_material | Plastic (Duracon M90 equivalent) | S2 | 374 | labelled |
+| 1910 | SLMUT ambient_min_c | -20 | S2 | 374 | labelled |
+| 1911 | SLMUT ambient_max_c | 80 | S2 | 374 | labelled |
+| 1912 | SLMUT seal_material | Nitrile rubber | S2 | 374 | labelled |
+| 1913 | SLMUT seal_min_c | -20 | S2 | 374 | labelled |
+| 1914 | SLMUT seal_max_c | 120 | S2 | 374 | labelled |
+| 1915 | LMUT surface_treatment | NONE | S2 | 374 | labelled |
+| 1916 | SLMUT surface_treatment | NONE | S2 | 374 | labelled |
 
 Data tables (every row cites a source id and page):
 
@@ -1160,12 +1180,13 @@ Data tables (every row cites a source id and page):
 - `data/materials.csv`: 17 rows
 - `data/out_of_scope_types.csv`: 60 rows
 - `data/ratings.csv`: 30 rows
+- `data/short_materials.csv`: 2 rows
 - `data/short_sizes.csv`: 7 rows
 - `data/sizes.csv`: 30 rows
 - `data/tolerances.csv`: 30 rows
 - `data/types.csv`: 17 rows
 
-Sources hash: `sha256:3fa8f462c9e24315e228c33d0993cf20063fc65fea9680431da0205e44bebc8d` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:fc893668c0429d3098d09137104111c5dd9e2332357a14ac805486ff7b41dfe9` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -1194,7 +1215,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lb.linear-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:3fa8f462c9e24315e228c33d0993cf20063fc65fea9680431da0205e44bebc8d"
+  "sources_hash": "sha256:fc893668c0429d3098d09137104111c5dd9e2332357a14ac805486ff7b41dfe9"
 }
 ```
 

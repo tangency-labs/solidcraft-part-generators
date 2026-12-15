@@ -10005,3 +10005,183 @@ value=80
 status="labelled"
 source=["S10"]
 page="379"
+
+[[dimension]]
+id = 1897
+item = "LMUT outer_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1898
+item = "LMUT hardness_min_hrc"
+value = 58
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1899
+item = "LMUT balls_material"
+value = "52100 bearing steel"
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1900
+item = "LMUT retainer_material"
+value = "Plastic (Duracon M90 equivalent)"
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1901
+item = "LMUT ambient_min_c"
+value = -20
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1902
+item = "LMUT ambient_max_c"
+value = 80
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1903
+item = "LMUT seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1904
+item = "LMUT seal_min_c"
+value = -20
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1905
+item = "LMUT seal_max_c"
+value = 120
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1906
+item = "SLMUT outer_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1907
+item = "SLMUT hardness_min_hrc"
+value = 56
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1908
+item = "SLMUT balls_material"
+value = "440C stainless steel equivalent"
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1909
+item = "SLMUT retainer_material"
+value = "Plastic (Duracon M90 equivalent)"
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1910
+item = "SLMUT ambient_min_c"
+value = -20
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1911
+item = "SLMUT ambient_max_c"
+value = 80
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1912
+item = "SLMUT seal_material"
+value = "Nitrile rubber"
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1913
+item = "SLMUT seal_min_c"
+value = -20
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1914
+item = "SLMUT seal_max_c"
+value = 120
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material and operating limits table; certification requires physical evidence, not nominal geometry."
+
+[[dimension]]
+id = 1915
+item = "LMUT surface_treatment"
+value = "NONE"
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material table dash means no surface treatment; certification requires physical evidence."
+
+[[dimension]]
+id = 1916
+item = "SLMUT surface_treatment"
+value = "NONE"
+status = "labelled"
+source = ["S2"]
+page = "374"
+note = "Short type material table dash means no surface treatment; certification requires physical evidence."

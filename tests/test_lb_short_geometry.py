@@ -79,3 +79,37 @@ class ShortGeometry(unittest.TestCase):
         self.assertIsNone(measure({'edges': [edge, shifted]}, 10))
         rotated = dict(edge, mid=[0, 0, 9.5])
         self.assertIsNone(measure({'edges': [rotated]}, 10))
+
+    def test_short_material_inventory_and_certification_gaps(self):
+        import tomllib
+        checker = self.gen.module('short_check')
+        citations = {row['item']: row for row in
+                     tomllib.loads((self.gen.dir/'sources.toml').read_text())['dimension']}
+        for typ, material, hardness in (
+                ('LMUT', '52100 bearing steel', '58'),
+                ('SLMUT', '440C stainless steel equivalent', '56')):
+            inventory = checker.SHORT_MATERIALS[typ]
+            self.assertEqual(inventory['outer_material'], material)
+            self.assertEqual(inventory['balls_material'], material)
+            self.assertEqual(inventory['hardness_min_hrc'], hardness)
+            self.assertEqual(inventory['ambient_min_c'], '-20')
+            self.assertEqual(inventory['ambient_max_c'], '80')
+            self.assertEqual(inventory['seal_max_c'], '120')
+            for size in self.reader.SHORT_SIZES.values():
+                for grease in ('', 'L', 'G', 'H'):
+                    part = self.reader.parse(typ+size['shaft_d']+grease)
+                    with patch.object(checker, 'run_measure', return_value=[
+                            {}, {'faces': []}, {'edges': []}]):
+                        rows = checker.check(part, None, None).rows
+                    by_name = {row[1]: row for row in rows}
+                    for key, value in inventory.items():
+                        if key in ('key', 'source', 'page', 'status'):
+                            continue
+                        with self.subTest(code=part.code, field=key):
+                            citation = citations[typ+' '+key]
+                            self.assertEqual(citation['source'], ['S2'])
+                            self.assertEqual(citation['page'], '374')
+                            self.assertEqual(str(citation['value']), value)
+                            self.assertEqual(by_name[key][0], 'GAP')
+                            self.assertEqual(by_name[key][2], value)
+                            self.assertEqual(by_name[key][5], 'S2 p.374')

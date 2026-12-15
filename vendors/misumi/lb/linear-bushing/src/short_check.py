@@ -1,6 +1,9 @@
 """Independent page 374 short-sleeve measurements; no design tables."""
 import math
 from runtime.check import Rows, run_measure, hole_cylinders
+from .bushing import read
+
+SHORT_MATERIALS = {row["key"]: row for row in read("short_materials")}
 
 
 def groove_dimensions(reply, outside_radius):
@@ -106,4 +109,9 @@ def check(part, design, out):
             ('dynamic_n', 'Load rating requires physical testing.'),
             ('static_n', 'Load rating requires physical testing.')):
         rows.rows.append(('GAP', key, spec[key], '-', '', source, 'DECLARED GAP: '+reason))
+    for key, value in SHORT_MATERIALS[part.part_type].items():
+        if key not in ('key', 'source', 'page', 'status'):
+            rows.rows.append(('GAP', key, value, '-', '', source,
+                              'DECLARED GAP: Material certification and operating limits '
+                              'require physical evidence; not inferred from nominal geometry.'))
     return rows
