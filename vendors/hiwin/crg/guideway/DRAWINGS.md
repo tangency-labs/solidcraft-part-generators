@@ -6,12 +6,22 @@ Values below are drawing readings, not additional printed dimensions. No value
 is back-solved. X and Y scales use the printed W/H or WR/HR independently.
 Half-stroke uncertainties are 0.25 pt divided by the corresponding scale.
 
-The proof runner reads the first body only. Block codes compare the steel
-block end face at the start of L1. Rail and assembly codes compare the steel
-rail end face at x = 0. Assembly blocks, caps and cover strips are excluded
-from this overlay; their printed dimensions remain independent spec checks.
-Interior planes cannot be used: model.edges returns existing face edges,
-not edges of a newly cut section. Full assembly overlays remain outstanding.
+The main proof panel reads the first body: the block end face for block
+codes, or the rail end face for rail and assembly codes. Assembly proofs
+also write local `assembly-end.svg` and `assembly-end.json` through the
+independent proof hook. These project the measured rail end at x = 0 and
+first block end at the start of L1 into their common Y/Z frame. They are an
+end projection of two existing faces, not a cut through a common X plane.
+The block position follows the reader's declared appearance spacing.
+
+The supplemental overlay includes both catalog outline chains, calibrated
+by printed W/H independently on each axis. Its JSON records the two face
+planes, X/Y ratio, half-stroke uncertainty per axis, and bidirectional outline
+distance. Distance is reported without a pass claim: the schematic contains
+front-face details absent from the measured steel faces. Caps, seals, grease
+fitting, cover strip and other blocks are excluded. These drawing-bearing
+artifacts stay local and are never copied into public proof pages. Generation
+and visual review still require CI or an authorized SolidCraft proof run.
 
 | Model | Printed page | X pt/mm | Y pt/mm | X/Y | X uncertainty mm | Y uncertainty mm |
 | --- | --- | --- | --- | --- | --- | --- |

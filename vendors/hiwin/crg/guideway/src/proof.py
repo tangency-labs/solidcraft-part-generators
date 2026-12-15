@@ -142,7 +142,74 @@ def dimensions(code, props, drw):
                  tol=.005, note='printed table value') for label, printed, actual in values]
 
 
+def assembly_sections(code, rail_edges, block_edges):
+    """Project two existing end faces to Y/Z, without inventing a cut face."""
+    from runtime.proof.section import properties
+    part = parse(code)
+    if part.kind != 'assembly':
+        raise ValueError('assembly end projection requires a rail with blocks')
+    spec = BLOCKS[part.model]
+    length = float(PROTECTION_LENGTHS['CRG' + part.size + part.model[-2], part.protection]['L'])
+    gap = float(spec['G']) + 5  # Appearance spacing, as declared by the reader.
+    used = part.count*length + (part.count - 1)*gap
+    block_at = (part.length - used)/2 + section_x(part, spec)
+    rail = properties(rail_edges, 'x', 0)
+    block = properties(block_edges, 'x', block_at)
+    return rail, block
+
+
+def write_assembly_overlay(code, build, pdf, out):
+    """Local drawing-bearing artifact; never copied to a public proof."""
+    import json
+    from pathlib import Path
+    from runtime.check import run_measure
+    from runtime.proof.page import _path_d, _loops_d
+    from runtime.proof.compare import outline_distance
+    part = parse(code)
+    if part.kind != 'assembly':
+        raise ValueError('assembly overlay requires a rail with blocks')
+    edges = run_measure(build['host'], [
+        {'command': 'model.edges', 'params': {'body': name}}
+        for name in ('Rail', 'Block 1')], str(out), 'assembly-end-edges')
+    rail, block = assembly_sections(code, *edges)
+    row = BLOCKS[part.model]
+    height, width = float(row['H']), float(row['W'])
+    view = dict(DRAWINGS[part.model[:4], part.size],
+                size_mm=(width, height), origin_mm=(0, height/2))
+    # outline() normally follows the first body. Request both drawing chains
+    # explicitly here: this projection includes both measured bodies.
+    from runtime.proof.pdfvec import page_paths
+    paths = page_paths(str(pdf), view['page'])
+    sx, sy, _, to_mm = frame(paths, 'assembly', view)
+    drawing = {'fill': False, 'stroke_mm': view['stroke_pt']/min(sx, sy),
+               'segments': [[item[0], [to_mm(q) for q in item[1:]]]
+                            for path in select(paths, 'assembly', view) for item in path['items']]}
+    combined = {'loops': rail['loops'] + block['loops']}
+    distance = outline_distance(drawing, combined)
+    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{-width/2-2} {-height-2} {width+4} {height+4}">'
+           '<title>Assembly end projection: catalog red, measured rail and block blue</title>'
+           f'<path d="{_path_d(drawing["segments"])}" fill="none" stroke="red" stroke-width="{drawing["stroke_mm"]}"/>'
+           f'<path d="{_loops_d(combined["loops"])}" fill="none" stroke="blue" stroke-width="0.12"/></svg>')
+    out = Path(out)
+    (out/'assembly-end.svg').write_text(svg)
+    (out/'assembly-end.json').write_text(json.dumps({
+        'code': code, 'printed_page': view['printed_page'],
+        'scale_x_vs_y': sx/sy, 'uncertainty_x': view['stroke_pt']/2/sx,
+        'uncertainty_y': view['stroke_pt']/2/sy, 'comparison': distance,
+        'rail_plane': rail['plane'], 'block_plane': block['plane'],
+        'note': 'End projection of separate existing faces, not a common section. '
+                'Caps, seals, cover strip and grease fitting excluded. No mass claim.'}, indent=2))
+
+
 def independent(code, props, build):
+    if parse(code).kind == 'assembly':
+        from pathlib import Path
+        from runtime.proof.drawing import fetch
+        out = Path(build['host']).parent
+        # tools/proof has already fetched this catalog into its shared cache.
+        cache = Path(__file__).resolve().parents[5]/'.proof'/'sources'
+        pdf = fetch(URL, cache)
+        write_assembly_overlay(code, build, pdf, out)
     return []
 
 
@@ -159,7 +226,8 @@ def notes(code, props, drw):
                  'end view (data/profile.csv). No value is back-solved and none is tuned.')
     if part.kind == 'assembly':
         lines.append('This overlay compares only the rail end face, the first body read by the proof runner. '
-                     'The blocks and cover strip are checked by the independent spec rows, not this overlay.')
+                     'The supplementary local assembly-end.svg projects the measured rail and first block end faces; '
+                     'assembly-end.json records the distance and axis scales. Caps, seals and cover strip are excluded.')
     elif part.kind == 'rail' and part.cover:
         lines.append('The overlay compares the steel rail only; HC is checked from the separate cover-strip body by the spec checker.')
     lines.append('The maximum-L projections and end-seal outlines are appearance approximations; '

@@ -929,6 +929,40 @@ class Proof(unittest.TestCase):
         self.assertEqual(proof.select(rail + block, 'assembly', spec), rail + block)
 
 
+class AssemblyEndProjectionTests(unittest.TestCase):
+    @staticmethod
+    def rectangle(at, half_width, low, high):
+        import math
+        points = [(at, -half_width, low), (at, half_width, low),
+                  (at, half_width, high), (at, -half_width, high)]
+        return {'edges': [dict(index=i, start=a, end=b,
+                               mid=[(x+y)/2 for x, y in zip(a, b)],
+                               length=math.dist(a, b))
+                          for i, (a, b) in enumerate(zip(points, points[1:]+points[:1]))]}
+
+    def test_existing_end_planes_for_every_assembly_example(self):
+        accepted, _ = codes()
+        for code in accepted:
+            part = reader.parse(code)
+            if part.kind != 'assembly':
+                continue
+            with self.subTest(code=code):
+                values = layout.parameters(part)
+                at = values['blk_start'] + (values['blk_len']-values['body_len'])/2
+                rail = self.rectangle(0, values['rail_w']/2, 0, values['rail_h'])
+                block = self.rectangle(at, values['blk_w']/2, values['blk_bot'], values['blk_top'])
+                rp, bp = proof.assembly_sections(code, rail, block)
+                self.assertEqual(rp['bbox'], [-values['rail_w']/2, values['rail_w']/2, 0, values['rail_h']])
+                self.assertEqual(bp['bbox'], [-values['blk_w']/2, values['blk_w']/2,
+                                              values['blk_bot'], values['blk_top']])
+                with self.assertRaisesRegex(ValueError, 'no edges'):
+                    proof.assembly_sections(code, rail, self.rectangle(at+1, 1, 0, 1))
+
+    def test_standalone_code_cannot_claim_an_assembly_projection(self):
+        with self.assertRaisesRegex(ValueError, 'requires a rail with blocks'):
+            proof.assembly_sections('CRGH15CAZAP+CS', {}, {})
+
+
 class AssemblyCoverageTests(unittest.TestCase):
     def test_every_model_has_an_assembly_case(self):
         # N (rail side to block side) is only measurable with a rail present.
