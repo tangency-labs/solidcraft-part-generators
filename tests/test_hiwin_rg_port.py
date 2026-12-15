@@ -260,7 +260,9 @@ class RGMountingDepth(unittest.TestCase):
                 rows = checker.check(part, None, None).rows
             depths = [r for r in rows if 'nominal bore depth' in r[1]]
             self.assertEqual(len(depths), 6*part.n_blocks)
-            self.assertTrue(all(r[0] is True for r in depths))
+            for index, depth in enumerate(depths):
+                expected = GAP if RGIndependentRows.check.channel_breakthrough(part, index % 6) else True
+                self.assertEqual(depth[0], expected)
             if part.kind != 'block':
                 self.assertIs(next(r[0] for r in rows if r[1] == 'rail h counterbore depth'), True)
             floor_start = 1+int(part.kind != 'block')+4*part.n_blocks+int(part.kind != 'block')
@@ -675,7 +677,9 @@ class RGFlangeDeclarations(unittest.TestCase):
                 self.assertEqual(float(thickness[0][2]), float(row['T']))
             depths = [r for r in rows if 'nominal bore depth' in r[1]]
             self.assertEqual(len(depths), 12)
-            self.assertTrue(all(r[0] is True for r in depths))
+            for index, depth in enumerate(depths):
+                expected = GAP if RGIndependentRows.check.channel_breakthrough(part, index % 6) else True
+                self.assertEqual(depth[0], expected)
             self.assertTrue(all('T1' in r[5] for r in depths))
             self.assertFalse(any(r[1].startswith('Block 1 T1 ') for r in rows))
 
@@ -1083,3 +1087,18 @@ class RGMapExpressionAudit(unittest.TestCase):
             self.assertEqual(errors, ['parametric/design/large: file exceeds package limit'])
             (root/'parametric/design/large').write_bytes(b' '*(200*1024-1))
             self.assertEqual(package_file_errors(root), [])
+
+class RGCenterBoreGaps(unittest.TestCase):
+    def test_reported_ci_depths_remain_visible_as_geometry_gaps(self):
+        from runtime.check import GAP
+        RGIndependentRows.setUpClass()
+        part = rg.parse('RGW20HC2R820ZBP')
+        rows = RGIndependentRows.check.evaluate(
+            part, dict(bodies=[]), {}, mounting_depths=[10, 10, 10, 10, 9, 9]*2).rows
+        depths = [row for row in rows if 'nominal bore depth' in row[1]]
+        self.assertEqual([row[0] for row in depths], [True]*4+[GAP]*2+[True]*4+[GAP]*2)
+        for row in depths:
+            if row[0] == GAP:
+                self.assertIn('rectangular rail channel', row[6])
+                self.assertEqual(float(row[2]), 10)
+                self.assertEqual(float(row[3]), 9)

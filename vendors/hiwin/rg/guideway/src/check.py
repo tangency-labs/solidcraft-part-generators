@@ -165,8 +165,16 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
         for j in range(6):
             index = i*6+j
             actual = mounting_depths[index] if index < len(mounting_depths) else None
-            rows.num(f'{name} hole {j+1} nominal bore depth', b['M_depth'], actual,
-                     .005, block_source+'; l (nominal bore depth)' if part.series == 'RGH' else block_source+'; T1 (nominal bore depth)')
+            label = f'{name} hole {j+1} nominal bore depth'
+            citation = block_source+('; l (nominal bore depth)' if part.series == 'RGH'
+                                     else '; T1 (nominal bore depth)')
+            if channel_breakthrough(part, j):
+                rows.gap(label, b['M_depth'], actual, citation,
+                         'The simplified rectangular rail channel interrupts the center bore. '
+                         'The printed depth requires the unfinished channel profile; '
+                         'no blind floor exists at the nominal depth.')
+            else:
+                rows.num(label, b['M_depth'], actual, .005, citation)
         remaining = list(holes)
         for j, (x, y) in enumerate(expected):
             hole = min(remaining, key=lambda h: (h['origin'][0]-x)**2+(h['origin'][1]-y)**2) if remaining else None
@@ -235,6 +243,11 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                      box['max'][2]-(grease['max'][2]+grease['min'][2])/2 if box and grease else None,
                      .005, source)
     return rows
+
+
+def channel_breakthrough(part, hole_index):
+    """Declare center bores interrupted by the unfinished rectangular channel."""
+    return hole_index >= 4 and part.block['H']-part.block['M_depth'] <= part.rail['HR']
 
 
 def patterned_names(measurement, count):

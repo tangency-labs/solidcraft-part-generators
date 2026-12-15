@@ -67,7 +67,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - End components have appearance, approximate transverse envelopes to printed length L; seals, roller tracks and chamfers are not modeled; port diameters/depths and grease fitting shape are appearance, approximate
 - K1/K2/G/H2/H3 locations are modeled; GAP: T flange thickness remains incomplete
 - Rail mounting bolts are not modeled; their printed nominal diameters and lengths are declared GAPs
-- Mounting bores are nominal cylinders; thread helices are not modeled; RGW nominal bore depth follows printed T1
+- Mounting bores are nominal cylinders; thread helices are not modeled; RGW nominal bore depth follows printed T1; center bore depth is a GAP where the unfinished rectangular rail channel interrupts the bore
 - GAP: mass, density and drawing overlays await independent proof
 - Block spacing of 10 mm is appearance, approximate
 - Special E variants, E2 and RC options are recorded only
