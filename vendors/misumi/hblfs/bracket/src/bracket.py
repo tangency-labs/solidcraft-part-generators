@@ -57,7 +57,7 @@ def catalogue(code):
         if len(tokens) != 1 or size + "-" + tokens[0] not in ACCESSORIES:
             raise ValueError("not sold on MISUMI US (2019 US catalog)")
         accessory = ACCESSORIES[size + "-" + tokens[0]]
-        if "B" in typ and accessory["finishes"] == "plain":
+        if typ.startswith("HBLFSB") and accessory["finishes"] == "plain":
             raise ValueError("not sold on MISUMI US (2019 US catalog)")
     return Bracket(code, typ, size, cover, accessory)
 
