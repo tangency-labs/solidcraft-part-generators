@@ -143,10 +143,6 @@ source = ["S1", "S5"]
         self.has(hits, "generator test-part template 2 '[K:fixed]{x: int 1..9}'")
         self.has(hits, "parametric/other/generator.toml")
 
-    def test_prefix_allowlist(self):
-        self.prefix_manifest("{x: text 1..32}", identifier="hblfs-bracket")
-        _, problems = self.lint()
-        self.assertFalse([p for p in problems if "ordering-code prefixes" in p])
 
     def test_large_choice_warns_without_prefix_error(self):
         import json

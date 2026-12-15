@@ -16,8 +16,6 @@ from runtime import registry, provenance, privacy, fieldtemplate
 CAD = {".step", ".stp", ".iges", ".igs", ".x_t", ".x_b", ".sldprt", ".sldasm", ".ipt", ".iam", ".catpart", ".prt", ".3dm", ".dwg", ".dxf", ".stl", ".sat", ".f3d"}
 IMG = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tif", ".tiff", ".ico", ".svg", ".pdf"}
 SKIP_DIRS = {".git", "out", "dist", ".claude", "__pycache__"}
-# These design ids are being fixed in a separate change.
-PREFIX_ALLOWLIST = {"hblfs-bracket"}
 problems: list[str] = []
 def bad(msg): problems.append(msg)
 
@@ -121,22 +119,22 @@ for g in registry.generators():
             m = tomllib.loads((d / "generator.toml").read_text())
         except tomllib.TOMLDecodeError as ex:
             bad(f"{rel}/parametric/{d.name}/generator.toml: {ex}"); continue
-        if m.get("id") not in PREFIX_ALLOWLIST:
-            choices = {k: v["values"] for k, v in m.get("parameters", {}).items()
-                       if v.get("type") == "choice"}
-            for index, entry in enumerate(m.get("template", []), 1):
-                label = f"{rel}/parametric/{d.name}/generator.toml: generator {m.get('id', g.id)} template {index} {entry.get('pattern')!r}"
-                try:
-                    template = fieldtemplate.Template.parse(entry["pattern"], choices, m.get("parameters", {}))
-                    with warnings.catch_warnings(record=True) as notices:
-                        warnings.simplefilter("always")
-                        found = fieldtemplate.prefixes(template)
-                    for notice in notices:
-                        print(f"WARN  {label}: {notice.message}")
-                    if not found or any(not prefix for prefix in found):
-                        bad(f"{label}: must yield non-empty ordering-code prefixes")
-                except (ValueError, KeyError, TypeError) as ex:
-                    bad(f"{label}: {ex}")
+        # every template must give SolidCraft non-empty ordering-code prefixes (README "Add a generator")
+        choices = {k: v["values"] for k, v in m.get("parameters", {}).items()
+                   if v.get("type") == "choice"}
+        for index, entry in enumerate(m.get("template", []), 1):
+            label = f"{rel}/parametric/{d.name}/generator.toml: generator {m.get('id', g.id)} template {index} {entry.get('pattern')!r}"
+            try:
+                template = fieldtemplate.Template.parse(entry["pattern"], choices, m.get("parameters", {}))
+                with warnings.catch_warnings(record=True) as notices:
+                    warnings.simplefilter("always")
+                    found = fieldtemplate.prefixes(template)
+                for notice in notices:
+                    print(f"WARN  {label}: {notice.message}")
+                if not found or any(not prefix for prefix in found):
+                    bad(f"{label}: must yield non-empty ordering-code prefixes")
+            except (ValueError, KeyError, TypeError) as ex:
+                bad(f"{label}: {ex}")
         if m.get("format") != "solidcraft-generator/2":
             bad(f"{rel}/parametric/{d.name}/generator.toml: format must be solidcraft-generator/2")
         model = m.get("model", "")

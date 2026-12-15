@@ -45,6 +45,7 @@ class Prefixes(unittest.TestCase):
 
 
 class Templates(unittest.TestCase):
+
     def test_empty(self):
         template = Template.parse("")
         self.assertEqual(template.match(""), {})
