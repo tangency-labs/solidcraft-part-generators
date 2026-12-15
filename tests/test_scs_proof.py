@@ -3,12 +3,12 @@ import unittest
 from unittest.mock import patch
 
 from vendors.misumi.scs.collar.src import proof
-from vendors.misumi.scs.collar.src.catalog import slit_samples, slit_selection
+from vendors.misumi.scs.collar.src.catalog import slit_samples, slit_selection, split_samples, split_selection
 
 
 class SlitProof(unittest.TestCase):
     def test_each_supported_size_has_its_own_scale(self):
-        self.assertEqual(set(proof.DRAWINGS), set(slit_samples()))
+        self.assertEqual(set(proof.DRAWINGS), set(slit_samples()) | set(split_samples()))
         for code in slit_samples():
             with self.subTest(code=code):
                 spec = proof.drawing(code)
@@ -36,8 +36,8 @@ class SlitProof(unittest.TestCase):
         self.assertEqual(proof.independent(code, {}, {}), [])
 
     def test_missing_family_has_explicit_refusal(self):
-        with self.assertRaisesRegex(ValueError, 'not implemented for split-standard'):
-            proof.drawing('SCSP10-10')
+        with self.assertRaisesRegex(ValueError, 'not implemented for shoulder'):
+            proof.drawing('SCSBN10-14')
 
     def test_hooks_import_with_pdf_unavailable(self):
         import importlib
@@ -46,3 +46,27 @@ class SlitProof(unittest.TestCase):
                                       'runtime.proof.drawing': None}):
             importlib.reload(proof)
             self.assertEqual(proof.drawing('SCS10-10')['plane'], 'z')
+            self.assertEqual(proof.drawing('SCSP10-10')['plane'], 'z')
+
+
+class SplitProof(unittest.TestCase):
+    def test_all_split_sizes_have_cited_front_overlays(self):
+        for code in split_samples():
+            with self.subTest(code=code):
+                spec = proof.drawing(code)
+                diameter = float(split_selection(code)['D1'])
+                self.assertEqual(spec['size_mm'], (diameter, diameter))
+                self.assertEqual((spec['plane'], spec['at']), ('z', 0))
+                self.assertIn('0334.pdf', spec['url'])
+                self.assertEqual(spec['clip'], [349, 126, 403, 180])
+                self.assertEqual(spec['stroke_pt'], .569)
+                row = proof.dimensions(code, {'bbox': [-diameter/2, diameter/2, -1, 1]}, {})[0]
+                self.assertEqual(row['ours'], row['printed'])
+                self.assertIn('US334', row['note'])
+                row = proof.dimensions(code, {'bbox': [0, diameter+1, -1, 1]}, {})[0]
+                self.assertGreater(abs(row['ours']-row['printed']), row['tol'])
+                notes = ' '.join(proof.notes(code, {}, {'pt_per_mm': 2, 'scale_x_vs_y': 1.02}))
+                self.assertIn('0.14225', notes)
+                self.assertIn('declared GAP', notes)
+                self.assertIn('p.334', notes)
+                self.assertEqual(proof.independent(code, {}, {}), [])

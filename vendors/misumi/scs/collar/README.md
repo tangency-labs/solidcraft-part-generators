@@ -159,3 +159,12 @@ every size's bore ratio. Proof notes retain this calibration GAP, the x/y scale
 ratio and half-stroke uncertainty. No drawn-only dimensions are inferred or
 back-solved. These overlays are diagnostic pending CI and visual review; other
 families' overlays, public proofs and screenshots remain outstanding.
+
+The split proof hook supplies p.334 front-view overlays for all 161 supported
+split ordering combinations. Its crop contains 12 outline paths (20 segments)
+at 0.569 pt. The existing Z=0 end face uses the same axes as the drawing.
+For SCSP10-10 the isotropic scale is 1.739993 pt/mm, the x/y scale ratio is
+1.000889, and half-stroke uncertainty is 0.163506 mm. Each size is scaled to
+its own printed D1; independent two-dimension calibration remains a GAP.
+No drawn-only value is inferred or tuned. Public proofs and visual review
+remain pending; the overlay does not establish a drawing match.

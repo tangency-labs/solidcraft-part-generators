@@ -1,6 +1,6 @@
-"""Per-size p.332 front-view overlays; PDF dependencies are loaded on demand."""
+"""Per-size p.332/p.334 front-view overlays; PDF dependencies are loaded on demand."""
 from .collar import parse
-from .catalog import slit_samples
+from .catalog import slit_samples, split_samples
 
 # The same schematic serves every p.332 size. Scale it separately for each
 # printed D1, rather than claiming that the artwork depicts every bore ratio.
@@ -10,15 +10,22 @@ DRAWINGS = {
     for code in slit_samples()
 }
 
+DRAWINGS.update({
+    code: dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_0334.pdf',
+               page=0, clip=[349, 126, 403, 180], stroke_pt=.569)
+    for code in split_samples()
+})
+
 
 def drawing(code):
     part = parse(code)
-    if part.family != 'slit':
+    if part.family not in ('slit', 'split-standard'):
         raise ValueError('Per-size drawing overlays are not implemented for ' + part.family)
+    page = '332' if part.family == 'slit' else '334'
     diameter = float(part.spec['D1'])
     return dict(DRAWINGS[part.code], size_mm=(diameter, diameter),
                 origin_mm=(0, 0), plane='z', at=0, pad=.35,
-                source_html='MISUMI 2019 US p.332, standard slit front view')
+                source_html='MISUMI 2019 US p.' + page + ', standard collar front view')
 
 
 def outline(code, pdf, spec):
@@ -29,12 +36,13 @@ def outline(code, pdf, spec):
 
 def dimensions(code, props, drw):
     part = parse(code)
+    page = '332' if part.family == 'slit' else '334'
     x0, x1, y0, y1 = props['bbox']
     return [dict(item='D1 horizontal envelope', tier=1,
                  printed=float(part.spec['D1']), drawing=None,
                  ours=x1-x0, tol=.1,
-                 note='US332 p.332: printed D1 +/-0.1 mm. ' 
-                      'The slit prevents a full vertical envelope measurement.')]
+                 note='US' + page + ' p.' + page + ': printed D1 +/-0.1 mm. '
+                      'Horizontal envelope; the slit remains visible in the outline.')]
 
 
 def independent(code, props, build):
@@ -43,11 +51,13 @@ def independent(code, props, build):
 
 def notes(code, props, drw):
     part = parse(code)
+    page = '332' if part.family == 'slit' else '334'
+    stroke = DRAWINGS[part.code]['stroke_pt']
     scale = drw.get('pt_per_mm')
-    uncertainty = .577 / (2 * scale) if scale else None
+    uncertainty = stroke / (2 * scale) if scale else None
     ratio = drw.get('scale_x_vs_y')
     return [
-        'US332 p.332: front view at the existing Z=0 end face; no axis swap.',
+        'US' + page + ' p.' + page + ': front view at the existing Z=0 end face; no axis swap.',
         'The common schematic is scaled separately to each size. Both axes use '
         'the printed D1 diameter; these are not two independent printed dimensions. '
         'Independent two-dimension scale calibration remains a declared GAP.',
@@ -60,6 +70,6 @@ def notes(code, props, drw):
         'verify the bore ratio of every size.',
         'Printed chamfers and clamp threads are absent. Their spec rows remain GAPs. '
         'The outline comparison is diagnostic; no drawing-match claim is made.',
-        'No mass or density is printed in the cited p.332 dimensional table; '
+        'No mass or density is printed in the cited p.' + page + ' dimensional table; '
         'no mass check or assumed density is introduced.',
     ]
