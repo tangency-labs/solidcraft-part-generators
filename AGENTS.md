@@ -24,7 +24,7 @@ coding agents, and those two files win if they ever disagree.
 6. **Pull requests only.** Never push to `main`.
 7. **Nothing private in files or commits**: no personal paths or addresses, no development-session links or trailers, no
    tool or AI attribution lines. Use a GitHub noreply address as the commit email.
-8. **UK English** in docs, messages and comments (aluminium, licence), matching SolidCraft, except **catalog** (US spelling, as in the library name "Catalog parts"; keys such as `catalogue` in `sources.toml` keep their spelling).
+8. **US English** in docs, messages and comments (center, aluminum, color, catalog, -ize, license as noun and verb). Keep file names and identifiers unchanged; quote published document titles as published.
 9. **Geometry is made by SolidCraft only**, from the design's recipe (`docs/designs.md`). Never build a part in Python, never
    commit or hand-edit a `.sc` model. The checker (Python 3.11 or newer, standard library only; `tools/proof` alone uses
    `pypdf`, `pypdfium2`, `pillow` and a headless Chromium) reads the catalog tables on its own and never reads the design's tables.

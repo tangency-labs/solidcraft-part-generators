@@ -6,12 +6,12 @@
   - no vendor CAD, logo or photo files (CAD extensions anywhere; images only as icon.svg, preview.png and shots/*.png; no <image> in an svg);
   - no personal paths, development-session text or (locally) private words in any file (runtime/privacy.py), inflate-aware: PNG
     chunks and their zlib streams are scanned too.
-Exit 1 when anything is found."""
+US spelling findings are warnings only. Exit 1 for rule violations."""
 import csv, json, re, struct, subprocess, sys, tomllib, zlib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from runtime import registry, provenance, privacy
+from runtime import registry, provenance, privacy, spelling
 
 CAD = {".step", ".stp", ".iges", ".igs", ".x_t", ".x_b", ".sldprt", ".sldasm", ".ipt", ".iam", ".catpart", ".prt", ".3dm", ".dwg", ".dxf", ".stl", ".sat", ".f3d"}
 IMG = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tif", ".tiff", ".ico", ".svg", ".pdf"}
@@ -60,6 +60,8 @@ def png_blobs(data: bytes):
 
 for p in files():
     rel = p.relative_to(ROOT); ext = p.suffix.lower(); parts = rel.parts
+    for location, word, replacement in spelling.scan(p, rel):
+        print(f"WARN spelling  {rel}:{location}: {word} -> {replacement}")
     if ext in CAD:
         bad(f"{rel}: vendor CAD / geometry file")
     if ext in IMG:
