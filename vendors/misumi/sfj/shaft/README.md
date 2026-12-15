@@ -41,5 +41,9 @@ SolidCraft model cannot verify the manufactured tolerance.
 
 For untapped shafts, the end-section proof also compares measured area with the
 area derived from printed D and any end-face W or h cuts (US pp.202–203).
-This is a derived nominal check, not a published area or a mass check. Tapped
+The proof also checks both centroid coordinates relative to the shaft axis.
+For an end set screw flat, the removed circular segment shifts the vertical
+centroid away from the cut; symmetric wrench cuts leave it at zero. These
+checks detect misplaced material even when the spans and area agree. All are
+derived nominal checks, not published area, centroid or mass values. Tapped
 and stepped sections need separate bore and shoulder treatment.

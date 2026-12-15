@@ -91,9 +91,20 @@ def dimensions(code, props, drw):
         elif part.flat_length is not None and part.flat_start == 0:
             chord = radius - float(DEPTHS[part.size]['depth'])
             source += '; S203 p.203 h'
+        centroid_v = 0.0
         if chord is not None:
             area -= cuts * (radius**2 * acos(chord/radius)
                             - chord * sqrt(radius**2-chord**2))
+        if chord is not None and cuts == 1:
+            # First moment of the removed top segment, integral z dA.
+            centroid_v = -(2/3) * (radius**2-chord**2)**1.5 / area
+        centroid = props.get('centroid')
+        for axis, expected in enumerate((0.0, centroid_v)):
+            rows.append(dict(item='Section centroid ' + ('horizontal', 'vertical')[axis],
+                             tier=1, printed=expected, drawing=None,
+                             ours=None if centroid is None else centroid[axis], tol=.005,
+                             note=source + '; derived nominal centroid, not a published dimension. '
+                                  'Section at X=0; coordinates relative to the shaft axis.'))
         rows.append(dict(item='Section area from printed dimensions', tier=1,
                          printed=area, drawing=None, ours=props.get('area'),
                          tol=area * 1e-6,

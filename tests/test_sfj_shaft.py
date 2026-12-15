@@ -382,6 +382,31 @@ class ShaftTests(unittest.TestCase):
                 missing = proof.dimensions(code, {'bbox': (-10,10,-10,10)}, {})[-1]
                 self.assertIsNone(missing['ours'])
 
+    def test_proof_centroid_detects_reversed_and_translated_flats(self):
+        from sfj_test import proof
+        from math import acos
+        # For D20/h2 the removed segment has first moment 2/3 * 6**3.
+        area = pi*100 - (100*acos(.8)-48)
+        expected = -144/area
+        for code, vertical in (('SFJ20-100', 0), ('SFJ20-100-SC0', 0),
+                               ('SFJ20-100-FC5-A0', expected),
+                               ('SFJ20-100-WFC5-A0-E10', expected),
+                               ('SFJ20-100-FC5-A10', 0)):
+            for centroid in ([0, vertical], [1, vertical], [0, vertical+1]):
+                rows = proof.dimensions(code, {'bbox': (-10,10,-10,10),
+                                               'centroid': centroid}, {})[2:4]
+                with self.subTest(code=code, centroid=centroid):
+                    self.assertEqual([r['printed'] for r in rows], [0, vertical])
+                    self.assertEqual([abs(r['ours']-r['printed']) <= r['tol'] for r in rows],
+                                     [centroid[0] == 0, centroid[1] == vertical])
+            missing = proof.dimensions(code, {'bbox': (-10,10,-10,10)}, {})[2:4]
+            self.assertTrue(all(r['ours'] is None for r in missing))
+        reversed_rows = proof.dimensions('SFJ20-100-FC5-A0',
+                                         {'bbox': (-10,10,-8,10),
+                                          'centroid': [0, -expected]}, {})
+        self.assertGreater(abs(reversed_rows[3]['ours']-reversed_rows[3]['printed']),
+                           reversed_rows[3]['tol'])
+
     def test_proof_import_without_pypdf(self):
         # Whole import is under the stub: no hidden dependency on proof packages.
         from unittest.mock import patch
@@ -433,7 +458,7 @@ class ShaftTests(unittest.TestCase):
                 bounds[2*axis+1] += 1
                 rows = proof.dimensions(code, {'bbox': bounds}, {})
                 with self.subTest(code=code, axis=axis):
-                    self.assertEqual(len(rows), 2 if part.family else 3)
+                    self.assertEqual(len(rows), 2 if part.family else 5)
                     self.assertEqual(len({row['item'] for row in rows}), len(rows))
                     self.assertEqual([abs(row['ours'] - row['printed']) > row['tol']
                                       for row in rows[:2]], [axis == 0, axis == 1])
