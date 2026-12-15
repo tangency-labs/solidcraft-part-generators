@@ -105,3 +105,33 @@ class RailHostProbes(unittest.TestCase):
             self.assertIsNone(check.inspected_faces(reply))
         for reply in ({'faces': []}, [{'faces': []}]):
             self.assertEqual(check.inspected_faces(reply), [])
+
+
+class IndependentRailRulings(unittest.TestCase):
+    def test_reader_pitch_cannot_change_end_distance_ruling(self):
+        from vendors.hiwin.qe.guideway.src.guideway import BLOCKS
+        for kind, code in (("rail", "QER15R1000P"),
+                           ("assembly", "QEW15CA2R1000ZAP")):
+            part = parse(code)
+            key = part.block or "QEH15CA"
+            with self.subTest(kind=kind), patch.dict(BLOCKS[key], P="71", E="999"):
+                rows = {r[1]: r for r in check.evaluate(part, {"E": 20}).rows}
+                self.assertIs(rows["E"][0], True)
+
+    def test_reader_end_distance_cannot_hide_missing_pitch(self):
+        from vendors.hiwin.qe.guideway.src.guideway import BLOCKS
+        part = parse("QER15R160P")
+        with patch.dict(BLOCKS["QEH15CA"], P="999", E="999"):
+            rows = {r[1]: r for r in check.evaluate(
+                part, {"mounting_station_count": 1}).rows}
+        # 160 mm permits three stations at printed E=20 and P=60.
+        # A broken inspection with one station must fail, not declare a GAP.
+        self.assertIs(rows["P"][0], False)
+
+    def test_short_rail_pitch_gap_uses_independent_end_distance(self):
+        from vendors.hiwin.qe.guideway.src.guideway import BLOCKS
+        part = parse("QER30R100P")
+        with patch.dict(BLOCKS["QEH30CA"], P="1", E="0"):
+            rows = {r[1]: r for r in check.evaluate(
+                part, {"mounting_station_count": 1}).rows}
+        self.assertEqual(rows["P"][0], "GAP")

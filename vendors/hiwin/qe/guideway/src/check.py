@@ -59,7 +59,12 @@ def spec_rows(part):
 
 def evaluate(part, measurements):
     rows = Rows()
-    for row in spec_rows(part):
+    specs = list(spec_rows(part))
+    # GAP decisions use the same independent ledger as numeric checks.
+    # Reader tables drive the recipe and cannot establish its expectations.
+    rail_spec = {row["dimension"]: float(row["value"]) for row in specs
+                 if row["dimension"] in ("P", "E")}
+    for row in specs:
         name = row['dimension']
         source = row['source']+' p.'+row['page']
         if name in MASS_DIMENSIONS:
@@ -68,7 +73,7 @@ def evaluate(part, measurements):
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
                               'DECLARED GAP: no cited material density.'))
         elif (part.kind != 'block' and name == 'E'
-              and (part.length-2*float(row['value'])) % float(part.spec['P']) != 0):
+              and (part.length-2*float(row['value'])) % rail_spec["P"] != 0):
             # Equal printed end distances require L = 2E + nP. The chapter
             # gives no cut-end rule for other lengths. Keep the printed value
             # visible, but do not judge the provisional symmetric placement
@@ -81,7 +86,7 @@ def evaluate(part, measurements):
                               'DECLARED GAP: '+UNMODELED_BLOCK_DIMENSIONS[name]))
         elif (part.kind != 'block' and name == 'P'
               and measurements.get('mounting_station_count') == 1
-              and part.length < 2*float(part.spec['E'])+float(row['value'])):
+              and part.length < 2*rail_spec["E"]+float(row['value'])):
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
                               'DECLARED GAP: a single mounting station has no measurable pitch.'))
         elif name in measurements:
