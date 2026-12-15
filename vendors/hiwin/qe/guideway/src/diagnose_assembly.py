@@ -28,7 +28,7 @@ def report(code, measurement, face_replies=None):
         if selector == 'Rail':
             rail = replace(part, kind='rail', code=selector)
             observed = {'bodies': [body]}
-            inspection['measurements'] = rail_measurements(rail, observed, faces)
+            inspection['measurements'] = rail_measurements(rail, observed, faces, inspection)
             inspection['depth_requests'] = depth_commands(rail, observed, faces)
         inspections.append(inspection)
     return {

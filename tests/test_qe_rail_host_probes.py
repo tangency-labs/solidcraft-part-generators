@@ -135,3 +135,38 @@ class IndependentRailRulings(unittest.TestCase):
             rows = {r[1]: r for r in check.evaluate(
                 part, {"mounting_station_count": 1}).rows}
         self.assertEqual(rows["P"][0], "GAP")
+
+
+class RailRejectionEvidence(unittest.TestCase):
+    def test_each_rejected_inspection_records_its_reason(self):
+        part = parse('QER15R1000P')
+        observed = {'bodies': [dict(closed=True, bbox=dict(
+            min=[-7.5, -500, 0], max=[7.5, 500, 12.5]))]}
+        def wall(x=0, axis=None):
+            return dict(cylinder=dict(radius=1.75, origin=[x, -480, 0],
+                                      axis=axis or [0, 0, 1]))
+        cases = [({}, [], 'bounds'), (observed, None, 'unavailable'),
+                 (observed, [], 'No cylindrical'),
+                 (observed, [wall(axis=[1, 0, 0])], 'not vertical'),
+                 (observed, [wall(x=1)], 'off-center'),
+                 (observed, [wall()], 'two distinct')]
+        for measurement, faces, reason in cases:
+            with self.subTest(reason=reason):
+                evidence = {'rejection': 'stale'}
+                actual = check.rail_measurements(part, measurement, faces, evidence)
+                self.assertIn(reason, evidence['rejection'])
+                self.assertNotIn('d', actual)
+                self.assertNotIn('P', actual)
+
+    def test_complete_pattern_clears_rejection_and_retains_measurements(self):
+        part = parse('QER15R1000P')
+        observed = {'bodies': [dict(closed=True, bbox=dict(
+            min=[-7.5, -500, 0], max=[7.5, 500, 12.5]))]}
+        faces = [dict(cylinder=dict(radius=diameter/2, origin=[0, y, 0],
+                                    axis=[0, 0, 1]))
+                 for y in range(-480, 481, 60) for diameter in (3.5, 6)]
+        evidence = {'rejection': 'stale'}
+        actual = check.rail_measurements(part, observed, faces, evidence)
+        self.assertIsNone(evidence['rejection'])
+        self.assertEqual((actual['d'], actual['D'], actual['E'], actual['P']),
+                         (3.5, 6, 20, 60))

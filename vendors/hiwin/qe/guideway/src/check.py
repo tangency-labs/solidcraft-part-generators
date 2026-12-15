@@ -179,23 +179,34 @@ def measured_cylinders(faces):
     return hole_cylinders(normalized)
 
 
-def rail_measurements(part, measurement, faces):
+def rail_measurements(part, measurement, faces, diagnostic=None):
     """Probe a rail in XYZ = width, length, height; never use design tables.
 
     Keep the worst residual for repeated dimensions: averaging would hide a
     misplaced hole. Cylinder origins are projected by hole_cylinders so split
     walls and reversed surface axes do not create extra holes.
     """
+    def rejected(reason, result):
+        if diagnostic is not None:
+            diagnostic['rejection'] = reason
+        return result
+
+    if diagnostic is not None:
+        diagnostic['rejection'] = None
     bounds = closed_bounds(measurement)
     if bounds is None:
-        return {}
+        return rejected('Rail bounds are not one finite closed body.', {})
     lo, hi = bounds
     result = dict(WR=hi[0]-lo[0], rail_length=hi[1]-lo[1], HR=hi[2]-lo[2])
     cylinders = measured_cylinders(faces)
     # A rail has only vertical mounting bores. Unexpected cylinders must not
     # disappear through a filter and leave an apparently correct subset.
-    if not cylinders or any(abs(c['axis'][2]) < .999999 for c in cylinders):
-        return result
+    if cylinders is None:
+        return rejected('Malformed or unavailable face inspection.', result)
+    if not cylinders:
+        return rejected('No cylindrical mounting walls were inspected.', result)
+    if any(abs(c['axis'][2]) < .999999 for c in cylinders):
+        return rejected('A cylindrical wall is not vertical.', result)
     stations = []
     for cylinder in sorted(cylinders, key=lambda c: c['origin'][1]):
         x, y, _ = cylinder['origin']
@@ -206,12 +217,12 @@ def rail_measurements(part, measurement, faces):
         if (abs(x-(lo[0]+hi[0])/2) > .005
                 or x-radius < lo[0]-.005 or x+radius > hi[0]+.005
                 or y-radius < lo[1]-.005 or y+radius > hi[1]+.005):
-            return result
+            return rejected('A mounting wall is off-center or outside the rail bounds.', result)
         if not stations or abs(y-stations[-1][0]) > .005:
             stations.append((y, []))
         stations[-1][1].append(2*cylinder['radius'])
     if any(len(diameters) != 2 for _, diameters in stations):
-        return result
+        return rejected('A mounting station does not have two distinct bore diameters.', result)
     expected = {r['dimension']: float(r['value']) for r in spec_rows(part)
                 if r['dimension'] in ('d', 'D', 'P', 'E')}
 
