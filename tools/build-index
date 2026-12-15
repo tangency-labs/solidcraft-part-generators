@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """tools/build-index [--check]: collect every generator.toml into index/catalog.json (id, name, version, kind, min host version,
-vendor, labels, keywords, ordering-code prefixes, match patterns, guarantee level, sources hash), validated against schema/generator.schema.json.
+vendor, labels, keywords, ordering-code prefixes, valid-code count, match patterns, guarantee level, sources hash), validated against schema/generator.schema.json. Also refresh the marked README generator table.
 
 Refused (exit 1, no entry written) for a generator that
   - fails the schema, or whose [[declares.matches]] break the RFC 0019 rules: examples and negative_examples required and holding,
@@ -8,12 +8,12 @@ Refused (exit 1, no entry written) for a generator that
     captures that exist, keywords that repeat an input choice;
   - claims an example that another generator also claims as exact (unless it declares supersedes or coexists);
   - is below the "Checked" level (the automatic spec check must pass for every code in codes.txt).
---check validates and compares with the committed index/catalog.json without writing."""
+--check validates and compares the committed index and README generator table without writing."""
 import argparse, json, re, sys, warnings
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from runtime import registry, provenance, fieldtemplate, model
+from runtime import registry, provenance, fieldtemplate, model, readme_table
 from runtime.schema import validate
 
 ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
@@ -68,7 +68,7 @@ for g in gens:
                         for prefix in fieldtemplate.prefixes(template)))
     entries.append({"id": g.id, "name": m["name"], "version": m["version"], "kind": m["kind"], "min_host_version": m["min_host_version"],
                     "vendor": d.get("vendor", ""), "labels": d.get("labels", []), "keywords": d.get("keywords", []),
-                    "prefixes": prefixes, "matches": ms, "path": str(g.dir.relative_to(ROOT)), "level": level, "sources_hash": provenance.sources_hash(g)})
+                    "prefixes": prefixes, "valid_codes": sum(c.valid for c in g.codes()), "matches": ms, "path": str(g.dir.relative_to(ROOT)), "level": level, "sources_hash": provenance.sources_hash(g)})
 # one exact claim per example
 for g in gens:
     if g.id in broken: continue
@@ -84,10 +84,23 @@ if errors:
     sys.exit(1)
 text = json.dumps({"schema": 1, "generators": entries}, indent=1, ensure_ascii=False) + "\n"
 f = ROOT / "index" / "catalog.json"
+readme = ROOT / "README.md"
+try:
+    original_readme = readme.read_text()
+    updated_readme = readme_table.update(original_readme, json.loads(text))
+except (OSError, ValueError) as ex:
+    print(f"REFUSED  README.md: {ex}")
+    sys.exit(1)
 if a.check:
+    stale = False
     if not f.exists() or f.read_text() != text:
-        print("STALE  index/catalog.json"); sys.exit(1)
-    print("index/catalog.json is up to date")
+        print("STALE  index/catalog.json"); stale = True
+    if original_readme != updated_readme:
+        print("STALE  README.md generator table"); stale = True
+    if stale:
+        sys.exit(1)
+    print("index/catalog.json and README.md generator table are up to date")
 else:
     f.parent.mkdir(exist_ok=True); f.write_text(text)
+    readme.write_text(updated_readme)
     print(f"wrote index/catalog.json: {len(entries)} generators")
