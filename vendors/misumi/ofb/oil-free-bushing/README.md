@@ -87,3 +87,11 @@ in both axes; compact sections use nominal D+6 horizontally and H vertically.
 Small and large artwork groups follow the printed size boundary at d=13/16.
 The proof notes report the x/y scale ratio and half-stroke uncertainty.
 These hooks await native section extraction and rendered overlay validation.
+
+The preparatory MPSZ checker in `src/countersunk.py` covers all 13 sizes
+and 50 listed lengths on printed US p.446 (S446). It checks independently
+supplied bore, barrel, length, flange, mounting coordinates, countersink mouth,
+clearance and depth measurements. Missing measurements fail. It requires a
+conical recess, so cylindrical counterbores cannot satisfy it. This checker
+is not registered for insertion: the native measurement adapter and MPSZ
+recipe remain outstanding, and all MPSZ codes are still refused.
