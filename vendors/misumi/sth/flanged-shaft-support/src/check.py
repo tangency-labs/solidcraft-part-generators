@@ -62,6 +62,21 @@ def evaluate(part, measurement, faces, flange_thickness=None, square_width=None)
         pitch = float(s['pitch'])
         found = [h for h in mounting if abs(h['origin'][1]-y*pitch/2)<.005 and abs(h['origin'][2]-z*pitch/2)<.005]
         r.num('mounting hole '+str(i+1),part.mounting_d,2*found[0]['radius'] if len(found)==1 else None,.005,source)
+    # Identify stations by direction, independently of the expected P radius.
+    # Diameter matching above must not hide a misplaced center behind an
+    # absent-diameter result. Each station also lies on a printed centerline.
+    for index, (axis, sign) in enumerate(((1, 1), (1, -1), (2, 1), (2, -1)), 1):
+        other = 3-axis
+        candidates = [h for h in mounting
+                      if all(isfinite(v) for v in h['origin'])
+                      and sign*h['origin'][axis] > abs(h['origin'][other])]
+        center = candidates[0]['origin'] if len(candidates) == 1 else None
+        for coordinate, label in ((axis, 'radial'), (other, 'centerline')):
+            expected = sign*float(s['pitch'])/2 if coordinate == axis else 0
+            r.num(f'mounting hole {index} {label} coordinate', expected,
+                  center[coordinate] if center else None, .005, source,
+                  'Signed P/2 from printed opposing-hole pitch and shaft axis; '
+                  'orthogonal coordinate is the printed pattern centerline.')
     for axis, label in ((1, 'mounting pitch Y P'), (2, 'mounting pitch Z P')):
         positions = [h['origin'][axis] for h in mounting]
         actual = max(positions)-min(positions) if len(positions) == 4 else None
