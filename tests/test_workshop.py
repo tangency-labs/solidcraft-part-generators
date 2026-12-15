@@ -1,6 +1,7 @@
 """Workshop source validation via --check never builds models or writes assets."""
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 import toolrepo
 from toolrepo import run_tool, write
@@ -117,6 +118,14 @@ class Workshop(unittest.TestCase):
                 p = write(self.pkg, name, 'unexpected')
                 self.refused('invalid package extension: ' + name)
                 p.unlink()
+
+    def test_build_stamp_is_allowed(self):
+        # runtime/model.py leaves it beside a built model; only there, and package_files() never lists it
+        write(self.pkg, '.model-stamp', 'stamp')
+        r = self.run_()
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        write(self.pkg, 'notes/.model-stamp', 'stamp')
+        self.refused('invalid package extension: notes/.model-stamp')
 
     def test_script_extension(self):
         write(self.pkg, 'generator.toml', 'script = "reader.md"\n' + MANIFEST)

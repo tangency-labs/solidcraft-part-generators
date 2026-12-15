@@ -35,6 +35,7 @@ def keys(obj, allowed):
 
 
 PACKAGE_EXTS = {'.toml', '.rhai', '.csv', '.sc', '.md'}
+BUILD_STAMP = '.model-stamp'   # runtime/model.py leaves it beside a built model; it is never packed
 
 
 def check_file(folder, path):
@@ -80,7 +81,7 @@ def validate(folder, source=False):
         check_file(folder, path)
         if path.is_file():
             name = path.relative_to(folder).as_posix()
-            require(name == recipe or path.suffix.lower() in PACKAGE_EXTS,
+            require(name in (recipe, BUILD_STAMP) or path.suffix.lower() in PACKAGE_EXTS,
                     'invalid package extension: ' + name)
     files = {'generator.toml': raw}
     if model is not None:
