@@ -23,7 +23,7 @@ The listing in the parts index (runtime/index_listing.py), instead of packing:
   --check-index           fail when the index lists an older release than the newest published one and no pull request lists it
   --open-index-pr FILE    move the listing to the manifest FILE (the release's <library>.json): a new commit on the ONE open
                           listing pull request (it keeps its number and review), or a new pull request if none is open"""
-import argparse, contextlib, datetime, hashlib, io, json, os, re, shutil, subprocess, sys, tomllib, zipfile
+import argparse, contextlib, datetime, hashlib, io, json, os, re, shlex, shutil, subprocess, sys, tomllib, zipfile
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -45,6 +45,14 @@ ap.add_argument("--open-index-pr", metavar="MANIFEST", help="update the open par
 a = ap.parse_args()
 
 lib = tomllib.loads((ROOT / "library.toml").read_text())
+if (a.open_index_pr and not a.check_index and os.environ.get("GITHUB_ACTIONS")
+        and not (os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN"))):
+    command = "tools/release --open-index-pr " + shlex.quote(a.open_index_pr)
+    notice = ("No index pull request was opened because PARTS_INDEX_TOKEN is empty. "
+              "Run locally: " + command)
+    # Escape workflow command data so the notice stays on one annotation line.
+    print("::notice::" + notice.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A"))
+    sys.exit(0)
 if a.check_index or a.open_index_pr:
     from runtime import index_listing
     sys.exit(index_listing.check(lib) if a.check_index else index_listing.open_pr(lib, Path(a.open_index_pr)))
