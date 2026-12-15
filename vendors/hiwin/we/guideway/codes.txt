@@ -1,0 +1,75 @@
+WEH17CAZAP
+WEW17CCZ0H+ZZ
+WER17R1000P
+WER17T1000C+RC
+WEW17CC2R1000ZBUPII+KK+RC
+WEH21CAZAP
+WEW21CCZ0H+ZZ
+WER21R1000P
+WER21T1000C+RC
+WEW21CC2R1000ZBUPII+KK+RC
+WEH27CAZAP
+WEW27CCZ0H+ZZ
+WER27R1000P
+WER27T1000C+RC
+WEW27CC2R1000ZBUPII+KK+RC
+WEH35CAZAP
+WEW35CCZ0H+ZZ
+WER35R1000P
+WER35T1000C+RC
+WEW35CC2R1000ZBUPII+KK+RC
+WEH50CAZAP
+WEW50CCZ0H+ZZ
+WER50R1000P
+WER50T1000C+RC
+WEW50CC2R1000ZBUPII+KK+RC
+!WEH17CCZAP # Square blocks use CA
+!WEW21CAZAP # Flange blocks use CC
+!WEH27CAZBP # Interchangeable preload excludes ZB
+!WER35R4001P # Maximum length is 4000
+!WER50R1000EP # Special rail requires customer drawing
+WEW27CC2R1600ZAPXI
+!WEW27CC2R1600ZAPI # Single rail omits the numeral
+!WEW27CC2R1600ZAPIIII # Matched rails use canonical Roman numerals
+!WEH17CAZAP+RC # Reinforced caps belong to rails, not standalone blocks
+
+# Additional standard-end lengths, p.72 Eq.2.3 (not listed examples)
+WER17R150C
+WER21T180H
+WER27R160P
+WER35T120C
+WER50R120H
+
+# Nonstandard equal ends, p.72 Eq.2.3
+WER17R100P
+WER21T100H
+WER27R101C
+WER35T101P
+WER50R4000H
+
+# Canonical length fields, pp.63,72
+!WER17R0110P # Length field must not have leading zeros
+!WEW27CC2R01000ZAP # Assembly length field must not have leading zeros
+
+# Equal-end holes intersect the rail end; custom ends need agreement.
+!WER17R121C
+!WER17T121C
+
+# Blocks with each protection option, pp.62,69,73-74
+WEH17CAZ0C+ZZ
+WEH21CAZ0H+KK
+WEH27CAZAP+DD
+WEW35CCZ0C+KK
+
+# Rails with blocks: both rail mountings, one and several blocks, matched rails
+WEH17CA1R110ZAH
+WEH35CA2T1000ZAP+RC
+WEW50CC3R1960Z0UP+ZZ
+WEW21CC2T780ZBSPII
+
+!WEH21CA20R1000ZAP # Blocks do not fit on the rail
+!WEH27CA0R1000ZAP # At least one block
+!WEW35CC2R1000ZAX # Unknown accuracy
+!WEH17CAZ0C+ZZ+DD # One dust-protection option
+!WEH19CAZ0C # Size not listed
+!WEW27CC2R121ZAP # Blocks do not fit on the rail

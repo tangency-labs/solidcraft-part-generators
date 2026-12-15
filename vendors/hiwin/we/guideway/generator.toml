@@ -1,0 +1,77 @@
+id = "hiwin.we.guideway"
+name = "HIWIN WE wide linear guideway: rail, block or rail with blocks"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.57.0"
+preview_code = "WER17R110C"
+
+[entry]
+parse = "catalogue:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["WE wide linear guideway", "WE rail", "WE block", "WEH", "WEW", "WER"]
+keywords = ["linear guide", "wide rail", "WE"]
+vendor = "HIWIN"
+
+[[declares.matches]]
+id = "we-rail"
+generator = "we-rail"
+pattern = '^WER(?:17|21|27|35|50)R[0-9]+[CHP](?:\+RC)?$'
+flags = "i"
+confidence = "possible"
+examples = ["WER17R110C", "WER50R3000P"]
+negative_examples = ["WER17T110C", "WEH17CAZAC"]
+
+[[declares.matches]]
+id = "we-bottom-rail"
+generator = "we-bottom-rail"
+pattern = '^WER(?:17|21|27|35|50)T[0-9]+[CHP](?:\+RC)?$'
+flags = "i"
+confidence = "possible"
+examples = ["WER17T110C", "WER50T3000P"]
+negative_examples = ["WER17R110C", "WEW17CCZ0C"]
+
+[[declares.matches]]
+id = "we-block"
+generator = "we-carriage"
+pattern = '^WE(?:H(?:17|21|27|35|50)CA|W(?:17|21|27|35|50)CC)(?:Z0|ZA)[CHP](?:\+(?:ZZ|KK|DD))?$'
+flags = "i"
+confidence = "possible"
+examples = ["WEH17CAZAP", "WEW27CCZ0H+ZZ"]
+negative_examples = ["WEH17CCZAP", "WEH17CAZBP"]
+
+[[declares.matches]]
+id = "we-set"
+generator = "we-carriage"
+pattern = '^WE(?:H(?:17|21|27|35|50)CA|W(?:17|21|27|35|50)CC)[1-9][0-9]*[RT][0-9]+(?:Z0|ZA|ZB)(?:SP|UP|C|H|P)[IVXLCDM]*(?:\+(?:ZZ|KK|DD|RC))*$'
+flags = "i"
+confidence = "possible"
+examples = ["WEH35CA2R1000ZAP", "WEW27CC2R1600ZAPII+KK+RC"]
+negative_examples = ["WEH35CAZAP", "WER35R1000P"]
+
+[inputs]
+size = { choices = ["17", "21", "27", "35", "50"] }
+block_type = { choices = ["H", "W"] }
+rail_mount = { choices = ["R", "T"] }
+# S1 printed p.62: choices cover the complete family. The reader enforces
+# the narrower standalone fields and the H/A versus W/C mounting pairing.
+accuracy = { choices = ["C", "H", "P", "SP", "UP"] }
+preload = { choices = ["Z0", "ZA", "ZB"] }
+block_mount = { choices = ["A", "C"] }
+protection = { choices = ["SS", "ZZ", "KK", "DD"] }
+rail_option = { choices = ["NONE", "RC"] }
+
+[guarantee]
+not_guaranteed = [
+  "No design has yet been accepted by a maintainer; no drawing-match claim.",
+  "Blocks are simplified envelopes: the sculpted outline, raceways, rounds and chamfers are not modeled. The flange block's lower body and end caps take the printed width of the square block of the same size (appearance, approximate).",
+  "Rails are rectangular envelopes with nominal holes; raceways and thread helices are not modeled.",
+  "The tap drill and clearance bore below a mounting thread, the grease nipple diameter, the side screw recesses and the top lubrication port diameters are appearance, approximate. Positions and depths that are printed are checked.",
+  "End seal profiles are appearance, approximate; only their printed thickness is checked. Double-seal detail is omitted.",
+  "Rail mounting-hole bolt caps retain their printed undeformed diameter and thickness; top-flush placement and a cylindrical profile are appearance, approximate. The nominal cap is slightly wider than its counterbore; press-fit deformation is not modeled. Reinforced caps (RC), rolling elements and mounting bolts are not modeled. Scraper profiles are appearance, approximate; only printed thickness and seating are checked. Preload and accuracy do not change the geometry.",
+  "Block positions along the rail are a display choice; one rail of a matched set is drawn.",
+  "Block and rail masses are declared gaps: the catalog states no material density.",
+  "Special (E) blocks and rails need a customer drawing and are refused.",
+]
