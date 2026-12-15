@@ -1,4 +1,4 @@
-"""US spelling warnings cover prose without renaming identifiers."""
+"""US spelling checks cover prose without renaming identifiers."""
 import tempfile
 import unittest
 from pathlib import Path
@@ -37,11 +37,17 @@ class Spelling(unittest.TestCase):
     def test_csv_notes(self):
         self.assertEqual(self.scan('data/rows.csv', 'id,notes,status\ncolour,grey,labelled\n'), [('2:notes', 'grey', 'gray')])
 
-    def test_warning_does_not_fail_lint(self):
+    def test_spelling_fails_lint(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             toolrepo.copy_tools(root, ['lint'], runtime=True)
             (root / 'README.md').write_text('Aluminium centre')
             result = toolrepo.run_tool(root, 'lint', GIT_CEILING_DIRECTORIES=str(root.parent))
+            self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+            self.assertIn('LINT  spelling  README.md:1: Aluminium -> aluminum', result.stdout)
+            self.assertIn('LINT  spelling  README.md:1: centre -> center', result.stdout)
+            (root / 'README.md').write_text('Aluminum center `centre_line`')
+            (root / 'sources.toml').write_text('[[source]]\ncatalogue="Aluminium Catalogue"\n')
+            result = toolrepo.run_tool(root, 'lint', GIT_CEILING_DIRECTORIES=str(root.parent))
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
-            self.assertIn('WARN spelling  README.md:1: Aluminium -> aluminum', result.stdout)
+            self.assertIn('lint: clean', result.stdout)
