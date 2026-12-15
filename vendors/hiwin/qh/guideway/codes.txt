@@ -151,3 +151,33 @@ QHH20CA1R340ZACM
 !QHW25CAE2R1600EZAPMII+KK/E2+RC  # p.94: special block or rail E has no printed dimensions; not modeled
 !QHH25CA0R640ZAC  # p.94: invalid block or assembly preload/count/accuracy fields
 !QHH25CA2R640C  # p.94: invalid block or assembly preload/count/accuracy fields
+!QHW15HAZAH
+!QHH25CBZAH
+!QHW25CAZBP
+!QHH10CAZAH
+!QHW35CAZAHM
+!QHW25CAZAH+KK/DD
+!HGR25R1600H+E2
+!HGR25R1600H+ZZ
+!QHW25CAZAH+RC
+!QHW25CA2R1600ZAP+KK/RC
+!HGR25R99H
+!HGR25R4001H
+!HGR25R101C
+!HGR30R1600H
+!HGR25T1600H
+!HGR25R1600EH
+!QHW25CAEZAPM
+!QHW25CA2R1600ZAPII
+!QHW25CAZAH+E2
+!HGR25R1600H+RC
+!QHH15CA1R340ZBC
+!QHH25CA5R1600ZAC
+!QHH45HA4R465ZAC
+!QHW25CAE2R1600EZAPMII+KK/E2+RC
+!QHH25CA0R640ZAC
+!QHH25CA2R640C
+
+# Reader/checker exact refusal regressions (pp.103-106 and p.95 table 2-5-3).
+!QHH20HBZAC # pp.103-106: this block/load/mounting combination is not listed
+!QHR20R99C # p.95 table 2-5-3: rail length must be 100-4000 mm

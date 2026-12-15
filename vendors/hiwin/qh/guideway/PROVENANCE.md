@@ -1225,7 +1225,7 @@ Sources hash: `sha256:ccf3dbeb4ba1e29bfb5fb9d02e83c9c86f39c3c706ee8be638676b92a6
    | `QHW15CBZACM` | - | 21/21 | `checks/0.64.0/QHW15CBZACM.txt` |
    | `QHH20CA1R340ZACM` | - | 31/31 | `checks/0.64.0/QHH20CA1R340ZACM.txt` |
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 26.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 28.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
