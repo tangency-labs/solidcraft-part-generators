@@ -1,5 +1,6 @@
 """Independent body-bound and cylindrical mounting-interface measurements."""
 from math import atan2, dist, pi
+import re
 
 from runtime.check import GAP, Rows, run_measure, hole_cylinders, uniq
 from .catalogue import parse, DATA
@@ -286,11 +287,24 @@ def measured_edges(name, result):
     return edges
 
 
+def steel_instances(bodies):
+    """Order measured steel bodies along X, including patterned name suffixes.
+
+    Names identify the steel family only. Instance order comes from measured
+    bounds; no requested spacing or nominal envelope supplies a missing body.
+    """
+    steel = [b for name, b in bodies.items()
+             if re.search(r'_Block[0-9]+(?:[^0-9].*)?$', name)]
+    return sorted(steel, key=lambda b: (b['bbox']['min'][0], b['name']))
+
+
 def check(part, design, out):
     result = run_measure(design, [{'command': 'inspect.measure', 'params': {}}], out, 'hg-envelope')
     bodies = {b['name']: b for b in result[0]['bodies']}
     rows = Rows()
-    selected = [(n,b) for n,b in bodies.items() if n.endswith('_Rail') or '(appearance, approximate)' in n or any(n.endswith('_Block'+str(i+1)) for i in range(part.n_blocks))]
+    steel = steel_instances(bodies)
+    steel_names = {b['name'] for b in steel}
+    selected = [(n,b) for n,b in bodies.items() if n.endswith('_Rail') or '(appearance, approximate)' in n or n in steel_names]
     face_results = run_measure(design, [{'command':'model.faces','params':{'body':n}} for n,b in selected], out, 'hg-mounting') if selected else []
     if len(face_results) != len(selected):
         raise ValueError('Incomplete HG face measurement responses')
@@ -309,9 +323,10 @@ def check(part, design, out):
         mounting(rows, faces.get(rail['name'],[]) if rail else [], part)
         hole_depths(rows, edges.get(rail['name'],[]) if rail else [], faces.get(rail['name'],[]) if rail else [], part)
     if part.kind != 'rail':
+        rows.eq('steel block instance count', part.n_blocks, len(steel), 'S7 p.22-23; ordered block count')
         for i in range(part.n_blocks):
             first_row = len(rows.rows)
-            block = next((b for n, b in bodies.items() if n.endswith('_Block'+str(i+1))), None)
+            block = steel[i] if i < len(steel) else None
             box = block['bbox'] if block else None
             for key, expected, actual in [
                 ('L1', part.block['L1'], box['max'][0]-box['min'][0] if box else None),
