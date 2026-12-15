@@ -39,6 +39,36 @@ tags = ["parts"]
     def manifest(self):
         return json.loads((self.root / "dist/example/parts.json").read_text())
 
+    def test_index_pr_without_actions_token_is_a_notice(self):
+        # Any index access fails, proving the skip happens before remote work.
+        write(self.root, "runtime/index_listing.py", 'raise AssertionError("unexpected index access")\n')
+        for manifest in ("dist/example/parts.json", "downloaded release/parts.json"):
+            with self.subTest(manifest=manifest):
+                r = self.run_("--open-index-pr", manifest, GITHUB_ACTIONS="true",
+                              GH_TOKEN="", GITHUB_TOKEN="")
+                import shlex
+                self.assertEqual(r.returncode, 0, r.stderr)
+                self.assertEqual(r.stdout, "::notice::No index pull request was opened because "
+                                 "PARTS_INDEX_TOKEN is empty. Run locally: tools/release --open-index-pr "
+                                 + shlex.quote(manifest) + "\n")
+                self.assertEqual(r.stderr, "")
+                self.assertFalse((self.root / "dist").exists())
+
+    def test_index_pr_with_token_keeps_existing_behavior(self):
+        write(self.root, "runtime/index_listing.py", '''def open_pr(lib, manifest):
+    print(f"open_pr: {lib['library']} {manifest}")
+    return 7
+''')
+        for gh_token, github_token, actions in (("test-token", "", "true"),
+                                                ("", "test-token", "true"),
+                                                ("", "", "")):
+            with self.subTest(gh_token=bool(gh_token), github_token=bool(github_token), actions=actions):
+                r = self.run_("--open-index-pr", "dist/example/parts.json", GITHUB_ACTIONS=actions,
+                              GH_TOKEN=gh_token, GITHUB_TOKEN=github_token)
+                self.assertEqual(r.returncode, 7, r.stderr)
+                self.assertEqual(r.stdout, "open_pr: parts dist/example/parts.json\n")
+                self.assertEqual(r.stderr, "")
+
     def test_archive_manifest_notes_checksum_and_cleanup(self):
         r = self.run_("--tag", "v2.3.4", "--commit", "a" * 40)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

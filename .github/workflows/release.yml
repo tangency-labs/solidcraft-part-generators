@@ -41,7 +41,7 @@ jobs:
             $(ls dist/"${lib}-card-${ver}.png" 2>/dev/null)
         env: { GH_TOKEN: "${{ github.token }}" }
       - name: Parts index pull request
-        # needs a token that can push a branch to tangency-labs/solidcraft-parts; without one this step fails and says
+        # needs a token that can push a branch to tangency-labs/solidcraft-parts; without one this step prints a notice with
         # what to run by hand, and the next release's index check refuses until it is done
         run: |
           read -r pub lib < <(python3 -c 'import tomllib;l=tomllib.load(open("library.toml","rb"));print(l["publisher"],l["library"])')

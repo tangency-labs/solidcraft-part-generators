@@ -96,6 +96,21 @@ a row added to the table above.
 `library.toml` and `tools/release` pack every Checked generator into one parts-library release for SolidCraft's Parts
 Library and the Workshop (`docs/parts-library.md`). With no generators, `tools/release` refuses: there is nothing to release.
 
+## What a release contains
+
+Since v0.5.2, `part-generators-<version>.zip` contains both static parts and generator packages under `Catalog parts/`:
+
+- `<Vendor>/<SERIES> <generator>/`: native `.sc` and STEP files for the valid `codes.txt` entries of each Checked (or higher)
+  generator, checked on the files shipped, plus a provenance README and an optional preview.
+- `Generators/<id>/`: one folder per design package, containing `generator.toml`, `generator.rhai` (when used),
+  `tables/*.csv`, the built `.sc` model, `sources.toml`, `PROVENANCE.md`, and `provenance/data/*.csv`.
+- A top-level `README.md` and `LICENSE`.
+
+A SolidCraft release that supports library generator packages makes them available to **Insert From Ordering Code**
+when the library is installed, and its Parts Library panel hides the package folders; older releases show them as folders. Each package's ordering-code prefixes come from the templates in its `generator.toml`, rather
+than its folder name. Contributors can run `tools/workshop --check` locally to validate eligible packages without building
+models or running SolidCraft. See [the release layout and validation limits](docs/parts-library.md#generator-packages).
+
 ## Licence
 
 Apache-2.0 (`LICENSE`, `NOTICE`).

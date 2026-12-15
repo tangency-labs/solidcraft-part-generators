@@ -5,9 +5,10 @@ SolidCraft's Parts Library panel and the Workshop (workshop.solidcraft.io) list 
 file in the index (`libraries/<publisher>/<library>.json`); the Workshop reads the index every hour and lists the library under
 `/part/<publisher>/<library>`. It does not copy the zip: clients download the release asset and check its SHA-256.
 
-This repository ships such a release. The generators themselves (Python, host-side) never go in it: the index allows parts,
-pictures and notes only, never programs or scripts. What goes in is their output, every valid code of every Checked generator's
-`codes.txt`, as a native design and a STEP file, each spec-checked on the file shipped.
+This repository ships such a release. It contains every valid code of every Checked (or higher) generator's `codes.txt` as a
+native design and a STEP file, each spec-checked on the file shipped. Since v0.5.2 it also includes generator packages under
+`Catalog parts/Generators/`. On a SolidCraft release that supports library generator packages, installing the library makes
+them available to **Insert From Ordering Code** and the Parts Library panel hides the package folders. Host-side Python checkers and build scripts are not shipped.
 
 ## Make a release
 
@@ -16,10 +17,10 @@ tools/release                 # -> dist/part-generators-<version>.zip, .zip.sha2
 tools/release --keep          # also keep the unpacked folder to look at
 ```
 
-- `library.toml` holds the library's id (`tangency-labs.part-generators`), name, licence, description, tags and `version`.
+- `library.toml` holds the library's id (`tangency-labs.part-generators`), name, license, description, tags and `version`.
   Bump `version` for every release; the tag is `v<version>`.
 - `tools/release` refuses when any packed code fails its spec check, when no generator is Checked, when the folder breaks the
-  index's rules (no scripts, no symbolic links, at least one part), or when the manifest does not match
+  index's rules (package files confined to package folders, no symbolic links), or when the manifest does not match
   `schema/parts-library.schema.json` (a copy of the index's schema).
 - The zip is reproducible: sorted entries, the commit time as every timestamp.
 - `min_solidcraft` is the SolidCraft release the designs were built and checked with (`SC_VER`).
@@ -35,11 +36,47 @@ tools/release --keep          # also keep the unpacked folder to look at
 Layout of the zip:
 
 ```
-part-generators-0.1.0.zip
+part-generators-<version>.zip
 └── Catalog parts/
     ├── README.md  LICENSE
-    └── <Vendor>/<series> <generator>/   <code>.sc  <code>.step  ...  README.md (its PROVENANCE.md)  preview.png
+    ├── <Vendor>/<SERIES> <generator>/
+    │   └── <code>.sc  <code>.step  ...  README.md (its PROVENANCE.md)  preview.png (optional)
+    └── Generators/<id>/
+        ├── generator.toml
+        ├── generator.rhai (when used)
+        ├── <design>.sc
+        ├── tables/*.csv
+        ├── sources.toml
+        ├── PROVENANCE.md
+        └── provenance/data/*.csv
 ```
+
+## Generator packages
+
+`tools/release` builds each eligible design from its recipe, then uses `tools/workshop`'s `package_files` to collect the
+same files as the standalone Workshop archive. There is one folder per package manifest under
+`Catalog parts/Generators/<id>/`; `<id>` is the design package's `generator.toml` id, not the host generator's dotted id.
+A host generator with several designs can ship several packages. Duplicate package ids refuse the release.
+
+The package manifest names its built `.sc` model and optional Rhai code reader; `tables/*.csv` are the design's configuration
+tables. `sources.toml`, a freshly rendered `PROVENANCE.md`, and the original cited CSV tables under `provenance/data/` provide
+source notes. Recipes, Python checkers and build scripts stay in the repository. The model is built for the release and is
+never committed.
+
+A package's ordering-code prefixes come from its `generator.toml` `[[template]]` patterns and parameter definitions, not
+from its package id or folder name. These templates and the Rhai code reader define how ordering codes are parsed; the
+host generator's declared regex patterns supply separate Workshop discovery metadata.
+
+Contributors can check eligible packages locally without SolidCraft or output assets:
+
+```
+tools/workshop --check
+```
+
+This validates source packages for Checked (or higher) generators: manifests, paths, required files, templates, tables,
+limits and unique package ids. It requires the model recipe but permits the built `.sc` model to be absent, reporting models
+that will be built during release packaging. It does not compile Rhai, evaluate geometry or replace the inserted-part spec
+checks performed by `tools/release`. See [Workshop generator releases](workshop.md) for standalone package assets.
 
 ## List it
 
