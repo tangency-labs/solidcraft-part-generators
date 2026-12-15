@@ -1,4 +1,5 @@
 """Catalogue selections, source coverage and shared extrusion geometry."""
+import csv
 import importlib
 import sys
 import types
@@ -76,15 +77,35 @@ class HBLFS(unittest.TestCase):
         self.assertIn("expected heavier", mass_row(7000)[6])
 
     def test_all_us_variants_insert_through_catalogue_reader(self):
-        for typ in b.TYPES:
+        # Mirror resolve() using the design tables; CI runs the actual Rhai reader.
+        design = b.DATA.parent / "parametric/hblfs-bracket/tables"
+        def rows(name):
+            with (design / (name + ".csv")).open(newline="") as stream:
+                return {row["key"]: row for row in csv.DictReader(stream)}
+        types = rows("types")
+        accessories = rows("accessories")
+        self.assertEqual(set(types), set(b.TYPES))
+        suffixes = {row["suffix"] for row in b.ACCESSORIES.values()}
+        for typ, row in types.items():
             for cover in ("", "-C"):
                 self.assertEqual(b.parse(typ + cover).part_type, typ)
-                for accessory in b.ACCESSORIES.values():
-                    if accessory["key"].split("-")[0] != b.TYPES[typ]["size"]:
-                        continue
-                    if "B" in typ and accessory["finishes"] == "plain":
-                        continue
-                    self.assertIsNotNone(b.parse(typ + cover + "-" + accessory["key"].split("-")[1]))
+                for suffix in sorted(suffixes):
+                    code = typ + cover + "-" + suffix
+                    with self.subTest(code=code):
+                        accessory = accessories.get(row["size"] + "-" + suffix)
+                        refused = (accessory is None or
+                                   (typ == "HBLFSB6" and accessory["finishes"] == "plain"))
+                        if refused:
+                            with self.assertRaises(ValueError) as error:
+                                b.parse(code)
+                            self.assertEqual(str(error.exception),
+                                             "not sold on MISUMI US (2019 US catalogue)")
+                        else:
+                            part = b.parse(code)
+                            self.assertEqual(part.part_type, typ)
+                            self.assertEqual(part.size, row["size"])
+                            self.assertEqual(part.cover, bool(cover))
+                            self.assertEqual(part.accessories, accessory)
 
 
 class HBLFSOutline(unittest.TestCase):
