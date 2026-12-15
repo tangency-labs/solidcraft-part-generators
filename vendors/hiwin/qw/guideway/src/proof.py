@@ -129,6 +129,52 @@ def audit_drawings(pages):
     return records
 
 
+def component_sections(code, host, out):
+    """Capture every load-bearing body's measured end face for local diagnostics.
+
+    Unlike the shared proof build, this explicitly selects each component. It
+    does not merge sections taken at different Y positions or compare a bare
+    block with assembly artwork. Call only after insertion in a CI proof job.
+    """
+    import math
+    from runtime.check import run_measure
+    from .check import body_names, require_supported
+    from runtime.proof.section import properties
+
+    part = parse(code)
+    require_supported(part)
+    names = [] if part.kind == 'block' else ['Rail']
+    if part.kind == 'block':
+        names.append('Block')
+    elif part.kind == 'assembly':
+        names.extend(name for name, _ in body_names(part))
+    commands = [{'command': 'inspect.measure', 'params': {}}]
+    commands.extend({'command': 'model.edges', 'params': {'body': name}} for name in names)
+    replies = run_measure(str(host), commands, str(out), 'qw-end-sections')
+    if len(replies) != len(commands):
+        raise ValueError('QW end sections: incomplete measurement reply')
+    bodies = replies[0].get('bodies', [])
+    records = []
+    for name, edges in zip(names, replies[1:]):
+        matches = [body for body in bodies if body.get('name') == name]
+        if len(matches) != 1 or not matches[0].get('closed'):
+            raise ValueError(f'QW end sections: expected one closed {name} body')
+        box = matches[0].get('bbox', {})
+        lo, hi = box.get('min'), box.get('max')
+        if (not lo or not hi or len(lo) != 3 or len(hi) != 3
+                or not all(math.isfinite(v) for v in [*lo, *hi])
+                or any(a >= b for a, b in zip(lo, hi))):
+            raise ValueError(f'QW end sections: {name} has no finite solid bounds')
+        # The existing boundary is selected from measured bounds, never from
+        # the reader's display spacing or the catalog dimensions.
+        at = lo[1]
+        records.append(dict(body=name, plane='y', at=at,
+                            properties=properties(edges, 'y', at),
+                            status='diagnostic',
+                            note='Measured component end face; no assembly drawing match claimed'))
+    return records
+
+
 if __name__ == '__main__':
     import argparse
     import json

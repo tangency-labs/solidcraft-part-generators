@@ -793,6 +793,35 @@ class QWProofTests(unittest.TestCase):
             with self.assertRaises(subprocess.CalledProcessError):
                 self.proof.audit_drawings(ROOT / '.codex-ref/pages')
 
+    def test_component_sections_select_every_body_at_measured_end(self):
+        from unittest.mock import patch
+        for model in self.proof.DRAWINGS:
+            for code, names in [('QWR' + qw.parse(model + 'Z0H').size + 'R1000C', ['Rail']),
+                                (model + 'Z0H', ['Block']),
+                                (model + '3R1000ZAC', ['Rail', 'Block', 'Block (2)', 'Block (3)'])]:
+                bodies = [dict(name=name, closed=True,
+                               bbox=dict(min=[-10, 7+i*100, 0], max=[10, 40+i*100, 17]))
+                          for i, name in enumerate(names)]
+                replies = [dict(bodies=list(reversed(bodies)))] + [dict(edges=[name]) for name in names]
+                with patch('runtime.check.run_measure', return_value=replies) as run, \
+                     patch('runtime.proof.section.properties', return_value={'area': 1}) as section:
+                    records = self.proof.component_sections(code, 'host.sc', 'out')
+                self.assertEqual([r['body'] for r in records], names)
+                self.assertEqual([r['at'] for r in records], [7+i*100 for i in range(len(names))])
+                self.assertEqual([c.args for c in section.call_args_list],
+                                 [(dict(edges=[name]), 'y', 7+i*100) for i, name in enumerate(names)])
+                self.assertEqual([c['params']['body'] for c in run.call_args.args[1][1:]], names)
+                self.assertTrue(all(r['status'] == 'diagnostic' for r in records))
+
+    def test_component_sections_refuse_missing_or_invalid_measurements(self):
+        from unittest.mock import patch
+        for reply in [[], [{}, {}], [dict(bodies=[dict(name='Rail', closed=False)]), {}],
+                      [dict(bodies=[dict(name='Rail', closed=True,
+                                       bbox=dict(min=[0, 0, 0], max=[1, float('nan'), 1]))]), {}]]:
+            with patch('runtime.check.run_measure', return_value=reply):
+                with self.assertRaises(ValueError):
+                    self.proof.component_sections('QWR17R1000C', 'host.sc', 'out')
+
     def test_notes_disclose_scale_uncertainty_and_gaps(self):
         notes = ' '.join(self.proof.notes('QWH17CA1R1000ZAC', {},
                          {'scale_x_vs_y': 1.012345, 'stroke_mm': .2}))

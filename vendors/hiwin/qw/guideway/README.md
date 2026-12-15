@@ -69,3 +69,11 @@ H27 0.99997, H35 0.80368, W17 0.99998, W21 1.05881, W27 1.15713,
 and W35 0.99999. Reused artwork is distorted at the target size. The proof
 retains isotropic scaling and reports this distortion; these diagnostic
 views must not be presented as matched outlines or used to tune dimensions.
+
+For local CI diagnostics after insertion, `src.proof.component_sections(code,
+host, out)` captures named rail and block bodies, including every patterned
+block. It selects each end plane from that body's measured bounds, excludes
+nipples, and rejects missing, duplicate, open or invalid bodies. The returned
+sections retain their individual planes and are diagnostic only: they are not
+a combined assembly section or a match to the assembly artwork. The shared
+`tools/proof` path still uses its first-body capture; it does not call this helper.
