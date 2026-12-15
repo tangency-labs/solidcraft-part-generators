@@ -91,7 +91,7 @@ class BuildIndex(unittest.TestCase):
         result = self.run_()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         entry, = json.loads((self.root / "index/catalog.json").read_text())["generators"]
-        self.assertEqual(entry["prefixes"], ["ABC", "ABD", "EF"])
+        self.assertEqual(entry["prefixes"], ["ABC", "ABD", "AB-D", "EF"])
 
     def test_below_checked_is_refused_and_not_written(self):
         self.gen(checked=False)
