@@ -1,4 +1,4 @@
-"""Summarise every side and isometric vector view without constructing a part.
+"""Summarize every side and isometric vector view without constructing a part.
 
 Run with the directory containing the supplied us2019_2734/2776.pdf pages.
 Coordinates are measurements, not printed dimensions. The side projection

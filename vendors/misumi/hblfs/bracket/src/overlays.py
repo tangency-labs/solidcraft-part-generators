@@ -1,4 +1,4 @@
-"""Local full-edge projections over catalogue vectors, after a SolidCraft proof build.
+"""Local full-edge projections over catalog vectors, after a SolidCraft proof build.
 
 Call write_views(build_json, pdf, output_directory, calibration).
 Calibration maps each view to (sx, sy, heel_x_pt, heel_y_pt), independently

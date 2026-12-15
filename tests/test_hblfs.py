@@ -1,4 +1,4 @@
-"""Catalogue selections, source coverage and shared extrusion geometry."""
+"""Catalog selections, source coverage and shared extrusion geometry."""
 import importlib
 import sys
 import types
@@ -40,7 +40,7 @@ class HBLFS(unittest.TestCase):
             self.assertEqual(b.parse(code), b.catalogue(code))
         for code in ["HBLFS6-UNKNOWN", "HBLFSB6-SST", "HBLFSB6-SSU",
                      "HBLFSB6-SSP", "HBLFS6-SET-C", "HBLFS8-C-C"]:
-            with self.assertRaisesRegex(ValueError, "not sold on MISUMI US \\(2019 US catalogue\\)"):
+            with self.assertRaisesRegex(ValueError, "not sold on MISUMI US \\(2019 US catalog\\)"):
                 b.catalogue(code)
         b.catalogue("HBLFSB8-SST")
 

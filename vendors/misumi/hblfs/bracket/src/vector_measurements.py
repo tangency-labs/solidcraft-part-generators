@@ -1,6 +1,6 @@
 """Re-measure side-view tab lengths and positions from the supplied PDF vectors.
 
-Uses the two printed leg labels independently, never modelled volume or mass.
+Uses the two printed leg labels independently, never modeled volume or mass.
 Requires the proof tool's pypdf dependency. Does not construct part geometry.
 """
 from runtime.proof.pdfvec import page_paths, in_clip

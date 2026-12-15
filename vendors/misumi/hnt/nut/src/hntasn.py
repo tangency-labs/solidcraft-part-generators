@@ -1,4 +1,4 @@
-"""Independent US catalogue reader for HNTASN8 and PACK-HNTASN8 (2019 US p.2799, T = 6.0), never the design's tables.
+"""Independent US catalog reader for HNTASN8 and PACK-HNTASN8 (2019 US p.2799, T = 6.0), never the design's tables.
 
 HNTASN6 stays in src/hnta.py: its printed geometry is the HNTA6 row. HNTASN8 has its own thickness, so its own design."""
 import re

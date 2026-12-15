@@ -13,12 +13,12 @@ pattern = '{part_type}[-{m}]'
 
 [rows."6"]
 source = "S5"
-page = "2019 US catalogue"
+page = "2019 US catalog"
 status = "needs_review"
 note = "Printed dimensions; outline and omitted ball mechanism require review"
 
 [rows."8"]
 source = "S5"
-page = "2019 US catalogue"
+page = "2019 US catalog"
 status = "needs_review"
 note = "Printed dimensions; outline and omitted ball mechanism require review"

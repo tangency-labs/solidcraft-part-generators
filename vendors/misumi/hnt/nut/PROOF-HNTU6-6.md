@@ -37,7 +37,7 @@ Section of the inserted part: area 79.784 mm², Iu 260.1 mm⁴, Iv 1059.1 mm⁴ 
 1. No printed mass or density; no independent numerical mass check.
 2. Drawn-only flank endpoints have two printed axis scales and half-stroke uncertainty in data/hntu-outline.csv. No back-solve.
 3. Side artwork x/y scale ratio: 1.450; printed labels win. Outline is a diagnostic GAP.
-4. Small drawn shoulder detents, ball, spring and internal recess are not modelled. Their dimensions are not printed; no mechanism or retention guarantee.
+4. Small drawn shoulder detents, ball, spring and internal recess are not modeled. Their dimensions are not printed; no mechanism or retention guarantee.
 5. SHNTU8 material CONFLICT: ordering table says 316 stainless steel (sintering), material table and heading say 304. Neither grade is guaranteed.
 6. Section x=0 is the extrusion end face. Nominal cylindrical thread only. CI validation pending.
 
@@ -52,8 +52,8 @@ Section of the inserted part: area 79.784 mm², Iu 260.1 mm⁴, Iv 1059.1 mm⁴ 
 | PASS | neck | 7.8 | 7.8000 | +-0.005 | S5 2019 US p.2757 |
 | PASS | shoulder | 6 | 6.0000 | +-0.005 | S5 2019 US p.2757 |
 | PASS | nominal thread hole M6 | 6 | 6.0000 | +-0.005 | S5 2019 US p.2757 |
-| PASS | hole centre 0 | 5 | 5.0000 | +-0.005 | S5 2019 US p.2757; centred in drawing |
-| PASS | hole centre 1 | 0 | 0.0000 | +-0.005 | S5 2019 US p.2757; centred in drawing |
+| PASS | hole center 0 | 5 | 5.0000 | +-0.005 | S5 2019 US p.2757; centered in drawing |
+| PASS | hole center 1 | 0 | 0.0000 | +-0.005 | S5 2019 US p.2757; centered in drawing |
 | GAP | side outline (volume shown, not an outline measurement) | 0 | 1084.2776 | - | S5 2019 US p.2757 |
 
 ## Pictures (ours only)

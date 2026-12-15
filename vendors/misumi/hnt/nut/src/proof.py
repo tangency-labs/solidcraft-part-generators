@@ -61,7 +61,7 @@ def notes(code, props, drw):
             f"The side artwork is not drawn to one scale: scaled to the printed width, its x/y scale ratio is {drw.get('scale_x_vs_y', 1.0):.2f} "
             '(1.00 would be true to scale). That ratio, not the model, is what moves the outline distance; the outline row is a declared diagnostic gap.',
             'Flanks and rounds are drawn-only. Two independent printed scales per side view; uncertainty and source in data/outline.csv. One back-solve: the HNTT6 tip round is 0.25 (measured 0.30 +- 0.10) so it fits beside the crest round on the bevel edge.',
-            'Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modelled. Both rows need review.']
+            'Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modeled. Both rows need review.']
 
 
 # Route each code to the hooks of its own design; HNTT is the default.

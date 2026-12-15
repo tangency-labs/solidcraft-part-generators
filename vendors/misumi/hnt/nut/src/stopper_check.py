@@ -36,7 +36,7 @@ def evaluate_hnst(part, measurement, gaps):
     for key, actual in zip(('opening length', 'opening width'), gaps):
         rows.num(key, s['open_length' if 'length' in key else 'open_width'], actual, .005, src)
     rows.gap('outer corner rounds, clip tabs and the bowed side (drawn-only, not dimensioned)', 0, bodies[0].get('volume_mm3') if bodies else None, src,
-             'The page labels five sizes only. Corner rounds are drawn-only (data/hnst-outline.csv); tabs, notches and the bow of the side view are not modelled. No mass is printed.')
+             'The page labels five sizes only. Corner rounds are drawn-only (data/hnst-outline.csv); tabs, notches and the bow of the side view are not modeled. No mass is printed.')
     return rows
 
 
@@ -72,7 +72,7 @@ def evaluate_shnte(part, measurement, faces, gaps):
     hole = holes[0] if len(holes) == 1 else None
     rows.num('nominal thread hole M'+str(part.m), part.m, 2*hole['radius'] if hole else None, .005, src)
     for axis, expected in [(0, s['length']/2), (1, 0)]:
-        rows.num('hole centre '+str(axis), expected, hole['origin'][axis] if hole else None, .005, src+'; centred in drawing')
+        rows.num('hole center '+str(axis), expected, hole['origin'][axis] if hole else None, .005, src+'; centered in drawing')
     volume = bodies[0].get('volume_mm3') if bodies else None
     rows.gap('nut width '+format(s['width'], 'g')+' (fused into the stopper)', s['width'], volume, src,
              'The printed width is the plateau the stopper surrounds; the stopper fuses to it, so no face of that width is left to measure. No tuned value.')

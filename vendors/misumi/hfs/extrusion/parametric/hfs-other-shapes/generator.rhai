@@ -50,7 +50,7 @@ fn plist(name) { nonempty(split_bar(param(name))) }          // a bar-separated 
 fn check_type(fields) {           // -> series ("5" or "6"); refuses
     let typ = fields.part_type.to_upper();
     if typ in ["EFS6", "EFSB6"] && ktext(fields.size) in ["3030", "3060", "3090", "30120", "606030"] {
-        refuse("invalid", "not sold on MISUMI US (2019 US catalogue)");
+        refuse("invalid", "not sold on MISUMI US (2019 US catalog)");
     }
     let last = ch(typ, typ.len() - 1);
     if last != "5" && last != "6" && last != "8" {
@@ -198,7 +198,7 @@ fn parse_one(a, r, length) {              // early returns keep the if-chain fla
     if a.len() == 2 && ch(a, 0) == "X" && (ch(a, 1) in ["5", "8"]) { r.xdia = parse_float(ch(a, 1)); return r; }
     if a == "FL" || a == "FR" { return r; }
     if a == "SC" { return high_precision(r, length); }
-    if a == "CW" { refuse("not_modelled", "CW: End face C chamfer (thread chamfer C0.2-0.3): not modelled"); }
+    if a == "CW" { refuse("not_modelled", "CW: End face C chamfer (thread chamfer C0.2-0.3): not modeled"); }
     refuse("invalid", `unknown or unsupported alteration '${a}'`);
 }
 fn tap(a, r) {
@@ -280,7 +280,7 @@ fn groove_sentence(prof, milled) {
         let drawn = if milled { "" } else { " (this page's section drawing shows it smaller)" };
         return `; the slot-floor centre groove follows the printed depth ${gg} and ${gaa} degree angle of ${whose}Slot Bottom Details${drawn}`;
     }
-    if gd != () && gd != "" && num(gd) > 0.0 { return "; the slot-floor centre groove is measured from the drawing, not a printed dimension"; }
+    if gd != () && gd != "" && num(gd) > 0.0 { return "; the slot-floor center groove is measured from the drawing, not a printed dimension"; }
     ""
 }
 
@@ -343,7 +343,7 @@ fn resolve(fields) {
     let fields = split_k(fields);
     if foreign(fields) {
         let shown = fields.code;
-        refuse("invalid", "`" + shown + "` is not a MISUMI aluminium extrusions, the other shapes of the 2019 US catalogue p.2689 and 6 series 3030 ordering code");
+        refuse("invalid", "`" + shown + "` is not a MISUMI aluminum extrusions, the other shapes of the 2019 US catalog p.2689 and 6 series 3030 ordering code");
     }
     let typ = fields.part_type.to_upper();
     let size = ktext(fields.size);

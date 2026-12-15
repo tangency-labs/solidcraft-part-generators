@@ -1,5 +1,5 @@
 [meta]
-clean_room = "Supplied 2019 US catalogue pages only; no vendor CAD, images or copied prose."
+clean_room = "Supplied 2019 US catalog pages only; no vendor CAD, images or copied prose."
 edition_note = "2019 US authoritative; side artwork is schematic and conflicts with labels."
 
 [[source]]
@@ -797,7 +797,7 @@ note = "Same artwork and value as HNTA8 (the page draws one HNTA side view for a
 [[dimensions]]
 source = "S5"
 status = "labelled"
-note = "2019 US p.2757 spring nut: length 16, width 15, neck 7.8, thickness 6.8, shoulder 6, thread centre 5 mm. Availability and materials in the spring nut tables; no default thread or mass printed."
+note = "2019 US p.2757 spring nut: length 16, width 15, neck 7.8, thickness 6.8, shoulder 6, thread center 5 mm. Availability and materials in the spring nut tables; no default thread or mass printed."
 
 [[dimensions]]
 source = "S6"

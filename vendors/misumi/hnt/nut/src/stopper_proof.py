@@ -64,9 +64,9 @@ def notes(code, props, drw):
            + ('; that ratio, not the model, is what moves the outline distance.' if abs(ratio - 1) >= .005 else '.')
            + ' The outline row is a declared diagnostic gap.']
     if p.kind == 'hnst':
-        out += ['Outer corner rounds are drawn-only (data/hnst-outline.csv). The drawing also shows two clip tabs on each long inner wall, a notch on each short one and a bowed side view; none is dimensioned, so none is modelled and the outline distance includes them.',
+        out += ['Outer corner rounds are drawn-only (data/hnst-outline.csv). The drawing also shows two clip tabs on each long inner wall, a notch on each short one and a bowed side view; none is dimensioned, so none is modeled and the outline distance includes them.',
                 'Section: the top face of the frame, z = thickness. Needs review.']
     else:
-        out += ['The stopper is drawn from crest_z (drawn-only) up to the printed shoulder; its thickness is not printed. The drawing also shows the thread hole, which is not on the sectioned face (the underside of the stopper): it is left out of the outline summary as a listed place (a 3 mm circle at the nut centre), and the figure with it is given too. The two lines across the nut are its neck edges (printed neck width), also not on the sectioned face; they set the remaining maximum, half the nut width less half the neck (3.6 mm for 6, 3.7 mm for 8), not a model error.',
+        out += ['The stopper is drawn from crest_z (drawn-only) up to the printed shoulder; its thickness is not printed. The drawing also shows the thread hole, which is not on the sectioned face (the underside of the stopper): it is left out of the outline summary as a listed place (a 3 mm circle at the nut center), and the figure with it is given too. The two lines across the nut are its neck edges (printed neck width), also not on the sectioned face; they set the remaining maximum, half the nut width less half the neck (3.6 mm for 6, 3.7 mm for 8), not a model error.',
                 'Section: the underside of the stopper, z = crest_z: a ring from the stopper outline to the nut footprint. Needs review.']
     return out
