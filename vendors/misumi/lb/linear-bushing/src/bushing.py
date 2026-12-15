@@ -10,9 +10,10 @@ def read(name):
 SIZES = {r['key']: r for r in read('sizes')}
 COMPACT_SIZES = {r['key']: r for r in read('compact_sizes')}
 SHORT_SIZES = {r['key']: r for r in read('short_sizes')}
+FLANGE_SIZES = {r['key']: r for r in read('flange_single_sizes')}
 TYPES = {r['key']: r for r in read('types')}
 from .pending import UNMODELED_SPREADS
-UNMODELLED = frozenset(UNMODELED_SPREADS) - {'LMUT', 'SLMUT', 'LMK', 'LMKW'}
+UNMODELLED = frozenset(UNMODELED_SPREADS) - {'LMUT', 'SLMUT', 'LMK', 'LMKW', 'LHFR', 'SLHFR'}
 @dataclass(frozen=True)
 class Bushing:
     code: str
@@ -22,6 +23,8 @@ class Bushing:
     design_name: str = 'straight'
     @property
     def spec(self):
+        if self.design_name == 'round_flange':
+            return FLANGE_SIZES[self.size]
         if self.design_name == 'compact':
             return COMPACT_SIZES[self.size]
         return (SHORT_SIZES if self.design_name == 'short' else SIZES)[self.size]
@@ -47,6 +50,11 @@ def parse(code, **opts):
         if key not in COMPACT_SIZES:
             raise ValueError('ordering rule: compact shaft sizes are 6, 8, 10, 12 and 16 mm')
         return Bushing(code, typ, key, grease or 'NONE', 'compact')
+    if typ in ('LHFR', 'SLHFR'):
+        key = 'flange_single' + size
+        if key not in FLANGE_SIZES:
+            raise ValueError('ordering rule: shaft size must appear in the page 379 single flange table')
+        return Bushing(code, typ, key, grease or 'NONE', 'round_flange')
     if typ in UNMODELLED:
         raise ValueError('valid type, not modelled')
     if typ not in TYPES:

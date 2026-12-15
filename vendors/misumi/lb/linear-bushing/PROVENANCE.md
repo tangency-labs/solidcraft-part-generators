@@ -1385,7 +1385,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Retaining grooves awaiting CI validation; outer end rounds awaiting CI validation
 - Balls, retainer, seals and lubrication not modeled
-- Flanged, pilot, center flanged types pending
+- Square and compact flanged, pilot and center flanged types pending; round flange undimensioned edge rounds omitted
 - Printed tolerance bands checked; load ratings are declared physical-testing GAPs
 - Mass comparison GAP: no sourced density; outer-rim overlay only; axial overlays pending
 

@@ -131,3 +131,11 @@ compact flange masses in grams per piece (`data/flange_single_performance.csv`).
 These published physical values do not certify a nominal solid. Flanged types
 remain explicitly refused until their recipes and independent checks exist;
 no density or mass comparison is inferred from this inventory.
+
+Single round flange LHFR and SLHFR now have a dedicated recipe for every
+shaft size on page 379 (3–50 mm), with all four grease choices sampled.
+The independent checker measures H, D, dr, L, T, d, d1, t and P.C.D.; each
+mounting hole must have two coaxial cylindrical walls. Physical load ratings,
+accuracy, internal components and mass remain declared GAPs. Undimensioned
+edge rounds are omitted. The shared end-view proof compares the flange rim
+at X=0; it does not prove the axial profile or mounting-hole outlines.

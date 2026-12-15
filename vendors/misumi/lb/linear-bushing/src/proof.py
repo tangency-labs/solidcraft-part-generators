@@ -3,7 +3,7 @@
 This view proves only the outside diameter. Seal and ball paths do not
 represent the simplified shaft bore and are deliberately excluded.
 """
-from .bushing import parse, SIZES, SHORT_SIZES, COMPACT_SIZES
+from .bushing import parse, SIZES, SHORT_SIZES, COMPACT_SIZES, FLANGE_SIZES
 
 DRAWINGS = {
     key: dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf',
@@ -31,8 +31,20 @@ COMPACT_DRAWINGS = {
 }
 
 
+ROUND_DRAWINGS = {
+    key: dict(url='https://us.misumi-ec.com/pdf/fa/2019/2019_US_0378.pdf',
+              page=0, clip=[744, 337, 808, 400], stroke_pt=.567,
+              size_mm=(float(row['flange_h']), float(row['flange_h'])),
+              origin_mm=(0, 0))
+    for key, row in FLANGE_SIZES.items()
+}
+
+
 def drawing(code):
     part = parse(code)
+    if part.design_name == 'round_flange':
+        return dict(ROUND_DRAWINGS[part.size], plane='x', at=0, pad=.1,
+                    source_html='MISUMI 2019 US catalog, printed page 379; shared round flange outer rim only')
     if part.design_name == 'compact':
         return dict(COMPACT_DRAWINGS[part.size], plane='x',
                     at=float(part.spec['length'])/2, pad=.1,
@@ -71,8 +83,9 @@ def outline(code, pdf, spec):
 def dimensions(code, props, drw):
     part = parse(code)
     u0, u1, v0, v1 = props['bbox']
+    key = 'flange_h' if part.design_name == 'round_flange' else 'outer_d'
     return [dict(item='Outside diameter ' + axis, tier=1,
-                 printed=float(part.spec['outer_d']), drawing=None,
+                 printed=float(part.spec[key]), drawing=None,
                  ours=value, tol=.005,
                  note='Nominal outer rim only; unilateral tolerance checked by spec checker')
             for axis, value in [('Y', u1-u0), ('Z', v1-v0)]]
@@ -85,6 +98,10 @@ def independent(code, props, build):
 
 
 def notes(code, props, drw):
+    if parse(code).design_name == 'round_flange':
+        return ['Page 379 shared round flange outer rim scaled by H on both axes; mounting holes require independent spec measurements.',
+                'Axial overlay, undimensioned edge rounds and internal bearing components remain pending. No drawn-only values inferred.',
+                f"End-view x/y scale ratio: {drw.get('scale_x_vs_y', 1):.6f}; half-stroke uncertainty {drw.get('stroke_mm', 0)/2:.6f} mm."]
     if parse(code).design_name == 'compact':
         return ['Page 376 shared end view; outer rim only, scaled by D on both axes. Axial overlay pending.',
                 'Chamfer legs use native straight seams when available; missing or ambiguous seams remain declared GAPs. Internal rolling elements and mass remain declared GAPs. No drawn-only dimensions inferred.']

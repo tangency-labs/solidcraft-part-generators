@@ -53,7 +53,7 @@ class FlangePerformance(unittest.TestCase):
                          [3820, 7940, 2200, 2000, 2037])
 
     def test_inventory_does_not_enable_unimplemented_geometry(self):
-        for typ in ('LHFR', 'LHFS', 'LHFC', 'SLHFR', 'SLHFS', 'SLHFC'):
+        for typ in ('LHFS', 'LHFC', 'SLHFS', 'SLHFC'):
             for row in self.rows:
                 size = row['key'].removeprefix('flange_single')
                 with self.subTest(code=typ + size):
