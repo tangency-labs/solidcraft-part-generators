@@ -191,8 +191,11 @@ fn resolve(fields) {
     } else {
         params.block_y = "0";
     }
-    description += " Sculpted outline, raceways not modeled; seal profile is appearance, approximate; nipple, ports and screw recesses are appearance, approximate. Not made, endorsed or checked by HIWIN.";
+    description += " Sculpted outline, raceways not modeled; seal and scraper profiles are appearance, approximate; nipple, ports and screw recesses are appearance, approximate. Not made, endorsed or checked by HIWIN.";
     let configuration = part.model + "_" + variant;
+    if options.protection == "ZZ" || options.protection == "KK" {
+        configuration += "_scraper";
+    }
     #{ configuration: configuration, parameters: params, properties: #{ part_number: ordering_code, description: description } }
 }
 

@@ -497,7 +497,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - Rails are rectangular envelopes with nominal holes; raceways and thread helices are not modeled.
 - The tap drill and clearance bore below a mounting thread, the grease nipple diameter, the side screw recesses and the top lubrication port diameters are appearance, approximate. Positions and depths that are printed are checked.
 - End seal profiles are appearance, approximate; only their printed thickness is checked. Double-seal detail is omitted.
-- Scrapers, rail mounting-hole bolt caps, reinforced caps (RC), rolling elements and mounting bolts are not modeled. Preload and accuracy do not change the geometry.
+- Rail mounting-hole bolt caps, reinforced caps (RC), rolling elements and mounting bolts are not modeled. Scraper profiles are appearance, approximate; only printed thickness and seating are checked. Preload and accuracy do not change the geometry.
 - Block positions along the rail are a display choice; one rail of a matched set is drawn.
 - Block and rail masses are declared gaps: the catalog states no material density.
 - Special (E) blocks and rails need a customer drawing and are refused.

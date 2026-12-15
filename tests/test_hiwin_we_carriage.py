@@ -38,7 +38,10 @@ def configuration(part):
 
 def parameters(part):
     """The configuration row, then what the code reader sets for this code."""
-    values = CONFIGS[configuration(part)]
+    key = configuration(part)
+    if set(part.options) & {'ZZ', 'KK'}:
+        key += '_scraper'
+    values = CONFIGS[key]
     result = {k[6:]: float(v) for k, v in values.items() if k.startswith('param:')}
     result.update(total_l=float(part.spec['L']), block_y=0)
     if part.kind == 'assembly':
@@ -168,9 +171,10 @@ class Recipe(unittest.TestCase):
         for model in MODELS:
             for mounting in 'RT':
                 for count in (1, 3):
-                    code = f'{model}{count}{mounting}1000ZAP'
-                    with self.subTest(code=code):
-                        self.assertEqual(failures(rows(code)), [])
+                    for option in ('', '+ZZ', '+KK', '+DD'):
+                        code = f'{model}{count}{mounting}1000ZAP{option}'
+                        with self.subTest(code=code):
+                            self.assertEqual(failures(rows(code)), [])
 
     def test_every_printed_cell_has_a_row(self):
         names = {'Mxl': ('front left hole Mxl diameter', 'front left hole Mxl length'), 'M': ('front left hole M',),
@@ -208,8 +212,7 @@ class Recipe(unittest.TestCase):
                         self.assertIs(length[0], True)
                         self.assertEqual(float(length[2]), float(protection[size][option]))
                         for label, expected, page in (
-                                ('L maximum', protection[size][option + '_max'], 69),
-                                ('scraper_t2', protection[size]['scraper_t2'], 69)):
+                                ('L maximum', protection[size][option + '_max'], 69),):
                             row = by_name[label]
                             self.assertEqual(row[0], 'GAP')
                             self.assertEqual(float(row[2]), float(expected))
@@ -245,6 +248,27 @@ class Recipe(unittest.TestCase):
         for row in rows('WEW35CC2R1000ZAP'):
             if 'kg' in row[1]:
                 self.assertEqual(row[0], 'GAP')
+
+    def test_scraper_thickness_and_seating_are_independent(self):
+        for model in MODELS:
+            for option in ('ZZ', 'KK'):
+                for side in ('Front', 'Back'):
+                    code = model + 'Z0C+' + option
+                    baseline = rows(code)
+                    self.assertEqual(failures(baseline), [])
+                    label = side.lower() + ' scraper_t2'
+                    self.assertIs(next(r for r in baseline if r[1] == label)[0], True)
+                    def thin(bodies, faces):
+                        body = next(b for b in bodies if b['name'] == 'Scraper' + side)
+                        body['bbox']['max'][1] -= .1
+                    self.assertIn(label, [r[1] for r in failures(rows(code, thin))])
+                    def shift(bodies, faces):
+                        body = next(b for b in bodies if b['name'] == 'Scraper' + side)
+                        for bound in ('min', 'max'):
+                            body['bbox'][bound][1] += .1
+                    result = rows(code, shift)
+                    self.assertIn(side.lower() + ' scraper seating', [r[1] for r in failures(result)])
+                    self.assertIs(next(r for r in result if r[1] == label)[0], True)
 
     def test_seal_thickness_and_seating_fail_independently(self):
         for model in MODELS:
@@ -468,7 +492,6 @@ class PrintedGapCoverage(unittest.TestCase):
                     printed = catalogue.PROTECTION[part.size]
                     for label, value, page in (
                             ('L maximum', printed[option + '_max'], '69'),
-                            ('scraper_t2', printed['scraper_t2'], '69'),
                             ('block kg', part.spec['block_kg'], part.spec['page'])):
                         row = gaps[label]
                         self.assertEqual(row[0], 'GAP')
@@ -483,7 +506,7 @@ class Design(unittest.TestCase):
         import tomllib
         manifest = tomllib.loads((DESIGN / 'generator.toml').read_text())
         self.assertEqual(set(manifest['rows']), set(CONFIGS))
-        self.assertEqual(len(CONFIGS), len(MODELS) * 5)
+        self.assertEqual(len(CONFIGS), len(MODELS) * 10)
         added = {c['params']['name'] for c in COMMANDS if c['command'] == 'parameters.add'}
         reader = (DESIGN / 'generator.rhai').read_text()
         for column in (*tables.BLOCK_COLUMNS, *tables.RAIL_COLUMNS):

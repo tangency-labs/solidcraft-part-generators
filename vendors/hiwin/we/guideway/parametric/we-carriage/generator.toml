@@ -310,3 +310,303 @@ source = "S1"
 page = "74"
 status = "needs_review"
 note = "Printed envelope and holes; sculpted outline, raceways and accessories simplified; CI pending"
+
+[rows."WEH17CA_block_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH17CA_R1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH17CA_Rn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH17CA_T1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH17CA_Tn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH21CA_block_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH21CA_R1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH21CA_Rn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH21CA_T1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH21CA_Tn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH27CA_block_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH27CA_R1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH27CA_Rn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH27CA_T1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH27CA_Tn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH35CA_block_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH35CA_R1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH35CA_Rn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH35CA_T1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH35CA_Tn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH50CA_block_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH50CA_R1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH50CA_Rn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH50CA_T1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEH50CA_Tn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW17CC_block_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW17CC_R1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW17CC_Rn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW17CC_T1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW17CC_Tn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW21CC_block_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW21CC_R1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW21CC_Rn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW21CC_T1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW21CC_Tn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW27CC_block_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW27CC_R1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW27CC_Rn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW27CC_T1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW27CC_Tn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW35CC_block_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW35CC_R1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW35CC_Rn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW35CC_T1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW35CC_Tn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW50CC_block_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW50CC_R1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW50CC_Rn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW50CC_T1_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"
+
+[rows."WEW50CC_Tn_scraper"]
+source = "S1"
+page = "69,73-74"
+status = "needs_review"
+note = "Printed scraper thickness; profile is appearance, approximate"

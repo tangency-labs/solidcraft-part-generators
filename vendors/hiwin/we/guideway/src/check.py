@@ -229,14 +229,16 @@ def classify(bodies):
     The rail stands on the datum, a grease nipple is narrower than 10 mm, a seal is at most 2.5 mm thick, an
     end cap is shorter than 25 mm along the rail and a block is the rest.
     """
-    groups = dict(rail=[], nipple=[], seal=[], cap=[], block=[])
+    groups = dict(rail=[], nipple=[], seal=[], cap=[], block=[], scraper=[])
     for body in bodies:
         x0, x1 = extent(body, 0)
         y0, y1 = extent(body, 1)
         z0, _ = extent(body, 2)
         if x0 is None:
             continue
-        if z0 < .5:
+        if body.get('name', '').startswith('Scraper'):
+            groups['scraper'].append(body)
+        elif z0 < .5:
             groups['rail'].append(body)
         elif x1 - x0 < 10:
             groups['nipple'].append(body)
@@ -423,9 +425,6 @@ def block_gaps(part, rows):
     declared_gap(rows, 'L maximum', spec.get('L_max', '-'), 'S1 G99TE24-2410 printed p.69',
                  'screw head projection not modeled')
     protection = next(r for r in read('protection') if int(r['size']) == size)
-    for label in ('scraper_t2',):
-        declared_gap(rows, label, protection[label], 'S1 G99TE24-2410 printed p.69',
-                     'scraper not modeled')
     declared_gap(rows, 'sculpted outline and lower body width', '-', source,
                  'drawn-only; simplified to printed envelope')
 
@@ -442,7 +441,9 @@ def evaluate_carriage(part, bodies, faces):
     source = 'S1 G99TE24-2410 printed p.62'
     groups = classify(bodies)
     count = 1 if part.kind == 'block' else int(part.fields['count'])
-    rows.eq('total body count', 6 * count + int(part.kind == 'assembly'), len(bodies), source,
+    scraper_count = 2 * count if set(part.options) & {'ZZ', 'KK'} else 0
+    rows.eq('scraper body count', scraper_count, len(groups['scraper']), source)
+    rows.eq('total body count', 6 * count + scraper_count + int(part.kind == 'assembly'), len(bodies), source,
             'One steel body, two end caps, two seals and one grease nipple per block, plus the rail')
     rows.eq('all bodies closed', 1, int(bool(bodies) and all(b.get('closed') for b in bodies)), source)
     for key, expected in [('rail', int(part.kind == 'assembly')), ('block', count), ('cap', 2 * count), ('seal', 2 * count),
@@ -479,11 +480,22 @@ def evaluate_carriage(part, bodies, faces):
             rows.num(prefix + side + ' seal seating', 0,
                      difference(high, cap_low) if offset == 0 else difference(low, cap_high),
                      TOL, seal_source, 'Seal abuts the end cap inside the printed L envelope')
+            scraper = item('scraper', 2 * index + offset) if scraper_count else None
+            scraper_t = 0
+            if scraper_count:
+                scraper_source = 'S1 G99TE24-2410 printed p.69 Table 2-3-12'
+                expected_t = float(next(r for r in read('protection') if int(r['size']) == part.size)['scraper_t2'])
+                sl, sh = extent(scraper, 1)
+                rows.num(prefix + side + ' scraper_t2', expected_t, difference(sh, sl), TOL, scraper_source)
+                rows.num(prefix + side + ' scraper seating', 0,
+                         difference(sh, low) if offset == 0 else difference(sl, high), TOL, scraper_source,
+                         'Scraper abuts the outer end seal; profile is appearance, approximate')
+                scraper_t = expected_t
             if cap and seal:
                 proxy = dict(cap, bbox=dict(cap['bbox']))
                 proxy['bbox']['min'] = list(cap['bbox']['min'])
                 proxy['bbox']['max'] = list(cap['bbox']['max'])
-                thickness = high - low
+                thickness = high - low + scraper_t
                 proxy['bbox']['min' if offset == 0 else 'max'][1] = (
                     cap_low - thickness if offset == 0 else cap_high + thickness)
                 caps.append(proxy)
