@@ -19,7 +19,8 @@ The supplied pages give no density;
 mass remains a GAP. Rail cut lengths and end distances need further evidence.
 No vendor CAD, photographs, logos or page images are included.
 
-Printed p.114 table 2-6-13 is transcribed in `data/protection.csv`: standard
+Printed p.114 table 2-6-13 drives the recipe through `data/protection.csv`.
+The checker reads a separate transcription in `data/protection_specs.csv`: standard
 SS and ZZ/DD/KK lengths for every size and load class. The checker selects
 L by protection option and checks the parenthesized maximum separately as
 L_max; the latter includes screws and seal lips, rather than the same envelope

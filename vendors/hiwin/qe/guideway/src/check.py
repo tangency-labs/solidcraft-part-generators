@@ -11,6 +11,9 @@ from .guideway import DATA
 with (DATA/'dimensions.csv').open(newline='') as f:
     SPEC = list(csv.DictReader(f))
 
+with (DATA/'protection_specs.csv').open(newline='') as f:
+    PROTECTION_SPEC = list(csv.DictReader(f))
+
 RAIL_DIMENSIONS = frozenset(('WR', 'HR', 'D', 'h', 'd', 'P', 'E', 'rail_kg_m'))
 MASS_DIMENSIONS = frozenset(('block_kg', 'rail_kg_m'))
 
@@ -49,10 +52,13 @@ def spec_rows(part):
         if row['dimension'] == 'L':
             # Standard and optional protection lengths have the same definition;
             # the parenthesized maximum includes screws and seal lips separately.
-            protection = part.protection_spec
-            for label in ('L', 'L_max'):
-                yield dict(row, dimension=label, value=protection[label],
-                           source=protection['source'], page=protection['page'])
+            protection_model = 'QE' + part.size + part.block[-2]
+            for protection in PROTECTION_SPEC:
+                if (protection['model'] == protection_model
+                        and protection['protection'] == part.protection):
+                    yield dict(row, dimension=protection['dimension'],
+                               value=protection['value'],
+                               source=protection['source'], page=protection['page'])
         else:
             yield row
 
