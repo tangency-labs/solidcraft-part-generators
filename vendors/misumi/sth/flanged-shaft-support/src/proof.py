@@ -136,6 +136,20 @@ def dimensions(code, props, drw):
                          printed=part.mounting_d, drawing=None,
                          ours=2*found[0].r if len(found) == 1 else None,
                          tol=.005, note=source+'; section edge measurement'))
+    # Choose each station by direction, independently of the expected pitch.
+    # An opposing span can stay correct when the entire hole pattern shifts.
+    for index, (axis, sign) in enumerate(((0, 1), (0, -1), (1, 1), (1, -1)), 1):
+        other = 1-axis
+        candidates = [edge for edge in circles
+                      if sign*edge.c[axis] > abs(edge.c[other])]
+        center = candidates[0].c if len(candidates) == 1 else None
+        for coordinate, label in ((axis, 'radial'), (other, 'centerline')):
+            expected = sign*float(part.spec['pitch'])/2 if coordinate == axis else 0
+            rows.append(dict(item=f'Mounting hole {index} {label} coordinate',
+                             tier=1, printed=expected, drawing=None,
+                             ours=center[coordinate] if center else None, tol=.005,
+                             note=source+'; derived signed P/2 and printed pattern '
+                             'centerline relative to the shaft axis; section circle center'))
     for axis, label in ((0, 'Y'), (1, 'Z')):
         centers = [edge.c[axis] for edge in circles]
         rows.append(dict(item='Mounting pitch P '+label, tier=1,

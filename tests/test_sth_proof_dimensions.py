@@ -36,7 +36,7 @@ class FrontDimensions(unittest.TestCase):
                     part = support.parse(typ+size)
                     with self.subTest(code=part.code):
                         rows = proof.dimensions(part.code, section(part), {})
-                        self.assertEqual(len(rows), 16 if part.square else 14)
+                        self.assertEqual(len(rows), 24 if part.square else 22)
                         for row in rows:
                             from runtime.proof.page import evaluate
                             self.assertTrue(evaluate(row)[1])
@@ -184,3 +184,48 @@ class MountingPatternCount(unittest.TestCase):
                                          3 if mode == 'missing' else 5)
                         self.assertEqual(evaluate(row)[1], mode == 'complete')
                         self.assertIn('p.'+part.spec['page'], row['note'])
+
+
+class MountingCoordinates(unittest.TestCase):
+    def test_every_size_displaced_and_ambiguous_stations(self):
+        from runtime.proof.page import evaluate
+        for availability in (support.AVAILABILITY, support.THICK_AVAILABILITY,
+                             support.SQUARE_AVAILABILITY, support.THICK_SQUARE_AVAILABILITY):
+            for typ, sizes in availability.items():
+                for size in sizes:
+                    part = support.parse(typ+size)
+                    for mode in ('correct', 'radial', 'centerline', 'missing', 'duplicate'):
+                        props = section(part)
+                        pitch = float(part.spec['pitch'])/2
+                        if mode == 'radial':
+                            props['loops'][2] = circle(pitch+.1, 0, part.mounting_d/2)
+                        elif mode == 'centerline':
+                            props['loops'][2] = circle(pitch, .1, part.mounting_d/2)
+                        elif mode == 'missing':
+                            del props['loops'][2]
+                        elif mode == 'duplicate':
+                            props['loops'].append(props['loops'][2])
+                        rows = [r for r in proof.dimensions(part.code, props, {})
+                                if r['item'].endswith('coordinate')]
+                        with self.subTest(code=part.code, mode=mode):
+                            self.assertEqual(len(rows), 8)
+                            failed = [r for r in rows if not evaluate(r)[1]]
+                            self.assertEqual(len(failed), 0 if mode == 'correct' else
+                                             2 if mode in ('missing', 'duplicate') else 1)
+                            if mode in ('radial', 'centerline'):
+                                self.assertAlmostEqual(failed[0]['ours']-failed[0]['printed'], .1)
+                            if mode in ('missing', 'duplicate'):
+                                self.assertTrue(all(r['ours'] is None for r in failed))
+                            self.assertTrue(all('p.'+part.spec['page'] in r['note'] for r in rows))
+
+    def test_translated_pattern_keeps_pitch_but_fails_coordinates(self):
+        from runtime.proof.page import evaluate
+        part = support.parse('STHRB12')
+        props = section(part)
+        pitch = float(part.spec['pitch'])/2
+        props['loops'][2:] = [circle(y+.1, z+.1, part.mounting_d/2)
+                              for y, z in ((pitch, 0), (-pitch, 0), (0, pitch), (0, -pitch))]
+        rows = proof.dimensions(part.code, props, {})
+        self.assertTrue(all(evaluate(r)[1] for r in rows if r['item'].startswith('Mounting pitch')))
+        self.assertEqual(sum(not evaluate(r)[1] for r in rows
+                             if r['item'].endswith('coordinate')), 8)
