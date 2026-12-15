@@ -10185,3 +10185,1623 @@ status = "labelled"
 source = ["S2"]
 page = "374"
 note = "Short type material table dash means no surface treatment; certification requires physical evidence."
+
+[[dimension]]
+id = 1917
+item="flange_single3 shaft_d_minus"
+value=0.008
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1918
+item="flange_single3 outer_d_minus"
+value=0.011
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1919
+item="flange_single3 outer_d_treated_minus"
+value=0.015
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1920
+item="flange_single3 length_tolerance"
+value=0.3
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed symmetric L tolerance, plus or minus this value in mm."
+
+[[dimension]]
+id = 1921
+item="flange_single3 eccentricity_max"
+value=0.008
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 1922
+item="flange_single3 ball_rows"
+value=4
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed number of ball rows; rolling elements are not represented by the simplified sleeve."
+
+[[dimension]]
+id = 1923
+item="flange_single3 perpendicularity_max"
+value=0.008
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 1924
+item="flange_single3 dynamic_n"
+value=69
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 1925
+item="flange_single3 static_n"
+value=105
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 1926
+item="flange_single3 round_mass_g"
+value=7
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1927
+item="flange_single3 square_mass_g"
+value=5.1
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1928
+item="flange_single3 compact_mass_g"
+value=6
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1929
+item="flange_single4 shaft_d_minus"
+value=0.008
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1930
+item="flange_single4 outer_d_minus"
+value=0.011
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1931
+item="flange_single4 outer_d_treated_minus"
+value=0.015
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1932
+item="flange_single4 length_tolerance"
+value=0.3
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed symmetric L tolerance, plus or minus this value in mm."
+
+[[dimension]]
+id = 1933
+item="flange_single4 eccentricity_max"
+value=0.008
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 1934
+item="flange_single4 ball_rows"
+value=4
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed number of ball rows; rolling elements are not represented by the simplified sleeve."
+
+[[dimension]]
+id = 1935
+item="flange_single4 perpendicularity_max"
+value=0.008
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 1936
+item="flange_single4 dynamic_n"
+value=88
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 1937
+item="flange_single4 static_n"
+value=127
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 1938
+item="flange_single4 round_mass_g"
+value=8
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1939
+item="flange_single4 square_mass_g"
+value=6.2
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1940
+item="flange_single4 compact_mass_g"
+value=7
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1941
+item="flange_single5 shaft_d_minus"
+value=0.008
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1942
+item="flange_single5 outer_d_minus"
+value=0.011
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1943
+item="flange_single5 outer_d_treated_minus"
+value=0.015
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1944
+item="flange_single5 length_tolerance"
+value=0.3
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed symmetric L tolerance, plus or minus this value in mm."
+
+[[dimension]]
+id = 1945
+item="flange_single5 eccentricity_max"
+value=0.008
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 1946
+item="flange_single5 ball_rows"
+value=4
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed number of ball rows; rolling elements are not represented by the simplified sleeve."
+
+[[dimension]]
+id = 1947
+item="flange_single5 perpendicularity_max"
+value=0.008
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 1948
+item="flange_single5 dynamic_n"
+value=167
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 1949
+item="flange_single5 static_n"
+value=206
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 1950
+item="flange_single5 round_mass_g"
+value=17
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1951
+item="flange_single5 square_mass_g"
+value=13
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1952
+item="flange_single5 compact_mass_g"
+value=14
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1953
+item="flange_single6 shaft_d_minus"
+value=0.009
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1954
+item="flange_single6 outer_d_minus"
+value=0.013
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1955
+item="flange_single6 outer_d_treated_minus"
+value=0.018
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1956
+item="flange_single6 length_tolerance"
+value=0.3
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed symmetric L tolerance, plus or minus this value in mm."
+
+[[dimension]]
+id = 1957
+item="flange_single6 eccentricity_max"
+value=0.012
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 1958
+item="flange_single6 ball_rows"
+value=4
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed number of ball rows; rolling elements are not represented by the simplified sleeve."
+
+[[dimension]]
+id = 1959
+item="flange_single6 perpendicularity_max"
+value=0.012
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 1960
+item="flange_single6 dynamic_n"
+value=206
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 1961
+item="flange_single6 static_n"
+value=265
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 1962
+item="flange_single6 round_mass_g"
+value=24
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1963
+item="flange_single6 square_mass_g"
+value=18
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1964
+item="flange_single6 compact_mass_g"
+value=21
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1965
+item="flange_single8 shaft_d_minus"
+value=0.009
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1966
+item="flange_single8 outer_d_minus"
+value=0.013
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1967
+item="flange_single8 outer_d_treated_minus"
+value=0.018
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1968
+item="flange_single8 length_tolerance"
+value=0.3
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed symmetric L tolerance, plus or minus this value in mm."
+
+[[dimension]]
+id = 1969
+item="flange_single8 eccentricity_max"
+value=0.012
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 1970
+item="flange_single8 ball_rows"
+value=4
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed number of ball rows; rolling elements are not represented by the simplified sleeve."
+
+[[dimension]]
+id = 1971
+item="flange_single8 perpendicularity_max"
+value=0.012
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 1972
+item="flange_single8 dynamic_n"
+value=265
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 1973
+item="flange_single8 static_n"
+value=380
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 1974
+item="flange_single8 round_mass_g"
+value=37
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1975
+item="flange_single8 square_mass_g"
+value=29
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1976
+item="flange_single8 compact_mass_g"
+value=33
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1977
+item="flange_single10 shaft_d_minus"
+value=0.009
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1978
+item="flange_single10 outer_d_minus"
+value=0.016
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1979
+item="flange_single10 outer_d_treated_minus"
+value=0.021
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1980
+item="flange_single10 length_tolerance"
+value=0.3
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed symmetric L tolerance, plus or minus this value in mm."
+
+[[dimension]]
+id = 1981
+item="flange_single10 eccentricity_max"
+value=0.012
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 1982
+item="flange_single10 ball_rows"
+value=4
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed number of ball rows; rolling elements are not represented by the simplified sleeve."
+
+[[dimension]]
+id = 1983
+item="flange_single10 perpendicularity_max"
+value=0.012
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 1984
+item="flange_single10 dynamic_n"
+value=372
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 1985
+item="flange_single10 static_n"
+value=549
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 1986
+item="flange_single10 round_mass_g"
+value=72
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1987
+item="flange_single10 square_mass_g"
+value=52
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1988
+item="flange_single10 compact_mass_g"
+value=64
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1989
+item="flange_single12 shaft_d_minus"
+value=0.009
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1990
+item="flange_single12 outer_d_minus"
+value=0.016
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1991
+item="flange_single12 outer_d_treated_minus"
+value=0.021
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 1992
+item="flange_single12 length_tolerance"
+value=0.3
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed symmetric L tolerance, plus or minus this value in mm."
+
+[[dimension]]
+id = 1993
+item="flange_single12 eccentricity_max"
+value=0.012
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 1994
+item="flange_single12 ball_rows"
+value=4
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed number of ball rows; rolling elements are not represented by the simplified sleeve."
+
+[[dimension]]
+id = 1995
+item="flange_single12 perpendicularity_max"
+value=0.012
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 1996
+item="flange_single12 dynamic_n"
+value=412
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 1997
+item="flange_single12 static_n"
+value=598
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 1998
+item="flange_single12 round_mass_g"
+value=76
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 1999
+item="flange_single12 square_mass_g"
+value=57
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2000
+item="flange_single12 compact_mass_g"
+value=68
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2001
+item="flange_single13 shaft_d_minus"
+value=0.009
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2002
+item="flange_single13 outer_d_minus"
+value=0.016
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2003
+item="flange_single13 outer_d_treated_minus"
+value=0.021
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2004
+item="flange_single13 length_tolerance"
+value=0.3
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed symmetric L tolerance, plus or minus this value in mm."
+
+[[dimension]]
+id = 2005
+item="flange_single13 eccentricity_max"
+value=0.012
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2006
+item="flange_single13 ball_rows"
+value=4
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed number of ball rows; rolling elements are not represented by the simplified sleeve."
+
+[[dimension]]
+id = 2007
+item="flange_single13 perpendicularity_max"
+value=0.012
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2008
+item="flange_single13 dynamic_n"
+value=510
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2009
+item="flange_single13 static_n"
+value=784
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2010
+item="flange_single13 round_mass_g"
+value=88
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2011
+item="flange_single13 square_mass_g"
+value=72
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2012
+item="flange_single13 compact_mass_g"
+value=81
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2013
+item="flange_single16 shaft_d_minus"
+value=0.009
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2014
+item="flange_single16 outer_d_minus"
+value=0.016
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2015
+item="flange_single16 outer_d_treated_minus"
+value=0.021
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2016
+item="flange_single16 length_tolerance"
+value=0.3
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed symmetric L tolerance, plus or minus this value in mm."
+
+[[dimension]]
+id = 2017
+item="flange_single16 eccentricity_max"
+value=0.012
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2018
+item="flange_single16 ball_rows"
+value=4
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed number of ball rows; rolling elements are not represented by the simplified sleeve."
+
+[[dimension]]
+id = 2019
+item="flange_single16 perpendicularity_max"
+value=0.012
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2020
+item="flange_single16 dynamic_n"
+value=775
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2021
+item="flange_single16 static_n"
+value=1180
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2022
+item="flange_single16 round_mass_g"
+value=120
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2023
+item="flange_single16 square_mass_g"
+value=104
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2024
+item="flange_single16 compact_mass_g"
+value=112
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2025
+item="flange_single20 shaft_d_minus"
+value=0.01
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2026
+item="flange_single20 outer_d_minus"
+value=0.019
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2027
+item="flange_single20 outer_d_treated_minus"
+value=0.025
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2028
+item="flange_single20 length_tolerance"
+value=0.3
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed symmetric L tolerance, plus or minus this value in mm."
+
+[[dimension]]
+id = 2029
+item="flange_single20 eccentricity_max"
+value=0.015
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2030
+item="flange_single20 ball_rows"
+value=5
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed number of ball rows; rolling elements are not represented by the simplified sleeve."
+
+[[dimension]]
+id = 2031
+item="flange_single20 perpendicularity_max"
+value=0.015
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2032
+item="flange_single20 dynamic_n"
+value=882
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2033
+item="flange_single20 static_n"
+value=1370
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2034
+item="flange_single20 round_mass_g"
+value=180
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2035
+item="flange_single20 square_mass_g"
+value=145
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2036
+item="flange_single20 compact_mass_g"
+value=167
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2037
+item="flange_single25 shaft_d_minus"
+value=0.01
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2038
+item="flange_single25 outer_d_minus"
+value=0.019
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2039
+item="flange_single25 outer_d_treated_minus"
+value=0.025
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2040
+item="flange_single25 length_tolerance"
+value=0.3
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed symmetric L tolerance, plus or minus this value in mm."
+
+[[dimension]]
+id = 2041
+item="flange_single25 eccentricity_max"
+value=0.015
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2042
+item="flange_single25 ball_rows"
+value=6
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed number of ball rows; rolling elements are not represented by the simplified sleeve."
+
+[[dimension]]
+id = 2043
+item="flange_single25 perpendicularity_max"
+value=0.015
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2044
+item="flange_single25 dynamic_n"
+value=980
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2045
+item="flange_single25 static_n"
+value=1570
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2046
+item="flange_single25 round_mass_g"
+value=340
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2047
+item="flange_single25 square_mass_g"
+value=300
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2048
+item="flange_single25 compact_mass_g"
+value=325
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2049
+item="flange_single30 shaft_d_minus"
+value=0.01
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2050
+item="flange_single30 outer_d_minus"
+value=0.019
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2051
+item="flange_single30 outer_d_treated_minus"
+value=0.025
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2052
+item="flange_single30 length_tolerance"
+value=0.3
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed symmetric L tolerance, plus or minus this value in mm."
+
+[[dimension]]
+id = 2053
+item="flange_single30 eccentricity_max"
+value=0.015
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2054
+item="flange_single30 ball_rows"
+value=6
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed number of ball rows; rolling elements are not represented by the simplified sleeve."
+
+[[dimension]]
+id = 2055
+item="flange_single30 perpendicularity_max"
+value=0.015
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2056
+item="flange_single30 dynamic_n"
+value=1570
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2057
+item="flange_single30 static_n"
+value=2740
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2058
+item="flange_single30 round_mass_g"
+value=470
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2059
+item="flange_single30 square_mass_g"
+value=375
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2060
+item="flange_single30 compact_mass_g"
+value=388
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2061
+item="flange_single35 shaft_d_minus"
+value=0.012
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2062
+item="flange_single35 outer_d_minus"
+value=0.019
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2063
+item="flange_single35 outer_d_treated_minus"
+value=0.025
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2064
+item="flange_single35 length_tolerance"
+value=0.3
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed symmetric L tolerance, plus or minus this value in mm."
+
+[[dimension]]
+id = 2065
+item="flange_single35 eccentricity_max"
+value=0.02
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2066
+item="flange_single35 ball_rows"
+value=6
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed number of ball rows; rolling elements are not represented by the simplified sleeve."
+
+[[dimension]]
+id = 2067
+item="flange_single35 perpendicularity_max"
+value=0.02
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2068
+item="flange_single35 dynamic_n"
+value=1670
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2069
+item="flange_single35 static_n"
+value=3140
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2070
+item="flange_single35 round_mass_g"
+value=650
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2071
+item="flange_single35 square_mass_g"
+value=560
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2072
+item="flange_single35 compact_mass_g"
+value=575
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2073
+item="flange_single40 shaft_d_minus"
+value=0.012
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2074
+item="flange_single40 outer_d_minus"
+value=0.022
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2075
+item="flange_single40 outer_d_treated_minus"
+value=0.03
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2076
+item="flange_single40 length_tolerance"
+value=0.3
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed symmetric L tolerance, plus or minus this value in mm."
+
+[[dimension]]
+id = 2077
+item="flange_single40 eccentricity_max"
+value=0.02
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2078
+item="flange_single40 ball_rows"
+value=6
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed number of ball rows; rolling elements are not represented by the simplified sleeve."
+
+[[dimension]]
+id = 2079
+item="flange_single40 perpendicularity_max"
+value=0.02
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2080
+item="flange_single40 dynamic_n"
+value=2160
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2081
+item="flange_single40 static_n"
+value=4020
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2082
+item="flange_single40 round_mass_g"
+value=1060
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2083
+item="flange_single40 square_mass_g"
+value=880
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2084
+item="flange_single40 compact_mass_g"
+value=913
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2085
+item="flange_single50 shaft_d_minus"
+value=0.012
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2086
+item="flange_single50 outer_d_minus"
+value=0.022
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2087
+item="flange_single50 outer_d_treated_minus"
+value=0.03
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed unilateral diameter deviation in mm, from minus this value to zero; treated D band applies only to surface-treated types."
+
+[[dimension]]
+id = 2088
+item="flange_single50 length_tolerance"
+value=0.3
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed symmetric L tolerance, plus or minus this value in mm."
+
+[[dimension]]
+id = 2089
+item="flange_single50 eccentricity_max"
+value=0.02
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2090
+item="flange_single50 ball_rows"
+value=6
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed number of ball rows; rolling elements are not represented by the simplified sleeve."
+
+[[dimension]]
+id = 2091
+item="flange_single50 perpendicularity_max"
+value=0.02
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed maximum physical accuracy in mm; nominal solid geometry cannot certify manufacturing accuracy."
+
+[[dimension]]
+id = 2092
+item="flange_single50 dynamic_n"
+value=3820
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2093
+item="flange_single50 static_n"
+value=7940
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed basic load rating in N; physical testing required, never inferred from nominal geometry."
+
+[[dimension]]
+id = 2094
+item="flange_single50 round_mass_g"
+value=2200
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2095
+item="flange_single50 square_mass_g"
+value=2000
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."
+
+[[dimension]]
+id = 2096
+item="flange_single50 compact_mass_g"
+value=2037
+source=["S10"]
+page="379"
+status="labelled"
+note="Printed mass per piece in grams; physical comparison requires a separately cited density and internal components."

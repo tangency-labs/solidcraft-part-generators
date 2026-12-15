@@ -123,3 +123,11 @@ Short LMUT/SLMUT material, minimum hardness, retainer, seal and operating
 temperature limits are independently inventoried in `data/short_materials.csv`
 from the page 374 material table (S2). The checker reports these as certification
 GAPs for each short code; the nominal sleeve cannot establish them.
+
+The independent page 379 inventory also records untreated and treated diameter
+bands, the symmetric length tolerance, eccentricity and perpendicularity limits,
+ball-row counts, dynamic and static load ratings, and separate round, square and
+compact flange masses in grams per piece (`data/flange_single_performance.csv`).
+These published physical values do not certify a nominal solid. Flanged types
+remain explicitly refused until their recipes and independent checks exist;
+no density or mass comparison is inferred from this inventory.

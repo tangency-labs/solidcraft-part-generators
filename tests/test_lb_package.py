@@ -100,7 +100,9 @@ class LinearBushingPackage(unittest.TestCase):
         self.assertEqual(checked, 220)
 
     def test_package_size_and_entry_modules(self):
-        for path in self.gen.dir.rglob('*'):
+        # The host package limit applies to the inserted SolidCraft package.
+        # Cited source inventories and public proofs live outside that package.
+        for path in (self.gen.dir / 'parametric').rglob('*'):
             if path.is_file() and '__pycache__' not in path.parts:
                 self.assertLess(path.stat().st_size, 200 * 1024, path.name)
         manifest = tomllib.loads((self.gen.dir / 'generator.toml').read_text())

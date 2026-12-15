@@ -23,7 +23,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S9 | MISUMI FA 2019 US linear bushing type tables; recognition only | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0402.pdf | 402–403 |
 | S10 | MISUMI FA 2019 US standard single flanged dimension table | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0378.pdf | 379 |
 
-1144 cited rows (26 derived, 1118 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+1324 cited rows (26 derived, 1298 labelled). "labelled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -1171,11 +1171,192 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1914 | SLMUT seal_max_c | 120 | S2 | 374 | labelled |
 | 1915 | LMUT surface_treatment | NONE | S2 | 374 | labelled |
 | 1916 | SLMUT surface_treatment | NONE | S2 | 374 | labelled |
+| 1917 | flange_single3 shaft_d_minus | 0.008 | S10 | 379 | labelled |
+| 1918 | flange_single3 outer_d_minus | 0.011 | S10 | 379 | labelled |
+| 1919 | flange_single3 outer_d_treated_minus | 0.015 | S10 | 379 | labelled |
+| 1920 | flange_single3 length_tolerance | 0.3 | S10 | 379 | labelled |
+| 1921 | flange_single3 eccentricity_max | 0.008 | S10 | 379 | labelled |
+| 1922 | flange_single3 ball_rows | 4 | S10 | 379 | labelled |
+| 1923 | flange_single3 perpendicularity_max | 0.008 | S10 | 379 | labelled |
+| 1924 | flange_single3 dynamic_n | 69 | S10 | 379 | labelled |
+| 1925 | flange_single3 static_n | 105 | S10 | 379 | labelled |
+| 1926 | flange_single3 round_mass_g | 7 | S10 | 379 | labelled |
+| 1927 | flange_single3 square_mass_g | 5.1 | S10 | 379 | labelled |
+| 1928 | flange_single3 compact_mass_g | 6 | S10 | 379 | labelled |
+| 1929 | flange_single4 shaft_d_minus | 0.008 | S10 | 379 | labelled |
+| 1930 | flange_single4 outer_d_minus | 0.011 | S10 | 379 | labelled |
+| 1931 | flange_single4 outer_d_treated_minus | 0.015 | S10 | 379 | labelled |
+| 1932 | flange_single4 length_tolerance | 0.3 | S10 | 379 | labelled |
+| 1933 | flange_single4 eccentricity_max | 0.008 | S10 | 379 | labelled |
+| 1934 | flange_single4 ball_rows | 4 | S10 | 379 | labelled |
+| 1935 | flange_single4 perpendicularity_max | 0.008 | S10 | 379 | labelled |
+| 1936 | flange_single4 dynamic_n | 88 | S10 | 379 | labelled |
+| 1937 | flange_single4 static_n | 127 | S10 | 379 | labelled |
+| 1938 | flange_single4 round_mass_g | 8 | S10 | 379 | labelled |
+| 1939 | flange_single4 square_mass_g | 6.2 | S10 | 379 | labelled |
+| 1940 | flange_single4 compact_mass_g | 7 | S10 | 379 | labelled |
+| 1941 | flange_single5 shaft_d_minus | 0.008 | S10 | 379 | labelled |
+| 1942 | flange_single5 outer_d_minus | 0.011 | S10 | 379 | labelled |
+| 1943 | flange_single5 outer_d_treated_minus | 0.015 | S10 | 379 | labelled |
+| 1944 | flange_single5 length_tolerance | 0.3 | S10 | 379 | labelled |
+| 1945 | flange_single5 eccentricity_max | 0.008 | S10 | 379 | labelled |
+| 1946 | flange_single5 ball_rows | 4 | S10 | 379 | labelled |
+| 1947 | flange_single5 perpendicularity_max | 0.008 | S10 | 379 | labelled |
+| 1948 | flange_single5 dynamic_n | 167 | S10 | 379 | labelled |
+| 1949 | flange_single5 static_n | 206 | S10 | 379 | labelled |
+| 1950 | flange_single5 round_mass_g | 17 | S10 | 379 | labelled |
+| 1951 | flange_single5 square_mass_g | 13 | S10 | 379 | labelled |
+| 1952 | flange_single5 compact_mass_g | 14 | S10 | 379 | labelled |
+| 1953 | flange_single6 shaft_d_minus | 0.009 | S10 | 379 | labelled |
+| 1954 | flange_single6 outer_d_minus | 0.013 | S10 | 379 | labelled |
+| 1955 | flange_single6 outer_d_treated_minus | 0.018 | S10 | 379 | labelled |
+| 1956 | flange_single6 length_tolerance | 0.3 | S10 | 379 | labelled |
+| 1957 | flange_single6 eccentricity_max | 0.012 | S10 | 379 | labelled |
+| 1958 | flange_single6 ball_rows | 4 | S10 | 379 | labelled |
+| 1959 | flange_single6 perpendicularity_max | 0.012 | S10 | 379 | labelled |
+| 1960 | flange_single6 dynamic_n | 206 | S10 | 379 | labelled |
+| 1961 | flange_single6 static_n | 265 | S10 | 379 | labelled |
+| 1962 | flange_single6 round_mass_g | 24 | S10 | 379 | labelled |
+| 1963 | flange_single6 square_mass_g | 18 | S10 | 379 | labelled |
+| 1964 | flange_single6 compact_mass_g | 21 | S10 | 379 | labelled |
+| 1965 | flange_single8 shaft_d_minus | 0.009 | S10 | 379 | labelled |
+| 1966 | flange_single8 outer_d_minus | 0.013 | S10 | 379 | labelled |
+| 1967 | flange_single8 outer_d_treated_minus | 0.018 | S10 | 379 | labelled |
+| 1968 | flange_single8 length_tolerance | 0.3 | S10 | 379 | labelled |
+| 1969 | flange_single8 eccentricity_max | 0.012 | S10 | 379 | labelled |
+| 1970 | flange_single8 ball_rows | 4 | S10 | 379 | labelled |
+| 1971 | flange_single8 perpendicularity_max | 0.012 | S10 | 379 | labelled |
+| 1972 | flange_single8 dynamic_n | 265 | S10 | 379 | labelled |
+| 1973 | flange_single8 static_n | 380 | S10 | 379 | labelled |
+| 1974 | flange_single8 round_mass_g | 37 | S10 | 379 | labelled |
+| 1975 | flange_single8 square_mass_g | 29 | S10 | 379 | labelled |
+| 1976 | flange_single8 compact_mass_g | 33 | S10 | 379 | labelled |
+| 1977 | flange_single10 shaft_d_minus | 0.009 | S10 | 379 | labelled |
+| 1978 | flange_single10 outer_d_minus | 0.016 | S10 | 379 | labelled |
+| 1979 | flange_single10 outer_d_treated_minus | 0.021 | S10 | 379 | labelled |
+| 1980 | flange_single10 length_tolerance | 0.3 | S10 | 379 | labelled |
+| 1981 | flange_single10 eccentricity_max | 0.012 | S10 | 379 | labelled |
+| 1982 | flange_single10 ball_rows | 4 | S10 | 379 | labelled |
+| 1983 | flange_single10 perpendicularity_max | 0.012 | S10 | 379 | labelled |
+| 1984 | flange_single10 dynamic_n | 372 | S10 | 379 | labelled |
+| 1985 | flange_single10 static_n | 549 | S10 | 379 | labelled |
+| 1986 | flange_single10 round_mass_g | 72 | S10 | 379 | labelled |
+| 1987 | flange_single10 square_mass_g | 52 | S10 | 379 | labelled |
+| 1988 | flange_single10 compact_mass_g | 64 | S10 | 379 | labelled |
+| 1989 | flange_single12 shaft_d_minus | 0.009 | S10 | 379 | labelled |
+| 1990 | flange_single12 outer_d_minus | 0.016 | S10 | 379 | labelled |
+| 1991 | flange_single12 outer_d_treated_minus | 0.021 | S10 | 379 | labelled |
+| 1992 | flange_single12 length_tolerance | 0.3 | S10 | 379 | labelled |
+| 1993 | flange_single12 eccentricity_max | 0.012 | S10 | 379 | labelled |
+| 1994 | flange_single12 ball_rows | 4 | S10 | 379 | labelled |
+| 1995 | flange_single12 perpendicularity_max | 0.012 | S10 | 379 | labelled |
+| 1996 | flange_single12 dynamic_n | 412 | S10 | 379 | labelled |
+| 1997 | flange_single12 static_n | 598 | S10 | 379 | labelled |
+| 1998 | flange_single12 round_mass_g | 76 | S10 | 379 | labelled |
+| 1999 | flange_single12 square_mass_g | 57 | S10 | 379 | labelled |
+| 2000 | flange_single12 compact_mass_g | 68 | S10 | 379 | labelled |
+| 2001 | flange_single13 shaft_d_minus | 0.009 | S10 | 379 | labelled |
+| 2002 | flange_single13 outer_d_minus | 0.016 | S10 | 379 | labelled |
+| 2003 | flange_single13 outer_d_treated_minus | 0.021 | S10 | 379 | labelled |
+| 2004 | flange_single13 length_tolerance | 0.3 | S10 | 379 | labelled |
+| 2005 | flange_single13 eccentricity_max | 0.012 | S10 | 379 | labelled |
+| 2006 | flange_single13 ball_rows | 4 | S10 | 379 | labelled |
+| 2007 | flange_single13 perpendicularity_max | 0.012 | S10 | 379 | labelled |
+| 2008 | flange_single13 dynamic_n | 510 | S10 | 379 | labelled |
+| 2009 | flange_single13 static_n | 784 | S10 | 379 | labelled |
+| 2010 | flange_single13 round_mass_g | 88 | S10 | 379 | labelled |
+| 2011 | flange_single13 square_mass_g | 72 | S10 | 379 | labelled |
+| 2012 | flange_single13 compact_mass_g | 81 | S10 | 379 | labelled |
+| 2013 | flange_single16 shaft_d_minus | 0.009 | S10 | 379 | labelled |
+| 2014 | flange_single16 outer_d_minus | 0.016 | S10 | 379 | labelled |
+| 2015 | flange_single16 outer_d_treated_minus | 0.021 | S10 | 379 | labelled |
+| 2016 | flange_single16 length_tolerance | 0.3 | S10 | 379 | labelled |
+| 2017 | flange_single16 eccentricity_max | 0.012 | S10 | 379 | labelled |
+| 2018 | flange_single16 ball_rows | 4 | S10 | 379 | labelled |
+| 2019 | flange_single16 perpendicularity_max | 0.012 | S10 | 379 | labelled |
+| 2020 | flange_single16 dynamic_n | 775 | S10 | 379 | labelled |
+| 2021 | flange_single16 static_n | 1180 | S10 | 379 | labelled |
+| 2022 | flange_single16 round_mass_g | 120 | S10 | 379 | labelled |
+| 2023 | flange_single16 square_mass_g | 104 | S10 | 379 | labelled |
+| 2024 | flange_single16 compact_mass_g | 112 | S10 | 379 | labelled |
+| 2025 | flange_single20 shaft_d_minus | 0.01 | S10 | 379 | labelled |
+| 2026 | flange_single20 outer_d_minus | 0.019 | S10 | 379 | labelled |
+| 2027 | flange_single20 outer_d_treated_minus | 0.025 | S10 | 379 | labelled |
+| 2028 | flange_single20 length_tolerance | 0.3 | S10 | 379 | labelled |
+| 2029 | flange_single20 eccentricity_max | 0.015 | S10 | 379 | labelled |
+| 2030 | flange_single20 ball_rows | 5 | S10 | 379 | labelled |
+| 2031 | flange_single20 perpendicularity_max | 0.015 | S10 | 379 | labelled |
+| 2032 | flange_single20 dynamic_n | 882 | S10 | 379 | labelled |
+| 2033 | flange_single20 static_n | 1370 | S10 | 379 | labelled |
+| 2034 | flange_single20 round_mass_g | 180 | S10 | 379 | labelled |
+| 2035 | flange_single20 square_mass_g | 145 | S10 | 379 | labelled |
+| 2036 | flange_single20 compact_mass_g | 167 | S10 | 379 | labelled |
+| 2037 | flange_single25 shaft_d_minus | 0.01 | S10 | 379 | labelled |
+| 2038 | flange_single25 outer_d_minus | 0.019 | S10 | 379 | labelled |
+| 2039 | flange_single25 outer_d_treated_minus | 0.025 | S10 | 379 | labelled |
+| 2040 | flange_single25 length_tolerance | 0.3 | S10 | 379 | labelled |
+| 2041 | flange_single25 eccentricity_max | 0.015 | S10 | 379 | labelled |
+| 2042 | flange_single25 ball_rows | 6 | S10 | 379 | labelled |
+| 2043 | flange_single25 perpendicularity_max | 0.015 | S10 | 379 | labelled |
+| 2044 | flange_single25 dynamic_n | 980 | S10 | 379 | labelled |
+| 2045 | flange_single25 static_n | 1570 | S10 | 379 | labelled |
+| 2046 | flange_single25 round_mass_g | 340 | S10 | 379 | labelled |
+| 2047 | flange_single25 square_mass_g | 300 | S10 | 379 | labelled |
+| 2048 | flange_single25 compact_mass_g | 325 | S10 | 379 | labelled |
+| 2049 | flange_single30 shaft_d_minus | 0.01 | S10 | 379 | labelled |
+| 2050 | flange_single30 outer_d_minus | 0.019 | S10 | 379 | labelled |
+| 2051 | flange_single30 outer_d_treated_minus | 0.025 | S10 | 379 | labelled |
+| 2052 | flange_single30 length_tolerance | 0.3 | S10 | 379 | labelled |
+| 2053 | flange_single30 eccentricity_max | 0.015 | S10 | 379 | labelled |
+| 2054 | flange_single30 ball_rows | 6 | S10 | 379 | labelled |
+| 2055 | flange_single30 perpendicularity_max | 0.015 | S10 | 379 | labelled |
+| 2056 | flange_single30 dynamic_n | 1570 | S10 | 379 | labelled |
+| 2057 | flange_single30 static_n | 2740 | S10 | 379 | labelled |
+| 2058 | flange_single30 round_mass_g | 470 | S10 | 379 | labelled |
+| 2059 | flange_single30 square_mass_g | 375 | S10 | 379 | labelled |
+| 2060 | flange_single30 compact_mass_g | 388 | S10 | 379 | labelled |
+| 2061 | flange_single35 shaft_d_minus | 0.012 | S10 | 379 | labelled |
+| 2062 | flange_single35 outer_d_minus | 0.019 | S10 | 379 | labelled |
+| 2063 | flange_single35 outer_d_treated_minus | 0.025 | S10 | 379 | labelled |
+| 2064 | flange_single35 length_tolerance | 0.3 | S10 | 379 | labelled |
+| 2065 | flange_single35 eccentricity_max | 0.02 | S10 | 379 | labelled |
+| 2066 | flange_single35 ball_rows | 6 | S10 | 379 | labelled |
+| 2067 | flange_single35 perpendicularity_max | 0.02 | S10 | 379 | labelled |
+| 2068 | flange_single35 dynamic_n | 1670 | S10 | 379 | labelled |
+| 2069 | flange_single35 static_n | 3140 | S10 | 379 | labelled |
+| 2070 | flange_single35 round_mass_g | 650 | S10 | 379 | labelled |
+| 2071 | flange_single35 square_mass_g | 560 | S10 | 379 | labelled |
+| 2072 | flange_single35 compact_mass_g | 575 | S10 | 379 | labelled |
+| 2073 | flange_single40 shaft_d_minus | 0.012 | S10 | 379 | labelled |
+| 2074 | flange_single40 outer_d_minus | 0.022 | S10 | 379 | labelled |
+| 2075 | flange_single40 outer_d_treated_minus | 0.03 | S10 | 379 | labelled |
+| 2076 | flange_single40 length_tolerance | 0.3 | S10 | 379 | labelled |
+| 2077 | flange_single40 eccentricity_max | 0.02 | S10 | 379 | labelled |
+| 2078 | flange_single40 ball_rows | 6 | S10 | 379 | labelled |
+| 2079 | flange_single40 perpendicularity_max | 0.02 | S10 | 379 | labelled |
+| 2080 | flange_single40 dynamic_n | 2160 | S10 | 379 | labelled |
+| 2081 | flange_single40 static_n | 4020 | S10 | 379 | labelled |
+| 2082 | flange_single40 round_mass_g | 1060 | S10 | 379 | labelled |
+| 2083 | flange_single40 square_mass_g | 880 | S10 | 379 | labelled |
+| 2084 | flange_single40 compact_mass_g | 913 | S10 | 379 | labelled |
+| 2085 | flange_single50 shaft_d_minus | 0.012 | S10 | 379 | labelled |
+| 2086 | flange_single50 outer_d_minus | 0.022 | S10 | 379 | labelled |
+| 2087 | flange_single50 outer_d_treated_minus | 0.03 | S10 | 379 | labelled |
+| 2088 | flange_single50 length_tolerance | 0.3 | S10 | 379 | labelled |
+| 2089 | flange_single50 eccentricity_max | 0.02 | S10 | 379 | labelled |
+| 2090 | flange_single50 ball_rows | 6 | S10 | 379 | labelled |
+| 2091 | flange_single50 perpendicularity_max | 0.02 | S10 | 379 | labelled |
+| 2092 | flange_single50 dynamic_n | 3820 | S10 | 379 | labelled |
+| 2093 | flange_single50 static_n | 7940 | S10 | 379 | labelled |
+| 2094 | flange_single50 round_mass_g | 2200 | S10 | 379 | labelled |
+| 2095 | flange_single50 square_mass_g | 2000 | S10 | 379 | labelled |
+| 2096 | flange_single50 compact_mass_g | 2037 | S10 | 379 | labelled |
 
 Data tables (every row cites a source id and page):
 
 - `data/accuracy.csv`: 30 rows
 - `data/compact_sizes.csv`: 10 rows
+- `data/flange_single_performance.csv`: 15 rows
 - `data/flange_single_sizes.csv`: 15 rows
 - `data/materials.csv`: 17 rows
 - `data/out_of_scope_types.csv`: 60 rows
@@ -1186,7 +1367,7 @@ Data tables (every row cites a source id and page):
 - `data/tolerances.csv`: 30 rows
 - `data/types.csv`: 17 rows
 
-Sources hash: `sha256:fc893668c0429d3098d09137104111c5dd9e2332357a14ac805486ff7b41dfe9` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:c7a0fa046b9a758c1c0e7d32b8c31e6413bf8b28c405a175995edc52a709eb5e` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -1215,7 +1396,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lb.linear-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:fc893668c0429d3098d09137104111c5dd9e2332357a14ac805486ff7b41dfe9"
+  "sources_hash": "sha256:c7a0fa046b9a758c1c0e7d32b8c31e6413bf8b28c405a175995edc52a709eb5e"
 }
 ```
 
