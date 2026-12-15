@@ -39,7 +39,10 @@ class WideSideTests(unittest.TestCase):
                 rows = checker.evaluate(holder.parse(code), {'bodies': []}, []).rows
                 self.assertTrue(all(source in row[5] for row in rows))
                 gaps = [row for row in rows if row[0] == 'GAP']
-                self.assertEqual(len(gaps), 6)
+                self.assertEqual({r[1] for r in gaps}, {
+                    'shaft fit', 'height tolerance', 'parallelism',
+                    'perpendicularity', 'roughness', 'thread helix',
+                    'material', 'finish'})
                 self.assertTrue(all('DECLARED GAP' in row[6] for row in gaps))
                 self.assertIs(rows[0][0], False)
 

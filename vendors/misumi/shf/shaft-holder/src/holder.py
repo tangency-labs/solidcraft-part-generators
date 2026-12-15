@@ -59,6 +59,23 @@ class Holder:
     size: str
     height: float
     @property
+    def type_spec(self):
+        """Material and finish from the independent catalog ordering tables."""
+        for inventory in (TYPES, WIDE_TYPES, DOWEL_TYPES, SIDE_TYPES, SIDE_WIDE_TYPES):
+            if self.part_type in inventory:
+                return inventory[self.part_type]
+        raise ValueError('Unknown shaft support type: ' + self.part_type)
+
+    def selection_rows(self, rows):
+        """Declare alloy/coating evidence gaps from independent data/ tables."""
+        spec = self.type_spec
+        page = '2019 US p.' + spec['page'] if spec['page'].isdigit() else spec['page']
+        source = spec['source'] + ' ' + page + ' material/finish table'
+        for key in ('material', 'finish'):
+            rows.rows.append(('GAP', key, spec[key], '-', '', source,
+                              'DECLARED GAP: catalog selection; physical ' + key + ' not verified'))
+
+    @property
     def spec(self): return (SIDE_WIDE_SIZES if self.part_type in SIDE_WIDE_TYPES else SIDE_SIZES if self.part_type in SIDE_TYPES else WIDE_SIZES if self.part_type in WIDE_TYPES else DOWEL_SIZES if self.part_type in DOWEL_TYPES else SIZES)[self.size]
 def parse(code, **opts):
     if opts:

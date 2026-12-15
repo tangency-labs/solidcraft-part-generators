@@ -7,6 +7,7 @@ def evaluate(part, measurement, faces, planar=None):
         from .side_check import evaluate as side_evaluate
         return side_evaluate(part, measurement, faces, planar)
     rows = Rows()
+    part.selection_rows(rows)
     double = part.part_type.endswith('N') and int(part.size) >= 30
     stations = [float(part.spec['T'])/4, 3*float(part.spec['T'])/4] if double else [float(part.spec['T'])/2]
     s = {k: float(v) for k, v in part.spec.items()

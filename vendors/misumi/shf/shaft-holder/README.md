@@ -99,3 +99,10 @@ The notes report each size's own ratio and half-stroke uncertainty when an
 outline is supplied. No anisotropic rescaling, measured step inset or
 back-solve is claimed. This preparation does not enable insertion or provide
 an actual built overlay; SHA recipes and their face probes remain pending.
+
+The inserting SHST and SHWT checkers also expose independent material and
+finish selections as runtime GAP rows for every supported type. They read
+the ordering tables in `data/`, rather than inserted body properties or
+parametric tables. Neither an alloy nor a coating can be established from
+nominal geometry. These declarations are retained even if geometry is
+missing; they do not count as passed dimensions.

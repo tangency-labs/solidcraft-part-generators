@@ -9,6 +9,7 @@ def evaluate(part, measurement, faces, planar=None):
         return float(s[key])
     bodies = measurement.get('bodies', [])
     rows.eq('one closed support', 1, len(bodies) if all(b.get('closed') for b in bodies) else 0, source)
+    part.selection_rows(rows)
     for label, value in [('shaft fit','H7; may become H8 after slit machining'), ('height tolerance','+/-0.02 mm'), ('parallelism','0.02 mm'), ('perpendicularity','0.05/100 mm'), ('roughness','1.6 / 6.3 / 25'), ('thread helix','nominal major diameter only')]:
         rows.rows.append(('GAP', label, value, '-', '', source, 'DECLARED GAP: manufacturing callout not modeled'))
     if not bodies:
