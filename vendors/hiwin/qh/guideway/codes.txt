@@ -127,7 +127,7 @@ QHH20CA1R340ZACM
 # refused: unlisted combination, preload, material, accessories, length, design limits
 !QHW15HAZAH  # pp.103-106: this block/load/mounting combination is not listed
 !QHH25CBZAH  # pp.103-106: this block/load/mounting combination is not listed
-!QHW25CAZBP  # p.94: invalid block or assembly preload/count/accuracy fields
+!QHW25CAZBP  # p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy
 !QHH10CAZAH  # p.94: expected QHH/QHW block or HGR/QHR rail with a listed size
 !QHW35CAZAHM  # p.94 note 4: stainless steel is available only for QH15/20/25
 !QHW25CAZAH+KK/DD  # p.94: choose one dust-protection option
@@ -149,8 +149,8 @@ QHH20CA1R340ZACM
 !QHH25CA5R1600ZAC  # p.94: the design models at most 4 blocks per rail
 !QHH45HA4R465ZAC  # p.94: the ordered blocks with their grease nipples do not fit on the rail
 !QHW25CAE2R1600EZAPMII+KK/E2+RC  # p.94: special block or rail E has no printed dimensions; not modeled
-!QHH25CA0R640ZAC  # p.94: invalid block or assembly preload/count/accuracy fields
-!QHH25CA2R640C  # p.94: invalid block or assembly preload/count/accuracy fields
+!QHH25CA0R640ZAC  # p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy
+!QHH25CA2R640C  # p.94: interchangeable block requires Z0/ZA and C/H/P; assembly requires count, mounting, length, preload and accuracy
 
 # Reader/checker exact refusal regressions (pp.103-106 and p.95 table 2-5-3).
 !QHH20HBZAC # pp.103-106: this block/load/mounting combination is not listed
