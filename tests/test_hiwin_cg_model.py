@@ -7,6 +7,7 @@ other. Real geometry is measured by CI.
 import importlib.util
 import sys
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,6 +52,32 @@ class CGModels(unittest.TestCase):
             self.assertEqual([r[1:4] for r in rows if not r[0]], [])
             self.assertTrue(rows)
             return rows
+
+    def test_assembly_reader_returns_updated_parameters(self):
+        reader = recipe.reader_text('cg-assembly')
+        self.assertIn('params = place_blocks(part, params);', reader)
+        helper = reader.split('fn place_blocks(part, params) {', 1)[1]
+        self.assertTrue(helper.rstrip().endswith('params\n}'))
+
+    def test_hole_order_ignores_kernel_axis_noise(self):
+        original = check.axis_cylinders
+
+        def noisy(faces, axis):
+            cylinders = original(faces, axis)
+            if axis != 2:
+                return cylinders
+            result = []
+            for cylinder in cylinders:
+                item = dict(cylinder)
+                origin = list(item['origin'])
+                origin[0] += 1e-10 if origin[1] < 70 else -1e-10
+                item['origin'] = origin
+                result.append(item)
+            return result
+
+        with patch.object(check, 'axis_cylinders', side_effect=noisy):
+            self.assert_no_failure('CGH45CAZ0C')
+            self.assert_no_failure('CGL45CAZ0C')
 
     def test_ci_option_codes_keep_their_design(self):
         for code, design in (('CGH25CAZ0C+DD', 'cg-block'),

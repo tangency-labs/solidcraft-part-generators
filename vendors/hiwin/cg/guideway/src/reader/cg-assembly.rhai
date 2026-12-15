@@ -3,7 +3,7 @@ fn resolve(fields) {
     let other = part.kind != "assembly";
     reject(other, "this design accepts rail-with-block codes");
     let params = station_parameters(part, common_parameters(part));
-    place_blocks(part, params);
+    params = place_blocks(part, params);
     answer(part, part.model, params, "HIWIN CG rail with blocks")
 }
 
@@ -20,4 +20,5 @@ fn place_blocks(part, params) {
     params.block_gap = gap.to_string();
     params.block_pitch = (each + gap).to_string();
     params.block_copies = copies.to_string();
+    params
 }

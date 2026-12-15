@@ -471,7 +471,10 @@ def block_measurements(measurement, faces, edges=(), datum=0.0):
         return (c['origin'][0]-lo[0], c['origin'][1]-end, 2*c['radius'],
                 hole_depth(circles, c, top))
 
-    holes['outer'] = sorted(station(c) for c in outer)
+    # Group columns at the measurement precision before ordering their Y stations.
+    # Kernel axes in the same column can differ by floating-point noise.
+    holes['outer'] = sorted((station(c) for c in outer),
+                            key=lambda row: (round(row[0], 7), round(row[1], 7)))
     holes['center'] = sorted(station(c) for c in inner)
     xs = levels(x for x, _, _, _ in holes['outer'])
     ys = levels(y for _, y, _, _ in holes['outer'])
