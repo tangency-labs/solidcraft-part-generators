@@ -66,6 +66,11 @@ def evaluate(code, measured=None):
                 finite_probe(feature, value)
                 rows.num(feature + ' ' + str(index), float(callout['value']),
                          value, .005, source)
+    # A nominal solid cannot verify the ordered alloy or coating. Preserve
+    # both printed selections independently, including the dash for no finish.
+    for key in ('material', 'finish'):
+        rows.rows.append(('GAP', key, CAST_TYPES[typ][key], '-', '', source,
+                          'DECLARED GAP: catalog selection; physical ' + key + ' not verified'))
     aluminum = CAST_TYPES[typ]['material'].startswith('Aluminum')
     mass = spec['mass_aluminum_g' if aluminum else 'mass_steel_g']
     rows.rows.append(('GAP', 'mass (g)', mass, '-', '', source,

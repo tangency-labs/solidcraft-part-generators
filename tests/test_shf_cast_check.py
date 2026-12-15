@@ -128,3 +128,22 @@ class CastCheckTests(unittest.TestCase):
     def test_boolean_callout_is_not_measurement_evidence(self):
         with self.assertRaisesRegex(ValueError, 'finite numbers'):
             self.check.evaluate('SHA10', {'front top radius': [True, 1]})
+
+    def test_material_and_finish_remain_gaps_for_every_catalog_order(self):
+        for code in self.orders():
+            typ, _ = self.holder.cast_order(code)
+            for supplied in (None, {'material': 1, 'finish': 1}):
+                rows = self.check.evaluate(code, supplied).rows
+                for key in ('material', 'finish'):
+                    with self.subTest(code=code, feature=key, supplied=supplied):
+                        matches = [row for row in rows if row[1] == key]
+                        self.assertEqual(len(matches), 1)
+                        self.assertEqual(matches[0][0], 'GAP')
+                        self.assertEqual(matches[0][2], self.holder.CAST_TYPES[typ][key])
+                        self.assertIn('S303', matches[0][5])
+                        self.assertIn('not verified', matches[0][6])
+
+    def test_no_finish_dash_is_preserved_as_catalog_selection(self):
+        rows = self.check.evaluate('SHASS10').rows
+        finish = next(row for row in rows if row[1] == 'finish')
+        self.assertEqual((finish[0], finish[2]), ('GAP', 'NONE'))

@@ -85,7 +85,9 @@ ordering-conflict messages; neither is accepted or silently aliased.
 standard/wide table dimension. Supplied probes are compared with the source;
 missing probes are GAP rows. Printed masses select the material-specific
 column and remain GAPs until a density for that material is cited. A dash in
-T1 creates no numeric dimension. This module does not enable SHA insertion or
+T1 creates no numeric dimension. Material and surface finish each have a
+separate GAP row: nominal geometry does not verify an alloy or coating. The
+printed no-finish dash is retained as NONE, not treated as a measurement. This module does not enable SHA insertion or
 establish geometry coverage; the recipes and probe integration remain pending.
 
 `src/cast_proof.py` prepares a separate diagnostic front-view calibration for
