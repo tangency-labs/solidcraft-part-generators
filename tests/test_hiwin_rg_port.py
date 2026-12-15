@@ -46,6 +46,36 @@ class RGIndependentRows(unittest.TestCase):
         cls.check = importlib.import_module('rg_check_test.check')
         cls.proof = importlib.import_module('rg_check_test.proof')
 
+    def test_body_inventory_and_closure_evidence(self):
+        for code in ('RGR15R160', 'RGW45CC', 'RGH20HA2R1000ZAH'):
+            part = rg.parse(code)
+            names = (['Rail'] if part.kind != 'block' else [])
+            names += [f'Block {i+1}'+suffix for i in range(part.n_blocks)
+                      for suffix in ('', ' front end envelope (appearance, approximate)',
+                                     ' rear end envelope (appearance, approximate)',
+                                     ' grease fitting (appearance, approximate)')]
+            bodies = [dict(name=name, closed=True) for name in names]
+            def statuses(items):
+                return {row[1]: row[0] for row in self.check.evaluate(
+                    part, dict(bodies=items), {}).rows}
+            with self.subTest(code=code):
+                rows = statuses(bodies)
+                self.assertEqual(rows['expected body inventory'], True)
+                self.assertEqual(rows['unique measured body names'], True)
+                self.assertTrue(all(rows[name+' closed solid'] == True for name in names))
+                self.assertEqual(statuses(bodies[:-1])['expected body inventory'], False)
+                self.assertEqual(statuses(bodies+[dict(name='Unexpected', closed=True)])[
+                    'expected body inventory'], False)
+                self.assertEqual(statuses(bodies+[bodies[0]])[
+                    'unique measured body names'], False)
+                for evidence in (False, None):
+                    changed = [dict(body) for body in bodies]
+                    changed[0]['closed'] = evidence
+                    self.assertEqual(statuses(changed)[names[0]+' closed solid'], False)
+                changed = [dict(body) for body in bodies]
+                changed[0].pop('closed')
+                self.assertEqual(statuses(changed)[names[0]+' closed solid'], False)
+
     def test_rail_cylinders_are_measured(self):
         p = rg.parse('RGR15R160')
         faces = [{'cylinder': dict(origin=[p.end_distance+i*p.rail['P'], 0, 10],

@@ -6,8 +6,24 @@ from .catalogue import DATA
 
 def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(), channel_margins=()):
     """Only body bounds and measured cylinder axes supply actual dimensions."""
-    bodies = {b['name']: b for b in measurement['bodies']}
+    measured = measurement['bodies']
+    bodies = {b['name']: b for b in measured}
     rows = Rows()
+    expected_names = ({'Rail'} if part.kind != 'block' else set())
+    for i in range(part.n_blocks):
+        expected_names.update(f'Block {i+1}'+suffix for suffix in (
+            '', ' front end envelope (appearance, approximate)',
+            ' rear end envelope (appearance, approximate)',
+            ' grease fitting (appearance, approximate)'))
+    source = 'S17 p.152-153 ordering configuration; p.166/168 body envelopes'
+    # Check the raw list before indexing it: duplicate names would otherwise
+    # overwrite evidence and let an additional solid escape the dimension rows.
+    rows.eq('unique measured body names', len(measured), len(bodies), source)
+    rows.true('expected body inventory', set(bodies) == expected_names, source,
+              'Includes separately named approximate end components and fittings.')
+    for name in sorted(expected_names):
+        rows.true(name+' closed solid', bodies.get(name, {}).get('closed') is True,
+                  source, 'Missing closure evidence is not a closed solid.')
     if part.kind != 'block':
         box = bodies.get('Rail', {}).get('bbox', {})
         for axis, label, expected in [(0, 'rail length', part.rail_length), (1, 'WR', part.rail['WR']), (2, 'HR', part.rail['HR'])]:
