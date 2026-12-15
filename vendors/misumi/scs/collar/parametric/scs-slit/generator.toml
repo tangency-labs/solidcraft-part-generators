@@ -53,12 +53,6 @@ page = "2019 US p.332"
 status = "needs_review"
 note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
 
-[rows."8-8"]
-source = "US332"
-page = "2019 US p.332"
-status = "needs_review"
-note = "Incomplete: chamfers, clamp thread not modeled; bore uses midpoint of printed deviations; Z uses printed lower bound"
-
 [rows."8-12"]
 source = "US332"
 page = "2019 US p.332"

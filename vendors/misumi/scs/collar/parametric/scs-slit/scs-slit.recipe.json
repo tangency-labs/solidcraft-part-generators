@@ -338,23 +338,6 @@
     {
       "command": "config.row",
       "params": {
-        "name": "8-8",
-        "values": {
-          "param:bore_d": "8",
-          "param:width": "8",
-          "param:outer_d": "25",
-          "param:slit_w": "3",
-          "param:slit_end": "7",
-          "param:screw_x": "8",
-          "param:counterbore_y": "5",
-          "param:clearance_d": "3.4",
-          "param:head_r": "3"
-        }
-      }
-    },
-    {
-      "command": "config.row",
-      "params": {
         "name": "8-12",
         "values": {
           "param:bore_d": "8",

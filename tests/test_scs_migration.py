@@ -33,7 +33,7 @@ class SlitStandardTranscription(unittest.TestCase):
         self.assertEqual(len({(r['D'], r['B']) for r in rows}), 45)
         alternatives = {(r['D'], r['B']) for r in rows
                         if any('/' in r[k] for k in ('D1', 'M', 'd', 'R', 'X', 'Y'))}
-        self.assertEqual(alternatives, {('8', '10'), ('20', '15'), ('25', '15')})
+        self.assertEqual(alternatives, {('8', '8'), ('8', '10'), ('20', '15'), ('25', '15')})
         for r in rows:
             with self.subTest(size=(r['D'], r['B'])):
                 self.assertEqual(r['source'], 'US332')

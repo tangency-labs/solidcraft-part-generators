@@ -41,7 +41,7 @@ Data tables (every row cites a source id and page):
 - `data/shoulder-common.csv`: 14 rows
 - `data/shoulder-types.csv`: 10 rows
 - `data/shoulder.csv`: 50 rows
-- `data/slit-not-modeled.csv`: 18 rows
+- `data/slit-not-modeled.csv`: 24 rows
 - `data/slit-standard-common.csv`: 13 rows
 - `data/slit-standard.csv`: 45 rows
 - `data/split-standard-common.csv`: 12 rows
@@ -56,14 +56,14 @@ Data tables (every row cites a source id and page):
 - `data/urethane-standard.csv`: 16 rows
 - `data/urethane-types.csv`: 12 rows
 
-Sources hash: `sha256:fe41ec99867f17a633985e4ff8b29b6a509874337a92b258d8dc1ca618bd9cec` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:5d5551a74bc787536030d094c141b41bce4ada47401e48232c3d2b0d6bd9c03b` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 31.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 37.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
@@ -85,7 +85,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.scs.collar",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:fe41ec99867f17a633985e4ff8b29b6a509874337a92b258d8dc1ca618bd9cec"
+  "sources_hash": "sha256:5d5551a74bc787536030d094c141b41bce4ada47401e48232c3d2b0d6bd9c03b"
 }
 ```
 

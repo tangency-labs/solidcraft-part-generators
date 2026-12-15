@@ -90,3 +90,17 @@ class SlitDraft(unittest.TestCase):
             self.assertGreater(hi, actual)
             result = evaluate(code, {'D': actual})
             self.assertIs(next(r[0] for r in result.rows if r[1] == 'D'), True)
+
+
+class SharedPrintedCell(unittest.TestCase):
+    def test_d8_parenthesized_x_spans_both_widths(self):
+        # US p.332: X is one merged cell across B8 and B10. The two
+        # alternatives must survive transcription for both widths.
+        for width in ('8', '10'):
+            row = next(r for r in _rows('slit-standard')
+                       if r['D'] == '8' and r['B'] == width)
+            self.assertEqual(row['X'], '8/7')
+            for typ in row['types'].split('|'):
+                with self.subTest(code=typ + '8-' + width):
+                    with self.assertRaisesRegex(ValueError, 'parenthesized'):
+                        slit_selection(typ + '8-' + width)

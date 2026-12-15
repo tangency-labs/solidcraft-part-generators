@@ -66,10 +66,10 @@ The original dots and stars remain in the data; no rule has been chosen to
 resolve that contradiction. Steel and stainless model support is registered below; aluminum remains refused.
 
 The registered `parametric/scs-slit/` draft now contains a named-feature
-SolidCraft recipe and Rhai reader for 39 unambiguous p.332 size rows (168
+SolidCraft recipe and Rhai reader for 38 unambiguous p.332 size rows (162
 available ordering combinations). It cuts the shaft bore, clamping slit,
 clearance hole and screw-head seat from a cylindrical blank. Z uses the lower
-end of the printed interval, without changing the source interval. The three
+end of the printed interval, without changing the source interval. The four
 rows with parenthesized alternatives are refused pending interpretation.
 `src/tables.py` reproduces its availability table; `slit_selection()` selects
 source rows independently of the design. Recipe and source parity have offline
@@ -139,10 +139,13 @@ observes bore and shoulder diameters from three distinct coaxial cylinders;
 ambiguous surfaces remain GAPs. Threads, chamfers, bounded-face measurements,
 per-size overlays and CI geometry validation remain outstanding.
 
-`data/slit-not-modeled.csv` explicitly lists the 18 valid ordering combinations
-from the three parenthesized p.332 rows excluded from the draft. The slit reader
+`data/slit-not-modeled.csv` explicitly lists the 24 valid ordering combinations
+from the four parenthesized p.332 rows excluded from the draft. The slit reader
 returns their stated reason from a reproducible exclusion table. These codes
 are absent from the valid sample list; no catalog dimension is inferred.
 Offline sample coverage checks every valid code against exactly one reader
 availability row and recipe configuration. SolidCraft CI execution is still
 required, including the refusals reported in the supplied CI feedback.
+
+The printed X = 8 (7) cell spans D8/B8 and D8/B10. Both widths retain
+the alternative and are excluded until material applicability is resolved.

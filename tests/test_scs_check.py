@@ -28,7 +28,7 @@ class SlitRequirements(unittest.TestCase):
                     result = evaluate(code, dict(good, **{label: actual}))
                     failures = [row[1] for row in result.rows if row[0] is False]
                     self.assertEqual(failures, [label], (code, actual))
-        self.assertEqual(len(seen), 39)
+        self.assertEqual(len(seen), 38)
 
     def test_nominal_bore_does_not_satisfy_positive_deviations(self):
         _, bounds, _ = requirements('SCS3-8')
