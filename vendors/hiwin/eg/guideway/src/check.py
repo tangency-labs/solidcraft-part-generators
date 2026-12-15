@@ -136,7 +136,7 @@ def check(part, design, out):
                      .005, rail_source)
         rows.gap('Rail mass kg/m (model volume mm3 shown)', RAIL_MASS[part.size],
                  bodies.get('Rail', {}).get('volume_mm3'), rail_source+' Weight',
-                 'Raceway material removal is not modeled; envelope volume cannot establish catalog rail mass')
+                 'No cited material density is available; raceway material removal is not modeled. Envelope volume cannot establish catalog rail mass')
     if part.block:
         offset = 2 if part.kind != 'block' else 1
         for i in range(part.n_blocks):
@@ -292,5 +292,5 @@ def check(part, design, out):
                           else f'Block {block_index+1} mass kg (model steel volume mm3 shown)')
             rows.gap(mass_label, BLOCK_MASS[part.series][part.size][part.load == 'C'],
                      bodies.get(f'Block {block_index+1}', {}).get('volume_mm3'), block_source+' Weight',
-                     'Plastic end caps and seals are excluded; raceway and recirculation voids are not modeled')
+                     'No cited material densities are available; plastic end caps and seals are excluded, and raceway and recirculation voids are not modeled')
     return rows
