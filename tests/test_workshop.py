@@ -200,3 +200,12 @@ class Workshop(unittest.TestCase):
             (g.dir / 'sources.toml').symlink_to('data/real.csv')
             with self.assertRaisesRegex(ValueError, 'symbolic link'):
                 workshop.package_files(g, self.pkg)
+
+    def test_template_without_ordering_code_prefix_is_refused(self):
+        for pattern in ("{n: int 1..9}", "[-AB]{n: int 1..9}"):
+            with self.subTest(pattern=pattern):
+                write(self.pkg, 'generator.toml', MANIFEST + '\n[[template]]\npattern = "' + pattern + '"\n')
+                self.refused(f"package test-part template 2 {pattern!r}: "
+                             "must yield non-empty ordering-code prefixes")
+                self.assertFalse((self.root / 'dist').exists())
+                self.assertFalse((self.pkg / 'part.sc').exists())
