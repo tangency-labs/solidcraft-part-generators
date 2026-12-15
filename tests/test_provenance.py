@@ -155,6 +155,20 @@ class ProvenanceTool(unittest.TestCase):
         r = self.run_("--check")
         self.assertEqual((r.returncode, r.stdout, r.stderr), (0, "", ""))
 
+    def test_new_spec_results_require_provenance_refresh(self):
+        d = self.gen(checked=False)
+        self.assertEqual(self.run_(d).returncode, 0)
+        self.assertEqual(self.run_("--check").returncode, 0)
+        # A successful build adds records even when no catalog input changed.
+        write(self.root, f"{d}/checks/0.57.0/AB-1.txt", "1/1 passed\n")
+        stale = self.run_("--check")
+        self.assertEqual(stale.returncode, 1)
+        self.assertIn(f"STALE  {d}/PROVENANCE.md", stale.stdout)
+        self.assertEqual(self.run_(d).returncode, 0)
+        self.assertEqual(self.run_("--check").returncode, 0)
+        page = (self.root / d / "PROVENANCE.md").read_text()
+        self.assertIn("SolidCraft 0.57.0: 1 of 1 dimension rows match", page)
+
     def test_check_missing_and_stale_never_writes(self):
         d = self.gen()
         p = self.root / d / "PROVENANCE.md"
