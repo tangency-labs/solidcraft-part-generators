@@ -91,6 +91,9 @@ source; the design authored in SolidCraft and committed as its recipe; `tools/ch
 with its `checks/` results committed; the drawing-free proof (`tools/proof <code> --public`: `PROOF-<CODE>.md`) committed and its summary in the pull request; the preview, provenance and index regenerated; and
 a row added to the table above.
 
+Every design template must yield non-empty ordering-code prefixes: SolidCraft uppercases the leading literal text, drops separators (`-`, `_`, space, `/`, `.`), and expands the next choice or letter-map field into at most 64 prefixes.
+`tools/lint` rejects templates that start with an optional part or an unrestricted field before any literal or choice, and warns when a leading choice has more than 64 values.
+
 ## Parts-library release
 
 `library.toml` and `tools/release` pack every Checked generator into one parts-library release for SolidCraft's Parts
