@@ -16,6 +16,7 @@ from runtime import registry, provenance, privacy, fieldtemplate, spelling, mark
 from runtime import registry, provenance, privacy, fieldtemplate, spelling, code_duplicates
 from runtime import registry, provenance, privacy, fieldtemplate, spelling, record_consistency
 from runtime import registry, provenance, privacy, fieldtemplate, spelling, recipe_static
+from runtime import registry, provenance, privacy, fieldtemplate, spelling, rhai_static
 
 CAD = {".step", ".stp", ".iges", ".igs", ".x_t", ".x_b", ".sldprt", ".sldasm", ".ipt", ".iam", ".catpart", ".prt", ".3dm", ".dwg", ".dxf", ".stl", ".sat", ".f3d"}
 IMG = {".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp", ".tif", ".tiff", ".ico", ".svg", ".pdf"}
@@ -72,6 +73,9 @@ for p in files():
         ok = (p.name in ("icon.svg", "preview.png") and len(parts) == 5) or (ext == ".png" and "shots" in parts) or p.name == "LICENSE" \
             or rel.as_posix() == "library-card.png"  # the library's card picture, built by tools/card from our previews
         if not ok: bad(f"{rel}: image or document file outside icon.svg / preview.png / shots/ / library-card.png (no vendor logos or photos)")
+    if p.name == "generator.rhai" and p.parent.parent.name == "parametric":
+        for error in rhai_static.check(p.read_text()):
+            bad(f"{rel}: {error}")
     data = p.read_bytes()
     if ext == ".svg" and b"<image" in data:
         bad(f"{rel}: svg embeds a raster image")
