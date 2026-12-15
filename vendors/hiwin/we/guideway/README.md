@@ -16,9 +16,12 @@ guarantee level. CI builds the designs and runs the checks.
 
 - `H` is the square block (`CA`, p.73), `W` the flange block (`CC`, p.74). `R` rails are bolted from the top, `T` rails
   from the bottom (p.75).
-- Blocks and rails sold alone take preload Z0 or ZA and accuracy C, H or P. ZB, SP and UP belong to rails with blocks.
+- Blocks sold alone take preload Z0 or ZA and accuracy C, H or P. Rails sold alone have no preload field and take
+  accuracy C, H or P. ZB, SP and UP belong to rails with blocks.
 - Rail length is 100 to 4000 mm with equal end distances (p.72, Eq.2.3). A length whose end hole would break out of the
   end face is refused.
+- Input choices list the family-wide values on p.62; the reader enforces these part-specific restrictions.
+  `SS` names standard protection (no suffix in the ordering code, p.68); `NONE` means no rail option.
 - The roman numeral counts matched rails (none for one rail). One rail is drawn.
 - Refused: special `E` blocks and rails, repeated or conflicting options, `RC` on a lone block, and blocks that do not
   fit on the rail at their maximum protected length (p.69).
