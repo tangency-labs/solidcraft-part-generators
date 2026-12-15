@@ -14,17 +14,17 @@ class Prefixes(unittest.TestCase):
         cases = [
             ("MGN{size}{tail: rest}", {"size": [7, 9, 12, 15]}, ["MGN7", "MGN9", "MGN12", "MGN15"]),
             ("{series}{ordering_code: text 1..32}", {"series": ["QH", "HGR"]}, ["QH", "HGR"]),
-            ("[K:fixed]{x: int 1..9}", {}, [""]),
+            ("[K:fixed]{x: int 1..9}", {}, []),
             ("{kind: C=standard, H=heavy}{x: int 1..9}", {}, ["C", "H"]),
             (r"a-b_c /d.e\-{n: int 1..9}", {}, ["ABCDE"]),
             ("AB[K:fixed]{x: int 1..9}", {}, ["AB"]),
-            ("{x: text 1..32}ABC", {}, [""]),
-            ("{x: int 1..9}ABC", {}, [""]),
-            ("{x: decimal 1..9}ABC", {}, [""]),
+            ("{x: text 1..32}ABC", {}, []),
+            ("{x: int 1..9}ABC", {}, []),
+            ("{x: decimal 1..9}ABC", {}, []),
             ("{a: A|B}{b: C|D}", {}, ["A", "B"]),
-            ("", {}, [""]),
+            ("", {}, []),
             ("{a}", {"a": []}, []),
-            ("{a}", {"a": ["-"]}, [""]),
+            ("{a}", {"a": ["-"]}, []),
         ]
         for pattern, choices, expected in cases:
             with self.subTest(pattern=pattern):

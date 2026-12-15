@@ -341,7 +341,9 @@ def prefixes(template):
     """Return up to 64 discovery prefixes from a parsed Template.
 
     Stop at the first nonliteral element, expanding a choice or letter map
-    once. Large choices emit a warning with their full value count.
+    once. Large choices emit a warning with their full value count. An empty
+    prefix (SolidCraft lists it as "", which picks nothing) is left out, so a
+    template with no usable prefix gives [].
     """
     import warnings
     leading = ""
@@ -355,9 +357,9 @@ def prefixes(template):
             if len(values) > 64:
                 warnings.warn(f"leading {field.kind} has {len(values)} values; only the first 64 yield prefixes",
                               stacklevel=2)
-            return [leading + _norm(v) for v in values[:64]]
+            return [p for p in (leading + _norm(v) for v in values[:64]) if p]
         break
-    return [leading]
+    return [leading] if leading else []
 
 class TemplateSet:
     """Several templates tried in order: the first complete match wins."""

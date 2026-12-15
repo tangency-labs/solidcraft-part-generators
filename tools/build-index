@@ -65,7 +65,7 @@ for g in gens:
         prefixes = list(dict.fromkeys(prefix
                         for design in model.package_dirs(g)
                         for template in fieldtemplate.load(design).templates
-                        for prefix in fieldtemplate.prefixes(template) if prefix))
+                        for prefix in fieldtemplate.prefixes(template)))
     entries.append({"id": g.id, "name": m["name"], "version": m["version"], "kind": m["kind"], "min_host_version": m["min_host_version"],
                     "vendor": d.get("vendor", ""), "labels": d.get("labels", []), "keywords": d.get("keywords", []),
                     "prefixes": prefixes, "matches": ms, "path": str(g.dir.relative_to(ROOT)), "level": level, "sources_hash": provenance.sources_hash(g)})
