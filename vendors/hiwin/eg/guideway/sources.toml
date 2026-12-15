@@ -207,7 +207,7 @@ note = "Measured independently from p.59 vector line endpoints, not copied from 
 [[dimension]]
 id = 1218
 item = "EGH drawn-only straight top corner run and drop, all five sizes"
-value = "See FRONT-CORNERS-H.md; not consumed by the recipe"
+value = "See data/egh_corners.csv and FRONT-CORNERS-H.md; consumed by the EGH steel profile"
 source = ["S15"]
 source_text = "S15 printed p.57 front section, EGH-SA/CA"
 page = "p.57 table (1) and front section"

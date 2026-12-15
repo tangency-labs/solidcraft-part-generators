@@ -54,3 +54,9 @@ from printed p.59 (source dimension 1217). Reproduce with the same command
 and `--mount B`. These use the B artwork, not the A measurements, and
 retain separate two-axis scale ratios and endpoint uncertainty. Neither
 report establishes the flange underside or replaces printed T/T1.
+
+The EGH steel profile now consumes the two-axis top corner measurements in
+data/egh_corners.csv (source dimension 1218, printed p.57). Separate internal
+_H configurations select that profile while retaining the rectangular EGW
+profile. Both corners use the measured run and drop without back-solving;
+these are not printed dimension checks. End caps remain approximate.

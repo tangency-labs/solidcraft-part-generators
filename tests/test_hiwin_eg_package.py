@@ -113,6 +113,8 @@ class EgPackage(unittest.TestCase):
             'solid.cylinder': ('diameter', 'height', 'base'),
             'sketch.create': ('plane',),
             'sketch.point': ('point',),
+            'sketch.line': ('points',),
+            'solid.extrude': ('distance',),
             'solid.hole': ('diameter', 'depth', 'cb_depth', 'cb_diameter'),
             'solid.pattern.rectangular': ('dir1', 'count1', 'spacing1'),
         }

@@ -36,19 +36,20 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1215 | Lubrication fitting transverse envelope width and height | 1 mm |  | - | approximate |
 | 1216 | EGW-A drawn-only straight outer wall endpoint widths, all five sizes | See FRONT-WALLS.md; not consumed by the recipe | S15 | p.58 table (2) and front section | measured |
 | 1217 | EGW-B drawn-only straight outer wall endpoint widths, all five sizes | See FRONT-WALLS-B.md; not consumed by the recipe | S15 | p.59 table (3) and front section | measured |
-| 1218 | EGH drawn-only straight top corner run and drop, all five sizes | See FRONT-CORNERS-H.md; not consumed by the recipe | S15 | p.57 table (1) and front section | measured |
+| 1218 | EGH drawn-only straight top corner run and drop, all five sizes | See data/egh_corners.csv and FRONT-CORNERS-H.md; consumed by the EGH steel profile | S15 | p.57 table (1) and front section | measured |
 
 Data tables (every row cites a source id and page):
 
 - `data/configurations.csv`: 21 rows
 - `data/egh.csv`: 5 rows
+- `data/egh_corners.csv`: 5 rows
 - `data/egw.csv`: 5 rows
 - `data/masses.csv`: 10 rows
 - `data/params.csv`: 5 rows
 - `data/rails.csv`: 5 rows
 - `data/refusals.csv`: 8 rows
 
-Sources hash: `sha256:28bfaefdf9ecc6a75a4efea0005408395c6ad4b67d2df28945eba0710b050857` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:6bf31cb7543d271d479db6fb9bb24f76ce89feb4c50f22faa78af6af257dc970` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -64,6 +65,7 @@ Sources hash: `sha256:28bfaefdf9ecc6a75a4efea0005408395c6ad4b67d2df28945eba0710b
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalogue dimension:
 
+- EGH steel top corners are drawn-only measurements from S15 p.57, with two-axis endpoint uncertainty; the schematic is not to scale (see FRONT-CORNERS-H.md)
 - Catalog envelopes only: flange outline, ball raceways, seals and end-cap shape not modeled; lubrication fitting shape is appearance, approximate
 - End extensions are appearance, approximate; no split into caps and seals
 - Nominal mounting bores only; thread helices not modeled
@@ -79,7 +81,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.eg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:28bfaefdf9ecc6a75a4efea0005408395c6ad4b67d2df28945eba0710b050857"
+  "sources_hash": "sha256:6bf31cb7543d271d479db6fb9bb24f76ce89feb4c50f22faa78af6af257dc970"
 }
 ```
 

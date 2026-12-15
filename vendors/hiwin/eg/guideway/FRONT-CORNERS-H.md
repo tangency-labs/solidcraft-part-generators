@@ -14,4 +14,4 @@ Straight top corner lines only; not a complete profile or printed dimensions.
 
 Uncertainties sum two endpoint half-stroke bounds per axis. Unequal x/y ratios
 show that the schematic is not to scale. No back-solving or geometry-match claim.
-These readings are not yet consumed by the recipe; other profile details remain unaudited.
+The EGH steel profile consumes these readings from data/egh_corners.csv. End caps remain approximate; other profile details remain unaudited.

@@ -157,7 +157,8 @@ class EgCatalogue(unittest.TestCase):
             (DIR / 'parametric/eg-guideway/eg-guideway.recipe.json').read_text())['commands']
                 if c['command'] == 'config.row'}
         codes = {line.split('#')[0].strip() for line in (DIR / 'codes.txt').read_text().splitlines()}
-        self.assertEqual(rows, {c for c in codes if c and not c.startswith('!')})
+        self.assertEqual({r for r in rows if not r.endswith('_H')},
+                         {c for c in codes if c and not c.startswith('!')})
 
     def test_check_never_echoes_an_unmeasured_dimension(self):
         import importlib

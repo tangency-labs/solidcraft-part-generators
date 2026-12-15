@@ -4,6 +4,8 @@ name = "HIWIN EG guideway"
 license = "CC0-1.0"
 model = "eg-guideway.sc"
 [parameters]
+corner_run = { type = "decimal", min = 0.1, max = 5, unit = "mm" }
+corner_drop = { type = "decimal", min = 0.1, max = 5, unit = "mm" }
 code = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9.+]" }
 rail_length = { type = "decimal", min = 100, max = 4000, unit = "mm" }
 rail_end = { type = "decimal", min = 0, max = 40, unit = "mm" }
@@ -165,3 +167,99 @@ source = "S15"
 page = "p.56,58"
 status = "needs_review"
 note = "Nonstandard symmetric ends from Eq.2.2; CI and catalog outline proof pending"
+
+[rows."EGH15SA1R280ZAC_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGH15CA1R280ZBP_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGH20CA2R1000ZAH_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGH25SA2R460ZBP_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGH30CA1R640Z0C_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGH35CA1R840ZAP_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW15CB1R160_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW20SA1R220ZAC_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW25CA2R640ZAP_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW25SB1R340_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW30CA1R760ZAH_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW35CB2R1000ZBH_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW35SA_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW15CBZAP_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGH20CA_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
+
+[rows."EGW20SA1R500_H"]
+source = "S15"
+page = "p.57"
+status = "needs_review"
+note = "Internal EGH corner profile configuration; drawn-only dimension 1218"
