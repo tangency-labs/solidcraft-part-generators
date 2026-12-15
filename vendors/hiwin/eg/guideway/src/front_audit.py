@@ -10,9 +10,8 @@ from .catalogue import _EGW, _EGH
 from . import proof
 from runtime.table import num
 
-CLIP = [63, 358, 157, 394]
-FRONT_VIEWS = {"A": (58, CLIP), "B": (59, [89, 349, 185, 384]),
-               "H": (57, [84.8, 352, 149.6, 387.4])}
+FRONT_VIEWS = proof.FRONT_VIEWS
+CLIP = FRONT_VIEWS["A"][1]
 
 
 def slope_widths(segments, width, height):

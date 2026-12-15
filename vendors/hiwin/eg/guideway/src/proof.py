@@ -1,4 +1,4 @@
-"""Diagnostic rail end sections and block top-face overlays."""
+"""Diagnostic rail and block front sections, with retained top-view registrations."""
 from .catalogue import parse
 
 URL = 'https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf'
@@ -29,14 +29,28 @@ BLOCK_DRAWINGS = {
 }
 
 
+# Front section clips exclude the rail below H1. Printed W and H-H1
+# independently scale the section; load variants share the front artwork.
+FRONT_VIEWS = {"A": (58, [63, 358, 157, 394]),
+               "B": (59, [89, 349, 185, 384]),
+               "H": (57, [84.8, 352, 149.6, 387.4])}
+FRONT_DRAWINGS = {
+    (series, size, load, mount): dict(
+        url=URL, page=FRONT_VIEWS["H" if series == "EGH" else mount][0]+2,
+        clip=FRONT_VIEWS["H" if series == "EGH" else mount][1], stroke_pt=.5)
+    for series, size, load, mount in BLOCK_DRAWINGS
+}
+
+
 def drawing(code):
     part = parse(code)
     if part.kind == 'block':
-        return dict(BLOCK_DRAWINGS[part.series, part.size, part.load, part.mount], plane='z',
-                    at=part.block['H'], pad=.1,
-                    size_mm=(part.block['L'], part.block['W']), origin_mm=(0, 0),
-                    source_html=f'S15 printed p.{BLOCK_VIEWS[part.series, part.load, part.mount][0]-2}, '
-                    f'{part.series}-{part.load}{part.mount} top view; schematic diagnostic')
+        return dict(FRONT_DRAWINGS[part.series, part.size, part.load, part.mount],
+                    plane='x', at=-part.block['L1']/2, pad=.1,
+                    size_mm=(part.block['W'], part.block['H']-part.block['H1']),
+                    origin_mm=(0, (part.block['H']+part.block['H1'])/2),
+                    source_html=f'S15 printed p.{FRONT_DRAWINGS[part.series, part.size, part.load, part.mount]["page"]-2}, '
+                    f'{part.series}-{part.load}{part.mount} front section; schematic diagnostic')
     return dict(DRAWINGS[part.size], plane='x', at=0, pad=.1,
                 source_html='S15 printed p.58, rail end section only')
 
@@ -78,9 +92,9 @@ def dimensions(code, props, drw):
     if part.kind == 'block':
         page = 57 if part.series == 'EGH' else 59 if part.mount == 'B' else 58
         table = page-56
-        return [dict(item=label, tier=1, printed=part.block[label], drawing=None,
-                     ours=actual, tol=.005, note=f'S15 printed p.{page} table ({table}) block columns')
-                for label, actual in [('L', u1-u0), ('W', v1-v0)]]
+        return [dict(item=label, tier=1, printed=(part.block['H']-part.block['H1'] if label == 'H-H1' else part.block[label]), drawing=None,
+                     ours=actual, tol=.005, note=f'S15 printed p.{page} table ({table}) block columns; H-H1 is the difference of printed datums')
+                for label, actual in [('W', u1-u0), ('H-H1', v1-v0)]]
     return [dict(item=label, tier=1, printed=part.rail[label], drawing=None,
                  ours=actual, tol=.005, note='S15 printed p.57 table (1) rail columns')
             for label, actual in [('WR', u1-u0), ('HR', v1-v0)]]
@@ -93,14 +107,14 @@ def independent(code, props, build):
 def notes(code, props, drw):
     if parse(code).kind == 'block':
         return [
-            'Diagnostic top-view artwork for the ordered load and mounting variant. Printed '
-            'L across and W down set two independent scales; each axis independently places '
-            'the outline in model XY with the page raster. Schematic artwork is not a '
+            'Diagnostic front-section artwork for the ordered mounting variant. Printed '
+            'W across and H-H1 up set two independent scales; each axis independently places '
+            'the outline in model YZ with the page raster. Schematic artwork is not a '
             'dimensioned profile; outline differences remain expected.',
             f"Drawing x/y scale ratio: {drw['scale_x_vs_y']:.5f}; "
             f"conservative half-stroke uncertainty: {drw['stroke_mm']/2:.4f} mm. "
             'The schematic is not to scale when this ratio differs from 1. No back-solving.',
-            'Section at the existing top face Z=H. End hardware, flange contours and raceways '
+            'Section at the steel front face X=-L1/2. End hardware, flange contours and raceways '
             'are omitted; this overlay does not establish a catalog match.',
             'Mass is a declared GAP; no density or passing mass comparison is claimed.',
         ]

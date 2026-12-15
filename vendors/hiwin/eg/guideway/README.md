@@ -34,9 +34,10 @@ LANE-NOTES.md for unresolved dimensions, grammar coverage and proof gaps.
 No historical workbench check or review is presented as validation of this recipe.
 
 Diagnostic overlays cover each rail size and each EGH/EGW block size. Block
-overlays select separate SA/CA or SB/CB top views for the ordered mounting
-and load type. Printed L and W establish two independent scales; the outline
-uses the two scales independently and reports their ratio. Expected outline differences remain
-visible. The section is
-at the existing top face Z=H. These overlays do not prove omitted end hardware
-or flange contours. Finished public proofs and validation of future geometry changes require CI.
+overlays use the front section for the ordered mounting type. Printed W and
+the difference H−H1 establish two independent scales; the outline and raster
+use these scales together and report their ratio. The section is at the steel
+front face X=−L1/2, with its vertical center at (H+H1)/2. Top-view registrations
+remain available in the proof module. These diagnostic overlays do not prove
+omitted raceways or flange contours. Finished public proofs and geometry
+validation require CI.

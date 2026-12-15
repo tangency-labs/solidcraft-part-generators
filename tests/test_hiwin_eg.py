@@ -265,16 +265,16 @@ class EgCatalogue(unittest.TestCase):
                         code = f'{series}{size}{load}{mount}'
                         part = eg.parse(code)
                         spec = proof.drawing(code)
-                        self.assertEqual((spec['plane'], spec['at']), ('z', part.block['H']))
+                        self.assertEqual((spec['plane'], spec['at']), ('x', -part.block['L1']/2))
                         self.assertEqual(spec['page'], 59 if series == 'EGH' else (60 if mount == 'A' else 61))
                         self.assertIn(f'{series}-{load}{mount}', spec['source_html'])
                         other_load = 'C' if load == 'S' else 'S'
-                        self.assertNotEqual(spec['clip'], proof.drawing(
+                        self.assertEqual(spec['clip'], proof.drawing(
                             f'{series}{size}{other_load}{mount}')['clip'])
-                        self.assertEqual(spec['size_mm'], (part.block['L'], part.block['W']))
-                        self.assertEqual(spec['origin_mm'], (0, 0))
-                        dims = proof.dimensions(code, {'bbox': [-part.block['L']/2,
-                            part.block['L']/2, -part.block['W']/2, part.block['W']/2]}, {})
+                        self.assertEqual(spec['size_mm'], (part.block['W'], part.block['H']-part.block['H1']))
+                        self.assertEqual(spec['origin_mm'], (0, (part.block['H']+part.block['H1'])/2))
+                        dims = proof.dimensions(code, {'bbox': [-part.block['W']/2,
+                            part.block['W']/2, part.block['H1'], part.block['H']]}, {})
                         self.assertTrue(all(d['ours'] == d['printed'] for d in dims))
 
     def test_reader_tables_have_unique_keys(self):
@@ -697,14 +697,14 @@ class EgBlockOverlay(unittest.TestCase):
                             code = f'{series}{size}{load}{mount}'
                             part = eg.parse(code)
                             result = proof.outline(code, None, proof.drawing(code))
-                            self.assertEqual(calls[-1][4], (part.block['L'], part.block['W']))
+                            self.assertEqual(calls[-1][4], (part.block['W'], part.block['H']-part.block['H1']))
                             sx, sy = 11/12, 1.1
                             self.assertEqual(result['raster_clip_mm'], original['clip_mm'])
-                            for actual, expected in zip(result['raster_transform'], [sx, 0, 0, sy, 0, 0]):
+                            for actual, expected in zip(result['raster_transform'], [sx, 0, 0, sy, 0, (part.block['H']+part.block['H1'])/2*(sy-1)]):
                                 self.assertAlmostEqual(actual, expected)
                             for actual, expected in zip(result['segments'][0][1], path[0][1]):
                                 self.assertAlmostEqual(actual[0], expected[0]*sx)
-                                self.assertAlmostEqual(actual[1], expected[1]*sy)
+                                self.assertAlmostEqual(actual[1], (expected[1]-(part.block['H']+part.block['H1'])/2)*sy+(part.block['H']+part.block['H1'])/2)
                             self.assertAlmostEqual(result['stroke_mm'], .22)
                             self.assertAlmostEqual(result['all_paths_mm'][0][1], .22)
                             self.assertEqual(result['scale_x_vs_y'], 1.2)
