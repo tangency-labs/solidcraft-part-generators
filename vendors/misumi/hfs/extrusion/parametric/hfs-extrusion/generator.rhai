@@ -290,9 +290,10 @@ fn describe_part(ptype, tok, prof, mk, surface, material, length, r, d, tap_thre
     let groove = groove_sentence(prof, mk != "");
     let vh = table("sections", prof, "void_hw");
     let vp = table("sections", prof, "void_hw_printed");
+    let vr = table("sections", prof, "void_r");
     if vh != () && vh != "" {
         if vp == "1" { groove += "; the central cavities (their shoulder height and rounds) are measured from the drawing, not a printed dimension"; }
-        else if table("sections", prof, "void_r") != () && table("sections", prof, "void_r") != "" && num(table("sections", prof, "void_r")) == 0.0 {
+        else if vr != () && vr != "" && num(vr) == 0.0 {
             groove += "; the central cavity (its width, its shoulder height, back-solved from the printed sectional area, and its chamfers) is measured from the drawing, not a printed dimension";
         }
         else { groove += "; the central cavity (its width, shoulder height and rounds) is measured from the drawing, not a printed dimension"; }

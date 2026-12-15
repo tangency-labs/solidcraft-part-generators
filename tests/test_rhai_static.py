@@ -1,0 +1,73 @@
+"""Offline reader budgets and unit-returning method misuse."""
+import unittest
+from pathlib import Path
+from runtime import rhai_static as r
+
+
+class RhaiStaticTests(unittest.TestCase):
+    def test_top_boundary(self):
+        for n, valid in ((5, True), (6, False)):
+            source = 'f(' * n + 'x' + ')' * n + ';'
+            self.assertEqual(not r.check(source), valid)
+            self.assertEqual(r.budgets(source)[0][1], 2 + 2*n)
+
+    def test_collection_and_operator_boundaries(self):
+        for opening, closing in (('[', ']'), ('#{x:', '}'), ('s.method(', ')')):
+            for n, valid in ((5, True), (6, False)):
+                with self.subTest(opening=opening, n=n):
+                    self.assertEqual(not r.check(opening*n + 'x' + closing*n + ';'), valid)
+        for n, valid in ((10, True), (11, False)):
+            self.assertEqual(not r.check('+'.join(['x']*(n+1)) + ';'), valid)
+
+    def test_function_boundary(self):
+        for n, valid in ((5, True), (6, False)):
+            source = 'fn f() { ' + 'g(' * n + 'x' + ')' * n + '; }'
+            self.assertEqual(not r.check(source), valid)
+            self.assertEqual(r.budgets(source)[1][1], 4 + 2*n)
+
+    def test_collections_methods_and_blocks(self):
+        for source in ('f(g(x))', 's.method(g(x))', '[[x]]', '#{x: #{y: x}}',
+                       'if x { if y { x; } }'):
+            with self.subTest(source=source):
+                self.assertEqual(r.measure(source), 6)
+        self.assertEqual(r.measure('if x { y; } else if z { if w { y; } }'), 6)
+
+    def test_binary_chains_and_siblings(self):
+        self.assertEqual(r.measure('a+b+c'), 4)
+        self.assertEqual(r.measure('f(a+b+c, x+y)'), 6)
+        self.assertEqual(r.measure('f(a+b, c+d); f(e+f);'), 5)
+        self.assertEqual(r.measure('x += y;'), 2)
+        self.assertEqual(r.measure('a << b & c'), 4)
+
+    def test_comments_strings_and_templates(self):
+        for source in ('/* f(((( /* nested */ */ x;', '// (((\nx;',
+                       '"escaped \\" (((";', "'(';", '`literal (((`;'):
+            self.assertFalse(r.check(source))
+            self.assertLessEqual(r.measure(source), 2)
+        self.assertTrue(r.check('`${' + 'f('*6 + 'x' + ')'*6 + '}`'))
+        self.assertTrue(r.mutation_errors('`${s.trim()}`'))
+
+    def test_mutators(self):
+        for method in r.MUTATORS:
+            for source in (f'let x = s.{method}();', f's.{method}().len();',
+                           f'f(s.{method}());', f'return s.{method}();',
+                           f's.len().{method}();', f'if s.{method}() {{ }}'):
+                with self.subTest(source=source):
+                    self.assertTrue(r.mutation_errors(source))
+            self.assertFalse(r.mutation_errors(f's.{method}();'))
+            self.assertFalse(r.mutation_errors(f'if x {{ s.{method}(); }}'))
+        self.assertFalse(r.mutation_errors('let x = s.to_upper().to_string();'))
+        self.assertFalse(r.mutation_errors('// s.trim().len()\n"s.trim()";'))
+
+    def test_function_separation_and_unbalanced_body(self):
+        source = 'fn a() { f(x); } fn b() { g(x); } f(x);'
+        self.assertEqual(r.budgets(source), [('top level', 4, 12), ('a', 6, 14), ('b', 6, 14)])
+        self.assertTrue(r.check('fn bad() {'))
+
+    def test_all_packages(self):
+        root = Path(__file__).resolve().parents[1]
+        paths = list(root.glob('vendors/**/parametric/*/generator.rhai'))
+        self.assertTrue(paths)
+        for path in paths:
+            with self.subTest(package=path.parent.name):
+                self.assertEqual(r.check(path.read_text()), [])
