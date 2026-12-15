@@ -129,6 +129,26 @@ class RGIndependentRows(unittest.TestCase):
         self.assertTrue(any('block_kg' in r[1] and r[0] is not True for r in rows))
         self.assertTrue(any('H3' in r[1] and r[0] is not True for r in rows))
 
+    def test_dimension_citations_select_the_printed_series_table(self):
+        for series, mount, page, table in (('RGH', 'A', 166, 1), ('RGW', 'C', 168, 3)):
+            for size in rg.SIZES:
+                for load in ('C', 'H'):
+                    if size == '15' and load == 'H':
+                        continue
+                    for suffix in ('', '1R1000', '+ZZ'):
+                        code = f'{series}{size}{load}{mount}{suffix}'
+                        with self.subTest(code=code):
+                            part = rg.parse(code)
+                            rows = self.check.evaluate(part, {'bodies': []}, {}).rows
+                            for row in rows:
+                                if row[1].startswith('Block 1') and any(
+                                        row[1] == 'Block 1 '+label for label in
+                                        ('W', 'H', 'H1', 'L1', 'B', 'B1', 'C')):
+                                    self.assertIn(f'p.{page} table ({table})', row[5])
+                            overall = next(r for r in rows if r[1] == 'Block 1 L overall end envelope')
+                            self.assertIn('p.161 Table 2-9-22' if part.dust else
+                                          f'p.{page} table ({table})', overall[5])
+
     def test_omissions_stay_gaps_without_observed_body(self):
         from runtime.check import GAP
         p = rg.parse('RGW45CC')

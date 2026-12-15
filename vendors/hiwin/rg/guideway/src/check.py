@@ -9,6 +9,9 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
     measured = measurement['bodies']
     bodies = {b['name']: b for b in measured}
     rows = Rows()
+    block_source = ('S17 p.166 table (1) RGH-CA/HA' if part.series == 'RGH'
+                    else 'S17 p.168 table (3) RGW-CC/HC')
+    rail_source = 'S17 p.166 table (1) rail dimensions'
     expected_names = ({'Rail'} if part.kind != 'block' else set())
     for i in range(part.n_blocks):
         expected_names.update(f'Block {i+1}'+suffix for suffix in (
@@ -28,27 +31,27 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
         box = bodies.get('Rail', {}).get('bbox', {})
         for axis, label, expected in [(0, 'rail length', part.rail_length), (1, 'WR', part.rail['WR']), (2, 'HR', part.rail['HR'])]:
             actual = box['max'][axis]-box['min'][axis] if box else None
-            rows.num(label, expected, actual, .005, 'S17 p.165-168')
+            rows.num(label, expected, actual, .005, 'S17 p.165 Table 2-9-29 rail length' if label == 'rail length' else rail_source)
     for i in range(part.n_blocks):
         box = bodies.get(f'Block {i+1}', {}).get('bbox', {})
         for axis, label in [(0, 'L1'), (1, 'W')]:
-            rows.num(f'Block {i+1} {label}', part.block[label], box['max'][axis]-box['min'][axis] if box else None, .005, 'S17 p.166/168')
+            rows.num(f'Block {i+1} {label}', part.block[label], box['max'][axis]-box['min'][axis] if box else None, .005, block_source)
         for label, bound in [('H', 'max'), ('H1', 'min')]:
-            rows.num(f'Block {i+1} {label}', part.block[label], box[bound][2] if box else None, .005, 'S17 p.166/168')
+            rows.num(f'Block {i+1} {label}', part.block[label], box[bound][2] if box else None, .005, block_source)
     for i in range(part.n_blocks):
         name = f'Block {i+1}'
         boxes = [bodies.get(name+suffix, {}).get('bbox') for suffix in (
             '', ' front end envelope (appearance, approximate)',
             ' rear end envelope (appearance, approximate)')]
         actual = max(b['max'][0] for b in boxes)-min(b['min'][0] for b in boxes) if all(boxes) else None
-        rows.num(name+' L overall end envelope', part.block['L'], actual, .005, 'S17 p.161/166/168')
+        rows.num(name+' L overall end envelope', part.block['L'], actual, .005, 'S17 p.161 Table 2-9-22 dust length' if part.dust else block_source)
         box = boxes[0]
         rail_box = bodies.get('Rail', {}).get('bbox', {})
         if part.kind == 'block':
             for index, side in enumerate(('left', 'right')):
                 actual = channel_margins[index] if index < len(channel_margins) else None
                 rows.num(name+' N '+side+' channel-side overhang', part.block['N'],
-                         actual, .005, 'S17 p.166/168')
+                         actual, .005, block_source)
         else:
             # N is each overhang, not half the difference of nominal widths.
             # Separate sides also detect a displaced block or rail.
@@ -56,7 +59,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                     ('left', rail_box['min'][1]-box['min'][1] if box and rail_box else None),
                     ('right', box['max'][1]-rail_box['max'][1] if box and rail_box else None)):
                 rows.num(name+' N '+side+' rail-side overhang', part.block['N'],
-                         actual, .005, 'S17 p.166/168')
+                         actual, .005, block_source)
     def omission(label, expected, body, source, reason):
         # Like HNT: volume is evidence of a built body, not a dimension proxy.
         volume = bodies.get(body, {}).get('volume_mm3')
@@ -85,7 +88,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                     if key in ('B', 'B1', 'C1', 'T', 'T1') or key == 'C' or key == 'C_'+active or key == 'L1_'+active or key == 'L_'+active: continue
                 if expected is not None:
                     omission(name+' '+key, expected, 'Rail' if name == 'rails' and part.kind != 'block' else 'Block 1', row['source']+' '+row['page'], 'Feature not modeled independently; envelope checks do not prove this field.')
-    source = 'S17 p.165-168'
+    source = rail_source
     if part.kind != 'block':
         holes = [h for h in hole_cylinders(faces.get('Rail', [])) if abs(h['axis'][2]) > .999]
         rows.eq('rail cylindrical walls', 2*part.holes, len(holes), source)
@@ -95,7 +98,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
             for i in range(part.holes):
                 hole = candidates[i] if i < len(candidates) else None
                 rows.num(f'rail {key} {i+1} diameter', diameter, 2*hole['radius'] if hole else None, .005, source)
-                rows.num(f'rail {key} {i+1} center X', part.end_distance+i*part.rail['P'], hole['origin'][0] if hole else None, .005, source)
+                rows.num(f'rail {key} {i+1} center X', part.end_distance+i*part.rail['P'], hole['origin'][0] if hole else None, .005, 'S17 p.165 Table 2-9-29 hole pitch and end distance')
                 rows.num(f'rail {key} {i+1} center Y', 0, hole['origin'][1] if hole else None, .005, source)
         # Measure P and both end distances directly, rather than claiming that
         # checking centers against parameters also proves the length rule.
@@ -115,6 +118,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
             rows.num('rail '+label, expected, actual, .005,
                      'S17 p.165 Table 2-9-29; L = (n-1)P + 2E')
         rows.num('rail h counterbore depth', part.rail['h'], counterbore_depth, .005, source)
+    source = block_source
     for i in range(part.n_blocks):
         name = f'Block {i+1}'
         holes = [h for h in hole_cylinders(faces.get(name, [])) if abs(h['axis'][2]) > .999]
@@ -151,7 +155,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
             index = i*6+j
             actual = mounting_depths[index] if index < len(mounting_depths) else None
             rows.num(f'{name} hole {j+1} nominal bore depth', b['M_depth'], actual,
-                     .005, 'S17 p.166 l' if part.series == 'RGH' else 'S17 p.168 T1 (nominal bore depth)')
+                     .005, block_source+'; l (nominal bore depth)' if part.series == 'RGH' else block_source+'; T1 (nominal bore depth)')
         remaining = list(holes)
         for j, (x, y) in enumerate(expected):
             hole = min(remaining, key=lambda h: (h['origin'][0]-x)**2+(h['origin'][1]-y)**2) if remaining else None
