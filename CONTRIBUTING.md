@@ -155,3 +155,9 @@ To keep your own words out too (machine names, say), list them, one regular expr
 
 Import unpacked `generator.yml` artifacts with `tools/take-records <folder>`; each included generator/version exactly replaces its committed checks, including deleted reports.
 The tool rejects FAIL rows unless `--allow-fail` is given, then regenerates provenance and the catalog index locally without network or git access.
+To summarize an unpacked `generator.yml` artifact download, run `tools/check-summary <folder>`
+(no network or git access). It reports code counts by generator and SolidCraft version,
+then groups failed checks across versions with an example and affected codes. Output is
+limited to 150 lines; `--full` shows everything. Preserve the artifact directory structure
+(`vendor/series/family/checks/version/*.txt`). Build errors are only in job stdout, so
+include saved `.log` files under `spec-checks-sc-<version>/` to group those errors too.
