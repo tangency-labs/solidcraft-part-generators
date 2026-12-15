@@ -1,6 +1,6 @@
 format = "solidcraft-generator/2"
 id = "hfs-other-shapes"
-name = "MISUMI aluminium extrusions, other shapes (2019 p.2689) and 6 series 3030 to 100100 and 606030 (2014 p.2-571 to p.2-579)"
+name = "MISUMI aluminum extrusions, other shapes (2019 p.2689) and 6 series 3030 to 100100 and 606030 (2014 p.2-571 to p.2-579)"
 license = "CC0-1.0"
 model = "hfs-other-shapes.sc"
 
@@ -19,139 +19,139 @@ mill_z = { type = "int", min = 0, max = 1 }
 pattern = '{part_type}-{size}[-{length: decimal 0..999999}][-{alts}]'
 
 [rows."30A20"]
-source = "MISUMI FA catalogue S33 (sources.toml), 2019 (US) p.2689"
+source = "MISUMI FA catalog S33 (sources.toml), 2019 (US) p.2689"
 page = "p.2689"
 status = "verified"
 note = "HFS30A5-20: the base face, the slot face (its angle 30 degrees to the base) and the bore 2 position follow the printed numbers where the drawing differs by about 0.5 mm; the cavity walls, boss and rounds are read from the drawing; the cap's inner face is back-solved from the printed area within the drawing's uncertainty; the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
 
 [rows."45A20"]
-source = "MISUMI FA catalogue S33 (sources.toml), 2019 (US) p.2689"
+source = "MISUMI FA catalog S33 (sources.toml), 2019 (US) p.2689"
 page = "p.2689"
 status = "verified"
 note = "HFS45A5-20: the base face (10 from the bore axis) and the bore 2 position follow the printed numbers where the drawing differs by about 0.5 mm; the slot face keeps its drawn distance; the left wall's inner face is back-solved from the printed area within the drawing's uncertainty; the printed Ix and Iy are a declared source conflict; the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
 
 [rows."60A20"]
-source = "MISUMI FA catalogue S33 (sources.toml), 2019 (US) p.2689"
+source = "MISUMI FA catalog S33 (sources.toml), 2019 (US) p.2689"
 page = "p.2689"
 status = "verified"
 note = "HFS60A5-20: the angled faces, the cavity walls, boss and rounds are read from the drawing (it matches the printed 10, 20 and 60 degrees); the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
 
 [rows."404020"]
-source = "MISUMI FA catalogue S33 (sources.toml), 2019 (US) p.2689"
+source = "MISUMI FA catalog S33 (sources.toml), 2019 (US) p.2689"
 page = "p.2689"
 status = "verified"
 note = "HFS5-404020: the cavity, the diagonal wall and the channels are read from the drawing; the printed area and mass are a declared source conflict; the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
 
 [rows."R404020"]
-source = "MISUMI FA catalogue S33 (sources.toml), 2019 (US) p.2689"
+source = "MISUMI FA catalog S33 (sources.toml), 2019 (US) p.2689"
 page = "p.2689"
 status = "verified"
 note = "HFSR5-404020: the two cavities, the R18 inner arc and the diagonal web are read from the drawing; the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
 
 [rows."R2020"]
-source = "MISUMI FA catalogue S33 (sources.toml), 2019 (US) p.2689"
+source = "MISUMI FA catalog S33 (sources.toml), 2019 (US) p.2689"
 page = "p.2689"
 status = "verified"
 note = "HFSR5-2020: the cavity, the boss R3.5 and the bore opening are read from the drawing; the printed area, mass and moments are declared source conflicts; end tapping is refused (tap size unknown); the slot-floor groove is the page's printed 0.3 deep at 120 degrees: see the generator README, not guaranteed"
 
 [rows."3030"]
-source = "MISUMI FA catalogue S34 (sources.toml), 2014 p.2-571"
+source = "MISUMI FA catalog S34 (sources.toml), 2014 p.2-571"
 page = "p.571"
 status = "verified"
 note = "HFS6-3030: the printed 30 square, slot (8 / 2 / 16.5 / 9), core 12, 4-R2, O6.8 and the four O4.2 holes 23.2 apart are followed exactly; the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat (no groove on this page); the area, mass and moments meet the printed table without any back-solve: see the generator README, not guaranteed"
 
 [rows."3060"]
-source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-573"
+source = "MISUMI FA catalog S36 (sources.toml), 2014 p.2-573"
 page = "p.573"
 status = "verified"
 note = "HFS6-3060: the printed 30 x 60 section, slot (8 / 2 / 16.5 / 9), 4-R2 and the two O6.8 bores 30 apart are followed exactly; the cavity walls, the R6 bore cores and rounds, the O4.2 corner holes, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat (no groove on this page); the area, mass and moments meet the printed table without any back-solve: see the generator README, not guaranteed"
 
 [rows."3090"]
-source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-576"
+source = "MISUMI FA catalog S36 (sources.toml), 2014 p.2-576"
 page = "p.576"
 status = "verified"
 note = "HFS6-3090: the printed 30 x 90 section, slot (8 / 2 / 16.5 / 9), 4-R2 and the three O6.8 bores 30 apart are followed exactly; the cavity walls, the R6 bore cores and rounds, the O4.2 corner holes, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat (no groove on this page); the area is a declared source conflict (+0.31 %): see the generator README, not guaranteed"
 
 [rows."30120"]
-source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-576"
+source = "MISUMI FA catalog S36 (sources.toml), 2014 p.2-576"
 page = "p.576"
 status = "verified"
 note = "HFS6-30120: the printed 30 x 120 section, slot (8 / 2 / 16.5 / 9), 4-R2 and the four O6.8 bores 30 apart are followed exactly; the cavity walls, the R6 bore cores and rounds, the O4.2 corner holes, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat (no groove on this page); the mass is a declared source conflict (+0.0009 kg/m beyond the printed rounding): see the generator README, not guaranteed"
 
 [rows."6060"]
-source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-575"
+source = "MISUMI FA catalog S36 (sources.toml), 2014 p.2-575"
 page = "p.575"
 status = "verified"
-note = "HFS6-6060: the printed 60 square, slot (8 / 2 / 16.5 / 9), 4-R2 and the four O6.8 bores are followed exactly (the bores are keyholes in the cavity outline: each a 285 degree arc with a slit toward the centre); the cavity walls, the slits, the rounds, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat (no groove on this page); the area and moments meet the printed table, the mass is a declared source conflict (0.003 kg/m short at the group density): see the generator README, not guaranteed"
+note = "HFS6-6060: the printed 60 square, slot (8 / 2 / 16.5 / 9), 4-R2 and the four O6.8 bores are followed exactly (the bores are keyholes in the cavity outline: each a 285 degree arc with a slit toward the center); the cavity walls, the slits, the rounds, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat (no groove on this page); the area and moments meet the printed table, the mass is a declared source conflict (0.003 kg/m short at the group density): see the generator README, not guaranteed"
 
 [rows."6090"]
-source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-577"
+source = "MISUMI FA catalog S36 (sources.toml), 2014 p.2-577"
 page = "p.577"
 status = "verified"
 note = "HFS6-6090: the printed 60 x 90 section, slot (8 / 2 / 16.5 / 9), 4-R2, the four O6.8 keyhole bores and the O4.2 corner holes (drawn) are followed; the cavity walls, the slits and the rounds are read from the drawing; the slot floor is flat; the area is a declared source conflict (+0.85 %, the moments are met): see the generator README, not guaranteed"
 
 [rows."60120"]
-source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-577"
+source = "MISUMI FA catalog S36 (sources.toml), 2014 p.2-577"
 page = "p.577"
 status = "verified"
-note = "HFS6-60120: the printed 60 x 120 section, slot (8 / 2 / 16.5 / 9), 4-R2 and the four O6.8 bores are followed; the three cavities (the central one is drawn 0.18 mm off the centre line, kept as drawn), the O4.2 corner holes, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat; the area, mass and moments meet the printed table without any back-solve: see the generator README, not guaranteed"
+note = "HFS6-60120: the printed 60 x 120 section, slot (8 / 2 / 16.5 / 9), 4-R2 and the four O6.8 bores are followed; the three cavities (the central one is drawn 0.18 mm off the center line, kept as drawn), the O4.2 corner holes, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the slot floor is flat; the area, mass and moments meet the printed table without any back-solve: see the generator README, not guaranteed"
 
 
 [rows."5050"]
-source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-579"
+source = "MISUMI FA catalog S36 (sources.toml), 2014 p.2-579"
 page = "p.579"
 status = "verified"
 note = "HFS6-5050: the printed 50 square, slot (8 / 2 / 16.5 / 9), 4-R2 and the four O6.8 bores are followed; the central chamber, the three notches of each bore, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the notch half width is back-solved from the printed area within the drawing's uncertainty (drawn 0.987, used 1.051, u = 0.30 mm); the slot floor is flat; see the generator README, not guaranteed"
 
 [rows."50100"]
-source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-579"
+source = "MISUMI FA catalog S36 (sources.toml), 2014 p.2-579"
 page = "p.579"
 status = "verified"
 note = "HFS6-50100: the printed 50 x 100 section, slot (8 / 2 / 16.5 / 9), 4-R2 and the eight O6.8 bores (keyholes in the upper and lower chambers) are followed; the three chambers, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the area, mass and moments meet the printed table without any back-solve: see the generator README, not guaranteed"
 
 [rows."100100"]
-source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-579"
+source = "MISUMI FA catalog S36 (sources.toml), 2014 p.2-579"
 page = "p.579"
 status = "verified"
 note = "HFS6-100100: the printed 100 square, slot (8 / 2 / 16.5 / 9), 4-R2 and the four O6.8 bores are followed; the one large chamber, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the drawn section is about 11 % short of the printed area, mass and moments (declared source conflicts in data/conflicts.csv, not tuned): see the generator README, not guaranteed"
 
 [rows."606030"]
-source = "MISUMI FA catalogue S36 (sources.toml), 2014 p.2-578"
+source = "MISUMI FA catalog S36 (sources.toml), 2014 p.2-578"
 page = "p.578"
 status = "verified"
 note = "HFS6-606030: the printed L-shaped 60 x 60 section (the upper-left quarter missing), slot (8 / 2 / 16.5 / 9), 5-R2, the inside R0.3, the three O6.8 bores and the five O4.2 holes 23.2 apart are followed; the two chambers, the slot floor half width 4.587 and the R0.3 lip-tip rounds are read from the drawing; the drawn section is 0.76 % above the printed area (declared source conflict in data/conflicts.csv, not tuned): see the generator README, not guaranteed"
 [rows."84040"]
-source = "MISUMI FA catalogue S37, 2014 p.2-631"
+source = "MISUMI FA catalog S37, 2014 p.2-631"
 page = "p.631"
 status = "verified"
 note = "Printed dimensions with measured chamber boundaries; drawing/table conflicts declared; pending build and independent review"
 
 [rows."84080"]
-source = "MISUMI FA catalogue S37, 2014 p.2-633"
+source = "MISUMI FA catalog S37, 2014 p.2-633"
 page = "p.633"
 status = "verified"
 note = "Printed dimensions with measured chamber boundaries; drawing/table conflicts declared; pending build and independent review"
 
 [rows."88080"]
-source = "MISUMI FA catalogue S37, 2014 p.2-635"
+source = "MISUMI FA catalog S37, 2014 p.2-635"
 page = "p.635"
 status = "verified"
 note = "Printed dimensions with measured chamber boundaries; drawing/table conflicts declared; pending build and independent review"
 
 [rows."840160"]
-source = "MISUMI FA catalogue S37, 2014 p.2-636"
+source = "MISUMI FA catalog S37, 2014 p.2-636"
 page = "p.636"
 status = "verified"
 note = "Printed dimensions with measured chamber boundaries; drawing/table conflicts declared; pending build and independent review"
 
 [rows."880160"]
-source = "MISUMI FA catalogue S37, 2014 p.2-636"
+source = "MISUMI FA catalog S37, 2014 p.2-636"
 page = "p.636"
 status = "verified"
 note = "Printed dimensions with measured chamber boundaries; drawing/table conflicts declared; pending build and independent review"
 
 [rows."8808040"]
-source = "MISUMI FA catalogue S37, 2014 p.2-637"
+source = "MISUMI FA catalog S37, 2014 p.2-637"
 page = "p.637"
 status = "verified"
 note = "Printed dimensions with measured chamber boundaries; drawing/table conflicts declared; pending build and independent review"

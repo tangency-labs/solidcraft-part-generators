@@ -12,10 +12,10 @@ fn resolve(fields) {
         let key = size.to_string() + "-" + alts[0];
         let finishes = table("accessories", key, "finishes");
         if alts.len() != 1 || finishes == () {
-            refuse("invalid", "not sold on MISUMI US (2019 US catalogue)");
+            refuse("invalid", "not sold on MISUMI US (2019 US catalog)");
         }
         if typ == "HBLFSB6" && finishes == "plain" {
-            refuse("invalid", "not sold on MISUMI US (2019 US catalogue)");
+            refuse("invalid", "not sold on MISUMI US (2019 US catalog)");
         }
     }
     let alt_s = "";
@@ -23,7 +23,7 @@ fn resolve(fields) {
     let pn = typ;
     if alt_s != "" { pn += "-" + alt_s; }
     let surface = table("types", typ, "surface");
-    let desc = "MISUMI 2019 US tabbed bracket. Drawn-only ribs, rounds and tabs; optional cover taps and accessories not modelled. Not made, endorsed or checked by MISUMI.";
+    let desc = "MISUMI 2019 US tabbed bracket. Drawn-only ribs, rounds and tabs; optional cover taps and accessories not modeled. Not made, endorsed or checked by MISUMI.";
     let alt_p = alt_s;
     if alt_p == "" { alt_p = "NONE"; }      // SolidCraft refuses an empty parameter value
     let params = #{ part_type: typ, alts: alt_p };

@@ -4,7 +4,7 @@ Generator `misumi.hblfs.bracket` 0.1.0, solidcraft-cli 0.57.0; the part is made 
 
 Source: MISUMI 2019 US p.2777.
 
-This file is the proof without the vendor's drawing. The full page, with the drawing, the overlay and the zoom, is made on your own computer from the public catalogue (it is never committed or uploaded):
+This file is the proof without the vendor's drawing. The full page, with the drawing, the overlay and the zoom, is made on your own computer from the public catalog (it is never committed or uploaded):
 
 ```
 SC_CLI=<solidcraft-cli> tools/proof HBLFS8    # writes .proof/HBLFS8/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
@@ -29,15 +29,15 @@ Tier 1 = printed: must match. Tier 2 = drawn, not dimensioned: measured from the
 
 | Quantity | Published | Ours | Diff | Tolerance | Result | How |
 |---|---|---|---|---|---|---|
-| Mass, g | 54 | 66.062 | +22.34 % | ±3.93 % | **GAP** | SolidCraft casting volume x JIS H 5302 ADC12 reference 2.70 g/cm3; rounding 0.5 g plus casting variation 3%. No density fitting. DECLARED GAP: The modelled casting omits the unmodelled backside reliefs, so it is expected heavier; no underside or transverse drawing on the US page. No density fitting. |
+| Mass, g | 54 | 66.062 | +22.34 % | ±3.93 % | **GAP** | SolidCraft casting volume x JIS H 5302 ADC12 reference 2.70 g/cm3; rounding 0.5 g plus casting variation 3%. No density fitting. DECLARED GAP: The modeled casting omits the unmodeled backside reliefs, so it is expected heavier; no underside or transverse drawing on the US page. No density fitting. |
 
 Section of the inserted part: area 1089.362 mm², Iu 137971.9 mm⁴, Iv 137971.9 mm⁴ (exact integrals over 4 lines and 3 arcs of the end face).
 
 ## Differences and gaps (none hidden)
 
 1. Drawn-only ribs, tabs and curved boundary. Side scales 0.807488 and 0.807442 pt/mm; half-stroke uncertainty 0.351109 mm. No back-solving.
-2. Optional M5 cover taps at 12 from heel are not modelled: depth and pitch are not printed. Set accessories are metadata.
-3. Outer-rib comparison selects only the solid casting perimeter, excluding tabs, the optional M5 circle and hidden lines. Backside reliefs: not modelled (no drawing on the US page). Mass is a declared gap: the casting omits these reliefs and is expected heavier. HBLFS6 outer diagonal uses a separate drawn intercept, not the printed plate thickness; new CI geometry validation is pending.
+2. Optional M5 cover taps at 12 from heel are not modeled: depth and pitch are not printed. Set accessories are metadata.
+3. Outer-rib comparison selects only the solid casting perimeter, excluding tabs, the optional M5 circle and hidden lines. Backside reliefs: not modeled (no drawing on the US page). Mass is a declared gap: the casting omits these reliefs and is expected heavier. HBLFS6 outer diagonal uses a separate drawn intercept, not the printed plate thickness; new CI geometry validation is pending.
 
 ## The generator's spec check on the inserted part (17 of 17 pass, 1 declared gaps)
 

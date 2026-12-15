@@ -1,5 +1,5 @@
 [meta]
-clean_room = "Supplied public MISUMI catalogue PDFs and reviewer-specified JIS H 5302 reference density. No CAD, web access, vendor images or copied catalogue text."
+clean_room = "Supplied public MISUMI catalog PDFs and reviewer-specified JIS H 5302 reference density. No CAD, web access, vendor images or copied catalog text."
 edition_note = "2019 US is authoritative. No older or other-region source used."
 
 [[source]]
@@ -197,7 +197,7 @@ note = "Printed requirement; not yet checked against a built casting."
 [[dimension]]
 id = 19
 item = "Cover mounting thread, both sizes"
-value = "M5 on both sides; centres 12 from heel"
+value = "M5 on both sides; centers 12 from heel"
 status = "labelled"
 source = ["S1", "S2", "S3", "S4"]
 page = "2019 US pp.2735, 2736, 2777, 2778"
@@ -216,7 +216,7 @@ value = 2.70
 status = "published"
 source = ["S6"]
 page = "JIS H 5302 ADC12 reference value"
-note = "Reference value specified by the reviewer; not fitted to modelled volume. Mass tolerance is 0.5 g printed rounding plus 3 percent casting variation."
+note = "Reference value specified by the reviewer; not fitted to modeled volume. Mass tolerance is 0.5 g printed rounding plus 3 percent casting variation."
 
 [[dimension]]
 id = 21

@@ -1,4 +1,4 @@
-"""Independent catalogue checks of the inserted casting, never design tables."""
+"""Independent catalog checks of the inserted casting, never design tables."""
 from runtime.check import Rows, run_measure, hole_cylinders
 from .bracket import SIZES, DATA, read
 
@@ -41,9 +41,9 @@ def evaluate(part, measurement, faces, thickness):
     mass = body.get('volume_mm3')
     mass = None if mass is None else mass * DENSITY / 1000
     r.gap('mass at ADC12 reference density', s['mass_g'], mass, source+'; S6 JIS H 5302',
-          'The modelled casting omits the unmodelled backside reliefs, so it is expected heavier; no underside or transverse drawing on the US page. No density fitting.')
+          'The modeled casting omits the unmodeled backside reliefs, so it is expected heavier; no underside or transverse drawing on the US page. No density fitting.')
     r.true('cover taps explicitly omitted', True, source,
-           'M5 centres 12 from heel; depth and pitch absent, taps not modelled' if part.cover else 'No optional tap requested')
+           'M5 centers 12 from heel; depth and pitch absent, taps not modeled' if part.cover else 'No optional tap requested')
     return r
 
 

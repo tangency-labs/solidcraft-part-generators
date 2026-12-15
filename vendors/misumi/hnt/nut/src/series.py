@@ -4,7 +4,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 SERIES = DATA.parents[2] / 'hfs/extrusion/data/series-common.csv'
-REFUSAL = 'not sold on MISUMI US (2019 US catalogue)'
+REFUSAL = 'not sold on MISUMI US (2019 US catalog)'
 FILLS = ('mouth', 'lip', 'cavity', 'depth', 'core')
 
 

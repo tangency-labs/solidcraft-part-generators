@@ -167,7 +167,7 @@
    ],
    "keywords": [
     "bracket",
-    "aluminium frame",
+    "aluminum frame",
     "slot 8",
     "slot 10"
    ],
@@ -200,7 +200,7 @@
    ],
    "path": "vendors/misumi/hblfs/bracket",
    "level": "Checked",
-   "sources_hash": "sha256:d82a5bfce10e8a22e47ba2a9c0591f690226d604503f9c0913f8b541d689b83e"
+   "sources_hash": "sha256:f125925684f3f4ee464207f7fc9b59a158f712f19aebf67ac3369eb8ca520555"
   },
   {
    "id": "misumi.hfs.extrusion",
@@ -210,7 +210,7 @@
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
    "labels": [
-    "Aluminium extrusion",
+    "Aluminum extrusion",
     "T-slot profile",
     "Aluminum profile",
     "HFS5",
@@ -246,7 +246,7 @@
    "keywords": [
     "slot profile",
     "extrusion",
-    "aluminium frame",
+    "aluminum frame",
     "MISUMI 5 series",
     "MISUMI 6 series",
     "MISUMI 8 series",
@@ -701,7 +701,7 @@
    ],
    "keywords": [
     "nut",
-    "aluminium frame",
+    "aluminum frame",
     "slot 8",
     "slot 10"
    ],
@@ -874,7 +874,7 @@
    ],
    "path": "vendors/misumi/hnt/nut",
    "level": "Checked",
-   "sources_hash": "sha256:12270c469c011d9a143439b691c1cf5eb768f8b066f26910d19e57b1b595385e"
+   "sources_hash": "sha256:057571a0fb8f4edd2b95dcad75ed654656b99aea00512facb53a062b0f2daa25"
   }
  ]
 }

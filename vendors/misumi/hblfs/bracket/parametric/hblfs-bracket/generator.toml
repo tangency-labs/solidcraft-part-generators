@@ -15,10 +15,10 @@ pattern = '{part_type}[-{alts}]'
 source = "S1"
 page = "2019 US p.2735"
 status = "needs_review"
-note = "Drawn-only casting dimensions; cover taps not modelled"
+note = "Drawn-only casting dimensions; cover taps not modeled"
 
 [rows."8"]
 source = "S3"
 page = "2019 US p.2777"
 status = "needs_review"
-note = "Drawn-only casting dimensions; cover taps not modelled"
+note = "Drawn-only casting dimensions; cover taps not modeled"

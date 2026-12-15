@@ -22,7 +22,7 @@ def evaluate(part, measurement, faces, distances):
     hole = holes[0] if len(holes) == 1 else None
     rows.num('nominal thread hole M'+str(part.m), part.m, 2*hole['radius'] if hole else None, .005, src)
     for axis, expected in [(0, s['length']/2), (1, 0)]:
-        rows.num('hole centre '+str(axis), expected, hole['origin'][axis] if hole else None, .005, src+'; centred in drawing')
+        rows.num('hole center '+str(axis), expected, hole['origin'][axis] if hole else None, .005, src+'; centered in drawing')
     # Absence of a published mass is a note, never a numerical pass or invented spec.
     volume = bodies[0].get('volume_mm3') if bodies else None
     rows.gap('side outline (volume shown, not an outline measurement)', 0, volume, src, 'Side artwork conflicts with printed dimensions. Drawn-only rounds and flanks require review; no tuned values or drawing-match claim.')

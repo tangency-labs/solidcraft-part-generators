@@ -1,4 +1,4 @@
-"""Independent US catalogue reader, never the design's tables."""
+"""Independent US catalog reader, never the design's tables."""
 import csv
 import re
 from dataclasses import dataclass
@@ -6,7 +6,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 SERIES = DATA.parents[2] / 'hfs/extrusion/data/series-common.csv'
-REFUSAL = 'not sold on MISUMI US (2019 US catalogue)'
+REFUSAL = 'not sold on MISUMI US (2019 US catalog)'
 
 
 def read(path):

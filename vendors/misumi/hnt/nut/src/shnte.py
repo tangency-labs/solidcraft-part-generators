@@ -1,4 +1,4 @@
-"""Independent US catalogue reader for the SHNTE stopper-integrated nuts (2019 US pp.2757 and 2797), never the design's tables."""
+"""Independent US catalog reader for the SHNTE stopper-integrated nuts (2019 US pp.2757 and 2797), never the design's tables."""
 import re
 from dataclasses import dataclass
 from .series import DATA, REFUSAL, read, series_values as _series

@@ -15,7 +15,7 @@
         "name": "length",
         "expression": "20",
         "unit": "mm",
-        "comment": "Catalogue or drawn-only value; see sources.toml"
+        "comment": "Catalog or drawn-only value; see sources.toml"
       }
     },
     {
@@ -24,7 +24,7 @@
         "name": "width",
         "expression": "14.5",
         "unit": "mm",
-        "comment": "Catalogue or drawn-only value; see sources.toml"
+        "comment": "Catalog or drawn-only value; see sources.toml"
       }
     },
     {
@@ -33,7 +33,7 @@
         "name": "neck",
         "expression": "9.8",
         "unit": "mm",
-        "comment": "Catalogue or drawn-only value; see sources.toml"
+        "comment": "Catalog or drawn-only value; see sources.toml"
       }
     },
     {
@@ -42,7 +42,7 @@
         "name": "thickness",
         "expression": "6",
         "unit": "mm",
-        "comment": "Catalogue or drawn-only value; see sources.toml"
+        "comment": "Catalog or drawn-only value; see sources.toml"
       }
     },
     {
@@ -51,7 +51,7 @@
         "name": "shoulder",
         "expression": "4.5",
         "unit": "mm",
-        "comment": "Catalogue or drawn-only value; see sources.toml"
+        "comment": "Catalog or drawn-only value; see sources.toml"
       }
     },
     {
@@ -60,7 +60,7 @@
         "name": "thread_d",
         "expression": "8",
         "unit": "mm",
-        "comment": "Catalogue or drawn-only value; see sources.toml"
+        "comment": "Catalog or drawn-only value; see sources.toml"
       }
     },
     {
@@ -69,7 +69,7 @@
         "name": "bottom_half",
         "expression": "4.204953",
         "unit": "mm",
-        "comment": "Catalogue or drawn-only value; see sources.toml"
+        "comment": "Catalog or drawn-only value; see sources.toml"
       }
     },
     {
@@ -78,7 +78,7 @@
         "name": "bevel_inset",
         "expression": "0.755618",
         "unit": "mm",
-        "comment": "Catalogue or drawn-only value; see sources.toml"
+        "comment": "Catalog or drawn-only value; see sources.toml"
       }
     },
     {
@@ -87,7 +87,7 @@
         "name": "back_round",
         "expression": "0.432373",
         "unit": "mm",
-        "comment": "Catalogue or drawn-only value; see sources.toml"
+        "comment": "Catalog or drawn-only value; see sources.toml"
       }
     },
     {
@@ -96,7 +96,7 @@
         "name": "crest_round",
         "expression": "1.55169",
         "unit": "mm",
-        "comment": "Catalogue or drawn-only value; see sources.toml"
+        "comment": "Catalog or drawn-only value; see sources.toml"
       }
     },
     {
@@ -105,7 +105,7 @@
         "name": "tip_round",
         "expression": "0.19",
         "unit": "mm",
-        "comment": "Catalogue or drawn-only value; see sources.toml"
+        "comment": "Catalog or drawn-only value; see sources.toml"
       }
     },
     {

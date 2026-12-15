@@ -2,15 +2,15 @@
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
     let size = table("types", typ, "size");
-    if size == () { refuse("invalid", "not sold on MISUMI US (2019 US catalogue)"); }
+    if size == () { refuse("invalid", "not sold on MISUMI US (2019 US catalog)"); }
     size = size.to_string();  // numeric-looking cells come back as numbers
     let m = fields.m;
-    if m == () { refuse("invalid", "not sold on MISUMI US (2019 US catalogue)"); }
+    if m == () { refuse("invalid", "not sold on MISUMI US (2019 US catalog)"); }
     m = m.to_string();
     let found = false;
     for value in table("sizes", size, "threads").split("|") { if value == m { found = true; } }
-    if !found { refuse("invalid", "not sold on MISUMI US (2019 US catalogue)"); }
-    let desc = "MISUMI HNTASN8 post-assembly insertion nut (T 6.0), 2019 US catalogue p.";
+    if !found { refuse("invalid", "not sold on MISUMI US (2019 US catalog)"); }
+    let desc = "MISUMI HNTASN8 post-assembly insertion nut (T 6.0), 2019 US catalog p.";
     desc += table("sizes", size, "page").to_string();
     desc += ". https://us.misumi-ec.com/ Drawn-only flanks and rounds from the shared HNTA side drawing; printed labels win. Nominal cylindrical thread hole; no helix or lead-in. Not made, endorsed or checked by MISUMI.";
     let params = #{ part_type: typ, thread_d: m };

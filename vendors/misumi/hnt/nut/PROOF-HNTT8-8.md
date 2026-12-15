@@ -4,7 +4,7 @@ Generator `misumi.hnt.nut` 0.1.0, solidcraft-cli 0.57.0; the part is made by gen
 
 Source: MISUMI 2019 US p.2796.
 
-This file is the proof without the vendor's drawing. The full page, with the drawing, the overlay and the zoom, is made on your own computer from the public catalogue (it is never committed or uploaded):
+This file is the proof without the vendor's drawing. The full page, with the drawing, the overlay and the zoom, is made on your own computer from the public catalog (it is never committed or uploaded):
 
 ```
 SC_CLI=<solidcraft-cli> tools/proof HNTT8-8    # writes .proof/HNTT8-8/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
@@ -38,7 +38,7 @@ Section of the inserted part: area 113.537 mm², Iu 651.2 mm⁴, Iv 1724.9 mm⁴
 2. Printed shoulder and neck dimensions win over reused schematic artwork. Side outline comparison is diagnostic, not a match claim.
 3. The side artwork is not drawn to one scale: scaled to the printed width, its x/y scale ratio is 0.81 (1.00 would be true to scale). That ratio, not the model, is what moves the outline distance; the outline row is a declared diagnostic gap.
 4. Flanks and rounds are drawn-only. Two independent printed scales per side view; uncertainty and source in data/outline.csv. One back-solve: the HNTT6 tip round is 0.25 (measured 0.30 +- 0.10) so it fits beside the crest round on the bevel edge.
-5. Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modelled. Both rows need review.
+5. Nominal cylindrical thread hole only. Helices, lead-in and coating thickness not modeled. Both rows need review.
 
 ## The generator's spec check on the inserted part (9 of 9 pass, 1 declared gaps)
 
@@ -51,8 +51,8 @@ Section of the inserted part: area 113.537 mm², Iu 651.2 mm⁴, Iv 1724.9 mm⁴
 | PASS | neck | 9.8 | 9.8000 | +-0.005 | S2 2019 US p.2796 |
 | PASS | shoulder | 6 | 6.0044 | +-0.005 | S2 2019 US p.2796 |
 | PASS | nominal thread hole M8 | 8 | 8.0000 | +-0.005 | S2 2019 US p.2796 |
-| PASS | hole centre 0 | 8.5 | 8.5000 | +-0.005 | S2 2019 US p.2796; centred in drawing |
-| PASS | hole centre 1 | 0 | 0.0000 | +-0.005 | S2 2019 US p.2796; centred in drawing |
+| PASS | hole center 0 | 8.5 | 8.5000 | +-0.005 | S2 2019 US p.2796; centered in drawing |
+| PASS | hole center 1 | 0 | 0.0000 | +-0.005 | S2 2019 US p.2796; centered in drawing |
 | GAP | side outline (volume shown, not an outline measurement) | 0 | 1477.7377 | - | S2 2019 US p.2796 |
 
 ## Pictures (ours only)
