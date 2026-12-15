@@ -34,6 +34,18 @@ def keys(obj, allowed):
     require(all(k in allowed or k.startswith('x-') for k in obj), 'unknown manifest field')
 
 
+PACKAGE_EXTS = {'.toml', '.rhai', '.csv', '.sc', '.md'}
+
+
+def check_file(folder, path):
+    """Reject links in any component, including links that stay inside the package."""
+    require(not folder.is_symlink(), 'symbolic link in package: ' + folder.name)
+    for part in (path, *path.parents):
+        require(not part.is_symlink(), 'symbolic link in package: ' + part.name)
+        if part == folder:
+            break
+
+
 def validate(folder, source=False):
     """Port of upstream-package.rs file/manifest limits; never executes a model or script.
 
@@ -45,6 +57,7 @@ def validate(folder, source=False):
         require(name and not p.is_absolute() and '\\' not in name and
                 all(x not in ('', '.', '..') for x in name.split('/')), 'unsafe package path')
         f = folder / p
+        check_file(folder, f)
         if optional and not f.exists():
             return None
         require(f.is_file() and f.resolve().is_relative_to(folder.resolve()), 'missing or escaping package file: ' + name)
@@ -62,6 +75,13 @@ def validate(folder, source=False):
     require(Path(m['model']).suffix == '.sc', 'the model is a SolidCraft design (.sc) built from its recipe')
     if source:
         read(Path(m['model']).stem + '.recipe.json')     # the source of the model; not shipped in the package
+    recipe = Path(m['model']).stem + '.recipe.json'
+    for path in folder.rglob('*'):
+        check_file(folder, path)
+        if path.is_file():
+            name = path.relative_to(folder).as_posix()
+            require(name == recipe or path.suffix.lower() in PACKAGE_EXTS,
+                    'invalid package extension: ' + name)
     files = {'generator.toml': raw}
     if model is not None:
         files[m['model']] = model
@@ -72,6 +92,7 @@ def validate(folder, source=False):
         files[script] = read(script, 32 * 1024)
         files[script].decode('utf-8')
     params = m.get('parameters', {})
+    require(len(params) <= 64, 'parameter count')
     for name, p in params.items():
         require(re.fullmatch('[A-Za-z_][A-Za-z0-9_]*', name), 'invalid parameter name')
         keys(p, {'type','values','labels','codes','min','max','step','digits','unit','default','escape'})
@@ -116,6 +137,8 @@ def validate(folder, source=False):
         require(all(len(r) == len(rows[0]) for r in rows[1:]), 'table width')
         ids = [r[0].strip().lower() for r in rows[1:]]
         require(all(ids) and len(ids) == len(set(ids)), 'duplicate or empty table key')
+    for name in files:
+        require(Path(name).suffix.lower() in PACKAGE_EXTS, 'invalid package extension: ' + name)
     return m, files
 
 
@@ -124,9 +147,11 @@ def package_files(g, folder):
     generator's sources, PROVENANCE.md and data tables as notes. The Workshop zip and the parts-library zip's
     Generators/<id>/ folder (tools/release) both hold exactly these."""
     m, files = validate(folder)
+    check_file(g.dir, g.dir / 'sources.toml')
     files['sources.toml'] = (g.dir / 'sources.toml').read_bytes()
     files['PROVENANCE.md'] = provenance.render(g).encode()
     for p in sorted((g.dir / 'data').glob('*.csv')):
+        check_file(g.dir, p)
         files['provenance/data/' + p.name] = p.read_bytes()
     return m, files
 
