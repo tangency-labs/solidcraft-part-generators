@@ -66,7 +66,7 @@ and 116 size/length combinations (S446, printed US p.446). MPKZ selects
 the two-hole or four-hole artwork from its printed mounting count. Each
 size uses printed H in both axes at X=0. These hooks do not validate axial
 end details or certify schematic bore, mounting or graphite proportions.
-Other modeled families still need drawing hooks.
+All currently modeled families now have diagnostic front drawing hooks.
 
 SHTZ and SHTNZ front hooks cover all 16 listed sizes and 50 size/length
 combinations (S450, printed US p.450). Round flanges use H in both axes;
@@ -80,3 +80,10 @@ MPTP (round) and MPTNP (compact) use the printed G6 bore table on 2019 US
 p.447 (S447), including all nine sizes and 21 size/length combinations per type.
 Their named features share the existing flange recipes; the independent checker
 uses G6 limits rather than F7. End treatments remain declared GAPs.
+
+MPTSZ (square) and MPTNZ (compact) have per-size diagnostic front hooks
+on p.447 (S447). Square sections scale the retained circular H envelope
+in both axes; compact sections use nominal D+6 horizontally and H vertically.
+Small and large artwork groups follow the printed size boundary at d=13/16.
+The proof notes report the x/y scale ratio and half-stroke uncertainty.
+These hooks await native section extraction and rendered overlay validation.
