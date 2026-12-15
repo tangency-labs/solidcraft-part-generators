@@ -124,6 +124,36 @@ source = ["S1", "S5"]
         self.has(ps, f"{D}: missing checks/")
         self.has(ps, f"{D}: no design")
 
+    def prefix_manifest(self, pattern, design="d", identifier="test-part", parameters=""):
+        import json
+        write(self.root, f"{D}/parametric/{design}/generator.toml",
+              f'format = "solidcraft-generator/2"\nid = "{identifier}"\nmodel = "x.sc"\n'
+              f'[[template]]\npattern = {json.dumps(pattern)}\n' + parameters)
+
+    def test_prefix_errors_name_generator_and_each_template(self):
+        self.prefix_manifest("AB{x: int 1..9}")
+        path = self.root / D / "parametric/d/generator.toml"
+        with path.open("a") as f:
+            f.write('[[template]]\npattern = "[K:fixed]{x: int 1..9}"\n')
+        self.prefix_manifest("{x: text 1..32}", design="other")
+        code, problems = self.lint()
+        self.assertEqual(code, 1)
+        hits = [p for p in problems if "ordering-code prefixes" in p]
+        self.assertEqual(len(hits), 2, problems)
+        self.has(hits, "generator test-part template 2 '[K:fixed]{x: int 1..9}'")
+        self.has(hits, "parametric/other/generator.toml")
+
+
+    def test_large_choice_warns_without_prefix_error(self):
+        import json
+        self.prefix_manifest("{series}{x: int 1..9}", parameters=
+                             '[parameters.series]\ntype = "choice"\nvalues = ' +
+                             json.dumps([f"A{i}" for i in range(65)]) + "\n")
+        result = run_tool(self.root, "lint", GIT_CEILING_DIRECTORIES=str(self.root.parent))
+        self.assertIn("WARN  ", result.stdout)
+        self.assertIn("65 values", result.stdout)
+        self.assertNotIn("ordering-code prefixes", result.stdout)
+
     def test_missing_recipe(self):
         write(self.root, f"{D}/parametric/d/generator.toml", 'format = "solidcraft-generator/2"\nmodel = "x.sc"\n')
         _, ps = self.lint()

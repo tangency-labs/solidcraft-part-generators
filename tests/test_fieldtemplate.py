@@ -6,11 +6,46 @@ import tempfile
 import unittest
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from runtime.fieldtemplate import Template, TemplateError, TemplateSet, Refusal, default_no_match, load
+from runtime.fieldtemplate import Template, TemplateError, TemplateSet, Refusal, default_no_match, load, prefixes
 
+
+class Prefixes(unittest.TestCase):
+    def test_repository_patterns(self):
+        cases = [
+            ("MGN{size}{tail: rest}", {"size": [7, 9, 12, 15]}, ["MGN7", "MGN9", "MGN12", "MGN15"]),
+            ("{series}{ordering_code: text 1..32}", {"series": ["QH", "HGR"]}, ["QH", "HGR"]),
+            ("[K:fixed]{x: int 1..9}", {}, [""]),
+            ("{kind: C=standard, H=heavy}{x: int 1..9}", {}, ["C", "H"]),
+            (r"a-b_c /d.e\-{n: int 1..9}", {}, ["ABCDE"]),
+            ("AB[K:fixed]{x: int 1..9}", {}, ["AB"]),
+            ("{x: text 1..32}ABC", {}, [""]),
+            ("{x: int 1..9}ABC", {}, [""]),
+            ("{x: decimal 1..9}ABC", {}, [""]),
+            ("{a: A|B}{b: C|D}", {}, ["A", "B"]),
+            ("", {}, [""]),
+            ("{a}", {"a": []}, []),
+            ("{a}", {"a": ["-"]}, [""]),
+        ]
+        for pattern, choices, expected in cases:
+            with self.subTest(pattern=pattern):
+                self.assertEqual(prefixes(Template.parse(pattern, choices)), expected)
+
+    def test_limit_and_warning_count(self):
+        for count in (64, 65):
+            template = Template.parse("P{x}", {"x": list(range(count))})
+            if count == 65:
+                with self.assertWarnsRegex(UserWarning, "65 values"):
+                    result = prefixes(template)
+            else:
+                import warnings
+                with warnings.catch_warnings(record=True) as notices:
+                    result = prefixes(template)
+                self.assertEqual(notices, [])
+            self.assertEqual(result, [f"P{i}" for i in range(64)])
 
 
 class Templates(unittest.TestCase):
+
     def test_empty(self):
         template = Template.parse("")
         self.assertEqual(template.match(""), {})

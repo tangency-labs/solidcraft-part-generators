@@ -337,6 +337,28 @@ class Template:
             return s
         return emit(self.nodes)
 
+def prefixes(template):
+    """Return up to 64 discovery prefixes from a parsed Template.
+
+    Stop at the first nonliteral element, expanding a choice or letter map
+    once. Large choices emit a warning with their full value count.
+    """
+    import warnings
+    leading = ""
+    for node in template.nodes:
+        if node[0] == "lit":
+            leading += "".join(c for c, _ in node[1] if c not in SEPARATORS)
+            continue
+        if node[0] == "field" and node[1].kind in ("choice", "map"):
+            field = node[1]
+            values = field.values if field.kind == "choice" else list(field.map)
+            if len(values) > 64:
+                warnings.warn(f"leading {field.kind} has {len(values)} values; only the first 64 yield prefixes",
+                              stacklevel=2)
+            return [leading + _norm(v) for v in values[:64]]
+        break
+    return [leading]
+
 class TemplateSet:
     """Several templates tried in order: the first complete match wins."""
     def __init__(self, templates, name="generator"): self.templates, self.name = templates, name
