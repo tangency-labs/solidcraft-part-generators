@@ -76,12 +76,17 @@ def dimensions(code, props, drw):
             for name, value, span in (('D (horizontal)', diameter, u1-u0),
                                       (label, vertical, v1-v0))]
     # A span alone cannot detect missing material or a square section. Check
-    # the section integral as well, using only printed D, W and h. Tapped and
-    # stepped shoulder sections need separate bore/face treatment.
-    if not part.family:
+    # the section integral as well, using printed D, W and h and the
+    # independently derived tap drill. Stepped shoulder sections need separate
+    # bore/face treatment because X=0 is the shoulder rather than the end.
+    if not part.step_f:
         radius = diameter / 2
         area = pi * radius**2
         source = 'S202 p.202 D'
+        if part.threads:
+            bore, _, _ = part.pilot(part.threads[0])
+            area -= pi * bore**2 / 4
+            source += '; S261 ISO 261 nominal diameter minus pitch (tap drill)'
         chord = None
         cuts = 1
         if part.flat_at == 0:

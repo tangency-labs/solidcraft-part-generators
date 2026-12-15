@@ -411,6 +411,44 @@ class ShaftTests(unittest.TestCase):
                 missing = proof.dimensions(code, {'bbox': (-10,10,-10,10)}, {})[-1]
                 self.assertIsNone(missing['ours'])
 
+    def test_tapped_end_section_requires_bore_area_and_center(self):
+        from sfj_test import proof
+        from sfj_test.shaft import THREADS
+        from math import acos, sqrt
+        for key, spec in TAP.items():
+            family, size = key[0], key[1:]
+            for thread in spec['m_options'].split('|'):
+                # The catalog limits differ by material; use the accepted
+                # samples rather than assuming one material offers every tap.
+                code = f'SFJ{family}{size}-100-M{thread}'
+                if family in 'WZ':
+                    code += f'-N{thread}'
+                if family in 'CZ':
+                    code += '-SC0'
+                try:
+                    part = parse(code)
+                except ValueError:
+                    continue
+                diameter = float(size)
+                bore = float(THREADS[thread]['pilot'])
+                expected = pi*(diameter**2-bore**2)/4
+                if part.wrench:
+                    radius = diameter/2
+                    chord = float(FLATS[size]['width'])/2
+                    expected -= 2*(radius**2*acos(chord/radius)-chord*sqrt(radius**2-chord**2))
+                props = dict(bbox=(-diameter/2, diameter/2, -diameter/2, diameter/2),
+                             area=expected, centroid=[0, 0])
+                with self.subTest(code=code):
+                    rows = proof.dimensions(code, props, {})
+                    self.assertAlmostEqual(rows[-1]['printed'], expected)
+                    self.assertEqual(len(rows), 5)
+                    self.assertIn('S261', rows[-1]['note'])
+                    # Filling in the bore preserves both spans but must fail.
+                    bad = proof.dimensions(code, dict(props, area=expected+pi*bore**2/4), {})[-1]
+                    self.assertGreater(abs(bad['ours']-bad['printed']), bad['tol'])
+                    moved = proof.dimensions(code, dict(props, centroid=[1, 0]), {})[2]
+                    self.assertGreater(abs(moved['ours']-moved['printed']), moved['tol'])
+
     def test_proof_centroid_detects_reversed_and_translated_flats(self):
         from sfj_test import proof
         from math import acos
@@ -487,7 +525,7 @@ class ShaftTests(unittest.TestCase):
                 bounds[2*axis+1] += 1
                 rows = proof.dimensions(code, {'bbox': bounds}, {})
                 with self.subTest(code=code, axis=axis):
-                    self.assertEqual(len(rows), 2 if part.family else 5)
+                    self.assertEqual(len(rows), 2 if part.step_f else 5)
                     self.assertEqual(len({row['item'] for row in rows}), len(rows))
                     self.assertEqual([abs(row['ours'] - row['printed']) > row['tol']
                                       for row in rows[:2]], [axis == 0, axis == 1])
