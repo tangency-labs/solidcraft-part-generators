@@ -77,3 +77,15 @@ nipples, and rejects missing, duplicate, open or invalid bodies. The returned
 sections retain their individual planes and are diagnostic only: they are not
 a combined assembly section or a match to the assembly artwork. The shared
 `tools/proof` path still uses its first-body capture; it does not call this helper.
+
+## Local end-view diagnostics
+
+After insertion, `src.proof.write_end_view(code, host, out, pdf)` can write a
+local SVG using the full catalog PDF and the measured component end faces.
+It selects Rail and the first Block by name, preserving X/Z positions and
+projecting away their different Y positions. Additional blocks are excluded.
+This is a projected end view, not a common section. The SVG contains catalog
+vectors: keep it local, never commit or publish it. Standalone parts and
+option-specific artwork are refused. The shared public proof path still needs
+component selection and validated like-for-like source outlines; this helper
+does not establish a validated proof or remove any checker GAP.

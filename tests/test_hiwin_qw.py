@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 import types
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 SPEC = importlib.util.spec_from_file_location('qw_catalogue', ROOT / 'vendors/hiwin/qw/guideway/src/catalogue.py')
@@ -821,6 +822,35 @@ class QWProofTests(unittest.TestCase):
             with patch('runtime.check.run_measure', return_value=reply):
                 with self.assertRaises(ValueError):
                     self.proof.component_sections('QWR17R1000C', 'host.sc', 'out')
+
+    @patch.dict(sys.modules, {
+        "pypdf": types.SimpleNamespace(PdfReader=None),
+        "pypdf.generic": types.SimpleNamespace(ContentStream=None),
+    })
+    def test_local_end_view_projects_measured_components_without_merging(self):
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        from runtime.proof.section import Edge
+        loop = [Edge((0, 0), (1, 0)), Edge((1, 0), (1, 1)),
+                Edge((1, 1), (0, 1)), Edge((0, 1), (0, 0))]
+        records = [dict(body=name, at=at, properties={'loops': [loop]})
+                   for name, at in [('Block (2)', 400), ('Rail', 0), ('Block', 30)]]
+        vector = dict(clip_mm=[(-1, -1), (2, 2)], stroke_mm=.2,
+                      segments=[['l', [(0, 0), (1, 1)]]])
+        with TemporaryDirectory() as out, \
+             patch.object(self.proof, 'component_sections', return_value=records), \
+             patch.object(self.proof, 'outline', return_value=vector):
+            path = self.proof.write_end_view('QWH17CA2R1000ZAC', 'host.sc', out, 'source.pdf')
+            svg = path.read_text()
+            self.assertEqual(svg.count('stroke="#d23"'), 1)
+            self.assertEqual(svg.count('stroke="#26b"'), 1)
+            self.assertIn('not a common section', svg)
+            self.assertIn('1.000000,-1.000000', svg)
+            with patch.object(self.proof, 'component_sections', return_value=records[:1]):
+                with self.assertRaises(ValueError):
+                    self.proof.write_end_view('QWH17CA2R1000ZAC', 'host.sc', out, 'source.pdf')
+            with self.assertRaises(ValueError):
+                self.proof.write_end_view('QWH17CAZ0H', 'host.sc', out, 'source.pdf')
 
     def test_notes_disclose_scale_uncertainty_and_gaps(self):
         notes = ' '.join(self.proof.notes('QWH17CA1R1000ZAC', {},

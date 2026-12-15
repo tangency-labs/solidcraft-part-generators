@@ -175,6 +175,45 @@ def component_sections(code, host, out):
     return records
 
 
+def write_end_view(code, host, out, pdf):
+    """Write a local diagnostic overlay of measured rail and first block ends.
+
+    Each component keeps its measured X/Z coordinates. Its Y end position is
+    projected away, so this is an end view, never a claimed common section.
+    The SVG contains catalog vectors and must not be published or committed.
+    """
+    from pathlib import Path
+    from runtime.proof.drawing import bezier
+    from runtime.proof.section import polyline
+
+    spec = drawing(code)  # Reject standalone parts and unsupported artwork.
+    sections = component_sections(code, host, out)
+    selected = [r for r in sections if r['body'] in ('Rail', 'Block')]
+    if {r['body'] for r in selected} != {'Rail', 'Block'}:
+        raise ValueError('QW end view needs measured Rail and Block sections')
+    drw = outline(code, pdf, spec)
+    points = drw['clip_mm']
+    u0, u1 = min(p[0] for p in points), max(p[0] for p in points)
+    v0, v1 = min(p[1] for p in points), max(p[1] for p in points)
+    lines = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="{u0} {-v1} {u1-u0} {v1-v0}">',
+             '<title>Diagnostic projected component ends; not a common section or validated proof</title>']
+
+    def path(points, color, width):
+        coords = ' '.join(f'{u:.6f},{-v:.6f}' for u, v in points)
+        lines.append(f'<polyline points="{coords}" fill="none" stroke="{color}" stroke-width="{width}"/>')
+
+    for kind, control in drw['segments']:
+        path(control if kind == 'l' else [bezier(control, i/96) for i in range(97)],
+             '#555', drw['stroke_mm'])
+    for record in selected:
+        for loop in record['properties']['loops']:
+            path(polyline(loop), '#d23' if record['body'] == 'Block' else '#26b', .06)
+    lines.append('</svg>')
+    target = Path(out) / 'qw-diagnostic-end-view.svg'
+    target.write_text('\n'.join(lines) + '\n')
+    return target
+
+
 if __name__ == '__main__':
     import argparse
     import json
