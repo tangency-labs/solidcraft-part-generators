@@ -88,6 +88,17 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                     if key in ('B', 'B1', 'C1', 'T', 'T1') or key == 'C' or key == 'C_'+active or key == 'L1_'+active or key == 'L_'+active: continue
                 if expected is not None:
                     omission(name+' '+key, expected, 'Rail' if name == 'rails' and part.kind != 'block' else 'Block 1', row['source']+' '+row['page'], 'Feature not modeled independently; envelope checks do not prove this field.')
+    # The mounting-bolt column is text, so the numeric inventory above cannot
+    # discover its two printed dimensions. Hardware is not inserted: declare
+    # both requirements without treating the rail's bore as bolt evidence.
+    if part.kind != 'block':
+        rail_row = next(r for r in read_csv(DATA/'rails.csv') if r['size'] == part.size)
+        diameter, length = rail_row['bolt'].removeprefix('M').split('x')
+        for label, expected in (('nominal diameter', diameter), ('length', length)):
+            rows.rows.append((GAP, 'rail mounting bolt '+label, expected, '-', '',
+                              rail_source+'; mounting bolt for rail column',
+                              'DECLARED GAP: mounting bolts are not modeled; '
+                              'rail holes do not establish hardware dimensions.'))
     source = rail_source
     if part.kind != 'block':
         holes = [h for h in hole_cylinders(faces.get('Rail', [])) if abs(h['axis'][2]) > .999]

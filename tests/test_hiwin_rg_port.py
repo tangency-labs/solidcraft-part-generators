@@ -84,7 +84,9 @@ class RGIndependentRows(unittest.TestCase):
         measurement = {'bodies': [{'name': 'Rail', 'bbox': {'min': [0, -7.5, 0], 'max': [160, 7.5, 16.5]}}]}
         def rows(fs):
             return self.check.evaluate(p, measurement, {'Rail': fs}, p.rail['h']).rows
-        self.assertTrue(all(r[0] is True for r in rows(faces) if r[1].startswith('rail ')))
+        self.assertTrue(all(r[0] is True for r in rows(faces)
+                            if r[1].startswith('rail ')
+                            and not r[1].startswith('rail mounting bolt ')))
         faces[0]['cylinder']['radius'] += .5
         self.assertTrue(any(r[0] is False for r in rows(faces) if r[1].startswith('rail d')))
 
@@ -148,6 +150,26 @@ class RGIndependentRows(unittest.TestCase):
                             overall = next(r for r in rows if r[1] == 'Block 1 L overall end envelope')
                             self.assertIn('p.161 Table 2-9-22' if part.dust else
                                           f'p.{page} table ({table})', overall[5])
+
+    def test_printed_rail_bolt_dimensions_are_explicit_gaps(self):
+        from runtime.check import GAP
+        from runtime.table import read_csv
+        for rail in read_csv(rg.DATA/'rails.csv'):
+            size = rail['size']
+            for code in (f'RGR{size}R1000', f'RGW{size}CC1R1000'):
+                with self.subTest(code=code):
+                    rows = self.check.evaluate(rg.parse(code), {'bodies': []}, {}).rows
+                    bolts = [r for r in rows if r[1].startswith('rail mounting bolt ')]
+                    self.assertEqual(len(bolts), 2)
+                    diameter, length = rail['bolt'][1:].split('x')
+                    self.assertEqual([r[2] for r in bolts], [diameter, length])
+                    for row in bolts:
+                        self.assertEqual(row[0], GAP)
+                        self.assertEqual(row[3], '-')
+                        self.assertIn('p.166 table (1)', row[5])
+                        self.assertIn('not modeled', row[6])
+            rows = self.check.evaluate(rg.parse(f'RGW{size}CC'), {'bodies': []}, {}).rows
+            self.assertFalse(any(r[1].startswith('rail mounting bolt ') for r in rows))
 
     def test_omissions_stay_gaps_without_observed_body(self):
         from runtime.check import GAP
