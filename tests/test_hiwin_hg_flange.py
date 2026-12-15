@@ -22,7 +22,7 @@ def fixture(part, dt=0, dt1=0):
     half, step = b['W']/2, HG.profile(part.series[2], b)['side_step']
     box = dict(min=[-b['L1']/2, -half, b['H1']], max=[b['L1']/2, half, b['H']])
     z_t = b['H']-float(detail['T'])-dt
-    points = [(-half+step, z_t), (-half, b['H']), (half, b['H'])]
+    points = [(-half+step, z_t), (half-step, z_t), (-half, b['H']), (half, b['H'])]
     if part.series == 'HGW':
         z_t1 = b['H']-float(detail['T1'])-dt1
         points += [(-half+step, z_t1), (half, z_t1)]
@@ -45,12 +45,43 @@ class FlangeTests(unittest.TestCase):
             with self.subTest(code=key):
                 rows = self.measure(part, *fixture(part))
                 self.assertEqual([r[1] for r in rows],
-                                 ['block T', 'block T1'] if part.series == 'HGW' else ['block T'])
+                                 ['block T side -1', 'block T side 1', 'block T1'] if part.series == 'HGW'
+                                 else ['block T side -1', 'block T side 1'])
                 self.assertTrue(all(r[0] is True for r in rows))
                 self.assertTrue(any(r[0] is False for r in self.measure(part, *fixture(part, dt=.5))))
                 if part.series == 'HGW':
                     self.assertTrue(any(r[0] is False for r in self.measure(part, *fixture(part, dt1=.5))))
                 self.assertTrue(all(r[0] is False for r in self.measure(part, None, [])))
+
+    def test_missing_opposite_recess_fails_independent_T_row(self):
+        for key in BLOCKS:
+            part = HG.parse(key)
+            box, edges = fixture(part)
+            middle = (box['min'][1]+box['max'][1])/2
+            half = (box['max'][1]-box['min'][1])/2
+            edges = [edge for edge in edges
+                     if not .9*half < edge['start'][1]-middle < half-.005]
+            with self.subTest(code=key):
+                rows = self.measure(part, box, edges)
+                self.assertTrue(rows[0][0])
+                self.assertFalse(rows[1][0])
+
+    def test_opposite_cut_mirrors_existing_recess_and_configuration(self):
+        commands = json.loads((ROOT/'parametric/hg-guideway/hg-guideway.recipe.json').read_text())['commands']
+        by_name = {c['params'].get('name'): c['params'] for c in commands
+                   if c['command'].startswith('solid.')}
+        for name, original in by_name.items():
+            if not name.endswith('_SideStep'):
+                continue
+            opposite = by_name[name+'Opposite']
+            with self.subTest(feature=name):
+                for field in ('length', 'width', 'height', 'targets', 'operation'):
+                    self.assertEqual(original[field], opposite[field])
+                self.assertEqual(opposite['corner'][1], 'block0_width/2-block0_side_step')
+                for c in commands:
+                    if c['command'] == 'config.row':
+                        values = c['params']['values']
+                        self.assertEqual(values['suppress:'+name], values['suppress:'+name+'Opposite'])
 
     def test_curved_and_short_step_boundaries_fail(self):
         for key in BLOCKS:
@@ -105,11 +136,12 @@ class FlangeTests(unittest.TestCase):
         names = {c['params'].get('name') for c in commands}
         for topology in ('blockF', 'setRF', 'setTF'):
             prefix = 'g'+topology+'_block0_'
-            expected = [prefix+n for n in ('SideStep', 'Flange-1', 'Flange1', 'Relief1', 'Relief2', 'Relief3', 'Relief4')]
+            expected = [prefix+n for n in ('SideStep', 'SideStepOpposite', 'Flange-1', 'Flange1', 'Relief1', 'Relief2', 'Relief3', 'Relief4')]
             self.assertTrue(set(expected) <= names, topology)
         for topology in ('blockS', 'setRS', 'setTS'):
             prefix = 'g'+topology+'_block0_'
             self.assertIn(prefix+'SideStep', names)
+            self.assertIn(prefix+'SideStepOpposite', names)
             self.assertNotIn(prefix+'Flange-1', names)
 
 

@@ -545,6 +545,24 @@
     {
       "command": "solid.box",
       "params": {
+        "name": "gblockS_block0_SideStepOpposite",
+        "length": "block0_steel_length+2",
+        "width": "block0_side_step+1",
+        "height": "block0_top-block0_side_depth-block0_bottom+1",
+        "corner": [
+          "block0_centre-block0_steel_length/2-1",
+          "block0_width/2-block0_side_step",
+          "block0_bottom-1"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gblockS_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
         "name": "gblockS_block0_End-1 (appearance, approximate)",
         "length": "(block0_overall_length-block0_steel_length)/2",
         "width": "block0_width",
@@ -814,6 +832,24 @@
         "corner": [
           "block0_centre-block0_steel_length/2-1",
           "-block0_width/2-1",
+          "block0_bottom-1"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gblockF_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "gblockF_block0_SideStepOpposite",
+        "length": "block0_steel_length+2",
+        "width": "block0_side_step+1",
+        "height": "block0_top-block0_side_depth-block0_bottom+1",
+        "corner": [
+          "block0_centre-block0_steel_length/2-1",
+          "block0_width/2-block0_side_step",
           "block0_bottom-1"
         ],
         "operation": "cut",
@@ -1295,6 +1331,24 @@
     {
       "command": "solid.box",
       "params": {
+        "name": "gsetRS_block0_SideStepOpposite",
+        "length": "block0_steel_length+2",
+        "width": "block0_side_step+1",
+        "height": "block0_top-block0_side_depth-block0_bottom+1",
+        "corner": [
+          "block0_centre-block0_steel_length/2-1",
+          "block0_width/2-block0_side_step",
+          "block0_bottom-1"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetRS_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
         "name": "gsetRS_block0_End-1 (appearance, approximate)",
         "length": "(block0_overall_length-block0_steel_length)/2",
         "width": "block0_width",
@@ -1665,6 +1719,24 @@
         "corner": [
           "block0_centre-block0_steel_length/2-1",
           "-block0_width/2-1",
+          "block0_bottom-1"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetRF_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "gsetRF_block0_SideStepOpposite",
+        "length": "block0_steel_length+2",
+        "width": "block0_side_step+1",
+        "height": "block0_top-block0_side_depth-block0_bottom+1",
+        "corner": [
+          "block0_centre-block0_steel_length/2-1",
+          "block0_width/2-block0_side_step",
           "block0_bottom-1"
         ],
         "operation": "cut",
@@ -2163,6 +2235,24 @@
     {
       "command": "solid.box",
       "params": {
+        "name": "gsetTS_block0_SideStepOpposite",
+        "length": "block0_steel_length+2",
+        "width": "block0_side_step+1",
+        "height": "block0_top-block0_side_depth-block0_bottom+1",
+        "corner": [
+          "block0_centre-block0_steel_length/2-1",
+          "block0_width/2-block0_side_step",
+          "block0_bottom-1"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetTS_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
         "name": "gsetTS_block0_End-1 (appearance, approximate)",
         "length": "(block0_overall_length-block0_steel_length)/2",
         "width": "block0_width",
@@ -2531,6 +2621,24 @@
         "corner": [
           "block0_centre-block0_steel_length/2-1",
           "-block0_width/2-1",
+          "block0_bottom-1"
+        ],
+        "operation": "cut",
+        "targets": [
+          "gsetTF_Block1"
+        ]
+      }
+    },
+    {
+      "command": "solid.box",
+      "params": {
+        "name": "gsetTF_block0_SideStepOpposite",
+        "length": "block0_steel_length+2",
+        "width": "block0_side_step+1",
+        "height": "block0_top-block0_side_depth-block0_bottom+1",
+        "corner": [
+          "block0_centre-block0_steel_length/2-1",
+          "block0_width/2-block0_side_step",
           "block0_bottom-1"
         ],
         "operation": "cut",
@@ -3018,7 +3126,9 @@
           "gsetTF_block0_SidePort1 (appearance, approximate)",
           "gsetTF_block0_Grease (appearance, approximate)",
           "gblockS_block0_SideStep",
+          "gblockS_block0_SideStepOpposite",
           "gblockF_block0_SideStep",
+          "gblockF_block0_SideStepOpposite",
           "gblockF_block0_Flange-1",
           "gblockF_block0_Flange1",
           "gblockF_block0_Relief1",
@@ -3026,7 +3136,9 @@
           "gblockF_block0_Relief3",
           "gblockF_block0_Relief4",
           "gsetRS_block0_SideStep",
+          "gsetRS_block0_SideStepOpposite",
           "gsetRF_block0_SideStep",
+          "gsetRF_block0_SideStepOpposite",
           "gsetRF_block0_Flange-1",
           "gsetRF_block0_Flange1",
           "gsetRF_block0_Relief1",
@@ -3034,7 +3146,9 @@
           "gsetRF_block0_Relief3",
           "gsetRF_block0_Relief4",
           "gsetTS_block0_SideStep",
+          "gsetTS_block0_SideStepOpposite",
           "gsetTF_block0_SideStep",
+          "gsetTF_block0_SideStepOpposite",
           "gsetTF_block0_Flange-1",
           "gsetTF_block0_Flange1",
           "gsetTF_block0_Relief1",
@@ -3190,7 +3304,13 @@
           "suppress:gsetTF_block0_Relief1": true,
           "suppress:gsetTF_block0_Relief2": true,
           "suppress:gsetTF_block0_Relief3": true,
-          "suppress:gsetTF_block0_Relief4": true
+          "suppress:gsetTF_block0_Relief4": true,
+          "suppress:gblockS_block0_SideStepOpposite": true,
+          "suppress:gblockF_block0_SideStepOpposite": true,
+          "suppress:gsetRS_block0_SideStepOpposite": true,
+          "suppress:gsetRF_block0_SideStepOpposite": true,
+          "suppress:gsetTS_block0_SideStepOpposite": true,
+          "suppress:gsetTF_block0_SideStepOpposite": true
         }
       }
     },
@@ -3340,7 +3460,13 @@
           "suppress:gsetTF_block0_Relief1": true,
           "suppress:gsetTF_block0_Relief2": true,
           "suppress:gsetTF_block0_Relief3": true,
-          "suppress:gsetTF_block0_Relief4": true
+          "suppress:gsetTF_block0_Relief4": true,
+          "suppress:gblockS_block0_SideStepOpposite": true,
+          "suppress:gblockF_block0_SideStepOpposite": true,
+          "suppress:gsetRS_block0_SideStepOpposite": true,
+          "suppress:gsetRF_block0_SideStepOpposite": true,
+          "suppress:gsetTS_block0_SideStepOpposite": true,
+          "suppress:gsetTF_block0_SideStepOpposite": true
         }
       }
     },
@@ -3490,7 +3616,13 @@
           "suppress:gsetTF_block0_Relief1": true,
           "suppress:gsetTF_block0_Relief2": true,
           "suppress:gsetTF_block0_Relief3": true,
-          "suppress:gsetTF_block0_Relief4": true
+          "suppress:gsetTF_block0_Relief4": true,
+          "suppress:gblockS_block0_SideStepOpposite": false,
+          "suppress:gblockF_block0_SideStepOpposite": true,
+          "suppress:gsetRS_block0_SideStepOpposite": true,
+          "suppress:gsetRF_block0_SideStepOpposite": true,
+          "suppress:gsetTS_block0_SideStepOpposite": true,
+          "suppress:gsetTF_block0_SideStepOpposite": true
         }
       }
     },
@@ -3640,7 +3772,13 @@
           "suppress:gsetTF_block0_Relief1": true,
           "suppress:gsetTF_block0_Relief2": true,
           "suppress:gsetTF_block0_Relief3": true,
-          "suppress:gsetTF_block0_Relief4": true
+          "suppress:gsetTF_block0_Relief4": true,
+          "suppress:gblockS_block0_SideStepOpposite": true,
+          "suppress:gblockF_block0_SideStepOpposite": false,
+          "suppress:gsetRS_block0_SideStepOpposite": true,
+          "suppress:gsetRF_block0_SideStepOpposite": true,
+          "suppress:gsetTS_block0_SideStepOpposite": true,
+          "suppress:gsetTF_block0_SideStepOpposite": true
         }
       }
     },
@@ -3790,7 +3928,13 @@
           "suppress:gsetTF_block0_Relief1": true,
           "suppress:gsetTF_block0_Relief2": true,
           "suppress:gsetTF_block0_Relief3": true,
-          "suppress:gsetTF_block0_Relief4": true
+          "suppress:gsetTF_block0_Relief4": true,
+          "suppress:gblockS_block0_SideStepOpposite": true,
+          "suppress:gblockF_block0_SideStepOpposite": true,
+          "suppress:gsetRS_block0_SideStepOpposite": false,
+          "suppress:gsetRF_block0_SideStepOpposite": true,
+          "suppress:gsetTS_block0_SideStepOpposite": true,
+          "suppress:gsetTF_block0_SideStepOpposite": true
         }
       }
     },
@@ -3940,7 +4084,13 @@
           "suppress:gsetTF_block0_Relief1": true,
           "suppress:gsetTF_block0_Relief2": true,
           "suppress:gsetTF_block0_Relief3": true,
-          "suppress:gsetTF_block0_Relief4": true
+          "suppress:gsetTF_block0_Relief4": true,
+          "suppress:gblockS_block0_SideStepOpposite": true,
+          "suppress:gblockF_block0_SideStepOpposite": true,
+          "suppress:gsetRS_block0_SideStepOpposite": true,
+          "suppress:gsetRF_block0_SideStepOpposite": false,
+          "suppress:gsetTS_block0_SideStepOpposite": true,
+          "suppress:gsetTF_block0_SideStepOpposite": true
         }
       }
     },
@@ -4090,7 +4240,13 @@
           "suppress:gsetTF_block0_Relief1": true,
           "suppress:gsetTF_block0_Relief2": true,
           "suppress:gsetTF_block0_Relief3": true,
-          "suppress:gsetTF_block0_Relief4": true
+          "suppress:gsetTF_block0_Relief4": true,
+          "suppress:gblockS_block0_SideStepOpposite": true,
+          "suppress:gblockF_block0_SideStepOpposite": true,
+          "suppress:gsetRS_block0_SideStepOpposite": true,
+          "suppress:gsetRF_block0_SideStepOpposite": true,
+          "suppress:gsetTS_block0_SideStepOpposite": false,
+          "suppress:gsetTF_block0_SideStepOpposite": true
         }
       }
     },
@@ -4240,7 +4396,13 @@
           "suppress:gsetTF_block0_Relief1": false,
           "suppress:gsetTF_block0_Relief2": false,
           "suppress:gsetTF_block0_Relief3": false,
-          "suppress:gsetTF_block0_Relief4": false
+          "suppress:gsetTF_block0_Relief4": false,
+          "suppress:gblockS_block0_SideStepOpposite": true,
+          "suppress:gblockF_block0_SideStepOpposite": true,
+          "suppress:gsetRS_block0_SideStepOpposite": true,
+          "suppress:gsetRF_block0_SideStepOpposite": true,
+          "suppress:gsetTS_block0_SideStepOpposite": true,
+          "suppress:gsetTF_block0_SideStepOpposite": false
         }
       }
     }

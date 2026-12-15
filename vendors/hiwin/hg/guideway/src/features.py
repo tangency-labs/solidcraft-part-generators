@@ -64,7 +64,7 @@ def inventory(code, commands=None):
               and c['params'].get('name', '').startswith(prefix)
               and row.get('suppress:' + c['params']['name']) is False}
     seeds = sorted(n for n in active if n.startswith(prefix + 'block0_'))
-    required = ['Channel', 'EndChannel-1', 'EndChannel1']
+    required = ['SideStep', 'SideStepOpposite', 'Channel', 'EndChannel-1', 'EndChannel1']
     required += ['MountingHoles' + str(n) for n in range(1, 5)]
     required += [n + ' (appearance, approximate)' for n in
                  ('End-1', 'End1', 'TopPort-1', 'TopPort1',

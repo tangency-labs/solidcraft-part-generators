@@ -127,7 +127,7 @@ def side_steps(rows, edges, part, box):
     detail = next(r for r in read_csv(DATA/'block-details.csv')
                   if r['key'] == part.series+part.size+part.load+part.mount)
     source = detail['source']+' '+detail['page']
-    low, high = [], []
+    low, opposite, high = [], [], []
     if box:
         middle = (box['min'][1]+box['max'][1])/2
         half = (box['max'][1]-box['min'][1])/2
@@ -143,10 +143,14 @@ def side_steps(rows, edges, part, box):
             offset = a[1]-middle
             if -half+.005 < offset < -.9*half:
                 low.append(a[2])
+            elif .9*half < offset < half-.005:
+                opposite.append(a[2])
             elif abs(offset-half) < .005:
                 high.append(a[2])
     # The recessed side face starts T below the top face.
-    rows.num('block T', float(detail['T']), box['max'][2]-max(low) if low else None, .005, source)
+    for side, levels in ((-1, low), (1, opposite)):
+        rows.num(f'block T side {side}', float(detail['T']),
+                 box['max'][2]-max(levels) if levels else None, .005, source)
     if part.series == 'HGW':
         # The unrecessed flange edge ends at the flange underside.
         rows.num('block T1', float(detail['T1']), box['max'][2]-min(high) if high else None, .005, source)

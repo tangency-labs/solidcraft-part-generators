@@ -188,3 +188,6 @@ text = "Auxiliary datums: p.38 plan K1 runs from a mounting-hole axis to the top
 
 [[note]]
 text = "Printed p.38 table (1) source audit: src/audit.py compares all 15 HGH CA/HA rows against the supplied page text, expanding shared cells explicitly. All 390 retained dimension/mass cells agree numerically, including rail dimensions and masses. Dynamic/static load ratings and rated moments are outside the geometric audit. Printed p.39 table (2) HGL also agrees across 286 retained cells (11 CA/HA rows). Printed pp.40-42 HGW tables agree across 405, 420 and 420 retained cells respectively. Printed p.43 table (6) bottom-mounted rails agree across all 56 retained dimension/mass cells; nominal threads are audited, while thread pitch is not modeled. Grammar and rail-length-rule prose still require a complete source audit. This verifies transcription only, not built geometry or mass."
+
+[[note]]
+text = "Side recess symmetry: front views on printed pp.38-42 show the recess on both sides. Both recipe cuts use the same existing approximate side_step value (row 90); no new drawn-only dimension is inferred. The printed T depth is checked independently on each side."
