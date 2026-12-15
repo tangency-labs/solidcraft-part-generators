@@ -11,34 +11,34 @@ AG25H1R640/R460ZBPI
 AG30C1R440/R600Z0PI
 AG30H1R760/R760Z0PI
 # p.210: there is no AG20C row.
-!AG20C2R1000/R1000Z0PII
+!AG20C2R1000/R1000Z0PII  # p.210: AG20C is not in the dimension table
 # p.203: special block or rail (E), accessory options.
-!AG25HE2R1000/R1000Z0PII
-!AG25H2R1000E/R1000Z0PII
-!AG25H2R1000/R1000EZ0PII
-!AG25H2R1000/R1000Z0PII+DD
-!AG25H2R1000/R1000Z0PII+E2
+!AG25HE2R1000/R1000Z0PII  # p.203: special block/rail E requires manufacturer dimensions; not modeled
+!AG25H2R1000E/R1000Z0PII  # p.203: special block/rail E requires manufacturer dimensions; not modeled
+!AG25H2R1000/R1000EZ0PII  # p.203: special block/rail E requires manufacturer dimensions; not modeled
+!AG25H2R1000/R1000Z0PII+DD  # p.203/207: accessory combination requires separate dimensional validation; not modeled
+!AG25H2R1000/R1000Z0PII+E2  # p.203/207: accessory combination requires separate dimensional validation; not modeled
 # p.204: bottom mounting refers to the HG chapter.
-!AG25H2T1000/R1000Z0PII
-!AG30C2R1000/T1000Z0PII
+!AG25H2T1000/R1000Z0PII  # p.204: bottom-mounted (T) rail dimensions are in the HG chapter; not modeled
+!AG30C2R1000/T1000Z0PII  # p.204: bottom-mounted (T) rail dimensions are in the HG chapter; not modeled
 # p.202/203: rails per axis must equal blocks per rail; 1 or 2 blocks per rail.
-!AG25H2R1000/R1000Z0PI
-!AG25C2R1000/R1000ZAPIX
-!AG30H2R1000/R1000Z0PXI
-!AG25H2R1000/R1000Z0PIIII
-!AG25H3R1000/R1000Z0PIII
-!AG25H0R1000/R1000Z0PI
+!AG25H2R1000/R1000Z0PI  # p.202/203: rails per axis must equal blocks per rail
+!AG25C2R1000/R1000ZAPIX  # p.202/203: rails per axis must equal blocks per rail
+!AG30H2R1000/R1000Z0PXI  # p.202/203: rails per axis must equal blocks per rail
+!AG25H2R1000/R1000Z0PIIII  # p.203: matched-set count requires a canonical Roman numeral
+!AG25H3R1000/R1000Z0PIII  # p.203: this generator models 1 or 2 blocks per rail
+!AG25H0R1000/R1000Z0PI  # p.203: invalid AG matched-set grammar
 # p.209: length equation and maximum; AG30 1640 and 2040 exceed it.
-!AG25H2R999/R1000Z0PII
-!AG30H2R1640/R1000Z0PII
-!AG30H2R1000/R2040Z0PII
-!AG20H2R1240/R1000Z0PII
-!AG20H1R40/R280Z0PI
+!AG25H2R999/R1000Z0PII  # p.209: standard end distance 20 mm requires L=(n-1)P+40; special end distances not modeled
+!AG30H2R1640/R1000Z0PII  # p.203/209: rail length must be 100 to 1200 mm; AG30 1640/2040 entries conflict with maximum
+!AG30H2R1000/R2040Z0PII  # p.203/209: rail length must be 100 to 1200 mm; AG30 1640/2040 entries conflict with maximum
+!AG20H2R1240/R1000Z0PII  # p.203/209: rail length must be 100 to 1200 mm; AG30 1640/2040 entries conflict with maximum
+!AG20H1R40/R280Z0PI  # p.203/209: rail length must be 100 to 1200 mm; AG30 1640/2040 entries conflict with maximum
 # p.210: the blocks do not fit on a rail this short.
-!AG30H2R280/R280Z0PII
+!AG30H2R280/R280Z0PII  # p.210: the blocks (length L plus nipples) do not fit on a rail this short
 # p.203: preload codes are Z0, ZA, ZB; accuracy is P only; not an AG code.
-!AG25H2R1000/R1000ZCPII
-!AG25H2R1000/R1000Z0HII
-!AG35H2R1000/R1000Z0PII
-!AG25H
-!AGR25R1000
+!AG25H2R1000/R1000ZCPII  # p.203: invalid AG matched-set grammar
+!AG25H2R1000/R1000Z0HII  # p.203: invalid AG matched-set grammar
+!AG35H2R1000/R1000Z0PII  # p.203: invalid AG matched-set grammar
+!AG25H  # p.203: invalid AG matched-set grammar
+!AGR25R1000  # p.203: invalid AG matched-set grammar
