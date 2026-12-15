@@ -95,7 +95,7 @@ tags = ["parts"]
             self.assertEqual(z.read("Catalog/V/S g/AB-1.sc"), b"native fixture")
             notes = z.read("Catalog/README.md").decode()
             for text in ("# Example parts\n", "Version 2.3.4, built with SolidCraft 0.57.0.",
-                         "| V/S g | `v.s.g` 1.2.3 | Checked | 1 |", "Licence: MIT (LICENSE)."):
+                         "| V/S g | `v.s.g` 1.2.3 | Checked | 1 |", "License: MIT (LICENSE)."):
                 self.assertIn(text, notes)
             for info in z.infolist():
                 self.assertEqual(info.date_time, (2000, 1, 1, 0, 0, 0))
