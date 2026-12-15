@@ -57,7 +57,8 @@ def parameters(part):
         gap = values['nip_len'] + 5
         used = part.count*values['blk_len'] + (part.count - 1)*gap
         values['blk_start'] = (part.length - used)/2 if part.kind == 'assembly' else 0.
-        values['blk_step'] = values['blk_len'] + gap
+        if part.kind == 'assembly':
+            values['blk_step'] = values['blk_len'] + gap
     if part.kind != 'block':
         standard_rail_layout(part)
         values.update(rail(part.size, part.length))

@@ -343,6 +343,24 @@ class Package(unittest.TestCase):
             expected |= set(layout.parameters(reader.parse(code)))
         self.assertEqual(written, expected)
 
+    def test_resolved_parameters_are_declared_for_each_code(self):
+        # The insertion host rejects extra keys even when geometry ignores them.
+        for code in codes()[0]:
+            part = reader.parse(code)
+            design = DESIGNS[part.kind]
+            declared = {c['params']['name'] for c in recipe(design)
+                        if c['command'] == 'parameters.add'}
+            with self.subTest(code=code):
+                self.assertEqual(set(layout.parameters(part)) | {'ordering'}, declared)
+
+    def test_rhai_placement_only_sets_step_for_assemblies(self):
+        for design in DESIGNS.values():
+            source = (GEN / 'parametric' / design / 'generator.rhai').read_text()
+            placement = source.split('fn placement(', 1)[1].split('fn resolve(', 1)[0]
+            self.assertRegex(placement, r'if item.kind == "assembly" \{\s*'
+                             r'values = put\(values, "blk_step", overall \+ gap\);\s*\}')
+            self.assertEqual(placement.count('"blk_step"'), 1)
+
     def test_parameters_rows_and_features(self):
         for design in DESIGNS.values():
             with self.subTest(design=design):

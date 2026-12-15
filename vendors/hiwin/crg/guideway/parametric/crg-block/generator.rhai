@@ -269,7 +269,9 @@ fn placement(values, item) {
         start = (item.length.to_float() - used) / 2.0;
     }
     values = put(values, "blk_start", start);
-    values = put(values, "blk_step", overall + gap);
+    if item.kind == "assembly" {
+        values = put(values, "blk_step", overall + gap);
+    }
     values
 }
 fn resolve(fields) {
