@@ -78,7 +78,10 @@ def ordering_error(code):
     if not precision or (family == 'R' and precision[1] not in ('H', 'P')):
         return 'p.173: accuracy must be H/P; SP/UP is for matched assemblies only'
     tail = tail[precision.end():]
-    if family != 'R':
+    if family == 'R':
+        if tail not in ('', '+CS'):
+            return 'p.173: a rail code ends after the accuracy or with +CS'
+    else:
         matched = re.match(r'[IVXLCDM]+', tail)
         if matched:
             tail = tail[matched.end():]

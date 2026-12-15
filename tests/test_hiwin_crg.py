@@ -229,6 +229,37 @@ class Grammar(unittest.TestCase):
             self.assertIn('if out.count > 4 { absent(', body)
             self.assertLess(body.index('if out.count > 4'), body.index('number_after_r(rest,'))
 
+    def test_rail_suffix_refusals_name_the_field(self):
+        for suffix in ('+ZZ', '+DD+CS', '+KK+CS', '+CS+CS', 'II+CS', '+CSjunk'):
+            with self.subTest(suffix=suffix), self.assertRaisesRegex(
+                    ValueError, 'rail code ends after the accuracy or with'):
+                reader.parse('CRGR25R640P' + suffix)
+
+    def test_ci_refuses_length_range_for_every_size(self):
+        refused = set(codes()[1])
+        for size in reader.RAILS:
+            for length in (99, 4001):
+                code = f'CRGR{size}R{length}P+CS'
+                with self.subTest(code=code):
+                    self.assertIn(code, refused)
+                    with self.assertRaisesRegex(ValueError, 'p.174: rail length'):
+                        reader.parse(code)
+
+    def test_special_requests_decode_but_never_claim_standard_geometry(self):
+        for model in reader.BLOCKS:
+            code = f'{model}EZAP+CS'
+            with self.subTest(code=code):
+                self.assertTrue(reader.ordering(code).special_block)
+                with self.assertRaisesRegex(ValueError, 'E special block'):
+                    reader.parse(code)
+        for size in reader.RAILS:
+            for code in (f'CRGR{size}R1200EP+CS',
+                         f'CRGW{size}CC1R1200EZAPI+CS'):
+                with self.subTest(code=code):
+                    self.assertTrue(reader.ordering(code).special_rail)
+                    with self.assertRaisesRegex(ValueError, 'E special rail'):
+                        reader.parse(code)
+
     def test_standard_rail_layout(self):
         layout_ = reader.standard_rail_layout(reader.ordering('CRGR45R150H'))
         self.assertEqual(layout_.centers, (22.5, 75.0, 127.5))
