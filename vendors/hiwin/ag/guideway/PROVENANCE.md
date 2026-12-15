@@ -202,7 +202,7 @@ Sources hash: `sha256:51144ef30f9392114f5ff921c96e96e8e38dfa849bf45ce7f3de320cae
    | `AG30C1R440/R600Z0PI` | - | 219/219 + 2 conflicts | `checks/0.64.0/AG30C1R440_R600Z0PI.txt` |
    | `AG30H1R760/R760Z0PI` | - | 305/305 + 2 conflicts | `checks/0.64.0/AG30H1R760_R760Z0PI.txt` |
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 25.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 28.
 
 2. **Independent review:** none yet.
 3. **Drawing match** (only where the vendor allows it): none yet.
