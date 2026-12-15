@@ -110,6 +110,7 @@ class EgPackage(unittest.TestCase):
         fields = {
             'parameters.add': ('expression',),
             'solid.box': ('length', 'width', 'height', 'corner'),
+            'solid.cylinder': ('diameter', 'height', 'base'),
             'sketch.create': ('plane',),
             'sketch.point': ('point',),
             'solid.hole': ('diameter', 'depth', 'cb_depth', 'cb_diameter'),

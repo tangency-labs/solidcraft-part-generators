@@ -52,6 +52,13 @@ def check(part, design, out):
                         {'type': 'face', 'body': f'Block {i+1}',
                          'point': [bore_x, y, part.block['H']-part.block['M_depth']]}]}})
             mounting_depth_indices.append(indices)
+    port_indices = {}
+    if part.block:
+        for i in range(part.n_blocks):
+            for side in (-1, 1):
+                port_indices[i, side] = len(commands)
+                commands.append({'command': 'model.faces', 'params': {
+                    'body': f'Block {i+1} End {side} (appearance, approximate)'}})
     result = run_measure(design, commands, out, 'eg-envelope')
     bodies = {b['name']: b for b in result[0]['bodies']}
     rows = Rows()
@@ -222,32 +229,28 @@ def check(part, design, out):
                      if hi[2] is not None and grease_lo[2] is not None and grease_hi[2] is not None else None,
                      .005, block_source)
             for side in (-1, 1):
-                fastener = bodies.get(
-                    f'Block {i+1} Fastener {side} (appearance, approximate)', {}).get('bbox', {})
-                fmin, fmax = fastener.get('min'), fastener.get('max')
-                fx = (fmin[0]+fmax[0])/2 if fmin and fmax else None
-                fz = (fmin[2]+fmax[2])/2 if fmin and fmax else None
-                steel_end = lo[0] if side == -1 else hi[0]
-                for dim, expected, actual in (
-                    ('K2', num(raw['K2']), side*(fx-steel_end)
-                     if fx is not None and steel_end is not None else None),
-                    ('H3', num(raw['H3']), hi[2]-fz
-                     if fz is not None and hi[2] is not None else None)):
-                    rows.num(label+dim+f' side {side}', expected, actual, .005, block_source)
-                rows.num(label+f'fastener center Y side {side}', 0,
-                         (fmin[1]+fmax[1])/2 if fmin and fmax else None, .005, block_source)
-            # K1 is measured in the top view from the outer mounting axis,
-            # independently of the side-view K2 axis.
-            for side in (-1, 1):
-                top = bodies.get(
-                    f'Block {i+1} Top Fastener {side} (appearance, approximate)', {}).get('bbox', {})
-                tlo, thi = top.get('min'), top.get('max')
-                tx = (tlo[0]+thi[0])/2 if tlo and thi else None
-                axis = (xs[0] if side == -1 else xs[-1]) if len(xs) == len(expected_xs) else None
-                rows.num(label+f'K1 side {side}',
-                         num(raw['K1_sa' if part.load == 'S' else 'K1_ca']),
-                         side*(tx-axis) if tx is not None and axis is not None else None,
-                         .005, block_source)
+                index = port_indices[i, side]
+                reply = result[index] if len(result) > index else {}
+                if isinstance(reply, list):
+                    reply = reply[0] if reply else {}
+                ports = hole_cylinders(reply.get('faces', []))
+                for axis, dimension in ((1, 'K2'), (2, 'K1')):
+                    group = [port for port in ports if abs(port['axis'][axis]) > .999]
+                    rows.eq(label+dimension+f' axis count side {side}', 1, len(group), block_source)
+                    origin = group[0]['origin'] if len(group) == 1 else None
+                    reference = (lo[0] if side == -1 else hi[0]) if axis == 1 else (
+                        (xs[0] if side == -1 else xs[-1]) if len(xs) == len(expected_xs) else None)
+                    key = 'K2' if axis == 1 else 'K1_sa' if part.load == 'S' else 'K1_ca'
+                    rows.num(label+dimension+f' side {side}', num(raw[key]),
+                             side*(origin[0]-reference) if origin and reference is not None else None,
+                             .005, block_source)
+                    if axis == 1:
+                        rows.num(label+'H3'+f' side {side}', num(raw['H3']),
+                                 hi[2]-origin[2] if origin and hi[2] is not None else None,
+                                 .005, block_source)
+                    else:
+                        rows.num(label+f'top port center Y side {side}', 0,
+                                 origin[1] if origin else None, .005, block_source)
             # A correct span alone permits both faces to shift together.
             # Anchor each printed length to the independently measured mounting
             # pattern, retaining a failure when either face or axis is absent.

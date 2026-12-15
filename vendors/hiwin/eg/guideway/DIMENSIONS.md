@@ -16,8 +16,8 @@ this register does not supply replacement values.
 | Block B, B1 | Mounting axis spacing and both edge offsets | Same block tables |
 | Block C | Long-load mounting axis spacing; short-load table prints no C | Same block tables |
 | Block L1, L | Steel and cap spans, also anchored to measured mounting axes | Same block tables |
-| Block K1 | Top-view positioning envelope to outer mounting axis, both ends | Same block tables |
-| Block K2, H3 | Side-view positioning envelopes to steel end and top, both ends | Same block tables |
+| Block K1 | Top-view port axis to outer mounting axis, both ends | Same block tables |
+| Block K2, H3 | Side-view port axes to steel end and top, both ends | Same block tables |
 | Block G, H2 | Fitting envelope to cap end and steel top | Same block tables |
 | EGH M×l | Nominal mounting diameter and every blind-hole depth l | p.57 table (1); data/egh.csv |
 | EGW-A M, T | Nominal mounting diameter and every blind-hole depth T | p.58 table (2); data/egw.csv |
@@ -26,8 +26,8 @@ this register does not supply replacement values.
 | EGW T1; EGW-B T | Declared GAP: flange profile omitted | pp.58–59 tables (2)–(3); data/egw.csv |
 | Block kg, rail kg/m | Declared GAP: no supported density/complete material volume | Weight columns pp.57–59; data/masses.csv |
 
-Fastener and fitting envelopes establish positioning datums only. Their
-cross-sections and attachment shapes are appearance, approximate. Raceway,
+End-cap port axes establish printed positioning datums. Port diameters and
+depths, fitting cross-sections and attachment shapes are appearance, approximate. Raceway,
 flange outline, recirculation voids and undimensioned accessories remain
 omitted. An independent spec row is not evidence of a passing insertion.
 

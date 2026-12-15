@@ -503,29 +503,6 @@ class EgIndependentPositions(unittest.TestCase):
                             self.assertTrue(all(r[0] is (shift == 0 and not missing)
                                                 for r in datums))
 
-    def test_side_fastener_datums_all_sizes(self):
-        from unittest.mock import patch
-        for size in eg.SIZES:
-            for series, mount in (('EGH', 'A'), ('EGW', 'A'), ('EGW', 'B')):
-                for load in ('S', 'C'):
-                    part = eg.parse(f'{series}{size}{load}{mount}')
-                    raw = (eg._EGH if series == 'EGH' else eg._EGW)[size]
-                    for shift in (0, 1, None):
-                        bodies = [dict(name='Block 1', bbox=dict(
-                            min=[100, -50, 17], max=[100+part.block['L1'], 50, 80]))]
-                        for side in (-1, 1):
-                            x = (100 if side == -1 else 100+part.block['L1'])+side*float(raw['K2'])
-                            z = 80-float(raw['H3'])
-                            if shift is not None:
-                                bodies.append(dict(name=f'Block 1 Fastener {side} (appearance, approximate)',
-                                    bbox=dict(min=[x-.5+shift, -.5, z-.5+shift],
-                                              max=[x+.5+shift, .5, z+.5+shift])))
-                        with patch.object(self.checker, 'run_measure', return_value=[{'bodies': bodies}]):
-                            rows = self.checker.check(part, None, None).rows
-                        datums = [r for r in rows if r[1].startswith(('Block 1 K2 side', 'Block 1 H3 side'))]
-                        self.assertEqual(len(datums), 4)
-                        self.assertTrue(all(r[0] is (shift == 0) for r in datums))
-
     def test_unmodeled_printed_features_are_declared_gaps(self):
         from unittest.mock import patch
         from runtime.check import GAP
@@ -544,7 +521,8 @@ class EgIndependentPositions(unittest.TestCase):
                     {'bodies': []}, {'faces': []}, {'distance_mm': depth}]) as measure:
                 rows = self.checker.check(eg.parse('EGW35SA'), None, None).rows
             self.assertIs(next(r[0] for r in rows if r[1] == 'Block 1 mounting depth T'), expected)
-            self.assertEqual(measure.call_args.args[1][-1]['command'], 'inspect.measure')
+            self.assertTrue(any(c['command'] == 'inspect.measure' and 'items' in c['params']
+                                for c in measure.call_args.args[1]))
 
     def test_rail_pitch_and_end_distances_measure_each_interval(self):
         from unittest.mock import patch
@@ -605,7 +583,8 @@ class EgIndependentPositions(unittest.TestCase):
                 measured = [r for r in rows if 'mounting depth' in r[1]]
                 self.assertEqual(len(measured), count)
                 self.assertEqual(sum(r[0] is False for r in measured), int(bad is not None))
-                commands = measure.call_args.args[1][-count:]
+                commands = [c for c in measure.call_args.args[1]
+                            if c['command'] == 'inspect.measure' and 'items' in c['params']][-count:]
                 points = [tuple(c['params']['items'][1]['point']) for c in commands]
                 self.assertEqual(len(set(points)), count)
             with patch.object(self.checker, 'run_measure', return_value=prefix):
@@ -771,8 +750,22 @@ class EgStandaloneDatum(unittest.TestCase):
                     self.assertTrue(all('no measured rail datum' in r[-1] for r in datum))
 
 
-class EgTopFastenerDatums(unittest.TestCase):
-    def test_k1_detects_missing_shifted_envelopes_and_mounting_axes(self):
+class EgPortDatums(unittest.TestCase):
+    def test_port_cuts_fit_end_extensions_for_every_size(self):
+        for series, mount in (('EGH', 'A'), ('EGW', 'A'), ('EGW', 'B')):
+            for size in eg.SIZES:
+                raw = (eg._EGH if series == 'EGH' else eg._EGW)[size]
+                for load in ('S', 'C'):
+                    block = eg.parse(f'{series}{size}{load}{mount}').block
+                    for position in ((block['C'] or 0)/2+float(raw['K1_sa' if load == 'S' else 'K1_ca']),
+                                     block['L1']/2+float(raw['K2'])):
+                        self.assertGreater(position-.5, block['L1']/2)
+                        self.assertLess(position+.5, block['L']/2)
+                    self.assertGreater(block['H']-1, eg.parse(f'{series}{size}{load}{mount}').rail['HR'])
+                    self.assertGreater(float(raw['H3'])-.5, 0)
+                    self.assertLess(float(raw['H3'])+.5, block['H']-block['H1'])
+
+    def test_ports_all_sizes_missing_shifted_duplicate_and_mounting_axes(self):
         from unittest.mock import patch
         checker = EgEvidence.module('check')
         for series, mount in (('EGH', 'A'), ('EGW', 'A'), ('EGW', 'B')):
@@ -780,26 +773,47 @@ class EgTopFastenerDatums(unittest.TestCase):
                 for load in ('S', 'C'):
                     part = eg.parse(f'{series}{size}{load}{mount}')
                     raw = (checker._EGH if series == 'EGH' else checker._EGW)[size]
-                    k1 = float(raw['K1_sa' if load == 'S' else 'K1_ca'])
                     center = 123.0
-                    xs = [center] if load == 'S' else [center-part.block['C']/2, center+part.block['C']/2]
-                    for mutation in ('none', 'missing', 'envelope', 'axis'):
-                        bodies = []
-                        for side, axis in ((-1, xs[0]), (1, xs[-1])):
-                            if mutation == 'missing' and side == 1:
-                                continue
-                            x = axis+side*k1+(1 if mutation == 'envelope' and side == 1 else 0)
-                            bodies.append({'name': f'Block 1 Top Fastener {side} (appearance, approximate)',
-                                           'bbox': {'min': [x-.5, -.5, 5], 'max': [x+.5, .5, 6]}})
-                        faces = [{'cylinder': {'axis': [0, 0, 1], 'radius': 2,
-                                  'origin': [x+(1 if mutation == 'axis' else 0), y, 0]}}
-                                 for x in xs for y in (-part.block['B']/2, part.block['B']/2)]
+                    half = (part.block['C'] or 0)/2
+                    for mutation in ('none', 'missing', 'shifted', 'duplicate', 'axis'):
+                        def measure(design, commands, out, tag):
+                            replies = []
+                            for command in commands:
+                                if command['command'] == 'inspect.measure':
+                                    replies.append({'bodies': [{'name': 'Block 1', 'bbox': {
+                                        'min': [center-part.block['L1']/2, -50, 0],
+                                        'max': [center+part.block['L1']/2, 50, 80]}}]})
+                                    continue
+                                body = command['params']['body']
+                                if body == 'Block 1':
+                                    replies.append({'faces': [{'cylinder': {
+                                        'axis': [0, 0, 1], 'radius': 2,
+                                        'origin': [x+(1 if mutation == 'axis' else 0), y, 0]}}
+                                        for x in sorted(set((center-half, center+half)))
+                                        for y in (-part.block['B']/2, part.block['B']/2)]})
+                                    continue
+                                side = -1 if 'End -1' in body else 1
+                                delta = 1 if mutation == 'shifted' else 0
+                                ports = [{'cylinder': {'axis': axis, 'radius': .5, 'origin': origin}}
+                                         for axis, origin in (
+                                             ([0, 0, 1], [center+side*(half+float(raw['K1_sa' if load == 'S' else 'K1_ca']))+delta, 0, 79]),
+                                             ([0, 1, 0], [center+side*(part.block['L1']/2+float(raw['K2']))+delta, -50, 80-float(raw['H3'])+delta]))]
+                                if mutation == 'missing':
+                                    ports = []
+                                if mutation == 'duplicate':
+                                    ports += [{'cylinder': dict(port['cylinder'], origin=[
+                                        port['cylinder']['origin'][0]+.1, *port['cylinder']['origin'][1:]])}
+                                              for port in ports]
+                                replies.append({'faces': ports})
+                            return replies
                         with self.subTest(series=series, size=size, load=load, mutation=mutation), patch.object(
-                                checker, 'run_measure', return_value=[{'bodies': bodies}, {'faces': faces}]):
+                                checker, 'run_measure', side_effect=measure):
                             rows = checker.check(part, None, None).rows
-                            datum = [r for r in rows if r[1].startswith('Block 1 K1 side')]
-                            self.assertEqual(len(datum), 2)
-                            self.assertEqual(all(r[0] is True for r in datum), mutation == 'none')
+                        for dimension in ('K1', 'K2', 'H3'):
+                            datums = [r for r in rows if r[1].startswith('Block 1 '+dimension+' side')]
+                            self.assertEqual(len(datums), 2)
+                            expected = mutation == 'none' or (mutation == 'axis' and dimension != 'K1')
+                            self.assertEqual(all(r[0] is True for r in datums), expected)
 
 
 class EgPrintedDimensionCoverage(unittest.TestCase):

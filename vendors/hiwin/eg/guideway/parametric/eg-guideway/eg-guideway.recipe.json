@@ -6,7 +6,7 @@
         "name": "top_fastener_offset",
         "expression": "14.8",
         "unit": "mm",
-        "comment": "K1: S15 pp.57-59; top-view positioning envelope, size appearance, approximate"
+        "comment": "K1: S15 pp.57-59; top port axis, diameter and depth appearance, approximate"
       }
     },
     {
@@ -15,7 +15,7 @@
         "name": "fastener_drop",
         "expression": "6",
         "unit": "mm",
-        "comment": "K2/H3: S15 pp.57-59; fastener envelope size appearance, approximate"
+        "comment": "K2/H3: S15 pp.57-59; side port axis, diameter and depth appearance, approximate"
       }
     },
     {
@@ -24,7 +24,7 @@
         "name": "fastener_offset",
         "expression": "3.5",
         "unit": "mm",
-        "comment": "K2/H3: S15 pp.57-59; fastener envelope size appearance, approximate"
+        "comment": "K2/H3: S15 pp.57-59; side port axis, diameter and depth appearance, approximate"
       }
     },
     {
@@ -823,131 +823,147 @@
       }
     },
     {
-      "command": "solid.box",
+      "command": "solid.cylinder",
       "params": {
-        "length": "grease_width",
-        "width": "grease_width",
+        "name": "block1Fastener-1",
+        "diameter": "grease_width",
         "height": "grease_width",
-        "corner": [
-          "centre1+-1*(steel_length/2+fastener_offset)-grease_width/2",
-          "-grease_width/2",
-          "block_h-fastener_drop-grease_width/2"
+        "axis": "Y",
+        "base": [
+          "centre1+-1*(steel_length/2+fastener_offset)",
+          "-block_w/2",
+          "block_h-fastener_drop"
         ],
-        "operation": "new",
-        "body_name": "Block 1 Fastener -1 (appearance, approximate)",
-        "name": "block1Fastener-1"
+        "operation": "cut",
+        "targets": [
+          "Block 1 End -1 (appearance, approximate)"
+        ]
       }
     },
     {
-      "command": "solid.box",
+      "command": "solid.cylinder",
       "params": {
-        "length": "grease_width",
-        "width": "grease_width",
+        "name": "block1Fastener1",
+        "diameter": "grease_width",
         "height": "grease_width",
-        "corner": [
-          "centre1+1*(steel_length/2+fastener_offset)-grease_width/2",
-          "-grease_width/2",
-          "block_h-fastener_drop-grease_width/2"
+        "axis": "Y",
+        "base": [
+          "centre1+1*(steel_length/2+fastener_offset)",
+          "-block_w/2",
+          "block_h-fastener_drop"
         ],
-        "operation": "new",
-        "body_name": "Block 1 Fastener 1 (appearance, approximate)",
-        "name": "block1Fastener1"
+        "operation": "cut",
+        "targets": [
+          "Block 1 End 1 (appearance, approximate)"
+        ]
       }
     },
     {
-      "command": "solid.box",
+      "command": "solid.cylinder",
       "params": {
-        "length": "grease_width",
-        "width": "grease_width",
+        "name": "block2Fastener-1",
+        "diameter": "grease_width",
         "height": "grease_width",
-        "corner": [
-          "centre2+-1*(steel_length/2+fastener_offset)-grease_width/2",
-          "-grease_width/2",
-          "block_h-fastener_drop-grease_width/2"
+        "axis": "Y",
+        "base": [
+          "centre2+-1*(steel_length/2+fastener_offset)",
+          "-block_w/2",
+          "block_h-fastener_drop"
         ],
-        "operation": "new",
-        "body_name": "Block 2 Fastener -1 (appearance, approximate)",
-        "name": "block2Fastener-1"
+        "operation": "cut",
+        "targets": [
+          "Block 2 End -1 (appearance, approximate)"
+        ]
       }
     },
     {
-      "command": "solid.box",
+      "command": "solid.cylinder",
       "params": {
-        "length": "grease_width",
-        "width": "grease_width",
+        "name": "block2Fastener1",
+        "diameter": "grease_width",
         "height": "grease_width",
-        "corner": [
-          "centre2+1*(steel_length/2+fastener_offset)-grease_width/2",
-          "-grease_width/2",
-          "block_h-fastener_drop-grease_width/2"
+        "axis": "Y",
+        "base": [
+          "centre2+1*(steel_length/2+fastener_offset)",
+          "-block_w/2",
+          "block_h-fastener_drop"
         ],
-        "operation": "new",
-        "body_name": "Block 2 Fastener 1 (appearance, approximate)",
-        "name": "block2Fastener1"
+        "operation": "cut",
+        "targets": [
+          "Block 2 End 1 (appearance, approximate)"
+        ]
       }
     },
     {
-      "command": "solid.box",
+      "command": "solid.cylinder",
       "params": {
-        "length": "grease_width",
-        "width": "grease_width",
+        "name": "block1TopFastener-1",
+        "diameter": "grease_width",
         "height": "grease_width",
-        "corner": [
-          "centre1+-1*(hole_c/2+top_fastener_offset)-grease_width/2",
-          "-grease_width/2",
-          "block_h-fastener_drop-grease_width/2"
+        "axis": "Z",
+        "base": [
+          "centre1+-1*(hole_c/2+top_fastener_offset)",
+          0,
+          "block_h-grease_width"
         ],
-        "operation": "new",
-        "body_name": "Block 1 Top Fastener -1 (appearance, approximate)",
-        "name": "block1TopFastener-1"
+        "operation": "cut",
+        "targets": [
+          "Block 1 End -1 (appearance, approximate)"
+        ]
       }
     },
     {
-      "command": "solid.box",
+      "command": "solid.cylinder",
       "params": {
-        "length": "grease_width",
-        "width": "grease_width",
+        "name": "block1TopFastener1",
+        "diameter": "grease_width",
         "height": "grease_width",
-        "corner": [
-          "centre1+1*(hole_c/2+top_fastener_offset)-grease_width/2",
-          "-grease_width/2",
-          "block_h-fastener_drop-grease_width/2"
+        "axis": "Z",
+        "base": [
+          "centre1+1*(hole_c/2+top_fastener_offset)",
+          0,
+          "block_h-grease_width"
         ],
-        "operation": "new",
-        "body_name": "Block 1 Top Fastener 1 (appearance, approximate)",
-        "name": "block1TopFastener1"
+        "operation": "cut",
+        "targets": [
+          "Block 1 End 1 (appearance, approximate)"
+        ]
       }
     },
     {
-      "command": "solid.box",
+      "command": "solid.cylinder",
       "params": {
-        "length": "grease_width",
-        "width": "grease_width",
+        "name": "block2TopFastener-1",
+        "diameter": "grease_width",
         "height": "grease_width",
-        "corner": [
-          "centre2+-1*(hole_c/2+top_fastener_offset)-grease_width/2",
-          "-grease_width/2",
-          "block_h-fastener_drop-grease_width/2"
+        "axis": "Z",
+        "base": [
+          "centre2+-1*(hole_c/2+top_fastener_offset)",
+          0,
+          "block_h-grease_width"
         ],
-        "operation": "new",
-        "body_name": "Block 2 Top Fastener -1 (appearance, approximate)",
-        "name": "block2TopFastener-1"
+        "operation": "cut",
+        "targets": [
+          "Block 2 End -1 (appearance, approximate)"
+        ]
       }
     },
     {
-      "command": "solid.box",
+      "command": "solid.cylinder",
       "params": {
-        "length": "grease_width",
-        "width": "grease_width",
+        "name": "block2TopFastener1",
+        "diameter": "grease_width",
         "height": "grease_width",
-        "corner": [
-          "centre2+1*(hole_c/2+top_fastener_offset)-grease_width/2",
-          "-grease_width/2",
-          "block_h-fastener_drop-grease_width/2"
+        "axis": "Z",
+        "base": [
+          "centre2+1*(hole_c/2+top_fastener_offset)",
+          0,
+          "block_h-grease_width"
         ],
-        "operation": "new",
-        "body_name": "Block 2 Top Fastener 1 (appearance, approximate)",
-        "name": "block2TopFastener1"
+        "operation": "cut",
+        "targets": [
+          "Block 2 End 1 (appearance, approximate)"
+        ]
       }
     },
     {
