@@ -67,3 +67,8 @@ BOTTOM-CORNERS-H.md records both sides and both axis uncertainties. The bottom
 measurements agree with the top measurements, but were selected separately;
 they are not inferred from symmetry. Positive drop in this table means rise
 from the bottom face. The recipe retains independent top/bottom parameters.
+
+EGW15 H2 is 7.5 mm in both p.58 table (2) and p.59 table (3), not
+5.5 mm as transcribed in the workbench data. Source dimension 1220 records
+this correction; EGH15 H2 remains 5.5 mm on p.57. The independent H2 row
+checks the fitting axis against the measured steel top face.

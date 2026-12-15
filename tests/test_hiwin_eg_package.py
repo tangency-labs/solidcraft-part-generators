@@ -14,6 +14,14 @@ PACKAGE = ROOT / 'vendors/hiwin/eg/guideway'
 
 
 class EgPackage(unittest.TestCase):
+    def test_egw15_recipe_h2_matches_both_printed_tables(self):
+        commands = json.loads((PACKAGE / 'parametric/eg-guideway/eg-guideway.recipe.json').read_text())['commands']
+        rows = [c['params'] for c in commands if c['command'] == 'config.row'
+                and c['params']['name'].startswith('EGW15')]
+        self.assertTrue(rows)
+        for row in rows:
+            self.assertEqual(float(row['values']['param:grease_drop']), 7.5)
+
     def test_valid_codes_are_never_refused_by_tables(self):
         valid = set()
         for line in (PACKAGE / 'codes.txt').read_text().splitlines():

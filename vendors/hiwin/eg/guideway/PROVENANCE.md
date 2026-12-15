@@ -14,7 +14,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 |----|----------|-----|-----------|
 | S15 | HIWIN "Linear Guideway" catalogue, form G99TE24-2410 (2024), EG Series, Low Profile Ball Type (section 2-2); the same document as S7 (HG series generator), cited separately for this generator; page numbers are the printed ones, PDF page = printed + 3 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | p.44-45 (2-2-3 model number), p.46 (2-2-4 Tables 2-2-1 and 2-2-2), p.49 (2-2-6 preload), p.54 (Tables 2-2-18, 2-2-19), p.56 (2-2-12, Table 2-2-22, Eq. 2.2), p.57-59 (2-2-13 dimension tables (1) EGH-SA/CA, (2) EGW-SA/CA, (3) EGW-SB/CB) |
 
-20 cited rows (3 approximate, 4 measured, 13 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+21 cited rows (3 approximate, 1 labelled, 4 measured, 13 published). "labelled" / "published" = a number printed in the catalogue; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labelled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -38,6 +38,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 1217 | EGW-B drawn-only straight outer wall endpoint widths, all five sizes | See FRONT-WALLS-B.md; not consumed by the recipe | S15 | p.59 table (3) and front section | measured |
 | 1218 | EGH drawn-only straight top corner run and drop, all five sizes | See data/egh_corners.csv and FRONT-CORNERS-H.md; consumed by the EGH steel profile | S15 | p.57 table (1) and front section | measured |
 | 1219 | EGH drawn-only straight bottom corner run and rise, all five sizes | See data/egh_bottom_corners.csv and BOTTOM-CORNERS-H.md; consumed by the EGH steel profile | S15 | p.57 table (1) and front section | measured |
+| 1220 | EGW15 H2 lubrication fitting axis drop | 7.5 mm, both SA/CA and SB/CB | S15 | pp.58-59 tables (2)-(3) | labelled |
 
 Data tables (every row cites a source id and page):
 
@@ -51,7 +52,7 @@ Data tables (every row cites a source id and page):
 - `data/rails.csv`: 5 rows
 - `data/refusals.csv`: 8 rows
 
-Sources hash: `sha256:f4bc60add52207d0930faff91edb00d9348aa40fa103ae8a2c0f95300b191a4b` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:e384a081c7b393975985d6b1ae59149c5243bd5245ff5039751deb585018e392` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -83,7 +84,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.eg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:f4bc60add52207d0930faff91edb00d9348aa40fa103ae8a2c0f95300b191a4b"
+  "sources_hash": "sha256:e384a081c7b393975985d6b1ae59149c5243bd5245ff5039751deb585018e392"
 }
 ```
 

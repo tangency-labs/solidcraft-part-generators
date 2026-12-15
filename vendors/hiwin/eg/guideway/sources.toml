@@ -223,3 +223,13 @@ source_text = "S15 printed p.57 front section, EGH-SA/CA"
 page = "p.57 table (1) and front section"
 status = "measured"
 note = "Independently selected bottom vector lines, not assumed equal to top corners. Independent W and H-H1 axes, 0.5 pt stroke, PDF clip [84.8,352,149.6,387.4] pt. Each uncertainty sums two endpoint half-stroke bounds. Reproduce with src.front_audit --mount H --bottom. Drop denotes positive rise from the bottom face. No back-solving; not a complete front profile."
+
+[[dimension]]
+id = 1220
+item = "EGW15 H2 lubrication fitting axis drop"
+value = "7.5 mm, both SA/CA and SB/CB"
+source = ["S15"]
+source_text = "S15 printed p.58 table (2) and p.59 table (3), EGW15 rows"
+page = "pp.58-59 tables (2)-(3)"
+status = "labelled"
+note = "Corrects the workbench transcription of 5.5 mm. Both printed EGW15 tables give 7.5 mm; EGH15 on p.57 gives 5.5 mm and remains unchanged. The printed H2 datum is guaranteed; fitting shape remains appearance, approximate. No drawn-only value was adjusted."
