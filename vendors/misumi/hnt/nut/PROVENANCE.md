@@ -13,12 +13,12 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 Templates and the ordering-code prefixes SolidCraft lists for each design:
 
 - `hnst-stopper`: `{part_type}[-{m}]`; prefixes: `HNST6`, `HNST8`.
-- `hnt-nut`: `{part_type}[-{m}]`; prefixes: `HNTT6`, `HNTT8`, `PACKHNTT6`, `PACKHNTT8`, `HNTTSS6`, `HNTTSS8`, `HNTTZ6`, `HNTTZ8`.
-- `hnta-nut`: `{part_type}[-{m}]`; prefixes: `HNTA6`, `HNTA8`, `PACKHNTA6`, `PACKHNTA8`, `HNTASS6`, `HNTASS8`, `HNTAZ6`, `HNTAZ8`, `HNTAV6`, `HNTAV8`, `HNTASN6`, `PACKHNTASN6`.
-- `hntasn8-nut`: `{part_type}[-{m}]`; prefixes: `HNTASN8`, `PACKHNTASN8`.
-- `hntu-nut`: `{part_type}[-{m}]`; prefixes: `HNTU6`, `HNTUV6`, `HNTUZ6`, `SHNTU6`, `PACKHNTU6`, `PACKSHNTU6`, `HNTU8`, `HNTUV8`, `HNTUZ8`, `PACKHNTU8`.
+- `hnt-nut`: `{part_type}[-{m}]`; prefixes: `HNTT6`, `HNTT8`, `PACK-HNTT6`, `PACK-HNTT8`, `HNTTSS6`, `HNTTSS8`, `HNTTZ6`, `HNTTZ8`.
+- `hnta-nut`: `{part_type}[-{m}]`; prefixes: `HNTA6`, `HNTA8`, `PACK-HNTA6`, `PACK-HNTA8`, `HNTASS6`, `HNTASS8`, `HNTAZ6`, `HNTAZ8`, `HNTAV6`, `HNTAV8`, `HNTASN6`, `PACK-HNTASN6`.
+- `hntasn8-nut`: `{part_type}[-{m}]`; prefixes: `HNTASN8`, `PACK-HNTASN8`.
+- `hntu-nut`: `{part_type}[-{m}]`; prefixes: `HNTU6`, `HNTUV6`, `HNTUZ6`, `SHNTU6`, `PACK-HNTU6`, `PACK-SHNTU6`, `HNTU8`, `HNTUV8`, `HNTUZ8`, `PACK-HNTU8`.
 - `shnte-nut`: `{part_type}[-{m}]`; prefixes: `SHNTE6`, `SHNTE8`, `HNTE6`, `HNTE8`.
-- `shntu8-nut`: `{part_type}[-{m}]`; prefixes: `SHNTU8`, `PACKSHNTU8`.
+- `shntu8-nut`: `{part_type}[-{m}]`; prefixes: `SHNTU8`, `PACK-SHNTU8`.
 
 ## Based on
 

@@ -27,7 +27,7 @@ AG30H1R760/R760Z0PI
 !AG30H2R1000/R1000Z0PXI  # p.202/203: rails per axis must equal blocks per rail
 !AG25H2R1000/R1000Z0PIIII  # p.203: matched-set count requires a canonical Roman numeral
 !AG25H3R1000/R1000Z0PIII  # p.203: this generator models 1 or 2 blocks per rail
-!AG25H0R1000/R1000Z0PI  # p.203: invalid AG matched-set grammar
+!AG25H0R1000/R1000Z0PI  # p.203: this generator models 1 or 2 blocks per rail
 # p.209: length equation and maximum; AG30 1640 and 2040 exceed it.
 !AG25H2R999/R1000Z0PII  # p.209: standard end distance 20 mm requires L=(n-1)P+40; special end distances not modeled
 !AG30H2R1640/R1000Z0PII  # p.203/209: rail length must be 100 to 1200 mm; AG30 1640/2040 entries conflict with maximum
@@ -42,12 +42,7 @@ AG30H1R760/R760Z0PI
 !AG35H2R1000/R1000Z0PII  # p.203: invalid AG matched-set grammar
 !AG25H  # p.203: invalid AG matched-set grammar
 !AGR25R1000  # p.203: invalid AG matched-set grammar
-!AG25H2R1000/R1000ZCPII
-!AG25H2R1000/R1000Z0HII
-!AG35H2R1000/R1000Z0PII
-!AG25H
-!AGR25R1000
 # Combined unsupported choices preserve the reader's refusal order (pp.203/204).
-!AG25H3R1000/R1000Z0PIIII
-!AG25H2T1000/R1000Z0PIIII
-!AG25H2R1000/R1000Z0PIIII+DD
+!AG25H3R1000/R1000Z0PIIII  # p.203: this generator models 1 or 2 blocks per rail
+!AG25H2T1000/R1000Z0PIIII  # p.204: bottom-mounted (T) rail dimensions are in the HG chapter; not modeled
+!AG25H2R1000/R1000Z0PIIII+DD  # p.203/207: dust protection and lubrication options are not dimensioned for AG; not modeled
