@@ -3,7 +3,7 @@
 Rails, blocks and rails with blocks of the four-row wide HIWIN WE series, sizes 17, 21, 27, 35 and 50, from the HIWIN
 Linear Guideway catalog G99TE24-2410 (2024), chapter 2-3. Page numbers here are the printed ones.
 
-No design has been built and accepted yet: there is no `checks/` result and no proof page, so the generator has no
+No design has been accepted yet: there is no `checks/` result and no proof page, so the generator has no
 guarantee level. CI builds the designs and runs the checks.
 
 ## Ordering codes (p.62)
@@ -48,9 +48,9 @@ Lengths are parameters rather than enumerated configuration rows.
 Approximate, not checked: tap drill and clearance bore diameters, grease nipple, screw and port diameters, and the
 width of the flange block's lower body and end caps (taken as W of the square block of that size; the p.74 views of
 sizes 17 and 27 measure 49.4 and 61.4 mm against 50 and 62 mm). The sculpted outline, raceways,
-rail mounting-hole bolt caps, reinforced caps and bolts are not modeled.
+reinforced caps and bolts are not modeled. Standard R-rail bolt caps use the printed diameter and thickness, with approximate top-flush placement. Their undeformed diameter exceeds the counterbore; press-fit deformation is not modeled.
 The p.69 Table 2-3-13 bolt caps are included with R rails independently of RC;
-their diameter and thickness have explicit GAP rows on rail checks.
+their diameter and thickness have independent measured rows at every mounting station on rail checks.
 
 ## Checks and gaps
 

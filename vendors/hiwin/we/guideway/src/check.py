@@ -72,7 +72,9 @@ def evaluate_rail(part, measurement, faces, depths):
     spec = part.spec
     source = f"S1 G99TE24-2410 printed p.{spec['page']}"
     length_source = 'S1 G99TE24-2410 printed p.72 Table 2-3-20'
-    bodies = measurement.get('bodies', [])
+    all_bodies = measurement.get('bodies', [])
+    caps = [b for b in all_bodies if is_bolt_cap(b)]
+    bodies = [b for b in all_bodies if not is_bolt_cap(b)]
     rows.eq('one closed rail', 1,
             len(bodies) if all(b.get('closed') for b in bodies) else 0, source)
     bounds = bodies[0].get('bbox', {}) if len(bodies) == 1 else {}
@@ -136,7 +138,7 @@ def evaluate_rail(part, measurement, faces, depths):
                       'DECLARED GAP: no cited material density; mass not checked'))
     rows.rows.append(('GAP', 'raceway outline', '-', '-', '', source,
                       'DECLARED GAP: drawn-only section features not yet modeled or measured'))
-    rail_cap_gaps(part, rows)
+    evaluate_bolt_caps(part, caps, rows)
     return rows
 
 
@@ -204,13 +206,41 @@ def declared_gap(rows, name, value, source, reason):
     rows.rows.append(('GAP', name, value, '-', '', source, 'DECLARED GAP: ' + reason))
 
 
-def rail_cap_gaps(part, rows):
-    """Table 2-3-13 caps are included with R rails, independently of RC."""
-    protection = next(r for r in read('protection') if int(r['size']) == part.size)
-    for label in ('cap_D', 'cap_H'):
-        declared_gap(rows, label, protection[label],
-                     'S1 G99TE24-2410 printed p.69 Table 2-3-13',
-                     'included rail mounting-hole bolt caps not modeled; not RC reinforced caps')
+def is_bolt_cap(body):
+    """Recognize a flat circular envelope above the rail underside, without names."""
+    box = body.get('bbox', {})
+    low, high = box.get('min'), box.get('max')
+    return bool(low and high and low[2] > .5
+                and abs((high[0] - low[0]) - (high[1] - low[1])) < TOL
+                and high[2] - low[2] <= 3.5 + TOL)
+
+
+def evaluate_bolt_caps(part, caps, rows):
+    """Measure every undeformed p.69 bolt cap, independently of recipe values."""
+    spec = next(r for r in read('protection') if int(r['size']) == part.size)
+    source = 'S1 G99TE24-2410 printed p.69 Table 2-3-13'
+    rows.eq('bolt cap count', 2 * part.stations, len(caps), source)
+    used = set()
+    for station in range(part.stations):
+        for side in (-1, 1):
+            x = side * float(part.spec['WB']) / 2
+            y = part.end + station * float(part.spec['P'])
+            found = [(i, body) for i, body in enumerate(caps)
+                     if abs(sum(extent(body, 0)) / 2 - x) < TOL
+                     and abs(sum(extent(body, 1)) / 2 - y) < TOL]
+            prefix = f'bolt cap {station + 1} {side}: '
+            rows.eq(prefix + 'located body', 1, len(found), source)
+            body = found[0][1] if len(found) == 1 else None
+            if body:
+                used.add(found[0][0])
+            for axis, label in [(0, 'cap_D'), (1, 'cap_D longitudinal'), (2, 'cap_H')]:
+                lo, hi = extent(body, axis)
+                rows.num(prefix + label, float(spec['cap_H' if axis == 2 else 'cap_D']),
+                         difference(hi, lo), TOL, source)
+            rows.num(prefix + 'top seating', float(part.spec['HR']), extent(body, 2)[1], TOL, source,
+                     'Top flush with rail; cap represented before press-fit deformation')
+            rows.eq(prefix + 'closed', True, bool(body and body.get('closed')), source)
+    rows.eq('unmatched bolt caps', 0, len(caps) - len(used), source)
 
 
 def extent(body, axis):
@@ -229,14 +259,16 @@ def classify(bodies):
     The rail stands on the datum, a grease nipple is narrower than 10 mm, a seal is at most 2.5 mm thick, an
     end cap is shorter than 25 mm along the rail and a block is the rest.
     """
-    groups = dict(rail=[], nipple=[], seal=[], cap=[], block=[], scraper=[])
+    groups = dict(rail=[], nipple=[], seal=[], cap=[], block=[], scraper=[], bolt_cap=[])
     for body in bodies:
         x0, x1 = extent(body, 0)
         y0, y1 = extent(body, 1)
         z0, _ = extent(body, 2)
         if x0 is None:
             continue
-        if body.get('name', '').startswith('Scraper'):
+        if is_bolt_cap(body):
+            groups['bolt_cap'].append(body)
+        elif body.get('name', '').startswith('Scraper'):
             groups['scraper'].append(body)
         elif z0 < .5:
             groups['rail'].append(body)
@@ -442,8 +474,10 @@ def evaluate_carriage(part, bodies, faces):
     groups = classify(bodies)
     count = 1 if part.kind == 'block' else int(part.fields['count'])
     scraper_count = 2 * count if set(part.options) & {'ZZ', 'KK'} else 0
+    expected_caps = 2 * part.stations if part.kind == 'assembly' and part.fields['rail_mount'] == 'R' else 0
+    rows.eq('bolt cap body count', expected_caps, len(groups['bolt_cap']), source)
     rows.eq('scraper body count', scraper_count, len(groups['scraper']), source)
-    rows.eq('total body count', 6 * count + scraper_count + int(part.kind == 'assembly'), len(bodies), source,
+    rows.eq('total body count', 6 * count + scraper_count + int(part.kind == 'assembly') + len(groups['bolt_cap']), len(bodies), source,
             'One steel body, two end caps, two seals and one grease nipple per block, plus the rail')
     rows.eq('all bodies closed', 1, int(bool(bodies) and all(b.get('closed') for b in bodies)), source)
     for key, expected in [('rail', int(part.kind == 'assembly')), ('block', count), ('cap', 2 * count), ('seal', 2 * count),
@@ -459,7 +493,7 @@ def evaluate_carriage(part, bodies, faces):
         rail_part = rail_of(part)
         rail_faces = faces.get((rail or {}).get('name'), [])
         evaluate = evaluate_bottom_rail if part.fields['rail_mount'] == 'T' else evaluate_rail
-        checked = evaluate(rail_part, {'bodies': [rail] if rail else []}, rail_faces,
+        checked = evaluate(rail_part, {'bodies': ([rail] if rail else []) + groups['bolt_cap']}, rail_faces,
                            rail_depths(rail_part, rail_faces))
         rows.rows.extend((r[0], 'rail: ' + r[1], *r[2:]) for r in checked.rows)
     for index in range(count):
@@ -551,6 +585,7 @@ def check(part, design, out):
     faces = {b['name']: reply['faces'] for b, reply in zip(bodies, replies)}
     if part.kind != 'rail':
         return evaluate_carriage(part, bodies, faces)
-    rail_faces = faces.get(bodies[0]['name'], []) if len(bodies) == 1 else []
+    rails = [b for b in bodies if not is_bolt_cap(b)]
+    rail_faces = faces.get(rails[0]['name'], []) if len(rails) == 1 else []
     evaluate = evaluate_bottom_rail if part.fields['rail_mount'] == 'T' else evaluate_rail
     return evaluate(part, {'bodies': bodies}, rail_faces, rail_depths(part, rail_faces))

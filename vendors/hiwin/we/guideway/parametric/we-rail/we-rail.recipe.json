@@ -3,6 +3,24 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "bolt_cap_h",
+        "expression": "1.1",
+        "unit": "mm",
+        "comment": "S1 printed p.69 Table 2-3-13; undeformed bolt cap"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "bolt_cap_d",
+        "expression": "7.65",
+        "unit": "mm",
+        "comment": "S1 printed p.69 Table 2-3-13; undeformed bolt cap"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "hole_count",
         "expression": "3",
         "unit": "",
@@ -224,6 +242,55 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bolt_cap_d",
+        "height": "bolt_cap_h",
+        "base": [
+          "-row_spacing/2",
+          "end_distance",
+          "rail_h-bolt_cap_h"
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "name": "BoltCapLeft",
+        "body_name": "BoltCapLeft"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "bolt_cap_d",
+        "height": "bolt_cap_h",
+        "base": [
+          "row_spacing/2",
+          "end_distance",
+          "rail_h-bolt_cap_h"
+        ],
+        "axis": "Z",
+        "operation": "new",
+        "name": "BoltCapRight",
+        "body_name": "BoltCapRight"
+      }
+    },
+    {
+      "command": "solid.pattern.rectangular",
+      "params": {
+        "bodies": [
+          "BoltCapLeft",
+          "BoltCapRight"
+        ],
+        "dir1": [
+          0,
+          1,
+          0
+        ],
+        "count1": "hole_count",
+        "spacing1": "hole_pitch",
+        "name": "MoreBoltCaps"
+      }
+    },
+    {
       "command": "config.configure",
       "params": {
         "params": [
@@ -233,7 +300,9 @@
           "row_spacing",
           "hole_d",
           "counterbore_d",
-          "counterbore_depth"
+          "counterbore_depth",
+          "bolt_cap_d",
+          "bolt_cap_h"
         ],
         "features": []
       }
@@ -249,7 +318,9 @@
           "param:row_spacing": "18",
           "param:hole_d": "4.5",
           "param:counterbore_d": "7.5",
-          "param:counterbore_depth": "5.3"
+          "param:counterbore_depth": "5.3",
+          "param:bolt_cap_d": "7.65",
+          "param:bolt_cap_h": "1.1"
         }
       }
     },
@@ -264,7 +335,9 @@
           "param:row_spacing": "22",
           "param:hole_d": "4.5",
           "param:counterbore_d": "7.5",
-          "param:counterbore_depth": "5.3"
+          "param:counterbore_depth": "5.3",
+          "param:bolt_cap_d": "7.65",
+          "param:bolt_cap_h": "1.1"
         }
       }
     },
@@ -279,7 +352,9 @@
           "param:row_spacing": "24",
           "param:hole_d": "4.5",
           "param:counterbore_d": "7.5",
-          "param:counterbore_depth": "5.3"
+          "param:counterbore_depth": "5.3",
+          "param:bolt_cap_d": "7.65",
+          "param:bolt_cap_h": "1.1"
         }
       }
     },
@@ -294,7 +369,9 @@
           "param:row_spacing": "40",
           "param:hole_d": "7",
           "param:counterbore_d": "11",
-          "param:counterbore_depth": "9"
+          "param:counterbore_depth": "9",
+          "param:bolt_cap_d": "11.15",
+          "param:bolt_cap_h": "2.5"
         }
       }
     },
@@ -309,7 +386,9 @@
           "param:row_spacing": "60",
           "param:hole_d": "9",
           "param:counterbore_d": "14",
-          "param:counterbore_depth": "12"
+          "param:counterbore_depth": "12",
+          "param:bolt_cap_d": "14.2",
+          "param:bolt_cap_h": "3.5"
         }
       }
     }

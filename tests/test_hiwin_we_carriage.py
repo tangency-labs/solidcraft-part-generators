@@ -111,8 +111,8 @@ def run(part):
             direction = [int(i == axis) for i in range(3)]
             wall = {'cylinder': {'radius': radius, 'origin': base, 'axis': direction}}
             if p['operation'] == 'new':
-                low = [base[0] - radius, base[1], base[2] - radius]
-                high = [base[0] + radius, base[1] + height, base[2] + radius]
+                low = [v if i == axis else v - radius for i, v in enumerate(base)]
+                high = [v + height if i == axis else v + radius for i, v in enumerate(base)]
                 bodies[p['body_name']] = dict(low=low, high=high, faces=[wall])
                 continue
             for target in p['targets']:
@@ -224,15 +224,7 @@ class Recipe(unittest.TestCase):
                             self.assertIs(seal[0], True)
                             self.assertEqual(float(seal[2]), float(seals[size]['seal_t1']))
                             self.assertIn('p.68', seal[5])
-                        for label in ('cap_D', 'cap_H'):
-                            key = 'rail: ' + label
-                            if mounting == '1R1000':
-                                row = by_name[key]
-                                self.assertEqual(row[0], 'GAP')
-                                self.assertEqual(float(row[2]), float(protection[size][label]))
-                                self.assertIn('p.69 Table 2-3-13', row[5])
-                            else:
-                                self.assertNotIn(key, by_name)
+
 
     def test_extra_body_without_bounds_cannot_escape_classification(self):
         # A closed body with no bounds used to be skipped by classify(), so
@@ -468,16 +460,38 @@ class PrintedGapCoverage(unittest.TestCase):
                     code = model + '2' + mounting + '1000ZAP' + option
                     with self.subTest(code=code):
                         result = rows(code)
-                        caps = [r for r in result if r[1] in ('rail: cap_D', 'rail: cap_H')]
-                        self.assertEqual(len(caps), 2 if mounting == 'R' else 0)
+                        caps = [r for r in result if r[1].startswith('rail: bolt cap ') and r[1].endswith((': cap_D', ': cap_H'))]
+                        self.assertEqual(len(caps), 4 * catalogue.parse(code).stations if mounting == 'R' else 0)
                         printed = catalogue.PROTECTION[catalogue.parse(code).size]
                         for row in caps:
-                            self.assertEqual(row[0], 'GAP')
-                            self.assertEqual(row[2], printed[row[1].removeprefix('rail: ')])
+                            self.assertIs(row[0], True)
+                            self.assertEqual(float(row[2]), float(printed[row[1].rsplit(': ', 1)[1]]))
                             self.assertIn('p.69 Table 2-3-13', row[5])
-                            self.assertIn('bolt caps', row[6])
+                            self.assertAlmostEqual(float(row[2]), float(row[3]))
                         standalone = rows(model + 'ZAP')
                         self.assertFalse(any(r[1] in ('cap_D', 'cap_H') for r in standalone))
+
+    def test_caps_reject_missing_moved_thin_and_wrong_diameter_bodies(self):
+        for model in catalogue.BLOCKS:
+            for count in (1, 3):
+                code = model + str(count) + 'R1000ZAP'
+                for fault in ('missing', 'moved', 'thin', 'diameter', 'open'):
+                    def mutate(bodies, faces):
+                        cap = next(b for b in bodies if check.is_bolt_cap(b))
+                        if fault == 'missing':
+                            bodies.remove(cap)
+                        elif fault == 'open':
+                            cap['closed'] = False
+                        elif fault == 'thin':
+                            cap['bbox']['min'][2] += .1
+                        else:
+                            for edge in ('min', 'max'):
+                                delta = .2 if fault == 'moved' or edge == 'max' else -.2
+                                cap['bbox'][edge][0] += delta
+                                if fault == 'diameter':
+                                    cap['bbox'][edge][1] += delta
+                    with self.subTest(code=code, fault=fault):
+                        self.assertTrue(failures(rows(code, mutate)))
 
     def test_protection_dimensions_remain_cited_gaps_for_every_option(self):
         from runtime.check import Rows

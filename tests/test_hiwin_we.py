@@ -230,14 +230,23 @@ class RailRecipe(unittest.TestCase):
             configs = {c['params']['name']: c['params']['values']
                        for c in commands if c['command'] == 'config.row'}
             self.assertEqual(set(configs), set(map(str, LENGTHS)))
-            holes = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
-            patterns = [c['params'] for c in commands if c['command'] == 'solid.pattern.rectangular']
-            self.assertEqual({f for p in patterns for f in p['features']}, {h['name'] for h in holes})
+            holes = [c['params'] for c in commands if c['command'] == 'solid.cylinder' and c['params'].get('operation') != 'new']
+            patterns = [c['params'] for c in commands if c['command'] == 'solid.pattern.rectangular' and 'features' in c['params']]
+            self.assertEqual({f for p in patterns for f in p.get('features', [])}, {h['name'] for h in holes})
             self.assertEqual(len(holes), 4 if mounting == 'R' else 2)
             self.assertFalse(any('fillet' in c['command'] for c in commands))
             for size in LENGTHS:
                 spec = BLOCKS[f'WEH{size}CA'] if mounting == 'R' else BOTTOM[size]
                 ns = {k[6:]: float(v) for k, v in configs[str(size)].items()}
+                if mounting == 'R':
+                    from hiwin_we_test.catalogue import PROTECTION
+                    self.assertEqual(ns['bolt_cap_d'], float(PROTECTION[size]['cap_D']))
+                    self.assertEqual(ns['bolt_cap_h'], float(PROTECTION[size]['cap_H']))
+                    caps = [c['params'] for c in commands if c['command'] == 'solid.cylinder' and c['params'].get('operation') == 'new']
+                    self.assertEqual(len(caps), 2)
+                    for cap in caps:
+                        self.assertEqual((cap['diameter'], cap['height'], cap['base'][2]),
+                                         ('bolt_cap_d', 'bolt_cap_h', 'rail_h-bolt_cap_h'))
                 for key, label in [('rail_w', 'WR'), ('rail_h', 'HR'), ('hole_pitch', 'P'), ('row_spacing', 'WB')]:
                     self.assertEqual(ns[key], float(spec[label]))
                 for length in map(int, LENGTHS[size]['standard_lengths'].split('|')):
@@ -296,18 +305,50 @@ class RailMeasurements(unittest.TestCase):
                         'origin': [side * float(s['WB']) / 2,
                                    part.end + station * float(s['P']), 123],
                         'axis': [0, 0, -1]}})
+        from hiwin_we_test.catalogue import PROTECTION
+        cap = PROTECTION[size]
+        d, h = float(cap['cap_D']), float(cap['cap_H'])
+        for station in range(part.stations):
+            for side in (-1, 1):
+                x, y = side * float(s['WB']) / 2, part.end + station * float(s['P'])
+                body['bodies'].append({'closed': True, 'bbox': {
+                    'min': [x - d / 2, y - d / 2, float(s['HR']) - h],
+                    'max': [x + d / 2, y + d / 2, float(s['HR'])]}})
         return part, body, faces, [float(s['h'])] * (2 * part.stations)
 
     def evaluate(self, fixture):
         from hiwin_we_test.check import evaluate_rail
         return evaluate_rail(*fixture).rows
 
+    def test_every_size_rejects_bad_bolt_caps(self):
+        from copy import deepcopy
+        for size in LENGTHS:
+            fixture = self.fixture(size)
+            self.assertFalse(any(r[0] is False for r in self.evaluate(fixture)))
+            for fault in ('missing', 'thin', 'moved', 'open', 'extra'):
+                part, measurement, faces, depths = deepcopy(fixture)
+                bodies = measurement['bodies']
+                if fault == 'missing':
+                    bodies.pop()
+                elif fault == 'extra':
+                    bodies.append(deepcopy(bodies[-1]))
+                elif fault == 'open':
+                    bodies[-1]['closed'] = False
+                elif fault == 'thin':
+                    bodies[-1]['bbox']['min'][2] += .1
+                else:
+                    for edge in ('min', 'max'):
+                        bodies[-1]['bbox'][edge][1] += .1
+                with self.subTest(size=size, fault=fault):
+                    self.assertTrue(any(r[0] is False for r in
+                                        self.evaluate((part, measurement, faces, depths))))
+
     def test_all_sizes_have_independent_passing_rail_rows_and_explicit_gaps(self):
         for size in LENGTHS:
             rows = self.evaluate(self.fixture(size))
             self.assertFalse(any(row[0] is False for row in rows), size)
             self.assertEqual([row[1] for row in rows if row[0] == 'GAP'],
-                             ['rail kg/m', 'raceway outline', 'cap_D', 'cap_H'])
+                             ['rail kg/m', 'raceway outline'])
 
     def test_missing_geometry_and_each_wrong_interface_fail(self):
         import copy
