@@ -192,13 +192,12 @@ def circular_levels(edges, origin, diameter):
     levels = []
     for z, intervals in groups.items():
         cursor = 0
-        complete = True
+        discrepancy = 0
         for start, stop in sorted(intervals):
-            if abs(start-cursor)*radius > .005:
-                complete = False
-                break
-            cursor = stop
-        if complete and abs(cursor-2*pi)*radius <= .005:
+            discrepancy += abs(start-cursor)*radius
+            cursor = max(cursor, stop)
+        discrepancy += abs(cursor-2*pi)*radius
+        if discrepancy <= .005:
             levels.append(z)
     return uniq(levels)
 
