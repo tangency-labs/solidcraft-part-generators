@@ -56,7 +56,7 @@ class HBLFS(unittest.TestCase):
                 accessory = accessories.get(size + "-" + alts[0])
                 if (len(alts) != 1 or accessory is None
                         or (typ == "HBLFSB6" and accessory["finishes"] == "plain")):
-                    raise ValueError("not sold on MISUMI US (2019 US catalogue)")
+                    raise ValueError("not sold on MISUMI US (2019 US catalog)")
             return typ + ("-" + alt if alt else ""), size
 
         samples = []
