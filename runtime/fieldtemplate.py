@@ -485,9 +485,18 @@ class TemplateSet:
 
 def load(gen_dir):
     """The TemplateSet of a generator package folder: generator.toml [[template]] entries (pattern), field definitions from [parameters]."""
-    import tomllib
     from pathlib import Path
-    toml = tomllib.loads((Path(gen_dir) / "generator.toml").read_text())
+    from runtime.filecache import signature
+    return _load(signature(Path(gen_dir) / "generator.toml"))
+
+
+from functools import lru_cache
+
+
+@lru_cache(maxsize=256)
+def _load(key):
+    from runtime.filecache import read_toml
+    toml = read_toml(key[0])
     ch = {k: v["values"] for k, v in toml.get("parameters", {}).items() if v.get("type") == "choice"}
     if any("escape" in t for t in toml["template"]):
         raise TemplateError("escape belongs on a text parameter, not a template")
