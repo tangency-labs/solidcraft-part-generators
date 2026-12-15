@@ -56,7 +56,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 
 | Generator | Codes (examples) | Folder |
 |-----------|------------------|--------|
-| MISUMI aluminium extrusions, 5 series 2020, 2040 and 4040 | `HFS5-2020-500`, `HFS5-2040-1000-LTP-RTP`, `KHFS5-2020-1000` | `vendors/misumi/hfs/extrusion` |
+| MISUMI aluminum extrusions, 5 series 2020, 2040 and 4040 | `HFS5-2020-500`, `HFS5-2040-1000-LTP-RTP`, `KHFS5-2020-1000` | `vendors/misumi/hfs/extrusion` |
 <!-- generators:end -->
 
 Each generator's `PROVENANCE.md` (generated, never hand-edited) states where its numbers come from and how they were checked.
@@ -91,6 +91,12 @@ source; the design authored in SolidCraft and committed as its recipe; `tools/ch
 with its `checks/` results committed; the drawing-free proof (`tools/proof <code> --public`: `PROOF-<CODE>.md`) committed and its summary in the pull request; the preview, provenance and index regenerated; and
 a row added to the table above.
 
+Every ordering-code template must start with literal text or a choice/letter-map field so the package has a nonempty
+prefix (`tools/lint` reports an empty prefix). For a leading choice, list the types the design draws first, within the
+first 64 prefixes. No other generator's design may read your codes (`tests/test_code_ownership.py`). Use US spelling in
+user-visible text. Run the light checks in [Before you push](CONTRIBUTING.md#before-you-push); the spec check runs on
+GitHub in `generator.yml`, nightly or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.64.0.
+
 ## Parts-library release
 
 `library.toml` and `tools/release` pack every Checked generator into one parts-library release for SolidCraft's Parts
@@ -111,6 +117,6 @@ when the library is installed, and its Parts Library panel hides the package fol
 than its folder name. Contributors can run `tools/workshop --check` locally to validate eligible packages without building
 models or running SolidCraft. See [the release layout and validation limits](docs/parts-library.md#generator-packages).
 
-## Licence
+## License
 
 Apache-2.0 (`LICENSE`, `NOTICE`).

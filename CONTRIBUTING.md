@@ -20,14 +20,14 @@ Pull requests only: nothing is pushed to `main` directly. Coding agents read `AG
 - **Only public sources, ranked as in "What counts as correct" below.** No vendor CAD (STEP, IGES, native files), no logos, no photos, in the repository or its history.
   `tools/lint` fails on CAD files, on images outside `icon.svg` / `preview.png` / `shots/`, and on `<image>` inside an svg.
 - **No other CAD program or generator's code or data** was consulted. Do not copy a number from a forum or another library. A reseller's page is the last source in the ranking and is used only when nothing higher publishes the number.
-- **Comparing against maker CAD only where its licence allows it.** MISUMI's CAD terms of use do not clearly allow analysing downloaded CAD data, so a MISUMI part is never checked against MISUMI CAD.
+- **Comparing against maker CAD only where its license allows it.** MISUMI's CAD terms of use do not clearly allow analyzing downloaded CAD data, so a MISUMI part is never checked against MISUMI CAD.
   Its dimensions are only ever set or fixed from the published catalog.
 - **Every dimension cites a source**: `data/*.csv` rows carry a source id and page; `sources.toml` gives catalog, edition, URL, page, and whether the
   number is printed ("labelled" / "published") or measured from the vector drawing ("measured"). A number that is neither is "approximate" and is shown as appearance only.
-- **Appearance is separate and labelled.** Anything not in the catalog (groove shapes, caps, colours, screws) is tagged "appearance, approximate" in the part
+- **Appearance is separate and labeled.** Anything not in the catalog (groove shapes, caps, colors, screws) is tagged "appearance, approximate" in the part
   and listed under `not_guaranteed` in `generator.toml`; it never gets a dimension check.
 - **No personal paths or addresses** in any file (`tools/lint`, inflate-aware: PNG chunks are scanned too).
-- English everywhere (UK spelling: aluminium, licence; but "catalog", US spelling, as in the library name): code, comments, commit messages, docs.
+- English everywhere; use US spelling in user-visible text (aluminum, center, color, catalog, license, -ize). Keep identifiers and file names unchanged.
 
 ## What counts as correct
 
@@ -42,7 +42,7 @@ When sources disagree, the higher one in this list wins:
 3. The standard the part is made to (ISO, DIN, JIS, ANSI, NEMA and so on).
 4. A reseller's page.
 
-Name the source you used, with a link. If you used a lower source while a higher one exists, say why: for example, the maker's CAD licence does not allow comparing against it.
+Name the source you used, with a link. If you used a lower source while a higher one exists, say why: for example, the maker's CAD license does not allow comparing against it.
 
 ### Interface features must match
 
@@ -76,7 +76,7 @@ Each pull request carries:
 - a table with one row per dimension: the source value, the model's measured value, the difference, and the source link and page
   (`tools/proof <code>` writes it, with independent checks against published values and the distance to the catalog drawing's
   outline; `tools/proof <code> --public` also writes the drawing-free `PROOF-<CODE>.md` and `shots/proof-<code>-*.png` into the generator folder: commit those, and put their summary in the pull request; the page itself, which shows the vendor's drawing, stays on your computer);
-- where the maker publishes a STEP model and its licence allows comparison: the output of a script that compares the envelope, the mounting holes and the shaft automatically.
+- where the maker publishes a STEP model and its license allows comparison: the output of a script that compares the envelope, the mounting holes and the shaft automatically.
 
 Maker STEP files are only compared against. Never commit them, and never copy their geometry into the generator.
 
@@ -95,7 +95,7 @@ Disagreements about style, approximation choices or unpublished details are revi
 A generator is a SolidCraft design you insert: its recipe (SolidCraft commands), its code reader and its checker
 (`docs/designs.md`). Adding one part step by step, for a person or an AI agent: `skills/prove-a-part/SKILL.md`.
 
-How the repository is organised (commit subjects, versions and tags, CI scope, owners): `docs/repository-layout.md`.
+How the repository is organized (commit subjects, versions and tags, CI scope, owners): `docs/repository-layout.md`.
 
 1. One generator (or one data change) per pull request, agreed in an issue first if it is new. Commits that touch only that generator start with its id (`misumi.hfs.extrusion: ...`), and the PR raises its `generator.toml` `version`.
 2. The design is committed as its recipe, never as a `.sc` (`tools/model <dir>` builds it), and its tables are what
@@ -103,7 +103,10 @@ How the repository is organised (commit subjects, versions and tags, CI scope, o
    current SolidCraft release: every code inserted through SolidCraft passes the spec check and every `!CODE` is refused;
    commit the new `checks/<version>/` files.
 3. `tools/preview <dir>` (rendered, never a vendor image) and `tools/provenance <dir>`; commit `preview.png` and `PROVENANCE.md`, and the `PROOF-<CODE>.md` that `tools/proof <code> --public` writes.
-4. `tools/lint` and `tools/build-index --check` pass; commit `index/catalog.json` only if CI is not yet generating it.
+4. Every ordering-code template starts with literal text or a choice/letter-map field: `tools/lint` reports an empty
+   prefix. A leading choice lists the types the design draws first, within the first 64 prefixes. No other generator's
+   design may read your codes (`tests/test_code_ownership.py`). Run the light checks below and regenerate
+   `index/catalog.json` with `tools/build-index` when needed; never edit generated files by hand.
 5. The PR text says what was checked and what was not (the "Not guaranteed" list). Reviewers: re-read each dimension against the cited page and sign off in
    the PR; that sign-off is what raises a generator from Checked to Reviewed (`review.toml`). The PR text holds the proof
    summary and the `tools/proof` command that reproduces it.
@@ -118,6 +121,25 @@ Checked (automatic spec check passes for every code in `codes.txt`), Reviewed (+
 comparison with the vendor's configured-part drawing, only where the vendor allows it). Nothing below Checked is published.
 
 ## Before you push
+
+Run the light checks used by `quick.yml` (no SolidCraft), plus the commit checks from `privacy.yml`:
+
+```
+python3 -m unittest discover -s tests -q
+tools/provenance --check
+tools/lint
+tools/tables --check
+tools/build-index --check
+tools/workshop --check
+tools/test-workshop
+tools/versions check origin/main
+tools/privacy origin/main..HEAD
+tools/commit-scope origin/main..HEAD
+```
+
+If generated files are stale, run `tools/tables`, `tools/provenance` and `tools/build-index` as needed, then check again.
+The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.64.0.
+Pull requests run the light checks and build changed designs in `quick.yml`; they do not run the full spec matrix.
 
 Run `git config core.hooksPath tools/hooks` once per clone. The pre-push hook runs `tools/lint` (files) and `tools/privacy`
 (commit messages and author addresses) and `tools/commit-scope` (generator id in the subject) and refuses personal paths, development-session links or trailers, vendor CAD and stray
