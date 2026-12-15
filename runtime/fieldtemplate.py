@@ -349,7 +349,7 @@ def prefixes(template):
     leading = ""
     for node in template.nodes:
         if node[0] == "lit":
-            leading += "".join(c for c, _ in node[1] if c not in SEPARATORS)
+            leading += "".join(c for c, _ in node[1] if c not in SEPARATORS).upper()
             continue
         if node[0] == "field" and node[1].kind in ("choice", "map"):
             field = node[1]
@@ -357,7 +357,9 @@ def prefixes(template):
             if len(values) > 64:
                 warnings.warn(f"leading {field.kind} has {len(values)} values; only the first 64 yield prefixes",
                               stacklevel=2)
-            return [p for p in (leading + _norm(v) for v in values[:64]) if p]
+            # SolidCraft (code_template.rs Template::prefixes) drops separators from the literal only; a choice
+            # value is just upper-cased, so PACK-HNTT6 stays PACK-HNTT6
+            return [p for p in (leading + str(v).upper() for v in values[:64]) if p]
         break
     return [leading] if leading else []
 
