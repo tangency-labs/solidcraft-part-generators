@@ -1,4 +1,4 @@
-"""Independent US catalogue reader for the HNST stoppers (2019 US pp.2756 and 2796), never the design's tables."""
+"""Independent US catalog reader for the HNST stoppers (2019 US pp.2756 and 2796), never the design's tables."""
 import re
 from dataclasses import dataclass
 from .series import DATA, REFUSAL, read, series_values as _series

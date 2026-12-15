@@ -101,7 +101,7 @@ class Availability(unittest.TestCase):
 
     def test_shnst_is_not_modelled(self):
         for code in ('SHNST6', 'SHNST8'):
-            with self.assertRaisesRegex(ValueError, 'not modelled'):
+            with self.assertRaisesRegex(ValueError, 'not modeled'):
                 nut.parse(code)
             self.assertEqual(accepted(code), [])
 
@@ -296,7 +296,7 @@ class Checker(unittest.TestCase):
             self.assertIn(key, names)
         rows = sc.evaluate_shnte(nut.parse('SHNTE8-8'), {}, [], [None]*3).rows
         names = {r[1] for r in rows}
-        for key in ('stopper length', 'stopper width', 'thickness', 'length', 'neck', 'shoulder', 'nominal thread hole M8', 'hole centre 0', 'hole centre 1'):
+        for key in ('stopper length', 'stopper width', 'thickness', 'length', 'neck', 'shoulder', 'nominal thread hole M8', 'hole center 0', 'hole center 1'):
             self.assertIn(key, names)
 
     def test_hntasn8_uses_its_own_thickness_in_the_hnta_rows(self):

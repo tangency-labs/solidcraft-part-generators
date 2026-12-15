@@ -27,7 +27,8 @@ Pull requests only: nothing is pushed to `main` directly. Coding agents read `AG
 - **Appearance is separate and labelled.** Anything not in the catalog (groove shapes, caps, colours, screws) is tagged "appearance, approximate" in the part
   and listed under `not_guaranteed` in `generator.toml`; it never gets a dimension check.
 - **No personal paths or addresses** in any file (`tools/lint`, inflate-aware: PNG chunks are scanned too).
-- English everywhere (UK spelling: aluminium, licence; but "catalog", US spelling, as in the library name): code, comments, commit messages, docs.
+- US English everywhere: code, comments, commit messages, docs (center, aluminum, color, catalog, -ize, license as noun and verb). Keep file names and identifiers unchanged; quote published document titles as published.
+  `tools/lint` reports spelling warnings in user-visible fields while vendor text is migrated. Published `source.catalogue` titles and code identifiers are excluded.
 
 ## What counts as correct
 

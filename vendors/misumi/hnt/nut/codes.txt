@@ -97,7 +97,7 @@ PACK-HNTASN8-8
 !PACK-HNTASN8
 !HNTASN8-3
 !PACK-HNTASN8-7
-!SHNST6  # not modelled: isometric sheet clip with no section
+!SHNST6  # not modeled: isometric sheet clip with no section
 !SHNST8
 
 HNTE6-3

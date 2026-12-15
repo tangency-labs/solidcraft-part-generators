@@ -4,7 +4,7 @@ Generator `misumi.hnt.nut` 0.3.0, solidcraft-cli 0.57.0; the part is made by gen
 
 Source: MISUMI 2019 US p.2797.
 
-This file is the proof without the vendor's drawing. The full page, with the drawing, the overlay and the zoom, is made on your own computer from the public catalogue (it is never committed or uploaded):
+This file is the proof without the vendor's drawing. The full page, with the drawing, the overlay and the zoom, is made on your own computer from the public catalog (it is never committed or uploaded):
 
 ```
 SC_CLI=<solidcraft-cli> tools/proof SHNTE8-8    # writes .proof/SHNTE8-8/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
@@ -36,7 +36,7 @@ Section of the inserted part: area 92.160 mm², Iu 4875.5 mm⁴, Iv 5639.9 mm⁴
 
 1. No independent mass or density is printed.
 2. Scaled to the printed frame length, the top view's x/y scale ratio is 1.00 (1.00 would be true to scale). The outline row is a declared diagnostic gap.
-3. The stopper is drawn from crest_z (drawn-only) up to the printed shoulder; its thickness is not printed. The drawing also shows the thread hole, which is not on the sectioned face (the underside of the stopper): it is left out of the outline summary as a listed place (a 3 mm circle at the nut centre), and the figure with it is given too. The two lines across the nut are its neck edges (printed neck width), also not on the sectioned face; they set the remaining maximum, half the nut width less half the neck (3.6 mm for 6, 3.7 mm for 8), not a model error.
+3. The stopper is drawn from crest_z (drawn-only) up to the printed shoulder; its thickness is not printed. The drawing also shows the thread hole, which is not on the sectioned face (the underside of the stopper): it is left out of the outline summary as a listed place (a 3 mm circle at the nut center), and the figure with it is given too. The two lines across the nut are its neck edges (printed neck width), also not on the sectioned face; they set the remaining maximum, half the nut width less half the neck (3.6 mm for 6, 3.7 mm for 8), not a model error.
 4. Section: the underside of the stopper, z = crest_z: a ring from the stopper outline to the nut footprint. Needs review.
 
 ## The generator's spec check on the inserted part (10 of 10 pass, 2 declared gaps)
@@ -51,8 +51,8 @@ Section of the inserted part: area 92.160 mm², Iu 4875.5 mm⁴, Iv 5639.9 mm⁴
 | PASS | neck | 9.8 | 9.8000 | +-0.005 | S6 2019 US p.2797 |
 | PASS | shoulder | 6 | 6.0000 | +-0.005 | S6 2019 US p.2797 |
 | PASS | nominal thread hole M8 | 8 | 8.0000 | +-0.005 | S6 2019 US p.2797 |
-| PASS | hole centre 0 | 8.6 | 8.6000 | +-0.005 | S6 2019 US p.2797; centred in drawing |
-| PASS | hole centre 1 | 0 | 0.0000 | +-0.005 | S6 2019 US p.2797; centred in drawing |
+| PASS | hole center 0 | 8.6 | 8.6000 | +-0.005 | S6 2019 US p.2797; centered in drawing |
+| PASS | hole center 1 | 0 | 0.0000 | +-0.005 | S6 2019 US p.2797; centered in drawing |
 | GAP | nut width 17.2 (fused into the stopper) | 17.2 | 1977.9497 | - | S6 2019 US p.2797 |
 | GAP | stopper thickness and side outline (drawn-only) | 0 | 1977.9497 | - | S6 2019 US p.2797 |
 

@@ -4,7 +4,7 @@ Generator `misumi.hnt.nut` 0.3.0, solidcraft-cli 0.57.0; the part is made by gen
 
 Source: MISUMI 2019 US p.2756.
 
-This file is the proof without the vendor's drawing. The full page, with the drawing, the overlay and the zoom, is made on your own computer from the public catalogue (it is never committed or uploaded):
+This file is the proof without the vendor's drawing. The full page, with the drawing, the overlay and the zoom, is made on your own computer from the public catalog (it is never committed or uploaded):
 
 ```
 SC_CLI=<solidcraft-cli> tools/proof HNST6    # writes .proof/HNST6/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
@@ -36,7 +36,7 @@ Section of the inserted part: area 53.900 mm², Iu 1854.7 mm⁴, Iv 2457.0 mm⁴
 
 1. No independent mass or density is printed.
 2. Scaled to the printed frame length, the top view's x/y scale ratio is 0.99 (1.00 would be true to scale); that ratio, not the model, is what moves the outline distance. The outline row is a declared diagnostic gap.
-3. Outer corner rounds are drawn-only (data/hnst-outline.csv). The drawing also shows two clip tabs on each long inner wall, a notch on each short one and a bowed side view; none is dimensioned, so none is modelled and the outline distance includes them.
+3. Outer corner rounds are drawn-only (data/hnst-outline.csv). The drawing also shows two clip tabs on each long inner wall, a notch on each short one and a bowed side view; none is dimensioned, so none is modeled and the outline distance includes them.
 4. Section: the top face of the frame, z = thickness. Needs review.
 
 ## The generator's spec check on the inserted part (6 of 6 pass, 1 declared gaps)

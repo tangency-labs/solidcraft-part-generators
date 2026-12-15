@@ -15,6 +15,6 @@ PASS      base width half left             spec        15  got    15.0000  +-0.0
 PASS      base width half right            spec        15  got    15.0000  +-0.005  [S3 2019 US p.2777]
 PASS      base toe thickness               spec         9  got     9.0000  +-0.005  [S3 2019 US p.2777]
 PASS      upright toe thickness            spec         9  got     9.0000  +-0.005  [S3 2019 US p.2777]
-GAP       mass at ADC12 reference density  spec        54  got    66.0617           [S3 2019 US p.2777; S6 JIS H 5302] DECLARED GAP: The modelled casting omits the unmodelled backside reliefs, so it is expected heavier; no underside or transverse drawing on the US page. No density fitting.
-PASS      cover taps explicitly omitted    spec       yes  got        yes           [S3 2019 US p.2777] M5 centres 12 from heel; depth and pitch absent, taps not modelled
+GAP       mass at ADC12 reference density  spec        54  got    66.0617           [S3 2019 US p.2777; S6 JIS H 5302] DECLARED GAP: The modeled casting omits the unmodeled backside reliefs, so it is expected heavier; no underside or transverse drawing on the US page. No density fitting.
+PASS      cover taps explicitly omitted    spec       yes  got        yes           [S3 2019 US p.2777] M5 centers 12 from heel; depth and pitch absent, taps not modeled
 17/17 passed, 1 declared gap (GAP rows: shown, not counted)

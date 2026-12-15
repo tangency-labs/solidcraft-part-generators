@@ -59,6 +59,6 @@ def notes(code, props, drw):
     return ['No printed mass or density; no independent numerical mass check.',
             'Drawn-only flank endpoints have two printed axis scales and half-stroke uncertainty in data/hntu-outline.csv. No back-solve.',
             f"Side artwork x/y scale ratio: {drw.get('scale_x_vs_y', 1):.3f}; printed labels win. Outline is a diagnostic GAP.",
-            'Small drawn shoulder detents, ball, spring and internal recess are not modelled. Their dimensions are not printed; no mechanism or retention guarantee.',
+            'Small drawn shoulder detents, ball, spring and internal recess are not modeled. Their dimensions are not printed; no mechanism or retention guarantee.',
             'SHNTU8 material CONFLICT: ordering table says 316 stainless steel (sintering), material table and heading say 304. Neither grade is guaranteed.',
             'Section x=0 is the extrusion end face. Nominal cylindrical thread only. CI validation pending.']

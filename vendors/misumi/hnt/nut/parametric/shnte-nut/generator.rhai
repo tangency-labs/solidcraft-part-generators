@@ -2,16 +2,16 @@
 fn resolve(fields) {
     let typ = fields.part_type.to_upper();
     let size = table("types", typ, "size");
-    if size == () { refuse("invalid", "not sold on MISUMI US (2019 US catalogue)"); }
+    if size == () { refuse("invalid", "not sold on MISUMI US (2019 US catalog)"); }
     size = size.to_string();  // numeric-looking cells come back as numbers
     let m = fields.m;
-    if m == () { refuse("invalid", "not sold on MISUMI US (2019 US catalogue)"); }
+    if m == () { refuse("invalid", "not sold on MISUMI US (2019 US catalog)"); }
     m = m.to_string();
     let found = false;
     for value in table("sizes", size, "threads").split("|") { if value == m { found = true; } }
     if typ == "HNTE8" && m == "3" { found = false; }
-    if !found { refuse("invalid", "not sold on MISUMI US (2019 US catalogue)"); }
-    let desc = "MISUMI HNTE/SHNTE stopper-integrated insertion nut, 2019 US catalogue p.";
+    if !found { refuse("invalid", "not sold on MISUMI US (2019 US catalog)"); }
+    let desc = "MISUMI HNTE/SHNTE stopper-integrated insertion nut, 2019 US catalog p.";
     desc += table("sizes", size, "page").to_string();
     desc += ". https://us.misumi-ec.com/ Stopper thickness, flank and rounds are drawn-only; printed labels win. Nominal cylindrical thread hole; no helix or lead-in. Not made, endorsed or checked by MISUMI.";
     let material = table("types", typ, "material") + " (main body); " + table("types", typ, "stopper_material") + " (stopper)";

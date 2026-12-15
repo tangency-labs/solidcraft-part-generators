@@ -178,7 +178,7 @@ fn parse_one(a, r, length) {              // early returns keep the if-chain fla
     if a.len() == 2 && ch(a, 0) == "X" && (ch(a, 1) in ["5", "8"]) { r.xdia = parse_float(ch(a, 1)); return r; }
     if a == "FL" || a == "FR" { return r; }
     if a == "SC" { return high_precision(r, length); }
-    if a == "CW" { refuse("not_modelled", "CW: End face C chamfer (thread chamfer C0.2-0.3): not modelled"); }
+    if a == "CW" { refuse("not_modelled", "CW: End face C chamfer (thread chamfer C0.2-0.3): not modeled"); }
     refuse("invalid", `unknown or unsupported alteration '${a}'`);
 }
 fn tap(a, r) {
@@ -260,7 +260,7 @@ fn groove_sentence(prof, milled) {
         let drawn = if milled { "" } else { " (this page's section drawing shows it smaller)" };
         return `; the slot-floor centre groove follows the printed depth ${gg} and ${gaa} degree angle of ${whose}Slot Bottom Details${drawn}`;
     }
-    if gd != () && gd != "" && num(gd) > 0.0 { return "; the slot-floor centre groove is measured from the drawing, not a printed dimension"; }
+    if gd != () && gd != "" && num(gd) > 0.0 { return "; the slot-floor center groove is measured from the drawing, not a printed dimension"; }
     ""
 }
 
@@ -309,8 +309,8 @@ fn describe_part(ptype, tok, prof, mk, surface, material, length, r, d, tap_thre
         if sc == "1" || sc == "2" { groove += "; the HFS5 section this one is cut from has a declared source conflict in its printed sectional area (see the generator's PROVENANCE)"; }
         sc = "";
     }
-    if sc == "2" { groove += "; the catalogue's printed sectional area and mass disagree with its own printed dimensions, and its moments only just agree with them, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)"; }
-    if sc == "1" { groove += "; the catalogue's printed sectional area disagrees with its own printed dimensions, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)"; }
+    if sc == "2" { groove += "; the catalog's printed sectional area and mass disagree with its own printed dimensions, and its moments only just agree with them, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)"; }
+    if sc == "1" { groove += "; the catalog's printed sectional area disagrees with its own printed dimensions, so this part follows the dimensions (a declared source conflict, see the generator's PROVENANCE)"; }
     desc + `. Generated from the published catalogue dimensions (MISUMI FA catalogue ${page})${groove}. Product page: https://us.misumi-ec.com/vona2/result/?Keyword=${ptype}-${tok}. Not made, endorsed or checked by MISUMI.`
 }
 
@@ -345,7 +345,7 @@ fn resolve(fields) {
     let fields = split_k(fields);
     if foreign(fields) {
         let shown = fields.code;
-        refuse("invalid", "`" + shown + "` is not a MISUMI aluminium extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080 ordering code");
+        refuse("invalid", "`" + shown + "` is not a MISUMI aluminum extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080 ordering code");
     }
     let typ = fields.part_type.to_upper();
     let tok = fields.profile;                              // the size as the code writes it

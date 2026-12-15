@@ -1,4 +1,4 @@
-"""Catalogue selections, source coverage and shared extrusion geometry."""
+"""Catalog selections, source coverage and shared extrusion geometry."""
 import importlib
 from pathlib import Path
 import tomllib
@@ -56,7 +56,7 @@ class HBLFS(unittest.TestCase):
                 accessory = accessories.get(size + "-" + alts[0])
                 if (len(alts) != 1 or accessory is None
                         or (typ == "HBLFSB6" and accessory["finishes"] == "plain")):
-                    raise ValueError("not sold on MISUMI US (2019 US catalogue)")
+                    raise ValueError("not sold on MISUMI US (2019 US catalog)")
             return typ + ("-" + alt if alt else ""), size
 
         samples = []
@@ -132,7 +132,7 @@ class HBLFS(unittest.TestCase):
             self.assertEqual(b.parse(code), b.catalogue(code))
         for code in ["HBLFS6-UNKNOWN", "HBLFSB6-SST", "HBLFSB6-SSU",
                      "HBLFSB6-SSP", "HBLFS6-SET-C", "HBLFS8-C-C"]:
-            with self.assertRaisesRegex(ValueError, "not sold on MISUMI US \\(2019 US catalogue\\)"):
+            with self.assertRaisesRegex(ValueError, "not sold on MISUMI US \\(2019 US catalog\\)"):
                 b.catalogue(code)
         b.catalogue("HBLFSB8-SST")
 

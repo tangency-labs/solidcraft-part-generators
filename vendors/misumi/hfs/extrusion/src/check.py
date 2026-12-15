@@ -1,10 +1,10 @@
 """Spec check for the MISUMI 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550 extrusions: measures the part SolidCraft inserted with
-SolidCraft's inspect commands and compares every dimension with the catalogue value (sources.toml ids).
+SolidCraft's inspect commands and compares every dimension with the catalog value (sources.toml ids).
 
 Section properties against the printed table (sources.toml rows 1900-1999): the cross-section area is the end-face area measured
 by SolidCraft; the polar moment Ix + Iy comes from SolidCraft's inertia tensor (component.properties, plain codes only); Ix and Iy
 separately are computed from the profile geometry (profiles.expected_moments), because SolidCraft's tensor of a long bar carries the
-A L^2 / 12 term, which swamps a section moment of a few 10^3 mm4. The catalogue prints area to 3 significant figures and moments to
+A L^2 / 12 term, which swamps a section moment of a few 10^3 mm4. The catalog prints area to 3 significant figures and moments to
 3, so the area band is 0.3 % (never below half a unit of the last printed digit) and the moment band 1 %."""
 from __future__ import annotations
 import json, math
@@ -48,7 +48,7 @@ def _w(x, p):      # sketch point -> world point at length position x
     return [x, p[0], p[1]]
 
 def slot_pt(fr, u, v):
-    """Sketch point at (u along the travel direction, v depth) of the slot whose frame (centre, outward normal, travel direction) is `fr`."""
+    """Sketch point at (u along the travel direction, v depth) of the slot whose frame (center, outward normal, travel direction) is `fr`."""
     (cx, cy), n, t = fr[0], fr[1], fr[2]
     return (cx + u * t[0] - v * n[0], cy + u * t[1] - v * n[1])
 
@@ -157,7 +157,7 @@ def probes(e, x):
         out.append(("leg (outer face to central cavity wall)", sp.w / 2 - v.hw - m0, less_milled(f"{src} '2'", m0), _dist(B, _w(x, (-sp.w / 2 + m0, cy)), _w(x, (-v.hw, cy)))))
     out.append(("central cavity width (wall to wall)", 2 * v.hw, f"{src} drawing, {tag}" if not sp.void_hw_printed else f"{src} '2' (outer face to wall)",
                 _dist(B, vl(-v.hw, 0.0), vl(v.hw, 0.0))))
-    out.append(("central cavity height (roof to floor)", 2 * v.hh, f"{src} drawing, {tag}; roof = bore centre less half the core", _dist(B, vl(0.0, v.hh), vl(0.0, -v.hh))))
+    out.append(("central cavity height (roof to floor)", 2 * v.hh, f"{src} drawing, {tag}; roof = bore center less half the core", _dist(B, vl(0.0, v.hh), vl(0.0, -v.hh))))
     out.append(("central cavity wall length (shoulder to shoulder)", 2 * v.sh, f"{src} drawing, {tag}", _dist(B, vl(v.hw - 0.5, v.sh), vl(v.hw - 0.5, -v.sh))))
     return out
 
@@ -240,19 +240,19 @@ def free_slot_rows(R, sp, faces):
     for f in gv:
         nn = f["plane_normal"]; planes.setdefault((round(nn[1], 6), round(nn[2], 6)), (nn[1], nn[2], nn[1] * f["centroid"][1] + nn[2] * f["centroid"][2]))
     gsrc = f"{pr.GROOVE_SRC[sp.groove_sid][0]} Slot Bottom Details '{s.groove_d:g}', '{sp.groove_angle:g} deg'"
-    R.eq("slot-floor centre groove: two flank planes in the first slot", 2, len(planes), gsrc, "printed depth and angle; the width follows")
+    R.eq("slot-floor center groove: two flank planes in the first slot", 2, len(planes), gsrc, "printed depth and angle; the width follows")
     if len(planes) == 2:
         (a1, b1, d1), (a2, b2, d2) = planes.values()
         det = a1 * b2 - a2 * b1
         ap = ((d1 * b2 - d2 * b1) / det, (a1 * d2 - a2 * d1) / det)               # the groove bottom: where the two planes meet
-        R.num("slot-floor centre groove depth", s.groove_d, (fc[0] - ap[0]) * n[0] + (fc[1] - ap[1]) * n[1], 0.005, gsrc, "printed depth and angle; the width follows")
+        R.num("slot-floor center groove depth", s.groove_d, (fc[0] - ap[0]) * n[0] + (fc[1] - ap[1]) * n[1], 0.005, gsrc, "printed depth and angle; the width follows")
         ff = fc[0] * n[0] + fc[1] * n[1]                                           # the floor plane n . p = ff
         us = []
         for a, b, d in ((a1, b1, d1), (a2, b2, d2)):
             dd = a * n[1] - b * n[0]
             py = (d * n[1] - b * ff) / dd; pz = (a * ff - d * n[0]) / dd
             us.append((py - fc[0]) * t[0] + (pz - fc[1]) * t[1])
-        R.num("slot-floor centre groove width", s.groove_w, abs(us[0] - us[1]), 0.005, gsrc, "printed depth and angle; the width follows")
+        R.num("slot-floor center groove width", s.groove_w, abs(us[0] - us[1]), 0.005, gsrc, "printed depth and angle; the width follows")
 
 def check(e, sc, out):
     sp = e.spec; s = sp.slot; B = e.code; L = e.length; src = sp.page
@@ -311,15 +311,15 @@ def check(e, sc, out):
             n = f["plane_normal"]; planes.setdefault((round(n[1], 6), round(n[2], 6)), (n[1], n[2], n[1] * f["centroid"][1] + n[2] * f["centroid"][2]))
         gsrc, gnote = ((f"{pr.GROOVE_SRC[sp.groove_sid][0]} Slot Bottom Details '{s.groove_d:g}', '{sp.groove_angle:g} deg'", "printed depth and angle; the width follows") if sp.groove_angle
                        else (f"{src} drawing", "measured from the drawing, not printed"))
-        R.eq("slot-floor centre groove: two flank planes in the top slot" if sp.groove_angle else "slot-floor centre groove: 45 degree planes in the top slot",
+        R.eq("slot-floor center groove: two flank planes in the top slot" if sp.groove_angle else "slot-floor center groove: 45 degree planes in the top slot",
              2, len(planes), gsrc, gnote)
         if len(planes) == 2:
             (a1, b1, d1), (a2, b2, d2) = planes.values()
             det = a1 * b2 - a2 * b1
             z_apex = (a1 * d2 - a2 * d1) / det
             ys = sorted((d - b * fp[1]) / a for a, b, d in ((a1, b1, d1), (a2, b2, d2)))
-            R.num("slot-floor centre groove depth", s.groove_d, fp[1] - z_apex, 0.005, gsrc, gnote)
-            R.num("slot-floor centre groove width", s.groove_w, ys[1] - ys[0], 0.005, gsrc, gnote)
+            R.num("slot-floor center groove depth", s.groove_d, fp[1] - z_apex, 0.005, gsrc, gnote)
+            R.num("slot-floor center groove width", s.groove_w, ys[1] - ys[0], 0.005, gsrc, gnote)
     ea = pr.expected_area(sp)
     R.num("cross-section area vs drawing", ea, endface, 0.001 * ea, f"{src} drawing", "area from the dimensions")
     tsrc = ""
@@ -339,7 +339,7 @@ def check(e, sc, out):
         pm = sp.published_mass
         half = pr.MASS_HALF[sp.key]                 # half a unit of the printed digit, from the printed decimals ("3.10" is +-0.005, "3.1" is +-0.05)
         dn = pr.density(e.material, sp.page.split(' ', 1)[0])
-        mass_row = (f"mass per metre vs published {pm:g} kg/m (consistency)", pm, endface * dn.value * 1e-3, half, tsrc)
+        mass_row = (f"mass per meter vs published {pm:g} kg/m (consistency)", pm, endface * dn.value * 1e-3, half, tsrc)
         if pr.mass_conflict(sp.key, e.material):
             R.conflict(*mass_row, pr.mass_conflict(sp.key, e.material) + " (data/conflicts.csv)")
         else:

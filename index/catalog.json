@@ -4,7 +4,7 @@
   {
    "id": "hiwin.ag.guideway",
    "name": "HIWIN AG angle linear guideway",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -52,7 +52,7 @@
   {
    "id": "hiwin.mg.rail-set",
    "name": "HIWIN MG miniature linear guide: rail with blocks",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "HIWIN",
@@ -104,12 +104,12 @@
    ],
    "path": "vendors/hiwin/mg/rail-set",
    "level": "Checked",
-   "sources_hash": "sha256:7cb15f6724280b1e1b1249bcd26bbc3db8da0eb366b2efd5138e96e7a6f0d6f0"
+   "sources_hash": "sha256:51a5f3633384086ab1bc129b423a564e0b514d9e75993fbcca7ac32c6b02def0"
   },
   {
    "id": "hiwin.qh.guideway",
    "name": "HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -156,7 +156,7 @@
   {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
-   "version": "0.1.1",
+   "version": "0.1.2",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -167,7 +167,7 @@
    ],
    "keywords": [
     "bracket",
-    "aluminium frame",
+    "aluminum frame",
     "slot 8",
     "slot 10"
    ],
@@ -200,17 +200,17 @@
    ],
    "path": "vendors/misumi/hblfs/bracket",
    "level": "Checked",
-   "sources_hash": "sha256:d82a5bfce10e8a22e47ba2a9c0591f690226d604503f9c0913f8b541d689b83e"
+   "sources_hash": "sha256:f125925684f3f4ee464207f7fc9b59a158f712f19aebf67ac3369eb8ca520555"
   },
   {
    "id": "misumi.hfs.extrusion",
-   "name": "MISUMI aluminium extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
-   "version": "0.17.2",
+   "name": "MISUMI aluminum extrusions: 5 series, milled HFSP5, 6 series and standard 8 series slot 10",
+   "version": "0.17.3",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
    "labels": [
-    "Aluminium extrusion",
+    "Aluminum extrusion",
     "T-slot profile",
     "Aluminum profile",
     "HFS5",
@@ -246,7 +246,7 @@
    "keywords": [
     "slot profile",
     "extrusion",
-    "aluminium frame",
+    "aluminum frame",
     "MISUMI 5 series",
     "MISUMI 6 series",
     "MISUMI 8 series",
@@ -677,12 +677,12 @@
    ],
    "path": "vendors/misumi/hfs/extrusion",
    "level": "Checked",
-   "sources_hash": "sha256:0b514211694aa08b59aec35e460118d901b5bea786a86c3e9f42ffe0394b3c0c"
+   "sources_hash": "sha256:bde36d80206e5c64a89ecd52695a6ac6f37340dd59e82517a032388cb03e6d2d"
   },
   {
    "id": "misumi.hnt.nut",
    "name": "MISUMI HNTT, HNTA, SHNTE and HNTASN8 insertion nuts and HNST stoppers",
-   "version": "0.4.0",
+   "version": "0.4.1",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -701,7 +701,7 @@
    ],
    "keywords": [
     "nut",
-    "aluminium frame",
+    "aluminum frame",
     "slot 8",
     "slot 10"
    ],
@@ -874,7 +874,7 @@
    ],
    "path": "vendors/misumi/hnt/nut",
    "level": "Checked",
-   "sources_hash": "sha256:12270c469c011d9a143439b691c1cf5eb768f8b066f26910d19e57b1b595385e"
+   "sources_hash": "sha256:057571a0fb8f4edd2b95dcad75ed654656b99aea00512facb53a062b0f2daa25"
   }
  ]
 }

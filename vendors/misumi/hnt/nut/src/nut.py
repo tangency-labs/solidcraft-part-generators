@@ -1,4 +1,4 @@
-"""Independent US catalogue reader, never the design's tables."""
+"""Independent US catalog reader, never the design's tables."""
 import csv
 import re
 from dataclasses import dataclass
@@ -6,7 +6,7 @@ from pathlib import Path
 
 DATA = Path(__file__).resolve().parent.parent / 'data'
 SERIES = DATA.parents[2] / 'hfs/extrusion/data/series-common.csv'
-REFUSAL = 'not sold on MISUMI US (2019 US catalogue)'
+REFUSAL = 'not sold on MISUMI US (2019 US catalog)'
 
 
 def read(path):
@@ -56,7 +56,7 @@ def parse(code, **opts):
         return parse_shnte(code)
     if code.startswith('SHNST'):
         # Drawn as one isometric sheet clip with three overall sizes and no section: not modelled (LANE-NOTES, README).
-        raise ValueError('SHNST is not modelled: the 2019 US pages give no sectional drawing of the sheet clip')
+        raise ValueError('SHNST is not modeled: the 2019 US pages give no sectional drawing of the sheet clip')
     if re.match(r'(?:PACK-)?HNTA', code):
         from .hnta import parse as parse_hnta
         return parse_hnta(code)
