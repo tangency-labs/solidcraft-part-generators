@@ -171,7 +171,12 @@
     "slot 8",
     "slot 10"
    ],
-   "prefixes": [],
+   "prefixes": [
+    "HBLFS6",
+    "HBLFSB6",
+    "HBLFS8",
+    "HBLFSB8"
+   ],
    "matches": [
     {
      "id": "hblfs-bracket",
