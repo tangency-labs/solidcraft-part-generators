@@ -1,0 +1,49 @@
+# HIWIN EG low-profile guideway
+
+Version 0.1.0, preparatory recipe port. **Not Checked; not ready for publication.**
+
+Catalog: HIWIN Linear Guideway G99TE24-2410 (2024), section 2-2,
+printed pages 44–59 (PDF page = printed + 3). Data is retained from the workbench; the 500 mm assembly refusal is corrected
+by the printed nonstandard rail rule. Python parses catalog data only;
+SolidCraft constructs geometry from the parameterized recipe.
+
+The rail reader accepts R/U top-mounted rails with catalog lengths, C/H/P
+precision and the EG15 stainless option. Hole count and symmetric end distance
+follow p.56 Eq.2.2 with E <= P/2. Es applies to standard lengths only.
+End-breaking counterbores are not modeled and receive an explicit refusal.
+Special rails and accessories require separate geometry and are refused.
+
+The block and assembly reader accepts the p.45 ordering fields for all five
+sizes, EGH top mounting and EGW top or bottom mounting, with one or two blocks
+per rail. Interchangeable blocks permit Z0/ZA and C/H/P; matched assemblies
+also permit ZB and SP/UP. Stainless is limited to EG15C. Special drawings,
+accessories and multi-rail sets require separate geometry and are refused.
+The recipe supplies catalog envelopes, nominal mounting bores and approximate
+end extensions. A lubrication fitting envelope retains the printed G extension
+and H2 center height; its square 1 mm transverse shape is appearance, approximate.
+The checker measures G against the end-cap face and H2 against the steel top;
+missing or shifted fitting geometry fails these rows. K1/K2 ports are cylindrical
+cuts in each end extension, with H3 locating the side-port axis below the steel
+top. Port diameter and depth are appearance, approximate (1 mm); only the
+printed axis positions are dimension checks. Missing, duplicate or shifted
+port axes fail those checks. Historical CI feedback reports passing insertion and spec checks
+for the 30 listed codes and their refused examples. Declared GAPs remain
+unverified geometry and do not establish a catalog match.
+No manufacturer CAD or photographs are included. See `not_guaranteed` and
+LANE-NOTES.md for unresolved dimensions, grammar coverage and proof gaps.
+No historical workbench check or review is presented as validation of this recipe.
+
+Diagnostic overlays cover each rail size and each EGH/EGW block size. Block
+overlays use the front section for the ordered mounting type. Printed W and
+the difference H−H1 establish two independent scales; the outline and raster
+use these scales together and report their ratio. The section is at the steel
+front face X=−L1/2, with its vertical center at (H+H1)/2. Top-view registrations
+remain available in the proof module. These diagnostic overlays do not prove
+omitted raceways or approximate corner contours. Finished public proofs and geometry
+validation require CI.
+
+EGW steel uses printed flange thickness T1 and drawn-only straight wall
+endpoints from separate p.58/p.59 artwork, with two-axis uncertainties in
+data/egw_walls.csv. Straight vertical corner connectors replace undimensioned
+curves (appearance, approximate). T1 is independently measured between faces;
+missing geometry fails rather than becoming a GAP. No mass match is claimed.
