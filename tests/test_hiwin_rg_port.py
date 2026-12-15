@@ -166,7 +166,7 @@ class RGIndependentRows(unittest.TestCase):
                     for row in bolts:
                         self.assertEqual(row[0], GAP)
                         self.assertEqual(row[3], '-')
-                        self.assertIn('p.166 table (1)', row[5])
+                        self.assertIn('p.168 table (3)' if code.startswith('RGW') else 'p.166 table (1)', row[5])
                         self.assertIn('not modeled', row[6])
             rows = self.check.evaluate(rg.parse(f'RGW{size}CC'), {'bodies': []}, {}).rows
             self.assertFalse(any(r[1].startswith('rail mounting bolt ') for r in rows))
@@ -1102,3 +1102,34 @@ class RGCenterBoreGaps(unittest.TestCase):
                 self.assertIn('rectangular rail channel', row[6])
                 self.assertEqual(float(row[2]), 10)
                 self.assertEqual(float(row[3]), 9)
+
+
+class RGBoreEvidence(unittest.TestCase):
+    def test_missing_depths_fail_even_for_declared_channel_gaps(self):
+        RGIndependentRows.setUpClass()
+        part = rg.parse('RGW20HC2R820ZBP')
+        rows = RGIndependentRows.check.evaluate(part, dict(bodies=[]), {}).rows
+        depths = [r for r in rows if 'nominal bore depth' in r[1]]
+        self.assertEqual(len(depths), 12)
+        self.assertTrue(all(r[0] is False for r in depths))
+
+    def test_outer_bore_defect_is_not_hidden_by_center_gaps(self):
+        from runtime.check import GAP
+        RGIndependentRows.setUpClass()
+        part = rg.parse('RGW20HC2R820ZBP')
+        rows = RGIndependentRows.check.evaluate(
+            part, dict(bodies=[]), {}, mounting_depths=[9]*12).rows
+        depths = [r for r in rows if 'nominal bore depth' in r[1]]
+        self.assertEqual([r[0] for r in depths],
+                         [False]*4+[GAP]*2+[False]*4+[GAP]*2)
+
+    def test_rail_checks_cite_the_active_block_table(self):
+        RGIndependentRows.setUpClass()
+        for code, page in [('RGH20CA1R340ZAP', 'p.166 table (1)'),
+                           ('RGW20CC1R340ZAP', 'p.168 table (3)')]:
+            with self.subTest(code=code):
+                rows = RGIndependentRows.check.evaluate(
+                    rg.parse(code), dict(bodies=[]), {}).rows
+                for label in ('WR', 'HR', 'rail cylindrical walls'):
+                    row, = [r for r in rows if r[1] == label]
+                    self.assertIn(page, row[5])

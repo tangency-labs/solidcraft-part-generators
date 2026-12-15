@@ -11,7 +11,7 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
     rows = Rows()
     block_source = ('S17 p.166 table (1) RGH-CA/HA' if part.series == 'RGH'
                     else 'S17 p.168 table (3) RGW-CC/HC')
-    rail_source = 'S17 p.166 table (1) rail dimensions'
+    rail_source = ('S17 p.166 table (1)' if part.kind == 'rail' else block_source)+'; rail dimensions'
     expected_names = ({'Rail'} if part.kind != 'block' else set())
     for i in range(part.n_blocks):
         expected_names.update(f'Block {i+1}'+suffix for suffix in (
@@ -200,7 +200,8 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                          'Mass not represented: roller tracks and internal reliefs are omitted; '
                          'block end components are approximate envelopes with no material split. '
                          'No cited density or mass match is claimed.' if key == 'block_kg'
-                         else 'Auxiliary feature not modeled.')
+                         else 'Printed T feature is not modeled; nominal bore depth is checked separately '+
+                         ('against T1, not T.' if part.series == 'RGW' else 'against l, not T.'))
     if part.block:
         detail = next(r for r in supplement if r['size'] == part.size
                       and r['series'] == part.series and r['load'] == part.load)
