@@ -1,0 +1,83 @@
+id = "misumi.sfj.shaft"
+name = "MISUMI US precision linear shafts"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "PSFJ6-20"
+
+[entry]
+parse = "shaft:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["Linear shaft", "SFJ"]
+keywords = ["shaft", "linear motion"]
+vendor = "MISUMI"
+
+[[declares.matches]]
+id = "straight-shaft"
+generator = "shaft"
+pattern = '^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ|ZSFJ)[0-9]+-[0-9.]+(?:-LKC)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["PSFJ6-20", "SFJ20-300"]
+negative_examples = ["SFK6-20", "PSFJ6"]
+
+[[declares.matches]]
+id = "end-tapped-shaft"
+generator = "shaft"
+pattern = '^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ)[TCWZ][0-9]+-[0-9.]+-M[0-9.]+(?:-.*)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SFJT12-60-M6", "SFJZ30-500-M8-N10-SC10-LKC"]
+negative_examples = ["SFJT12-60", "PSFGT12-60-M6"]
+
+[[declares.matches]]
+id = "end-stepped-shaft"
+generator = "shaft"
+pattern = '^(?:P?S?SF(?:PG|PU|PH|HU)|RSFP[GH])[0-9]+-[0-9.]+-F[0-9]+-P[0-9]+-M[0-9.]+(?:-T[0-9]+)?-SC[0-9]+(?:-LKC)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SFPG20-500-F25-P16-M10-SC10", "SFPH20-400-F25-P16-M10-T20-SC10-LKC"]
+negative_examples = ["SFPG20-500", "PFPGG20-500-F25-P16-M10-SC10"]
+
+[[declares.matches]]
+id = "wrench-shaft"
+generator = "shaft"
+pattern = '^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ)[0-9]+-[0-9.]+-(?:LKC-)?SC[0-9]+(?:-LKC)?$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SFJ20-300-SC5"]
+negative_examples = ["SFJ20-300", "ZSFJ10-100-SC5"]
+
+[[declares.matches]]
+id = "set-flat-shaft"
+generator = "shaft"
+pattern = '^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ)[0-9]+-[0-9.]+-.*FC[0-9]+.*$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SFJ6-100-FC10-A8"]
+negative_examples = ["SFJ6-100", "SFJ6-100-SC5"]
+
+[[declares.matches]]
+id = "two-set-flat-shaft"
+generator = "shaft"
+pattern = '^(?:SFJ|SSFJ|PSFJ|PSSFJ|SFU|SSFU|PSFU|PSSFU|RSFJ)[0-9]+-[0-9.]+-.*WFC[0-9]+.*$'
+flags = "i"
+confidence = "exact"
+params = {}
+examples = ["SFJ6-100-WFC10-A8-E20"]
+negative_examples = ["SFJ6-100-FC10-A8", "SFJ6-100"]
+
+[inputs]
+type = { choices = ["SFJ", "SSFJ", "PSFJ", "PSSFJ", "SFU", "SSFU", "PSFU", "PSSFU", "RSFJ", "ZSFJ"] }
+diameter = { choices = [3,4,5,6,8,10,12,13,15,16,18,20,25,30,35,40,50] }
+
+[guarantee]
+not_guaranteed = ["End chamfers C: upper bound only; geometry not modeled.", "General length and geometric tolerances reference US p.198, outside the supplied pages; not guaranteed.", "Material, hardness and finish are metadata; no physical guarantee.", "Cross-drilled holes, precision V types, f8 types, two-location wrench flats and other alterations are not modeled.", "Tapped shafts: threads are cosmetic on a tap drill bore (ISO 261 pitch); pilot bore depth and drill point are not printed; M2.6 has no thread feature; codes whose two pilot bores would meet are refused.", "Stepped shafts: step relief R and chamfers are upper bounds only and not modeled; P g6 diameter tolerance, standard type concentricity (0.1 mm) and perpendicularity (0.2 mm) tolerances are not modeled (US pp.248, 252).", "WFC relative orientation is random; coplanar depiction is appearance only."]
