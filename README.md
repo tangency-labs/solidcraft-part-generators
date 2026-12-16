@@ -60,7 +60,7 @@ docs/        repository layout, designs, review rules, Workshop, parts-library r
 |------|----|---------|-------|-------------|------------------------|
 | [HIWIN AG angle linear guideway](vendors/hiwin/ag/guideway/) | hiwin.ag.guideway | 0.1.6 | Checked | 10 | AG20C, AG20H, AG25C, AG25H, AG30C, … |
 | [HIWIN MG miniature linear guide: rail with blocks](vendors/hiwin/mg/rail-set/) | hiwin.mg.rail-set | 0.1.5 | Checked | 10 | MGN7, MGN9, MGN12, MGN15 |
-| [HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/qh/guideway/) | hiwin.qh.guideway | 0.1.5 | Checked | 112 | QH, HGR |
+| [HIWIN QH quiet heavy-load linear guideway: rail, block or rail with blocks](vendors/hiwin/qh/guideway/) | hiwin.qh.guideway | 0.1.6 | Checked | 112 | QH, HGR |
 | [HIWIN QW quiet wide-rail guideway](vendors/hiwin/qw/guideway/) | hiwin.qw.guideway | 0.1.2 | Checked | 21 | QWH, QWW |
 | [HIWIN WE wide linear guideway: rail, block or rail with blocks](vendors/hiwin/we/guideway/) | hiwin.we.guideway | 0.1.3 | Checked | 44 | WER, WEH, WEW |
 | [MISUMI HBLFS6 and HBLFS8 tabbed brackets](vendors/misumi/hblfs/bracket/) | misumi.hblfs.bracket | 0.1.3 | Checked | 26 | HBLFS6, HBLFSB6, HBLFS8, HBLFSB8 |

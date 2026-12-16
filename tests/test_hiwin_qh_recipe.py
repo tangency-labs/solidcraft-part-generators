@@ -56,7 +56,7 @@ def params(part):
     row = {k: (None if v == 'NONE' else v) for k, v in catalogue.BLOCKS[key].items()}
     f = lambda label: float(row[label])
     width, height = f('W'), f('H')
-    p = dict(rail_w=float(rail['WR']), rail_h=float(rail['HR']), bore_d=float(rail['d']),
+    p = dict(relief_extension=1, rail_w=float(rail['WR']), rail_h=float(rail['HR']), bore_d=float(rail['d']),
              cb_d=float(rail['D']), cb_h=float(rail['h']), pitch=float(rail['P']),
              end_dist=float(rail['E']), block_w=width, block_h=height, h1=f('H1'), l1=f('L1'),
              t_step=f('T'), hole_b=f('B'), hole_c=f('C'), k1=f('K1'), k2=f('K2'), g_len=f('G'),
@@ -290,6 +290,45 @@ class RecipeGeometryTests(unittest.TestCase):
             drawn |= {(-y, z) for y, z in drawn}
             built = {(round(y, 3), round(z, 3)) for y, z in loops(dict(params_base(), **p))[sketch][0]}
             self.assertLessEqual(drawn, built)
+
+    def test_relief_endpoints_have_a_length_factor(self):
+        defaults = {c['params']['name']: float(c['params']['expression'])
+                    for c in COMMANDS if c['command'] == 'parameters.add'
+                    and c['params'].get('unit') != 'text'}
+        configurations = [('defaults', defaults)]
+        configurations += [(name, dict(defaults, **{k: v for k, v in row.items()
+                                                   if not k.startswith('suppress:')}))
+                           for name, row in rows().items()]
+        reliefs = [c['params']['points'] for c in COMMANDS
+                   if c['command'] == 'sketch.line'
+                   and 'body_bot-' in str(c)]
+        self.assertEqual(len(reliefs), 8)
+        for name, p in configurations:
+            for i, points in enumerate(reliefs):
+                with self.subTest(row=name, relief=i):
+                    self.assertIn('*relief_extension/', points[3][0])
+                    y, z = (value(e, p) for e in points[3])
+                    sign = 1 if i % 2 == 0 else -1
+                    slope = (p['body_top']-p['body_bot']) / (
+                        p['block_h']-p['flange_t']-p['h1'])
+                    self.assertAlmostEqual(z, p['h1']-1)
+                    self.assertAlmostEqual(y, sign*(p['body_bot']-slope))
+                    # The extrapolated line must pass through the drawn bottom.
+                    self.assertAlmostEqual(y+sign*slope*(p['h1']-z),
+                                           sign*p['body_bot'])
+
+    def test_center_roof_steel_and_mounting_hole_separation(self):
+        for key in catalogue.BLOCKS:
+            p = params(guideway.parse(key+'ZAC'))
+            with self.subTest(block=key):
+                self.assertGreater(p['block_h']-p['h1']-p['rail_h']-.3, 0)
+                # Conservative rectangular bound encloses the existing channel.
+                roof = max(p['rail_h']+.3, 23.4*p['rail_h']/22)
+                half = max(p['rail_w']/2+.3, 12.9*p['rail_w']/23)
+                self.assertTrue(p['block_h']-p['hole_depth'] > roof
+                                or p['hole_b']/2-p['hole_d']/2 > half)
+                if p['hole_ext']:
+                    self.assertGreater(p['hole_b']/2-p['pocket_d']/2, half)
 
     def test_no_rounds_to_fit(self):
         self.assertFalse(any('fillet' in c['command'] for c in COMMANDS))

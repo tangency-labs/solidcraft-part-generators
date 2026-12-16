@@ -25,6 +25,7 @@ t_step = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 notch_in = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 cap_half = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 cap_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
+relief_extension = { type = "decimal", min = 1, max = 1, unit = "mm" }
 flange_t = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 body_top = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 body_bot = { type = "decimal", min = 0, max = 4000, unit = "mm" }
