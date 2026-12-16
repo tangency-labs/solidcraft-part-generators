@@ -489,32 +489,32 @@ Sources hash: `sha256:2e477b493f3f6886a851e53b1bfe91598cc4c74659a3d528d5fa565f7e
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
-   - SolidCraft 0.64.0: 11705 of 11705 dimension rows match, over 44 codes.
+   - SolidCraft 0.64.0: 11671 of 11671 dimension rows match, over 44 codes.
    - CI run: none yet (placeholder `<link to the generator.yml run>`; filled by CI once the repository exists).
 
    | Code | Options | Result | File |
    |------|---------|--------|------|
-   | `WEH17CAZAP` | - | 65/65 | `checks/0.64.0/WEH17CAZAP.txt` |
+   | `WEH17CAZAP` | - | 63/63 | `checks/0.64.0/WEH17CAZAP.txt` |
    | `WEW17CCZ0H+ZZ` | - | 78/78 | `checks/0.64.0/WEW17CCZ0H_ZZ.txt` |
    | `WER17R1000P` | - | 665/665 | `checks/0.64.0/WER17R1000P.txt` |
    | `WER17T1000C+RC` | - | 211/211 | `checks/0.64.0/WER17T1000C_RC.txt` |
    | `WEW17CC2R1000ZBUPII+KK+RC` | - | 825/825 | `checks/0.64.0/WEW17CC2R1000ZBUPII_KK_RC.txt` |
-   | `WEH21CAZAP` | - | 65/65 | `checks/0.64.0/WEH21CAZAP.txt` |
+   | `WEH21CAZAP` | - | 63/63 | `checks/0.64.0/WEH21CAZAP.txt` |
    | `WEW21CCZ0H+ZZ` | - | 78/78 | `checks/0.64.0/WEW21CCZ0H_ZZ.txt` |
    | `WER21R1000P` | - | 535/535 | `checks/0.64.0/WER21R1000P.txt` |
    | `WER21T1000C+RC` | - | 171/171 | `checks/0.64.0/WER21T1000C_RC.txt` |
    | `WEW21CC2R1000ZBUPII+KK+RC` | - | 695/695 | `checks/0.64.0/WEW21CC2R1000ZBUPII_KK_RC.txt` |
-   | `WEH27CAZAP` | - | 77/77 | `checks/0.64.0/WEH27CAZAP.txt` |
+   | `WEH27CAZAP` | - | 73/73 | `checks/0.64.0/WEH27CAZAP.txt` |
    | `WEW27CCZ0H+ZZ` | - | 78/78 | `checks/0.64.0/WEW27CCZ0H_ZZ.txt` |
    | `WER27R1000P` | - | 457/457 | `checks/0.64.0/WER27R1000P.txt` |
    | `WER27T1000C+RC` | - | 147/147 | `checks/0.64.0/WER27T1000C_RC.txt` |
    | `WEW27CC2R1000ZBUPII+KK+RC` | - | 617/617 | `checks/0.64.0/WEW27CC2R1000ZBUPII_KK_RC.txt` |
-   | `WEH35CAZAP` | - | 77/77 | `checks/0.64.0/WEH35CAZAP.txt` |
+   | `WEH35CAZAP` | - | 73/73 | `checks/0.64.0/WEH35CAZAP.txt` |
    | `WEW35CCZ0H+ZZ` | - | 78/78 | `checks/0.64.0/WEW35CCZ0H_ZZ.txt` |
    | `WER35R1000P` | - | 353/353 | `checks/0.64.0/WER35R1000P.txt` |
    | `WER35T1000C+RC` | - | 115/115 | `checks/0.64.0/WER35T1000C_RC.txt` |
    | `WEW35CC2R1000ZBUPII+KK+RC` | - | 513/513 | `checks/0.64.0/WEW35CC2R1000ZBUPII_KK_RC.txt` |
-   | `WEH50CAZAP` | - | 77/77 | `checks/0.64.0/WEH50CAZAP.txt` |
+   | `WEH50CAZAP` | - | 73/73 | `checks/0.64.0/WEH50CAZAP.txt` |
    | `WEW50CCZ0H+ZZ` | - | 78/78 | `checks/0.64.0/WEW50CCZ0H_ZZ.txt` |
    | `WER50R1000P` | - | 353/353 | `checks/0.64.0/WER50R1000P.txt` |
    | `WER50T1000C+RC` | - | 115/115 | `checks/0.64.0/WER50T1000C_RC.txt` |
@@ -530,12 +530,12 @@ Sources hash: `sha256:2e477b493f3f6886a851e53b1bfe91598cc4c74659a3d528d5fa565f7e
    | `WER27R101C` | - | 67/67 | `checks/0.64.0/WER27R101C.txt` |
    | `WER35T101P` | - | 27/27 | `checks/0.64.0/WER35T101P.txt` |
    | `WER50R4000H` | - | 1315/1315 | `checks/0.64.0/WER50R4000H.txt` |
-   | `WEH17CAZ0C+ZZ` | - | 69/69 | `checks/0.64.0/WEH17CAZ0C_ZZ.txt` |
-   | `WEH21CAZ0H+KK` | - | 69/69 | `checks/0.64.0/WEH21CAZ0H_KK.txt` |
-   | `WEH27CAZAP+DD` | - | 77/77 | `checks/0.64.0/WEH27CAZAP_DD.txt` |
+   | `WEH17CAZ0C+ZZ` | - | 67/67 | `checks/0.64.0/WEH17CAZ0C_ZZ.txt` |
+   | `WEH21CAZ0H+KK` | - | 67/67 | `checks/0.64.0/WEH21CAZ0H_KK.txt` |
+   | `WEH27CAZAP+DD` | - | 73/73 | `checks/0.64.0/WEH27CAZAP_DD.txt` |
    | `WEW35CCZ0C+KK` | - | 78/78 | `checks/0.64.0/WEW35CCZ0C_KK.txt` |
-   | `WEH17CA1R110ZAH` | - | 164/164 | `checks/0.64.0/WEH17CA1R110ZAH.txt` |
-   | `WEH35CA2T1000ZAP+RC` | - | 273/273 | `checks/0.64.0/WEH35CA2T1000ZAP_RC.txt` |
+   | `WEH17CA1R110ZAH` | - | 162/162 | `checks/0.64.0/WEH17CA1R110ZAH.txt` |
+   | `WEH35CA2T1000ZAP+RC` | - | 265/265 | `checks/0.64.0/WEH35CA2T1000ZAP_RC.txt` |
    | `WEW50CC3R1960Z0UP+ZZ` | - | 901/901 | `checks/0.64.0/WEW50CC3R1960Z0UP_ZZ.txt` |
    | `WEW21CC2T780ZBSPII` | - | 291/291 | `checks/0.64.0/WEW21CC2T780ZBSPII.txt` |
 
@@ -548,8 +548,9 @@ Sources hash: `sha256:2e477b493f3f6886a851e53b1bfe91598cc4c74659a3d528d5fa565f7e
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
+- Side setback and flange corner profile, drill extensions and middle flange hole depths are appearance, approximate; T is a side-face height, not a hole depth
 - No design has yet been accepted by a maintainer; no drawing-match claim.
-- Blocks are simplified envelopes: the sculpted outline, raceways, rounds and chamfers are not modeled. The flange block's lower body and end caps take the printed width of the square block of the same size (appearance, approximate).
+- Blocks are simplified envelopes: the sculpted outline, raceways, rounds and chamfers are not modeled. The flange block's lower body and end caps take the printed width of the square block of the same size; its steel stays 0.5 mm clear of the through holes (appearance, approximate).
 - Rails are rectangular envelopes with nominal holes; raceways and thread helices are not modeled.
 - The tap drill and clearance bore below a mounting thread, the grease nipple diameter, the side screw recesses and the top lubrication port diameters are appearance, approximate. Positions and depths that are printed are checked.
 - End seal profiles are appearance, approximate; only their printed thickness is checked. Bottom seals and double-seal detail are omitted.

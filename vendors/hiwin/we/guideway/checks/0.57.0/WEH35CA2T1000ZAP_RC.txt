@@ -143,6 +143,8 @@ PASS      block 1: N left                                   spec      15.5  got 
 PASS      block 1: N right                                  spec      15.5  got    15.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: channel width (WR)                       spec        69  got    69.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: channel ceiling (HR)                     spec        19  got    19.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      block 1: T left                                   spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      block 1: T right                                  spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: other steel body cylindrical walls       spec         0  got          0           [S1 G99TE24-2410 printed p.73] The simplified steel body has only the printed vertical mounting bores
 PASS      block 1: mounting hole count                      spec         6  got          6           [S1 G99TE24-2410 printed p.73]
 PASS      block 1: front left hole transverse position      spec       -38  got   -38.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
@@ -150,37 +152,31 @@ PASS      block 1: front left hole longitudinal position    spec       -25  got 
 PASS      block 1: front left hole Mxl diameter             spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: front left hole internal floor count     spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      block 1: front left hole Mxl length               spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      block 1: front left hole T                        spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: front center hole transverse position    spec         0  got    -0.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: front center hole longitudinal position  spec       -25  got   -25.0000  +-0.005  [S1 G99TE24-2410 printed p.73] Symmetric mounting grid about the measured steel body center
 PASS      block 1: front center hole Mxl diameter           spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: front center hole internal floor count   spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      block 1: front center hole Mxl length             spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      block 1: front center hole T                      spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: front right hole transverse position     spec        38  got    38.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: front right hole longitudinal position   spec       -25  got   -25.0000  +-0.005  [S1 G99TE24-2410 printed p.73] Symmetric mounting grid about the measured steel body center
 PASS      block 1: front right hole Mxl diameter            spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: front right hole internal floor count    spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      block 1: front right hole Mxl length              spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      block 1: front right hole T                       spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: back left hole transverse position       spec       -38  got   -38.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: back left hole longitudinal position     spec        25  got    25.0000  +-0.005  [S1 G99TE24-2410 printed p.73] Symmetric mounting grid about the measured steel body center
 PASS      block 1: back left hole Mxl diameter              spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: back left hole internal floor count      spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      block 1: back left hole Mxl length                spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      block 1: back left hole T                         spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: back center hole transverse position     spec         0  got    -0.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: back center hole longitudinal position   spec        25  got    25.0000  +-0.005  [S1 G99TE24-2410 printed p.73] Symmetric mounting grid about the measured steel body center
 PASS      block 1: back center hole Mxl diameter            spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: back center hole internal floor count    spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      block 1: back center hole Mxl length              spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      block 1: back center hole T                       spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: back right hole transverse position      spec        38  got    38.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: back right hole longitudinal position    spec        25  got    25.0000  +-0.005  [S1 G99TE24-2410 printed p.73] Symmetric mounting grid about the measured steel body center
 PASS      block 1: back right hole Mxl diameter             spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: back right hole internal floor count     spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      block 1: back right hole Mxl length               spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      block 1: back right hole T                        spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: B                                        spec        76  got    76.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: B1 left                                  spec        12  got    12.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 1: B1 right                                 spec        12  got    12.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
@@ -215,6 +211,8 @@ PASS      block 2: N left                                   spec      15.5  got 
 PASS      block 2: N right                                  spec      15.5  got    15.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: channel width (WR)                       spec        69  got    69.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: channel ceiling (HR)                     spec        19  got    19.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      block 2: T left                                   spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      block 2: T right                                  spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: other steel body cylindrical walls       spec         0  got          0           [S1 G99TE24-2410 printed p.73] The simplified steel body has only the printed vertical mounting bores
 PASS      block 2: mounting hole count                      spec         6  got          6           [S1 G99TE24-2410 printed p.73]
 PASS      block 2: front left hole transverse position      spec       -38  got   -38.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
@@ -222,37 +220,31 @@ PASS      block 2: front left hole longitudinal position    spec       -25  got 
 PASS      block 2: front left hole Mxl diameter             spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: front left hole internal floor count     spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      block 2: front left hole Mxl length               spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      block 2: front left hole T                        spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: front center hole transverse position    spec         0  got    -0.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: front center hole longitudinal position  spec       -25  got   -25.0000  +-0.005  [S1 G99TE24-2410 printed p.73] Symmetric mounting grid about the measured steel body center
 PASS      block 2: front center hole Mxl diameter           spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: front center hole internal floor count   spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      block 2: front center hole Mxl length             spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      block 2: front center hole T                      spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: front right hole transverse position     spec        38  got    38.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: front right hole longitudinal position   spec       -25  got   -25.0000  +-0.005  [S1 G99TE24-2410 printed p.73] Symmetric mounting grid about the measured steel body center
 PASS      block 2: front right hole Mxl diameter            spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: front right hole internal floor count    spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      block 2: front right hole Mxl length              spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      block 2: front right hole T                       spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: back left hole transverse position       spec       -38  got   -38.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: back left hole longitudinal position     spec        25  got    25.0000  +-0.005  [S1 G99TE24-2410 printed p.73] Symmetric mounting grid about the measured steel body center
 PASS      block 2: back left hole Mxl diameter              spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: back left hole internal floor count      spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      block 2: back left hole Mxl length                spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      block 2: back left hole T                         spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: back center hole transverse position     spec         0  got    -0.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: back center hole longitudinal position   spec        25  got    25.0000  +-0.005  [S1 G99TE24-2410 printed p.73] Symmetric mounting grid about the measured steel body center
 PASS      block 2: back center hole Mxl diameter            spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: back center hole internal floor count    spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      block 2: back center hole Mxl length              spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      block 2: back center hole T                       spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: back right hole transverse position      spec        38  got    38.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: back right hole longitudinal position    spec        25  got    25.0000  +-0.005  [S1 G99TE24-2410 printed p.73] Symmetric mounting grid about the measured steel body center
 PASS      block 2: back right hole Mxl diameter             spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: back right hole internal floor count     spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      block 2: back right hole Mxl length               spec         8  got     8.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      block 2: back right hole T                        spec        13  got    13.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: B                                        spec        76  got    76.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: B1 left                                  spec        12  got    12.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      block 2: B1 right                                 spec        12  got    12.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
@@ -280,4 +272,4 @@ GAP       L maximum                                         spec     106.6  got 
 GAP       bottom seals                                      spec         -  got          -           [S1 G99TE24-2410 printed p.68] DECLARED GAP: standard protection includes bottom seals; bottom seals are not modeled
 GAP       sculpted outline and lower body width             spec         -  got          -           [S1 G99TE24-2410 printed p.73] DECLARED GAP: drawn-only; simplified to printed envelope
 GAP       mounting bolt                                     spec     M6x20  got          -           [S1 printed p.73] DECLARED GAP: bolts are not part of the product model
-273/273 passed, 8 declared gaps (GAP rows: shown, not counted)
+265/265 passed, 8 declared gaps (GAP rows: shown, not counted)

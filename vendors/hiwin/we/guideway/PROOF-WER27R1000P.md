@@ -1,6 +1,6 @@
 # Proof: WER27R1000P
 
-Generator `hiwin.we.guideway` 0.1.0, solidcraft-cli 0.57.0; the part is made by generator.insert of the design parametric/we-rail/, the way a user gets it.
+Generator `hiwin.we.guideway` 0.1.1, solidcraft-cli 0.57.0; the part is made by generator.insert of the design parametric/we-rail/, the way a user gets it.
 
 Source: HIWIN G99TE24-2410 (2024), printed p.73; visible rail portions in block end view; bearing interface occluded.
 
