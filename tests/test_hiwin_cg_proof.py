@@ -143,6 +143,25 @@ class CGProof(unittest.TestCase):
         base = [['l', [(-4, 2), (4, 2)]]]
         self.assertEqual(self.hooks.block_outline(outer + base, .001), outer + base)
 
+    def test_longest_outer_flank_is_kept_in_both_orders(self):
+        # CGL has a long left flank whose interior meets the top contour.
+        top = [['l', [(-5.1, 8), (5, 8)]], ['l', [(5, 8), (5, 2)]],
+               ['l', [(5, 2), (2, 2)]],
+               ['l', [(-5.1, 8), (-5.1, 10)]]]
+        flank = [['l', [(-5, 2), (-5, 9)]],
+                 ['l', [(-5, 2), (-2, 2)]]]
+        detail = [['l', [(-1, 4), (1, 4)]]]
+        for segments in (top + flank + detail, flank + top + detail):
+            self.assertEqual(self.hooks.block_outline(segments, .001, .2),
+                             [s for s in segments if s not in detail])
+
+    def test_nearby_seal_stays_disconnected(self):
+        outer = [['l', [(-5, 2), (-5, 10)]],
+                 ['l', [(-5, 10), (5, 10)]],
+                 ['l', [(5, 10), (5, 2)]]]
+        seal = [['l', [(-4.9, 3), (-4.9, 9)]]]
+        self.assertEqual(self.hooks.block_outline(outer + seal, .001), outer)
+
     def test_real_rear_cap_faces_have_closed_sections(self):
         import json
         from runtime.proof.section import properties

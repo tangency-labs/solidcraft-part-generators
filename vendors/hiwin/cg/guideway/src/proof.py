@@ -90,6 +90,25 @@ def block_outline(segments, tolerance, stroke=0):
         xs = [p[0] for i in group for p in segments[i][1]]
         return max(xs) - min(xs)
     selected = set(max(groups, key=width))
+    # The CGL outer flank is split from the top at an overlapping stroke.
+    # Recover each outer side by its longest vertical stroke near that bound,
+    # then keep its endpoint-connected bottom chamfer. Inner seals are shorter.
+    xs = [p[0] for i in selected for p in segments[i][1]]
+    base = min(p[1] for i in selected for p in segments[i][1])
+    height = max(p[1] for i in selected for p in segments[i][1]) - min(
+        p[1] for i in selected for p in segments[i][1])
+    for bound in (min(xs), max(xs)):
+        sides = [i for i, (kind, points) in enumerate(segments)
+                 if kind == 'l' and abs(points[0][0]-points[1][0]) < tolerance
+                 and abs(points[0][0]-bound) <= max(tolerance, 2*stroke)
+                 and min(p[1] for group in groups if i in group
+                         for j in group for p in segments[j][1]) >= base-stroke-tolerance]
+        if any(i in selected and math.dist(*segments[i][1]) > height/4
+               for i in sides):
+            continue
+        if sides:
+            side = max(sides, key=lambda i: math.dist(*segments[i][1]))
+            selected |= next(group for group in groups if side in group)
     bottom = min(p[1] for i in selected for p in segments[i][1])
     outer_width = width(selected)
     # The bearing opening meets the underside but is separated by the seal's
