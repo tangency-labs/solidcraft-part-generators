@@ -337,3 +337,21 @@ class GlyphStreamTests(unittest.TestCase):
     def test_scaled_text_matrix_exponent(self):
         cells = self.extract_stream(b'BT /F1 1 Tf 10 0 0 10 10 90 Tm (0.742x10) Tj 6 0 0 6 50 94 Tm (4) Tj ET')
         self.assertEqual(cells, [(10, 90, '0.742x10^4')])
+
+    def test_overprinted_origin(self):
+        # A short Tj and a joined TJ use exactly the same text matrix.
+        cells = self.extract_stream(
+            b'BT /F1 10 Tf 1 0 0 1 10 90 Tm (9) Tj ET '
+            b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(A) -3500 (183)] TJ ET')
+        self.assertEqual(cells, [(10, 90, '9'), (10, 90, 'A'), (50, 90, '183')])
+        spec = dict(csv='data/a.csv', page=1, columns={'area': 'Area'},
+                    row_pattern='A', header_y=[99, 101], key_template='{model}')
+        printed = table_rows([(10, 100, 'Model No.'), (50, 100, 'Area')] + cells, spec)
+        self.assertFalse(compare([dict(model='A', area='183')], printed, spec, 'example'))
+        self.assertTrue(compare([dict(model='A', area='184')], printed, spec, 'example'))
+
+    def test_identical_overprints_remain_ambiguous(self):
+        with self.assertRaisesRegex(ValueError, 'cannot locate joined text run'):
+            self.extract_stream(
+                b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(A) -3500 (183)] TJ ET '
+                b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(A) -3500 (183)] TJ ET')

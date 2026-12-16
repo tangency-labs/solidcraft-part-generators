@@ -283,6 +283,11 @@ def extract(page):
             continue
         x,y = parts[0][0][:2]
         hits = [i for i,(cx,cy,t) in enumerate(legacy) if abs(cx-x)<.2 and abs(cy-y)<.2]
+        if len(hits) > 1:
+            # Overprinted runs may share an origin. Match the complete decoded
+            # run, allowing only whitespace inserted by pypdf's gap detection.
+            text = re.sub(r'\s+', '', ''.join(g[2] for p in parts for g in p))
+            hits = [i for i in hits if re.sub(r'\s+', '', legacy[i][2]) == text]
         if len(hits)!=1:
             raise ValueError('cannot locate joined text run at its origin')
         legacy[hits[0]:hits[0]+1] = [(p[0][0],p[0][1],''.join(g[2] for g in p).strip()) for p in parts
