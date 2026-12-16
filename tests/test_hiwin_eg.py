@@ -489,8 +489,8 @@ class EgIndependentPositions(unittest.TestCase):
 
     def test_egw15_h2_uses_printed_value(self):
         from unittest.mock import patch
-        # Both EGW15 tables (PDF pp.61-62, tables (2) EGW-SA/CA and EGW-SB/CB)
-        # print H2 5.5, as does EGH15 (PDF p.60). 7.5 was a misreading.
+        # Both EGW15 tables (p.58 table (2) EGW-SA/CA, p.59 table (3) EGW-SB/CB)
+        # print H2 5.5, as does EGH15 (p.57). 7.5 was a misreading.
         self.assertEqual(float(eg._EGH['15']['H2']), 5.5)
         self.assertEqual(float(eg._EGW['15']['H2']), 5.5)
         for load in ('S', 'C'):
