@@ -42,16 +42,26 @@ FRONT_DRAWINGS = {
 }
 
 
+# S15 printed pp.57–59: front envelopes and rail hole proportions identify
+# size 25 artwork: EGH W/(H-H1)=48/26, EGW=73/26; rail hole
+# widths/WR=14.0485/29.3747 and 8.9399/29.3747 match 11/23 and 7/23.
 def drawing(code):
     part = parse(code)
+    borrowed = (dict(vendor='HIWIN', drawn='EG25',
+                     requested=f'EG{part.size}',
+                     page=(57 if part.kind == 'block' and part.series == 'EGH' else
+                           59 if part.kind == 'block' and part.mount == 'B' else 58))
+                if part.size != '25' else None)
     if part.kind == 'block':
         return dict(FRONT_DRAWINGS[part.series, part.size, part.load, part.mount],
+                    borrowed_drawing=borrowed,
                     plane='x', at=-part.block['L1']/2, pad=.1,
                     size_mm=(part.block['W'], part.block['H']-part.block['H1']),
                     origin_mm=(0, (part.block['H']+part.block['H1'])/2),
                     source_html=f'S15 printed p.{FRONT_DRAWINGS[part.series, part.size, part.load, part.mount]["page"]-2}, '
                     f'{part.series}-{part.load}{part.mount} front section; schematic diagnostic')
-    return dict(DRAWINGS[part.size], plane='x', at=0, pad=.1,
+    return dict(DRAWINGS[part.size], borrowed_drawing=borrowed,
+                plane='x', at=0, pad=.1,
                 source_html='S15 printed p.58, rail end section only')
 
 
