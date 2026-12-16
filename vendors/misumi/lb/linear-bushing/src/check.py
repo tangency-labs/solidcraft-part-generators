@@ -1,4 +1,4 @@
-"""Independent envelope, bore and retaining-groove checks; remaining gaps are explicit."""
+"""Independent envelope, bore and retaining-groove checks; physical gaps are explicit."""
 import math
 from runtime.check import Rows, run_measure, hole_cylinders
 from .bushing import read, TYPES
@@ -192,23 +192,21 @@ def check(part, design, out):
                       distances[index] if index < len(distances) else None)
         measured_length = hi[0]-lo[0] if lo and hi else float(part.spec['length'])
         expected_land = (measured_length - float(part.spec['groove_span']))/2 - float(part.spec['groove_w'])
+        # End rounding separates the annuli radially: Euclidean minimum
+        # distance includes that radial gap. The native delta measures the
+        # axial separation required by the catalog layout.
         rows.num('groove_first_end_land', expected_land,
-                 distances[3] if len(distances) > 3 else None, .005, 'S1 p.375',
+                 abs(result[6]['delta'][0]) if len(result) > 6 and result[6].get('delta') else None, .005, 'S1 p.375',
                  'Layout check: centered groove pair gives (measured length-B)/2-W; '
                  'derived from printed dimensions, not an additional catalog tolerance.')
     radii_at_ends = end_round_radii(result[2], hi[0]-lo[0] if lo and hi else 0,
                                     (hi[1]-lo[1])/2 if lo and hi else None)
     for label, radius in zip(('first', 'last'), radii_at_ends):
-        if radius is not None:
-            rows.num('end_r ' + label, float(part.spec['end_r']), radius,
-                     .005, 'S1 p.375', 'Radius from native meridian seam edge samples.')
-    if all(radius is not None for radius in radii_at_ends):
-        rows.num('end_r', float(part.spec['end_r']), max(radii_at_ends),
-                 .005, 'S1 p.375', 'Both end rounds checked independently above.')
-    else:
-        rows.rows.append(('GAP', 'end_r', f"{float(part.spec['end_r']):.4g}",
-                          '-', '', 'S1 p.375', 'DECLARED GAP: Outer end rounds '
-                          'require meridian seam edges at both ends; native edge inventory is incomplete.'))
+        rows.num('end_r ' + label, float(part.spec['end_r']), radius,
+                 .005, 'S1 p.375', 'Radius from native meridian seam edge samples; missing seams fail.')
+    rows.num('end_r', float(part.spec['end_r']),
+             max(radii_at_ends) if all(r is not None for r in radii_at_ends) else None,
+             .005, 'S1 p.375', 'Both end rounds must be measurable.')
     for key, reason in (
             ('mass_g', 'No cited material density; internal rolling elements and seals are omitted.'),):
         # No independent measurement exists for these dimensions. Rows.gap treats

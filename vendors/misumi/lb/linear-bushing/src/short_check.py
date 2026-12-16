@@ -11,7 +11,7 @@ def groove_dimensions(reply, outside_radius):
 
     Only circular arcs in a single radial half-plane qualify. Native arc
     length must agree with the three sampled points. Missing or ambiguous
-    seams leave a declared measurement GAP.
+    seams cannot certify the dimensions and fail their measurement rows.
     """
     candidates = []
     if outside_radius is None:
@@ -86,22 +86,13 @@ def check(part, design, out, measure=None):
     rows.num('shaft bore', float(spec['shaft_d'])-minus/2, bore, minus/2, source)
     radii = end_round_radii(result[2], length, (hi[1]-lo[1])/2 if lo and hi else None)
     for label, radius in zip(('first', 'last'), radii):
-        if radius is None:
-            rows.rows.append(('GAP', 'end_r '+label, spec['end_r'], '-', '', source,
-                              'DECLARED GAP: Native meridian seam edge unavailable.'))
-        else:
-            rows.num('end_r '+label, float(spec['end_r']), radius, .005, source)
+        rows.num('end_r '+label, float(spec['end_r']), radius, .005, source)
     groove = groove_dimensions(result[2], (hi[1]-lo[1])/2 if lo and hi else None)
     for index, key in enumerate(('printed_r', 'printed_f')):
-        if groove is None:
-            rows.rows.append(('GAP', key, spec[key], '-', '', source,
-                              'DECLARED GAP: Native concave meridian seam unavailable or ambiguous.'))
-        else:
-            rows.num(key, float(spec[key]), groove[index], .005, source,
-                     'Independent native circular seam measurement; no expected radius or depth used.')
-    if groove is not None:
-        rows.num('groove axial center', length/2, groove[2], .005, source,
-                 'Centered groove layout in the page 374 drawing.')
+        rows.num(key, float(spec[key]), groove[index] if groove else None, .005, source,
+                 'Independent native circular seam measurement; missing seams fail.')
+    rows.num('groove axial center', length/2, groove[2] if groove else None, .005, source,
+             'Centered groove layout in the page 374 drawing.')
     for key, reason in (
             ('mass_g', 'No cited density; rolling elements and seals omitted.'),
             ('eccentricity_max', 'Physical accuracy requires testing.'),

@@ -111,7 +111,7 @@ class CompactChamferMeasurement(unittest.TestCase):
                         for value in legs:
                             self.assertAlmostEqual(value, chamfer)
 
-    def test_checker_reports_measured_legs_and_preserves_missing_seam_gap(self):
+    def test_checker_fails_both_legs_for_missing_seams(self):
         from unittest.mock import patch
         gen = next(g for g in registry.generators()
                    if g.id == 'misumi.lb.linear-bushing')
@@ -122,6 +122,7 @@ class CompactChamferMeasurement(unittest.TestCase):
         reply = [{}, {'faces': []}, {'edges': []}]
         with patch.object(checker, 'run_measure', return_value=reply):
             states = {r[1]: r[0] for r in checker.check(part, None, None).rows}
-        self.assertEqual(states['end_c first'], 'GAP')
-        self.assertEqual(states['end_c last'], 'GAP')
+        for end in ('first', 'last'):
+            for leg in ('axial', 'radial'):
+                self.assertIs(states['end_c '+end+' '+leg], False)
         self.assertIs(states['shaft bore'], False)

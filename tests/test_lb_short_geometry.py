@@ -36,8 +36,8 @@ class ShortGeometry(unittest.TestCase):
             rows = checker.check(part, None, None).rows
         states = {r[1]: r[0] for r in rows}
         self.assertIs(states['shaft bore'], False)
-        self.assertEqual(states['printed_r'], 'GAP')
-        self.assertEqual(states['printed_f'], 'GAP')
+        self.assertIs(states['printed_r'], False)
+        self.assertIs(states['printed_f'], False)
         self.assertEqual(states['mass_g'], 'GAP')
 
     def test_short_overlay_avoids_groove_and_ends(self):

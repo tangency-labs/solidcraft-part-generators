@@ -75,9 +75,18 @@ class RecipeValues(unittest.TestCase):
             result=[{'bodies':[{'closed':True,'volume_mm3':volume,
                 'bbox':{'min':[0,-extent,-extent],'max':[length,extent,extent]}}]}, {'faces':faces}]
             if 'flange' not in part.design_name: result.append({'edges':[]})
-            result += [{'distance_mm':v} for v in distances]
+            result += [{'distance_mm':v, 'delta':[v, 0, 0]} for v in distances]
             with self.subTest(code=entry.code), patch.object(gen.module('check'), 'run_measure', return_value=result):
                 rows=gen.module('check').check(part,None,None).rows
-                self.assertFalse([r for r in rows if r[0] is False])
+                # Synthetic replies omit meridian edges. Real-reply tests cover them.
+                missing = set()
+                if part.design_name == 'straight':
+                    missing = {'end_r first', 'end_r last', 'end_r'}
+                elif part.design_name == 'short':
+                    missing = {'end_r first', 'end_r last', 'printed_r', 'printed_f', 'groove axial center'}
+                elif part.design_name == 'compact':
+                    missing = {'end_c '+end+' '+leg for end in ('first', 'last')
+                               for leg in ('axial', 'radial')}
+                self.assertEqual({r[1] for r in rows if r[0] is False}, missing)
             count+=1
         self.assertGreater(count, 150)

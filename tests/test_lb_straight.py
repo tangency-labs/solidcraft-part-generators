@@ -89,7 +89,7 @@ class LinearBushingCheck(unittest.TestCase):
             if distances is None:
                 distances = [float(spec['groove_w'])] * 2 + [float(spec['groove_span']),
                     (float(spec['length'])-float(spec['groove_span']))/2-float(spec['groove_w'])]
-            result.extend(dict(distance_mm=d) for d in distances)
+            result.extend(dict(distance_mm=d, delta=[d, 0, 0] if d is not None else None) for d in distances)
         checker = gen.module('check')
         with patch.object(checker, 'run_measure', return_value=result):
             return checker.check(part, None, None).rows
@@ -116,7 +116,7 @@ class LinearBushingCheck(unittest.TestCase):
         for edges in ([first], [dict(first, length=1)],
                       [first, seam(0, radius*2, 1), last]):
             rows = {row[1]: row for row in self.measure(edges=edges)}
-            self.assertEqual(rows['end_r'][0], 'GAP')
+            self.assertIs(rows['end_r'][0], False)
 
     def test_every_sample_has_independent_dimension_rows(self):
         gen = next(g for g in registry.generators()
@@ -130,7 +130,8 @@ class LinearBushingCheck(unittest.TestCase):
                 continue  # Short topology has its own independent checker tests.
             with self.subTest(code=code):
                 rows = self.measure(code, bore=float(part.spec['shaft_d'])/2)
-                self.assertFalse([r for r in rows if r[0] is False])
+                self.assertEqual({r[1] for r in rows if r[0] is False},
+                                 {'end_r first', 'end_r last', 'end_r'})
                 indexed = {r[1]: r for r in rows}
                 for field in ('length0', 'outer_d1', 'outer_d2', 'shaft bore'):
                     self.assertIs(indexed[field][0], True)
@@ -140,7 +141,7 @@ class LinearBushingCheck(unittest.TestCase):
                         self.assertIs(indexed[field][0], True)
                 for field in ('end_r', 'mass_g'):
                     row = indexed[field]
-                    self.assertEqual(row[0], 'GAP')
+                    self.assertEqual(row[0], False if field == 'end_r' else 'GAP')
                     self.assertEqual(float(row[2]), float(part.spec[field]))
                     self.assertEqual(row[5], 'S1 p.375')
                 for table, fields in (
@@ -226,7 +227,8 @@ class LinearBushingCheck(unittest.TestCase):
         for split in (False, True):
             rows = self.measure(split=split)
             self.assertTrue(next(r[0] for r in rows if r[1] == 'shaft bore'))
-            self.assertFalse(any(r[0] is False for r in rows))
+            self.assertEqual({r[1] for r in rows if r[0] is False},
+                             {'end_r first', 'end_r last', 'end_r'})
 
     def test_wrong_missing_and_eccentric_bores_fail(self):
         for args in (dict(bore=6.2), dict(bore=None), dict(eccentric=True)):
@@ -249,7 +251,7 @@ class LinearBushingCheck(unittest.TestCase):
     def test_omissions_are_gaps_without_invented_measurements(self):
         gaps = [r for r in self.measure() if r[0] == 'GAP']
         self.assertEqual({r[1] for r in gaps},
-                         {'end_r', 'mass_g', 'dynamic_n', 'static_n', 'eccentricity_max', 'ball_rows'} |
+                         {'mass_g', 'dynamic_n', 'static_n', 'eccentricity_max', 'ball_rows'} |
                          ({'outer_material', 'hardness_min_hrc', 'balls_material', 'retainer_material',
                            'ambient_min_c', 'ambient_max_c', 'seal_material', 'seal_min_c', 'seal_max_c'}))
         self.assertTrue(all(r[3] == '-' for r in gaps))

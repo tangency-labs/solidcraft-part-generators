@@ -164,15 +164,10 @@ def check(part, design, out, measure=None):
                  'derived from printed dimensions, not an additional catalog tolerance.')
     chamfers = end_chamfers(result[2], hi[0]-lo[0] if lo and hi else 0, (hi[1]-lo[1])/2 if lo and hi else None)
     for label, legs in zip(('first', 'last'), chamfers):
-        if legs is None:
-            rows.rows.append(('GAP', 'end_c ' + label, part.spec['end_c'], '-', '',
-                              'S3 p.376', 'DECLARED GAP: Missing or ambiguous straight '
-                              'meridian chamfer seam; neither leg can be certified.'))
-        else:
-            for axis, actual in zip(('axial', 'radial'), legs):
-                rows.num('end_c ' + label + ' ' + axis, float(part.spec['end_c']),
-                         actual, .005, 'S3 p.376',
-                         'Independent native straight seam leg; both legs establish the chamfer angle.')
+        for index, axis in enumerate(('axial', 'radial')):
+            rows.num('end_c ' + label + ' ' + axis, float(part.spec['end_c']),
+                     legs[index] if legs else None, .005, 'S3 p.376',
+                     'Independent native straight seam leg; missing seams fail.')
     for key, reason in (
         ('mass_g', 'No cited density; rolling elements and seals omitted.'),
         ('dynamic_n', 'Requires physical testing.'),
