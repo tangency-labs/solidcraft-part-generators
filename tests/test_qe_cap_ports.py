@@ -1,6 +1,7 @@
 """Catalog cap placement and separate top/side feature regressions."""
 import csv
 import json
+from qe_recipe import commands as recipe_commands
 from pathlib import Path
 import unittest
 from vendors.hiwin.qe.guideway.src.check import block_port_measurements
@@ -12,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]/'vendors/hiwin/qe/guideway'
 class CapPorts(unittest.TestCase):
     def test_all_rows_fit_caps_and_each_block_has_eight_pockets(self):
         for path in (ROOT/'parametric').glob('*/*.recipe.json'):
-            commands = json.loads(path.read_text())['commands']
+            commands = recipe_commands(path.read_text())
             blocks = sum(c['command'] == 'solid.box' and
                          c['params'].get('body_name', '').startswith('Block') and ' ' not in c['params']['body_name']
                          for c in commands)

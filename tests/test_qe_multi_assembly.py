@@ -1,5 +1,6 @@
 """Three- and four-block recipe coverage without host execution."""
 import json
+from qe_recipe import commands as recipe_commands
 from pathlib import Path
 import unittest
 import tomllib
@@ -13,7 +14,7 @@ class MultiAssembly(unittest.TestCase):
             folder = ROOT/'parametric'/f'qe-{count}-assembly'
             from vendors.hiwin.qe.guideway.src.tables import tables
             self.assertEqual(set(tables(folder.name)), {'blocks.csv', 'protection.csv'})
-            commands = json.loads((folder/f'{folder.name}.recipe.json').read_text())['commands']
+            commands = recipe_commands((folder/f'{folder.name}.recipe.json').read_text())
             boxes = [c['params'] for c in commands if c['command'] in ('solid.box', 'solid.extrude')
                      and 'body_name' in c['params'] and ' ' not in c['params']['body_name']]
             self.assertEqual([p['body_name'] for p in boxes],

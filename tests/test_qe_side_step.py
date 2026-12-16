@@ -1,6 +1,7 @@
 """Side-step probes must never substitute a mounting-hole floor."""
 import csv
 import json
+from qe_recipe import commands as recipe_commands
 from pathlib import Path
 import unittest
 from vendors.hiwin.qe.guideway.src.check import block_step_measurements, evaluate
@@ -44,7 +45,7 @@ class SideStep(unittest.TestCase):
 
     def test_every_recipe_configures_printed_steps(self):
         for path in (ROOT/'parametric').glob('*/*.recipe.json'):
-            commands = json.loads(path.read_text())['commands']
+            commands = recipe_commands(path.read_text())
             for c in commands:
                 if c['command'] == 'config.row':
                     self.assertIn('param:side_step', c['params']['values'])

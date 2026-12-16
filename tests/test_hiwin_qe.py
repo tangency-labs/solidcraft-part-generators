@@ -495,7 +495,8 @@ class BlockRecipeFit(unittest.TestCase):
 
     def test_every_block_configuration_has_valid_mounting_cuts(self):
         import json
-        commands = json.loads((ROOT/'vendors/hiwin/qe/guideway/parametric/qe-guideway/qe-guideway.recipe.json').read_text())['commands']
+        from qe_recipe import commands as recipe_commands
+        commands = recipe_commands((ROOT/'vendors/hiwin/qe/guideway/parametric/qe-guideway/qe-guideway.recipe.json').read_text())
         rows = [c['params'] for c in commands if c['command'] == 'config.row']
         self.assertEqual({r['name'] for r in rows},
                          {key+':'+option for key in qe.BLOCKS
