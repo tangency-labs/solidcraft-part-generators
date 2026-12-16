@@ -70,6 +70,9 @@ def holes_for(length: float, P: float, Es: float) -> tuple[int, float]:
 def parse(code: str, caps: bool = False) -> MgnSet:
     m = CODE.match(code.strip())
     if not m:
+        # Text suffixes matched by the design still need catalog validation.
+        if re.fullmatch(r"MGN(?:7|9|12|15)[CH][0-9]R[0-9]{1,4}[A-Z0-9]+", code, re.I):
+            raise ValueError("p.78 MGN set model-number grammar: unsupported suffix")
         raise ValueError(f"p.78 MGN set model-number grammar: invalid code {code!r}")
     size, block = m["size"], m["block"].upper()
     if (size, block) not in BLOCKS:
@@ -78,8 +81,6 @@ def parse(code: str, caps: bool = False) -> MgnSet:
         raise ValueError("p.78 special geometry, accessories and multiple rails are not modeled; a single rail has no symbol")
     if not 1 <= int(m["n_blocks"]) <= 4:
         raise ValueError("supported block count is one to four")
-    if caps and size not in CAP_SIZES:
-        raise ValueError("p.82 table 2-4-9 lists bolt caps for MGN12 and MGN15 only")
     rail = RAILS[size]
     L = float(m["length"])
     if L > rail["max_len"]:
@@ -91,11 +92,15 @@ def parse(code: str, caps: bool = False) -> MgnSet:
     block_length = BLOCKS[(size, block)]['L']
     if count*block_length+(count-1)*10 > L:
         raise ValueError("blocks do not fit on rail (10 mm illustration spacing)")
+    if caps and size not in CAP_SIZES:
+        raise ValueError("p.82 table 2-4-9 lists bolt caps for MGN12 and MGN15 only")
     notes = []
     if m["erail"]: notes.append("E: special rail (non-standard), modeled as standard")
     if m["eblock"]: notes.append("E: special block, modeled as standard")
     if L > rail["max_std"]: notes.append("longer than max standard length")
-    return MgnSet(code=code, size=size, block_type=block, n_blocks=int(m["n_blocks"]), rail_length=L,
+    normalized = (f"MGN{size}{block}{count}R{int(L)}"
+                  + "".join((m[k] or "").upper() for k in ("preload", "precision", "material")))
+    return MgnSet(code=normalized, size=size, block_type=block, n_blocks=int(m["n_blocks"]), rail_length=L,
                   holes=n, end_distance=E, preload=(m["preload"] or "").upper() or None,
                   precision=(m["precision"] or "").upper() or None,
                   material={"M": "stainless", "HC": "carbon steel + hard chrome", "NC": "carbon steel + coating"}.get((m["material"] or "").upper(), "carbon steel"),
