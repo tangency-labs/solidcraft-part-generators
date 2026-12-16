@@ -1,0 +1,529 @@
+# Printed nominal cells only. Each body_x band selects value origins,
+# excluding length lists, fit deviations, and adjacent subgroups.
+# Unmapped columns and extraction limits are documented in LANE-NOTES.md.
+
+[[table]]
+csv = "data/straight-sizes.csv"
+source = "S442"
+page = 442
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [90, 290, 410, 540]
+header_y = [523, 537]
+body_y = [290, 520]
+key_x = [91, 100]
+merged_columns = ["bore_mm", "outer_mm", "wall_mm"]
+shared_distance = 1000
+row_filter = {"type" = ["MPBZ"]}
+columns = {"outer_mm" = "Dm6"}
+anchors = ["d", "L", "(N)"]
+body_x = [317, 321]
+
+[[table]]
+csv = "data/straight-sizes.csv"
+source = "S442"
+page = 442
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [90, 290, 410, 540]
+header_y = [523, 537]
+body_y = [290, 520]
+key_x = [91, 100]
+merged_columns = ["bore_mm", "outer_mm", "wall_mm"]
+shared_distance = 1000
+row_filter = {"type" = ["MPBZ"]}
+columns = {"size" = "d"}
+anchors = ["L", "Dm6", "(N)"]
+
+body_x = [91, 100]
+
+[[table]]
+csv = "data/straight-sizes.csv"
+source = "S442"
+page = 442
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [90, 290, 410, 540]
+header_y = [523, 537]
+body_y = [290, 520]
+key_x = [91, 100]
+merged_columns = ["bore_mm", "outer_mm", "wall_mm"]
+shared_distance = 1000
+row_filter = {"type" = ["MPBZ"]}
+columns = {"wall_mm" = "(N)"}
+anchors = ["L", "Dm6"]
+
+[[table]]
+csv = "data/straight-sizes.csv"
+source = "S443"
+page = 443
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [650, 380, 970, 540]
+header_y = [528, 536]
+body_y = [380, 522]
+key_x = [660, 666]
+merged_columns = ["bore_mm", "outer_mm", "wall_mm"]
+shared_distance = 1000
+row_filter = {"type" = ["MPBZU"]}
+columns = {"outer_mm" = "Dm6"}
+anchors = ["d", "L", "(N)"]
+body_x = [870, 874]
+
+[[table]]
+csv = "data/straight-sizes.csv"
+source = "S443"
+page = 443
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [650, 380, 970, 540]
+header_y = [528, 536]
+body_y = [380, 522]
+key_x = [660, 666]
+merged_columns = ["bore_mm", "outer_mm", "wall_mm"]
+shared_distance = 1000
+row_filter = {"type" = ["MPBZU"]}
+columns = {"size" = "d"}
+anchors = ["L", "Dm6", "(N)"]
+
+body_x = [660, 666]
+
+[[table]]
+csv = "data/straight-sizes.csv"
+source = "S443"
+page = 443
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [650, 380, 970, 540]
+header_y = [528, 536]
+body_y = [380, 522]
+key_x = [660, 666]
+merged_columns = ["bore_mm", "outer_mm", "wall_mm"]
+shared_distance = 1000
+row_filter = {"type" = ["MPBZU"]}
+columns = {"wall_mm" = "(N)"}
+anchors = ["L", "Dm6"]
+
+[[table]]
+csv = "data/bronze-sizes.csv"
+source = "S449"
+page = 449
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [670, 440, 990, 550]
+header_y = [536, 544]
+body_y = [440, 527]
+anchors = ["(N)", "F7", "L", "r6", "m6", "E7", "d"]
+merged_columns = ["outer_mm"]
+key_x = [678, 684]
+shared_distance = 1000
+row_filter = {"type" = ["SHBZ", "SHBR"]}
+columns = {"outer_mm" = "D"}
+header_bands = {"F7" = [531, 533], "E7" = [531, 533], "m6" = [531, 533], "r6" = [531, 533]}
+body_x = [903, 907]
+
+[[table]]
+csv = "data/bronze-sizes.csv"
+source = "S449"
+page = 449
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [670, 440, 990, 550]
+header_y = [536, 544]
+body_y = [440, 527]
+anchors = ["L", "F7", "E7", "m6", "r6", "D"]
+merged_columns = ["bore_mm", "wall_mm"]
+key_x = [678, 684]
+shared_distance = 1000
+row_filter = {"type" = ["SHBZ", "SHBR"]}
+columns = {"bore_mm" = "d", "wall_mm" = "(N)"}
+header_bands = {"F7" = [531, 533], "E7" = [531, 533], "m6" = [531, 533], "r6" = [531, 533]}
+
+[[table]]
+csv = "data/bronze-sizes.csv"
+source = "S449"
+page = 449
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [675, 80, 1020, 188]
+header_y = [173, 181]
+body_y = [80, 169]
+anchors = ["(N)", "t", "L", "E7", "H", "d"]
+merged_columns = ["outer_mm"]
+key_x = [678, 684]
+shared_distance = 1000
+row_filter = {"type" = ["SHFZ"]}
+columns = {"outer_mm" = "Dr6"}
+header_bands = {"E7" = [172, 178]}
+body_x = [892, 896]
+
+[[table]]
+csv = "data/bronze-sizes.csv"
+source = "S449"
+page = 449
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [675, 80, 1020, 188]
+header_y = [173, 181]
+body_y = [80, 169]
+anchors = ["L", "E7", "Dr6"]
+merged_columns = ["bore_mm", "wall_mm", "flange_d_mm", "flange_t_mm"]
+key_x = [678, 684]
+shared_distance = 1000
+row_filter = {"type" = ["SHFZ"]}
+columns = {"bore_mm" = "d", "wall_mm" = "(N)", "flange_d_mm" = "H", "flange_t_mm" = "t"}
+header_bands = {"E7" = [172, 178]}
+
+[[table]]
+csv = "data/copper-shoulder-sizes.csv"
+source = "S446"
+page = 446
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [100, 315, 414, 440]
+header_y = [430, 436]
+body_y = [315, 427]
+anchors = ["t", "L", "E7", "H", "d"]
+merged_columns = ["outer_mm"]
+key_x = [107, 113]
+shared_distance = 1000
+row_filter = {"type" = ["MPGZ"]}
+columns = {"outer_mm" = "Dr6"}
+header_bands = {"E7" = [430, 432]}
+body_x = [318, 320]
+
+[[table]]
+csv = "data/copper-shoulder-sizes.csv"
+source = "S446"
+page = 446
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [100, 315, 414, 440]
+header_y = [430, 436]
+body_y = [315, 427]
+anchors = ["L", "E7", "Dr6"]
+merged_columns = ["bore_mm", "flange_d_mm", "flange_t_mm"]
+key_x = [107, 113]
+shared_distance = 1000
+row_filter = {"type" = ["MPGZ"]}
+columns = {"bore_mm" = "d", "flange_d_mm" = "H", "flange_t_mm" = "t"}
+header_bands = {"E7" = [430, 432]}
+
+[[table]]
+csv = "data/thrust-flange-sizes.csv"
+source = "S446"
+page = 446
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [90, 150, 485, 300]
+header_y = [278, 288]
+body_y = [150, 271]
+anchors = ["L"]
+merged_columns = ["outer_mm"]
+key_x = [94, 100]
+shared_distance = 1000
+header_bands = {"t" = [284, 285]}
+row_filter = {"type" = ["MPKZ"]}
+columns = {"outer_mm" = "Dm6"}
+body_x = [227, 229]
+
+[[table]]
+csv = "data/thrust-flange-sizes.csv"
+source = "S446"
+page = 446
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [90, 150, 485, 300]
+header_y = [278, 288]
+body_y = [150, 271]
+anchors = ["L"]
+header_x = {"flange_d_mm" = [368, 369]}
+merged_columns = ["flange_d_mm"]
+key_x = [94, 100]
+shared_distance = 1000
+header_bands = {"t" = [284, 285]}
+row_filter = {"type" = ["MPKZ"]}
+columns = {"flange_d_mm" = "H"}
+body_x = [366, 369]
+
+[[table]]
+csv = "data/thrust-flange-sizes.csv"
+source = "S446"
+page = 446
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [90, 150, 485, 300]
+header_y = [278, 288]
+body_y = [150, 271]
+anchors = ["L"]
+header_x = {"flange_t_mm" = [480, 481]}
+merged_columns = ["flange_t_mm"]
+key_x = [94, 100]
+shared_distance = 1000
+header_bands = {"t" = [284, 285]}
+row_filter = {"type" = ["MPKZ"]}
+columns = {"flange_t_mm" = "t"}
+body_x = [477, 481]
+
+[[table]]
+csv = "data/thrust-flange-sizes.csv"
+source = "S446"
+page = 446
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [90, 150, 485, 300]
+header_y = [278, 288]
+body_y = [150, 271]
+anchors = ["L"]
+header_x = {"hole_d_mm" = [405, 406]}
+merged_columns = ["hole_d_mm"]
+key_x = [94, 100]
+shared_distance = 1000
+header_bands = {"t" = [284, 285]}
+row_filter = {"type" = ["MPKZ"]}
+columns = {"hole_d_mm" = "d1"}
+body_x = [403, 408]
+
+[[table]]
+csv = "data/thrust-flange-sizes.csv"
+source = "S446"
+page = 446
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [90, 150, 485, 300]
+header_y = [278, 288]
+body_y = [150, 271]
+anchors = ["L"]
+header_x = {"counterbore_d_mm" = [394, 395]}
+merged_columns = ["counterbore_d_mm"]
+key_x = [94, 100]
+shared_distance = 1000
+header_bands = {"t" = [284, 285]}
+row_filter = {"type" = ["MPKZ"]}
+columns = {"counterbore_d_mm" = "d2"}
+body_x = [393, 397]
+
+[[table]]
+csv = "data/thrust-flange-sizes.csv"
+source = "S446"
+page = 446
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [90, 150, 485, 300]
+header_y = [278, 288]
+body_y = [150, 271]
+anchors = ["L"]
+header_x = {"pcd_mm" = [377, 378]}
+merged_columns = ["pcd_mm"]
+key_x = [94, 100]
+shared_distance = 1000
+header_bands = {"t" = [284, 285]}
+row_filter = {"type" = ["MPKZ"]}
+columns = {"pcd_mm" = "P.C.D"}
+body_x = [380, 382]
+
+[[table]]
+csv = "data/thrust-flange-sizes.csv"
+source = "S446"
+page = 446
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [90, 150, 485, 300]
+header_y = [278, 288]
+body_y = [150, 271]
+anchors = ["L"]
+header_x = {"counterbore_depth_mm" = [418, 419]}
+merged_columns = ["counterbore_depth_mm"]
+key_x = [94, 100]
+shared_distance = 1000
+header_bands = {"t" = [284, 285]}
+row_filter = {"type" = ["MPKZ"]}
+columns = {"counterbore_depth_mm" = "h"}
+body_x = [416, 420]
+
+[[table]]
+csv = "data/flange-sizes.csv"
+source = "S447"
+page = 447
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [680, 260, 1060, 450]
+header_y = [433, 442]
+body_y = [260, 430]
+anchors = ["W", "A", "t", "L", "F", "d2", "d1", "H", "T", "P.C.D."]
+merged_columns = ["outer_mm"]
+key_x = [686, 691]
+shared_distance = 1000
+row_filter = {"type" = ["MPTZ", "MPTSZ", "MPTNZ"]}
+columns = {"outer_mm" = "Dh7"}
+body_x = [886, 888]
+
+[[table]]
+csv = "data/flange-sizes.csv"
+source = "S447"
+page = 447
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [680, 260, 1060, 450]
+header_y = [433, 442]
+body_y = [260, 430]
+anchors = ["L", "Dh7"]
+merged_columns = ["flange_d_mm", "flange_t_mm", "counterbore_depth_mm", "hole_d_mm", "counterbore_d_mm", "pcd_mm", "square_width_mm", "flat_spacing_mm", "compact_height_mm"]
+key_x = [686, 691]
+shared_distance = 1000
+row_filter = {"type" = ["MPTZ", "MPTSZ", "MPTNZ"]}
+columns = {"flange_d_mm" = "H", "flange_t_mm" = "T", "counterbore_depth_mm" = "t", "hole_d_mm" = "d1", "counterbore_d_mm" = "d2", "pcd_mm" = "P.C.D.", "square_width_mm" = "W", "flat_spacing_mm" = "F", "compact_height_mm" = "A"}
+
+[[table]]
+csv = "data/g6-flange-sizes.csv"
+source = "S447"
+page = 447
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [680, 80, 1060, 231]
+header_y = [214, 223]
+body_y = [80, 210]
+anchors = ["A", "t", "L", "P.C.D", "F", "d2", "d1", "H", "T"]
+merged_columns = ["outer_mm"]
+key_x = [686, 691]
+shared_distance = 1000
+row_filter = {"type" = ["MPTP", "MPTNP"]}
+columns = {"outer_mm" = "D"}
+body_x = [886, 888]
+
+[[table]]
+csv = "data/g6-flange-sizes.csv"
+source = "S447"
+page = 447
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [680, 80, 1060, 231]
+header_y = [214, 223]
+body_y = [80, 210]
+anchors = ["L", "D"]
+merged_columns = ["flange_d_mm", "flange_t_mm", "counterbore_depth_mm", "hole_d_mm", "counterbore_d_mm", "pcd_mm", "flat_spacing_mm", "compact_height_mm"]
+key_x = [686, 691]
+shared_distance = 1000
+row_filter = {"type" = ["MPTP", "MPTNP"]}
+columns = {"flange_d_mm" = "H", "flange_t_mm" = "T", "counterbore_depth_mm" = "t", "hole_d_mm" = "d1", "counterbore_d_mm" = "d2", "pcd_mm" = "P.C.D", "flat_spacing_mm" = "F", "compact_height_mm" = "A"}
+
+[[table]]
+csv = "data/bronze-flange-sizes.csv"
+source = "S450"
+page = 450
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [110, 420, 490, 526]
+header_y = [511, 519]
+body_y = [420, 508]
+anchors = ["A", "t", "L", "F", "d2", "d1", "H", "T", "P.C.D."]
+merged_columns = ["outer_mm"]
+key_x = [116, 121]
+shared_distance = 1000
+row_filter = {"type" = ["SHTZ"]}
+columns = {"outer_mm" = "D"}
+body_x = [322, 324]
+
+[[table]]
+csv = "data/bronze-flange-sizes.csv"
+source = "S450"
+page = 450
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [110, 420, 490, 526]
+header_y = [511, 519]
+body_y = [420, 508]
+anchors = ["L", "D", "F"]
+merged_columns = ["flange_d_mm", "flange_t_mm", "counterbore_depth_mm", "hole_d_mm", "counterbore_d_mm", "pcd_mm", "compact_height_mm"]
+key_x = [116, 121]
+shared_distance = 1000
+row_filter = {"type" = ["SHTZ"]}
+columns = {"flange_d_mm" = "H", "flange_t_mm" = "T", "counterbore_depth_mm" = "t", "hole_d_mm" = "d1", "counterbore_d_mm" = "d2", "pcd_mm" = "P.C.D.", "compact_height_mm" = "A"}
+
+[[table]]
+csv = "data/compact-flange-sizes.csv"
+source = "S450"
+page = 450
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [110, 420, 490, 526]
+header_y = [511, 519]
+body_y = [420, 508]
+anchors = ["A", "t", "L", "F", "d2", "d1", "H", "T", "P.C.D."]
+merged_columns = ["outer_mm"]
+key_x = [116, 121]
+shared_distance = 1000
+row_filter = {"type" = ["SHTNZ"]}
+columns = {"outer_mm" = "D"}
+body_x = [322, 324]
+
+[[table]]
+csv = "data/compact-flange-sizes.csv"
+source = "S450"
+page = 450
+pdf_page = 1
+key_template = "{size}"
+row_pattern = "\\d+[A]?"
+key_header = "d"
+region = [110, 420, 490, 526]
+header_y = [511, 519]
+body_y = [420, 508]
+anchors = ["L", "D"]
+merged_columns = ["flange_d_mm", "flange_t_mm", "counterbore_depth_mm", "hole_d_mm", "counterbore_d_mm", "pcd_mm", "flat_spacing_mm", "compact_height_mm"]
+key_x = [116, 121]
+shared_distance = 1000
+row_filter = {"type" = ["SHTNZ"]}
+columns = {"flange_d_mm" = "H", "flange_t_mm" = "T", "counterbore_depth_mm" = "t", "hole_d_mm" = "d1", "counterbore_d_mm" = "d2", "pcd_mm" = "P.C.D.", "flat_spacing_mm" = "F", "compact_height_mm" = "A"}
+rules = {"flat_spacing_mm" = {"empty_dash" = "Š"}}

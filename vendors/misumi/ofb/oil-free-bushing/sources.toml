@@ -4,6 +4,7 @@ edition_note = "Registered catalog recipes; complete dimensional geometry and dr
 
 [[source]]
 id = "S442"
+sha256 = "b329ce3a20678a1bd693b42dba930770a2722474104505a5ce5a65a263673b84"
 catalogue = "MISUMI FA 2019 US: oil-free bushings, standard straight MPBZ ordering table"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0442_001.pdf"
 pages = "442: MPBZ d F7, D m6, N, discrete L table and length deviations"
@@ -12,6 +13,7 @@ notes = "Fit deviations are transcribed per size from the ordering table; L devi
 
 [[source]]
 id = "S443"
+sha256 = "b329ce3a20678a1bd693b42dba930770a2722474104505a5ce5a65a263673b84"
 catalogue = "MISUMI FA 2019 US: oil-free bushings, thin-wall straight MPBZU ordering table"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0442_001.pdf"
 pages = "443: MPBZU d F7, D m6, N, discrete L table and length deviations"
@@ -20,6 +22,7 @@ notes = "Fit deviations are transcribed per size from the ordering table; L devi
 
 [[source]]
 id = "S449"
+sha256 = "73cd74b1a9224078f6684728f84568076596d0b068bca6d825aea3503839a59d"
 catalogue = "MISUMI FA 2019 US: bronze straight and shoulder oil-free bushings"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0448.pdf"
 pages = "449: SHBZ/SHBR/SHFZ ordering tables; d, D, N, L, H, t and fit deviations"
@@ -28,6 +31,7 @@ notes = "Special Bronze Castings; lubrication required. SHBZ F7/m6, SHBR E7/r6, 
 
 [[source]]
 id = "S447"
+sha256 = "10dbbff6048a3edc127fe05b3f8503cf6d6be818d9567d58f96b102100e62ca7"
 catalogue = "MISUMI FA 2019 US: F7/G6 flange integrated oil-free bushings"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0446_001.pdf"
 pages = "447: MPTZ/MPTSZ/MPTNZ F7 and MPTP/MPTNP G6 ordering tables and dimensioned views"
@@ -44,6 +48,7 @@ notes = "Availability lookup, not a dimensional source. Economy prefixes are una
 
 [[source]]
 id = "S444"
+sha256 = "82342ff9563285f4b4e86b5301e1dec6d74c6a71d4ae1ac722f60b119c62337b"
 catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0444.pdf"
 pages = "444: MPBR/MPBRU and MPBP/MPBPU type labels"
@@ -52,6 +57,7 @@ notes = "Type inventory only. No dimensions transcribed or geometry claimed; val
 
 [[source]]
 id = "S445"
+sha256 = "82342ff9563285f4b4e86b5301e1dec6d74c6a71d4ae1ac722f60b119c62337b"
 catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0444.pdf"
 pages = "445: MPFZ/MPFZU type labels"
@@ -60,6 +66,7 @@ notes = "Type inventory only. No dimensions transcribed or geometry claimed; val
 
 [[source]]
 id = "S448"
+sha256 = "73cd74b1a9224078f6684728f84568076596d0b068bca6d825aea3503839a59d"
 catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0448.pdf"
 pages = "448: MPIZ/MPITZ, MPCZ/MPCTZ and MPWZ/MPWTZ type labels"
@@ -68,6 +75,7 @@ notes = "Type inventory only. No dimensions transcribed or geometry claimed; val
 
 [[source]]
 id = "S450"
+sha256 = "4282fedc5b52f72d02aceda1d402bc1cf247b781951254bb48f44732b8efc2f7"
 catalogue = "MISUMI FA 2019 US: bronze flanged oil-free bushings"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0450.pdf"
 pages = "450: SHTZ/SHTNZ dimensions and ordering table; MPNT/MPNTW type labels"
@@ -76,6 +84,7 @@ notes = "SHTZ: printed d F7, D h7, L, H, T, t, d1, d2, P.C.D., mounting count an
 
 [[source]]
 id = "S451"
+sha256 = "4282fedc5b52f72d02aceda1d402bc1cf247b781951254bb48f44732b8efc2f7"
 catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0450.pdf"
 pages = "451: MFMSC MFKSC MFNSC MFMWC MFKWC MFNWC type labels and listed seal variants"
@@ -84,6 +93,7 @@ notes = "Type inventory only; no dimensions or size validity claimed. Types are 
 
 [[source]]
 id = "S452"
+sha256 = "8f60b351c0c7444cb969871f2eff31409c1d6c7feb9fd299efbbf7f042482564"
 catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0452.pdf"
 pages = "452: MFMS MFKS MFNS MFMW MFKW MFNW MFML MFKL type labels and listed seal variants"
@@ -92,6 +102,7 @@ notes = "Type inventory only; no dimensions or size validity claimed. Types are 
 
 [[source]]
 id = "S453"
+sha256 = "8f60b351c0c7444cb969871f2eff31409c1d6c7feb9fd299efbbf7f042482564"
 catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0452.pdf"
 pages = "453: MFIMSC MFIKSC MFINSC MFIMWC MFIKWC MFINWC type labels and listed seal variants"
@@ -100,6 +111,7 @@ notes = "Type inventory only; no dimensions or size validity claimed. Types are 
 
 [[source]]
 id = "S454"
+sha256 = "333965138f80f03c1f654a62ec163508110f7a41aaf44fa3205071010b0e7846"
 catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0454.pdf"
 pages = "454: MFIMS MFIKS MFINS MFIMW MFIKW MFINW MFIML MFIKL type labels and listed seal variants"
@@ -108,6 +120,7 @@ notes = "Type inventory only; no dimensions or size validity claimed. Types are 
 
 [[source]]
 id = "S455"
+sha256 = "333965138f80f03c1f654a62ec163508110f7a41aaf44fa3205071010b0e7846"
 catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0454.pdf"
 pages = "455: MFCMW MFCKW MFCNW MFST type labels and listed seal variants"
@@ -116,6 +129,7 @@ notes = "Type inventory only; no dimensions or size validity claimed. Types are 
 
 [[source]]
 id = "S456"
+sha256 = "36663d3247f6a765b1589aea013681654163e690cf7409c3b6fc79a3e1f209dd"
 catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0456.pdf"
 pages = "456: MPBA MPCA MPRA MPSA type labels and listed seal variants"
@@ -124,6 +138,7 @@ notes = "Type inventory only; no dimensions or size validity claimed. Types are 
 
 [[source]]
 id = "S457"
+sha256 = "36663d3247f6a765b1589aea013681654163e690cf7409c3b6fc79a3e1f209dd"
 catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0456.pdf"
 pages = "457: MHCTS MHCTW MHCAS MHCAW type labels and listed seal variants"
@@ -132,6 +147,7 @@ notes = "Type inventory only; no dimensions or size validity claimed. Types are 
 
 [[source]]
 id = "S458"
+sha256 = "28acc8cce35a60efe65923bc0edf1c59f3d13b20f682b7ac40eedcb19b7b8e3d"
 catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0458.pdf"
 pages = "458: MHUTS MHUTW MHUAS MHUAW type labels and listed seal variants"
@@ -140,6 +156,7 @@ notes = "Type inventory only; no dimensions or size validity claimed. Types are 
 
 [[source]]
 id = "S459"
+sha256 = "28acc8cce35a60efe65923bc0edf1c59f3d13b20f682b7ac40eedcb19b7b8e3d"
 catalogue = "MISUMI FA 2019 US: oil-free bushings type inventory"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0458.pdf"
 pages = "459: SMZ SMZF SMZH MHSR type labels and listed seal variants"
@@ -148,6 +165,7 @@ notes = "Type inventory only; no dimensions or size validity claimed. Types are 
 
 [[source]]
 id = "S446"
+sha256 = "10dbbff6048a3edc127fe05b3f8503cf6d6be818d9567d58f96b102100e62ca7"
 catalogue = "MISUMI FA 2019 US: oil-free bushings, copper alloy"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0446_001.pdf"
 pages = "446: MPGZ E7/r6 shoulder; MPSZ and MPKZ F7/m6 thrust flanges, mounting holes, dimensions, lengths and section detail A"
