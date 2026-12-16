@@ -1,6 +1,6 @@
 # Proof: WEH27CAZAP
 
-Generator `hiwin.we.guideway` 0.1.1, solidcraft-cli 0.57.0; the part is made by generator.insert of the design parametric/we-carriage/, the way a user gets it.
+Generator `hiwin.we.guideway` 0.1.2, solidcraft-cli 0.57.0; the part is made by generator.insert of the design parametric/we-carriage/, the way a user gets it.
 
 Source: HIWIN G99TE24-2410 (2024), printed p.73; schematic end view.
 
