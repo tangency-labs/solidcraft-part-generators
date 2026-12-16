@@ -427,9 +427,11 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
         under = [(f['centroid'][0] - middle, f['centroid'][2]) for f in block_faces
                  if f.get('plane_normal') and abs(f['plane_normal'][2]) > .999999 and middle is not None
                  and (round(f['centroid'][0], 2), round(f['centroid'][1], 2)) not in hole_keys
-                 and abs(f['centroid'][0] - middle) > 1]
-        # The two flange undersides are independent faces. Selecting only the
-        # outermost face of either side lets the opposite thickness go unchecked.
+                 and abs(f['centroid'][0] - middle) > 1
+                 and z0 is not None and f['centroid'][2] > z0 + TOL]
+        # The two flange undersides are independent faces. The side step T makes
+        # a second, higher face outside each of them, and the block's own bottom
+        # faces lie further in: skip the bottom, then take the innermost.
         shoulders = []
         for side, sign in (('left', -1), ('right', 1)):
             outer = min(((sign * x, z) for x, z in under if sign * x > 0), default=None)

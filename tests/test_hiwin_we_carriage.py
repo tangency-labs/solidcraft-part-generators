@@ -164,6 +164,10 @@ def failures(result):
 MODELS = list(catalogue.BLOCKS)
 
 
+def plane_down(at):
+    return {'plane_normal': [0, 0, -1], 'centroid': at}
+
+
 class Recipe(unittest.TestCase):
     def test_every_block_model_and_protection_option_measures_as_printed(self):
         for model in MODELS:
@@ -360,6 +364,16 @@ class Recipe(unittest.TestCase):
                             result = rows(code, edit)
                             self.assertTrue(any(r[0] is False and r[1] == 'T1 ' + side
                                                 for r in result))
+
+    def test_block_bottom_faces_are_not_taken_for_the_flange(self):
+        for size in (17, 21, 27, 35, 50):
+            def bottoms(bodies, faces):
+                box = next(b for b in bodies if b['name'] == 'Block')['bbox']
+                y = (box['min'][1] + box['max'][1]) / 2
+                for sign in (-1, 1):
+                    faces['Block'].append(plane_down([sign * box['max'][0] * .5, y, box['min'][2]]))
+            with self.subTest(size=size):
+                self.assertEqual(failures(rows(f'WEW{size}CCZ0H', bottoms)), [])
 
     def test_detached_or_overlapping_caps_fail_even_with_correct_overall_length(self):
         for model in MODELS:
