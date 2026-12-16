@@ -5,21 +5,23 @@ from .catalogue import DATA
 
 
 def side_depths(box, faces, side):
-    """Downward ledges on one outer side; bore floors face upward."""
+    """Distinct downward ledges ordered from the outside inward, not by depth."""
     if not box:
         return []
     lo, hi = box['min'], box['max']
     middle = (lo[1]+hi[1])/2
     width = hi[1]-lo[1]
-    depths = []
+    ledges = {}
     for face in faces:
         normal = face.get('plane_normal')
-        point = face.get('point') or face.get('centroid')
+        point = face.get('centroid') or face.get('point')
         if (normal and point and normal[2] < -.999
                 and side*(point[1]-middle) > .3*width
                 and lo[2]+.005 < point[2] < hi[2]-.005):
-            depths.append(hi[2]-point[2])
-    return depths
+            depth = hi[2]-point[2]
+            key = next((z for z in ledges if abs(z-depth) < .005), depth)
+            ledges[key] = max(ledges.get(key, 0), side*(point[1]-middle))
+    return sorted(ledges, key=lambda z: ledges[z], reverse=True)
 
 
 def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(), channel_margins=()):
@@ -122,7 +124,8 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
         holes = [h for h in hole_cylinders(faces.get('Rail', [])) if abs(h['axis'][2]) > .999]
         rows.eq('rail cylindrical walls', 2*part.holes, len(holes), source)
         for key, diameter in [('d', part.rail['d']), ('D', part.rail['D'])]:
-            candidates = sorted([h for h in holes if abs(2*h['radius']-diameter) < .005], key=lambda h: h['origin'][0])
+            ordered = sorted(holes, key=lambda h: (h['origin'][0], h['radius']))
+            candidates = ordered[(0 if key == 'd' else 1)::2] if len(ordered) == 2*part.holes else []
             rows.eq('rail '+key+' count', part.holes, len(candidates), source)
             for i in range(part.holes):
                 hole = candidates[i] if i < len(candidates) else None
@@ -219,10 +222,10 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
             for side, sign in (('left', -1), ('right', 1)):
                 depths = side_depths(bodies.get(body, {}).get('bbox'), faces.get(body, []), sign)
                 rows.num(body+' T '+side+' side step', num(block_row['T']),
-                         min(depths) if depths else None, .005, block_row['source']+' '+block_row['page'])
+                         depths[0] if depths else None, .005, block_row['source']+' '+block_row['page'])
                 if part.series == 'RGW':
                     rows.num(body+' T1 '+side+' flange underside', part.block['M_depth'],
-                             max(depths) if len(depths) >= 2 else None, .005, block_source)
+                             depths[1] if len(depths) >= 2 else None, .005, block_source)
             for key in ('block_kg',):
                 omission(body+' '+key, num(block_row[key]), body,
                          block_row['source']+' '+block_row['page'],

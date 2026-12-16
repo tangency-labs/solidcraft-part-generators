@@ -3,6 +3,15 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "block_width",
+        "expression": "44",
+        "unit": "mm",
+        "comment": "S17 printed dimensions; see data and declared gaps"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "side_t",
         "expression": "9.5",
         "unit": "mm",
@@ -149,15 +158,6 @@
       "params": {
         "name": "rail_cb_depth",
         "expression": "8.5",
-        "unit": "mm",
-        "comment": "S17 printed dimensions; see data and declared gaps"
-      }
-    },
-    {
-      "command": "parameters.add",
-      "params": {
-        "name": "block_width",
-        "expression": "44",
         "unit": "mm",
         "comment": "S17 printed dimensions; see data and declared gaps"
       }

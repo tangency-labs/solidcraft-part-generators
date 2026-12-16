@@ -1303,3 +1303,50 @@ class RGSideStep(unittest.TestCase):
             self.assertEqual(statuses(ledges)[key], True)
             self.assertEqual(statuses([])[key], False)
             self.assertEqual(statuses(ledges, [1]*6)[key], True)
+
+class RGRealReplySelection(unittest.TestCase):
+    """Surface samples are arbitrary; centroids and oriented datums are evidence."""
+
+    def test_all_steps_ignore_bottoms_and_inner_reliefs(self):
+        import random
+        from runtime.table import read_csv
+        RGIndependentRows.setUpClass()
+        check = RGIndependentRows.check
+        for row in read_csv(DIRECTORY/'data/supplement.csv'):
+            part = rg.parse(row['series']+row['size']+row['load']+
+                            ('A' if row['series'] == 'RGH' else 'C'))
+            b = part.block
+            box = dict(min=[-b['L1']/2, -b['W']/2, b['H1']],
+                       max=[b['L1']/2, b['W']/2, b['H']])
+            def face(y, z, normal=-1):
+                return dict(index=0, name='surface', exact=True,
+                            surface_type='plane', area=1,
+                            centroid=[0, y, z], point=[1, y, z],
+                            plane_normal=[0, 0, normal])
+            for side in (-1, 1):
+                t = float(row['T'])
+                ledge = face(side*(b['W']/2-.1), b['H']-t)
+                # A second piece of the same plane must not count as T1.
+                split = dict(ledge, centroid=[2, ledge['centroid'][1], b['H']-t])
+                faces = [ledge, split,
+                         face(side*b['W']*.4, b['H1']),
+                         face(side*b['W']*.35, b['H']-1),
+                         face(side*b['W']*.4, b['H']-2, 1)]
+                if part.series == 'RGW':
+                    flange = face(side*b['W']*.45, b['H']-b['M_depth'])
+                    faces.append(flange)
+                random.Random(42).shuffle(faces)
+                with self.subTest(code=part.code, side=side):
+                    depths = check.side_depths(box, faces, side)
+                    self.assertEqual(depths[0], t)
+                    if part.series == 'RGW':
+                        self.assertAlmostEqual(depths[1], b['M_depth'])
+                        # A displaced flange must be measured as displaced,
+                        # even if an inner face has the expected height.
+                        flange['centroid'][2] += .5
+                        flange['point'][2] += .5
+                        self.assertNotAlmostEqual(check.side_depths(box, faces, side)[1],
+                                            b['M_depth'])
+                    ledge['centroid'][2] += .5
+                    split['centroid'][2] += .5
+                    self.assertEqual(check.side_depths(box, faces, side)[0], t-.5)
