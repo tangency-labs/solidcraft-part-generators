@@ -40,7 +40,7 @@ class EgFlange(unittest.TestCase):
                                 replies = []
                                 for cmd in commands:
                                     items = cmd['params'].get('items', [])
-                                    is_flange = (len(items) == 2 and items[0]['point'][1] == part.block['W']/2-.1)
+                                    is_flange = (len(items) == 2 and items[0]['point'][1] == part.block['W']/2-part.block['W']*1.2771/93.2313-.1)
                                     replies.append({'distance_mm': actual} if is_flange else {})
                                 replies[0] = {'bodies': []}
                                 return replies

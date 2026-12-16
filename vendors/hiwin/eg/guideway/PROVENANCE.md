@@ -58,12 +58,13 @@ Data tables (every row cites a source id and page):
 - `data/egw.csv`: 5 rows
 - `data/egw_walls.csv`: 10 rows
 - `data/masses.csv`: 10 rows
+- `data/outline_details.csv`: 2 rows
 - `data/params.csv`: 5 rows
 - `data/profile.csv`: 71 rows
 - `data/rails.csv`: 5 rows
 - `data/refusals.csv`: 8 rows
 
-Sources hash: `sha256:2713a57909d7e82791bc95ce9f7f25779d17604fe38587878ec483d6d7cc18ae` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:bbdf4005708e2e6bc99f53996383c902b4dfd2f86f382c4589a97e7349ad83ab` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -79,8 +80,8 @@ Sources hash: `sha256:2713a57909d7e82791bc95ce9f7f25779d17604fe38587878ec483d6d7
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- EGH steel top and bottom corners are drawn-only measurements from S15 p.57, with two-axis endpoint uncertainty; the schematic is not to scale (see FRONT-CORNERS-H.md and BOTTOM-CORNERS-H.md)
-- EGW flange thickness is printed T1; straight walls are drawn-only (data/egw_walls.csv); corner connectors are appearance, approximate. Rail and channel profiles are approximate S15 p.58 vector measurements scaled from size 25 to each printed WR and HR; seal hardware and end-cap detail not modeled; lubrication fitting shape is appearance, approximate
+- EGH side step and steel top and bottom corners are drawn-only measurements from S15 p.57, with two-axis endpoint uncertainty; the schematic is not to scale (see FRONT-CORNERS-H.md and BOTTOM-CORNERS-H.md)
+- EGH p.57 and EGW pp.58-59 artwork proportions correspond most closely to size 25; other sizes are scaled schematics. EGW top corners are drawn-only; flange thickness is printed T1; straight walls are drawn-only (data/egw_walls.csv); corner connectors are appearance, approximate. Rail and channel profiles are approximate S15 p.58 vector measurements scaled from size 25 to each printed WR and HR; seal hardware and end-cap detail not modeled; lubrication fitting shape is appearance, approximate
 - End extensions are appearance, approximate; no split into caps and seals
 - Nominal mounting bores only; thread helices not modeled
 - Rail, block and one/two-block assembly ordering fields exposed; special parts, accessories and multi-rail sets are refused
@@ -95,7 +96,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.eg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:2713a57909d7e82791bc95ce9f7f25779d17604fe38587878ec483d6d7cc18ae"
+  "sources_hash": "sha256:bbdf4005708e2e6bc99f53996383c902b4dfd2f86f382c4589a97e7349ad83ab"
 }
 ```
 

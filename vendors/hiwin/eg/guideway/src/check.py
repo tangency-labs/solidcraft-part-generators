@@ -94,9 +94,9 @@ def check(part, design, out):
             raw = _EGW[part.size]
             commands.append({'command': 'inspect.measure', 'params': {'items': [
                 {'type': 'face', 'body': f'Block {i+1}',
-                 'point': [center, part.block['W']/2-.1, part.block['H']]},
+                 'point': [center, part.block['W']/2-part.block['W']*1.2771/93.2313-.1, part.block['H']]},
                 {'type': 'face', 'body': f'Block {i+1}',
-                 'point': [center, part.block['W']/2-.1, part.block['H']-num(raw['T1'])]}]}})
+                 'point': [center, part.block['W']/2-part.block['W']*1.2771/93.2313-.1, part.block['H']-num(raw['T1'])]}]}})
     port_indices = {}
     if part.block:
         for i in range(part.n_blocks):

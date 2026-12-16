@@ -42,3 +42,46 @@ class ProfileTests(unittest.TestCase):
                 rw, cw = width(rail, y), width(channel, y)
                 if rw is not None and cw is not None:
                     self.assertGreater(cw-rw, 0, (size, y))
+
+    def test_roof_and_mounting_bores_clear_channel_for_all_sizes(self):
+        from vendors.hiwin.eg.guideway.src.catalogue import parse, SIZES
+        from vendors.hiwin.eg.guideway.src.proof import recipe_profile
+        for size in SIZES:
+            for series, mount in (('EGH', 'A'), ('EGW', 'A'), ('EGW', 'B')):
+                part = parse(series+size+'C'+mount)
+                b, r = part.block, part.rail
+                channel = recipe_profile('block1RailChannelSketch', r['WR'], r['HR'])
+                roof = max(y for x, y in channel)
+                self.assertGreater(b['H']-b['H1']-r['HR']-.3, 0)
+                self.assertGreater(b['H']-roof, 0)
+                radius = (b['hole_d'] if mount == 'B' else float(b['M'][1:]))/2
+                # A conservative bounding strip contains the entire channel.
+                self.assertGreater(b['B']/2-radius, max(abs(x) for x, y in channel))
+                if mount == 'A':
+                    self.assertGreater(b['H']-b['M_depth'], roof)
+
+    def test_single_sketch_and_compact_recipe(self):
+        path = ROOT / 'parametric/eg-guideway/eg-guideway.recipe.json'
+        self.assertLess(path.stat().st_size, 190000)
+        commands = json.loads(path.read_text())['commands']
+        names = [c['params']['name'] for c in commands if c['command'] == 'sketch.create']
+        self.assertEqual(len(names), len(set(names)))
+        previous = None
+        for c in commands:
+            if c['command'] == 'config.row':
+                if previous:
+                    self.assertEqual(c['params']['from'], previous)
+                previous = c['params']['name']
+
+    def test_through_bore_cut_reaches_below_every_flange(self):
+        from vendors.hiwin.eg.guideway.src.catalogue import parse, SIZES
+        from vendors.hiwin.eg.guideway.src.proof import recipe_profile
+        commands = json.loads((ROOT / 'parametric/eg-guideway/eg-guideway.recipe.json').read_text())['commands']
+        bores = [c for c in commands if c['command'] == 'solid.hole'
+                 and 'MountingBores' in c['params'].get('name', '')]
+        self.assertEqual(len(bores), 4)
+        self.assertTrue(all(c['params']['depth'] == 'hole_depth' for c in bores))
+        reader = (ROOT / 'parametric/eg-guideway/generator.rhai').read_text()
+        # Check the reader's through-depth assignment as well as each catalog
+        # configuration; a blind hole must not masquerade as a through bore.
+        self.assertIn('depth = tnum(tbl, size, "H")-tnum(tbl, size, "H1");', reader)

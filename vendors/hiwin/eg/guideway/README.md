@@ -54,3 +54,11 @@ bolt and cap sizes, but pp.56-59 do not print U counterbore diameter, depth
 or through-hole diameter. Cap dimensions cannot establish the hole geometry.
 
 Rail and seal-lip profiles are approximate measurements of the S15 p.58 size-25 schematic, scaled to each size’s printed WR and HR; existing block outlines retain their printed W and H datums.
+
+The EGH side step uses the p.57 vector offsets 84.9966 to 85.3994,
+scaled against the 64.4233-point block width. EGW top corners use the
+p.58 1.2771-point corner against the 93.2313-point width and 33.1419-point
+steel height. These are drawn-only measurements, not printed dimensions.
+The p.57 and pp.58-59 artwork is closest to size 25; other sizes scale
+these details to printed W and H-H1. The flange top measurement probe
+is inside the top corner so it selects the horizontal mounting face.

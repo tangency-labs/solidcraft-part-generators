@@ -31,8 +31,13 @@ class EgCorners(unittest.TestCase):
     def test_alternate_profiles_are_mutually_exclusive(self):
         path = ROOT / 'parametric/eg-guideway/eg-guideway.recipe.json'
         commands = json.loads(path.read_text())['commands']
-        rows = {c['params']['name']: c['params']['values'] for c in commands
-                if c['command'] == 'config.row'}
+        rows = {}
+        for command in commands:
+            if command['command'] == 'config.row':
+                params = command['params']
+                values = dict(rows.get(params.get('from'), {}))
+                values.update(params['values'])
+                rows[params['name']] = values
         for name, values in rows.items():
             with self.subTest(configuration=name):
                 for index in (1, 2):
@@ -71,6 +76,6 @@ class EgCorners(unittest.TestCase):
                     if c['command'] == 'sketch.line' and 'bottom_corner_run' in str(c)]
         self.assertEqual(len(profiles), 2)
         for points in profiles:
-            self.assertEqual(len(points), 8)
-            self.assertIn(['block_w/2', 'block_bottom+bottom_corner_drop'], points)
-            self.assertIn(['-block_w/2', 'block_bottom+bottom_corner_drop'], points)
+            self.assertEqual(len(points), 12)
+            self.assertIn(['block_w/2-block_w*0.4028/64.4233', 'block_bottom+bottom_corner_drop'], points)
+            self.assertIn(['-block_w/2+block_w*0.4028/64.4233', 'block_bottom+bottom_corner_drop'], points)
