@@ -147,7 +147,17 @@ tr.dep td{{background:#eef2f7}} .verdict{{border:1px solid #9ccc9c;background:#e
 .row{{display:flex;gap:18px;flex-wrap:wrap}} figure{{margin:0}} figcaption{{font-size:13px;color:#555;max-width:{W}px}} img.shot{{width:100%;border:1px solid #ccc;margin-top:8px}}
 code{{background:#f2f4f6;padding:0 3px}} figure,tr,.verdict{{break-inside:avoid}} img.shot{{break-inside:avoid}}
 .row{{flex-wrap:nowrap}} .row figure{{flex:1 1 0;min-width:0}} .row figure img{{width:100%;height:auto}}
-@media print{{body{{margin:0;max-width:none;font-size:12px}} h2{{break-after:avoid}} img.shot{{max-height:420px;object-fit:contain}}}}</style></head><body>
+@media print{{
+@page{{size:A4;margin:12mm}}
+body{{margin:0;max-width:none;font-size:12px}}
+h2{{margin-top:16px;break-after:avoid-page}}
+.row{{break-inside:avoid-page}}
+figure{{break-inside:avoid-page}} figcaption{{break-before:avoid-page}}
+figure img,.row figure img,figure svg{{display:block;width:100%;height:auto;max-height:85mm;object-fit:contain}}
+img.shot{{width:auto;max-width:100%;height:auto;max-height:150mm;object-fit:contain}}
+table,tbody{{break-inside:auto}} thead{{display:table-header-group}} tr{{break-inside:avoid-page}}
+th,td{{padding:1px 5px;font-size:10px;line-height:1.3}}
+}}</style></head><body>
 <h1>Proof: {html.escape(b["code"])}</h1>
 <p>Generator <code>{b["generator"]}</code> {b["generator_version"]}, {html.escape(b["solidcraft"])}; inserted by {html.escape(b["inserted_by"].split(" (")[0])}.
 Source: {meta.get("source_html", "")}. This page shows the vendor's drawing for review only: it stays on this computer and is never committed or published.</p>
@@ -155,16 +165,16 @@ Source: {meta.get("source_html", "")}. This page shows the vendor's drawing for 
 <h2>1. Source drawing next to ours, same scale</h2><div class="row">{svg_side}</div>
 <h2>2. Overlay</h2><div class="row">{svg_over}{svg_zoom}</div>{dist}
 <h2>3. Dimension by dimension</h2>
-<table><tr><th>Dimension (mm)</th><th>Tier</th><th>Printed</th><th>Drawing, measured from its vectors</th><th>Ours, exact geometry</th><th>Ours, SolidCraft measure</th><th>Diff</th><th>Tol</th><th>Result</th><th>Note</th></tr>{dim_html}</table>
+<table><thead><tr><th>Dimension (mm)</th><th>Tier</th><th>Printed</th><th>Drawing, measured from its vectors</th><th>Ours, exact geometry</th><th>Ours, SolidCraft measure</th><th>Diff</th><th>Tol</th><th>Result</th><th>Note</th></tr></thead><tbody>{dim_html}</tbody></table>
 <p>Tier 1 = printed: must match. Tier 2 = drawn, not dimensioned: measured from the drawing and marked so in the part. Tier 3 = not shown: approximate or left out, marked. Blue rows were read from this same drawing when the generator was written: agreeing again only shows they were carried over correctly.</p>
 <h2>4. Independent checks: values the source publishes that the model was not built from</h2>
-<table><tr><th>Quantity</th><th>Published</th><th>Ours</th><th>Diff</th><th>Tolerance</th><th>Result</th><th>How</th></tr>{ind_html}</table>
+<table><thead><tr><th>Quantity</th><th>Published</th><th>Ours</th><th>Diff</th><th>Tolerance</th><th>Result</th><th>How</th></tr></thead><tbody>{ind_html}</tbody></table>
 <p>Section of the built part: area {props["area"]:.3f} mm2, Iu {props["Iu"]:.1f} mm4, Iv {props["Iv"]:.1f} mm4, Zu {props["Zu"]:.1f} mm3, Zv {props["Zv"]:.1f} mm3
 (exact integrals over {props["lines"]} lines and {props["arcs"]} arcs, about the centroid ({props["centroid"][0]:.2e}, {props["centroid"][1]:.2e})).</p>
 <h2>5. The part in SolidCraft</h2>{shots_html}
 <h2>6. Differences and gaps (none hidden)</h2><ol>{notes_html}</ol>
 <h2>7. The generator's own spec check on the inserted part ({len(spec) - len(sfail) - len(sconf) - len(sgap)} of {len(spec) - len(sconf) - len(sgap)} pass{f', {len(sconf)} declared source conflicts' if sconf else ''}{f', {len(sgap)} declared gaps' if sgap else ''})</h2>
-<table><tr><th></th><th>Check</th><th>Spec</th><th>Got</th><th>Tol</th><th>Source</th></tr>{spec_html}</table>
+<table><thead><tr><th></th><th>Check</th><th>Spec</th><th>Got</th><th>Tol</th><th>Source</th></tr></thead><tbody>{spec_html}</tbody></table>
 <p style="color:#666;font-size:13px">Made by <code>tools/proof</code>. Section properties: Green's theorem over the face's loops; each arc is fixed by the
 start, middle and end point SolidCraft reports, and its length is checked against SolidCraft's. Drawing: the vendor PDF's own vector
 paths, scaled so the outline has the printed overall size{f' ({drw["pt_per_mm"]:.4f} pt/mm, x/y scale ratio {drw["scale_x_vs_y"]:.5f})' if drw else ''}.</p>
