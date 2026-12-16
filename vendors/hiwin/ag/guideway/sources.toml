@@ -197,7 +197,7 @@ value = 34
 status = "labelled"
 source = ["S210"]
 page = "210: section 2-12-12 dimension table"
-note = "Printed value; contradicts H and H2 (data/conflicts.csv), shown as CONFLICT."
+note = "H3 locates the other carriage side screw (K2) from the same rail base as H2, which locates the end port. Drawing shows about 33.0 mm; printed 34 mm wins."
 
 [[dimension]]
 id = 19
@@ -404,7 +404,7 @@ value = 31
 status = "labelled"
 source = ["S210"]
 page = "210: section 2-12-12 dimension table"
-note = "Printed value; contradicts H and H2 (data/conflicts.csv), shown as CONFLICT."
+note = "printed 31, drawn 39 from the same base; it fits when measured from the other rail base"
 
 [[dimension]]
 id = 42
@@ -629,7 +629,7 @@ value = 31
 status = "labelled"
 source = ["S210"]
 page = "210: section 2-12-12 dimension table"
-note = "Printed value; contradicts H and H2 (data/conflicts.csv), shown as CONFLICT."
+note = "printed 31, drawn 39 from the same base; it fits when measured from the other rail base"
 
 [[dimension]]
 id = 67
@@ -836,7 +836,7 @@ value = 31.2
 status = "labelled"
 source = ["S210"]
 page = "210: section 2-12-12 dimension table"
-note = "Printed value; contradicts H and H2 (data/conflicts.csv), shown as CONFLICT."
+note = "printed 31.2, inferred 50.8 from the same base from AG25; it fits when measured from the other rail base; no AG30 drawing has these proportions"
 
 [[dimension]]
 id = 90
@@ -1061,7 +1061,7 @@ value = 31.2
 status = "labelled"
 source = ["S210"]
 page = "210: section 2-12-12 dimension table"
-note = "Printed value; contradicts H and H2 (data/conflicts.csv), shown as CONFLICT."
+note = "printed 31.2, inferred 50.8 from the same base from AG25; it fits when measured from the other rail base; no AG30 drawing has these proportions"
 
 [[dimension]]
 id = 115
