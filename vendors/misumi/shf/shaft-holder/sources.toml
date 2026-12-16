@@ -1,5 +1,6 @@
 [[source]]
 id="S307"
+sha256="e55e20f5208f0dfba9a13fcfe018159ffd33a7eb976a03730ca6e44ff2c0b8dc"
 catalogue="MISUMI 2019 US Shaft Supports"
 url="https://us.misumi-ec.com/pdf/fa/2019/2019_US_0306.pdf"
 pages="307"
@@ -3809,6 +3810,7 @@ page="2019 US p.307 front drawings"
 note="Printed H +/-0.02 mm; nominal geometry cannot verify manufacturing tolerance; declared runtime GAP."
 [[source]]
 id="S308_SIDE"
+sha256="0bffb14c809418718bd846315cb7f9dc701ce483c2971df845100c3d1497a0ac"
 catalogue="MISUMI 2019 US Shaft Supports"
 url="https://us.misumi-ec.com/pdf/fa/2019/2019_US_0308.pdf"
 pages="308"
@@ -5228,6 +5230,7 @@ source=["S308_SIDE"]
 page="2019 US p.308 standard side slit table"
 [[source]]
 id="S308_WIDE"
+sha256="0bffb14c809418718bd846315cb7f9dc701ce483c2971df845100c3d1497a0ac"
 catalogue="MISUMI 2019 US Shaft Supports"
 url="https://us.misumi-ec.com/pdf/fa/2019/2019_US_0308.pdf"
 pages="308"

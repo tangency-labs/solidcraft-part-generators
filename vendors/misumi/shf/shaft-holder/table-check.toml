@@ -1,0 +1,179 @@
+# All four printed dimension tables (standard also supplies dowel sizes).
+# Heights and screw specifications remain unverified; see LANE-NOTES.md.
+# Merged columns use the painted catalog rules; origins are edition-specific.
+
+[[table]]
+csv = "data/sizes.csv"
+source = "S307"
+page = 307
+pdf_page = 1
+key_template = "{key}"
+key_header = "D"
+row_pattern = "\\d+"
+region = [650, 260, 923, 520]
+header_y = [498, 500]
+body_y = [270, 475]
+anchors = ["H", "Height Selectable Type", "Screw M", "Q"]
+merged_columns = ["L", "top_extra", "T", "S", "W", "L1", "mount_d", "E", "d2", "d1", "slit", "counter_depth"]
+shared_distance = 1000
+header_x = {counter_depth = [888.8, 889.6]}
+[table.header_bands]
+"Screw M" = [496, 497]
+"Height Selectable Type" = [487, 489]
+H = [510, 511]
+[table.columns]
+L = "L"
+top_extra = "H1"
+T = "T"
+S = "S"
+W = "W"
+L1 = "L1"
+mount_d = "d"
+E = "E"
+d2 = "d2"
+d1 = "d1"
+slit = "C"
+counter_depth = "˜"
+[table.value_templates]
+top_extra = "H+{top_extra}"
+
+[[table]]
+csv = "data/dowel_sizes.csv"
+source = "S307"
+page = 307
+pdf_page = 1
+key_template = "{key}"
+key_header = "D"
+row_pattern = "\\d+"
+region = [650, 260, 923, 520]
+header_y = [498, 500]
+body_y = [270, 475]
+anchors = ["H", "Height Selectable Type", "Screw M", "Q"]
+merged_columns = ["L", "top_extra", "T", "S", "W", "L1", "mount_d", "E", "d2", "d1", "slit", "dowel_d", "counter_depth", "dowel_depth"]
+shared_distance = 1000
+header_x = {counter_depth = [888.8, 889.6], dowel_depth = [916.1, 917.0]}
+[table.header_bands]
+"Screw M" = [496, 497]
+"Height Selectable Type" = [487, 489]
+H = [510, 511]
+[table.columns]
+L = "L"
+top_extra = "H1"
+T = "T"
+S = "S"
+W = "W"
+L1 = "L1"
+mount_d = "d"
+E = "E"
+d2 = "d2"
+d1 = "d1"
+slit = "C"
+counter_depth = "˜"
+dowel_depth = "˜"
+dowel_d = "Q"
+[table.value_templates]
+top_extra = "H+{top_extra}"
+
+[[table]]
+csv = "data/wide_sizes.csv"
+source = "S307"
+page = 307
+pdf_page = 1
+key_template = "{key}"
+key_header = "D"
+row_pattern = "\\d+"
+region = [640, 20, 970, 150]
+header_y = [141, 142]
+body_y = [20, 132]
+anchors = ["H", "Screw M"]
+body_x = [776, 970]
+merged_columns = ["L", "top_extra", "T", "S", "W", "L1", "mount_d", "E", "d2", "d1", "counter_depth", "slit"]
+shared_distance = 1000
+key_x = [647.122, 658.122]
+[table.header_bands]
+"Screw M" = [138, 140]
+H = [141, 142]
+[table.columns]
+L = "L"
+top_extra = "H1"
+T = "T"
+S = "S"
+W = "W"
+L1 = "L1"
+mount_d = "d"
+E = "E"
+d2 = "d2"
+d1 = "d1"
+counter_depth = "˜"
+slit = "C"
+[table.value_templates]
+top_extra = "H+{top_extra}"
+
+[[table]]
+csv = "data/side_sizes.csv"
+source = "S308_SIDE"
+page = 308
+pdf_page = 1
+key_template = "{key}"
+key_header = "D"
+row_pattern = "\\d+"
+region = [115, 365, 550, 525]
+header_y = [510, 512]
+body_y = [375, 500]
+anchors = ["H", "Height Selectable Type", "Screw"]
+merged_columns = ["L", "top_extra", "T", "S", "W", "L1", "mount_d", "E", "d2", "d1", "counter_depth", "slit"]
+shared_distance = 1000
+[table.header_bands]
+"Height Selectable Type" = [505, 507]
+H = [519, 521]
+[table.columns]
+L = "L"
+top_extra = "H1"
+T = "T"
+S = "S"
+W = "W"
+L1 = "L1"
+mount_d = "d"
+E = "E"
+d2 = "d2"
+d1 = "d1"
+counter_depth = "˜"
+slit = "C"
+[table.value_templates]
+top_extra = "H+{top_extra}"
+
+[[table]]
+csv = "data/side_wide_sizes.csv"
+source = "S308_WIDE"
+page = 308
+pdf_page = 1
+key_template = "{key}"
+key_header = "D"
+row_pattern = "\\d+"
+region = [85, 85, 550, 235]
+header_y = [225, 227]
+body_y = [85, 215]
+anchors = ["H", "Screw M"]
+body_x = [273, 550]
+merged_columns = ["L", "top_extra", "T", "S", "W", "L1", "mount_d", "E", "d2", "d1", "counter_depth", "slit"]
+shared_distance = 1000
+key_x = [88.81870000000004, 99.81870000000004]
+[table.header_bands]
+"Screw M" = [222, 224]
+H = [225, 227]
+[table.columns]
+L = "L"
+top_extra = "H1"
+T = "T"
+S = "S"
+W = "W"
+L1 = "L1"
+mount_d = "d"
+E = "E"
+d2 = "d2"
+d1 = "d1"
+counter_depth = "˜"
+slit = "C"
+[table.value_templates]
+top_extra = "H+{top_extra}"
+

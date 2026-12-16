@@ -1030,7 +1030,7 @@ Data tables (every row cites a source id and page):
 - `data/wide_sizes.csv`: 12 rows
 - `data/wide_types.csv`: 4 rows
 
-Sources hash: `sha256:b43b18aaa27fde6324cb0a8149711f2f67e4ba5607e5dd4a1983ce4ccc1892fd` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:927b3cbc4f5a053c503e6ddc95dde5ac2a75437fa71b9e5cac4ef2fc747c5aeb` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -1132,7 +1132,7 @@ Sources hash: `sha256:b43b18aaa27fde6324cb0a8149711f2f67e4ba5607e5dd4a1983ce4ccc
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 7.
 
-2. **Independent review:** `review.toml`, by Independent catalog review on 2026-12-16 (982 rows agree, 0 corrected). NOT counted: rows not signed off: 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1025.
+2. **Independent review:** `review.toml`, by Independent catalog review on 2026-12-16 (982 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; rows not signed off: 1010, 1011, 1012, 1013, 1014, 1015, 1016, 1017, 1018, 1019, 1020, 1021, 1022, 1023, 1024, 1025.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -1153,7 +1153,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.shf.shaft-holder",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:b43b18aaa27fde6324cb0a8149711f2f67e4ba5607e5dd4a1983ce4ccc1892fd"
+  "sources_hash": "sha256:927b3cbc4f5a053c503e6ddc95dde5ac2a75437fa71b9e5cac4ef2fc747c5aeb"
 }
 ```
 
