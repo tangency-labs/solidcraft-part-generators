@@ -64,7 +64,7 @@ def tables(design):
     out['rails.csv'] = [['key', *next(iter(RAILS.values())).keys()]] + [
         [size, *row.values()] for size, row in RAILS.items()]
     dims = [['key', 'block_width', 'block_height', 'block_bottom', 'block_length',
-             'body_length', 'hole_b', 'hole_c', 'hole_axis', 'thread_d', 'thread_depth', 'aux_k1', 'aux_k2', 'aux_g', 'aux_h2', 'aux_h3', 'side_t', 'flange_in']]
+             'body_length', 'hole_b', 'hole_c', 'hole_axis', 'thread_d', 'thread_depth', 'aux_k1', 'aux_k2', 'aux_g', 'aux_h2', 'aux_h3', 'side_t', 'flange_in', 'side_step', 'underside_pad', 'underside_run']]
     from runtime.table import read_csv
     from .catalogue import DATA
     details = read_csv(DATA/'supplement.csv')
@@ -72,7 +72,14 @@ def tables(design):
         part = parse(code)
         detail = next(r for r in details if r['series'] == part.series and r['size'] == part.size and r['load'] == part.load)
         b = part.block
+        # underside_pad: 1 mm outside a block without lower flange (RGH), else 0.
+        # underside_run: the lower flange width, at least 0.001 mm so the
+        # sloped underside sketch never collapses.
+        # Side step below the flange: side setback (1 % of W, as the recipe's
+        # side_in) less the lower flange width, never negative.
+        flange_in = b['W']*.18 if part.series == 'RGW' else 0
         dims.append([code[2:], b['W'], b['H'], b['H1'], b['L'], b['L1'],
-                     b['B'], b['C'], b['C1'] or b['C'], b['M'][1:], b['M_depth'], *[detail[k] for k in ('K1', 'K2', 'G', 'H2', 'H3')], detail['T'], b['W']*.18 if part.series == 'RGW' else 0])
+                     b['B'], b['C'], b['C1'] or b['C'], b['M'][1:], b['M_depth'], *[detail[k] for k in ('K1', 'K2', 'G', 'H2', 'H3')], detail['T'], flange_in, max(b['W']*.01 - flange_in, 0),
+                     max(1 - flange_in, 0), max(flange_in, .001)])
     out['dimensions.csv'] = dims
     return out
