@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-15); not reviewed by a person.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-16); not reviewed by a person.
 
 ## Ordering codes
 
@@ -612,7 +612,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1345 | LMUM outer_material | 52100 bearing steel | S1 | 375 | labelled |
 | 1346 | LMUM hardness_min_hrc | 58 | S1 | 375 | labelled |
 | 1347 | LMUM balls_material | 440C stainless steel equivalent | S1 | 375 | labelled |
-| 1348 | LMUM retainer_material | Plastic (Duracon M9 equivalent) | S1 | 375 | labelled |
+| 1348 | LMUM retainer_material | Plastic (Duracon M90 equivalent) | S1 | 375 | labelled |
 | 1349 | LMUM ambient_min_c | -20 | S1 | 375 | labelled |
 | 1350 | LMUM ambient_max_c | 80 | S1 | 375 | labelled |
 | 1351 | LMUM seal_material | Nitrile rubber | S1 | 375 | labelled |
@@ -630,7 +630,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1363 | LMUWM outer_material | 52100 bearing steel | S1 | 375 | labelled |
 | 1364 | LMUWM hardness_min_hrc | 58 | S1 | 375 | labelled |
 | 1365 | LMUWM balls_material | 440C stainless steel equivalent | S1 | 375 | labelled |
-| 1366 | LMUWM retainer_material | Plastic (Duracon M9 equivalent) | S1 | 375 | labelled |
+| 1366 | LMUWM retainer_material | Plastic (Duracon M90 equivalent) | S1 | 375 | labelled |
 | 1367 | LMUWM ambient_min_c | -20 | S1 | 375 | labelled |
 | 1368 | LMUWM ambient_max_c | 80 | S1 | 375 | labelled |
 | 1369 | LMUWM seal_material | Nitrile rubber | S1 | 375 | labelled |
@@ -682,7 +682,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1415 | LMUR outer_material | 52100 bearing steel | S1 | 375 | labelled |
 | 1416 | LMUR hardness_min_hrc | 58 | S1 | 375 | labelled |
 | 1417 | LMUR balls_material | 440C stainless steel equivalent | S1 | 375 | labelled |
-| 1418 | LMUR retainer_material | Plastic (Duracon M9 equivalent) | S1 | 375 | labelled |
+| 1418 | LMUR retainer_material | Plastic (Duracon M90 equivalent) | S1 | 375 | labelled |
 | 1419 | LMUR ambient_min_c | -20 | S1 | 375 | labelled |
 | 1420 | LMUR ambient_max_c | 80 | S1 | 375 | labelled |
 | 1421 | LMUR seal_material | Nitrile rubber | S1 | 375 | labelled |
@@ -692,7 +692,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 1425 | LMUWR outer_material | 52100 bearing steel | S1 | 375 | labelled |
 | 1426 | LMUWR hardness_min_hrc | 58 | S1 | 375 | labelled |
 | 1427 | LMUWR balls_material | 440C stainless steel equivalent | S1 | 375 | labelled |
-| 1428 | LMUWR retainer_material | Plastic (Duracon M9 equivalent) | S1 | 375 | labelled |
+| 1428 | LMUWR retainer_material | Plastic (Duracon M90 equivalent) | S1 | 375 | labelled |
 | 1429 | LMUWR ambient_min_c | -20 | S1 | 375 | labelled |
 | 1430 | LMUWR ambient_max_c | 80 | S1 | 375 | labelled |
 | 1431 | LMUWR seal_material | Nitrile rubber | S1 | 375 | labelled |
@@ -1377,7 +1377,7 @@ Data tables (every row cites a source id and page):
 - `data/tolerances.csv`: 30 rows
 - `data/types.csv`: 17 rows
 
-Sources hash: `sha256:a5db8cd969db383e9681fc1ddb334cfd95e46634ba5e4b55fff0402d9a7cc74a` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:fac63c12d04852de71bd900c8ce4f84e4580cdd52ab6db9af87fc4f3091287d3` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -1386,7 +1386,7 @@ Sources hash: `sha256:a5db8cd969db383e9681fc1ddb334cfd95e46634ba5e4b55fff0402d9a
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 15.
 
-2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (1322 rows agree, 2 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-16 (1320 rows agree, 4 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -1405,7 +1405,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lb.linear-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:a5db8cd969db383e9681fc1ddb334cfd95e46634ba5e4b55fff0402d9a7cc74a"
+  "sources_hash": "sha256:fac63c12d04852de71bd900c8ce4f84e4580cdd52ab6db9af87fc4f3091287d3"
 }
 ```
 

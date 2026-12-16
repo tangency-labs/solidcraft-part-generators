@@ -2,8 +2,9 @@
 
 `misumi.lb.linear-bushing` 0.1.0 models standard straight single and double
 sleeves, short sleeves, compact sleeves, and single round and square flanges.
-Sources are the MISUMI 2019 US catalog, printed pages 374–379. Status: needs
-review. Not made, endorsed or checked by MISUMI.
+Sources are the MISUMI 2019 US catalog, printed pages 374–379. The independent
+catalog re-read is recorded in `review.toml`; SolidCraft geometry checks and
+maintainer review remain pending. Not made, endorsed or checked by MISUMI.
 
 ## Coverage
 

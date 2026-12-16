@@ -5187,7 +5187,7 @@ note = "Printed surface-treated outside-diameter band or nickel-plated type mate
 [[dimension]]
 id = 1348
 item = "LMUM retainer_material"
-value = "Plastic (Duracon M9 equivalent)"
+value = "Plastic (Duracon M90 equivalent)"
 status = "labelled"
 source = ["S1"]
 page = "375"
@@ -5349,7 +5349,7 @@ note = "Printed surface-treated outside-diameter band or nickel-plated type mate
 [[dimension]]
 id = 1366
 item = "LMUWM retainer_material"
-value = "Plastic (Duracon M9 equivalent)"
+value = "Plastic (Duracon M90 equivalent)"
 status = "labelled"
 source = ["S1"]
 page = "375"
@@ -5816,7 +5816,7 @@ note = "Printed surface-treated outside-diameter band or surface-treated type ma
 [[dimension]]
 id = 1418
 item = "LMUR retainer_material"
-value = "Plastic (Duracon M9 equivalent)"
+value = "Plastic (Duracon M90 equivalent)"
 status = "labelled"
 source = ["S1"]
 page = "375"
@@ -5906,7 +5906,7 @@ note = "Printed surface-treated outside-diameter band or surface-treated type ma
 [[dimension]]
 id = 1428
 item = "LMUWR retainer_material"
-value = "Plastic (Duracon M9 equivalent)"
+value = "Plastic (Duracon M90 equivalent)"
 status = "labelled"
 source = ["S1"]
 page = "375"
