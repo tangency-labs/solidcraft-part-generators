@@ -5,6 +5,7 @@ clean_room = "2019 US catalog tables only; no CAD or Economy dimensions."
 edition_note = "Standard straight, short, compact and flanged bushing tables."
 [[source]]
 id = "S1"
+sha256 = "d211c3f4ceb83f680bd526139cdab48a1436bc3316b3e054787599e99ad99ad4"
 catalogue = "MISUMI FA 2019 US standard straight single and double dimension tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf"
 pages = "374–375"
@@ -16,7 +17,7 @@ value = 3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 2
@@ -25,7 +26,7 @@ value = 7
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 3
@@ -34,7 +35,7 @@ value = 10
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 7
@@ -43,7 +44,7 @@ value = 0.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 8
@@ -52,7 +53,7 @@ value = 1.4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 9
@@ -61,7 +62,7 @@ value = 4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 10
@@ -70,7 +71,7 @@ value = 8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 11
@@ -79,7 +80,7 @@ value = 12
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 15
@@ -88,7 +89,7 @@ value = 0.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 16
@@ -97,7 +98,7 @@ value = 2
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 17
@@ -106,7 +107,7 @@ value = 5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 18
@@ -115,7 +116,7 @@ value = 10
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 19
@@ -124,7 +125,7 @@ value = 15
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 20
@@ -133,7 +134,7 @@ value = 8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 21
@@ -142,7 +143,7 @@ value = 1.1
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 22
@@ -151,7 +152,7 @@ value = 9.6
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 23
@@ -160,7 +161,7 @@ value = 0.4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 24
@@ -169,7 +170,7 @@ value = 4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 25
@@ -178,7 +179,7 @@ value = 6
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 26
@@ -187,7 +188,7 @@ value = 12
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 27
@@ -196,7 +197,7 @@ value = 19
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 28
@@ -205,7 +206,7 @@ value = 11.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 29
@@ -214,7 +215,7 @@ value = 1.1
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 30
@@ -223,7 +224,7 @@ value = 11.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 31
@@ -232,7 +233,7 @@ value = 0.4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 32
@@ -241,7 +242,7 @@ value = 8.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 33
@@ -250,7 +251,7 @@ value = 8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 34
@@ -259,7 +260,7 @@ value = 15
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 35
@@ -268,7 +269,7 @@ value = 24
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 36
@@ -277,7 +278,7 @@ value = 15.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 37
@@ -286,7 +287,7 @@ value = 1.1
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 38
@@ -295,7 +296,7 @@ value = 14.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 39
@@ -304,7 +305,7 @@ value = 0.4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 40
@@ -313,7 +314,7 @@ value = 17
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 41
@@ -322,7 +323,7 @@ value = 10
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 42
@@ -331,7 +332,7 @@ value = 19
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 43
@@ -340,7 +341,7 @@ value = 29
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 44
@@ -349,7 +350,7 @@ value = 19.4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 45
@@ -358,7 +359,7 @@ value = 1.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 46
@@ -367,7 +368,7 @@ value = 18
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 47
@@ -376,7 +377,7 @@ value = 0.4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 48
@@ -385,7 +386,7 @@ value = 31
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 49
@@ -394,7 +395,7 @@ value = 12
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 50
@@ -403,7 +404,7 @@ value = 21
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 51
@@ -412,7 +413,7 @@ value = 30
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 52
@@ -421,7 +422,7 @@ value = 20.4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed as one merged cell on p.375 spanning the size 12 and 13 rows of the B column (no drawn rule between those rows in that column, while the size, D and L columns have one), so sizes 12 and 13 share B = 20.4."
 
 [[dimension]]
 id = 53
@@ -430,7 +431,7 @@ value = 1.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 54
@@ -439,7 +440,7 @@ value = 20
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 55
@@ -448,7 +449,7 @@ value = 0.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 56
@@ -457,7 +458,7 @@ value = 41
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 57
@@ -466,7 +467,7 @@ value = 13
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 58
@@ -475,7 +476,7 @@ value = 23
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 59
@@ -484,16 +485,16 @@ value = 32
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 60
 item = "single13 groove_span"
-value = 22
+value = 20.4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed as one merged cell on p.375 spanning the size 12 and 13 rows of the B column (no drawn rule between those rows in that column, while the size, D and L columns have one), so sizes 12 and 13 share B = 20.4."
 
 [[dimension]]
 id = 61
@@ -502,7 +503,7 @@ value = 1.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 62
@@ -511,7 +512,7 @@ value = 22
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 63
@@ -520,7 +521,7 @@ value = 0.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 64
@@ -529,7 +530,7 @@ value = 46
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 65
@@ -538,7 +539,7 @@ value = 16
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 66
@@ -547,7 +548,7 @@ value = 28
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 67
@@ -556,7 +557,7 @@ value = 37
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 68
@@ -565,7 +566,7 @@ value = 23.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 69
@@ -574,7 +575,7 @@ value = 1.6
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 70
@@ -583,7 +584,7 @@ value = 27
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 71
@@ -592,7 +593,7 @@ value = 0.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 72
@@ -601,7 +602,7 @@ value = 73
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 73
@@ -610,7 +611,7 @@ value = 20
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 74
@@ -619,7 +620,7 @@ value = 32
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 75
@@ -628,7 +629,7 @@ value = 42
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 76
@@ -637,7 +638,7 @@ value = 27.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 77
@@ -646,7 +647,7 @@ value = 1.6
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 78
@@ -655,7 +656,7 @@ value = 30.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 79
@@ -664,7 +665,7 @@ value = 0.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 80
@@ -673,7 +674,7 @@ value = 98
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 81
@@ -682,7 +683,7 @@ value = 25
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 82
@@ -691,7 +692,7 @@ value = 40
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 83
@@ -700,7 +701,7 @@ value = 59
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 84
@@ -709,7 +710,7 @@ value = 37.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 85
@@ -718,7 +719,7 @@ value = 1.85
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 86
@@ -727,7 +728,7 @@ value = 38
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 87
@@ -736,7 +737,7 @@ value = 1.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 88
@@ -745,7 +746,7 @@ value = 236
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 89
@@ -754,7 +755,7 @@ value = 30
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 90
@@ -763,7 +764,7 @@ value = 45
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 91
@@ -772,7 +773,7 @@ value = 64
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 92
@@ -781,7 +782,7 @@ value = 40.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 93
@@ -790,7 +791,7 @@ value = 1.85
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 94
@@ -799,7 +800,7 @@ value = 43
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 95
@@ -808,7 +809,7 @@ value = 1.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 96
@@ -817,7 +818,7 @@ value = 262
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 97
@@ -826,7 +827,7 @@ value = 35
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 98
@@ -835,7 +836,7 @@ value = 52
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 99
@@ -844,7 +845,7 @@ value = 70
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 100
@@ -853,7 +854,7 @@ value = 45.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 101
@@ -862,7 +863,7 @@ value = 2.1
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 102
@@ -871,7 +872,7 @@ value = 49
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 103
@@ -880,7 +881,7 @@ value = 1.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 104
@@ -889,7 +890,7 @@ value = 425
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 105
@@ -898,7 +899,7 @@ value = 40
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 106
@@ -907,7 +908,7 @@ value = 60
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 107
@@ -916,7 +917,7 @@ value = 80
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 108
@@ -925,7 +926,7 @@ value = 56.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 109
@@ -934,7 +935,7 @@ value = 2.1
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 110
@@ -943,7 +944,7 @@ value = 57
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 111
@@ -952,7 +953,7 @@ value = 1.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 112
@@ -961,7 +962,7 @@ value = 654
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 113
@@ -970,7 +971,7 @@ value = 50
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 114
@@ -979,7 +980,7 @@ value = 80
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 115
@@ -988,7 +989,7 @@ value = 100
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 116
@@ -997,7 +998,7 @@ value = 68.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 117
@@ -1006,7 +1007,7 @@ value = 2.6
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 118
@@ -1015,7 +1016,7 @@ value = 76.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 119
@@ -1024,7 +1025,7 @@ value = 1.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 120
@@ -1033,7 +1034,7 @@ value = 1700
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 121
@@ -1042,7 +1043,7 @@ value = 3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 122
@@ -1051,7 +1052,7 @@ value = 7
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 123
@@ -1060,7 +1061,7 @@ value = 19
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 127
@@ -1069,7 +1070,7 @@ value = 0.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 128
@@ -1078,7 +1079,7 @@ value = 3.2
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 129
@@ -1087,7 +1088,7 @@ value = 4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 130
@@ -1096,7 +1097,7 @@ value = 8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 131
@@ -1105,7 +1106,7 @@ value = 23
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 135
@@ -1114,7 +1115,7 @@ value = 0.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 136
@@ -1123,7 +1124,7 @@ value = 4.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 137
@@ -1132,7 +1133,7 @@ value = 5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 138
@@ -1141,7 +1142,7 @@ value = 10
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 139
@@ -1150,7 +1151,7 @@ value = 28
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 140
@@ -1159,7 +1160,7 @@ value = 18.2
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 141
@@ -1168,7 +1169,7 @@ value = 1.1
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 142
@@ -1177,7 +1178,7 @@ value = 9.6
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 143
@@ -1186,7 +1187,7 @@ value = 0.4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 144
@@ -1195,7 +1196,7 @@ value = 11
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 145
@@ -1204,7 +1205,7 @@ value = 6
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 146
@@ -1213,7 +1214,7 @@ value = 12
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 147
@@ -1222,7 +1223,7 @@ value = 35
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 148
@@ -1231,7 +1232,7 @@ value = 24.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 149
@@ -1240,7 +1241,7 @@ value = 1.1
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 150
@@ -1249,7 +1250,7 @@ value = 11.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 151
@@ -1258,7 +1259,7 @@ value = 0.4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 152
@@ -1267,7 +1268,7 @@ value = 16
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 153
@@ -1276,7 +1277,7 @@ value = 8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 154
@@ -1285,7 +1286,7 @@ value = 15
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 155
@@ -1294,7 +1295,7 @@ value = 45
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 156
@@ -1303,7 +1304,7 @@ value = 32.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 157
@@ -1312,7 +1313,7 @@ value = 1.1
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 158
@@ -1321,7 +1322,7 @@ value = 14.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 159
@@ -1330,7 +1331,7 @@ value = 0.4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 160
@@ -1339,7 +1340,7 @@ value = 31
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 161
@@ -1348,7 +1349,7 @@ value = 10
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 162
@@ -1357,7 +1358,7 @@ value = 19
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 163
@@ -1366,7 +1367,7 @@ value = 55
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 164
@@ -1375,7 +1376,7 @@ value = 41.4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 165
@@ -1384,7 +1385,7 @@ value = 1.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 166
@@ -1393,7 +1394,7 @@ value = 18
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 167
@@ -1402,7 +1403,7 @@ value = 0.4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 168
@@ -1411,7 +1412,7 @@ value = 62
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 169
@@ -1420,7 +1421,7 @@ value = 12
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 170
@@ -1429,7 +1430,7 @@ value = 21
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 171
@@ -1438,7 +1439,7 @@ value = 57
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 172
@@ -1447,7 +1448,7 @@ value = 43.4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 173
@@ -1456,7 +1457,7 @@ value = 1.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 174
@@ -1465,7 +1466,7 @@ value = 20
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 175
@@ -1474,7 +1475,7 @@ value = 0.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 176
@@ -1483,7 +1484,7 @@ value = 80
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 177
@@ -1492,7 +1493,7 @@ value = 13
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 178
@@ -1501,7 +1502,7 @@ value = 23
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 179
@@ -1510,7 +1511,7 @@ value = 61
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 180
@@ -1519,7 +1520,7 @@ value = 43.4
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 181
@@ -1528,7 +1529,7 @@ value = 1.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 182
@@ -1537,7 +1538,7 @@ value = 22
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 183
@@ -1546,7 +1547,7 @@ value = 0.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 184
@@ -1555,7 +1556,7 @@ value = 90
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 185
@@ -1564,7 +1565,7 @@ value = 16
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 186
@@ -1573,7 +1574,7 @@ value = 28
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 187
@@ -1582,7 +1583,7 @@ value = 70
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 188
@@ -1591,7 +1592,7 @@ value = 49.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 189
@@ -1600,7 +1601,7 @@ value = 1.6
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 190
@@ -1609,7 +1610,7 @@ value = 27
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 191
@@ -1618,7 +1619,7 @@ value = 0.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 192
@@ -1627,7 +1628,7 @@ value = 145
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 193
@@ -1636,7 +1637,7 @@ value = 20
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 194
@@ -1645,7 +1646,7 @@ value = 32
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 195
@@ -1654,7 +1655,7 @@ value = 80
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 196
@@ -1663,7 +1664,7 @@ value = 57.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 197
@@ -1672,7 +1673,7 @@ value = 1.6
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 198
@@ -1681,7 +1682,7 @@ value = 30.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 199
@@ -1690,7 +1691,7 @@ value = 0.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 200
@@ -1699,7 +1700,7 @@ value = 180
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 201
@@ -1708,7 +1709,7 @@ value = 25
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 202
@@ -1717,7 +1718,7 @@ value = 40
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 203
@@ -1726,7 +1727,7 @@ value = 112
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 204
@@ -1735,7 +1736,7 @@ value = 78.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 205
@@ -1744,7 +1745,7 @@ value = 1.85
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 206
@@ -1753,7 +1754,7 @@ value = 38
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 207
@@ -1762,7 +1763,7 @@ value = 1.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 208
@@ -1771,7 +1772,7 @@ value = 440
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 209
@@ -1780,7 +1781,7 @@ value = 30
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 210
@@ -1789,7 +1790,7 @@ value = 45
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 211
@@ -1798,7 +1799,7 @@ value = 123
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 212
@@ -1807,7 +1808,7 @@ value = 85.3
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 213
@@ -1816,7 +1817,7 @@ value = 1.85
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 214
@@ -1825,7 +1826,7 @@ value = 43
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 215
@@ -1834,7 +1835,7 @@ value = 1.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 216
@@ -1843,7 +1844,7 @@ value = 480
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 217
@@ -1852,7 +1853,7 @@ value = 35
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 218
@@ -1861,7 +1862,7 @@ value = 52
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 219
@@ -1870,7 +1871,7 @@ value = 135
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 220
@@ -1879,7 +1880,7 @@ value = 94.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 221
@@ -1888,7 +1889,7 @@ value = 2.1
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 222
@@ -1897,7 +1898,7 @@ value = 49
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 223
@@ -1906,7 +1907,7 @@ value = 1.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 224
@@ -1915,7 +1916,7 @@ value = 795
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 225
@@ -1924,7 +1925,7 @@ value = 40
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 226
@@ -1933,7 +1934,7 @@ value = 60
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 227
@@ -1942,7 +1943,7 @@ value = 151
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 228
@@ -1951,7 +1952,7 @@ value = 116.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 229
@@ -1960,7 +1961,7 @@ value = 2.1
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 230
@@ -1969,7 +1970,7 @@ value = 57
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 231
@@ -1978,7 +1979,7 @@ value = 1.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 232
@@ -1987,7 +1988,7 @@ value = 1170
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 233
@@ -1996,7 +1997,7 @@ value = 50
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 234
@@ -2005,7 +2006,7 @@ value = 80
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 235
@@ -2014,7 +2015,7 @@ value = 192
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 236
@@ -2023,7 +2024,7 @@ value = 142.8
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 237
@@ -2032,7 +2033,7 @@ value = 2.6
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 238
@@ -2041,7 +2042,7 @@ value = 76.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 239
@@ -2050,7 +2051,7 @@ value = 1.5
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 240
@@ -2059,7 +2060,7 @@ value = 3100
 status = "labelled"
 source = ["S1"]
 page = "375"
-note = "Printed table; zero means absent for retaining grooves on sizes 3 and 4."
+note = "Printed table; empty cells record printed dashes for absent retaining grooves on sizes 3 and 4."
 
 [[dimension]]
 id = 1001
@@ -6211,6 +6212,7 @@ note = "See meta.dimension_notes entry 5."
 
 [[source]]
 id = "S2"
+sha256 = "d211c3f4ceb83f680bd526139cdab48a1436bc3316b3e054787599e99ad99ad4"
 catalogue = "MISUMI FA 2019 US straight short-type dimension table"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0374.pdf"
 pages = "374"
@@ -7099,6 +7101,7 @@ note = "See meta.dimension_notes entry 6."
 
 [[source]]
 id = "S3"
+sha256 = "f8e0b7aabe52d8d2b4831462dee48f777a343346960b6c69fcba549bc78c2557"
 catalogue = "MISUMI FA 2019 US compact straight single and double dimension tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0376.pdf"
 pages = "376"
@@ -8590,42 +8593,49 @@ note = "See meta.dimension_notes entry 7."
 
 [[source]]
 id = "S4"
+sha256 = "81937678013d308c5ec3ed27c05dacc8793ce7b7e3f7adbb0c4359a41d37fcf7"
 catalogue = "MISUMI FA 2019 US linear bushing type tables; recognition only"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0392.pdf"
 pages = "392–393"
 
 [[source]]
 id = "S5"
+sha256 = "7aa6aad14885660cdf6a71a53b65e060d9bedb2c89720a81797ab197a2a926e9"
 catalogue = "MISUMI FA 2019 US linear bushing type tables; recognition only"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0394.pdf"
 pages = "394–395"
 
 [[source]]
 id = "S6"
+sha256 = "3969f5693b520c425383edd026176d3315b3d906170b28197183e8c405e1f7ed"
 catalogue = "MISUMI FA 2019 US linear bushing type tables; recognition only"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0396.pdf"
 pages = "396–397"
 
 [[source]]
 id = "S7"
+sha256 = "b2357296488bb64a16a9b8744457a48d532471cf2cbfbd7cc2f45b2d5ebbd5e7"
 catalogue = "MISUMI FA 2019 US linear bushing type tables; recognition only"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0398_001.pdf"
 pages = "398–399"
 
 [[source]]
 id = "S8"
+sha256 = "2265e8d91340402632614de60b5c695f5213b77d99a95b704c60792bae8c4743"
 catalogue = "MISUMI FA 2019 US linear bushing type tables; recognition only"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0400_001.pdf"
 pages = "400–401"
 
 [[source]]
 id = "S9"
+sha256 = "0c0ba4ea5ab67acc16fa1f89216aa8b483478d930db9e3017ecb1ac96db7e764"
 catalogue = "MISUMI FA 2019 US linear bushing type tables; recognition only"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0402.pdf"
 pages = "402–403"
 
 [[source]]
 id = "S10"
+sha256 = "1d26ce0734b55baf0432933f79b97838fe66f56df336182f949931d2bc4fcc7f"
 catalogue = "MISUMI FA 2019 US standard single flanged dimension table"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0378.pdf"
 pages = "379"

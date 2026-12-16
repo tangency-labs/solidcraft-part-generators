@@ -78,14 +78,14 @@ class LinearBushingCheck(unittest.TestCase):
                                            origin=bore_origin or [0, 1 if eccentric else 0, 0])))
             if split:
                 faces.append(dict(cylinder=dict(radius=bore, axis=[-1, 0, 0], origin=[7, 0, 0])))
-        if root and float(spec['groove_w']):
+        if root and float(spec['groove_w'] or 0):
             faces.append(dict(cylinder=dict(radius=float(spec['groove_d'])/2,
                                            axis=[1, 0, 0], origin=[0, 0, 0])))
         checker = gen.module('check')
         result = [dict(bodies=[dict(closed=True, volume_mm3=checker.sleeve_volume(spec)+volume_delta,
                        bbox=dict(min=[axial_shift, -outer, -outer],
                                  max=[float(spec['length'])+axial_shift, outer, outer]))]), dict(faces=faces), dict(edges=edges or [])]
-        if float(spec['groove_w']):
+        if float(spec['groove_w'] or 0):
             if distances is None:
                 distances = [float(spec['groove_w'])] * 2 + [float(spec['groove_span']),
                     (float(spec['length'])-float(spec['groove_span']))/2-float(spec['groove_w'])]
@@ -135,7 +135,7 @@ class LinearBushingCheck(unittest.TestCase):
                 indexed = {r[1]: r for r in rows}
                 for field in ('length0', 'outer_d1', 'outer_d2', 'shaft bore'):
                     self.assertIs(indexed[field][0], True)
-                if float(part.spec['groove_w']):
+                if float(part.spec['groove_w'] or 0):
                     for field in ('groove_d', 'groove_w first',
                                   'groove_w last', 'groove_span'):
                         self.assertIs(indexed[field][0], True)
@@ -202,7 +202,7 @@ class LinearBushingCheck(unittest.TestCase):
         for key, spec in gen.module('bushing').SIZES.items():
             # Independently sum the central land, two end lands and roots.
             outside, bore, length, span, width, root = (
-                float(spec[k]) for k in ('outer_d', 'shaft_d', 'length',
+                float(spec[k] or 0) for k in ('outer_d', 'shaft_d', 'length',
                                          'groove_span', 'groove_w', 'groove_d'))
             annulus = math.pi*(outside**2-bore**2)/4
             if width:

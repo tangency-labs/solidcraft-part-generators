@@ -1268,8 +1268,8 @@
     }
    ],
    "path": "vendors/misumi/lb/linear-bushing",
-   "level": "Reviewed",
-   "sources_hash": "sha256:fac63c12d04852de71bd900c8ce4f84e4580cdd52ab6db9af87fc4f3091287d3"
+   "level": "Checked",
+   "sources_hash": "sha256:f736373d02ee2f880f8425399bcebd7113e74096a0ceede328ee0ea05c2ed601"
   }
  ]
 }

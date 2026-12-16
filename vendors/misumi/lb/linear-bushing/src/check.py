@@ -31,7 +31,7 @@ def sleeve_volume(spec):
     outside, bore, length = (float(spec[k]) for k in
                              ('outer_d', 'shaft_d', 'length'))
     volume = math.pi / 4 * (outside**2 - bore**2) * length
-    width = float(spec['groove_w'])
+    width = float(spec['groove_w'] or 0)
     if width:
         root = float(spec['groove_d'])
         volume -= math.pi / 4 * (outside**2 - root**2) * 2 * width
@@ -107,7 +107,7 @@ def check(part, design, out):
     # Probe the four annular groove walls midway between the root and outside.
     # Points select faces; inspect.measure returns their independently measured
     # separation rather than a distance calculated from these coordinates.
-    if float(part.spec['groove_w']):
+    if float(part.spec['groove_w'] or 0):
         length, span, width = (float(part.spec[k]) for k in
                                ('length', 'groove_span', 'groove_w'))
         radial = (float(part.spec['groove_d']) + float(part.spec['outer_d'])) / 4
@@ -179,7 +179,7 @@ def check(part, design, out):
     radii = sorted(h['radius'] for h in cylinders)
     bore = 2*radii[0] if len(radii) >= 2 else None
     dimension(rows, part, 'shaft bore', 'shaft_d', bore)
-    if float(part.spec['groove_w']):
+    if float(part.spec['groove_w'] or 0):
         # Root diameter is the intermediate coaxial cylinder, independent of
         # the expected root value.
         root_d = 2*radii[1] if len(radii) == 3 else None
@@ -191,7 +191,7 @@ def check(part, design, out):
             dimension(rows, part, name, key,
                       distances[index] if index < len(distances) else None)
         measured_length = hi[0]-lo[0] if lo and hi else float(part.spec['length'])
-        expected_land = (measured_length - float(part.spec['groove_span']))/2 - float(part.spec['groove_w'])
+        expected_land = (measured_length - float(part.spec['groove_span']))/2 - float(part.spec['groove_w'] or 0)
         # End rounding separates the annuli radially: Euclidean minimum
         # distance includes that radial gap. The native delta measures the
         # axial separation required by the catalog layout.
