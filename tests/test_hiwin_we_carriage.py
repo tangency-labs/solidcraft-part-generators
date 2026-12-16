@@ -628,5 +628,18 @@ class Design(unittest.TestCase):
                                 f"{p['name']} misses {target}")
 
 
+class ThroughHoles(unittest.TestCase):
+    def test_body_below_the_flange_leaves_the_through_holes_open(self):
+        models = [m for m in catalogue.BLOCKS if m.startswith('WEW')]
+        self.assertEqual(len(models), 5)
+        for model in models:
+            values = tables.block_values(model)
+            rows = [v for k, v in CONFIGS.items() if k.startswith(model + '_')]
+            self.assertTrue(rows)
+            for body_w in {float(values['body_w'])} | {float(v['param:body_w']) for v in rows}:
+                with self.subTest(model=model, body_w=body_w):
+                    self.assertLessEqual(body_w / 2, (float(values['row_b']) - float(values['thread_d'])) / 2 - .5 + 1e-9)
+
+
 if __name__ == '__main__':
     unittest.main()

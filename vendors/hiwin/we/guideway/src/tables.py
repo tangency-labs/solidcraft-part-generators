@@ -41,9 +41,14 @@ def block_values(model):
         thread_d, thread_len = float(diameter), float(length)
         lower_d = .8 * thread_d                      # approximate tap drill
         lower_len = min(.3 * thread_d, (float(spec['H']) - float(spec['HR']) - thread_len) / 2)
+    # Not printed for the flange type: the square block's width, kept clear of
+    # the through holes, which open below the flange.
+    body_w = float(square['W'])
+    if flange:
+        body_w = min(body_w, float(spec['B']) - thread_d - 1)
     values = dict(
         side_t=spec['T'], side_setback=float(spec['W']) * .006,
-        block_w=spec['W'], body_w=square['W'], block_h=spec['H'], under_h=spec['H1'],
+        block_w=spec['W'], body_w=body_w, block_h=spec['H'], under_h=spec['H1'],
         flange_t=spec['T1'] if flange else spec['T'], steel_l=spec['L1'],
         rail_w=spec['WR'], rail_h=spec['HR'], row_b=spec['B'], row_c=spec['C'],
         thread_d=thread_d, thread_len=thread_len, lower_d=lower_d, lower_len=lower_len,
