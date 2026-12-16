@@ -8,7 +8,7 @@ clean_room = "Clean-room: only public catalog pages and PDFs from the manufactur
 
 [[source]]
 id = "S15"
-catalog = "HIWIN \"Linear Guideway\" catalog, form G99TE24-2410 (2024), EG Series, Low Profile Ball Type (section 2-2); the same document as S7 (HG series generator), cited separately for this generator; page numbers are the printed ones, PDF page = printed + 3"
+catalogue = "HIWIN \"Linear Guideway\" catalog, form G99TE24-2410 (2024), EG Series, Low Profile Ball Type (section 2-2); the same document as S7 (HG series generator), cited separately for this generator; page numbers are the printed ones, PDF page = printed + 3"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
 pages = "p.44-45 (2-2-3 model number), p.46 (2-2-4 Tables 2-2-1 and 2-2-2), p.49 (2-2-6 preload), p.54 (Tables 2-2-18, 2-2-19), p.56 (2-2-12, Table 2-2-22, Eq. 2.2), p.57-59 (2-2-13 dimension tables (1) EGH-SA/CA, (2) EGW-SA/CA, (3) EGW-SB/CB)"
 

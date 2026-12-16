@@ -55,7 +55,7 @@ Data tables (every row cites a source id and page):
 - `data/rails.csv`: 5 rows
 - `data/refusals.csv`: 8 rows
 
-Sources hash: `sha256:ebc5897b4c39699070490e5aef92d3ad8885f87153d5dc11df46751ab7e40032` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:1404ba879b5f563a7d3bfc57af0ad5c3a7900116b8c103908ef2888653ab00df` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -87,7 +87,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.eg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:ebc5897b4c39699070490e5aef92d3ad8885f87153d5dc11df46751ab7e40032"
+  "sources_hash": "sha256:1404ba879b5f563a7d3bfc57af0ad5c3a7900116b8c103908ef2888653ab00df"
 }
 ```
 
