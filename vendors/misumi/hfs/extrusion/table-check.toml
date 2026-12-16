@@ -1642,6 +1642,9 @@ merged_columns = ["lengths"]
 [table.columns]
 "lengths" = "L"
 
+
+[table.rules.lengths]
+list_values = true
 [[table]]
 csv = "data/fixed.csv"
 source = "S22"
@@ -1665,6 +1668,9 @@ merged_columns = ["lengths"]
 [table.columns]
 "lengths" = "L"
 
+
+[table.rules.lengths]
+list_values = true
 [[table]]
 csv = "data/fixed.csv"
 source = "S22"
@@ -1688,6 +1694,9 @@ merged_columns = ["lengths"]
 [table.columns]
 "lengths" = "L"
 
+
+[table.rules.lengths]
+list_values = true
 [[table]]
 csv = "data/fixed.csv"
 source = "S22"
@@ -1711,6 +1720,9 @@ merged_columns = ["lengths"]
 [table.columns]
 "lengths" = "L"
 
+
+[table.rules.lengths]
+list_values = true
 [[table]]
 csv = "data/fixed.csv"
 source = "S22"
@@ -1734,6 +1746,9 @@ merged_columns = ["lengths"]
 [table.columns]
 "lengths" = "L"
 
+
+[table.rules.lengths]
+list_values = true
 [[table]]
 csv = "data/fixed.csv"
 source = "S33"
@@ -1757,6 +1772,9 @@ merged_columns = ["lengths"]
 [table.columns]
 "lengths" = "L"
 
+
+[table.rules.lengths]
+list_values = true
 [[table]]
 csv = "data/fixed.csv"
 source = "S33"
@@ -1780,6 +1798,9 @@ merged_columns = ["lengths"]
 [table.columns]
 "lengths" = "L"
 
+
+[table.rules.lengths]
+list_values = true
 [[table]]
 csv = "data/fixed.csv"
 source = "TC575"
@@ -1803,6 +1824,9 @@ merged_columns = ["lengths"]
 [table.columns]
 "lengths" = "L"
 
+
+[table.rules.lengths]
+list_values = true
 [[table]]
 csv = "data/fixed.csv"
 source = "TC575"
@@ -1826,6 +1850,9 @@ merged_columns = ["lengths"]
 [table.columns]
 "lengths" = "L"
 
+
+[table.rules.lengths]
+list_values = true
 [[table]]
 csv = "data/fixed.csv"
 source = "TC635"
@@ -1849,6 +1876,9 @@ merged_columns = ["lengths"]
 [table.columns]
 "lengths" = "L"
 
+
+[table.rules.lengths]
+list_values = true
 [[table]]
 csv = "data/types.csv"
 source = "S1"
@@ -2572,3 +2602,41 @@ merged_columns = ["surface"]
 type = ["EFS6"]
 [table.columns]
 surface = "Surface Treatment"
+
+[[table]]
+csv = "data/params.csv"
+source = "S1"
+page = "529 configurable length range"
+pdf_page = 1
+key_template = "HFS5"
+row_pattern = "HFS5"
+key_header = "Part Number"
+region = [0, 217.58965, 550, 330.3551]
+header_y = [303.3551, 327.3551]
+body_y = [282, 303]
+shared_distance = 10
+anchors = ["Mass"]
+header_bands = {"Part Number" = [315.25, 315.46]}
+columns = {"l_min" = "L", "l_max" = "L"}
+rules = {"l_min" = {"range_part" = "min"}, "l_max" = {"range_part" = "max"}}
+label_column = "name"
+value_column = "value"
+
+[[table]]
+region = [40, 275, 350, 410]
+header_y = [400, 409]
+body_y = [275, 395]
+key_header = "Part Number"
+anchors = ["Extrusions"]
+key_x = [63, 64]
+shared_distance = 1
+csv = "data/params.csv"
+source = "S35"
+page = "2690 configurable length range"
+pdf_page = 1
+key_template = "HFSP5"
+row_pattern = "HFSP5"
+label_column = "name"
+value_column = "value"
+columns = {"l_min_milled" = "L", "l_max_milled" = "L"}
+rules = {"l_min_milled" = {"range_part" = "min"}, "l_max_milled" = {"range_part" = "max"}}
