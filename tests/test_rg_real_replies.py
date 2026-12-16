@@ -24,6 +24,39 @@ class RGRealReplies(unittest.TestCase):
     def setUpClass(cls):
         cls.records = json.loads(FIXTURE.read_text())
 
+    def test_fixture_contract(self):
+        self.assertLessEqual(FIXTURE.stat().st_size, 200_000)
+        self.assertEqual(set(self.records), {
+            'RGH25CA', 'RGR25R1000', 'RGW25CC', 'RGW25CC2R640ZAH'})
+
+        def precision(value):
+            if isinstance(value, float):
+                self.assertEqual(value, round(value, 9))
+            elif isinstance(value, dict):
+                for item in value.values():
+                    precision(item)
+            elif isinstance(value, list):
+                for item in value:
+                    precision(item)
+
+        for code, record in self.records.items():
+            with self.subTest(code=code):
+                self.assertEqual(len(record['requests']), len(record['replies']))
+                for request, reply in zip(record['requests'], record['replies']):
+                    if request['command'] == 'model.faces':
+                        self.assertEqual(set(reply), {'faces'})
+                        for face in reply['faces']:
+                            self.assertLessEqual(set(face),
+                                                 {'plane_normal', 'centroid', 'cylinder'})
+                    elif 'items' in request['params']:
+                        self.assertEqual(set(reply), {'distance_mm'})
+                    else:
+                        self.assertEqual(set(reply), {'bodies'})
+                        for body in reply['bodies']:
+                            self.assertEqual(set(body),
+                                             {'name', 'bbox', 'closed', 'volume_mm3'})
+                precision(record['replies'])
+
     def replay(self, code, record, replies, requests=None):
         generator = registry.find(code)
         # Patch the checker's imported function, so no CLI or model is needed.
@@ -50,15 +83,17 @@ class RGRealReplies(unittest.TestCase):
                                  set(record['declarations']))
                 for fault in record['faults']:
                     path, value = fault['path'], fault['value']
-                    target, old = edit(replies, path, value)
-                    try:
-                        rows = self.replay(code, record, replies)
+                    with self.subTest(feature=path):
+                        damaged = copy.deepcopy(replies)
+                        target, old = edit(damaged, path, value)
+                        self.assertNotEqual(old, value, 'Fault must change a feature')
+                        self.assertTrue(fault['rows'])
+                        self.assertLessEqual(set(fault['rows']), required)
+                        rows = self.replay(code, record, damaged)
                         failed = {r[1] for r in rows if r[0] is False}
                         self.assertTrue(set(fault['rows']) <= failed,
                                         f"{code}: feature {path} missed {set(fault['rows'])-failed}")
                         reached.update(fault['rows'])
-                    finally:
-                        target[path[-1]] = old
                 self.assertEqual(required-reached, set(),
                                  'Rows insensitive to damaged feature evidence')
 
