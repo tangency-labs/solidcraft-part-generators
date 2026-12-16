@@ -1,0 +1,586 @@
+"""Independent catalog checks with explicit declarations for missing features."""
+import csv
+import math
+import json
+import os
+from pathlib import Path
+from dataclasses import replace
+from runtime.check import Rows, run_measure, hole_cylinders
+from .guideway import DATA
+
+with (DATA/'dimensions.csv').open(newline='') as f:
+    SPEC = list(csv.DictReader(f))
+
+with (DATA/'protection_specs.csv').open(newline='') as f:
+    PROTECTION_SPEC = list(csv.DictReader(f))
+
+RAIL_DIMENSIONS = frozenset(('WR', 'HR', 'D', 'h', 'd', 'P', 'E', 'rail_kg_m'))
+MASS_DIMENSIONS = frozenset(('block_kg', 'rail_kg_m'))
+
+
+# Explicit feature inventory, not a fallback for failed inspection. Remove an
+# entry only when both the recipe feature and its independent probe exist.
+UNMODELED_BLOCK_DIMENSIONS = {
+    'G': 'Grease-port geometry is not modeled.',
+    'H2': 'The dimensioned block shoulder profile is not modeled.',
+    'H3': 'The dimensioned end profile is not modeled.',
+    'K1': 'The dimensioned end-cap mounting offset is not modeled.',
+    'K2': 'The dimensioned end-cap mounting offset is not modeled.',
+    'L': 'The shorter protection envelope is not modeled separately from L_max.',
+    'L1': 'The separate steel-body length is not modeled.',
+    'T': 'The dimensioned flange thickness is not modeled.',
+    'T1': 'The dimensioned flange shoulder is not modeled.',
+}
+
+
+def spec_rows(part):
+    """Select catalog rows for the requested component, without design tables."""
+    if part.kind != 'block':
+        # Ordered cut length is an independent envelope requirement. The
+        # catalog range does not establish pitch-compatible end distances.
+        yield dict(model='rail', dimension='rail_length', value=str(part.length),
+                   source='S109', page='109')
+    model = part.block or 'QEH'+part.size+'CA'
+    for row in SPEC:
+        if row['model'] != model:
+            continue
+        rail = row['dimension'] in RAIL_DIMENSIONS
+        if part.kind == 'rail' and not rail:
+            continue
+        if part.kind == 'block' and rail:
+            continue
+        if row['dimension'] == 'L':
+            # Standard and optional protection lengths have the same definition;
+            # the parenthesized maximum includes screws and seal lips separately.
+            protection_model = 'QE' + part.size + part.block[-2]
+            for protection in PROTECTION_SPEC:
+                if (protection['model'] == protection_model
+                        and protection['protection'] == part.protection):
+                    yield dict(row, dimension=protection['dimension'],
+                               value=protection['value'],
+                               source=protection['source'], page=protection['page'])
+        else:
+            yield row
+
+
+def evaluate(part, measurements):
+    rows = Rows()
+    specs = list(spec_rows(part))
+    # GAP decisions use the same independent ledger as numeric checks.
+    # Reader tables drive the recipe and cannot establish its expectations.
+    rail_spec = {row["dimension"]: float(row["value"]) for row in specs
+                 if row["dimension"] in ("P", "E")}
+    for row in specs:
+        name = row['dimension']
+        source = row['source']+' p.'+row['page']
+        if name in MASS_DIMENSIONS:
+            # No density or calculated mass exists: report a declaration, never
+            # a numeric pass or a failed measurement disguised as a GAP.
+            rows.rows.append(('GAP', name, row['value'], '-', '', source,
+                              'DECLARED GAP: no cited material density.'))
+        elif (part.kind != 'block' and name == 'E'
+              and (part.length-2*float(row['value'])) % rail_spec["P"] != 0):
+            # Equal printed end distances require L = 2E + nP. The chapter
+            # gives no cut-end rule for other lengths. Keep the printed value
+            # visible, but do not judge the provisional symmetric placement
+            # against a dimension it cannot satisfy at both ends.
+            rows.rows.append(('GAP', name, row['value'], '-', '', source,
+                              'DECLARED GAP: ordered length cannot have printed E '
+                              'at both ends at printed pitch; cut-end rule is not established.'))
+        elif part.kind != 'rail' and name in UNMODELED_BLOCK_DIMENSIONS:
+            rows.rows.append(('GAP', name, row['value'], '-', '', source,
+                              'DECLARED GAP: '+UNMODELED_BLOCK_DIMENSIONS[name]))
+        elif (part.kind != 'block' and name == 'P'
+              and measurements.get('mounting_station_count') == 1
+              and part.length < 2*rail_spec["E"]+float(row['value'])):
+            rows.rows.append(('GAP', name, row['value'], '-', '', source,
+                              'DECLARED GAP: a single mounting station has no measurable pitch.'))
+        elif measurements.get(name) is not None:
+            rows.num(name,float(row['value']),measurements[name],.005,source)
+        else:
+            rows.num(name,float(row['value']),None,.005,source,
+                     measurements.get('rail_inspection_error',
+                                      'Independent model measurement unavailable.')
+                     if name in RAIL_DIMENSIONS else
+                     'Independent model measurement unavailable.')
+    return rows
+
+def closed_bounds(measurement):
+    """Accept only one closed body with finite, positive XYZ extents.
+
+    Invalid inspection replies must leave dimensions unmeasured, including
+    when booleans or NaNs could otherwise enter arithmetic as numeric values.
+    """
+    bodies = measurement.get('bodies', [])
+    if len(bodies) != 1 or not bodies[0].get('closed'):
+        return None
+    bounds = bodies[0].get('bbox', {})
+    lo, hi = bounds.get('min'), bounds.get('max')
+    if not isinstance(lo, (list, tuple)) or not isinstance(hi, (list, tuple)):
+        return None
+    if len(lo) != 3 or len(hi) != 3:
+        return None
+    if any(isinstance(v, bool) or not isinstance(v, (int, float))
+           or not math.isfinite(v) for v in (*lo, *hi)):
+        return None
+    if any(a >= b for a, b in zip(lo, hi)):
+        return None
+    return lo, hi
+
+
+def inspected_faces(reply):
+    """Accept the host's object or single-body list response without guessing.
+
+    An absent or ambiguous face payload cannot establish a mounting feature.
+    Return None so the independent probes leave those dimensions unavailable.
+    """
+    if isinstance(reply, list):
+        if len(reply) != 1:
+            return None
+        reply = reply[0]
+    if not isinstance(reply, dict):
+        return None
+    faces = reply.get('faces')
+    return faces if isinstance(faces, list) else None
+
+
+def measured_cylinders(faces):
+    """Validate inspection data before consolidating split cylindrical walls.
+
+    An invalid surface must invalidate the pattern, rather than disappear
+    and leave a matching subset. Infinite axes and nonpositive radii cannot
+    establish nominal hole dimensions. An empty list is a valid inspection
+    result with no measurable bores; None signals malformed inspection data.
+    """
+    if not isinstance(faces, list):
+        return None
+    normalized = []
+    for face in faces:
+        if not isinstance(face, dict):
+            return None
+        cylinder = face.get('cylinder')
+        if cylinder is None:
+            continue
+        if not isinstance(cylinder, dict):
+            return None
+        radius = cylinder.get('radius')
+        if (isinstance(radius, bool) or not isinstance(radius, (int, float))
+                or not math.isfinite(radius) or radius <= 0):
+            return None
+        for key in ('axis', 'origin'):
+            vector = cylinder.get(key)
+            if not isinstance(vector, (list, tuple)) or len(vector) != 3:
+                return None
+            if any(isinstance(v, bool) or not isinstance(v, (int, float))
+                   or not math.isfinite(v) for v in vector):
+                return None
+        norm = math.hypot(*cylinder['axis'])
+        if not math.isfinite(norm) or norm == 0:
+            return None
+        axis = [v/norm for v in cylinder['axis']]
+        normalized.append({'cylinder': dict(cylinder, axis=axis)})
+    return hole_cylinders(normalized)
+
+
+def rail_measurements(part, measurement, faces, diagnostic=None):
+    """Probe a rail in XYZ = width, length, height; never use design tables.
+
+    Keep the worst residual for repeated dimensions: averaging would hide a
+    misplaced hole. Cylinder origins are projected by hole_cylinders so split
+    walls and reversed surface axes do not create extra holes.
+    """
+    def rejected(reason, result):
+        if diagnostic is not None:
+            diagnostic['rejection'] = reason
+        return result
+
+    if diagnostic is not None:
+        diagnostic['rejection'] = None
+    bounds = closed_bounds(measurement)
+    if bounds is None:
+        return rejected('Rail bounds are not one finite closed body.', {})
+    lo, hi = bounds
+    result = dict(WR=hi[0]-lo[0], rail_length=hi[1]-lo[1], HR=hi[2]-lo[2])
+    cylinders = measured_cylinders(faces)
+    # A rail has only vertical mounting bores. Unexpected cylinders must not
+    # disappear through a filter and leave an apparently correct subset.
+    if cylinders is None:
+        return rejected('Malformed or unavailable face inspection.', result)
+    if not cylinders:
+        return rejected('No cylindrical mounting walls were inspected.', result)
+    if any(abs(c['axis'][2]) < .999999 for c in cylinders):
+        return rejected('A cylindrical wall is not vertical.', result)
+    stations = []
+    for cylinder in sorted(cylinders, key=lambda c: c['origin'][1]):
+        x, y, _ = cylinder['origin']
+        radius = cylinder['radius']
+        # A complete nominal mounting bore must lie inside the rail envelope.
+        # In particular, the declared cut-end E gap must not hide stations
+        # outside the solid or counterbores breaking through a cut end.
+        if (abs(x-(lo[0]+hi[0])/2) > .005
+                or x-radius < lo[0]-.005 or x+radius > hi[0]+.005
+                or y-radius < lo[1]-.005 or y+radius > hi[1]+.005):
+            return rejected('A mounting wall is off-center or outside the rail bounds.', result)
+        if not stations or abs(y-stations[-1][0]) > .005:
+            stations.append((y, []))
+        stations[-1][1].append(2*cylinder['radius'])
+    if any(len(diameters) != 2 for _, diameters in stations):
+        return rejected('A mounting station does not have two distinct bore diameters.', result)
+    expected = {r['dimension']: float(r['value']) for r in spec_rows(part)
+                if r['dimension'] in ('d', 'D', 'P', 'E')}
+
+    def worst(label, values):
+        return max(values, key=lambda v: abs(v-expected[label]))
+
+    result['mounting_station_count'] = len(stations)
+    result['d'] = worst('d', [min(ds) for _, ds in stations])
+    result['D'] = worst('D', [max(ds) for _, ds in stations])
+    result['E'] = worst('E', [stations[0][0]-lo[1], hi[1]-stations[-1][0]])
+    if len(stations) > 1:
+        result['P'] = worst('P', [b[0]-a[0] for a, b in zip(stations, stations[1:])])
+    # Cylinder origins do not encode finite wall depth. h is supplied only by
+    # the separate face-distance probes in check().
+    return result
+
+
+def depth_commands(part, measurement, faces):
+    """Probe each observed counterbore shoulder against the rail top face.
+
+    Use the independent catalog only to select points inside the annular
+    shoulder. The returned distance, never the point separation, supplies h.
+    Missing faces must remain failed measurements in SolidCraft.
+    """
+    actual = rail_measurements(part, measurement, faces)
+    if not all(k in actual for k in ('d', 'D', 'E')):
+        return []
+    spec = {r['dimension']: float(r['value']) for r in spec_rows(part)
+            if r['dimension'] in ('d', 'D', 'h')}
+    bounds = measurement['bodies'][0]['bbox']
+    top = bounds['max'][2]
+    center = (bounds['min'][0] + bounds['max'][0])/2
+    shoulder_x = center + (spec['d'] + spec['D'])/4
+    top_x = center + (actual['D'] + actual['WR'])/4
+    stations = sorted({c['origin'][1] for c in measured_cylinders(faces)})
+    return [{'command': 'inspect.measure', 'params': {'items': [
+        {'type': 'face', 'body': part.code, 'point': [top_x, y, top]},
+        {'type': 'face', 'body': part.code,
+         'point': [shoulder_x, y, top-spec['h']]}]}}
+        for y in stations]
+
+
+def measured_depth(replies, count, expected):
+    """All shoulders must respond; retain the worst error across the rail."""
+    if not count or len(replies) != count:
+        return None
+    values = [reply.get('distance_mm') for reply in replies]
+    if any(isinstance(v, bool) or not isinstance(v, (int, float))
+           or not math.isfinite(v) or v < 0 for v in values):
+        return None
+    return max(values, key=lambda v: abs(v-expected))
+
+
+def block_measurements(measurement):
+    """Measure the block envelope in the rail datum frame (XYZ = W,L,H).
+
+    The protected overall envelope is L_max, not the shorter printed L.
+    H and H1 refer to the rail base datum Z=0, not the block's own height.
+    Refuse incomplete or nonfinite bounds rather than producing false passes.
+    """
+    bounds = closed_bounds(measurement)
+    if bounds is None:
+        return {}
+    lo, hi = bounds
+    return dict(W=hi[0]-lo[0], L_max=hi[1]-lo[1], H=hi[2], H1=lo[2])
+
+
+def block_hole_measurements(part, measurement, faces):
+    """Measure the nominal mounting pattern, independently of design tables.
+
+    Short S blocks have two holes; C blocks have four (pp.116–118).
+    Split cylinder walls are consolidated before counting. No bore depth is
+    inferred from the infinite cylinder's origin.
+    """
+    if not block_measurements(measurement):
+        return {}
+    cylinders = measured_cylinders(faces)
+    expected_count = 2 if part.block[-2] == 'S' else 4
+    if cylinders is None or len(cylinders) != expected_count:
+        return {}
+    if any(abs(c['axis'][2]) < .999999 for c in cylinders):
+        return {}
+    spec = {r['dimension']: float(r['value']) for r in spec_rows(part)
+            if r['dimension'] in ('B', 'B1', 'C', 'hole_d')}
+    bounds = measurement['bodies'][0]['bbox']
+    center_x = sum((bounds['min'][0], bounds['max'][0]))/2
+    center_y = sum((bounds['min'][1], bounds['max'][1]))/2
+    # Check each expected quadrant separately; a bounding rectangle alone can
+    # hide a missing corner or an interior hole.
+    groups = {}
+    for cylinder in cylinders:
+        x, y, _ = cylinder['origin']
+        side = -1 if x < center_x else 1
+        end = 0 if expected_count == 2 else (-1 if y < center_y else 1)
+        if (side, end) in groups:
+            return {}
+        groups[side, end] = cylinder
+    if len({key[0] for key in groups}) != 2:
+        return {}
+
+    def worst(label, values):
+        return max(values, key=lambda value: abs(value-spec[label]))
+
+    result = {'hole_d': worst('hole_d', [2*c['radius'] for c in cylinders]),
+              'B': worst('B', [2*abs(c['origin'][0]-center_x) for c in cylinders]),
+              'B1': worst('B1', [min(c['origin'][0]-bounds['min'][0],
+                                     bounds['max'][0]-c['origin'][0])
+                                for c in cylinders])}
+    if expected_count == 4:
+        result['C'] = worst('C', [2*abs(c['origin'][1]-center_y) for c in cylinders])
+    elif any(abs(c['origin'][1]-center_y) > .005 for c in cylinders):
+        return {}
+    return result
+
+
+def block_clearance_commands(part, measurement):
+    """Measure N on both sides using the actual finite clearance walls.
+
+    Catalog coordinates select faces only. Their separation comes from the
+    host; an off-center opening must fail even when its width is correct.
+    The section is below the rail top and above the block bottom, away from
+    the nominal mounting holes. Missing walls remain failed measurements.
+    """
+    if closed_bounds(measurement) is None:
+        return []
+    spec = {r['dimension']: float(r['value']) for r in spec_rows(part)
+            if r['dimension'] in ('W', 'H1')}
+    # WR and HR select the rail-facing surfaces; neither is a block check.
+    rail = {r['dimension']: float(r['value']) for r in SPEC
+            if r['model'] == part.block and r['dimension'] in ('WR', 'HR')}
+    height = (spec['H1'] + rail['HR'])/2
+    lo, hi = closed_bounds(measurement)
+    center_x = (lo[0]+hi[0])/2
+    center_y = (lo[1]+hi[1])/2
+    return [{'command': 'inspect.measure', 'params': {'items': [
+        {'type': 'face', 'body': part.code,
+         'point': [center_x+side*spec['W']/2, center_y, height]},
+        {'type': 'face', 'body': part.code,
+         'point': [center_x+side*rail['WR']/2, center_y, height]}]}}
+        for side in (-1, 1)]
+
+
+def block_depth_commands(part, measurement, faces):
+    """Measure blind nominal holes from the top land to the finite floor.
+
+    Only QEH has a printed blind depth. Cylinder origins locate the hole
+    axis, never its floor. Points select faces; SolidCraft supplies distance.
+    Through holes have no floor and must not acquire an inferred depth.
+    """
+    spec = {r['dimension']: float(r['value']) for r in spec_rows(part)
+            if r['dimension'] in ('hole_depth', 'hole_d')}
+    if 'hole_depth' not in spec:
+        return []
+    actual = block_hole_measurements(part, measurement, faces)
+    if not all(k in actual for k in ('B', 'B1', 'hole_d')):
+        return []
+    bounds = measurement['bodies'][0]['bbox']
+    top = bounds['max'][2]
+    center_x = (bounds['min'][0]+bounds['max'][0])/2
+    commands = []
+    for cylinder in measured_cylinders(faces):
+        x, y, _ = cylinder['origin']
+        # The outward land lies halfway between the bore rim and block edge.
+        edge = bounds['min'][0] if x < center_x else bounds['max'][0]
+        sign = -1 if x < center_x else 1
+        land_x = (x+sign*actual['hole_d']/2+edge)/2
+        commands.append({'command': 'inspect.measure', 'params': {'items': [
+            {'type': 'face', 'body': part.code, 'point': [land_x, y, top]},
+            {'type': 'face', 'body': part.code,
+             'point': [x, y, top-spec['hole_depth']]}]}})
+    return commands
+
+
+def assembly_measurements(part, measurement):
+    """Check the ordered number of bodies independently of the recipe.
+
+    The rail is identified by the lowest Z bound. All blocks must be closed
+    and disjoint in Y. Retain the worst residual so one correct block cannot
+    hide an incorrect sibling. Finite hole and shoulder probes run separately.
+    """
+    bodies = measurement.get('bodies', [])
+    if part.count < 1 or len(bodies) != part.count + 1:
+        return {}
+    bounds = [closed_bounds({'bodies': [body]}) for body in bodies]
+    if any(bound is None for bound in bounds):
+        return {}
+    ordered = sorted(zip(bounds, bodies), key=lambda item: item[0][0][2])
+    (rail_lo, rail_hi), rail = ordered[0]
+    blocks = sorted(ordered[1:], key=lambda item: item[0][0][1])
+    if rail_hi[2] >= min(bound[1][2] for bound, _ in blocks):
+        return {}
+    if any(a[0][1][1] >= b[0][0][1] for a, b in zip(blocks, blocks[1:])):
+        return {}
+    # The display arrangement is not a catalog dimension, but every block
+    # must engage this rail. Compare observed bounds rather than reader tables.
+    rail_center_x = (rail_lo[0] + rail_hi[0]) / 2
+    for (lo, hi), _ in blocks:
+        if lo[1] < rail_lo[1] or hi[1] > rail_hi[1]:
+            return {}
+        if abs((lo[0] + hi[0]) / 2 - rail_center_x) > .005:
+            return {}
+        if lo[0] > rail_lo[0] or hi[0] < rail_hi[0]:
+            return {}
+        if lo[2] >= rail_hi[2]:
+            return {}
+    actual = dict(WR=rail_hi[0]-rail_lo[0], HR=rail_hi[2]-rail_lo[2],
+                  rail_length=rail_hi[1]-rail_lo[1])
+    expected = {r['dimension']: float(r['value']) for r in spec_rows(part)
+                if r['dimension'] in ('W', 'H', 'H1', 'L_max')}
+    probes = [block_measurements({'bodies': [body]}) for _, body in blocks]
+    for label, value in expected.items():
+        actual[label] = max((probe[label] for probe in probes),
+                            key=lambda observed: abs(observed-value))
+    return actual
+
+
+def assembly_components(part, measurement):
+    """Return validated selector/body pairs for checking and offline diagnosis.
+
+    Invalid or ambiguous engagement yields no selection. This shares the
+    checker selection with diagnostics so display names cannot mask a drift.
+    """
+    if not assembly_measurements(part, measurement):
+        return []
+    rail, *blocks = sorted(measurement['bodies'], key=lambda b: b['bbox']['min'][2])
+    bodies = [rail, *sorted(blocks, key=lambda b: b['bbox']['min'][1])]
+    return [('Rail' if index == 0 else f'Block{index}', body)
+            for index, body in enumerate(bodies)]
+
+
+def assembly_check(part, design, out):
+    """Inspect each observed body by its recipe selector, including finite shoulders.
+
+    Body order and display placement do not establish dimensions. A missing
+    probe on either block remains unavailable; the other block cannot mask it.
+    """
+    measurement = run_measure(design, [
+        {'command': 'inspect.measure', 'params': {}},
+    ], out, 'qe-assembly')[0]
+    actual = assembly_measurements(part, measurement)
+    if not actual:
+        rows = evaluate(part, {})
+        save_assembly_diagnostic(part, measurement, out, rows)
+        return rows
+    # Host display names can be absent, duplicated or replaced by ordering
+    # codes. Recipe selectors are stable: Rail, then Block1..BlockN in Y order.
+    selected = assembly_components(part, measurement)
+    expected = {r['dimension']: float(r['value']) for r in spec_rows(part)}
+    components = []
+    for index, (selector, body) in enumerate(selected):
+        component = replace(part, kind='rail' if index == 0 else 'block',
+                            code=selector)
+        # Assembly recipes explicitly name the rail Rail. The insertion host
+        # can report ordering codes as display names for any component; face
+        # selectors must use recipe names, including finite-depth probes.
+        # check() uses independent catalog rows and finite face probes.
+        observed = {}
+        check(component, design, out, measurement={'bodies': [body]}, measured=observed)
+        components.append(observed)
+    actual.update(components[0])
+    block_labels = {r['dimension'] for r in spec_rows(replace(part, kind='block'))}
+    for label in block_labels:
+        if all(probe.get(label) is not None for probe in components[1:]):
+            actual[label] = max((probe[label] for probe in components[1:]),
+                                key=lambda value: abs(value-expected[label]))
+        else:
+            actual.pop(label, None)
+    rows = evaluate(part, actual)
+    save_assembly_diagnostic(part, measurement, out, rows)
+    return rows
+
+
+def save_assembly_diagnostic(part, measurement, out, rows):
+    """Attach selection and finite-probe evidence to each real assembly check.
+
+    Read only this process's saved replies; missing replies stay unavailable.
+    No extra host call is needed and no synthetic geometry is introduced.
+    """
+    from .diagnose_assembly import report
+    folder = Path(out)
+    if not folder.is_dir():
+        return
+    pid = os.getpid()
+    faces = {}
+    for selector, _ in assembly_components(part, measurement):
+        name = "qe-rail" if selector == "Rail" else "qe-block"
+        path = folder / f"{name}-{selector}.{pid}.measure.res.json"
+        if path.exists():
+            replies = json.loads(path.read_text())
+            if len(replies) > 1:
+                faces[selector] = replies[1]
+    diagnostic = report(part.code, measurement, faces)
+    depth = folder / f"qe-rail-depth-Rail.{pid}.measure.res.json"
+    diagnostic["rail_depth_replies"] = json.loads(depth.read_text()) if depth.exists() else None
+    diagnostic["rail_rows"] = [list(row) for row in rows.rows
+                               if row[1] in RAIL_DIMENSIONS]
+    path = folder / f"qe-assembly-diagnostic-{part.code}.{pid}.json"
+    path.write_text(json.dumps(diagnostic, indent=2) + "\n")
+
+
+def check(part, design, out, measurement=None, measured=None):
+    if part.kind == 'assembly':
+        return assembly_check(part, design, out)
+    # Assembly components share a process and output directory. Preserve each
+    # selector's requests and replies instead of overwriting the previous
+    # block's inspection artifacts. Standalone filenames remain unchanged.
+    def probe_name(name):
+        if measurement is not None:
+            return name + '-' + part.code
+        return name
+
+    if part.kind == 'block':
+        result = run_measure(design, [
+            {'command': 'inspect.measure', 'params': {}},
+            {'command': 'model.faces', 'params': {'body': part.code}},
+        ], out, probe_name('qe-block'))
+        observed = measurement if measurement is not None else result[0]
+        actual = block_measurements(observed)
+        faces = inspected_faces(result[1])
+        actual.update(block_hole_measurements(part, observed, faces))
+        clearance = block_clearance_commands(part, observed)
+        if clearance:
+            replies = run_measure(design, clearance, out, probe_name('qe-block-clearance'))
+            expected = next(float(r['value']) for r in spec_rows(part)
+                            if r['dimension'] == 'N')
+            actual['N'] = measured_depth(replies, len(clearance), expected)
+        commands = block_depth_commands(part, observed, faces)
+        if commands:
+            depths = run_measure(design, commands, out, probe_name('qe-block-depth'))
+            expected = next(float(r['value']) for r in spec_rows(part)
+                            if r['dimension'] == 'hole_depth')
+            actual['hole_depth'] = measured_depth(depths, len(commands), expected)
+        if measured is not None:
+            measured.update(actual)
+        return evaluate(part, actual)
+    result = run_measure(design, [
+        {'command': 'inspect.measure', 'params': {}},
+        {'command': 'model.faces', 'params': {'body': part.code}},
+    ], out, probe_name('qe-rail'))
+    faces = inspected_faces(result[1])
+    observed = measurement if measurement is not None else result[0]
+    diagnostic = {}
+    actual = rail_measurements(part, observed, faces, diagnostic)
+    if diagnostic['rejection'] is not None:
+        actual['rail_inspection_error'] = diagnostic['rejection']
+    commands = depth_commands(part, observed, faces)
+    if commands:
+        depths = run_measure(design, commands, out, probe_name('qe-rail-depth'))
+        expected = next(float(r['value']) for r in spec_rows(part)
+                        if r['dimension'] == 'h')
+        actual['h'] = measured_depth(depths, len(commands), expected)
+        if actual['h'] is None:
+            actual['rail_inspection_error'] = (
+                'Counterbore shoulder inspection did not return one finite '
+                'nonnegative distance per mounting station.')
+    if measured is not None:
+        measured.update(actual)
+    return evaluate(part, actual)

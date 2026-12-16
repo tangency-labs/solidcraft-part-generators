@@ -1,0 +1,35 @@
+id = "hiwin.qe.guideway"
+name = "HIWIN QE quiet low-profile guideway"
+version = "0.1.0"
+kind = "generator"
+min_host_version = "0.55.0"
+preview_code = "QEH15CAZAC"
+
+[entry]
+parse = "guideway:parse"
+check = "check:check"
+shots = "shots"
+
+[declares]
+labels = ["QE linear guideway"]
+keywords = ["linear guide", "SynchMotion", "low profile"]
+vendor = "HIWIN"
+
+[[declares.matches]]
+id = "qe-guideway"
+generator = "qe-guideway"
+pattern = '^(?:QE[HW](?:15|20|25|30|35)[SC][AB]|(?:EG|QE)R(?:15|20|25|30|35)[RUT])[A-Z0-9+]*$'
+flags = "i"
+confidence = "possible"
+params = {}
+examples = ["QEH15CAZAC", "QEW15CA2R1000ZAP", "EGR15R1000C"]
+negative_examples = ["QHH25CAZAC", "MGN15C", "QEH40CAZAC"]
+
+[inputs]
+size = { choices = ["15", "20", "25", "30", "35"] }
+block_type = { choices = ["H", "W"] }
+load_type = { choices = ["S", "C"] }
+mounting = { choices = ["A", "B"] }
+
+[guarantee]
+not_guaranteed = ["Block envelope and rectangular rail clearance are appearance, approximate; flange and raceway profiles are simplified.", "Mass is a GAP: no cited density in the chapter.", "Seals, nipples, end caps, retainers, balls and raceways are not modeled.", "Bottom-mount rails and special E variants require additional drawings.", "Incompatible cut lengths retain explicit end-distance GAPs."]

@@ -1,0 +1,49 @@
+# HIWIN QE quiet low-profile guideway
+
+`hiwin.qe.guideway` 0.1.0 models blocks, rails and assemblies of one through
+four blocks. Source: HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-6,
+printed pages 108-118. Status: needs review. Not made, endorsed or checked by HIWIN.
+
+## Coverage
+
+Thirty block rows cover QEH square top mounting A and QEW flange mounting
+A/B, short S and standard C loads, sizes 15/20/25/30/35. Rail prefixes are
+EGR and QER, with R/U mounting and lengths 100-4000 mm. Stainless M applies
+only to size 15. Block preload is Z0/ZA and assembly preload also permits ZB;
+accuracy is C/H/P, with SP/UP for assemblies. Rail set suffixes II/III/IV
+are metadata. ZZ/DD/KK protection selects the printed envelope; RC is metadata.
+
+The six recipes retain their existing geometry. Blocks use approximate
+rectangular envelopes and rail clearances, with nominal mounting bores.
+Rails have nominal through holes and counterbores. Assemblies place blocks
+in equal length cells for display. These arrangements are not installation guidance.
+
+## Checks
+
+The checker reads cited catalog data independently of the design tables.
+It measures rail D, h, d, P and E from the rail body, including in assemblies,
+and block mounting patterns, blind depths and clearances from their bodies.
+Missing measurements fail. Offline regressions exercise all 21 previously
+reported assembly rail failures, malformed inspection replies and dimension defects.
+Host geometry verification runs in CI; no Checked or Reviewed claim is made.
+
+`codes.txt` samples all 120 shared block/protection configurations and every
+rail size, topology, material and suffix, plus endpoint lengths for each type.
+Exhaustive grammar tests run without building geometry.
+
+## Gaps
+
+Printed G, H2, H3, K1, K2, L, L1, T and T1 retain explicit GAP rows where
+geometry does not represent them. Printed masses remain GAPs: no density is
+assumed. Incompatible cut lengths retain E GAPs because no cut-end rule is
+published. End-view references are cited, but their schematic projections
+include rail and hardware; no matching model outline proof is claimed.
+Flanges, raceways, seals, nipples, end caps, retainers and balls are simplified
+or absent. These limitations prevent a claim of full catalog conformity.
+
+## Out of scope
+
+Special E geometry needs a customer drawing. Bottom mounting T has no dimension
+table in this chapter. More than four blocks per rail and overlapping block
+arrangements are refused. Unlisted sizes, square bottom mounting B, stainless
+above size 15 and invalid ordering combinations are refused with the catalog rule.
