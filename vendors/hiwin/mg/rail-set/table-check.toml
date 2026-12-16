@@ -1,0 +1,69 @@
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S4"
+page = 88
+pdf_page = 91
+key_template = "MGN{size}{block}"
+row_pattern = "MGN(?:7|9|12|15)[CH]"
+key_header = "Model"
+header_y = [217, 223]
+body_y = [0, 216]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "Mxl", "H2", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "G", "Gn", "LMax", "Block", "Rail", "MR", "MP", "MY"]
+[table.rules.Gn]
+strip_prefix = ["Ø"]
+[table.rules.Gn.by_key.MGN15C]
+thread = "M"
+[table.rules.Gn.by_key.MGN15H]
+thread = "M"
+[table.value_templates]
+"M" = "{M}x{M_depth}"
+[table.header_bands]
+"Block" = [226, 228]
+"Rail" = [226, 228]
+"MR" = [226, 228]
+"MP" = [226, 228]
+"MY" = [226, 228]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"H2" = "H2"
+"G" = "G"
+"Lmax" = "LMax"
+"Gn" = "Gn"
+"M" = "Mxl"
+"block_kg" = "Block"
+
+[[table]]
+csv = "data/rails.csv"
+source = "S4"
+page = 88
+pdf_page = 91
+key_template = "MGN{size}C"
+row_pattern = "MGN(?:7|9|12|15)[CH]"
+key_header = "Model"
+header_y = [217, 223]
+body_y = [0, 216]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "Mxl", "H2", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "G", "Gn", "LMax", "Block", "Rail", "MR", "MP", "MY"]
+[table.header_bands]
+"Rail" = [226, 228]
+"Block" = [226, 228]
+"MR" = [226, 228]
+"MP" = [226, 228]
+"MY" = [226, 228]
+[table.columns]
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"Es" = "E"
+"rail_kgm" = "Rail"
