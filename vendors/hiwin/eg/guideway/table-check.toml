@@ -1,0 +1,476 @@
+# Printed dimensions and weights: square, tapped flange, and through-hole flange.
+# Shared cells lie halfway between each short/long model pair (8.51 pt).
+
+[[table]]
+csv = "data/egh.csv"
+source = "S15"
+page = 57
+pdf_page = 60
+key_template = "EGH{size}CA"
+row_pattern = "EGH[0-9]+CA"
+header_y = [271, 273]
+body_y = [90, 260]
+shared_distance = 9
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+[table.header_bands]
+"Block" = [287, 290]
+"Rail" = [287, 290]
+"MR" = [285, 288]
+"MP" = [285, 288]
+"MY" = [285, 288]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"L1_ca" = "L1"
+"L_ca" = "L"
+"K1_ca" = "K1"
+"C_ca" = "C"
+"M" = "Mxl"
+[table.value_templates]
+"M" = "{M}x{l}"
+
+[[table]]
+csv = "data/egh.csv"
+source = "S15"
+page = 57
+pdf_page = 60
+key_template = "EGH{size}SA"
+row_pattern = "EGH[0-9]+SA"
+header_y = [271, 273]
+body_y = [90, 260]
+shared_distance = 9
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+[table.header_bands]
+"Block" = [287, 290]
+"Rail" = [287, 290]
+"MR" = [285, 288]
+"MP" = [285, 288]
+"MY" = [285, 288]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"L1_sa" = "L1"
+"L_sa" = "L"
+"K1_sa" = "K1"
+"M" = "Mxl"
+[table.value_templates]
+"M" = "{M}x{l}"
+
+[[table]]
+csv = "data/rails.csv"
+source = "S15"
+page = 57
+pdf_page = 60
+key_template = "EGH{size}CA"
+row_pattern = "EGH[0-9]+CA"
+header_y = [271, 273]
+body_y = [90, 260]
+shared_distance = 9
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+[table.header_bands]
+"Block" = [287, 290]
+"Rail" = [287, 290]
+"MR" = [285, 288]
+"MP" = [285, 288]
+"MY" = [285, 288]
+[table.columns]
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"Es" = "E"
+"bolt" = "(mm)"
+
+[[table]]
+csv = "data/masses.csv"
+source = "S15"
+page = 57
+pdf_page = 60
+key_template = "EGH{size}SA"
+row_pattern = "EGH[0-9]+SA"
+header_y = [271, 273]
+body_y = [90, 260]
+shared_distance = 9
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+row_page = "p.57 Weight columns"
+[table.header_bands]
+"Block" = [287, 290]
+"Rail" = [287, 290]
+"MR" = [285, 288]
+"MP" = [285, 288]
+"MY" = [285, 288]
+[table.columns]
+"short_kg" = "Block"
+"rail_kg_m" = "Rail"
+
+[[table]]
+csv = "data/masses.csv"
+source = "S15"
+page = 57
+pdf_page = 60
+key_template = "EGH{size}CA"
+row_pattern = "EGH[0-9]+CA"
+header_y = [271, 273]
+body_y = [90, 260]
+shared_distance = 9
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+row_page = "p.57 Weight columns"
+[table.header_bands]
+"Block" = [287, 290]
+"Rail" = [287, 290]
+"MR" = [285, 288]
+"MP" = [285, 288]
+"MY" = [285, 288]
+[table.columns]
+"long_kg" = "Block"
+"rail_kg_m" = "Rail"
+
+[[table]]
+csv = "data/egw.csv"
+source = "S15"
+page = 58
+pdf_page = 61
+key_template = "EGW{size}CA"
+row_pattern = "EGW[0-9]+CA"
+header_y = [272, 274]
+body_y = [90, 260]
+shared_distance = 9
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+[table.header_bands]
+"Block" = [287, 290]
+"Rail" = [287, 290]
+"MR" = [285, 288]
+"MP" = [285, 288]
+"MY" = [285, 288]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"L1_ca" = "L1"
+"L_ca" = "L"
+"K1_ca" = "K1"
+"C_ca" = "C"
+"T1" = "T1"
+"M" = "M"
+
+[[table]]
+csv = "data/egw.csv"
+source = "S15"
+page = 58
+pdf_page = 61
+key_template = "EGW{size}SA"
+row_pattern = "EGW[0-9]+SA"
+header_y = [272, 274]
+body_y = [90, 260]
+shared_distance = 9
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+[table.header_bands]
+"Block" = [287, 290]
+"Rail" = [287, 290]
+"MR" = [285, 288]
+"MP" = [285, 288]
+"MY" = [285, 288]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"L1_sa" = "L1"
+"L_sa" = "L"
+"K1_sa" = "K1"
+"T1" = "T1"
+"M" = "M"
+
+[[table]]
+csv = "data/rails.csv"
+source = "S15"
+page = 58
+pdf_page = 61
+key_template = "EGW{size}CA"
+row_pattern = "EGW[0-9]+CA"
+header_y = [272, 274]
+body_y = [90, 260]
+shared_distance = 9
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+[table.header_bands]
+"Block" = [287, 290]
+"Rail" = [287, 290]
+"MR" = [285, 288]
+"MP" = [285, 288]
+"MY" = [285, 288]
+[table.columns]
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"Es" = "E"
+"bolt" = "(mm)"
+
+[[table]]
+csv = "data/masses.csv"
+source = "S15"
+page = 58
+pdf_page = 61
+key_template = "EGW{size}SA"
+row_pattern = "EGW[0-9]+SA"
+header_y = [272, 274]
+body_y = [90, 260]
+shared_distance = 9
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+row_page = "p.58-59 Weight columns"
+[table.header_bands]
+"Block" = [287, 290]
+"Rail" = [287, 290]
+"MR" = [285, 288]
+"MP" = [285, 288]
+"MY" = [285, 288]
+[table.columns]
+"short_kg" = "Block"
+"rail_kg_m" = "Rail"
+
+[[table]]
+csv = "data/masses.csv"
+source = "S15"
+page = 58
+pdf_page = 61
+key_template = "EGW{size}CA"
+row_pattern = "EGW[0-9]+CA"
+header_y = [272, 274]
+body_y = [90, 260]
+shared_distance = 9
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+row_page = "p.58-59 Weight columns"
+[table.header_bands]
+"Block" = [287, 290]
+"Rail" = [287, 290]
+"MR" = [285, 288]
+"MP" = [285, 288]
+"MY" = [285, 288]
+[table.columns]
+"long_kg" = "Block"
+"rail_kg_m" = "Rail"
+
+[[table]]
+csv = "data/egw.csv"
+source = "S15"
+page = 59
+pdf_page = 62
+key_template = "EGW{size}CB"
+row_pattern = "EGW[0-9]+CB"
+header_y = [272, 274]
+body_y = [90, 260]
+shared_distance = 9
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+[table.header_bands]
+"Block" = [287, 290]
+"Rail" = [287, 290]
+"MR" = [285, 288]
+"MP" = [285, 288]
+"MY" = [285, 288]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"L1_ca" = "L1"
+"L_ca" = "L"
+"K1_ca" = "K1"
+"C_ca" = "C"
+"T1" = "T1"
+"hole_d_b" = "M"
+[table.rules.hole_d_b]
+strip_prefix = ["Ø"]
+
+[[table]]
+csv = "data/egw.csv"
+source = "S15"
+page = 59
+pdf_page = 62
+key_template = "EGW{size}SB"
+row_pattern = "EGW[0-9]+SB"
+header_y = [272, 274]
+body_y = [90, 260]
+shared_distance = 9
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+[table.header_bands]
+"Block" = [287, 290]
+"Rail" = [287, 290]
+"MR" = [285, 288]
+"MP" = [285, 288]
+"MY" = [285, 288]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"L1_sa" = "L1"
+"L_sa" = "L"
+"K1_sa" = "K1"
+"T1" = "T1"
+"hole_d_b" = "M"
+[table.rules.hole_d_b]
+strip_prefix = ["Ø"]
+
+[[table]]
+csv = "data/rails.csv"
+source = "S15"
+page = 59
+pdf_page = 62
+key_template = "EGW{size}CB"
+row_pattern = "EGW[0-9]+CB"
+header_y = [272, 274]
+body_y = [90, 260]
+shared_distance = 9
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+[table.header_bands]
+"Block" = [287, 290]
+"Rail" = [287, 290]
+"MR" = [285, 288]
+"MP" = [285, 288]
+"MY" = [285, 288]
+[table.columns]
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"Es" = "E"
+"bolt" = "(mm)"
+
+[[table]]
+csv = "data/masses.csv"
+source = "S15"
+page = 59
+pdf_page = 62
+key_template = "EGW{size}SB"
+row_pattern = "EGW[0-9]+SB"
+header_y = [272, 274]
+body_y = [90, 260]
+shared_distance = 9
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+row_page = "p.58-59 Weight columns"
+[table.header_bands]
+"Block" = [287, 290]
+"Rail" = [287, 290]
+"MR" = [285, 288]
+"MP" = [285, 288]
+"MY" = [285, 288]
+[table.columns]
+"short_kg" = "Block"
+"rail_kg_m" = "Rail"
+
+[[table]]
+csv = "data/masses.csv"
+source = "S15"
+page = 59
+pdf_page = 62
+key_template = "EGW{size}CB"
+row_pattern = "EGW[0-9]+CB"
+header_y = [272, 274]
+body_y = [90, 260]
+shared_distance = 9
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "MR", "MP", "MY", "Block", "Rail"]
+row_page = "p.58-59 Weight columns"
+[table.header_bands]
+"Block" = [287, 290]
+"Rail" = [287, 290]
+"MR" = [285, 288]
+"MP" = [285, 288]
+"MY" = [285, 288]
+[table.columns]
+"long_kg" = "Block"
+"rail_kg_m" = "Rail"
+
+# Table 2-2-22 is transposed: the CSV size selects the printed model column.
+[[table]]
+csv = "data/rails.csv"
+source = "S15"
+page = 56
+pdf_page = 59
+key_header = "Item"
+key_template = "Pitch(P)"
+row_pattern = "Pitch\\(P\\)"
+header_y = [327, 329]
+body_y = [169, 186]
+label_column = "size"
+value_column = "P"
+[table.columns]
+"15" = "EGR15"
+"20" = "EGR20"
+"25" = "EGR25"
+"30" = "EGR30"
+"35" = "EGR35"
+
+[[table]]
+csv = "data/rails.csv"
+source = "S15"
+page = 56
+pdf_page = 59
+key_header = "Item"
+key_template = "DistancetoEnd(E"
+row_pattern = "DistancetoEnd\\(E"
+header_y = [327, 329]
+body_y = [169, 172]
+label_column = "size"
+value_column = "Es"
+anchors = [")"]
+[table.header_bands]
+")" = [170, 172]
+[table.columns]
+"15" = "EGR15"
+"20" = "EGR20"
+"25" = "EGR25"
+"30" = "EGR30"
+"35" = "EGR35"

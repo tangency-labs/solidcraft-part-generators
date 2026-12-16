@@ -36,7 +36,9 @@ One design per model (`parametric/ag-20h`, `ag-25c`, `ag-25h`, `ag-30c`, `ag-30h
 
 ## Conflicts
 
-The table prints H2 and H3, which locate the same end port from the two rail bases, so they should add up to H. They do not for
-any size. The model follows H2 and every H3 row is shown as CONFLICT. See `data/conflicts.csv`.
+H2 locates the end port from its own rail base. H3 locates the other carriage's round side screw (the K2 feature) from that same base. The carriages are the same part turned over: X screws use the upper Y rail base, and Y screws use the lower X rail base, at both end caps.
+AG20H follows printed H3 = 34 mm as a normal check; the drawing shows about 33.0 mm, but the printed value wins.
+AG25C and AG25H use H - H3 = 39 mm: printed 31, drawn 39 from the same base; it fits when measured from the other rail base.
+AG30C and AG30H use H - H3 = 50.8 mm as an inference from AG25, not a measurement of an AG30 drawing. Printed 31.2 conflicts with inferred 50.8 from the same base; it fits when measured from the other rail base. These four printed values remain CONFLICT rows in `data/conflicts.csv`.
 
 Seals, balls and retainers are not modeled. See `not_guaranteed` in `generator.toml`.
