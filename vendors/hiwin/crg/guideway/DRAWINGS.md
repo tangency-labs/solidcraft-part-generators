@@ -107,3 +107,26 @@ and the right at Y=49.999701 mm with W=100. The former approximate symmetric
 inset in data/corners.csv. These are drawn-only readings scaled by W, not
 printed dimensions. Printed W and T stay exact. The channel clearance is
 unchanged. See the proof notes for this asymmetry.
+
+## Local steel steps (size 35)
+
+Read with pypdf vectors only from the cited cached PDF. The proof hook's
+printed-datum registration is unchanged: W/H for blocks, WR/HR for the rail,
+center Y=0 and base Z=0, with independent axis scales. These paths connect
+to the steel perimeter, rather than the separate seal or end-plate strokes.
+They therefore change the recipe; no proof filter excludes them.
+
+On p.183, CRGH's top flats run from |Y|=7.400 to 17.000 at Z=54.500,
+with 0.500 mm diagonal transitions to the H=55 shoulders and center land.
+Page 184 repeats those flats at Z=47.500 under H=48. Normalize horizontal
+coordinates by W=70 and depth by the corresponding printed H (steps.csv).
+CRGL's left wall is Y=-34.499494. Its upper transition runs from
+(-35,43.000331) to (-34.499890,42.500512). This is a local shoulder,
+independent of printed T=18; the reader retains T for the mounting holes.
+Normalize these drops by H=48 and the side inset by W=70.
+
+The p.183 rail perimeter has twin base flats between |Y|=3.7493 and 8.2497
+at Z=0.497062, with transitions to Z=0 at |Y|=3.2496 and 8.7495.
+Normalize Y by WR=34 and Z by HR=30.2. The small central curved base
+mark remains unmodeled. The existing raceway lips and channel are unchanged.
+All new values are drawn-only, not printed dimensions or tolerances.

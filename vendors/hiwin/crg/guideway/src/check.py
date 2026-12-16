@@ -120,7 +120,7 @@ def rail_rows(rows, part, boxes, faces):
         if abs(bore['radius'] - max(c['radius'] for c in bores)) > TOL:
             continue
         x0, y0, _ = bore['origin']
-        patches = [z for z, x, y in levels(rail_faces)
+        patches = [z for z, x, y in levels(rail_faces, direction=1)
                    if top is not None and box['min'][2] + TOL < z < top - TOL
                    and (x-x0)**2 + (y-y0)**2 < bore['radius']**2]
         floor_count += bool(patches)

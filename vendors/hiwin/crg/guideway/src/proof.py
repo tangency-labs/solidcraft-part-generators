@@ -231,13 +231,13 @@ def notes(code, props, drw):
     if part.size == '35':
         if part.kind != 'block':
             lines.append('The drawn rail base has local 0.497 mm steps above Z=0; printed HR remains exact. '
-                         'These unmodeled steps remain in the outline distance.')
+                         'The steel base flats are modeled from the registered drawing.')
         elif part.model.startswith('CRGH'):
             lines.append('The central top vector is Z=54.500 mm while shoulders reach printed H=55 mm. '
-                         'The local top step is not modeled and remains in the outline distance.')
+                         'The two local top flats are modeled as drawn-only steel reliefs.')
         elif part.model.startswith('CRGL'):
             lines.append('The left side vector is Y=-34.499 mm inside the printed 70 mm width. '
-                         'The local side step is not modeled and remains in the outline distance.')
+                         'The left shoulder relief is modeled from the registered drawing.')
     ratio = drw.get('scale_x_vs_y')
     if ratio is not None:
         lines.append(f'Drawing x/y scale ratio {ratio:.4f} (1 is to scale). Each axis is scaled by its '

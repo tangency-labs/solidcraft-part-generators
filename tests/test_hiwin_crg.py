@@ -813,7 +813,7 @@ class Checker(unittest.TestCase):
                         else:
                             floor = next(f for f in changed['Rail']
                                          if f.get('plane_normal') and
-                                         abs(f['plane_normal'][2]) > .999999 and
+                                         f['plane_normal'][2] > .999999 and
                                          0 < f['centroid'][2] < float(reader.RAILS[size]['HR']))
                             floor['centroid'][2] += .1
                         self.assertTrue(failures(check.evaluate(part, measured, changed)), defect)
@@ -898,7 +898,7 @@ class Checker(unittest.TestCase):
                 moved = copy.deepcopy(faces)
                 holes = [f['cylinder'] for f in moved['Block 1']
                          if 'cylinder' in f and f['cylinder']['axis'] == [0., 0., 1.]]
-                corner = min((h for h in holes if h['origin'][1] != 0),
+                corner = min((h for h in holes if h['origin'][1] != 0 and abs(h['radius'] - float(reader.BLOCKS[model]['nominal_M'])/2) < .001),
                              key=lambda h: h['origin'][0])
                 corner['origin'][0] += 1
                 rows = check.evaluate(part, measurement, moved)
@@ -1169,3 +1169,15 @@ class AssemblyCoverageTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+class DrawnSteelSteps(unittest.TestCase):
+    def test_top_flats_preserve_printed_height(self):
+        for model in reader.BLOCKS:
+            v = layout.block(model)
+            self.assertGreater(v['blk_top'] - v['td'] - v['blk_bot'], 0)
+            if model.startswith('CRGW'):
+                self.assertEqual(v['td'], 0)
+            else:
+                self.assertGreater(v['td'], 0)
+        self.assertAlmostEqual(layout.block('CRGH35CA')['td'], .5, places=3)
+        self.assertAlmostEqual(layout.block('CRGL35CA')['td'], .5, places=3)

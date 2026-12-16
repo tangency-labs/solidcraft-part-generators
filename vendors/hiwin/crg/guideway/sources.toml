@@ -695,3 +695,12 @@ source = ["S185"]
 page = "185, end view"
 status = "measured"
 note = "Left wall reads Y=-49.500222 mm below T against W/2=50 mm in the size-35 drawing. The right wall is drawn flush and uses zero inset. Printed W and T remain exact."
+
+[[dimension]]
+id = 82
+item = "Local steel reliefs in size-35 end views"
+source = ["S183", "S184"]
+value = "data/steps.csv"
+page = "183-184, end views"
+status = "measured"
+note = "data/steps.csv records normalized vector readings: CRGH two top flats, CRGL left shoulder transition, and rail twin base flats. Registered by printed W/H or WR/HR, independently on each axis. Drawn-only; scaled to other sizes. Printed envelopes are unchanged."

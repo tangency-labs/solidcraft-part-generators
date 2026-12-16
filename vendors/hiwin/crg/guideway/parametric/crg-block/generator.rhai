@@ -257,6 +257,11 @@ fn block_values(values, item) {
     values = put(values, "flange_t", flange_t);
     values = put(values, "inset", inset);
     values = put(values, "inset_r", num(table("corners", model.sub_string(0, 4), "right_inset_ratio")) * width);
+    let step_height = num(table("blocks", model, "H"));
+    let step_t = num(table("blocks", model, "T"));
+    values = put(values, "ls", if model.sub_string(0, 4) == "CRGL" { step_height*0.104167 } else { step_t });
+    values = put(values, "ld", if model.sub_string(0, 4) == "CRGL" { step_height*0.114583 } else { step_t });
+    values = put(values, "td", if model.sub_string(0, 4) == "CRGH" { step_height*0.009091 } else if model.sub_string(0, 4) == "CRGL" { step_height*0.010411 } else { 0.0 });
     values = put(values, "wing", wing);
     values = put(values, "wing_z", wing_z);
     values = put(values, "tap_dia", tap);

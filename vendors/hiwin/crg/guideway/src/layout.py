@@ -42,6 +42,9 @@ def block(model, protection='SS'):
     cap = float(BLOCKS[f'CRGH{size}CA']['W'])
     depth = float(row['T1'] if flange else row['tap_depth'])
     return {
+        'ls': n['H']*.104167 if model.startswith('CRGL') else n['T'],
+        'ld': n['H']*.114583 if model.startswith('CRGL') else n['T'],
+        'td': n['H']*.009091 if model.startswith('CRGH') else (n['H']*.010411 if model.startswith('CRGL') else 0.),
         'inset_r': float(CORNERS[model[:4]]['right_inset_ratio'])*n['W'],
         'corner_y': float(CORNERS[model[:4]]['y_ratio'])*n['W'],
         'corner_z': float(CORNERS[model[:4]]['z_ratio'])*n['H'],

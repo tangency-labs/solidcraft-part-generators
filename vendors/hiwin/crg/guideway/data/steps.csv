@@ -1,0 +1,5 @@
+feature,u0,u1,u2,u3,depth,source,page,status
+CRGH_top,0.25,0.242857,0.105714,0.098571,0.009091,S183,183,drawn-only
+CRGL_left,0.104167,0.114583,0.00715,0,0,S184,184,drawn-only
+rail_base,0.257353,0.242647,0.110294,0.095588,0.016459,S183,183,drawn-only
+CRGL_top,0.25,0.242857,0.105714,0.098571,0.010411,S184,184,drawn-only
