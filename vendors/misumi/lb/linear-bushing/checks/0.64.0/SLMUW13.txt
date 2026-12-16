@@ -1,0 +1,34 @@
+== SLMUW13
+PASS      one closed body           spec         1  got          1           [S1 p.375]
+PASS      first end axial datum     spec         0  got     0.0000  +-0.005  [S1 p.375] Recipe datum for the catalog length and groove probes
+PASS      outside center Y          spec         0  got     0.0000  +-0.005  [S1 p.375] Nominal sleeve datum; physical eccentricity remains a declared GAP.
+PASS      outside center Z          spec         0  got    -0.0000  +-0.005  [S1 p.375] Nominal sleeve datum; physical eccentricity remains a declared GAP.
+PASS      simplified sleeve volume  spec 1.708e+04  got 17076.6748  +-0.00171359 [S1 p.375] Exact annular sleeve less two retaining grooves and outer end rounds; excludes seals and rolling elements. Geometry consistency only; not a mass check.
+PASS      length0                   spec     60.85  got    60.8500  +-0.15   [S1 p.375] Printed nominal 61 mm; deviations -0.3/+0 mm
+PASS      outer_d1                  spec     22.99  got    22.9920  +-0.008  [S1 p.375] Printed nominal 23 mm; deviations -0.016/+0 mm
+PASS      outer_d2                  spec     22.99  got    22.9920  +-0.008  [S1 p.375] Printed nominal 23 mm; deviations -0.016/+0 mm
+PASS      shaft bore                spec     12.99  got    13.0000  +-0.005  [S1 p.375] Printed nominal 13 mm; deviations -0.01/+0 mm
+PASS      groove_d                  spec        22  got    22.0000  +-0.005  [S1 p.375]
+PASS      groove_w first            spec       1.3  got     1.3000  +-0.005  [S1 p.375]
+PASS      groove_w last             spec       1.3  got     1.3000  +-0.005  [S1 p.375]
+PASS      groove_span               spec     43.15  got    43.4000  +-0.25   [S1 p.375] Printed nominal 43.4 mm; deviations -0.5/+0 mm
+PASS      groove_first_end_land     spec     7.425  got     7.4250  +-0.005  [S1 p.375] Layout check: centered groove pair gives (measured length-B)/2-W; derived from printed dimensions, not an additional catalog tolerance.
+PASS      end_r first               spec       0.8  got     0.8000  +-0.005  [S1 p.375] Radius from native meridian seam edge samples; missing seams fail.
+PASS      end_r last                spec       0.8  got     0.8000  +-0.005  [S1 p.375] Radius from native meridian seam edge samples; missing seams fail.
+PASS      end_r                     spec       0.8  got     0.8000  +-0.005  [S1 p.375] Both end rounds must be measurable.
+GAP       mass_g                    spec        90  got          -           [S1 p.375] DECLARED GAP: No cited material density; internal rolling elements and seals are omitted.
+GAP       dynamic_n                 spec       813  got          -           [S1 p.375] DECLARED GAP: Load ratings require physical testing; not inferred from geometry.
+GAP       static_n                  spec      1570  got          -           [S1 p.375] DECLARED GAP: Load ratings require physical testing; not inferred from geometry.
+GAP       static_moment_nm          spec      11.6  got          -           [S1 p.375] DECLARED GAP: Load ratings require physical testing; not inferred from geometry.
+GAP       eccentricity_max          spec      .015  got          -           [S1 p.375] DECLARED GAP: Physical bearing accuracy is not established by the nominal sleeve and bore.
+GAP       ball_rows                 spec         4  got          -           [S1 p.375] DECLARED GAP: Internal rolling elements are not modeled.
+GAP       outer_material            spec 440C stainless steel equivalent  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       hardness_min_hrc          spec        56  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       balls_material            spec 440C stainless steel equivalent  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       retainer_material         spec Plastic (Duracon M90 equivalent)  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       ambient_min_c             spec       -20  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       ambient_max_c             spec        80  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       seal_material             spec Nitrile rubber  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       seal_min_c                spec       -20  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+GAP       seal_max_c                spec       120  got          -           [S1 p.375] DECLARED GAP: Material certification and operating limits cannot be established from the simplified solid.
+17/17 passed, 15 declared gaps (GAP rows: shown, not counted)

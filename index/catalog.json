@@ -1137,6 +1137,139 @@
    "path": "vendors/misumi/hnt/nut",
    "level": "Checked",
    "sources_hash": "sha256:057571a0fb8f4edd2b95dcad75ed654656b99aea00512facb53a062b0f2daa25"
+  },
+  {
+   "id": "misumi.lb.linear-bushing",
+   "name": "MISUMI US straight and flanged linear bushings",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "MISUMI",
+   "labels": [
+    "Linear bushing",
+    "LMU",
+    "LMUW"
+   ],
+   "keywords": [
+    "linear bearing",
+    "shaft",
+    "bushing"
+   ],
+   "prefixes": [
+    "LMK",
+    "LMKW",
+    "LHFR",
+    "SLHFR",
+    "LMUT",
+    "SLMUT",
+    "LHFS",
+    "SLHFS",
+    "LMU",
+    "LMUW",
+    "SLMU",
+    "SLMUW",
+    "LMU-N",
+    "LMUF-N",
+    "LMUF",
+    "LMUW-N",
+    "LMUWF",
+    "SLMUS",
+    "SLMUWS",
+    "LMUM",
+    "LMUMF",
+    "LMUWM",
+    "LMUWMF",
+    "LMUR",
+    "LMUWR"
+   ],
+   "valid_codes": 200,
+   "matches": [
+    {
+     "id": "straight",
+     "generator": "bushing",
+     "pattern": "^(?:LMUF-N|LMUW-N|LMUWR|LMUR|LMUWMF|SLMUWS|LMU-N|LMUMF|LMUWF|LMUWM|SLMUS|SLMUW|LMUF|LMUM|LMUW|SLMU|LMU)[0-9]+[LGH]?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "LMU12",
+      "LMUW12",
+      "SLMU12",
+      "SLMUW12"
+     ],
+     "negative_examples": [
+      "E-LB12DUU",
+      "LMU12-TAP"
+     ]
+    },
+    {
+     "id": "short",
+     "generator": "bushing",
+     "pattern": "^(?:SLMUT|LMUT)[0-9]+[LGH]?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "LMUT6",
+      "SLMUT20H"
+     ],
+     "negative_examples": [
+      "E-LB12DUU",
+      "LMU12-TAP"
+     ]
+    },
+    {
+     "id": "compact",
+     "generator": "bushing",
+     "pattern": "^(?:LMK|LMKW)[0-9]+[LGH]?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "LMK6",
+      "LMKW16H"
+     ],
+     "negative_examples": [
+      "E-LB12DUU",
+      "LMU12-TAP"
+     ]
+    },
+    {
+     "id": "round-flange",
+     "generator": "bushing",
+     "pattern": "^(?:SLHFR|LHFR)[0-9]+[LGH]?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "LHFR12",
+      "SLHFR20H"
+     ],
+     "negative_examples": [
+      "E-LB12DUU",
+      "LMU12-TAP"
+     ]
+    },
+    {
+     "id": "square-flange",
+     "generator": "bushing",
+     "pattern": "^(?:SLHFS|LHFS)[0-9]+[LGH]?$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {},
+     "examples": [
+      "LHFS12",
+      "SLHFS20H"
+     ],
+     "negative_examples": [
+      "E-LB12DUU",
+      "LMU12-TAP"
+     ]
+    }
+   ],
+   "path": "vendors/misumi/lb/linear-bushing",
+   "level": "Reviewed",
+   "sources_hash": "sha256:fac63c12d04852de71bd900c8ce4f84e4580cdd52ab6db9af87fc4f3091287d3"
   }
  ]
 }

@@ -1,0 +1,15 @@
+E-LB6TUU	`E-LB6TUU` is not a MISUMI US compact straight linear bushings ordering code
+E-LB20TUU	`E-LB20TUU` is not a MISUMI US compact straight linear bushings ordering code
+LMU7	size not in US table
+SLMU50	size not sold for this type
+LMK7	ordering rule: compact shaft sizes are 6, 8, 10, 12 and 16 mm
+LMKW20	`LMKW20` is not a MISUMI US compact straight linear bushings ordering code
+LMUWR3	ordering rule: page 374 black chrome double shaft sizes are 5–30 mm
+LMUWR4	ordering rule: page 374 black chrome double shaft sizes are 5–30 mm
+LHFR7	ordering rule: shaft size must appear in the page 379 single flange table
+LMUT7	ordering rule: short shaft sizes are 6, 8, 10, 12, 13, 16 and 20 mm
+SLMUT25	`SLMUT25` is not a MISUMI US compact straight linear bushings ordering code
+LMU12-STEP	`LMU12-STEP` is not a MISUMI US compact straight linear bushings ordering code
+LMUM12-TAP	`LMUM12-TAP` is not a MISUMI US compact straight linear bushings ordering code
+LHCK12	`LHCK12` is not a MISUMI US compact straight linear bushings ordering code
+LHCKM12	`LHCKM12` is not a MISUMI US compact straight linear bushings ordering code
