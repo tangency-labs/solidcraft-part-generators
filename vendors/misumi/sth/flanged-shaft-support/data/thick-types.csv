@@ -1,0 +1,9 @@
+key,material,surface,long_sleeve,source,page,status
+STHRBN,1018 carbon steel or equivalent,Black oxide,false,S296,296,needs_review
+STHRN,1018 carbon steel or equivalent,Electroless nickel plating,false,S296,296,needs_review
+SSTHRN,304 stainless steel,NONE,false,S296,296,needs_review
+STHRNA,5056 aluminum alloy,Clear anodize,false,S296,296,needs_review
+STHRND,5056 aluminum alloy,Black anodize,false,S296,296,needs_review
+STHRBNL,1018 carbon steel or equivalent,Black oxide,true,S296,296,needs_review
+STHRNL,1018 carbon steel or equivalent,Electroless nickel plating,true,S296,296,needs_review
+SSTHRNL,304 stainless steel,NONE,true,S296,296,needs_review
