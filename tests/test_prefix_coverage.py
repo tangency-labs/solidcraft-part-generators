@@ -1,0 +1,58 @@
+"""Every discovery prefix for a drawn type needs a valid checker example."""
+import sys
+import unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+from runtime import fieldtemplate, model, registry
+from runtime.table import read_csv
+
+
+def normalize(code):
+    return ''.join(c for c in code.upper() if c not in fieldtemplate.SEPARATORS)
+
+
+def missing_prefixes(prefixes, codes):
+    valid = [normalize(c.code) for c in codes if c.valid]
+    return sorted(p for p in prefixes if not any(c.startswith(normalize(p)) for c in valid))
+
+
+def drawn_prefixes(generator, prefixes):
+    if generator.id == 'misumi.hfs.extrusion':
+        # types.csv lists drawn types; fixed.csv lists their sold K variants.
+        types = {r['type'] for r in read_csv(generator.dir / 'data/types.csv')}
+        types |= {'K' + r['type'] for r in read_csv(generator.dir / 'data/fixed.csv')}
+        return prefixes & types
+    if generator.id == 'hiwin.ag.guideway':
+        # AG20C has no dimension row in catalog p.210 and the reader refuses it.
+        return prefixes - {'AG20C'}
+    return prefixes
+
+
+class PrefixCoverage(unittest.TestCase):
+    def test_every_drawn_prefix_has_valid_code(self):
+        for generator in registry.generators():
+            with self.subTest(generator=generator.id):
+                prefixes = {p for design in model.package_dirs(generator)
+                            for template in fieldtemplate.load(design).templates
+                            for p in fieldtemplate.prefixes(template)}
+                required = drawn_prefixes(generator, prefixes)
+                self.assertTrue(required, 'no drawn discovery prefixes')
+                codes = generator.codes()
+                self.assertEqual(missing_prefixes(required, codes), [],
+                                 'add valid codes.txt examples for the missing prefixes')
+                for prefix in sorted(required):
+                    witness = next(c for c in codes if c.valid and
+                                   normalize(c.code).startswith(normalize(prefix)))
+                    with self.subTest(prefix=prefix, code=witness.code):
+                        generator.parse(witness.code, **witness.opts)
+
+    def test_case_separators_and_rejections(self):
+        codes = [registry.CodeLine('a-b_c /d.e9', True),
+                 registry.CodeLine('BAD1', False)]
+        self.assertEqual(missing_prefixes({'ABCDE', 'BAD', 'OTHER'}, codes),
+                         ['BAD', 'OTHER'])
+
+
+if __name__ == '__main__':
+    unittest.main()

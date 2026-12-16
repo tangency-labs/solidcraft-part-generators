@@ -8,6 +8,12 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Verified by:** automatic spec check of every code in codes.txt on SolidCraft 0.64.0.
 
+## Ordering codes
+
+Templates and the ordering-code prefixes SolidCraft lists for each design:
+
+- `hblfs-bracket`: `{part_type}[-{alts}]`; prefixes: `HBLFS6`, `HBLFSB6`, `HBLFS8`, `HBLFSB8`.
+
 ## Based on
 
 | Id | Document | URL | Pages used |
