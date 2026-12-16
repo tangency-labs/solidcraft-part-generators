@@ -1,0 +1,4232 @@
+reviewer_kind = "ai"
+reviewer = "independent catalog reviewer"
+author = "generator implementation author"
+date = "2026-12-15"
+commit = "8e973cc0851aebb13b19aae9e11456c5a2ac0104"
+sources_hash = "sha256:cc27ee863f9f013848516b0424c875bd4fa25caa3eab2174b21315803bf0a268"
+method = "Read printed page images 108, 109, 114, 116-118 and extracted text; compared dimension cells and duplicate ledgers. Re-derived end-view scale arithmetic; no host builds or outline sign-off."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "QEH15SA:H: 24; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "QEH15SA:H1: 4; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 3
+verdict = "agree"
+note = "QEH15SA:WR: 15; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "QEH15SA:HR: 12.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "QEH15SA:D: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "QEH15SA:h: 4.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "QEH15SA:d: 3.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 8
+verdict = "agree"
+note = "QEH15SA:P: 60; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "QEH15SA:E: 20; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "QEH15SA:K2: 3.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "QEH15SA:G: 5.7; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "QEH15SA:H2: 5.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "QEH15SA:H3: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "QEH15SA:rail_kg_m: 1.25; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 15
+verdict = "agree"
+note = "QEH15SA:L1: 23.1; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "QEH15SA:L: 40.1; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "QEH15SA:K1: 14.8; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 18
+verdict = "agree"
+note = "QEH15SA:N: 9.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "QEH15SA:W: 34; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 20
+verdict = "agree"
+note = "QEH15SA:B: 26; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 21
+verdict = "agree"
+note = "QEH15SA:B1: 4; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 22
+verdict = "agree"
+note = "QEH15SA:hole_d: 4; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 23
+verdict = "agree"
+note = "QEH15SA:hole_depth: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 24
+verdict = "agree"
+note = "QEH15SA:T: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 25
+verdict = "agree"
+note = "QEH15SA:block_kg: 0.09; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 26
+verdict = "agree"
+note = "QEH15CA:H: 24; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 27
+verdict = "agree"
+note = "QEH15CA:H1: 4; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 28
+verdict = "agree"
+note = "QEH15CA:WR: 15; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 29
+verdict = "agree"
+note = "QEH15CA:HR: 12.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 30
+verdict = "agree"
+note = "QEH15CA:D: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 31
+verdict = "agree"
+note = "QEH15CA:h: 4.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 32
+verdict = "agree"
+note = "QEH15CA:d: 3.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 33
+verdict = "agree"
+note = "QEH15CA:P: 60; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 34
+verdict = "agree"
+note = "QEH15CA:E: 20; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 35
+verdict = "agree"
+note = "QEH15CA:K2: 3.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 36
+verdict = "agree"
+note = "QEH15CA:G: 5.7; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 37
+verdict = "agree"
+note = "QEH15CA:H2: 5.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 38
+verdict = "agree"
+note = "QEH15CA:H3: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 39
+verdict = "agree"
+note = "QEH15CA:rail_kg_m: 1.25; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 40
+verdict = "agree"
+note = "QEH15CA:L1: 39.8; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 41
+verdict = "agree"
+note = "QEH15CA:L: 56.8; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 42
+verdict = "agree"
+note = "QEH15CA:K1: 10.15; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 43
+verdict = "agree"
+note = "QEH15CA:C: 26; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 44
+verdict = "agree"
+note = "QEH15CA:N: 9.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 45
+verdict = "agree"
+note = "QEH15CA:W: 34; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 46
+verdict = "agree"
+note = "QEH15CA:B: 26; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 47
+verdict = "agree"
+note = "QEH15CA:B1: 4; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 48
+verdict = "agree"
+note = "QEH15CA:hole_d: 4; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 49
+verdict = "agree"
+note = "QEH15CA:hole_depth: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 50
+verdict = "agree"
+note = "QEH15CA:T: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 51
+verdict = "agree"
+note = "QEH15CA:block_kg: 0.15; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 52
+verdict = "agree"
+note = "QEW15SA:H: 24; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 53
+verdict = "agree"
+note = "QEW15SA:H1: 4; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 54
+verdict = "agree"
+note = "QEW15SA:WR: 15; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 55
+verdict = "agree"
+note = "QEW15SA:HR: 12.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 56
+verdict = "agree"
+note = "QEW15SA:D: 6; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 57
+verdict = "agree"
+note = "QEW15SA:h: 4.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 58
+verdict = "agree"
+note = "QEW15SA:d: 3.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 59
+verdict = "agree"
+note = "QEW15SA:P: 60; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 60
+verdict = "agree"
+note = "QEW15SA:E: 20; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 61
+verdict = "agree"
+note = "QEW15SA:K2: 3.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 62
+verdict = "agree"
+note = "QEW15SA:G: 5.7; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 63
+verdict = "agree"
+note = "QEW15SA:H2: 5.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 64
+verdict = "agree"
+note = "QEW15SA:H3: 6; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 65
+verdict = "agree"
+note = "QEW15SA:rail_kg_m: 1.25; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 66
+verdict = "agree"
+note = "QEW15SA:L1: 23.1; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 67
+verdict = "agree"
+note = "QEW15SA:L: 40.1; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 68
+verdict = "agree"
+note = "QEW15SA:K1: 14.8; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 69
+verdict = "agree"
+note = "QEW15SA:N: 18.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 70
+verdict = "agree"
+note = "QEW15SA:W: 52; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 71
+verdict = "agree"
+note = "QEW15SA:B: 41; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 72
+verdict = "agree"
+note = "QEW15SA:B1: 5.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 73
+verdict = "agree"
+note = "QEW15SA:hole_d: 5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 74
+verdict = "agree"
+note = "QEW15SA:T: 5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 75
+verdict = "agree"
+note = "QEW15SA:T1: 7; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 76
+verdict = "agree"
+note = "QEW15SA:block_kg: 0.12; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 77
+verdict = "agree"
+note = "QEW15CA:H: 24; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 78
+verdict = "agree"
+note = "QEW15CA:H1: 4; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 79
+verdict = "agree"
+note = "QEW15CA:WR: 15; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 80
+verdict = "agree"
+note = "QEW15CA:HR: 12.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 81
+verdict = "agree"
+note = "QEW15CA:D: 6; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 82
+verdict = "agree"
+note = "QEW15CA:h: 4.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 83
+verdict = "agree"
+note = "QEW15CA:d: 3.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 84
+verdict = "agree"
+note = "QEW15CA:P: 60; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 85
+verdict = "agree"
+note = "QEW15CA:E: 20; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 86
+verdict = "agree"
+note = "QEW15CA:K2: 3.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 87
+verdict = "agree"
+note = "QEW15CA:G: 5.7; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 88
+verdict = "agree"
+note = "QEW15CA:H2: 5.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 89
+verdict = "agree"
+note = "QEW15CA:H3: 6; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 90
+verdict = "agree"
+note = "QEW15CA:rail_kg_m: 1.25; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 91
+verdict = "agree"
+note = "QEW15CA:L1: 39.8; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 92
+verdict = "agree"
+note = "QEW15CA:L: 56.8; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 93
+verdict = "agree"
+note = "QEW15CA:K1: 10.15; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 94
+verdict = "agree"
+note = "QEW15CA:C: 26; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 95
+verdict = "agree"
+note = "QEW15CA:N: 18.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 96
+verdict = "agree"
+note = "QEW15CA:W: 52; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 97
+verdict = "agree"
+note = "QEW15CA:B: 41; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 98
+verdict = "agree"
+note = "QEW15CA:B1: 5.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 99
+verdict = "agree"
+note = "QEW15CA:hole_d: 5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 100
+verdict = "agree"
+note = "QEW15CA:T: 5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 101
+verdict = "agree"
+note = "QEW15CA:T1: 7; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 102
+verdict = "agree"
+note = "QEW15CA:block_kg: 0.21; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 103
+verdict = "agree"
+note = "QEW15SB:H: 24; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 104
+verdict = "agree"
+note = "QEW15SB:H1: 4; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 105
+verdict = "agree"
+note = "QEW15SB:WR: 15; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 106
+verdict = "agree"
+note = "QEW15SB:HR: 12.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 107
+verdict = "agree"
+note = "QEW15SB:D: 6; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 108
+verdict = "agree"
+note = "QEW15SB:h: 4.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 109
+verdict = "agree"
+note = "QEW15SB:d: 3.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 110
+verdict = "agree"
+note = "QEW15SB:P: 60; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 111
+verdict = "agree"
+note = "QEW15SB:E: 20; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 112
+verdict = "agree"
+note = "QEW15SB:K2: 3.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 113
+verdict = "agree"
+note = "QEW15SB:G: 5.7; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 114
+verdict = "agree"
+note = "QEW15SB:H2: 5.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 115
+verdict = "agree"
+note = "QEW15SB:H3: 6; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 116
+verdict = "agree"
+note = "QEW15SB:rail_kg_m: 1.25; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 117
+verdict = "agree"
+note = "QEW15SB:L1: 23.1; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 118
+verdict = "agree"
+note = "QEW15SB:L: 40.1; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 119
+verdict = "agree"
+note = "QEW15SB:K1: 14.8; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 120
+verdict = "agree"
+note = "QEW15SB:N: 18.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 121
+verdict = "agree"
+note = "QEW15SB:W: 52; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 122
+verdict = "agree"
+note = "QEW15SB:B: 41; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 123
+verdict = "agree"
+note = "QEW15SB:B1: 5.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 124
+verdict = "agree"
+note = "QEW15SB:hole_d: 4.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 125
+verdict = "agree"
+note = "QEW15SB:T: 5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 126
+verdict = "agree"
+note = "QEW15SB:T1: 7; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 127
+verdict = "agree"
+note = "QEW15SB:block_kg: 0.12; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 128
+verdict = "agree"
+note = "QEW15CB:H: 24; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 129
+verdict = "agree"
+note = "QEW15CB:H1: 4; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 130
+verdict = "agree"
+note = "QEW15CB:WR: 15; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 131
+verdict = "agree"
+note = "QEW15CB:HR: 12.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 132
+verdict = "agree"
+note = "QEW15CB:D: 6; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 133
+verdict = "agree"
+note = "QEW15CB:h: 4.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 134
+verdict = "agree"
+note = "QEW15CB:d: 3.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 135
+verdict = "agree"
+note = "QEW15CB:P: 60; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 136
+verdict = "agree"
+note = "QEW15CB:E: 20; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 137
+verdict = "agree"
+note = "QEW15CB:K2: 3.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 138
+verdict = "agree"
+note = "QEW15CB:G: 5.7; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 139
+verdict = "agree"
+note = "QEW15CB:H2: 5.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 140
+verdict = "agree"
+note = "QEW15CB:H3: 6; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 141
+verdict = "agree"
+note = "QEW15CB:rail_kg_m: 1.25; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 142
+verdict = "agree"
+note = "QEW15CB:L1: 39.8; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 143
+verdict = "agree"
+note = "QEW15CB:L: 56.8; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 144
+verdict = "agree"
+note = "QEW15CB:K1: 10.15; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 145
+verdict = "agree"
+note = "QEW15CB:C: 26; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 146
+verdict = "agree"
+note = "QEW15CB:N: 18.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 147
+verdict = "agree"
+note = "QEW15CB:W: 52; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 148
+verdict = "agree"
+note = "QEW15CB:B: 41; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 149
+verdict = "agree"
+note = "QEW15CB:B1: 5.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 150
+verdict = "agree"
+note = "QEW15CB:hole_d: 4.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 151
+verdict = "agree"
+note = "QEW15CB:T: 5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 152
+verdict = "agree"
+note = "QEW15CB:T1: 7; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 153
+verdict = "agree"
+note = "QEW15CB:block_kg: 0.21; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 154
+verdict = "agree"
+note = "QEH20SA:H: 28; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 155
+verdict = "agree"
+note = "QEH20SA:H1: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 156
+verdict = "agree"
+note = "QEH20SA:WR: 20; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 157
+verdict = "agree"
+note = "QEH20SA:HR: 15.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 158
+verdict = "agree"
+note = "QEH20SA:D: 9.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 159
+verdict = "agree"
+note = "QEH20SA:h: 8.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 160
+verdict = "agree"
+note = "QEH20SA:d: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 161
+verdict = "agree"
+note = "QEH20SA:P: 60; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 162
+verdict = "agree"
+note = "QEH20SA:E: 20; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 163
+verdict = "agree"
+note = "QEH20SA:K2: 4.15; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 164
+verdict = "agree"
+note = "QEH20SA:G: 12; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 165
+verdict = "agree"
+note = "QEH20SA:H2: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 166
+verdict = "agree"
+note = "QEH20SA:H3: 6.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 167
+verdict = "agree"
+note = "QEH20SA:rail_kg_m: 2.08; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 168
+verdict = "agree"
+note = "QEH20SA:L1: 29; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 169
+verdict = "agree"
+note = "QEH20SA:L: 50; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 170
+verdict = "agree"
+note = "QEH20SA:K1: 18.75; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 171
+verdict = "agree"
+note = "QEH20SA:N: 11; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 172
+verdict = "agree"
+note = "QEH20SA:W: 42; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 173
+verdict = "agree"
+note = "QEH20SA:B: 32; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 174
+verdict = "agree"
+note = "QEH20SA:B1: 5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 175
+verdict = "agree"
+note = "QEH20SA:hole_d: 5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 176
+verdict = "agree"
+note = "QEH20SA:hole_depth: 7; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 177
+verdict = "agree"
+note = "QEH20SA:T: 7.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 178
+verdict = "agree"
+note = "QEH20SA:block_kg: 0.15; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 179
+verdict = "agree"
+note = "QEH20CA:H: 28; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 180
+verdict = "agree"
+note = "QEH20CA:H1: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 181
+verdict = "agree"
+note = "QEH20CA:WR: 20; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 182
+verdict = "agree"
+note = "QEH20CA:HR: 15.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 183
+verdict = "agree"
+note = "QEH20CA:D: 9.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 184
+verdict = "agree"
+note = "QEH20CA:h: 8.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 185
+verdict = "agree"
+note = "QEH20CA:d: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 186
+verdict = "agree"
+note = "QEH20CA:P: 60; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 187
+verdict = "agree"
+note = "QEH20CA:E: 20; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 188
+verdict = "agree"
+note = "QEH20CA:K2: 4.15; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 189
+verdict = "agree"
+note = "QEH20CA:G: 12; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 190
+verdict = "agree"
+note = "QEH20CA:H2: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 191
+verdict = "agree"
+note = "QEH20CA:H3: 6.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 192
+verdict = "agree"
+note = "QEH20CA:rail_kg_m: 2.08; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 193
+verdict = "agree"
+note = "QEH20CA:L1: 48.1; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 194
+verdict = "agree"
+note = "QEH20CA:L: 69.1; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 195
+verdict = "agree"
+note = "QEH20CA:K1: 12.3; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 196
+verdict = "agree"
+note = "QEH20CA:C: 32; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 197
+verdict = "agree"
+note = "QEH20CA:N: 11; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 198
+verdict = "agree"
+note = "QEH20CA:W: 42; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 199
+verdict = "agree"
+note = "QEH20CA:B: 32; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 200
+verdict = "agree"
+note = "QEH20CA:B1: 5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 201
+verdict = "agree"
+note = "QEH20CA:hole_d: 5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 202
+verdict = "agree"
+note = "QEH20CA:hole_depth: 7; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 203
+verdict = "agree"
+note = "QEH20CA:T: 7.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 204
+verdict = "agree"
+note = "QEH20CA:block_kg: 0.23; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 205
+verdict = "agree"
+note = "QEW20SA:H: 28; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 206
+verdict = "agree"
+note = "QEW20SA:H1: 6; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 207
+verdict = "agree"
+note = "QEW20SA:WR: 20; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 208
+verdict = "agree"
+note = "QEW20SA:HR: 15.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 209
+verdict = "agree"
+note = "QEW20SA:D: 9.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 210
+verdict = "agree"
+note = "QEW20SA:h: 8.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 211
+verdict = "agree"
+note = "QEW20SA:d: 6; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 212
+verdict = "agree"
+note = "QEW20SA:P: 60; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 213
+verdict = "agree"
+note = "QEW20SA:E: 20; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 214
+verdict = "agree"
+note = "QEW20SA:K2: 4.15; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 215
+verdict = "agree"
+note = "QEW20SA:G: 12; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 216
+verdict = "agree"
+note = "QEW20SA:H2: 6; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 217
+verdict = "agree"
+note = "QEW20SA:H3: 6.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 218
+verdict = "agree"
+note = "QEW20SA:rail_kg_m: 2.08; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 219
+verdict = "agree"
+note = "QEW20SA:L1: 29; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 220
+verdict = "agree"
+note = "QEW20SA:L: 50; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 221
+verdict = "agree"
+note = "QEW20SA:K1: 18.75; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 222
+verdict = "agree"
+note = "QEW20SA:N: 19.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 223
+verdict = "agree"
+note = "QEW20SA:W: 59; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 224
+verdict = "agree"
+note = "QEW20SA:B: 49; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 225
+verdict = "agree"
+note = "QEW20SA:B1: 5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 226
+verdict = "agree"
+note = "QEW20SA:hole_d: 6; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 227
+verdict = "agree"
+note = "QEW20SA:T: 7; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 228
+verdict = "agree"
+note = "QEW20SA:T1: 9; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 229
+verdict = "agree"
+note = "QEW20SA:block_kg: 0.19; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 230
+verdict = "agree"
+note = "QEW20CA:H: 28; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 231
+verdict = "agree"
+note = "QEW20CA:H1: 6; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 232
+verdict = "agree"
+note = "QEW20CA:WR: 20; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 233
+verdict = "agree"
+note = "QEW20CA:HR: 15.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 234
+verdict = "agree"
+note = "QEW20CA:D: 9.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 235
+verdict = "agree"
+note = "QEW20CA:h: 8.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 236
+verdict = "agree"
+note = "QEW20CA:d: 6; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 237
+verdict = "agree"
+note = "QEW20CA:P: 60; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 238
+verdict = "agree"
+note = "QEW20CA:E: 20; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 239
+verdict = "agree"
+note = "QEW20CA:K2: 4.15; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 240
+verdict = "agree"
+note = "QEW20CA:G: 12; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 241
+verdict = "agree"
+note = "QEW20CA:H2: 6; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 242
+verdict = "agree"
+note = "QEW20CA:H3: 6.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 243
+verdict = "agree"
+note = "QEW20CA:rail_kg_m: 2.08; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 244
+verdict = "agree"
+note = "QEW20CA:L1: 48.1; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 245
+verdict = "agree"
+note = "QEW20CA:L: 69.1; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 246
+verdict = "agree"
+note = "QEW20CA:K1: 12.3; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 247
+verdict = "agree"
+note = "QEW20CA:C: 32; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 248
+verdict = "agree"
+note = "QEW20CA:N: 19.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 249
+verdict = "agree"
+note = "QEW20CA:W: 59; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 250
+verdict = "agree"
+note = "QEW20CA:B: 49; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 251
+verdict = "agree"
+note = "QEW20CA:B1: 5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 252
+verdict = "agree"
+note = "QEW20CA:hole_d: 6; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 253
+verdict = "agree"
+note = "QEW20CA:T: 7; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 254
+verdict = "agree"
+note = "QEW20CA:T1: 9; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 255
+verdict = "agree"
+note = "QEW20CA:block_kg: 0.31; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 256
+verdict = "agree"
+note = "QEW20SB:H: 28; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 257
+verdict = "agree"
+note = "QEW20SB:H1: 6; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 258
+verdict = "agree"
+note = "QEW20SB:WR: 20; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 259
+verdict = "agree"
+note = "QEW20SB:HR: 15.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 260
+verdict = "agree"
+note = "QEW20SB:D: 9.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 261
+verdict = "agree"
+note = "QEW20SB:h: 8.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 262
+verdict = "agree"
+note = "QEW20SB:d: 6; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 263
+verdict = "agree"
+note = "QEW20SB:P: 60; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 264
+verdict = "agree"
+note = "QEW20SB:E: 20; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 265
+verdict = "agree"
+note = "QEW20SB:K2: 4.15; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 266
+verdict = "agree"
+note = "QEW20SB:G: 12; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 267
+verdict = "agree"
+note = "QEW20SB:H2: 6; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 268
+verdict = "agree"
+note = "QEW20SB:H3: 6.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 269
+verdict = "agree"
+note = "QEW20SB:rail_kg_m: 2.08; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 270
+verdict = "agree"
+note = "QEW20SB:L1: 29; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 271
+verdict = "agree"
+note = "QEW20SB:L: 50; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 272
+verdict = "agree"
+note = "QEW20SB:K1: 18.75; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 273
+verdict = "agree"
+note = "QEW20SB:N: 19.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 274
+verdict = "agree"
+note = "QEW20SB:W: 59; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 275
+verdict = "agree"
+note = "QEW20SB:B: 49; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 276
+verdict = "agree"
+note = "QEW20SB:B1: 5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 277
+verdict = "agree"
+note = "QEW20SB:hole_d: 5.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 278
+verdict = "agree"
+note = "QEW20SB:T: 7; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 279
+verdict = "agree"
+note = "QEW20SB:T1: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 280
+verdict = "agree"
+note = "QEW20SB:block_kg: 0.19; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 281
+verdict = "agree"
+note = "QEW20CB:H: 28; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 282
+verdict = "agree"
+note = "QEW20CB:H1: 6; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 283
+verdict = "agree"
+note = "QEW20CB:WR: 20; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 284
+verdict = "agree"
+note = "QEW20CB:HR: 15.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 285
+verdict = "agree"
+note = "QEW20CB:D: 9.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 286
+verdict = "agree"
+note = "QEW20CB:h: 8.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 287
+verdict = "agree"
+note = "QEW20CB:d: 6; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 288
+verdict = "agree"
+note = "QEW20CB:P: 60; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 289
+verdict = "agree"
+note = "QEW20CB:E: 20; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 290
+verdict = "agree"
+note = "QEW20CB:K2: 4.15; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 291
+verdict = "agree"
+note = "QEW20CB:G: 12; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 292
+verdict = "agree"
+note = "QEW20CB:H2: 6; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 293
+verdict = "agree"
+note = "QEW20CB:H3: 6.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 294
+verdict = "agree"
+note = "QEW20CB:rail_kg_m: 2.08; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 295
+verdict = "agree"
+note = "QEW20CB:L1: 48.1; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 296
+verdict = "agree"
+note = "QEW20CB:L: 69.1; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 297
+verdict = "agree"
+note = "QEW20CB:K1: 12.3; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 298
+verdict = "agree"
+note = "QEW20CB:C: 32; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 299
+verdict = "agree"
+note = "QEW20CB:N: 19.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 300
+verdict = "agree"
+note = "QEW20CB:W: 59; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 301
+verdict = "agree"
+note = "QEW20CB:B: 49; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 302
+verdict = "agree"
+note = "QEW20CB:B1: 5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 303
+verdict = "agree"
+note = "QEW20CB:hole_d: 5.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 304
+verdict = "agree"
+note = "QEW20CB:T: 7; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 305
+verdict = "agree"
+note = "QEW20CB:T1: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 306
+verdict = "agree"
+note = "QEW20CB:block_kg: 0.31; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 307
+verdict = "agree"
+note = "QEH25SA:H: 33; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 308
+verdict = "agree"
+note = "QEH25SA:H1: 6.2; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 309
+verdict = "agree"
+note = "QEH25SA:WR: 23; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 310
+verdict = "agree"
+note = "QEH25SA:HR: 18; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 311
+verdict = "agree"
+note = "QEH25SA:D: 11; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 312
+verdict = "agree"
+note = "QEH25SA:h: 9; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 313
+verdict = "agree"
+note = "QEH25SA:d: 7; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 314
+verdict = "agree"
+note = "QEH25SA:P: 60; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 315
+verdict = "agree"
+note = "QEH25SA:E: 20; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 316
+verdict = "agree"
+note = "QEH25SA:K2: 5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 317
+verdict = "agree"
+note = "QEH25SA:G: 12; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 318
+verdict = "agree"
+note = "QEH25SA:H2: 8; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 319
+verdict = "agree"
+note = "QEH25SA:H3: 8; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 320
+verdict = "agree"
+note = "QEH25SA:rail_kg_m: 2.67; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 321
+verdict = "agree"
+note = "QEH25SA:L1: 35.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 322
+verdict = "agree"
+note = "QEH25SA:L: 60.1; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 323
+verdict = "agree"
+note = "QEH25SA:K1: 21.9; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 324
+verdict = "agree"
+note = "QEH25SA:N: 12.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 325
+verdict = "agree"
+note = "QEH25SA:W: 48; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 326
+verdict = "agree"
+note = "QEH25SA:B: 35; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 327
+verdict = "agree"
+note = "QEH25SA:B1: 6.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 328
+verdict = "agree"
+note = "QEH25SA:hole_d: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 329
+verdict = "agree"
+note = "QEH25SA:hole_depth: 9; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 330
+verdict = "agree"
+note = "QEH25SA:T: 8; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 331
+verdict = "agree"
+note = "QEH25SA:block_kg: 0.24; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 332
+verdict = "agree"
+note = "QEH25CA:H: 33; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 333
+verdict = "agree"
+note = "QEH25CA:H1: 6.2; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 334
+verdict = "agree"
+note = "QEH25CA:WR: 23; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 335
+verdict = "agree"
+note = "QEH25CA:HR: 18; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 336
+verdict = "agree"
+note = "QEH25CA:D: 11; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 337
+verdict = "agree"
+note = "QEH25CA:h: 9; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 338
+verdict = "agree"
+note = "QEH25CA:d: 7; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 339
+verdict = "agree"
+note = "QEH25CA:P: 60; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 340
+verdict = "agree"
+note = "QEH25CA:E: 20; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 341
+verdict = "agree"
+note = "QEH25CA:K2: 5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 342
+verdict = "agree"
+note = "QEH25CA:G: 12; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 343
+verdict = "agree"
+note = "QEH25CA:H2: 8; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 344
+verdict = "agree"
+note = "QEH25CA:H3: 8; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 345
+verdict = "agree"
+note = "QEH25CA:rail_kg_m: 2.67; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 346
+verdict = "agree"
+note = "QEH25CA:L1: 59; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 347
+verdict = "agree"
+note = "QEH25CA:L: 83.6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 348
+verdict = "agree"
+note = "QEH25CA:K1: 16.15; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 349
+verdict = "agree"
+note = "QEH25CA:C: 35; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 350
+verdict = "agree"
+note = "QEH25CA:N: 12.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 351
+verdict = "agree"
+note = "QEH25CA:W: 48; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 352
+verdict = "agree"
+note = "QEH25CA:B: 35; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 353
+verdict = "agree"
+note = "QEH25CA:B1: 6.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 354
+verdict = "agree"
+note = "QEH25CA:hole_d: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 355
+verdict = "agree"
+note = "QEH25CA:hole_depth: 9; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 356
+verdict = "agree"
+note = "QEH25CA:T: 8; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 357
+verdict = "agree"
+note = "QEH25CA:block_kg: 0.4; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 358
+verdict = "agree"
+note = "QEW25SA:H: 33; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 359
+verdict = "agree"
+note = "QEW25SA:H1: 6.2; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 360
+verdict = "agree"
+note = "QEW25SA:WR: 23; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 361
+verdict = "agree"
+note = "QEW25SA:HR: 18; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 362
+verdict = "agree"
+note = "QEW25SA:D: 11; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 363
+verdict = "agree"
+note = "QEW25SA:h: 9; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 364
+verdict = "agree"
+note = "QEW25SA:d: 7; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 365
+verdict = "agree"
+note = "QEW25SA:P: 60; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 366
+verdict = "agree"
+note = "QEW25SA:E: 20; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 367
+verdict = "agree"
+note = "QEW25SA:K2: 5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 368
+verdict = "agree"
+note = "QEW25SA:G: 12; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 369
+verdict = "agree"
+note = "QEW25SA:H2: 8; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 370
+verdict = "agree"
+note = "QEW25SA:H3: 8; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 371
+verdict = "agree"
+note = "QEW25SA:rail_kg_m: 2.67; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 372
+verdict = "agree"
+note = "QEW25SA:L1: 35.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 373
+verdict = "agree"
+note = "QEW25SA:L: 60.1; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 374
+verdict = "agree"
+note = "QEW25SA:K1: 21.9; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 375
+verdict = "agree"
+note = "QEW25SA:N: 25; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 376
+verdict = "agree"
+note = "QEW25SA:W: 73; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 377
+verdict = "agree"
+note = "QEW25SA:B: 60; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 378
+verdict = "agree"
+note = "QEW25SA:B1: 6.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 379
+verdict = "agree"
+note = "QEW25SA:hole_d: 8; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 380
+verdict = "agree"
+note = "QEW25SA:T: 7.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 381
+verdict = "agree"
+note = "QEW25SA:T1: 10; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 382
+verdict = "agree"
+note = "QEW25SA:block_kg: 0.34; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 383
+verdict = "agree"
+note = "QEW25CA:H: 33; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 384
+verdict = "agree"
+note = "QEW25CA:H1: 6.2; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 385
+verdict = "agree"
+note = "QEW25CA:WR: 23; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 386
+verdict = "agree"
+note = "QEW25CA:HR: 18; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 387
+verdict = "agree"
+note = "QEW25CA:D: 11; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 388
+verdict = "agree"
+note = "QEW25CA:h: 9; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 389
+verdict = "agree"
+note = "QEW25CA:d: 7; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 390
+verdict = "agree"
+note = "QEW25CA:P: 60; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 391
+verdict = "agree"
+note = "QEW25CA:E: 20; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 392
+verdict = "agree"
+note = "QEW25CA:K2: 5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 393
+verdict = "agree"
+note = "QEW25CA:G: 12; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 394
+verdict = "agree"
+note = "QEW25CA:H2: 8; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 395
+verdict = "agree"
+note = "QEW25CA:H3: 8; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 396
+verdict = "agree"
+note = "QEW25CA:rail_kg_m: 2.67; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 397
+verdict = "agree"
+note = "QEW25CA:L1: 59; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 398
+verdict = "agree"
+note = "QEW25CA:L: 83.6; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 399
+verdict = "agree"
+note = "QEW25CA:K1: 16.15; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 400
+verdict = "agree"
+note = "QEW25CA:C: 35; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 401
+verdict = "agree"
+note = "QEW25CA:N: 25; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 402
+verdict = "agree"
+note = "QEW25CA:W: 73; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 403
+verdict = "agree"
+note = "QEW25CA:B: 60; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 404
+verdict = "agree"
+note = "QEW25CA:B1: 6.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 405
+verdict = "agree"
+note = "QEW25CA:hole_d: 8; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 406
+verdict = "agree"
+note = "QEW25CA:T: 7.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 407
+verdict = "agree"
+note = "QEW25CA:T1: 10; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 408
+verdict = "agree"
+note = "QEW25CA:block_kg: 0.58; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 409
+verdict = "agree"
+note = "QEW25SB:H: 33; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 410
+verdict = "agree"
+note = "QEW25SB:H1: 6.2; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 411
+verdict = "agree"
+note = "QEW25SB:WR: 23; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 412
+verdict = "agree"
+note = "QEW25SB:HR: 18; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 413
+verdict = "agree"
+note = "QEW25SB:D: 11; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 414
+verdict = "agree"
+note = "QEW25SB:h: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 415
+verdict = "agree"
+note = "QEW25SB:d: 7; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 416
+verdict = "agree"
+note = "QEW25SB:P: 60; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 417
+verdict = "agree"
+note = "QEW25SB:E: 20; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 418
+verdict = "agree"
+note = "QEW25SB:K2: 5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 419
+verdict = "agree"
+note = "QEW25SB:G: 12; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 420
+verdict = "agree"
+note = "QEW25SB:H2: 8; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 421
+verdict = "agree"
+note = "QEW25SB:H3: 8; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 422
+verdict = "agree"
+note = "QEW25SB:rail_kg_m: 2.67; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 423
+verdict = "agree"
+note = "QEW25SB:L1: 35.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 424
+verdict = "agree"
+note = "QEW25SB:L: 60.1; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 425
+verdict = "agree"
+note = "QEW25SB:K1: 21.9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 426
+verdict = "agree"
+note = "QEW25SB:N: 25; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 427
+verdict = "agree"
+note = "QEW25SB:W: 73; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 428
+verdict = "agree"
+note = "QEW25SB:B: 60; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 429
+verdict = "agree"
+note = "QEW25SB:B1: 6.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 430
+verdict = "agree"
+note = "QEW25SB:hole_d: 7; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 431
+verdict = "agree"
+note = "QEW25SB:T: 7.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 432
+verdict = "agree"
+note = "QEW25SB:T1: 10; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 433
+verdict = "agree"
+note = "QEW25SB:block_kg: 0.34; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 434
+verdict = "agree"
+note = "QEW25CB:H: 33; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 435
+verdict = "agree"
+note = "QEW25CB:H1: 6.2; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 436
+verdict = "agree"
+note = "QEW25CB:WR: 23; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 437
+verdict = "agree"
+note = "QEW25CB:HR: 18; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 438
+verdict = "agree"
+note = "QEW25CB:D: 11; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 439
+verdict = "agree"
+note = "QEW25CB:h: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 440
+verdict = "agree"
+note = "QEW25CB:d: 7; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 441
+verdict = "agree"
+note = "QEW25CB:P: 60; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 442
+verdict = "agree"
+note = "QEW25CB:E: 20; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 443
+verdict = "agree"
+note = "QEW25CB:K2: 5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 444
+verdict = "agree"
+note = "QEW25CB:G: 12; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 445
+verdict = "agree"
+note = "QEW25CB:H2: 8; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 446
+verdict = "agree"
+note = "QEW25CB:H3: 8; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 447
+verdict = "agree"
+note = "QEW25CB:rail_kg_m: 2.67; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 448
+verdict = "agree"
+note = "QEW25CB:L1: 59; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 449
+verdict = "agree"
+note = "QEW25CB:L: 83.6; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 450
+verdict = "agree"
+note = "QEW25CB:K1: 16.15; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 451
+verdict = "agree"
+note = "QEW25CB:C: 35; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 452
+verdict = "agree"
+note = "QEW25CB:N: 25; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 453
+verdict = "agree"
+note = "QEW25CB:W: 73; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 454
+verdict = "agree"
+note = "QEW25CB:B: 60; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 455
+verdict = "agree"
+note = "QEW25CB:B1: 6.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 456
+verdict = "agree"
+note = "QEW25CB:hole_d: 7; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 457
+verdict = "agree"
+note = "QEW25CB:T: 7.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 458
+verdict = "agree"
+note = "QEW25CB:T1: 10; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 459
+verdict = "agree"
+note = "QEW25CB:block_kg: 0.58; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 460
+verdict = "agree"
+note = "QEH30SA:H: 42; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 461
+verdict = "agree"
+note = "QEH30SA:H1: 10; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 462
+verdict = "agree"
+note = "QEH30SA:WR: 28; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 463
+verdict = "agree"
+note = "QEH30SA:HR: 23; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 464
+verdict = "agree"
+note = "QEH30SA:D: 11; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 465
+verdict = "agree"
+note = "QEH30SA:h: 9; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 466
+verdict = "agree"
+note = "QEH30SA:d: 7; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 467
+verdict = "agree"
+note = "QEH30SA:P: 80; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 468
+verdict = "agree"
+note = "QEH30SA:E: 20; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 469
+verdict = "agree"
+note = "QEH30SA:K2: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 470
+verdict = "agree"
+note = "QEH30SA:G: 12; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 471
+verdict = "agree"
+note = "QEH30SA:H2: 8; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 472
+verdict = "agree"
+note = "QEH30SA:H3: 9; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 473
+verdict = "agree"
+note = "QEH30SA:rail_kg_m: 4.35; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 474
+verdict = "agree"
+note = "QEH30SA:L1: 41.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 475
+verdict = "agree"
+note = "QEH30SA:L: 67.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 476
+verdict = "agree"
+note = "QEH30SA:K1: 25.75; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 477
+verdict = "agree"
+note = "QEH30SA:N: 16; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 478
+verdict = "agree"
+note = "QEH30SA:W: 60; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 479
+verdict = "agree"
+note = "QEH30SA:B: 40; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 480
+verdict = "agree"
+note = "QEH30SA:B1: 10; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 481
+verdict = "agree"
+note = "QEH30SA:hole_d: 8; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 482
+verdict = "agree"
+note = "QEH30SA:hole_depth: 12; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 483
+verdict = "agree"
+note = "QEH30SA:T: 9; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 484
+verdict = "agree"
+note = "QEH30SA:block_kg: 0.44; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 485
+verdict = "agree"
+note = "QEH30CA:H: 42; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 486
+verdict = "agree"
+note = "QEH30CA:H1: 10; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 487
+verdict = "agree"
+note = "QEH30CA:WR: 28; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 488
+verdict = "agree"
+note = "QEH30CA:HR: 23; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 489
+verdict = "agree"
+note = "QEH30CA:D: 11; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 490
+verdict = "agree"
+note = "QEH30CA:h: 9; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 491
+verdict = "agree"
+note = "QEH30CA:d: 7; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 492
+verdict = "agree"
+note = "QEH30CA:P: 80; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 493
+verdict = "agree"
+note = "QEH30CA:E: 20; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 494
+verdict = "agree"
+note = "QEH30CA:K2: 6; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 495
+verdict = "agree"
+note = "QEH30CA:G: 12; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 496
+verdict = "agree"
+note = "QEH30CA:H2: 8; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 497
+verdict = "agree"
+note = "QEH30CA:H3: 9; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 498
+verdict = "agree"
+note = "QEH30CA:rail_kg_m: 4.35; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 499
+verdict = "agree"
+note = "QEH30CA:L1: 70.1; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 500
+verdict = "agree"
+note = "QEH30CA:L: 96.1; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 501
+verdict = "agree"
+note = "QEH30CA:K1: 20.05; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 502
+verdict = "agree"
+note = "QEH30CA:C: 40; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 503
+verdict = "agree"
+note = "QEH30CA:N: 16; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 504
+verdict = "agree"
+note = "QEH30CA:W: 60; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 505
+verdict = "agree"
+note = "QEH30CA:B: 40; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 506
+verdict = "agree"
+note = "QEH30CA:B1: 10; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 507
+verdict = "agree"
+note = "QEH30CA:hole_d: 8; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 508
+verdict = "agree"
+note = "QEH30CA:hole_depth: 12; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 509
+verdict = "agree"
+note = "QEH30CA:T: 9; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 510
+verdict = "agree"
+note = "QEH30CA:block_kg: 0.75; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 511
+verdict = "agree"
+note = "QEW30SA:H: 42; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 512
+verdict = "agree"
+note = "QEW30SA:H1: 10; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 513
+verdict = "agree"
+note = "QEW30SA:WR: 28; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 514
+verdict = "agree"
+note = "QEW30SA:HR: 23; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 515
+verdict = "agree"
+note = "QEW30SA:D: 11; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 516
+verdict = "agree"
+note = "QEW30SA:h: 9; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 517
+verdict = "agree"
+note = "QEW30SA:d: 7; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 518
+verdict = "agree"
+note = "QEW30SA:P: 80; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 519
+verdict = "agree"
+note = "QEW30SA:E: 20; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 520
+verdict = "agree"
+note = "QEW30SA:K2: 6; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 521
+verdict = "agree"
+note = "QEW30SA:G: 12; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 522
+verdict = "agree"
+note = "QEW30SA:H2: 8; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 523
+verdict = "agree"
+note = "QEW30SA:H3: 9; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 524
+verdict = "agree"
+note = "QEW30SA:rail_kg_m: 4.35; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 525
+verdict = "agree"
+note = "QEW30SA:L1: 41.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 526
+verdict = "agree"
+note = "QEW30SA:L: 67.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 527
+verdict = "agree"
+note = "QEW30SA:K1: 25.75; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 528
+verdict = "agree"
+note = "QEW30SA:N: 31; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 529
+verdict = "agree"
+note = "QEW30SA:W: 90; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 530
+verdict = "agree"
+note = "QEW30SA:B: 72; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 531
+verdict = "agree"
+note = "QEW30SA:B1: 9; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 532
+verdict = "agree"
+note = "QEW30SA:hole_d: 10; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 533
+verdict = "agree"
+note = "QEW30SA:T: 7; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 534
+verdict = "agree"
+note = "QEW30SA:T1: 10; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 535
+verdict = "agree"
+note = "QEW30SA:block_kg: 0.61; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 536
+verdict = "agree"
+note = "QEW30CA:H: 42; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 537
+verdict = "agree"
+note = "QEW30CA:H1: 10; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 538
+verdict = "agree"
+note = "QEW30CA:WR: 28; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 539
+verdict = "agree"
+note = "QEW30CA:HR: 23; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 540
+verdict = "agree"
+note = "QEW30CA:D: 11; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 541
+verdict = "agree"
+note = "QEW30CA:h: 9; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 542
+verdict = "agree"
+note = "QEW30CA:d: 7; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 543
+verdict = "agree"
+note = "QEW30CA:P: 80; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 544
+verdict = "agree"
+note = "QEW30CA:E: 20; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 545
+verdict = "agree"
+note = "QEW30CA:K2: 6; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 546
+verdict = "agree"
+note = "QEW30CA:G: 12; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 547
+verdict = "agree"
+note = "QEW30CA:H2: 8; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 548
+verdict = "agree"
+note = "QEW30CA:H3: 9; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 549
+verdict = "agree"
+note = "QEW30CA:rail_kg_m: 4.35; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 550
+verdict = "agree"
+note = "QEW30CA:L1: 70.1; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 551
+verdict = "agree"
+note = "QEW30CA:L: 96.1; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 552
+verdict = "agree"
+note = "QEW30CA:K1: 20.05; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 553
+verdict = "agree"
+note = "QEW30CA:C: 40; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 554
+verdict = "agree"
+note = "QEW30CA:N: 31; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 555
+verdict = "agree"
+note = "QEW30CA:W: 90; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 556
+verdict = "agree"
+note = "QEW30CA:B: 72; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 557
+verdict = "agree"
+note = "QEW30CA:B1: 9; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 558
+verdict = "agree"
+note = "QEW30CA:hole_d: 10; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 559
+verdict = "agree"
+note = "QEW30CA:T: 7; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 560
+verdict = "agree"
+note = "QEW30CA:T1: 10; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 561
+verdict = "agree"
+note = "QEW30CA:block_kg: 1.03; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 562
+verdict = "agree"
+note = "QEW30SB:H: 42; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 563
+verdict = "agree"
+note = "QEW30SB:H1: 10; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 564
+verdict = "agree"
+note = "QEW30SB:WR: 28; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 565
+verdict = "agree"
+note = "QEW30SB:HR: 23; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 566
+verdict = "agree"
+note = "QEW30SB:D: 11; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 567
+verdict = "agree"
+note = "QEW30SB:h: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 568
+verdict = "agree"
+note = "QEW30SB:d: 7; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 569
+verdict = "agree"
+note = "QEW30SB:P: 80; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 570
+verdict = "agree"
+note = "QEW30SB:E: 20; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 571
+verdict = "agree"
+note = "QEW30SB:K2: 6; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 572
+verdict = "agree"
+note = "QEW30SB:G: 12; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 573
+verdict = "agree"
+note = "QEW30SB:H2: 8; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 574
+verdict = "agree"
+note = "QEW30SB:H3: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 575
+verdict = "agree"
+note = "QEW30SB:rail_kg_m: 4.35; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 576
+verdict = "agree"
+note = "QEW30SB:L1: 41.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 577
+verdict = "agree"
+note = "QEW30SB:L: 67.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 578
+verdict = "agree"
+note = "QEW30SB:K1: 25.75; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 579
+verdict = "agree"
+note = "QEW30SB:N: 31; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 580
+verdict = "agree"
+note = "QEW30SB:W: 90; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 581
+verdict = "agree"
+note = "QEW30SB:B: 72; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 582
+verdict = "agree"
+note = "QEW30SB:B1: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 583
+verdict = "agree"
+note = "QEW30SB:hole_d: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 584
+verdict = "agree"
+note = "QEW30SB:T: 7; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 585
+verdict = "agree"
+note = "QEW30SB:T1: 10; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 586
+verdict = "agree"
+note = "QEW30SB:block_kg: 0.61; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 587
+verdict = "agree"
+note = "QEW30CB:H: 42; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 588
+verdict = "agree"
+note = "QEW30CB:H1: 10; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 589
+verdict = "agree"
+note = "QEW30CB:WR: 28; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 590
+verdict = "agree"
+note = "QEW30CB:HR: 23; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 591
+verdict = "agree"
+note = "QEW30CB:D: 11; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 592
+verdict = "agree"
+note = "QEW30CB:h: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 593
+verdict = "agree"
+note = "QEW30CB:d: 7; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 594
+verdict = "agree"
+note = "QEW30CB:P: 80; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 595
+verdict = "agree"
+note = "QEW30CB:E: 20; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 596
+verdict = "agree"
+note = "QEW30CB:K2: 6; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 597
+verdict = "agree"
+note = "QEW30CB:G: 12; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 598
+verdict = "agree"
+note = "QEW30CB:H2: 8; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 599
+verdict = "agree"
+note = "QEW30CB:H3: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 600
+verdict = "agree"
+note = "QEW30CB:rail_kg_m: 4.35; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 601
+verdict = "agree"
+note = "QEW30CB:L1: 70.1; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 602
+verdict = "agree"
+note = "QEW30CB:L: 96.1; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 603
+verdict = "agree"
+note = "QEW30CB:K1: 20.05; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 604
+verdict = "agree"
+note = "QEW30CB:C: 40; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 605
+verdict = "agree"
+note = "QEW30CB:N: 31; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 606
+verdict = "agree"
+note = "QEW30CB:W: 90; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 607
+verdict = "agree"
+note = "QEW30CB:B: 72; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 608
+verdict = "agree"
+note = "QEW30CB:B1: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 609
+verdict = "agree"
+note = "QEW30CB:hole_d: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 610
+verdict = "agree"
+note = "QEW30CB:T: 7; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 611
+verdict = "agree"
+note = "QEW30CB:T1: 10; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 612
+verdict = "agree"
+note = "QEW30CB:block_kg: 1.03; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 613
+verdict = "agree"
+note = "QEH35SA:H: 48; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 614
+verdict = "agree"
+note = "QEH35SA:H1: 11; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 615
+verdict = "agree"
+note = "QEH35SA:WR: 34; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 616
+verdict = "agree"
+note = "QEH35SA:HR: 27.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 617
+verdict = "agree"
+note = "QEH35SA:D: 14; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 618
+verdict = "agree"
+note = "QEH35SA:h: 12; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 619
+verdict = "agree"
+note = "QEH35SA:d: 9; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 620
+verdict = "agree"
+note = "QEH35SA:P: 80; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 621
+verdict = "agree"
+note = "QEH35SA:E: 20; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 622
+verdict = "agree"
+note = "QEH35SA:K2: 6.25; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 623
+verdict = "agree"
+note = "QEH35SA:G: 12; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 624
+verdict = "agree"
+note = "QEH35SA:H2: 8.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 625
+verdict = "agree"
+note = "QEH35SA:H3: 8.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 626
+verdict = "agree"
+note = "QEH35SA:rail_kg_m: 6.14; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 627
+verdict = "agree"
+note = "QEH35SA:L1: 51; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 628
+verdict = "agree"
+note = "QEH35SA:L: 76; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 629
+verdict = "agree"
+note = "QEH35SA:K1: 30.3; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 630
+verdict = "agree"
+note = "QEH35SA:N: 18; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 631
+verdict = "agree"
+note = "QEH35SA:W: 70; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 632
+verdict = "agree"
+note = "QEH35SA:B: 50; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 633
+verdict = "agree"
+note = "QEH35SA:B1: 10; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 634
+verdict = "agree"
+note = "QEH35SA:hole_d: 8; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 635
+verdict = "agree"
+note = "QEH35SA:hole_depth: 12; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 636
+verdict = "agree"
+note = "QEH35SA:T: 10; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 637
+verdict = "agree"
+note = "QEH35SA:block_kg: 0.77; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 638
+verdict = "agree"
+note = "QEH35CA:H: 48; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 639
+verdict = "agree"
+note = "QEH35CA:H1: 11; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 640
+verdict = "agree"
+note = "QEH35CA:WR: 34; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 641
+verdict = "agree"
+note = "QEH35CA:HR: 27.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 642
+verdict = "agree"
+note = "QEH35CA:D: 14; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 643
+verdict = "agree"
+note = "QEH35CA:h: 12; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 644
+verdict = "agree"
+note = "QEH35CA:d: 9; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 645
+verdict = "agree"
+note = "QEH35CA:P: 80; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 646
+verdict = "agree"
+note = "QEH35CA:E: 20; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 647
+verdict = "agree"
+note = "QEH35CA:K2: 6.25; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 648
+verdict = "agree"
+note = "QEH35CA:G: 12; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 649
+verdict = "agree"
+note = "QEH35CA:H2: 8.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 650
+verdict = "agree"
+note = "QEH35CA:H3: 8.5; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 651
+verdict = "agree"
+note = "QEH35CA:rail_kg_m: 6.14; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 652
+verdict = "agree"
+note = "QEH35CA:L1: 83; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 653
+verdict = "agree"
+note = "QEH35CA:L: 108; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 654
+verdict = "agree"
+note = "QEH35CA:K1: 21.3; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 655
+verdict = "agree"
+note = "QEH35CA:C: 50; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 656
+verdict = "agree"
+note = "QEH35CA:N: 18; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 657
+verdict = "agree"
+note = "QEH35CA:W: 70; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 658
+verdict = "agree"
+note = "QEH35CA:B: 50; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 659
+verdict = "agree"
+note = "QEH35CA:B1: 10; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 660
+verdict = "agree"
+note = "QEH35CA:hole_d: 8; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 661
+verdict = "agree"
+note = "QEH35CA:hole_depth: 12; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 662
+verdict = "agree"
+note = "QEH35CA:T: 10; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 663
+verdict = "agree"
+note = "QEH35CA:block_kg: 1.19; printed page 116, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 664
+verdict = "agree"
+note = "QEW35SA:H: 48; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 665
+verdict = "agree"
+note = "QEW35SA:H1: 11; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 666
+verdict = "agree"
+note = "QEW35SA:WR: 34; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 667
+verdict = "agree"
+note = "QEW35SA:HR: 27.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 668
+verdict = "agree"
+note = "QEW35SA:D: 14; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 669
+verdict = "agree"
+note = "QEW35SA:h: 12; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 670
+verdict = "agree"
+note = "QEW35SA:d: 9; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 671
+verdict = "agree"
+note = "QEW35SA:P: 80; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 672
+verdict = "agree"
+note = "QEW35SA:E: 20; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 673
+verdict = "agree"
+note = "QEW35SA:K2: 6.25; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 674
+verdict = "agree"
+note = "QEW35SA:G: 12; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 675
+verdict = "agree"
+note = "QEW35SA:H2: 8.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 676
+verdict = "agree"
+note = "QEW35SA:H3: 8.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 677
+verdict = "agree"
+note = "QEW35SA:rail_kg_m: 6.14; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 678
+verdict = "agree"
+note = "QEW35SA:L1: 51; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 679
+verdict = "agree"
+note = "QEW35SA:L: 76; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 680
+verdict = "agree"
+note = "QEW35SA:K1: 30.3; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 681
+verdict = "agree"
+note = "QEW35SA:N: 33; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 682
+verdict = "agree"
+note = "QEW35SA:W: 100; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 683
+verdict = "agree"
+note = "QEW35SA:B: 82; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 684
+verdict = "agree"
+note = "QEW35SA:B1: 9; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 685
+verdict = "agree"
+note = "QEW35SA:hole_d: 10; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 686
+verdict = "agree"
+note = "QEW35SA:T: 10; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 687
+verdict = "agree"
+note = "QEW35SA:T1: 13; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 688
+verdict = "agree"
+note = "QEW35SA:block_kg: 0.77; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 689
+verdict = "agree"
+note = "QEW35CA:H: 48; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 690
+verdict = "agree"
+note = "QEW35CA:H1: 11; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 691
+verdict = "agree"
+note = "QEW35CA:WR: 34; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 692
+verdict = "agree"
+note = "QEW35CA:HR: 27.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 693
+verdict = "agree"
+note = "QEW35CA:D: 14; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 694
+verdict = "agree"
+note = "QEW35CA:h: 12; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 695
+verdict = "agree"
+note = "QEW35CA:d: 9; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 696
+verdict = "agree"
+note = "QEW35CA:P: 80; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 697
+verdict = "agree"
+note = "QEW35CA:E: 20; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 698
+verdict = "agree"
+note = "QEW35CA:K2: 6.25; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 699
+verdict = "agree"
+note = "QEW35CA:G: 12; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 700
+verdict = "agree"
+note = "QEW35CA:H2: 8.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 701
+verdict = "agree"
+note = "QEW35CA:H3: 8.5; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 702
+verdict = "agree"
+note = "QEW35CA:rail_kg_m: 6.14; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 703
+verdict = "agree"
+note = "QEW35CA:L1: 83; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 704
+verdict = "agree"
+note = "QEW35CA:L: 108; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 705
+verdict = "agree"
+note = "QEW35CA:K1: 21.3; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 706
+verdict = "agree"
+note = "QEW35CA:C: 50; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 707
+verdict = "agree"
+note = "QEW35CA:N: 33; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 708
+verdict = "agree"
+note = "QEW35CA:W: 100; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 709
+verdict = "agree"
+note = "QEW35CA:B: 82; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 710
+verdict = "agree"
+note = "QEW35CA:B1: 9; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 711
+verdict = "agree"
+note = "QEW35CA:hole_d: 10; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 712
+verdict = "agree"
+note = "QEW35CA:T: 10; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 713
+verdict = "agree"
+note = "QEW35CA:T1: 13; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 714
+verdict = "agree"
+note = "QEW35CA:block_kg: 1.19; printed page 117, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 715
+verdict = "agree"
+note = "QEW35SB:H: 48; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 716
+verdict = "agree"
+note = "QEW35SB:H1: 11; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 717
+verdict = "agree"
+note = "QEW35SB:WR: 34; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 718
+verdict = "agree"
+note = "QEW35SB:HR: 27.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 719
+verdict = "agree"
+note = "QEW35SB:D: 14; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 720
+verdict = "agree"
+note = "QEW35SB:h: 12; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 721
+verdict = "agree"
+note = "QEW35SB:d: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 722
+verdict = "agree"
+note = "QEW35SB:P: 80; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 723
+verdict = "agree"
+note = "QEW35SB:E: 20; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 724
+verdict = "agree"
+note = "QEW35SB:K2: 6.25; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 725
+verdict = "agree"
+note = "QEW35SB:G: 12; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 726
+verdict = "agree"
+note = "QEW35SB:H2: 8.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 727
+verdict = "agree"
+note = "QEW35SB:H3: 8.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 728
+verdict = "agree"
+note = "QEW35SB:rail_kg_m: 6.14; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 729
+verdict = "agree"
+note = "QEW35SB:L1: 51; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 730
+verdict = "agree"
+note = "QEW35SB:L: 76; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 731
+verdict = "agree"
+note = "QEW35SB:K1: 30.3; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 732
+verdict = "agree"
+note = "QEW35SB:N: 33; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 733
+verdict = "agree"
+note = "QEW35SB:W: 100; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 734
+verdict = "agree"
+note = "QEW35SB:B: 82; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 735
+verdict = "agree"
+note = "QEW35SB:B1: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 736
+verdict = "agree"
+note = "QEW35SB:hole_d: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 737
+verdict = "agree"
+note = "QEW35SB:T: 10; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 738
+verdict = "agree"
+note = "QEW35SB:T1: 13; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 739
+verdict = "agree"
+note = "QEW35SB:block_kg: 0.77; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 740
+verdict = "agree"
+note = "QEW35CB:H: 48; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 741
+verdict = "agree"
+note = "QEW35CB:H1: 11; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 742
+verdict = "agree"
+note = "QEW35CB:WR: 34; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 743
+verdict = "agree"
+note = "QEW35CB:HR: 27.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 744
+verdict = "agree"
+note = "QEW35CB:D: 14; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 745
+verdict = "agree"
+note = "QEW35CB:h: 12; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 746
+verdict = "agree"
+note = "QEW35CB:d: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 747
+verdict = "agree"
+note = "QEW35CB:P: 80; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 748
+verdict = "agree"
+note = "QEW35CB:E: 20; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 749
+verdict = "agree"
+note = "QEW35CB:K2: 6.25; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 750
+verdict = "agree"
+note = "QEW35CB:G: 12; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 751
+verdict = "agree"
+note = "QEW35CB:H2: 8.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 752
+verdict = "agree"
+note = "QEW35CB:H3: 8.5; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 753
+verdict = "agree"
+note = "QEW35CB:rail_kg_m: 6.14; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 754
+verdict = "agree"
+note = "QEW35CB:L1: 83; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 755
+verdict = "agree"
+note = "QEW35CB:L: 108; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 756
+verdict = "agree"
+note = "QEW35CB:K1: 21.3; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 757
+verdict = "agree"
+note = "QEW35CB:C: 50; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 758
+verdict = "agree"
+note = "QEW35CB:N: 33; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 759
+verdict = "agree"
+note = "QEW35CB:W: 100; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 760
+verdict = "agree"
+note = "QEW35CB:B: 82; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 761
+verdict = "agree"
+note = "QEW35CB:B1: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 762
+verdict = "agree"
+note = "QEW35CB:hole_d: 9; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 763
+verdict = "agree"
+note = "QEW35CB:T: 10; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 764
+verdict = "agree"
+note = "QEW35CB:T1: 13; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 765
+verdict = "agree"
+note = "QEW35CB:block_kg: 1.19; printed page 118, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 766
+verdict = "agree"
+note = "QE15S:SS:L: 40.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 767
+verdict = "agree"
+note = "QE15S:SS:L_max: 42.9; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 768
+verdict = "agree"
+note = "QE15S:ZZ:L: 42.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 769
+verdict = "agree"
+note = "QE15S:ZZ:L_max: 46.5; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 770
+verdict = "agree"
+note = "QE15S:DD:L: 44.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 771
+verdict = "agree"
+note = "QE15S:DD:L_max: 46.9; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 772
+verdict = "agree"
+note = "QE15S:KK:L: 46.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 773
+verdict = "agree"
+note = "QE15S:KK:L_max: 50.5; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 774
+verdict = "agree"
+note = "QE15C:SS:L: 56.8; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 775
+verdict = "agree"
+note = "QE15C:SS:L_max: 59.6; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 776
+verdict = "agree"
+note = "QE15C:ZZ:L: 58.8; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 777
+verdict = "agree"
+note = "QE15C:ZZ:L_max: 63.2; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 778
+verdict = "agree"
+note = "QE15C:DD:L: 60.8; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 779
+verdict = "agree"
+note = "QE15C:DD:L_max: 63.6; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 780
+verdict = "agree"
+note = "QE15C:KK:L: 62.8; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 781
+verdict = "agree"
+note = "QE15C:KK:L_max: 67.2; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 782
+verdict = "agree"
+note = "QE20S:SS:L: 50.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 783
+verdict = "agree"
+note = "QE20S:SS:L_max: 54.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 784
+verdict = "agree"
+note = "QE20S:ZZ:L: 52.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 785
+verdict = "agree"
+note = "QE20S:ZZ:L_max: 58.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 786
+verdict = "agree"
+note = "QE20S:DD:L: 54.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 787
+verdict = "agree"
+note = "QE20S:DD:L_max: 58.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 788
+verdict = "agree"
+note = "QE20S:KK:L: 56.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 789
+verdict = "agree"
+note = "QE20S:KK:L_max: 62.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 790
+verdict = "agree"
+note = "QE20C:SS:L: 69.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 791
+verdict = "agree"
+note = "QE20C:SS:L_max: 73.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 792
+verdict = "agree"
+note = "QE20C:ZZ:L: 71.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 793
+verdict = "agree"
+note = "QE20C:ZZ:L_max: 77.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 794
+verdict = "agree"
+note = "QE20C:DD:L: 73.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 795
+verdict = "agree"
+note = "QE20C:DD:L_max: 77.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 796
+verdict = "agree"
+note = "QE20C:KK:L: 75.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 797
+verdict = "agree"
+note = "QE20C:KK:L_max: 81.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 798
+verdict = "agree"
+note = "QE25S:SS:L: 60.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 799
+verdict = "agree"
+note = "QE25S:SS:L_max: 63.5; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 800
+verdict = "agree"
+note = "QE25S:ZZ:L: 62.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 801
+verdict = "agree"
+note = "QE25S:ZZ:L_max: 68.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 802
+verdict = "agree"
+note = "QE25S:DD:L: 65.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 803
+verdict = "agree"
+note = "QE25S:DD:L_max: 68.5; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 804
+verdict = "agree"
+note = "QE25S:KK:L: 67.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 805
+verdict = "agree"
+note = "QE25S:KK:L_max: 73.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 806
+verdict = "agree"
+note = "QE25C:SS:L: 83.6; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 807
+verdict = "agree"
+note = "QE25C:SS:L_max: 87.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 808
+verdict = "agree"
+note = "QE25C:ZZ:L: 85.6; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 809
+verdict = "agree"
+note = "QE25C:ZZ:L_max: 91.6; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 810
+verdict = "agree"
+note = "QE25C:DD:L: 88.6; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 811
+verdict = "agree"
+note = "QE25C:DD:L_max: 92.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 812
+verdict = "agree"
+note = "QE25C:KK:L: 90.6; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 813
+verdict = "agree"
+note = "QE25C:KK:L_max: 96.6; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 814
+verdict = "agree"
+note = "QE30S:SS:L: 67.5; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 815
+verdict = "agree"
+note = "QE30S:SS:L_max: 71.3; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 816
+verdict = "agree"
+note = "QE30S:ZZ:L: 69.5; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 817
+verdict = "agree"
+note = "QE30S:ZZ:L_max: 75.5; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 818
+verdict = "agree"
+note = "QE30S:DD:L: 72.5; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 819
+verdict = "agree"
+note = "QE30S:DD:L_max: 76.3; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 820
+verdict = "agree"
+note = "QE30S:KK:L: 74.5; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 821
+verdict = "agree"
+note = "QE30S:KK:L_max: 80.5; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 822
+verdict = "agree"
+note = "QE30C:SS:L: 96.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 823
+verdict = "agree"
+note = "QE30C:SS:L_max: 99.9; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 824
+verdict = "agree"
+note = "QE30C:ZZ:L: 98.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 825
+verdict = "agree"
+note = "QE30C:ZZ:L_max: 104.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 826
+verdict = "agree"
+note = "QE30C:DD:L: 101.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 827
+verdict = "agree"
+note = "QE30C:DD:L_max: 104.9; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 828
+verdict = "agree"
+note = "QE30C:KK:L: 103.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 829
+verdict = "agree"
+note = "QE30C:KK:L_max: 109.1; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 830
+verdict = "agree"
+note = "QE35S:SS:L: 76.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 831
+verdict = "agree"
+note = "QE35S:SS:L_max: 80.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 832
+verdict = "agree"
+note = "QE35S:ZZ:L: 79.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 833
+verdict = "agree"
+note = "QE35S:ZZ:L_max: 85.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 834
+verdict = "agree"
+note = "QE35S:DD:L: 80.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 835
+verdict = "agree"
+note = "QE35S:DD:L_max: 84.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 836
+verdict = "agree"
+note = "QE35S:KK:L: 83.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 837
+verdict = "agree"
+note = "QE35S:KK:L_max: 89.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 838
+verdict = "agree"
+note = "QE35C:SS:L: 108.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 839
+verdict = "agree"
+note = "QE35C:SS:L_max: 112; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 840
+verdict = "agree"
+note = "QE35C:ZZ:L: 111.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 841
+verdict = "agree"
+note = "QE35C:ZZ:L_max: 117.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 842
+verdict = "agree"
+note = "QE35C:DD:L: 112.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 843
+verdict = "agree"
+note = "QE35C:DD:L_max: 116.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 844
+verdict = "agree"
+note = "QE35C:KK:L: 115.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
+
+[[row]]
+id = 845
+verdict = "agree"
+note = "QE35C:KK:L_max: 121.0; printed page 114, matching row and column. Linear dimensions in mm; block mass in kg and rail mass in kg/m. Thread diameter/depth split from M x l where applicable."
