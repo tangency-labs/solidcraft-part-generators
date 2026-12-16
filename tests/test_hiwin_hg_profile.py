@@ -124,3 +124,8 @@ class RailProfileTests(unittest.TestCase):
             self.assertAlmostEqual(actual[0][1], 4.6+(325.8056-323.1528)/41.8862*25.4, delta=.001)
             self.assertAlmostEqual(abs(actual[1][0]), (170.8033-132.1059)/96.1332*63, delta=.001)
             self.assertAlmostEqual(actual[1][1], 4.6+(325.8056-308.2358)/41.8862*25.4, delta=.001)
+            # The lower chamfer must reach the drawn foot, not 0.77 W/2.
+            foot = [eval(v, {'__builtins__': {}}, dict(block0_width=63,
+                    block0_bottom=4.6)) for v in points[-1]]
+            self.assertAlmostEqual(abs(foot[0]), (163.4733-132.1059)/96.1332*63, delta=.001)
+            self.assertEqual(foot[1], 4.6)
