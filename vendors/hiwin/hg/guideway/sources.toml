@@ -1,0 +1,193 @@
+# Where every number of this generator comes from. One [[source]] per vendor document, one [[dimension]] per cited item.
+# status: labelled / published = printed in the catalog; measured = read from the vertex coordinates of the published vector
+# drawing; derived = computed from labelled numbers; approximate = an estimate (appearance or an illustration choice); none.
+# source = [] is allowed only for approximate / none rows.
+
+[meta]
+clean_room = "Clean-room: only public catalog pages and PDFs from the manufacturers' own sites. No vendor CAD or other CAD library was used; catalog data was retained from the supplied workbench reference. Where a value is not printed as a number, the table says how it was obtained. Source transcription has not received an independent human review."
+
+[[source]]
+id = "S7"
+catalogue = "HIWIN \"Linear Guideway\" catalog, form G99TE24-2410 (2024), HG Series, Heavy Load Ball Type (section 2-1); page numbers are the printed ones, PDF page = printed + 3"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "p.22-23 (2-1-3 model number), p.37 (2-1-12, Table 2-1-27 rail lengths, Eq. 2.1), p.38-43 (2-1-13 dimension tables (1)-(6), including (2) HGL on p.39)"
+
+[[dimension]]
+id = 76
+item = "Model number grammar \"HG W 25 C A E 2 R 1600 E ZA P M II + DD/E2+RC\": block type W/H/L, size, load C/H, mounting A/B/C, E special block, **number of blocks per rail** (the digit before R), R/T rail mounting, rail length, E special rail, preload Z0/ZA/ZB, accuracy C/H/P/SP/UP, M stainless, I-IV rails per axis. Also the interchangeable block (\"HGW25CAEZAPM+DD\") and rail (\"HGR25R1600EPM+RC\") forms"
+value = ""
+source = ["S7"]
+source_text = "S7 2-1-3 p.22-23"
+page = "2-1-3 p.22-23"
+status = "published"
+note = "published; independent human transcription review not recorded"
+
+[[dimension]]
+id = 77
+item = "Block H, H1, N, W, B, B1 (and C, L1, L per load class C/H) for HGH 15-65 (table (1), HGH-CA/HA; HG15 has CA only)"
+value = ""
+source = ["S7"]
+source_text = "S7 p.38"
+page = "p.38"
+status = "published"
+note = "published; independent human transcription review not recorded"
+
+[[dimension]]
+id = 78
+item = "Block thread M x depth l for HGH (M4x5 ... M16x20)"
+value = ""
+source = ["S7"]
+source_text = "S7 p.38 \"Mxl\""
+page = "p.38 \"Mxl\""
+status = "published"
+note = "published; independent human transcription review not recorded"
+
+[[dimension]]
+id = 79
+item = "Block H, H1, N, W, B, B1, C, L1, L for HGW 15-65 (tables (3)-(5), flange)"
+value = ""
+source = ["S7"]
+source_text = "S7 p.40-42"
+page = "p.40-42"
+status = "published"
+note = "published; independent human transcription review not recorded"
+
+[[dimension]]
+id = 80
+item = "HGW-CA / HGW-CC mounting thread M (M5 ... M16)"
+value = ""
+source = ["S7"]
+source_text = "S7 p.40, p.42 \"M\""
+page = "p.40, p.42 \"M\""
+status = "published"
+note = "published; the front views draw the CA thread through the flange to T1 and the CC thread to T2; T is a side-face datum, not the thread length"
+
+[[dimension]]
+id = 81
+item = "HGW-CB mounting through-hole diameter (O4.5 ... O16, the \"M\" column of table (4))"
+value = ""
+source = ["S7"]
+source_text = "S7 p.41"
+page = "p.41"
+status = "published"
+note = "published; drilled to T2, the boss thickness the front view draws it through"
+
+[[dimension]]
+id = 82
+item = "Rail WR, HR, D, h, d, P, E and the mounting bolt for HGR-R 15-65"
+value = ""
+source = ["S7"]
+source_text = "S7 p.38-43 rail columns"
+page = "p.38-43 rail columns"
+status = "published"
+note = "published; independent human transcription review not recorded"
+
+[[dimension]]
+id = 83
+item = "Rail HGR-T: tapped hole S (M5 ... M20) and depth h, same WR, HR, P, E"
+value = ""
+source = ["S7"]
+source_text = "S7 p.43 table (6)"
+page = "p.43 table (6)"
+status = "published"
+note = "published; independent human transcription review not recorded"
+
+[[dimension]]
+id = 84
+item = "Rail standard end distance Es, pitch P, L = (n-1)P + 2E, E recommended no greater than P/2"
+value = ""
+source = ["S7"]
+source_text = "S7 p.37 Table 2-1-27, Eq. 2.1"
+page = "p.37 Table 2-1-27, Eq. 2.1"
+status = "published"
+note = "published; Es is used as the smallest E; re-read cell by cell against HIWIN catalog G99TE24-2410, unchanged"
+
+[[dimension]]
+id = 85
+item = "Maximum rail length 4000; stainless HGR15/20/25 2000"
+value = ""
+source = ["S7"]
+source_text = "S7 p.37 Table 2-1-27 and note 4"
+page = "p.37 Table 2-1-27 and note 4"
+status = "published"
+note = "published; independent human transcription review not recorded"
+
+[[dimension]]
+id = 86
+item = "Stainless steel only for HG15C, HG20C, HG25C"
+value = ""
+source = ["S7"]
+source_text = "S7 p.23 note 5"
+page = "p.23 note 5"
+status = "published"
+note = "published; independent human transcription review not recorded"
+
+[[dimension]]
+id = 87
+item = "Block envelope W x L x (H - H1) with the rail channel cut to the rail envelope WR x (HR - H1); rail drawn as a WR x HR box"
+value = ""
+source = []
+source_text = "-"
+page = "-"
+status = "approximate"
+note = "approximate envelope simplification; raceways, chamfers and the sloped flange underside are not modeled"
+
+[[dimension]]
+id = 88
+item = "Gap of 10 mm between two blocks on one rail"
+value = ""
+source = []
+source_text = "-"
+page = "-"
+status = "approximate"
+note = "approximate (an illustration choice, as for MGN)"
+
+[[dimension]]
+id = 89
+item = "Block T (side face step below the top), T1 (flange thickness, HGW) and T2 (boss thickness at the mounting holes, HGW B and C)"
+value = ""
+source = ["S7"]
+source_text = "S7 p.38-42 front views and table columns T, T1, T2"
+page = "p.38-42"
+status = "published"
+note = "published, one row per block in data/block-details.csv; the datum each letter locates is read from the dimension lines of the front views"
+
+[[dimension]]
+id = 90
+item = "Unprinted profile features: side step depth into the face (0.305 mm HGH/HGL, 0.697 mm HGW at size 25), flange body width (0.77 W), end-cap width below the flange (46.4/70 W), screw clearance below each flange hole (11/8 M)"
+value = ""
+source = ["S7"]
+source_text = "S7 p.38 and p.42 front views, p.42 side view (vector coordinates)"
+page = "p.38, p.42"
+status = "approximate"
+note = "drawn-only on the size 25 views (x/y scale ratio 1.000 there, half line width about 0.18 mm); scaled with W or M for other sizes; the body width is one step standing for the drawn sloped face. Appearance only, never checked"
+
+[[note]]
+text = "\"Published\" = printed in a catalog table or text. Dimensions with published status are printed numbers; approximate rows are"
+
+[[note]]
+text = "modeling choices where the catalog gives no dimension."
+
+[[note]]
+text = "Source rows 76-90, one document (S7)."
+
+[[note]]
+text = "HGL envelopes use data/hgl.csv and data/block-details.csv, printed p.39 table (2). Not drawn: end seals / scrapers / bolt caps, accuracy and preload effects (recorded in the code only)."
+
+[[note]]
+text = "Additional transcription: data/block-details.csv records K1, K2, G, T, T1, T2, H2, H3 and block kg from printed p.38 table (1) and pp.40-42 tables (3)-(5). Shared table cells apply to both load classes. T2 is absent from table (3). data/rail-masses.csv distinguishes top-mounted rail kg/m (p.38 table (1)) from bottom-mounted rail kg/m (p.43 table (6)). No density is inferred."
+
+[[note]]
+text = "Rail diagnostic proof: printed p.43 vector clip [115,255,167,305] points, outline stroke 0.5 pt; hidden lines 0.2 pt excluded. Two printed scales WR and HR are applied per size to the shared schematic; the proof reports their ratio and half-stroke uncertainty. No back-solving. Block diagnostic proofs use the front views of p.38 to p.42, one table per family and mounting type, clipped at the block bottom face."
+
+[[note]]
+text = "HGL: H, H1, N, W, B, B1, C, L1, L, M and l transcribed in data/hgl.csv from S7 printed p.39 table (2). Sizes 15,25,30,35,45,55 only; 15 has C only. Auxiliary dimensions remain declared GAP rows."
+
+[[notes]]
+text = "Auxiliary datums: p.38 plan K1 runs from a mounting-hole axis to the top end-cap port axis; side K2 runs outward from the steel end to a different side port axis. They do not locate the same feature. Removed the 71 assumption-based auxiliary-conflicts rows; no published value changed. G is the fitting projection beyond the overall end, H2 its axis drop below the top, H3 the side-port axis drop below the top. Port diameters/depths and fitting shape are appearance, approximate. T, T1 and T2 are modeled from the front views and measured independently."
+
+[[note]]
+text = "Printed p.38 table (1) source audit: src/audit.py compares all 15 HGH CA/HA rows against the supplied page text, expanding shared cells explicitly. All 390 retained dimension/mass cells agree numerically, including rail dimensions and masses. Dynamic/static load ratings and rated moments are outside the geometric audit. Printed p.39 table (2) HGL also agrees across 286 retained cells (11 CA/HA rows). Printed pp.40-42 HGW tables agree across 405, 420 and 420 retained cells respectively. Printed p.43 table (6) bottom-mounted rails agree across all 56 retained dimension/mass cells; nominal threads are audited, while thread pitch is not modeled. Grammar and rail-length-rule prose still require a complete source audit. This verifies transcription only, not built geometry or mass."
+
+[[note]]
+text = "Side recess symmetry: front views on printed pp.38-42 show the recess on both sides. Both recipe cuts use the same existing approximate side_step value (row 90); no new drawn-only dimension is inferred. The printed T depth is checked independently on each side."
