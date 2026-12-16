@@ -1,6 +1,6 @@
 # Proof: AG25C2R1000/R1000ZAPII
 
-Generator `hiwin.ag.guideway` 0.1.0, solidcraft-cli 0.57.0; the part is made by generator.insert of the design parametric/ag-25c/, the way a user gets it.
+Generator `hiwin.ag.guideway` 0.1.4, solidcraft-cli 0.57.0; the part is made by generator.insert of the design parametric/ag-25c/, the way a user gets it.
 
 Source: HIWIN G99TE24-2410 p.210.
 
@@ -10,7 +10,7 @@ This file is the proof without the vendor's drawing. The full page, with the dra
 SC_CLI=<solidcraft-cli> tools/proof AG25C2R1000/R1000ZAPII    # writes .proof/AG25C2R1000_R1000ZAPII/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
 ```
 
-**Verdict.** NOT all matching: outline distance. Declared source conflicts (the source's own printed values contradict each other; shown, not counted as matching): Block 1 X carriage H3 end port from the other rail base; Block 1 Y carriage H3 end port from the other rail base; Block 2 X carriage H3 end port from the other rail base; Block 2 Y carriage H3 end port from the other rail base; Block 3 X carriage H3 end port from the other rail base; Block 3 Y carriage H3 end port from the other rail base; Block 4 X carriage H3 end port from the other rail base; Block 4 Y carriage H3 end port from the other rail base. Declared gaps (shown, not counted as matching): block mass (kg); rail mass per length (kg/m). Listed differences and gaps: 4.
+**Verdict.** NOT all matching: outline distance. Declared source conflicts (the source's own printed values contradict each other; shown, not counted as matching): Block 1 X carriage H3 side screw 1 from the other rail base; Block 1 X carriage H3 side screw 2 from the other rail base; Block 1 Y carriage H3 side screw 1 from the other rail base; Block 1 Y carriage H3 side screw 2 from the other rail base; Block 2 X carriage H3 side screw 1 from the other rail base; Block 2 X carriage H3 side screw 2 from the other rail base; Block 2 Y carriage H3 side screw 1 from the other rail base; Block 2 Y carriage H3 side screw 2 from the other rail base; Block 3 X carriage H3 side screw 1 from the other rail base; Block 3 X carriage H3 side screw 2 from the other rail base; Block 3 Y carriage H3 side screw 1 from the other rail base; Block 3 Y carriage H3 side screw 2 from the other rail base; Block 4 X carriage H3 side screw 1 from the other rail base; Block 4 X carriage H3 side screw 2 from the other rail base; Block 4 Y carriage H3 side screw 1 from the other rail base; Block 4 Y carriage H3 side screw 2 from the other rail base. Declared gaps (shown, not counted as matching): block mass (kg); rail mass per length (kg/m). Listed differences and gaps: 4.
 
 ## Outline against the drawing
 
@@ -39,7 +39,7 @@ Section of the inserted part: area 435.840 mm², Iu 18605.2 mm⁴, Iv 15122.4 mm
 3. Each drawing axis is calibrated independently; the stroke band uses the larger axis conversion.
 4. The relief notch drawn in the middle of the AG25 rail base is not modeled; no full outline match is claimed.
 
-## The generator's spec check on the inserted part (956 of 956 pass, 8 declared source conflicts, 2 declared gaps)
+## The generator's spec check on the inserted part (956 of 956 pass, 16 declared source conflicts, 2 declared gaps)
 
 | | Check | Spec | Got | Tol | Source |
 |---|---|---|---|---|---|
@@ -799,7 +799,8 @@ Section of the inserted part: area 435.840 mm², Iu 18605.2 mm⁴, Iv 15122.4 mm
 | PASS | Block 1 X carriage K2 1 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 1 X carriage K2 2 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 1 X carriage H2 end port | 30 | 30.0000 | +-0.005 | S210 p.210 |
-| CONFLICT | Block 1 X carriage H3 end port from the other rail base | 31 | 40.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 1 X carriage H3 side screw 1 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 1 X carriage H3 side screw 2 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 1 X carriage G | 12 | 12.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 1 X carriage nipple seat | 394 | 394.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 1 X carriage nipple height | 30 | 30.0000 | +-0.005 | S210 p.210 |
@@ -827,7 +828,8 @@ Section of the inserted part: area 435.840 mm², Iu 18605.2 mm⁴, Iv 15122.4 mm
 | PASS | Block 1 Y carriage K2 1 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 1 Y carriage K2 2 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 1 Y carriage H2 end port | 30 | 30.0000 | +-0.005 | S210 p.210 |
-| CONFLICT | Block 1 Y carriage H3 end port from the other rail base | 31 | 40.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 1 Y carriage H3 side screw 1 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 1 Y carriage H3 side screw 2 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 1 Y carriage G | 12 | 12.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 1 Y carriage nipple seat | 394 | 394.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 1 Y carriage nipple height | 30 | 30.0000 | +-0.005 | S210 p.210 |
@@ -858,7 +860,8 @@ Section of the inserted part: area 435.840 mm², Iu 18605.2 mm⁴, Iv 15122.4 mm
 | PASS | Block 2 X carriage K2 1 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 2 X carriage K2 2 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 2 X carriage H2 end port | 30 | 30.0000 | +-0.005 | S210 p.210 |
-| CONFLICT | Block 2 X carriage H3 end port from the other rail base | 31 | 40.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 2 X carriage H3 side screw 1 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 2 X carriage H3 side screw 2 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 2 X carriage G | 12 | 12.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 2 X carriage nipple seat | 522 | 522.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 2 X carriage nipple height | 30 | 30.0000 | +-0.005 | S210 p.210 |
@@ -886,7 +889,8 @@ Section of the inserted part: area 435.840 mm², Iu 18605.2 mm⁴, Iv 15122.4 mm
 | PASS | Block 2 Y carriage K2 1 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 2 Y carriage K2 2 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 2 Y carriage H2 end port | 30 | 30.0000 | +-0.005 | S210 p.210 |
-| CONFLICT | Block 2 Y carriage H3 end port from the other rail base | 31 | 40.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 2 Y carriage H3 side screw 1 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 2 Y carriage H3 side screw 2 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 2 Y carriage G | 12 | 12.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 2 Y carriage nipple seat | 394 | 394.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 2 Y carriage nipple height | 30 | 30.0000 | +-0.005 | S210 p.210 |
@@ -917,7 +921,8 @@ Section of the inserted part: area 435.840 mm², Iu 18605.2 mm⁴, Iv 15122.4 mm
 | PASS | Block 3 X carriage K2 1 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 3 X carriage K2 2 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 3 X carriage H2 end port | 30 | 30.0000 | +-0.005 | S210 p.210 |
-| CONFLICT | Block 3 X carriage H3 end port from the other rail base | 31 | 40.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 3 X carriage H3 side screw 1 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 3 X carriage H3 side screw 2 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 3 X carriage G | 12 | 12.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 3 X carriage nipple seat | 394 | 394.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 3 X carriage nipple height | 30 | 30.0000 | +-0.005 | S210 p.210 |
@@ -945,7 +950,8 @@ Section of the inserted part: area 435.840 mm², Iu 18605.2 mm⁴, Iv 15122.4 mm
 | PASS | Block 3 Y carriage K2 1 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 3 Y carriage K2 2 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 3 Y carriage H2 end port | 30 | 30.0000 | +-0.005 | S210 p.210 |
-| CONFLICT | Block 3 Y carriage H3 end port from the other rail base | 31 | 40.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 3 Y carriage H3 side screw 1 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 3 Y carriage H3 side screw 2 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 3 Y carriage G | 12 | 12.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 3 Y carriage nipple seat | 522 | 522.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 3 Y carriage nipple height | 30 | 30.0000 | +-0.005 | S210 p.210 |
@@ -976,7 +982,8 @@ Section of the inserted part: area 435.840 mm², Iu 18605.2 mm⁴, Iv 15122.4 mm
 | PASS | Block 4 X carriage K2 1 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 4 X carriage K2 2 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 4 X carriage H2 end port | 30 | 30.0000 | +-0.005 | S210 p.210 |
-| CONFLICT | Block 4 X carriage H3 end port from the other rail base | 31 | 40.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 4 X carriage H3 side screw 1 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 4 X carriage H3 side screw 2 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 4 X carriage G | 12 | 12.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 4 X carriage nipple seat | 522 | 522.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 4 X carriage nipple height | 30 | 30.0000 | +-0.005 | S210 p.210 |
@@ -1004,7 +1011,8 @@ Section of the inserted part: area 435.840 mm², Iu 18605.2 mm⁴, Iv 15122.4 mm
 | PASS | Block 4 Y carriage K2 1 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 4 Y carriage K2 2 | 6 | 6.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 4 Y carriage H2 end port | 30 | 30.0000 | +-0.005 | S210 p.210 |
-| CONFLICT | Block 4 Y carriage H3 end port from the other rail base | 31 | 40.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 4 Y carriage H3 side screw 1 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
+| CONFLICT | Block 4 Y carriage H3 side screw 2 from the other rail base | 31 | 39.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 4 Y carriage G | 12 | 12.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 4 Y carriage nipple seat | 522 | 522.0000 | +-0.005 | S210 p.210 |
 | PASS | Block 4 Y carriage nipple height | 30 | 30.0000 | +-0.005 | S210 p.210 |
