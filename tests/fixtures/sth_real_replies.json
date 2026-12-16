@@ -1,0 +1,2246 @@
+{
+  "STHRB12": {
+    "requests": [
+      {
+        "command": "inspect.measure",
+        "params": {}
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Support"
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                0,
+                9.192388155,
+                9.192388155
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                6.0,
+                9.192388155,
+                9.192388155
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                6.0,
+                9.192388155,
+                9.192388155
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                24.0,
+                7.0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                0,
+                7.0,
+                0
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                24.0,
+                7.0,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "replies": [
+      {
+        "bodies": [
+          {
+            "closed": true,
+            "bbox": {
+              "max": [
+                24.0,
+                18.0,
+                18.0
+              ],
+              "min": [
+                0.0,
+                -18.0,
+                -18.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "faces": [
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 18.0
+            },
+            "centroid": [
+              3.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "centroid": [
+              6.0,
+              0.0,
+              -0.0
+            ]
+          },
+          {
+            "centroid": [
+              0.0,
+              0.0,
+              -0.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 8.0
+            },
+            "centroid": [
+              14.999932953,
+              0.156473919,
+              0.000251038
+            ]
+          },
+          {
+            "centroid": [
+              24.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 6.0
+            },
+            "centroid": [
+              11.915360867,
+              0.117414737,
+              0.000390032
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                13.0,
+                0.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              13.0,
+              0.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                -13.0,
+                0.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              -13.0,
+              0.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                -0.0,
+                13.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              -0.0,
+              13.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                -0.0,
+                -13.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              -0.0,
+              -13.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                -0.707106781,
+                0.707106781
+              ],
+              "origin": [
+                15.0,
+                -0.0,
+                -0.0
+              ],
+              "radius": 2.0
+            },
+            "centroid": [
+              15.000000546,
+              -4.843770095,
+              4.843771743
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                -0.707106781,
+                -0.707106781
+              ],
+              "origin": [
+                15.0,
+                0.0,
+                -0.0
+              ],
+              "radius": 2.0
+            },
+            "centroid": [
+              15.000000546,
+              -4.843771743,
+              -4.843770095
+            ]
+          }
+        ]
+      },
+      {
+        "distance_mm": 6.0
+      },
+      {
+        "distance_mm": 18.0
+      },
+      {
+        "distance_mm": 24.0
+      }
+    ],
+    "mutations": {
+      "envelope max 0": [
+        "length"
+      ],
+      "envelope max 1": [
+        "flange Y maximum from shaft axis",
+        "flange diameter Y"
+      ],
+      "envelope max 2": [
+        "flange Z maximum from shaft axis",
+        "flange diameter Z"
+      ],
+      "envelope min 0": [
+        "length",
+        "mounting face X"
+      ],
+      "envelope min 1": [
+        "flange Y minimum from shaft axis",
+        "flange diameter Y"
+      ],
+      "envelope min 2": [
+        "flange Z minimum from shaft axis",
+        "flange diameter Z"
+      ],
+      "face distance 2": [
+        "flange thickness T"
+      ],
+      "face distance 3": [
+        "sleeve projection L-T"
+      ],
+      "face distance 4": [
+        "sleeve end from mounting face L"
+      ],
+      "open body": [
+        "one closed body"
+      ],
+      "wall 0 radius": [
+        "flange cylindrical diameter H"
+      ],
+      "wall 1 radius": [
+        "sleeve diameter D1",
+        "sleeve wall N"
+      ],
+      "wall 2 radius": [
+        "H7 bore nominal",
+        "sleeve wall N"
+      ],
+      "wall 3 move Y": [
+        "mounting hole 1",
+        "mounting hole 1 radial coordinate",
+        "mounting pitch Y P"
+      ],
+      "wall 3 move Z": [
+        "mounting hole 1",
+        "mounting hole 1 centerline coordinate"
+      ],
+      "wall 3 radius": [
+        "mounting hole 1"
+      ],
+      "wall 3 remove": [
+        "mounting hole 1",
+        "mounting hole 1 centerline coordinate",
+        "mounting hole 1 radial coordinate",
+        "mounting hole count",
+        "mounting pitch Y P",
+        "mounting pitch Z P"
+      ],
+      "wall 4 move Y": [
+        "mounting hole 2",
+        "mounting hole 2 radial coordinate",
+        "mounting pitch Y P"
+      ],
+      "wall 4 move Z": [
+        "mounting hole 2",
+        "mounting hole 2 centerline coordinate"
+      ],
+      "wall 4 radius": [
+        "mounting hole 2"
+      ],
+      "wall 5 move Y": [
+        "mounting hole 3",
+        "mounting hole 3 centerline coordinate"
+      ],
+      "wall 5 move Z": [
+        "mounting hole 3",
+        "mounting hole 3 radial coordinate",
+        "mounting pitch Z P"
+      ],
+      "wall 5 radius": [
+        "mounting hole 3"
+      ],
+      "wall 6 move Y": [
+        "mounting hole 4",
+        "mounting hole 4 centerline coordinate"
+      ],
+      "wall 6 move Z": [
+        "mounting hole 4",
+        "mounting hole 4 radial coordinate",
+        "mounting pitch Z P"
+      ],
+      "wall 6 radius": [
+        "mounting hole 4"
+      ],
+      "wall 7 move X": [
+        "set-screw 1.1 station",
+        "set-screw axial station l"
+      ],
+      "wall 7 move Y": [
+        "set-screw 1.1 radial axis offset"
+      ],
+      "wall 7 radius": [
+        "set-screw 1.1 diameter M",
+        "set-screw thread M"
+      ],
+      "wall 7 remove": [
+        "set-screw 1.1 diameter M",
+        "set-screw 1.1 direction X",
+        "set-screw 1.1 direction Y",
+        "set-screw 1.1 direction Z",
+        "set-screw 1.1 radial axis offset",
+        "set-screw 1.1 station",
+        "set-screw 1.2 diameter M",
+        "set-screw 1.2 direction X",
+        "set-screw 1.2 direction Y",
+        "set-screw 1.2 direction Z",
+        "set-screw 1.2 radial axis offset",
+        "set-screw 1.2 station",
+        "set-screw angular separation",
+        "set-screw axial station l",
+        "set-screw tap count",
+        "set-screw thread M"
+      ],
+      "wall 7 reverse side": [
+        "set-screw 1.1 direction Y",
+        "set-screw 1.1 direction Z"
+      ],
+      "wall 7 tilt": [
+        "set-screw 1.1 direction X",
+        "set-screw 1.1 direction Y",
+        "set-screw 1.1 radial axis offset",
+        "set-screw angular separation"
+      ],
+      "wall 8 move X": [
+        "set-screw 1.2 station"
+      ],
+      "wall 8 move Y": [
+        "set-screw 1.2 radial axis offset"
+      ],
+      "wall 8 radius": [
+        "set-screw 1.2 diameter M"
+      ],
+      "wall 8 reverse side": [
+        "set-screw 1.2 direction Y",
+        "set-screw 1.2 direction Z"
+      ],
+      "wall 8 tilt": [
+        "set-screw 1.2 direction X",
+        "set-screw 1.2 direction Y",
+        "set-screw 1.2 radial axis offset",
+        "set-screw angular separation"
+      ]
+    }
+  },
+  "STHRBN12": {
+    "requests": [
+      {
+        "command": "inspect.measure",
+        "params": {}
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Support"
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                0,
+                10.960155108,
+                10.960155108
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                6.0,
+                10.960155108,
+                10.960155108
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                6.0,
+                10.960155108,
+                10.960155108
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                24.0,
+                8.5,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                0,
+                8.5,
+                0
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                24.0,
+                8.5,
+                0
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "replies": [
+      {
+        "bodies": [
+          {
+            "closed": true,
+            "bbox": {
+              "max": [
+                24.0,
+                20.0,
+                20.0
+              ],
+              "min": [
+                0.0,
+                -20.0,
+                -20.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "faces": [
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 20.0
+            },
+            "centroid": [
+              3.0,
+              0.0,
+              -0.0
+            ]
+          },
+          {
+            "centroid": [
+              6.0,
+              0.0,
+              -0.0
+            ]
+          },
+          {
+            "centroid": [
+              0.0,
+              0.0,
+              -0.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 11.0
+            },
+            "centroid": [
+              14.999998169,
+              0.150260603,
+              0.001209416
+            ]
+          },
+          {
+            "centroid": [
+              24.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 6.0
+            },
+            "centroid": [
+              11.917198212,
+              0.123050747,
+              -0.000196134
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                16.0,
+                -0.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              16.0,
+              -0.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                -16.0,
+                0.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              -16.0,
+              0.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                16.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              0.0,
+              16.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                -0.0,
+                -16.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              0.0,
+              -16.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                -0.707106781,
+                0.707106781
+              ],
+              "origin": [
+                15.0,
+                -0.0,
+                -0.0
+              ],
+              "radius": 2.0
+            },
+            "centroid": [
+              15.000000898,
+              -5.917189627,
+              5.917192254
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                -0.707106781,
+                -0.707106781
+              ],
+              "origin": [
+                15.0,
+                0.0,
+                -0.0
+              ],
+              "radius": 2.0
+            },
+            "centroid": [
+              15.000000898,
+              -5.917192254,
+              -5.917189627
+            ]
+          }
+        ]
+      },
+      {
+        "distance_mm": 6.0
+      },
+      {
+        "distance_mm": 18.0
+      },
+      {
+        "distance_mm": 24.0
+      }
+    ],
+    "mutations": {
+      "envelope max 0": [
+        "length"
+      ],
+      "envelope max 1": [
+        "flange Y maximum from shaft axis",
+        "flange diameter Y"
+      ],
+      "envelope max 2": [
+        "flange Z maximum from shaft axis",
+        "flange diameter Z"
+      ],
+      "envelope min 0": [
+        "length",
+        "mounting face X"
+      ],
+      "envelope min 1": [
+        "flange Y minimum from shaft axis",
+        "flange diameter Y"
+      ],
+      "envelope min 2": [
+        "flange Z minimum from shaft axis",
+        "flange diameter Z"
+      ],
+      "face distance 2": [
+        "flange thickness T"
+      ],
+      "face distance 3": [
+        "sleeve projection L-T"
+      ],
+      "face distance 4": [
+        "sleeve end from mounting face L"
+      ],
+      "open body": [
+        "one closed body"
+      ],
+      "wall 0 radius": [
+        "flange cylindrical diameter H"
+      ],
+      "wall 1 radius": [
+        "sleeve diameter D1",
+        "sleeve wall N"
+      ],
+      "wall 2 radius": [
+        "H7 bore nominal",
+        "sleeve wall N"
+      ],
+      "wall 3 move Y": [
+        "mounting hole 1",
+        "mounting hole 1 radial coordinate",
+        "mounting pitch Y P"
+      ],
+      "wall 3 move Z": [
+        "mounting hole 1",
+        "mounting hole 1 centerline coordinate"
+      ],
+      "wall 3 radius": [
+        "mounting hole 1"
+      ],
+      "wall 3 remove": [
+        "mounting hole 1",
+        "mounting hole 1 centerline coordinate",
+        "mounting hole 1 radial coordinate",
+        "mounting hole count",
+        "mounting pitch Y P",
+        "mounting pitch Z P"
+      ],
+      "wall 4 move Y": [
+        "mounting hole 2",
+        "mounting hole 2 radial coordinate",
+        "mounting pitch Y P"
+      ],
+      "wall 4 move Z": [
+        "mounting hole 2",
+        "mounting hole 2 centerline coordinate"
+      ],
+      "wall 4 radius": [
+        "mounting hole 2"
+      ],
+      "wall 5 move Y": [
+        "mounting hole 3",
+        "mounting hole 3 centerline coordinate"
+      ],
+      "wall 5 move Z": [
+        "mounting hole 3",
+        "mounting hole 3 radial coordinate",
+        "mounting pitch Z P"
+      ],
+      "wall 5 radius": [
+        "mounting hole 3"
+      ],
+      "wall 6 move Y": [
+        "mounting hole 4",
+        "mounting hole 4 centerline coordinate"
+      ],
+      "wall 6 move Z": [
+        "mounting hole 4",
+        "mounting hole 4 radial coordinate",
+        "mounting pitch Z P"
+      ],
+      "wall 6 radius": [
+        "mounting hole 4"
+      ],
+      "wall 7 move X": [
+        "set-screw 1.1 station",
+        "set-screw axial station l"
+      ],
+      "wall 7 move Y": [
+        "set-screw 1.1 radial axis offset"
+      ],
+      "wall 7 radius": [
+        "set-screw 1.1 diameter M",
+        "set-screw thread M"
+      ],
+      "wall 7 remove": [
+        "set-screw 1.1 diameter M",
+        "set-screw 1.1 direction X",
+        "set-screw 1.1 direction Y",
+        "set-screw 1.1 direction Z",
+        "set-screw 1.1 radial axis offset",
+        "set-screw 1.1 station",
+        "set-screw 1.2 diameter M",
+        "set-screw 1.2 direction X",
+        "set-screw 1.2 direction Y",
+        "set-screw 1.2 direction Z",
+        "set-screw 1.2 radial axis offset",
+        "set-screw 1.2 station",
+        "set-screw angular separation",
+        "set-screw axial station l",
+        "set-screw tap count",
+        "set-screw thread M"
+      ],
+      "wall 7 reverse side": [
+        "set-screw 1.1 direction Y",
+        "set-screw 1.1 direction Z"
+      ],
+      "wall 7 tilt": [
+        "set-screw 1.1 direction X",
+        "set-screw 1.1 direction Y",
+        "set-screw 1.1 radial axis offset",
+        "set-screw angular separation"
+      ],
+      "wall 8 move X": [
+        "set-screw 1.2 station"
+      ],
+      "wall 8 move Y": [
+        "set-screw 1.2 radial axis offset"
+      ],
+      "wall 8 radius": [
+        "set-screw 1.2 diameter M"
+      ],
+      "wall 8 reverse side": [
+        "set-screw 1.2 direction Y",
+        "set-screw 1.2 direction Z"
+      ],
+      "wall 8 tilt": [
+        "set-screw 1.2 direction X",
+        "set-screw 1.2 direction Y",
+        "set-screw 1.2 radial axis offset",
+        "set-screw angular separation"
+      ]
+    }
+  },
+  "STHSB12": {
+    "requests": [
+      {
+        "command": "inspect.measure",
+        "params": {}
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Support"
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                0,
+                7.778174593,
+                7.778174593
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                6.0,
+                7.778174593,
+                7.778174593
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                3.0,
+                -9.899494937,
+                -9.899494937
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                3.0,
+                9.899494937,
+                9.899494937
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                6.0,
+                7.778174593,
+                7.778174593
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                24.0,
+                7.0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                0,
+                7.0,
+                0
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                24.0,
+                7.0,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                3.0,
+                -9.899494937,
+                9.899494937
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                3.0,
+                9.899494937,
+                -9.899494937
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "replies": [
+      {
+        "bodies": [
+          {
+            "closed": true,
+            "bbox": {
+              "max": [
+                24.0,
+                18.0,
+                18.0
+              ],
+              "min": [
+                0.0,
+                -18.0,
+                -18.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "faces": [
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 18.0
+            },
+            "centroid": [
+              3.0,
+              -6.889e-06,
+              17.932995923
+            ]
+          },
+          {
+            "centroid": [
+              3.0,
+              9.899494937,
+              9.899494937
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 18.0
+            },
+            "centroid": [
+              3.0,
+              -17.932995923,
+              -6.889e-06
+            ]
+          },
+          {
+            "centroid": [
+              3.0,
+              -9.899494937,
+              9.899494937
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 18.0
+            },
+            "centroid": [
+              3.0,
+              6.889e-06,
+              -17.932995923
+            ]
+          },
+          {
+            "centroid": [
+              3.0,
+              -9.899494937,
+              -9.899494937
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 18.0
+            },
+            "centroid": [
+              3.0,
+              17.932995923,
+              6.889e-06
+            ]
+          },
+          {
+            "centroid": [
+              6.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          {
+            "centroid": [
+              0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          {
+            "centroid": [
+              3.0,
+              9.899494937,
+              -9.899494937
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 8.0
+            },
+            "centroid": [
+              14.999932953,
+              0.156473919,
+              0.000251038
+            ]
+          },
+          {
+            "centroid": [
+              24.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 6.0
+            },
+            "centroid": [
+              11.917198212,
+              0.12305075,
+              -0.000196152
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                13.0,
+                0.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              13.0,
+              0.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                -13.0,
+                0.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              -13.0,
+              0.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                -0.0,
+                13.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              -0.0,
+              13.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                -0.0,
+                -13.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              -0.0,
+              -13.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                -0.707106781,
+                0.707106781
+              ],
+              "origin": [
+                15.0,
+                -0.0,
+                -0.0
+              ],
+              "radius": 2.0
+            },
+            "centroid": [
+              15.000000546,
+              -4.843770095,
+              4.843771743
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                -0.707106781,
+                -0.707106781
+              ],
+              "origin": [
+                15.0,
+                0.0,
+                -0.0
+              ],
+              "radius": 2.0
+            },
+            "centroid": [
+              15.000000546,
+              -4.843771743,
+              -4.843770095
+            ]
+          }
+        ]
+      },
+      {
+        "distance_mm": 6.0
+      },
+      {
+        "distance_mm": 28.0
+      },
+      {
+        "distance_mm": 18.0
+      },
+      {
+        "distance_mm": 24.0
+      },
+      {
+        "distance_mm": 28.0
+      }
+    ],
+    "mutations": {
+      "envelope max 0": [
+        "length"
+      ],
+      "envelope max 1": [
+        "flange Y maximum from shaft axis",
+        "flange diameter Y"
+      ],
+      "envelope max 2": [
+        "flange Z maximum from shaft axis",
+        "flange diameter Z"
+      ],
+      "envelope min 0": [
+        "length",
+        "mounting face X"
+      ],
+      "envelope min 1": [
+        "flange Y minimum from shaft axis",
+        "flange diameter Y"
+      ],
+      "envelope min 2": [
+        "flange Z minimum from shaft axis",
+        "flange diameter Z"
+      ],
+      "face distance 2": [
+        "flange thickness T"
+      ],
+      "face distance 3": [
+        "square flange width K"
+      ],
+      "face distance 4": [
+        "sleeve projection L-T"
+      ],
+      "face distance 5": [
+        "sleeve end from mounting face L"
+      ],
+      "face distance 6": [
+        "square flange width K Y-Z"
+      ],
+      "open body": [
+        "one closed body"
+      ],
+      "wall 0 radius": [
+        "flange cylindrical diameter H"
+      ],
+      "wall 1 radius": [
+        "sleeve diameter D1",
+        "sleeve wall N"
+      ],
+      "wall 2 radius": [
+        "H7 bore nominal",
+        "sleeve wall N"
+      ],
+      "wall 3 move Y": [
+        "mounting hole 1",
+        "mounting hole 1 radial coordinate",
+        "mounting pitch Y P"
+      ],
+      "wall 3 move Z": [
+        "mounting hole 1",
+        "mounting hole 1 centerline coordinate"
+      ],
+      "wall 3 radius": [
+        "mounting hole 1"
+      ],
+      "wall 3 remove": [
+        "mounting hole 1",
+        "mounting hole 1 centerline coordinate",
+        "mounting hole 1 radial coordinate",
+        "mounting hole count",
+        "mounting pitch Y P",
+        "mounting pitch Z P"
+      ],
+      "wall 4 move Y": [
+        "mounting hole 2",
+        "mounting hole 2 radial coordinate",
+        "mounting pitch Y P"
+      ],
+      "wall 4 move Z": [
+        "mounting hole 2",
+        "mounting hole 2 centerline coordinate"
+      ],
+      "wall 4 radius": [
+        "mounting hole 2"
+      ],
+      "wall 5 move Y": [
+        "mounting hole 3",
+        "mounting hole 3 centerline coordinate"
+      ],
+      "wall 5 move Z": [
+        "mounting hole 3",
+        "mounting hole 3 radial coordinate",
+        "mounting pitch Z P"
+      ],
+      "wall 5 radius": [
+        "mounting hole 3"
+      ],
+      "wall 6 move Y": [
+        "mounting hole 4",
+        "mounting hole 4 centerline coordinate"
+      ],
+      "wall 6 move Z": [
+        "mounting hole 4",
+        "mounting hole 4 radial coordinate",
+        "mounting pitch Z P"
+      ],
+      "wall 6 radius": [
+        "mounting hole 4"
+      ],
+      "wall 7 move X": [
+        "set-screw 1.1 station",
+        "set-screw axial station l"
+      ],
+      "wall 7 move Y": [
+        "set-screw 1.1 radial axis offset"
+      ],
+      "wall 7 radius": [
+        "set-screw 1.1 diameter M",
+        "set-screw thread M"
+      ],
+      "wall 7 remove": [
+        "set-screw 1.1 diameter M",
+        "set-screw 1.1 direction X",
+        "set-screw 1.1 direction Y",
+        "set-screw 1.1 direction Z",
+        "set-screw 1.1 radial axis offset",
+        "set-screw 1.1 station",
+        "set-screw 1.2 diameter M",
+        "set-screw 1.2 direction X",
+        "set-screw 1.2 direction Y",
+        "set-screw 1.2 direction Z",
+        "set-screw 1.2 radial axis offset",
+        "set-screw 1.2 station",
+        "set-screw angular separation",
+        "set-screw axial station l",
+        "set-screw tap count",
+        "set-screw thread M"
+      ],
+      "wall 7 reverse side": [
+        "set-screw 1.1 direction Y",
+        "set-screw 1.1 direction Z"
+      ],
+      "wall 7 tilt": [
+        "set-screw 1.1 direction X",
+        "set-screw 1.1 direction Y",
+        "set-screw 1.1 radial axis offset",
+        "set-screw angular separation"
+      ],
+      "wall 8 move X": [
+        "set-screw 1.2 station"
+      ],
+      "wall 8 move Y": [
+        "set-screw 1.2 radial axis offset"
+      ],
+      "wall 8 radius": [
+        "set-screw 1.2 diameter M"
+      ],
+      "wall 8 reverse side": [
+        "set-screw 1.2 direction Y",
+        "set-screw 1.2 direction Z"
+      ],
+      "wall 8 tilt": [
+        "set-screw 1.2 direction X",
+        "set-screw 1.2 direction Y",
+        "set-screw 1.2 radial axis offset",
+        "set-screw angular separation"
+      ]
+    }
+  },
+  "STHSBN12": {
+    "requests": [
+      {
+        "command": "inspect.measure",
+        "params": {}
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Support"
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                0,
+                9.545941546,
+                9.545941546
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                6.0,
+                9.545941546,
+                9.545941546
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                3.0,
+                -11.313708499,
+                -11.313708499
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                3.0,
+                11.313708499,
+                11.313708499
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                6.0,
+                9.545941546,
+                9.545941546
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                24.0,
+                8.5,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                0,
+                8.5,
+                0
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                24.0,
+                8.5,
+                0
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                3.0,
+                -11.313708499,
+                11.313708499
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Support",
+              "point": [
+                3.0,
+                11.313708499,
+                -11.313708499
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "replies": [
+      {
+        "bodies": [
+          {
+            "closed": true,
+            "bbox": {
+              "max": [
+                24.0,
+                20.0,
+                20.0
+              ],
+              "min": [
+                0.0,
+                -20.0,
+                -20.0
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "faces": [
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 20.0
+            },
+            "centroid": [
+              3.0,
+              -4.3837e-05,
+              19.899491131
+            ]
+          },
+          {
+            "centroid": [
+              3.0,
+              11.313708499,
+              11.313708499
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 20.0
+            },
+            "centroid": [
+              3.0,
+              -19.899491131,
+              -4.3837e-05
+            ]
+          },
+          {
+            "centroid": [
+              3.0,
+              -11.313708499,
+              11.313708499
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 20.0
+            },
+            "centroid": [
+              3.0,
+              4.3837e-05,
+              -19.899491131
+            ]
+          },
+          {
+            "centroid": [
+              3.0,
+              -11.313708499,
+              -11.313708499
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 20.0
+            },
+            "centroid": [
+              3.0,
+              19.899491131,
+              4.3837e-05
+            ]
+          },
+          {
+            "centroid": [
+              6.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          {
+            "centroid": [
+              0.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          {
+            "centroid": [
+              3.0,
+              11.313708499,
+              -11.313708499
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 11.0
+            },
+            "centroid": [
+              14.999997482,
+              0.150253895,
+              0.001212595
+            ]
+          },
+          {
+            "centroid": [
+              24.0,
+              -0.0,
+              -0.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "radius": 6.0
+            },
+            "centroid": [
+              11.9170262,
+              0.123034476,
+              -0.000211473
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                16.0,
+                -0.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              16.0,
+              -0.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                -16.0,
+                0.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              -16.0,
+              0.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                0.0,
+                16.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              0.0,
+              16.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                0.0,
+                -0.0,
+                -16.0
+              ],
+              "radius": 2.25
+            },
+            "centroid": [
+              3.0,
+              0.0,
+              -16.0
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                -0.707106781,
+                0.707106781
+              ],
+              "origin": [
+                15.0,
+                -0.0,
+                -0.0
+              ],
+              "radius": 2.0
+            },
+            "centroid": [
+              15.000000898,
+              -5.917189627,
+              5.917192254
+            ]
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                -0.707106781,
+                -0.707106781
+              ],
+              "origin": [
+                15.0,
+                0.0,
+                -0.0
+              ],
+              "radius": 2.0
+            },
+            "centroid": [
+              15.000000898,
+              -5.917192254,
+              -5.917189627
+            ]
+          }
+        ]
+      },
+      {
+        "distance_mm": 6.0
+      },
+      {
+        "distance_mm": 32.0
+      },
+      {
+        "distance_mm": 18.0
+      },
+      {
+        "distance_mm": 24.0
+      },
+      {
+        "distance_mm": 32.0
+      }
+    ],
+    "mutations": {
+      "envelope max 0": [
+        "length"
+      ],
+      "envelope max 1": [
+        "flange Y maximum from shaft axis",
+        "flange diameter Y"
+      ],
+      "envelope max 2": [
+        "flange Z maximum from shaft axis",
+        "flange diameter Z"
+      ],
+      "envelope min 0": [
+        "length",
+        "mounting face X"
+      ],
+      "envelope min 1": [
+        "flange Y minimum from shaft axis",
+        "flange diameter Y"
+      ],
+      "envelope min 2": [
+        "flange Z minimum from shaft axis",
+        "flange diameter Z"
+      ],
+      "face distance 2": [
+        "flange thickness T"
+      ],
+      "face distance 3": [
+        "square flange width K"
+      ],
+      "face distance 4": [
+        "sleeve projection L-T"
+      ],
+      "face distance 5": [
+        "sleeve end from mounting face L"
+      ],
+      "face distance 6": [
+        "square flange width K Y-Z"
+      ],
+      "open body": [
+        "one closed body"
+      ],
+      "wall 0 radius": [
+        "flange cylindrical diameter H"
+      ],
+      "wall 1 radius": [
+        "sleeve diameter D1",
+        "sleeve wall N"
+      ],
+      "wall 2 radius": [
+        "H7 bore nominal",
+        "sleeve wall N"
+      ],
+      "wall 3 move Y": [
+        "mounting hole 1",
+        "mounting hole 1 radial coordinate",
+        "mounting pitch Y P"
+      ],
+      "wall 3 move Z": [
+        "mounting hole 1",
+        "mounting hole 1 centerline coordinate"
+      ],
+      "wall 3 radius": [
+        "mounting hole 1"
+      ],
+      "wall 3 remove": [
+        "mounting hole 1",
+        "mounting hole 1 centerline coordinate",
+        "mounting hole 1 radial coordinate",
+        "mounting hole count",
+        "mounting pitch Y P",
+        "mounting pitch Z P"
+      ],
+      "wall 4 move Y": [
+        "mounting hole 2",
+        "mounting hole 2 radial coordinate",
+        "mounting pitch Y P"
+      ],
+      "wall 4 move Z": [
+        "mounting hole 2",
+        "mounting hole 2 centerline coordinate"
+      ],
+      "wall 4 radius": [
+        "mounting hole 2"
+      ],
+      "wall 5 move Y": [
+        "mounting hole 3",
+        "mounting hole 3 centerline coordinate"
+      ],
+      "wall 5 move Z": [
+        "mounting hole 3",
+        "mounting hole 3 radial coordinate",
+        "mounting pitch Z P"
+      ],
+      "wall 5 radius": [
+        "mounting hole 3"
+      ],
+      "wall 6 move Y": [
+        "mounting hole 4",
+        "mounting hole 4 centerline coordinate"
+      ],
+      "wall 6 move Z": [
+        "mounting hole 4",
+        "mounting hole 4 radial coordinate",
+        "mounting pitch Z P"
+      ],
+      "wall 6 radius": [
+        "mounting hole 4"
+      ],
+      "wall 7 move X": [
+        "set-screw 1.1 station",
+        "set-screw axial station l"
+      ],
+      "wall 7 move Y": [
+        "set-screw 1.1 radial axis offset"
+      ],
+      "wall 7 radius": [
+        "set-screw 1.1 diameter M",
+        "set-screw thread M"
+      ],
+      "wall 7 remove": [
+        "set-screw 1.1 diameter M",
+        "set-screw 1.1 direction X",
+        "set-screw 1.1 direction Y",
+        "set-screw 1.1 direction Z",
+        "set-screw 1.1 radial axis offset",
+        "set-screw 1.1 station",
+        "set-screw 1.2 diameter M",
+        "set-screw 1.2 direction X",
+        "set-screw 1.2 direction Y",
+        "set-screw 1.2 direction Z",
+        "set-screw 1.2 radial axis offset",
+        "set-screw 1.2 station",
+        "set-screw angular separation",
+        "set-screw axial station l",
+        "set-screw tap count",
+        "set-screw thread M"
+      ],
+      "wall 7 reverse side": [
+        "set-screw 1.1 direction Y",
+        "set-screw 1.1 direction Z"
+      ],
+      "wall 7 tilt": [
+        "set-screw 1.1 direction X",
+        "set-screw 1.1 direction Y",
+        "set-screw 1.1 radial axis offset",
+        "set-screw angular separation"
+      ],
+      "wall 8 move X": [
+        "set-screw 1.2 station"
+      ],
+      "wall 8 move Y": [
+        "set-screw 1.2 radial axis offset"
+      ],
+      "wall 8 radius": [
+        "set-screw 1.2 diameter M"
+      ],
+      "wall 8 reverse side": [
+        "set-screw 1.2 direction Y",
+        "set-screw 1.2 direction Z"
+      ],
+      "wall 8 tilt": [
+        "set-screw 1.2 direction X",
+        "set-screw 1.2 direction Y",
+        "set-screw 1.2 radial axis offset",
+        "set-screw angular separation"
+      ]
+    }
+  }
+}
