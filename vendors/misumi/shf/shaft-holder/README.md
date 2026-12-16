@@ -2,7 +2,7 @@
 
 `misumi.shf.shaft-holder` 0.1.0 models SHST T-shaped slit supports and SHWT
 side-slit supports from the MISUMI 2019 US catalog, pages 307–308.
-Status: needs review. Not made, endorsed or checked by MISUMI.
+Catalog dimensions independently re-read; geometry checks remain pending. Not made, endorsed or checked by MISUMI.
 
 ## Coverage
 
@@ -41,5 +41,7 @@ establish thread fit. Catalog schematics do not independently prove every
 undimensioned profile feature.
 
 SHA precision-cast supports, SHF, SHT and SHPT supports are not modeled and
-are refused. Economy E-/C- codes are refused, with known US replacements.
+are refused. Economy E-/C- codes are refused. Suggested US replacements in the refusal
+messages are unverified: the cited product-availability page is not available
+in the local catalog evidence.
 Unlisted sizes, unavailable heights and external alterations are refused.

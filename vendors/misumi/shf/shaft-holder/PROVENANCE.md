@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-15); not reviewed by a person.
 
 ## Based on
 
@@ -1027,13 +1027,15 @@ Sources hash: `sha256:b43b18aaa27fde6324cb0a8149711f2f67e4ba5607e5dd4a1983ce4ccc
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 7.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog review on 2026-12-15 (982 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
+- Through tapped-jaw extents are not measured; nominal thread envelopes do not establish thread fit.
+- Economy-code availability and suggested replacements have not been verified against the cited catalog pages.
 - SHA geometry is not modeled.
 - Clamp screw, thread helix, thread minor diameter, surface roughness and manufacturing tolerances are not modeled.
 - No mass or density is printed for this type.
