@@ -11,24 +11,28 @@ edition_note = "Catalog edition: the MISUMI PDFs below are the 2014 FA catalog, 
 id = "S1"
 catalogue = "MISUMI FA catalogue, \"5 Series Aluminum Extrusions 20, 25, 40mm Square\""
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_529.pdf"
+sha256 = "7c081cac36713b5cccd1179afc52890c4a573836160f506e5a0cc02cc437805b"
 pages = "2-529 (1 Slot: HFS5-2020 drawing and table), 2-530 (2 Slots: HFS5-2040 and HFS5-4040 drawings and tables; the PDF is the two-page spread 2-529 / 2-530)"
 
 [[source]]
 id = "S2"
 catalogue = "MISUMI FA catalogue, \"Tapping\" (end tapping LTP/RTP/TPW, LHP/RHP/HPW)"
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_757.pdf"
+sha256 = "b490643629b80d6a58121b1505520861e8fd6d093125916f62adbc971d106180"
 pages = "2-757 (and 2-758: High Precision Cut SC, 45 degree cut)"
 
 [[source]]
 id = "S3"
 catalogue = "MISUMI FA catalogue, \"Fastening Location Wrench Access Hole Alterations\""
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_759.pdf"
+sha256 = "98b6215d9d84d8892a35757dcff462166be813f6bfa400d4a2291443d8c87cf2"
 pages = "2-759 (hole position and size table, code method), 2-760 (FL/FR)"
 
 [[source]]
 id = "S5"
 catalogue = "MISUMI FA catalogue, \"Alterations for Aluminum Extrusions - Overview\""
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_513_755.pdf"
+sha256 = "908345842f57958358904b93e3c633a1910d04e1fd5404eded931f746410afac"
 pages = "2-755, 2-756 (code list, position convention, CW, labeling ZZZ, R0.3 / 5-R1 drawing)"
 
 [[source]]
@@ -41,48 +45,56 @@ pages = "p.2 (physical properties: density 2.70 g/cm3)"
 id = "S22"
 catalogue = "MISUMI FA catalogue, \"5 Series Aluminum Extrusions 20, 25, 40mm Square\": the product tables (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4) under the drawings"
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_529.pdf"
+sha256 = "7c081cac36713b5cccd1179afc52890c4a573836160f506e5a0cc02cc437805b"
 pages = "2-529 (table 2020) and 2-530 (table 2040): \"Configurable Length Extrusions\" (mass, area, lx, ly) and the two \"Fixed Length Extrusion\" tables (area, lx, ly again, same values)"
 
 [[source]]
 id = "S31"
 catalogue = "MISUMI FA catalogue 2019 (US), \"Aluminum Extrusions (HFS5 Series) 3 or More Slots (20, 25, 40 mm Square)\": the drawings of HFS5-2060 and HFS5-2080, the type table and the product tables (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4)"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2688.pdf"
+sha256 = "309a103ae879ded4768e47601d3f0cb3e089ba7d2cc068baddc753c6918391a2"
 pages = "2688 (3 or more slots: drawings, type table, Configurable and Fixed Length tables, Slot Bottom Details; the PDF is the two-page spread 2688 / 2689, page index 0, and page 2689 is the Other Shapes page, not used here)"
 
 [[source]]
 id = "S32"
 catalogue = "MISUMI FA catalogue 2019 (US), \"Aluminum Extrusions (HFS5 Series)\" 1 Slot and 2 Slots (20, 25, 40 mm Square): the drawings of HFS5-2020, 2040 and 4040, their product tables (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4) and the Slot Bottom Details (HFS, CAF Series, Common to All Series)"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2686.pdf"
+sha256 = "65fe688af21ed1531551395e87ab422ee10443e3e284d343de23831a9dd17eae"
 pages = "2686 (1 slot: HFS5-2020 and the Slot Bottom Details \"0.3, 120 degrees\", common to all series) and 2687 (2 slots: HFS5-2040 and HFS5-4040); the PDF is the two-page spread 2686 / 2687, page index 0. Its product tables repeat the 2014 values (2020: 183, 2040: 324, 4040: 472 mm2, the same moments)"
 
 [[source]]
 id = "S33"
 catalogue = "MISUMI FA catalogue 2019 (US), \"5 Series Aluminum Extrusions: Other Shapes\" (HFS5-404020, HFSR5-404020, HFSR5-2020, HFS30A5-20, HFS45A5-20, HFS60A5-20)"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2688.pdf"
+sha256 = "309a103ae879ded4768e47601d3f0cb3e089ba7d2cc068baddc753c6918391a2"
 pages = "2689 (the right-hand page of the two-page spread 2688 / 2689, page index 0 of the PDF): the type and product tables, the six section drawings, Details of Slot and Details of Slot Bottom. The alteration pages it names (P.2862 to 2875) are not published as PDFs on the MISUMI catalog server (HTTP 404 when checked on 2026-12-07)"
 
 [[source]]
 id = "S34"
 catalogue = "MISUMI FA catalogue 2014, \"6 Series Aluminum Extrusions 30mm Square\" (HFS6-3030 and the types of its type table): the drawing, the type table, the Configurable and Fixed Length tables and the product table (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4)"
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_571.pdf"
+sha256 = "526a3f03a747067209b99ff54e123cbf4b8f7593dcace3eec064b65700e48fc1"
 pages = "2-571 (the 30 mm square, slot 8: drawing, type table, product table, Configurable and Fixed Length tables; p.2-572 is the same family's other shapes, not used here)"
 
 [[source]]
 id = "S36"
 catalogue = "MISUMI FA catalogue 2014, \"6 Series Aluminum Extrusions 30, 60mm\" (HFS6-3060, HFS6-6060, HFS6-3090, HFS6-30120, HFS6-6090, HFS6-60120, HFS6-5050, HFS6-50100, HFS6-100100 and HFS6-606030 and the types of their type tables): the drawings, the type tables, the Configurable and Fixed Length tables and the product tables (Mass kg/m, Sectional Area mm2, Cross Sectional Moment of Inertia lx / ly mm4)"
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_573.pdf"
+sha256 = "3615b8d37ea33d532d89b854d0b9bbb3d92f2917358dff4b0cff314256bea0fb"
 pages = "2-573 (the 3060; p2_573.pdf holds the spread 2-573 / 2-574, page index 0), 2-575 (the 6060; https://in.misumi-ec.com/pdf/fa/2014/p2_575.pdf holds 2-575 / 2-576), 2-576 (the 3090, 30120 and 30300, the right-hand page of the same spread) and 2-577 (the 6090 and 60120; https://in.misumi-ec.com/pdf/fa/2014/p2_577.pdf holds 2-577 / 2-578, whose right-hand page 2-578 is the other shapes: the 606030 is used (its HFS6 drawing, type table and product table), the HFS30A6 and the rest are not) and 2-579 (the 5050, 50100 and 100100; https://in.misumi-ec.com/pdf/fa/2014/p2_579.pdf holds 2-579 / 2-580, page index 0). The clips of the drawings are in the PDF's own frame (p.573 is cropped 45.35 pt from the origin, the others are not)"
 
 [[source]]
 id = "S35"
 catalogue = "MISUMI FA catalogue 2019 (US), 'Aluminum Extrusions (HFS5 Series) With Milled Surfaces (20, 25, 40 mm Square)' (HFSP5): the milled-surface drawings, the detailed view of the slot on a milled surface, the product table (T, A, length range, alteration charges, tapping) and the alteration tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2690.pdf"
+sha256 = "cbca1bf6283f21b5a167455219c1dd54256f450fd2426e5b3dba8a2cd90822c6"
 pages = "2690 (the left-hand page of the two-page spread 2690 / 2691; page 2691 is Curved Extrusions HFSMG5 / HFSFMG5, bent, not milled: not used here); the PDF is the spread, page index 0"
 
 [[source]]
 id = "S37"
 catalogue = "MISUMI FA catalogue 2014, 8 series 40 and 80 mm standard sections"
 url = "https://in.misumi-ec.com/pdf/fa/2014/p2_631.pdf"
+sha256 = "54e26d2923187c296a1935edeb5df6af6923777300cfff8982bdb99602a10215"
 pages = "2-631 to 2-640: p2_631.pdf (4040), p2_633.pdf (4080), p2_635.pdf (8080, 40160 and 80160), p2_637.pdf (808040); each PDF holds two catalog pages. Other sections on these pages are refused."
 
 
@@ -1509,30 +1521,35 @@ note = "Printed labels take precedence; measured components are not catalog dime
 id = "S38"
 catalogue = "MISUMI FA catalogue 2019 US, HFS6 series"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2722.pdf"
+sha256 = "62836bae4a9b5f4d8913948b541f55740067c351cc3712e8f361775a70cb7e1c"
 pages = "2722 and 2723, type and product tables and section drawings"
 
 [[source]]
 id = "S39"
 catalogue = "MISUMI FA catalogue 2019 US, HFS6 series"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2724.pdf"
+sha256 = "2ebc23d61825bec0382fb03138c4a0e10b1d6170c7f772e7aa1d11b5ac187f57"
 pages = "2724 and 2725, type and product tables and section drawings"
 
 [[source]]
 id = "S40"
 catalogue = "MISUMI FA catalogue 2019 US, HFS6 series"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2726.pdf"
+sha256 = "22ee1422e7ea7f5f1f139d77d77c515f8b493d248d6b3fd010924a5190ca0b8c"
 pages = "2726 and 2727, type and product tables and section drawings"
 
 [[source]]
 id = "S41"
 catalogue = "MISUMI FA catalogue 2019 US, HFS6 series"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2728.pdf"
+sha256 = "0fcd7f3b651424996098e295561e3e4fef581598cefac2b0707c7b7262f0ef6f"
 pages = "2728 and 2729, type and product tables and section drawings"
 
 [[source]]
 id = "S42"
 catalogue = "MISUMI FA catalogue 2019 US, HFS6 series"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_2730.pdf"
+sha256 = "d6f3ea95f75bf5ddba490b2ea45b7634760f1e5677788dd7518802c37205c968"
 pages = "2730 and 2731, type and product tables and section drawings"
 
 [[dimension]]
@@ -1544,3 +1561,45 @@ source_text = "2019 US HFS6 type and product tables: S38 p.2722 (3030), p.2723 (
 page = "2722-2731"
 status = "published"
 note = "30300: 2019 prints mass 7.15 kg/m against 2014 p.576 8.15; the check uses 7.15 because US-first governs printed figures. The drawn area about 2615 mm2 conflicts with printed 2962 (2970 in the older fixed table), and the larger moment about 21.24 million conflicts with printed 2.126 million mm4. These remain CONFLICT, never fitted. Both vector drawings scale from 30 and 300 to 0.774617 pt/mm; sampled separation 0.00142 mm against 0.732 mm line width. Geometry retained; proof uses the US vector drawing."
+
+[[source]]
+id = "TC575"
+catalogue = "MISUMI FA catalog 2014, aluminum extrusions"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_575.pdf"
+sha256 = "512f9c18b76a259737c8d6c09320c0cc7c3e1c04c46936e674e5b26947101b36"
+pages = "2-575 and 2-576: type and product tables"
+
+[[source]]
+id = "TC577"
+catalogue = "MISUMI FA catalog 2014, aluminum extrusions"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_577.pdf"
+sha256 = "83990ff3f7fb945209a0e4c6e00f697615a99cec907ff2bc29743ebb1bac4078"
+pages = "2-577 and 2-578: type and product tables"
+
+[[source]]
+id = "TC579"
+catalogue = "MISUMI FA catalog 2014, aluminum extrusions"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_579.pdf"
+sha256 = "d28f330d51fe18686bee6890212c042eaad94a261276c20285cc8f837fa77210"
+pages = "2-579 and 2-580: type and product tables"
+
+[[source]]
+id = "TC633"
+catalogue = "MISUMI FA catalog 2014, aluminum extrusions"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_633.pdf"
+sha256 = "1efa7b359642470673fdc8428d81a0a1b8a9aedac87bfe1ea360fa3630d31770"
+pages = "2-633 and 2-634: type and product tables"
+
+[[source]]
+id = "TC635"
+catalogue = "MISUMI FA catalog 2014, aluminum extrusions"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_635.pdf"
+sha256 = "fbe155240c608adc7e69596185f9d9260da8778cf9d0eb4f3da716dda686c397"
+pages = "2-635 and 2-636: type and product tables"
+
+[[source]]
+id = "TC637"
+catalogue = "MISUMI FA catalog 2014, aluminum extrusions"
+url = "https://in.misumi-ec.com/pdf/fa/2014/p2_637.pdf"
+sha256 = "15e71706c8355ad36ae7fa118374c978a10825f80fb6ca4fa90bcd006fd5a850"
+pages = "2-637 and 2-638: type and product tables"
