@@ -3,6 +3,15 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "thread_d",
+        "expression": "3",
+        "unit": "mm",
+        "comment": "Printed M major diameter; nominal thread cylinder, no helix"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "part_type",
         "expression": "SCS",
         "unit": "text",
@@ -217,6 +226,21 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "ClampThread",
+        "diameter": "thread_d",
+        "height": "outer_d/2",
+        "base": [
+          "-outer_d/2",
+          "-screw_x",
+          "width/2"
+        ],
+        "axis": "X",
+        "operation": "cut"
+      }
+    },
+    {
       "command": "config.configure",
       "params": {
         "params": [
@@ -228,7 +252,8 @@
           "screw_x",
           "counterbore_y",
           "clearance_d",
-          "head_r"
+          "head_r",
+          "thread_d"
         ],
         "features": []
       }
@@ -246,7 +271,8 @@
           "param:screw_x": "4.5",
           "param:counterbore_y": "2.2",
           "param:clearance_d": "3.4",
-          "param:head_r": "3"
+          "param:head_r": "3",
+          "param:thread_d": "3"
         }
       }
     },
@@ -263,7 +289,8 @@
           "param:screw_x": "5",
           "param:counterbore_y": "3",
           "param:clearance_d": "3.4",
-          "param:head_r": "3"
+          "param:head_r": "3",
+          "param:thread_d": "3"
         }
       }
     },
@@ -280,7 +307,8 @@
           "param:screw_x": "5.5",
           "param:counterbore_y": "4",
           "param:clearance_d": "3.4",
-          "param:head_r": "3"
+          "param:head_r": "3",
+          "param:thread_d": "3"
         }
       }
     },
@@ -297,7 +325,8 @@
           "param:screw_x": "6.5",
           "param:counterbore_y": "4",
           "param:clearance_d": "4.5",
-          "param:head_r": "3.75"
+          "param:head_r": "3.75",
+          "param:thread_d": "4"
         }
       }
     },
@@ -314,7 +343,8 @@
           "param:screw_x": "6",
           "param:counterbore_y": "4",
           "param:clearance_d": "3.4",
-          "param:head_r": "3"
+          "param:head_r": "3",
+          "param:thread_d": "3"
         }
       }
     },
@@ -331,7 +361,8 @@
           "param:screw_x": "6",
           "param:counterbore_y": "4",
           "param:clearance_d": "4.5",
-          "param:head_r": "3.75"
+          "param:head_r": "3.75",
+          "param:thread_d": "4"
         }
       }
     },
@@ -348,7 +379,8 @@
           "param:screw_x": "9",
           "param:counterbore_y": "5",
           "param:clearance_d": "5.5",
-          "param:head_r": "4.5"
+          "param:head_r": "4.5",
+          "param:thread_d": "5"
         }
       }
     },
@@ -365,7 +397,8 @@
           "param:screw_x": "9",
           "param:counterbore_y": "5",
           "param:clearance_d": "5.5",
-          "param:head_r": "6"
+          "param:head_r": "6",
+          "param:thread_d": "5"
         }
       }
     },
@@ -382,7 +415,8 @@
           "param:screw_x": "9",
           "param:counterbore_y": "5",
           "param:clearance_d": "3.4",
-          "param:head_r": "3"
+          "param:head_r": "3",
+          "param:thread_d": "3"
         }
       }
     },
@@ -399,7 +433,8 @@
           "param:screw_x": "9",
           "param:counterbore_y": "5",
           "param:clearance_d": "4.5",
-          "param:head_r": "3.75"
+          "param:head_r": "3.75",
+          "param:thread_d": "4"
         }
       }
     },
@@ -416,7 +451,8 @@
           "param:screw_x": "10",
           "param:counterbore_y": "5",
           "param:clearance_d": "5.5",
-          "param:head_r": "4.5"
+          "param:head_r": "4.5",
+          "param:thread_d": "5"
         }
       }
     },
@@ -433,7 +469,8 @@
           "param:screw_x": "10",
           "param:counterbore_y": "6",
           "param:clearance_d": "6.6",
-          "param:head_r": "6"
+          "param:head_r": "6",
+          "param:thread_d": "6"
         }
       }
     },
@@ -450,7 +487,8 @@
           "param:screw_x": "10",
           "param:counterbore_y": "5",
           "param:clearance_d": "3.4",
-          "param:head_r": "3"
+          "param:head_r": "3",
+          "param:thread_d": "3"
         }
       }
     },
@@ -467,7 +505,8 @@
           "param:screw_x": "10",
           "param:counterbore_y": "5",
           "param:clearance_d": "4.5",
-          "param:head_r": "3.75"
+          "param:head_r": "3.75",
+          "param:thread_d": "4"
         }
       }
     },
@@ -484,7 +523,8 @@
           "param:screw_x": "10",
           "param:counterbore_y": "5",
           "param:clearance_d": "5.5",
-          "param:head_r": "4.5"
+          "param:head_r": "4.5",
+          "param:thread_d": "5"
         }
       }
     },
@@ -501,7 +541,8 @@
           "param:screw_x": "11",
           "param:counterbore_y": "6",
           "param:clearance_d": "6.6",
-          "param:head_r": "6"
+          "param:head_r": "6",
+          "param:thread_d": "6"
         }
       }
     },
@@ -518,7 +559,8 @@
           "param:screw_x": "10",
           "param:counterbore_y": "5",
           "param:clearance_d": "4.5",
-          "param:head_r": "3.75"
+          "param:head_r": "3.75",
+          "param:thread_d": "4"
         }
       }
     },
@@ -535,7 +577,8 @@
           "param:screw_x": "11",
           "param:counterbore_y": "5",
           "param:clearance_d": "5.5",
-          "param:head_r": "4.5"
+          "param:head_r": "4.5",
+          "param:thread_d": "5"
         }
       }
     },
@@ -552,7 +595,8 @@
           "param:screw_x": "11",
           "param:counterbore_y": "6",
           "param:clearance_d": "6.6",
-          "param:head_r": "6"
+          "param:head_r": "6",
+          "param:thread_d": "6"
         }
       }
     },
@@ -569,7 +613,8 @@
           "param:screw_x": "11.5",
           "param:counterbore_y": "6",
           "param:clearance_d": "4.5",
-          "param:head_r": "3.75"
+          "param:head_r": "3.75",
+          "param:thread_d": "4"
         }
       }
     },
@@ -586,7 +631,8 @@
           "param:screw_x": "12",
           "param:counterbore_y": "6",
           "param:clearance_d": "5.5",
-          "param:head_r": "4.5"
+          "param:head_r": "4.5",
+          "param:thread_d": "5"
         }
       }
     },
@@ -603,7 +649,8 @@
           "param:screw_x": "13",
           "param:counterbore_y": "8",
           "param:clearance_d": "6.6",
-          "param:head_r": "6"
+          "param:head_r": "6",
+          "param:thread_d": "6"
         }
       }
     },
@@ -620,7 +667,8 @@
           "param:screw_x": "12",
           "param:counterbore_y": "6",
           "param:clearance_d": "5.5",
-          "param:head_r": "4.5"
+          "param:head_r": "4.5",
+          "param:thread_d": "5"
         }
       }
     },
@@ -637,7 +685,8 @@
           "param:screw_x": "12",
           "param:counterbore_y": "6",
           "param:clearance_d": "5.5",
-          "param:head_r": "4.5"
+          "param:head_r": "4.5",
+          "param:thread_d": "5"
         }
       }
     },
@@ -654,7 +703,8 @@
           "param:screw_x": "13",
           "param:counterbore_y": "8",
           "param:clearance_d": "6.6",
-          "param:head_r": "6"
+          "param:head_r": "6",
+          "param:thread_d": "6"
         }
       }
     },
@@ -671,7 +721,8 @@
           "param:screw_x": "14",
           "param:counterbore_y": "7",
           "param:clearance_d": "5.5",
-          "param:head_r": "4.5"
+          "param:head_r": "4.5",
+          "param:thread_d": "5"
         }
       }
     },
@@ -688,7 +739,8 @@
           "param:screw_x": "14",
           "param:counterbore_y": "7",
           "param:clearance_d": "5.5",
-          "param:head_r": "4.5"
+          "param:head_r": "4.5",
+          "param:thread_d": "5"
         }
       }
     },
@@ -705,7 +757,8 @@
           "param:screw_x": "15",
           "param:counterbore_y": "8",
           "param:clearance_d": "6.6",
-          "param:head_r": "6"
+          "param:head_r": "6",
+          "param:thread_d": "6"
         }
       }
     },
@@ -722,7 +775,8 @@
           "param:screw_x": "14",
           "param:counterbore_y": "7",
           "param:clearance_d": "5.5",
-          "param:head_r": "4.5"
+          "param:head_r": "4.5",
+          "param:thread_d": "5"
         }
       }
     },
@@ -739,7 +793,8 @@
           "param:screw_x": "14",
           "param:counterbore_y": "7",
           "param:clearance_d": "5.5",
-          "param:head_r": "4.5"
+          "param:head_r": "4.5",
+          "param:thread_d": "5"
         }
       }
     },
@@ -756,7 +811,8 @@
           "param:screw_x": "16",
           "param:counterbore_y": "8",
           "param:clearance_d": "6.6",
-          "param:head_r": "6"
+          "param:head_r": "6",
+          "param:thread_d": "6"
         }
       }
     },
@@ -773,7 +829,8 @@
           "param:screw_x": "17",
           "param:counterbore_y": "7",
           "param:clearance_d": "5.5",
-          "param:head_r": "4.5"
+          "param:head_r": "4.5",
+          "param:thread_d": "5"
         }
       }
     },
@@ -790,7 +847,8 @@
           "param:screw_x": "20",
           "param:counterbore_y": "10",
           "param:clearance_d": "6.6",
-          "param:head_r": "6"
+          "param:head_r": "6",
+          "param:thread_d": "6"
         }
       }
     },
@@ -807,7 +865,8 @@
           "param:screw_x": "20",
           "param:counterbore_y": "10",
           "param:clearance_d": "6.6",
-          "param:head_r": "6"
+          "param:head_r": "6",
+          "param:thread_d": "6"
         }
       }
     },
@@ -824,7 +883,8 @@
           "param:screw_x": "23",
           "param:counterbore_y": "10",
           "param:clearance_d": "9",
-          "param:head_r": "7"
+          "param:head_r": "7",
+          "param:thread_d": "8"
         }
       }
     },
@@ -841,7 +901,8 @@
           "param:screw_x": "23",
           "param:counterbore_y": "12",
           "param:clearance_d": "6.6",
-          "param:head_r": "6"
+          "param:head_r": "6",
+          "param:thread_d": "6"
         }
       }
     },
@@ -858,7 +919,8 @@
           "param:screw_x": "26",
           "param:counterbore_y": "13",
           "param:clearance_d": "9",
-          "param:head_r": "7"
+          "param:head_r": "7",
+          "param:thread_d": "8"
         }
       }
     },
@@ -875,7 +937,8 @@
           "param:screw_x": "32",
           "param:counterbore_y": "16",
           "param:clearance_d": "11",
-          "param:head_r": "9"
+          "param:head_r": "9",
+          "param:thread_d": "10"
         }
       }
     }

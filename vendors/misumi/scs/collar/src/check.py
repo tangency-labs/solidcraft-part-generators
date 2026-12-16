@@ -3,7 +3,7 @@
 Observations are measured lengths in mm, keyed by printed label. This module
 never reads recipe parameters or design tables. SolidCraft measurement
 adapters cover the envelope, bore and identifiable cylinder patterns;
-remaining probes are explicit GAPs.
+planar probes measure slit walls, relief ends, steps and screw seats.
 """
 from runtime.check import GAP, Rows, run_measure
 from .catalog import _rows, slit_selection
@@ -61,12 +61,16 @@ def evaluate(code, observations):
     chamfer = common['chamfer_small' if bore <= 25 else
                      'chamfer_medium' if bore <= 60 else 'chamfer_large']
     for label, expected, reason in (
-        ('M clamp thread', spec['M'], 'Clamp thread geometry is absent from the model.'),
+        ('M clamp thread', spec['M'], 'Clamp thread cylinder was not identified.'),
         ('edge chamfer', str(chamfer), 'Printed edge chamfers are absent from the model.'),
         ('perpendicularity', str(common['perpendicularity']),
          'Datum-based perpendicularity measurement is not implemented.'),
     ):
-        rows.rows.append((GAP, label, expected, '-', '', source, 'DECLARED GAP: ' + reason))
+        if label == 'M clamp thread' and label in observations:
+            rows.num(label, float(expected[1:]), observations[label], 1e-7, source,
+                     'Nominal major diameter; no helix')
+        else:
+            rows.rows.append((GAP, label, expected, '-', '', source, 'DECLARED GAP: ' + reason))
     # Accessory quantities and surface finish are independent printed requirements.
     # Their absence must stay visible even when every length is measurable.
     evidence = {r['key']: r for r in _rows('slit-standard-common')}
@@ -115,7 +119,7 @@ def mounting_requirements(code, family):
         # Derived from P and the centered mounting pattern in the cited view.
         bounds['mounting offset left'] = (float(spec['P']) / 2,) * 2
         bounds['mounting offset right'] = bounds['mounting offset left']
-        for label in ('d1', 'd2'):
+        for label in ('d1', 'd2', 't'):
             interval = bounds.pop(label)
             for side in ('left', 'right'):
                 bounds[label + ' ' + side] = interval
@@ -124,11 +128,11 @@ def mounting_requirements(code, family):
                     else 'screw_counterbore_diameter']
     bounds['counterbore diameter'] = (float(spec['R']) * factor,) * 2
     if family == 'counterbored' and spec['holes'] == '3':
-        for label in ('d1', 'd2'):
+        for label in ('d1', 'd2', 't'):
             bounds[label + ' top'] = bounds[label + ' left']
         bounds['third hole offset'] = (float(spec['P']) * common['third_hole_offset'],) * 2
     if family == 'split-standard':
-        for label in ('d', 'R', 'X', 'screw axial position', 'counterbore diameter'):
+        for label in ('d', 'R', 'X', 'Y', 'screw axial position', 'counterbore diameter'):
             interval = bounds.pop(label)
             for station in ('negative', 'positive'):
                 bounds[label + ' ' + station] = interval
@@ -138,7 +142,7 @@ def mounting_requirements(code, family):
 def evaluate_mounting(code, family, observations):
     """Evaluate supplied observations, never claim an inserted model passed.
 
-    Clamp threads and chamfers have no measurement adapter and remain GAPs.
+    Clamp threads use nominal major-diameter cylinders; chamfers remain unfinished.
     Included screws are accessories, not assumed modeled body geometry.
     """
     spec, bounds, common = mounting_requirements(code, family)
@@ -155,8 +159,12 @@ def evaluate_mounting(code, family, observations):
     thread_labels = (['M clamp thread negative', 'M clamp thread positive']
                      if family == 'split-standard' else ['M clamp thread'])
     for label in thread_labels:
-        rows.rows.append((GAP, label, spec['M'], '-', '', source,
-                          'DECLARED GAP: Clamp thread geometry and its measurement adapter are absent.'))
+        if label in observations:
+            rows.num(label, float(spec['M'][1:]), observations[label], 1e-7, source,
+                     'Nominal major diameter; no helix')
+        else:
+            rows.rows.append((GAP, label, spec['M'], '-', '', source,
+                              'DECLARED GAP: Clamp thread cylinder was not identified.'))
     rows.rows.append((GAP, 'edge chamfer', str(common[chamfer_key]), '-', '', source,
                       'DECLARED GAP: Printed chamfers and their measurement adapter are absent.'))
     evidence = {r['key']: r for r in _rows(family + '-common')}
@@ -254,8 +262,12 @@ def evaluate_remaining(code, family, observations):
     if family == 'through-holes' and 'tapped' in spec['mounting']:
         gaps.append(('M1 mounting thread', spec['M1'], source))
     for label, expected, citation in gaps:
-        rows.rows.append((GAP, label, expected, '-', '', citation,
-                          'DECLARED GAP: Feature or measurement adapter is not implemented.'))
+        if label == 'M clamp thread' and label in observations:
+            rows.num(label, float(expected[1:]), observations[label], 1e-7, citation,
+                     'Nominal major diameter; no helix')
+        else:
+            rows.rows.append((GAP, label, expected, '-', '', citation,
+                              'DECLARED GAP: Feature or measurement adapter is not implemented.'))
     return rows
 
 
@@ -277,8 +289,13 @@ def cylinder_observations(faces, family):
                 all(abs(axis[i]) < 1e-9 for i in range(3) if i != index))
 
     transverse = [c for c in cylinders if aligned(c, 0)]
-    if len(transverse) == 2:
-        small, large = sorted(transverse, key=lambda c: c['radius'])
+    if family != 'split-standard' and len(transverse) in (2, 3):
+        ordered = sorted(transverse, key=lambda c: c['radius'])
+        small, large = ordered[-2:]
+        if len(ordered) == 3 and all(
+                abs(ordered[0]['origin'][i] - small['origin'][i]) < 1e-6
+                for i in (1, 2)):
+            observations['M clamp thread'] = 2 * ordered[0]['radius']
         # Both surfaces must share an axis line; otherwise no clamp is identified.
         if (small['radius'] < large['radius'] and
                 all(abs(small['origin'][i] - large['origin'][i]) < 1e-6
@@ -292,9 +309,14 @@ def cylinder_observations(faces, family):
         # Never average opposite stations or select radii near the nominal.
         for station, sign in (('negative', -1), ('positive', 1)):
             group = [c for c in transverse if sign * c['origin'][1] > 1e-6]
-            if len(group) != 2:
+            if len(group) not in (2, 3):
                 continue
-            small, large = sorted(group, key=lambda c: c['radius'])
+            ordered = sorted(group, key=lambda c: c['radius'])
+            small, large = ordered[-2:]
+            if len(ordered) == 3 and all(
+                    abs(ordered[0]['origin'][i] - small['origin'][i]) < 1e-6
+                    for i in (1, 2)):
+                observations['M clamp thread ' + station] = 2 * ordered[0]['radius']
             if (small['radius'] >= large['radius'] or
                     any(abs(small['origin'][i] - large['origin'][i]) >= 1e-6
                         for i in (1, 2))):
@@ -354,6 +376,61 @@ def cylinder_observations(faces, family):
     return observations
 
 
+def planar_observations(faces, family):
+    """Read plane distances in the insertion frame, without recipe values.
+
+    Coplanar face fragments count as one plane. Cylinder origins cannot measure
+    these distances: a surface origin may move freely along its axis.
+    """
+    from runtime.check import uniq
+    planes = [f for f in faces if f.get('plane_normal') and f.get('centroid')]
+
+    def aligned(face, axis):
+        n = face['plane_normal']
+        return (abs(abs(n[axis]) - 1) < 1e-9 and
+                all(abs(n[i]) < 1e-9 for i in range(3) if i != axis))
+
+    def coordinates(axis, predicate=lambda f: True):
+        return uniq([f['centroid'][axis] for f in planes
+                     if aligned(f, axis) and predicate(f)], tol=1e-7)
+
+    observations = {}
+    # Slit walls have opposite X offsets. The screw seat is farther right.
+    xs = coordinates(0)
+    negative = [x for x in xs if x < -1e-7]
+    positive = [x for x in xs if x > 1e-7]
+    if len(negative) == 1 and positive:
+        observations['W'] = positive[0] - negative[0]
+        if len(positive) == 2:
+            observations['Y'] = positive[1]
+    if family == 'split-standard':
+        for station, sign in (('negative', -1), ('positive', 1)):
+            seats = coordinates(0, lambda f: sign * f['centroid'][1] > 1e-7
+                                and f['centroid'][0] > 1e-7)
+            if len(seats) == 2:
+                observations['Y ' + station] = seats[1]
+        observations.pop('Y', None)
+    if family != 'split-standard':
+        ys = coordinates(1)
+        if len(ys) == 1 and ys[0] > 0:
+            observations['Z'] = ys[0]
+    zs = coordinates(2)
+    if family == 'shoulder' and len(zs) == 3:
+        # The shoulder projects beyond the body; b ends at the step plane.
+        observations['b'] = zs[1] - zs[0]
+    if family == 'counterbored':
+        for side, sign in (('left', -1), ('right', 1)):
+            seats = coordinates(2, lambda f: sign * f['centroid'][0] > 1e-7
+                                and abs(f['centroid'][1]) < 1e-7)
+            if len(seats) == 1:
+                observations['t ' + side] = seats[0]
+        top = coordinates(2, lambda f: abs(f['centroid'][0]) < 1e-7
+                          and f['centroid'][1] > 1e-7)
+        if len(top) == 1:
+            observations['t top'] = top[0]
+    return observations
+
+
 def check(part, design, out):
     """Measure the inserted envelope; retain explicit gaps for pending probes."""
     result = run_measure(design, [
@@ -375,6 +452,7 @@ def check(part, design, out):
     reply = result[1]
     faces = reply.get('faces', []) if isinstance(reply, dict) else reply[0]['faces']
     observations.update(cylinder_observations(faces, part.family))
+    observations.update(planar_observations(faces, part.family))
     rows = (evaluate_remaining(part.code, part.family, observations)
             if part.family in ('through-holes', 'shoulder') else evaluate(part.code, observations) if part.family == 'slit' else
             evaluate_mounting(part.code, part.family, observations))

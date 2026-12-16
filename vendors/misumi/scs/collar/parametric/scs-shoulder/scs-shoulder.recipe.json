@@ -3,6 +3,15 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "thread_d",
+        "expression": "4",
+        "unit": "mm",
+        "comment": "Printed M major diameter; nominal thread cylinder, no helix"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "part_type",
         "expression": "SCSBN",
         "unit": "text",
@@ -277,6 +286,21 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "ClampThread",
+        "diameter": "thread_d",
+        "height": "outer_d/2",
+        "base": [
+          "-outer_d/2",
+          "-screw_x",
+          "body_width/2"
+        ],
+        "axis": "X",
+        "operation": "cut"
+      }
+    },
+    {
       "command": "config.configure",
       "params": {
         "params": [
@@ -290,7 +314,8 @@
           "clearance_d",
           "head_r",
           "body_width",
-          "shoulder_d"
+          "shoulder_d",
+          "thread_d"
         ],
         "features": []
       }
@@ -310,7 +335,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "12"
+          "param:shoulder_d": "12",
+          "param:thread_d": "4"
         }
       }
     },
@@ -329,7 +355,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "12"
+          "param:shoulder_d": "12",
+          "param:thread_d": "4"
         }
       }
     },
@@ -348,7 +375,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "13"
+          "param:shoulder_d": "13",
+          "param:thread_d": "4"
         }
       }
     },
@@ -367,7 +395,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "13"
+          "param:shoulder_d": "13",
+          "param:thread_d": "4"
         }
       }
     },
@@ -386,7 +415,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "14"
+          "param:shoulder_d": "14",
+          "param:thread_d": "4"
         }
       }
     },
@@ -405,7 +435,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "14"
+          "param:shoulder_d": "14",
+          "param:thread_d": "4"
         }
       }
     },
@@ -424,7 +455,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "16"
+          "param:shoulder_d": "16",
+          "param:thread_d": "4"
         }
       }
     },
@@ -443,7 +475,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "16"
+          "param:shoulder_d": "16",
+          "param:thread_d": "4"
         }
       }
     },
@@ -462,7 +495,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "14"
+          "param:shoulder_d": "14",
+          "param:thread_d": "4"
         }
       }
     },
@@ -481,7 +515,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "14"
+          "param:shoulder_d": "14",
+          "param:thread_d": "4"
         }
       }
     },
@@ -500,7 +535,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "15"
+          "param:shoulder_d": "15",
+          "param:thread_d": "4"
         }
       }
     },
@@ -519,7 +555,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "15"
+          "param:shoulder_d": "15",
+          "param:thread_d": "4"
         }
       }
     },
@@ -538,7 +575,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "16"
+          "param:shoulder_d": "16",
+          "param:thread_d": "4"
         }
       }
     },
@@ -557,7 +595,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "16"
+          "param:shoulder_d": "16",
+          "param:thread_d": "4"
         }
       }
     },
@@ -576,7 +615,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "18"
+          "param:shoulder_d": "18",
+          "param:thread_d": "4"
         }
       }
     },
@@ -595,7 +635,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "18"
+          "param:shoulder_d": "18",
+          "param:thread_d": "4"
         }
       }
     },
@@ -614,7 +655,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "17"
+          "param:shoulder_d": "17",
+          "param:thread_d": "4"
         }
       }
     },
@@ -633,7 +675,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "17"
+          "param:shoulder_d": "17",
+          "param:thread_d": "4"
         }
       }
     },
@@ -652,7 +695,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "18"
+          "param:shoulder_d": "18",
+          "param:thread_d": "4"
         }
       }
     },
@@ -671,7 +715,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "18"
+          "param:shoulder_d": "18",
+          "param:thread_d": "4"
         }
       }
     },
@@ -690,7 +735,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "19"
+          "param:shoulder_d": "19",
+          "param:thread_d": "4"
         }
       }
     },
@@ -709,7 +755,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "19"
+          "param:shoulder_d": "19",
+          "param:thread_d": "4"
         }
       }
     },
@@ -728,7 +775,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "21"
+          "param:shoulder_d": "21",
+          "param:thread_d": "4"
         }
       }
     },
@@ -747,7 +795,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "21"
+          "param:shoulder_d": "21",
+          "param:thread_d": "4"
         }
       }
     },
@@ -766,7 +815,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "20"
+          "param:shoulder_d": "20",
+          "param:thread_d": "4"
         }
       }
     },
@@ -785,7 +835,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "20"
+          "param:shoulder_d": "20",
+          "param:thread_d": "4"
         }
       }
     },
@@ -804,7 +855,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "21"
+          "param:shoulder_d": "21",
+          "param:thread_d": "4"
         }
       }
     },
@@ -823,7 +875,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "21"
+          "param:shoulder_d": "21",
+          "param:thread_d": "4"
         }
       }
     },
@@ -842,7 +895,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "23"
+          "param:shoulder_d": "23",
+          "param:thread_d": "4"
         }
       }
     },
@@ -861,7 +915,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "23"
+          "param:shoulder_d": "23",
+          "param:thread_d": "4"
         }
       }
     },
@@ -880,7 +935,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "23"
+          "param:shoulder_d": "23",
+          "param:thread_d": "5"
         }
       }
     },
@@ -899,7 +955,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "23"
+          "param:shoulder_d": "23",
+          "param:thread_d": "5"
         }
       }
     },
@@ -918,7 +975,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "24"
+          "param:shoulder_d": "24",
+          "param:thread_d": "5"
         }
       }
     },
@@ -937,7 +995,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "24"
+          "param:shoulder_d": "24",
+          "param:thread_d": "5"
         }
       }
     },
@@ -956,7 +1015,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "27"
+          "param:shoulder_d": "27",
+          "param:thread_d": "5"
         }
       }
     },
@@ -975,7 +1035,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "27"
+          "param:shoulder_d": "27",
+          "param:thread_d": "5"
         }
       }
     },
@@ -994,7 +1055,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "28"
+          "param:shoulder_d": "28",
+          "param:thread_d": "5"
         }
       }
     },
@@ -1013,7 +1075,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "28"
+          "param:shoulder_d": "28",
+          "param:thread_d": "5"
         }
       }
     },
@@ -1032,7 +1095,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "28"
+          "param:shoulder_d": "28",
+          "param:thread_d": "5"
         }
       }
     },
@@ -1051,7 +1115,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "28"
+          "param:shoulder_d": "28",
+          "param:thread_d": "5"
         }
       }
     },
@@ -1070,7 +1135,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "29"
+          "param:shoulder_d": "29",
+          "param:thread_d": "5"
         }
       }
     },
@@ -1089,7 +1155,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "29"
+          "param:shoulder_d": "29",
+          "param:thread_d": "5"
         }
       }
     },
@@ -1108,7 +1175,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "31"
+          "param:shoulder_d": "31",
+          "param:thread_d": "5"
         }
       }
     },
@@ -1127,7 +1195,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "31"
+          "param:shoulder_d": "31",
+          "param:thread_d": "5"
         }
       }
     },
@@ -1146,7 +1215,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "32"
+          "param:shoulder_d": "32",
+          "param:thread_d": "5"
         }
       }
     },
@@ -1165,7 +1235,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "32"
+          "param:shoulder_d": "32",
+          "param:thread_d": "5"
         }
       }
     },
@@ -1184,7 +1255,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "33"
+          "param:shoulder_d": "33",
+          "param:thread_d": "5"
         }
       }
     },
@@ -1203,7 +1275,8 @@
           "param:clearance_d": "5.5",
           "param:head_r": "4.5",
           "param:body_width": "12",
-          "param:shoulder_d": "33"
+          "param:shoulder_d": "33",
+          "param:thread_d": "5"
         }
       }
     },
@@ -1222,7 +1295,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "5"
+          "param:shoulder_d": "5",
+          "param:thread_d": "3"
         }
       }
     },
@@ -1241,7 +1315,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "5"
+          "param:shoulder_d": "5",
+          "param:thread_d": "3"
         }
       }
     },
@@ -1260,7 +1335,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "6"
+          "param:shoulder_d": "6",
+          "param:thread_d": "3"
         }
       }
     },
@@ -1279,7 +1355,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "6"
+          "param:shoulder_d": "6",
+          "param:thread_d": "3"
         }
       }
     },
@@ -1298,7 +1375,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "8"
+          "param:shoulder_d": "8",
+          "param:thread_d": "3"
         }
       }
     },
@@ -1317,7 +1395,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "8"
+          "param:shoulder_d": "8",
+          "param:thread_d": "3"
         }
       }
     },
@@ -1336,7 +1415,8 @@
           "param:clearance_d": "6.6",
           "param:head_r": "6",
           "param:body_width": "15",
-          "param:shoulder_d": "33"
+          "param:shoulder_d": "33",
+          "param:thread_d": "6"
         }
       }
     },
@@ -1355,7 +1435,8 @@
           "param:clearance_d": "6.6",
           "param:head_r": "6",
           "param:body_width": "15",
-          "param:shoulder_d": "33"
+          "param:shoulder_d": "33",
+          "param:thread_d": "6"
         }
       }
     },
@@ -1374,7 +1455,8 @@
           "param:clearance_d": "6.6",
           "param:head_r": "6",
           "param:body_width": "15",
-          "param:shoulder_d": "35"
+          "param:shoulder_d": "35",
+          "param:thread_d": "6"
         }
       }
     },
@@ -1393,7 +1475,8 @@
           "param:clearance_d": "6.6",
           "param:head_r": "6",
           "param:body_width": "15",
-          "param:shoulder_d": "35"
+          "param:shoulder_d": "35",
+          "param:thread_d": "6"
         }
       }
     },
@@ -1412,7 +1495,8 @@
           "param:clearance_d": "6.6",
           "param:head_r": "6",
           "param:body_width": "15",
-          "param:shoulder_d": "38"
+          "param:shoulder_d": "38",
+          "param:thread_d": "6"
         }
       }
     },
@@ -1431,7 +1515,8 @@
           "param:clearance_d": "6.6",
           "param:head_r": "6",
           "param:body_width": "15",
-          "param:shoulder_d": "38"
+          "param:shoulder_d": "38",
+          "param:thread_d": "6"
         }
       }
     },
@@ -1450,7 +1535,8 @@
           "param:clearance_d": "6.6",
           "param:head_r": "6",
           "param:body_width": "15",
-          "param:shoulder_d": "38"
+          "param:shoulder_d": "38",
+          "param:thread_d": "6"
         }
       }
     },
@@ -1469,7 +1555,8 @@
           "param:clearance_d": "6.6",
           "param:head_r": "6",
           "param:body_width": "15",
-          "param:shoulder_d": "38"
+          "param:shoulder_d": "38",
+          "param:thread_d": "6"
         }
       }
     },
@@ -1488,7 +1575,8 @@
           "param:clearance_d": "6.6",
           "param:head_r": "6",
           "param:body_width": "15",
-          "param:shoulder_d": "41"
+          "param:shoulder_d": "41",
+          "param:thread_d": "6"
         }
       }
     },
@@ -1507,7 +1595,8 @@
           "param:clearance_d": "6.6",
           "param:head_r": "6",
           "param:body_width": "15",
-          "param:shoulder_d": "41"
+          "param:shoulder_d": "41",
+          "param:thread_d": "6"
         }
       }
     },
@@ -1526,7 +1615,8 @@
           "param:clearance_d": "6.6",
           "param:head_r": "6",
           "param:body_width": "15",
-          "param:shoulder_d": "43"
+          "param:shoulder_d": "43",
+          "param:thread_d": "6"
         }
       }
     },
@@ -1545,7 +1635,8 @@
           "param:clearance_d": "6.6",
           "param:head_r": "6",
           "param:body_width": "15",
-          "param:shoulder_d": "43"
+          "param:shoulder_d": "43",
+          "param:thread_d": "6"
         }
       }
     },
@@ -1564,7 +1655,8 @@
           "param:clearance_d": "6.6",
           "param:head_r": "6",
           "param:body_width": "15",
-          "param:shoulder_d": "45"
+          "param:shoulder_d": "45",
+          "param:thread_d": "6"
         }
       }
     },
@@ -1583,7 +1675,8 @@
           "param:clearance_d": "6.6",
           "param:head_r": "6",
           "param:body_width": "15",
-          "param:shoulder_d": "45"
+          "param:shoulder_d": "45",
+          "param:thread_d": "6"
         }
       }
     },
@@ -1602,7 +1695,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "6"
+          "param:shoulder_d": "6",
+          "param:thread_d": "3"
         }
       }
     },
@@ -1621,7 +1715,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "6"
+          "param:shoulder_d": "6",
+          "param:thread_d": "3"
         }
       }
     },
@@ -1640,7 +1735,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "7"
+          "param:shoulder_d": "7",
+          "param:thread_d": "3"
         }
       }
     },
@@ -1659,7 +1755,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "7"
+          "param:shoulder_d": "7",
+          "param:thread_d": "3"
         }
       }
     },
@@ -1678,7 +1775,8 @@
           "param:clearance_d": "9",
           "param:head_r": "7",
           "param:body_width": "15",
-          "param:shoulder_d": "43"
+          "param:shoulder_d": "43",
+          "param:thread_d": "8"
         }
       }
     },
@@ -1697,7 +1795,8 @@
           "param:clearance_d": "9",
           "param:head_r": "7",
           "param:body_width": "15",
-          "param:shoulder_d": "43"
+          "param:shoulder_d": "43",
+          "param:thread_d": "8"
         }
       }
     },
@@ -1716,7 +1815,8 @@
           "param:clearance_d": "9",
           "param:head_r": "7",
           "param:body_width": "15",
-          "param:shoulder_d": "45"
+          "param:shoulder_d": "45",
+          "param:thread_d": "8"
         }
       }
     },
@@ -1735,7 +1835,8 @@
           "param:clearance_d": "9",
           "param:head_r": "7",
           "param:body_width": "15",
-          "param:shoulder_d": "45"
+          "param:shoulder_d": "45",
+          "param:thread_d": "8"
         }
       }
     },
@@ -1754,7 +1855,8 @@
           "param:clearance_d": "9",
           "param:head_r": "7",
           "param:body_width": "15",
-          "param:shoulder_d": "48"
+          "param:shoulder_d": "48",
+          "param:thread_d": "8"
         }
       }
     },
@@ -1773,7 +1875,8 @@
           "param:clearance_d": "9",
           "param:head_r": "7",
           "param:body_width": "15",
-          "param:shoulder_d": "48"
+          "param:shoulder_d": "48",
+          "param:thread_d": "8"
         }
       }
     },
@@ -1792,7 +1895,8 @@
           "param:clearance_d": "9",
           "param:head_r": "7",
           "param:body_width": "15",
-          "param:shoulder_d": "50"
+          "param:shoulder_d": "50",
+          "param:thread_d": "8"
         }
       }
     },
@@ -1811,7 +1915,8 @@
           "param:clearance_d": "9",
           "param:head_r": "7",
           "param:body_width": "15",
-          "param:shoulder_d": "50"
+          "param:shoulder_d": "50",
+          "param:thread_d": "8"
         }
       }
     },
@@ -1830,7 +1935,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "7"
+          "param:shoulder_d": "7",
+          "param:thread_d": "3"
         }
       }
     },
@@ -1849,7 +1955,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "7"
+          "param:shoulder_d": "7",
+          "param:thread_d": "3"
         }
       }
     },
@@ -1868,7 +1975,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "8"
+          "param:shoulder_d": "8",
+          "param:thread_d": "3"
         }
       }
     },
@@ -1887,7 +1995,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "8"
+          "param:shoulder_d": "8",
+          "param:thread_d": "3"
         }
       }
     },
@@ -1906,7 +2015,8 @@
           "param:clearance_d": "11",
           "param:head_r": "9",
           "param:body_width": "20",
-          "param:shoulder_d": "55"
+          "param:shoulder_d": "55",
+          "param:thread_d": "10"
         }
       }
     },
@@ -1925,7 +2035,8 @@
           "param:clearance_d": "11",
           "param:head_r": "9",
           "param:body_width": "20",
-          "param:shoulder_d": "55"
+          "param:shoulder_d": "55",
+          "param:thread_d": "10"
         }
       }
     },
@@ -1944,7 +2055,8 @@
           "param:clearance_d": "11",
           "param:head_r": "9",
           "param:body_width": "20",
-          "param:shoulder_d": "57"
+          "param:shoulder_d": "57",
+          "param:thread_d": "10"
         }
       }
     },
@@ -1963,7 +2075,8 @@
           "param:clearance_d": "11",
           "param:head_r": "9",
           "param:body_width": "20",
-          "param:shoulder_d": "57"
+          "param:shoulder_d": "57",
+          "param:thread_d": "10"
         }
       }
     },
@@ -1982,7 +2095,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "12"
+          "param:shoulder_d": "12",
+          "param:thread_d": "3"
         }
       }
     },
@@ -2001,7 +2115,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "12"
+          "param:shoulder_d": "12",
+          "param:thread_d": "3"
         }
       }
     },
@@ -2020,7 +2135,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "8"
+          "param:shoulder_d": "8",
+          "param:thread_d": "3"
         }
       }
     },
@@ -2039,7 +2155,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "8"
+          "param:shoulder_d": "8",
+          "param:thread_d": "3"
         }
       }
     },
@@ -2058,7 +2175,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "9"
+          "param:shoulder_d": "9",
+          "param:thread_d": "3"
         }
       }
     },
@@ -2077,7 +2195,8 @@
           "param:clearance_d": "3.4",
           "param:head_r": "3",
           "param:body_width": "8",
-          "param:shoulder_d": "9"
+          "param:shoulder_d": "9",
+          "param:thread_d": "3"
         }
       }
     },
@@ -2096,7 +2215,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "11"
+          "param:shoulder_d": "11",
+          "param:thread_d": "4"
         }
       }
     },
@@ -2115,7 +2235,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "11"
+          "param:shoulder_d": "11",
+          "param:thread_d": "4"
         }
       }
     },
@@ -2134,7 +2255,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "12"
+          "param:shoulder_d": "12",
+          "param:thread_d": "4"
         }
       }
     },
@@ -2153,7 +2275,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "12"
+          "param:shoulder_d": "12",
+          "param:thread_d": "4"
         }
       }
     },
@@ -2172,7 +2295,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "14"
+          "param:shoulder_d": "14",
+          "param:thread_d": "4"
         }
       }
     },
@@ -2191,7 +2315,8 @@
           "param:clearance_d": "4.5",
           "param:head_r": "3.75",
           "param:body_width": "10",
-          "param:shoulder_d": "14"
+          "param:shoulder_d": "14",
+          "param:thread_d": "4"
         }
       }
     }

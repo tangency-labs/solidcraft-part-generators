@@ -213,7 +213,7 @@ class SplitClampProbes(unittest.TestCase):
             [CylinderProbes.cylinder(r, [0, y, 5], [1, 0, 0])
              for r, y in ((2, 8), (4, 9))],
             [CylinderProbes.cylinder(r, [0, 8, 5], [1, 0, 0])
-             for r in (2, 4, 6)],
+             for r in (2, 4, 6, 8)],
         ):
             observed = cylinder_observations(faces, 'split-standard')
             self.assertNotIn('d positive', observed)

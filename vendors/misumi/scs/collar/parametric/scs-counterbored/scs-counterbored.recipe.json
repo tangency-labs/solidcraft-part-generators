@@ -3,6 +3,15 @@
     {
       "command": "parameters.add",
       "params": {
+        "name": "thread_d",
+        "expression": "3",
+        "unit": "mm",
+        "comment": "Printed M major diameter; nominal thread cylinder, no helix"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
         "name": "part_type",
         "expression": "SCSG",
         "unit": "text",
@@ -313,6 +322,21 @@
       }
     },
     {
+      "command": "solid.cylinder",
+      "params": {
+        "name": "ClampThread",
+        "diameter": "thread_d",
+        "height": "outer_d/2",
+        "base": [
+          "-outer_d/2",
+          "-screw_x",
+          "width/2"
+        ],
+        "axis": "X",
+        "operation": "cut"
+      }
+    },
+    {
       "command": "config.configure",
       "params": {
         "params": [
@@ -328,7 +352,8 @@
           "mount_pitch",
           "mount_d",
           "mount_head_d",
-          "mount_depth"
+          "mount_depth",
+          "thread_d"
         ],
         "features": []
       }
@@ -350,7 +375,8 @@
           "param:mount_pitch": "15",
           "param:mount_d": "3.5",
           "param:mount_head_d": "6.5",
-          "param:mount_depth": "3.3"
+          "param:mount_depth": "3.3",
+          "param:thread_d": "3"
         }
       }
     },
@@ -371,7 +397,8 @@
           "param:mount_pitch": "15",
           "param:mount_d": "3.5",
           "param:mount_head_d": "6.5",
-          "param:mount_depth": "3.3"
+          "param:mount_depth": "3.3",
+          "param:thread_d": "4"
         }
       }
     },
@@ -392,7 +419,8 @@
           "param:mount_pitch": "17",
           "param:mount_d": "3.5",
           "param:mount_head_d": "6.5",
-          "param:mount_depth": "3.3"
+          "param:mount_depth": "3.3",
+          "param:thread_d": "3"
         }
       }
     },
@@ -413,7 +441,8 @@
           "param:mount_pitch": "18",
           "param:mount_d": "4.5",
           "param:mount_head_d": "8",
-          "param:mount_depth": "4.4"
+          "param:mount_depth": "4.4",
+          "param:thread_d": "4"
         }
       }
     },
@@ -434,7 +463,8 @@
           "param:mount_pitch": "22",
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
-          "param:mount_depth": "5.4"
+          "param:mount_depth": "5.4",
+          "param:thread_d": "4"
         }
       }
     },
@@ -455,7 +485,8 @@
           "param:mount_pitch": "22",
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
-          "param:mount_depth": "5.4"
+          "param:mount_depth": "5.4",
+          "param:thread_d": "5"
         }
       }
     },
@@ -476,7 +507,8 @@
           "param:mount_pitch": "23",
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
-          "param:mount_depth": "6.5"
+          "param:mount_depth": "6.5",
+          "param:thread_d": "6"
         }
       }
     },
@@ -497,7 +529,8 @@
           "param:mount_pitch": "24",
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
-          "param:mount_depth": "5.4"
+          "param:mount_depth": "5.4",
+          "param:thread_d": "4"
         }
       }
     },
@@ -518,7 +551,8 @@
           "param:mount_pitch": "24",
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
-          "param:mount_depth": "5.4"
+          "param:mount_depth": "5.4",
+          "param:thread_d": "5"
         }
       }
     },
@@ -539,7 +573,8 @@
           "param:mount_pitch": "25",
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
-          "param:mount_depth": "6.5"
+          "param:mount_depth": "6.5",
+          "param:thread_d": "6"
         }
       }
     },
@@ -560,7 +595,8 @@
           "param:mount_pitch": "23",
           "param:mount_d": "4.5",
           "param:mount_head_d": "8",
-          "param:mount_depth": "4.4"
+          "param:mount_depth": "4.4",
+          "param:thread_d": "4"
         }
       }
     },
@@ -581,7 +617,8 @@
           "param:mount_pitch": "25",
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
-          "param:mount_depth": "5.4"
+          "param:mount_depth": "5.4",
+          "param:thread_d": "5"
         }
       }
     },
@@ -602,7 +639,8 @@
           "param:mount_pitch": "25",
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
-          "param:mount_depth": "5.4"
+          "param:mount_depth": "5.4",
+          "param:thread_d": "6"
         }
       }
     },
@@ -623,7 +661,8 @@
           "param:mount_pitch": "27",
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
-          "param:mount_depth": "5.4"
+          "param:mount_depth": "5.4",
+          "param:thread_d": "5"
         }
       }
     },
@@ -644,7 +683,8 @@
           "param:mount_pitch": "28",
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
-          "param:mount_depth": "6.5"
+          "param:mount_depth": "6.5",
+          "param:thread_d": "6"
         }
       }
     },
@@ -665,7 +705,8 @@
           "param:mount_pitch": "26",
           "param:mount_d": "4.5",
           "param:mount_head_d": "8",
-          "param:mount_depth": "4.4"
+          "param:mount_depth": "4.4",
+          "param:thread_d": "5"
         }
       }
     },
@@ -686,7 +727,8 @@
           "param:mount_pitch": "28",
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
-          "param:mount_depth": "5.4"
+          "param:mount_depth": "5.4",
+          "param:thread_d": "5"
         }
       }
     },
@@ -707,7 +749,8 @@
           "param:mount_pitch": "29",
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
-          "param:mount_depth": "6.5"
+          "param:mount_depth": "6.5",
+          "param:thread_d": "6"
         }
       }
     },
@@ -728,7 +771,8 @@
           "param:mount_pitch": "32",
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
-          "param:mount_depth": "5.4"
+          "param:mount_depth": "5.4",
+          "param:thread_d": "5"
         }
       }
     },
@@ -749,7 +793,8 @@
           "param:mount_pitch": "33",
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
-          "param:mount_depth": "6.5"
+          "param:mount_depth": "6.5",
+          "param:thread_d": "6"
         }
       }
     },
@@ -770,7 +815,8 @@
           "param:mount_pitch": "33",
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
-          "param:mount_depth": "6.5"
+          "param:mount_depth": "6.5",
+          "param:thread_d": "6"
         }
       }
     },
@@ -791,7 +837,8 @@
           "param:mount_pitch": "37",
           "param:mount_d": "5.5",
           "param:mount_head_d": "9.5",
-          "param:mount_depth": "5.4"
+          "param:mount_depth": "5.4",
+          "param:thread_d": "5"
         }
       }
     },
@@ -812,7 +859,8 @@
           "param:mount_pitch": "38",
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
-          "param:mount_depth": "6.5"
+          "param:mount_depth": "6.5",
+          "param:thread_d": "6"
         }
       }
     },
@@ -833,7 +881,8 @@
           "param:mount_pitch": "43",
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
-          "param:mount_depth": "6.5"
+          "param:mount_depth": "6.5",
+          "param:thread_d": "6"
         }
       }
     },
@@ -854,7 +903,8 @@
           "param:mount_pitch": "48",
           "param:mount_d": "6.6",
           "param:mount_head_d": "11",
-          "param:mount_depth": "6.5"
+          "param:mount_depth": "6.5",
+          "param:thread_d": "6"
         }
       }
     },
@@ -875,7 +925,8 @@
           "param:mount_pitch": "60",
           "param:mount_d": "9",
           "param:mount_head_d": "14",
-          "param:mount_depth": "8.6"
+          "param:mount_depth": "8.6",
+          "param:thread_d": "8"
         }
       }
     },
@@ -896,7 +947,8 @@
           "param:mount_pitch": "71",
           "param:mount_d": "11",
           "param:mount_head_d": "17.5",
-          "param:mount_depth": "10.8"
+          "param:mount_depth": "10.8",
+          "param:thread_d": "10"
         }
       }
     }

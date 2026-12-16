@@ -437,7 +437,7 @@ Sources hash: `sha256:12d209984225437ad1880b6749855e3ee1a97c4864aef748ba35707af0
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Clamp threads and printed edge chamfers are absent. Datum perpendicularity, surface roughness, material properties and finish are not verified. Bore diameters use tolerance midpoints; shoulder diameters use deviation midpoints; slit endpoints use the printed lower bound.
+- Clamp threads use printed nominal major-diameter cylinders without helices. Printed edge chamfers are absent. Thread engagement depths are appearance, approximate; the catalog does not print them. Datum perpendicularity, surface roughness, material properties and finish are not verified. Bore diameters use tolerance midpoints; shoulder diameters use deviation midpoints; slit endpoints use the printed lower bound.
 - Only slit, split, two- and three-hole counterbored, two-hole through-mounting and bearing-fixing shoulder collars are modeled. Tapped-mounting and urethane collars are not.
 - Through-mounting and shoulder shapes have no drawing overlay. Drawing match is not claimed.
 - Dimensions that are not measured are declared GAP rows. Accessories are not modeled.

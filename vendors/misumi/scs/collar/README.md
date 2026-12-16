@@ -18,14 +18,19 @@ cannot cover every row. See LANE-NOTES.md for that limitation.
 ## Checks and gaps
 
 The checker independently reads `data/` and measures the envelope, bore and
-identifiable cylinder patterns. Missing measurements and manufacturing features
+identifiable cylinder patterns, nominal clamp-thread major diameters, slit width W,
+relief endpoint Z, screw-seat position Y, body width b and separate mounting
+counterbore depths t. Plane distances come from inserted face centroids and
+normals, never from recipe parameters. Missing measurements and manufacturing features
 remain declared GAP rows. No mass or density is assumed. Geometry checks,
 preview and public proofs must be produced by CI or on a build machine.
 No Checked or drawing-match status is claimed.
 
 ## Out of scope
 
-Threads, edge chamfers and accessories are omitted. Perpendicularity, roughness,
+Clamp threads are nominal major-diameter cylinders; helices and accessories
+are omitted. Thread engagement depths are appearance, approximate because the
+catalog does not print them. Printed edge chamfers remain unfinished. Perpendicularity, roughness,
 material properties and finishes are not verified. Bore deviations use their
 midpoints and slit endpoints use the printed lower bound. Drawing overlays do
 not establish every size's undimensioned geometry.
