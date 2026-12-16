@@ -39,7 +39,8 @@ LANE-NOTES.md. Public proofs and preview require maintainer review.
 
 The page 450 SHTNZ availability grid omits length 25 for size 8,
 length 60 for size 25, and length 70 for size 30, although the main
-table includes them. These combinations remain disputed in review.toml;
-current ordering data follows the main table pending clarification.
+table includes them. The reader and checker refuse SHTNZ8-25, SHTNZ25-60 and SHTNZ30-70
+as not_modelled because the catalog contradicts itself. Printed values
+remain in data/ with the conflict recorded in sources.toml.
 The Economy availability lookup has no supplied page evidence and remains
 unverified. This review does not establish Reviewed status.

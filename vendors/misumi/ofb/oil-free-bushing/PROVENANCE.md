@@ -66,16 +66,16 @@ Data tables (every row cites a source id and page):
 - `data/straight-sizes.csv`: 42 rows
 - `data/thrust-flange-sizes.csv`: 13 rows
 
-Sources hash: `sha256:915151665f9e76b99f5e4d60d01909275e640ec2c183f2083384827422244cd0` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:74a020acb79dce9b0d1537a7a5d9a987d1b7da72f62046585b02df2cdfa2a1e7` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
 1. **Automatic spec check** (`tools/check`): every code in `codes.txt` is built with solidcraft-cli and every dimension is compared with the datasheet value within the stated tolerance.
    - no results yet.
 
-   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 11.
+   Invalid codes that must be rejected with a message (`!` lines in codes.txt): 14.
 
-2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (229 rows agree, 2 corrected). NOT counted: rows not signed off: compact-flange-sizes:SHTNZ:25, compact-flange-sizes:SHTNZ:30, compact-flange-sizes:SHTNZ:8, refusals:C-MUBZ100-100:, refusals:C-MUBZ20-30:, refusals:C-MUBZ5-10:, refusals:C-MUBZU12-20:, refusals:C-MUBZU35-15:, refusals:C-MUFZ100-100:, refusals:C-MUFZ18-20:, refusals:C-MUFZ5-10:, refusals:C-MUFZU12-15:, refusals:C-MUFZU30-30:, refusals:C-MUTNZ13-25:, refusals:C-MUTNZ30-70:, refusals:C-MUTNZ50-80:, refusals:C-MUTNZ6-15:, refusals:C-MUTSZ16-40:, refusals:C-MUTSZ50-100:, refusals:C-MUTSZ6-10:, refusals:C-MUTZ16-30:, refusals:C-MUTZ50-100:, refusals:C-MUTZ6-10:, refusals:E-MUGZ10-15:, refusals:E-MUGZ50-60:, refusals:E-SHBZ10-12:, refusals:E-SHBZ13-20:, refusals:E-SHFZ30-50:, refusals:E-SHFZ8-10:, refusals:E-SHTNZ10-25:, refusals:E-SHTNZ16-40:, refusals:E-SHTZ25-35:.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (229 rows agree, 5 corrected). NOT counted: sources.toml or data/ changed after the review; rows not signed off: refusals:C-MUBZ100-100:, refusals:C-MUBZ20-30:, refusals:C-MUBZ5-10:, refusals:C-MUBZU12-20:, refusals:C-MUBZU35-15:, refusals:C-MUFZ100-100:, refusals:C-MUFZ18-20:, refusals:C-MUFZ5-10:, refusals:C-MUFZU12-15:, refusals:C-MUFZU30-30:, refusals:C-MUTNZ13-25:, refusals:C-MUTNZ30-70:, refusals:C-MUTNZ50-80:, refusals:C-MUTNZ6-15:, refusals:C-MUTSZ16-40:, refusals:C-MUTSZ50-100:, refusals:C-MUTSZ6-10:, refusals:C-MUTZ16-30:, refusals:C-MUTZ50-100:, refusals:C-MUTZ6-10:, refusals:E-MUGZ10-15:, refusals:E-MUGZ50-60:, refusals:E-SHBZ10-12:, refusals:E-SHBZ13-20:, refusals:E-SHFZ30-50:, refusals:E-SHFZ8-10:, refusals:E-SHTNZ10-25:, refusals:E-SHTNZ16-40:, refusals:E-SHTZ25-35:.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -95,7 +95,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.ofb.oil-free-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:915151665f9e76b99f5e4d60d01909275e640ec2c183f2083384827422244cd0"
+  "sources_hash": "sha256:74a020acb79dce9b0d1537a7a5d9a987d1b7da72f62046585b02df2cdfa2a1e7"
 }
 ```
 

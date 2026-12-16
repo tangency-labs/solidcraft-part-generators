@@ -175,7 +175,6 @@ SHTNZ16-25
 SHTNZ20-30
 SHTNZ25-30
 SHTNZ30-35
-SHTNZ30-70
 SHTNZ6-15
 SHTNZ8-20
 SHTZ10-25
@@ -199,3 +198,8 @@ SHTZ8-20
 !MPTP6-20  # G6 L must be a listed discrete length on 2019 US p.447
 !MPTNP35-50  # G6 size not listed on 2019 US p.447
 !MPTP12-25-T  # expected MPTP or MPTNP<size>-<L>; no alterations listed on 2019 US p.447
+
+!SHTNZ8-25 # p.450 main table contradicts SHTNZ availability grid
+!SHTNZ25-60 # p.450 main table contradicts SHTNZ availability grid
+!SHTNZ30-70 # p.450 main table contradicts SHTNZ availability grid
+SHTNZ30-60

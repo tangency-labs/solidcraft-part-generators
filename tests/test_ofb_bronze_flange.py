@@ -4,6 +4,28 @@ from runtime import registry
 
 
 class BronzeFlange(unittest.TestCase):
+    def test_catalog_conflicts_refused_without_losing_printed_values(self):
+        from runtime.fieldtemplate import Refusal
+        gen = registry.find('SHTNZ16-25')
+        module = gen.module('bronze_flange')
+        for code in ('SHTNZ8-25', 'SHTNZ25-60', 'SHTNZ30-70'):
+            with self.subTest(code=code):
+                with self.assertRaises(Refusal) as caught:
+                    gen.parse(code)
+                self.assertEqual(caught.exception.kind, 'not_modelled')
+                self.assertEqual(str(caught.exception), module.CONFLICT_MESSAGE)
+                size, length = code[5:].split('-')
+                self.assertIn(length, module.COMPACT[size]['lengths_mm'].split('|'))
+        # Each compact topology uses the same diagnostic as the independent checker.
+        for count in (2, 4):
+            reader = (gen.dir / 'parametric' / f'ofb-compact-{count}' / 'generator.rhai').read_text()
+            self.assertIn('refuse("not_modelled", "' + module.CONFLICT_MESSAGE + '")', reader)
+        for code in module.samples():
+            gen.parse(code)
+        for code in ('SHTZ8-25', 'SHTZ25-60', 'SHTZ30-70',
+                     'SHTNZ8-20', 'SHTNZ25-50', 'SHTNZ30-60'):
+            gen.parse(code)
+
     def test_all_printed_sizes_and_lengths(self):
         gen = registry.find('SHTZ16-25')
         module = gen.module('bronze_flange')

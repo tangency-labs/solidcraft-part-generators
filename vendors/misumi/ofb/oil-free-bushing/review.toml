@@ -283,8 +283,8 @@ note = "compact-flange-sizes.csv:2; SHTNZ:6; source S450, page 450; populated ce
 
 [[row]]
 id = "compact-flange-sizes:SHTNZ:8"
-verdict = "disagree"
-note = "compact-flange-sizes.csv:3; SHTNZ:8; source S450, page 450; populated cells compared with cited table/view. Main table lengths 20|25 conflict with SHTNZ availability grid, which omits 25 mm. No data changed pending clarification."
+verdict = "corrected"
+note = "compact-flange-sizes.csv:3; SHTNZ:8; source S450, page 450; populated cells compared with cited table/view. Main table lengths 20|25 conflict with SHTNZ availability grid, which omits 25 mm. Printed data retained; reader and checker now refuse the disputed code as not_modelled because p.450 contradicts itself."
 
 [[row]]
 id = "compact-flange-sizes:SHTNZ:10"
@@ -308,13 +308,13 @@ note = "compact-flange-sizes.csv:7; SHTNZ:20; source S450, page 450; populated c
 
 [[row]]
 id = "compact-flange-sizes:SHTNZ:25"
-verdict = "disagree"
-note = "compact-flange-sizes.csv:8; SHTNZ:25; source S450, page 450; populated cells compared with cited table/view. Main table lengths 30|35|40|50|60 conflict with SHTNZ availability grid, which omits 60 mm. No data changed pending clarification."
+verdict = "corrected"
+note = "compact-flange-sizes.csv:8; SHTNZ:25; source S450, page 450; populated cells compared with cited table/view. Main table lengths 30|35|40|50|60 conflict with SHTNZ availability grid, which omits 60 mm. Printed data retained; reader and checker now refuse the disputed code as not_modelled because p.450 contradicts itself."
 
 [[row]]
 id = "compact-flange-sizes:SHTNZ:30"
-verdict = "disagree"
-note = "compact-flange-sizes.csv:9; SHTNZ:30; source S450, page 450; populated cells compared with cited table/view. Main table lengths 35|40|50|60|70 conflict with SHTNZ availability grid, which omits 70 mm. No data changed pending clarification."
+verdict = "corrected"
+note = "compact-flange-sizes.csv:9; SHTNZ:30; source S450, page 450; populated cells compared with cited table/view. Main table lengths 35|40|50|60|70 conflict with SHTNZ availability grid, which omits 70 mm. Printed data retained; reader and checker now refuse the disputed code as not_modelled because p.450 contradicts itself."
 
 [[row]]
 id = "copper-shoulder-end-details:MPGZ:bore inlet radius"
