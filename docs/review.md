@@ -63,5 +63,11 @@ the proof) and says to remove the declaration. A stale declaration cannot hide a
 **Reviewers.** Redo the arithmetic against the cited page. Check that the declaration covers only the rows that truly conflict and
 that nothing was moved to make a row pass.
 
-**A printed dimension stops the work.** A conflict in a printed-dimensioned feature, not just a printed total, is not declared.
-Stop and report it to the reviewer.
+**It needs two printed values for the same feature.** Before calling two numbers a conflict, find both dimension lines on the
+drawing and name the feature each one ends at. HIWIN blocks are the usual trap: K1 runs from the mounting hole to the round port in
+the top of the end cap, K2 from the end of the steel body to the screw in its side. They are two features, so K1 does not have to
+equal (L1 - C)/2 + K2. In the same way H2 locates the end port and H3 the side screw. T ends at the small step on the side of the block, not at the
+bottom of a hole. Model and checker share a misreading easily, so judge each letter from the drawing before reading the code. Model each feature at its own dimension.
+
+**A printed dimension stops the work.** A conflict in a printed-dimensioned feature, not just a printed total, is not declared
+on your own. Stop and report it to the reviewer; it becomes a declared source conflict only when the reviewer agrees.
