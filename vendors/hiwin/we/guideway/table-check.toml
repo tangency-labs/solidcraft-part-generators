@@ -1,0 +1,117 @@
+
+[[table]]
+csv = "data/square.csv"
+source = "S1"
+page = 73
+pdf_page = 76
+key_template = "{model}"
+row_pattern = "WEH\\d+CA"
+key_header = "Model No."
+header_y = [116, 119]
+body_y = [0, 115]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "WB", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "Block", "Rail", "MR", "MP", "MY"]
+[table.header_bands]
+"Block" = [124, 127]
+"Rail" = [124, 127]
+"MR" = [125, 127]
+"MP" = [125, 127]
+"MY" = [125, 127]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"K1" = "K1"
+"K2" = "K2"
+"G" = "G"
+"Mxl" = "Mxl"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"WR" = "WR"
+"WB" = "WB"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"E" = "E"
+"block_kg" = "Block"
+"rail_kg_m" = "Rail"
+"load_dynamic" = "C(kN)"
+"load_static" = "C0"
+"bolt" = "(mm)"
+
+[[table]]
+csv = "data/flange.csv"
+source = "S1"
+page = 74
+pdf_page = 77
+key_template = "{model}"
+row_pattern = "WEW\\d+CC"
+key_header = "Model No."
+header_y = [113, 115]
+body_y = [0, 112]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "WB", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "Block", "Rail", "MR", "MP", "MY"]
+[table.header_bands]
+"Block" = [121, 124]
+"Rail" = [121, 124]
+"MR" = [122, 124]
+"MP" = [122, 124]
+"MY" = [122, 124]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"K1" = "K1"
+"K2" = "K2"
+"G" = "G"
+"M" = "M"
+"T" = "T"
+"T1" = "T1"
+"H2" = "H2"
+"H3" = "H3"
+"WR" = "WR"
+"WB" = "WB"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"E" = "E"
+"block_kg" = "Block"
+"rail_kg_m" = "Rail"
+"load_dynamic" = "C(kN)"
+"load_static" = "C0"
+"bolt" = "(mm)"
+
+[[table]]
+csv = "data/bottom.csv"
+source = "S1"
+page = 75
+pdf_page = 78
+key_template = "{model}"
+row_pattern = "WER\\d+T"
+key_header = "Model No."
+header_y = [514, 515]
+body_y = [0, 513]
+anchors = ["WR", "WB", "HR", "S", "h", "P", "E", "(kg/m)"]
+[table.columns]
+"WR" = "WR"
+"WB" = "WB"
+"HR" = "HR"
+"S" = "S"
+"h" = "h"
+"P" = "P"
+"E" = "E"
