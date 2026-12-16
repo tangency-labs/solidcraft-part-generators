@@ -60,3 +60,34 @@ class ProfileTests(unittest.TestCase):
             for step in range(200):
                 y=floor+(hr-floor)*step/200
                 self.assertGreaterEqual(width(cp,y)-width(rp,y), .299, (model,y))
+
+
+class TopReliefTests(unittest.TestCase):
+    def test_reliefs_leave_printed_mounting_lands_intact(self):
+        import tomllib
+        with (ROOT / 'data/top-relief.csv').open() as stream:
+            row = next(csv.DictReader(stream))
+        depth = float(row['depth'])
+        self.assertAlmostEqual(depth, .5, places=3)
+        # A relief must stay between the center and outer mounting-hole columns.
+        spec = BLOCKS[row['model']]
+        a, b, c, d = [float(row[k]) for k in
+                       ('left_start', 'left_floor_start', 'left_floor_end', 'left_end')]
+        self.assertLess(-float(spec['B']) / 2 + 3, a)
+        self.assertLess(a, b)
+        self.assertLess(b, c)
+        self.assertLess(c, d)
+        self.assertLess(d, -3)
+        self.assertGreater(float(spec['H']) - depth, float(spec['HR']))
+        sources = tomllib.loads((ROOT / 'sources.toml').read_text())
+        self.assertIn(row['source'], {s['id'] for s in sources['source']})
+
+    def test_registration_includes_true_base_datum(self):
+        from vendors.hiwin.we.guideway.src import proof
+        view = proof.drawing('WEH27CAZAP')
+        self.assertGreater(view['clip'][3], 590.3981)
+        self.assertFalse(view.get('schematic'))
+        self.assertFalse(view.get('borrowed_drawing'))
+        notes = ' '.join(proof.notes('WEH27CAZAP', {}, {}))
+        self.assertIn('relief floors at 26.50014', notes)
+        self.assertIn('neither a source conflict', notes)

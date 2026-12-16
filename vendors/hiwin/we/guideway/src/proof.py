@@ -16,7 +16,7 @@ RAIL_DRAWING = dict(url=URL, page=77, clip=[123, 181, 218, 216], stroke_pt=.5)
 END_VIEWS = {
     ('H', 17): (75, [208.8, 153.8, 281.0, 178.9], 17),
     ('H', 21): (75, [214.0, 340.4, 281.6, 367.3], 21),
-    ('H', 27): (75, [194.2, 551.5, 283.4, 590.2], 27),
+    ('H', 27): (75, [194.2, 551.5, 283.4, 590.5], 27),
     ('W', 17): (76, [183.5, 270.3, 272.1, 296.0], 17),
     ('W', 27): (76, [171.3, 516.3, 285.8, 555.6], 27),
 }
@@ -178,6 +178,12 @@ def notes(code, props, drw):
             result.append(f'DECLARED GAP: the catalog prints no end view of this size; the size {drawn} artwork '
                           'retains its own printed W and H calibration. It is not evidence for the requested size; '
                           'differences are expected.')
+        if model_of(part) == 'WEH27CA':
+            result.append('Printed H = 27 mm sets the top mounting lands, not the shallow top reliefs. '
+                          'With the rail-base datum included, the p.73 vectors place the lands at 27.00006 mm '
+                          'and the relief floors at 26.50014 mm. The relief depth is measured, not printed; '
+                          'the former 0.630 mm residual included a clipped registration datum. '
+                          'This is neither a source conflict nor evidence that the drawing is not to scale here.')
         result += ['Rail lines below the block underside are removed: the compared section is the block alone.',
                    'DECLARED GAP: the sculpted outline, raceway profile and rounds are not modeled. '
                    'This overlay is diagnostic and establishes no drawing-match claim.',

@@ -4054,3 +4054,13 @@ status = "measured"
 source = ["S2"]
 page = "Printed p.75, rail end-view table"
 note = "Generic view, size not designated. Calibrated separately to size 27 WR=42 and HR=15 mm; other sizes scaled. Observed WEH27CA seal line uses its own printed W=62 and H=27 calibration, accuracy 0.15 mm; it is recorded separately from the construction channel. Rail reading accuracy 0.12 mm (half stroke); cubic grooves sampled at quarter intervals. Channel side clearance 0.3 mm horizontally and roof HR+0.3 are construction assumptions, not catalog dimensions."
+
+[[dimension]]
+id = 450
+item = "WEH27CA top relief depth"
+value = "0.499924"
+unit = "mm"
+source = ["S2"]
+page = "Printed p.73"
+status = "measured"
+note = "Not printed. PDF page 75: top land y=551.9603 pt, relief floor y=552.672 pt; isotropic scale 1.423615950 pt/mm from W=62 and H=27, including rail base y=590.3981 pt. Left relief x=214.5972,215.8972,228.5992,229.9027 pt about center 238.7997 pt; right mirrored. Straight flanks approximate the small drawn rounds."

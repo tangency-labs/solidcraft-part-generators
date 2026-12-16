@@ -348,7 +348,7 @@ class Recipe(unittest.TestCase):
     def test_wrong_geometry_fails(self):
         def move(name, axis, delta, kind):
             def edit(bodies, faces):
-                for item in faces[name]:
+                for item in sorted(faces[name], key=lambda f: f.get('centroid', [0, 0, 0])[axis], reverse=True):
                     if kind == 'cylinder' and 'cylinder' in item and abs(item['cylinder']['axis'][axis]) == 1:
                         item['cylinder']['radius'] += delta
                         return
