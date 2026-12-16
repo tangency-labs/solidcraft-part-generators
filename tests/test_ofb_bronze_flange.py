@@ -45,7 +45,7 @@ class BronzeFlange(unittest.TestCase):
                 self.assertTrue(any(row[0] is False for row in rows))
                 gaps = [row for row in rows if row[0] == 'GAP']
                 self.assertEqual({row[1] for row in gaps},
-                                 {'inlet guide axial length', 'inlet guide angle', 'shoulder root rounds'})
+                                 {'inlet guide axial length', 'inlet guide angle', 'bore end rounds (2)'})
                 self.assertTrue(all(row[5] == 'S450 2019 US p.450' for row in rows))
 
     def test_no_invented_sizes_lengths_or_options(self):

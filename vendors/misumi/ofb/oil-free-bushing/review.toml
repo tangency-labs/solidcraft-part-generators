@@ -318,7 +318,7 @@ note = "compact-flange-sizes.csv:9; SHTNZ:30; source S450, page 450; populated c
 
 [[row]]
 id = "copper-shoulder-end-details:MPGZ:flange rim radius"
-verdict = "agree"
+verdict = "corrected"
 note = "copper-shoulder-end-details.csv:2; MPGZ:flange rim radius; source S446, page 446; populated cells compared with cited table/view. The leader ends on the front rim of the flange, not on the bore."
 
 [[row]]
@@ -353,7 +353,7 @@ note = "copper-shoulder-end-details.csv:8; MPGZ:detail A extent; source S446, pa
 
 [[row]]
 id = "copper-shoulder-end-details:MPKZ:flange rim radius"
-verdict = "agree"
+verdict = "corrected"
 note = "copper-shoulder-end-details.csv:9; MPKZ:flange rim radius; source S446, page 446; populated cells compared with cited table/view. The leader ends on the front rim of the flange, not on the bore."
 
 [[row]]
@@ -568,7 +568,7 @@ note = "flange-end-details.csv:21; SHTZ:inlet guide angle; source S450, page 450
 
 [[row]]
 id = "flange-end-details:SHTZ:bore end rounds (2)"
-verdict = "agree"
+verdict = "corrected"
 note = "flange-end-details.csv:22; SHTZ:bore end rounds (2); source S450, page 450; populated cells compared with cited table/view. The leader ends on the bore edge, not on the shoulder root."
 
 [[row]]
@@ -583,7 +583,7 @@ note = "flange-end-details.csv:24; SHTNZ:inlet guide angle; source S450, page 45
 
 [[row]]
 id = "flange-end-details:SHTNZ:bore end rounds (2)"
-verdict = "agree"
+verdict = "corrected"
 note = "flange-end-details.csv:25; SHTNZ:bore end rounds (2); source S450, page 450; populated cells compared with cited table/view. The leader ends on the bore edge, not on the shoulder root."
 
 [[row]]
