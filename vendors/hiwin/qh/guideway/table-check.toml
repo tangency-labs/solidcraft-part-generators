@@ -1,0 +1,189 @@
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S103"
+page = 103
+pdf_page = 106
+key_template = "{key}"
+row_pattern = "QH[HW]\\d+[A-Z]+"
+key_header = "Model No."
+row_page = "103"
+header_y = [271, 273]
+body_y = [0, 270]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "Block", "Rail", "MR", "MP", "MY"]
+[table.value_templates]
+"nominal_hole" = "M{nominal_hole}x{thread_depth}"
+[table.header_bands]
+"Block" = [285, 287]
+"Rail" = [285, 287]
+"MR" = [285, 287]
+"MP" = [285, 287]
+"MY" = [285, 287]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"K1" = "K1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"block_kg" = "Block"
+"nominal_hole" = "Mxl"
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S104"
+page = 104
+pdf_page = 107
+key_template = "{key}"
+row_pattern = "QH[HW]\\d+[A-Z]+"
+key_header = "Model No."
+row_page = "104"
+header_y = [271, 273]
+body_y = [0, 270]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "Block", "Rail", "MR", "MP", "MY"]
+[table.value_templates]
+"nominal_hole" = "M{nominal_hole}"
+[table.header_bands]
+"Block" = [287, 289]
+"Rail" = [287, 289]
+"MR" = [285, 287]
+"MP" = [285, 287]
+"MY" = [285, 287]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"K1" = "K1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"T1" = "T1"
+"block_kg" = "Block"
+"nominal_hole" = "M"
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S105"
+page = 105
+pdf_page = 108
+key_template = "{key}"
+row_pattern = "QH[HW]\\d+[A-Z]+"
+key_header = "Model No."
+row_page = "105"
+header_y = [270, 272]
+body_y = [0, 269]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "T2", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "Block", "Rail", "MR", "MP", "MY"]
+[table.value_templates]
+"nominal_hole" = "Ø{nominal_hole}"
+[table.header_bands]
+"Block" = [285, 287]
+"Rail" = [285, 287]
+"MR" = [284, 286]
+"MP" = [284, 286]
+"MY" = [284, 286]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"K1" = "K1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"T2" = "T2"
+"T1" = "T1"
+"block_kg" = "Block"
+"nominal_hole" = "M"
+
+[[table]]
+csv = "data/blocks.csv"
+source = "S106"
+page = 106
+pdf_page = 109
+key_template = "{key}"
+row_pattern = "QH[HW]\\d+[A-Z]+"
+key_header = "Model No."
+row_page = "106"
+header_y = [270, 272]
+body_y = [0, 269]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "M", "T", "T1", "T2", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "Block", "Rail", "MR", "MP", "MY"]
+[table.value_templates]
+"nominal_hole" = "M{nominal_hole}"
+[table.header_bands]
+"Block" = [285, 287]
+"Rail" = [285, 287]
+"MR" = [284, 286]
+"MP" = [284, 286]
+"MY" = [284, 286]
+[table.columns]
+"H" = "H"
+"H1" = "H1"
+"N" = "N"
+"W" = "W"
+"B" = "B"
+"B1" = "B1"
+"C" = "C"
+"L1" = "L1"
+"L" = "L"
+"K1" = "K1"
+"K2" = "K2"
+"G" = "G"
+"T" = "T"
+"H2" = "H2"
+"H3" = "H3"
+"T2" = "T2"
+"T1" = "T1"
+"block_kg" = "Block"
+"nominal_hole" = "M"
+
+[[table]]
+csv = "data/rails.csv"
+source = "S103"
+page = 103
+pdf_page = 106
+key_template = "QHH{key}CA"
+row_pattern = "QH[HW]\\d+[A-Z]+"
+key_header = "Model No."
+row_page = "103"
+header_y = [271, 273]
+body_y = [0, 270]
+anchors = ["H", "H1", "N", "W", "B", "B1", "C", "L1", "L", "K1", "K2", "G", "Mxl", "T", "H2", "H3", "WR", "HR", "D", "h", "d", "P", "E", "(mm)", "C(kN)", "C0", "Block", "Rail", "MR", "MP", "MY"]
+[table.header_bands]
+"Rail" = [285, 287]
+"Block" = [285, 287]
+"MR" = [285, 287]
+"MP" = [285, 287]
+"MY" = [285, 287]
+[table.columns]
+"WR" = "WR"
+"HR" = "HR"
+"D" = "D"
+"h" = "h"
+"d" = "d"
+"P" = "P"
+"E" = "E"
+"rail_kg_m" = "Rail"

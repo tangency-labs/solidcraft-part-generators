@@ -28,7 +28,7 @@ Pull requests only: nothing is pushed to `main` directly. Coding agents read `AG
   and listed under `not_guaranteed` in `generator.toml`; it never gets a dimension check.
 - **No personal paths or addresses** in any file (`tools/lint`, inflate-aware: PNG chunks are scanned too).
 - US English everywhere: code, comments, commit messages, docs (center, aluminum, color, catalog, -ize, license as noun and verb). Keep file names and identifiers unchanged; quote published document titles as published.
-  `tools/lint` reports spelling warnings in user-visible fields while vendor text is migrated. Published `source.catalogue` titles and code identifiers are excluded.
+  `tools/lint` rejects UK spelling in user-visible fields. Published `source.catalogue` titles and code identifiers are excluded.
 
 ## What counts as correct
 
@@ -140,6 +140,11 @@ tools/commit-scope origin/main..HEAD
 
 If generated files are stale, run `tools/tables`, `tools/provenance` and `tools/build-index` as needed, then check again.
 The spec check runs on GitHub in `generator.yml`, nightly on main or by hand, on SolidCraft 0.55.0, 0.57.0 and 0.64.0.
+Its spec-check matrix fails only for failed codes or tool errors, and uploads the check records as
+`spec-checks-sc-<version>`. A separate **generated files (committed tree)** job runs provenance, lint, tables, catalog-index,
+and Workshop checks on a fresh checkout, without the matrix's newly written records. It reports stale file paths in the
+check logs and runs all checks even if one fails. A red generated-files job therefore describes the committed tree;
+it does not mean that a code failed the spec check.
 Pull requests run the light checks and build changed designs in `quick.yml`; they do not run the full spec matrix.
 
 Run `git config core.hooksPath tools/hooks` once per clone. The pre-push hook runs `tools/lint` (files) and `tools/privacy`
@@ -147,3 +152,100 @@ Run `git config core.hooksPath tools/hooks` once per clone. The pre-push hook ru
 images; use your GitHub noreply address as the commit email. The `privacy` workflow runs the same checks on every pull request.
 To keep your own words out too (machine names, say), list them, one regular expression per line, in
 `~/.config/sc-parts/private-words` (or the file `$SC_PARTS_PRIVATE_WORDS` names); that file stays on your machine.
+
+Import unpacked `generator.yml` artifacts with `tools/take-records <folder>`; each included generator/version exactly replaces its committed checks, including deleted reports.
+The tool rejects FAIL rows unless `--allow-fail` is given, then regenerates provenance and the catalog index locally without network or git access.
+To summarize an unpacked `generator.yml` artifact download, run `tools/check-summary <folder>`
+(no network or git access). It reports code counts by generator and SolidCraft version,
+then groups failed checks across versions with an example and affected codes. Output is
+limited to 150 lines; `--full` shows everything. Preserve the artifact directory structure
+(`vendor/series/family/checks/version/*.txt`). Build errors are only in job stdout, so
+include saved `.log` files under `spec-checks-sc-<version>/` to group those errors too.
+
+## Compare printed catalog table cells
+
+`tools/table-check [GENERATOR ...]` compares data CSV cells with the cited PDF's
+text layer using BSD-licensed `pypdf`. Install `pypdf` separately. The catalog
+cell workflow runs this check for changed mapped generators and caches downloads
+by source URL. No PDF, page image, or catalog prose belongs in the repository.
+The default local cache is outside the repository; `--cache` selects a cache
+directory. `--pdf URL=PATH` reads an existing local catalog without network access.
+
+Each generator's `table-check.toml` lists `[[table]]` entries with a CSV path,
+source id, printed `page`, one-based `pdf_page`, `key_template`, `row_pattern`,
+and CSV-to-printed-header `columns`. `header_y` and `body_y` bound the table in
+PDF page coordinates when labels repeat elsewhere on a page. Column boundaries
+are midpoints between header origins. `shared_distance` limits assignment of
+cells printed between paired model rows. Long-form CSVs can specify
+`label_column` and `value_column`; `row_page` selects rows from a single page.
+Missing or ambiguous headers and cells fail, as do unequal numeric or literal
+values. Each mismatch reports generator, CSV, row, column, ours, printed, and
+page. Only an exact, cited pair in `data/conflicts.csv` exempts a conflict.
+
+The license guard in `runtime/license_guard.py` rejects GPL/AGPL PDF imports
+and workflow pip installs; keep its dependency list centralized. Use `pypdf`
+for text extraction. Offline parser tests do not require the PDF dependency.
+
+Before pushing a mapped generator's data change, maintainers run
+`tools/table-check --cache DIR` against their local catalog cache and commit the
+resulting `table-check.pass`. Cache files are named `sha256(url).pdf` (the
+lowercase hexadecimal SHA-256 of the UTF-8 URL). Alternatively use
+`tools/table-check --pdf URL=PATH`; repeat this option for multiple sources.
+The source's `sha256` pins the PDF edition; a different edition is refused.
+`tools/table-check --verify` checks the committed data and edition fingerprints
+without a PDF. Missing or stale records fail CI and prevent release packing.
+A release requires a clean local table-check, including MG.
+
+Joined text-show runs are split when the gap after a glyph exceeds 0.6 times
+its font size (in horizontally scaled text space). Positions include font
+widths, character and word spacing, horizontal scaling, text and page matrices,
+and TJ adjustments. Ordinary single-cell runs retain their existing origins.
+When several runs share an origin, a joined run must uniquely match the full
+decoded text there (ignoring whitespace only); indistinguishable overprints fail.
+A smaller raised numeric exponent attached to a value is recorded as
+`0.742x10^4`, for example; use that exact literal in a column's
+`value_templates` when the CSV stores another notation. No numeric rounding or
+implicit exponent conversion is performed.
+
+Column rules live under `[table.rules.COLUMN]`: `strip_prefix = ["Ø"]`
+requires diameter notation, while `thread = "M"` requires a thread size.
+`coarse_pitch = true` reads a printed `M5 x 0.8P` as `M5` only when the
+pitch is that size's ISO coarse pitch (a fine pitch stays a mismatch), and
+`thousands = true` reads `4,000` as 4000 when the commas group by three.
+Only one notation is allowed per rule. A `by_key.MODEL` subtable replaces the
+rule for that model, for columns whose interface type varies by model.
+Undeclared columns keep exact numeric or literal comparison.
+HTTP 403 reports catalog unavailability with exit code 3; CI skips the PDF
+comparison and records the message in its summary. Mismatches still exit 1.
+
+HIWIN generators must have a map and a current pass record for verification and
+release. This requirement applies only to HIWIN for now; MISUMI generators
+without maps are not refused yet. Catalogs without a text layer may be listed
+in `tools/table-check-exempt.toml` with the generator id, source id, and reason.
+Exemptions are reported explicitly and do not count as comparison passes.
+
+
+MISUMI layouts can opt in to these table-map options (all coordinates are PDF
+page points):
+
+- `key_strip_prefix = "D"` removes exactly that literal prefix after matching
+  `row_pattern`; keys without it are rejected.
+- `key_x = [left, right]` bounds key origins when selectable heights or length
+  lists occupy the same column band.
+- `header_x = {counter_depth = [888.8, 889.6]}` selects a column header by its
+  x band rather than text, within its header y band. This is position-based,
+  edition-specific mapping; test it against recorded cells from the real page.
+  Include neighboring headers or anchors so midpoint column boundaries stay valid.
+- `region = [left, bottom, right, top]` selects side-by-side subgroups before
+  header detection; repeated headers at the same height require separate regions.
+- `merged_columns = ["L", "W"]` assigns values only within the horizontal
+  painted PDF rules enclosing each row at that column's header origin. Missing
+  enclosing rules fail. Increase `shared_distance` explicitly for tall cells.
+  This option uses pypdf vector paths, not page images. It currently requires
+  untransposed tables.
+- `[table.rules.COLUMN]` may declare `negate = true` to compare a stored
+  magnitude to a nonpositive printed number. A positive printed number fails.
+  `empty_dash = true` compares an empty CSV cell to a literal printed dash;
+  `empty_dash = "Š"` declares an edition's exact extracted dash glyph instead.
+  A printed number or missing cell fails. Without this option, empty cells
+  retain their existing skip behavior.

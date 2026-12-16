@@ -1,11 +1,11 @@
-"""Pictures for the proof page: the vendor page rendered with its lettering (pypdfium2, else poppler's pdftoppm), every panel turned
+"""Pictures for the proof page: the vendor page rendered with its lettering (pypdfium2), every panel turned
 into a PNG, the page printed to PDF and to one full-page PNG (a headless Chromium). The page then holds only inline PNGs and opens
 the same in any browser or PDF viewer.
 
-Needs, beside Python: `pip install pypdf pypdfium2 pillow` (BSD / Apache-2.0 / HPND licences) and a Chromium or Chrome (CHROME=<path>,
+Needs, beside Python: `pip install -r requirements-proof.txt` (pypdf, pypdfium2, pillow) (BSD / Apache-2.0 / HPND licenses) and a Chromium or Chrome (CHROME=<path>,
 else chromium / google-chrome on PATH, else Playwright's cached browser in ~/.cache/ms-playwright)."""
 from __future__ import annotations
-import os, shutil, subprocess, tempfile
+import os, shutil, subprocess, sys, tempfile
 from pathlib import Path
 
 def chrome() -> str | None:
@@ -45,9 +45,20 @@ def page_pdf(html_file: Path, out_pdf: Path) -> Path:
     _chrome(["--no-pdf-header-footer", f"--print-to-pdf={out_pdf}", Path(html_file).resolve().as_uri()])
     return out_pdf
 
+NEEDS_PDFIUM = "needs pypdfium2 (Apache-2.0): pip install -r requirements-proof.txt"
+
+def _pdfium():
+    try:
+        import pypdfium2
+    except ImportError:
+        return None
+    return pypdfium2
+
 def pdf_png(pdf: Path, out_png: Path, scale: float = 1.5) -> Path:
     """Every page of a PDF stacked into one tall PNG (the full page at a glance)."""
-    import pypdfium2 as pdfium
+    pdfium = _pdfium()
+    if pdfium is None:
+        raise SystemExit(f"proof.png {NEEDS_PDFIUM}")
     from PIL import Image
     doc = pdfium.PdfDocument(str(pdf))
     imgs = [doc[i].render(scale=scale).to_pil().convert("RGB") for i in range(len(doc))]
@@ -59,11 +70,8 @@ def pdf_png(pdf: Path, out_png: Path, scale: float = 1.5) -> Path:
     return out_png
 
 def clip_png(pdf: Path, page: int, clip, out_png: Path, dpi: int = 864) -> bool:
-    """The clip (page points, top-left origin) of a PDF page rendered as it prints, lettering included. pypdfium2, else pdftoppm."""
-    try:
-        import pypdfium2 as pdfium
-    except ImportError:
-        pdfium = None
+    """The clip (page points, top-left origin) of a PDF page rendered as it prints, lettering included. pypdfium2 (Apache-2.0/BSD); False without it."""
+    pdfium = _pdfium()
     if pdfium is not None:
         pg = pdfium.PdfDocument(str(pdf))[page]
         w, h = pg.get_size()
@@ -71,11 +79,5 @@ def clip_png(pdf: Path, page: int, clip, out_png: Path, dpi: int = 864) -> bool:
         img = pg.render(scale=dpi / 72, crop=(x0, h - y1, w - x1, y0)).to_pil()
         img.save(out_png)
         return out_png.exists()
-    exe = shutil.which("pdftoppm")
-    if not exe:
-        return False
-    k = dpi / 72
-    x, y, cw, ch = int(clip[0] * k), int(clip[1] * k), int((clip[2] - clip[0]) * k), int((clip[3] - clip[1]) * k)
-    r = subprocess.run([exe, "-png", "-singlefile", "-r", str(dpi), "-f", str(page + 1), "-l", str(page + 1), "-x", str(x), "-y", str(y),
-                        "-W", str(cw), "-H", str(ch), str(pdf), str(out_png.with_suffix(""))], capture_output=True)
-    return r.returncode == 0 and out_png.exists()
+    print(f"catalog clip without lettering: {NEEDS_PDFIUM}", file=sys.stderr)
+    return False

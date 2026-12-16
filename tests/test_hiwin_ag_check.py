@@ -25,8 +25,40 @@ class CheckTests(unittest.TestCase):
                 rows = evaluate(part, *ev.run(part))
                 self.assertEqual(failures(rows)[:12], [])
                 conflicts = [r[1] for r in rows.rows if r[0] == CONFLICT]
-                self.assertEqual(len(conflicts), 2 * part.blocks ** 2)
+                self.assertEqual(len(conflicts), 0 if part.model == "AG20H" else 4 * part.blocks ** 2)
                 self.assertTrue(all(' H3 ' in name for name in conflicts))
+
+    def test_side_screws_stay_inside_both_end_caps_and_use_other_base(self):
+        for code in CODES[:5]:
+            part = parse(code)
+            from vendors.hiwin.ag.guideway.src.catalogue import SIZES
+            spec = SIZES[part.model]
+            h = float(spec['H'])
+            expected = 34 if part.model == 'AG20H' else h - float(spec['H3'])
+            screws = [c['params'] for c in ev.recipe(part.model)
+                      if c['command'] == 'solid.cylinder' and 'K2 screw' in c['params'].get('name', '')]
+            self.assertEqual(len(screws), 32)
+            for screw in screws:
+                z = screw['base'][2]
+                own_height = z if ' X ' in screw['name'] else h - z
+                other_height = h - own_height
+                self.assertAlmostEqual(other_height, expected)
+                self.assertGreater(own_height - screw['diameter'] / 2, float(spec['H1']))
+                # The cap edge lies C4 - C3 from the base H3 starts at; the cap is beyond it.
+                self.assertGreater(other_height - screw['diameter'] / 2,
+                                   float(spec['C4']) - float(spec['C3']))
+
+    def test_ag20_side_screw_damage_fails_h3_without_changing_h2(self):
+        part = parse(CODES[0])
+        commands = copy.deepcopy(ev.recipe(part.model))
+        for command in commands:
+            params = command['params']
+            if 'K2 screw' in params.get('name', '') and command['command'] == 'solid.cylinder':
+                params['base'][2] += 0.4
+        rows = evaluate(part, *ev.run(part, commands))
+        names = [name for name, _, _ in failures(rows)]
+        self.assertTrue(any(' H3 ' in name for name in names))
+        self.assertFalse(any(' H2 ' in name for name in names))
 
     def test_two_by_two_grid_names_four_blocks(self):
         for code in CODES[:5]:
