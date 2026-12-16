@@ -30,6 +30,7 @@ ISO_COARSE = {'1': '0.25', '1.2': '0.25', '1.4': '0.3', '1.6': '0.35', '2': '0.4
               '14': '2', '16': '2', '18': '2.5', '20': '2.5', '22': '2.5', '24': '3', '27': '3',
               '30': '3.5', '33': '3.5', '36': '4'}
 THOUSANDS = re.compile(r'\d{1,3}(?:,\d{3})+(?:\.\d+)?')
+POWER_OF_TEN = re.compile(r'(\d+(?:\.\d+)?)[xX]10\^(-?\d+)')
 COARSE = re.compile(r'M(\d+(?:\.\d+)?)x(\d+(?:\.\d+)?)P?')
 
 
@@ -53,6 +54,13 @@ def printed_value(value, rule):
         return -number
     if rule.get('thousands') and THOUSANDS.fullmatch(value):
         value = value.replace(',', '')
+    if rule.get('power_of_ten'):
+        # "0.742x10^4" (a raised exponent, see extract) is exactly 7420: the
+        # mantissa's printed digits are kept, never rounded.
+        m = POWER_OF_TEN.fullmatch(value)
+        if not m:
+            return ('unexpected notation', value)
+        return Decimal(m.group(1)).scaleb(int(m.group(2)))
     if rule.get('coarse_pitch'):
         # "M5 x 0.8P" is the size M5 only when 0.8 is M5's ISO coarse pitch; a fine
         # pitch stays a different value.
