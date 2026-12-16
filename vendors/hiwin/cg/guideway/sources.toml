@@ -108,3 +108,9 @@ item = "Standard rail pattern and bottom-mounted rail dimensions"
 source = ["S144", "S149"]
 status = "labelled"
 note = "Page 144, equation 2.1 and table 2-8-25: L=(n-1)P+2E, maximum length 4000 mm. Page 149, section (5): WR, HR, thread diameter and pitch, blind depth h, P and E. Covers data/lengths.csv and data/bottom-rails.csv."
+
+[[source]]
+id = "PROFILE"
+catalogue = "HIWIN Linear Guideway G99TE24-2410 (2024), measured end-view profiles"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+pages = "145 and 149 (printed), end views; 0.5 pt strokes; profile.csv cites the page-specific source IDs"

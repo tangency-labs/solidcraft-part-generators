@@ -33,8 +33,8 @@ preload = { choices = ["Z0", "ZA", "ZB"] }
 
 [guarantee]
 not_guaranteed = [
-  "Internal raceways and the rectangular rail clearance in the block are appearance, approximate; no raceway fit is claimed.",
-  "Lubrication port and grease nipple sizes, the end cap step, the side face recess, bolt pocket widths and the flange end cap width are appearance, approximate.",
+  "Rail and channel profiles are measured appearance approximations from pp.149 and 145; sizes without their own drawing scale the measured points to printed WR and HR, while block envelopes retain printed W and H.",
+  "Channel side clearance (1.1 mm at size 35) and crown clearance (0.2 mm at size 35), lubrication port and grease nipple sizes, the end cap step, the side face recess, bolt pocket widths and the flange end cap width are appearance, approximate.",
   "Block spacing along a rail is chosen for display; the catalog does not give it.",
   "With double seals the extra length is shared equally between both ends; the catalog prints only the total.",
   "Seals, scrapers, end cap details, rail hole caps, cover strips and their end jigs are not modeled.",

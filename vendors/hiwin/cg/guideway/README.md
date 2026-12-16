@@ -62,3 +62,10 @@ assembly bodies; it still needs actual inserted geometry from CI.
 
 Not modeled or approximate items are listed under `not_guaranteed` in
 `generator.toml` and in `sources.toml`.
+
+The plain rail outline is measured from the size-20 proportions on p.149, and the seal-lip channel from the CGH35 proportions on p.145; other sizes scale these points to printed WR and HR while keeping printed block W and H.
+
+These profiles are appearance approximations, not dimension checks. The channel
+has explicit additional side and crown clearance in data/profile-allowance.csv.
+Flange underside contour measurement and full block overlay validation remain
+incomplete; this change is not ready for geometric review.

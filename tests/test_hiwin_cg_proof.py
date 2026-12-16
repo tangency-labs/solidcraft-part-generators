@@ -45,15 +45,15 @@ class CGProof(unittest.TestCase):
             code = f'CGR{size}R{length}C'
             spec = self.hooks.drawing(code)
             row = self.hooks.BLOCKS[f'CGH{size}CA']
-            self.assertEqual((spec['page'], spec['plane'], spec['at']), (147, 'y', 0))
+            self.assertEqual((spec['page'], spec['plane'], spec['at']), (151, 'y', 0))
             self.assertEqual(spec['size_mm'], (float(row['WR']), float(row['HR'])))
-            self.assertIn('p.145', spec['source_html'])
+            self.assertIn('p.149', spec['source_html'])
             width, height = spec['size_mm']
             rows = self.hooks.dimensions(code, {'bbox': [0, height, -width/2, width/2]}, {})
             self.assertTrue(all(r['ours'] == r['printed'] for r in rows))
             self.assertTrue(all('p.145' in r['note'] for r in rows))
             notes = ' '.join(self.hooks.notes(code, {}, {'scale_x_vs_y': 1, 'stroke_mm': .2}))
-            self.assertIn('p.145', notes)
+            self.assertIn('p.149', notes)
 
     def test_unestablished_views_are_explicitly_refused(self):
         for code in ('CGH25CA1T280Z0C', 'CGR25T280C+CS'):

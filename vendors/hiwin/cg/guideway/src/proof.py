@@ -58,8 +58,8 @@ def drawing(code):
     if part.kind != 'rail' or part.options:
         raise ValueError('Drawing overlay currently covers block end views and plain rail '
                          'ends only; the proof sections one body, so a rail with blocks is not overlaid.')
-    drawings = DRAWINGS if part.mounting == 'T' else TOP_DRAWINGS
-    page = '149' if part.mounting == 'T' else '145'
+    drawings = DRAWINGS
+    page = '149'
     return dict(drawings[str(part.size)], plane='y', at=0, pad=.1,
                 source_html=f'HIWIN G99TE24-2410 (2024), printed p.{page}, rail end view')
 
@@ -164,7 +164,7 @@ def notes(code, props, drw):
         second = ('Two-axis calibration uses printed W and H. The end cap is 0.5 mm below the steel top; '
                   'the CGW cap is narrower than the steel wings. These differences remain visible.')
     else:
-        page = '149' if part.mounting == 'T' else '145'
+        page = '149'
         first = (f'End section X/Z at the first rail end compared with the p.{page} end view. Hidden '
                  'mounting-hole lines use a thinner stroke and are excluded.')
         second = 'Two-axis calibration uses printed WR and HR.'

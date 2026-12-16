@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-15); not reviewed by a person.
+**Verified by:** no automatic check yet.
 
 ## Based on
 
@@ -20,6 +20,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | S148 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 148 (printed); PDF page 151 |
 | S149 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 149 (printed); PDF page 152 |
 | S141 | HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-8 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 141 (printed); PDF page 144 |
+| PROFILE | HIWIN Linear Guideway G99TE24-2410 (2024), measured end-view profiles | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 145 and 149 (printed), end views; 0.5 pt strokes; profile.csv cites the page-specific source IDs |
 
 9 cited rows (2 approximate, 5 labelled, 2 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
@@ -43,9 +44,11 @@ Data tables (every row cites a source id and page):
 - `data/cover-end-jigs.csv`: 12 rows
 - `data/end-view-scales.csv`: 6 rows
 - `data/lengths.csv`: 6 rows
+- `data/profile-allowance.csv`: 2 rows
+- `data/profile.csv`: 125 rows
 - `data/seal-lengths.csv`: 11 rows
 
-Sources hash: `sha256:1d4a345156350a00514e3e37a64ee58e1e0a3563fe710ad5f1241d64ab888e86` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:ba7852eaac1f1b7215d789dca44fb3ce7d6c13c2ec5140802921ff06b9467d21` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -54,15 +57,15 @@ Sources hash: `sha256:1d4a345156350a00514e3e37a64ee58e1e0a3563fe710ad5f1241d64ab
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 
-2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (8 rows agree, 1 corrected). Valid for the current sources.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (8 rows agree, 1 corrected). NOT counted: sources.toml or data/ changed after the review.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Internal raceways and the rectangular rail clearance in the block are appearance, approximate; no raceway fit is claimed.
-- Lubrication port and grease nipple sizes, the end cap step, the side face recess, bolt pocket widths and the flange end cap width are appearance, approximate.
+- Rail and channel profiles are measured appearance approximations from pp.149 and 145; sizes without their own drawing scale the measured points to printed WR and HR, while block envelopes retain printed W and H.
+- Channel side clearance (1.1 mm at size 35) and crown clearance (0.2 mm at size 35), lubrication port and grease nipple sizes, the end cap step, the side face recess, bolt pocket widths and the flange end cap width are appearance, approximate.
 - Block spacing along a rail is chosen for display; the catalog does not give it.
 - With double seals the extra length is shared equally between both ends; the catalog prints only the total.
 - Seals, scrapers, end cap details, rail hole caps, cover strips and their end jigs are not modeled.
@@ -77,7 +80,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.cg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:1d4a345156350a00514e3e37a64ee58e1e0a3563fe710ad5f1241d64ab888e86"
+  "sources_hash": "sha256:ba7852eaac1f1b7215d789dca44fb3ce7d6c13c2ec5140802921ff06b9467d21"
 }
 ```
 

@@ -449,8 +449,10 @@ def block_measurements(measurement, faces, edges=(), datum=0.0):
                        'block.L1': core1-core0})
 
     walls = planes(faces, 0)
-    left = [c for sign, c, _ in walls if sign > 0 and c < center]
-    right = [c for sign, c, _ in walls if sign < 0 and c > center]
+    left = [c for sign, c, q in walls if sign > 0 and c < center ]
+    right = [c for sign, c, q in walls if sign < 0 and c > center ]
+    left = [min(left)] if left else []
+    right = [max(right)] if right else []
     slot = None
     if single(left) is not None and single(right) is not None:
         slot = single(right)-single(left)

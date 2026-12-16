@@ -15,250 +15,250 @@ pattern = '{series}{ordering_code}'
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGH20CA"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGH20HA"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGH25CA"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGH25HA"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGH30CA"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGH30HA"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGH35CA"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGH35HA"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGH45CA"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGH45HA"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGL15CA"]
 source = "S146"
 page = "146"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGL25CA"]
 source = "S146"
 page = "146"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGL25HA"]
 source = "S146"
 page = "146"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGL30CA"]
 source = "S146"
 page = "146"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGL30HA"]
 source = "S146"
 page = "146"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGL35CA"]
 source = "S146"
 page = "146"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGL35HA"]
 source = "S146"
 page = "146"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGL45CA"]
 source = "S146"
 page = "146"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGL45HA"]
 source = "S146"
 page = "146"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW15CA"]
 source = "S147"
 page = "147"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW20CA"]
 source = "S147"
 page = "147"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW20HA"]
 source = "S147"
 page = "147"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW25CA"]
 source = "S147"
 page = "147"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW25HA"]
 source = "S147"
 page = "147"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW30CA"]
 source = "S147"
 page = "147"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW30HA"]
 source = "S147"
 page = "147"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW35CA"]
 source = "S147"
 page = "147"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW35HA"]
 source = "S147"
 page = "147"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW45CA"]
 source = "S147"
 page = "147"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW45HA"]
 source = "S147"
 page = "147"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW15CC"]
 source = "S148"
 page = "148"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW20CC"]
 source = "S148"
 page = "148"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW20HC"]
 source = "S148"
 page = "148"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW25CC"]
 source = "S148"
 page = "148"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW25HC"]
 source = "S148"
 page = "148"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW30CC"]
 source = "S148"
 page = "148"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW30HC"]
 source = "S148"
 page = "148"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW35CC"]
 source = "S148"
 page = "148"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW35HC"]
 source = "S148"
 page = "148"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW45CC"]
 source = "S148"
 page = "148"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"
 
 [rows."CGW45HC"]
 source = "S148"
 page = "148"
 status = "needs_review"
-note = "Printed block features; raceways not modeled"
+note = "Printed block features; drawn channel approximate"

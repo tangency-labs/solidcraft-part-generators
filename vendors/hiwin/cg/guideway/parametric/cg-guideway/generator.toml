@@ -14,34 +14,34 @@ pattern = 'CGR{ordering_code}'
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Nominal rail holes; raceways not modeled"
+note = "Nominal rail holes; drawn profile approximate"
 
 [rows."CGR20"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Nominal rail holes; raceways not modeled"
+note = "Nominal rail holes; drawn profile approximate"
 
 [rows."CGR25"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Nominal rail holes; raceways not modeled"
+note = "Nominal rail holes; drawn profile approximate"
 
 [rows."CGR30"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Nominal rail holes; raceways not modeled"
+note = "Nominal rail holes; drawn profile approximate"
 
 [rows."CGR35"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Nominal rail holes; raceways not modeled"
+note = "Nominal rail holes; drawn profile approximate"
 
 [rows."CGR45"]
 source = "S145"
 page = "145"
 status = "needs_review"
-note = "Nominal rail holes; raceways not modeled"
+note = "Nominal rail holes; drawn profile approximate"

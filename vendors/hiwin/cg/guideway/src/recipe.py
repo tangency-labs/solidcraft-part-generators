@@ -103,6 +103,32 @@ def cylinder(name, diameter, height, base, axis, operation, target):
                    axis=axis, operation=operation, targets=[target], name=name)
 
 
+def profile_points(outline):
+    """Appearance measurements; expressions retain the printed envelope."""
+    with (DATA / 'profile.csv').open() as stream:
+        points = [r for r in csv.DictReader(stream) if r['outline'] == outline]
+    if outline == 'rail':
+        side = [[f"{r['u']}*rail_width/20", f"{r['w']}*rail_height/20.55"] for r in points]
+    else:
+        side = [[f"({r['u']}+profile_side_clearance)*rail_width/34", f"{r['w']}*rail_height/31.85"] for r in points]
+        # The mouth meets the printed N datum, independent of drawn lip detail.
+        side[0] = ['rail_width/2', 'bottom_height']
+        side[-1][1] = 'rail_height+profile_top_clearance*rail_width/34'
+        side.insert(len(side)-1, [side[-2][0], side[-1][1]])
+        side[-1][0] = '0'
+        side.insert(1, ['rail_width/2', 'bottom_height+0.1'])
+    return side + [[f'-({x})', z] for x, z in reversed(side[:-1])]
+
+
+def profile_extrude(name, points, start, distance, operation, body):
+    return [command('sketch.create', name=name+'Sketch',
+                    plane=dict(origin=[0, start, 0], x_dir=[-1, 0, 0], y_dir=[0, 0, 1])),
+            command('sketch.line', points=points, closed=True),
+            command('sketch.finish'),
+            command('solid.extrude', name=name, distance=distance, operation=operation,
+                    **({'body_name': body} if operation == 'new' else {'targets': [body]}))]
+
+
 def block_features():
     """One block whose first end face is at Y = block_gap."""
     body = 'Block'
@@ -120,9 +146,10 @@ def block_features():
     for name, start in (('EndCapStart', 'block_gap'), ('EndCapEnd', core1)):
         out.append(box(name, ['-cap_width/2', start, 'bottom_height'], 'cap_width',
                        f'({total}-core_length)/2', cap_h, 'join', body))
-    out.append(box('RailClearanceAppearanceApproximate',
-                   ['-rail_width/2', 'block_gap', 'bottom_height'], 'rail_width', total,
-                   'rail_height-bottom_height', 'cut', body))
+    channel = profile_points('channel')
+    channel += [['-rail_width/2', 'bottom_height-1'], ['rail_width/2', 'bottom_height-1']]
+    out += profile_extrude('RailClearanceAppearanceApproximate', channel,
+                           'block_gap', total, 'cut', body)
     # The ground side face keeps the full width down to T below the top.
     for name, x in (('ReliefLeft', '-block_width/2'),
                     ('ReliefRight', f'block_width/2-{RELIEF_WIDTH}')):
@@ -175,10 +202,8 @@ def rail_features():
         return command('solid.pattern.rectangular', features=[feature], dir1=[0, 1, 0],
                        count1='station_copies', spacing1='rail_pitch', name=name)
 
-    return [
-        command('component.create', name=body),
-        box('RailEnvelope', ['-rail_width/2', 0, 0], 'rail_width', 'rail_length',
-            'rail_height', body=body),
+    return [command('component.create', name=body)] + profile_extrude(
+        'RailEnvelope', profile_points('rail'), 0, 'rail_length', 'new', body) + [
         # Cutters extend outside the mounting face to avoid coincident boolean
         # end faces. The bottom blind endpoint and counterbore floor remain
         # at their printed depths; the extra millimeter removes no material.
@@ -261,6 +286,10 @@ def recipe(design):
     out = [parameter(name, value, comment='Printed value per configuration row, pp.145-149')
            for name, value in values.items()]
     out += [parameter(name, value, unit) for name, value, unit in reader_parameters(design)]
+    if design != 'cg-guideway':
+        allowances = rows('profile-allowance.csv', 'name')
+        out += [parameter(name, row['value'], comment='Appearance clearance; not a printed dimension')
+                for name, row in allowances.items()]
     out += [parameter(name, 'NONE', 'text', 'Ordering code metadata') for name in METADATA]
     if design != 'cg-block':
         out += rail_features()
@@ -298,8 +327,8 @@ SERIES = {True: [_TAIL, '', '[[template]]', "pattern = 'CGR{ordering_code}'"],
 
 
 def manifest_text(design):
-    note = {'cg-guideway': 'Nominal rail holes; raceways not modeled',
-            'cg-block': 'Printed block features; raceways not modeled',
+    note = {'cg-guideway': 'Nominal rail holes; drawn profile approximate',
+            'cg-block': 'Printed block features; drawn channel approximate',
             'cg-assembly': 'Rail with blocks; block positions approximate'}[design]
     lines = ['format = "solidcraft-generator/2"', f'id = "{design}"',
              f'name = "{TITLES[design]}"', 'license = "Apache-2.0"',
