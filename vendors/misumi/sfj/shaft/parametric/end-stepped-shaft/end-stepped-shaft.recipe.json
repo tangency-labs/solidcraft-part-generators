@@ -174,7 +174,7 @@
           0
         ],
         "axis": "X",
-        "operation": "add",
+        "operation": "join",
         "name": "StepLeft"
       }
     },
@@ -189,7 +189,7 @@
           0
         ],
         "axis": "X",
-        "operation": "add",
+        "operation": "join",
         "name": "StepRight"
       }
     },
@@ -257,7 +257,7 @@
         "length": 4.0,
         "name": "TapL2",
         "from": [
-          "-step_f",
+          -100,
           0.8,
           0
         ]
@@ -333,7 +333,7 @@
         "length": 6.0,
         "name": "TapL3",
         "from": [
-          "-step_f",
+          -100,
           1.25,
           0
         ]
@@ -387,7 +387,7 @@
         "length": 8.0,
         "name": "TapL4",
         "from": [
-          "-step_f",
+          -100,
           1.65,
           0
         ]
@@ -441,7 +441,7 @@
         "length": 10.0,
         "name": "TapL5",
         "from": [
-          "-step_f",
+          -100,
           2.1,
           0
         ]
@@ -495,7 +495,7 @@
         "length": 12.0,
         "name": "TapL6",
         "from": [
-          "-step_f",
+          -100,
           2.5,
           0
         ]
@@ -549,7 +549,7 @@
         "length": 16.0,
         "name": "TapL8",
         "from": [
-          "-step_f",
+          -100,
           3.4,
           0
         ]
@@ -603,7 +603,7 @@
         "length": 20.0,
         "name": "TapL10",
         "from": [
-          "-step_f",
+          -100,
           4.25,
           0
         ]
@@ -657,7 +657,7 @@
         "length": 24.0,
         "name": "TapL12",
         "from": [
-          "-step_f",
+          -100,
           5.1,
           0
         ]
@@ -711,7 +711,7 @@
         "length": 32.0,
         "name": "TapL16",
         "from": [
-          "-step_f",
+          -100,
           7.0,
           0
         ]
@@ -765,7 +765,7 @@
         "length": 40.0,
         "name": "TapL20",
         "from": [
-          "-step_f",
+          -100,
           8.75,
           0
         ]
@@ -819,7 +819,7 @@
         "length": 48.0,
         "name": "TapL24",
         "from": [
-          "-step_f",
+          -100,
           10.5,
           0
         ]
@@ -873,7 +873,7 @@
         "length": 60.0,
         "name": "TapL30",
         "from": [
-          "-step_f",
+          -100,
           13.25,
           0
         ]
@@ -927,7 +927,7 @@
         "length": 4.0,
         "name": "TapR2",
         "from": [
-          "length+step_t",
+          600,
           0.8,
           0
         ]
@@ -1003,7 +1003,7 @@
         "length": 6.0,
         "name": "TapR3",
         "from": [
-          "length+step_t",
+          600,
           1.25,
           0
         ]
@@ -1057,7 +1057,7 @@
         "length": 8.0,
         "name": "TapR4",
         "from": [
-          "length+step_t",
+          600,
           1.65,
           0
         ]
@@ -1111,7 +1111,7 @@
         "length": 10.0,
         "name": "TapR5",
         "from": [
-          "length+step_t",
+          600,
           2.1,
           0
         ]
@@ -1165,7 +1165,7 @@
         "length": 12.0,
         "name": "TapR6",
         "from": [
-          "length+step_t",
+          600,
           2.5,
           0
         ]
@@ -1219,7 +1219,7 @@
         "length": 16.0,
         "name": "TapR8",
         "from": [
-          "length+step_t",
+          600,
           3.4,
           0
         ]
@@ -1273,7 +1273,7 @@
         "length": 20.0,
         "name": "TapR10",
         "from": [
-          "length+step_t",
+          600,
           4.25,
           0
         ]
@@ -1327,7 +1327,7 @@
         "length": 24.0,
         "name": "TapR12",
         "from": [
-          "length+step_t",
+          600,
           5.1,
           0
         ]
@@ -1381,7 +1381,7 @@
         "length": 32.0,
         "name": "TapR16",
         "from": [
-          "length+step_t",
+          600,
           7.0,
           0
         ]
@@ -1435,7 +1435,7 @@
         "length": 40.0,
         "name": "TapR20",
         "from": [
-          "length+step_t",
+          600,
           8.75,
           0
         ]
@@ -1489,7 +1489,7 @@
         "length": 48.0,
         "name": "TapR24",
         "from": [
-          "length+step_t",
+          600,
           10.5,
           0
         ]
@@ -1543,7 +1543,7 @@
         "length": 60.0,
         "name": "TapR30",
         "from": [
-          "length+step_t",
+          600,
           13.25,
           0
         ]
