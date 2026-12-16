@@ -1,0 +1,2467 @@
+{
+  "EGH20CA": {
+    "commands": [
+      {
+        "command": "inspect.measure",
+        "params": {}
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Block 1"
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Block 1",
+              "point": [
+                -16.0,
+                -13.25,
+                28
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Block 1",
+              "point": [
+                -16.0,
+                -16.0,
+                21
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Block 1",
+              "point": [
+                -16.0,
+                18.75,
+                28
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Block 1",
+              "point": [
+                -16.0,
+                16.0,
+                21
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Block 1",
+              "point": [
+                16.0,
+                -13.25,
+                28
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Block 1",
+              "point": [
+                16.0,
+                -16.0,
+                21
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Block 1",
+              "point": [
+                16.0,
+                18.75,
+                28
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Block 1",
+              "point": [
+                16.0,
+                16.0,
+                21
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Block 1 End -1 (appearance, approximate)"
+        }
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Block 1 End 1 (appearance, approximate)"
+        }
+      }
+    ],
+    "replies": [
+      {
+        "bodies": [
+          {
+            "name": "Block 1",
+            "bbox": {
+              "max": [
+                24.05,
+                21.0,
+                28.0
+              ],
+              "min": [
+                -24.05,
+                -21.0,
+                6.0
+              ]
+            },
+            "volume_mm3": 34605.712675557
+          },
+          {
+            "name": "Block 1 End -1 (appearance, approximate)",
+            "bbox": {
+              "max": [
+                -24.05,
+                21.0,
+                28.0
+              ],
+              "min": [
+                -34.55,
+                -21.0,
+                6.0
+              ]
+            },
+            "volume_mm3": 7705.429203673
+          },
+          {
+            "name": "Block 1 End 1 (appearance, approximate)",
+            "bbox": {
+              "max": [
+                34.55,
+                21.0,
+                28.0
+              ],
+              "min": [
+                24.05,
+                -21.0,
+                6.0
+              ]
+            },
+            "volume_mm3": 7705.429203673
+          },
+          {
+            "name": "Block 1 Grease (appearance, approximate)",
+            "bbox": {
+              "max": [
+                -34.55,
+                0.5,
+                22.5
+              ],
+              "min": [
+                -46.55,
+                -0.5,
+                21.5
+              ]
+            },
+            "volume_mm3": 12.0
+          }
+        ]
+      },
+      {
+        "faces": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                -16.0,
+                -16.0,
+                21.0
+              ],
+              "radius": 2.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                -16.0,
+                16.0,
+                21.0
+              ],
+              "radius": 2.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                16.0,
+                -16.0,
+                21.0
+              ],
+              "radius": 2.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                16.0,
+                16.0,
+                21.0
+              ],
+              "radius": 2.5
+            }
+          }
+        ]
+      },
+      {
+        "distance_mm": 7.0
+      },
+      {
+        "distance_mm": 7.0
+      },
+      {
+        "distance_mm": 7.0
+      },
+      {
+        "distance_mm": 7.0
+      },
+      {
+        "faces": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "origin": [
+                -28.2,
+                -21.0,
+                22.0
+              ],
+              "radius": 0.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                -28.3,
+                -0.0,
+                27.0
+              ],
+              "radius": 0.5
+            }
+          }
+        ]
+      },
+      {
+        "faces": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "origin": [
+                28.2,
+                -21.0,
+                22.0
+              ],
+              "radius": 0.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                28.3,
+                -0.0,
+                27.0
+              ],
+              "radius": 0.5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "EGH25SA2R460ZBP": {
+    "commands": [
+      {
+        "command": "inspect.measure",
+        "params": {}
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Rail"
+        }
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Block 1"
+        }
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Block 2"
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                26.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                24.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                86.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                84.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                146.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                144.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                206.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                204.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                266.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                264.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                326.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                324.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                386.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                384.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                446.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                444.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Block 1",
+              "point": [
+                195.45,
+                -14.25,
+                33
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Block 1",
+              "point": [
+                195.45,
+                -17.5,
+                24
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Block 1",
+              "point": [
+                195.45,
+                20.75,
+                33
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Block 1",
+              "point": [
+                195.45,
+                17.5,
+                24
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Block 2",
+              "point": [
+                264.55,
+                -14.25,
+                33
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Block 2",
+              "point": [
+                264.55,
+                -17.5,
+                24
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Block 2",
+              "point": [
+                264.55,
+                20.75,
+                33
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Block 2",
+              "point": [
+                264.55,
+                17.5,
+                24
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Block 1 End -1 (appearance, approximate)"
+        }
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Block 1 End 1 (appearance, approximate)"
+        }
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Block 2 End -1 (appearance, approximate)"
+        }
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Block 2 End 1 (appearance, approximate)"
+        }
+      }
+    ],
+    "replies": [
+      {
+        "bodies": [
+          {
+            "name": "Rail",
+            "bbox": {
+              "max": [
+                460.0,
+                11.5,
+                18.0
+              ],
+              "min": [
+                0.0,
+                -11.5,
+                0.0
+              ]
+            },
+            "volume_mm3": 180826.726480015
+          },
+          {
+            "name": "Block 1",
+            "bbox": {
+              "max": [
+                213.2,
+                24.0,
+                33.0
+              ],
+              "min": [
+                177.7,
+                -24.0,
+                7.0
+              ]
+            },
+            "volume_mm3": 34664.126915181
+          },
+          {
+            "name": "Block 1 End -1 (appearance, approximate)",
+            "bbox": {
+              "max": [
+                177.7,
+                24.0,
+                33.0
+              ],
+              "min": [
+                165.9,
+                -24.0,
+                7.0
+              ]
+            },
+            "volume_mm3": 11739.429203673
+          },
+          {
+            "name": "Block 1 End 1 (appearance, approximate)",
+            "bbox": {
+              "max": [
+                225.0,
+                24.0,
+                33.0
+              ],
+              "min": [
+                213.2,
+                -24.0,
+                7.0
+              ]
+            },
+            "volume_mm3": 11739.429203673
+          },
+          {
+            "name": "Block 2",
+            "bbox": {
+              "max": [
+                282.3,
+                24.0,
+                33.0
+              ],
+              "min": [
+                246.8,
+                -24.0,
+                7.0
+              ]
+            },
+            "volume_mm3": 34664.126915181
+          },
+          {
+            "name": "Block 2 End -1 (appearance, approximate)",
+            "bbox": {
+              "max": [
+                246.8,
+                24.0,
+                33.0
+              ],
+              "min": [
+                235.0,
+                -24.0,
+                7.0
+              ]
+            },
+            "volume_mm3": 11739.429203673
+          },
+          {
+            "name": "Block 2 End 1 (appearance, approximate)",
+            "bbox": {
+              "max": [
+                294.1,
+                24.0,
+                33.0
+              ],
+              "min": [
+                282.3,
+                -24.0,
+                7.0
+              ]
+            },
+            "volume_mm3": 11739.429203673
+          },
+          {
+            "name": "Block 1 Grease (appearance, approximate)",
+            "bbox": {
+              "max": [
+                165.9,
+                0.5,
+                25.5
+              ],
+              "min": [
+                153.9,
+                -0.5,
+                24.5
+              ]
+            },
+            "volume_mm3": 12.0
+          },
+          {
+            "name": "Block 2 Grease (appearance, approximate)",
+            "bbox": {
+              "max": [
+                235.0,
+                0.5,
+                25.5
+              ],
+              "min": [
+                223.0,
+                -0.5,
+                24.5
+              ]
+            },
+            "volume_mm3": 12.0
+          }
+        ]
+      },
+      {
+        "faces": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                20.0,
+                -0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                20.0,
+                -0.0,
+                -904.852482776
+              ],
+              "radius": 3.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                80.0,
+                0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                140.0,
+                -0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                200.0,
+                -0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                260.0,
+                0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                320.0,
+                0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                380.0,
+                0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                440.0,
+                0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                80.0,
+                -0.0,
+                -904.852482776
+              ],
+              "radius": 3.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                140.0,
+                -0.0,
+                -904.852482776
+              ],
+              "radius": 3.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                200.0,
+                -0.0,
+                -904.852482776
+              ],
+              "radius": 3.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                260.0,
+                -0.0,
+                -904.852482776
+              ],
+              "radius": 3.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                320.0,
+                -0.0,
+                -904.852482776
+              ],
+              "radius": 3.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                380.0,
+                -0.0,
+                -904.852482776
+              ],
+              "radius": 3.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                440.0,
+                -0.0,
+                -904.852482776
+              ],
+              "radius": 3.5
+            }
+          }
+        ]
+      },
+      {
+        "faces": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                195.45,
+                -17.5,
+                24.0
+              ],
+              "radius": 3.0
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                195.45,
+                17.5,
+                24.0
+              ],
+              "radius": 3.0
+            }
+          }
+        ]
+      },
+      {
+        "faces": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                264.55,
+                -17.5,
+                24.0
+              ],
+              "radius": 3.0
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                264.55,
+                17.5,
+                24.0
+              ],
+              "radius": 3.0
+            }
+          }
+        ]
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "faces": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "origin": [
+                173.15,
+                -24.0,
+                25.0
+              ],
+              "radius": 0.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                173.55,
+                0.0,
+                32.0
+              ],
+              "radius": 0.5
+            }
+          }
+        ]
+      },
+      {
+        "faces": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "origin": [
+                217.75,
+                -24.0,
+                25.0
+              ],
+              "radius": 0.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                217.35,
+                0.0,
+                32.0
+              ],
+              "radius": 0.5
+            }
+          }
+        ]
+      },
+      {
+        "faces": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "origin": [
+                242.25,
+                -24.0,
+                25.0
+              ],
+              "radius": 0.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                242.65,
+                0.0,
+                32.0
+              ],
+              "radius": 0.5
+            }
+          }
+        ]
+      },
+      {
+        "faces": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "origin": [
+                286.85,
+                -24.0,
+                25.0
+              ],
+              "radius": 0.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                286.45,
+                0.0,
+                32.0
+              ],
+              "radius": 0.5
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "EGR25R640": {
+    "commands": [
+      {
+        "command": "inspect.measure",
+        "params": {}
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Rail"
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                26.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                24.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                86.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                84.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                146.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                144.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                206.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                204.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                266.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                264.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                326.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                324.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                386.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                384.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                446.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                444.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                506.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                504.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                566.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                564.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                626.5,
+                0,
+                18
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Rail",
+              "point": [
+                624.5,
+                0,
+                9
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "replies": [
+      {
+        "bodies": [
+          {
+            "name": "Rail",
+            "bbox": {
+              "max": [
+                640.0,
+                11.5,
+                18.0
+              ],
+              "min": [
+                0.0,
+                -11.5,
+                -0.0
+              ]
+            },
+            "volume_mm3": 251741.748910021
+          }
+        ]
+      },
+      {
+        "faces": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                20.0,
+                -0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                -0.0,
+                -0.0,
+                1.0
+              ],
+              "origin": [
+                20.0,
+                -0.0,
+                -1264.33211932
+              ],
+              "radius": 3.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                80.0,
+                0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                140.0,
+                -0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                200.0,
+                -0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                260.0,
+                0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                320.0,
+                0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                380.0,
+                0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                440.0,
+                0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                500.0,
+                0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                560.0,
+                0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                620.0,
+                0.0,
+                9.0
+              ],
+              "radius": 5.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                -0.0,
+                -0.0,
+                1.0
+              ],
+              "origin": [
+                80.0,
+                -0.0,
+                -1264.33211932
+              ],
+              "radius": 3.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                -0.0,
+                -0.0,
+                1.0
+              ],
+              "origin": [
+                140.0,
+                -0.0,
+                -1264.33211932
+              ],
+              "radius": 3.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                -0.0,
+                -0.0,
+                1.0
+              ],
+              "origin": [
+                200.0,
+                -0.0,
+                -1264.33211932
+              ],
+              "radius": 3.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                -0.0,
+                -0.0,
+                1.0
+              ],
+              "origin": [
+                260.0,
+                -0.0,
+                -1264.33211932
+              ],
+              "radius": 3.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                -0.0,
+                -0.0,
+                1.0
+              ],
+              "origin": [
+                320.0,
+                -0.0,
+                -1264.33211932
+              ],
+              "radius": 3.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                -0.0,
+                -0.0,
+                1.0
+              ],
+              "origin": [
+                380.0,
+                -0.0,
+                -1264.33211932
+              ],
+              "radius": 3.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                -0.0,
+                -0.0,
+                1.0
+              ],
+              "origin": [
+                440.0,
+                -0.0,
+                -1264.33211932
+              ],
+              "radius": 3.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                -0.0,
+                -0.0,
+                1.0
+              ],
+              "origin": [
+                500.0,
+                -0.0,
+                -1264.33211932
+              ],
+              "radius": 3.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                -0.0,
+                -0.0,
+                1.0
+              ],
+              "origin": [
+                560.0,
+                -0.0,
+                -1264.33211932
+              ],
+              "radius": 3.5
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                -0.0,
+                -0.0,
+                1.0
+              ],
+              "origin": [
+                620.0,
+                -0.0,
+                -1264.33211932
+              ],
+              "radius": 3.5
+            }
+          }
+        ]
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      },
+      {
+        "distance_mm": 9.0
+      }
+    ]
+  },
+  "EGW15CBZAP": {
+    "commands": [
+      {
+        "command": "inspect.measure",
+        "params": {}
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Block 1"
+        }
+      },
+      {
+        "command": "inspect.measure",
+        "params": {
+          "items": [
+            {
+              "type": "face",
+              "body": "Block 1",
+              "point": [
+                0,
+                25.9,
+                24
+              ]
+            },
+            {
+              "type": "face",
+              "body": "Block 1",
+              "point": [
+                0,
+                25.9,
+                17
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Block 1 End -1 (appearance, approximate)"
+        }
+      },
+      {
+        "command": "model.faces",
+        "params": {
+          "body": "Block 1 End 1 (appearance, approximate)"
+        }
+      }
+    ],
+    "replies": [
+      {
+        "bodies": [
+          {
+            "name": "Block 1",
+            "bbox": {
+              "max": [
+                19.9,
+                26.0,
+                24.0
+              ],
+              "min": [
+                -19.9,
+                -26.0,
+                4.5
+              ]
+            },
+            "volume_mm3": 28655.000449231
+          },
+          {
+            "name": "Block 1 End -1 (appearance, approximate)",
+            "bbox": {
+              "max": [
+                -19.9,
+                26.0,
+                24.0
+              ],
+              "min": [
+                -28.4,
+                -26.0,
+                4.5
+              ]
+            },
+            "volume_mm3": 7597.429203673
+          },
+          {
+            "name": "Block 1 End 1 (appearance, approximate)",
+            "bbox": {
+              "max": [
+                28.4,
+                26.0,
+                24.0
+              ],
+              "min": [
+                19.9,
+                -26.0,
+                4.5
+              ]
+            },
+            "volume_mm3": 7597.429203673
+          },
+          {
+            "name": "Block 1 Grease (appearance, approximate)",
+            "bbox": {
+              "max": [
+                -28.4,
+                0.5,
+                17.0
+              ],
+              "min": [
+                -34.1,
+                -0.5,
+                16.0
+              ]
+            },
+            "volume_mm3": 5.7
+          }
+        ]
+      },
+      {
+        "faces": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                -13.0,
+                -20.5,
+                4.5
+              ],
+              "radius": 2.25
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                13.0,
+                -20.5,
+                4.5
+              ],
+              "radius": 2.25
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                -13.0,
+                20.5,
+                4.5
+              ],
+              "radius": 2.25
+            }
+          },
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                13.0,
+                20.5,
+                4.5
+              ],
+              "radius": 2.25
+            }
+          }
+        ]
+      },
+      {
+        "distance_mm": 7.0
+      },
+      {
+        "faces": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "origin": [
+                -23.4,
+                -26.0,
+                18.0
+              ],
+              "radius": 0.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                -23.15,
+                -0.0,
+                23.0
+              ],
+              "radius": 0.5
+            }
+          }
+        ]
+      },
+      {
+        "faces": [
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "origin": [
+                23.4,
+                -26.0,
+                18.0
+              ],
+              "radius": 0.5
+            }
+          },
+          {},
+          {
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                23.15,
+                -0.0,
+                23.0
+              ],
+              "radius": 0.5
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
