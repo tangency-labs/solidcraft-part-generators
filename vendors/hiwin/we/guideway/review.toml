@@ -269,7 +269,7 @@ note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column M: M4; matc
 [[row]]
 id = 53
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column T: 5.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW17CC, column T: 5.1; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
 
 [[row]]
 id = 54
@@ -434,7 +434,7 @@ note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column M: M5; matc
 [[row]]
 id = 86
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column T: 7.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW21CC, column T: 7.3; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
 
 [[row]]
 id = 87
@@ -599,7 +599,7 @@ note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column M: M6; matc
 [[row]]
 id = 119
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column T: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW27CC, column T: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
 
 [[row]]
 id = 120
@@ -764,7 +764,7 @@ note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column M: M8; matc
 [[row]]
 id = 152
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column T: 11.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW35CC, column T: 11.2; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
 
 [[row]]
 id = 153
@@ -929,7 +929,7 @@ note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column M: M10; mat
 [[row]]
 id = 185
 verdict = "agree"
-note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column T: 14; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "S1 Printed p.74, section 2-3-13, WEW-CC, row WEW50CC, column T: 14; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
 
 [[row]]
 id = 186
@@ -1514,7 +1514,7 @@ note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column Mxl: M4x5; 
 [[row]]
 id = 302
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column T: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH17CA, column T: 6; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
 
 [[row]]
 id = 303
@@ -1674,7 +1674,7 @@ note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column Mxl: M5x6; 
 [[row]]
 id = 334
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column T: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH21CA, column T: 8; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
 
 [[row]]
 id = 335
@@ -1834,7 +1834,7 @@ note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column Mxl: M6x6; 
 [[row]]
 id = 366
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column T: 10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH27CA, column T: 10; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
 
 [[row]]
 id = 367
@@ -1994,7 +1994,7 @@ note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column Mxl: M8x8; 
 [[row]]
 id = 398
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column T: 13; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH35CA, column T: 13; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
 
 [[row]]
 id = 399
@@ -2154,7 +2154,7 @@ note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column Mxl: M10x15
 [[row]]
 id = 430
 verdict = "agree"
-note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column T: 19.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated)."
+note = "S1 Printed p.73, section 2-3-13, WEH-CA, row WEH50CA, column T: 19.5; matches catalog cell (lengths mm, mass kg or kg/m, loads kN, moments kN-m, threads as designated). T is top face to the side step on each side, never hole depth."
 
 [[row]]
 id = 431

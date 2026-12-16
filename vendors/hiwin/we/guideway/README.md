@@ -41,13 +41,17 @@ Lengths are parameters rather than enumerated configuration rows.
 ## What is modeled
 
 - Rails: a rectangular section WR x HR with nominal holes (counterbored for `R`, blind for `T`).
-- Blocks: the printed envelope (W, H, H1, L1, L), the flange thickness T1, the rail channel, every mounting hole with its
-  printed thread and depths, the top lubrication ports (K1), the side screw recesses (K2, H3) and the grease nipple
+- Blocks: the printed envelope (W, H, H1, L1, L), the side-face height T on both sides and flange thickness T1, the rail channel, every mounting hole with its
+  nominal thread diameter and square-block thread length l, the top lubrication ports (K1), the side screw recesses (K2, H3) and the grease nipple
   (G, H2).
 
-Approximate, not checked: tap drill and clearance bore diameters, grease nipple, screw and port diameters, and the
+T runs from the top to the side step, never to a hole bottom. Flange outer holes pass through to T1; middle holes end blind above the rail channel. Only square blocks print a thread depth (M x l).
+
+Approximate, not checked: side setbacks, the simplified flange corner between T and T1, blind drill extensions and flange middle-hole depths, tap drill and clearance bore diameters, grease nipple, screw and port diameters, and the
 width of the flange block's lower body and end caps (taken as W of the square block of that size; the p.74 views of
-sizes 17 and 27 measure 49.4 and 61.4 mm against 50 and 62 mm). The sculpted outline, raceways,
+sizes 17 and 27 measure 49.4 and 61.4 mm against 50 and 62 mm). The steel between the caps is drawn at least 0.5 mm
+clear of the outer flange holes, which makes it narrower on sizes 17 and 35 (48 and 98 mm); HIWIN does not print this
+width or clearance. The sculpted outline, raceways,
 reinforced caps and bolts are not modeled. Standard R-rail bolt caps use the printed diameter and thickness, with approximate top-flush placement. Their undeformed diameter exceeds the counterbore; press-fit deformation is not modeled.
 The p.69 Table 2-3-13 bolt caps are included with R rails independently of RC;
 their diameter and thickness have independent measured rows at every mounting station on rail checks.
