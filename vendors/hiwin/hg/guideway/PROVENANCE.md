@@ -8,6 +8,12 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Verified by:** no automatic check yet.
 
+## Ordering codes
+
+Templates and the ordering-code prefixes SolidCraft lists for each design:
+
+- `hg-guideway`: `{series}{ordering_code}`; prefixes: `HGH`, `HGL`, `HGW`, `HGR`.
+
 ## Based on
 
 | Id | Document | URL | Pages used |

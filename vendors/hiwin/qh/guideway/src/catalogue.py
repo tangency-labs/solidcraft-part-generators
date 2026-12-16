@@ -41,7 +41,7 @@ def catalogue(code):
     """Decode p.94 grammar; retain special/options so no geometry can ignore them."""
     code = code.strip().upper()
     if code.startswith('HGR'):
-        raise ValueError('An HGR rail is made by hiwin.hg.guideway')
+        raise ValueError('p.94: an HGR rail is made by hiwin.hg.guideway')
     groups = code.split('+')
     base = groups[0]
     options = ''
@@ -74,7 +74,7 @@ def catalogue(code):
             raise ValueError('p.94: expected QHH/QHW block or QHR rail with a listed size')
         typ, size, special, rest = block.groups()
         if typ not in BLOCKS:
-            raise ValueError('pp.103–106: this block/load/mounting combination is not listed')
+            raise ValueError('pp.103-106: this block/load/mounting combination is not listed')
         assembly = re.fullmatch(r'([1-9][0-9]*)(R|T)([1-9][0-9]*)(E?)(Z0|ZA|ZB)(SP|UP|C|H|P)(M?)(II|III|IV)?', rest)
         if assembly:
             count, mounting, length, rail_special, preload, accuracy, material, axes = assembly.groups()
@@ -94,7 +94,7 @@ def catalogue(code):
             result = Ordering(code, 'block', size, typ, preload=preload, accuracy=accuracy,
                               material=material, options=options, special=bool(special))
     if result.kind in ('rail', 'assembly') and not 100 <= result.length <= 4000:
-        raise ValueError('p.95 table 2-5-3: rail length must be 100–4000 mm')
+        raise ValueError('p.95 table 2-5-3: rail length must be 100-4000 mm')
     if result.material and result.size not in ('15', '20', '25'):
         raise ValueError('p.94 note 4: stainless steel is available only for QH15/20/25')
     return result
