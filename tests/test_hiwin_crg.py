@@ -1020,6 +1020,28 @@ class Proof(unittest.TestCase):
             self.assertEqual(spec['plane'], 'x')
         self.assertEqual(len(proof.DRAWINGS), 24)
 
+    def test_borrowed_views_follow_the_drawn_size(self):
+        for code in codes()[0]:
+            part = reader.parse(code)
+            spec = proof.drawing(code)
+            borrowed = spec['borrowed_drawing']
+            if part.size == '35':
+                self.assertIsNone(borrowed, code)
+            else:
+                family = part.model[:4] if part.model else 'CRGH'
+                self.assertEqual(borrowed, dict(vendor='HIWIN', drawn=family + '35',
+                                               requested=family + part.size,
+                                               page=spec['printed_page']), code)
+
+    def test_borrowed_view_does_not_change_the_distance(self):
+        from runtime.proof.compare import outline_failure, distance_text
+        comparison = dict(reverse_max=1.143, stroke_mm=.24, fill=False,
+                          max_kept=5.091, samples=38994)
+        self.assertTrue(outline_failure(comparison, proof.drawing('CRGH35CAZAP+CS')))
+        self.assertEqual(outline_failure(comparison, proof.drawing('CRGH15CAZAP+CS')), '')
+        self.assertIn('Ours to source: max 1.143', distance_text(comparison))
+        self.assertIn('Catalog lines not modeled: max 5.091', distance_text(comparison))
+
     def test_proof_uses_an_existing_face_of_the_first_body(self):
         # The shared runner reads only the first body's edges, not a slice of
         # all bodies. Verify the selected plane is an actual extrusion end.

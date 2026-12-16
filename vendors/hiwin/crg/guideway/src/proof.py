@@ -37,7 +37,13 @@ def drawing(code):
         spec = BLOCKS[part.model]
         width, height = float(spec['W']), float(spec['H'])
         at = section_x(part, spec)
-    return dict(view, size_mm=(width, height), origin_mm=(0, height/2), plane='x', at=at,
+    # Drawing WR/W ratios: H .485714, L .485713, W .340007.
+    # Only size 35 matches: 34/70 (H/L), 34/100 (W). HR/H agrees
+    # within 0.7% (H/L) and 0.001% (W); see the catalog end views.
+    borrowed = (dict(vendor='HIWIN', drawn=family + '35',
+                     requested=family + part.size, page=view['printed_page'])
+                if part.size != '35' else None)
+    return dict(view, borrowed_drawing=borrowed, size_mm=(width, height), origin_mm=(0, height/2), plane='x', at=at,
                 pad=.1, source_html=f"HIWIN 2024 printed p.{view['printed_page']}")
 
 
