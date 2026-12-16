@@ -51,6 +51,111 @@
    "sources_hash": "sha256:5caea40d849942123e79d5196ccb7f6420bc987dc61ed3383654818cbb39e2ff"
   },
   {
+   "id": "hiwin.eg.guideway",
+   "name": "HIWIN EG low-profile linear guideway: rail, block or rail with blocks",
+   "version": "0.1.0",
+   "kind": "generator",
+   "min_host_version": "0.55.0",
+   "vendor": "HIWIN",
+   "labels": [
+    "Linear guideway",
+    "Linear rail",
+    "EG rail",
+    "EG block",
+    "EGH",
+    "EGW",
+    "EGR",
+    "Low profile guideway"
+   ],
+   "keywords": [
+    "low profile guideway",
+    "low profile ball type linear guide",
+    "flange block",
+    "carriage"
+   ],
+   "prefixes": [
+    "EGH",
+    "EGW",
+    "EGR"
+   ],
+   "valid_codes": 22,
+   "matches": [
+    {
+     "id": "eg-set",
+     "generator": "guideway",
+     "pattern": "^EG(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35)\\s*(?P<load>[CS])\\s*(?P<mount>[AB])\\s*E?\\s*(?P<blocks>\\d+)\\s*(?P<rm>[RUT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "EG{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}",
+      "blocks": "{blocks}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "EGH20CA2R1000ZAH",
+      "EGW25CB1R640ZAP",
+      "EGH15SA1R280"
+     ],
+     "negative_examples": [
+      "EGH20CA",
+      "EGR15R160M",
+      "EGH20CA2",
+      "EG20"
+     ]
+    },
+    {
+     "id": "eg-block",
+     "generator": "guideway",
+     "pattern": "^EG(?P<kind>[HW])\\s*(?P<size>15|20|25|30|35)\\s*(?P<load>[CS])\\s*(?P<mount>[AB])\\s*E?\\s*(?:Z0|ZA)?\\s*(?:[CHP])?\\s*M?\\s*$",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "series": "EG{kind}",
+      "size": "{size}",
+      "load": "{load}",
+      "mount": "{mount}"
+     },
+     "examples": [
+      "EGW35CA",
+      "EGH20SA"
+     ],
+     "negative_examples": [
+      "EGH20CA2R1000ZAH",
+      "EGR15R160M",
+      "EGH20",
+      "EGW35"
+     ]
+    },
+    {
+     "id": "eg-rail",
+     "generator": "guideway",
+     "pattern": "^EGR\\s*(?P<size>15|20|25|30|35)\\s*(?P<rm>[RUT])\\s*(?P<length>\\d+(?:\\.\\d+)?)",
+     "flags": "i",
+     "confidence": "exact",
+     "params": {
+      "size": "{size}",
+      "length_mm": "{length}"
+     },
+     "examples": [
+      "EGR15R160",
+      "EGR25R640",
+      "EGR30R1000"
+     ],
+     "negative_examples": [
+      "EGR15",
+      "EGH20CA",
+      "EGR99R100"
+     ]
+    }
+   ],
+   "path": "vendors/hiwin/eg/guideway",
+   "level": "Checked",
+   "sources_hash": "sha256:303e97f2780c7a390778e67ca8873bbe43a5d68b232a23e2ea78407734defad8"
+  },
+  {
    "id": "hiwin.mg.rail-set",
    "name": "HIWIN MG miniature linear guide: rail with blocks",
    "version": "0.1.5",

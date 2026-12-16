@@ -1,0 +1,285 @@
+# Where every number of this generator comes from. One [[source]] per vendor document, one [[dimension]] per cited item.
+# status: labelled / published = printed in the catalog; measured = read from the vertex coordinates of the published vector
+# drawing; derived = computed from labelled numbers; approximate = an estimate (appearance or an illustration choice); none.
+# source = [] is allowed only for approximate / none rows.
+
+[meta]
+clean_room = "Clean-room: only public catalog pages and PDFs from the manufacturers' own sites. No vendor CAD (STEP/IGES/...) was downloaded or used, no other CAD program or generator was consulted. Where a value is not printed as a number, the table says how it was obtained. Every value was read from HIWIN's own catalog PDF on hiwin.com (text layer and rendered pages)."
+
+[[source]]
+id = "S15"
+catalogue = "HIWIN \"Linear Guideway\" catalog, form G99TE24-2410 (2024), EG Series, Low Profile Ball Type (section 2-2); the same document as S7 (HG series generator), cited separately for this generator; page numbers are the printed ones, PDF page = printed + 3"
+url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
+sha256 = "b9445d5ada1b19ec0d3fd1e702a78f45a77b638024a7eed786a6e4b256ee50fc"
+pages = "p.44-45 (2-2-3 model number), p.46 (2-2-4 Tables 2-2-1 and 2-2-2), p.49 (2-2-6 preload), p.54 (Tables 2-2-18, 2-2-19), p.56 (2-2-12, Table 2-2-22, Eq. 2.2), p.57-59 (2-2-13 dimension tables (1) EGH-SA/CA, (2) EGW-SA/CA, (3) EGW-SB/CB)"
+
+[[dimension]]
+id = 1200
+item = "Model number grammar \"EG W 25 C A E 2 R 1600 E ZA P M II + DD/E2+RC\": block type W (flange) / H (square), size 25-35, load C (heavy) / S (medium), mounting A (top) / B (bottom), E special block, number of blocks per rail (the digit before R), rail mounting R/U (top) / T (bottom), rail length, E special rail, preload Z0/ZA/ZB, accuracy C/H/P/SP/UP, M stainless, I-IV rails per axis. Also the interchangeable block (\"EGW25CAEZAPM+DD/E2\", preload Z0/ZA, accuracy C/H/P) and rail (\"EGR25R1600EPM+RC\") forms"
+value = ""
+source = ["S15"]
+source_text = "S15 2-2-3 p.44-45"
+page = "2-2-3 p.44-45"
+status = "published"
+note = "published; the second letter of a block name is the load class and the third the mounting, as in the model number block and in the table row names (EGH-SA, EGH-CA, EGW-SB, EGW-CB)"
+
+[[dimension]]
+id = 1201
+item = "Block types EGH-SA, EGH-CA, EGW-SA, EGW-CA, EGW-SB, EGW-CB (heights 24-48); rail types R/U (top) and T (bottom)"
+value = ""
+source = ["S15"]
+source_text = "S15 Table 2-2-1, 2-2-2 p.46"
+page = "p.46 Tables 2-2-1, 2-2-2"
+status = "published"
+note = "published; EGH has the A (top) mounting only, EGW both A and B"
+
+[[dimension]]
+id = 1202
+item = "Block H, H1, N, W, B, B1, L1, L, K1, K2, G, H2, H3 for EGH 15-35 (table (1), EGH-SA short block and EGH-CA long block; C is printed \"-\" for SA)"
+value = ""
+source = ["S15"]
+source_text = "S15 p.57 table (1)"
+page = "p.57"
+status = "published"
+note = "published; H to H3, N, W, B, B1 are shared by SA and CA (merged cells); the CA row adds C, L1, L, K1"
+
+[[dimension]]
+id = 1203
+item = "EGH block thread M x depth l (M4x6 ... M8x12) and T"
+value = ""
+source = ["S15"]
+source_text = "S15 p.57 \"Mxl\", \"T\""
+page = "p.57 \"Mxl\", \"T\""
+status = "published"
+note = "published; the tapped depth is l of Mxl; T is printed but its meaning is not defined in the text and is not used"
+
+[[dimension]]
+id = 1204
+item = "Block H, H1, N, W, B, B1, L1, L, K1, K2, G, H2, H3 for EGW 15-35 (tables (2)-(3), flange; SA / SB short block, CA / CB long block, C printed \"-\" for the short block)"
+value = ""
+source = ["S15"]
+source_text = "S15 p.58-59"
+page = "p.58-59"
+status = "published"
+note = "published; identical for A (tapped) and B (through-hole) mounting"
+
+[[dimension]]
+id = 1205
+item = "EGW-SA / EGW-CA mounting thread M and its length T (M5/5 ... M10/10), T1"
+value = ""
+source = ["S15"]
+source_text = "S15 p.58 \"M\", \"T\", \"T1\""
+page = "p.58 \"M\", \"T\", \"T1\""
+status = "published"
+note = "published; T is used as the tapped depth (as for the HG flange blocks); T1 is printed without a definition and is not used"
+
+[[dimension]]
+id = 1206
+item = "EGW-SB / EGW-CB mounting through-hole diameter (O4.5 ... O9, the \"M\" column of table (3))"
+value = ""
+source = ["S15"]
+source_text = "S15 p.59"
+page = "p.59"
+status = "published"
+note = "published; drilled through the whole envelope height (approximate: the flange thickness is not dimensioned as a drilling depth)"
+
+[[dimension]]
+id = 1207
+item = "Number of mounting holes: 2 for the short S blocks (\"2-MxL\", \"2-M\", C printed \"-\"), 4 for the long C blocks (\"4-MxL\", \"4-M\")"
+value = ""
+source = ["S15"]
+source_text = "S15 p.57-59 drawings and C column"
+page = "p.57-59 drawings"
+status = "published"
+note = "published in the drawing legends; the S block holes sit on the block center line at B apart (the drawing shows them at mid-length)"
+
+[[dimension]]
+id = 1208
+item = "Rail WR, HR, D, h, d and the mounting bolt for EGR 15-35 (top-mounted R rail)"
+value = ""
+source = ["S15"]
+source_text = "S15 p.57-59 rail columns"
+page = "p.57-59 rail columns"
+status = "published"
+note = "published; the same rail values in all three tables"
+
+[[dimension]]
+id = 1209
+item = "Rail standard pitch P (60, 60, 60, 80, 80), distance to end Es (20), L = (n-1)P + 2E (Eq. 2.2), E no greater than P/2"
+value = ""
+source = ["S15"]
+source_text = "S15 p.56 Table 2-2-22, Eq. 2.2"
+page = "p.56 Table 2-2-22, Eq. 2.2"
+status = "published"
+note = "published; Es is the standard-length end distance, not a minimum for nonstandard lengths. Nonstandard lengths use Eq. 2.2 with E no greater than P/2; end-breaking counterbores are refused."
+
+[[dimension]]
+id = 1210
+item = "Maximum rail length 4000; stainless EGR15 2000; minimum rail length 100 (rail length column of Table 2-2-1)"
+value = ""
+source = ["S15"]
+source_text = "S15 p.56 Table 2-2-22 and note 4; p.46 Table 2-2-1"
+page = "p.56 Table 2-2-22 and note 4; p.46 Table 2-2-1"
+status = "published"
+note = "published; the 100 mm lower end of the printed 100 ~ 4000 range is used as the minimum"
+
+[[dimension]]
+id = 1211
+item = "Stainless steel only for EG15C"
+value = ""
+source = ["S15"]
+source_text = "S15 p.45 note 4"
+page = "p.45 note 4"
+status = "published"
+note = "published; note 4 sits under the block and rail model numbers, so M is accepted for the EG15 heavy load (C) block and the EGR15 rail"
+
+[[dimension]]
+id = 1212
+item = "Preload classes: interchangeable Z0, ZA; non-interchangeable Z0, ZA, ZB, for all sizes 15-35 (Table 2-2-9 prints ZB stiffness for EG15S and EG15C; the \"-\" in the EG15 ZB column of the tolerance tables only means no tolerance value)"
+value = ""
+source = ["S15"]
+source_text = "S15 p.49 Table 2-2-8, 2-2-9; p.54 Tables 2-2-18, 2-2-19"
+page = "p.49; p.54 Tables 2-2-18, 2-2-19"
+status = "published"
+note = "published; corrected in independent review: ZB is accepted for EG15 (it was refused on the strength of the \"-\" in Tables 2-2-18 / 2-2-19, which only lack a tolerance value; Table 2-2-9 lists ZB stiffness 246 and 429 N/um for EG15S / EG15C)"
+
+[[dimension]]
+id = 1213
+item = "Simplified block profile within W x L1 x (H - H1), with measured EGH corners or EGW walls and printed T1; rail channel cut to WR x (HR - H1); rail drawn as a WR x HR box"
+value = ""
+source = []
+source_text = "-"
+page = "-"
+status = "approximate"
+note = "approximate: omitted ball grooves and end-cap contours; EGH corners and EGW walls are separately measured, EGW T1 is printed, and corner connectors remain approximate"
+
+[[dimension]]
+id = 1214
+item = "Gap of 10 mm between two blocks on one rail"
+value = ""
+source = []
+source_text = "-"
+page = "-"
+status = "approximate"
+note = "approximate (an illustration choice, as for HG)"
+
+[[note]]
+text = "\"Published\" = printed in a catalog table or text. All dimensions are published numbers; the two \"approximate\" rows are"
+
+[[note]]
+text = "modelling choices where the catalog gives no dimension."
+
+[[note]]
+text = "Source count for family EG: 23 rows (1200-1222): 13 published, 1 labelled, 4 approximate, 5 measured (row 1206 carries an approximate part too); one document (S15, the same catalog as S7)."
+
+[[note]]
+text = "Not drawn: the bottom-mounted T rail (no tapped-hole dimensions are printed), the dust-protection block lengths ZZ / DD / KK (p.53), end seals / scrapers / bolt caps, accuracy and preload effects (recorded in the code only)."
+
+[[dimension]]
+id = 1215
+item = "Lubrication fitting transverse envelope width and height"
+value = "1 mm"
+source = []
+source_text = "-"
+page = "-"
+status = "approximate"
+note = "Appearance only, approximate square envelope; not a fitting diameter or drawn-only measurement. G extension and H2 center height independently retain printed values from S15 pp.57-59."
+
+[[dimension]]
+id = 1216
+item = "EGW-A drawn-only straight outer wall endpoint widths, all five sizes"
+value = "See FRONT-WALLS.md and data/egw_walls.csv; consumed by the recipe"
+source = ["S15"]
+source_text = "S15 printed p.58 front section, EGW-SA/CA"
+page = "p.58 table (2) and front section"
+status = "measured"
+note = "Measured from vector line endpoints with independent axes W and H-H1, 0.5 pt stroke, PDF clip [63,358,157,394] pt. Width uncertainty sums both horizontal half-stroke bounds. Corner curves excluded; not flange thickness or corner radii. Reproduce with src.front_audit. No back-solving; printed T1 wins. EGH and EGW-B have separate audits."
+
+[[dimension]]
+id = 1217
+item = "EGW-B drawn-only straight outer wall endpoint widths, all five sizes"
+value = "See FRONT-WALLS-B.md and data/egw_walls.csv; consumed by the recipe"
+source = ["S15"]
+source_text = "S15 printed p.59 front section, EGW-SB/CB"
+page = "p.59 table (3) and front section"
+status = "measured"
+note = "Measured independently from p.59 vector line endpoints, not copied from EGW-A. Independent axes W and H-H1, 0.5 pt stroke, PDF clip [89,349,185,384] pt. Width uncertainty sums both horizontal half-stroke bounds. Corner curves excluded; not flange thickness or corner radii. Reproduce with src.front_audit --mount B. No back-solving; printed T1 wins."
+
+[[dimension]]
+id = 1218
+item = "EGH drawn-only straight top corner run and drop, all five sizes"
+value = "See data/egh_corners.csv and FRONT-CORNERS-H.md; consumed by the EGH steel profile"
+source = ["S15"]
+source_text = "S15 printed p.57 front section, EGH-SA/CA"
+page = "p.57 table (1) and front section"
+status = "measured"
+note = "Vector straight top corner lines only, independent W and H-H1 axes, 0.5 pt stroke, PDF clip [84.8,352,149.6,387.4] pt. Run/drop uncertainties each sum two endpoint half-stroke bounds in the corresponding axis. Reproduce with src.front_audit --mount H. Unequal axis ratios show schematic distortion. No back-solving; not a complete front profile."
+
+[[dimension]]
+id = 1219
+item = "EGH drawn-only straight bottom corner run and rise, all five sizes"
+value = "See data/egh_bottom_corners.csv and BOTTOM-CORNERS-H.md; consumed by the EGH steel profile"
+source = ["S15"]
+source_text = "S15 printed p.57 front section, EGH-SA/CA"
+page = "p.57 table (1) and front section"
+status = "measured"
+note = "Independently selected bottom vector lines, not assumed equal to top corners. Independent W and H-H1 axes, 0.5 pt stroke, PDF clip [84.8,352,149.6,387.4] pt. Each uncertainty sums two endpoint half-stroke bounds. Reproduce with src.front_audit --mount H --bottom. Drop denotes positive rise from the bottom face. No back-solving; not a complete front profile."
+
+[[dimension]]
+id = 1220
+item = "EGW15 H2 lubrication fitting axis drop"
+value = "5.5 mm, both SA/CA and SB/CB"
+source = ["S15"]
+source_text = "S15 printed p.58 table (2) and p.59 table (3), EGW15 rows"
+page = "pp.58-59 tables (2)-(3)"
+status = "labelled"
+note = "Both printed EGW15 tables give 5.5 mm, as does EGH15 on p.57 (an earlier reading of 7.5 mm was wrong; tools/table-check confirms the printed cells). The printed H2 datum is guaranteed; fitting shape remains appearance, approximate. No drawn-only value was adjusted."
+
+[[dimension]]
+id = 1221
+item = "EGW straight wall endpoint widths and heights, all sizes and both mounting styles"
+value = "data/egw_walls.csv; heights above printed H1"
+source = ["S15"]
+source_text = "S15 printed pp.58-59 front sections; independent W and H-H1 axes"
+page = "pp.58-59 tables (2)-(3) and front sections"
+status = "measured"
+note = "Vector straight slopes only; 0.5 pt stroke. Same clips and scale ratios as source dimensions 1216/1217. Heights average the left and right endpoints relative to the bottom extent. Uncertainties sum two half-stroke bounds in each axis. No back-solving. Recipe consumes measured straight walls and printed T1; lower vertical connectors and flange outer corners are appearance, approximate. Upper shoulder curvature uses four drawing-derived chords between the slope endpoint and printed T1. T1 is checked independently between kernel faces."
+
+[[dimension]]
+id = 1222
+item = "EGW corner connectors and flange outer corners (appearance, approximate)"
+value = "Lower straight connectors and four-chord upper shoulders; no radius is claimed"
+source = []
+source_text = "Appearance only"
+status = "approximate"
+note = "Slope endpoints are retained without adjustment. Printed T1 locates the flange underside; the four-chord shoulders between it and the measured slopes, and connectors from the lower endpoints to H1, are not dimension guarantees. No tuning or back-solving."
+
+[[dimension]]
+id = 1223
+item = "Rail and seal-lip end profiles (appearance, approximate)"
+value = "data/profile.csv; millimeters at the size-25 end-view scale"
+source = ["S15"]
+source_text = "S15 printed p.58 end view, WR and HR calibration"
+page = "p.58 table (2) and end view"
+status = "measured"
+note = "Vector vertices and four chords per cubic; independent printed WR=23 and HR=18 axes. Reading uncertainty is half the 0.5 pt stroke at the larger axis scale. Other sizes scale to their printed WR and HR. Profile geometry is appearance only and never a dimension check. Drawing-size identification and full outline overlay audit remain pending."
+
+[[dimension]]
+id = 1224
+item = "EGH central top relief and EGW shoulder"
+value = "data/outline_details.csv h_top_relief and w_shoulder"
+source = ["S15"]
+source_text = "S15 printed p.57 EGH front and p.59 EGW-B front vectors"
+page = "pp.57,59 front sections"
+status = "measured"
+note = "EGH relief endpoints 105.129/105.967 and 128.450/129.288, top 352.208 and floor 352.879 pt. EGW shoulder cubic runs from (175.0393,365.1928) to (178.1493,362.8058), controls (175.4163,363.7848) and (176.6923,362.8058). Four chords retain its normalized curvature between measured slope and printed T1 underside; printed dimensions remain exact. Appearance only."
+
+[[dimension]]
+id = 1225
+item = "Rail bottom relief and EGW lower and upper corners"
+value = "data/profile.csv rail_relief; data/outline_details.csv w_bottom_corner and w_b_top_corner"
+source = ["S15"]
+source_text = "S15 printed p.58 rail end and p.59 EGW-B front section"
+page = "pp.58,59 front sections"
+status = "measured"
+note = "Rail relief endpoints (106.4175,401.4385), (107.0565,400.7995), (113.4422,400.7995), (114.0812,401.4385) pt; normalize to WR=23 and HR=18 using envelope 95.5622..124.9365 and 378.5772..401.4381. EGW lower chamfer (103.9705,381.5512) to (106.2795,383.3232); right top chamfer (183.0364,349.926) to (184.3244,351.2141). Drawn-only appearance; printed W, H, H1 and T1 remain exact."
