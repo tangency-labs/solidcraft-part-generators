@@ -236,6 +236,19 @@ class RegionTests(unittest.TestCase):
             self.assertNotEqual(printed_value(value, {'thousands': True}), normalize('4000'))
 
 
+    def test_power_of_ten_notation_is_exact(self):
+        from runtime.table_check import printed_value
+        rule = {'power_of_ten': True}
+        self.assertEqual(printed_value('0.742x10^4', rule), normalize('7420.0'))
+        self.assertEqual(printed_value('1.358 x10^4', rule), normalize('13580'))
+        self.assertEqual(printed_value('5x10^-2', rule), normalize('0.05'))
+        self.assertEqual(printed_value('27.3 X 10^4', rule), normalize('273000'))
+        self.assertNotEqual(printed_value('0.742x10^4', rule), normalize('7421'))
+        self.assertNotEqual(printed_value('0.742x10^3', rule), normalize('7420'))
+        for value in ['7420', '0.742x10', '0.742x10^', 'x10^4']:
+            self.assertIsInstance(printed_value(value, rule), tuple)
+
+
 class LooseningRulesStillFail(unittest.TestCase):
     """Every normalizing option must still fail a real misread, end to end through compare()."""
 
@@ -243,6 +256,13 @@ class LooseningRulesStillFail(unittest.TestCase):
         spec = dict(csv='data/a.csv', page=1, key_template='{model}', columns={column: column},
                     rules={column: rule} if rule else {})
         return compare([{'model': 'A', column: ours}], {'A': {column: printed}}, spec, 'example')
+
+    def test_power_of_ten(self):
+        rule = {'power_of_ten': True}
+        self.assertFalse(self.check('7420.0', '0.742x10^4', rule))
+        self.assertTrue(self.check('7420.0', '0.743x10^4', rule))   # different printed digits
+        self.assertTrue(self.check('7420.0', '0.742x10^5', rule))   # different exponent
+        self.assertTrue(self.check('7420.0', '7420', rule))         # undeclared notation
 
     def test_coarse_pitch(self):
         rule = {'coarse_pitch': True}
@@ -287,3 +307,83 @@ class LooseningRulesStillFail(unittest.TestCase):
         self.assertTrue(compare([{'model': 'A', 'H': '7'}], printed, spec, 'example'))
         # A filtered-in row with no printed cell fails as <missing>, not skipped.
         self.assertTrue(compare([{'model': 'A', 'H': '5'}], {}, spec, 'example'))
+
+class GlyphStreamTests(unittest.TestCase):
+    def extract_stream(self, stream):
+        try:
+            from pypdf import PageObject
+            from pypdf.generic import (DictionaryObject, NameObject, NumberObject,
+                                       ArrayObject, DecodedStreamObject)
+        except ImportError:
+            self.skipTest('pypdf is optional')
+        from runtime.table_check import extract
+        page = PageObject.create_blank_page(width=300, height=200)
+        font = DictionaryObject({NameObject('/Type'): NameObject('/Font'),
+            NameObject('/Subtype'): NameObject('/Type1'), NameObject('/BaseFont'): NameObject('/Helvetica'),
+            NameObject('/FirstChar'): NumberObject(0),
+            NameObject('/Widths'): ArrayObject([NumberObject(500)]*256)})
+        page[NameObject('/Resources')] = DictionaryObject({NameObject('/Font'):
+            DictionaryObject({NameObject('/F1'): font})})
+        content = DecodedStreamObject()
+        content.set_data(stream)
+        page[NameObject('/Contents')] = content
+        return extract(page)
+
+    def test_joined_and_kerned(self):
+        cells = self.extract_stream(b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(1000) -2000 (183)] TJ ET')
+        self.assertEqual(cells, [(10, 90, '1000'), (50, 90, '183')])
+        cells = self.extract_stream(b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(18) 50 (3)] TJ ET')
+        self.assertEqual(cells, [(10, 90, '183')])
+
+    def test_spacing_and_scale(self):
+        cells = self.extract_stream(b'BT /F1 10 Tf 50 Tz 8 Tc 1 0 0 1 10 90 Tm (12) Tj ET')
+        self.assertEqual(cells, [(10, 90, '1'), (16.5, 90, '2')])
+        cells = self.extract_stream(b'BT /F1 10 Tf 20 Tw 1 0 0 1 10 90 Tm (1 2) Tj ET')
+        self.assertEqual(cells, [(10, 90, '1'), (40, 90, '2')])
+
+    def test_exponent(self):
+        cells = self.extract_stream(b'BT /F1 10 Tf 1 0 0 1 10 90 Tm (0.742x10) Tj /F1 6 Tf 1 0 0 1 50 94 Tm (4) Tj ET')
+        self.assertEqual(cells, [(10, 90, '0.742x10^4')])
+
+    def test_split_wrong_value_fails(self):
+        cells = [(10,100,'Model No.'),(50,100,'Area')]
+        cells += self.extract_stream(b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(A) -3500 (183)] TJ ET')
+        spec = dict(csv='data/a.csv',page=1,columns={'area':'Area'},
+                    row_pattern='A',header_y=[99,101],key_template='{model}')
+        printed = table_rows(cells, spec)
+        self.assertFalse(compare([dict(model='A',area='183')],printed,spec,'example'))
+        self.assertTrue(compare([dict(model='A',area='184')],printed,spec,'example'))
+
+    def test_scaled_text_matrix_exponent(self):
+        cells = self.extract_stream(b'BT /F1 1 Tf 10 0 0 10 10 90 Tm (0.742x10) Tj 6 0 0 6 50 94 Tm (4) Tj ET')
+        self.assertEqual(cells, [(10, 90, '0.742x10^4')])
+
+    def test_overprinted_origin(self):
+        # A short Tj and a joined TJ use exactly the same text matrix.
+        cells = self.extract_stream(
+            b'BT /F1 10 Tf 1 0 0 1 10 90 Tm (9) Tj ET '
+            b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(A) -3500 (183)] TJ ET')
+        self.assertEqual(cells, [(10, 90, '9'), (10, 90, 'A'), (50, 90, '183')])
+        spec = dict(csv='data/a.csv', page=1, columns={'area': 'Area'},
+                    row_pattern='A', header_y=[99, 101], key_template='{model}')
+        printed = table_rows([(10, 100, 'Model No.'), (50, 100, 'Area')] + cells, spec)
+        self.assertFalse(compare([dict(model='A', area='183')], printed, spec, 'example'))
+        self.assertTrue(compare([dict(model='A', area='184')], printed, spec, 'example'))
+
+    def test_blank_spaced_run_places_no_cell(self):
+        # Two spaces with a wide kern between them: nothing to place.
+        cells = self.extract_stream(
+            b'BT /F1 10 Tf 1 0 0 1 60 50 Tm [( ) -3500 ( )] TJ ET '
+            b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(A) -3500 (183)] TJ ET')
+        self.assertEqual(cells, [(10, 90, 'A'), (50, 90, '183')])
+        spec = dict(csv='data/a.csv', page=1, columns={'area': 'Area'},
+                    row_pattern='A', header_y=[99, 101], key_template='{model}')
+        printed = table_rows([(10, 100, 'Model No.'), (50, 100, 'Area')] + cells, spec)
+        self.assertFalse(compare([dict(model='A', area='183')], printed, spec, 'example'))
+        self.assertTrue(compare([dict(model='A', area='184')], printed, spec, 'example'))
+
+    def test_identical_overprints_remain_ambiguous(self):
+        with self.assertRaisesRegex(ValueError, 'cannot locate joined text run'):
+            self.extract_stream(
+                b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(A) -3500 (183)] TJ ET '
+                b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(A) -3500 (183)] TJ ET')
