@@ -25,7 +25,7 @@ def drawing(code):
     root = Path(__file__).resolve().parents[5]
     build = json.loads((root / '.proof' / code / 'build.json').read_text())
     return dict(DRAWINGS[part.block], plane='y', at=end_plane(build),
-                schematic=True, pad=.15,
+                **view_metadata(part.block), pad=.15,
                 source_html='HIWIN G99TE24-2410, printed p.' + ENDVIEWS[part.block]['page'])
 
 
@@ -33,7 +33,8 @@ def notes(code, props, drw):
     part = parse(code)
     result = [
         'Diagnostic end-cap face only; no combined assembly outline or match claim. No model coordinates are moved or scaled.',
-        'The catalog reuses size-30 artwork for size 25. The artwork is scaled from printed W and H, retaining its distortion.',
+        'The catalog reuses size-30 artwork for other sizes; the proportions are recorded in endviews.csv.',
+        'Catalog lines not modeled: center roof lip, rounded upper corners, seal lips and end hardware.',
         'Only the connected cap boundary is compared; rail, steel outline, fittings, holes and dimension lines are excluded.',
         'GAP: the supplied chapter gives masses but no material density. No density fitted to model volume.',
     ]
@@ -150,3 +151,11 @@ def measured_rail_points(model):
         return [(float(row['u']) * float(target['WR']) / float(drawn['WR']),
                  float(row['w']) * float(target['HR']) / float(drawn['HR']))
                 for row in csv.DictReader(stream) if row['outline'] == 'rail-l']
+
+
+def view_metadata(model):
+    """All three end views have size-30 W/H proportions (endviews.csv)."""
+    if BLOCKS[model]['size'] == '30':
+        return {}
+    return {'borrowed_drawing': dict(vendor='HIWIN', drawn=model[:3]+'30',
+            requested=model, page=ENDVIEWS[model]['page'])}

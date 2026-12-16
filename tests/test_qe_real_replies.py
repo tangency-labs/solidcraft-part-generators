@@ -73,8 +73,8 @@ class RealQEReplies(unittest.TestCase):
                 self.assertTrue(rows)
                 # These are the first profiled build, before the exterior fix.
                 # Preserve its actual failures until CI supplies a new build.
-                expected = {'QEH25CAZAC': {'H1', 'N'},
-                            'QEW25CAZAC': {'N'},
+                expected = {'QEH25CAZAC': {'H1'},
+                            'QEW25CAZAC': set(),
                             'QEH25CA2R400ZAC': {'H1'}}
                 self.assertEqual({r[1] for r in rows if r[0] is False}, expected[code])
 

@@ -883,13 +883,14 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 Data tables (every row cites a source id and page):
 
 - `data/blocks.csv`: 30 rows
+- `data/cap_features.csv`: 2 rows
 - `data/dimensions.csv`: 765 rows
 - `data/endviews.csv`: 30 rows
 - `data/profile.csv`: 620 rows
 - `data/protection.csv`: 40 rows
 - `data/protection_specs.csv`: 80 rows
 
-Sources hash: `sha256:f54274941c70ee8bfbf88fa3b9464e8d5b552b5424f08aebde00e78a931ca1fd` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:c5d6c46a306d25883068c88d6f831e00f257781b56f56485858ac97762926232` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -919,7 +920,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.qe.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:f54274941c70ee8bfbf88fa3b9464e8d5b552b5424f08aebde00e78a931ca1fd"
+  "sources_hash": "sha256:c5d6c46a306d25883068c88d6f831e00f257781b56f56485858ac97762926232"
 }
 ```
 

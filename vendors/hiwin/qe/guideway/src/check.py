@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 from dataclasses import replace
 from runtime.check import Rows, run_measure, hole_cylinders
-from .guideway import DATA
+from .guideway import DATA, BLOCKS
 
 with (DATA/'dimensions.csv').open(newline='') as f:
     SPEC = list(csv.DictReader(f))
@@ -81,7 +81,9 @@ def evaluate(part, measurements):
             rows.rows.append(('GAP', name, row['value'], '-', '', source,
                               'DECLARED GAP: a single mounting station has no measurable pitch.'))
         elif measurements.get(name) is not None:
-            rows.num(name,float(row['value']),measurements[name],.005,source)
+            rows.num(name,float(row['value']),measurements[name],.005,source,
+                     'Outer block sides against centered printed WR (no rail body).'
+                     if name == 'N' and part.kind == 'block' else '')
         else:
             rows.num(name,float(row['value']),None,.005,source,
                      measurements.get('rail_inspection_error',
@@ -493,31 +495,14 @@ def block_port_commands(part, measurement, whole=None, selector=None):
 
 
 def block_clearance_measurement(part, measurement, faces):
-    """N on both sides: from the block's side to the tunnel wall, along X.
-
-    The tunnel walls are the only X-normal faces that point to the block's
-    middle. The side lies higher than the wall, so a face-to-face distance
-    would be a diagonal; the positions along X are compared instead. Two walls
-    or none on a side leave N unmeasured. The worst side is reported.
-    """
+    """Outer sides against centered printed WR; the channel includes clearance."""
     bounds = closed_bounds(measurement)
-    if bounds is None or faces is None:
+    if bounds is None:
         return None
     lo, hi = bounds
-    middle = (lo[0]+hi[0])/2
-    values = []
-    for side, edge in ((-1, lo[0]), (1, hi[0])):
-        walls = []
-        for face in faces:
-            normal, at = face.get('plane_normal'), face.get('centroid')
-            if (normal and at and normal[0]*side < -.999999 and (at[0]-middle)*side > 0
-                    and not any(abs(at[0]-x) < .0005 for x in walls)):
-                walls.append(at[0])
-        if len(walls) != 1:
-            return None
-        values.append(abs(edge-walls[0]))
+    width = float(BLOCKS[part.block]['WR'])
     nominal = next(float(r['value']) for r in spec_rows(part) if r['dimension'] == 'N')
-    return max(values, key=lambda v: abs(v-nominal))
+    return max((-width/2-lo[0], hi[0]-width/2), key=lambda v: abs(v-nominal))
 
 
 def block_depth_commands(part, measurement, faces):

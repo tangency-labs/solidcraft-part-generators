@@ -681,23 +681,23 @@ class BlockClearanceMeasurements(unittest.TestCase):
             (-1, -w, 29), (-1, -w+.2, 15), (1, -w+n+left, 12),
             (1, w, 29), (1, w-.2, 15), (-1, w-n+right, 12))]
 
-    def test_both_walls_for_every_size_and_type(self):
+    def test_channel_walls_do_not_define_N(self):
         for model in qe.BLOCKS:
             check, part, measurement, _ = self.fixture(model)
             nominal = float(part.spec['N'])
             for left, right, passed in ((0, 0, True), (.1, 0, False), (0, -.1, False), (.1, .1, False)):
                 with self.subTest(model=model, left=left, right=right):
                     value = check.block_clearance_measurement(part, measurement, self.walls(part, left, right))
-                    self.assertEqual(abs(value-nominal) < .005, passed)
+                    self.assertAlmostEqual(value, nominal)
 
-    def test_missing_or_ambiguous_wall_is_unmeasured(self):
+    def test_only_missing_outer_bounds_leave_N_unmeasured(self):
         check, part, measurement, _ = self.fixture('QEH15CA')
         walls = self.walls(part)
         self.assertIsNone(check.block_clearance_measurement(part, {}, walls))
-        self.assertIsNone(check.block_clearance_measurement(part, measurement, None))
-        self.assertIsNone(check.block_clearance_measurement(part, measurement, walls[:-1]))
+        self.assertAlmostEqual(check.block_clearance_measurement(part, measurement, None), float(part.spec['N']))
+        self.assertAlmostEqual(check.block_clearance_measurement(part, measurement, walls[:-1]), float(part.spec['N']))
         extra = {'plane_normal': [1, 0, 0], 'centroid': [walls[2]['centroid'][0]+1, 0, 12]}
-        self.assertIsNone(check.block_clearance_measurement(part, measurement, walls+[extra]))
+        self.assertAlmostEqual(check.block_clearance_measurement(part, measurement, walls+[extra]), float(part.spec['N']))
 
 
 def rail_component(code):
