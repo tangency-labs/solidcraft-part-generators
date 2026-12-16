@@ -415,7 +415,7 @@
   {
    "id": "misumi.hblfs.bracket",
    "name": "MISUMI HBLFS6 and HBLFS8 tabbed brackets",
-   "version": "0.1.3",
+   "version": "0.1.4",
    "kind": "generator",
    "min_host_version": "0.55.0",
    "vendor": "MISUMI",
@@ -460,7 +460,7 @@
    ],
    "path": "vendors/misumi/hblfs/bracket",
    "level": "Checked",
-   "sources_hash": "sha256:f125925684f3f4ee464207f7fc9b59a158f712f19aebf67ac3369eb8ca520555"
+   "sources_hash": "sha256:40198e94069af1dea26ae51446008300d475aa72e838c86c2c47846b7ed112cb"
   },
   {
    "id": "misumi.hfs.extrusion",
