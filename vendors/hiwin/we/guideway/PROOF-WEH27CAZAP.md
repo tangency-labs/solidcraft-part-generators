@@ -10,7 +10,7 @@ This file is the proof without the vendor's drawing. The full page, with the dra
 SC_CLI=<solidcraft-cli> tools/proof WEH27CAZAP    # writes .proof/WEH27CAZAP/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
 ```
 
-**Verdict.** NOT all matching: outline distance. Declared gaps (shown, not counted as matching): block kg; L maximum; sculpted outline and lower body width. Listed differences and gaps: 6.
+**Verdict.** NOT all matching: outline distance. Declared gaps (shown, not counted as matching): block kg; L maximum; bottom seals; sculpted outline and lower body width. Listed differences and gaps: 6.
 
 ## Outline against the drawing
 
@@ -42,7 +42,7 @@ Section of the inserted part: area 964.000 mm², Iu 388881.3 mm⁴, Iv 33601.4 m
 5. DECLARED GAP: printed block mass 0.35 kg; no cited material density, so no mass calculation or pass is supplied.
 6. Flange lower body and end cap width follow the square block of the same size (approximate); the p.74 views of sizes 17 and 27 measure 49.4 and 61.4 mm against 50 and 62 mm.
 
-## The generator's spec check on the inserted part (77 of 77 pass, 3 declared gaps)
+## The generator's spec check on the inserted part (77 of 77 pass, 4 declared gaps)
 
 | | Check | Spec | Got | Tol | Source |
 |---|---|---|---|---|---|
@@ -125,6 +125,7 @@ Section of the inserted part: area 964.000 mm², Iu 388881.3 mm⁴, Iv 33601.4 m
 | PASS | H2 | 6 | 6.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | GAP | block kg | 0.35 | - | - | S1 G99TE24-2410 printed p.73 |
 | GAP | L maximum | 77.2 | - | - | S1 G99TE24-2410 printed p.69 |
+| GAP | bottom seals | - | - | - | S1 G99TE24-2410 printed p.68 |
 | GAP | sculpted outline and lower body width | - | - | - | S1 G99TE24-2410 printed p.73 |
 
 ## Pictures (ours only)
