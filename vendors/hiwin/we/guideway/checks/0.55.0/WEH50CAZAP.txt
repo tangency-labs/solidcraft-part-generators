@@ -25,6 +25,8 @@ PASS      N left                                   spec        20  got    20.000
 PASS      N right                                  spec        20  got    20.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      channel width (WR)                       spec        90  got    90.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      channel ceiling (HR)                     spec        24  got    24.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      T left                                   spec      19.5  got    19.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
+PASS      T right                                  spec      19.5  got    19.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      other steel body cylindrical walls       spec         0  got          0           [S1 G99TE24-2410 printed p.73] The simplified steel body has only the printed vertical mounting bores
 PASS      mounting hole count                      spec         6  got          6           [S1 G99TE24-2410 printed p.73]
 PASS      front left hole transverse position      spec       -50  got   -50.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
@@ -32,37 +34,31 @@ PASS      front left hole longitudinal position    spec     -32.5  got   -32.500
 PASS      front left hole Mxl diameter             spec        10  got    10.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      front left hole internal floor count     spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      front left hole Mxl length               spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      front left hole T                        spec      19.5  got    19.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      front center hole transverse position    spec         0  got    -0.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      front center hole longitudinal position  spec     -32.5  got   -32.5000  +-0.005  [S1 G99TE24-2410 printed p.73] Symmetric mounting grid about the measured steel body center
 PASS      front center hole Mxl diameter           spec        10  got    10.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      front center hole internal floor count   spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      front center hole Mxl length             spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      front center hole T                      spec      19.5  got    19.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      front right hole transverse position     spec        50  got    50.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      front right hole longitudinal position   spec     -32.5  got   -32.5000  +-0.005  [S1 G99TE24-2410 printed p.73] Symmetric mounting grid about the measured steel body center
 PASS      front right hole Mxl diameter            spec        10  got    10.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      front right hole internal floor count    spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      front right hole Mxl length              spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      front right hole T                       spec      19.5  got    19.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      back left hole transverse position       spec       -50  got   -50.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      back left hole longitudinal position     spec      32.5  got    32.5000  +-0.005  [S1 G99TE24-2410 printed p.73] Symmetric mounting grid about the measured steel body center
 PASS      back left hole Mxl diameter              spec        10  got    10.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      back left hole internal floor count      spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      back left hole Mxl length                spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      back left hole T                         spec      19.5  got    19.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      back center hole transverse position     spec         0  got    -0.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      back center hole longitudinal position   spec      32.5  got    32.5000  +-0.005  [S1 G99TE24-2410 printed p.73] Symmetric mounting grid about the measured steel body center
 PASS      back center hole Mxl diameter            spec        10  got    10.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      back center hole internal floor count    spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      back center hole Mxl length              spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      back center hole T                       spec      19.5  got    19.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      back right hole transverse position      spec        50  got    50.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      back right hole longitudinal position    spec      32.5  got    32.5000  +-0.005  [S1 G99TE24-2410 printed p.73] Symmetric mounting grid about the measured steel body center
 PASS      back right hole Mxl diameter             spec        10  got    10.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      back right hole internal floor count     spec         2  got          2           [S1 G99TE24-2410 printed p.73]
 PASS      back right hole Mxl length               spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
-PASS      back right hole T                        spec      19.5  got    19.5000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      B                                        spec       100  got   100.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      B1 left                                  spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
 PASS      B1 right                                 spec        15  got    15.0000  +-0.005  [S1 G99TE24-2410 printed p.73]
@@ -80,4 +76,4 @@ GAP       block kg                                 spec      3.16  got          
 GAP       L maximum                                spec     141.6  got          -           [S1 G99TE24-2410 printed p.69] DECLARED GAP: screw head projection not modeled
 GAP       bottom seals                             spec         -  got          -           [S1 G99TE24-2410 printed p.68] DECLARED GAP: standard protection includes bottom seals; bottom seals are not modeled
 GAP       sculpted outline and lower body width    spec         -  got          -           [S1 G99TE24-2410 printed p.73] DECLARED GAP: drawn-only; simplified to printed envelope
-77/77 passed, 4 declared gaps (GAP rows: shown, not counted)
+73/73 passed, 4 declared gaps (GAP rows: shown, not counted)

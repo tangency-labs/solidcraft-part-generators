@@ -1,6 +1,6 @@
 # Proof: WEH27CAZAP
 
-Generator `hiwin.we.guideway` 0.1.0, solidcraft-cli 0.57.0; the part is made by generator.insert of the design parametric/we-carriage/, the way a user gets it.
+Generator `hiwin.we.guideway` 0.1.1, solidcraft-cli 0.57.0; the part is made by generator.insert of the design parametric/we-carriage/, the way a user gets it.
 
 Source: HIWIN G99TE24-2410 (2024), printed p.73; schematic end view.
 
@@ -14,7 +14,7 @@ SC_CLI=<solidcraft-cli> tools/proof WEH27CAZAP    # writes .proof/WEH27CAZAP/pro
 
 ## Outline against the drawing
 
-Over 109746 points of the drawing's outline: max 6.000 mm to ours, 95 % within 5.734 mm, mean 2.4825 mm; ours to the drawing: max 3.436 mm. The drawing's line is 0.29 mm wide; every point of it is held to half that from ours.
+Over 109746 points of the drawing's outline: max 6.000 mm to ours, 95 % within 5.734 mm, mean 2.4843 mm; ours to the drawing: max 3.442 mm. The drawing's line is 0.29 mm wide; every point of it is held to half that from ours.
 
 ## Dimension by dimension
 
@@ -22,7 +22,7 @@ Over 109746 points of the drawing's outline: max 6.000 mm to ours, 95 % within 5
 |---|---|---|---|---|---|---|---|---|
 | W | 1 | 62 | - | 62 | +0.000 | 0.005 | match | S1 printed p.73; label takes precedence over schematic artwork |
 | H | 1 | 27 | - | 27 | +0.000 | 0.005 | match | S1 printed p.73; label takes precedence over schematic artwork |
-| H1 | 1 | 4 | - | 4 | +0.000 | 0.005 | match | S1 printed p.73; label takes precedence over schematic artwork |
+| H1 | 1 | 4 | - | 4 | -0.000 | 0.005 | match | S1 printed p.73; label takes precedence over schematic artwork |
 
 Tier 1 = printed: must match. Tier 2 = drawn, not dimensioned: measured from the drawing and marked so in the part. Tier 3 = not shown: approximate or left out, marked.
 
@@ -31,7 +31,7 @@ Tier 1 = printed: must match. Tier 2 = drawn, not dimensioned: measured from the
 | Quantity | Published | Ours | Diff | Tolerance | Result | How |
 |---|---|---|---|---|---|---|
 
-Section of the inserted part: area 964.000 mm², Iu 388881.3 mm⁴, Iv 33601.4 mm⁴ (exact integrals over 8 lines and 0 arcs of the end face).
+Section of the inserted part: area 954.328 mm², Iu 379697.6 mm⁴, Iv 32859.2 mm⁴ (exact integrals over 12 lines and 0 arcs of the end face).
 
 ## Differences and gaps (none hidden)
 
@@ -42,7 +42,7 @@ Section of the inserted part: area 964.000 mm², Iu 388881.3 mm⁴, Iv 33601.4 m
 5. DECLARED GAP: printed block mass 0.35 kg; no cited material density, so no mass calculation or pass is supplied.
 6. Flange lower body and end cap width follow the square block of the same size (approximate); the p.74 views of sizes 17 and 27 measure 49.4 and 61.4 mm against 50 and 62 mm.
 
-## The generator's spec check on the inserted part (77 of 77 pass, 4 declared gaps)
+## The generator's spec check on the inserted part (73 of 73 pass, 4 declared gaps)
 
 | | Check | Spec | Got | Tol | Source |
 |---|---|---|---|---|---|
@@ -72,6 +72,8 @@ Section of the inserted part: area 964.000 mm², Iu 388881.3 mm⁴, Iv 33601.4 m
 | PASS | N right | 10 | 10.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | channel width (WR) | 42 | 42.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | channel ceiling (HR) | 15 | 15.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
+| PASS | T left | 10 | 10.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
+| PASS | T right | 10 | 10.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | other steel body cylindrical walls | 0 | 0 | - | S1 G99TE24-2410 printed p.73 |
 | PASS | mounting hole count | 6 | 6 | - | S1 G99TE24-2410 printed p.73 |
 | PASS | front left hole transverse position | -23 | -23.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
@@ -79,37 +81,31 @@ Section of the inserted part: area 964.000 mm², Iu 388881.3 mm⁴, Iv 33601.4 m
 | PASS | front left hole Mxl diameter | 6 | 6.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | front left hole internal floor count | 2 | 2 | - | S1 G99TE24-2410 printed p.73 |
 | PASS | front left hole Mxl length | 6 | 6.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
-| PASS | front left hole T | 10 | 10.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | front center hole transverse position | 0 | 0.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | front center hole longitudinal position | -16 | -16.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | front center hole Mxl diameter | 6 | 6.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | front center hole internal floor count | 2 | 2 | - | S1 G99TE24-2410 printed p.73 |
 | PASS | front center hole Mxl length | 6 | 6.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
-| PASS | front center hole T | 10 | 10.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | front right hole transverse position | 23 | 23.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | front right hole longitudinal position | -16 | -16.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | front right hole Mxl diameter | 6 | 6.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | front right hole internal floor count | 2 | 2 | - | S1 G99TE24-2410 printed p.73 |
 | PASS | front right hole Mxl length | 6 | 6.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
-| PASS | front right hole T | 10 | 10.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | back left hole transverse position | -23 | -23.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | back left hole longitudinal position | 16 | 16.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | back left hole Mxl diameter | 6 | 6.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | back left hole internal floor count | 2 | 2 | - | S1 G99TE24-2410 printed p.73 |
 | PASS | back left hole Mxl length | 6 | 6.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
-| PASS | back left hole T | 10 | 10.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | back center hole transverse position | 0 | -0.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | back center hole longitudinal position | 16 | 16.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | back center hole Mxl diameter | 6 | 6.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | back center hole internal floor count | 2 | 2 | - | S1 G99TE24-2410 printed p.73 |
 | PASS | back center hole Mxl length | 6 | 6.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
-| PASS | back center hole T | 10 | 10.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | back right hole transverse position | 23 | 23.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | back right hole longitudinal position | 16 | 16.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | back right hole Mxl diameter | 6 | 6.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | back right hole internal floor count | 2 | 2 | - | S1 G99TE24-2410 printed p.73 |
 | PASS | back right hole Mxl length | 6 | 6.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
-| PASS | back right hole T | 10 | 10.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | B | 46 | 46.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | B1 left | 8 | 8.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
 | PASS | B1 right | 8 | 8.0000 | +-0.005 | S1 G99TE24-2410 printed p.73 |
