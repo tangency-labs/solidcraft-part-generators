@@ -167,6 +167,7 @@ def side_steps(rows, edges, part, box):
                   if r['key'] == part.series+part.size+part.load+part.mount)
     source = detail['source']+' '+detail['page']
     low, opposite = [], []
+    outer = {-1: [], 1: []}
     if box:
         middle = (box['min'][1]+box['max'][1])/2
         half = (box['max'][1]-box['min'][1])/2
@@ -180,23 +181,29 @@ def side_steps(rows, edges, part, box):
                     and abs(max(a[0], b[0])-box['max'][0]) < .005):
                 continue
             offset = a[1]-middle
+            if abs(abs(offset)-half) < .005:
+                outer[-1 if offset < 0 else 1].append(a[2])
             if -half+.005 < offset < -.9*half:
                 low.append(a[2])
             elif .9*half < offset < half-.005:
                 opposite.append(a[2])
-    # At each recessed outer side the upper boundary is the side step;
-    # on a flange block the lower boundary is the flange underside. The body
-    # bottom is farther inward and cannot stand in for that underside.
-    count = 2
+    # T ends at the horizontal side ledge: its inner and outer longitudinal
+    # boundaries share a height. The top corner chamfer adds an inner edge at
+    # H and moves the outer top edge below H; neither bounds this ledge.
+    # Require a unique paired level rather than selecting by the expected T.
+    ledges = {}
     for side, levels in ((-1, low), (1, opposite)):
         levels = uniq(levels)
+        paired = [z for z in levels if any(abs(z-o) < .005 for o in outer[side])]
+        ledges[side] = paired[0] if len(paired) == 1 else None
         rows.num(f'block T side {side}', float(detail['T']),
-                 box['max'][2]-max(levels) if len(levels) == count else None,
+                 box['max'][2]-ledges[side] if ledges[side] is not None else None,
                  .005, source)
     if part.series == 'HGW':
-        left, right = uniq(low), uniq(opposite)
+        left = [z for z in uniq(low) if ledges[-1] is not None and z < ledges[-1]-.005]
+        right = [z for z in uniq(opposite) if ledges[1] is not None and z < ledges[1]-.005]
         actual = (box['max'][2]-left[0]
-                  if len(left) == len(right) == 2 and abs(left[0]-right[0]) < .005
+                  if len(left) == len(right) == 1 and abs(left[0]-right[0]) < .005
                   else None)
         rows.num('block T1', float(detail['T1']), actual, .005, source)
 

@@ -22,7 +22,7 @@ def fixture(part, dt=0, dt1=0):
     half, step = b['W']/2, HG.profile(part.series[2], b)['side_step']
     box = dict(min=[-b['L1']/2, -half, b['H1']], max=[b['L1']/2, half, b['H']])
     z_t = b['H']-float(detail['T'])-dt
-    points = [(-half+step, z_t), (half-step, z_t), (-half, b['H']), (half, b['H'])]
+    points = [(-half+step, z_t), (half-step, z_t), (-half, z_t), (half, z_t)]
     if part.series == 'HGW':
         z_t1 = b['H']-float(detail['T1'])-dt1
         points += [(-half+step, z_t1), (half-step, z_t1)]
@@ -76,6 +76,10 @@ class FlangeTests(unittest.TestCase):
                 # A plausible extra outer boundary must not hide ambiguity.
                 a = [box['min'][0], edges[0]['start'][1], part.block['H']-.1]
                 b = [box['max'][0], a[1], a[2]]
+                split.append(dict(start=a, end=b, mid=[0, a[1], a[2]], length=dist(a, b)))
+                a, b = list(a), list(b)
+                for e in (a, b):
+                    e[1] = -part.block['W']/2
                 split.append(dict(start=a, end=b, mid=[0, a[1], a[2]], length=dist(a, b)))
                 self.assertFalse(self.measure(part, box, split)[0][0])
 

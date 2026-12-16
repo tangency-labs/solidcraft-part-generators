@@ -19,8 +19,7 @@ def replay(code, records):
             raise AssertionError('Measurement request changed: re-record the fixture')
         return [recorded['reply'][recorded['request'].index(c)] for c in commands]
     with patch.object(CHECK, 'run_measure', measure):
-        return [r for r in CHECK.check(CHECK.parse(code), None, None).rows
-                if 'channel' not in r[1]]  # Old box channel requires re-recording.
+        return CHECK.check(CHECK.parse(code), None, None).rows
 
 
 def mutations(records):
@@ -104,9 +103,23 @@ class RealRepliesTests(unittest.TestCase):
                 apply(damaged, case['edits'])
                 failed = {r[1] for r in replay(code, damaged) if r[0] is False}
                 with self.subTest(code=code, rows=case['rows']):
-                    self.assertTrue({r for r in case['rows'] if 'channel' not in r} <= failed)
-                covered.update(r for r in case['rows'] if 'channel' not in r)
-            self.assertEqual({r[1] for r in baseline if r[0] is True}, covered)
+                    self.assertTrue(set(case['rows']) <= failed)
+                covered.update(case['rows'])
+            # Grid labels contain measured coordinates, which change under damage.
+            def label(name):
+                return name.split('mounting grid')[0]+'mounting grid' if 'mounting grid' in name else name
+            self.assertLessEqual({label(r[1]) for r in baseline if r[0] is True},
+                                 {label(name) for name in covered})
+
+    def test_chamfered_profile_T_for_every_proof_block(self):
+        for code, records in json.loads(FIXTURE.read_text()).items():
+            part = CHECK.parse(code)
+            rows = replay(code, records)
+            measured = [r for r in rows if 'T side' in r[1]]
+            with self.subTest(code=code):
+                count = 0 if part.kind == 'rail' else 2*part.n_blocks
+                self.assertEqual(len(measured), count)
+                self.assertTrue(all(r[0] is True for r in measured))
 
     def test_changed_request_requires_new_recording(self):
         for code, records in json.loads(FIXTURE.read_text()).items():
