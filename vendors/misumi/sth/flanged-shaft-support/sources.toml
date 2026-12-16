@@ -5,7 +5,7 @@ edition_note = "2019 US dimensions and ordering rules for the modeled flange fam
 id = "S294"
 catalogue = "MISUMI FA 2019 US: round flanged supports, dimensions and availability tables"
 url = "https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf"
-pages = "294; PDF page index 0"
+pages = "294-295; PDF page index 0"
 [[source]]
 id = "S900"
 catalogue = "MISUMI US ordering-code resolution, supplied check dated 2026-12-11"

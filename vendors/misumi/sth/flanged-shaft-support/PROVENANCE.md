@@ -6,13 +6,13 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-15); not reviewed by a person.
 
 ## Based on
 
 | Id | Document | URL | Pages used |
 |----|----------|-----|-----------|
-| S294 | MISUMI FA 2019 US: round flanged supports, dimensions and availability tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf | 294; PDF page index 0 |
+| S294 | MISUMI FA 2019 US: round flanged supports, dimensions and availability tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0294.pdf | 294-295; PDF page index 0 |
 | S900 | MISUMI US ordering-code resolution, supplied check dated 2026-12-11 | https://us.misumi-ec.com/ | Ordering code resolution; no dimensions |
 | S296 | MISUMI FA 2019 US: shaft support type and material tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0296.pdf | 296-297; PDF page index 0 |
 | S298 | MISUMI FA 2019 US: shaft support type and material tables | https://us.misumi-ec.com/pdf/fa/2019/2019_US_0298.pdf | 298-299; PDF page index 0 |
@@ -449,7 +449,7 @@ Data tables (every row cites a source id and page):
 - `data/thick-types.csv`: 8 rows
 - `data/types.csv`: 11 rows
 
-Sources hash: `sha256:ab6d82e9958476bb6bd2e20cff40105b5a4d464867a7edd0215538f3a715e316` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:797953fe9ddafc17d8db56a0b0dabb0ab607ba607eecc891b019ac22efbf8f2a` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -458,7 +458,7 @@ Sources hash: `sha256:ab6d82e9958476bb6bd2e20cff40105b5a4d464867a7edd0215538f3a7
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 11.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by independent catalog reviewer on 2026-12-15 (404 rows agree, 0 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -479,7 +479,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.sth.flanged-shaft-support",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:ab6d82e9958476bb6bd2e20cff40105b5a4d464867a7edd0215538f3a715e316"
+  "sources_hash": "sha256:797953fe9ddafc17d8db56a0b0dabb0ab607ba607eecc891b019ac22efbf8f2a"
 }
 ```
 

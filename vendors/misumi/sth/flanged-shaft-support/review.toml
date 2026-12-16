@@ -1,0 +1,2027 @@
+reviewer_kind = "ai"
+reviewer = "independent catalog reviewer"
+author = "generator author"
+date = "2026-12-15"
+commit = "9d8a55e8df49d80061dc5907ced503e8b030d5db"
+sources_hash = "sha256:797953fe9ddafc17d8db56a0b0dabb0ab607ba607eecc891b019ac22efbf8f2a"
+method = "Read local page images and extracted text for pages 294-301; compared printed dimensions, availability and material tables; independently extracted vector bounds from PDFs; re-derived axial stations. No geometry build performed."
+
+[[row]]
+id = 1
+verdict = "agree"
+note = "Round flange 3 wall: 2.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 2
+verdict = "agree"
+note = "Round flange 3 length: 10; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 4
+verdict = "agree"
+note = "Round flange 3 sleeve_d: 8; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 5
+verdict = "agree"
+note = "Round flange 3 flange_d: 22; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 6
+verdict = "agree"
+note = "Round flange 3 flange_t: 3; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 7
+verdict = "agree"
+note = "Round flange 3 screw_at: 7; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 9
+verdict = "agree"
+note = "Round flange 3 thread_d: 3; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 10
+verdict = "agree"
+note = "Round flange 3 pitch: 15; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 11
+verdict = "agree"
+note = "Round flange 3 hole_d: 3.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 12
+verdict = "agree"
+note = "Round flange 3 bore_tol: 0.01; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 13
+verdict = "agree"
+note = "Round flange 4 wall: 2.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 14
+verdict = "agree"
+note = "Round flange 4 length: 10; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 16
+verdict = "agree"
+note = "Round flange 4 sleeve_d: 9; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 17
+verdict = "agree"
+note = "Round flange 4 flange_d: 24; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 18
+verdict = "agree"
+note = "Round flange 4 flange_t: 3; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 19
+verdict = "agree"
+note = "Round flange 4 screw_at: 7; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 21
+verdict = "agree"
+note = "Round flange 4 thread_d: 3; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 22
+verdict = "agree"
+note = "Round flange 4 pitch: 17; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 23
+verdict = "agree"
+note = "Round flange 4 hole_d: 3.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 24
+verdict = "agree"
+note = "Round flange 4 bore_tol: 0.012; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 25
+verdict = "agree"
+note = "Round flange 5 wall: 2.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 26
+verdict = "agree"
+note = "Round flange 5 length: 12; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 28
+verdict = "agree"
+note = "Round flange 5 sleeve_d: 10; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 29
+verdict = "agree"
+note = "Round flange 5 flange_d: 25; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 30
+verdict = "agree"
+note = "Round flange 5 flange_t: 3.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 31
+verdict = "agree"
+note = "Round flange 5 screw_at: 7; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 33
+verdict = "agree"
+note = "Round flange 5 thread_d: 3; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 34
+verdict = "agree"
+note = "Round flange 5 pitch: 18; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 35
+verdict = "agree"
+note = "Round flange 5 hole_d: 3.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 36
+verdict = "agree"
+note = "Round flange 5 bore_tol: 0.012; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 37
+verdict = "agree"
+note = "Round flange 6 wall: 3; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 38
+verdict = "agree"
+note = "Round flange 6 length: 15; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 40
+verdict = "agree"
+note = "Round flange 6 sleeve_d: 12; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 41
+verdict = "agree"
+note = "Round flange 6 flange_d: 28; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 42
+verdict = "agree"
+note = "Round flange 6 flange_t: 3.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 43
+verdict = "agree"
+note = "Round flange 6 screw_at: 7; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 45
+verdict = "agree"
+note = "Round flange 6 thread_d: 3; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 46
+verdict = "agree"
+note = "Round flange 6 pitch: 20; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 47
+verdict = "agree"
+note = "Round flange 6 hole_d: 3.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 48
+verdict = "agree"
+note = "Round flange 6 bore_tol: 0.012; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 49
+verdict = "agree"
+note = "Round flange 8 wall: 2; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 50
+verdict = "agree"
+note = "Round flange 8 length: 16; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 52
+verdict = "agree"
+note = "Round flange 8 sleeve_d: 12; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 53
+verdict = "agree"
+note = "Round flange 8 flange_d: 28; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 54
+verdict = "agree"
+note = "Round flange 8 flange_t: 5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 55
+verdict = "agree"
+note = "Round flange 8 screw_at: 10; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 57
+verdict = "agree"
+note = "Round flange 8 thread_d: 3; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 58
+verdict = "agree"
+note = "Round flange 8 pitch: 20; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 59
+verdict = "agree"
+note = "Round flange 8 hole_d: 3.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 60
+verdict = "agree"
+note = "Round flange 8 bore_tol: 0.015; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 61
+verdict = "agree"
+note = "Round flange 8M wall: 2; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 62
+verdict = "agree"
+note = "Round flange 8M length: 16; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 64
+verdict = "agree"
+note = "Round flange 8M sleeve_d: 12; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 65
+verdict = "agree"
+note = "Round flange 8M flange_d: 28; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 66
+verdict = "agree"
+note = "Round flange 8M flange_t: 5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 67
+verdict = "agree"
+note = "Round flange 8M screw_at: 10; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 69
+verdict = "agree"
+note = "Round flange 8M thread_d: 4; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 70
+verdict = "agree"
+note = "Round flange 8M pitch: 20; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 71
+verdict = "agree"
+note = "Round flange 8M hole_d: 4.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 72
+verdict = "agree"
+note = "Round flange 8M bore_tol: 0.015; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 73
+verdict = "agree"
+note = "Round flange 10 wall: 2; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 74
+verdict = "agree"
+note = "Round flange 10 length: 20; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 76
+verdict = "agree"
+note = "Round flange 10 sleeve_d: 14; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 77
+verdict = "agree"
+note = "Round flange 10 flange_d: 30; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 78
+verdict = "agree"
+note = "Round flange 10 flange_t: 5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 79
+verdict = "agree"
+note = "Round flange 10 screw_at: 12; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 81
+verdict = "agree"
+note = "Round flange 10 thread_d: 3; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 82
+verdict = "agree"
+note = "Round flange 10 pitch: 22; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 83
+verdict = "agree"
+note = "Round flange 10 hole_d: 3.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 84
+verdict = "agree"
+note = "Round flange 10 bore_tol: 0.015; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 85
+verdict = "agree"
+note = "Round flange 10M wall: 2; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 86
+verdict = "agree"
+note = "Round flange 10M length: 20; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 88
+verdict = "agree"
+note = "Round flange 10M sleeve_d: 14; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 89
+verdict = "agree"
+note = "Round flange 10M flange_d: 30; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 90
+verdict = "agree"
+note = "Round flange 10M flange_t: 5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 91
+verdict = "agree"
+note = "Round flange 10M screw_at: 12; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 93
+verdict = "agree"
+note = "Round flange 10M thread_d: 4; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 94
+verdict = "agree"
+note = "Round flange 10M pitch: 22; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 95
+verdict = "agree"
+note = "Round flange 10M hole_d: 4.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 96
+verdict = "agree"
+note = "Round flange 10M bore_tol: 0.015; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 97
+verdict = "agree"
+note = "Round flange 12 wall: 2; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 98
+verdict = "agree"
+note = "Round flange 12 length: 24; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 99
+verdict = "agree"
+note = "Round flange 12 long_length: 30; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 100
+verdict = "agree"
+note = "Round flange 12 sleeve_d: 16; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 101
+verdict = "agree"
+note = "Round flange 12 flange_d: 36; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 102
+verdict = "agree"
+note = "Round flange 12 flange_t: 6; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 103
+verdict = "agree"
+note = "Round flange 12 screw_at: 15; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 104
+verdict = "agree"
+note = "Round flange 12 long_screw_at: 15; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 105
+verdict = "agree"
+note = "Round flange 12 thread_d: 4; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 106
+verdict = "agree"
+note = "Round flange 12 pitch: 26; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 107
+verdict = "agree"
+note = "Round flange 12 hole_d: 4.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 108
+verdict = "agree"
+note = "Round flange 12 bore_tol: 0.018; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 109
+verdict = "agree"
+note = "Round flange 13 wall: 2.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 110
+verdict = "agree"
+note = "Round flange 13 length: 24; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 112
+verdict = "agree"
+note = "Round flange 13 sleeve_d: 18; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 113
+verdict = "agree"
+note = "Round flange 13 flange_d: 38; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 114
+verdict = "agree"
+note = "Round flange 13 flange_t: 6; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 115
+verdict = "agree"
+note = "Round flange 13 screw_at: 15; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 117
+verdict = "agree"
+note = "Round flange 13 thread_d: 4; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 118
+verdict = "agree"
+note = "Round flange 13 pitch: 28; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 119
+verdict = "agree"
+note = "Round flange 13 hole_d: 4.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 120
+verdict = "agree"
+note = "Round flange 13 bore_tol: 0.018; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 121
+verdict = "agree"
+note = "Round flange 15 wall: 2.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 122
+verdict = "agree"
+note = "Round flange 15 length: 30; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 124
+verdict = "agree"
+note = "Round flange 15 sleeve_d: 20; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 125
+verdict = "agree"
+note = "Round flange 15 flange_d: 40; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 126
+verdict = "agree"
+note = "Round flange 15 flange_t: 6; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 127
+verdict = "agree"
+note = "Round flange 15 screw_at: 18; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 129
+verdict = "agree"
+note = "Round flange 15 thread_d: 4; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 130
+verdict = "agree"
+note = "Round flange 15 pitch: 30; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 131
+verdict = "agree"
+note = "Round flange 15 hole_d: 4.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 132
+verdict = "agree"
+note = "Round flange 15 bore_tol: 0.018; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 133
+verdict = "agree"
+note = "Round flange 16 wall: 3; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 134
+verdict = "agree"
+note = "Round flange 16 length: 32; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 135
+verdict = "agree"
+note = "Round flange 16 long_length: 48; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 136
+verdict = "agree"
+note = "Round flange 16 sleeve_d: 22; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 137
+verdict = "agree"
+note = "Round flange 16 flange_d: 42; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 138
+verdict = "agree"
+note = "Round flange 16 flange_t: 6; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 139
+verdict = "agree"
+note = "Round flange 16 screw_at: 19; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 140
+verdict = "agree"
+note = "Round flange 16 long_screw_at: 16; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 141
+verdict = "agree"
+note = "Round flange 16 thread_d: 4; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 142
+verdict = "agree"
+note = "Round flange 16 pitch: 32; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 143
+verdict = "agree"
+note = "Round flange 16 hole_d: 4.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 144
+verdict = "agree"
+note = "Round flange 16 bore_tol: 0.018; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 145
+verdict = "agree"
+note = "Round flange 18 wall: 5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 146
+verdict = "agree"
+note = "Round flange 18 length: 32; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 148
+verdict = "agree"
+note = "Round flange 18 sleeve_d: 28; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 149
+verdict = "agree"
+note = "Round flange 18 flange_d: 50; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 150
+verdict = "agree"
+note = "Round flange 18 flange_t: 8; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 151
+verdict = "agree"
+note = "Round flange 18 screw_at: 20; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 153
+verdict = "agree"
+note = "Round flange 18 thread_d: 5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 154
+verdict = "agree"
+note = "Round flange 18 pitch: 39; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 155
+verdict = "agree"
+note = "Round flange 18 hole_d: 5.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 156
+verdict = "agree"
+note = "Round flange 18 bore_tol: 0.018; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 157
+verdict = "agree"
+note = "Round flange 20 wall: 4; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 158
+verdict = "agree"
+note = "Round flange 20 length: 32; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 159
+verdict = "agree"
+note = "Round flange 20 long_length: 48; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 160
+verdict = "agree"
+note = "Round flange 20 sleeve_d: 28; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 161
+verdict = "agree"
+note = "Round flange 20 flange_d: 50; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 162
+verdict = "agree"
+note = "Round flange 20 flange_t: 8; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 163
+verdict = "agree"
+note = "Round flange 20 screw_at: 20; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 164
+verdict = "agree"
+note = "Round flange 20 long_screw_at: 16; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 165
+verdict = "agree"
+note = "Round flange 20 thread_d: 5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 166
+verdict = "agree"
+note = "Round flange 20 pitch: 39; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 167
+verdict = "agree"
+note = "Round flange 20 hole_d: 5.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 168
+verdict = "agree"
+note = "Round flange 20 bore_tol: 0.021; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 169
+verdict = "agree"
+note = "Round flange 25 wall: 4; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 170
+verdict = "agree"
+note = "Round flange 25 length: 38; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 171
+verdict = "agree"
+note = "Round flange 25 long_length: 57; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 172
+verdict = "agree"
+note = "Round flange 25 sleeve_d: 33; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 173
+verdict = "agree"
+note = "Round flange 25 flange_d: 55; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 174
+verdict = "agree"
+note = "Round flange 25 flange_t: 8; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 175
+verdict = "agree"
+note = "Round flange 25 screw_at: 23; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 176
+verdict = "agree"
+note = "Round flange 25 long_screw_at: 19; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 177
+verdict = "agree"
+note = "Round flange 25 thread_d: 5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 178
+verdict = "agree"
+note = "Round flange 25 pitch: 44; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 179
+verdict = "agree"
+note = "Round flange 25 hole_d: 5.5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 180
+verdict = "agree"
+note = "Round flange 25 bore_tol: 0.021; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 181
+verdict = "agree"
+note = "Round flange 30 wall: 4; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 182
+verdict = "agree"
+note = "Round flange 30 length: 38; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 183
+verdict = "agree"
+note = "Round flange 30 long_length: 66; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 184
+verdict = "agree"
+note = "Round flange 30 sleeve_d: 38; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 185
+verdict = "agree"
+note = "Round flange 30 flange_d: 66; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 186
+verdict = "agree"
+note = "Round flange 30 flange_t: 10; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 187
+verdict = "agree"
+note = "Round flange 30 screw_at: 24; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 188
+verdict = "agree"
+note = "Round flange 30 long_screw_at: 19; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 189
+verdict = "agree"
+note = "Round flange 30 thread_d: 6; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 190
+verdict = "agree"
+note = "Round flange 30 pitch: 52; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 191
+verdict = "agree"
+note = "Round flange 30 hole_d: 6.6; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 192
+verdict = "agree"
+note = "Round flange 30 bore_tol: 0.021; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 193
+verdict = "agree"
+note = "Round flange 35 wall: 5; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 194
+verdict = "agree"
+note = "Round flange 35 length: 50; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 196
+verdict = "agree"
+note = "Round flange 35 sleeve_d: 45; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 197
+verdict = "agree"
+note = "Round flange 35 flange_d: 80; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 198
+verdict = "agree"
+note = "Round flange 35 flange_t: 10; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 199
+verdict = "agree"
+note = "Round flange 35 screw_at: 30; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 201
+verdict = "agree"
+note = "Round flange 35 thread_d: 6; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 202
+verdict = "agree"
+note = "Round flange 35 pitch: 65; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 203
+verdict = "agree"
+note = "Round flange 35 hole_d: 9; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 204
+verdict = "agree"
+note = "Round flange 35 bore_tol: 0.025; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 205
+verdict = "agree"
+note = "Round flange 40 wall: 10; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 206
+verdict = "agree"
+note = "Round flange 40 length: 50; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 208
+verdict = "agree"
+note = "Round flange 40 sleeve_d: 60; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 209
+verdict = "agree"
+note = "Round flange 40 flange_d: 90; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 210
+verdict = "agree"
+note = "Round flange 40 flange_t: 10; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 211
+verdict = "agree"
+note = "Round flange 40 screw_at: 30; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 213
+verdict = "agree"
+note = "Round flange 40 thread_d: 6; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 214
+verdict = "agree"
+note = "Round flange 40 pitch: 75; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 215
+verdict = "agree"
+note = "Round flange 40 hole_d: 9; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 216
+verdict = "agree"
+note = "Round flange 40 bore_tol: 0.025; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 217
+verdict = "agree"
+note = "Round flange 50 wall: 10; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 218
+verdict = "agree"
+note = "Round flange 50 length: 50; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 220
+verdict = "agree"
+note = "Round flange 50 sleeve_d: 70; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 221
+verdict = "agree"
+note = "Round flange 50 flange_d: 100; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 222
+verdict = "agree"
+note = "Round flange 50 flange_t: 10; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 223
+verdict = "agree"
+note = "Round flange 50 screw_at: 30; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 225
+verdict = "agree"
+note = "Round flange 50 thread_d: 6; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 226
+verdict = "agree"
+note = "Round flange 50 pitch: 85; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 227
+verdict = "agree"
+note = "Round flange 50 hole_d: 9; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 228
+verdict = "agree"
+note = "Round flange 50 bore_tol: 0.025; compared with S294, 294: standard and long sleeve dimensions table."
+
+[[row]]
+id = 1001
+verdict = "agree"
+note = "MB supplied screw M3 length: 3; compared with S295, 295: Alterations, Hex Socket Set Screw included."
+
+[[row]]
+id = 1002
+verdict = "agree"
+note = "MB supplied screw M4 length: 3; compared with S295, 295: Alterations, Hex Socket Set Screw included."
+
+[[row]]
+id = 1003
+verdict = "agree"
+note = "MB supplied screw M5 length: 4; compared with S295, 295: Alterations, Hex Socket Set Screw included."
+
+[[row]]
+id = 1004
+verdict = "agree"
+note = "MB supplied screw M6 length: 5; compared with S295, 295: Alterations, Hex Socket Set Screw included."
+
+[[row]]
+id = 1100
+verdict = "agree"
+note = "Round tapped mounting 8M M1 nominal diameter: 4; compared with S294, 294: Standard with Tapped Mounting Holes."
+
+[[row]]
+id = 1101
+verdict = "agree"
+note = "Round tapped mounting 10M M1 nominal diameter: 4; compared with S294, 294: Standard with Tapped Mounting Holes."
+
+[[row]]
+id = 1102
+verdict = "agree"
+note = "Round tapped mounting 12 M1 nominal diameter: 4; compared with S294, 294: Standard with Tapped Mounting Holes."
+
+[[row]]
+id = 1103
+verdict = "agree"
+note = "Round tapped mounting 15 M1 nominal diameter: 4; compared with S294, 294: Standard with Tapped Mounting Holes."
+
+[[row]]
+id = 1104
+verdict = "agree"
+note = "Round tapped mounting 16 M1 nominal diameter: 4; compared with S294, 294: Standard with Tapped Mounting Holes."
+
+[[row]]
+id = 1105
+verdict = "agree"
+note = "Round tapped mounting 20 M1 nominal diameter: 5; compared with S294, 294: Standard with Tapped Mounting Holes."
+
+[[row]]
+id = 1106
+verdict = "agree"
+note = "Round tapped mounting 25 M1 nominal diameter: 5; compared with S294, 294: Standard with Tapped Mounting Holes."
+
+[[row]]
+id = 1107
+verdict = "agree"
+note = "Round tapped mounting 30 M1 nominal diameter: 6; compared with S294, 294: Standard with Tapped Mounting Holes."
+
+[[row]]
+id = 2000
+verdict = "agree"
+note = "Round thick sleeve 8 wall: 3.5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2001
+verdict = "agree"
+note = "Round thick sleeve 8 length: 16; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2003
+verdict = "agree"
+note = "Round thick sleeve 8 sleeve_d: 15; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2004
+verdict = "agree"
+note = "Round thick sleeve 8 flange_d: 32; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2005
+verdict = "agree"
+note = "Round thick sleeve 8 flange_t: 5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2006
+verdict = "agree"
+note = "Round thick sleeve 8 screw_at: 10; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2008
+verdict = "agree"
+note = "Round thick sleeve 8 thread_d: 3; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2009
+verdict = "agree"
+note = "Round thick sleeve 8 pitch: 25; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2010
+verdict = "agree"
+note = "Round thick sleeve 8 hole_d: 3.5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2011
+verdict = "agree"
+note = "Round thick sleeve 8 bore_tol: 0.015; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2020
+verdict = "agree"
+note = "Round thick sleeve 10 wall: 5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2021
+verdict = "agree"
+note = "Round thick sleeve 10 length: 20; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2023
+verdict = "agree"
+note = "Round thick sleeve 10 sleeve_d: 20; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2024
+verdict = "agree"
+note = "Round thick sleeve 10 flange_d: 38; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2025
+verdict = "agree"
+note = "Round thick sleeve 10 flange_t: 5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2026
+verdict = "agree"
+note = "Round thick sleeve 10 screw_at: 12; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2028
+verdict = "agree"
+note = "Round thick sleeve 10 thread_d: 3; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2029
+verdict = "agree"
+note = "Round thick sleeve 10 pitch: 30; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2030
+verdict = "agree"
+note = "Round thick sleeve 10 hole_d: 3.5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2031
+verdict = "agree"
+note = "Round thick sleeve 10 bore_tol: 0.015; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2040
+verdict = "agree"
+note = "Round thick sleeve 12 wall: 5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2041
+verdict = "agree"
+note = "Round thick sleeve 12 length: 24; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2042
+verdict = "agree"
+note = "Round thick sleeve 12 long_length: 30; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2043
+verdict = "agree"
+note = "Round thick sleeve 12 sleeve_d: 22; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2044
+verdict = "agree"
+note = "Round thick sleeve 12 flange_d: 40; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2045
+verdict = "agree"
+note = "Round thick sleeve 12 flange_t: 6; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2046
+verdict = "agree"
+note = "Round thick sleeve 12 screw_at: 15; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2047
+verdict = "agree"
+note = "Round thick sleeve 12 long_screw_at: 15; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2048
+verdict = "agree"
+note = "Round thick sleeve 12 thread_d: 4; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2049
+verdict = "agree"
+note = "Round thick sleeve 12 pitch: 32; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2050
+verdict = "agree"
+note = "Round thick sleeve 12 hole_d: 4.5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2051
+verdict = "agree"
+note = "Round thick sleeve 12 bore_tol: 0.018; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2060
+verdict = "agree"
+note = "Round thick sleeve 13 wall: 5.5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2061
+verdict = "agree"
+note = "Round thick sleeve 13 length: 26; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2063
+verdict = "agree"
+note = "Round thick sleeve 13 sleeve_d: 24; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2064
+verdict = "agree"
+note = "Round thick sleeve 13 flange_d: 42; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2065
+verdict = "agree"
+note = "Round thick sleeve 13 flange_t: 6; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2066
+verdict = "agree"
+note = "Round thick sleeve 13 screw_at: 16; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2068
+verdict = "agree"
+note = "Round thick sleeve 13 thread_d: 4; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2069
+verdict = "agree"
+note = "Round thick sleeve 13 pitch: 34; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2070
+verdict = "agree"
+note = "Round thick sleeve 13 hole_d: 4.5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2071
+verdict = "agree"
+note = "Round thick sleeve 13 bore_tol: 0.018; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2080
+verdict = "agree"
+note = "Round thick sleeve 15 wall: 5.5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2081
+verdict = "agree"
+note = "Round thick sleeve 15 length: 30; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2083
+verdict = "agree"
+note = "Round thick sleeve 15 sleeve_d: 26; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2084
+verdict = "agree"
+note = "Round thick sleeve 15 flange_d: 48; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2085
+verdict = "agree"
+note = "Round thick sleeve 15 flange_t: 6; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2086
+verdict = "agree"
+note = "Round thick sleeve 15 screw_at: 18; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2088
+verdict = "agree"
+note = "Round thick sleeve 15 thread_d: 4; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2089
+verdict = "agree"
+note = "Round thick sleeve 15 pitch: 38; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2090
+verdict = "agree"
+note = "Round thick sleeve 15 hole_d: 5.5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2091
+verdict = "agree"
+note = "Round thick sleeve 15 bore_tol: 0.018; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2100
+verdict = "agree"
+note = "Round thick sleeve 16 wall: 6; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2101
+verdict = "agree"
+note = "Round thick sleeve 16 length: 32; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2102
+verdict = "agree"
+note = "Round thick sleeve 16 long_length: 48; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2103
+verdict = "agree"
+note = "Round thick sleeve 16 sleeve_d: 28; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2104
+verdict = "agree"
+note = "Round thick sleeve 16 flange_d: 50; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2105
+verdict = "agree"
+note = "Round thick sleeve 16 flange_t: 6; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2106
+verdict = "agree"
+note = "Round thick sleeve 16 screw_at: 19; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2107
+verdict = "agree"
+note = "Round thick sleeve 16 long_screw_at: 16; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2108
+verdict = "agree"
+note = "Round thick sleeve 16 thread_d: 4; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2109
+verdict = "agree"
+note = "Round thick sleeve 16 pitch: 40; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2110
+verdict = "agree"
+note = "Round thick sleeve 16 hole_d: 5.5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2111
+verdict = "agree"
+note = "Round thick sleeve 16 bore_tol: 0.018; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2120
+verdict = "agree"
+note = "Round thick sleeve 20 wall: 7.5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2121
+verdict = "agree"
+note = "Round thick sleeve 20 length: 32; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2122
+verdict = "agree"
+note = "Round thick sleeve 20 long_length: 48; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2123
+verdict = "agree"
+note = "Round thick sleeve 20 sleeve_d: 35; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2124
+verdict = "agree"
+note = "Round thick sleeve 20 flange_d: 63; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2125
+verdict = "agree"
+note = "Round thick sleeve 20 flange_t: 8; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2126
+verdict = "agree"
+note = "Round thick sleeve 20 screw_at: 20; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2127
+verdict = "agree"
+note = "Round thick sleeve 20 long_screw_at: 16; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2128
+verdict = "agree"
+note = "Round thick sleeve 20 thread_d: 5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2129
+verdict = "agree"
+note = "Round thick sleeve 20 pitch: 50; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2130
+verdict = "agree"
+note = "Round thick sleeve 20 hole_d: 6.6; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2131
+verdict = "agree"
+note = "Round thick sleeve 20 bore_tol: 0.021; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2140
+verdict = "agree"
+note = "Round thick sleeve 25 wall: 7.5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2141
+verdict = "agree"
+note = "Round thick sleeve 25 length: 38; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2142
+verdict = "agree"
+note = "Round thick sleeve 25 long_length: 57; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2143
+verdict = "agree"
+note = "Round thick sleeve 25 sleeve_d: 40; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2144
+verdict = "agree"
+note = "Round thick sleeve 25 flange_d: 68; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2145
+verdict = "agree"
+note = "Round thick sleeve 25 flange_t: 8; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2146
+verdict = "agree"
+note = "Round thick sleeve 25 screw_at: 23; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2147
+verdict = "agree"
+note = "Round thick sleeve 25 long_screw_at: 19; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2148
+verdict = "agree"
+note = "Round thick sleeve 25 thread_d: 5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2149
+verdict = "agree"
+note = "Round thick sleeve 25 pitch: 55; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2150
+verdict = "agree"
+note = "Round thick sleeve 25 hole_d: 6.6; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2151
+verdict = "agree"
+note = "Round thick sleeve 25 bore_tol: 0.021; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2160
+verdict = "agree"
+note = "Round thick sleeve 30 wall: 7.5; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2161
+verdict = "agree"
+note = "Round thick sleeve 30 length: 38; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2162
+verdict = "agree"
+note = "Round thick sleeve 30 long_length: 57; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2163
+verdict = "agree"
+note = "Round thick sleeve 30 sleeve_d: 45; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2164
+verdict = "agree"
+note = "Round thick sleeve 30 flange_d: 73; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2165
+verdict = "agree"
+note = "Round thick sleeve 30 flange_t: 10; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2166
+verdict = "agree"
+note = "Round thick sleeve 30 screw_at: 24; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2167
+verdict = "agree"
+note = "Round thick sleeve 30 long_screw_at: 19; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2168
+verdict = "agree"
+note = "Round thick sleeve 30 thread_d: 6; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2169
+verdict = "agree"
+note = "Round thick sleeve 30 pitch: 60; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2170
+verdict = "agree"
+note = "Round thick sleeve 30 hole_d: 6.6; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2171
+verdict = "agree"
+note = "Round thick sleeve 30 bore_tol: 0.021; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2180
+verdict = "agree"
+note = "Round thick sleeve 35 wall: 10; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2181
+verdict = "agree"
+note = "Round thick sleeve 35 length: 50; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2182
+verdict = "agree"
+note = "Round thick sleeve 35 long_length: 75; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2183
+verdict = "agree"
+note = "Round thick sleeve 35 sleeve_d: 55; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2184
+verdict = "agree"
+note = "Round thick sleeve 35 flange_d: 89; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2185
+verdict = "agree"
+note = "Round thick sleeve 35 flange_t: 10; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2186
+verdict = "agree"
+note = "Round thick sleeve 35 screw_at: 30; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2187
+verdict = "agree"
+note = "Round thick sleeve 35 long_screw_at: 25; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2188
+verdict = "agree"
+note = "Round thick sleeve 35 thread_d: 6; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2189
+verdict = "agree"
+note = "Round thick sleeve 35 pitch: 72; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2190
+verdict = "agree"
+note = "Round thick sleeve 35 hole_d: 9; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2191
+verdict = "agree"
+note = "Round thick sleeve 35 bore_tol: 0.025; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2200
+verdict = "agree"
+note = "Round thick sleeve 40 wall: 15; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2201
+verdict = "agree"
+note = "Round thick sleeve 40 length: 50; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2202
+verdict = "agree"
+note = "Round thick sleeve 40 long_length: 75; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2203
+verdict = "agree"
+note = "Round thick sleeve 40 sleeve_d: 70; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2204
+verdict = "agree"
+note = "Round thick sleeve 40 flange_d: 104; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2205
+verdict = "agree"
+note = "Round thick sleeve 40 flange_t: 12; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2206
+verdict = "agree"
+note = "Round thick sleeve 40 screw_at: 30; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2207
+verdict = "agree"
+note = "Round thick sleeve 40 long_screw_at: 25; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2208
+verdict = "agree"
+note = "Round thick sleeve 40 thread_d: 8; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2209
+verdict = "agree"
+note = "Round thick sleeve 40 pitch: 87; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2210
+verdict = "agree"
+note = "Round thick sleeve 40 hole_d: 9; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2211
+verdict = "agree"
+note = "Round thick sleeve 40 bore_tol: 0.025; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2220
+verdict = "agree"
+note = "Round thick sleeve 50 wall: 15; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2221
+verdict = "agree"
+note = "Round thick sleeve 50 length: 50; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2222
+verdict = "agree"
+note = "Round thick sleeve 50 long_length: 75; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2223
+verdict = "agree"
+note = "Round thick sleeve 50 sleeve_d: 80; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2224
+verdict = "agree"
+note = "Round thick sleeve 50 flange_d: 114; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2225
+verdict = "agree"
+note = "Round thick sleeve 50 flange_t: 12; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2226
+verdict = "agree"
+note = "Round thick sleeve 50 screw_at: 30; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2227
+verdict = "agree"
+note = "Round thick sleeve 50 long_screw_at: 25; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2228
+verdict = "agree"
+note = "Round thick sleeve 50 thread_d: 8; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2229
+verdict = "agree"
+note = "Round thick sleeve 50 pitch: 97; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2230
+verdict = "agree"
+note = "Round thick sleeve 50 hole_d: 9; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2231
+verdict = "agree"
+note = "Round thick sleeve 50 bore_tol: 0.025; compared with S296, 296: Standard and Long Sleeve dimensions table."
+
+[[row]]
+id = 2400
+verdict = "agree"
+note = "Thick sleeve MB M3 x 3: 3; compared with S297, 297: Alterations accessory table."
+
+[[row]]
+id = 2401
+verdict = "agree"
+note = "Thick sleeve MB M4 x 3: 3; compared with S297, 297: Alterations accessory table."
+
+[[row]]
+id = 2402
+verdict = "agree"
+note = "Thick sleeve MB M5 x 4: 4; compared with S297, 297: Alterations accessory table."
+
+[[row]]
+id = 2403
+verdict = "agree"
+note = "Thick sleeve MB M6 x 5: 5; compared with S297, 297: Alterations accessory table."
+
+[[row]]
+id = 2404
+verdict = "agree"
+note = "Thick sleeve MB M8 x 6: 6; compared with S297, 297: Alterations accessory table."
+
+[[row]]
+id = 2405
+verdict = "agree"
+note = "bore surface roughness: 1.6; compared with S294, 294: standard and long sleeve drawings."
+
+[[row]]
+id = 2406
+verdict = "agree"
+note = "mounting face surface roughness: 1.6; compared with S294, 294: standard and long sleeve drawings."
+
+[[row]]
+id = 2407
+verdict = "agree"
+note = "general surface roughness: 6.3; compared with S294, 294: standard and long sleeve drawings."
+
+[[row]]
+id = 2408
+verdict = "agree"
+note = "bore perpendicularity diameter: 0.02; compared with S294, 294: standard and long sleeve drawings."
+
+[[row]]
+id = 2409
+verdict = "agree"
+note = "standard set-screw tap count: 2; compared with S294, 294: standard and long sleeve drawings."
+
+[[row]]
+id = 2410
+verdict = "agree"
+note = "long sleeve D16 and larger set-screw tap count: 4; compared with S294, 294: standard and long sleeve drawings."
+
+[[row]]
+id = 2411
+verdict = "agree"
+note = "bore surface roughness: 1.6; compared with S296, 296: standard and long sleeve drawings."
+
+[[row]]
+id = 2412
+verdict = "agree"
+note = "mounting face surface roughness: 1.6; compared with S296, 296: standard and long sleeve drawings."
+
+[[row]]
+id = 2413
+verdict = "agree"
+note = "general surface roughness: 6.3; compared with S296, 296: standard and long sleeve drawings."
+
+[[row]]
+id = 2414
+verdict = "agree"
+note = "bore perpendicularity diameter: 0.02; compared with S296, 296: standard and long sleeve drawings."
+
+[[row]]
+id = 2415
+verdict = "agree"
+note = "standard set-screw tap count: 2; compared with S296, 296: standard and long sleeve drawings."
+
+[[row]]
+id = 2416
+verdict = "agree"
+note = "long sleeve D16 and larger set-screw tap count: 4; compared with S296, 296: standard and long sleeve drawings."
+
+[[row]]
+id = 2417
+verdict = "agree"
+note = "long sleeve second axial tap station: formula or spans in source note; compared with S294, 294: long sleeve D16 and larger side view. Re-derived second station: 30 mm for D12; 32/38 mm for larger standard long sleeves; 32/38/50 mm for thick long sleeves."
+
+[[row]]
+id = 2418
+verdict = "agree"
+note = "long sleeve second axial tap station: formula or spans in source note; compared with S296, 296: long sleeve D16 and larger side view. Re-derived second station: 30 mm for D12; 32/38 mm for larger standard long sleeves; 32/38/50 mm for thick long sleeves."
+
+[[row]]
+id = 2419
+verdict = "agree"
+note = "round flange set-screw angular separation: 90; compared with S294, 294: round flange front view."
+
+[[row]]
+id = 2420
+verdict = "agree"
+note = "round flange set-screw angular separation: 90; compared with S296, 296: round flange front view."
+
+[[row]]
+id = 2500
+verdict = "agree"
+note = "Square flange 3 width K: 16; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2501
+verdict = "agree"
+note = "Square flange 4 width K: 19; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2502
+verdict = "agree"
+note = "Square flange 5 width K: 20; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2503
+verdict = "agree"
+note = "Square flange 6 width K: 22; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2504
+verdict = "agree"
+note = "Square flange 8 width K: 22; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2505
+verdict = "agree"
+note = "Square flange 8M width K: 22; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2506
+verdict = "agree"
+note = "Square flange 10 width K: 23; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2507
+verdict = "agree"
+note = "Square flange 10M width K: 23; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2508
+verdict = "agree"
+note = "Square flange 12 width K: 28; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2509
+verdict = "agree"
+note = "Square flange 13 width K: 30; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2510
+verdict = "agree"
+note = "Square flange 15 width K: 32; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2511
+verdict = "agree"
+note = "Square flange 16 width K: 33; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2512
+verdict = "agree"
+note = "Square flange 18 width K: 39; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2513
+verdict = "agree"
+note = "Square flange 20 width K: 39; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2514
+verdict = "agree"
+note = "Square flange 25 width K: 44; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2515
+verdict = "agree"
+note = "Square flange 30 width K: 52; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2516
+verdict = "agree"
+note = "Square flange 35 width K: 65; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2517
+verdict = "agree"
+note = "Square flange 40 width K: 75; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2518
+verdict = "agree"
+note = "Square flange 50 width K: 90; compared with S294, 294: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2519
+verdict = "agree"
+note = "Thick square flange 8 width K: 25; compared with S296, 296: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2520
+verdict = "agree"
+note = "Thick square flange 10 width K: 30; compared with S296, 296: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2521
+verdict = "agree"
+note = "Thick square flange 12 width K: 32; compared with S296, 296: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2522
+verdict = "agree"
+note = "Thick square flange 13 width K: 34; compared with S296, 296: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2523
+verdict = "agree"
+note = "Thick square flange 15 width K: 38; compared with S296, 296: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2524
+verdict = "agree"
+note = "Thick square flange 16 width K: 39; compared with S296, 296: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2525
+verdict = "agree"
+note = "Thick square flange 20 width K: 48; compared with S296, 296: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2526
+verdict = "agree"
+note = "Thick square flange 25 width K: 53; compared with S296, 296: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2527
+verdict = "agree"
+note = "Thick square flange 30 width K: 58; compared with S296, 296: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2528
+verdict = "agree"
+note = "Thick square flange 35 width K: 70; compared with S296, 296: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2529
+verdict = "agree"
+note = "Thick square flange 40 width K: 80; compared with S296, 296: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 2530
+verdict = "agree"
+note = "Thick square flange 50 width K: 90; compared with S296, 296: standard and long sleeve dimensions table, K column."
+
+[[row]]
+id = 4000
+verdict = "agree"
+note = "round front schematic calibration spans: formula or spans in source note; compared with S294, 294: front view. Independently extracted outer path bounds and opposing mounting-circle centers from the cited PDF; all three spans match to 0.0001 pt."
+
+[[row]]
+id = 4001
+verdict = "agree"
+note = "thick_round front schematic calibration spans: formula or spans in source note; compared with S296, 296: front view. Independently extracted outer path bounds and opposing mounting-circle centers from the cited PDF; all three spans match to 0.0001 pt."
+
+[[row]]
+id = 4002
+verdict = "agree"
+note = "square front schematic calibration spans: formula or spans in source note; compared with S294, 294: front view. Independently extracted outer path bounds and opposing mounting-circle centers from the cited PDF; all three spans match to 0.0001 pt."
+
+[[row]]
+id = 4003
+verdict = "agree"
+note = "thick_square front schematic calibration spans: formula or spans in source note; compared with S296, 296: front view. Independently extracted outer path bounds and opposing mounting-circle centers from the cited PDF; all three spans match to 0.0001 pt."
