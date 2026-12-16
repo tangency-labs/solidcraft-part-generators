@@ -730,7 +730,15 @@ def check(part, design, out, measurement=None, measured=None):
                 if len(replies) != 8:
                     continue
                 witness = measured_depth([replies[i] for i in indices], len(indices), .8)
-                if witness is not None and abs(witness-.8) <= .005 and label in ports:
+                if label == 'K1':
+                    # The cap roof can truncate the unprinted top-pocket depth.
+                    # Both finite probes must still find distinct mouth/floor
+                    # faces; K1 itself is measured from C/2 by the Z axes.
+                    depths = [measured_depth([replies[i]], 1, .8) for i in indices]
+                    present = all(d is not None and d > .005 for d in depths)
+                else:
+                    present = witness is not None and abs(witness-.8) <= .005
+                if present and label in ports:
                     actual[label] = ports[label]
         actual['N'] = block_clearance_measurement(part, observed, faces)
         commands = block_depth_commands(part, observed, faces)

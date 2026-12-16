@@ -330,12 +330,16 @@
       0.6
     ],
     "K1": [
-      "qe-block-ports",
+      "qe-cap-A",
       [
-        3,
-        "distance_mm"
+        0,
+        "faces",
+        14,
+        "cylinder",
+        "origin",
+        1
       ],
-      0.6
+      -33.75
     ],
     "L_max": [
       "qe-block",
@@ -507,12 +511,16 @@
       0.6
     ],
     "K1": [
-      "qe-block-ports",
+      "qe-cap-A",
       [
-        3,
-        "distance_mm"
+        0,
+        "faces",
+        92,
+        "cylinder",
+        "origin",
+        1
       ],
-      0.6
+      -33.75
     ],
     "L_max": [
       "qe-block",

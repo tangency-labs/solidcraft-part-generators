@@ -31,3 +31,47 @@ class RealCaps(unittest.TestCase):
                 missing = [f for f in record['faces'] if abs(f['cylinder']['axis'][axis])<.99]
                 row = next(r for r in check.evaluate(part, check.block_port_measurements(part, record['measurement'], missing)).rows if r[1]==label)
                 self.assertIs(row[0], False)
+
+    def test_real_top_pocket_witnesses(self):
+        from unittest.mock import patch
+        records = json.loads((Path(__file__).parent/'fixtures/qe_cap_real_replies.json').read_text())
+        for code, record in records.items():
+            def run(part_record):
+                def reply(design, commands, out, name='measure'):
+                    if name == 'qe-block':
+                        return [part_record['whole'], {'faces': []}]
+                    if name.startswith('qe-cap-'):
+                        return [part_record['caps'][name[-1]]]
+                    if name == 'qe-block-ports':
+                        return part_record['ports']
+                    return []
+                with patch.object(check, 'run_measure', side_effect=reply):
+                    rows = check.check(parse(code), 'design.sc', '.lane').rows
+                return next(r for r in rows if r[1] == 'K1')
+            with self.subTest(code=code):
+                row = run(record)
+                self.assertIs(row[0], True)
+                for index in (3, 7):
+                    for value in (0, -1, None, float('nan'), float('inf')):
+                        missing = copy.deepcopy(record)
+                        missing['ports'][index]['distance_mm'] = value
+                        self.assertIs(run(missing)[0], False)
+                for tag in 'AB':
+                    missing = copy.deepcopy(record)
+                    missing['caps'][tag]['faces'] = [f for f in missing['caps'][tag]['faces']
+                                                     if abs(f['cylinder']['axis'][2]) < .99]
+                    self.assertIs(run(missing)[0], False)
+                    moved = copy.deepcopy(record)
+                    top = next(f for f in moved['caps'][tag]['faces'] if abs(f['cylinder']['axis'][2]) > .99)
+                    top['cylinder']['origin'][1] += .1
+                    self.assertIs(run(moved)[0], False)
+                    # A second, nominal axis must not hide the damaged port.
+                    decoy = copy.deepcopy(next(f for f in record['caps'][tag]['faces']
+                                              if abs(f['cylinder']['axis'][2]) > .99))
+                    moved['caps'][tag]['faces'].append(decoy)
+                    self.assertIs(run(moved)[0], False)
+                    malformed = copy.deepcopy(record)
+                    top = next(f for f in malformed['caps'][tag]['faces']
+                               if abs(f['cylinder']['axis'][2]) > .99)
+                    top['cylinder']['origin'][1] = float('nan')
+                    self.assertIs(run(malformed)[0], False)

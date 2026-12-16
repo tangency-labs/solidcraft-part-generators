@@ -21,6 +21,8 @@
     },
     "faces": [
       {
+        "index": 92,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             0.0,
@@ -28,14 +30,16 @@
             1.0
           ],
           "origin": [
-            0.0,
+            5.10702591327572e-15,
             -33.65,
             32.2
           ],
-          "radius": 0.6
+          "radius": 0.5999999999999944
         }
       },
       {
+        "index": 94,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             1.0,
@@ -43,14 +47,16 @@
             0.0
           ],
           "origin": [
-            -23.9,
+            -23.900000000000002,
             -34.5,
             25.0
           ],
-          "radius": 0.6
+          "radius": 0.5999999999999979
         }
       },
       {
+        "index": 96,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             1.0,
@@ -62,10 +68,12 @@
             -34.5,
             25.0
           ],
-          "radius": 0.6
+          "radius": 0.5999999999999979
         }
       },
       {
+        "index": 98,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             0.0,
@@ -73,14 +81,16 @@
             0.0
           ],
           "origin": [
-            0.0,
+            1.27675647831893e-15,
             -41.3,
             25.0
           ],
-          "radius": 0.6
+          "radius": 0.6000000000000016
         }
       },
       {
+        "index": 92,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             0.0,
@@ -88,14 +98,16 @@
             1.0
           ],
           "origin": [
-            0.0,
+            5.10702591327572e-15,
             33.65,
             32.2
           ],
-          "radius": 0.6
+          "radius": 0.5999999999999944
         }
       },
       {
+        "index": 94,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             1.0,
@@ -103,14 +115,16 @@
             0.0
           ],
           "origin": [
-            -23.9,
+            -23.900000000000002,
             34.5,
             25.0
           ],
-          "radius": 0.6
+          "radius": 0.5999999999999979
         }
       },
       {
+        "index": 96,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             1.0,
@@ -122,10 +136,12 @@
             34.5,
             25.0
           ],
-          "radius": 0.6
+          "radius": 0.5999999999999979
         }
       },
       {
+        "index": 98,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             0.0,
@@ -133,11 +149,11 @@
             0.0
           ],
           "origin": [
-            0.0,
+            1.27675647831893e-15,
             40.5,
             25.0
           ],
-          "radius": 0.6
+          "radius": 0.6000000000000016
         }
       }
     ],
@@ -240,7 +256,181 @@
           }
         }
       ]
-    }
+    },
+    "caps": {
+      "A": {
+        "body": "Block capA",
+        "faces": [
+          {
+            "index": 92,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                5.10702591327572e-15,
+                -33.65,
+                32.2
+              ],
+              "radius": 0.5999999999999944
+            }
+          },
+          {
+            "index": 94,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                -23.900000000000002,
+                -34.5,
+                25.0
+              ],
+              "radius": 0.5999999999999979
+            }
+          },
+          {
+            "index": 96,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                23.1,
+                -34.5,
+                25.0
+              ],
+              "radius": 0.5999999999999979
+            }
+          },
+          {
+            "index": 98,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "origin": [
+                1.27675647831893e-15,
+                -41.3,
+                25.0
+              ],
+              "radius": 0.6000000000000016
+            }
+          }
+        ]
+      },
+      "B": {
+        "body": "Block capB",
+        "faces": [
+          {
+            "index": 92,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                5.10702591327572e-15,
+                33.65,
+                32.2
+              ],
+              "radius": 0.5999999999999944
+            }
+          },
+          {
+            "index": 94,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                -23.900000000000002,
+                34.5,
+                25.0
+              ],
+              "radius": 0.5999999999999979
+            }
+          },
+          {
+            "index": 96,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                23.1,
+                34.5,
+                25.0
+              ],
+              "radius": 0.5999999999999979
+            }
+          },
+          {
+            "index": 98,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "origin": [
+                1.27675647831893e-15,
+                40.5,
+                25.0
+              ],
+              "radius": 0.6000000000000016
+            }
+          }
+        ]
+      }
+    },
+    "ports": [
+      {
+        "distance_mm": 0.799999999999983
+      },
+      {
+        "distance_mm": 0.79999999999999
+      },
+      {
+        "distance_mm": 0.7999999999999936
+      },
+      {
+        "distance_mm": 0.014285714285705353
+      },
+      {
+        "distance_mm": 0.799999999999983
+      },
+      {
+        "distance_mm": 0.79999999999999
+      },
+      {
+        "distance_mm": 0.7999999999999936
+      },
+      {
+        "distance_mm": 0.014285714285705353
+      }
+    ]
   },
   "QEW25CAZAC": {
     "measurement": {
@@ -264,6 +454,8 @@
     },
     "faces": [
       {
+        "index": 92,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             0.0,
@@ -271,14 +463,16 @@
             1.0
           ],
           "origin": [
-            0.0,
+            5.10702591327572e-15,
             -33.65,
             32.2
           ],
-          "radius": 0.6
+          "radius": 0.5999999999999944
         }
       },
       {
+        "index": 94,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             1.0,
@@ -286,14 +480,16 @@
             0.0
           ],
           "origin": [
-            -24.945454545,
+            -24.945454545454545,
             -34.5,
             25.0
           ],
-          "radius": 0.6
+          "radius": 0.5999999999999979
         }
       },
       {
+        "index": 96,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             1.0,
@@ -301,14 +497,16 @@
             0.0
           ],
           "origin": [
-            24.145454545,
+            24.14545454545455,
             -34.5,
             25.0
           ],
-          "radius": 0.6
+          "radius": 0.5999999999999979
         }
       },
       {
+        "index": 98,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             0.0,
@@ -316,14 +514,16 @@
             0.0
           ],
           "origin": [
-            0.0,
+            1.27675647831893e-15,
             -41.3,
             25.0
           ],
-          "radius": 0.6
+          "radius": 0.6000000000000016
         }
       },
       {
+        "index": 92,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             0.0,
@@ -331,14 +531,16 @@
             1.0
           ],
           "origin": [
-            0.0,
+            5.10702591327572e-15,
             33.65,
             32.2
           ],
-          "radius": 0.6
+          "radius": 0.5999999999999944
         }
       },
       {
+        "index": 94,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             1.0,
@@ -346,14 +548,16 @@
             0.0
           ],
           "origin": [
-            -24.945454545,
+            -24.945454545454545,
             34.5,
             25.0
           ],
-          "radius": 0.6
+          "radius": 0.5999999999999979
         }
       },
       {
+        "index": 96,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             1.0,
@@ -361,14 +565,16 @@
             0.0
           ],
           "origin": [
-            24.145454545,
+            24.14545454545455,
             34.5,
             25.0
           ],
-          "radius": 0.6
+          "radius": 0.5999999999999979
         }
       },
       {
+        "index": 98,
+        "surface_type": "cylinder",
         "cylinder": {
           "axis": [
             0.0,
@@ -376,11 +582,11 @@
             0.0
           ],
           "origin": [
-            0.0,
+            1.27675647831893e-15,
             40.5,
             25.0
           ],
-          "radius": 0.6
+          "radius": 0.6000000000000016
         }
       }
     ],
@@ -483,6 +689,180 @@
           }
         }
       ]
-    }
+    },
+    "caps": {
+      "A": {
+        "body": "Block capA",
+        "faces": [
+          {
+            "index": 92,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                5.10702591327572e-15,
+                -33.65,
+                32.2
+              ],
+              "radius": 0.5999999999999944
+            }
+          },
+          {
+            "index": 94,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                -24.945454545454545,
+                -34.5,
+                25.0
+              ],
+              "radius": 0.5999999999999979
+            }
+          },
+          {
+            "index": 96,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                24.14545454545455,
+                -34.5,
+                25.0
+              ],
+              "radius": 0.5999999999999979
+            }
+          },
+          {
+            "index": 98,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "origin": [
+                1.27675647831893e-15,
+                -41.3,
+                25.0
+              ],
+              "radius": 0.6000000000000016
+            }
+          }
+        ]
+      },
+      "B": {
+        "body": "Block capB",
+        "faces": [
+          {
+            "index": 92,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                0.0,
+                0.0,
+                1.0
+              ],
+              "origin": [
+                5.10702591327572e-15,
+                33.65,
+                32.2
+              ],
+              "radius": 0.5999999999999944
+            }
+          },
+          {
+            "index": 94,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                -24.945454545454545,
+                34.5,
+                25.0
+              ],
+              "radius": 0.5999999999999979
+            }
+          },
+          {
+            "index": 96,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                1.0,
+                0.0,
+                0.0
+              ],
+              "origin": [
+                24.14545454545455,
+                34.5,
+                25.0
+              ],
+              "radius": 0.5999999999999979
+            }
+          },
+          {
+            "index": 98,
+            "surface_type": "cylinder",
+            "cylinder": {
+              "axis": [
+                0.0,
+                1.0,
+                0.0
+              ],
+              "origin": [
+                1.27675647831893e-15,
+                40.5,
+                25.0
+              ],
+              "radius": 0.6000000000000016
+            }
+          }
+        ]
+      }
+    },
+    "ports": [
+      {
+        "distance_mm": 0.799999999999983
+      },
+      {
+        "distance_mm": 0.799999999999983
+      },
+      {
+        "distance_mm": 0.79999999999999
+      },
+      {
+        "distance_mm": 0.014285714285705353
+      },
+      {
+        "distance_mm": 0.799999999999983
+      },
+      {
+        "distance_mm": 0.7999999999999865
+      },
+      {
+        "distance_mm": 0.7999999999999936
+      },
+      {
+        "distance_mm": 0.014285714285705353
+      }
+    ]
   }
 }
