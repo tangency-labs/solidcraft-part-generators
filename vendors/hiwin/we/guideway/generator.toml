@@ -1,6 +1,6 @@
 id = "hiwin.we.guideway"
 name = "HIWIN WE wide linear guideway: rail, block or rail with blocks"
-version = "0.1.2"
+version = "0.1.3"
 kind = "generator"
 min_host_version = "0.57.0"
 preview_code = "WEW27CC2R340ZAC"
@@ -68,7 +68,7 @@ not_guaranteed = [
   "Side setback and flange corner profile, drill extensions and middle flange hole depths are appearance, approximate; T is a side-face height, not a hole depth",
   "No design has yet been accepted by a maintainer; no drawing-match claim.",
   "Blocks are simplified envelopes: the sculpted outline, raceways, rounds and chamfers are not modeled. The flange block's lower body and end caps take the printed width of the square block of the same size; its steel stays 0.5 mm clear of the through holes (appearance, approximate).",
-  "Rails are rectangular envelopes with nominal holes; raceways and thread helices are not modeled.",
+  "Rail grooves, waist, chamfers and base relief follow the generic p.75 vector outline calibrated to size 27; all sizes are scaled schematic approximations. Channel walls have 0.3 mm horizontal clearance and roof HR+0.3; no catalog channel dimensions or thread helices are claimed.",
   "The tap drill and clearance bore below a mounting thread, the grease nipple diameter, the side screw recesses and the top lubrication port diameters are appearance, approximate. Positions and depths that are printed are checked.",
   "End seal profiles are appearance, approximate; only their printed thickness is checked. Bottom seals and double-seal detail are omitted.",
   "Rail mounting-hole bolt caps retain their printed undeformed diameter and thickness; top-flush placement and a cylindrical profile are appearance, approximate. The nominal cap is slightly wider than its counterbore; press-fit deformation is not modeled. Reinforced caps (RC), rolling elements and mounting bolts are not modeled. Scraper profiles are appearance, approximate; only printed thickness and seating are checked. Preload and accuracy do not change the geometry.",

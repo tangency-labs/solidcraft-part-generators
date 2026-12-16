@@ -150,7 +150,7 @@ def notes(code, props, drw):
                       f"isotropic scale {drw['pt_per_mm']:.6f} pt/mm. Half-stroke uncertainty +/-{half:.6f} mm.")
     else:
         result.append('Schematic end view: the X/Y ratio and half-stroke uncertainty are reported once the drawing is read.')
-    result.append('No drawn-only dimension was back-solved. Printed labels win; scale distortion alone is not a source conflict.')
+    result.append('Rail profile is measured from the generic p.75 vector view, calibrated to size 27 WR/HR and scaled for other sizes. No designated size is printed for that view; this is schematic appearance, not a drawing-match claim.')
     if top_rail:
         drawn_size = part.size if part.size in R_RAIL_VIEWS else 27
         result.append(f'DECLARED GAP: p.73 size {drawn_size} visible rail portions retain their own '
@@ -164,7 +164,7 @@ def notes(code, props, drw):
                       'this is not an independently established drawing scale or evidence for this size. '
                       'Do not derive geometry from this calibration. A near-unity X/Y ratio does not '
                       'identify which size the schematic depicts.')
-        result += ['DECLARED GAP: raceways, underside relief and rounds are not yet modeled. '
+        result += ['Rail grooves and underside relief follow the sampled p.75 vector profile; internal raceways and exact rounds are not guaranteed. '
                    'This overlay is diagnostic and establishes no drawing-match claim.',
                    f"DECLARED GAP: printed rail mass {part.spec['rail_kg_m']} kg/m (S1 p.{part.spec['page']}); "
                    'no cited material density, so no mass calculation or pass is supplied.',

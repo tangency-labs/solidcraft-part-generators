@@ -40,7 +40,7 @@ Lengths are parameters rather than enumerated configuration rows.
 
 ## What is modeled
 
-- Rails: a rectangular section WR x HR with nominal holes (counterbored for `R`, blind for `T`).
+- Rails: a drawn schematic section scaled to printed WR x HR with nominal holes (counterbored for `R`, blind for `T`).
 - Blocks: the printed envelope (W, H, H1, L1, L), the side-face height T on both sides and flange thickness T1, the rail channel, every mounting hole with its
   nominal thread diameter and square-block thread length l, the top lubrication ports (K1), the side screw recesses (K2, H3) and the grease nipple
   (G, H2).
@@ -51,7 +51,7 @@ Approximate, not checked: side setbacks, the simplified flange corner between T 
 width of the flange block's lower body and end caps (taken as W of the square block of that size; the p.74 views of
 sizes 17 and 27 measure 49.4 and 61.4 mm against 50 and 62 mm). The steel between the caps is drawn at least 0.5 mm
 clear of the outer flange holes, which makes it narrower on sizes 17 and 35 (48 and 98 mm); HIWIN does not print this
-width or clearance. The sculpted outline, raceways,
+width or clearance. The sculpted block outline, internal raceways,
 reinforced caps and bolts are not modeled. Standard R-rail bolt caps use the printed diameter and thickness, with approximate top-flush placement. Their undeformed diameter exceeds the counterbore; press-fit deformation is not modeled.
 The p.69 Table 2-3-13 bolt caps are included with R rails independently of RC;
 their diameter and thickness have independent measured rows at every mounting station on rail checks.
@@ -86,3 +86,15 @@ its seating against the outer seal. Scrapers lie inside L; their undimensioned
 profile follows the simplified end cap (appearance, approximate). SS and DD
 have no scrapers. Protected configurations use a separate suppressed-feature
 variant so absent scrapers never require zero-thickness solids.
+
+### Drawn rail profile (0.1.3)
+
+`data/profile.csv` records the p.75 generic rail end view (no designated size),
+calibrated to size 27 WR=42 and HR=15 mm on separate axes. Grooves, waist,
+chamfers and base relief are measured from vectors, with 0.12 mm reading
+accuracy; they are not printed dimensions. Other sizes scale this schematic.
+The channel follows the rail sides with 0.3 mm horizontal clearance and a roof
+at HR + 0.3 mm. These are construction assumptions, not catalog sizes.
+Printed W, H, H1, N, T and rail WR/HR retain their catalog datums. N locates
+the nominal rail side, rather than the clearance wall. WEW35 still borrows the
+WEW27 drawing; its comparison is informational.

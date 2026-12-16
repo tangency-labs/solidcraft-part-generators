@@ -218,7 +218,7 @@
   {
    "id": "hiwin.we.guideway",
    "name": "HIWIN WE wide linear guideway: rail, block or rail with blocks",
-   "version": "0.1.2",
+   "version": "0.1.3",
    "kind": "generator",
    "min_host_version": "0.57.0",
    "vendor": "HIWIN",
@@ -304,8 +304,8 @@
     }
    ],
    "path": "vendors/hiwin/we/guideway",
-   "level": "Reviewed",
-   "sources_hash": "sha256:2e477b493f3f6886a851e53b1bfe91598cc4c74659a3d528d5fa565f7edd0a6b"
+   "level": "Checked",
+   "sources_hash": "sha256:7500373b752606c365e04f55e97c2c9a06cc80f119c67ba67a7b6c21ee350a6e"
   },
   {
    "id": "misumi.hblfs.bracket",

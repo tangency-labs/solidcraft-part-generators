@@ -1,0 +1,62 @@
+"""WE schematic rail profile and channel construction contracts."""
+import csv
+import json
+import unittest
+from pathlib import Path
+from vendors.hiwin.we.guideway.src.catalogue import BLOCKS
+from vendors.hiwin.we.guideway.src.tables import block_values
+
+ROOT = Path(__file__).resolve().parents[1] / 'vendors/hiwin/we/guideway'
+
+
+class ProfileTests(unittest.TestCase):
+    def test_citations_and_exact_envelope(self):
+        with (ROOT / 'data/profile.csv').open() as stream:
+            rows = list(csv.DictReader(stream))
+        rail = [(float(r['u']), float(r['w'])) for r in rows if r['outline'] == 'rail']
+        self.assertAlmostEqual(max(x for x,y in rail)*2, 42, places=3)
+        self.assertAlmostEqual(max(y for x,y in rail), 15, places=3)
+        for row in rows:
+            self.assertEqual(row['source'], 'S2')
+            self.assertGreater(float(row['uncertainty']), 0)
+
+    def test_roof_and_mounting_holes_for_every_model(self):
+        for model,spec in BLOCKS.items():
+            values = {k:float(v) for k,v in block_values(model).items()}
+            roof = values['rail_h']+.3
+            self.assertGreater(values['block_h']-values['under_h']-roof, 0, model)
+            # Middle column blind bores must end above the channel roof.
+            self.assertGreater(values['block_h']-values['thread_len']-values['lower_len'], roof, model)
+            if model.startswith('WEW'):
+                self.assertGreaterEqual(values['row_b']/2-values['thread_d']/2-values['steel_w']/2, .5)
+
+    def test_compact_and_channel_clearance(self):
+        for path in ROOT.glob('parametric/*/*.recipe.json'):
+            self.assertLess(path.stat().st_size, 190000)
+            commands = json.loads(path.read_text())['commands']
+            names = [c['params']['name'] for c in commands if c['command']=='sketch.create']
+            self.assertTrue({'RailBodySketch', 'RailEnvelopeSketch'} & set(names))
+            for i,c in enumerate(commands):
+                if c['command']=='sketch.create' and c['params']['name']=='RailChannelSketch':
+                    points=commands[i+1]['params']['points']
+                    self.assertTrue(any('rail_h+.3' in p[1] for p in points))
+                    self.assertTrue(all(p[0].endswith(('+.3','-.3')) for p in points))
+
+    def test_side_clearance_over_all_sizes(self):
+        with (ROOT / 'data/profile.csv').open() as stream:
+            rows = list(csv.DictReader(stream))
+        rail = [(float(r['u']), float(r['w'])) for r in rows if r['outline']=='rail']
+        channel = [(float(r['u']), float(r['w'])) for r in rows if r['outline']=='channel']
+        def width(points, y):
+            return max(a[0]+(b[0]-a[0])*(y-a[1])/(b[1]-a[1])
+                       for a,b in zip(points, points[1:]+points[:1])
+                       if min(a[1],b[1]) <= y < max(a[1],b[1]))
+        for model,spec in BLOCKS.items():
+            wr,hr = float(spec['WR']),float(spec['HR'])
+            rp=[(x*wr/42,y*hr/15) for x,y in rail]
+            cp=[((x-(.3 if x>0 else -.3))*wr/42+(.3 if x>0 else -.3),
+                 hr+.3 if y==15.3 else y*hr/15) for x,y in channel]
+            floor=float(spec['H1'])
+            for step in range(200):
+                y=floor+(hr-floor)*step/200
+                self.assertGreaterEqual(width(cp,y)-width(rp,y), .299, (model,y))

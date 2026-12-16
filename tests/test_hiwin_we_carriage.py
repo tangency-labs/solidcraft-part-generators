@@ -26,7 +26,11 @@ tables = importlib.import_module(NAME + '.tables')
 
 DESIGN = GENERATOR / 'parametric/we-carriage'
 COMMANDS = json.loads((DESIGN / 'we-carriage.recipe.json').read_text())['commands']
-CONFIGS = {c['params']['name']: c['params']['values'] for c in COMMANDS if c['command'] == 'config.row'}
+CONFIGS = {}
+for command in COMMANDS:
+    if command['command'] == 'config.row':
+        row = command['params']
+        CONFIGS[row['name']] = dict(CONFIGS.get(row.get('from'), {}), **row['values'])
 
 
 def configuration(part):
@@ -81,12 +85,37 @@ def run(part):
                 if level not in body['faces']:
                     face(target, level)
 
+    sketch = None
+    points = []
     holes = []
     for command in COMMANDS:
         p = command['params']
+        if command['command'] == 'sketch.create':
+            sketch = p['plane']
+        elif command['command'] == 'sketch.line':
+            points = [[ev(q) for q in point] for point in p['points']]
         if not command['command'].startswith('solid.') or p.get('name') in suppressed:
             continue
-        if command['command'] == 'solid.box':
+        if command['command'] == 'solid.extrude':
+            origin = [ev(q) for q in sketch['origin']]
+            polygon = [(x + origin[0], -y + origin[2]) for x, y in points]
+            depth = ev(p['distance'])
+            if p.get('body_name'):
+                low = [min(x for x,z in polygon), origin[1], min(z for x,z in polygon)]
+                high = [max(x for x,z in polygon), origin[1]+depth, max(z for x,z in polygon)]
+                bodies[p['body_name']] = dict(low=low, high=high, faces=[])
+            else:
+                for target in p['targets']:
+                    body = bodies[target]
+                    y = (body['low'][1]+body['high'][1])/2
+                    for a,b in zip(polygon, polygon[1:]+polygon[:1]):
+                        if max(a[1], b[1]) <= body['low'][2]:
+                            continue
+                        if a[0] == b[0]:
+                            face(target, plane(0, [a[0], y, (a[1]+b[1])/2]))
+                        elif a[1] == b[1]:
+                            face(target, plane(2, [(a[0]+b[0])/2, y, a[1]]))
+        elif command['command'] == 'solid.box':
             low = [ev(v) for v in p['corner']]
             high = [low[0] + ev(p['length']), low[1] + ev(p['width']), low[2] + ev(p['height'])]
             if p['operation'] == 'new':
@@ -607,9 +636,24 @@ class Design(unittest.TestCase):
             return float(eval(str(expression), {'__builtins__': {}}, values))
 
         bodies = {}
+        sketch = None
+        points = []
         for command in COMMANDS:
             p = command['params']
-            if command['command'] == 'solid.box':
+            if command['command'] == 'sketch.create':
+                sketch = p['plane']
+                continue
+            elif command['command'] == 'sketch.line':
+                points = [[ev(q) for q in point] for point in p['points']]
+                continue
+            elif command['command'] == 'solid.extrude':
+                origin = [ev(q) for q in sketch['origin']]
+                low = [min(x for x,z in points), origin[1], min(-z for x,z in points)]
+                high = [max(x for x,z in points), origin[1]+ev(p['distance']), max(-z for x,z in points)]
+                if p.get('body_name'):
+                    bodies[p['body_name']] = (low, high)
+                    continue
+            elif command['command'] == 'solid.box':
                 low = [ev(v) for v in p['corner']]
                 high = [low[i] + ev(p[k]) for i, k in enumerate(('length', 'width', 'height'))]
             elif command['command'] == 'solid.cylinder':
@@ -619,7 +663,7 @@ class Design(unittest.TestCase):
                 high = [base[i] + (ev(p['height']) if i == axis else radius) for i in range(3)]
             else:
                 continue
-            if p['operation'] == 'new':
+            if p.get('operation') == 'new':
                 bodies[p['body_name']] = (low, high)
                 continue
             for target in p['targets']:

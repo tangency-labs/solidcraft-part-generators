@@ -336,16 +336,16 @@ def evaluate_block(part, block, front, back, nipple, faces, rows, prefix=''):
     walls = [f['centroid'][0] for f in block_faces
              if f.get('plane_normal') and abs(f['plane_normal'][0]) > .999999]
     middle = None if x0 is None else (x0 + x1) / 2
-    left = max((x for x in walls if middle is not None and x < middle), default=None)
-    right = min((x for x in walls if middle is not None and x > middle), default=None)
-    num('N left', spec['N'], difference(left, x0))
-    num('N right', spec['N'], difference(x1, right))
-    num('channel width (WR)', spec['WR'], difference(right, left))
+    left = next((x for x in walls if middle is not None and abs(x - middle + float(spec['WR'])/2 + .3) < TOL), None)
+    right = next((x for x in walls if middle is not None and abs(x - middle - float(spec['WR'])/2 - .3) < TOL), None)
+    num('N left', spec['N'], None if left is None or x0 is None else left + .3 - x0)
+    num('N right', spec['N'], None if right is None or x1 is None else x1 - right + .3)
+    num('channel width (WR + clearance)', float(spec['WR']) + .6, difference(right, left), note='Construction clearance; not a printed channel size')
     ceiling = [f['centroid'][2] for f in block_faces
                if f.get('plane_normal') and abs(f['plane_normal'][2]) > .999999
                and center is not None and abs(f['centroid'][0] - middle) < TOL
                and abs(f['centroid'][1] - center) < TOL and f['centroid'][2] < z1 - TOL]
-    num('channel ceiling (HR)', spec['HR'], ceiling[0] if len(ceiling) == 1 else None)
+    num('channel ceiling (HR + clearance)', float(spec['HR']) + .3, ceiling[0] if len(ceiling) == 1 else None)
 
     # T belongs to the full-width side face, independently on both sides.
     for side, edge in (('left', x0), ('right', x1)):
