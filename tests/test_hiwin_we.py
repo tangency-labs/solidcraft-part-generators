@@ -286,7 +286,8 @@ class RailRecipe(unittest.TestCase):
     def test_package_files_stay_below_200_kib(self):
         package = ROOT / 'vendors/hiwin/we/guideway'
         for path in package.rglob('*'):
-            if path.is_file() and '__pycache__' not in path.parts:
+            # Rendered images and their check records have their own limits; this bounds the sources.
+            if path.is_file() and path.suffix != '.png' and '__pycache__' not in path.parts:
                 self.assertLess(path.stat().st_size, 200 * 1024, str(path.relative_to(package)))
 
 
@@ -568,9 +569,13 @@ class RailReaderRules(unittest.TestCase):
                       name / 'generator.rhai').read_text()
             self.assertLess(reader.index(f'validate_rail(code, "{mounting}");'),
                             reader.index('let configuration = code.sub_string('))
-            for rule in ('part_kind', 'grammar', 'size', 'rail_mount', 'design',
-                         'options', 'special', 'accuracy', 'length', 'end_distance'):
-                self.assertIn(f'refuse("{rule}",', reader)
+            # SolidCraft knows two kinds; any other one ends in a script error.
+            self.assertLessEqual(set(re.findall(r'refuse\("([^"]*)"', reader)), {'invalid', 'not_modelled'})
+            for rule in ('this design accepts standalone WER rails', 'expected WER<size>', 'WE sizes are',
+                         'rail mounting must be R', 'use the rail design matching', 'rail options allow RC only',
+                         'special E rails', 'interchangeable rails support accuracy', 'rail length must be',
+                         'selected equal-end layout intersects'):
+                self.assertIn(rule, reader)
             self.assertIn('configuration.to_string()', reader)
 
 

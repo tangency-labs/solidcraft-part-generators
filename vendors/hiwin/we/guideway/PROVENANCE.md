@@ -8,6 +8,14 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Verified by:** no automatic check yet.
 
+## Ordering codes
+
+Templates and the ordering-code prefixes SolidCraft lists for each design:
+
+- `we-bottom-rail`: `WER{code_tail}`; prefixes: `WER`.
+- `we-carriage`: `WE{shape}{code_tail}`; prefixes: `WEH`, `WEW`.
+- `we-rail`: `WER{code_tail}`; prefixes: `WER`.
+
 ## Based on
 
 | Id | Document | URL | Pages used |

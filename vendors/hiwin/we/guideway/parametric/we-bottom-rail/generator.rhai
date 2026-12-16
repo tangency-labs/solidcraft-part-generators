@@ -1,48 +1,48 @@
 // Validate p.62 rail fields before consulting the implemented geometry rows.
 fn validate_rail(code, mounting) {
     if !code.starts_with("WER") {
-        refuse("part_kind", "p.62: this design accepts standalone WER rails; blocks and assemblies require their own design");
+        refuse("invalid", "p.62: this design accepts standalone WER rails; blocks and assemblies require their own design");
     }
     if code.len() < 9 {
-        refuse("grammar", "p.62: expected WER<size><R|T><length><C|H|P>");
+        refuse("invalid", "p.62: expected WER<size><R|T><length><C|H|P>");
     }
     let size = code.sub_string(3, 2);
     if !["17", "21", "27", "35", "50"].contains(size) {
-        refuse("size", "p.62: WE sizes are 17, 21, 27, 35 and 50");
+        refuse("invalid", "p.62: WE sizes are 17, 21, 27, 35 and 50");
     }
     let rail_mount = code.sub_string(5, 1);
     if rail_mount != "R" && rail_mount != "T" {
-        refuse("rail_mount", "p.62: rail mounting must be R (top) or T (bottom)");
+        refuse("invalid", "p.62: rail mounting must be R (top) or T (bottom)");
     }
     if code.contains("+") {
-        refuse("options", "p.62: rail options allow RC only; RC caps are omitted; no other rail option is permitted");
+        refuse("invalid", "p.62: rail options allow RC only; RC caps are omitted; no other rail option is permitted");
     }
     if code.contains("E") && code.sub_string(6).contains("E") {
-        refuse("special", "p.62: special E rails require a customer drawing");
+        refuse("not_modelled", "p.62: special E rails require a customer drawing");
     }
     if code.ends_with("SP") || code.ends_with("UP") {
-        refuse("accuracy", "p.62: interchangeable rails support accuracy C, H or P only");
+        refuse("invalid", "p.62: interchangeable rails support accuracy C, H or P only");
     }
     let accuracy = code.sub_string(code.len() - 1, 1);
     if !["C", "H", "P"].contains(accuracy) {
-        refuse("accuracy", "p.62: interchangeable rails support accuracy C, H or P only");
+        refuse("invalid", "p.62: interchangeable rails support accuracy C, H or P only");
     }
     let digits = code.sub_string(6, code.len() - 7);
     for digit in digits.chars() {
         if !"0123456789".contains(digit) {
-            refuse("length", "pp.63,72: rail length must be an integer from 100 to 4000 mm");
+            refuse("invalid", "pp.63,72: rail length must be an integer from 100 to 4000 mm");
         }
     }
     // Bound the text before parsing to avoid integer overflow on malformed input.
     if digits.len() > 4 || digits.len() < 3 || digits.starts_with("0") {
-        refuse("length", "pp.63,72: rail length must be 100 to 4000 mm, without leading zeros");
+        refuse("invalid", "pp.63,72: rail length must be 100 to 4000 mm, without leading zeros");
     }
     let rail_length = parse_int(digits);
     if rail_length < 100 || rail_length > 4000 {
-        refuse("length", "pp.63,72: rail length must be 100 to 4000 mm");
+        refuse("invalid", "pp.63,72: rail length must be 100 to 4000 mm");
     }
     if rail_mount != mounting {
-        refuse("design", "p.62: use the rail design matching the R or T mounting field");
+        refuse("invalid", "p.62: use the rail design matching the R or T mounting field");
     }
 }
 
@@ -70,7 +70,7 @@ fn resolve(fields) {
         end_distance = (rail_length - hole_span) / 2.0;
     }
     if end_distance * 2.0 <= table("bottom_rail_codes", configuration, "fit_d") * 1.0 {
-        refuse("end_distance", "pp.72-75: selected equal-end layout intersects a nominal mounting hole; custom end distances require HIWIN agreement");
+        refuse("not_modelled", "pp.72-75: selected equal-end layout intersects a nominal mounting hole; custom end distances require HIWIN agreement");
     }
     let params = #{ ordering_code: ordering_code, code_tail: tail, rail_length: rail_length.to_string(), end_distance: end_distance.to_string(), hole_count: count.to_string() };
     let props = #{ part_number: ordering_code, description: "HIWIN WE rail development envelope. S1 pp.72,75. Raceway geometry, rounds and chamfers not modeled. Nominal blind thread envelopes; thread helices not modeled. RC caps are omitted (appearance, approximate). Not made or checked by HIWIN." };

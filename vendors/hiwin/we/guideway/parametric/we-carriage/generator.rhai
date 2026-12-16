@@ -25,11 +25,11 @@ fn read_options(pieces) {
     while index < pieces.len() {
         let option = pieces[index];
         if !["ZZ", "KK", "DD", "RC"].contains(option) || seen.contains(option) {
-            refuse("options", "p.62: options are ZZ, KK, DD and RC, without repetition");
+            refuse("invalid", "p.62: options are ZZ, KK, DD and RC, without repetition");
         }
         let duplicate_protection = option != "RC" && protection != "SS";
         if duplicate_protection {
-            refuse("options", "p.62: choose one dust-protection option");
+            refuse("invalid", "p.62: choose one dust-protection option");
         }
         if option != "RC" {
             protection = option;
@@ -49,17 +49,17 @@ fn check_matched(symbol) {
                   ["IX", "IV", "VIII", "VII", "VI", "V", "III", "II", "I"]] {
         rest = rest.sub_string(starts_at(rest, 0, group).len());
     }
-    if rest != "" { refuse("matched", "p.62: matched rails require a canonical Roman numeral"); }
-    if symbol == "I" { refuse("matched", "p.62: a single matched rail uses no symbol, not I"); }
+    if rest != "" { refuse("invalid", "p.62: matched rails require a canonical Roman numeral"); }
+    if symbol == "I" { refuse("invalid", "p.62: a single matched rail uses no symbol, not I"); }
 }
 
 fn read_code(code) {
-    if code.len() < 7 { refuse("grammar", "p.62: expected WE block or rail with blocks grammar"); }
+    if code.len() < 7 { refuse("invalid", "p.62: expected WE block or rail with blocks grammar"); }
     let size = code.sub_string(3, 2);
-    if !["17", "21", "27", "35", "50"].contains(size) { refuse("size", "p.62: WE sizes are 17, 21, 27, 35 and 50"); }
+    if !["17", "21", "27", "35", "50"].contains(size) { refuse("invalid", "p.62: WE sizes are 17, 21, 27, 35 and 50"); }
     let mount = code.sub_string(6, 1);
     if code.sub_string(5, 1) != "C" || (mount != "A" && mount != "C") {
-        refuse("grammar", "p.62: expected load type C and mounting A or C");
+        refuse("invalid", "p.62: expected load type C and mounting A or C");
     }
     let out = #{ size: size, model: code.sub_string(0, 7), assembly: false, count_text: "", mounting: "", length_text: "" };
     let pos = 7;
@@ -72,31 +72,31 @@ fn read_code(code) {
         pos += count_text.len();
         out.mounting = starts_at(code, pos, ["R", "T"]);
         if out.mounting == "" || count_text.starts_with("0") {
-            refuse("grammar", "p.62: expected block count, then rail mounting R or T");
+            refuse("invalid", "p.62: expected block count, then rail mounting R or T");
         }
         pos += 1;
         out.length_text = digits_at(code, pos);
-        if out.length_text == "" { refuse("length", "pp.63,72: rail length must be 100 to 4000 mm"); }
+        if out.length_text == "" { refuse("invalid", "pp.63,72: rail length must be 100 to 4000 mm"); }
         pos += out.length_text.len();
         if starts_at(code, pos, ["E"]) != "" { special = true; pos += 1; }
     }
     let preload = starts_at(code, pos, ["Z0", "ZA", "ZB"]);
-    if preload == "" { refuse("preload", "p.62: preload is Z0, ZA or ZB"); }
+    if preload == "" { refuse("invalid", "p.62: preload is Z0, ZA or ZB"); }
     pos += 2;
     let accuracy = starts_at(code, pos, ["SP", "UP", "C", "H", "P"]);
-    if accuracy == "" { refuse("accuracy", "p.62: accuracy is C, H, P, SP or UP"); }
+    if accuracy == "" { refuse("invalid", "p.62: accuracy is C, H, P, SP or UP"); }
     pos += accuracy.len();
     let matched = "";
     if pos < code.len() { matched = code.sub_string(pos); }
-    if !out.assembly && matched != "" { refuse("grammar", "p.62: no text follows the accuracy of a block"); }
+    if !out.assembly && matched != "" { refuse("invalid", "p.62: no text follows the accuracy of a block"); }
     check_matched(matched);
-    if special { refuse("special", "p.62: special E parts require a customer drawing"); }
+    if special { refuse("not_modelled", "p.62: special E parts require a customer drawing"); }
     if !out.assembly && (accuracy == "SP" || accuracy == "UP") {
-        refuse("accuracy", "p.62: interchangeable blocks support accuracy C, H or P only");
+        refuse("invalid", "p.62: interchangeable blocks support accuracy C, H or P only");
     }
-    if !out.assembly && preload == "ZB" { refuse("preload", "p.62: interchangeable blocks support preload Z0 or ZA only"); }
+    if !out.assembly && preload == "ZB" { refuse("invalid", "p.62: interchangeable blocks support preload Z0 or ZA only"); }
     if table("blocks", out.model, "block_w") == () {
-        refuse("model", "pp.73-74: square blocks use CA; flange blocks use CC");
+        refuse("invalid", "pp.73-74: square blocks use CA; flange blocks use CC");
     }
     out
 }
@@ -116,7 +116,7 @@ fn rail_layout(key, rail_length) {
         end_gap = (rail_length - hole_span) / 2.0;
     }
     if end_gap * 2.0 <= table("rails", key, "fit_d") * 1.0 {
-        refuse("end_distance", "pp.72-75: selected equal-end layout intersects a nominal mounting hole; custom end distances require HIWIN agreement");
+        refuse("not_modelled", "pp.72-75: selected equal-end layout intersects a nominal mounting hole; custom end distances require HIWIN agreement");
     }
     #{ count: count, end_gap: end_gap }
 }
@@ -134,20 +134,20 @@ fn block_parameters(model_code) {
 fn rail_parameters(part, total_l, total_max, params) {
     let text = part.length_text;
     if text.len() > 4 || text.starts_with("0") {
-        refuse("length", "pp.63,72: rail length must be 100 to 4000 mm, without leading zeros");
+        refuse("invalid", "pp.63,72: rail length must be 100 to 4000 mm, without leading zeros");
     }
     let rail_length = parse_int(text);
-    if rail_length < 100 || rail_length > 4000 { refuse("length", "pp.63,72: rail length must be 100 to 4000 mm"); }
+    if rail_length < 100 || rail_length > 4000 { refuse("invalid", "pp.63,72: rail length must be 100 to 4000 mm"); }
     let rail_key = part.size + "-" + part.mounting;
     let layout = rail_layout(rail_key, rail_length);
-    if part.count_text.len() > 3 { refuse("fit", "p.73/74: block envelopes cannot fit on this rail length"); }
+    if part.count_text.len() > 3 { refuse("invalid", "p.73/74: block envelopes cannot fit on this rail length"); }
     let count = parse_int(part.count_text);
     if count * total_l * 1.0 > rail_length * 1.0 {
-        refuse("fit", "p.73/74: block envelopes cannot fit on this rail length");
+        refuse("invalid", "p.73/74: block envelopes cannot fit on this rail length");
     }
     let protected_span = count * total_max * 1.0;
     if protected_span > rail_length * 1.0 {
-        refuse("fit", "p.69: maximum protected block envelopes cannot fit on this rail length");
+        refuse("invalid", "p.69: maximum protected block envelopes cannot fit on this rail length");
     }
     for column in ["rail_row", "hole_d", "hole_h", "cb_d", "cb_h", "hole_pitch"] {
         params[column] = table("rails", rail_key, column).to_string();
@@ -172,7 +172,7 @@ fn resolve(fields) {
     let options = read_options(pieces);
     let part = read_code(pieces[0]);
     if !part.assembly && options.rc {
-        refuse("options", "p.62: RC reinforced caps belong to rails or assemblies, not standalone blocks");
+        refuse("invalid", "p.62: RC reinforced caps belong to rails or assemblies, not standalone blocks");
     }
     let key = part.size + "-" + options.protection;
     let total_l = table("protection", key, "total_l");
