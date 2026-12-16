@@ -5,7 +5,7 @@ flange blocks and single-rail assemblies. Version 0.1.0.
 
 Source: HIWIN Linear Guideway, G99TE24-2410 (2024), chapter 2-1,
 printed pp.22-43. Model-number rules are on pp.22-23, rail-length rules on p.37,
-HGH dimensions on p.38, HGW dimensions on pp.40-42 and bottom-mounted rails on p.43.
+HGH dimensions on p.38, HGL dimensions on p.39, HGW dimensions on pp.40-42 and bottom-mounted rails on p.43.
 Every retained table row cites S7. The checker reads data independently of the recipe.
 
 Modeled from the printed columns: T (the recessed side face starts this far
@@ -43,3 +43,7 @@ matched multi-rail axes and RC are explicitly refused. Other accessory suffixes
 carry no geometry guarantee. Supported lengths and counts use shared recipe
 configurations. See [GRAMMAR.md](GRAMMAR.md) for the source audit and input
 conventions that the printed ordering diagram does not explicitly specify.
+
+The supported rail-length policy uses equal end distances and Es as a lower
+bound. Es is the printed standard distance, not a catalog minimum; the
+printed recommendation for nonstandard ends is E <= P/2 (p.37).

@@ -14,7 +14,7 @@ This audit uses the supplied catalog pages, not product pages or photographs.
 | Special block | E in the block field is refused as not modeled; no standard geometry is claimed. |
 | Assembly count | Digits before rail mounting give blocks per rail. Zero is refused. The additional fit restriction includes a 10 mm display gap, an illustration choice rather than a printed ordering restriction. |
 | Rail mounting | R top, T bottom; the same symbols apply to interchangeable rails. |
-| Rail length | Millimeters; p.37 Table 2-1-27 and Eq.2.1 determine supported lengths and hole placement. |
+| Rail length | Millimeters; p.37 Table 2-1-27 supplies standard Es and pitch; Eq.2.1 relates length to hole count and end distance. Equal ends and Es as a lower bound are generator conventions, not printed minimum-length rules. |
 | Special rail | E after rail length is refused as not modeled. |
 | Preload | Assemblies Z0/ZA/ZB; interchangeable blocks Z0/ZA. No preload field on interchangeable rails. |
 | Precision | Assemblies C/H/P/SP/UP; interchangeable blocks and rails C/H/P. |

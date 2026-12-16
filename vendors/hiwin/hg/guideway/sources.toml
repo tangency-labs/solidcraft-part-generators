@@ -14,7 +14,7 @@ pages = "p.22-23 (2-1-3 model number), p.37 (2-1-12, Table 2-1-27 rail lengths, 
 
 [[dimension]]
 id = 76
-item = "Model number grammar \"HG W 25 C A E 2 R 1600 E ZA P M II + DD/E2+RC\": block type W/H/L, size, load C/H, mounting A/B/C, E special block, **number of blocks per rail** (the digit before R), R/T rail mounting, rail length, E special rail, preload Z0/ZA/ZB, accuracy C/H/P/SP/UP, M stainless, I-IV rails per axis. Also the interchangeable block (\"HGW25CAEZAPM+DD\") and rail (\"HGR25R1600EPM+RC\") forms"
+item = "Model number grammar \"HG W 25 C A E 2 R 1600 E ZA P M II + DD/E2+RC\": block type W/H/L, size, load C/H, mounting A/B/C, E special block, **number of blocks per rail** (the digit before R), R/T rail mounting, rail length, E special rail, preload Z0/ZA/ZB, accuracy C/H/P/SP/UP, M stainless, Roman-numeral matched rails per axis (no published upper limit). Also the interchangeable block (\"HGW25CAEZAPM+DD\") and rail (\"HGR25R1600EPM+RC\") forms"
 value = ""
 source = ["S7"]
 source_text = "S7 2-1-3 p.22-23"
@@ -24,21 +24,21 @@ note = "published; independent human transcription review not recorded"
 
 [[dimension]]
 id = 77
-item = "Block H, H1, N, W, B, B1 (and C, L1, L per load class C/H) for HGH 15-65 (table (1), HGH-CA/HA; HG15 has CA only)"
+item = "Block H, H1, N, W, B, B1 (and C, L1, L per load class C/H) for HGH 15-65 and HGL 15,25,30,35,45,55 (tables (1)-(2); size 15 has CA only)"
 value = ""
 source = ["S7"]
-source_text = "S7 p.38"
-page = "p.38"
+source_text = "S7 p.38-39"
+page = "p.38-39"
 status = "published"
 note = "published; independent human transcription review not recorded"
 
 [[dimension]]
 id = 78
-item = "Block thread M x depth l for HGH (M4x5 ... M16x20)"
+item = "Block thread M x depth l for HGH (M4x5 ... M16x20) and HGL (M4x4 ... M12x18)"
 value = ""
 source = ["S7"]
-source_text = "S7 p.38 \"Mxl\""
-page = "p.38 \"Mxl\""
+source_text = "S7 p.38-39 \"Mxl\""
+page = "p.38-39 \"Mxl\""
 status = "published"
 note = "published; independent human transcription review not recorded"
 
@@ -100,7 +100,7 @@ source = ["S7"]
 source_text = "S7 p.37 Table 2-1-27, Eq. 2.1"
 page = "p.37 Table 2-1-27, Eq. 2.1"
 status = "published"
-note = "published; Es is used as the smallest E; re-read cell by cell against HIWIN catalog G99TE24-2410, unchanged"
+note = "published: Es is the standard end distance, not a printed minimum. The generator uses Es as a lower bound and equal end distances as supported-input conventions; only E <= P/2 is the printed recommendation"
 
 [[dimension]]
 id = 85
@@ -147,7 +147,7 @@ id = 89
 item = "Block T (side face step below the top), T1 (flange thickness, HGW) and T2 (boss thickness at the mounting holes, HGW B and C)"
 value = ""
 source = ["S7"]
-source_text = "S7 p.38-42 front views and table columns T, T1, T2"
+source_text = "S7 p.38-42 front views and table columns T, T1, T2 (including HGL T on p.39)"
 page = "p.38-42"
 status = "published"
 note = "published, one row per block in data/block-details.csv; the datum each letter locates is read from the dimension lines of the front views"
@@ -181,13 +181,13 @@ text = "Additional transcription: data/block-details.csv records K1, K2, G, T, T
 text = "Rail diagnostic proof: printed p.43 vector clip [115,255,167,305] points, outline stroke 0.5 pt; hidden lines 0.2 pt excluded. Two printed scales WR and HR are applied per size to the shared schematic; the proof reports their ratio and half-stroke uncertainty. No back-solving. Block diagnostic proofs use the front views of p.38 to p.42, one table per family and mounting type, clipped at the block bottom face."
 
 [[note]]
-text = "HGL: H, H1, N, W, B, B1, C, L1, L, M and l transcribed in data/hgl.csv from S7 printed p.39 table (2). Sizes 15,25,30,35,45,55 only; 15 has C only. Auxiliary dimensions remain declared GAP rows."
+text = "HGL: H, H1, N, W, B, B1, C, L1, L, M and l transcribed in data/hgl.csv from S7 printed p.39 table (2). Sizes 15,25,30,35,45,55 only; 15 has C only. Auxiliary positions are modeled and measured; mass and omitted outline detail remain declared GAP rows."
 
 [[notes]]
 text = "Auxiliary datums: p.38 plan K1 runs from a mounting-hole axis to the top end-cap port axis; side K2 runs outward from the steel end to a different side port axis. They do not locate the same feature. Removed the 71 assumption-based auxiliary-conflicts rows; no published value changed. G is the fitting projection beyond the overall end, H2 its axis drop below the top, H3 the side-port axis drop below the top. Port diameters/depths and fitting shape are appearance, approximate. T, T1 and T2 are modeled from the front views and measured independently."
 
 [[note]]
-text = "Printed p.38 table (1) source audit: src/audit.py compares all 15 HGH CA/HA rows against the supplied page text, expanding shared cells explicitly. All 390 retained dimension/mass cells agree numerically, including rail dimensions and masses. Dynamic/static load ratings and rated moments are outside the geometric audit. Printed p.39 table (2) HGL also agrees across 286 retained cells (11 CA/HA rows). Printed pp.40-42 HGW tables agree across 405, 420 and 420 retained cells respectively. Printed p.43 table (6) bottom-mounted rails agree across all 56 retained dimension/mass cells; nominal threads are audited, while thread pitch is not modeled. Grammar and rail-length-rule prose still require a complete source audit. This verifies transcription only, not built geometry or mass."
+text = "Printed p.38 table (1) source audit: src/audit.py compares all 15 HGH CA/HA rows against the supplied page text, expanding shared cells explicitly. All 390 retained dimension/mass cells agree numerically, including rail dimensions and masses. Dynamic/static load ratings and rated moments are outside the geometric audit. Printed p.39 table (2) HGL also agrees across 286 retained cells (11 CA/HA rows). Printed pp.40-42 HGW tables agree across 405, 420 and 420 retained cells respectively. Printed p.43 table (6) bottom-mounted rails agree across all 56 retained dimension/mass cells; nominal threads are audited, while thread pitch is not modeled. Grammar and rail-length prose were independently re-read against pp.22-23 and p.37; supported-input conventions are distinguished from printed ordering rules. This verifies transcription only, not built geometry or mass."
 
 [[note]]
 text = "Side recess symmetry: front views on printed pp.38-42 show the recess on both sides. Both recipe cuts use the same existing approximate side_step value (row 90); no new drawn-only dimension is inferred. The printed T depth is checked independently on each side."

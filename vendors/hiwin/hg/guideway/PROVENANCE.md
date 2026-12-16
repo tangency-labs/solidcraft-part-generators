@@ -24,9 +24,9 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
-| 76 | Model number grammar "HG W 25 C A E 2 R 1600 E ZA P M II + DD/E2+RC": block type W/H/L, size, load C/H, mounting A/B/C, E special block, **number of blocks per rail** (the digit before R), R/T rail mounting, rail length, E special rail, preload Z0/ZA/ZB, accuracy C/H/P/SP/UP, M stainless, I-IV rails per axis. Also the interchangeable block ("HGW25CAEZAPM+DD") and rail ("HGR25R1600EPM+RC") forms |  | S7 | 2-1-3 p.22-23 | published |
-| 77 | Block H, H1, N, W, B, B1 (and C, L1, L per load class C/H) for HGH 15-65 (table (1), HGH-CA/HA; HG15 has CA only) |  | S7 | p.38 | published |
-| 78 | Block thread M x depth l for HGH (M4x5 ... M16x20) |  | S7 | p.38 "Mxl" | published |
+| 76 | Model number grammar "HG W 25 C A E 2 R 1600 E ZA P M II + DD/E2+RC": block type W/H/L, size, load C/H, mounting A/B/C, E special block, **number of blocks per rail** (the digit before R), R/T rail mounting, rail length, E special rail, preload Z0/ZA/ZB, accuracy C/H/P/SP/UP, M stainless, Roman-numeral matched rails per axis (no published upper limit). Also the interchangeable block ("HGW25CAEZAPM+DD") and rail ("HGR25R1600EPM+RC") forms |  | S7 | 2-1-3 p.22-23 | published |
+| 77 | Block H, H1, N, W, B, B1 (and C, L1, L per load class C/H) for HGH 15-65 and HGL 15,25,30,35,45,55 (tables (1)-(2); size 15 has CA only) |  | S7 | p.38-39 | published |
+| 78 | Block thread M x depth l for HGH (M4x5 ... M16x20) and HGL (M4x4 ... M12x18) |  | S7 | p.38-39 "Mxl" | published |
 | 79 | Block H, H1, N, W, B, B1, C, L1, L for HGW 15-65 (tables (3)-(5), flange) |  | S7 | p.40-42 | published |
 | 80 | HGW-CA / HGW-CC mounting thread M (M5 ... M16) |  | S7 | p.40, p.42 "M" | published |
 | 81 | HGW-CB mounting through-hole diameter (O4.5 ... O16, the "M" column of table (4)) |  | S7 | p.41 | published |
@@ -50,7 +50,7 @@ Data tables (every row cites a source id and page):
 - `data/rail-masses.csv`: 16 rows
 - `data/rails.csv`: 8 rows
 
-Sources hash: `sha256:972130cde7a35b64cedf0ecdac5f5328598f117375e1275b93e7dfe8a9f492d7` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:8e9233b2f21c46903984dc303e65618666d8fc9311e40950e3544f669bd75db5` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -59,7 +59,7 @@ Sources hash: `sha256:972130cde7a35b64cedf0ecdac5f5328598f117375e1275b93e7dfe8a9
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by independent catalog review on 2026-12-15 (10 rows agree, 4 corrected). NOT counted: rows not signed off: 90.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -80,7 +80,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.hg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:972130cde7a35b64cedf0ecdac5f5328598f117375e1275b93e7dfe8a9f492d7"
+  "sources_hash": "sha256:8e9233b2f21c46903984dc303e65618666d8fc9311e40950e3544f669bd75db5"
 }
 ```
 
