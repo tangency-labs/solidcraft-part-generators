@@ -101,7 +101,7 @@ class RailProfileTests(unittest.TestCase):
                 bodies[p['body_name']] = i
                 self.assertEqual(p['operation'], 'new')
                 self.assertEqual(p['sketch'], 'c3_RailProfile')
-            if command['command'] == 'solid.hole' and '_RailHole' in p['name']:
+            if command['command'] in ('solid.hole', 'solid.cylinder') and '_RailHole' in p['name']:
                 count += 1
                 self.assertLess(bodies[p['targets'][0]], i)
                 self.assertEqual(commands[i+1]['params']['features'], [p['name']])

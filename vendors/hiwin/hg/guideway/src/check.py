@@ -314,7 +314,9 @@ def hole_depths(rows, edges, faces, part, block=None, *, rail_bore=False):
     rows.eq(label+' axis count', 4 if block is not None else part.holes, len(holes), source)
     for i, hole in enumerate(holes):
         levels = circular_levels(edges, hole['origin'], 2*hole['radius'])
-        if rail_bore and len(levels) == 1:
+        # Both rail styles open through the drawn base relief. Require full
+        # projected coverage; a lone blind-end circle is insufficient.
+        if (rail_bore or (block is None and part.rail_mount == 'T')) and len(levels) == 1:
             exit_z = relieved_exit(edges, hole['origin'], 2*hole['radius'],
                                    .501*part.rail['HR']/22)
             if exit_z is not None:
