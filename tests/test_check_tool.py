@@ -59,6 +59,8 @@ class CheckTool(ReaderToolRepo, unittest.TestCase):
         for reply, message in [
             (self.replies['A'], 'SolidCraft accepted it, but it is listed as invalid'),
             ({'ok': False, 'message': 'Syntax error'}, 'the code reader itself failed, which is not a refusal'),
+            ({'ok': False, 'message': 'script failed: line 5, column 9: refuse() takes "invalid" or "not_modelled"'},
+             'the code reader itself failed, which is not a refusal'),
         ]:
             with self.subTest(reply=reply):
                 self.replies['BAD'] = reply
