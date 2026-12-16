@@ -6,7 +6,7 @@ model = "hg-guideway.sc"
 
 [parameters]
 series = { type = "choice", values = ["HGH", "HGL", "HGW", "HGR"] }
-ordering_code = { type = "text", min = 1, max = 128, escape = "[A-Za-z0-9+/. ]" }
+ordering_code = { type = "text", min = 1, max = 125, escape = "[A-Za-z0-9+/. ]" }
 
 block0_K1 = { type = "decimal", min = 0, max = 4000, unit = "mm" }
 block0_K2 = { type = "decimal", min = 0, max = 4000, unit = "mm" }

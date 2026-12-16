@@ -78,6 +78,39 @@ def mounting(rows, faces, part, block=None, box=None, rail_box=None):
                 rows.num(f'rail {label} P {i}', r['P'], xs[i]-xs[i-1], .005, 'S7 p.37')
 
 
+def longitudinal_edges(edges, box):
+    """Join collinear boundary fragments only when they cover the steel span.
+
+    Use measured endpoints and lengths, never a requested feature dimension.
+    Gaps and overlaps remain invalid evidence rather than being bridged.
+    """
+    groups = {}
+    if not box:
+        return []
+    for edge in edges:
+        a, b, mid = (edge[k] for k in ('start', 'end', 'mid'))
+        if (abs(a[0]-b[0]) <= 1e-6 or abs(a[1]-b[1]) > 1e-6
+                or abs(a[2]-b[2]) > 1e-6
+                or dist(mid, [(x+y)/2 for x, y in zip(a, b)]) > 1e-6
+                or abs(edge['length']-dist(a, b)) > 1e-6):
+            continue
+        key = next((k for k in groups if dist(k, a[1:]) < 1e-6), tuple(a[1:]))
+        groups.setdefault(key, []).append(sorted((a[0], b[0])))
+    result = []
+    for (y, z), intervals in groups.items():
+        cursor = box['min'][0]
+        valid = True
+        for start, end in sorted(intervals):
+            if abs(start-cursor) > 1e-6:
+                valid = False
+            cursor = end
+        if valid and abs(cursor-box['max'][0]) < 1e-6:
+            a, b = [box['min'][0], y, z], [cursor, y, z]
+            result.append(dict(start=a, end=b, mid=[(a[0]+b[0])/2, y, z],
+                               length=cursor-a[0]))
+    return result
+
+
 def channel(rows, edges, part, box):
     """Measure the rectangular channel from its longitudinal boundary edges.
 
@@ -90,7 +123,7 @@ def channel(rows, edges, part, box):
     source = detail['source']+' '+detail['page']+'; N and rail HR'
     corners = []
     if box:
-        for edge in edges:
+        for edge in longitudinal_edges(edges, box):
             a, b, mid = (edge[k] for k in ('start', 'end', 'mid'))
             if (abs(a[0]-b[0]) > .005
                     and abs(a[1]-b[1]) < 1e-6
@@ -128,11 +161,11 @@ def side_steps(rows, edges, part, box):
     detail = next(r for r in read_csv(DATA/'block-details.csv')
                   if r['key'] == part.series+part.size+part.load+part.mount)
     source = detail['source']+' '+detail['page']
-    low, opposite, high = [], [], []
+    low, opposite = [], []
     if box:
         middle = (box['min'][1]+box['max'][1])/2
         half = (box['max'][1]-box['min'][1])/2
-        for edge in edges:
+        for edge in longitudinal_edges(edges, box):
             a, b, mid = (edge[k] for k in ('start', 'end', 'mid'))
             if not (abs(a[0]-b[0]) > .005
                     and dist(mid, [(x+y)/2 for x, y in zip(a, b)]) < 1e-6
@@ -146,16 +179,21 @@ def side_steps(rows, edges, part, box):
                 low.append(a[2])
             elif .9*half < offset < half-.005:
                 opposite.append(a[2])
-            if (part.series == 'HGW' and part.rail['WR']/2 < abs(offset) < half-.005
-                    and a[2] < box['max'][2]-float(detail['T'])-.005):
-                high.append(a[2])
-    # The recessed side face starts T below the top face.
+    # At each recessed outer side the upper boundary is the side step;
+    # on a flange block the lower boundary is the flange underside. The body
+    # bottom is farther inward and cannot stand in for that underside.
+    count = 2
     for side, levels in ((-1, low), (1, opposite)):
+        levels = uniq(levels)
         rows.num(f'block T side {side}', float(detail['T']),
-                 box['max'][2]-max(levels) if levels else None, .005, source)
+                 box['max'][2]-max(levels) if len(levels) == count else None,
+                 .005, source)
     if part.series == 'HGW':
-        # The inward flange edge measures its underside, below the side recess.
-        rows.num('block T1', float(detail['T1']), box['max'][2]-max(high) if high else None, .005, source)
+        left, right = uniq(low), uniq(opposite)
+        actual = (box['max'][2]-left[0]
+                  if len(left) == len(right) == 2 and abs(left[0]-right[0]) < .005
+                  else None)
+        rows.num('block T1', float(detail['T1']), actual, .005, source)
 
 
 def circular_levels(edges, origin, diameter):

@@ -25,9 +25,9 @@ def fixture(part, dt=0, dt1=0):
     points = [(-half+step, z_t), (half-step, z_t), (-half, b['H']), (half, b['H'])]
     if part.series == 'HGW':
         z_t1 = b['H']-float(detail['T1'])-dt1
-        points += [(-half+step, z_t1), (HG.profile('W', b)['body_width']/2, z_t1)]
+        points += [(-half+step, z_t1), (half-step, z_t1)]
     else:
-        points += [(-half+step, b['H1']), (half, b['H1'])]
+        points += [(-half+step, b['H1']), (half-step, b['H1'])]
     edges = [dict(start=[box['min'][0], y, z], end=[box['max'][0], y, z],
                   mid=[0, y, z], length=b['L1']) for y, z in points]
     return box, edges
@@ -52,6 +52,51 @@ class FlangeTests(unittest.TestCase):
                 if part.series == 'HGW':
                     self.assertTrue(any(r[0] is False for r in self.measure(part, *fixture(part, dt1=.5))))
                 self.assertTrue(all(r[0] is False for r in self.measure(part, None, [])))
+
+    def test_split_boundaries_and_competing_bottom_edges(self):
+        for key in BLOCKS:
+            part = HG.parse(key)
+            box, edges = fixture(part)
+            split = []
+            for edge in edges:
+                a, b = edge['start'], edge['end']
+                m = edge['mid']
+                for start, end in ((a, m), (m, b)):
+                    split.append(dict(start=start, end=end,
+                                      mid=[(x+y)/2 for x, y in zip(start, end)],
+                                      length=dist(start, end)))
+            # The inner body's bottom and tunnel roof are also longitudinal.
+            for y in (-part.rail['WR']/2, part.rail['WR']/2):
+                for z in (part.block['H1'], part.rail['HR']):
+                    a = [box['min'][0], y, z]
+                    b = [box['max'][0], y, z]
+                    split.append(dict(start=a, end=b, mid=[0, y, z], length=dist(a, b)))
+            with self.subTest(code=key):
+                self.assertTrue(all(r[0] is True for r in self.measure(part, box, split[::-1])))
+                # A plausible extra outer boundary must not hide ambiguity.
+                a = [box['min'][0], edges[0]['start'][1], part.block['H']-.1]
+                b = [box['max'][0], a[1], a[2]]
+                split.append(dict(start=a, end=b, mid=[0, a[1], a[2]], length=dist(a, b)))
+                self.assertFalse(self.measure(part, box, split)[0][0])
+
+    def test_each_flange_underside_is_required_without_catalog_selection(self):
+        for key in BLOCKS:
+            part = HG.parse(key)
+            if part.series != 'HGW':
+                continue
+            box, edges = fixture(part)
+            underside = part.block['H']-part.block['T1']
+            for side in (-1, 1):
+                damaged = [e for e in edges if not
+                           (e['start'][1]*side > 0 and
+                            abs(e['start'][2]-underside) < 1e-6)]
+                # A lower body-bottom edge used to become the candidate when
+                # the true flange boundary disappeared.
+                y = side*HG.profile('W', part.block)['body_width']/2
+                a, b = [box['min'][0], y, part.block['H1']], [box['max'][0], y, part.block['H1']]
+                damaged.append(dict(start=a, end=b, mid=[0, y, a[2]], length=dist(a, b)))
+                with self.subTest(code=key, side=side):
+                    self.assertFalse(self.measure(part, box, damaged)[-1][0])
 
     def test_missing_opposite_recess_fails_independent_T_row(self):
         for key in BLOCKS:
