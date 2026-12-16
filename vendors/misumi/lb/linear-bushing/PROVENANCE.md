@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-15); not reviewed by a person.
 
 ## Based on
 
@@ -1316,8 +1316,8 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 | 2059 | flange_single30 square_mass_g | 375 | S10 | 379 | labelled |
 | 2060 | flange_single30 compact_mass_g | 388 | S10 | 379 | labelled |
 | 2061 | flange_single35 shaft_d_minus | 0.012 | S10 | 379 | labelled |
-| 2062 | flange_single35 outer_d_minus | 0.019 | S10 | 379 | labelled |
-| 2063 | flange_single35 outer_d_treated_minus | 0.025 | S10 | 379 | labelled |
+| 2062 | flange_single35 outer_d_minus | 0.022 | S10 | 379 | labelled |
+| 2063 | flange_single35 outer_d_treated_minus | 0.03 | S10 | 379 | labelled |
 | 2064 | flange_single35 length_tolerance | 0.3 | S10 | 379 | labelled |
 | 2065 | flange_single35 eccentricity_max | 0.02 | S10 | 379 | labelled |
 | 2066 | flange_single35 ball_rows | 6 | S10 | 379 | labelled |
@@ -1367,7 +1367,7 @@ Data tables (every row cites a source id and page):
 - `data/tolerances.csv`: 30 rows
 - `data/types.csv`: 17 rows
 
-Sources hash: `sha256:e063000fc995ab0133545ee0b6380a05de780d3dbe065ee6e6d9cc7e55e2ef18` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:a5db8cd969db383e9681fc1ddb334cfd95e46634ba5e4b55fff0402d9a7cc74a` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -1376,7 +1376,7 @@ Sources hash: `sha256:e063000fc995ab0133545ee0b6380a05de780d3dbe065ee6e6d9cc7e55
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 15.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (1322 rows agree, 2 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -1385,7 +1385,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 
 - Balls, retainer, seals and lubrication not modeled
 - Compact flanged, pilot and center flanged types not modeled; round and square flange undimensioned edge rounds omitted
-- Printed tolerance bands checked; load ratings are declared physical-testing GAPs
+- Nominal geometry checked against printed tolerance bands; physical accuracy, material certification and load ratings remain GAPs
 - Mass comparison GAP: no sourced density; outer-rim overlay only; axial overlays not provided
 
 ## Stamp stored on a placed part
@@ -1395,7 +1395,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "misumi.lb.linear-bushing",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:e063000fc995ab0133545ee0b6380a05de780d3dbe065ee6e6d9cc7e55e2ef18"
+  "sources_hash": "sha256:a5db8cd969db383e9681fc1ddb334cfd95e46634ba5e4b55fff0402d9a7cc74a"
 }
 ```
 

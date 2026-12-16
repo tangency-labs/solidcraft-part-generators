@@ -1,6 +1,6 @@
 [meta]
-flange_single_notes = "S10 p.379: dr=shaft_d, D=outer_d, L=length, H=flange_h, T=flange_t, d=mounting_d, d1=counterbore_d, t=counterbore_depth, P.C.D.=pitch_d, W=square_w, F=compact_f, A=compact_a. Empty F is a printed dash, not zero. Shared size inventory only; shape, hole-count and type availability rules remain unmodeled. No drawn-only geometry or inferred dimensions."
-dimension_notes = ["2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference.", "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope.", "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry.", "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs.", "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve.", "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Source inventory only; short topology is not modeled.", "Printed LMK/LMKW table; (C) is an end chamfer, not a radius. Negative deviations are magnitudes; upper deviations are zero. Empty single static moment is not published. Source inventory only; compact geometry remains unmodeled."]
+flange_single_notes = "S10 p.379: dr=shaft_d, D=outer_d, L=length, H=flange_h, T=flange_t, d=mounting_d, d1=counterbore_d, t=counterbore_depth, P.C.D.=pitch_d, W=square_w, F=compact_f, A=compact_a. Empty F is a printed dash, not zero. Shared size inventory; round and square flange geometry is modeled, compact flange geometry is not. No drawn-only geometry or inferred dimensions."
+dimension_notes = ["2019 US single/double table; minus tolerances have printed upper deviation zero. Ratings require physical testing, not geometry inference.", "Printed Eccentricity (Max.), mm; physical bearing accuracy is not established by a nominal envelope.", "Printed material and operating-condition table; physical properties are declared GAPs, not inferred from geometry.", "Printed material and operating temperature table; absent seals explicitly identified by the no-seal type. Physical properties are declared GAPs.", "Nominal centered layout (L-B)/2-W using the printed L, B and W; geometry consistency only, not an independently printed dimension or tolerance. No drawn-only measurement or back-solve.", "LMUT and SLMUT share this printed row. R and f are distinct printed labels, and (r) is the end radius; no drawn-only values. Tolerance columns record negative deviation magnitudes; upper deviations are zero. Short sleeve geometry uses the printed R, f and (r) labels.", "Printed LMK/LMKW table; (C) is an end chamfer, not a radius. Negative deviations are magnitudes; upper deviations are zero. Empty single static moment is not published. Compact sleeve geometry uses the printed (C) chamfer."]
 clean_room = "2019 US catalog tables only; no CAD or Economy dimensions."
 edition_note = "Standard straight, short, compact and flanged bushing tables."
 [[source]]
@@ -11494,7 +11494,7 @@ note="Printed unilateral diameter deviation in mm, from minus this value to zero
 [[dimension]]
 id = 2062
 item="flange_single35 outer_d_minus"
-value=0.019
+value=0.022
 source=["S10"]
 page="379"
 status="labelled"
@@ -11503,7 +11503,7 @@ note="Printed unilateral diameter deviation in mm, from minus this value to zero
 [[dimension]]
 id = 2063
 item="flange_single35 outer_d_treated_minus"
-value=0.025
+value=0.03
 source=["S10"]
 page="379"
 status="labelled"
