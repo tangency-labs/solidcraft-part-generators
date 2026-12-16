@@ -203,3 +203,9 @@ rule for that model, for columns whose interface type varies by model.
 Undeclared columns keep exact numeric or literal comparison.
 HTTP 403 reports catalog unavailability with exit code 3; CI skips the PDF
 comparison and records the message in its summary. Mismatches still exit 1.
+
+HIWIN generators must have a map and a current pass record for verification and
+release. This requirement applies only to HIWIN for now; MISUMI generators
+without maps are not refused yet. Catalogs without a text layer may be listed
+in `tools/table-check-exempt.toml` with the generator id, source id, and reason.
+Exemptions are reported explicitly and do not count as comparison passes.

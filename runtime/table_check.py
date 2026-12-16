@@ -208,6 +208,23 @@ def cached_pdf(url, cache):
     return path
 
 
+def coverage(gen, root):
+    """Return an explicit exemption or a missing-map error for HIWIN only."""
+    if not gen.is_relative_to(root/'vendors/hiwin'):
+        return None
+    identity = '.'.join(gen.relative_to(root/'vendors').parts)
+    exemptions = tomllib.loads((root/'tools/table-check-exempt.toml').read_text()).get('exempt', [])
+    for entry in exemptions:
+        if entry['generator'] == identity:
+            sources = tomllib.loads((gen/'sources.toml').read_text())['source']
+            if not entry['reason'].strip() or entry['source'] not in {s['id'] for s in sources}:
+                raise ValueError(f'{identity}: invalid table-check exemption')
+            return f"{identity}: exempt ({entry['source']}): {entry['reason']}"
+    if not (gen/'table-check.toml').exists():
+        return f'{identity} has no table-check map: add one and run tools/table-check with the catalog'
+    return None
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('generators', nargs='*')
@@ -216,12 +233,30 @@ def main(argv=None):
     parser.add_argument('--verify', action='store_true', help='verify committed pass records without PDFs')
     args = parser.parse_args(argv)
     root = Path(__file__).resolve().parents[1]
-    generators = [root / g for g in args.generators] if args.generators else [p.parent for p in root.glob('vendors/*/*/*/table-check.toml')]
+    generators = [root / g for g in args.generators] if args.generators else [p.parent for p in root.glob('vendors/*/*/*/generator.toml')]
+    errors = []
+    active = []
+    for gen in generators:
+        try:
+            message = coverage(gen, root)
+        except (ValueError, KeyError, OSError) as error:
+            errors.append(str(error))
+            continue
+        if message:
+            if ': exempt (' in message:
+                print(message)
+            else:
+                errors.append(message)
+        else:
+            active.append(gen)
+    generators = active
     if args.verify:
         stale = [g for g in generators if (g/'table-check.toml').exists() and not verify(g)]
         for gen in stale:
             print(f'{gen.relative_to(root)}: run tools/table-check with the catalog', file=sys.stderr)
-        return bool(stale)
+        for error in errors:
+            print(error, file=sys.stderr)
+        return bool(stale or errors)
     pdfs = {}
     for entry in args.pdf:
         url, separator, path = entry.rpartition('=')
@@ -232,7 +267,6 @@ def main(argv=None):
         from pypdf import PdfReader
     except ImportError:
         parser.exit(2, 'table-check requires pypdf (BSD-3-Clause)\n')
-    errors = []
     readers = {}
     unavailable = set()
     for gen in generators:
