@@ -8,6 +8,17 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Verified by:** no automatic check yet.
 
+## Ordering codes
+
+Templates and the ordering-code prefixes SolidCraft lists for each design:
+
+- `end-stepped-shaft`: `{part_type}{size}-{length}-F{step_f}-P{step_p}-M{thread_m}[-T{step_t}]-SC{sc}[-{alts}]`; prefixes: `SFPG`, `SFPH`, `SSFPG`, `SSFPH`, `PSFPG`, `PSFPH`, `PSSFPG`, `PSSFPH`, `RSFPG`, `RSFPH`, `SFPU`, `SFHU`, `SSFPU`, `SSFHU`, `PSFPU`, `PSFHU`, `PSSFPU`, `PSSFHU`.
+- `end-tapped-shaft`: `{part_type}{size}-{length}-M{thread_m}[-N{thread_n}][-{alts}]`; prefixes: `SFJT`, `SFJC`, `SFJW`, `SFJZ`, `SSFJT`, `SSFJC`, `SSFJW`, `SSFJZ`, `PSFJT`, `PSFJC`, `PSFJW`, `PSFJZ`, `PSSFJT`, `PSSFJC`, `PSSFJW`, `PSSFJZ`, `SFUT`, `SFUC`, `SFUW`, `SFUZ`, `SSFUT`, `SSFUC`, `SSFUW`, `SSFUZ`, `PSFUT`, `PSFUC`, `PSFUW`, `PSFUZ`, `PSSFUT`, `PSSFUC`, `PSSFUW`, `PSSFUZ`, `RSFJT`, `RSFJC`, `RSFJW`, `RSFJZ`.
+- `set-flat-shaft`: `{part_type}{size}-{length}[-{alts}]`; prefixes: `SFJ`, `SSFJ`, `PSFJ`, `PSSFJ`, `SFU`, `SSFU`, `PSFU`, `PSSFU`, `RSFJ`.
+- `straight-shaft`: `{part_type}{size}-{length}[-{alts}]`; prefixes: `SFJ`, `SSFJ`, `PSFJ`, `PSSFJ`, `SFU`, `SSFU`, `PSFU`, `PSSFU`, `RSFJ`, `ZSFJ`.
+- `two-set-flat-shaft`: `{part_type}{size}-{length}[-{alts}]`; prefixes: `SFJ`, `SSFJ`, `PSFJ`, `PSSFJ`, `SFU`, `SSFU`, `PSFU`, `PSSFU`, `RSFJ`.
+- `wrench-shaft`: `{part_type}{size}-{length}[-{alts}]`; prefixes: `SFJ`, `SSFJ`, `PSFJ`, `PSSFJ`, `SFU`, `SSFU`, `PSFU`, `PSSFU`, `RSFJ`.
+
 ## Based on
 
 | Id | Document | URL | Pages used |
