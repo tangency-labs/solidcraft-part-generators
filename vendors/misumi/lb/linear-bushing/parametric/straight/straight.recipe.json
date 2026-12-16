@@ -1,0 +1,704 @@
+{
+  "commands": [
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "part_type",
+        "expression": "LMU",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "size",
+        "expression": "12",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "grease",
+        "expression": "NONE",
+        "unit": "text"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "shaft_d",
+        "expression": "12",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "outer_d",
+        "expression": "21",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "length",
+        "expression": "30",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "groove_d",
+        "expression": "20",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "groove_span",
+        "expression": "20.4",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "groove_w",
+        "expression": "1.3",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "parameters.add",
+      "params": {
+        "name": "end_r",
+        "expression": "0.8",
+        "unit": "mm"
+      }
+    },
+    {
+      "command": "component.create",
+      "params": {
+        "name": "Bushing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "groove_d",
+        "height": "length-2*end_r",
+        "base": [
+          "end_r",
+          0,
+          0
+        ],
+        "axis": "X",
+        "name": "GrooveRootCylinder",
+        "body_name": "Bushing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "outer_d",
+        "height": "groove_span",
+        "base": [
+          "(length-groove_span)/2",
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "add",
+        "name": "CenterLand"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "FirstEndLandProfile"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "0",
+            0
+          ],
+          [
+            "(length-groove_span)/2-groove_w",
+            0
+          ],
+          [
+            "(length-groove_span)/2-groove_w",
+            "outer_d/2"
+          ],
+          [
+            "0",
+            "outer_d/2"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "points": [
+          "l3.end"
+        ],
+        "radius": "end_r"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "axis": "x",
+        "operation": "add",
+        "name": "FirstEndLand"
+      }
+    },
+    {
+      "command": "sketch.create",
+      "params": {
+        "plane": "XY",
+        "name": "LastEndLandProfile"
+      }
+    },
+    {
+      "command": "sketch.line",
+      "params": {
+        "points": [
+          [
+            "(length+groove_span)/2+groove_w",
+            0
+          ],
+          [
+            "length",
+            0
+          ],
+          [
+            "length",
+            "outer_d/2"
+          ],
+          [
+            "(length+groove_span)/2+groove_w",
+            "outer_d/2"
+          ]
+        ],
+        "closed": true
+      }
+    },
+    {
+      "command": "sketch.fillet",
+      "params": {
+        "points": [
+          "l2.end"
+        ],
+        "radius": "end_r"
+      }
+    },
+    {
+      "command": "sketch.finish",
+      "params": {}
+    },
+    {
+      "command": "solid.revolve",
+      "params": {
+        "axis": "x",
+        "operation": "add",
+        "name": "LastEndLand"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "shaft_d",
+        "height": "length+2",
+        "base": [
+          -1,
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "cut",
+        "name": "ShaftBore"
+      }
+    },
+    {
+      "command": "config.configure",
+      "params": {
+        "params": [
+          "shaft_d",
+          "outer_d",
+          "length",
+          "groove_d",
+          "groove_span",
+          "groove_w",
+          "end_r"
+        ],
+        "features": []
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "single3",
+        "values": {
+          "param:shaft_d": "3",
+          "param:outer_d": "7",
+          "param:length": "10",
+          "param:groove_d": "7",
+          "param:groove_span": "5.0",
+          "param:groove_w": "0",
+          "param:end_r": "0.3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "single4",
+        "values": {
+          "param:shaft_d": "4",
+          "param:outer_d": "8",
+          "param:length": "12",
+          "param:groove_d": "8",
+          "param:groove_span": "6.0",
+          "param:groove_w": "0",
+          "param:end_r": "0.3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "single5",
+        "values": {
+          "param:shaft_d": "5",
+          "param:outer_d": "10",
+          "param:length": "15",
+          "param:groove_d": "9.6",
+          "param:groove_span": "8",
+          "param:groove_w": "1.1",
+          "param:end_r": "0.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "single6",
+        "values": {
+          "param:shaft_d": "6",
+          "param:outer_d": "12",
+          "param:length": "19",
+          "param:groove_d": "11.5",
+          "param:groove_span": "11.3",
+          "param:groove_w": "1.1",
+          "param:end_r": "0.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "single8",
+        "values": {
+          "param:shaft_d": "8",
+          "param:outer_d": "15",
+          "param:length": "24",
+          "param:groove_d": "14.3",
+          "param:groove_span": "15.3",
+          "param:groove_w": "1.1",
+          "param:end_r": "0.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "single10",
+        "values": {
+          "param:shaft_d": "10",
+          "param:outer_d": "19",
+          "param:length": "29",
+          "param:groove_d": "18",
+          "param:groove_span": "19.4",
+          "param:groove_w": "1.3",
+          "param:end_r": "0.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "single12",
+        "values": {
+          "param:shaft_d": "12",
+          "param:outer_d": "21",
+          "param:length": "30",
+          "param:groove_d": "20",
+          "param:groove_span": "20.4",
+          "param:groove_w": "1.3",
+          "param:end_r": "0.8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "single13",
+        "values": {
+          "param:shaft_d": "13",
+          "param:outer_d": "23",
+          "param:length": "32",
+          "param:groove_d": "22",
+          "param:groove_span": "22",
+          "param:groove_w": "1.3",
+          "param:end_r": "0.8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "single16",
+        "values": {
+          "param:shaft_d": "16",
+          "param:outer_d": "28",
+          "param:length": "37",
+          "param:groove_d": "27",
+          "param:groove_span": "23.3",
+          "param:groove_w": "1.6",
+          "param:end_r": "0.8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "single20",
+        "values": {
+          "param:shaft_d": "20",
+          "param:outer_d": "32",
+          "param:length": "42",
+          "param:groove_d": "30.5",
+          "param:groove_span": "27.3",
+          "param:groove_w": "1.6",
+          "param:end_r": "0.8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "single25",
+        "values": {
+          "param:shaft_d": "25",
+          "param:outer_d": "40",
+          "param:length": "59",
+          "param:groove_d": "38",
+          "param:groove_span": "37.3",
+          "param:groove_w": "1.85",
+          "param:end_r": "1.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "single30",
+        "values": {
+          "param:shaft_d": "30",
+          "param:outer_d": "45",
+          "param:length": "64",
+          "param:groove_d": "43",
+          "param:groove_span": "40.8",
+          "param:groove_w": "1.85",
+          "param:end_r": "1.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "single35",
+        "values": {
+          "param:shaft_d": "35",
+          "param:outer_d": "52",
+          "param:length": "70",
+          "param:groove_d": "49",
+          "param:groove_span": "45.3",
+          "param:groove_w": "2.1",
+          "param:end_r": "1.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "single40",
+        "values": {
+          "param:shaft_d": "40",
+          "param:outer_d": "60",
+          "param:length": "80",
+          "param:groove_d": "57",
+          "param:groove_span": "56.3",
+          "param:groove_w": "2.1",
+          "param:end_r": "1.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "single50",
+        "values": {
+          "param:shaft_d": "50",
+          "param:outer_d": "80",
+          "param:length": "100",
+          "param:groove_d": "76.5",
+          "param:groove_span": "68.8",
+          "param:groove_w": "2.6",
+          "param:end_r": "1.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "double3",
+        "values": {
+          "param:shaft_d": "3",
+          "param:outer_d": "7",
+          "param:length": "19",
+          "param:groove_d": "7",
+          "param:groove_span": "9.5",
+          "param:groove_w": "0",
+          "param:end_r": "0.3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "double4",
+        "values": {
+          "param:shaft_d": "4",
+          "param:outer_d": "8",
+          "param:length": "23",
+          "param:groove_d": "8",
+          "param:groove_span": "11.5",
+          "param:groove_w": "0",
+          "param:end_r": "0.3"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "double5",
+        "values": {
+          "param:shaft_d": "5",
+          "param:outer_d": "10",
+          "param:length": "28",
+          "param:groove_d": "9.6",
+          "param:groove_span": "18.2",
+          "param:groove_w": "1.1",
+          "param:end_r": "0.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "double6",
+        "values": {
+          "param:shaft_d": "6",
+          "param:outer_d": "12",
+          "param:length": "35",
+          "param:groove_d": "11.5",
+          "param:groove_span": "24.8",
+          "param:groove_w": "1.1",
+          "param:end_r": "0.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "double8",
+        "values": {
+          "param:shaft_d": "8",
+          "param:outer_d": "15",
+          "param:length": "45",
+          "param:groove_d": "14.3",
+          "param:groove_span": "32.8",
+          "param:groove_w": "1.1",
+          "param:end_r": "0.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "double10",
+        "values": {
+          "param:shaft_d": "10",
+          "param:outer_d": "19",
+          "param:length": "55",
+          "param:groove_d": "18",
+          "param:groove_span": "41.4",
+          "param:groove_w": "1.3",
+          "param:end_r": "0.4"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "double12",
+        "values": {
+          "param:shaft_d": "12",
+          "param:outer_d": "21",
+          "param:length": "57",
+          "param:groove_d": "20",
+          "param:groove_span": "43.4",
+          "param:groove_w": "1.3",
+          "param:end_r": "0.8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "double13",
+        "values": {
+          "param:shaft_d": "13",
+          "param:outer_d": "23",
+          "param:length": "61",
+          "param:groove_d": "22",
+          "param:groove_span": "43.4",
+          "param:groove_w": "1.3",
+          "param:end_r": "0.8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "double16",
+        "values": {
+          "param:shaft_d": "16",
+          "param:outer_d": "28",
+          "param:length": "70",
+          "param:groove_d": "27",
+          "param:groove_span": "49.8",
+          "param:groove_w": "1.6",
+          "param:end_r": "0.8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "double20",
+        "values": {
+          "param:shaft_d": "20",
+          "param:outer_d": "32",
+          "param:length": "80",
+          "param:groove_d": "30.5",
+          "param:groove_span": "57.8",
+          "param:groove_w": "1.6",
+          "param:end_r": "0.8"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "double25",
+        "values": {
+          "param:shaft_d": "25",
+          "param:outer_d": "40",
+          "param:length": "112",
+          "param:groove_d": "38",
+          "param:groove_span": "78.3",
+          "param:groove_w": "1.85",
+          "param:end_r": "1.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "double30",
+        "values": {
+          "param:shaft_d": "30",
+          "param:outer_d": "45",
+          "param:length": "123",
+          "param:groove_d": "43",
+          "param:groove_span": "85.3",
+          "param:groove_w": "1.85",
+          "param:end_r": "1.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "double35",
+        "values": {
+          "param:shaft_d": "35",
+          "param:outer_d": "52",
+          "param:length": "135",
+          "param:groove_d": "49",
+          "param:groove_span": "94.8",
+          "param:groove_w": "2.1",
+          "param:end_r": "1.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "double40",
+        "values": {
+          "param:shaft_d": "40",
+          "param:outer_d": "60",
+          "param:length": "151",
+          "param:groove_d": "57",
+          "param:groove_span": "116.8",
+          "param:groove_w": "2.1",
+          "param:end_r": "1.5"
+        }
+      }
+    },
+    {
+      "command": "config.row",
+      "params": {
+        "name": "double50",
+        "values": {
+          "param:shaft_d": "50",
+          "param:outer_d": "80",
+          "param:length": "192",
+          "param:groove_d": "76.5",
+          "param:groove_span": "142.8",
+          "param:groove_w": "2.6",
+          "param:end_r": "1.5"
+        }
+      }
+    }
+  ]
+}

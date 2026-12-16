@@ -1,0 +1,53 @@
+format = "solidcraft-generator/2"
+id = "short"
+name = "MISUMI US short linear bushings"
+license = "CC0-1.0"
+model = "short.sc"
+[parameters]
+part_type = { type = "choice", values = ["LMUT", "SLMUT"] }
+size = { type = "int", min = 6, max = 20 }
+grease = { type = "text", min = 1, max = 1, escape = "[LGH]" }
+[[template]]
+pattern = '{part_type}{size}[{grease}]'
+
+[rows."short6"]
+source = "S2"
+page = "374"
+status = "needs_review"
+note = "Center R/f groove and end rounds; internal components omitted"
+
+[rows."short8"]
+source = "S2"
+page = "374"
+status = "needs_review"
+note = "Center R/f groove and end rounds; internal components omitted"
+
+[rows."short10"]
+source = "S2"
+page = "374"
+status = "needs_review"
+note = "Center R/f groove and end rounds; internal components omitted"
+
+[rows."short12"]
+source = "S2"
+page = "374"
+status = "needs_review"
+note = "Center R/f groove and end rounds; internal components omitted"
+
+[rows."short13"]
+source = "S2"
+page = "374"
+status = "needs_review"
+note = "Center R/f groove and end rounds; internal components omitted"
+
+[rows."short16"]
+source = "S2"
+page = "374"
+status = "needs_review"
+note = "Center R/f groove and end rounds; internal components omitted"
+
+[rows."short20"]
+source = "S2"
+page = "374"
+status = "needs_review"
+note = "Center R/f groove and end rounds; internal components omitted"

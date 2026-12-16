@@ -1,0 +1,8 @@
+key,shaft_d,outer_d,length,printed_r,printed_f,end_r,eccentricity_max,ball_rows,dynamic_n,static_n,mass_g,shaft_d_minus,outer_d_minus,length_minus,source,page,status
+short6,6,12,16,1,0.3,0.4,0.012,4,113,155,6.6,0.009,0.011,0.2,S2,374,needs_review
+short8,8,15,20,1,0.3,0.4,0.012,4,155,226,14.7,0.009,0.011,0.2,S2,374,needs_review
+short10,10,19,25,1.2,0.4,0.4,0.012,4,254,359,26.1,0.009,0.013,0.2,S2,374,needs_review
+short12,12,21,25,1.2,0.4,0.8,0.012,4,317,407,28.6,0.009,0.013,0.2,S2,374,needs_review
+short13,13,23,25,1.2,0.4,0.8,0.012,4,320,413,36.3,0.009,0.013,0.2,S2,374,needs_review
+short16,16,28,30,1.5,0.5,0.8,0.012,4,582,724,60,0.009,0.013,0.2,S2,374,needs_review
+short20,20,32,35,1.5,0.5,0.8,0.015,5,777,1034,81.6,0.01,0.016,0.2,S2,374,needs_review
