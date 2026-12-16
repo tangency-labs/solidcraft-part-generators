@@ -22,10 +22,6 @@ MASS_DIMENSIONS = frozenset(('block_kg', 'rail_kg_m'))
 # entry only when both the recipe feature and its independent probe exist.
 UNMODELED_BLOCK_DIMENSIONS = {
     'G': 'Grease-port geometry is not modeled.',
-    'H2': 'The dimensioned block shoulder profile is not modeled.',
-    'H3': 'The dimensioned end profile is not modeled.',
-    'K1': 'The dimensioned end-cap mounting offset is not modeled.',
-    'K2': 'The dimensioned end-cap mounting offset is not modeled.',
     'L': 'The shorter protection envelope is not modeled separately from L_max.',
     'L1': 'The separate steel-body length is not modeled.',
     'T': 'The dimensioned flange thickness is not modeled.',
@@ -298,6 +294,9 @@ def block_hole_measurements(part, measurement, faces):
         return {}
     cylinders = measured_cylinders(faces)
     expected_count = 2 if part.block[-2] == 'S' else 4
+    if cylinders is not None:
+        cylinders = [c for c in cylinders if abs(c['axis'][2]) > .999999
+                     and abs(c['origin'][0]) > .005]
     if cylinders is None or len(cylinders) != expected_count:
         return {}
     if any(abs(c['axis'][2]) < .999999 for c in cylinders):
@@ -333,6 +332,78 @@ def block_hole_measurements(part, measurement, faces):
     elif any(abs(c['origin'][1]-center_y) > .005 for c in cylinders):
         return {}
     return result
+
+
+def block_port_measurements(part, measurement, faces):
+    """Measure every cap feature from observed axes; retain the worst residual.
+
+    H2 and H3 descend from the top datum, not the rail base (pp.116-118).
+    Port diameters and depths are appearance only and are never checked.
+    """
+    bounds = closed_bounds(measurement)
+    cylinders = measured_cylinders(faces)
+    if bounds is None or cylinders is None:
+        return {}
+    lo, hi = bounds
+    cx, cy = (lo[0]+hi[0])/2, (lo[1]+hi[1])/2
+    spec = {r['dimension']: float(r['value']) for r in spec_rows(part)}
+    groups = {'K1': [], 'K2': [], 'H2': [], 'H3': []}
+    counts = {}
+    for c in cylinders:
+        x, y, z = c['origin']
+        axis = c['axis']
+        end = -1 if y < cy else 1
+        if abs(axis[2]) > .999999 and abs(x-cx) < .005:
+            key = ('top', end)
+            groups['K1'].append(abs(y-cy)-spec.get('C', 0)/2)
+        elif abs(axis[0]) > .999999:
+            # Infinite X axes lose their X origin. Two opposing side pockets
+            # share an axis and are consolidated by hole_cylinders.
+            key = ('side', end)
+            groups['K2'].append(abs(y-cy)-spec['L1']/2)
+            groups['H3'].append(hi[2]-z)
+        elif abs(axis[1]) > .999999 and abs(x-cx) < .005:
+            # Opposing end pockets share an infinite Y axis. Finite probes
+            # below establish that both cap mouths actually exist.
+            key = ('end', 0)
+            groups['H2'].append(hi[2]-z)
+        else:
+            continue
+        counts[key] = counts.get(key, 0)+1
+    result = {}
+    for label, kind, keys in [('K1', 'top', (-1, 1)),
+                              ('K2', 'side', (-1, 1)),
+                              ('H3', 'side', (-1, 1)), ('H2', 'end', (0,))]:
+        if all(counts.get((kind, k)) == 1 for k in keys) and groups[label]:
+            result[label] = max(groups[label], key=lambda v: abs(v-spec[label]))
+    return result
+
+
+def block_port_commands(part, measurement):
+    """Probe both ends and both sides with finite mouth-to-floor distances."""
+    bounds = closed_bounds(measurement)
+    if bounds is None:
+        return []
+    lo, hi = bounds
+    cy = (lo[1]+hi[1])/2
+    spec = {r['dimension']: float(r['value']) for r in spec_rows(part)}
+    commands = []
+    for end in (-1, 1):
+        y = lo[1] if end == -1 else hi[1]
+        # A point on the annular end land and the pocket floor.
+        pairs = [([1, y, hi[2]-spec['H2']],
+                  [0, y-end*.8, hi[2]-spec['H2']])]
+        for side in (-1, 1):
+            x = lo[0] if side == -1 else hi[0]
+            sy = cy+end*(spec['L1']/2+spec['K2'])
+            pairs.append(([x, sy+1, hi[2]-spec['H3']],
+                          [x-side*.8, sy, hi[2]-spec['H3']]))
+        ty = cy+end*(spec.get('C', 0)/2+spec['K1'])
+        pairs.append(([1, ty, hi[2]], [0, ty, hi[2]-.8]))
+        commands.extend({'command': 'inspect.measure', 'params': {'items': [
+            {'type': 'face', 'body': part.code, 'point': point} for point in pair]}}
+                        for pair in pairs)
+    return commands
 
 
 def block_clearance_commands(part, measurement):
@@ -381,6 +452,8 @@ def block_depth_commands(part, measurement, faces):
     center_x = (bounds['min'][0]+bounds['max'][0])/2
     commands = []
     for cylinder in measured_cylinders(faces):
+        if abs(cylinder['axis'][2]) < .999999 or abs(cylinder['origin'][0]) < .005:
+            continue
         x, y, _ = cylinder['origin']
         # The outward land lies halfway between the bore rim and block edge.
         edge = bounds['min'][0] if x < center_x else bounds['max'][0]
@@ -540,6 +613,15 @@ def check(part, design, out, measurement=None, measured=None):
         actual = block_measurements(observed)
         faces = inspected_faces(result[1])
         actual.update(block_hole_measurements(part, observed, faces))
+        ports = block_port_measurements(part, observed, faces)
+        port_commands = block_port_commands(part, observed)
+        if port_commands and ports:
+            replies = run_measure(design, port_commands, out, probe_name('qe-block-ports'))
+            # Every mouth must exist. Approximate depth is only a topology
+            # witness, never a catalog dimension row.
+            witness = measured_depth(replies, len(port_commands), .8)
+            if witness is not None and abs(witness-.8) <= .005:
+                actual.update(ports)
         clearance = block_clearance_commands(part, observed)
         if clearance:
             replies = run_measure(design, clearance, out, probe_name('qe-block-clearance'))

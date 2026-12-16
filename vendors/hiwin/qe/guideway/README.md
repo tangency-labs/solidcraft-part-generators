@@ -34,7 +34,7 @@ Exhaustive grammar tests run without building geometry.
 
 ## Gaps
 
-Printed G, H2, H3, K1, K2, L, L1, T and T1 retain explicit GAP rows where
+Printed G, L, L1, T and T1 retain explicit GAP rows where
 geometry does not represent them. Printed masses remain GAPs: no density is
 assumed. Cut lengths follow the shared EG rail rule (p.108; p.56 Eq.2.2):
 ceil(length/P) holes, equal ends with 0 < E <= P/2. Standard lengths keep
@@ -51,3 +51,8 @@ Special E geometry needs a customer drawing. Bottom mounting T has no dimension
 table in this chapter. More than four blocks per rail and overlapping block
 arrangements are refused. Unlisted sizes, square bottom mounting B, stainless
 above size 15 and invalid ordering combinations are refused with the catalog rule.
+
+Cap ports follow pp.116–118: K1 locates top ports from the mounting row;
+K2 locates side screws from the steel-body ends. H2 and H3 descend from
+the top to end ports and side screws. Both ends of every block are checked.
+Port diameter (1.2 mm) and depth (0.8 mm) are appearance, approximate.

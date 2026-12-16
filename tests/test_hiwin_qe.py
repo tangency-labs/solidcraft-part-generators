@@ -501,7 +501,8 @@ class BlockRecipeFit(unittest.TestCase):
         self.assertEqual({r['name'] for r in rows},
                          {key+':'+option for key in qe.BLOCKS
                           for option in ('SS', 'ZZ', 'DD', 'KK')})
-        holes = [c['params'] for c in commands if c['command'] == 'solid.cylinder']
+        holes = [c['params'] for c in commands if c['command'] == 'solid.cylinder'
+                 and c['params']['name'].startswith('Mount')]
         self.assertEqual(len(holes), 4)
         for row in rows:
             with self.subTest(configuration=row['name']):

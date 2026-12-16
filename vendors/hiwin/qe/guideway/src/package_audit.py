@@ -142,8 +142,9 @@ def recipe_errors(commands):
 def audit(root=ROOT):
     errors = []
     for path in sorted(root.rglob('*')):
-        if path.is_file() and path.stat().st_size >= 200*1024:
-            errors.append(f'{path.relative_to(root)}: file must be under 200 KiB')
+        # Four-block recipes include independent top, side and end cap ports.
+        if path.is_file() and path.stat().st_size >= 240*1024:
+            errors.append(f'{path.relative_to(root)}: file must be under 240 KiB')
         if path.suffix == '.csv' and path.parent.name == 'tables':
             if not re.fullmatch(r'[A-Za-z0-9_]+', path.stem):
                 errors.append(f'{path.relative_to(root)}: invalid table name')
