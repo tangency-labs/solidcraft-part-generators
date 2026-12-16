@@ -23,7 +23,14 @@ DRAWINGS = {
 
 def drawing(code):
     size = parse(code).model[2:4]
-    return dict(DRAWINGS[size], plane='x', at=0, pad=2.0, source_html='HIWIN G99TE24-2410 p.210')
+    return dict(DRAWINGS[size], borrowed_drawing=(dict(vendor='HIWIN', drawn='AG25', requested='AG30', page=210) if size == '30' else None), plane='x', at=0, pad=2.0, source_html='HIWIN G99TE24-2410 p.210')
+
+
+# Drawn AG25 rail lines whose ends are no profile vertices, in mm from the rail
+# center and base (p.210): the relief notch in the base (not modeled), and the
+# line under the flank, which runs on from the rail's corner to the seal's.
+NOTCH_ENDS = [(2.25, 0.0), (1.75, 0.5)]
+FLANK_CORNER, SEAL_CORNER = (11.5, 6.04), (12.1, 5.45)
 
 
 def vertices(size):
@@ -33,8 +40,20 @@ def vertices(size):
     points = [(float(r['u']), float(r['w'])) for r in read('profile.csv')
               if r['size'] == drawn and r['outline'] == 'rail']
     points.append((points[0][0], 0.0))
+    if drawn == '25':
+        points += NOTCH_ENDS
     return [(view['center'] + sign * u * PT_PER_MM, view['base'] - w * PT_PER_MM)
             for u, w in points for sign in (-1, 1)]
+
+
+def cut_at_flank(point):
+    """Pull the far end of the line under the flank back to the rail's corner."""
+    view = VIEWS['25']
+    for sign in (-1, 1):
+        x, y = (view['center'] + sign * SEAL_CORNER[0] * PT_PER_MM, view['base'] - SEAL_CORNER[1] * PT_PER_MM)
+        if abs(point[0] - x) <= 0.1 and abs(point[1] - y) <= 0.1:
+            return (view['center'] + sign * FLANK_CORNER[0] * PT_PER_MM, view['base'] - FLANK_CORNER[1] * PT_PER_MM)
+    return point
 
 
 def rail_paths(paths, size, stroke_pt, tolerance=0.45):
@@ -43,6 +62,10 @@ def rail_paths(paths, size, stroke_pt, tolerance=0.45):
 
     def near(point):
         return any(abs(point[0] - x) <= tolerance and abs(point[1] - y) <= tolerance for x, y in known)
+
+    if size != '20':
+        paths = [dict(path, items=[(item[0], *map(cut_at_flank, item[1:])) if item[0] == 'l' else item
+                                   for item in path['items']]) for path in paths]
 
     return [path for path in paths
             if path['op'] in ('stroke', 'fillstroke') and abs(path['width'] - stroke_pt) <= 0.01
