@@ -69,11 +69,51 @@ class CGProof(unittest.TestCase):
                 spec = self.hooks.drawing(model + 'Z0C')
                 self.assertEqual(spec['page'], pages[row['page']])
                 self.assertEqual(spec['size_mm'], (float(row['W']), float(row['H'])))
-                self.assertEqual(spec['at'], float(row['L'])/2)
+                self.assertEqual(spec['at'], float(row['L']))
                 left, top, right, bottom = spec['clip']
                 # The drawn aspect stays near the printed one (schematic views).
                 self.assertAlmostEqual((right-left-2)/(bottom-top-2)/(spec['size_mm'][0]/spec['size_mm'][1]),
                                        1, delta=.2)
+
+    def test_block_filter_keeps_bottom_and_drops_disconnected_details(self):
+        contour = [['l', [(-5, 2), (-5, 10)]],
+                   ['l', [(-5, 10), (5, 10)]],
+                   ['l', [(5, 10), (5, 2)]],
+                   ['l', [(-5, 2), (-2, 2)]],
+                   ['l', [(2, 2), (5, 2)]]]
+        details = [['l', [(-2, 0), (2, 0)]],
+                   ['l', [(-1, 5), (1, 5)]]]
+        self.assertEqual(self.hooks.block_outline(contour + details, .001), contour)
+
+    def test_filter_retains_opening_at_base_but_not_rail_below_it(self):
+        outer = [['l', [(-5, 2), (-5, 10)]], ['l', [(-5, 10), (5, 10)]],
+                 ['l', [(5, 10), (5, 2)]]]
+        opening = [['l', [(-2, 2.1), (-2, 5)]], ['l', [(-2, 5), (2, 5)]],
+                   ['l', [(2, 5), (2, 2.1)]]]
+        rail = [['l', [(-2, 0), (2, 0)]]]
+        self.assertEqual(self.hooks.block_outline(outer + opening + rail, .001, .2),
+                         outer + opening)
+
+    def test_filter_keeps_disconnected_base_stroke(self):
+        outer = [['l', [(-5, 2), (-5, 10)]], ['l', [(-5, 10), (5, 10)]],
+                 ['l', [(5, 10), (5, 2)]]]
+        base = [['l', [(-4, 2), (4, 2)]]]
+        self.assertEqual(self.hooks.block_outline(outer + base, .001), outer + base)
+
+    def test_real_rear_cap_faces_have_closed_sections(self):
+        import json
+        from runtime.proof.section import properties
+        # Real model.edges replies contain start/mid/end, not invented face boxes.
+        fixture = json.loads((ROOT / 'tests/fixtures/cg_real_replies.json').read_text())
+        for code in ('CGH25CAZ0C', 'CGL25CAZ0C', 'CGW25CAZ0C'):
+            recording = fixture[code]
+            edges = next(reply for session in recording for reply in session['replies']
+                         if isinstance(reply, dict) and 'edges' in reply)
+            spec = self.hooks.drawing(code)
+            self.assertEqual(spec['at'], 84)
+            edges = {'edges': [dict(edge, index=i) for i, edge in enumerate(edges['edges'])]}
+            props = properties(edges, spec['plane'], spec['at'])
+            self.assertGreater(props['area'], 0)
 
     def test_block_dimensions_and_notes_name_their_page(self):
         rows = self.hooks.dimensions('CGH25CAZ0C', {'bbox': [6.1, 40, -24, 24]}, {})

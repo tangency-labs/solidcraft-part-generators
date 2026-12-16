@@ -50,8 +50,10 @@ def drawing(code):
     part = parse(code)
     if part.kind == 'block':
         printed = BLOCKS[part.model]['page']
-        middle = sealed_length(part.model, part.options)/2
-        return dict(BLOCK_DRAWINGS[part.model], plane='y', at=middle, pad=.1,
+        # Stored edges show the rear cap face at the measured body Y maximum.
+        # The steel/cap junction has ledge loops, not a full steel section.
+        rear = sealed_length(part.model, part.options)
+        return dict(BLOCK_DRAWINGS[part.model], plane='y', at=rear, pad=.1,
                     source_html=f'HIWIN G99TE24-2410 (2024), printed p.{printed}, end view')
     if part.kind != 'rail' or part.options:
         raise ValueError('Drawing overlay currently covers block end views and plain rail '
@@ -62,10 +64,57 @@ def drawing(code):
                 source_html=f'HIWIN G99TE24-2410 (2024), printed p.{page}, rail end view')
 
 
+def block_outline(segments, tolerance, stroke=0):
+    """Keep the widest connected catalog contour, including both bottom edges.
+
+    End-view bolts, seal details and the visible rail are separate contours.
+    Endpoint tolerance covers PDF coordinate rounding, not model differences.
+    """
+    import math
+    pending = set(range(len(segments)))
+    groups = []
+    while pending:
+        group = {pending.pop()}
+        todo = list(group)
+        while todo:
+            i = todo.pop()
+            ends = (segments[i][1][0], segments[i][1][-1])
+            hit = {j for j in pending
+                   if any(math.dist(a, b) < tolerance for a in ends
+                          for b in (segments[j][1][0], segments[j][1][-1]))}
+            pending -= hit
+            group |= hit
+            todo.extend(hit)
+        groups.append(group)
+    def width(group):
+        xs = [p[0] for i in group for p in segments[i][1]]
+        return max(xs) - min(xs)
+    selected = set(max(groups, key=width))
+    bottom = min(p[1] for i in selected for p in segments[i][1])
+    outer_width = width(selected)
+    # The bearing opening meets the underside but is separated by the seal's
+    # printed offset. Keep that contour too, never the rail below the base.
+    openings = [g for g in groups if width(g) < .9 * outer_width
+                and width(g) > .3 * outer_width
+                and abs(min(p[1] for i in g for p in segments[i][1]) - bottom) < stroke]
+    if openings:
+        selected |= max(openings, key=width)
+    # Some base strokes are disconnected from the cap contour in the PDF.
+    # Preserve strokes along every outer bound, including the complete base.
+    bounds = [(min(p[axis] for i in selected for p in segments[i][1]),
+               max(p[axis] for i in selected for p in segments[i][1])) for axis in (0, 1)]
+    selected |= {i for i, (_, points) in enumerate(segments)
+                 if any(all(abs(p[axis] - bound) < tolerance for p in points)
+                        for axis in (0, 1) for bound in bounds[axis])}
+    return [segment for i, segment in enumerate(segments) if i in selected]
+
+
 def outline(code, pdf, spec):
     from runtime.proof import drawing as dr
     result = dr.outline(pdf, spec['page'], spec['clip'], spec['stroke_pt'],
                         spec['size_mm'], spec['origin_mm'])
+    if parse(code).kind == 'block':
+        result['segments'] = block_outline(result['segments'], .01 / result['pt_per_mm'], result['stroke_mm'])
     # runtime.proof.section uses (Z, X) for a Y-normal section. The PDF
     # end view uses (X, Z); swap both vector and raster coordinates.
     def swap(point):
@@ -110,9 +159,10 @@ def notes(code, props, drw):
     uncertainty = drw['stroke_mm']/2
     if part.kind == 'block':
         row = BLOCKS[part.model]
-        first = (f"Block section at mid length compared with the p.{row['page']} end view. The view also "
+        first = (f"Rear end-cap face compared with the p.{row['page']} end view. Only the widest connected outer block contour is compared. The view also "
                  'draws the rail; rail lines have no counterpart in a block-only part.')
-        second = 'Two-axis calibration uses printed W and H.'
+        second = ('Two-axis calibration uses printed W and H. The end cap is 0.5 mm below the steel top; '
+                  'the CGW cap is narrower than the steel wings. These differences remain visible.')
     else:
         page = '149' if part.mounting == 'T' else '145'
         first = (f'End section X/Z at the first rail end compared with the p.{page} end view. Hidden '
@@ -122,7 +172,7 @@ def notes(code, props, drw):
         first,
         f'{second} Horizontal/vertical scale ratio = {ratio:.6f}. The overlay preserves the mean isotropic scale; it does not stretch the outline to fit.',
         f'Half-stroke uncertainty at that scale = {uncertainty:.6f} mm. No drawn-only value has been back-solved.',
-        'One schematic drawing serves several sizes with different proportions. Outline distance is diagnostic; no drawing match is claimed.',
+        'The catalog supplies a generic schematic end view, with no designated size; it does not establish a size-25 drawing. One schematic drawing serves several sizes with different proportions. Outline distance is diagnostic; no drawing match is claimed.',
         'Printed mass remains a declared GAP: no stated, cited material density is available. No mass pass is claimed.',
     ]
 
