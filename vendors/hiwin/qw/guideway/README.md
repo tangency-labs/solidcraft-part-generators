@@ -1,7 +1,7 @@
 # HIWIN QW quiet wide-rail linear guideway
 
 Source: HIWIN Linear Guideway G99TE24-2410 (2024), chapter 2-7, printed pages 117-130. This part is not made,
-endorsed or checked by HIWIN. It has no SolidCraft check results yet, so it is not Checked.
+endorsed or checked by HIWIN. The spec-check results per SolidCraft version are in `checks/`.
 
 ## Ordering codes
 
@@ -53,39 +53,11 @@ The installation limits on p.127 describe the mating support, not this part.
 (`tools/tables`). `parametric/` has two designs: `qw-block` and `qw-assembly`. `src/check.py`
 measures the built model from its faces and reads `data/` itself, never the design tables.
 
-## Diagnostic drawing overlays
+## Drawing overlays in the proof pages
 
-Each size has a cited end-view clip. The overlay plane is the first block end face: the proof
-engine selects existing boundary edges and cannot generate an interior slice. Assembly body
-selection remains unresolved because the shared proof build records only the first body.
-Standalone block overlays are still outstanding. These hooks do not establish a
-verified assembly outline; CI must validate the selected edges before a proof can be claimed.
+The end views on pp.129-130 share artwork between sizes: H35 is drawn with the H27 view (ratio 0.80) and W21 and W27
+with the W35 view (1.06 and 1.16). Their overlays therefore differ from the built outline, and the proof pages say
+"NOT all matching: outline distance". The printed dimensions decide, not the overlay.
 
-Audit all eight view scales from the supplied local single-page PDFs with
-`python3 -m vendors.hiwin.qw.guideway.src.proof <pages-directory>`.
-This runs only `tools/proof strokes`; it does not build or validate geometry.
-At the printed W/H scales, the x/y ratios are H17 1.00000, H21 0.99998,
-H27 0.99997, H35 0.80368, W17 0.99998, W21 1.05881, W27 1.15713,
-and W35 0.99999. Reused artwork is distorted at the target size. The proof
-retains isotropic scaling and reports this distortion; these diagnostic
-views must not be presented as matched outlines or used to tune dimensions.
-
-For local CI diagnostics after insertion, `src.proof.component_sections(code,
-host, out)` captures named rail and block bodies, including every patterned
-block. It selects each end plane from that body's measured bounds, excludes
-nipples, and rejects missing, duplicate, open or invalid bodies. The returned
-sections retain their individual planes and are diagnostic only: they are not
-a combined assembly section or a match to the assembly artwork. The shared
-`tools/proof` path still uses its first-body capture; it does not call this helper.
-
-## Local end-view diagnostics
-
-After insertion, `src.proof.write_end_view(code, host, out, pdf)` can write a
-local SVG using the full catalog PDF and the measured component end faces.
-It selects Rail and the first Block by name, preserving X/Z positions and
-projecting away their different Y positions. Additional blocks are excluded.
-This is a projected end view, not a common section. The SVG contains catalog
-vectors: keep it local, never commit or publish it. Standalone parts and
-option-specific artwork are refused. The shared public proof path still needs
-component selection and validated like-for-like source outlines; this helper
-does not establish a validated proof or remove any checker GAP.
+`src.proof.write_end_view(code, host, out, pdf)` writes a local end view with the catalog drawing behind it. It contains
+catalog vectors: keep it local and never commit it.
