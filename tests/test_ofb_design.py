@@ -27,10 +27,11 @@ class StraightDesign(unittest.TestCase):
         for (kind, size), spec in SIZES.items():
             self.assertEqual(configurations[kind+size], {
                 'param:bore_d': f"{float(spec['bore_mm'])+(float(spec['bore_lower_mm'])+float(spec['bore_upper_mm']))/2:.4f}",
-                'param:outer_d': f"{float(spec['outer_mm'])+(float(spec['outer_lower_mm'])+float(spec['outer_upper_mm']))/2:.4f}"})
+                'param:outer_d': f"{float(spec['outer_mm'])+(float(spec['outer_lower_mm'])+float(spec['outer_upper_mm']))/2:.4f}",
+                'param:guide_d': str(float(spec['outer_mm'])-.04) if kind == 'MPBZU' else f"{float(spec['outer_mm'])+(float(spec['outer_lower_mm'])+float(spec['outer_upper_mm']))/2:.4f}"})
         envelope = next(c['params'] for c in commands
                         if c['command'] == 'solid.cylinder' and c['params']['name'] == 'OutsideEnvelope')
-        self.assertEqual(envelope['height'], 'length-0.2')
+        self.assertEqual(envelope['height'], 'length-0.2-0.5')
         # There are no rounds; no fillet pair can collide at any size/length.
         self.assertFalse(any('fillet' in c['command'] for c in commands))
 
@@ -78,6 +79,9 @@ class StraightDesign(unittest.TestCase):
                     'min': [0, -outer/2, -outer/2], 'max': [length, outer/2, outer/2]}}]}
                 faces = [{'cylinder': {'axis': [1, 0, 0], 'origin': [0, 0, 0], 'radius': r}}
                          for r in (bore/2, outer/2)]
+                if kind == 'MPBZU':
+                    faces.append({'cylinder': {'axis': [1, 0, 0], 'origin': [length-.5, 0, 0],
+                                               'radius': (float(spec['outer_mm'])-.04)/2}})
                 self.assertFalse(any(r[0] is False for r in evaluate(code, measurement, faces).rows))
 
     def test_fit_table_boundary_examples(self):
@@ -107,7 +111,8 @@ class StraightDesign(unittest.TestCase):
             for detail in expected:
                 matches = [r for r in rows if r[1] == detail['dimension']]
                 self.assertEqual(len(matches), 1)
-                self.assertEqual(matches[0][0], 'GAP')
+                self.assertEqual(matches[0][0], False if detail['dimension'] ==
+                                 'inlet guide diameter deviation from nominal D' else 'GAP')
                 self.assertIn('p.' + spec['page'], matches[0][5])
                 self.assertLessEqual(float(detail['lower']), float(detail['upper']))
 

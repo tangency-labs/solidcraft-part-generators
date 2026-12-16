@@ -20,7 +20,10 @@ insertion and spec checks run in CI; no Checked or Reviewed status is claimed.
 
 ## Gaps
 
-Printed end treatments and guides remain sourced GAP rows. Graphite
+The MPBZU outside inlet guide uses the printed nominal D minus 0.05 to
+0.03 mm diameter limits and an approximate 0.5 mm axial depth. Its diameter
+is measured from the inserted part. Other printed end treatments and guides
+remain sourced GAP rows and require implementation. Graphite
 patterns and surface texture are omitted. No mass or density is assumed.
 Front drawing hooks use catalog artwork with disclosed schematic proportions;
 they do not establish a drawing match or verify axial end details.

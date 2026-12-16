@@ -29,4 +29,4 @@ negative_examples = ["HBLFS6", "HNTT8-6"]
 type = { choices = ["MPBZ", "MPBZU", "SHBZ", "SHBR", "SHFZ", "MPTZ", "MPTSZ", "MPTNZ", "SHTZ", "SHTNZ", "MPGZ", "MPKZ", "MPTP", "MPTNP"] }
 
 [guarantee]
-not_guaranteed = ["Printed end treatments, guides, and lubrication features are not modeled.", "Printed end treatments and guides are not modeled; independent checks declare GAP rows.", "Graphite distribution and surface texture are not modeled.", "Other US types are valid types, not modeled.", "No mass or density is assumed."]
+not_guaranteed = ["MPBZU inlet guide axial depth is appearance, approximate (0.5 mm); no depth is printed.", "Printed end treatments, guides, and lubrication features are not modeled.", "Printed end treatments and guides are not modeled; independent checks declare GAP rows.", "Graphite distribution and surface texture are not modeled.", "Other US types are valid types, not modeled.", "No mass or density is assumed."]

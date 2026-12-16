@@ -46,6 +46,15 @@
       }
     },
     {
+      "command": "parameters.add",
+      "params": {
+        "name": "guide_d",
+        "expression": "9.0105",
+        "unit": "mm",
+        "comment": "S443 p.443 inlet guide D -0.05 to -0.03; MPBZ retains full outside diameter"
+      }
+    },
+    {
       "command": "component.create",
       "params": {
         "name": "Straight oil-free bushing"
@@ -55,7 +64,7 @@
       "command": "solid.cylinder",
       "params": {
         "diameter": "outer_d",
-        "height": "length-0.2",
+        "height": "length-0.2-0.5",
         "base": [
           0,
           0,
@@ -64,6 +73,21 @@
         "axis": "X",
         "name": "OutsideEnvelope",
         "body_name": "Bushing"
+      }
+    },
+    {
+      "command": "solid.cylinder",
+      "params": {
+        "diameter": "guide_d",
+        "height": "0.5",
+        "base": [
+          "length-0.2-0.5",
+          0,
+          0
+        ],
+        "axis": "X",
+        "operation": "add",
+        "name": "InletGuide"
       }
     },
     {
@@ -86,7 +110,8 @@
       "params": {
         "params": [
           "bore_d",
-          "outer_d"
+          "outer_d",
+          "guide_d"
         ],
         "features": []
       }
@@ -97,7 +122,8 @@
         "name": "MPBZ5",
         "values": {
           "param:bore_d": "5.0160",
-          "param:outer_d": "9.0105"
+          "param:outer_d": "9.0105",
+          "param:guide_d": "9.0105"
         }
       }
     },
@@ -107,7 +133,8 @@
         "name": "MPBZ6",
         "values": {
           "param:bore_d": "6.0160",
-          "param:outer_d": "10.0105"
+          "param:outer_d": "10.0105",
+          "param:guide_d": "10.0105"
         }
       }
     },
@@ -117,7 +144,8 @@
         "name": "MPBZ8",
         "values": {
           "param:bore_d": "8.0205",
-          "param:outer_d": "12.0125"
+          "param:outer_d": "12.0125",
+          "param:guide_d": "12.0125"
         }
       }
     },
@@ -127,7 +155,8 @@
         "name": "MPBZ10",
         "values": {
           "param:bore_d": "10.0205",
-          "param:outer_d": "14.0125"
+          "param:outer_d": "14.0125",
+          "param:guide_d": "14.0125"
         }
       }
     },
@@ -137,7 +166,8 @@
         "name": "MPBZ12",
         "values": {
           "param:bore_d": "12.0250",
-          "param:outer_d": "18.0125"
+          "param:outer_d": "18.0125",
+          "param:guide_d": "18.0125"
         }
       }
     },
@@ -147,7 +177,8 @@
         "name": "MPBZ13",
         "values": {
           "param:bore_d": "13.0250",
-          "param:outer_d": "19.0145"
+          "param:outer_d": "19.0145",
+          "param:guide_d": "19.0145"
         }
       }
     },
@@ -157,7 +188,8 @@
         "name": "MPBZ15",
         "values": {
           "param:bore_d": "15.0250",
-          "param:outer_d": "21.0145"
+          "param:outer_d": "21.0145",
+          "param:guide_d": "21.0145"
         }
       }
     },
@@ -167,7 +199,8 @@
         "name": "MPBZ16",
         "values": {
           "param:bore_d": "16.0250",
-          "param:outer_d": "22.0145"
+          "param:outer_d": "22.0145",
+          "param:guide_d": "22.0145"
         }
       }
     },
@@ -177,7 +210,8 @@
         "name": "MPBZ18",
         "values": {
           "param:bore_d": "18.0250",
-          "param:outer_d": "24.0145"
+          "param:outer_d": "24.0145",
+          "param:guide_d": "24.0145"
         }
       }
     },
@@ -187,7 +221,8 @@
         "name": "MPBZ20",
         "values": {
           "param:bore_d": "20.0305",
-          "param:outer_d": "28.0145"
+          "param:outer_d": "28.0145",
+          "param:guide_d": "28.0145"
         }
       }
     },
@@ -197,7 +232,8 @@
         "name": "MPBZ20A",
         "values": {
           "param:bore_d": "20.0305",
-          "param:outer_d": "30.0145"
+          "param:outer_d": "30.0145",
+          "param:guide_d": "30.0145"
         }
       }
     },
@@ -207,7 +243,8 @@
         "name": "MPBZ25",
         "values": {
           "param:bore_d": "25.0305",
-          "param:outer_d": "33.0170"
+          "param:outer_d": "33.0170",
+          "param:guide_d": "33.0170"
         }
       }
     },
@@ -217,7 +254,8 @@
         "name": "MPBZ25A",
         "values": {
           "param:bore_d": "25.0305",
-          "param:outer_d": "35.0170"
+          "param:outer_d": "35.0170",
+          "param:guide_d": "35.0170"
         }
       }
     },
@@ -227,7 +265,8 @@
         "name": "MPBZ30",
         "values": {
           "param:bore_d": "30.0305",
-          "param:outer_d": "38.0170"
+          "param:outer_d": "38.0170",
+          "param:guide_d": "38.0170"
         }
       }
     },
@@ -237,7 +276,8 @@
         "name": "MPBZ32",
         "values": {
           "param:bore_d": "32.0375",
-          "param:outer_d": "42.0170"
+          "param:outer_d": "42.0170",
+          "param:guide_d": "42.0170"
         }
       }
     },
@@ -247,7 +287,8 @@
         "name": "MPBZ35",
         "values": {
           "param:bore_d": "35.0375",
-          "param:outer_d": "44.0170"
+          "param:outer_d": "44.0170",
+          "param:guide_d": "44.0170"
         }
       }
     },
@@ -257,7 +298,8 @@
         "name": "MPBZ38",
         "values": {
           "param:bore_d": "38.0375",
-          "param:outer_d": "48.0170"
+          "param:outer_d": "48.0170",
+          "param:guide_d": "48.0170"
         }
       }
     },
@@ -267,7 +309,8 @@
         "name": "MPBZ40",
         "values": {
           "param:bore_d": "40.0375",
-          "param:outer_d": "50.0170"
+          "param:outer_d": "50.0170",
+          "param:guide_d": "50.0170"
         }
       }
     },
@@ -277,7 +320,8 @@
         "name": "MPBZ45",
         "values": {
           "param:bore_d": "45.0375",
-          "param:outer_d": "55.0205"
+          "param:outer_d": "55.0205",
+          "param:guide_d": "55.0205"
         }
       }
     },
@@ -287,7 +331,8 @@
         "name": "MPBZ50",
         "values": {
           "param:bore_d": "50.0375",
-          "param:outer_d": "62.0205"
+          "param:outer_d": "62.0205",
+          "param:guide_d": "62.0205"
         }
       }
     },
@@ -297,7 +342,8 @@
         "name": "MPBZ55",
         "values": {
           "param:bore_d": "55.0450",
-          "param:outer_d": "70.0205"
+          "param:outer_d": "70.0205",
+          "param:guide_d": "70.0205"
         }
       }
     },
@@ -307,7 +353,8 @@
         "name": "MPBZ60",
         "values": {
           "param:bore_d": "60.0450",
-          "param:outer_d": "75.0205"
+          "param:outer_d": "75.0205",
+          "param:guide_d": "75.0205"
         }
       }
     },
@@ -317,7 +364,8 @@
         "name": "MPBZ65",
         "values": {
           "param:bore_d": "65.0450",
-          "param:outer_d": "80.0205"
+          "param:outer_d": "80.0205",
+          "param:guide_d": "80.0205"
         }
       }
     },
@@ -327,7 +375,8 @@
         "name": "MPBZ70",
         "values": {
           "param:bore_d": "70.0450",
-          "param:outer_d": "85.0240"
+          "param:outer_d": "85.0240",
+          "param:guide_d": "85.0240"
         }
       }
     },
@@ -337,7 +386,8 @@
         "name": "MPBZ80",
         "values": {
           "param:bore_d": "80.0450",
-          "param:outer_d": "96.0240"
+          "param:outer_d": "96.0240",
+          "param:guide_d": "96.0240"
         }
       }
     },
@@ -347,7 +397,8 @@
         "name": "MPBZ90",
         "values": {
           "param:bore_d": "90.0535",
-          "param:outer_d": "110.0240"
+          "param:outer_d": "110.0240",
+          "param:guide_d": "110.0240"
         }
       }
     },
@@ -357,7 +408,8 @@
         "name": "MPBZ100",
         "values": {
           "param:bore_d": "100.0535",
-          "param:outer_d": "120.0240"
+          "param:outer_d": "120.0240",
+          "param:guide_d": "120.0240"
         }
       }
     },
@@ -367,7 +419,8 @@
         "name": "MPBZU5",
         "values": {
           "param:bore_d": "5.0160",
-          "param:outer_d": "7.0105"
+          "param:outer_d": "7.0105",
+          "param:guide_d": "6.96"
         }
       }
     },
@@ -377,7 +430,8 @@
         "name": "MPBZU6",
         "values": {
           "param:bore_d": "6.0160",
-          "param:outer_d": "8.0105"
+          "param:outer_d": "8.0105",
+          "param:guide_d": "7.96"
         }
       }
     },
@@ -387,7 +441,8 @@
         "name": "MPBZU8",
         "values": {
           "param:bore_d": "8.0205",
-          "param:outer_d": "10.0105"
+          "param:outer_d": "10.0105",
+          "param:guide_d": "9.96"
         }
       }
     },
@@ -397,7 +452,8 @@
         "name": "MPBZU10",
         "values": {
           "param:bore_d": "10.0205",
-          "param:outer_d": "12.0125"
+          "param:outer_d": "12.0125",
+          "param:guide_d": "11.96"
         }
       }
     },
@@ -407,7 +463,8 @@
         "name": "MPBZU12",
         "values": {
           "param:bore_d": "12.0250",
-          "param:outer_d": "15.0125"
+          "param:outer_d": "15.0125",
+          "param:guide_d": "14.96"
         }
       }
     },
@@ -417,7 +474,8 @@
         "name": "MPBZU13",
         "values": {
           "param:bore_d": "13.0250",
-          "param:outer_d": "16.0125"
+          "param:outer_d": "16.0125",
+          "param:guide_d": "15.96"
         }
       }
     },
@@ -427,7 +485,8 @@
         "name": "MPBZU15",
         "values": {
           "param:bore_d": "15.0250",
-          "param:outer_d": "18.0125"
+          "param:outer_d": "18.0125",
+          "param:guide_d": "17.96"
         }
       }
     },
@@ -437,7 +496,8 @@
         "name": "MPBZU16",
         "values": {
           "param:bore_d": "16.0250",
-          "param:outer_d": "20.0145"
+          "param:outer_d": "20.0145",
+          "param:guide_d": "19.96"
         }
       }
     },
@@ -447,7 +507,8 @@
         "name": "MPBZU18",
         "values": {
           "param:bore_d": "18.0250",
-          "param:outer_d": "22.0145"
+          "param:outer_d": "22.0145",
+          "param:guide_d": "21.96"
         }
       }
     },
@@ -457,7 +518,8 @@
         "name": "MPBZU20",
         "values": {
           "param:bore_d": "20.0305",
-          "param:outer_d": "24.0145"
+          "param:outer_d": "24.0145",
+          "param:guide_d": "23.96"
         }
       }
     },
@@ -467,7 +529,8 @@
         "name": "MPBZU25",
         "values": {
           "param:bore_d": "25.0305",
-          "param:outer_d": "29.0145"
+          "param:outer_d": "29.0145",
+          "param:guide_d": "28.96"
         }
       }
     },
@@ -477,7 +540,8 @@
         "name": "MPBZU30",
         "values": {
           "param:bore_d": "30.0305",
-          "param:outer_d": "34.0170"
+          "param:outer_d": "34.0170",
+          "param:guide_d": "33.96"
         }
       }
     },
@@ -487,7 +551,8 @@
         "name": "MPBZU35",
         "values": {
           "param:bore_d": "35.0375",
-          "param:outer_d": "40.0170"
+          "param:outer_d": "40.0170",
+          "param:guide_d": "39.96"
         }
       }
     },
@@ -497,7 +562,8 @@
         "name": "MPBZU40",
         "values": {
           "param:bore_d": "40.0375",
-          "param:outer_d": "45.0170"
+          "param:outer_d": "45.0170",
+          "param:guide_d": "44.96"
         }
       }
     },
@@ -507,7 +573,8 @@
         "name": "MPBZU50",
         "values": {
           "param:bore_d": "50.0375",
-          "param:outer_d": "55.0205"
+          "param:outer_d": "55.0205",
+          "param:guide_d": "54.96"
         }
       }
     }

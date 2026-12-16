@@ -49,6 +49,18 @@ def tables(design):
     if design == 'ofb-bronze-shoulder':
         with (path.parent / 'copper-shoulder-sizes.csv').open(newline='') as stream:
             rows += list(csv.DictReader(stream))
-    return {'sizes.csv': [['key', 'bore', 'outside', 'lengths', 'source', 'page']] + [
-        [r['type'] + r['size'], r['bore_mm'], r['outer_mm'], r['lengths_mm'],
-         r['source'], r['page']] for r in rows if r['type'] in types]}
+    result = [['key', 'bore', 'outside', 'lengths', 'source', 'page']]
+    selected = [r for r in rows if r['type'] in types]
+    result += [[r['type'] + r['size'], r['bore_mm'], r['outer_mm'], r['lengths_mm'],
+                r['source'], r['page']] for r in selected]
+    if design == 'ofb-straight':
+        from .end_details import details
+        guide = next(r for r in details('MPBZU') if r['dimension'] ==
+                     'inlet guide diameter deviation from nominal D')
+        deviation = (float(guide['lower']) + float(guide['upper']))/2
+        result[0].append('guide_d')
+        for output, row in zip(result[1:], selected):
+            diameter = float(row['outer_mm']) + (deviation if row['type'] == 'MPBZU'
+                else (float(row['outer_lower_mm']) + float(row['outer_upper_mm']))/2)
+            output.append(f'{diameter:.4f}')
+    return {'sizes.csv': result}

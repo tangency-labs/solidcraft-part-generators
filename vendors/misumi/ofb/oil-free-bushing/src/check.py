@@ -45,7 +45,7 @@ def evaluate(code, measurement, faces):
     radii = sorted({c['radius'] for c in cylinders})
     actual_bore = 2*radii[0] if len(radii) >= 2 else None
     fitted('d bore diameter', 'bore_mm', 'bore', actual_bore)
-    actual_outer = 2*radii[1] if len(radii) >= 2 else None
+    actual_outer = 2*radii[-1] if len(radii) >= 2 else None
     fitted('D cylindrical outside diameter', 'outer_mm', 'outer', actual_outer)
     wall = None if actual_bore is None or actual_outer is None else (actual_outer-actual_bore)/2
     wall_low = (float(spec['outer_mm']) + float(spec['outer_lower_mm'])
@@ -55,9 +55,17 @@ def evaluate(code, measurement, faces):
     rows.num('N radial wall', (wall_low + wall_high)/2, wall,
              (wall_high - wall_low)/2, source,
              'Nominal N with interval propagated from printed d F7 and D m6 limits.')
+    if spec['type'] == 'MPBZU':
+        guide = [r for r in radii if bore/2 + .05 < r < float(spec['outer_mm'])/2]
+        rows.num('inlet guide diameter deviation from nominal D', -.04,
+                 2*guide[0]-float(spec['outer_mm']) if len(guide) == 1 else None,
+                 .01, 'S443 2019 US p.443',
+                 'Measured coaxial guide cylinder; axial depth is appearance, approximate.')
     # Rows.gap treats a missing measurement as FAIL. These declared omissions
     # have no honest measurement, so emit explicit GAP tuples without inventing one.
     for detail in details(spec['type']):
+        if detail['dimension'] == 'inlet guide diameter deviation from nominal D':
+            continue
         limits = detail['lower'] + ' to ' + detail['upper'] + ' ' + detail['unit']
         citation = detail['source'] + ' 2019 US p.' + detail['page']
         rows.rows.append((GAP, detail['dimension'], limits, '-', '', citation,
