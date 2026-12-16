@@ -21,9 +21,9 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | Id | Document | URL | Pages used |
 |----|----------|-----|-----------|
 | S1 | HIWIN Linear Guideway catalog G99TE24-2410, chapter 2-3 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 62-75 (PDF page number = printed page + 3) |
-| S2 | HIWIN Linear Guideway catalog G99TE24-2410 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 73,75; WEH27CA channel/seal line and generic rail end-view outline |
+| S2 | HIWIN Linear Guideway catalog G99TE24-2410 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | 73-75; size 27 block bevels, channel/seal line and generic rail end-view outline |
 
-450 cited rows (448 labelled, 2 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+451 cited rows (448 labelled, 3 measured). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -477,10 +477,12 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 448 | WEH50CA rail_kg_m | 15.5 | S1 | Printed p.73 | labelled |
 | 449 | Rail schematic profile and construction channel | data/profile.csv | S2 | Printed p.75, rail end-view table | measured |
 | 450 | WEH27CA top relief depth | 0.499924 | S2 | Printed p.73 | measured |
+| 451 | Size 27 lower corner bevels | data/corners.csv | S2 | Printed pp.73-74 | measured |
 
 Data tables (every row cites a source id and page):
 
 - `data/bottom.csv`: 5 rows
+- `data/corners.csv`: 3 rows
 - `data/flange.csv`: 5 rows
 - `data/lengths.csv`: 5 rows
 - `data/profile.csv`: 195 rows
@@ -489,7 +491,7 @@ Data tables (every row cites a source id and page):
 - `data/square.csv`: 5 rows
 - `data/top-relief.csv`: 1 rows
 
-Sources hash: `sha256:5e3f43f22fbc42c34159ae998432f4f617d5d4a7d14463b73b598ecb624bfdc8` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:e7f0ad3a4e3e67135b5b5a7c11da69adda6cb65fc67fd5e4d435ca629e1b93cc` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -546,7 +548,7 @@ Sources hash: `sha256:5e3f43f22fbc42c34159ae998432f4f617d5d4a7d14463b73b598ecb62
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 18.
 
-2. **Independent review:** `review.toml`, by Independent catalog review on 2026-12-15 (448 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 449, 450.
+2. **Independent review:** `review.toml`, by Independent catalog review on 2026-12-15 (448 rows agree, 0 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 449, 450, 451.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -571,7 +573,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.we.guideway",
   "version": "0.1.3",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:5e3f43f22fbc42c34159ae998432f4f617d5d4a7d14463b73b598ecb624bfdc8"
+  "sources_hash": "sha256:e7f0ad3a4e3e67135b5b5a7c11da69adda6cb65fc67fd5e4d435ca629e1b93cc"
 }
 ```
 

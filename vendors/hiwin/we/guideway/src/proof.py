@@ -184,6 +184,7 @@ def notes(code, props, drw):
                           'and the relief floors at 26.50014 mm. The relief depth is measured, not printed; '
                           'the former 0.630 mm residual included a clipped registration datum. '
                           'This is neither a source conflict nor evidence that the drawing is not to scale here.')
+        result.append('Size 27 lower corner bevels follow the p.73-74 vectors (S2 data/corners.csv); printed H1 is preserved. Square upper corner bevels follow the measured 0.5 mm p.73 endpoints. Small rounds and the flange shoulder transitions remain unmodeled; their residuals remain visible, not excluded.')
         result += ['Rail lines below the block underside are removed: the compared section is the block alone.',
                    'DECLARED GAP: the sculpted outline, raceway profile and rounds are not modeled. '
                    'This overlay is diagnostic and establishes no drawing-match claim.',

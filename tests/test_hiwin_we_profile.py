@@ -91,3 +91,17 @@ class TopReliefTests(unittest.TestCase):
         notes = ' '.join(proof.notes('WEH27CAZAP', {}, {}))
         self.assertIn('relief floors at 26.50014', notes)
         self.assertIn('neither a source conflict', notes)
+
+class LowerCornerTests(unittest.TestCase):
+    def test_cited_bevels_only_apply_to_size_27(self):
+        commands = json.loads((ROOT / 'parametric/we-carriage/we-carriage.recipe.json').read_text())['commands']
+        for c in commands:
+            if c['command'] == 'config.row':
+                for side in ('Left', 'Right'):
+                    self.assertEqual(c['params']['values']['suppress:LowerCorner'+side],
+                                     not c['params']['name'].startswith(('WEH27', 'WEW27')))
+        with (ROOT / 'data/corners.csv').open() as stream:
+            for r in csv.DictReader(stream):
+                self.assertEqual(r['source'], 'S2')
+                self.assertGreater(float(r['height']), 0)
+                self.assertLess(float(r['land']), float(r['end']))

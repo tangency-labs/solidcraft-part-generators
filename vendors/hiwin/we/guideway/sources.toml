@@ -4044,7 +4044,7 @@ note = "Printed catalog entry; built-model validation pending."
 id = "S2"
 catalogue = "HIWIN Linear Guideway catalog G99TE24-2410"
 url = "https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf"
-pages = "73,75; WEH27CA channel/seal line and generic rail end-view outline"
+pages = "73-75; size 27 block bevels, channel/seal line and generic rail end-view outline"
 
 [[dimension]]
 id = 449
@@ -4064,3 +4064,12 @@ source = ["S2"]
 page = "Printed p.73"
 status = "measured"
 note = "Not printed. PDF page 75: top land y=551.9603 pt, relief floor y=552.672 pt; isotropic scale 1.423615950 pt/mm from W=62 and H=27, including rail base y=590.3981 pt. Left relief x=214.5972,215.8972,228.5992,229.9027 pt about center 238.7997 pt; right mirrored. Straight flanks approximate the small drawn rounds."
+
+[[dimension]]
+id = 451
+item = "Size 27 lower corner bevels"
+value = "data/corners.csv"
+status = "measured"
+source = ["S2"]
+page = "Printed pp.73-74"
+note = "Not printed. Isotropic vector calibration gives flange lower bevel (X,Z)=(29.700904,4.000701) to (30.698723,5.000001); square left bevel=(-29.701550,3.999615) to (-30.701820,5.000587). Rounded construction endpoints 29.701,30.702 and rise 1.001 mm; square right artwork is asymmetric by about 0.3 mm. Printed H1 stays 4 mm. Square upper bevels run from (30.499026,27.000059) to (30.999863,26.500627), mirrored on the left. Half stroke is about 0.146 mm."
