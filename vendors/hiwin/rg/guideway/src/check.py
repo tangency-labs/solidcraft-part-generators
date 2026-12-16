@@ -159,8 +159,13 @@ def evaluate(part, measurement, faces, counterbore_depth=None, mounting_depths=(
                 rows.num(f'rail {key} {i+1} center Y', 0, hole['origin'][1] if hole else None, .005, source)
         # Measure P and both end distances directly, rather than claiming that
         # checking centers against parameters also proves the length rule.
-        through = sorted([h for h in holes if abs(2*h['radius']-part.rail['d']) < .005],
-                         key=lambda h: h['origin'][0])
+        # The smaller measured walls are the through bores. Rank by radius
+        # before longitudinal ordering, so a displaced bore cannot swap roles
+        # with its counterbore. No expected diameter selects this evidence.
+        ranked = sorted(holes, key=lambda h: h['radius'])
+        through = sorted(ranked[:part.holes], key=lambda h: h['origin'][0])
+        if len(holes) not in (part.holes, 2*part.holes):
+            through = []
         complete = len(through) == part.holes and part.holes >= 2
         box = bodies.get('Rail', {}).get('bbox', {})
         for i in range(part.holes-1):
