@@ -281,6 +281,10 @@ def extract(page):
     for parts, size in runs:
         if len(parts)<2:
             continue
+        if not ''.join(g[2] for p in parts for g in p).strip():
+            # A run of spaces places no cell; pypdf drops it from the
+            # legacy cells, so there is nothing to split.
+            continue
         x,y = parts[0][0][:2]
         hits = [i for i,(cx,cy,t) in enumerate(legacy) if abs(cx-x)<.2 and abs(cy-y)<.2]
         if len(hits) > 1:

@@ -350,6 +350,18 @@ class GlyphStreamTests(unittest.TestCase):
         self.assertFalse(compare([dict(model='A', area='183')], printed, spec, 'example'))
         self.assertTrue(compare([dict(model='A', area='184')], printed, spec, 'example'))
 
+    def test_blank_spaced_run_places_no_cell(self):
+        # Two spaces with a wide kern between them: nothing to place.
+        cells = self.extract_stream(
+            b'BT /F1 10 Tf 1 0 0 1 60 50 Tm [( ) -3500 ( )] TJ ET '
+            b'BT /F1 10 Tf 1 0 0 1 10 90 Tm [(A) -3500 (183)] TJ ET')
+        self.assertEqual(cells, [(10, 90, 'A'), (50, 90, '183')])
+        spec = dict(csv='data/a.csv', page=1, columns={'area': 'Area'},
+                    row_pattern='A', header_y=[99, 101], key_template='{model}')
+        printed = table_rows([(10, 100, 'Model No.'), (50, 100, 'Area')] + cells, spec)
+        self.assertFalse(compare([dict(model='A', area='183')], printed, spec, 'example'))
+        self.assertTrue(compare([dict(model='A', area='184')], printed, spec, 'example'))
+
     def test_identical_overprints_remain_ambiguous(self):
         with self.assertRaisesRegex(ValueError, 'cannot locate joined text run'):
             self.extract_stream(
