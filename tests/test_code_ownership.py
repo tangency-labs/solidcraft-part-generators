@@ -1,6 +1,7 @@
 """Every listed valid code belongs to one generator's template namespace."""
 from pathlib import Path
 import unittest
+import tomllib
 
 from runtime import fieldtemplate, registry
 
@@ -12,6 +13,20 @@ EXPECTED_CLASHES = {}
 
 
 class CodeOwnership(unittest.TestCase):
+    def test_hfs_sibling_refusals_use_manifest_names(self):
+        base = ROOT / "vendors/misumi/hfs/extrusion/parametric"
+        for design in ("hfs-extrusion", "hfs-other-shapes"):
+            with self.subTest(design=design):
+                folder = base / design
+                manifest = tomllib.loads((folder / "generator.toml").read_text())
+                script = (folder / "generator.rhai").read_text()
+                # Match SolidCraft's no-match message, including code backticks.
+                expected = ('refuse("invalid", "`" + shown + "` is not a '
+                            + manifest["name"] + ' ordering code");')
+                refusals = [line.strip() for line in script.splitlines()
+                            if " ordering code" in line and "refuse(" in line]
+                self.assertEqual(refusals, [expected])
+
     def test_valid_codes_have_no_foreign_design(self):
         generators = registry.generators()
         self.assertTrue(generators, "No generators discovered")
