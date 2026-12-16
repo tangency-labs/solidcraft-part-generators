@@ -236,6 +236,19 @@ class RegionTests(unittest.TestCase):
             self.assertNotEqual(printed_value(value, {'thousands': True}), normalize('4000'))
 
 
+    def test_power_of_ten_notation_is_exact(self):
+        from runtime.table_check import printed_value
+        rule = {'power_of_ten': True}
+        self.assertEqual(printed_value('0.742x10^4', rule), normalize('7420.0'))
+        self.assertEqual(printed_value('1.358 x10^4', rule), normalize('13580'))
+        self.assertEqual(printed_value('5x10^-2', rule), normalize('0.05'))
+        self.assertEqual(printed_value('27.3 X 10^4', rule), normalize('273000'))
+        self.assertNotEqual(printed_value('0.742x10^4', rule), normalize('7421'))
+        self.assertNotEqual(printed_value('0.742x10^3', rule), normalize('7420'))
+        for value in ['7420', '0.742x10', '0.742x10^', 'x10^4']:
+            self.assertIsInstance(printed_value(value, rule), tuple)
+
+
 class LooseningRulesStillFail(unittest.TestCase):
     """Every normalizing option must still fail a real misread, end to end through compare()."""
 
@@ -243,6 +256,13 @@ class LooseningRulesStillFail(unittest.TestCase):
         spec = dict(csv='data/a.csv', page=1, key_template='{model}', columns={column: column},
                     rules={column: rule} if rule else {})
         return compare([{'model': 'A', column: ours}], {'A': {column: printed}}, spec, 'example')
+
+    def test_power_of_ten(self):
+        rule = {'power_of_ten': True}
+        self.assertFalse(self.check('7420.0', '0.742x10^4', rule))
+        self.assertTrue(self.check('7420.0', '0.743x10^4', rule))   # different printed digits
+        self.assertTrue(self.check('7420.0', '0.742x10^5', rule))   # different exponent
+        self.assertTrue(self.check('7420.0', '7420', rule))         # undeclared notation
 
     def test_coarse_pitch(self):
         rule = {'coarse_pitch': True}
