@@ -1,10 +1,10 @@
 reviewer_kind = "ai"
-reviewer = "independent catalog reviewer"
+reviewer = "independent catalog re-read"
 author = "generator author"
-date = "2026-12-15"
-commit = "9d8a55e8df49d80061dc5907ced503e8b030d5db"
-sources_hash = "sha256:797953fe9ddafc17d8db56a0b0dabb0ab607ba607eecc891b019ac22efbf8f2a"
-method = "Read local page images and extracted text for pages 294-301; compared printed dimensions, availability and material tables; independently extracted vector bounds from PDFs; re-derived axial stations. No geometry build performed."
+date = "2026-12-16"
+commit = "13b54a778f0dfb54dcf4dc28f000db8967770d17"
+sources_hash = "sha256:594e6411a554ee613ed2cccd295887d8cc3215501ab450bf1fa7e4dcf2dcc31c"
+method = "Read local catalog PNGs and text, pp.294-301; compared printed cells and ordering restrictions, checked PDF vector spans independently, and re-derived axial stations. No geometry build."
 
 [[row]]
 id = 1
@@ -1773,83 +1773,83 @@ note = "Thick sleeve MB M8 x 6: 6; compared with S297, 297: Alterations accessor
 
 [[row]]
 id = 2405
-verdict = "agree"
-note = "bore surface roughness: 1.6; compared with S294, 294: standard and long sleeve drawings."
+verdict = "corrected"
+note = "bore surface roughness: 1.6; compared with S294, 294: standard and long sleeve drawings. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2406
-verdict = "agree"
-note = "mounting face surface roughness: 1.6; compared with S294, 294: standard and long sleeve drawings."
+verdict = "corrected"
+note = "mounting face surface roughness: 1.6; compared with S294, 294: standard and long sleeve drawings. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2407
-verdict = "agree"
-note = "general surface roughness: 6.3; compared with S294, 294: standard and long sleeve drawings."
+verdict = "corrected"
+note = "general surface roughness: 6.3; compared with S294, 294: standard and long sleeve drawings. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2408
-verdict = "agree"
-note = "bore perpendicularity diameter: 0.02; compared with S294, 294: standard and long sleeve drawings."
+verdict = "corrected"
+note = "bore perpendicularity diameter: 0.02; compared with S294, 294: standard and long sleeve drawings. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2409
-verdict = "agree"
-note = "standard set-screw tap count: 2; compared with S294, 294: standard and long sleeve drawings."
+verdict = "corrected"
+note = "standard set-screw tap count: 2; compared with S294, 294: standard and long sleeve drawings. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2410
-verdict = "agree"
-note = "long sleeve D16 and larger set-screw tap count: 4; compared with S294, 294: standard and long sleeve drawings."
+verdict = "corrected"
+note = "long sleeve D16 and larger set-screw tap count: 4; compared with S294, 294: standard and long sleeve drawings. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2411
-verdict = "agree"
-note = "bore surface roughness: 1.6; compared with S296, 296: standard and long sleeve drawings."
+verdict = "corrected"
+note = "bore surface roughness: 1.6; compared with S296, 296: standard and long sleeve drawings. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2412
-verdict = "agree"
-note = "mounting face surface roughness: 1.6; compared with S296, 296: standard and long sleeve drawings."
+verdict = "corrected"
+note = "mounting face surface roughness: 1.6; compared with S296, 296: standard and long sleeve drawings. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2413
-verdict = "agree"
-note = "general surface roughness: 6.3; compared with S296, 296: standard and long sleeve drawings."
+verdict = "corrected"
+note = "general surface roughness: 6.3; compared with S296, 296: standard and long sleeve drawings. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2414
-verdict = "agree"
-note = "bore perpendicularity diameter: 0.02; compared with S296, 296: standard and long sleeve drawings."
+verdict = "corrected"
+note = "bore perpendicularity diameter: 0.02; compared with S296, 296: standard and long sleeve drawings. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2415
-verdict = "agree"
-note = "standard set-screw tap count: 2; compared with S296, 296: standard and long sleeve drawings."
+verdict = "corrected"
+note = "standard set-screw tap count: 2; compared with S296, 296: standard and long sleeve drawings. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2416
-verdict = "agree"
-note = "long sleeve D16 and larger set-screw tap count: 4; compared with S296, 296: standard and long sleeve drawings."
+verdict = "corrected"
+note = "long sleeve D16 and larger set-screw tap count: 4; compared with S296, 296: standard and long sleeve drawings. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2417
-verdict = "agree"
-note = "long sleeve second axial tap station: formula or spans in source note; compared with S294, 294: long sleeve D16 and larger side view. Re-derived second station: 30 mm for D12; 32/38 mm for larger standard long sleeves; 32/38/50 mm for thick long sleeves."
+verdict = "corrected"
+note = "long sleeve second axial tap station: derived or measured as documented; compared with S294, 294: long sleeve D16 and larger side view. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2418
-verdict = "agree"
-note = "long sleeve second axial tap station: formula or spans in source note; compared with S296, 296: long sleeve D16 and larger side view. Re-derived second station: 30 mm for D12; 32/38 mm for larger standard long sleeves; 32/38/50 mm for thick long sleeves."
+verdict = "corrected"
+note = "long sleeve second axial tap station: derived or measured as documented; compared with S296, 296: long sleeve D16 and larger side view. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2419
-verdict = "agree"
-note = "round flange set-screw angular separation: 90; compared with S294, 294: round flange front view."
+verdict = "corrected"
+note = "round flange set-screw angular separation: 90; compared with S294, 294: round flange front view. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2420
-verdict = "agree"
-note = "round flange set-screw angular separation: 90; compared with S296, 296: round flange front view."
+verdict = "corrected"
+note = "round flange set-screw angular separation: 90; compared with S296, 296: round flange front view. Corrected stale omission/GAP note: nominal taps are modeled and measured; manufacturing requirements and helices remain gaps."
 
 [[row]]
 id = 2500
@@ -2009,19 +2009,19 @@ note = "Thick square flange 50 width K: 90; compared with S296, 296: standard an
 [[row]]
 id = 4000
 verdict = "agree"
-note = "round front schematic calibration spans: formula or spans in source note; compared with S294, 294: front view. Independently extracted outer path bounds and opposing mounting-circle centers from the cited PDF; all three spans match to 0.0001 pt."
+note = "round front schematic calibration spans: derived or measured as documented; compared with S294, 294: front view."
 
 [[row]]
 id = 4001
 verdict = "agree"
-note = "thick_round front schematic calibration spans: formula or spans in source note; compared with S296, 296: front view. Independently extracted outer path bounds and opposing mounting-circle centers from the cited PDF; all three spans match to 0.0001 pt."
+note = "thick_round front schematic calibration spans: derived or measured as documented; compared with S296, 296: front view."
 
 [[row]]
 id = 4002
 verdict = "agree"
-note = "square front schematic calibration spans: formula or spans in source note; compared with S294, 294: front view. Independently extracted outer path bounds and opposing mounting-circle centers from the cited PDF; all three spans match to 0.0001 pt."
+note = "square front schematic calibration spans: derived or measured as documented; compared with S294, 294: front view."
 
 [[row]]
 id = 4003
 verdict = "agree"
-note = "thick_square front schematic calibration spans: formula or spans in source note; compared with S296, 296: front view. Independently extracted outer path bounds and opposing mounting-circle centers from the cited PDF; all three spans match to 0.0001 pt."
+note = "thick_square front schematic calibration spans: derived or measured as documented; compared with S296, 296: front view."

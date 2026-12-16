@@ -3122,7 +3122,7 @@ value = 1.6
 status = "labelled"
 source = ["S294"]
 page = "294: standard and long sleeve drawings"
-note = "Bore surface texture symbol. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+note = "Bore surface texture symbol. Manufacturing requirements remain runtime GAP rows; nominal set-screw tap cylinders are measured by the checker."
 
 [[dimension]]
 id = 2406
@@ -3131,7 +3131,7 @@ value = 1.6
 status = "labelled"
 source = ["S294"]
 page = "294: standard and long sleeve drawings"
-note = "Mounting face surface texture symbol. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+note = "Mounting face surface texture symbol. Manufacturing requirements remain runtime GAP rows; nominal set-screw tap cylinders are measured by the checker."
 
 [[dimension]]
 id = 2407
@@ -3140,7 +3140,7 @@ value = 6.3
 status = "labelled"
 source = ["S294"]
 page = "294: standard and long sleeve drawings"
-note = "General surface texture symbol with local exceptions. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+note = "General surface texture symbol with local exceptions. Manufacturing requirements remain runtime GAP rows; nominal set-screw tap cylinders are measured by the checker."
 
 [[dimension]]
 id = 2408
@@ -3149,7 +3149,7 @@ value = 0.02
 status = "labelled"
 source = ["S294"]
 page = "294: standard and long sleeve drawings"
-note = "Diameter tolerance zone relative to mounting face. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+note = "Diameter tolerance zone relative to mounting face. Manufacturing requirements remain runtime GAP rows; nominal set-screw tap cylinders are measured by the checker."
 
 [[dimension]]
 id = 2409
@@ -3158,7 +3158,7 @@ value = 2
 status = "labelled"
 source = ["S294"]
 page = "294: standard and long sleeve drawings"
-note = "Standard side view and long sleeve D12 side view. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+note = "Standard side view and long sleeve D12 side view. Manufacturing requirements remain runtime GAP rows; nominal set-screw tap cylinders are measured by the checker."
 
 [[dimension]]
 id = 2410
@@ -3167,7 +3167,7 @@ value = 4
 status = "labelled"
 source = ["S294"]
 page = "294: standard and long sleeve drawings"
-note = "Long sleeve D16 and larger side view. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+note = "Long sleeve D16 and larger side view. Manufacturing requirements remain runtime GAP rows; nominal set-screw tap cylinders are measured by the checker."
 
 [[dimension]]
 id = 2411
@@ -3176,7 +3176,7 @@ value = 1.6
 status = "labelled"
 source = ["S296"]
 page = "296: standard and long sleeve drawings"
-note = "Bore surface texture symbol. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+note = "Bore surface texture symbol. Manufacturing requirements remain runtime GAP rows; nominal set-screw tap cylinders are measured by the checker."
 
 [[dimension]]
 id = 2412
@@ -3185,7 +3185,7 @@ value = 1.6
 status = "labelled"
 source = ["S296"]
 page = "296: standard and long sleeve drawings"
-note = "Mounting face surface texture symbol. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+note = "Mounting face surface texture symbol. Manufacturing requirements remain runtime GAP rows; nominal set-screw tap cylinders are measured by the checker."
 
 [[dimension]]
 id = 2413
@@ -3194,7 +3194,7 @@ value = 6.3
 status = "labelled"
 source = ["S296"]
 page = "296: standard and long sleeve drawings"
-note = "General surface texture symbol with local exceptions. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+note = "General surface texture symbol with local exceptions. Manufacturing requirements remain runtime GAP rows; nominal set-screw tap cylinders are measured by the checker."
 
 [[dimension]]
 id = 2414
@@ -3203,7 +3203,7 @@ value = 0.02
 status = "labelled"
 source = ["S296"]
 page = "296: standard and long sleeve drawings"
-note = "Diameter tolerance zone relative to mounting face. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+note = "Diameter tolerance zone relative to mounting face. Manufacturing requirements remain runtime GAP rows; nominal set-screw tap cylinders are measured by the checker."
 
 [[dimension]]
 id = 2415
@@ -3212,7 +3212,7 @@ value = 2
 status = "labelled"
 source = ["S296"]
 page = "296: standard and long sleeve drawings"
-note = "Standard side view and long sleeve D12 side view. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+note = "Standard side view and long sleeve D12 side view. Manufacturing requirements remain runtime GAP rows; nominal set-screw tap cylinders are measured by the checker."
 
 [[dimension]]
 id = 2416
@@ -3221,7 +3221,7 @@ value = 4
 status = "labelled"
 source = ["S296"]
 page = "296: standard and long sleeve drawings"
-note = "Long sleeve D16 and larger side view. Runtime GAP: manufacturing requirement or omitted taps; no measured pass claimed."
+note = "Long sleeve D16 and larger side view. Manufacturing requirements remain runtime GAP rows; nominal set-screw tap cylinders are measured by the checker."
 
 [[dimension]]
 id = 2417
@@ -3229,7 +3229,7 @@ item = "long sleeve second axial tap station"
 status = "derived"
 source = ["S294"]
 page = "294: long sleeve D16 and larger side view"
-note = "Two consecutive printed l1 intervals locate the second station at 2*l1 from the mounting face. Each size uses its cited long_screw_at value, without a drawn-only measurement or adjustment. Runtime GAP because taps are omitted."
+note = "Two consecutive printed l1 intervals locate the second station at 2*l1 from the mounting face. Each size uses its cited long_screw_at value, without a drawn-only measurement or adjustment. Nominal set-screw tap cylinders are measured by the checker; thread helices remain a GAP."
 
 [[dimension]]
 id = 2418
@@ -3237,7 +3237,7 @@ item = "long sleeve second axial tap station"
 status = "derived"
 source = ["S296"]
 page = "296: long sleeve D16 and larger side view"
-note = "Two consecutive printed l1 intervals locate the second station at 2*l1 from the mounting face. Each size uses its cited long_screw_at value, without a drawn-only measurement or adjustment. Runtime GAP because taps are omitted."
+note = "Two consecutive printed l1 intervals locate the second station at 2*l1 from the mounting face. Each size uses its cited long_screw_at value, without a drawn-only measurement or adjustment. Nominal set-screw tap cylinders are measured by the checker; thread helices remain a GAP."
 
 [[dimension]]
 id = 2419
@@ -3246,7 +3246,7 @@ value = 90
 status = "labelled"
 source = ["S294"]
 page = "294: round flange front view"
-note = "Degrees between the two radial set-screw directions. Runtime GAP because taps are omitted; absolute angular placement is not inferred from this label."
+note = "Degrees between the two radial set-screw directions. Nominal set-screw tap cylinders are measured by the checker; absolute angular placement is not inferred from this label."
 
 [[dimension]]
 id = 2420
@@ -3255,7 +3255,7 @@ value = 90
 status = "labelled"
 source = ["S296"]
 page = "296: round flange front view"
-note = "Degrees between the two radial set-screw directions. Runtime GAP because taps are omitted; absolute angular placement is not inferred from this label."
+note = "Degrees between the two radial set-screw directions. Nominal set-screw tap cylinders are measured by the checker; absolute angular placement is not inferred from this label."
 
 [[dimension]]
 id = 2500
