@@ -552,7 +552,6 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 Data tables (every row cites a source id and page):
 
 - `data/block-patterns.csv`: 8 rows
-- `data/conflicts.csv`: 4 rows
 - `data/dimensions.csv`: 212 rows
 - `data/lubrication.csv`: 3 rows
 - `data/mounting.csv`: 4 rows
@@ -561,7 +560,7 @@ Data tables (every row cites a source id and page):
 - `data/seals.csv`: 4 rows
 - `data/sections.csv`: 232 rows
 
-Sources hash: `sha256:059312021722196cf15d87451b73086af50290b211711df80c92ccc2ec732fd1` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:a52d590c5ed796cbc3d6c721eef34b21adbab01c2b288133a2ba37e794f2ab08` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -570,7 +569,7 @@ Sources hash: `sha256:059312021722196cf15d87451b73086af50290b211711df80c92ccc2ec
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 14.
 
-2. **Independent review:** `review.toml`, by Independent catalog reviewer (AI) on 2026-12-15 (278 rows agree, 0 corrected). NOT counted: rows not signed off: 36, 88, 141, 195, 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer (AI) on 2026-12-15 (282 rows agree, 0 corrected). NOT counted: rows not signed off: 285, 286, 287, 288, 289, 290, 291, 292, 293, 294, 295, 296, 297, 298, 299, 300, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 351, 352, 353, 354, 355, 356, 357, 358, 359, 360, 361, 362, 363, 364, 365, 366, 367, 368, 369, 370, 371, 372, 373, 374, 375, 376, 377, 378, 379, 380, 381, 382, 383, 384, 385, 386, 387, 388, 389, 390, 391, 392, 393, 394, 395, 396, 397, 398, 399, 400, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445, 446, 447, 448, 449, 450, 451, 452, 453, 454, 455, 456, 457, 458, 459, 460, 461, 462, 463, 464, 465, 466, 467, 468, 469, 470, 471, 472, 473, 474, 475, 476, 477, 478, 479, 480, 481, 482, 483, 484, 485, 486, 487, 488, 489, 490, 491, 492, 493, 494, 495, 496, 497, 498, 499, 500, 501, 502, 503, 504, 505, 506, 507, 508, 509, 510, 511, 512, 513, 514, 515, 516.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -580,7 +579,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
 - T1 flange thickness (p.130) is a declared gap when the reported faces do not establish the access ceiling; no pass credit is granted.
 - Block outline, rail section, rail clearance, end caps, side screw holes and grease fitting are read from the end views or approximate; they carry no dimension check.
 - H35, W21 and W27 block outlines are scaled from a shared drawing between printed dimensions.
-- Seals, scrapers, lubrication recess, reinforced caps (RC) and drill points are not modeled. Preload and precision do not change the geometry.
+- Top port recess diameter and depth are appearance, approximate. Seals, scrapers, reinforced caps (RC) and drill points are not modeled. Preload and precision do not change the geometry.
 - Block positions along the rail are a display choice (equal gaps).
 - No material density is cited: block and rail masses are declared gaps.
 - Mating-support fillet limits and shoulder heights on p.127 are declared gaps; mating supports are not modeled.
@@ -593,7 +592,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.qw.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:059312021722196cf15d87451b73086af50290b211711df80c92ccc2ec732fd1"
+  "sources_hash": "sha256:a52d590c5ed796cbc3d6c721eef34b21adbab01c2b288133a2ba37e794f2ab08"
 }
 ```
 

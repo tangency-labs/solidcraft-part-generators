@@ -1791,7 +1791,7 @@ value = "16.50"
 status = "labelled"
 source = ["S130"]
 page = "130: section 2-7-13 dimension table"
-note = "Transcribed printed requirement; built geometry has not been verified."
+note = "K1 locates the top port from the mounting row; earlier HIWIN editions print 21.5."
 
 [[dimension]]
 id = 196

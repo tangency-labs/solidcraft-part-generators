@@ -248,6 +248,8 @@ def fake_block(part, start=0.0):
         inner = middle + sign * v['L1'] / 2
         faces += [plane(-v['W'] / 2 + 1, inner, v['H'] - .1, [0, sign, 0]),
                   plane(-v['W'] / 2 + 1, inner + sign * .3, v['H'] - .1, [0, -sign, 0])]
+        if spec['K1'] != '-':
+            faces.append(bore(2, 0, middle + sign * (v['C'] / 2 + float(spec['K1']))))
         for x in (-v['W'] / 2, v['W'] / 2):
             faces.append(bore(3, x, middle + sign * (v['L1'] / 2 + v['K2']), v['H'] - v['H3'], (1, 0, 0)))
     block = body(-v['W'] / 2, v['W'] / 2, start, start + length, v['H1'], v['H'])
@@ -520,7 +522,7 @@ class QWMeasurementTests(unittest.TestCase):
                     self.assertTrue(any(n == wanted or n.startswith(wanted + ' ') for n in names),
                                     (label, names))
                 conflicts = {r[1] for r in rows.rows if r[0] == 'CONFLICT'}
-                expected = {'K1 end 1', 'K1 end 2'} if part.size in ('21', '35') else set()
+                expected = set()
                 self.assertEqual(conflicts, expected)
 
     def test_block_defects_fail(self):
@@ -544,6 +546,24 @@ class QWMeasurementTests(unittest.TestCase):
                         face['cylinder']['origin'][2] -= 1
                 self.assertIn('H3 end 1', self.failures(evaluate(part, measurement, moved, nipple)))
                 self.assertTrue(self.failures(evaluate(part, {}, [], None)))
+
+    def test_top_port_defects_do_not_change_side_screw_measurements(self):
+        part = qw.parse('QWW35CCZAC')
+        measurement, faces, nipple = fake_block(part)
+        ports = [f for f in faces if tuple(f.get('cylinder', {}).get('axis', ())) == (0, 0, 1)
+                 and f['cylinder']['origin'][0] == 0
+                 and abs(f['cylinder']['origin'][1] - part.block_length / 2) > float(part.spec['L1']) / 2]
+        self.assertEqual(len(ports), 2)
+        for port in ports:
+            port['cylinder']['origin'][1] += .1
+        failures = self.failures(self.check.evaluate_block(part, measurement, faces, nipple))
+        self.assertIn('K1 end 1', failures)
+        self.assertIn('K1 end 2', failures)
+        self.assertNotIn('K2 end 1', failures)
+        self.assertNotIn('H3 end 1', failures)
+        missing = [f for f in faces if f is not ports[0]]
+        self.assertIn('top port count', self.failures(
+            self.check.evaluate_block(part, measurement, missing, nipple)))
 
     def test_side_screw_axes_must_be_at_opposite_ends(self):
         for code in all_block_codes():

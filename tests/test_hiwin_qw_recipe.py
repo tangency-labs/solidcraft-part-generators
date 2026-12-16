@@ -187,6 +187,39 @@ class RecipeTests(unittest.TestCase):
                 nipple_bottom = v['assembly_height'] - v['height_h2'] - v['nipple_d'] / 2
                 self.assertGreater(nipple_bottom, v['rail_height'])
 
+    def test_top_ports_are_distinct_from_side_screws_and_inside_each_cap(self):
+        for design, model in itertools.product(DESIGNS, MODELS):
+            v = values_for(model, design)
+            v.update(top_port_d=2.0, top_port_depth=.5)
+            cmds = commands(design)
+            ports = [c['params'] for c in cmds if c['params'].get('name', '').startswith('TopPort')]
+            row = next(c['params']['values'] for c in cmds
+                       if c['command'] == 'config.row' and c['params']['name'] == model)
+            active = [p for p in ports if not row['suppress:' + p['name']]]
+            self.assertEqual(len(active), 0 if '17' in model else 2)
+            for port in active:
+                self.assertEqual(port['axis'], 'Z')
+                self.assertIn('end_offset_k1', port['base'][1])
+                self.assertNotIn('end_offset_k2', port['base'][1])
+                y = number(port['base'][1], v)
+                r = v['top_port_d'] / 2
+                cap = (v['block_length'] - v['body_length']) / 2
+                self.assertEqual(number(port['base'][0], v), 0)
+                if port['name'].endswith('Front'):
+                    self.assertGreater(y - r, 0)
+                    self.assertLess(y + r, cap - .3)
+                else:
+                    self.assertGreater(y - r, v['block_length'] - cap + .3)
+                    self.assertLess(y + r, v['block_length'])
+            for c in cmds:
+                if c['params'].get('name', '').startswith('SideHole'):
+                    self.assertEqual(c['params']['axis'], 'X')
+                    self.assertIn('end_offset_k2', c['params']['base'][1])
+            if design == 'qw-assembly':
+                pattern = next(c for c in cmds if c['params'].get('name') == 'MoreBlocks')
+                self.assertIn('Block', pattern['params']['bodies'])
+                self.assertLess(max(cmds.index(c) for c in cmds if c['params'] in ports), cmds.index(pattern))
+
     def test_rail_holes_are_one_counterbored_hole_patterned(self):
         for design in ('qw-assembly',):
             by_name = {c['params'].get('name'): c['params'] for c in commands(design)}
@@ -202,7 +235,7 @@ class RecipeTests(unittest.TestCase):
                     if c['command'] == 'config.row'}
             self.assertEqual(set(rows), set(MODELS))
             for model, values in rows.items():
-                self.assertEqual({k: v for k, v in values.items() if k.startswith('suppress:')},
+                self.assertEqual({k: v for k, v in values.items() if k in ('suppress:Pocket', 'suppress:Pockets')},
                                  {'suppress:Pocket': model.startswith('QWH'),
                                   'suppress:Pockets': model.startswith('QWH')})
 
@@ -243,7 +276,10 @@ class RecipeTests(unittest.TestCase):
         for c in commands('qw-assembly'):
             if c['command'] == 'config.row':
                 for key, value in c['params']['values'].items():
-                    if key.startswith('param:'):
+                    if key == 'param:end_offset_k1':
+                        expected = table('qw-assembly', 'blocks')[c['params']['name']]['end_offset_k1']
+                        self.assertEqual(value, expected.replace('-', '0'))
+                    elif key.startswith('param:'):
                         self.assertEqual(value, rails[c['params']['name'][3:5]][key[6:]])
 
     def test_script_size_and_no_fillets(self):

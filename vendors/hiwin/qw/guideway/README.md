@@ -23,7 +23,7 @@ the rail.
 - Rail: the drawn end section (bottom relief, chamfers, ball grooves) and the printed counterbored holes at pitch P,
   two rows WB apart, with equal end distances (p.128, Eq. 2.3).
 - Block: the drawn end outline, the mounting holes (thread diameter and depth, drawn hole depth; flange thickness T1
-  and a clearance for bolts from below on flange blocks), end-cap joints L1 apart, side screw holes (K2, H3) and the
+  and a clearance for bolts from below on flange blocks), end-cap joints L1 apart, top ports (K1, except size 17), side screw holes (K2, H3) and the
   grease fitting stub (G, H2).
 - Rail with blocks: the same two, with the blocks spaced by equal gaps. The spacing is a display choice.
   Assembly H and H1 are also checked relative to the measured rail base, so a displaced rail cannot
@@ -32,26 +32,14 @@ the rail.
 
 Sections are read from the vector end views on pp.129-130 (`data/sections.csv`) and carry no dimension check. H35 is
 scaled from the drawing it shares with H27, and W21 and W27 from the drawing they share with W35, piecewise between
-printed dimensions. The clearance between rail and block, the grease fitting and side hole diameters, the bolt
+printed dimensions. The clearance between rail and block, the grease fitting and side hole diameters, the top port recess diameter and depth, the bolt
 clearance under the flange and the joint grooves are approximate.
 
-Not modeled: seals and scrapers (p.125), the optional top lubrication recess (p.124), reinforced caps, drill points.
+Not modeled: seals and scrapers (p.125), reinforced caps, drill points.
 The installation limits on p.127 describe the mating support, not this part.
 
-## Declared conflicts and gaps
+## Declared gaps
 
-- Four printed K1 values do not fit the other lengths in their own table row, (L1 - C) / 2 + K2. The model follows L1, C and
-  K2, and every K1 row of these blocks is shown as CONFLICT (`data/conflicts.csv`):
-
-  | Block | K1 printed (G99TE24-2410, pp.129-130) | K1 from L1, C and K2 |
-  |---|---|---|
-  | QWH21CA | 14.68 | 15.00 |
-  | QWH35CA | 21.50 | 22.00 |
-  | QWW21CC | 9.68 | 10.00 |
-  | QWW35CC | 16.50 | 17.00 |
-
-  Other HIWIN editions do not resolve it. The 2013 English edition (G99TE17-1306, size 35 compared) and the 2020 German edition
-  print the same L1, C and K2; they print the same K1 except for QWW35CC, where they print 21.5, which does not fit either.
 - T1 flange thickness (S130 p.130) remains a GAP when the reported faces do not establish the access ceiling.
   Cylinder origins and split-face centroids alone do not establish the pocket height.
 - No material density is printed, so block and rail masses are GAP rows.

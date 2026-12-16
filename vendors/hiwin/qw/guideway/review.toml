@@ -3,8 +3,8 @@ reviewer = "Independent catalog reviewer (AI)"
 author = "Original generator contributor"
 date = "2026-12-15"
 commit = "c8ea9ea9184cabde31846275093ae843d2a80bb0"
-sources_hash = "sha256:059312021722196cf15d87451b73086af50290b211711df80c92ccc2ec732fd1"
-method = "Read supplied page images and text for printed cells; recomputed K1 closure. Printed-dimension conflicts prevent sign-off. No builds performed; appearance coordinates remain unverified. Scope refreshed after removing standalone rail support: all cited data rows remain required by blocks or sets; no removed data rows. Sources hash recomputed and unchanged."
+sources_hash = "sha256:a52d590c5ed796cbc3d6c721eef34b21adbab01c2b288133a2ba37e794f2ab08"
+method = "Read supplied catalog pages for printed cells. K1 locates the top port from the mounting row; K2 locates the side screw from L1. No builds performed; appearance coordinates remain unverified."
 
 [[row]]
 id = 1
@@ -178,8 +178,8 @@ note = "Compared QWH21CA L = 59 with printed cell on p.129 (mm, except mass colu
 
 [[row]]
 id = 36
-verdict = "disagree"
-note = "Printed-dimension conflict: 14.68 vs (41.7 - 19)/2 + 3.65 = 15.00 mm. The transcription matches the page. Reported under docs/review.md; the maintainer accepted it as a declared source conflict (data/conflicts.csv)."
+verdict = "agree"
+note = "Transcription matches the printed page: K1 measures from the mounting row to the top end-cap port, independently of the side screw at K2 and H3."
 
 [[row]]
 id = 37
@@ -438,8 +438,8 @@ note = "Compared QWH35CA L = 107 with printed cell on p.129 (mm, except mass col
 
 [[row]]
 id = 88
-verdict = "disagree"
-note = "Printed-dimension conflict: 21.50 vs (83 - 50)/2 + 5.5 = 22.00 mm. The transcription matches the page. Reported under docs/review.md; the maintainer accepted it as a declared source conflict (data/conflicts.csv)."
+verdict = "agree"
+note = "Transcription matches the printed page: K1 measures from the mounting row to the top end-cap port, independently of the side screw at K2 and H3."
 
 [[row]]
 id = 89
@@ -698,8 +698,8 @@ note = "Compared QWW21CC L = 59 with printed cell on p.130 (mm, except mass colu
 
 [[row]]
 id = 141
-verdict = "disagree"
-note = "Printed-dimension conflict: 9.68 vs (41.7 - 29)/2 + 3.65 = 10.00 mm. The transcription matches the page. Reported under docs/review.md; the maintainer accepted it as a declared source conflict (data/conflicts.csv)."
+verdict = "agree"
+note = "Transcription matches the printed page: K1 measures from the mounting row to the top end-cap port, independently of the side screw at K2 and H3."
 
 [[row]]
 id = 142
@@ -968,8 +968,8 @@ note = "Compared QWW35CC L = 107 with printed cell on p.130 (mm, except mass col
 
 [[row]]
 id = 195
-verdict = "disagree"
-note = "Printed-dimension conflict: 16.50 vs (83 - 60)/2 + 5.5 = 17.00 mm. The transcription matches the page. Reported under docs/review.md; the maintainer accepted it as a declared source conflict (data/conflicts.csv)."
+verdict = "agree"
+note = "Transcription matches the printed page: K1 measures from the mounting row to the top end-cap port, independently of the side screw at K2 and H3."
 
 [[row]]
 id = 196

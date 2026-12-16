@@ -10,7 +10,6 @@ from runtime.check import GAP, Rows, hole_cylinders, run_measure
 from .catalogue import BLOCK_PATTERNS, DIMENSIONS, read
 
 TOL = .005
-CONFLICTS = {(r['profile'], r['row']): r['why'] for r in read('conflicts.csv')}
 
 
 def require_supported(part):
@@ -278,7 +277,7 @@ def evaluate_block(part, measurement, faces, nipple=None):
                  'Drawn-only: the plan view centers the middle column')
     spacing = (centres[per_row][1] - centres[0][1]) if valid else None
 
-    # Side screw holes (axis X) locate K1, K2 and H3.
+    # Side screw holes (axis X) locate K2 and H3.
     sides = sorted((h for h in hole_cylinders(faces) if abs(h['axis'][0]) > .999),
                    key=lambda h: h['origin'][1])
     # A hole on each face shares one axis line: two representatives, one per end.
@@ -292,13 +291,21 @@ def evaluate_block(part, measurement, faces, nipple=None):
         rows.num(f'H3 end {i+1}', float(spec['H3']), top - point[2] if point and ok else None, TOL, source)
         rows.num(f'K2 end {i+1}', float(spec['K2']),
                  offset - length1 / 2 if offset is not None and length1 is not None else None, TOL, source)
-        if spec['K1'] != '-':
-            got = offset - spacing / 2 if offset is not None and spacing is not None else None
-            why = CONFLICTS.get((part.model, 'K1'))
-            if why:
-                rows.conflict(f'K1 end {i+1}', float(spec['K1']), got, TOL, source, why)
-            else:
-                rows.num(f'K1 end {i+1}', float(spec['K1']), got, TOL, source)
+
+    # Top ports have Z axes on the block center line; K1 starts at the mounting row.
+    ports = sorted((h for h in hole_cylinders(faces)
+                    if abs(h['axis'][2]) > .999 and abs(h['origin'][0]) < TOL
+                    and ok and abs(h['origin'][1] - middle) > float(spec['L1']) / 2),
+                   key=lambda h: h['origin'][1])
+    expected = 0 if spec['K1'] == '-' else 2
+    rows.eq('top port count', expected, len(ports), source)
+    for i in range(expected):
+        point = ports[i]['origin'] if len(ports) == expected else None
+        sign = -1 if i == 0 else 1
+        offset = sign * (point[1] - middle) if point and ok else None
+        rows.num(f'K1 end {i+1}', float(spec['K1']),
+                 offset - spacing / 2 if offset is not None and spacing is not None else None,
+                 TOL, source)
 
     low, high = bounds(nipple)
     fitted = bool(low and high and ok)
