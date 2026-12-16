@@ -43,7 +43,7 @@ def problems(commands):
                 # Scientific notation is a number, not an identifier named e.
                 expression = re.sub(r'\b\d+(?:\.\d*)?(?:[eE][+-]?\d+)?\b', '', expression)
                 for name in re.findall(r'[A-Za-z_][A-Za-z_0-9]*', expression):
-                    if name not in declared:
+                    if name not in declared and name != 'sqrt':
                         errors.append((index, field, name))
         if op == 'parameters.add':
             declared.add(params['name'])

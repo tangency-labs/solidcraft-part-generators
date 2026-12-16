@@ -20,7 +20,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 |----|----------|-----|-----------|
 | S7 | HIWIN "Linear Guideway" catalog, form G99TE24-2410 (2024), HG Series, Heavy Load Ball Type (section 2-1); page numbers are the printed ones, PDF page = printed + 3 | https://hiwin.com/wp-content/uploads/2026/08/HIWIN-Linear-Guideway-Catalog-1.pdf | p.22-23 (2-1-3 model number), p.37 (2-1-12, Table 2-1-27 rail lengths, Eq. 2.1), p.38-43 (2-1-13 dimension tables (1)-(6), including (2) HGL on p.39) |
 
-16 cited rows (3 approximate, 1 measured, 12 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
+17 cited rows (3 approximate, 2 measured, 12 published). "labeled" / "published" = a number printed in the catalog; "measured" = read from the vertex coordinates of the published vector drawing; "derived" = computed from labeled numbers; "approximate" = an estimate, shown only as appearance or as an illustration choice.
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
@@ -40,6 +40,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 | 89 | Block T (side face step below the top), T1 (flange thickness, HGW) and T2 (boss thickness at the mounting holes, HGW B and C) |  | S7 | p.38-42 | published |
 | 90 | Unprinted profile features: side step depth into the face (0.305 mm HGH/HGL, 0.697 mm HGW at size 25), flange body width (0.77 W), end-cap width below the flange (46.4/70 W), screw clearance below each flange hole (11/8 M) |  | S7 | p.38, p.42 | approximate |
 | 91 | Rail raceways, waist, corner chamfers and base relief | data/profile.csv | S7 | p.43 | measured |
+| 92 | HGW flange underside slope | 14.917/3.997 | S7 | p.40 table (3) | measured |
 
 Data tables (every row cites a source id and page):
 
@@ -52,7 +53,7 @@ Data tables (every row cites a source id and page):
 - `data/rail-masses.csv`: 16 rows
 - `data/rails.csv`: 8 rows
 
-Sources hash: `sha256:1ef662cd0043ae074dd9e271432cf79c94d1a5a77d2428eeea9e8208f82dc6a4` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:8ba5221d022b2cda8325b9fa16224e8e0b60edd1d541acd03842f8b25ce5954e` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -61,14 +62,14 @@ Sources hash: `sha256:1ef662cd0043ae074dd9e271432cf79c94d1a5a77d2428eeea9e8208f8
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 9.
 
-2. **Independent review:** `review.toml`, by independent catalog review on 2026-12-15 (10 rows agree, 4 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 91; rows not signed off: 90.
+2. **Independent review:** `review.toml`, by independent catalog review on 2026-12-15 (10 rows agree, 4 corrected). NOT counted: sources.toml or data/ changed after the review; dimension rows not reviewed: 91, 92; rows not signed off: 90.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
 
 Everything tagged "appearance, approximate" in the part, and every illustration choice. It is shown for looks only and is not checked against a catalog dimension:
 
-- Rail raceways, waist, corners and base relief are measured from the p.43 size-25 view (half-stroke accuracy 0.1174 mm); other rail sizes scale that outline to their printed WR and HR. Block raceways, chamfers and the sloped flange underside remain unmodeled; no block drawing-match claim.
+- Rail raceways, waist, corners and base relief are measured from the p.43 size-25 view (half-stroke accuracy 0.1174 mm); other rail sizes scale that outline to their printed WR and HR. The block channel offsets the rail profile by 0.3 mm (drawn, not printed); the flange underside follows the p.40 drawn slope. Block chamfers and end-cap detail remain simplified; no full block drawing-match claim.
 - Side step depth, flange block body width, end-cap width and screw clearance diameter are appearance, approximate (drawn only on the size 25 views and scaled for other sizes).
 - Standard block and assembly fields drive nominal envelope parameters; special E geometry, matched multi-rail axes and RC accessories remain unsupported.
 - Seals, chamfers, preload and accuracy effects are not modeled. End-cap envelopes, screw-port diameters/depths and grease-fitting shape/diameter are appearance, approximate; printed accessory positions and projection are parameterized.
@@ -82,7 +83,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.hg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:1ef662cd0043ae074dd9e271432cf79c94d1a5a77d2428eeea9e8208f82dc6a4"
+  "sources_hash": "sha256:8ba5221d022b2cda8325b9fa16224e8e0b60edd1d541acd03842f8b25ce5954e"
 }
 ```
 

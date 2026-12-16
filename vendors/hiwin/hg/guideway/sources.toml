@@ -130,7 +130,7 @@ source = []
 source_text = "-"
 page = "-"
 status = "approximate"
-note = "approximate envelope simplification; raceways, chamfers and the sloped flange underside are not modeled"
+note = "The block envelope retains printed W, H and H1. The drawn rail profile is offset outward by 0.3 mm for clearance; the flange underside uses the drawn slope. Chamfers and end-cap detail remain simplified."
 
 [[dimension]]
 id = 88
@@ -160,7 +160,7 @@ source = ["S7"]
 source_text = "S7 p.38 and p.42 front views, p.42 side view (vector coordinates)"
 page = "p.38, p.42"
 status = "approximate"
-note = "drawn-only on the size 25 views (x/y scale ratio 1.000 there, half line width about 0.18 mm); scaled with W or M for other sizes; the body width is one step standing for the drawn sloped face. Appearance only, never checked"
+note = "drawn-only on the size 25 views (x/y scale ratio 1.000 there, half line width about 0.18 mm); scaled with W or M for other sizes; the body width locates the foot of the drawn sloped face. Appearance only, never checked"
 
 [[note]]
 text = "\"Published\" = printed in a catalog table or text. Dimensions with published status are printed numbers; approximate rows are"
@@ -201,3 +201,13 @@ source_text = "S7 p.43 table (6), size-25 end view vector strokes"
 page = "p.43"
 status = "measured"
 note = "40 vertices; cubic raceways approximated by four chords each; half of the 0.5 pt outline stroke is 0.1174 mm at WR=23 and HR=22. Other sizes scale independently by printed WR and HR. Appearance only, never a dimension check."
+
+[[dimension]]
+id = 92
+item = "HGW flange underside slope"
+value = "14.917/3.997"
+source = ["S7"]
+source_text = "S7 p.40 table (3), end view"
+page = "p.40 table (3)"
+status = "measured"
+note = "Drawn, not printed: slope rises 14.917 page points for 3.997 page points outward, from (166.8063,323.1528) to (170.8033,308.2358). Applied between the body width at H1 and the printed flange underside H-T1. The 0.3 mm rail/channel clearance is an appearance choice, not a printed dimension."

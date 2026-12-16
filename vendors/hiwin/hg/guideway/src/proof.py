@@ -99,7 +99,7 @@ def independent(code, props, build):
         row = next(r for r in read_csv(DATA/'block-details.csv') if r['key'] == key)
         rows.append(dict(item='Block mass kg', published=float(row['mass_kg']),
                          ours=None, tol_pct=0,
-                         gap='Balls, seals, end caps and complete flange/raceway geometry omitted; no cited density.',
+                         gap='Balls, seals, end caps and complete bearing internals omitted; no cited density.',
                          how=row['source']+' '+row['page']+'; no density fitting'))
     if part.kind != 'block':
         key = 'HGR'+part.size+part.rail_mount
@@ -140,7 +140,7 @@ def notes(code, props, drw):
     if part.kind == 'block':
         return [
             'Diagnostic front view, '+BLOCK_DRAWINGS[part.series+part.size+part.mount]['source_html']
-            + ', at the first steel block face. Raceways, chamfers and the sloped flange underside are not modeled.',
+            + ', at the first steel block face. The channel offsets the drawn rail by 0.3 mm (drawn, not printed); the flange underside follows the drawn slope. Chamfers and end-cap detail remain simplified.',
             calibration_note(drw),
             'Drawn-only values from the size 25 views, scaled for other sizes as appearance, approximate: '
             'side step depth into the face, flange block body width, end-cap width and screw clearance diameter.',
@@ -151,5 +151,5 @@ def notes(code, props, drw):
         'Printed p.43 depicts size 25; other sizes scale its outline by WR and HR. '+calibration_note(drw),
         'Top-mounted rails use the same external profile schematic; hidden bottom-mount thread lines are excluded by stroke width. No hole comparison is claimed by this section.',
         'Rail outline is drawn-only, appearance approximate; reading accuracy is 0.1174 mm at size 25.',
-        'GAP: block balls, seals and end caps and rail raceways are omitted; envelope volumes cannot establish catalog masses.'
+        'GAP: block balls, seals and end caps are omitted; envelope volumes cannot establish catalog masses.'
     ]

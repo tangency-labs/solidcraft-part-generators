@@ -189,6 +189,26 @@ class FlangeTests(unittest.TestCase):
             self.assertIn(prefix+'SideStepOpposite', names)
             self.assertNotIn(prefix+'Flange-1', names)
 
+    def test_through_holes_remove_steel_below_the_sloped_underside(self):
+        commands = json.loads((ROOT/'parametric/hg-guideway/hg-guideway.recipe.json').read_text())['commands']
+        holes = [c['params'] for c in commands if c['command'] == 'solid.cylinder'
+                 and 'MountingHoles' in c['params']['name']
+                 and any(t.endswith('F_Block1') for t in c['params']['targets'])]
+        self.assertEqual(len(holes), 12)
+        for key in BLOCKS:
+            part = HG.parse(key)
+            if part.series != 'HGW':
+                continue
+            b = part.block
+            values = dict(block0_top=b['H'], block0_bottom=b['H1'],
+                          block0_centre=0, block0_spacing_b=b['B'],
+                          block0_spacing_c=b['C'])
+            for hole in holes:
+                base = eval(hole['base'][2], {'__builtins__': {}}, values)
+                height = eval(hole['height'], {'__builtins__': {}}, values)
+                self.assertLessEqual(base, b['H1']+1e-9)
+                self.assertGreaterEqual(base+height, b['H']-1e-9)
+
 
 if __name__ == '__main__':
     unittest.main()

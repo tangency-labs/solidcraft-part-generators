@@ -12,11 +12,20 @@ def fixture(part, dy=0, dz=0):
     box = dict(min=[-b['L1']/2, -b['W']/2, b['H1']],
                max=[b['L1']/2, b['W']/2, b['H']])
     edges = []
-    for y in (-r['WR']/2+dy, r['WR']/2+dy):
-        for z in (b['H1']+dz, r['HR']+dz):
-            edges.append(dict(start=[box['min'][0], y, z],
-                              end=[box['max'][0], y, z], mid=[0, y, z],
-                              length=b['L1']))
+    from vendors.hiwin.hg.guideway.src.profile import channel_points
+    points = channel_points(r['WR'], r['HR'])
+    section = []
+    for a, c in zip(points, points[1:]+points[:1]):
+        if a[1] >= b['H1']:
+            section.append(a)
+        if (a[1] < b['H1']) != (c[1] < b['H1']):
+            t = (b['H1']-a[1])/(c[1]-a[1])
+            section.append((a[0]+t*(c[0]-a[0]), b['H1']))
+    for y, z in section:
+        y, z = y+dy, z+dz
+        edges.append(dict(start=[box['min'][0], y, z],
+                          end=[box['max'][0], y, z], mid=[0, y, z],
+                          length=b['L1']))
     return box, edges
 
 
@@ -36,7 +45,7 @@ class ChannelTests(unittest.TestCase):
 
     def test_displaced_channel_fails_independent_datums(self):
         part = HG.parse('HGW20CA')
-        for dy, dz, label in [(1, 0, 'N'), (0, 1, 'HR')]:
+        for dy, dz, label in [(1, 0, 'vertex'), (0, 1, 'vertex')]:
             box, edges = fixture(part, dy, dz)
             rows = self.measure(part, box, edges)
             self.assertTrue(any(r[0] is False and label in r[1] for r in rows))

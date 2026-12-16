@@ -131,48 +131,34 @@ def longitudinal_edges(edges, box):
 
 
 def channel(rows, edges, part, box):
-    """Measure the rectangular channel from its longitudinal boundary edges.
+    """Check the offset section's longitudinal vertices independently of recipes.
 
-    Interior Y coordinates distinguish the channel from the outer envelope.
-    Require both lips and both roof edges, so a missing or tilted cut fails.
-    No recipe parameters or expected rail width select these edges.
+    N is the block-to-rail datum, measured in mounting(), not channel width.
+    The clearance is drawn, not printed; it is a geometry integrity check.
     """
-    detail = next(r for r in read_csv(DATA/'block-details.csv')
-                  if r['key'] == part.series+part.size+part.load+part.mount)
-    source = detail['source']+' '+detail['page']+'; N and rail HR'
-    corners = []
+    from .profile import channel_points
+    points = channel_points(part.rail['WR'], part.rail['HR'])
+    bottom = part.block['H1']
+    expected = []
+    for a, b in zip(points, points[1:]+points[:1]):
+        if a[1] >= bottom:
+            expected.append(a)
+        if (a[1] < bottom) != (b[1] < bottom):
+            t = (bottom-a[1])/(b[1]-a[1])
+            expected.append((a[0]+t*(b[0]-a[0]), bottom))
+    actual = []
     if box:
         for edge in longitudinal_edges(edges, box):
-            a, b, mid = (edge[k] for k in ('start', 'end', 'mid'))
-            if (abs(a[0]-b[0]) > .005
-                    and abs(a[1]-b[1]) < 1e-6
-                    and abs(a[2]-b[2]) < 1e-6
-                    and dist(mid, [(x+y)/2 for x, y in zip(a, b)]) < 1e-6
-                    and abs(edge['length']-dist(a, b)) < 1e-6
-                    and abs(min(a[0], b[0])-box['min'][0]) < .005
-                    and abs(max(a[0], b[0])-box['max'][0]) < .005
-                    # The side step and flange faces also run the full length,
-                    # but lie in the outer part of each half; the channel does not.
-                    and abs(a[1]-(box['min'][1]+box['max'][1])/2)
-                        < .65*(box['max'][1]-box['min'][1])/2
-                    and a[2] < box['max'][2]-.005):
-                corners.append((a[1], a[2]))
-    ys = uniq([y for y, z in corners])
-    zs = uniq([z for y, z in corners])
-    rows.eq('block channel boundary count', 4, len(corners), source)
-    for y in ys:
-        for z in zs:
-            rows.eq('block channel corner '+str(y)+','+str(z), 1,
-                    sum(abs(y-yy)<.005 and abs(z-zz)<.005 for yy, zz in corners), source)
-    valid = len(corners) == 4 and len(ys) == 2 and len(zs) == 2
-    for label, actual in (
-            ('left', ys[0]-box['min'][1] if valid else None),
-            ('right', box['max'][1]-ys[1] if valid else None)):
-        rows.num('block channel N '+label, part.block['N'], actual, .005, source)
-    rows.num('block channel HR', part.rail['HR'], zs[1] if valid else None,
-             .005, source)
-    rows.num('block channel H1', part.block['H1'], zs[0] if valid else None,
-             .005, source)
+            a, b = edge['start'], edge['end']
+            if (abs(a[1]-b[1]) < 1e-6 and abs(a[2]-b[2]) < 1e-6
+                    and abs(a[1]) < part.rail['WR']/2+1
+                    and a[2] <= part.rail['HR']+1):
+                actual.append((a[1], a[2]))
+    source = 'S7 p.43; drawn, not printed; 0.3 mm clearance'
+    rows.eq('block channel boundary count', len(expected), len(actual), source)
+    for i, point in enumerate(expected):
+        rows.eq('block channel vertex '+str(i), 1,
+                sum(dist(point, p) < .005 for p in actual), source)
 
 
 def side_steps(rows, edges, part, box):
@@ -409,7 +395,7 @@ def check(part, design, out):
             hole_depths(rows, edges.get(block['name'],[]) if block else [], faces.get(block['name'],[]) if block else [], part, part.block)
             identify_block_rows(rows, first_row, i + 1)
     catalogue_gaps(rows, part)
-    omission(rows, 'catalog outline', 0, 'S7 p.38-43', 'Block raceways, block chamfers, the sloped flange underside and end-cap detail are not modeled.')
+    omission(rows, 'catalog outline', 0, 'S7 p.38-43', 'Block chamfers and end-cap detail remain simplified; full drawing agreement is not established.')
     return rows
 
 
