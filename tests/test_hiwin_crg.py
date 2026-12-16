@@ -9,6 +9,8 @@ import csv
 import importlib
 import json
 import operator
+import math
+import random
 import re
 import sys
 import types
@@ -114,8 +116,32 @@ def interpret(part):
             old[0][i] = min(old[0][i], low[i])
             old[1][i] = max(old[1][i], high[i])
 
+    def planar(body, center, normal, area=1.):
+        faces.setdefault(body, []).append({'plane_normal': normal, 'centroid': center,
+                                          'area': area, 'surface_type': 'plane',
+                                          'exact': True, 'point': list(center)})
+
     def level(body, z, x, y):
-        faces.setdefault(body, []).append({'plane_normal': [0, 0, 1], 'centroid': [x, y, z]})
+        planar(body, [x, y, z], [0, 0, 1])
+
+    def profile(body, x0, length, points, cut=False):
+        # Every profile segment supplies a face, including sloped chamfers,
+        # bottom surfaces and the walls of the rail tunnel.
+        for a, b in zip(points, points[1:] + points[:1]):
+            dy, dz = b[0]-a[0], b[1]-a[1]
+            size = math.hypot(dy, dz)
+            if size == 0:
+                continue
+            center = [x0+length/2, (a[0]+b[0])/2, (a[1]+b[1])/2]
+            if cut and center[2] < boxes[body][0][2]:
+                continue
+            sign = -1 if cut else 1
+            planar(body, center, [0, sign*dz/size, -sign*dy/size], size*length)
+        if not cut:
+            for x, normal in ((x0, [-1, 0, 0]), (x0+length, [1, 0, 0])):
+                planar(body, [x, sum(q[0] for q in points)/len(points),
+                              sum(q[1] for q in points)/len(points)], normal)
+
 
     def cylinder(body, origin, axis, radius):
         faces.setdefault(body, []).append(
@@ -136,14 +162,13 @@ def interpret(part):
             polygons[p['name']] = (p.get('body_name'), points)
             if p['operation'] != 'new':
                 for body in p['targets']:
-                    continue
+                    if body in boxes:
+                        profile(body, x0, length, points, cut=True)
                 continue
             ys, zs = [q[0] for q in points], [q[1] for q in points]
             body = p['body_name']
             grow(body, (x0, min(ys), min(zs)), (x0 + length, max(ys), max(zs)))
-            for a, b in zip(points, points[1:] + points[:1]):
-                if abs(a[1] - b[1]) < 1e-9:
-                    level(body, a[1], x0 + length/2, (a[0] + b[0])/2)
+            profile(body, x0, length, points)
         elif kind == 'solid.box':
             x, y, z = (v(c) for c in p['corner'])
             size = [v(p['length']), v(p['width']), v(p['height'])]
@@ -151,8 +176,7 @@ def interpret(part):
                 grow(p['body_name'], (x, y, z), (x + size[0], y + size[1], z + size[2]))
             else:
                 body = p['targets'][0]
-                level(body, z + size[2], x + size[0]/2,
-                      y + size[1]/2 - (.5 if y < 0 else -.5))
+                planar(body, [x + size[0]/2, y + size[1]/2, z + size[2]], [0, 0, -1])
         elif kind == 'solid.cylinder':
             base = [v(c) for c in p['base']]
             radius, height = v(p['diameter'])/2, v(p['height'])
@@ -161,11 +185,19 @@ def interpret(part):
                 low = [base[i] - (0 if i == axis else radius) for i in range(3)]
                 high = [base[i] + (height if i == axis else radius) for i in range(3)]
                 grow(p['body_name'], low, high)
+                cylinder(p['body_name'], base, [float(i == axis) for i in range(3)], radius)
+                for at, sign in ((0, -1), (height, 1)):
+                    center = list(base)
+                    center[axis] += at
+                    planar(p['body_name'], center, [sign*float(i == axis) for i in range(3)], math.pi*radius**2)
                 continue
             body = p['targets'][0]
             cylinder(body, base, [float(i == axis) for i in range(3)], radius)
             if axis == 2 and p['name'].startswith(('OuterHole', 'MidHole')):
-                level(body, base[2], base[0], base[1])
+                if base[2] > boxes[body][0][2] and not (p['name'].startswith('OuterHole') and part.model[3] == 'W'):
+                    level(body, base[2], base[0], base[1])
+            elif p['name'].startswith(('FPort', 'RPort')):
+                planar(body, base, [-float(i == axis) for i in range(3)], math.pi*radius**2)
         elif kind == 'solid.hole':
             z = v(plane['origin'][2])
             pitch = next(c['params'] for c in commands
@@ -175,6 +207,12 @@ def interpret(part):
                 for diameter in (p['diameter'], p['cb_diameter']):
                     cylinder('Rail', [x, 0, z], [0, 0, 1], v(diameter)/2)
                 level('Rail', z - v(p['cb_depth']), x, 0)
+    for body, items in faces.items():
+        for index, face in enumerate(items):
+            face.update(index=index, name=f'face-{index}', exact=True)
+            if 'cylinder' in face:
+                face.update(surface_type='cylinder', area=1., centroid=list(face['cylinder']['origin']))
+        random.Random(71).shuffle(items)
     measurement = {'bodies': [{'name': n, 'closed': True, 'bbox': {'min': b[0], 'max': b[1]}}
                               for n, b in boxes.items()]}
     return measurement, faces, polygons
@@ -770,6 +808,52 @@ class Checker(unittest.TestCase):
                 rows = check.evaluate(part, measurement, faces)
                 self.assertEqual(failures(rows), [])
 
+    def test_split_floors_and_nearby_planes_for_every_model(self):
+        import copy
+        for model in reader.BLOCKS:
+            part = reader.parse(model + 'ZAP+CS')
+            measurement, faces, _ = interpret(part)
+            body = faces['Block 1']
+            holes = check.along(body, 2)
+            radius = min(c['radius'] for c in holes)
+            # Split blind floors have centroids away from the axis. An
+            # upward facing shelf near the top must not become T or T1.
+            for face in list(body):
+                if face.get('plane_normal', [0, 0, 0])[2] > .999999:
+                    x, y, z = face['centroid']
+                    if any(abs(x-c['origin'][0]) < .005 and
+                           abs(y-c['origin'][1]) < .005 for c in holes):
+                        face['centroid'][0] -= radius/4
+                        other = copy.deepcopy(face)
+                        other['centroid'][0] += radius/2
+                        body.append(other)
+            box = next(b['bbox'] for b in measurement['bodies'] if b['name'] == 'Block 1')
+            body.insert(0, {'plane_normal': [0, 0, 1],
+                            'centroid': [box['max'][0]-.1, box['max'][1]-.1,
+                                         box['max'][2]-.1]})
+            self.assertEqual(failures(check.evaluate(part, measurement, faces)), [], model)
+
+    def test_split_rail_floor_patches_and_independent_missing_floor(self):
+        import copy
+        for size in reader.RAILS:
+            part = reader.parse(rail_code(size))
+            measurement, faces, _ = interpret(part)
+            floors = [f for f in faces['Rail'] if f.get('plane_normal') == [0, 0, 1]
+                      and 0 < f['centroid'][2] < float(reader.RAILS[size]['HR'])]
+            for floor in floors:
+                other = copy.deepcopy(floor)
+                floor['centroid'][0] -= .2
+                other['centroid'][0] += .2
+                faces['Rail'].append(other)
+            self.assertEqual(failures(check.evaluate(part, measurement, faces)), [])
+            missing = copy.deepcopy(faces)
+            x = floors[0]['centroid'][0]+.2
+            missing['Rail'] = [f for f in missing['Rail']
+                               if not (f.get('plane_normal') == [0, 0, 1]
+                                       and abs(f['centroid'][0]-x) < .3)]
+            rows = check.evaluate(part, measurement, missing).rows
+            self.assertIs(next(r[0] for r in rows if r[1] == 'counterbore floors'), False)
+
     def test_extra_rail_bore_fails_even_when_printed_diameters_pass(self):
         import copy
         for size, spec in reader.RAILS.items():
@@ -796,7 +880,8 @@ class Checker(unittest.TestCase):
                 moved = copy.deepcopy(faces)
                 holes = [f['cylinder'] for f in moved['Block 1']
                          if 'cylinder' in f and f['cylinder']['axis'] == [0., 0., 1.]]
-                corner = next(h for h in holes if h['origin'][1] != 0)
+                corner = min((h for h in holes if h['origin'][1] != 0),
+                             key=lambda h: h['origin'][0])
                 corner['origin'][0] += 1
                 rows = check.evaluate(part, measurement, moved)
                 failed = {r[1] for r in rows.rows if r[0] is False}

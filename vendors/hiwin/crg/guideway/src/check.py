@@ -59,12 +59,13 @@ def along(faces, axis):
     return [c for c in hole_cylinders(faces) if abs(c['axis'][axis]) > .999999]
 
 
-def levels(faces):
+def levels(faces, direction=None):
     """(z, x, y) of every horizontal planar face."""
     found = []
     for face in faces:
         normal, center = face.get('plane_normal'), face.get('centroid')
-        if normal and center and abs(normal[2]) > .999999:
+        if (normal and center and abs(normal[2]) > .999999
+                and (direction is None or normal[2]*direction > .999999)):
             found.append((center[2], center[0], center[1]))
     return found
 
@@ -110,10 +111,22 @@ def rail_rows(rows, part, boxes, faces):
         offset = max((abs(o[1]) for o in holes), default=None)
         rows.num(f'rail holes on the center line ({label})', 0, offset, TOL, source)
     top = box['max'][2] if box else None
-    floors = [z for z, x, y in levels(faces.get('Rail', []))
-              if top is not None and box['min'][2] + TOL < z < top - TOL]
+    bores = along(rail_faces, 2)
+    floors = []
+    floor_count = 0
+    # A counterbore floor can be split into several planar patches. Count
+    # axis lines with floors, not patches, and retain every depth for checking.
+    for bore in bores:
+        if abs(bore['radius'] - max(c['radius'] for c in bores)) > TOL:
+            continue
+        x0, y0, _ = bore['origin']
+        patches = [z for z, x, y in levels(rail_faces)
+                   if top is not None and box['min'][2] + TOL < z < top - TOL
+                   and (x-x0)**2 + (y-y0)**2 < bore['radius']**2]
+        floor_count += bool(patches)
+        floors.extend(patches)
     worst = max(floors, key=lambda z: abs(top - z - float(spec['h']))) if floors else None
-    rows.eq('counterbore floors', count, len(floors), source)
+    rows.eq('counterbore floors', count, floor_count, source)
     rows.num('h', float(spec['h']), sub(top, worst), TOL, source)
     declared_gap(rows, 'rail mass kg/m', spec['rail_kg_m'], source,
                  'the catalog states no density; the section profile is drawn-only')
@@ -159,7 +172,10 @@ def block_rows(rows, part, index, boxes, faces):
         rows.num(tag + 'N', float(spec['N']),
                  sub(rail['min'][1] if rail else None, low[1] if low else None), TOL, source)
 
-    cylinders = along(faces.get(f'Block {index}', []), 2)
+    block_faces = faces.get(f'Block {index}', [])
+    rows.eq(tag + 'block cylindrical surface count', 10 if flange else 6,
+            len(hole_cylinders(block_faces)), source)
+    cylinders = along(block_faces, 2)
     radius = min((c['radius'] for c in cylinders), default=None)
     holes = [c['origin'] for c in cylinders if abs(c['radius'] - radius) < TOL] if cylinders else []
     holes.sort(key=lambda o: (round(o[0], 3), o[1]))
@@ -214,25 +230,35 @@ def block_rows(rows, part, index, boxes, faces):
     flat = levels(faces.get(f'Block {index}', []))
 
     def on_hole(x, y):
-        return any(abs(x - o[0]) < TOL and abs(y - o[1]) < TOL for o in holes)
+        return any((x-o[0])**2 + (y-o[1])**2 < radius**2 for o in holes)
 
-    ledges = []
-    if body:
-        for z, x, y in flat:
-            if (low[2] + TOL < z < high[2] - TOL and abs(y) > .6*float(RAILS[part.size]['WR'])
-                    and not on_hole(x, y) and all(abs(z - seen) > TOL for seen in ledges)):
-                ledges.append(z)
-    ledges.sort(reverse=True)
+    # T belongs to the narrow shoulders at the outer sides. T1 belongs
+    # to the bolt-access slots under the outer mounting axes. Separating
+    # these regions avoids using the block bottom or an unrelated shelf.
+    undersides = [(z, x, y) for z, x, y in
+                  levels(faces.get(f'Block {index}', []), -1)
+                  if body and low[2] + TOL < z < high[2] - TOL
+                  and abs(y) > .6*float(RAILS[part.size]['WR'])]
+    outer_y = max((abs(y) for z, x, y in undersides), default=None)
+    shoulders = [z for z, x, y in undersides if abs(abs(y)-outer_y) < TOL]
     top = high[2] if high else None
-    rows.num(tag + 'T', float(spec['T']), sub(top, ledges[0] if ledges else None), TOL, source)
+    worst = max(shoulders, key=lambda z: abs(top-z-float(spec['T'])), default=None)
+    rows.num(tag + 'T', float(spec['T']), sub(top, worst), TOL, source)
     if flange:
-        rows.num(tag + 'T1', float(spec['T1']),
-                 sub(top, ledges[1] if len(ledges) > 1 else None), TOL, source)
+        slots = [z for z, x, y in undersides
+                 if abs(y) < outer_y - TOL
+                 and any(abs(x-o[0]) < radius and y*o[1] > 0 for o in outer)]
+        worst = max(slots, key=lambda z: abs(top-z-float(spec['T1'])), default=None)
+        rows.num(tag + 'T1', float(spec['T1']), sub(top, worst), TOL, source)
     else:
-        floors = [z for z, x, y in flat if on_hole(x, y) and body and z < top - TOL]
+        floors = [z for z, x, y in flat if on_hole(x, y) and body
+                  and low[2] + TOL < z < top - TOL]
         depth = float(spec['tap_depth'])
         worst = max(floors, key=lambda z: abs(top - z - depth)) if floors else None
-        rows.eq(tag + 'blind hole floors', 6, len(floors), source)
+        floor_axes = sum(any((x-o[0])**2 + (y-o[1])**2 < radius**2
+                                  and low[2] + TOL < z < top - TOL
+                                  for z, x, y in flat) for o in holes)
+        rows.eq(tag + 'blind hole floors', 6, floor_axes, source)
         rows.num(tag + 'thread depth l', depth, sub(top, worst), TOL, source)
 
     cap = faces.get(f'Block {index} front cap', [])
