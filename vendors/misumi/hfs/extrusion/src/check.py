@@ -282,8 +282,10 @@ def check(e, sc, out):
     ew, eh = sp.extent
     if sp.mill_axis:      # the HFSP5's printed T and A (data/milled.csv), the section drawn across and along the milled faces
         tt, aa = sp.size_t, sp.size_a
-        R.num("overall T (across the milled faces)", tt, (eh if sp.mill_axis == "Z" else ew), 0.005, f"{src} 'T {tt:g}'", f"the model's {sp.mill_axis}-normal faces; the page prints T +-0.05")
-        R.num("overall A (the other way)", aa, (ew if sp.mill_axis == "Z" else eh), 0.005, f"{src} 'A {aa:g}'")
+        t_axis = 2 if sp.mill_axis == "Z" else 1
+        a_axis = 3 - t_axis
+        R.num("overall T (across the milled faces)", tt, bb["max"][t_axis] - bb["min"][t_axis], 0.005, f"{src} 'T {tt:g}'", f"the model's {sp.mill_axis}-normal faces; the page prints T +-0.05")
+        R.num("overall A (the other way)", aa, bb["max"][a_axis] - bb["min"][a_axis], 0.005, f"{src} 'A {aa:g}'")
     R.num("overall width (Y)", ew, bb["max"][1] - bb["min"][1], 0.005, f"{src} '{ew:g}'")
     R.num("overall height (Z)", eh, bb["max"][2] - bb["min"][2], 0.005, f"{src} '{eh:g}'")
     R.num("length (X)", L, bb["max"][0] - bb["min"][0], 0.005, f"{src} L range", f"spec tol +-{e.tolerance}")
@@ -348,7 +350,7 @@ def check(e, sc, out):
         ix, iy = pr.expected_moments(sp)
         got = sorted((ix, iy)); pub = sorted(sp.published_i)
         for lab, g_, p_, u in (("smaller", got[0], pub[0], pr.MOMENT_UNIT[sp.skey][0]), ("larger", got[1], pub[1], pr.MOMENT_UNIT[sp.skey][1])):
-            name = f"moment of inertia ({lab}) of the profile vs published"
+            name = f"moment of inertia ({lab}), catalog section integration vs published (not a part measurement)"
             why = pr.moment_conflict(sp.key, lab)
             if why:      # declared: checked against the printed rounding, so it fails once it comes back inside it
                 R.conflict(name, p_, g_, u / 2, tsrc, why + " (data/conflicts.csv)")
@@ -358,7 +360,7 @@ def check(e, sc, out):
     # loaded profiles of this series field by field (against each other and against the table)
     mism = pr.shared_mismatches(sp.series)
     n_shared = len(pr.shared_values({k: p for k, p in pr.P.items() if p.series == sp.series}))
-    R.true("series-common values: no two profiles of the series carry different values for a shared dimension", not mism,
+    R.true("catalog data consistency: no two profiles of the series carry different values for a shared dimension", not mism,
            "data/series-common.csv", "; ".join(mism) if mism else f"RULING (E): {n_shared} values, each defined once and read by every profile that has it")
     if not e.end_tap and not e.wrench and L <= POLAR_MAX_L:
         tot = props.get("total", props) if isinstance(props, dict) else {}
@@ -451,10 +453,13 @@ def check(e, sc, out):
         xs = ext.wrench_positions(e, side)
         d = e.wrench_d
         axis = (0, 1, 0) if e.wrench[side]["orient"] == "H" else (0, 0, 1)
-        hs = [(o, a) for (o, a) in g.get(round(d / 2, 3), []) if abs(abs(a[1]) - axis[1]) < 1e-6 and abs(abs(a[2]) - axis[2]) < 1e-6
+        hs = [(rr, o, a) for rr, cylinders in g.items() for (o, a) in cylinders if abs(abs(a[1]) - axis[1]) < 1e-6 and abs(abs(a[2]) - axis[2]) < 1e-6
               and (o[0] < L / 2 if side == "L" else o[0] > L / 2)]      # this end's holes only (the other end may use the same axis)
-        R.num(f"wrench {side}: diameter", d, d if hs else None, 0.001, "S3 p.759 'd'")
-        got_x = uniq([o[0] for o, a in hs])
+        diameters = [2 * rr for rr, _, _ in hs]
+        # Report the worst measured diameter, so an extra wrong bore cannot hide.
+        actual = max(diameters, key=lambda value: abs(value - d)) if diameters else None
+        R.num(f"wrench {side}: diameter", d, actual, 0.001, "S3 p.759 'd'")
+        got_x = uniq([o[0] for rr, o, a in hs])
         R.eq(f"wrench {side}: hole count", len(xs), len(got_x), "S3 p.759 rows")
         for i, (sx, gx) in enumerate(zip(sorted(xs), got_x)):
             R.num(f"wrench {side}: hole {i + 1} position", sx, gx, 0.005, "S3 p.759 H/J/K from the end")
