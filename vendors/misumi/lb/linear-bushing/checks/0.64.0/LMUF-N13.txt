@@ -11,8 +11,8 @@ PASS      shaft bore                spec        13  got    13.0000  +-0.0045 [S1
 PASS      groove_d                  spec        22  got    22.0000  +-0.005  [S1 p.375]
 PASS      groove_w first            spec       1.3  got     1.3000  +-0.005  [S1 p.375]
 PASS      groove_w last             spec       1.3  got     1.3000  +-0.005  [S1 p.375]
-PASS      groove_span               spec      21.8  got    22.0000  +-0.2    [S1 p.375] Printed nominal 22 mm; deviations -0.4/+0 mm
-PASS      groove_first_end_land     spec      3.65  got     3.6500  +-0.005  [S1 p.375] Layout check: centered groove pair gives (measured length-B)/2-W; derived from printed dimensions, not an additional catalog tolerance.
+PASS      groove_span               spec      20.2  got    20.4000  +-0.2    [S1 p.375] Printed nominal 20.4 mm; deviations -0.4/+0 mm
+PASS      groove_first_end_land     spec      4.45  got     4.4500  +-0.005  [S1 p.375] Layout check: centered groove pair gives (measured length-B)/2-W; derived from printed dimensions, not an additional catalog tolerance.
 PASS      end_r first               spec       0.8  got     0.8000  +-0.005  [S1 p.375] Radius from native meridian seam edge samples; missing seams fail.
 PASS      end_r last                spec       0.8  got     0.8000  +-0.005  [S1 p.375] Radius from native meridian seam edge samples; missing seams fail.
 PASS      end_r                     spec       0.8  got     0.8000  +-0.005  [S1 p.375] Both end rounds must be measurable.
