@@ -1,4 +1,5 @@
 """Rendering orchestration with stubbed browsers and image libraries."""
+import io
 import importlib.util
 import os
 from pathlib import Path
@@ -115,9 +116,13 @@ class Rendering(unittest.TestCase):
         """No GPL renderer fallback: without pypdfium2 the clip is not drawn and no program is run."""
         with patch.dict(sys.modules, {"pypdfium2": None}), tempfile.TemporaryDirectory() as d:
             out = Path(d) / "clip.png"
-            with patch.object(render.subprocess, "run") as run:
+            with patch.object(render.subprocess, "run") as run, patch("sys.stderr", new_callable=io.StringIO) as err:
                 self.assertFalse(render.clip_png(Path("source.pdf"), 0, (0, 0, 10, 10), out))
                 run.assert_not_called()
+            self.assertIn("needs pypdfium2 (Apache-2.0)", err.getvalue())
+            with self.assertRaises(SystemExit) as stop:
+                render.pdf_png(Path("proof.pdf"), out)
+            self.assertIn("needs pypdfium2 (Apache-2.0)", str(stop.exception))
 
 if __name__ == "__main__":
     unittest.main()

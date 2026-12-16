@@ -48,6 +48,10 @@ def scan(path, relative):
         names = [(i, token.lower()) for i, line in enumerate(text.splitlines(), 1)
                  if re.search(r'\bpip(?:3)?\s+install\b', line)
                  for token in re.findall(r'[A-Za-z][A-Za-z0-9_-]*', line)]
+    elif path.name.startswith('requirements') and path.suffix == '.txt':
+        names = [(i, re.split(r'[^A-Za-z0-9_.-]', line.strip(), 1)[0].lower())
+                 for i, line in enumerate(path.read_text().splitlines(), 1)
+                 if line.strip() and not line.lstrip().startswith('#')]
     else:
         return []
     found = [f'{relative}:{line}: forbidden GPL/LGPL/AGPL dependency {name}'

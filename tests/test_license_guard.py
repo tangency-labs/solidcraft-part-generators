@@ -7,7 +7,7 @@ from runtime.license_guard import scan
 class LicenseGuardTests(unittest.TestCase):
     def check_text(self, text, suffix, relative):
         with tempfile.TemporaryDirectory() as directory:
-            path = Path(directory)/('fixture'+suffix)
+            path = Path(directory)/(Path(relative).name if relative.startswith('requirements') else 'fixture'+suffix)
             path.write_text(text)
             return scan(path, Path(relative))
 
@@ -19,6 +19,10 @@ class LicenseGuardTests(unittest.TestCase):
         self.assertTrue(self.check_text('from OCP.BRep import BRep_Tool\n','.py','fixture.py'))
         self.assertTrue(self.check_text('import cadquery\n','.py','fixture.py'))
         self.assertFalse(self.check_text('import pyclipper\n','.py','fixture.py'))
+
+    def test_requirements(self):
+        self.assertTrue(self.check_text('pypdf>=6\nshapely==2.0\n','.txt','requirements-x.txt'))
+        self.assertFalse(self.check_text('pypdf>=6.4  # BSD\npypdfium2>=4.30\n','.txt','requirements-proof.txt'))
 
     def test_gpl_programs(self):
         self.assertTrue(self.check_text('import shutil\nshutil.which("pdftoppm")\n','.py','fixture.py'))
