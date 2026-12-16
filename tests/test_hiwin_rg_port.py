@@ -1244,3 +1244,18 @@ class RGMountingTopology(unittest.TestCase):
                     mounting_depths=[part.block['M_depth']]*4+[actual]*2).rows
                 opened = [r for r in rows if 'opens into the rail channel' in r[1]]
                 self.assertEqual([r[0] for r in opened], [passes]*2)
+
+
+class RGReviewCitations(unittest.TestCase):
+    def test_matched_rail_count_has_no_four_rail_catalog_limit(self):
+        # S17 p.152 gives a Roman numeral count, without an upper bound.
+        self.assertEqual(rg.parse('RGW25CC2R640ZAPV').kind, 'set')
+        import tomllib
+        rows = tomllib.loads((DIRECTORY/'sources.toml').read_text())['dimension']
+        grammar = next(r for r in rows if r['id'] == 1600)
+        self.assertNotIn('I-IV', grammar['item'])
+
+    def test_nonstandard_end_distance_has_no_invented_minimum(self):
+        # S17 p.165 caps nonstandard E at P/2, but prints no minimum.
+        part = rg.parse('RGR25R601')
+        self.assertEqual((part.holes, part.end_distance), (21, 0.5))

@@ -1,0 +1,97 @@
+reviewer_kind = "ai"
+reviewer = "Independent catalog reviewer"
+author = "Generator contributor"
+date = "2026-12-15"
+commit = "3822342d2debf28a76a29a1b914ff26de73c4b99"
+sources_hash = "sha256:b828e1fee074109387b03a7fe5c0e1c6358420cb493179c68d2cc109d21e0882"
+method = "Cell-by-cell re-read of local catalog page images and text, drawing interpretation and independent arithmetic; no geometry build."
+
+[[row]]
+id = 1600
+verdict = "corrected"
+note = "p.152-153: field order, types, sizes, accessories and Roman numeral count; removed unsupported I-IV limit."
+
+[[row]]
+id = 1601
+verdict = "agree"
+note = "p.153 Table 2-9-2 and p.154 Table 2-9-3; heights, length range and mounting types agree."
+
+[[row]]
+id = 1602
+verdict = "agree"
+note = "p.166 table (1): all eight size rows and seven HA variants; merged cells and absent 15HA checked."
+
+[[row]]
+id = 1603
+verdict = "agree"
+note = "p.166 Mxl column: all eight thread sizes and depths; T retained only as supplemental data."
+
+[[row]]
+id = 1604
+verdict = "agree"
+note = "p.168 table (3): all eight size rows and seven HC variants; merged cells and absent 15HC checked."
+
+[[row]]
+id = 1605
+verdict = "agree"
+note = "p.168 end view and M/T/T1 columns; nominal bores and declared missing lower bore geometry distinguished."
+
+[[row]]
+id = 1606
+verdict = "agree"
+note = "p.166 and p.168 top views: six holes, outer B by C pattern, center C or C1 spacing."
+
+[[row]]
+id = 1607
+verdict = "agree"
+note = "p.166 and p.168: all eight rail rows, WR/HR/D/h/d and bolt sizes agree in both tables."
+
+[[row]]
+id = 1608
+verdict = "corrected"
+note = "p.165: pitch and Es agree; L=(n-1)P+2E re-derived. Removed stale invented minimum-E convention from note."
+
+[[row]]
+id = 1609
+verdict = "agree"
+note = "p.153 length range and p.165 Max. Length: 100 and 4000 mm agree."
+
+[[row]]
+id = 1610
+verdict = "agree"
+note = "p.152, p.156 Table 2-9-13 and p.157 Table 2-9-14: Z0/ZA/ZB and interchangeable restrictions agree."
+
+[[row]]
+id = 1611
+verdict = "agree"
+note = "p.152-156: H/P/SP/UP for sets and H/P for interchangeable components agree; tolerances remain unmodeled."
+
+[[row]]
+id = 1612
+verdict = "agree"
+note = "p.160 Table 2-9-18 and p.161 Table 2-9-22: all 60 unparenthesized length cells agree; maximum protrusions excluded explicitly."
+
+[[row]]
+id = 1613
+verdict = "agree"
+note = "p.152-153: no material field or M suffix printed."
+
+[[row]]
+id = 1614
+verdict = "agree"
+note = "p.153 and p.167/169/170: L/S/F types exist and remain explicitly unmodeled."
+
+[[row]]
+id = 1615
+verdict = "agree"
+note = "Approximate construction, no printed-cell match claimed; envelope arithmetic and GAP declarations checked."
+
+[[row]]
+id = 1616
+verdict = "agree"
+note = "Approximate 10 mm illustration spacing, no catalog dimension claimed."
+
+[[row]]
+id = 1620
+verdict = "agree"
+note = "p.166/168: all 30 supplemental rows, shared auxiliary dimensions and masses checked; mass and flange GAPs retained."

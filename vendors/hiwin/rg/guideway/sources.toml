@@ -14,7 +14,7 @@ pages = "p.152-153 (2-9-3 model number), p.153-154 (2-9-4 Tables 2-9-2 and 2-9-3
 
 [[dimension]]
 id = 1600
-item = "Model number grammar \"RG W 35 C C E 2 R 1640 E ZA P II + KK/E2+RC\": block type W (flange) / H (square) (also L low square, S ultra low square, F ultra low flange), size 15-65, load C (heavy) / H (super heavy), block mounting A (top) / C (top or bottom), E special block, number of blocks per rail (the digit before R), rail mounting R (top) / T (bottom), rail length, E special rail, preload Z0/ZA/ZB, accuracy H/P/SP/UP, I-IV rails per matched set, then dust protection (ZZ, KK, DD or none), E2 self-lubricant, RC reinforced cap. Also the interchangeable block (\"RGW25CCEZAP+ZZ/E2\", preload Z0/ZA, accuracy H/P) and rail (\"RGR25R1240EP+RC\", accuracy H/P) forms"
+item = "Model number grammar \"RG W 35 C C E 2 R 1640 E ZA P II + KK/E2+RC\": block type W (flange) / H (square) (also L low square, S ultra low square, F ultra low flange), size 15-65, load C (heavy) / H (super heavy), block mounting A (top) / C (top or bottom), E special block, number of blocks per rail (the digit before R), rail mounting R (top) / T (bottom), rail length, E special rail, preload Z0/ZA/ZB, accuracy H/P/SP/UP, Roman numeral count of rails per matched set (no upper limit printed), then dust protection (ZZ, KK, DD or none), E2 self-lubricant, RC reinforced cap. Also the interchangeable block (\"RGW25CCEZAP+ZZ/E2\", preload Z0/ZA, accuracy H/P) and rail (\"RGR25R1240EP+RC\", accuracy H/P) forms"
 value = ""
 source = ["S17"]
 source_text = "S17 2-9-3 p.152-153"
@@ -80,7 +80,7 @@ source = ["S17"]
 source_text = "S17 p.166 and p.168 top-view drawings, legends and dimension lines C, B, C1"
 page = "p.166, p.168 drawings"
 status = "published"
-note = "published in the drawing legends and dimension lines; read from the rendered drawings: the RGH centre row aligns with the flank holes (C), the RGW centre pair is dimensioned C1. The same legend is printed for the short CA / CC and the long HA / HC block, so six holes are drawn for every block"
+note = "published in the drawing legends and dimension lines; read from the rendered drawings: the RGH center row aligns with the flank holes (C), the RGW center pair is dimensioned C1. The same legend is printed for the short CA / CC and the long HA / HC block, so six holes are drawn for every block"
 
 [[dimension]]
 id = 1607
@@ -100,7 +100,7 @@ source = ["S17"]
 source_text = "S17 p.165 Table 2-9-29 and 2-9-12 text"
 page = "p.165 Table 2-9-29"
 status = "published"
-note = "published; the text of 2-9-12 says E no greater than P/2 for non-standard lengths; Table 2-9-29 prints no smallest E. For RGR15 / 20 / 25 the printed standard Es = 20 is larger than P/2 = 15 (the standard lengths 160, 220, 340 ... all use E = 20), so a standard length (E = Es exactly) is accepted and any other length needs E <= P/2. Smallest E (not printed): Es, or P/2 when Es > P/2 (family convention). Corrected in the independent review: the earlier rule also accepted 15 < E < 20."
+note = "published; the text of 2-9-12 says E no greater than P/2 for non-standard lengths; Table 2-9-29 prints no smallest E. For RGR15 / 20 / 25 the printed standard Es = 20 is larger than P/2 = 15 (the standard lengths 160, 220, 340 ... all use E = 20), so a standard length (E = Es exactly) is accepted and any other length needs E <= P/2. No positive minimum E is printed; the implementation centers the largest pattern with positive E, choosing P/2 at pitch multiples. Corrected in the independent review: the earlier rule also accepted 15 < E < 20."
 
 [[dimension]]
 id = 1609
@@ -130,7 +130,7 @@ source = ["S17"]
 source_text = "S17 p.152-153 model number; p.154-156 accuracy tables"
 page = "p.152-153; p.154-156"
 status = "published"
-note = "published; the accuracy only restricts which codes are valid, no tolerance is modelled"
+note = "published; the accuracy only restricts which codes are valid, no tolerance is modeled"
 
 [[dimension]]
 id = 1612
@@ -160,7 +160,7 @@ source = ["S17"]
 source_text = "S17 p.153 Table 2-9-2; p.167, p.169, p.170"
 page = "p.153; p.167, p.169, p.170"
 status = "published"
-note = "published; refused as not modelled, not as invalid"
+note = "published; refused as not modeled, not as invalid"
 
 [[dimension]]
 id = 1615
@@ -189,7 +189,7 @@ text = "\"Published\" = printed in a catalogue table or text. All dimensions are
 text = "modelling choices where the catalogue gives no dimension."
 
 [[note]]
-text = "Source count for family RG: 17 rows (1600-1616): 15 published, 2 approximate (rows 1605 and 1615 carry an approximate part too); one document (S17, the same catalogue as S7 and S15)."
+text = "Source count for family RG: 18 rows (1600-1616 and 1620): 15 published, 1 labelled, 2 approximate (rows 1605 and 1615 carry an approximate part too); one document (S17, the same catalogue as S7 and S15)."
 
 [[note]]
 text = "Not drawn: the bottom-mounted T rail (no tapped-hole dimensions are printed), the RGL, RGS and RGF blocks, end seals / scrapers / bolt caps beyond the block length of the dust codes, accuracy and preload effects (recorded in the code only)."

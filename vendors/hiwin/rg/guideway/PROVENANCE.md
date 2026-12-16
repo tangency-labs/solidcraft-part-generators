@@ -6,7 +6,7 @@ Manufacturer names and ordering codes are used only to say what each part is. Th
 
 **Guarantee level: NOT PUBLISHABLE (no checks/<solidcraft version>/ results)**  (levels: Checked = automatic spec check; Reviewed = + independent reviewer; Drawing-matched = + drawing match)
 
-**Verified by:** no automatic check yet.
+**Verified by:** no automatic check yet; independent AI re-read of every dimension row against the cited pages (cell by cell, 2026-12-15); not reviewed by a person.
 
 ## Ordering codes
 
@@ -30,7 +30,7 @@ Templates and the ordering-code prefixes SolidCraft lists for each design:
 
 | # | Item | Value | Source | Page / how | Status |
 |---|------|-------|--------|-----------|--------|
-| 1600 | Model number grammar "RG W 35 C C E 2 R 1640 E ZA P II + KK/E2+RC": block type W (flange) / H (square) (also L low square, S ultra low square, F ultra low flange), size 15-65, load C (heavy) / H (super heavy), block mounting A (top) / C (top or bottom), E special block, number of blocks per rail (the digit before R), rail mounting R (top) / T (bottom), rail length, E special rail, preload Z0/ZA/ZB, accuracy H/P/SP/UP, I-IV rails per matched set, then dust protection (ZZ, KK, DD or none), E2 self-lubricant, RC reinforced cap. Also the interchangeable block ("RGW25CCEZAP+ZZ/E2", preload Z0/ZA, accuracy H/P) and rail ("RGR25R1240EP+RC", accuracy H/P) forms |  | S17 | 2-9-3 p.152-153 | published |
+| 1600 | Model number grammar "RG W 35 C C E 2 R 1640 E ZA P II + KK/E2+RC": block type W (flange) / H (square) (also L low square, S ultra low square, F ultra low flange), size 15-65, load C (heavy) / H (super heavy), block mounting A (top) / C (top or bottom), E special block, number of blocks per rail (the digit before R), rail mounting R (top) / T (bottom), rail length, E special rail, preload Z0/ZA/ZB, accuracy H/P/SP/UP, Roman numeral count of rails per matched set (no upper limit printed), then dust protection (ZZ, KK, DD or none), E2 self-lubricant, RC reinforced cap. Also the interchangeable block ("RGW25CCEZAP+ZZ/E2", preload Z0/ZA, accuracy H/P) and rail ("RGR25R1240EP+RC", accuracy H/P) forms |  | S17 | 2-9-3 p.152-153 | published |
 | 1601 | Block types RGH-CA, RGH-HA (square, height 28-90) and RGW-CC, RGW-HC (flange, height 24-90); rail types R (top) and T (bottom); rail length 100 ~ 4000 |  | S17 | p.153 Table 2-9-2; p.154 Table 2-9-3 | published |
 | 1602 | Block H, H1, N, W, B, B1, C, L1, L, K2, G, H2, H3 for RGH 15-65 (table (1), RGH-CA heavy load and RGH-HA super heavy load; C, L1, L, K1 are printed per row, the other columns are shared by CA and HA); the RGH15 table has the CA row only |  | S17 | p.166 | published |
 | 1603 | RGH block thread M x depth l (M4x8, M5x8, M6x8, M8x10, M8x12, M10x17, M12x18, M16x20) and T (printed, not used) |  | S17 | p.166 "Mxl", "T" | published |
@@ -58,7 +58,7 @@ Data tables (every row cites a source id and page):
 - `data/rgw.csv`: 8 rows
 - `data/supplement.csv`: 30 rows
 
-Sources hash: `sha256:6dddeb78c1658e84407ef2a43dca3cdcfef8ba71133299edee85294e4b4087c8` (sha256 over `sources.toml` and `data/*.csv`).
+Sources hash: `sha256:b828e1fee074109387b03a7fe5c0e1c6358420cb493179c68d2cc109d21e0882` (sha256 over `sources.toml` and `data/*.csv`).
 
 ## Verified by
 
@@ -67,7 +67,7 @@ Sources hash: `sha256:6dddeb78c1658e84407ef2a43dca3cdcfef8ba71133299edee85294e4b
 
    Invalid codes that must be rejected with a message (`!` lines in codes.txt): 22.
 
-2. **Independent review:** none yet.
+2. **Independent review:** `review.toml`, by Independent catalog reviewer on 2026-12-15 (16 rows agree, 2 corrected). Valid for the current sources.
 3. **Drawing match** (only where the vendor allows it): none yet.
 
 ## Not guaranteed
@@ -91,7 +91,7 @@ Everything tagged "appearance, approximate" in the part, and every illustration 
   "generator": "hiwin.rg.guideway",
   "version": "0.1.0",
   "code": "<the ordering code>",
-  "sources_hash": "sha256:6dddeb78c1658e84407ef2a43dca3cdcfef8ba71133299edee85294e4b4087c8"
+  "sources_hash": "sha256:b828e1fee074109387b03a7fe5c0e1c6358420cb493179c68d2cc109d21e0882"
 }
 ```
 
