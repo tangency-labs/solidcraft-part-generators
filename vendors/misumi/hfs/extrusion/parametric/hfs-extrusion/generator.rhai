@@ -345,7 +345,7 @@ fn resolve(fields) {
     let fields = split_k(fields);
     if foreign(fields) {
         let shown = fields.code;
-        refuse("invalid", "`" + shown + "` is not a MISUMI aluminum extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060 and 4080 ordering code");
+        refuse("invalid", "`" + shown + "` is not a MISUMI aluminum extrusions, 5 series 2020, 2040, 4040, 2060, 2080, 4060, 4080, 2525 and 2550 ordering code");
     }
     let typ = fields.part_type.to_upper();
     let tok = fields.profile;                              // the size as the code writes it
