@@ -84,16 +84,19 @@ class EGRealReplies(unittest.TestCase):
                 rows = self.replay(code, record, record['replies'])
                 self.assertFalse([r for r in rows if r[0] is False])
                 expected = {r[1] for r in rows if r[0] is True}
-                reached = set()
+                witnesses = {}
                 for feature, bad in feature_defects(record['replies']):
                     mutated = self.replay(code, record, bad)
                     self.assertEqual([r[1] for r in rows], [r[1] for r in mutated], feature)
                     # Removal proves counts, but dimensions must also reject a
                     # present feature with the wrong size or position.
-                    reached.update(r[1] for r in mutated if r[0] is False
-                                   and (not feature.endswith(' removed') or 'count' in r[1]))
-                self.assertEqual(expected - reached, set(),
-                                 'Wrong features escaped detection; add a feature mutation or fix the checker')
+                    for row in mutated:
+                        if row[0] is False and (not feature.endswith(' removed') or 'count' in row[1]):
+                            witnesses.setdefault(row[1], feature)
+                for label in sorted(expected):
+                    with self.subTest(row=label):
+                        self.assertIn(label, witnesses,
+                                      'Wrong feature escaped detection; add a feature mutation or fix the checker')
 
     def test_changed_request_requires_recording(self):
         code, record = next(iter(self.records.items()))
@@ -101,3 +104,34 @@ class EGRealReplies(unittest.TestCase):
         record['commands'][0]['params']['unexpected'] = True
         with self.assertRaisesRegex(AssertionError, 're-record the fixture'):
             self.replay(code, record, record['replies'])
+
+    def test_missing_reply_requires_recording(self):
+        for code, record in self.records.items():
+            with self.subTest(code=code):
+                with self.assertRaisesRegex(AssertionError, 're-record the fixture: reply count'):
+                    self.replay(code, record, record['replies'][:-1])
+
+    def test_fixture_contains_only_consumed_fields(self):
+        def validate_numbers(value):
+            if isinstance(value, float):
+                self.assertEqual(value, round(value, 9))
+            elif isinstance(value, dict):
+                for child in value.values():
+                    validate_numbers(child)
+            elif isinstance(value, list):
+                for child in value:
+                    validate_numbers(child)
+
+        for code, record in self.records.items():
+            with self.subTest(code=code):
+                validate_numbers(record)
+                self.assertEqual(len(record['commands']), len(record['replies']))
+                for reply in record['replies']:
+                    self.assertIn(set(reply).pop(), ('bodies', 'faces', 'distance_mm'))
+                    self.assertEqual(len(reply), 1)
+                    for body in reply.get('bodies', []):
+                        self.assertEqual(set(body), {'name', 'bbox', 'volume_mm3'})
+                    for face in reply.get('faces', []):
+                        self.assertLessEqual(set(face), {'cylinder'})
+                        if 'cylinder' in face:
+                            self.assertEqual(set(face['cylinder']), {'axis', 'origin', 'radius'})
