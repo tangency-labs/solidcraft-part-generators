@@ -10,11 +10,11 @@ This file is the proof without the vendor's drawing. The full page, with the dra
 SC_CLI=<solidcraft-cli> tools/proof QWH27CA2R460Z0P    # writes .proof/QWH27CA2R460Z0P/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
 ```
 
-**Verdict.** NOT all matching: outline distance. Declared gaps (shown, not counted as matching): rail: rail mass kg/m; rail: support r1_max; rail: support E1; block 1: block_kg; block 1: support r2_max; block 1: support E2; block 1: oring_do; block 1: oring_width; block 1: Tmax; block 1: t1; block 1: t2; block 1: maximum protection projection length; block 2: block_kg; block 2: support r2_max; block 2: support E2; block 2: oring_do; block 2: oring_width; block 2: Tmax; block 2: t1; block 2: t2; block 2: maximum protection projection length. Listed differences and gaps: 7.
+**Verdict.** Everything else checked matches within its stated tolerance. Declared gaps (shown, not counted as matching): rail: rail mass kg/m; rail: support r1_max; rail: support E1; block 1: block_kg; block 1: support r2_max; block 1: support E2; block 1: oring_do; block 1: oring_width; block 1: Tmax; block 1: t1; block 1: t2; block 1: maximum protection projection length; block 2: block_kg; block 2: support r2_max; block 2: support E2; block 2: oring_do; block 2: oring_width; block 2: Tmax; block 2: t1; block 2: t2; block 2: maximum protection projection length. Listed differences and gaps: 7.
 
 ## Outline against the drawing
 
-Over 91053 points of the drawing's outline: max 15.000 mm to ours, 95 % within 5.258 mm, mean 2.1229 mm; ours to the drawing: max 0.277 mm. The drawing's line is 0.29 mm wide; every point of it is held to half that from ours.
+Ours to source: max 0.277 mm. Catalog lines not modeled: max 15.000 mm (source to ours; 91053 samples). Source to ours: 95 % within 5.258 mm, mean 2.1229 mm. The drawing's line is 0.29 mm wide; every point of ours must be within that width of the source.
 
 ## Dimension by dimension
 

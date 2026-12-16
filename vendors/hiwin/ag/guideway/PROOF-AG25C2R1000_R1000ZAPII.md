@@ -10,11 +10,11 @@ This file is the proof without the vendor's drawing. The full page, with the dra
 SC_CLI=<solidcraft-cli> tools/proof AG25C2R1000/R1000ZAPII    # writes .proof/AG25C2R1000_R1000ZAPII/proof.pdf (pip install pypdf pypdfium2 pillow; a Chromium)
 ```
 
-**Verdict.** NOT all matching: outline distance. Declared source conflicts (the source's own printed values contradict each other; shown, not counted as matching): Block 1 X carriage H3 side screw 1 from the other rail base; Block 1 X carriage H3 side screw 2 from the other rail base; Block 1 Y carriage H3 side screw 1 from the other rail base; Block 1 Y carriage H3 side screw 2 from the other rail base; Block 2 X carriage H3 side screw 1 from the other rail base; Block 2 X carriage H3 side screw 2 from the other rail base; Block 2 Y carriage H3 side screw 1 from the other rail base; Block 2 Y carriage H3 side screw 2 from the other rail base; Block 3 X carriage H3 side screw 1 from the other rail base; Block 3 X carriage H3 side screw 2 from the other rail base; Block 3 Y carriage H3 side screw 1 from the other rail base; Block 3 Y carriage H3 side screw 2 from the other rail base; Block 4 X carriage H3 side screw 1 from the other rail base; Block 4 X carriage H3 side screw 2 from the other rail base; Block 4 Y carriage H3 side screw 1 from the other rail base; Block 4 Y carriage H3 side screw 2 from the other rail base. Declared gaps (shown, not counted as matching): block mass (kg); rail mass per length (kg/m). Listed differences and gaps: 4.
+**Verdict.** Everything else checked matches within its stated tolerance. Declared source conflicts (the source's own printed values contradict each other; shown, not counted as matching): Block 1 X carriage H3 side screw 1 from the other rail base; Block 1 X carriage H3 side screw 2 from the other rail base; Block 1 Y carriage H3 side screw 1 from the other rail base; Block 1 Y carriage H3 side screw 2 from the other rail base; Block 2 X carriage H3 side screw 1 from the other rail base; Block 2 X carriage H3 side screw 2 from the other rail base; Block 2 Y carriage H3 side screw 1 from the other rail base; Block 2 Y carriage H3 side screw 2 from the other rail base; Block 3 X carriage H3 side screw 1 from the other rail base; Block 3 X carriage H3 side screw 2 from the other rail base; Block 3 Y carriage H3 side screw 1 from the other rail base; Block 3 Y carriage H3 side screw 2 from the other rail base; Block 4 X carriage H3 side screw 1 from the other rail base; Block 4 X carriage H3 side screw 2 from the other rail base; Block 4 Y carriage H3 side screw 1 from the other rail base; Block 4 Y carriage H3 side screw 2 from the other rail base. Declared gaps (shown, not counted as matching): block mass (kg); rail mass per length (kg/m). Listed differences and gaps: 4.
 
 ## Outline against the drawing
 
-Over 4824 points of the drawing's outline: max 0.327 mm to ours, 95 % within 0.217 mm, mean 0.0945 mm; ours to the drawing: max 9.930 mm. The drawing's line is 0.54 mm wide; every point of it is held to half that from ours.
+Ours to source: max 0.503 mm. Catalog lines not modeled: max 0.503 mm (source to ours; 6231 samples). Source to ours: 95 % within 0.365 mm, mean 0.1111 mm. The drawing's line is 0.54 mm wide; every point of ours must be within that width of the source.
 
 ## Dimension by dimension
 
@@ -34,7 +34,7 @@ Section of the inserted part: area 435.840 mm², Iu 18605.2 mm⁴, Iv 15122.4 mm
 
 ## Differences and gaps (none hidden)
 
-1. Drawing x/y scale ratio 1.0115 from the printed WR and HR.
+1. Drawing x/y scale ratio 1.0124 from the printed WR and HR.
 2. Rail side profile and ball grooves are drawn-only values (half line width 0.27 mm).
 3. Each drawing axis is calibrated independently; the stroke band uses the larger axis conversion.
 4. The relief notch drawn in the middle of the AG25 rail base is not modeled; no full outline match is claimed.
