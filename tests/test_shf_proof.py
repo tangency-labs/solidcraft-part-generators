@@ -33,11 +33,11 @@ class ProofTests(unittest.TestCase):
                     float(row['L'])/2, 0, expected]}, {})
                 self.assertTrue(all(r['printed'] == r['ours'] for r in rows))
                 notes = ' '.join(proof.notes(code, {},
-                    {'scale_x_vs_y': 1.25, 'stroke_mm': .5}))
-                self.assertIn('1.250000', notes)
+                    {'scale_x_vs_y': 1.0, 'stroke_mm': .5}))
+                self.assertIn('1.000000', notes)
                 self.assertIn('0.250000', notes)
 
-    def test_printed_datums_register_base_bore_and_width(self):
+    def test_printed_width_registers_isotropically_on_base_and_bore_center_line(self):
         proof = load()
         spec = dict(clip=[0, 0, 100, 100], stroke_pt=.5,
                     datums=(10, 90, 90, 50, 50), size_mm=(40, 30), bore_mm=10)
@@ -46,10 +46,34 @@ class ProofTests(unittest.TestCase):
             ('c', (40, 50), (40, 40), (60, 40), (60, 50))])]
         result = proof.register(paths, spec, 10)
         self.assertEqual(result['segments'][0][1], [(-20, 0), (20, 0)])
-        self.assertEqual(result['segments'][1][1][0], (-5, 10))
-        self.assertEqual(result['axis_pt_per_mm'], [2, 4])
+        self.assertEqual(result['segments'][1][1][0], (-5, 20))
+        self.assertEqual(result['axis_pt_per_mm'], [2, 2])
         self.assertTrue(result['not_to_scale'])
-        self.assertEqual(result['raster_transform'], [1, 0, 0, .5, 0, 0])
+        self.assertEqual(result['raster_transform'], [1, 0, 0, 1, 0, 0])
+
+    def test_drawing_circle_stays_a_circle(self):
+        import math
+        proof = load()
+        spec = dict(clip=[0, 0, 100, 100], stroke_pt=.5,
+                    datums=(10, 90, 90, 50, 50), size_mm=(40, 30), bore_mm=10)
+        # Four cubic quadrants, with the same fields as PDF vector paths.
+        k = 10 * 4 * (math.sqrt(2) - 1) / 3
+        paths = [dict(op='stroke', width=.5, items=[
+            ('c', (60, 50), (60, 50+k), (50+k, 60), (50, 60)),
+            ('c', (50, 60), (50-k, 60), (40, 50+k), (40, 50)),
+            ('c', (40, 50), (40, 50-k), (50-k, 40), (50, 40)),
+            ('c', (50, 40), (50+k, 40), (60, 50-k), (60, 50))])]
+        result = proof.register(paths, spec, 10)
+        from runtime.proof.drawing import sample
+        points = sample(result['segments'])
+        width = max(p[0] for p in points) - min(p[0] for p in points)
+        height = max(p[1] for p in points) - min(p[1] for p in points)
+        self.assertAlmostEqual(width, height)
+        for x, y in points:
+            # Cubic circle approximation error is below 0.002 mm here.
+            self.assertAlmostEqual(math.hypot(x, y-20), 5, delta=.002)
+        for _, _, segments in result['all_paths_mm']:
+            self.assertEqual(segments, result['segments'])
 
     def test_filter_excludes_dimensions_leaders_fills_and_hidden_lines(self):
         proof = load()

@@ -61,12 +61,11 @@ def outline_paths(paths, spec):
 
 
 def register(paths, spec, height):
-    """Map printed L and H/h datums exactly; disclose unequal axis scales."""
+    """Use printed L for one uniform scale, aligned to base and bore center line."""
     from runtime.proof.pdfvec import in_clip
     left, right, base, cx, cy = spec['datums']
     sx = (right-left) / spec['size_mm'][0]
-    sy = (base-cy) / height
-    tr = lambda q: ((q[0]-cx)/sx, (base-q[1])/sy)
+    tr = lambda q: ((q[0]-cx)/sx, (base-q[1])/sx)
     selected = outline_paths(paths, spec)
     if not selected:
         raise ValueError('No visible SHF outline at the catalog stroke width')
@@ -82,13 +81,13 @@ def register(paths, spec, height):
     errors = dict(bore=bore/sx-float(spec['bore_mm']),
                   H=(base-cy)/sx-height,
                   H1=(base-top)/sx-spec['size_mm'][1])
-    stroke = spec['stroke_pt']/min(sx, sy)
-    return dict(segments=segs, pt_per_mm=sx, scale_x_vs_y=sx/sy,
+    stroke = spec['stroke_pt']/sx
+    return dict(segments=segs, pt_per_mm=sx, scale_x_vs_y=1.0,
                 stroke_mm=stroke, centre_pt=[cx, base], origin_mm=[0, 0],
-                axis_pt_per_mm=[sx, sy], proportion_errors_mm=errors,
+                axis_pt_per_mm=[sx, sx], proportion_errors_mm=errors,
                 raster_clip_mm=[[(spec["clip"][0]-cx)/sx, (base-spec["clip"][3])/sx],
                                 [(spec["clip"][2]-cx)/sx, (base-spec["clip"][1])/sx]],
-                raster_transform=[1, 0, 0, sx/sy, 0, 0],
+                raster_transform=[1, 0, 0, 1, 0, 0],
                 not_to_scale=any(abs(e) > spec['stroke_pt']/sx for e in errors.values()),
                 clip_mm=[tr((spec['clip'][0], spec['clip'][3])),
                          tr((spec['clip'][2], spec['clip'][1]))],
@@ -128,9 +127,9 @@ def notes(code, props, drw):
         'The catalog reuses one schematic front view for multiple sizes. '
         'This overlay is diagnostic, not a drawing-match claim. Printed dimensions '
         'win; no geometry was tuned to this drawing.',
-        f"Registration on printed L, base bottom and bore center H/h gives x/y scale ratio "
-        f"{drw['scale_x_vs_y']:.6f} (1 would be to scale). Half-stroke uncertainty "
-        f"is {drw['stroke_mm']/2:.6f} mm using the wider transformed stroke.",
+        f"Isotropic registration uses printed L, base bottom and the bore center line; x/y scale ratio "
+        f"{drw['scale_x_vs_y']:.6f} (1 preserves drawing proportions). Half-stroke uncertainty "
+        f"is {drw['stroke_mm']/2:.6f} mm at the uniform width scale.",
         'The section is the existing extrusion start face x=0. Hidden clamp and '
         'mounting lines are excluded by clip and stroke width. No axes swap is required.',
         'No drawn-only dimension or back-solve is claimed. Outline distance is a '
